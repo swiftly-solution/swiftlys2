@@ -47,14 +47,14 @@ internal class SwiftlyLogger( string categoryName, string contextName ) : ILogge
         var message = formatter(state, exception) ?? state?.ToString();
         if (!string.IsNullOrEmpty(message))
         {
-            FileLogger.Log($"{contextName} | {timestamp} | {levelText} | {categoryName}{eventIdText} | {message}");
+            FileLogger.Log(contextName, $"{contextName} | {timestamp} | {levelText} | {categoryName}{eventIdText} | {message}");
             if (!HideLogInConsole || categoryName.Contains("Core") || categoryName.Contains("Shared")) OutputMessageLines(message);
         }
 
         // Exception output
         if (exception != null)
         {
-            FileLogger.LogException(exception, exception.Message);
+            FileLogger.LogException(contextName, exception, exception.Message);
             // Temporarily use a reasonable width for exception output to avoid visual empty lines
             AnsiConsole.Profile.Width = 200;
             AnsiConsole.WriteException(exception);
