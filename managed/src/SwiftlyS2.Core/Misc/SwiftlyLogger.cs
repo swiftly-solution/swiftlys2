@@ -33,7 +33,7 @@ internal class SwiftlyLogger( string categoryName, string contextName ) : ILogge
             return;
         }
 
-        var timestamp = DateTime.Now.ToString("MM/dd HH:mm:ss");
+        var timestamp = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
         var (levelText, color) = LogLevelConfig.TryGetValue(logLevel, out var config) ? config : ("Unknown", "grey42");
         var eventIdText = eventId.Id != 0 ? $"[{eventId.Id}]" : string.Empty;
         AnsiConsole.Profile.Width = 13337;
