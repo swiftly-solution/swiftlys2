@@ -1,7 +1,6 @@
 using System.Runtime;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using Spectre.Console;
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Core.Commands;
@@ -181,38 +180,42 @@ internal class CoreCommandService
         }
     }
 
-    private static void ShowHelp( ICommandContext context )
+    private void ShowHelp( ICommandContext context )
     {
-        var table = new Table()
-            .AddColumn("Command").AddColumn("Description")
-            .AddRow("credits", "List Swiftly credits")
-            .AddRow("help", "Show the help for Swiftly Commands")
-            .AddRow("list", "Show the list of online players")
-            .AddRow("status", "Show the status of the server");
+        var rows = new List<(string Command, string Description)> {
+            ("credits", "List Swiftly credits"),
+            ("help", "Show the help for Swiftly Commands"),
+            ("list", "Show the list of online players"),
+            ("status", "Show the status of the server")
+        };
         if (!context.IsSentByPlayer)
         {
-            _ = table
-                .AddRow(Markup.Escape("cmds [page]"), "List all plugin commands (paginated, 20 per page)")
-                .AddRow("confilter", "Console Filter Menu")
-                .AddRow("plugins", "Plugin Management Menu")
-                .AddRow("ext", "Extension Management Menu")
-                .AddRow("memory", "Show managed memory usage overview and a per-plugin heap breakdown")
-                .AddRow("profiler", "Profiler Menu")
-                .AddRow("translations", "Translations Menu");
+            rows.AddRange([
+                ("cmds [page]", "List all plugin commands (paginated, 20 per page)"),
+                ("confilter", "Console Filter Menu"),
+                ("plugins", "Plugin Management Menu"),
+                ("ext", "Extension Management Menu"),
+                ("memory", "Show managed memory usage overview and a per-plugin heap breakdown"),
+                ("profiler", "Profiler Menu"),
+                ("translations", "Translations Menu")
+            ]);
         }
-        _ = table.AddRow("version", "Display Swiftly version");
-        AnsiConsole.Write(table);
+        rows.Add(("version", "Display Swiftly version"));
+        logger.LogInformation("{Output}", FormatMenu("SwiftlyS2 Commands:", rows));
+    }
+
+    private static string FormatMenu( string title, IEnumerable<(string Command, string Description)> rows )
+    {
+        var list = rows.ToList();
+        var width = list.Select(r => r.Command.Length).DefaultIfEmpty(0).Max();
+        return string.Join("\n", [title, .. list.Select(r => $"  {r.Command.PadRight(width)} - {r.Description}")]);
     }
 
     private void TranslationsCommand( ICommandContext context )
     {
         void ShowTranslationsHelp()
         {
-            var table = new Table()
-                .AddColumn("Command")
-                .AddColumn("Description")
-                .AddRow("reload", "Reload all translations");
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", FormatMenu("Translations Menu:", [("reload", "Reload all translations")]));
         }
 
         void ReloadTranslations()
@@ -244,14 +247,12 @@ internal class CoreCommandService
     {
         void ShowConfilterHelp()
         {
-            var table = new Table()
-                .AddColumn("Command")
-                .AddColumn("Description")
-                .AddRow("enable", "Enable console filtering")
-                .AddRow("disable", "Disable console filtering")
-                .AddRow("status", "Show the status of the console filter")
-                .AddRow("reload", "Reload console filter configuration");
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", FormatMenu("Console Filter Menu:", [
+                ("enable", "Enable console filtering"),
+                ("disable", "Disable console filtering"),
+                ("status", "Show the status of the console filter"),
+                ("reload", "Reload console filter configuration")
+            ]));
         }
 
         void EnableFilter()
@@ -321,13 +322,12 @@ internal class CoreCommandService
         var args = context.Args;
         if (args.Length == 1)
         {
-            var table = new Table().AddColumn("Command").AddColumn("Description")
-                .AddRow("enable", "Start recording with the native tracer")
-                .AddRow("disable", "Stop recording (recorded events are discarded)")
-                //.AddRow(Markup.Escape("objects <on|off>"), "Toggle object allocation tracking")
-                .AddRow("status", "Show the status of the profiler")
-                .AddRow("save", "Save the recorded events.");
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", FormatMenu("Profiler Menu:", [
+                ("enable", "Start recording with the native tracer"),
+                ("disable", "Stop recording (recorded events are discarded)"),
+                ("status", "Show the status of the profiler"),
+                ("save", "Save the recorded events.")
+            ]));
             return;
         }
 
@@ -382,7 +382,7 @@ internal class CoreCommandService
 
     private void PluginCommand( ICommandContext context )
     {
-        void ShowPluginList( int page )
+        void ShowPluginList( int page, bool details )
         {
             const int pageSize = 20;
 
@@ -403,31 +403,28 @@ internal class CoreCommandService
 
             var pagePlugins = allPlugins.Skip((page - 1) * pageSize).Take(pageSize);
 
-            var table = new Table()
-                .AddColumn("Status")
-                .AddColumn("PluginId (ver.)")
-                .AddColumn("Author")
-                .AddColumn("Location");
-
+            var lines = new List<string> { $"Plugins (page {page}/{totalPages}, {allPlugins.Count} total):" };
+            var number = (page - 1) * pageSize;
             foreach (var plugin in pagePlugins)
             {
-                var pluginId = Markup.Escape(plugin.Metadata?.Id ?? "<Unknown>");
-                var version = Markup.Escape(plugin.Metadata?.Version is { } v ? $" {v}" : string.Empty);
-                var statusText = GetColoredStatus(plugin.Status);
-
-                _ = table.AddRow(
-                    statusText,
-                    $"{pluginId}{version}",
-                    Markup.Escape(plugin.Metadata?.Author ?? "Anonymous"),
-                    Markup.Escape(plugin.PluginDirectory is { } dir ? Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), dir)) : string.Empty));
+                var metadata = plugin.Metadata;
+                var version = metadata?.Version is { } v ? $" ({v})" : string.Empty;
+                lines.Add($"  {++number:D2} [{GetColoredStatus(plugin.Status)}] \"{metadata?.Id ?? "<Unknown>"}\"{version} by {metadata?.Author ?? "Anonymous"}");
+                if (details)
+                {
+                    var location = plugin.PluginDirectory is { } dir ? Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), dir)) : string.Empty;
+                    lines.Add($"       Location: {location}");
+                    lines.Add($"       Name: {metadata?.Name ?? "<Unknown>"}");
+                    lines.Add($"       Description: {metadata?.Description ?? string.Empty}");
+                    lines.Add($"       Website: {(string.IsNullOrWhiteSpace(metadata?.Website) ? "-" : metadata.Website)}");
+                    lines.Add($"       Minimum API version: {metadata?.MinimumAPIVersion ?? "-"}");
+                }
             }
-
-            logger.LogInformation("Plugins (page {Page}/{Total}, {Count} total):", page, totalPages, allPlugins.Count);
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", string.Join("\n", lines));
 
             if (page < totalPages)
             {
-                logger.LogInformation("Use 'sw plugins list {Next}' to see the next page.", page + 1);
+                logger.LogInformation("Use 'sw plugins list {Next}{Details}' to see the next page.", page + 1, details ? " --details" : string.Empty);
             }
 
             var loadErrors = pluginManager.GetPluginLoadErrors();
@@ -456,33 +453,29 @@ internal class CoreCommandService
             }
 
             var metadata = plugin.Metadata;
-            var table = new Table()
-                .HideHeaders()
-                .AddColumn("Field")
-                .AddColumn("Value")
-                .AddRow("Status", GetColoredStatus(plugin.Status))
-                .AddRow("Id", Markup.Escape(metadata?.Id ?? "<Unknown>"))
-                .AddRow("Name", Markup.Escape(metadata?.Name ?? "<Unknown>"))
-                .AddRow("Version", Markup.Escape(metadata?.Version ?? "<Unknown>"))
-                .AddRow("Author", Markup.Escape(metadata?.Author ?? "Anonymous"))
-                .AddRow("Description", Markup.Escape(metadata?.Description ?? string.Empty))
-                .AddRow("Website", Markup.Escape(string.IsNullOrWhiteSpace(metadata?.Website) ? "-" : metadata.Website))
-                .AddRow("Minimum API version", Markup.Escape(metadata?.MinimumAPIVersion ?? "-"))
-                .AddRow("Location", Markup.Escape(plugin.PluginDirectory is { } pluginDir ? Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), pluginDir)) : string.Empty));
-            AnsiConsole.Write(table);
+            var output = FormatMenu("Plugin Info:", [
+                ("Status", GetColoredStatus(plugin.Status)),
+                ("Id", metadata?.Id ?? "<Unknown>"),
+                ("Name", metadata?.Name ?? "<Unknown>"),
+                ("Version", metadata?.Version ?? "<Unknown>"),
+                ("Author", metadata?.Author ?? "Anonymous"),
+                ("Description", metadata?.Description ?? string.Empty),
+                ("Website", string.IsNullOrWhiteSpace(metadata?.Website) ? "-" : metadata.Website),
+                ("Minimum API version", metadata?.MinimumAPIVersion ?? "-"),
+                ("Location", plugin.PluginDirectory is { } pluginDir ? Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), pluginDir)) : string.Empty)
+            ]);
+            logger.LogInformation("{Output}", output);
         }
 
         void ShowPluginHelp()
         {
-            var table = new Table()
-                .AddColumn("Command")
-                .AddColumn("Description")
-                .AddRow(Markup.Escape("list [page]"), "List all plugins (paginated, 20 per page)")
-                .AddRow(Markup.Escape("info <id|dllName>"), "Show full metadata of a plugin")
-                .AddRow("load", "Load a plugin")
-                .AddRow("unload", "Unload a plugin")
-                .AddRow("reload", "Reload a plugin");
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", FormatMenu("Plugin Management Menu:", [
+                ("list [page] [--details]", "List all plugins (paginated, 20 per page)"),
+                ("info <id|dllName>", "Show full metadata of a plugin"),
+                ("load", "Load a plugin"),
+                ("unload", "Unload a plugin"),
+                ("reload", "Reload a plugin")
+            ]));
         }
 
         bool ValidatePluginId( string[] args, string command, string usage )
@@ -526,8 +519,8 @@ internal class CoreCommandService
         switch (args[1].Trim().ToLower())
         {
             case "list":
-                var listPage = args.Length >= 3 && int.TryParse(args[2], out var parsedListPage) ? parsedListPage : 1;
-                ShowPluginList(listPage);
+                var listPage = args.Skip(2).Select(a => int.TryParse(a, out var n) ? n : (int?)null).FirstOrDefault(n => n.HasValue) ?? 1;
+                ShowPluginList(listPage, args.Skip(2).Contains("--details", StringComparer.OrdinalIgnoreCase));
                 break;
             case "info":
                 if (ValidatePluginId(args, "info", "<id|dllName>"))
@@ -611,36 +604,23 @@ internal class CoreCommandService
         {
             var extensions = JsonSerializer.Deserialize<List<ExtensionInfo>>(NativeExtensions.GetExtensions()) ?? [];
 
-            var table = new Table()
-                .AddColumn("Status")
-                .AddColumn("Id")
-                .AddColumn("Name (ver.)")
-                .AddColumn("Author")
-                .AddColumn("Location");
-
+            var lines = new List<string> { $"Extensions ({extensions.Count} total):" };
+            var number = 0;
             foreach (var ext in extensions)
             {
-                _ = table.AddRow(
-                    ext.Initialized ? "Loaded" : "Uninitialized",
-                    Markup.Escape(ext.Id),
-                    Markup.Escape($"{ext.Name} {ext.Version}"),
-                    Markup.Escape(ext.Author),
-                    Markup.Escape(Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), ext.Path))));
+                lines.Add($"  {++number:D2} [{(ext.Initialized ? "Loaded" : "Uninitialized")}] \"{ext.Id}\" {ext.Name} ({ext.Version}) by {ext.Author}");
+                lines.Add($"       Location: {Path.Join("(swRoot)", Path.GetRelativePath(RootDirService.GetRoot(), ext.Path))}");
             }
-
-            logger.LogInformation("Extensions ({Count} total):", extensions.Count);
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", string.Join("\n", lines));
         }
 
         void ShowExtensionHelp()
         {
-            var table = new Table()
-                .AddColumn("Command")
-                .AddColumn("Description")
-                .AddRow("list", "List all loaded extensions")
-                .AddRow(Markup.Escape("load <id>"), "Load an extension from extensions/<id>/")
-                .AddRow(Markup.Escape("unload <id>"), "Unload an extension");
-            AnsiConsole.Write(table);
+            logger.LogInformation("{Output}", FormatMenu("Extension Management Menu:", [
+                ("list", "List all loaded extensions"),
+                ("load <id>", "Load an extension from extensions/<id>/"),
+                ("unload <id>", "Unload an extension")
+            ]));
         }
 
         bool ValidateExtensionId( string[] args, string command )
@@ -730,8 +710,8 @@ internal class CoreCommandService
             .OrderBy(x => x.Key)
             .SelectMany(pluginEntry => pluginEntry.Value
                 .OrderBy(x => x.CommandName)
-                .Select(( cmd, idx ) => (
-                    Plugin: idx == 0 ? pluginEntry.Key : string.Empty,
+                .Select(cmd => (
+                    Plugin: pluginEntry.Key,
                     cmd.CommandName,
                     cmd.HelpText,
                     cmd.Permission,
@@ -750,27 +730,15 @@ internal class CoreCommandService
 
         var pageRows = allRows.Skip((page - 1) * pageSize).Take(pageSize);
 
-        var table = new Table()
-            .AddColumn("Plugin")
-            .AddColumn("Command Name")
-            .AddColumn("Raw")
-            .AddColumn("Aliases")
-            .AddColumn("Help Text")
-            .AddColumn("Permission");
-
+        var lines = new List<string> { $"Commands (page {page}/{totalPages}, {allRows.Count} total):" };
+        var number = (page - 1) * pageSize;
         foreach (var (plugin, commandName, helpText, permission, registerRaw, aliases) in pageRows)
         {
-            _ = table.AddRow(
-                plugin,
-                commandName,
-                registerRaw ? "yes" : "no",
-                aliases.Count == 0 ? "(none)" : Markup.Escape(string.Join(", ", aliases.Select(alias => $"{alias.Alias}{(alias.RegisterRaw ? " (raw)" : "")}"))),
-                Markup.Escape(helpText),
-                string.IsNullOrWhiteSpace(permission) ? "(none)" : permission);
+            var aliasText = aliases.Count == 0 ? "(none)" : string.Join(", ", aliases.Select(alias => $"{alias.Alias}{(alias.RegisterRaw ? " (raw)" : "")}"));
+            lines.Add($"  {++number:D2} [{plugin}] {commandName} - {helpText}");
+            lines.Add($"       Raw: {(registerRaw ? "yes" : "no")}, Aliases: {aliasText}, Permission: {(string.IsNullOrWhiteSpace(permission) ? "(none)" : permission)}");
         }
-
-        logger.LogInformation("Commands (page {Page}/{Total}, {Count} total):", page, totalPages, allRows.Count);
-        AnsiConsole.Write(table);
+        logger.LogInformation("{Output}", string.Join("\n", lines));
 
         if (page < totalPages)
         {
