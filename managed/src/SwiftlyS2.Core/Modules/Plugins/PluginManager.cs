@@ -273,16 +273,22 @@ internal class PluginManager : IPluginManager
         EnumeratePluginDirectories(_rootDirService.GetPluginsRoot(), pluginDirs.Add);
 
         var loadOrder = GlobalState.PluginLoadOrder.Split('\x01', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
-        if (loadOrder.Count > 0)
-        {
-            pluginDirs = pluginDirs.OrderBy(dir =>
+        pluginDirs = pluginDirs
+            .Select(dir =>
             {
                 var dllPath = GetPluginEntrypointPath(dir);
                 var id = File.Exists(dllPath) ? ReadMetadataFromDll(dllPath)?.Id : null;
-                var index = loadOrder.FindIndex(x => x.Equals(id ?? Path.GetFileName(dir), StringComparison.OrdinalIgnoreCase));
+                return (Dir: dir, Id: id ?? Path.GetFileName(dir));
+            })
+            .OrderBy(x =>
+            {
+                var index = loadOrder.FindIndex(id => id.Equals(x.Id, StringComparison.OrdinalIgnoreCase));
                 return index < 0 ? int.MaxValue : index;
-            }).ToList();
-        }
+            })
+            .ThenBy(x => x.Id, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(x => x.Dir, StringComparer.OrdinalIgnoreCase)
+            .Select(x => x.Dir)
+            .ToList();
 
         foreach (var pluginDir in pluginDirs)
         {
@@ -359,23 +365,16 @@ internal class PluginManager : IPluginManager
         var coreVersion = NativeEngineHelpers.GetNativeVersion();
         var minimumApiVersion = context.Metadata.MinimumAPIVersion ?? "0.0.0";
 
-        SemVersion? coreSemver = null;
-        try
+        if (!SemVersion.TryParse(coreVersion, SemVersionStyles.AllowV, out var coreSemver))
         {
-            coreSemver = SemVersion.Parse(coreVersion, SemVersionStyles.AllowV);
+            _logger.LogWarning("Failed to parse core version '{Version}'. Skipping plugin API version check for plugin {Id}.", coreVersion, context.Metadata.Id);
         }
-        catch (Exception) { }
 
         if (coreSemver != null)
         {
-            SemVersion? minApiSemver = null;
-            try
+            if (!SemVersion.TryParse(minimumApiVersion, SemVersionStyles.AllowV, out var minApiSemver))
             {
-                minApiSemver = SemVersion.Parse(minimumApiVersion, SemVersionStyles.AllowV);
-            }
-            catch (Exception e)
-            {
-                _logger.LogWarning(e, "Failed to parse minimum API version for plugin {Id}: '{Version}'. Falling back to '0.0.0'.", context.Metadata.Id, minimumApiVersion);
+                _logger.LogWarning("Failed to parse minimum API version for plugin {Id}: '{Version}'. Falling back to '0.0.0'.", context.Metadata.Id, minimumApiVersion);
                 minApiSemver = new SemVersion(0, 0, 0);
             }
 
@@ -661,7 +660,11 @@ internal class PluginManager : IPluginManager
                     _logger.LogWarning("Failed to reload plugin: {Name}", directoryName);
                 }
             }
-            catch (Exception) { }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to reload plugin: {Name}", directoryName);
+            }
         }, cts.Token);
     }
 
@@ -700,7 +703,6 @@ internal class PluginManager : IPluginManager
             }
             catch (Exception ex)
             {
-                AnsiConsole.WriteException(ex);
                 _logger.LogError(ex, "Failed to hot-load new plugin: {Name}", directoryName);
             }
             finally
@@ -1028,8 +1030,9 @@ internal class PluginManager : IPluginManager
                 }
             }
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogDebug(ex, "Failed to read plugin metadata from: {Path}", dllPath);
         }
         finally
         {

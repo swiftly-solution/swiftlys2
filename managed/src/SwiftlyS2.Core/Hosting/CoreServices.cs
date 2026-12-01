@@ -19,7 +19,6 @@ internal static class CoreServices
 {
     private static readonly Type[] Singletons =
     [
-        typeof(ProfileService),
         typeof(ConfigurationService),
         typeof(RootDirService),
         typeof(DataDirectoryService),
@@ -86,7 +85,11 @@ internal static class CoreServices
         _ = self.AddSingleton<ISwiftlyCore, SwiftlyCore>(provider => new SwiftlyCore(
             "SwiftlyS2",
             basePath,
-            null,
+            new PluginMetadata {
+                Id = "SwiftlyS2",
+                Version = typeof(SwiftlyCore).Assembly.GetName().Version?.ToString() ?? "0.0.0",
+                Author = "Swiftly Development Team"
+            },
             typeof(SwiftlyCore),
             provider,
             basePath

@@ -4,8 +4,10 @@ namespace SwiftlyS2.Core.Misc;
 
 internal static class FileLogger
 {
+    private const string CoreSource = "SwiftlyS2";
     private static StreamWriter? _fileStream;
-    private static readonly ConcurrentQueue<string> _queue = new();
+    private static readonly ConcurrentQueue<(string Source, string Line)> _queue = new();
+    private static readonly Dictionary<string, StreamWriter> _pluginStreams = new();
     private static Lock _lock = new();
     private static bool _enabled = true;
     private static Thread? _flushThread;
@@ -26,7 +28,7 @@ internal static class FileLogger
             _ = Directory.CreateDirectory(_logDirectory);
 
         _currentDate = DateTime.Now;
-        _fileStream = new StreamWriter(Path.Combine(_logDirectory, $"{_currentDate:yyyy-MM-dd_HH-mm-ss}.log"), append: true);
+        _fileStream = OpenWriter(CoreSource, _currentDate);
 
         _running = true;
         _flushThread = new Thread(() =>
@@ -53,23 +55,24 @@ internal static class FileLogger
             if (now.Date == _currentDate.Date) return;
             _fileStream?.Flush();
             _fileStream?.Dispose();
+            ClosePluginStreams();
             _currentDate = now;
-            _fileStream = new StreamWriter(Path.Combine(_logDirectory, $"{now:yyyy-MM-dd_HH-mm-ss}.log"), append: true);
+            _fileStream = OpenWriter(CoreSource, now);
         }
     }
 
-    public static void Log( string message )
+    public static void Log( string source, string message )
     {
         if (!_enabled) return;
-        _queue.Enqueue(message);
+        _queue.Enqueue((source, message));
     }
 
-    public static void LogException( Exception exception, string message )
+    public static void LogException( string source, Exception exception, string message )
     {
         if (!_enabled) return;
-        _queue.Enqueue(message);
-        _queue.Enqueue(exception.Message);
-        _queue.Enqueue(exception.StackTrace ?? string.Empty);
+        _queue.Enqueue((source, message));
+        _queue.Enqueue((source, exception.Message));
+        _queue.Enqueue((source, exception.StackTrace ?? string.Empty));
     }
 
     public static void Flush()
@@ -77,10 +80,34 @@ internal static class FileLogger
         if (_fileStream == null || _queue.IsEmpty) return;
         lock (_lock)
         {
-            while (_queue.TryDequeue(out var line))
-                _fileStream.WriteLine(line);
+            while (_queue.TryDequeue(out var entry))
+                GetWriter(entry.Source).WriteLine(entry.Line);
             _fileStream.Flush();
+            foreach (var writer in _pluginStreams.Values) writer.Flush();
         }
+    }
+
+    private static StreamWriter GetWriter( string source )
+    {
+        if (source == CoreSource) return _fileStream!;
+        if (!_pluginStreams.TryGetValue(source, out var writer))
+        {
+            writer = OpenWriter(source, DateTime.Now);
+            _pluginStreams[source] = writer;
+        }
+        return writer;
+    }
+
+    private static StreamWriter OpenWriter( string source, DateTime date )
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(_logDirectory, string.Join('_', source.Split(Path.GetInvalidFileNameChars()))));
+        return new StreamWriter(Path.Combine(folder.FullName, $"{date:yyyy-MM-dd_HH-mm-ss}.log"), append: true);
+    }
+
+    private static void ClosePluginStreams()
+    {
+        foreach (var writer in _pluginStreams.Values) writer.Dispose();
+        _pluginStreams.Clear();
     }
 
     public static void Dispose()
@@ -91,6 +118,7 @@ internal static class FileLogger
         {
             _fileStream?.Dispose();
             _fileStream = null;
+            ClosePluginStreams();
         }
     }
 }
