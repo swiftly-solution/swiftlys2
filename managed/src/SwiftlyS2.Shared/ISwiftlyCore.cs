@@ -198,6 +198,11 @@ public interface ISwiftlyCore
     public string PluginPath { get; }
 
     /// <summary>
+    /// Gets the metadata of this plugin.
+    /// </summary>
+    public PluginMetadata PluginMetadata { get; }
+
+    /// <summary>
     /// Gets the absolute file path to the `game/csgo` directory.
     /// </summary>
     [Obsolete("Please use GameFilesDirectory.")]

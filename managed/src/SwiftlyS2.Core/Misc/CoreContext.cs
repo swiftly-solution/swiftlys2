@@ -8,9 +8,9 @@ internal class CoreContext
 
     public string BaseDirectory { get; init; }
 
-    public PluginMetadata? PluginMetadata { get; init; }
+    public PluginMetadata PluginMetadata { get; init; }
 
-    public CoreContext( string name, string baseDirectory, PluginMetadata? pluginManifest )
+    public CoreContext( string name, string baseDirectory, PluginMetadata pluginManifest )
     {
         Name = name;
         BaseDirectory = baseDirectory;

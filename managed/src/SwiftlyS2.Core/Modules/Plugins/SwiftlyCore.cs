@@ -96,7 +96,7 @@ internal class SwiftlyCore : ISwiftlyCore, IDisposable
     public PluginManager PluginManager { get; set; }
     public StringTableService StringTableService { get; init; }
     public GameHooksService GameHooksService { get; init; }
-    public SwiftlyCore( string contextId, string contextBaseDirectory, PluginMetadata? pluginManifest, Type contextType, IServiceProvider coreProvider, string pluginDataDirectory )
+    public SwiftlyCore( string contextId, string contextBaseDirectory, PluginMetadata pluginManifest, Type contextType, IServiceProvider coreProvider, string pluginDataDirectory )
     {
 
         CoreContext id = new(contextId, contextBaseDirectory, pluginManifest);
@@ -277,6 +277,7 @@ internal class SwiftlyCore : ISwiftlyCore, IDisposable
     IGameHooks ISwiftlyCore.GameHooks => GameHooksService;
     string ISwiftlyCore.PluginPath => ContextBasePath;
     string ISwiftlyCore.PluginDataDirectory => PluginDataDirectory;
+    PluginMetadata ISwiftlyCore.PluginMetadata => serviceProvider.GetRequiredService<CoreContext>().PluginMetadata;
     string ISwiftlyCore.CSGODirectory => gameFilesDirectory;
     string ISwiftlyCore.GameFilesDirectory => gameFilesDirectory;
     string ISwiftlyCore.GameDirectory => gameDirectory;
