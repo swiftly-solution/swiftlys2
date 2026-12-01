@@ -8,13 +8,6 @@ set_languages("cxx23")
 add_rules("mode.debug", "mode.release")
 add_rules("plugin.compile_commands.autoupdate", {outputdir = ".", lsp = "clangd"})
 
-option("profiler")
-    set_default(false)
-    set_showmenu(true)
-    set_description("Enable the PROFILE_* scope profiler")
-    add_defines("PROFILER")
-option_end()
-
 local GITHUB_SHA = os.getenv("GITHUB_SHA") or "Local"
 local SWIFTLY_VERSION = os.getenv("SWIFTLY_VERSION") or "Local"
 
@@ -25,7 +18,6 @@ includes(sdk_path)
 
 target("swiftlys2")
     set_kind("shared")
-    add_options("profiler")
     add_packages("pcre2")
     add_deps("s2sdk")
     add_rules("cpp_properties")

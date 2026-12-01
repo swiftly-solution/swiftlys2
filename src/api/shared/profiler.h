@@ -24,8 +24,6 @@
 #include <source_location>
 #include <string>
 
-#ifdef PROFILER
-
 class ProfilerScope
 {
 public:
@@ -40,40 +38,11 @@ public:
 
 private:
     bool m_active = false;
-    uint64_t m_elapsedNs = 0;
     const char* m_name;
-    const char* m_file;
-    uint_least32_t m_line;
-    ProfilerScope* m_parent = nullptr;
-    uint64_t m_childNs = 0;           
-    std::chrono::steady_clock::time_point m_start;
 };
 
-namespace Profiler
-{
-    void Save(const std::string& path);
-}
-
-#define PROFILER_CONCAT_INNER(a, b) a##b
-#define PROFILER_CONCAT(a, b) PROFILER_CONCAT_INNER(a, b)
-
-#define PROFILE_SCOPE(name) ProfilerScope PROFILER_CONCAT(profilerScope_, __LINE__)(name)
 #define PROFILE_FUNCTION() ProfilerScope profilerFunctionScope
 #define PROFILE_PAUSE() profilerFunctionScope.Pause()
 #define PROFILE_RESUME() profilerFunctionScope.Resume()
-
-#else
-
-namespace Profiler
-{
-    inline void Save(const std::string&) {}
-}
-
-#define PROFILE_SCOPE(name) ((void)0)
-#define PROFILE_FUNCTION() ((void)0)
-#define PROFILE_PAUSE() ((void)0)
-#define PROFILE_RESUME() ((void)0)
-
-#endif
 
 #endif

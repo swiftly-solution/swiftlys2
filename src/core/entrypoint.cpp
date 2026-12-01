@@ -269,8 +269,6 @@ bool SwiftlyCore::Unload()
     g_pConsoleOutput->Shutdown();
     g_pCrashReporter->Shutdown();
 
-    Profiler::Save(m_sLogPath + "profiler.txt");
-
     return true;
 }
 
