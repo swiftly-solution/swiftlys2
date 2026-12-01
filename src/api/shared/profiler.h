@@ -19,10 +19,7 @@
 #ifndef src_api_shared_profiler_h
 #define src_api_shared_profiler_h
 
-#include <chrono>
-#include <cstdint>
 #include <source_location>
-#include <string>
 
 class ProfilerScope
 {
