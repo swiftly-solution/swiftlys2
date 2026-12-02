@@ -296,12 +296,14 @@ internal class Player : IPlayer, IDisposable
 
     public void Teleport( Vector pos, QAngle angle, Vector velocity )
     {
-        Pawn!.Teleport(pos, angle, velocity);
+        if (Pawn == null) return;
+        Pawn.Teleport(pos, angle, velocity);
     }
 
     public void Teleport( Vector? pos = null, QAngle? angle = null, Vector? velocity = null )
     {
-        Pawn!.Teleport(pos, angle, velocity);
+        if (Pawn == null) return;
+        Pawn.Teleport(pos, angle, velocity);
     }
 
     public Task TeleportAsync( Vector pos, QAngle angle, Vector velocity )
@@ -316,7 +318,8 @@ internal class Player : IPlayer, IDisposable
 
     public void Respawn()
     {
-        Controller?.Respawn();
+        if (Controller == null) return;
+        Controller.Respawn();
     }
 
     public void ExecuteCommand( string command )
@@ -340,7 +343,8 @@ internal class Player : IPlayer, IDisposable
             throw new InvalidOperationException("Cannot get loadout items while \"FollowCS2ServerGuidelines\" is enabled.\n\tTo use this operation, disable the option in core.jsonc.");
         }
 
-        var inventoryServices = Controller?.InventoryServices;
+        if (Controller == null) return null;
+        var inventoryServices = Controller.InventoryServices;
         if (inventoryServices == null || !inventoryServices.IsValid) return null;
 
         var item = GameHooksPublisher.GetItemInLoadoutOriginal(inventoryServices, team, slot);
