@@ -11,7 +11,6 @@
 using SwiftlyS2.Core.Events;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Memory;
-using SwiftlyS2.Shared.Natives;
 
 namespace SwiftlyS2.Core.Services;
 

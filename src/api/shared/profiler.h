@@ -38,8 +38,14 @@ private:
     const char* m_name;
 };
 
+#ifdef _PROFILER
 #define PROFILE_FUNCTION() ProfilerScope profilerFunctionScope
 #define PROFILE_PAUSE() profilerFunctionScope.Pause()
 #define PROFILE_RESUME() profilerFunctionScope.Resume()
+#else
+#define PROFILE_FUNCTION()
+#define PROFILE_PAUSE()
+#define PROFILE_RESUME()
+#endif
 
 #endif
