@@ -536,24 +536,6 @@ jobs:
         embed-footer-text: "Stable Release • SwiftlyS2"
         content: <@&1438068068587933706>
 
-  sync_beta:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
-    needs: releasing
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-    - name: Synchronize master to beta
-      run: |
-        git fetch origin master:refs/remotes/origin/master beta:refs/remotes/origin/beta
-        git checkout -B beta origin/beta
-        git reset --hard origin/master
-        git push --force-with-lease=refs/heads/beta origin beta
-
   nuget:
     if: ${{ github.event_name == 'push' && github.repository_owner == 'swiftly-solution' }}
     needs: [versioning, releasing]
