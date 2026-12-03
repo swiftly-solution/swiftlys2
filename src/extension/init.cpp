@@ -31,14 +31,14 @@ InitContextImpl* from_self(const sw_init_context* self)
 sw_status core(
     const sw_init_context* self,
     const char* core,
-    sw_core** iface_out)
+    sw_ptr_out iface_out)
 {
     PROFILE_FUNCTION();
 
     if (!self || !core || !iface_out)
         return SW_E_INVALID_ARG;
 
-    *iface_out = reinterpret_cast<sw_core*>(from_self(self)->data->GetCore(core));
+    *iface_out = from_self(self)->data->GetCore(core);
 
     if (!*iface_out)
         return SW_E_FAILED;

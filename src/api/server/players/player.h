@@ -99,6 +99,9 @@ public:
     virtual void SetListeningGameEvents(CBitVector<8192>& eventIDs) = 0;
     virtual bool IsListeningGameEvent(int eventID) = 0;
     virtual void SendGameEvent(IGameEvent* event) = 0;
+    virtual void SetUnauthorizedSteamID(uint64_t steamID) = 0;
+    virtual uint64_t GetUnauthorizedSteamID() = 0;
+    virtual bool TryTransitionSteamAuthState(bool authorized) = 0;
 
     /** Transmit Stuff **/
     virtual BlockedTransmitInfo& GetBlockedTransmittingBits() = 0;

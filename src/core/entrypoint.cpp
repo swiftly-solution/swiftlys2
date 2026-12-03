@@ -31,8 +31,10 @@
 
 #include <core/managed/host/host.h>
 
+#include <engine/coreevents/coreevents.h>
 #include <engine/fixes/entrypoint.h>
 #include <engine/gamesystem/gamesystem.h>
+#include <extension/impl/events/events_manager.h>
 
 #include <memory/hooks/vfunction.h>
 
@@ -260,6 +262,8 @@ bool SwiftlyCore::Unload()
     PROFILE_FUNCTION();
 
     g_pExtensionHost->UnloadExtensions();
+    g_ExtensionEvents.Shutdown();
+    ShutdownCoreEvents();
     g_pHooksManager->Shutdown();
     g_pPlayerManager->Shutdown();
     g_pEntSystem->Shutdown();

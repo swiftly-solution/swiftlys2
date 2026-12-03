@@ -58,16 +58,96 @@ typedef void* sw_ptr_out;
 
 // ----- Interfaces -----
     #define SW_IFACE_CORE_00001 "SwCore00001"
-    #define SW_IFACE_CORE SW_IFACE_CORE_00001
+    #define SW_IFACE_CORE_00002 "SwCore00002"
+    #define SW_IFACE_CORE SW_IFACE_CORE_00002
+
+    #define SW_IFACE_MEMORY_00001 "SwMemory00001"
+    #define SW_IFACE_MEMORY SW_IFACE_MEMORY_00001
+
+    #define SW_IFACE_SCHEMA_00001 "SwSchema00001"
+    #define SW_IFACE_SCHEMA SW_IFACE_SCHEMA_00001
+
+    #define SW_IFACE_SHARED_00001 "SwShared00001"
+    #define SW_IFACE_SHARED SW_IFACE_SHARED_00001
+
+    #define SW_IFACE_EVENTS_00001 "SwEvents00001"
+    #define SW_IFACE_EVENTS SW_IFACE_EVENTS_00001
 // ----------------------
+
+// ----- Event & Hook Constants -----
+    /**
+     * @brief Result returned by an interceptable event or hook callback.
+     */
+    typedef int32_t sw_hook_result;
+
+    /** @brief Continue invoking remaining listeners and execute the original action. */
+    #define SW_HOOK_CONTINUE 0
+    /** @brief Stop invoking remaining listeners and cancel the original action. */
+    #define SW_HOOK_STOP 1
+    /** @brief Stop invoking remaining listeners, but allow the original action to proceed. */
+    #define SW_HOOK_HANDLED 2
+    /** @brief Continue invoking remaining listeners, then cancel the original action. */
+    #define SW_HOOK_CANCEL_ORIGINAL 3
+
+    /**
+     * @brief Execution phase for pre/post event hooks.
+     */
+    typedef int32_t sw_hook_mode;
+
+    /** @brief Invoke before the underlying engine action executes. */
+    #define SW_HOOK_MODE_PRE 0
+    /** @brief Invoke after the underlying engine action has executed. */
+    #define SW_HOOK_MODE_POST 1
+
+    /**
+     * @brief Kind of client entering the server.
+     */
+    typedef int32_t sw_client_kind;
+
+    /** @brief Regular human player. */
+    #define SW_CLIENT_PLAYER 0
+    /** @brief Fake client or bot. */
+    #define SW_CLIENT_BOT 1
+    /** @brief HLTV / SourceTV spectator client. */
+    #define SW_CLIENT_HLTV 2
+
+    /**
+     * @brief Abstracted player input key identifier insulated from engine button bit shifts.
+     */
+    typedef int32_t sw_key_kind;
+
+    /** @brief Unmapped engine button bit; inspect `raw_button` for the exact bit index. */
+    #define SW_KEY_UNKNOWN -1
+    #define SW_KEY_MOUSE1 0
+    #define SW_KEY_MOUSE2 1
+    #define SW_KEY_SPACE 2
+    #define SW_KEY_CTRL 3
+    #define SW_KEY_W 4
+    #define SW_KEY_A 5
+    #define SW_KEY_S 6
+    #define SW_KEY_D 7
+    #define SW_KEY_E 8
+    #define SW_KEY_ESC 9
+    #define SW_KEY_R 10
+    #define SW_KEY_ALT 11
+    #define SW_KEY_SHIFT 12
+    #define SW_KEY_WEAPON1 13
+    #define SW_KEY_WEAPON2 14
+    #define SW_KEY_GRENADE1 15
+    #define SW_KEY_GRENADE2 16
+    #define SW_KEY_TAB 17
+    #define SW_KEY_F 18
+// ----------------------------------
 
 /** @brief Extension initialization context type. */
 typedef struct sw_init_context sw_init_context;
 
-/** @brief sw_core forward declaration. */
+/** @brief sw_core_00001 forward declaration. */
 typedef struct sw_core_00001 sw_core_00001;
+/** @brief sw_core_00002 forward declaration. */
+typedef struct sw_core_00002 sw_core_00002;
 /** @brief Extension core API. */
-typedef sw_core_00001 sw_core;
+typedef sw_core_00002 sw_core;
 
 /**
  * @brief Host callbacks available during extension initialization.
@@ -78,25 +158,27 @@ typedef sw_core_00001 sw_core;
 struct sw_init_context {
 
     /**
-     * @brief Query the core by it's version.
+     * @brief Query a core interface version from the host.
      *
      * @param[in]   self               Initialization context, must not be NULL.
-     * @param[in]   iface              Pass in the `SW_IFACE_CORE`.
+     * @param[in]   iface              Null-terminated core interface version name,
+     *                                 e.g. `SW_IFACE_CORE`, must not be NULL.
      * @param[out]  sw_core_out        Pointer storage, must not be NULL. Receives
-     *                                 the `sw_core` interface.
+     *                                 the requested core interface on success, or
+     *                                 NULL if it was not found.
      *
      * @return Status code.
      * @retval      `SW_E_INVALID_ARG`  Self, iface, or output storage is NULL.
      * @retval      `SW_OK`             Interface was found.
      * @retval      `SW_E_FAILED`       Interface was not found. `sw_core_out` is set to NULL.
      *
-     * @note Use the SW_IFACE_CORE for the iface parameter.
+     * @note Use `SW_IFACE_CORE` for the default core interface version.
      * @note The returned interface is owned by the host and must not be freed.
      */
     sw_status (*core)(
         const sw_init_context* self,
         const char* iface,
-        sw_core** sw_core_out
+        sw_ptr_out sw_core_out
     );
 
 };
@@ -680,6 +762,850 @@ struct sw_schema_00001 {
 /** @brief Extension schema API. */
 typedef sw_schema_00001 sw_schema;
 
+/** @brief Core events API interface type. */
+typedef struct sw_events_00001 sw_events_00001;
+
+/**
+ * @brief Opaque handle to a registered core event listener.
+ *
+ * @note `SW_INVALID_LISTENER` (`0`) is never a valid handle. Active listeners can be
+ * unregistered explicitly with `sw_events::unregister`, and any remaining listeners
+ * owned by an extension are automatically unregistered by the host before unload.
+ */
+typedef uint64_t sw_event_listener;
+
+/** @brief Sentinel value representing an absent or invalid event listener handle. */
+#define SW_INVALID_LISTENER ((sw_event_listener)0)
+
+/**
+ * @brief Invoked after the server processes a game tick (not invoked during hibernation).
+ * @param[in] simulating  Nonzero when the server is simulating entities this tick, 0 otherwise.
+ * @param[in] first_tick  Nonzero if this is the first tick simulated in the current frame.
+ * @param[in] last_tick   Nonzero if this is the last tick simulated in the current frame.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_tick_00001_fn)(
+    int32_t simulating,
+    int32_t first_tick,
+    int32_t last_tick,
+    void* user_data
+);
+typedef sw_on_tick_00001_fn sw_on_tick_fn;
+
+/**
+ * @brief Invoked on each pre-world update frame, including while the server is hibernating.
+ * @param[in] simulating  Nonzero when the world is simulating, 0 otherwise.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_world_update_00001_fn)(
+    int32_t simulating,
+    void* user_data
+);
+typedef sw_on_world_update_00001_fn sw_on_world_update_fn;
+
+/**
+ * @brief Invoked when the network game server session starts up.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_startup_server_00001_fn)(
+    void* user_data
+);
+typedef sw_on_startup_server_00001_fn sw_on_startup_server_fn;
+
+/**
+ * @brief Invoked after a map level finishes loading.
+ * @param[in] map_name    Null-terminated level name, valid for the duration of the callback.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_map_load_00001_fn)(
+    const char* map_name,
+    void* user_data
+);
+typedef sw_on_map_load_00001_fn sw_on_map_load_fn;
+
+/**
+ * @brief Invoked before the currently loaded map level is unloaded.
+ * @param[in] map_name    Null-terminated level name, valid for the duration of the callback.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_map_unload_00001_fn)(
+    const char* map_name,
+    void* user_data
+);
+typedef sw_on_map_unload_00001_fn sw_on_map_unload_fn;
+
+/**
+ * @brief Invoked when the game server's Steamworks API is activated.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_steam_api_activated_00001_fn)(
+    void* user_data
+);
+typedef sw_on_steam_api_activated_00001_fn sw_on_steam_api_activated_fn;
+
+/**
+ * @brief Invoked while building the game session resource manifest for precaching.
+ * @param[in] resource_manifest  Opaque manifest pointer to pass to `sw_events::add_precache_resource`.
+ * @param[in] user_data          User data supplied at registration.
+ */
+typedef void (*sw_on_precache_resource_00001_fn)(
+    void* resource_manifest,
+    void* user_data
+);
+typedef sw_on_precache_resource_00001_fn sw_on_precache_resource_fn;
+
+/**
+ * @brief Invoked when a client initiates a connection to the server.
+ * @param[in] player_id   Zero-based player slot index.
+ * @param[in] steam_id    Unverified 64-bit SteamID supplied during connection, or 0 for bots.
+ * @param[in] name        Null-terminated client name, valid for the duration of the callback.
+ * @param[in] network_id  Null-terminated network ID string, valid for the duration of the callback.
+ * @param[in] user_data   User data supplied at registration.
+ * @return Return `SW_HOOK_STOP` or `SW_HOOK_CANCEL_ORIGINAL` to reject the connection.
+ */
+typedef sw_hook_result (*sw_on_client_connected_00001_fn)(
+    int32_t player_id,
+    uint64_t steam_id,
+    const char* name,
+    const char* network_id,
+    void* user_data
+);
+typedef sw_on_client_connected_00001_fn sw_on_client_connected_fn;
+
+/**
+ * @brief Invoked when a client's connection to the server is established.
+ * @param[in] player_id       Zero-based player slot index.
+ * @param[in] steam_id        64-bit SteamID associated with the client, or 0 for fake clients.
+ * @param[in] is_fake_player  Nonzero for bots / fake clients, 0 for human clients.
+ * @param[in] user_data       User data supplied at registration.
+ */
+typedef void (*sw_on_client_connection_established_00001_fn)(
+    int32_t player_id,
+    uint64_t steam_id,
+    int32_t is_fake_player,
+    void* user_data
+);
+typedef sw_on_client_connection_established_00001_fn sw_on_client_connection_established_fn;
+
+/**
+ * @brief Invoked after a client is fully put into the server.
+ * @param[in] player_id    Zero-based player slot index.
+ * @param[in] client_kind  Client category (`SW_CLIENT_PLAYER`, `SW_CLIENT_BOT`, `SW_CLIENT_HLTV`).
+ * @param[in] user_data    User data supplied at registration.
+ */
+typedef void (*sw_on_client_put_in_server_00001_fn)(
+    int32_t player_id,
+    sw_client_kind client_kind,
+    void* user_data
+);
+typedef sw_on_client_put_in_server_00001_fn sw_on_client_put_in_server_fn;
+
+/**
+ * @brief Invoked when a client disconnects from the server.
+ * @param[in] player_id  Zero-based player slot index.
+ * @param[in] reason     Engine network disconnection reason (`ENetworkDisconnectionReason`).
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_client_disconnected_00001_fn)(
+    int32_t player_id,
+    int32_t reason,
+    void* user_data
+);
+typedef sw_on_client_disconnected_00001_fn sw_on_client_disconnected_fn;
+
+/**
+ * @brief Invoked when a player's input button state transitions between pressed and released.
+ * @param[in] player_id   Zero-based player slot index.
+ * @param[in] key         Host-mapped key identifier, or `SW_KEY_UNKNOWN` if unmapped.
+ * @param[in] raw_button  Zero-based bit index (`0..63`) in `CInButtonState`.
+ * @param[in] pressed     1 if the button is now pressed, 0 if released.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_client_key_state_changed_00001_fn)(
+    int32_t player_id,
+    sw_key_kind key,
+    uint32_t raw_button,
+    int32_t pressed,
+    void* user_data
+);
+typedef sw_on_client_key_state_changed_00001_fn sw_on_client_key_state_changed_fn;
+
+/**
+ * @brief Invoked when a client transmits a voice packet.
+ * @param[in] player_id  Zero-based player slot index.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_client_voice_00001_fn)(
+    int32_t player_id,
+    void* user_data
+);
+typedef sw_on_client_voice_00001_fn sw_on_client_voice_fn;
+
+/**
+ * @brief Invoked when a client updates replicated userinfo settings (such as name).
+ * @param[in] player_id  Zero-based player slot index.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_client_settings_changed_00001_fn)(
+    int32_t player_id,
+    void* user_data
+);
+typedef sw_on_client_settings_changed_00001_fn sw_on_client_settings_changed_fn;
+
+/**
+ * @brief Invoked when a client passes Steam authentication.
+ * @param[in] player_id  Zero-based player slot index.
+ * @param[in] steam_id   Authenticated 64-bit SteamID.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_client_steam_authorize_00001_fn)(
+    int32_t player_id,
+    uint64_t steam_id,
+    void* user_data
+);
+typedef sw_on_client_steam_authorize_00001_fn sw_on_client_steam_authorize_fn;
+
+/**
+ * @brief Invoked when a client's Steam authentication fails or is revoked.
+ * @param[in] player_id              Zero-based player slot index.
+ * @param[in] steam_id               64-bit SteamID from the failed ticket.
+ * @param[in] auth_session_response  Steam `EAuthSessionResponse` code.
+ * @param[in] user_data              User data supplied at registration.
+ */
+typedef void (*sw_on_client_steam_authorize_fail_00001_fn)(
+    int32_t player_id,
+    uint64_t steam_id,
+    int32_t auth_session_response,
+    void* user_data
+);
+typedef sw_on_client_steam_authorize_fail_00001_fn sw_on_client_steam_authorize_fail_fn;
+
+/**
+ * @brief Invoked when an entity instance is allocated (not yet fully spawned).
+ * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_entity_created_00001_fn)(
+    void* entity,
+    void* user_data
+);
+typedef sw_on_entity_created_00001_fn sw_on_entity_created_fn;
+
+/**
+ * @brief Invoked when an entity instance finishes spawning.
+ * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_entity_spawned_00001_fn)(
+    void* entity,
+    void* user_data
+);
+typedef sw_on_entity_spawned_00001_fn sw_on_entity_spawned_fn;
+
+/**
+ * @brief Invoked before an entity instance is deleted.
+ * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] user_data  User data supplied at registration.
+ */
+typedef void (*sw_on_entity_deleted_00001_fn)(
+    void* entity,
+    void* user_data
+);
+typedef sw_on_entity_deleted_00001_fn sw_on_entity_deleted_fn;
+
+/**
+ * @brief Invoked when an entity's hierarchy parent changes.
+ * @param[in] entity      Pointer to `CEntityInstance`.
+ * @param[in] new_parent  Pointer to the new parent `CEntityInstance`, or NULL if detached.
+ * @param[in] user_data   User data supplied at registration.
+ */
+typedef void (*sw_on_entity_parent_changed_00001_fn)(
+    void* entity,
+    void* new_parent,
+    void* user_data
+);
+typedef sw_on_entity_parent_changed_00001_fn sw_on_entity_parent_changed_fn;
+
+/**
+ * @brief Invoked before or after a console command (`ConCommand`) is executed.
+ * @param[in] argc            Number of tokenized arguments (`argv[0]` is the command name).
+ * @param[in] argv            Array of `argc` null-terminated argument strings, valid during callback.
+ * @param[in] command_string  Null-terminated full command line string, valid during callback.
+ * @param[in] command         Opaque pointer to the underlying `CCommand` instance.
+ * @param[in] mode            `SW_HOOK_MODE_PRE` or `SW_HOOK_MODE_POST`.
+ * @param[in] user_data       User data supplied at registration.
+ * @return In `SW_HOOK_MODE_PRE`, return `SW_HOOK_STOP` or `SW_HOOK_CANCEL_ORIGINAL` to block execution;
+ *         ignored in `SW_HOOK_MODE_POST`.
+ */
+typedef sw_hook_result (*sw_on_command_execute_00001_fn)(
+    int32_t argc,
+    const char* const* argv,
+    const char* command_string,
+    void* command,
+    sw_hook_mode mode,
+    void* user_data
+);
+typedef sw_on_command_execute_00001_fn sw_on_command_execute_fn;
+
+/**
+ * @brief Invoked when a ConVar's value changes.
+ * @param[in] convar_name  Null-terminated ConVar name, valid during the callback.
+ * @param[in] player_id    Player slot index responsible for the change, or -1 for server.
+ * @param[in] new_value    Null-terminated new string value, valid during the callback.
+ * @param[in] old_value    Null-terminated previous string value, valid during the callback.
+ * @param[in] user_data    User data supplied at registration.
+ */
+typedef void (*sw_on_convar_value_changed_00001_fn)(
+    const char* convar_name,
+    int32_t player_id,
+    const char* new_value,
+    const char* old_value,
+    void* user_data
+);
+typedef sw_on_convar_value_changed_00001_fn sw_on_convar_value_changed_fn;
+
+/**
+ * @brief Invoked when a new ConVar is registered with the engine.
+ * @param[in] convar_name  Null-terminated ConVar name, valid during the callback.
+ * @param[in] user_data    User data supplied at registration.
+ */
+typedef void (*sw_on_convar_created_00001_fn)(
+    const char* convar_name,
+    void* user_data
+);
+typedef sw_on_convar_created_00001_fn sw_on_convar_created_fn;
+
+/**
+ * @brief Invoked when a new ConCommand is registered with the engine.
+ * @param[in] command_name  Null-terminated ConCommand name, valid during the callback.
+ * @param[in] user_data     User data supplied at registration.
+ */
+typedef void (*sw_on_concommand_created_00001_fn)(
+    const char* command_name,
+    void* user_data
+);
+typedef sw_on_concommand_created_00001_fn sw_on_concommand_created_fn;
+
+/**
+ * @brief Invoked when the engine outputs a log message.
+ * @param[in] message    Null-terminated log message, valid during the callback.
+ * @param[in] user_data  User data supplied at registration.
+ * @note Dispatched asynchronously on the host's dedicated console output worker thread.
+ * Synchronize before accessing game-thread-only state.
+ */
+typedef void (*sw_on_console_output_00001_fn)(
+    const char* message,
+    void* user_data
+);
+typedef sw_on_console_output_00001_fn sw_on_console_output_fn;
+
+/**
+ * @brief Core engine, player, entity, and console event subscription APIs.
+ *
+ * @note Obtain this interface via `core->query_interface(core, SW_IFACE_EVENTS, &events)`.
+ * All `listener_out` parameters are optional (`NULL` may be passed when manual
+ * unregistration is not needed). Any listeners still active when the owning
+ * extension unloads are automatically unregistered by the host after the unload
+ * callback returns and before the extension binary is unmapped.
+ */
+struct sw_events_00001 {
+
+    /**
+     * @brief Unregister an active event listener owned by this extension.
+     *
+     * @param[in]  self      Events interface, must not be NULL.
+     * @param[in]  listener  Live listener handle returned by this interface, must not be 0.
+     *
+     * @return Status code.
+     * @retval      `SW_OK`             Listener was unregistered.
+     * @retval      `SW_E_INVALID_ARG`  Self is NULL, or the handle is invalid, already
+     *                                  unregistered, or owned by another extension.
+     */
+    sw_status (*unregister)(
+        const sw_events_00001* self,
+        sw_event_listener listener
+    );
+
+    /**
+     * @brief Add a resource path to a manifest during `on_precache_resource`.
+     *
+     * @param[in]  self               Events interface, must not be NULL.
+     * @param[in]  resource_manifest  Manifest pointer received in `on_precache_resource`,
+     *                                must not be NULL.
+     * @param[in]  path               Null-terminated non-empty asset path, must not be NULL.
+     *
+     * @return Status code.
+     * @retval      `SW_OK`             Resource was added to the manifest.
+     * @retval      `SW_E_INVALID_ARG`  Self, manifest, or path is NULL, or path is empty.
+     * @retval      `SW_E_FAILED`       Required engine gamedata offset is unavailable.
+     */
+    sw_status (*add_precache_resource)(
+        const sw_events_00001* self,
+        void* resource_manifest,
+        const char* path
+    );
+
+    /**
+     * @brief Subscribe to server game ticks (hot path; not called during hibernation).
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_tick)(
+        const sw_events_00001* self,
+        sw_on_tick_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to pre-world update frames (hot path; includes hibernation).
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_world_update)(
+        const sw_events_00001* self,
+        sw_on_world_update_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to network game server startup notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_startup_server)(
+        const sw_events_00001* self,
+        sw_on_startup_server_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to map load notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_map_load)(
+        const sw_events_00001* self,
+        sw_on_map_load_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to map unload notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_map_unload)(
+        const sw_events_00001* self,
+        sw_on_map_unload_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to game server Steamworks API activation notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_steam_api_activated)(
+        const sw_events_00001* self,
+        sw_on_steam_api_activated_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to resource manifest precache callbacks.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     * @see add_precache_resource
+     */
+    sw_status (*on_precache_resource)(
+        const sw_events_00001* self,
+        sw_on_precache_resource_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client connection attempts (interceptable).
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_connected)(
+        const sw_events_00001* self,
+        sw_on_client_connected_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client connection established notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_connection_established)(
+        const sw_events_00001* self,
+        sw_on_client_connection_established_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client put-in-server notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_put_in_server)(
+        const sw_events_00001* self,
+        sw_on_client_put_in_server_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client disconnection notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_disconnected)(
+        const sw_events_00001* self,
+        sw_on_client_disconnected_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to player button press and release transitions.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_key_state_changed)(
+        const sw_events_00001* self,
+        sw_on_client_key_state_changed_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client voice packet notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_voice)(
+        const sw_events_00001* self,
+        sw_on_client_voice_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client userinfo settings change notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_settings_changed)(
+        const sw_events_00001* self,
+        sw_on_client_settings_changed_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client Steam authentication success notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_steam_authorize)(
+        const sw_events_00001* self,
+        sw_on_client_steam_authorize_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to client Steam authentication failure notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_client_steam_authorize_fail)(
+        const sw_events_00001* self,
+        sw_on_client_steam_authorize_fail_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to entity allocation notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_entity_created)(
+        const sw_events_00001* self,
+        sw_on_entity_created_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to entity spawn notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_entity_spawned)(
+        const sw_events_00001* self,
+        sw_on_entity_spawned_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to entity deletion notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_entity_deleted)(
+        const sw_events_00001* self,
+        sw_on_entity_deleted_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to entity hierarchy parent change notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_entity_parent_changed)(
+        const sw_events_00001* self,
+        sw_on_entity_parent_changed_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to pre or post `ConCommand` execution hooks.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   mode          `SW_HOOK_MODE_PRE` or `SW_HOOK_MODE_POST`.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL, or `mode` is invalid.
+     */
+    sw_status (*on_command_execute)(
+        const sw_events_00001* self,
+        sw_hook_mode mode,
+        sw_on_command_execute_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to ConVar value change notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_convar_value_changed)(
+        const sw_events_00001* self,
+        sw_on_convar_value_changed_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to ConVar creation notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_convar_created)(
+        const sw_events_00001* self,
+        sw_on_convar_created_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to ConCommand creation notifications.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     */
+    sw_status (*on_concommand_created)(
+        const sw_events_00001* self,
+        sw_on_concommand_created_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+    /**
+     * @brief Subscribe to asynchronous engine console output messages.
+     *
+     * @param[in]   self          Events interface, must not be NULL.
+     * @param[in]   callback      Callback to invoke on the console worker thread, must not be NULL.
+     * @param[in]   user_data     User data passed to callback, can be NULL.
+     * @param[out]  listener_out  Optional handle storage, can be NULL.
+     *
+     * @retval      `SW_OK`             Listener was registered.
+     * @retval      `SW_E_INVALID_ARG`  Self or callback is NULL.
+     *
+     * @note Callbacks execute on the dedicated console output dispatch thread.
+     */
+    sw_status (*on_console_output)(
+        const sw_events_00001* self,
+        sw_on_console_output_00001_fn callback,
+        void* user_data,
+        sw_event_listener* listener_out
+    );
+
+};
+
+/** @brief Extension core events API. */
+typedef sw_events_00001 sw_events;
+
+/** @brief Legacy v1 core API (`SW_IFACE_CORE_00001`). */
 struct sw_core_00001 {
     /** @brief Extension metadata registration APIs. */
     sw_init_00001* init;
@@ -689,6 +1615,42 @@ struct sw_core_00001 {
     sw_schema_00001* schema;
     /** @brief Shared pointer registry API. */
     sw_shared_00001* shared;
+};
+
+/**
+ * @brief Modular extension core API (`SW_IFACE_CORE_00002`).
+ *
+ * @note Subsystem interfaces (`SW_IFACE_MEMORY`, `SW_IFACE_SCHEMA`, `SW_IFACE_SHARED`,
+ * `SW_IFACE_EVENTS`, etc.) are queried on demand via `query_interface` so each
+ * subsystem can evolve its version independently without changing `sw_core_00002`.
+ */
+struct sw_core_00002 {
+    /** @brief Extension metadata registration and lifecycle APIs. */
+    sw_init_00001* init;
+
+    /**
+     * @brief Query a versioned subsystem interface from the host.
+     *
+     * @param[in]   self       Core interface, must not be NULL.
+     * @param[in]   iface      Null-terminated interface identifier (e.g. `SW_IFACE_MEMORY`,
+     *                         `SW_IFACE_SCHEMA`, `SW_IFACE_SHARED`, `SW_IFACE_EVENTS`),
+     *                         must not be NULL.
+     * @param[out]  iface_out  Pointer storage, must not be NULL. Receives the requested
+     *                         interface on success, or NULL if it was not found.
+     *
+     * @return Status code.
+     * @retval      `SW_OK`             Interface was found.
+     * @retval      `SW_E_INVALID_ARG`  Self, iface, or output storage is NULL.
+     * @retval      `SW_E_FAILED`       Interface was not found; `iface_out` is set to NULL.
+     *
+     * @note Returned interfaces belong to the host and remain valid until the extension
+     * is unloaded, including during its unload callback. Do not free them.
+     */
+    sw_status (*query_interface)(
+        const sw_core_00002* self,
+        const char* iface,
+        sw_ptr_out iface_out
+    );
 };
 
 #endif

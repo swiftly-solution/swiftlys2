@@ -20,6 +20,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <extension/impl/events/events_manager.h>
 #include <scripting/engine/events.h>
 
 #include <mutex>
@@ -30,6 +31,16 @@ void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEvents.DispatchGameVoid(
+        ExtensionEventKind::EntitySpawned,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_spawned_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnEntitySpawnedCallback)
         g_pOnEntitySpawnedCallback(pEntity);
 }
@@ -38,6 +49,16 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEvents.DispatchGameVoid(
+        ExtensionEventKind::EntityParentChanged,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_parent_changed_00001_fn>(e.fn)(pEntity, pNewParent, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnEntityParentChangedCallback)
         g_pOnEntityParentChangedCallback(pEntity, pNewParent);
 }
@@ -45,6 +66,16 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
 void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
+
+    g_ExtensionEvents.DispatchGameVoid(
+        ExtensionEventKind::EntityCreated,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_created_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
 
     if (g_pOnEntityCreatedCallback)
         g_pOnEntityCreatedCallback(pEntity);
@@ -66,6 +97,16 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
 
         transmittingBits.Unblock(entindex);
     }
+
+    g_ExtensionEvents.DispatchGameVoid(
+        ExtensionEventKind::EntityDeleted,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_deleted_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
 
     if (g_pOnEntityDeletedCallback)
         g_pOnEntityDeletedCallback(pEntity);

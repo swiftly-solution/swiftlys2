@@ -19,8 +19,13 @@
 #ifndef src_extension_extension_h
 #define src_extension_extension_h
 
+#include <memory>
 #include <string>
 #include <api/extension/sw_extension.h>
+
+struct SwCoreImpl00001;
+struct SwCoreImpl00002;
+struct SwEventsImpl00001;
 
 class Extension
 {
@@ -33,6 +38,7 @@ public:
     virtual void Init(const char* name, const char* version, const char* author, const char* description);
     virtual bool IsInitialized();
     virtual void* GetCore(const char* core_name);
+    virtual void* QueryInterface(const char* iface_name);
     virtual void SetHotReloaded(bool hotreloaded);
     virtual bool IsHotReloaded();
 
@@ -57,7 +63,9 @@ private:
     std::string author_;
     std::string description_;
     void* library_;
-    void* core_;
+    std::unique_ptr<SwCoreImpl00001> core_00001_;
+    std::unique_ptr<SwCoreImpl00002> core_00002_;
+    std::unique_ptr<SwEventsImpl00001> events_00001_;
     bool hot_reloaded_;
     bool initializing_;
     sw_extension_callback_fn unload_callback_;

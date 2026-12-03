@@ -31,8 +31,10 @@
 #include "gameevents.pb.h"
 #include <public/engine2/serversideclient.h>
 #include <public/engine2/networkgameserverbase.h>
+#include <extension/impl/events/events_manager.h>
 #include <scripting/engine/events.h>
 
+#include <bit>
 #include <vector>
 
 constexpr uint64_t CBaseEntity_m_iTeamNum = SchemaFieldHash("CBaseEntity", "m_iTeamNum");
@@ -129,6 +131,9 @@ void CPlayer::Initialize(int playerid)
     PROFILE_FUNCTION();
 
     m_iPlayerId = playerid;
+    m_uUnauthorizedSteamID = 0;
+    m_eSteamAuthState = SteamAuthState::Pending;
+    m_uPressedButtons = 0;
 
     EnsureCenterMessageEvent();
 }
@@ -138,6 +143,9 @@ void CPlayer::Shutdown()
     PROFILE_FUNCTION();
 
     m_iPlayerId = -1;
+    m_uUnauthorizedSteamID = 0;
+    m_eSteamAuthState = SteamAuthState::Pending;
+    m_uPressedButtons = 0;
 
     g_pGameEventManager->GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
     m_pCenterMessageEvent = nullptr;
@@ -336,15 +344,42 @@ void CPlayer::UpdateButtons()
     if (newButtons == m_uPressedButtons)
         return;
 
-    if (g_pOnClientKeyStateChangedCallback)
+    const bool extListens = g_ExtensionEvents.HasListeners(ExtensionEventKind::ClientKeyStateChanged);
+    const auto managedCb = g_pOnClientKeyStateChangedCallback;
+    if (extListens || managedCb)
     {
-        for (int i = 0; i < 64; i++)
+        uint64_t diff = m_uPressedButtons ^ newButtons;
+        while (diff != 0)
         {
-            bool wasPressed = (m_uPressedButtons >> i) & 1;
-            bool isPressed = (newButtons >> i) & 1;
+            const uint32_t bit = static_cast<uint32_t>(std::countr_zero(diff));
+            diff &= (diff - 1);
 
-            if (wasPressed != isPressed)
-                g_pOnClientKeyStateChangedCallback(m_iPlayerId, i, isPressed);
+            const bool isPressed = ((newButtons >> bit) & 1ULL) != 0;
+            const sw_key_kind key = MapButtonToKeyKind(bit);
+
+            if (extListens)
+            {
+                g_ExtensionEvents.DispatchGameVoid(
+                    ExtensionEventKind::ClientKeyStateChanged,
+                    [&](const ListenerCallEntry& e) {
+                        if (e.abi_version == 1)
+                        {
+                            reinterpret_cast<sw_on_client_key_state_changed_00001_fn>(e.fn)(
+                                m_iPlayerId,
+                                key,
+                                bit,
+                                isPressed ? 1 : 0,
+                                e.user_data
+                            );
+                        }
+                    }
+                );
+            }
+
+            if (managedCb && key != SW_KEY_UNKNOWN)
+            {
+                managedCb(m_iPlayerId, bit, isPressed);
+            }
         }
     }
 
@@ -416,4 +451,24 @@ void CPlayer::SendGameEvent(IGameEvent* event)
     g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
     delete data;
     bypassPostEventAbstractHook = false;
+}
+
+void CPlayer::SetUnauthorizedSteamID(uint64_t steamID)
+{
+    m_uUnauthorizedSteamID = steamID;
+}
+
+uint64_t CPlayer::GetUnauthorizedSteamID()
+{
+    return m_uUnauthorizedSteamID;
+}
+
+bool CPlayer::TryTransitionSteamAuthState(bool authorized)
+{
+    const SteamAuthState target = authorized ? SteamAuthState::Authorized : SteamAuthState::Failed;
+    if (m_eSteamAuthState == target)
+        return false;
+
+    m_eSteamAuthState = target;
+    return true;
 }

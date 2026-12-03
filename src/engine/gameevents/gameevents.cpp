@@ -27,6 +27,7 @@
 
 #include <public/tier0/keyvalues.h>
 
+#include <extension/impl/events/events_manager.h>
 #include <scripting/engine/events.h>
 #include <public/engine2/gamesessionconfiguration.h>
 
@@ -77,8 +78,20 @@ static void PreworldUpdateHook(void* _this, bool simulate)
 
     PROFILE_FUNCTION();
 
+    g_ExtensionEvents.DispatchGameVoid(
+        ExtensionEventKind::WorldUpdate,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_world_update_00001_fn>(e.fn)(simulate ? 1 : 0, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnPreworldUpdateCallback)
         g_pOnPreworldUpdateCallback(simulate);
+
+    g_ExtensionEvents.AdvanceQuiescentEpoch();
 }
 
 static bool FireEventHook(IGameEventManager2* _this, IGameEvent* event, bool bDontBroadcast)

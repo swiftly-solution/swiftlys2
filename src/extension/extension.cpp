@@ -21,7 +21,15 @@
 #include <api/shared/profiler.h>
 
 #include <extension/impl/core/core_impl_00001.h>
+#include <extension/impl/core/core_impl_00002.h>
+#include <extension/impl/events/events_impl_00001.h>
+#include <extension/impl/events/events_manager.h>
+#include <extension/impl/memory/memory_impl_00001.h>
+#include <extension/impl/schema/schema_impl_00001.h>
+#include <extension/impl/shared/shared_impl_00001.h>
 #include <core/managed/host/dynlib.h>
+
+#include <string_view>
 
 Extension::Extension(const std::string& id, const std::string& path, void* library):
     initialized_(false),
@@ -32,7 +40,6 @@ Extension::Extension(const std::string& id, const std::string& path, void* libra
     author_("Anonymous"),
     description_("None"),
     library_(library),
-    core_(nullptr),
     hot_reloaded_(false),
     initializing_(true),
     unload_callback_(nullptr),
@@ -50,7 +57,10 @@ Extension::~Extension()
     FinishInitialization();
     if (unload_callback_)
         unload_callback_(unload_user_data_);
-    delete static_cast<SwCoreImpl00001*>(core_);
+    g_ExtensionEvents.PurgeExtension(this);
+    events_00001_.reset();
+    core_00002_.reset();
+    core_00001_.reset();
     unload_library(library_);
 }
 
@@ -88,14 +98,52 @@ void* Extension::GetCore(const char* core_name)
 {
     PROFILE_FUNCTION();
 
-    std::string core(core_name);
-    if (core != SW_IFACE_CORE_00001)
+    if (!core_name)
         return nullptr;
 
-    if (!core_)
-        core_ = new SwCoreImpl00001(this);
+    const std::string_view core(core_name);
+    if (core == SW_IFACE_CORE_00002)
+    {
+        if (!core_00002_)
+            core_00002_ = std::make_unique<SwCoreImpl00002>(this);
+        return &core_00002_->api_;
+    }
 
-    return core_;
+    if (core == SW_IFACE_CORE_00001)
+    {
+        if (!core_00001_)
+            core_00001_ = std::make_unique<SwCoreImpl00001>(this);
+        return &core_00001_->api_;
+    }
+
+    return nullptr;
+}
+
+void* Extension::QueryInterface(const char* iface_name)
+{
+    PROFILE_FUNCTION();
+
+    if (!iface_name)
+        return nullptr;
+
+    const std::string_view iface(iface_name);
+    if (iface == SW_IFACE_EVENTS_00001)
+    {
+        if (!events_00001_)
+            events_00001_ = std::make_unique<SwEventsImpl00001>(this);
+        return &events_00001_->api_;
+    }
+
+    if (iface == SW_IFACE_MEMORY_00001)
+        return &g_SwMemoryImpl00001.api;
+
+    if (iface == SW_IFACE_SCHEMA_00001)
+        return &g_SwSchemaImpl00001.api;
+
+    if (iface == SW_IFACE_SHARED_00001)
+        return &g_SwSharedImpl00001.api;
+
+    return nullptr;
 }
 
 void Extension::SetHotReloaded(bool hotreloaded)
