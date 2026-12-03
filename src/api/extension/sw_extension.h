@@ -692,6 +692,7 @@ struct sw_memory_00001 {
      *                              must not be NULL.
      * @param[out]  interface_out   Pointer storage, must not be NULL. Receives
      *                              the interface, or NULL if it was not found.
+     *                              (Game object, use external SDK for its type)
      *
      * @retval      `SW_OK`             A non-NULL interface was found.
      * @retval      `SW_E_FAILED`       Interface lookup failed.
@@ -742,6 +743,7 @@ struct sw_schema_00001 {
      *
      * @param[in]  self        Schema interface, must not be NULL.
      * @param[in]  object      Live instance of the declaring class, must not be NULL.
+     *                         (Game object, use external SDK for its type)
      * @param[in]  class_name  Null-terminated schema class name, must not be NULL.
      * @param[in]  field_name  Null-terminated schema field name, must not be NULL.
      *
@@ -845,7 +847,7 @@ typedef sw_on_steam_api_activated_00001_fn sw_on_steam_api_activated_fn;
 
 /**
  * @brief Invoked while building the game session resource manifest for precaching.
- * @param[in] resource_manifest  Opaque manifest pointer to pass to `sw_events::add_precache_resource`.
+ * @param[in] resource_manifest  Pointer to `IEntityResourceManifest` to pass to `sw_events::add_precache_resource`. (Game object, use external SDK for its type)
  * @param[in] user_data          User data supplied at registration.
  */
 typedef void (*sw_on_precache_resource_00001_fn)(
@@ -982,7 +984,7 @@ typedef sw_on_client_steam_authorize_fail_00001_fn sw_on_client_steam_authorize_
 
 /**
  * @brief Invoked when an entity instance is allocated (not yet fully spawned).
- * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] entity     Pointer to `CEntityInstance`. (Game object, use external SDK for its type)
  * @param[in] user_data  User data supplied at registration.
  */
 typedef void (*sw_on_entity_created_00001_fn)(
@@ -993,7 +995,7 @@ typedef sw_on_entity_created_00001_fn sw_on_entity_created_fn;
 
 /**
  * @brief Invoked when an entity instance finishes spawning.
- * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] entity     Pointer to `CEntityInstance`. (Game object, use external SDK for its type)
  * @param[in] user_data  User data supplied at registration.
  */
 typedef void (*sw_on_entity_spawned_00001_fn)(
@@ -1004,7 +1006,7 @@ typedef sw_on_entity_spawned_00001_fn sw_on_entity_spawned_fn;
 
 /**
  * @brief Invoked before an entity instance is deleted.
- * @param[in] entity     Pointer to `CEntityInstance`.
+ * @param[in] entity     Pointer to `CEntityInstance`. (Game object, use external SDK for its type)
  * @param[in] user_data  User data supplied at registration.
  */
 typedef void (*sw_on_entity_deleted_00001_fn)(
@@ -1015,8 +1017,8 @@ typedef sw_on_entity_deleted_00001_fn sw_on_entity_deleted_fn;
 
 /**
  * @brief Invoked when an entity's hierarchy parent changes.
- * @param[in] entity      Pointer to `CEntityInstance`.
- * @param[in] new_parent  Pointer to the new parent `CEntityInstance`, or NULL if detached.
+ * @param[in] entity      Pointer to `CEntityInstance`. (Game object, use external SDK for its type)
+ * @param[in] new_parent  Pointer to the new parent `CEntityInstance`, or NULL if detached. (Game object, use external SDK for its type)
  * @param[in] user_data   User data supplied at registration.
  */
 typedef void (*sw_on_entity_parent_changed_00001_fn)(
@@ -1031,7 +1033,7 @@ typedef sw_on_entity_parent_changed_00001_fn sw_on_entity_parent_changed_fn;
  * @param[in] argc            Number of tokenized arguments (`argv[0]` is the command name).
  * @param[in] argv            Array of `argc` null-terminated argument strings, valid during callback.
  * @param[in] command_string  Null-terminated full command line string, valid during callback.
- * @param[in] command         Opaque pointer to the underlying `CCommand` instance.
+ * @param[in] command         Pointer to the underlying `CCommand` instance. (Game object, use external SDK for its type)
  * @param[in] mode            `SW_HOOK_MODE_PRE` or `SW_HOOK_MODE_POST`.
  * @param[in] user_data       User data supplied at registration.
  * @return In `SW_HOOK_MODE_PRE`, return `SW_HOOK_STOP` or `SW_HOOK_CANCEL_ORIGINAL` to block execution;
@@ -1130,8 +1132,8 @@ struct sw_events_00001 {
      * @brief Add a resource path to a manifest during `on_precache_resource`.
      *
      * @param[in]  self               Events interface, must not be NULL.
-     * @param[in]  resource_manifest  Manifest pointer received in `on_precache_resource`,
-     *                                must not be NULL.
+     * @param[in]  resource_manifest  Pointer to `IEntityResourceManifest` received in `on_precache_resource`,
+     *                                must not be NULL. (Game object, use external SDK for its type)
      * @param[in]  path               Null-terminated non-empty asset path, must not be NULL.
      *
      * @return Status code.
