@@ -20,6 +20,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
@@ -103,6 +104,7 @@ static bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
     {
         const std::string unloaded = std::move(g_CurrentMap);
         g_CurrentMap.clear();
+        g_ExtensionEntity.OnMapUnload();
 
         g_ExtensionEvent.DispatchGameVoid(
             ExtensionEventKind::MapUnload,

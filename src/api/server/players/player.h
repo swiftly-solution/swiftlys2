@@ -54,21 +54,21 @@ struct BlockedTransmitInfo
     void Block(int entityidx)
     {
         if (blockedTransmitBits.IsBitSet(entityidx)) return;
+        blockedCount.fetch_add(1, std::memory_order_release);
         blockedTransmitBits.Set(entityidx);
-        blockedCount.fetch_add(1, std::memory_order_relaxed);
     }
 
     void Unblock(int entityidx)
     {
         if (!blockedTransmitBits.IsBitSet(entityidx)) return;
         blockedTransmitBits.Clear(entityidx);
-        blockedCount.fetch_sub(1, std::memory_order_relaxed);
+        blockedCount.fetch_sub(1, std::memory_order_release);
     }
 
     void UnblockAll()
     {
         blockedTransmitBits.ClearAll();
-        blockedCount.store(0, std::memory_order_relaxed);
+        blockedCount.store(0, std::memory_order_release);
     }
 };
 

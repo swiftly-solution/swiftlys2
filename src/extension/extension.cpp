@@ -22,6 +22,7 @@
 
 #include <extension/impl/core/core_impl_00001.h>
 #include <extension/impl/core/core_impl_00002.h>
+#include <extension/impl/entity/entity_impl_00001.h>
 #include <extension/impl/event/event_impl_00001.h>
 #include <extension/impl/event/event_manager.h>
 #include <extension/impl/memory/memory_impl_00001.h>
@@ -133,6 +134,9 @@ void* Extension::QueryInterface(const char* iface_name)
             event_00001_ = std::make_unique<SwEventImpl00001>(this);
         return &event_00001_->api_;
     }
+
+    if (iface == SW_IFACE_ENTITY_00001)
+        return &g_SwEntityImpl00001.api;
 
     if (iface == SW_IFACE_MEMORY_00001)
         return &g_SwMemoryImpl00001.api;

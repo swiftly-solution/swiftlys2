@@ -20,6 +20,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
@@ -67,6 +68,8 @@ void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEntity.OnEntityCreated(pEntity);
+
     g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::EntityCreated,
         [&](const ListenerCallEntry& e) {
@@ -110,4 +113,6 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
 
     if (g_pOnEntityDeletedCallback)
         g_pOnEntityDeletedCallback(pEntity);
+
+    g_ExtensionEntity.OnEntityDeleted(pEntity);
 }

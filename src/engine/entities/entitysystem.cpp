@@ -29,6 +29,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
@@ -51,6 +52,8 @@ void CEntSystem::Shutdown()
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEntity.Shutdown();
+
     if (g_pGameEntitySystem)
         g_pGameEntitySystem->RemoveListenerEntity(&g_entityListener);
 }
@@ -66,6 +69,8 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
         g_pGameEntitySystem = reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler);
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
+
+    g_ExtensionEntity.SyncFromEntitySystem(g_pGameEntitySystem);
 
     g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::StartupServer,
