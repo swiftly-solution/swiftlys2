@@ -1,4 +1,5 @@
 using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.Players;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.ProtobufDefinitions;
@@ -23,18 +24,16 @@ internal static partial class GameHooksPublisher
         {
             return ( controller, userCmds, numCmds, paused, margin ) =>
             {
-                var dummy = _controllerPool.Rent();
-                dummy.DangerousSetHandle(controller);
-                var player = dummy.ToPlayer();
-                _controllerPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromControllerPtr(controller);
                 if (player == null) return next()(controller, userCmds, numCmds, paused, margin);
 
                 var cmdsList = _usercmdsListPool.Rent();
+                var stride = 144 + CUserCmdPlatformPadding;
 
                 for (var i = 0; i < numCmds; i++)
                 {
                     var userCmdImpl = _userCmdPool.Rent();
-                    userCmdImpl.Address = userCmds + (i * (144 + CUserCmdPlatformPadding));
+                    userCmdImpl.Address = userCmds + (i * stride);
                     cmdsList.Add(userCmdImpl);
                 }
 
@@ -49,9 +48,9 @@ internal static partial class GameHooksPublisher
 
                 if (EventPublisher.ListensToProcessUsercmds)
                 {
-                    var usercmdsPBList = new List<CSGOUserCmdPB>(preCtx.Params.Usercmds.Count);
-                    foreach (var usercmd in preCtx.Params.Usercmds)
-                        usercmdsPBList.Add(usercmd.CSGOUserCmd);
+                    var usercmdsPBList = new List<CSGOUserCmdPB>(cmdsList.Count);
+                    for (var i = 0; i < cmdsList.Count; i++)
+                        usercmdsPBList.Add(cmdsList[i].CSGOUserCmd);
 
                     var ev = new OnClientProcessUsercmdsEvent {
                         PlayerId = preCtx.Params.Player.PlayerID,
@@ -65,9 +64,9 @@ internal static partial class GameHooksPublisher
                 InvokeProcessUsercmdsPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal)
                 {
-                    foreach (var userCmd in preCtx.Params.Usercmds)
+                    for (var i = 0; i < cmdsList.Count; i++)
                     {
-                        var userCmdImpl = (CUserCmd)userCmd;
+                        var userCmdImpl = (CUserCmd)cmdsList[i];
                         userCmdImpl.Address = 0;
                         _userCmdPool.Return(userCmdImpl);
                     }
@@ -81,9 +80,9 @@ internal static partial class GameHooksPublisher
                 var postCtx = new ProcessUsercmdsPostContext { Params = preCtx.Params };
 
                 InvokeProcessUsercmdsPost(ref postCtx);
-                foreach (var userCmd in preCtx.Params.Usercmds)
+                for (var i = 0; i < cmdsList.Count; i++)
                 {
-                    var userCmdImpl = (CUserCmd)userCmd;
+                    var userCmdImpl = (CUserCmd)cmdsList[i];
                     userCmdImpl.Address = 0;
                     _userCmdPool.Return(userCmdImpl);
                 }

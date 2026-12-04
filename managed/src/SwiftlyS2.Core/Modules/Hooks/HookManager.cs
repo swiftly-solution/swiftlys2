@@ -1,7 +1,10 @@
 using System.Collections.Concurrent;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using Spectre.Console;
+using SwiftlyS2.Core.Memory;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared.Memory;
 
@@ -12,14 +15,136 @@ internal unsafe delegate void MidHookInternalDelegate( void* contextPtr );
 
 internal class HookManager
 {
-    private class HookNode
+    private abstract class HookNode
     {
         public required Guid Id { get; init; }
-        public nint HookHandle { get; set; }
-        public nint OriginalFuncPtr { get; set; }
-        public required Func<Func<nint>, Delegate> CallbackBuilder { get; init; }
         public Delegate? BuiltDelegate { get; set; }
         public nint BuiltPointer { get; set; }
+
+        public abstract void Build( HookNode? nextNode, HookChain chain );
+        public abstract void WarmOriginal( nint originalPtr );
+
+        public void Reset()
+        {
+            BuiltDelegate = null;
+            BuiltPointer = nint.Zero;
+            ClearCache();
+        }
+
+        protected abstract void ClearCache();
+    }
+
+    private sealed class HookNode<TDelegate> : HookNode where TDelegate : Delegate
+    {
+        public required Func<Func<TDelegate>, TDelegate> CallbackBuilder { get; init; }
+        private TDelegate? cachedNextDelegate;
+
+        protected override void ClearCache()
+        {
+            cachedNextDelegate = null;
+        }
+
+        public override void WarmOriginal( nint originalPtr )
+        {
+            if (originalPtr != nint.Zero)
+            {
+                cachedNextDelegate = DelegateCache<TDelegate>.Get(originalPtr);
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private TDelegate ResolveOriginalSlow( HookChain chain )
+        {
+            var resolved = DelegateCache<TDelegate>.Get(chain.OriginalFunctionAddress);
+            cachedNextDelegate = resolved;
+            return resolved;
+        }
+
+        public override void Build( HookNode? nextNode, HookChain chain )
+        {
+            ClearCache();
+
+            Func<TDelegate> nextGetter;
+            if (nextNode is not null)
+            {
+                if (nextNode.BuiltDelegate is TDelegate typedNext)
+                {
+                    cachedNextDelegate = typedNext;
+                }
+                else if (TryRebindManagedDelegate(nextNode.BuiltDelegate!, out var rebound))
+                {
+                    cachedNextDelegate = rebound;
+                }
+                else
+                {
+                    if (nextNode.BuiltPointer == nint.Zero)
+                    {
+                        nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
+                    }
+                    cachedNextDelegate = CreateCalliBridge(nextNode.BuiltPointer);
+                }
+
+                var directTarget = cachedNextDelegate!;
+                nextGetter = () => directTarget;
+            }
+            else
+            {
+                nextGetter = () => cachedNextDelegate ?? ResolveOriginalSlow(chain);
+            }
+
+            BuiltDelegate = CallbackBuilder(nextGetter);
+        }
+
+        private static bool TryRebindManagedDelegate( Delegate source, out TDelegate? result )
+        {
+            if (source.GetInvocationList().Length == 1)
+            {
+                var bound = source.Target is not null
+                    ? Delegate.CreateDelegate(typeof(TDelegate), source.Target, source.Method, throwOnBindFailure: false)
+                    : Delegate.CreateDelegate(typeof(TDelegate), source.Method, throwOnBindFailure: false);
+                if (bound is TDelegate typed)
+                {
+                    result = typed;
+                    return true;
+                }
+            }
+
+            result = null;
+            return false;
+        }
+
+        private static TDelegate CreateCalliBridge( nint targetPtr )
+        {
+            var invoke = typeof(TDelegate).GetMethod("Invoke")!;
+            var parms = invoke.GetParameters();
+            var paramTypes = new Type[parms.Length];
+            for (var i = 0; i < parms.Length; i++)
+            {
+                paramTypes[i] = parms[i].ParameterType;
+            }
+
+            var attr = typeof(TDelegate).GetCustomAttribute<UnmanagedFunctionPointerAttribute>();
+            var callConv = attr?.CallingConvention ?? CallingConvention.Winapi;
+
+            var dm = new DynamicMethod(
+                "SwHookCalliBridge",
+                invoke.ReturnType,
+                paramTypes,
+                typeof(HookManager).Module,
+                skipVisibility: true);
+
+            var il = dm.GetILGenerator();
+            for (var i = 0; i < paramTypes.Length; i++)
+            {
+                il.Emit(OpCodes.Ldarg, i);
+            }
+            il.Emit(OpCodes.Ldc_I8, (long)targetPtr);
+            il.Emit(OpCodes.Conv_I);
+            il.EmitCalli(OpCodes.Calli, callConv, invoke.ReturnType, paramTypes);
+            il.Emit(OpCodes.Ret);
+
+            return dm.CreateDelegate<TDelegate>();
+        }
     }
 
     private class MidHookNode
@@ -35,6 +160,7 @@ internal class HookManager
         public required nint FunctionAddress { get; set; }
         public nint HookHandle { get; set; }
         public nint OriginalFunctionAddress { get; set; }
+        public Delegate? EntryDelegate { get; set; }
         public List<HookNode> Nodes { get; } = [];
     }
 
@@ -44,9 +170,11 @@ internal class HookManager
         public required nint Address { get; set; }
         public nint HookHandle { get; set; }
         public List<MidHookNode> Nodes { get; } = [];
+        public MidHookNode[] Snapshot = [];
         public MidHookInternalDelegate? InternalCallback { get; set; } // Keep delegate alive
     }
 
+    private readonly Lock sync = new();
     private readonly ConcurrentDictionary<nint, HookChain> chains = new();
     private readonly ConcurrentDictionary<nint, MidHookChain> midChains = new();
 
@@ -63,150 +191,167 @@ internal class HookManager
     public nint GetOriginal( nint functionAddress )
     {
         return chains.TryGetValue(functionAddress, out var chain)
-            ? !chain.Hooked ? functionAddress : chain.Nodes.Count == 0 ? chain.OriginalFunctionAddress : chain.Nodes[^1].OriginalFuncPtr
+            ? (!chain.Hooked ? functionAddress : chain.OriginalFunctionAddress)
             : nint.Zero;
     }
 
     public Guid AddMidHook( nint address, MidHookDelegate callback )
     {
-        var node = new MidHookNode {
-            Id = Guid.NewGuid(),
-            BuiltDelegate = callback,
-        };
-
-        if (!midChains.TryGetValue(address, out var chain))
+        lock (sync)
         {
-            chain = new MidHookChain {
-                Address = address,
-                HookHandle = NativeHooks.AllocateMHook()
+            var node = new MidHookNode {
+                Id = Guid.NewGuid(),
+                BuiltDelegate = callback,
             };
 
-            MidHookInternalDelegate internalCallback;
-
-            unsafe
+            if (!midChains.TryGetValue(address, out var chain))
             {
-                internalCallback = ( contextPtr ) =>
-                {
-                    ref var ctx = ref Unsafe.AsRef<MidHookContext>(contextPtr);
-                    foreach (var n in chain.Nodes)
-                    {
-                        try
-                        {
-                            n.BuiltDelegate(ref ctx);
-                        }
-                        catch (Exception e)
-                        {
-                            AnsiConsole.WriteException(e);
-                        }
-                    }
+                chain = new MidHookChain {
+                    Address = address,
+                    HookHandle = NativeHooks.AllocateMHook()
                 };
+
+                MidHookInternalDelegate internalCallback;
+
+                unsafe
+                {
+                    internalCallback = ( contextPtr ) =>
+                    {
+                        ref var ctx = ref Unsafe.AsRef<MidHookContext>(contextPtr);
+                        var snap = Volatile.Read(ref chain.Snapshot);
+                        for (var i = 0; i < snap.Length; i++)
+                        {
+                            try
+                            {
+                                snap[i].BuiltDelegate(ref ctx);
+                            }
+                            catch (Exception e)
+                            {
+                                AnsiConsole.WriteException(e);
+                            }
+                        }
+                    };
+                }
+
+                // Keep delegate alive to prevent GC
+                chain.InternalCallback = internalCallback;
+                var callbackPtr = Marshal.GetFunctionPointerForDelegate(internalCallback);
+
+                NativeHooks.SetMHook(chain.HookHandle, address, callbackPtr);
+                midChains[address] = chain;
             }
 
-            // Keep delegate alive to prevent GC
-            chain.InternalCallback = internalCallback;
-            var callbackPtr = Marshal.GetFunctionPointerForDelegate(internalCallback);
+            chain.Nodes.Add(node);
+            Volatile.Write(ref chain.Snapshot, [.. chain.Nodes]);
 
-            NativeHooks.SetMHook(chain.HookHandle, address, callbackPtr);
-            midChains[address] = chain;
+            if (!chain.Hooked)
+            {
+                NativeHooks.EnableMHook(chain.HookHandle);
+                chain.Hooked = true;
+            }
+
+            return node.Id;
         }
-
-        chain.Nodes.Add(node);
-
-        if (!chain.Hooked)
-        {
-            NativeHooks.EnableMHook(chain.HookHandle);
-            chain.Hooked = true;
-        }
-
-        return node.Id;
     }
 
-    public Guid AddHook( nint functionAddress, Func<Func<nint>, Delegate> callbackBuilder )
+    public Guid AddHook<TDelegate>( nint functionAddress, Func<Func<TDelegate>, TDelegate> callbackBuilder )
+        where TDelegate : Delegate
     {
-        var node = new HookNode {
-            Id = Guid.NewGuid(),
-            CallbackBuilder = callbackBuilder,
-        };
-
-        if (!chains.TryGetValue(functionAddress, out var chain))
+        lock (sync)
         {
-            chain = new HookChain { FunctionAddress = functionAddress };
-            chains[functionAddress] = chain;
-        }
-        chain.Nodes.Add(node);
-        RebuildChain(chain);
+            var node = new HookNode<TDelegate> {
+                Id = Guid.NewGuid(),
+                CallbackBuilder = callbackBuilder,
+            };
 
-        return node.Id;
+            if (!chains.TryGetValue(functionAddress, out var chain))
+            {
+                chain = new HookChain { FunctionAddress = functionAddress };
+                chains[functionAddress] = chain;
+            }
+            chain.Nodes.Add(node);
+            RebuildChain(chain);
+
+            return node.Id;
+        }
     }
 
     public void RemoveMidHook( List<Guid> nodeIds )
     {
-        midChains.Values.Where(c => c.Nodes.Any(n => nodeIds.Contains(n.Id))).ToList().ForEach(chain =>
-        {
-            _ = chain.Nodes.RemoveAll(n => nodeIds.Contains(n.Id));
+        if (nodeIds.Count == 0) return;
 
-            // Disable rather than deallocate: the removal may come from inside the hook callback itself.
-            if (chain.Nodes.Count == 0 && chain.Hooked)
+        lock (sync)
+        {
+            foreach (var chain in midChains.Values)
             {
-                NativeHooks.DisableMHook(chain.HookHandle);
-                chain.Hooked = false;
+                if (chain.Nodes.RemoveAll(n => nodeIds.Contains(n.Id)) == 0)
+                    continue;
+
+                Volatile.Write(ref chain.Snapshot, [.. chain.Nodes]);
+
+                // Disable rather than deallocate: the removal may come from inside the hook callback itself.
+                if (chain.Nodes.Count == 0 && chain.Hooked)
+                {
+                    NativeHooks.DisableMHook(chain.HookHandle);
+                    chain.Hooked = false;
+                }
             }
-        });
+        }
     }
 
     public void Remove( List<Guid> nodeIds )
     {
-        chains.Values.Where(c => c.Nodes.Any(n => nodeIds.Contains(n.Id))).ToList().ForEach(chain =>
+        if (nodeIds.Count == 0) return;
+
+        lock (sync)
         {
-            _ = chain.Nodes.RemoveAll(n => nodeIds.Contains(n.Id));
-            RebuildChain(chain);
-        });
+            foreach (var chain in chains.Values)
+            {
+                if (chain.Nodes.RemoveAll(n => nodeIds.Contains(n.Id)) == 0)
+                    continue;
+
+                RebuildChain(chain);
+            }
+        }
     }
 
-    private void RebuildChain( HookChain chain )
+    private static void RebuildChain( HookChain chain )
     {
-        // Rebuild delegates from first to last, wiring each to previous pointer (or original for first)
         if (chain.Hooked)
         {
             for (var i = 0; i < chain.Nodes.Count; i++)
             {
-                chain.Nodes[i].BuiltDelegate = null;
-                chain.Nodes[i].BuiltPointer = nint.Zero;
-                if (chain.Nodes[i].HookHandle != 0)
-                {
-                    NativeHooks.DeallocateHook(chain.Nodes[i].HookHandle);
-                    chain.Nodes[i].HookHandle = 0;
-                }
+                chain.Nodes[i].Reset();
             }
+            chain.EntryDelegate = null;
             chain.OriginalFunctionAddress = 0;
             NativeHooks.DeallocateHook(chain.HookHandle);
             chain.HookHandle = 0;
             chain.Hooked = false;
         }
 
-        for (var i = 0; i < chain.Nodes.Count; i++)
+        var count = chain.Nodes.Count;
+        if (count == 0)
         {
-            var node = chain.Nodes[i];
-
-            var built = node.CallbackBuilder(() => node.OriginalFuncPtr);
-            node.BuiltDelegate = built;
-            node.BuiltPointer = Marshal.GetFunctionPointerForDelegate(node.BuiltDelegate);
-            if (i == 0)
-            {
-                chain.HookHandle = NativeHooks.AllocateHook();
-                NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, node.BuiltPointer);
-                node.OriginalFuncPtr = NativeHooks.GetHookOriginal(chain.HookHandle);
-                chain.OriginalFunctionAddress = node.OriginalFuncPtr;
-                NativeHooks.EnableHook(chain.HookHandle);
-                chain.Hooked = true;
-            }
-            else
-            {
-                node.HookHandle = NativeHooks.AllocateHook();
-                NativeHooks.SetHook(node.HookHandle, chain.Nodes[i - 1].OriginalFuncPtr, node.BuiltPointer);
-                NativeHooks.EnableHook(node.HookHandle);
-                node.OriginalFuncPtr = NativeHooks.GetHookOriginal(node.HookHandle);
-            }
+            return;
         }
+
+        // Build from tail (calls C++ original) back to head (entered from single native SafetyHook detour).
+        for (var i = count - 1; i >= 0; i--)
+        {
+            var nextNode = (i + 1 < count) ? chain.Nodes[i + 1] : null;
+            chain.Nodes[i].Build(nextNode, chain);
+        }
+
+        var head = chain.Nodes[0];
+        chain.EntryDelegate = head.BuiltDelegate;
+        head.BuiltPointer = Marshal.GetFunctionPointerForDelegate(head.BuiltDelegate!);
+
+        chain.HookHandle = NativeHooks.AllocateHook();
+        NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, head.BuiltPointer);
+        chain.OriginalFunctionAddress = NativeHooks.GetHookOriginal(chain.HookHandle);
+        chain.Nodes[count - 1].WarmOriginal(chain.OriginalFunctionAddress);
+        NativeHooks.EnableHook(chain.HookHandle);
+        chain.Hooked = true;
     }
 }

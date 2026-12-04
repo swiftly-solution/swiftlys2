@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
+using SwiftlyS2.Shared.Events;
 using SwiftlyS2.Shared.Menu;
 
 namespace SwiftlyS2.Core.Menu;
@@ -11,11 +12,82 @@ internal sealed class MenuRuntime(
     MenuRenderWorker renderWorker,
     ILogger<MenuRuntime> logger )
 {
-    private static readonly MenuRegion[] Regions = Enum.GetValues<MenuRegion>();
-
     private readonly ConcurrentDictionary<int, MenuSession> sessions = new();
+    private readonly Lock hookSync = new();
+    private volatile MenuSession[] activeSessions = [];
+    private IEventSubscriber? eventSubscriber;
+    private EventDelegates.OnClientKeyStateChanged? keyStateHandler;
+    private bool activeHooksAttached;
 
     public MenuChatCapture Chat => chat;
+
+    public void ConfigureEventHooks( IEventSubscriber subscriber, EventDelegates.OnClientKeyStateChanged onKeyStateChanged )
+    {
+        lock (hookSync)
+        {
+            eventSubscriber = subscriber;
+            keyStateHandler = onKeyStateChanged;
+            SyncActiveHooksLocked();
+        }
+    }
+
+    public void UnbindEventHooks()
+    {
+        lock (hookSync)
+        {
+            if (activeHooksAttached && eventSubscriber is not null)
+            {
+                if (keyStateHandler is not null)
+                {
+                    eventSubscriber.OnClientKeyStateChanged -= keyStateHandler;
+                }
+                eventSubscriber.OnTick -= OnTick;
+                activeHooksAttached = false;
+            }
+            chat.SetSessionsActive(false);
+            activeSessions = [];
+            eventSubscriber = null;
+            keyStateHandler = null;
+        }
+    }
+
+    private void SyncActiveHooks()
+    {
+        lock (hookSync)
+        {
+            SyncActiveHooksLocked();
+        }
+    }
+
+    private void SyncActiveHooksLocked()
+    {
+        var snapshot = sessions.IsEmpty ? [] : sessions.Values.ToArray();
+        activeSessions = snapshot;
+
+        var shouldAttach = snapshot.Length > 0;
+        chat.SetSessionsActive(shouldAttach);
+
+        if (eventSubscriber is null) return;
+
+        if (shouldAttach && !activeHooksAttached)
+        {
+            if (keyStateHandler is not null)
+            {
+                eventSubscriber.OnClientKeyStateChanged += keyStateHandler;
+            }
+            eventSubscriber.OnTick += OnTick;
+            activeHooksAttached = true;
+        }
+        else if (!shouldAttach && activeHooksAttached)
+        {
+            if (keyStateHandler is not null)
+            {
+                eventSubscriber.OnClientKeyStateChanged -= keyStateHandler;
+            }
+            eventSubscriber.OnTick -= OnTick;
+            activeHooksAttached = false;
+        }
+    }
 
     public MenuSession? GetSession( int playerId ) => sessions.GetValueOrDefault(playerId);
 
@@ -34,6 +106,7 @@ internal sealed class MenuRuntime(
         }
 
         sessions[playerId] = session;
+        SyncActiveHooks();
         session.Invalidate();
     }
 
@@ -44,6 +117,7 @@ internal sealed class MenuRuntime(
         if (sessions.TryRemove(playerId, out var session))
         {
             Release(session, returnToParent);
+            SyncActiveHooks();
         }
     }
 
@@ -78,26 +152,31 @@ internal sealed class MenuRuntime(
 
     public void OnTick()
     {
-        if (sessions.IsEmpty)
+        var snapshot = activeSessions;
+        if (snapshot.Length == 0)
         {
             return;
         }
 
         var now = DateTime.UtcNow;
 
-        foreach (var pair in sessions)
+        for (var i = 0; i < snapshot.Length; i++)
         {
-            var session = pair.Value;
+            var session = snapshot[i];
+            if (!session.IsOpen)
+            {
+                continue;
+            }
 
             if (!session.Player.IsValid)
             {
-                Detach(pair.Key);
+                Detach(session.Player.PlayerID);
                 continue;
             }
 
             if (session.AutoCloseAt is { } autoCloseAt && now >= autoCloseAt)
             {
-                Detach(pair.Key);
+                Detach(session.Player.PlayerID);
                 continue;
             }
 
@@ -113,21 +192,27 @@ internal sealed class MenuRuntime(
 
     private bool WantsRedraw( MenuSession session, DateTime now )
     {
-        foreach (var region in Regions)
+        var instance = session.Instance;
+        return RegionWantsRedraw(instance.Snapshot(MenuRegion.Header, session), session, now)
+            || RegionWantsRedraw(instance.Snapshot(MenuRegion.Body, session), session, now)
+            || RegionWantsRedraw(instance.Snapshot(MenuRegion.Footer, session), session, now);
+    }
+
+    private bool RegionWantsRedraw( IMenuComponent[] components, MenuSession session, DateTime now )
+    {
+        for (var i = 0; i < components.Length; i++)
         {
-            foreach (var component in session.Instance.Snapshot(region, session))
+            var component = components[i];
+            try
             {
-                try
+                if (component.IsVisible(session) && component.NeedsRedraw(session, now))
                 {
-                    if (component.IsVisible(session) && component.NeedsRedraw(session, now))
-                    {
-                        return true;
-                    }
+                    return true;
                 }
-                catch (Exception ex)
-                {
-                    logger.LogError(ex, "Menu component '{ComponentId}' threw while reporting redraw.", component.Id);
-                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Menu component '{ComponentId}' threw while reporting redraw.", component.Id);
             }
         }
 
@@ -141,6 +226,7 @@ internal sealed class MenuRuntime(
             session.IsOpen = false;
             chat.Release(playerId);
             session.Instance.NotifyClosed(session);
+            SyncActiveHooks();
         }
     }
 

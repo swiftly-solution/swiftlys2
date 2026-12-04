@@ -39,7 +39,6 @@ internal sealed class MenuRuntimeService : IDisposable
         this.router = router;
         this.renderWorker = renderWorker;
 
-        renderWorker.Start();
         RegisterCoreActions(actions);
         resolver.AddSource(globalKeybinds);
         rendererResolver.AddSource(globalRendererSource);
@@ -48,10 +47,8 @@ internal sealed class MenuRuntimeService : IDisposable
         _ = renderers.Register(chatMenuRenderer, CoreOwner);
         _ = renderers.RegisterComponentRenderer(chatColoredTextComponentRenderer, CoreOwner);
         chat.Attach(core.Command, router.OnClientChat);
-
-        core.Event.OnClientKeyStateChanged += router.OnClientKeyStateChanged;
+        runtime.ConfigureEventHooks(core.Event, router.OnClientKeyStateChanged);
         core.Event.OnClientDisconnected += OnClientDisconnected;
-        core.Event.OnTick += runtime.OnTick;
     }
 
     private static void RegisterCoreActions( MenuActionRegistry actions )
@@ -105,9 +102,8 @@ internal sealed class MenuRuntimeService : IDisposable
 
     public void Dispose()
     {
-        core.Event.OnClientKeyStateChanged -= router.OnClientKeyStateChanged;
+        runtime.UnbindEventHooks();
         core.Event.OnClientDisconnected -= OnClientDisconnected;
-        core.Event.OnTick -= runtime.OnTick;
         renderWorker.Dispose();
     }
 }

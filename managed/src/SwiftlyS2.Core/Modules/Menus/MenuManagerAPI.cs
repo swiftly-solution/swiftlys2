@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Collections.Concurrent;
+using System.Numerics;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Menus.OptionsBase;
@@ -36,6 +37,44 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
 
     private readonly ConcurrentDictionary<int, IMenuAPI> openMenus = new();
     private readonly ConcurrentDictionary<(int, IMenuAPI), Action<IPlayer, IMenuAPI>?> onClosedCallbacks = new();
+    private readonly Lock hookSync = new();
+    private long pendingClearMask;
+    private bool activeHooksAttached;
+
+    internal void SyncActiveHooks()
+    {
+        lock (hookSync)
+        {
+            if (Core is null) return;
+
+            var shouldAttach = !openMenus.IsEmpty || Volatile.Read(ref pendingClearMask) != 0;
+            if (shouldAttach && !activeHooksAttached)
+            {
+                Core.Event.OnClientKeyStateChanged += OnClientKeyStateChanged;
+                Core.Event.OnTick += OnTick;
+                activeHooksAttached = true;
+            }
+            else if (!shouldAttach && activeHooksAttached)
+            {
+                Core.Event.OnClientKeyStateChanged -= OnClientKeyStateChanged;
+                Core.Event.OnTick -= OnTick;
+                activeHooksAttached = false;
+            }
+        }
+    }
+
+    internal void UnbindActiveHooks()
+    {
+        lock (hookSync)
+        {
+            if (activeHooksAttached && Core is not null)
+            {
+                Core.Event.OnClientKeyStateChanged -= OnClientKeyStateChanged;
+                Core.Event.OnTick -= OnTick;
+                activeHooksAttached = false;
+            }
+        }
+    }
     private readonly SoundEvent useSound = new();
     private readonly SoundEvent exitSound = new();
     private readonly SoundEvent scrollSound = new();
@@ -110,18 +149,26 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
 
     internal void OnTick()
     {
-        if (openMenus.IsEmpty)
+        var mask = (ulong)Interlocked.Exchange(ref pendingClearMask, 0);
+        if (mask == 0)
         {
             return;
         }
 
-        var players = Core.PlayerManager.GetAllValidPlayers();
-        foreach(var player in players)
+        while (mask != 0)
         {
-            if(!openMenus.ContainsKey(player.PlayerID) && NativePlayer.HasMenuShown(player.PlayerID))
+            var slot = BitOperations.TrailingZeroCount(mask);
+            mask &= mask - 1;
+
+            if (!openMenus.ContainsKey(slot) && NativePlayer.HasMenuShown(slot))
             {
-                NativePlayer.ClearCenterMenuRender(player.PlayerID);
+                NativePlayer.ClearCenterMenuRender(slot);
             }
+        }
+
+        if (openMenus.IsEmpty && Volatile.Read(ref pendingClearMask) == 0)
+        {
+            SyncActiveHooks();
         }
     }
 
@@ -523,7 +570,13 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
             }
         }
 
+        if ((uint)player.PlayerID < 64u)
+        {
+            _ = Interlocked.And(ref pendingClearMask, ~(1L << player.PlayerID));
+        }
+
         openMenus[player.PlayerID] = menu;
+        SyncActiveHooks();
         menu.ShowForPlayer(player);
         MenuOpened?.Invoke(this, new MenuManagerEventArgs { Player = player, Menu = menu });
     }
@@ -573,6 +626,7 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
             }
             _ = openMenus.TryRemove(kvp.Key, out _);
         });
+        SyncActiveHooks();
     }
 
     private void CloseMenuForPlayerInternal( IPlayer player, IMenuAPI menu, bool reopenParent )
@@ -600,6 +654,14 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
             if (reopenParent && menu.Parent.ParentMenu != null)
             {
                 OpenMenuForPlayer(player, menu.Parent.ParentMenu);
+            }
+            else
+            {
+                if ((uint)player.PlayerID < 64u)
+                {
+                    _ = Interlocked.Or(ref pendingClearMask, 1L << player.PlayerID);
+                }
+                SyncActiveHooks();
             }
         }
     }

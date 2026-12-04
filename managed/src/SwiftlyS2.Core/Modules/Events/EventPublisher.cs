@@ -143,6 +143,9 @@ internal static class EventPublisher
             case CoreEvent.ClientPutInServer:
                 NativeEvents.RegisterOnClientPutInServerCallback((nint)(delegate* unmanaged< int, int, void >)&OnClientPutInServer);
                 break;
+            case CoreEvent.CustomHudClicked:
+                NetMessageDispatcher.AddCustomHudClickedListener();
+                break;
         }
     }
 
@@ -171,6 +174,7 @@ internal static class EventPublisher
             case CoreEvent.EntitySpawned: NativeEvents.RegisterOnEntitySpawnedCallback(0); break;
             case CoreEvent.ClientConnectionEstablished: NativeEvents.RegisterOnClientConnectionEstablishedCallback(0); break;
             case CoreEvent.ClientPutInServer: NativeEvents.RegisterOnClientPutInServerCallback(0); break;
+            case CoreEvent.CustomHudClicked: NetMessageDispatcher.RemoveCustomHudClickedListener(); break;
         }
     }
 

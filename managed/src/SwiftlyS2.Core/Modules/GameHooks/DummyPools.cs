@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.SchemaDefinitions;
 using SwiftlyS2.Shared.GameHooks;
 
@@ -6,46 +7,86 @@ namespace SwiftlyS2.Core.GameHooks;
 
 internal sealed class DummyEntityPool<T> where T : class
 {
+    private const int ThreadLocalCapacity = 64;
+
+    [ThreadStatic]
+    private static T?[]? t_stack;
+
+    [ThreadStatic]
+    private static int t_count;
+
     private readonly ConcurrentQueue<T> _queue = new();
     private readonly Func<T> _factory;
 
-    internal DummyEntityPool( int capacity, Func<T> factory )
+    internal DummyEntityPool( int initialWarmCount, Func<T> factory )
     {
         _factory = factory;
-        for (var i = 0; i < capacity; i++)
+        for (var i = 0; i < initialWarmCount; i++)
             _queue.Enqueue(factory());
     }
 
-    internal T Rent() => _queue.TryDequeue(out var item) ? item : _factory();
-    internal void Return( T item ) => _queue.Enqueue(item);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal T Rent()
+    {
+        var count = t_count;
+        if (count > 0)
+        {
+            var stack = t_stack!;
+            var nextCount = count - 1;
+            var item = stack[nextCount]!;
+            stack[nextCount] = null;
+            t_count = nextCount;
+            return item;
+        }
+
+        return RentSlow();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private T RentSlow() => _queue.TryDequeue(out var item) ? item : _factory();
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void Return( T item )
+    {
+        var stack = t_stack ??= new T?[ThreadLocalCapacity];
+        var count = t_count;
+        if ((uint)count < ThreadLocalCapacity)
+        {
+            stack[count] = item;
+            t_count = count + 1;
+            return;
+        }
+
+        _queue.Enqueue(item);
+    }
 }
 
 internal static partial class GameHooksPublisher
 {
-    private const int DummyPoolSize = 1024;
-    private const int DummyPoolSizeLarge = 16384;
+    private const int WarmPoolSize = 8;
+    private const int WarmUserCmdPoolSize = 64;
 
     private static readonly DummyEntityPool<CPlayerPawnComponentImpl> _pawnComponentPool =
-        new(DummyPoolSize, static () => new CPlayerPawnComponentImpl(0));
+        new(WarmPoolSize, static () => new CPlayerPawnComponentImpl(0));
 
     private static readonly DummyEntityPool<CCSPlayerControllerImpl> _controllerPool =
-        new(DummyPoolSize, static () => new CCSPlayerControllerImpl(0));
+        new(WarmPoolSize, static () => new CCSPlayerControllerImpl(0));
 
     private static readonly DummyEntityPool<CCSPlayerPawnImpl> _pawnPool =
-        new(DummyPoolSize, static () => new CCSPlayerPawnImpl(0));
+        new(WarmPoolSize, static () => new CCSPlayerPawnImpl(0));
 
     private static readonly DummyEntityPool<CEntityIdentityImpl> _entityIdentityPool =
-        new(DummyPoolSize, static () => new CEntityIdentityImpl(0));
+        new(WarmPoolSize, static () => new CEntityIdentityImpl(0));
 
     private static readonly DummyEntityPool<CMoveDataImpl> _moveDataPool =
-        new(DummyPoolSize, static () => new CMoveDataImpl());
+        new(WarmPoolSize, static () => new CMoveDataImpl());
 
     private static readonly DummyEntityPool<CEconItemViewImpl> _econItemViewPool =
-        new(DummyPoolSize, static () => new CEconItemViewImpl(0));
+        new(WarmPoolSize, static () => new CEconItemViewImpl(0));
 
     private static readonly DummyEntityPool<CUserCmd> _userCmdPool =
-        new(DummyPoolSizeLarge, static () => new() { Address = 0 });
+        new(WarmUserCmdPoolSize, static () => new() { Address = 0 });
 
     private static readonly DummyEntityPool<List<IUserCmd>> _usercmdsListPool =
-        new(DummyPoolSize, static () => new(32));
+        new(WarmPoolSize, static () => new(32));
 }

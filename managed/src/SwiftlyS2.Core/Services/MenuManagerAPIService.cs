@@ -14,17 +14,14 @@ internal class MenuManagerAPIService : IDisposable
         this.menuManager = menuManager;
 
         menuManager.Core = core;
-        core.Event.OnClientKeyStateChanged += menuManager.OnClientKeyStateChanged;
         core.Event.OnClientDisconnected += menuManager.OnClientDisconnected;
         core.Event.OnMapUnload += menuManager.OnMapUnload;
-        core.Event.OnTick += menuManager.OnTick;
     }
 
     public void Dispose()
     {
-        core.Event.OnClientKeyStateChanged -= menuManager.OnClientKeyStateChanged;
+        menuManager.UnbindActiveHooks();
         core.Event.OnClientDisconnected -= menuManager.OnClientDisconnected;
         core.Event.OnMapUnload -= menuManager.OnMapUnload;
-        core.Event.OnTick -= menuManager.OnTick;
     }
 }

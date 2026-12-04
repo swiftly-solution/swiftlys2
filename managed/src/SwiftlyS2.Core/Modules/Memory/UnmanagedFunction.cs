@@ -62,7 +62,7 @@ internal class UnmanagedFunction<TDelegate> : UnmanagedFunction, IUnmanagedFunct
 
     public Guid AddHook( Func<Func<TDelegate>, TDelegate> callbackBuilder )
     {
-        var id = _HookManager.AddHook(Address, ( builder ) => callbackBuilder(() => DelegateCache<TDelegate>.Get(builder())));
+        var id = _HookManager.AddHook(Address, callbackBuilder);
         Hooks.Add(id);
         return id;
     }
