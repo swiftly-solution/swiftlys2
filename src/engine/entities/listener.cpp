@@ -89,16 +89,20 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
     PROFILE_FUNCTION();
 
     auto entindex = pEntity->m_pEntity->m_EHandle.GetEntryIndex();
-
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    if (entindex >= 0 && entindex < MAX_EDICTS)
     {
-        auto player = g_pPlayerManager->GetPlayer(i);
-        if (!player) continue;
+        for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+        {
+            auto player = g_pPlayerManager->GetPlayer(i);
+            if (!player) continue;
 
-        auto& transmittingBits = player->GetBlockedTransmittingBits();
-        std::lock_guard lock(transmittingBits.mutex);
+            auto& transmittingBits = player->GetBlockedTransmittingBits();
+            if (transmittingBits.blockedCount.load(std::memory_order_acquire) == 0) continue;
 
-        transmittingBits.Unblock(entindex);
+            std::lock_guard lock(transmittingBits.mutex);
+
+            transmittingBits.Unblock(entindex);
+        }
     }
 
     g_ExtensionEvent.DispatchGameVoid(
