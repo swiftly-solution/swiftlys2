@@ -25,6 +25,7 @@
 #include <memory/hooks/vfunction.h>
 #include <scripting/engine/events.h>
 
+#include <public/game/igamesystem.h>
 #include <public/steamworks/steam_gameserver.h>
 #include <public/tier0/convar.h>
 #include <public/tier0/keyvalues.h>
@@ -32,15 +33,7 @@
 #include <cstdint>
 #include <string>
 
-namespace
-{
-
-struct EventBuildGameSessionManifest
-{
-    void* m_pResourceManifest;
-};
-
-std::string g_CurrentMap;
+static std::string g_CurrentMap;
 
 class CSteamAuthListener
 {
@@ -90,19 +83,19 @@ void CSteamAuthListener::OnValidateAuthTicket(ValidateAuthTicketResponse_t* resp
     }
 }
 
-CSteamAuthListener g_SteamAuthListener;
+static CSteamAuthListener g_SteamAuthListener;
 
-bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry);
-void GameServerSteamAPIActivatedHook(void* pServer);
-void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManifest* pMsg);
-intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, CCommand* pCommand);
+static bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry);
+static void GameServerSteamAPIActivatedHook(void* pServer);
+static void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManifest_t* pMsg);
+static intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, CCommand* pCommand);
 
-VFunctionHook g_LoopInitHook(reinterpret_cast<void*>(LoopInitHook), "engine2", "CLoopModeLevelLoad", "CLoopModeLevelLoad::LoopInit");
-VFunctionHook g_SteamServerAPIActivatedHook(reinterpret_cast<void*>(GameServerSteamAPIActivatedHook), "server", "CSource2Server", "CSource2Server::GameServerSteamAPIActivated");
-VFunctionHook g_BuildGameSessionManifestHook(reinterpret_cast<void*>(BuildGameSessionManifestHook), "server", "CGameRulesGameSystem", "CGameRulesGameSystem::BuildGameSessionManifest");
-FunctionHook g_ExecuteCommandHook(reinterpret_cast<void*>(ExecuteCommandHook), "Cmd_ExecuteCommand");
+static VFunctionHook g_LoopInitHook(reinterpret_cast<void*>(LoopInitHook), "engine2", "CLoopModeLevelLoad", "CLoopModeLevelLoad::LoopInit");
+static VFunctionHook g_SteamServerAPIActivatedHook(reinterpret_cast<void*>(GameServerSteamAPIActivatedHook), "server", "CSource2Server", "CSource2Server::GameServerSteamAPIActivated");
+static VFunctionHook g_BuildGameSessionManifestHook(reinterpret_cast<void*>(BuildGameSessionManifestHook), "server", "CGameRulesGameSystem", "CGameRulesGameSystem::BuildGameSessionManifest");
+static FunctionHook g_ExecuteCommandHook(reinterpret_cast<void*>(ExecuteCommandHook), "Cmd_ExecuteCommand");
 
-bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
+static bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
 {
     PROFILE_FUNCTION();
 
@@ -153,7 +146,7 @@ bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
     return result;
 }
 
-void GameServerSteamAPIActivatedHook(void* pServer)
+static void GameServerSteamAPIActivatedHook(void* pServer)
 {
     PROFILE_FUNCTION();
 
@@ -178,7 +171,7 @@ void GameServerSteamAPIActivatedHook(void* pServer)
     reinterpret_cast<decltype(&GameServerSteamAPIActivatedHook)>(g_SteamServerAPIActivatedHook.GetOriginal())(pServer);
 }
 
-void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManifest* pMsg)
+static void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManifest_t* pMsg)
 {
     reinterpret_cast<decltype(&BuildGameSessionManifestHook)>(g_BuildGameSessionManifestHook.GetOriginal())(_this, pMsg);
 
@@ -206,7 +199,7 @@ void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManifest* pM
     }
 }
 
-intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, CCommand* pCommand)
+static intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, CCommand* pCommand)
 {
     auto orig = reinterpret_cast<decltype(&ExecuteCommandHook)>(g_ExecuteCommandHook.GetOriginal());
     if (!pCommand) [[unlikely]]
@@ -306,8 +299,6 @@ intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, CComman
 
     return result;
 }
-
-} // namespace
 
 void NotifyPlayerSteamAuth(int playerid, uint64_t steam_id, bool authorized, int32_t auth_response)
 {
