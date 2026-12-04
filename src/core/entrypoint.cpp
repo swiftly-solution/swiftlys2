@@ -150,7 +150,9 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
         return false;
     }
 
-    InitializeTraceAPI(GetCorePath());
+    const int profilerLevel = ConfigValueOr<int>("core.ProfilerLevel", 0);
+    if (profilerLevel >= 0)
+        InitializeTraceAPI(GetCorePath());
 
     g_pGameDataManager->GetOffsets()->Load(GetCurrentGame());
     g_pGameDataManager->GetSignatures()->Load(GetCurrentGame());
@@ -238,7 +240,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     s_pluginLoadOrder = ConfigValueOr<std::string>("core.PluginLoadOrder", "");
     s_serverLanguage = ConfigValueOr<std::string>("core.Language", "en");
 
-    g_GlobalState.profilerLevel = ConfigValueOr<int>("core.ProfilerLevel", 0);
+    g_GlobalState.profilerLevel = profilerLevel;
     g_GlobalState.pluginManualLoadState = ConfigValueOr<bool>("core.ManualLoadPlugins", false);
     g_GlobalState.pluginLoadOrder = s_pluginLoadOrder.c_str();
     g_GlobalState.serverLanguage = s_serverLanguage.c_str();

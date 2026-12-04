@@ -104,6 +104,9 @@ void PrintManagedFrames(nlohmann::json& managed_entry, std::vector<Event>& frame
 
 void PrintManaged(std::map<uint32_t, std::vector<Event>>& managedFrames, nlohmann::json& managedArray)
 {
+    if (!g_pTracer)
+        return;
+
     for (auto& [thread_id, frames] : managedFrames)
     {
         managedArray.push_back({

@@ -331,7 +331,25 @@ internal class CoreCommandService
             return;
         }
 
-        switch (args[1].Trim().ToLower())
+        var subCommand = args[1].Trim().ToLower();
+        if (GlobalState.ProfilerLevel < 0)
+        {
+            if (subCommand == "status")
+            {
+                logger.LogInformation("Profiler is completely disabled (ProfilerLevel = {Level} in core.jsonc).", GlobalState.ProfilerLevel);
+            }
+            else if (subCommand is "enable" or "disable" or "save")
+            {
+                logger.LogWarning("The profiler is completely disabled because ProfilerLevel is set to {Level} in core.jsonc. Set ProfilerLevel to 0 (or 1) and restart the server to use it.", GlobalState.ProfilerLevel);
+            }
+            else
+            {
+                logger.LogWarning("Unknown command");
+            }
+            return;
+        }
+
+        switch (subCommand)
         {
             case "enable":
                 NativeTracer.StartProfiling();

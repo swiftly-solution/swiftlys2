@@ -123,7 +123,9 @@ static bool windowsDumpCallback(const wchar_t* dumpPath, const wchar_t* minidump
     std::string dmpFolder = StringTight(dumpPath);
     ConsoleLogger_FlushForCrash();
 
-    auto managedSnapshot = g_pTracer->TakeCrashSnapshot();
+    std::map<uint32_t, std::vector<Event>> managedSnapshot;
+    if (g_pTracer)
+        managedSnapshot = g_pTracer->TakeCrashSnapshot();
 
     std::string mdmpId = StringTight(minidump_id);
     std::string mdmpPath = std::format("{}\\{}.dmp", dmpFolder, mdmpId);
