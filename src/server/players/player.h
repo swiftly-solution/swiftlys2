@@ -24,12 +24,16 @@
 #include <public/game/igameevents.h>
 #include <public/tier0/recipientfilter.h>
 
+#include <atomic>
 #include <chrono>
 #include <mutex>
 #include <optional>
 #include <string>
 
+extern std::atomic<uint64_t> g_CustomVoicePlayerMask;
+
 void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& message, std::optional<int> team);
+void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask);
 
 class CPlayer : public IPlayer
 {
@@ -69,9 +73,27 @@ public:
     virtual void ClearRenderMenuCenterText() override;
     virtual bool HasMenuShown() override;
 
+    /** Non-virtual hot-path accessors **/
+    void ThinkFast(bool hasKeyStateListeners);
+    void SyncButtonsSnapshot() noexcept;
+    void RefreshCustomVoiceState() noexcept;
+
+    BlockedTransmitInfo& GetBlockedTransmittingBitsFast() noexcept { return m_bvBlockedTransmittingEntities; }
+    VoiceFlagValue GetVoiceFlagsFast() const noexcept { return m_uVoiceFlags; }
+    ListenOverride GetListenOverrideFast(int targetid) const noexcept
+    {
+        return static_cast<uint32_t>(targetid) < 66u ? m_uListenMap[targetid] : ListenOverride::Listen_Default;
+    }
+    bool IsSelfMutedFast(int targetid) const noexcept
+    {
+        return static_cast<uint32_t>(targetid) < 64u && m_bvSelfMutes.IsBitSet(targetid);
+    }
+    int ReadTeamNumFast() noexcept;
+
 private:
     void UpdateCenterMessage();
     void UpdateButtons();
+    uint64_t ReadCurrentButtonsMask() noexcept;
     void EnsureCenterMessageEvent();
 
     enum class SteamAuthState : uint8_t
@@ -92,8 +114,16 @@ private:
     BlockedTransmitInfo m_bvBlockedTransmittingEntities = {};
     uint64_t m_uPressedButtons = 0;
 
+    std::atomic<bool> m_bHasCenterDisplay{false};
+    std::atomic<bool> m_bHasCenterMessage{false};
+    std::atomic<uint64_t> m_centerMenuVersion{0};
+    uint64_t m_appliedCenterMenuVersion = 0;
+    uint32_t m_uCenterKeepaliveTicks = 0;
+    bool m_bCenterContentDirty = false;
+    bool m_bCenterEventNeedsInit = true;
     std::chrono::steady_clock::time_point m_centerMessageEndTime;
     std::string m_sCenterMessageText;
+    std::string m_sCenterMenuScratch;
     IGameEvent* m_pCenterMessageEvent = nullptr;
 
     std::mutex m_centerMenuMutex;

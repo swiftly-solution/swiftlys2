@@ -21,6 +21,8 @@
 
 #include <api/extension/sw_extension.h>
 
+#include <ankerl/unordered_dense.h>
+
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -29,7 +31,6 @@
 #include <memory>
 #include <string>
 #include <string_view>
-#include <unordered_map>
 #include <vector>
 
 class CEntityIdentity;
@@ -137,40 +138,17 @@ private:
     struct StringHash
     {
         using is_transparent = void;
+        using is_avalanching = void;
 
         size_t operator()(std::string_view sv) const noexcept
         {
-            return std::hash<std::string_view>{}(sv);
+            return ankerl::unordered_dense::hash<std::string_view>{}(sv);
         }
 
         size_t operator()(const std::string& s) const noexcept
         {
-            return std::hash<std::string_view>{}(s);
+            return ankerl::unordered_dense::hash<std::string_view>{}(s);
         }
-    };
-
-    class FlatAddrSlotMap
-    {
-    public:
-        FlatAddrSlotMap();
-
-        void Clear() noexcept;
-        void InsertOrAssign(uintptr_t addr, uint16_t slot);
-        void Erase(uintptr_t addr) noexcept;
-        [[nodiscard]] bool Find(uintptr_t addr, uint16_t* slot_out) const noexcept;
-
-    private:
-        struct Entry
-        {
-            uintptr_t addr = 0;
-            uint16_t slot = 0;
-        };
-
-        void Rehash(size_t new_cap);
-
-        std::vector<Entry> m_Table;
-        size_t m_Mask = 0;
-        size_t m_Size = 0;
     };
 
     enum class IterMatchKind : uint8_t
@@ -231,8 +209,8 @@ private:
     uint64_t m_ChunkMask = 0;
     std::array<std::unique_ptr<EntityChunkMeta>, kMaxChunks> m_Chunks{};
     std::deque<DesignerBucket> m_Buckets;
-    std::unordered_map<std::string, uint16_t, StringHash, std::equal_to<>> m_BucketByName;
-    FlatAddrSlotMap m_AddrToSlot;
+    ankerl::unordered_dense::map<std::string, uint16_t, StringHash, std::equal_to<>> m_BucketByName;
+    ankerl::unordered_dense::map<uintptr_t, uint16_t> m_AddrToSlot;
 
     bool m_SchemaOffsetsResolved = false;
     uint32_t m_InstanceEntityOffset = 0;

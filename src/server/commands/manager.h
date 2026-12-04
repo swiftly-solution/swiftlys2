@@ -24,8 +24,9 @@
 
 #include <public/tier0/convar.h>
 
+#include <ankerl/unordered_dense.h>
+
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 class CServerCommands : public IServerCommands
@@ -52,8 +53,8 @@ private:
     void LoadPrefixes();
 
     std::shared_mutex m_mtxCommands;
-    std::unordered_map<std::string, ConCommand*> m_commands;
-    std::unordered_map<uint64_t, std::string> m_commandNames;
+    ankerl::unordered_dense::map<std::string, ConCommand*> m_commands;
+    ankerl::unordered_dense::map<uint64_t, std::string> m_commandNames;
     uint64_t m_lastCommandId = 0;
 
     CommandHandler m_commandHandler;

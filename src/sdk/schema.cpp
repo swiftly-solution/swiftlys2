@@ -30,24 +30,35 @@
 
 #include <public/entity2/entityclass.h>
 
-constexpr uint64_t CBaseEntity_m_nSubclassID = SchemaFieldHash("CBaseEntity", "m_nSubclassID");
+static constexpr uint64_t CBaseEntity_m_nSubclassID = SchemaFieldHash("CBaseEntity", "m_nSubclassID");
 
-std::optional<SchemaField> CSDKSchema::FindField(uint64_t uHash) const
+void CSDKSchema::InsertField(uint64_t uHash, const SchemaField& field)
 {
-    PROFILE_FUNCTION();
-
-    auto it = m_fields.find(uHash);
-    if (it == m_fields.end()) return std::nullopt;
-    return it->second;
+    if (m_fields.try_emplace(uHash, field).second && field.m_nStateChangedOffset != -1)
+    {
+        ++m_networkVarCount;
+    }
 }
 
-std::optional<int32_t> CSDKSchema::FindStateChangedIndex(void* pVtable) const
+void CSDKSchema::InsertVtableOffset(void* pVtable, int32_t offset)
 {
-    PROFILE_FUNCTION();
+    if (!pVtable) return;
+    m_vtableOffsets.try_emplace(pVtable, offset);
+}
 
-    auto it = m_networkVarStateChangedOffsets.find(pVtable);
-    if (it == m_networkVarStateChangedOffsets.end()) return std::nullopt;
-    return it->second;
+const SchemaField* CSDKSchema::FindFieldPtr(uint64_t uHash) const noexcept
+{
+    auto it = m_fields.find(uHash);
+    return it != m_fields.end() ? &it->second : nullptr;
+}
+
+int32_t CSDKSchema::FindStateChangedIndexFast(void* pVtable) const noexcept
+{
+    if (!pVtable) [[unlikely]]
+        return -1;
+
+    auto it = m_vtableOffsets.find(pVtable);
+    return it != m_vtableOffsets.end() ? it->second : -1;
 }
 
 void CSDKSchema::Load()
@@ -57,7 +68,8 @@ void CSDKSchema::Load()
     g_pLogger->Info("SDK", "Loading SDK classes and network var vtables...\n");
 
     m_fields.clear();
-    m_networkVarStateChangedOffsets.clear();
+    m_vtableOffsets.clear();
+    m_networkVarCount = 0;
 
     std::vector<ISchemaSystemTypeScope*> scopes{ g_pGameSchemaSystem->GlobalTypeScope() };
     for (int i = 0; i < g_pGameSchemaSystem->m_TypeScopes.GetNumStrings(); i++)
@@ -77,6 +89,7 @@ void CSDKSchema::Load()
     }
 
     m_fields.reserve(fieldCount);
+    m_vtableOffsets.reserve(4096);
 
     for (auto scope : scopes)
     {
@@ -88,9 +101,7 @@ void CSDKSchema::Load()
     }
 
     g_pLogger->Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
-
-    const auto networkVarFields = std::ranges::count_if(m_fields, [](const auto& entry) { return entry.second.m_nStateChangedOffset != -1; });
-    g_pLogger->Info("SDK", std::format("Loaded {} network var fields.\n", networkVarFields));
+    g_pLogger->Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
 
     g_pGameSchemaSystem->PrintSchemaStats("");
 }
@@ -101,10 +112,10 @@ void CSDKSchema::SetStateChanged(void* pEntity, uint64_t uHash)
 
     if (pEntity == nullptr) return;
 
-    auto fieldInfo = FindField(uHash);
-    if (!fieldInfo) return;
+    const SchemaField* fieldPtr = FindFieldPtr(uHash);
+    if (!fieldPtr) return;
 
-    const SchemaField& field = *fieldInfo;
+    const SchemaField& field = *fieldPtr;
 
     if (field.m_nStateChangedOffset != -1) {
         // This slot belongs to the embedded field's vtable. Its thunk adds the
@@ -117,9 +128,9 @@ void CSDKSchema::SetStateChanged(void* pEntity, uint64_t uHash)
     if (field.m_bHasVtable) {
         // A nested schema handle can itself point at a NetworkVar subclass,
         // e.g. fogparams_t inside CFogController. Use its actual runtime vtable.
-        auto stateChanged = FindStateChangedIndex(*reinterpret_cast<void**>(pEntity));
-        if (stateChanged.has_value()) {
-            reinterpret_cast<NetworkVar*>(pEntity)->StateChanged(*stateChanged, NetworkStateChangedData(field.m_uOffset));
+        const int32_t stateChanged = FindStateChangedIndexFast(*reinterpret_cast<void**>(pEntity));
+        if (stateChanged != -1) {
+            reinterpret_cast<NetworkVar*>(pEntity)->StateChanged(stateChanged, NetworkStateChangedData(field.m_uOffset));
             return;
         }
     }
@@ -146,8 +157,8 @@ int32_t CSDKSchema::GetOffset(uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    auto field = FindField(uHash);
-    return field.has_value() ? static_cast<int32_t>(field->m_uOffset) : -1;
+    const SchemaField* field = FindFieldPtr(uHash);
+    return field ? static_cast<int32_t>(field->m_uOffset) : -1;
 }
 
 void* CSDKSchema::GetPropPtr(void* pEntity, const char* sClassName, const char* sMemberName)
@@ -163,7 +174,7 @@ void* CSDKSchema::GetPropPtr(void* pEntity, uint64_t uHash)
 
     if (pEntity == nullptr) return nullptr;
 
-    auto field = FindField(uHash);
+    const SchemaField* field = FindFieldPtr(uHash);
     if (!field) return nullptr;
 
     return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pEntity) + field->m_uOffset);

@@ -86,6 +86,21 @@ public:
         }
     }
 
+    uint64_t GetQWordUnchecked(int qword) const noexcept
+    {
+        return m_uData[qword];
+    }
+
+    void ClearQWordUnchecked(int qword) noexcept
+    {
+        m_uData[qword] = 0ULL;
+    }
+
+    void MaskOutQWordUnchecked(int qword, uint64_t mask) noexcept
+    {
+        m_uData[qword] &= ~mask;
+    }
+
 private:
     enum
     {

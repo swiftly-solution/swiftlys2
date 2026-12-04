@@ -84,6 +84,10 @@ void CrashReporterOnTickLinux()
 {
     PROFILE_FUNCTION();
 
+    static uint32_t s_TickCounter = 0;
+    if ((s_TickCounter++ & 63u) != 0) [[likely]]
+        return;
+
     bool signalChanged = false;
     struct sigaction oact;
 

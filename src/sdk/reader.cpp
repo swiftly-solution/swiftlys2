@@ -21,12 +21,13 @@
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
 
+#include <cstring>
 #include <format>
 #include <span>
 #include <string>
 #include <string_view>
 
-constexpr std::string_view kChainEntityField = "__m_pChainEntity";
+static constexpr std::string_view kChainEntityField = "__m_pChainEntity";
 
 static bool IsStandardLayoutClass(const SchemaClassInfoData_t* classData)
 {
@@ -89,7 +90,9 @@ void CSDKSchema::ReadClasses(CSchemaType_DeclaredClass* declClass)
         .m_bHasVtable = g_pS2BinLib->FindVtable("server", classInfo->m_pName, &classVtable) == 0,
     };
 
-    std::string networkVarName;
+    char networkVarBuf[256] = "NetworkVar_";
+    constexpr size_t kPrefixLen = 11;
+    std::string networkVarOverflow;
 
     for (const auto& field : std::span(classInfo->m_pFields, classInfo->m_nNumFields))
     {
@@ -98,15 +101,28 @@ void CSDKSchema::ReadClasses(CSchemaType_DeclaredClass* declClass)
 
         void* vtable = nullptr;
         uint64_t index = 0;
-        networkVarName = std::format("NetworkVar_{}", field.m_pName);
+        const char* fieldName = field.m_pName ? field.m_pName : "";
+        const size_t fieldLen = std::strlen(fieldName);
+        const char* networkVarCStr = nullptr;
+        if (kPrefixLen + fieldLen < sizeof(networkVarBuf)) [[likely]]
+        {
+            std::memcpy(networkVarBuf + kPrefixLen, fieldName, fieldLen + 1);
+            networkVarCStr = networkVarBuf;
+        }
+        else
+        {
+            networkVarOverflow.assign("NetworkVar_");
+            networkVarOverflow.append(fieldName, fieldLen);
+            networkVarCStr = networkVarOverflow.c_str();
+        }
 
-        if (g_pS2BinLib->FindVtableNested2("server", classInfo->m_pName, networkVarName.c_str(), &vtable) == 0 &&
+        if (g_pS2BinLib->FindVtableNested2("server", classInfo->m_pName, networkVarCStr, &vtable) == 0 &&
             g_pS2BinLib->FindNetworkvarVtableStatechanged(reinterpret_cast<uint64_t>(vtable), &index) == 0)
         {
             info.m_nStateChangedOffset = static_cast<int32_t>(index);
-            m_networkVarStateChangedOffsets.try_emplace(vtable, info.m_nStateChangedOffset);
+            InsertVtableOffset(vtable, info.m_nStateChangedOffset);
         }
 
-        m_fields.try_emplace(classHash | hash_32_fnv1a_const(field.m_pName), info);
+        InsertField(classHash | hash_32_fnv1a_const(fieldName), info);
     }
 }

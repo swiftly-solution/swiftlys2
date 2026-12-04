@@ -112,141 +112,6 @@ static bool MatchGlobLinear(const char* s, size_t s_len, const char* p, size_t p
     return pi == p_len;
 }
 
-static size_t HashAddr(uintptr_t addr, size_t mask) noexcept
-{
-    const uint64_t mixed = static_cast<uint64_t>(addr) * 11400714819323198485ULL;
-    return static_cast<size_t>((mixed ^ (mixed >> 32)) & mask);
-}
-
-ExtensionEntityManager::FlatAddrSlotMap::FlatAddrSlotMap()
-{
-    m_Table.resize(kInitialAddrMapCap);
-    m_Mask = kInitialAddrMapCap - 1;
-    m_Size = 0;
-}
-
-void ExtensionEntityManager::FlatAddrSlotMap::Clear() noexcept
-{
-    std::memset(m_Table.data(), 0, m_Table.size() * sizeof(Entry));
-    m_Size = 0;
-}
-
-void ExtensionEntityManager::FlatAddrSlotMap::Rehash(size_t new_cap)
-{
-    std::vector<Entry> old_table = std::move(m_Table);
-    m_Table.assign(new_cap, Entry{});
-    m_Mask = new_cap - 1;
-    m_Size = 0;
-
-    for (const Entry& e : old_table)
-    {
-        if (e.addr != 0)
-        {
-            InsertOrAssign(e.addr, e.slot);
-        }
-    }
-}
-
-void ExtensionEntityManager::FlatAddrSlotMap::InsertOrAssign(uintptr_t addr, uint16_t slot)
-{
-    if (addr == 0) [[unlikely]]
-    {
-        return;
-    }
-
-    if ((m_Size + 1) * 10 >= m_Table.size() * 7) [[unlikely]]
-    {
-        Rehash(m_Table.size() * 2);
-    }
-
-    size_t idx = HashAddr(addr, m_Mask);
-    for (;;)
-    {
-        if (m_Table[idx].addr == 0)
-        {
-            m_Table[idx].addr = addr;
-            m_Table[idx].slot = slot;
-            ++m_Size;
-            return;
-        }
-        if (m_Table[idx].addr == addr)
-        {
-            m_Table[idx].slot = slot;
-            return;
-        }
-        idx = (idx + 1) & m_Mask;
-    }
-}
-
-void ExtensionEntityManager::FlatAddrSlotMap::Erase(uintptr_t addr) noexcept
-{
-    if (addr == 0 || m_Size == 0)
-    {
-        return;
-    }
-
-    size_t idx = HashAddr(addr, m_Mask);
-    for (;;)
-    {
-        if (m_Table[idx].addr == 0)
-        {
-            return;
-        }
-        if (m_Table[idx].addr == addr)
-        {
-            break;
-        }
-        idx = (idx + 1) & m_Mask;
-    }
-
-    // Backward-shift deletion (zero tombstones)
-    size_t empty = idx;
-    size_t cur = (idx + 1) & m_Mask;
-    while (m_Table[cur].addr != 0)
-    {
-        const size_t ideal = HashAddr(m_Table[cur].addr, m_Mask);
-        const bool should_move = (cur > empty)
-            ? (ideal <= empty || ideal > cur)
-            : (ideal <= empty && ideal > cur);
-        if (should_move)
-        {
-            m_Table[empty] = m_Table[cur];
-            empty = cur;
-        }
-        cur = (cur + 1) & m_Mask;
-    }
-
-    m_Table[empty] = Entry{};
-    --m_Size;
-}
-
-bool ExtensionEntityManager::FlatAddrSlotMap::Find(uintptr_t addr, uint16_t* slot_out) const noexcept
-{
-    if (addr == 0 || m_Size == 0)
-    {
-        return false;
-    }
-
-    size_t idx = HashAddr(addr, m_Mask);
-    for (;;)
-    {
-        const uintptr_t cur_addr = m_Table[idx].addr;
-        if (cur_addr == addr)
-        {
-            if (slot_out)
-            {
-                *slot_out = m_Table[idx].slot;
-            }
-            return true;
-        }
-        if (cur_addr == 0)
-        {
-            return false;
-        }
-        idx = (idx + 1) & m_Mask;
-    }
-}
-
 ExtensionEntityManager::ExtensionEntityManager()
     : m_InstanceEntityOffset(0),
       m_IdentityNameOffset(static_cast<uint32_t>(offsetof(CEntityIdentity, m_name))),
@@ -255,6 +120,7 @@ ExtensionEntityManager::ExtensionEntityManager()
 {
     static_assert(sizeof(IterState) == sizeof(sw_entity_iter_00001));
     static_assert(alignof(IterState) == alignof(sw_entity_iter_00001));
+    m_AddrToSlot.reserve(kInitialAddrMapCap);
 }
 
 ExtensionEntityManager::~ExtensionEntityManager()
@@ -424,11 +290,12 @@ const CEntityIdentity* ExtensionEntityManager::ResolveTrackedMetadataEntity(
         return nullptr;
     }
 
-    uint16_t slot = 0;
-    if (!m_AddrToSlot.Find(reinterpret_cast<uintptr_t>(entity), &slot))
+    auto it = m_AddrToSlot.find(reinterpret_cast<uintptr_t>(entity));
+    if (it == m_AddrToSlot.end())
     {
         return nullptr;
     }
+    const uint16_t slot = it->second;
 
     const CEntityIdentity* ident = GetIdentityAtSlot(slot);
     if (!ident || ReadInstance(ident) != entity)
@@ -552,7 +419,7 @@ void ExtensionEntityManager::RegisterIdentityAtSlot(
         }
         if (meta.instance_addr[offset] != 0 && meta.instance_addr[offset] != new_addr)
         {
-            m_AddrToSlot.Erase(meta.instance_addr[offset]);
+            m_AddrToSlot.erase(meta.instance_addr[offset]);
         }
     }
 
@@ -567,14 +434,17 @@ void ExtensionEntityManager::RegisterIdentityAtSlot(
     m_ChunkMask |= (1ULL << chunk);
 
     SetBucketBit(bucket_idx, chunk, word, bit);
-    m_AddrToSlot.InsertOrAssign(new_addr, static_cast<uint16_t>(slot));
+    if (new_addr != 0)
+    {
+        m_AddrToSlot.insert_or_assign(new_addr, static_cast<uint16_t>(slot));
+    }
 }
 
 void ExtensionEntityManager::UnregisterSlot(uint32_t slot, uintptr_t instance_addr) noexcept
 {
     if (instance_addr != 0)
     {
-        m_AddrToSlot.Erase(instance_addr);
+        m_AddrToSlot.erase(instance_addr);
     }
 
     if (slot >= kMaxTotalSlots)
@@ -610,7 +480,7 @@ void ExtensionEntityManager::UnregisterSlot(uint32_t slot, uintptr_t instance_ad
     meta.designer_ptr[offset] = nullptr;
     if (meta.instance_addr[offset] != 0 && meta.instance_addr[offset] != instance_addr)
     {
-        m_AddrToSlot.Erase(meta.instance_addr[offset]);
+        m_AddrToSlot.erase(meta.instance_addr[offset]);
     }
     meta.instance_addr[offset] = 0;
 
@@ -658,7 +528,7 @@ void ExtensionEntityManager::SyncFromEntitySystem(CEntitySystem* entity_system)
             }
         }
     }
-    m_AddrToSlot.Clear();
+    m_AddrToSlot.clear();
 
     if (!m_EntitySystem)
     {
@@ -731,11 +601,10 @@ void ExtensionEntityManager::OnEntityDeleted(CEntityInstance* entity)
         return;
     }
 
-    uint16_t tracked_slot = 0;
     const uintptr_t addr = reinterpret_cast<uintptr_t>(entity);
-    if (m_AddrToSlot.Find(addr, &tracked_slot))
+    if (auto it = m_AddrToSlot.find(addr); it != m_AddrToSlot.end())
     {
-        UnregisterSlot(tracked_slot, addr);
+        UnregisterSlot(it->second, addr);
         return;
     }
 
@@ -767,7 +636,7 @@ void ExtensionEntityManager::Shutdown()
     }
     m_Buckets.clear();
     m_BucketByName.clear();
-    m_AddrToSlot.Clear();
+    m_AddrToSlot.clear();
     m_CachedGameRulesProxyHandle = SW_INVALID_ENTITY_HANDLE;
     m_GameRulesOffset = -2;
 }

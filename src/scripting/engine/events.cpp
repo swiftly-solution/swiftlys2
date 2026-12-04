@@ -20,6 +20,7 @@
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
 #include <scripting/engine/events.h>
+#include <server/players/manager.h>
 
 DEFINE_EVENT(g_pOnGameTickCallback, void, bool, bool, bool) = nullptr;
 DEFINE_EVENT(g_pOnClientConnectCallback, bool, int, uint64_t, uint8_t) = nullptr;
@@ -74,7 +75,12 @@ void Bridge_Events_RegisterOnClientKeyStateChangedCallback(void* callback)
 {
     PROFILE_FUNCTION();
 
+    const bool wasNull = (g_pOnClientKeyStateChangedCallback == nullptr);
     g_pOnClientKeyStateChangedCallback = reinterpret_cast<decltype(g_pOnClientKeyStateChangedCallback)>(callback);
+    if (wasNull && callback != nullptr)
+    {
+        g_PlayerManager.SyncAllPlayerButtons();
+    }
 }
 
 void Bridge_Events_RegisterOnClientPutInServerCallback(void* callback)

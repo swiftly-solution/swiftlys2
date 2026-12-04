@@ -20,6 +20,7 @@
 #define src_api_server_players_player_h
 
 #include <atomic>
+#include <bit>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -45,30 +46,82 @@ enum MessageType : uint8_t
     CenterHTML = 100,
 };
 
+extern std::atomic<uint64_t> g_BlockedTransmitPlayerMask;
+
 struct BlockedTransmitInfo
 {
+    static_assert(MAX_EDICTS == 16384, "BlockedTransmitInfo summaryMask assumes MAX_EDICTS == 16384");
+
     CBitVector<MAX_EDICTS> blockedTransmitBits;
+    uint64_t summaryMask[4] = {};
     std::mutex mutex;
     std::atomic<int> blockedCount{0};
+    int ownerSlot = -1;
 
     void Block(int entityidx)
     {
+        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
         if (blockedTransmitBits.IsBitSet(entityidx)) return;
-        blockedCount.fetch_add(1, std::memory_order_release);
         blockedTransmitBits.Set(entityidx);
+        const int qword = entityidx >> 6;
+        summaryMask[qword >> 6] |= (1ULL << (qword & 63));
+        const int prev = blockedCount.fetch_add(1, std::memory_order_release);
+        if (prev == 0 && static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_or(1ULL << ownerSlot, std::memory_order_release);
+        }
     }
 
     void Unblock(int entityidx)
     {
+        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
         if (!blockedTransmitBits.IsBitSet(entityidx)) return;
         blockedTransmitBits.Clear(entityidx);
-        blockedCount.fetch_sub(1, std::memory_order_release);
+        const int qword = entityidx >> 6;
+        if (blockedTransmitBits.GetQWordUnchecked(qword) == 0ULL)
+        {
+            summaryMask[qword >> 6] &= ~(1ULL << (qword & 63));
+        }
+        const int prev = blockedCount.fetch_sub(1, std::memory_order_release);
+        if (prev == 1 && static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
+        }
     }
 
     void UnblockAll()
     {
-        blockedTransmitBits.ClearAll();
+        for (int s = 0; s < 4; ++s)
+        {
+            uint64_t m = summaryMask[s];
+            while (m != 0)
+            {
+                const int bit = std::countr_zero(m);
+                m &= (m - 1ULL);
+                blockedTransmitBits.ClearQWordUnchecked((s << 6) + bit);
+            }
+            summaryMask[s] = 0ULL;
+        }
         blockedCount.store(0, std::memory_order_release);
+        if (static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
+        }
+    }
+
+    void FilterFast(CBitVector<MAX_EDICTS>& target) const noexcept
+    {
+        for (int s = 0; s < 4; ++s)
+        {
+            uint64_t m = summaryMask[s];
+            while (m != 0)
+            {
+                const int bit = std::countr_zero(m);
+                m &= (m - 1ULL);
+                const int qword = (s << 6) + bit;
+                target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
+            }
+        }
     }
 };
 

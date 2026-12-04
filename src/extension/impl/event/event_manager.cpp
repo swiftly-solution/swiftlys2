@@ -20,6 +20,8 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <scripting/engine/events.h>
+#include <server/players/manager.h>
 
 #include <algorithm>
 #include <limits>
@@ -462,6 +464,11 @@ void ExtensionEventManager::CollectRetiredSnapshots()
 
 void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
 {
+    if (kind == ExtensionEventKind::ClientKeyStateChanged && g_pOnClientKeyStateChangedCallback == nullptr)
+    {
+        g_PlayerManager.SyncAllPlayerButtons();
+    }
+
     if (static_cast<size_t>(kind) < kGameThreadEventCount)
     {
         return;

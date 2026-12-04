@@ -24,6 +24,9 @@
 #include <public/tier0/platform.h>
 #include <public/steamworks/isteamclient.h>
 #include <public/steamworks/isteamgameserver.h>
+#include <server/players/manager.h>
+
+#include <bit>
 
 static constexpr double UPDATE_INTERVAL_SECONDS = 5.0;
 
@@ -39,18 +42,24 @@ static void GameFrame(void* _this, bool simulate, bool first, bool last)
     static double nextUpdate = 0.0;
 
     double curtime = Plat_FloatTime();
-    if (curtime < nextUpdate) return;
+    if (curtime < nextUpdate) [[likely]] return;
     nextUpdate = curtime + UPDATE_INTERVAL_SECONDS;
+
+    uint64_t activeMask = g_PlayerManager.GetActiveMask();
+    if (activeMask == 0) return;
 
     auto steamGameServer = SteamGameServer();
     if (!steamGameServer) return;
 
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    while (activeMask != 0)
     {
+        const int i = std::countr_zero(activeMask);
+        activeMask &= (activeMask - 1ULL);
+
         auto steamid = g_pGameEngine->GetClientSteamID(i);
         if (!steamid) continue;
 
-        auto* player = g_pPlayerManager->GetPlayer(i);
+        auto* player = g_PlayerManager.GetPlayerFast(i);
         if (!player || !player->GetController()) continue;
 
         steamGameServer->BUpdateUserData(*steamid, player->GetName(), player->GetKills());

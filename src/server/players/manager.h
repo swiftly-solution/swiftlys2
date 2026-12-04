@@ -28,6 +28,7 @@
 #include <public/steamworks/steamclientpublic.h>
 
 #include <array>
+#include <atomic>
 #include <optional>
 
 class CPlayerManager : public IPlayerManager
@@ -46,8 +47,25 @@ public:
 
     virtual void SendMsg(MessageType type, const std::string& message, int duration) override;
 
+    CPlayer* GetPlayerFast(int playerid) noexcept
+    {
+        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
+        auto& slot = m_players[playerid];
+        return slot ? &*slot : nullptr;
+    }
+
+    uint64_t GetActiveMask() const noexcept
+    {
+        return m_activeMask.load(std::memory_order_acquire);
+    }
+
+    void SyncAllPlayerButtons() noexcept;
+
 private:
     std::array<std::optional<CPlayer>, MAX_PLAYERS> m_players;
+    std::atomic<uint64_t> m_activeMask{0};
 };
+
+extern CPlayerManager g_PlayerManager;
 
 #endif

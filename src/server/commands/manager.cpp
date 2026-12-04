@@ -367,6 +367,18 @@ static std::string GetChatText(const CCommand& args)
     return std::string(text);
 }
 
+static bool IsAsciiCaseInsensitiveEqual(const char* str, const char* lowerLiteral) noexcept
+{
+    if (!str) return false;
+    while (*lowerLiteral != '\0')
+    {
+        unsigned char c = static_cast<unsigned char>(*str++);
+        if (c >= 'A' && c <= 'Z') c = static_cast<unsigned char>(c + ('a' - 'A'));
+        if (c != static_cast<unsigned char>(*lowerLiteral++)) return false;
+    }
+    return *str == '\0';
+}
+
 void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext& ctx, const CCommand& args)
 {
     PROFILE_FUNCTION();
@@ -383,9 +395,9 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
             return;
         }
 
-        const std::string command = str_tolower(args.Arg(0));
-        const bool isTeamSay = command == "say_team";
-        if (isTeamSay || command == "say")
+        const char* arg0 = args.Arg(0);
+        const bool isTeamSay = IsAsciiCaseInsensitiveEqual(arg0, "say_team");
+        if (isTeamSay || IsAsciiCaseInsensitiveEqual(arg0, "say"))
         {
             if (!g_pPlayerManager->GetPlayer(playerid))
             {

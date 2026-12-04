@@ -21,6 +21,7 @@
 
 #include <api/scripting/scripting.h>
 
+#include <cstddef>
 #include <string>
 
 class CScriptingAPI : public IScriptingAPI
@@ -34,6 +35,7 @@ const int MAX_NATIVE_FUNCTIONS = 1024;
 extern NativeFunction g_NativeFunctions[MAX_NATIVE_FUNCTIONS];
 extern int g_NativeFunctionCount;
 
+char* Bridge_CopyString(const char* value, size_t len, int* size);
 char* Bridge_CopyString(const std::string& value, int* size);
 char* Bridge_CopyString(const char* value, int* size);
 

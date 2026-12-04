@@ -25,9 +25,10 @@
 #include <public/entity2/entityinstance.h>
 #include <public/schemasystem/schemasystem.h>
 
+#include <ankerl/unordered_dense.h>
+
 #include <cstdint>
 #include <optional>
-#include <unordered_map>
 
 struct SchemaField
 {
@@ -36,11 +37,6 @@ struct SchemaField
     int32_t m_nStateChangedOffset = -1;
     bool m_bIsStruct = false;
     bool m_bHasVtable = false;
-};
-
-struct IdentityHasher64
-{
-    std::size_t operator()(uint64_t key) const noexcept { return static_cast<std::size_t>(key); }
 };
 
 class CSDKSchema : public ISDKSchema
@@ -60,14 +56,18 @@ public:
 
     virtual void Load() override;
 
+    const SchemaField* FindFieldPtr(uint64_t uHash) const noexcept;
+
 private:
     void ReadClasses(CSchemaType_DeclaredClass* declClass);
 
-    std::optional<SchemaField> FindField(uint64_t uHash) const;
-    std::optional<int32_t> FindStateChangedIndex(void* pVtable) const;
+    void InsertField(uint64_t uHash, const SchemaField& field);
+    void InsertVtableOffset(void* pVtable, int32_t offset);
+    int32_t FindStateChangedIndexFast(void* pVtable) const noexcept;
 
-    std::unordered_map<uint64_t, SchemaField, IdentityHasher64> m_fields;
-    std::unordered_map<void*, int32_t> m_networkVarStateChangedOffsets;
+    ankerl::unordered_dense::map<uint64_t, SchemaField> m_fields;
+    ankerl::unordered_dense::map<void*, int32_t> m_vtableOffsets;
+    size_t m_networkVarCount = 0;
 };
 
 class NetworkVar {

@@ -20,6 +20,8 @@
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
 
+#include <cstring>
+
 NativeFunction g_NativeFunctions[MAX_NATIVE_FUNCTIONS];
 int g_NativeFunctionCount = 0;
 
@@ -35,22 +37,36 @@ int CScriptingAPI::GetNativeFunctionsCount() {
     return g_NativeFunctionCount;
 }
 
+char* Bridge_CopyString(const char* value, size_t len, int* size)
+{
+    PROFILE_FUNCTION();
+
+    const int outSize = static_cast<int>(len);
+    *size = outSize;
+
+    char* out = static_cast<char*>(g_pMemoryAllocator->Alloc(static_cast<uint64_t>(outSize) + 1));
+    if (outSize > 0 && value != nullptr)
+    {
+        std::memcpy(out, value, len);
+    }
+    out[outSize] = '\0';
+    return out;
+}
+
 char* Bridge_CopyString(const std::string& value, int* size)
 {
     PROFILE_FUNCTION();
 
-    int outSize = static_cast<int>(value.size());
-    *size = outSize;
-
-    char* out = (char*)g_pMemoryAllocator->Alloc(outSize + 1);
-    g_pMemoryAllocator->Copy(out, (void*)value.c_str(), outSize);
-    out[outSize] = '\0';
-    return out;
+    return Bridge_CopyString(value.data(), value.size(), size);
 }
 
 char* Bridge_CopyString(const char* value, int* size)
 {
     PROFILE_FUNCTION();
 
-    return Bridge_CopyString(std::string(value ? value : ""), size);
+    if (!value || value[0] == '\0')
+    {
+        return Bridge_CopyString("", 0, size);
+    }
+    return Bridge_CopyString(value, std::strlen(value), size);
 }
