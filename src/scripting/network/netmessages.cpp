@@ -28,6 +28,7 @@
 #include <ankerl/unordered_dense.h>
 
 #include <atomic>
+#include <climits>
 #include <cstdint>
 #include <cstring>
 #include <string_view>
@@ -513,28 +514,6 @@ void Bridge_NetMessages_AddString(void* pmsg, const char* fieldName, const char*
     msg->GetReflection()->AddString(msg, field, value);
 }
 
-int Bridge_NetMessages_GetBytes(uint8_t* out, void* pmsg, const char* fieldName, int index)
-{
-    PROFILE_FUNCTION();
-
-    google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
-
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
-    if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
-        return 0;
-
-    const google::protobuf::Reflection* reflection = msg->GetReflection();
-    std::string scratch;
-    const std::string& ref = index >= 0
-        ? reflection->GetRepeatedStringReference(*msg, field, index, &scratch)
-        : reflection->GetStringReference(*msg, field, &scratch);
-    if (out != nullptr && !ref.empty())
-    {
-        std::memcpy(out, ref.data(), ref.size());
-    }
-    return static_cast<int>(ref.size());
-}
-
 int Bridge_NetMessages_GetBytesFast(uint8_t* out, int capacity, void* pmsg, const char* fieldName, int index)
 {
     PROFILE_FUNCTION();
@@ -556,6 +535,11 @@ int Bridge_NetMessages_GetBytesFast(uint8_t* out, int capacity, void* pmsg, cons
         std::memcpy(out, ref.data(), static_cast<size_t>(len));
     }
     return len;
+}
+
+int Bridge_NetMessages_GetBytes(uint8_t* out, void* pmsg, const char* fieldName, int index)
+{
+    return Bridge_NetMessages_GetBytesFast(out, INT_MAX, pmsg, fieldName, index);
 }
 
 void Bridge_NetMessages_SetBytes(void* pmsg, const char* fieldName, int index, char* value, int valueLength)

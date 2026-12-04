@@ -49,36 +49,10 @@ internal static class Schema
         0xCD91F68467ECC1E7, // CEconEntity.m_nFallbackStatTrak
     }.ToFrozenSet();
 
-    private static readonly ulong[] dangerousBloom = BuildDangerousBloom();
-
-    private static ulong[] BuildDangerousBloom()
-    {
-        var bloom = new ulong[4]; // 256-bit 2-hash Bloom filter
-        foreach (var h in dangerousFields)
-        {
-            var b1 = (int)(((h ^ (h >> 32)) * 0x9E3779B97F4A7C15UL) >> 56);
-            var b2 = (int)(((h ^ (h >> 29)) * 0xBF58476D1CE4E5B9UL) >> 56);
-            bloom[b1 >> 6] |= 1UL << (b1 & 63);
-            bloom[b2 >> 6] |= 1UL << (b2 & 63);
-        }
-        return bloom;
-    }
-
     public static bool isFollowingServerGuidelines = GlobalState.IsFollowingServerGuidelines;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static bool IsDangerousField( ulong hash )
-    {
-        var b1 = (int)(((hash ^ (hash >> 32)) * 0x9E3779B97F4A7C15UL) >> 56);
-        if ((dangerousBloom[b1 >> 6] & (1UL << (b1 & 63))) == 0)
-            return false;
-
-        var b2 = (int)(((hash ^ (hash >> 29)) * 0xBF58476D1CE4E5B9UL) >> 56);
-        if ((dangerousBloom[b2 >> 6] & (1UL << (b2 & 63))) == 0)
-            return false;
-
-        return dangerousFields.Contains(hash);
-    }
+    private static bool IsDangerousField( ulong hash ) => dangerousFields.Contains(hash);
 
     [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]

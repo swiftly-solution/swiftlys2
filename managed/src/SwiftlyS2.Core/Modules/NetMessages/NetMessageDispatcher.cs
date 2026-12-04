@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Natives;
@@ -17,32 +18,10 @@ internal static class NetMessageDispatcher
 {
     private const int CustomHudClickedId = (int)ECstrike15UserMessages.CS_UM_CustomHudClicked;
 
-    private readonly struct DispatchSlot( int msgId, NetMessageHookCallback[] callbacks )
-    {
-        public readonly int MsgId = msgId;
-        public readonly NetMessageHookCallback[] Callbacks = callbacks;
-        public readonly bool Occupied = true;
-    }
-
-    private sealed class SnapshotTable( DispatchSlot[] slots, int mask )
-    {
-        public readonly DispatchSlot[] Slots = slots;
-        public readonly int Mask = mask;
-    }
-
     private static readonly Dictionary<int, List<NetMessageHookCallback>>[] buckets = CreateBuckets();
-    private static readonly SnapshotTable[] snapshots = CreateInitialSnapshots();
+    private static readonly FrozenDictionary<int, NetMessageHookCallback[]>[] snapshots = CreateInitialSnapshots();
     private static readonly Lock writeLock = new();
     private static int customHudEventRefCount;
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static int MixId( int id )
-    {
-        var x = (uint)id;
-        x ^= x >> 16;
-        x *= 0x85EBCA6Bu;
-        return (int)(x ^ (x >> 13));
-    }
 
     internal static void Initialize()
     {
@@ -130,42 +109,19 @@ internal static class NetMessageDispatcher
     private static void RebuildSnapshotLocked( int typeIdx )
     {
         var map = buckets[typeIdx];
-        var cap = 16;
-        while (cap < map.Count * 2)
-            cap <<= 1;
+        var next = map.Count == 0
+            ? FrozenDictionary<int, NetMessageHookCallback[]>.Empty
+            : map.ToFrozenDictionary(static kv => kv.Key, static kv => kv.Value.ToArray());
 
-        var slots = new DispatchSlot[cap];
-        var mask = cap - 1;
-        foreach (var (msgId, list) in map)
-        {
-            var idx = MixId(msgId) & mask;
-            while (slots[idx].Occupied)
-            {
-                idx = (idx + 1) & mask;
-            }
-            slots[idx] = new DispatchSlot(msgId, [.. list]);
-        }
-
-        Volatile.Write(ref snapshots[typeIdx], new SnapshotTable(slots, mask));
+        Volatile.Write(ref snapshots[typeIdx], next);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static NetMessageHookCallback[]? FindCallbacks( NetMessageHookType type, int msgId )
     {
-        var table = Volatile.Read(ref snapshots[(int)type]);
-        var slots = table.Slots;
-        var mask = table.Mask;
-        var idx = MixId(msgId) & mask;
-
-        for (; ; )
-        {
-            ref readonly var slot = ref slots[idx];
-            if (!slot.Occupied)
-                return null;
-            if (slot.MsgId == msgId)
-                return slot.Callbacks;
-            idx = (idx + 1) & mask;
-        }
+        return Volatile.Read(ref snapshots[(int)type]).TryGetValue(msgId, out var callbacks)
+            ? callbacks
+            : null;
     }
 
     internal static int DispatchClientMessage( int playerId, int msgId, nint pMessage )
@@ -264,14 +220,10 @@ internal static class NetMessageDispatcher
         return maps;
     }
 
-    private static SnapshotTable[] CreateInitialSnapshots()
+    private static FrozenDictionary<int, NetMessageHookCallback[]>[] CreateInitialSnapshots()
     {
-        var tables = new SnapshotTable[Enum.GetValues<NetMessageHookType>().Length];
-        for (var i = 0; i < tables.Length; i++)
-        {
-            tables[i] = new SnapshotTable(new DispatchSlot[16], 15);
-        }
-
+        var tables = new FrozenDictionary<int, NetMessageHookCallback[]>[Enum.GetValues<NetMessageHookType>().Length];
+        Array.Fill(tables, FrozenDictionary<int, NetMessageHookCallback[]>.Empty);
         return tables;
     }
 }

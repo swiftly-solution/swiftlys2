@@ -289,15 +289,8 @@ std::optional<int> CPlayer::GetTeam()
 {
     PROFILE_FUNCTION();
 
-    void* controller = GetController();
-    if (!controller)
-        return std::nullopt;
-
-    const auto& offs = GetPlayerOffsets();
-    if (offs.teamNum < 0)
-        return std::nullopt;
-
-    return *reinterpret_cast<const int*>(static_cast<const uint8_t*>(controller) + offs.teamNum);
+    const int team = ReadTeamNum();
+    return team >= 0 ? std::optional<int>(team) : std::nullopt;
 }
 
 int32_t CPlayer::GetKills()
@@ -456,47 +449,38 @@ void CPlayer::UpdateCenterMessage()
     SendGameEvent(m_pCenterMessageEvent);
 }
 
-uint64_t CPlayer::ReadCurrentButtonsMask() noexcept
+bool CPlayer::TryReadCurrentButtonsMask(uint64_t& outMask) noexcept
 {
     void* pawn = GetPawn();
     if (!pawn)
-        return 0;
+        return false;
 
     const auto& offs = GetPlayerOffsets();
     if (offs.movementServices < 0 || offs.buttons < 0 || offs.buttonStates < 0)
-        return 0;
+        return false;
 
     void* movementServices = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(pawn) + offs.movementServices);
     if (!movementServices)
-        return 0;
+        return false;
 
     const uint8_t* buttons = static_cast<const uint8_t*>(movementServices) + offs.buttons;
-    return *reinterpret_cast<const uint64_t*>(buttons + offs.buttonStates);
+    outMask = *reinterpret_cast<const uint64_t*>(buttons + offs.buttonStates);
+    return true;
 }
 
 void CPlayer::SyncButtonsSnapshot() noexcept
 {
-    m_uPressedButtons = ReadCurrentButtonsMask();
+    uint64_t mask = 0;
+    m_uPressedButtons = TryReadCurrentButtonsMask(mask) ? mask : 0;
 }
 
 void CPlayer::UpdateButtons()
 {
     PROFILE_FUNCTION();
 
-    void* pawn = GetPawn();
-    if (!pawn)
+    uint64_t newButtons = 0;
+    if (!TryReadCurrentButtonsMask(newButtons))
         return;
-
-    const auto& offs = GetPlayerOffsets();
-    if (offs.movementServices < 0 || offs.buttons < 0 || offs.buttonStates < 0)
-        return;
-
-    void* movementServices = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(pawn) + offs.movementServices);
-    if (!movementServices)
-        return;
-
-    const uint8_t* buttons = static_cast<const uint8_t*>(movementServices) + offs.buttons;
-    const uint64_t newButtons = *reinterpret_cast<const uint64_t*>(buttons + offs.buttonStates);
     if (newButtons == m_uPressedButtons) [[likely]]
         return;
 

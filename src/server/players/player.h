@@ -53,10 +53,10 @@ extern std::atomic<uint64_t> g_CustomVoicePlayerMask;
 
 struct BlockedTransmitInfo
 {
-    static_assert(MAX_EDICTS == 16384, "BlockedTransmitInfo summaryMask assumes MAX_EDICTS == 16384");
+    static constexpr int NUM_QWORDS = (MAX_EDICTS + 63) >> 6;
 
     CBitVector<MAX_EDICTS> blockedTransmitBits;
-    uint64_t summaryMask[4] = {};
+    CBitVector<NUM_QWORDS> activeQWords;
     std::mutex mutex;
     std::atomic<int> blockedCount{0};
     int ownerSlot = -1;
@@ -66,8 +66,7 @@ struct BlockedTransmitInfo
         if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
         if (blockedTransmitBits.IsBitSet(entityidx)) return;
         blockedTransmitBits.Set(entityidx);
-        const int qword = entityidx >> 6;
-        summaryMask[qword >> 6] |= (1ULL << (qword & 63));
+        activeQWords.Set(entityidx >> 6);
         const int prev = blockedCount.fetch_add(1, std::memory_order_release);
         if (prev == 0 && static_cast<uint32_t>(ownerSlot) < 64u)
         {
@@ -83,7 +82,7 @@ struct BlockedTransmitInfo
         const int qword = entityidx >> 6;
         if (blockedTransmitBits.GetQWordUnchecked(qword) == 0ULL)
         {
-            summaryMask[qword >> 6] &= ~(1ULL << (qword & 63));
+            activeQWords.Clear(qword);
         }
         const int prev = blockedCount.fetch_sub(1, std::memory_order_release);
         if (prev == 1 && static_cast<uint32_t>(ownerSlot) < 64u)
@@ -94,17 +93,10 @@ struct BlockedTransmitInfo
 
     void UnblockAll()
     {
-        for (int s = 0; s < 4; ++s)
-        {
-            uint64_t m = summaryMask[s];
-            while (m != 0)
-            {
-                const int bit = std::countr_zero(m);
-                m &= (m - 1ULL);
-                blockedTransmitBits.ClearQWordUnchecked((s << 6) + bit);
-            }
-            summaryMask[s] = 0ULL;
-        }
+        activeQWords.ForEachSetBit([this](int qword) {
+            blockedTransmitBits.ClearQWordUnchecked(qword);
+        });
+        activeQWords.ClearAll();
         blockedCount.store(0, std::memory_order_release);
         if (static_cast<uint32_t>(ownerSlot) < 64u)
         {
@@ -114,17 +106,9 @@ struct BlockedTransmitInfo
 
     void Filter(CBitVector<MAX_EDICTS>& target) const noexcept
     {
-        for (int s = 0; s < 4; ++s)
-        {
-            uint64_t m = summaryMask[s];
-            while (m != 0)
-            {
-                const int bit = std::countr_zero(m);
-                m &= (m - 1ULL);
-                const int qword = (s << 6) + bit;
-                target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
-            }
-        }
+        activeQWords.ForEachSetBit([&](int qword) {
+            target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
+        });
     }
 };
 
@@ -190,7 +174,7 @@ public:
 private:
     void UpdateCenterMessage();
     void UpdateButtons();
-    uint64_t ReadCurrentButtonsMask() noexcept;
+    bool TryReadCurrentButtonsMask(uint64_t& outMask) noexcept;
     void EnsureCenterMessageEvent();
 
     enum class SteamAuthState : uint8_t

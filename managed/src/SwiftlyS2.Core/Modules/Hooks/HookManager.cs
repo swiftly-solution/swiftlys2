@@ -1,6 +1,4 @@
 using System.Collections.Concurrent;
-using System.Reflection;
-using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using Spectre.Console;
@@ -81,7 +79,7 @@ internal class HookManager
                     {
                         nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
                     }
-                    cachedNextDelegate = CreateCalliBridge(nextNode.BuiltPointer);
+                    cachedNextDelegate = DelegateCache<TDelegate>.Get(nextNode.BuiltPointer);
                 }
 
                 var directTarget = cachedNextDelegate!;
@@ -111,39 +109,6 @@ internal class HookManager
 
             result = null;
             return false;
-        }
-
-        private static TDelegate CreateCalliBridge( nint targetPtr )
-        {
-            var invoke = typeof(TDelegate).GetMethod("Invoke")!;
-            var parms = invoke.GetParameters();
-            var paramTypes = new Type[parms.Length];
-            for (var i = 0; i < parms.Length; i++)
-            {
-                paramTypes[i] = parms[i].ParameterType;
-            }
-
-            var attr = typeof(TDelegate).GetCustomAttribute<UnmanagedFunctionPointerAttribute>();
-            var callConv = attr?.CallingConvention ?? CallingConvention.Winapi;
-
-            var dm = new DynamicMethod(
-                "SwHookCalliBridge",
-                invoke.ReturnType,
-                paramTypes,
-                typeof(HookManager).Module,
-                skipVisibility: true);
-
-            var il = dm.GetILGenerator();
-            for (var i = 0; i < paramTypes.Length; i++)
-            {
-                il.Emit(OpCodes.Ldarg, i);
-            }
-            il.Emit(OpCodes.Ldc_I8, (long)targetPtr);
-            il.Emit(OpCodes.Conv_I);
-            il.EmitCalli(OpCodes.Calli, callConv, invoke.ReturnType, paramTypes);
-            il.Emit(OpCodes.Ret);
-
-            return dm.CreateDelegate<TDelegate>();
         }
     }
 

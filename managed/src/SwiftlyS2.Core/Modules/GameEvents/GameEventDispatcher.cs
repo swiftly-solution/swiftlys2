@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared.Misc;
@@ -16,32 +17,11 @@ internal static class GameEventDispatcher
         public List<GameEventCallback> Post { get; } = [];
     }
 
-    private readonly struct DispatchSlot( uint hash, GameEventCallback[] pre, GameEventCallback[] post )
-    {
-        public readonly uint Hash = hash;
-        public readonly GameEventCallback[] Pre = pre;
-        public readonly GameEventCallback[] Post = post;
-        public readonly bool Occupied = true;
-    }
-
-    private sealed class SnapshotTable( DispatchSlot[] slots, int mask )
-    {
-        public readonly DispatchSlot[] Slots = slots;
-        public readonly int Mask = mask;
-    }
+    private readonly record struct EventDispatchEntry( GameEventCallback[] Pre, GameEventCallback[] Post );
 
     private static readonly Dictionary<uint, EventBucket> buckets = [];
     private static readonly Lock writeLock = new();
-    private static volatile SnapshotTable snapshot = new(new DispatchSlot[16], 15);
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static int MixHash( uint h )
-    {
-        h ^= h >> 16;
-        h *= 0x85EBCA6Bu;
-        h ^= h >> 13;
-        return (int)h;
-    }
+    private static volatile FrozenDictionary<uint, EventDispatchEntry> snapshot = FrozenDictionary<uint, EventDispatchEntry>.Empty;
 
     internal static void Register( GameEventCallback callback )
     {
@@ -104,43 +84,23 @@ internal static class GameEventDispatcher
 
     private static void RebuildSnapshotLocked()
     {
-        var cap = 16;
-        while (cap < buckets.Count * 2)
-            cap <<= 1;
-
-        var slots = new DispatchSlot[cap];
-        var mask = cap - 1;
-
-        foreach (var (hash, bucket) in buckets)
+        if (buckets.Count == 0)
         {
-            var idx = MixHash(hash) & mask;
-            while (slots[idx].Occupied)
-            {
-                idx = (idx + 1) & mask;
-            }
-            slots[idx] = new DispatchSlot(hash, [.. bucket.Pre], [.. bucket.Post]);
+            snapshot = FrozenDictionary<uint, EventDispatchEntry>.Empty;
+            return;
         }
 
-        snapshot = new SnapshotTable(slots, mask);
+        snapshot = buckets.ToFrozenDictionary(
+            static kv => kv.Key,
+            static kv => new EventDispatchEntry([.. kv.Value.Pre], [.. kv.Value.Post]));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static GameEventCallback[]? FindCallbacks( uint hash, bool pre )
     {
-        var table = snapshot;
-        var slots = table.Slots;
-        var mask = table.Mask;
-        var idx = MixHash(hash) & mask;
-
-        for (; ; )
-        {
-            ref readonly var slot = ref slots[idx];
-            if (!slot.Occupied)
-                return null;
-            if (slot.Hash == hash)
-                return pre ? slot.Pre : slot.Post;
-            idx = (idx + 1) & mask;
-        }
+        return snapshot.TryGetValue(hash, out var entry)
+            ? (pre ? entry.Pre : entry.Post)
+            : null;
     }
 
     internal static int DispatchPre( uint hash, nint pEvent, nint pDontBroadcast ) =>

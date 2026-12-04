@@ -20,6 +20,7 @@
 #define src_utils_bitvec_h
 
 #include <algorithm>
+#include <bit>
 #include <cstdint>
 #include <iterator>
 
@@ -100,6 +101,21 @@ public:
     void MaskOutQWordUnchecked(int qword, uint64_t mask) noexcept
     {
         m_uData[qword] &= ~mask;
+    }
+
+    template<typename Fn>
+    void ForEachSetBit(Fn&& fn) const noexcept
+    {
+        for (int q = 0; q < NUM_QWORDS; ++q)
+        {
+            uint64_t m = m_uData[q];
+            while (m != 0)
+            {
+                const int bit = std::countr_zero(m);
+                m &= (m - 1ULL);
+                fn((q << 6) + bit);
+            }
+        }
     }
 
 private:
