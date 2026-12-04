@@ -31,7 +31,7 @@ internal class Player : IPlayer, IDisposable
     private CSteamID _steamID;
     internal Language _language = TranslationService.ServerLanguage;
 
-    private readonly Atomic<bool> isAuthorized = new(false);
+    private readonly Atomic<int> authState = new(0);
 
     public Player( int pid, ulong unauthorizedSteamID )
     {
@@ -45,7 +45,8 @@ internal class Player : IPlayer, IDisposable
 
     internal void ChangeAuthorizationState( bool authorized )
     {
-        if (isAuthorized.Exchange(authorized) == authorized) return;
+        var nextState = authorized ? 1 : 2;
+        if (authState.Exchange(nextState) == nextState) return;
 
         if (authorized) EventPublisher.OnClientSteamAuthorize(Slot);
         else EventPublisher.OnClientSteamAuthorizeFail(Slot);
@@ -72,7 +73,7 @@ internal class Player : IPlayer, IDisposable
     public bool IsAuthorized {
         get {
             ThrowIfDisposed();
-            return isAuthorized.Load();
+            return authState.Load() == 1;
         }
     }
 

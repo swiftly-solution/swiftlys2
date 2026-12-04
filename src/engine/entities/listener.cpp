@@ -20,6 +20,8 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
+#include <extension/impl/entity/entity_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
 #include <mutex>
@@ -30,6 +32,16 @@ void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::EntitySpawned,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_spawned_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnEntitySpawnedCallback)
         g_pOnEntitySpawnedCallback(pEntity);
 }
@@ -38,6 +50,16 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::EntityParentChanged,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_parent_changed_00001_fn>(e.fn)(pEntity, pNewParent, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnEntityParentChangedCallback)
         g_pOnEntityParentChangedCallback(pEntity, pNewParent);
 }
@@ -45,6 +67,18 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
 void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
+
+    g_ExtensionEntity.OnEntityCreated(pEntity);
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::EntityCreated,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_created_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
 
     if (g_pOnEntityCreatedCallback)
         g_pOnEntityCreatedCallback(pEntity);
@@ -55,18 +89,34 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
     PROFILE_FUNCTION();
 
     auto entindex = pEntity->m_pEntity->m_EHandle.GetEntryIndex();
-
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    if (entindex >= 0 && entindex < MAX_EDICTS)
     {
-        auto player = g_pPlayerManager->GetPlayer(i);
-        if (!player) continue;
+        for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+        {
+            auto player = g_pPlayerManager->GetPlayer(i);
+            if (!player) continue;
 
-        auto& transmittingBits = player->GetBlockedTransmittingBits();
-        std::lock_guard lock(transmittingBits.mutex);
+            auto& transmittingBits = player->GetBlockedTransmittingBits();
+            if (transmittingBits.blockedCount.load(std::memory_order_acquire) == 0) continue;
 
-        transmittingBits.Unblock(entindex);
+            std::lock_guard lock(transmittingBits.mutex);
+
+            transmittingBits.Unblock(entindex);
+        }
     }
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::EntityDeleted,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_entity_deleted_00001_fn>(e.fn)(pEntity, e.user_data);
+            }
+        }
+    );
 
     if (g_pOnEntityDeletedCallback)
         g_pOnEntityDeletedCallback(pEntity);
+
+    g_ExtensionEntity.OnEntityDeleted(pEntity);
 }

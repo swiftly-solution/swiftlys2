@@ -1,6 +1,9 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Spectre.Console;
 using SwiftlyS2.Shared.Misc;
+using SwiftlyS2.Shared.Natives;
+using SwiftlyS2.Shared.SteamAPI;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Commands;
 using SwiftlyS2.Core.GameEvents;
@@ -110,6 +113,36 @@ internal static class EventPublisher
             case CoreEvent.ConCommandCreated:
                 nativeListenerIds[(int)kind] = NativeConvars.AddConCommandCreatedListener((nint)(delegate* unmanaged< nint, void >)&OnConCommandCreated);
                 break;
+            case CoreEvent.ClientKeyStateChanged:
+                NativeEvents.RegisterOnClientKeyStateChangedCallback((nint)(delegate* unmanaged< int, GameButtons, byte, void >)&OnClientKeyStateChanged);
+                break;
+            case CoreEvent.CommandExecuteHook:
+                NativeEvents.RegisterOnCommandExecuteCallback((nint)(delegate* unmanaged< nint, int, int >)&OnCommandExecute);
+                break;
+            case CoreEvent.ClientVoice:
+                NativeEvents.RegisterOnClientVoiceCallback((nint)(delegate* unmanaged< int, void >)&OnClientVoice);
+                break;
+            case CoreEvent.ClientSettingsChanged:
+                NativeEvents.RegisterOnClientSettingsChangedCallback((nint)(delegate* unmanaged< int, void >)&OnClientSettingsChanged);
+                break;
+            case CoreEvent.PrecacheResource:
+                NativeEvents.RegisterOnPrecacheResourceCallback((nint)(delegate* unmanaged< nint, void >)&OnPrecacheResource);
+                break;
+            case CoreEvent.StartupServer:
+                NativeEvents.RegisterOnStartupServerCallback((nint)(delegate* unmanaged< void >)&OnStartupServer);
+                break;
+            case CoreEvent.EntityParentChanged:
+                NativeEvents.RegisterOnEntityParentChangedCallback((nint)(delegate* unmanaged< nint, nint, void >)&OnEntityParentChanged);
+                break;
+            case CoreEvent.EntitySpawned:
+                NativeEvents.RegisterOnEntitySpawnedCallback((nint)(delegate* unmanaged< nint, void >)&OnEntitySpawned);
+                break;
+            case CoreEvent.ClientConnectionEstablished:
+                NativeEvents.RegisterOnClientConnectionEstablishedCallback((nint)(delegate* unmanaged< int, void >)&OnClientConnectionEstablished);
+                break;
+            case CoreEvent.ClientPutInServer:
+                NativeEvents.RegisterOnClientPutInServerCallback((nint)(delegate* unmanaged< int, int, void >)&OnClientPutInServer);
+                break;
         }
     }
 
@@ -128,6 +161,16 @@ internal static class EventPublisher
             case CoreEvent.ConVarValueChanged: NativeConvars.RemoveGlobalChangeListener(id); break;
             case CoreEvent.ConVarCreated: NativeConvars.RemoveConvarCreatedListener(id); break;
             case CoreEvent.ConCommandCreated: NativeConvars.RemoveConCommandCreatedListener(id); break;
+            case CoreEvent.ClientKeyStateChanged: NativeEvents.RegisterOnClientKeyStateChangedCallback(0); break;
+            case CoreEvent.CommandExecuteHook: NativeEvents.RegisterOnCommandExecuteCallback(0); break;
+            case CoreEvent.ClientVoice: NativeEvents.RegisterOnClientVoiceCallback(0); break;
+            case CoreEvent.ClientSettingsChanged: NativeEvents.RegisterOnClientSettingsChangedCallback(0); break;
+            case CoreEvent.PrecacheResource: NativeEvents.RegisterOnPrecacheResourceCallback(0); break;
+            case CoreEvent.StartupServer: NativeEvents.RegisterOnStartupServerCallback(0); break;
+            case CoreEvent.EntityParentChanged: NativeEvents.RegisterOnEntityParentChangedCallback(0); break;
+            case CoreEvent.EntitySpawned: NativeEvents.RegisterOnEntitySpawnedCallback(0); break;
+            case CoreEvent.ClientConnectionEstablished: NativeEvents.RegisterOnClientConnectionEstablishedCallback(0); break;
+            case CoreEvent.ClientPutInServer: NativeEvents.RegisterOnClientPutInServerCallback(0); break;
         }
     }
 
@@ -144,16 +187,14 @@ internal static class EventPublisher
         {
             NativeEvents.RegisterOnGameTickCallback((nint)(delegate* unmanaged< byte, byte, byte, void >)&OnTick);
             NativeEvents.RegisterOnPreworldUpdateCallback((nint)(delegate* unmanaged< byte, void >)&OnPreworldUpdate);
-            NativeEvents.RegisterOnClientConnectCallback((nint)(delegate* unmanaged< int, ulong, byte >)&OnClientConnected);
-            NativeEvents.RegisterOnClientConnectionEstablishedCallback((nint)(delegate* unmanaged< int, byte, void >)&OnClientConnectionEstablished);
+            NativeEvents.RegisterOnClientConnectCallback((nint)(delegate* unmanaged< int, ulong, byte, byte >)&OnClientConnected);
             NativeEvents.RegisterOnClientDisconnectCallback((nint)(delegate* unmanaged< int, int, void >)&OnClientDisconnected);
-            NativeEvents.RegisterOnClientKeyStateChangedCallback((nint)(delegate* unmanaged< int, GameButtons, byte, void >)&OnClientKeyStateChanged);
-            NativeEvents.RegisterOnClientPutInServerCallback((nint)(delegate* unmanaged< int, int, byte, void >)&OnClientPutInServer);
+            NativeEvents.RegisterOnClientSteamAuthorizeCallback((nint)(delegate* unmanaged< int, byte, void >)&OnClientSteamAuthorizeDispatch);
             NativeEvents.RegisterOnEntityCreatedCallback((nint)(delegate* unmanaged< nint, void >)&OnEntityCreated);
             NativeEvents.RegisterOnEntityDeletedCallback((nint)(delegate* unmanaged< nint, void >)&OnEntityDeleted);
-            NativeEvents.RegisterOnEntityParentChangedCallback((nint)(delegate* unmanaged< nint, nint, void >)&OnEntityParentChanged);
-            NativeEvents.RegisterOnEntitySpawnedCallback((nint)(delegate* unmanaged< nint, void >)&OnEntitySpawned);
-            NativeEvents.RegisterOnStartupServerCallback((nint)(delegate* unmanaged< void >)&OnStartupServer);
+            NativeEvents.RegisterOnMapLoadCallback((nint)(delegate* unmanaged< nint, nint, void >)&OnMapLoadDispatch);
+            NativeEvents.RegisterOnMapUnloadCallback((nint)(delegate* unmanaged< nint, void >)&OnMapUnloadDispatch);
+            NativeEvents.RegisterOnSteamAPIActivatedCallback((nint)(delegate* unmanaged< void >)&OnSteamAPIActivatedDispatch);
             _ = NativeConvars.AddQueryClientCvarCallback((nint)(delegate* unmanaged< int, nint, nint, void >)&ConVarQueryCallback);
             NativeCommands.SetCommandHandler((nint)(delegate* unmanaged< nint, int, nint, nint, nint, byte, void >)&OnCommandDispatch);
             NativeNetMessages.SetNetMessageServerHook((nint)(delegate* unmanaged< nint, int, nint, int >)&OnNetMessageServerDispatch);
@@ -389,33 +430,50 @@ internal static class EventPublisher
     }
 
     [UnmanagedCallersOnly]
-    public static byte OnClientConnected( int playerId, ulong unauthorizedSteamID )
+    public static byte OnClientConnected( int playerId, ulong unauthorizedSteamID, byte extHookResult )
     {
         try
         {
             PlayerManagerService.RegisterPlayerObject(playerId, unauthorizedSteamID);
 
-            var subs = Router.Get(CoreEvent.ClientConnected);
-            if (subs.Length == 0) return 1;
-
-            OnClientConnectedEvent @event = new() { PlayerId = playerId };
-            foreach (var sub in subs)
+            if (extHookResult == (byte)HookResult.Handled)
             {
-                sub.InvokeOnClientConnected(ref @event);
+                return 1;
+            }
 
-                if (@event.Result == HookResult.Handled)
+            var subs = Router.Get(CoreEvent.ClientConnected);
+            if (subs.Length > 0)
+            {
+                OnClientConnectedEvent @event = new() { PlayerId = playerId };
+                foreach (var sub in subs)
                 {
-                    return 1;
+                    sub.InvokeOnClientConnected(ref @event);
+
+                    if (@event.Result == HookResult.Handled)
+                    {
+                        if (extHookResult == (byte)HookResult.CancelOriginal)
+                        {
+                            PlayerManagerService.UnregisterPlayerObject(playerId);
+                            return 0;
+                        }
+                        return 1;
+                    }
+
+                    if (@event.Result == HookResult.Stop)
+                    {
+                        PlayerManagerService.UnregisterPlayerObject(playerId);
+                        return 0;
+                    }
                 }
 
-                if (@event.Result == HookResult.Stop)
+                if (@event.Result == HookResult.CancelOriginal)
                 {
                     PlayerManagerService.UnregisterPlayerObject(playerId);
                     return 0;
                 }
             }
 
-            if (@event.Result == HookResult.CancelOriginal)
+            if (extHookResult == (byte)HookResult.CancelOriginal)
             {
                 PlayerManagerService.UnregisterPlayerObject(playerId);
                 return 0;
@@ -426,21 +484,20 @@ internal static class EventPublisher
         catch (Exception e)
         {
             Report(e);
+            if (extHookResult == (byte)HookResult.CancelOriginal)
+            {
+                PlayerManagerService.UnregisterPlayerObject(playerId);
+                return 0;
+            }
             return 1;
         }
     }
 
     [UnmanagedCallersOnly]
-    public static void OnClientConnectionEstablished( int playerId, byte isAuthorized )
+    public static void OnClientConnectionEstablished( int playerId )
     {
         try
         {
-            if (isAuthorized != 0)
-            {
-                var playerObject = PlayerManagerService.GetPlayerObject(playerId);
-                if(playerObject != null) playerObject.ChangeAuthorizationState(true);
-            }
-
             var subs = Router.Get(CoreEvent.ClientConnectionEstablished);
             if (subs.Length == 0) return;
 
@@ -499,12 +556,10 @@ internal static class EventPublisher
     }
 
     [UnmanagedCallersOnly]
-    public static void OnClientPutInServer( int playerId, int clientKind, byte isAuthorized )
+    public static void OnClientPutInServer( int playerId, int clientKind )
     {
         try
         {
-            if (isAuthorized != 0) PlayerManagerService.GetPlayerObject(playerId)?.ChangeAuthorizationState(true);
-
             var subs = Router.Get(CoreEvent.ClientPutInServer);
             if (subs.Length == 0) return;
 
@@ -513,6 +568,19 @@ internal static class EventPublisher
                 Kind = (ClientKind)clientKind
             };
             foreach (var sub in subs) sub.InvokeOnClientPutInServer(ref @event);
+        }
+        catch (Exception e)
+        {
+            Report(e);
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static void OnClientSteamAuthorizeDispatch( int playerId, byte authorized )
+    {
+        try
+        {
+            PlayerManagerService.GetPlayerObject(playerId)?.ChangeAuthorizationState(authorized != 0);
         }
         catch (Exception e)
         {
@@ -630,6 +698,20 @@ internal static class EventPublisher
         }
     }
 
+    [UnmanagedCallersOnly]
+    public static void OnMapLoadDispatch( nint mapNamePtr, nint workshopIdPtr )
+    {
+        try
+        {
+            EngineService.CurrentWorkshopId.Store(StringAlloc.CreateCSharpString(workshopIdPtr));
+            OnMapLoad(StringAlloc.CreateCSharpString(mapNamePtr));
+        }
+        catch (Exception e)
+        {
+            Report(e);
+        }
+    }
+
     public static void OnMapLoad( string mapName )
     {
         try
@@ -648,6 +730,12 @@ internal static class EventPublisher
         }
     }
 
+    [UnmanagedCallersOnly]
+    public static void OnClientVoice( int playerId )
+    {
+        InvokeOnClientVoice(playerId);
+    }
+
     public static void InvokeOnClientVoice( int playerId )
     {
         var subs = Router.Get(CoreEvent.ClientVoice);
@@ -664,6 +752,12 @@ internal static class EventPublisher
         }
     }
 
+    [UnmanagedCallersOnly]
+    public static void OnClientSettingsChanged( int playerId )
+    {
+        InvokeOnClientSettingsChanged(playerId);
+    }
+
     public static void InvokeOnClientSettingsChanged( int playerId )
     {
         var subs = Router.Get(CoreEvent.ClientSettingsChanged);
@@ -673,6 +767,19 @@ internal static class EventPublisher
         {
             OnClientSettingsChangedEvent @event = new() { PlayerId = playerId };
             foreach (var sub in subs) sub.InvokeOnClientSettingsChanged(ref @event);
+        }
+        catch (Exception e)
+        {
+            Report(e);
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static void OnMapUnloadDispatch( nint mapNamePtr )
+    {
+        try
+        {
+            OnMapUnload(StringAlloc.CreateCSharpString(mapNamePtr));
         }
         catch (Exception e)
         {
@@ -734,6 +841,7 @@ internal static class EventPublisher
         }
     }
 
+    [UnmanagedCallersOnly]
     public static void OnPrecacheResource( nint pResourceManifest )
     {
         var subs = Router.Get(CoreEvent.PrecacheResource);
@@ -805,6 +913,25 @@ internal static class EventPublisher
         }
     }
 
+    [UnmanagedCallersOnly]
+    public static void OnSteamAPIActivatedDispatch()
+    {
+        try
+        {
+            if (!CSteamGameServerAPIContext.Init())
+            {
+                AnsiConsole.MarkupLine("[red]Failed to initialize Steamworks GameServer API context.[/]");
+                return;
+            }
+
+            InvokeOnSteamAPIActivatedHook();
+        }
+        catch (Exception e)
+        {
+            Report(e);
+        }
+    }
+
     public static void InvokeOnSteamAPIActivatedHook()
     {
         try
@@ -863,6 +990,33 @@ internal static class EventPublisher
         catch (Exception e)
         {
             Report(e);
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static unsafe int OnCommandExecute( nint pCommand, int mode )
+    {
+        var subs = Router.Get(CoreEvent.CommandExecuteHook);
+        if (subs.Length == 0 || pCommand == nint.Zero) return (int)HookResult.Continue;
+
+        try
+        {
+            ref var command = ref Unsafe.AsRef<CCommand>((void*)pCommand);
+            var @event = new OnCommandExecuteHookEvent(ref command, (HookMode)mode);
+            foreach (var sub in subs)
+            {
+                sub.InvokeOnCommandExecuteHook(ref @event);
+                if (mode == (int)HookMode.Pre && (@event.Result == HookResult.Handled || @event.Result == HookResult.Stop))
+                {
+                    return (int)@event.Result;
+                }
+            }
+            return (int)@event.Result;
+        }
+        catch (Exception e)
+        {
+            Report(e);
+            return (int)HookResult.Continue;
         }
     }
 

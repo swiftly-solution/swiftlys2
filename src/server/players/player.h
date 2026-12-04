@@ -56,6 +56,9 @@ public:
     virtual void SetListeningGameEvents(CBitVector<8192>& eventIDs) override;
     virtual bool IsListeningGameEvent(int eventID) override;
     virtual void SendGameEvent(IGameEvent* event) override;
+    virtual void SetUnauthorizedSteamID(uint64_t steamID) override;
+    virtual uint64_t GetUnauthorizedSteamID() override;
+    virtual bool TryTransitionSteamAuthState(bool authorized) override;
 
     virtual BlockedTransmitInfo& GetBlockedTransmittingBits() override;
 
@@ -71,7 +74,16 @@ private:
     void UpdateButtons();
     void EnsureCenterMessageEvent();
 
+    enum class SteamAuthState : uint8_t
+    {
+        Pending = 0,
+        Authorized = 1,
+        Failed = 2,
+    };
+
     int m_iPlayerId = -1;
+    uint64_t m_uUnauthorizedSteamID = 0;
+    SteamAuthState m_eSteamAuthState = SteamAuthState::Pending;
 
     ListenOverride m_uListenMap[66] = {};
     VoiceFlagValue m_uVoiceFlags = VoiceFlagValue::Speak_Normal;

@@ -68,6 +68,8 @@ void Bridge_Player_ShouldBlockTransmitEntity(int playerid, int entityidx, bool s
     if (!player) return;
 
     auto& bv = player->GetBlockedTransmittingBits();
+    if (!shouldBlockTransmit && bv.blockedCount.load(std::memory_order_acquire) == 0) return;
+
     std::lock_guard<std::mutex> lock(bv.mutex);
 
     if (shouldBlockTransmit) bv.Block(entityidx);
@@ -85,6 +87,8 @@ bool Bridge_Player_IsTransmitEntityBlocked(int playerid, int entityidx)
     if (!player) return false;
 
     auto& bv = player->GetBlockedTransmittingBits();
+    if (bv.blockedCount.load(std::memory_order_acquire) == 0) return false;
+
     std::lock_guard<std::mutex> lock(bv.mutex);
     return bv.blockedTransmitBits.IsBitSet(entityidx);
 }
