@@ -30,13 +30,10 @@ extern std::thread::id g_mainThreadId;
 
 ExtensionEventManager g_ExtensionEvent;
 
-namespace
-{
+static constexpr std::align_val_t kSnapshotAlignment{64};
+static thread_local bool tl_InConsoleDispatch = false;
 
-constexpr std::align_val_t kSnapshotAlignment{64};
-thread_local bool tl_InConsoleDispatch = false;
-
-constexpr std::array<sw_key_kind, 64> BuildButtonToKeyKindTable() noexcept
+static constexpr std::array<sw_key_kind, 64> BuildButtonToKeyKindTable() noexcept
 {
     std::array<sw_key_kind, 64> table{};
     for (auto& entry : table)
@@ -68,14 +65,12 @@ constexpr std::array<sw_key_kind, 64> BuildButtonToKeyKindTable() noexcept
     return table;
 }
 
-constexpr std::array<sw_key_kind, 64> kButtonToKeyKind = BuildButtonToKeyKindTable();
+static constexpr std::array<sw_key_kind, 64> kButtonToKeyKind = BuildButtonToKeyKindTable();
 
-constexpr size_t AsyncIndex(ExtensionEventKind kind) noexcept
+static constexpr size_t AsyncIndex(ExtensionEventKind kind) noexcept
 {
     return static_cast<size_t>(kind) - kGameThreadEventCount;
 }
-
-} // namespace
 
 sw_key_kind MapButtonToKeyKind(uint32_t button) noexcept
 {

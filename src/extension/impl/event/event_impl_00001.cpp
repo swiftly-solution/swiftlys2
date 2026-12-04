@@ -25,19 +25,16 @@
 
 #include <atomic>
 
-namespace
-{
+static constexpr uint8_t kAbiVersion00001 = 1;
+static std::atomic<int32_t> g_AddResourceOffset{-2};
 
-constexpr uint8_t kAbiVersion00001 = 1;
-std::atomic<int32_t> g_AddResourceOffset{-2};
-
-SwEventImpl00001* from_self(const sw_event_00001* self) noexcept
+static SwEventImpl00001* from_self(const sw_event_00001* self) noexcept
 {
     return reinterpret_cast<SwEventImpl00001*>(const_cast<sw_event_00001*>(self));
 }
 
 template <typename CallbackFn>
-sw_status register_listener(
+static sw_status register_listener(
     const sw_event_00001* self,
     ExtensionEventKind kind,
     CallbackFn callback,
@@ -73,7 +70,7 @@ sw_status register_listener(
     return SW_OK;
 }
 
-sw_status unregister(
+static sw_status unregister(
     const sw_event_00001* self,
     sw_event_listener listener
 )
@@ -93,7 +90,7 @@ sw_status unregister(
     return SW_OK;
 }
 
-sw_status add_precache_resource(
+static sw_status add_precache_resource(
     const sw_event_00001* self,
     void* resource_manifest,
     const char* path
@@ -130,7 +127,7 @@ sw_status add_precache_resource(
 }
 
 #define DEFINE_EVENT_REGISTRAR(fn_name, callback_type, event_kind) \
-    sw_status fn_name( \
+    static sw_status fn_name( \
         const sw_event_00001* self, \
         callback_type callback, \
         void* user_data, \
@@ -168,7 +165,7 @@ DEFINE_EVENT_REGISTRAR(on_console_output, sw_on_console_output_00001_fn, Console
 
 #undef DEFINE_EVENT_REGISTRAR
 
-sw_status on_command_execute(
+static sw_status on_command_execute(
     const sw_event_00001* self,
     sw_hook_mode mode,
     sw_on_command_execute_00001_fn callback,
@@ -199,8 +196,6 @@ sw_status on_command_execute(
 
     return register_listener(self, kind, callback, user_data, listener_out);
 }
-
-} // namespace
 
 SwEventImpl00001::SwEventImpl00001(Extension* extension)
     : api_{

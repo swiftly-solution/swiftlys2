@@ -35,18 +35,15 @@ extern std::thread::id g_mainThreadId;
 
 ExtensionEntityManager g_ExtensionEntity;
 
-namespace
-{
-
-constexpr uint8_t kIterMagic = 0xE7u;
-constexpr uint32_t kInvalidEntityFlags =
+static constexpr uint8_t kIterMagic = 0xE7u;
+static constexpr uint32_t kInvalidEntityFlags =
     static_cast<uint32_t>(EF_IS_INVALID_EHANDLE) |
     static_cast<uint32_t>(EF_DELETE_IN_PROGRESS) |
     static_cast<uint32_t>(EF_MARKED_FOR_DELETE);
 
-constexpr size_t kInitialAddrMapCap = 4096;
+static constexpr size_t kInitialAddrMapCap = 4096;
 
-uint64_t PackPrefix8(const char* str, size_t len) noexcept
+static uint64_t PackPrefix8(const char* str, size_t len) noexcept
 {
     uint64_t val = 0;
     const size_t n = len < 8 ? len : 8;
@@ -57,7 +54,7 @@ uint64_t PackPrefix8(const char* str, size_t len) noexcept
     return val;
 }
 
-uint64_t Prefix8Mask(size_t len) noexcept
+static uint64_t Prefix8Mask(size_t len) noexcept
 {
     if (len == 0)
     {
@@ -70,7 +67,7 @@ uint64_t Prefix8Mask(size_t len) noexcept
     return (1ULL << (len * 8)) - 1ULL;
 }
 
-bool MatchGlobLinear(const char* s, size_t s_len, const char* p, size_t p_len) noexcept
+static bool MatchGlobLinear(const char* s, size_t s_len, const char* p, size_t p_len) noexcept
 {
     size_t si = 0;
     size_t pi = 0;
@@ -115,13 +112,11 @@ bool MatchGlobLinear(const char* s, size_t s_len, const char* p, size_t p_len) n
     return pi == p_len;
 }
 
-size_t HashAddr(uintptr_t addr, size_t mask) noexcept
+static size_t HashAddr(uintptr_t addr, size_t mask) noexcept
 {
     const uint64_t mixed = static_cast<uint64_t>(addr) * 11400714819323198485ULL;
     return static_cast<size_t>((mixed ^ (mixed >> 32)) & mask);
 }
-
-} // namespace
 
 ExtensionEntityManager::FlatAddrSlotMap::FlatAddrSlotMap()
 {

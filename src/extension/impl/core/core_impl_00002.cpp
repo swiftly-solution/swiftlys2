@@ -21,15 +21,12 @@
 #include <api/shared/profiler.h>
 #include <extension/extension.h>
 
-namespace
-{
-
-SwCoreImpl00002* from_self(const sw_core_00002* self) noexcept
+static SwCoreImpl00002* from_self(const sw_core_00002* self) noexcept
 {
     return reinterpret_cast<SwCoreImpl00002*>(const_cast<sw_core_00002*>(self));
 }
 
-sw_status query_interface(
+static sw_status query_interface(
     const sw_core_00002* self,
     const char* iface,
     sw_ptr_out iface_out
@@ -50,8 +47,6 @@ sw_status query_interface(
 
     return SW_OK;
 }
-
-} // namespace
 
 SwCoreImpl00002::SwCoreImpl00002(Extension* extension)
     : api_{
