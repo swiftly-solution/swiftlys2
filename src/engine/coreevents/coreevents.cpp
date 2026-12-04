@@ -20,7 +20,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
 #include <scripting/engine/events.h>
@@ -104,7 +104,7 @@ static bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
         const std::string unloaded = std::move(g_CurrentMap);
         g_CurrentMap.clear();
 
-        g_ExtensionEvents.DispatchGameVoid(
+        g_ExtensionEvent.DispatchGameVoid(
             ExtensionEventKind::MapUnload,
             [&](const ListenerCallEntry& e) {
                 if (e.abi_version == 1)
@@ -128,7 +128,7 @@ static bool LoopInitHook(void* _this, KeyValues* pKeyValues, void* pRegistry)
     const char* level_name = pKeyValues ? pKeyValues->GetString("levelname", "") : "";
     g_CurrentMap = level_name ? level_name : "";
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::MapLoad,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -152,7 +152,7 @@ static void GameServerSteamAPIActivatedHook(void* pServer)
 
     g_SteamAuthListener.Register();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::SteamAPIActivated,
         [](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -183,7 +183,7 @@ static void BuildGameSessionManifestHook(void* _this, EventBuildGameSessionManif
     }
 
     void* manifest = pMsg->m_pResourceManifest;
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::PrecacheResource,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -207,8 +207,8 @@ static intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, 
         return orig(a1, a2, a3, a4, pCommand);
     }
 
-    const bool ext_pre = g_ExtensionEvents.HasListeners(ExtensionEventKind::CommandExecutePre);
-    const bool ext_post = g_ExtensionEvents.HasListeners(ExtensionEventKind::CommandExecutePost);
+    const bool ext_pre = g_ExtensionEvent.HasListeners(ExtensionEventKind::CommandExecutePre);
+    const bool ext_post = g_ExtensionEvent.HasListeners(ExtensionEventKind::CommandExecutePost);
     const auto managed_cb = g_pOnCommandExecuteCallback;
     if (!ext_pre && !ext_post && !managed_cb) [[likely]]
     {
@@ -225,7 +225,7 @@ static intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, 
         const char* cmd_str = pCommand->GetCommandString();
         const char* safe_cmd_str = cmd_str ? cmd_str : "";
 
-        pre_res = g_ExtensionEvents.DispatchGameHook(
+        pre_res = g_ExtensionEvent.DispatchGameHook(
             ExtensionEventKind::CommandExecutePre,
             [&](const ListenerCallEntry& e) -> sw_hook_result {
                 if (e.abi_version == 1)
@@ -274,7 +274,7 @@ static intptr_t ExecuteCommandHook(void* a1, int a2, unsigned int a3, void* a4, 
         const char* cmd_str = pCommand->GetCommandString();
         const char* safe_cmd_str = cmd_str ? cmd_str : "";
 
-        g_ExtensionEvents.DispatchGameVoid(
+        g_ExtensionEvent.DispatchGameVoid(
             ExtensionEventKind::CommandExecutePost,
             [&](const ListenerCallEntry& e) {
                 if (e.abi_version == 1)
@@ -322,7 +322,7 @@ void NotifyPlayerSteamAuth(int playerid, uint64_t steam_id, bool authorized, int
 
     if (authorized)
     {
-        g_ExtensionEvents.DispatchGameVoid(
+        g_ExtensionEvent.DispatchGameVoid(
             ExtensionEventKind::ClientSteamAuthorize,
             [&](const ListenerCallEntry& e) {
                 if (e.abi_version == 1)
@@ -334,7 +334,7 @@ void NotifyPlayerSteamAuth(int playerid, uint64_t steam_id, bool authorized, int
     }
     else
     {
-        g_ExtensionEvents.DispatchGameVoid(
+        g_ExtensionEvent.DispatchGameVoid(
             ExtensionEventKind::ClientSteamAuthorizeFail,
             [&](const ListenerCallEntry& e) {
                 if (e.abi_version == 1)

@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "events_manager.h"
+#include "event_manager.h"
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
@@ -28,7 +28,7 @@
 
 extern std::thread::id g_mainThreadId;
 
-ExtensionEventsManager g_ExtensionEvents;
+ExtensionEventManager g_ExtensionEvent;
 
 namespace
 {
@@ -102,12 +102,12 @@ void ListenerSnapshot::Destroy(ListenerSnapshot* snapshot) noexcept
     ::operator delete(snapshot, kSnapshotAlignment);
 }
 
-ExtensionEventsManager::~ExtensionEventsManager()
+ExtensionEventManager::~ExtensionEventManager()
 {
     Shutdown();
 }
 
-void ExtensionEventsManager::Shutdown()
+void ExtensionEventManager::Shutdown()
 {
     PROFILE_FUNCTION();
 
@@ -176,7 +176,7 @@ void ExtensionEventsManager::Shutdown()
     }
 }
 
-sw_event_listener ExtensionEventsManager::Register(
+sw_event_listener ExtensionEventManager::Register(
     Extension* owner,
     ExtensionEventKind kind,
     uint8_t abi_version,
@@ -236,7 +236,7 @@ sw_event_listener ExtensionEventsManager::Register(
     return (static_cast<uint64_t>(gen) << 32) | static_cast<uint64_t>(slot_idx + 1);
 }
 
-bool ExtensionEventsManager::Unregister(Extension* owner, sw_event_listener handle)
+bool ExtensionEventManager::Unregister(Extension* owner, sw_event_listener handle)
 {
     PROFILE_FUNCTION();
 
@@ -285,7 +285,7 @@ bool ExtensionEventsManager::Unregister(Extension* owner, sw_event_listener hand
     return true;
 }
 
-void ExtensionEventsManager::PurgeExtension(Extension* owner)
+void ExtensionEventManager::PurgeExtension(Extension* owner)
 {
     PROFILE_FUNCTION();
 
@@ -346,7 +346,7 @@ void ExtensionEventsManager::PurgeExtension(Extension* owner)
     }
 }
 
-void ExtensionEventsManager::RebuildChannelLocked(ExtensionEventKind kind)
+void ExtensionEventManager::RebuildChannelLocked(ExtensionEventKind kind)
 {
     const size_t kind_idx = static_cast<size_t>(kind);
     const auto& slot_indices = m_ChannelSlots[kind_idx];
@@ -396,7 +396,7 @@ void ExtensionEventsManager::RebuildChannelLocked(ExtensionEventKind kind)
     }
 }
 
-void ExtensionEventsManager::RetireGameSnapshotLocked(ListenerSnapshot* old_snapshot)
+void ExtensionEventManager::RetireGameSnapshotLocked(ListenerSnapshot* old_snapshot)
 {
     if (!old_snapshot)
     {
@@ -416,7 +416,7 @@ void ExtensionEventsManager::RetireGameSnapshotLocked(ListenerSnapshot* old_snap
     m_HasRetiredSnapshots.store(true, std::memory_order_release);
 }
 
-void ExtensionEventsManager::AdvanceQuiescentEpoch() noexcept
+void ExtensionEventManager::AdvanceQuiescentEpoch() noexcept
 {
     if (GameDispatchScope::s_Depth != 0)
     {
@@ -430,7 +430,7 @@ void ExtensionEventsManager::AdvanceQuiescentEpoch() noexcept
     }
 }
 
-void ExtensionEventsManager::CollectRetiredSnapshots()
+void ExtensionEventManager::CollectRetiredSnapshots()
 {
     PROFILE_FUNCTION();
 
@@ -465,7 +465,7 @@ void ExtensionEventsManager::CollectRetiredSnapshots()
     }
 }
 
-void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
+void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
 {
     if (static_cast<size_t>(kind) < kGameThreadEventCount)
     {
@@ -485,7 +485,7 @@ void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
             {
                 m_EngineListenerIds[async_idx] = g_pConvarManager->AddGlobalChangeListener(
                     [](const char* name, int slot, const char* new_val, const char* old_val) {
-                        g_ExtensionEvents.DispatchConVarValueChanged(name, slot, new_val, old_val);
+                        g_ExtensionEvent.DispatchConVarValueChanged(name, slot, new_val, old_val);
                     }
                 );
             }
@@ -495,7 +495,7 @@ void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
             {
                 m_EngineListenerIds[async_idx] = g_pConvarManager->AddConvarCreatedListener(
                     [](const char* name) {
-                        g_ExtensionEvents.DispatchConVarCreated(name);
+                        g_ExtensionEvent.DispatchConVarCreated(name);
                     }
                 );
             }
@@ -505,7 +505,7 @@ void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
             {
                 m_EngineListenerIds[async_idx] = g_pConvarManager->AddConCommandCreatedListener(
                     [](const char* name) {
-                        g_ExtensionEvents.DispatchConCommandCreated(name);
+                        g_ExtensionEvent.DispatchConCommandCreated(name);
                     }
                 );
             }
@@ -515,7 +515,7 @@ void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
             {
                 m_EngineListenerIds[async_idx] = g_pConsoleOutput->AddConsoleListener(
                     [](const std::string& message) {
-                        g_ExtensionEvents.DispatchConsoleOutput(message.c_str());
+                        g_ExtensionEvent.DispatchConsoleOutput(message.c_str());
                     }
                 );
             }
@@ -525,7 +525,7 @@ void ExtensionEventsManager::OnFirstListenerLocked(ExtensionEventKind kind)
     }
 }
 
-void ExtensionEventsManager::OnLastListenerLocked(ExtensionEventKind kind)
+void ExtensionEventManager::OnLastListenerLocked(ExtensionEventKind kind)
 {
     if (static_cast<size_t>(kind) < kGameThreadEventCount)
     {
@@ -571,13 +571,13 @@ void ExtensionEventsManager::OnLastListenerLocked(ExtensionEventKind kind)
     }
 }
 
-ExtensionEventsManager::AsyncSnapshotPtr ExtensionEventsManager::LoadAsyncSnapshot(ExtensionEventKind kind) const
+ExtensionEventManager::AsyncSnapshotPtr ExtensionEventManager::LoadAsyncSnapshot(ExtensionEventKind kind) const
 {
     std::lock_guard<std::mutex> lock(m_AsyncSnapshotMutex);
     return m_AsyncSnapshots[AsyncIndex(kind)];
 }
 
-void ExtensionEventsManager::DispatchConVarValueChanged(const char* name, int32_t player_id, const char* new_value, const char* old_value)
+void ExtensionEventManager::DispatchConVarValueChanged(const char* name, int32_t player_id, const char* new_value, const char* old_value)
 {
     PROFILE_FUNCTION();
 
@@ -611,7 +611,7 @@ void ExtensionEventsManager::DispatchConVarValueChanged(const char* name, int32_
     }
 }
 
-void ExtensionEventsManager::DispatchConVarCreated(const char* name)
+void ExtensionEventManager::DispatchConVarCreated(const char* name)
 {
     PROFILE_FUNCTION();
 
@@ -637,7 +637,7 @@ void ExtensionEventsManager::DispatchConVarCreated(const char* name)
     }
 }
 
-void ExtensionEventsManager::DispatchConCommandCreated(const char* name)
+void ExtensionEventManager::DispatchConCommandCreated(const char* name)
 {
     PROFILE_FUNCTION();
 
@@ -663,7 +663,7 @@ void ExtensionEventsManager::DispatchConCommandCreated(const char* name)
     }
 }
 
-void ExtensionEventsManager::DispatchConsoleOutput(const char* message)
+void ExtensionEventManager::DispatchConsoleOutput(const char* message)
 {
     PROFILE_FUNCTION();
 

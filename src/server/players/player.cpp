@@ -31,7 +31,7 @@
 #include "gameevents.pb.h"
 #include <public/engine2/serversideclient.h>
 #include <public/engine2/networkgameserverbase.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
 #include <bit>
@@ -344,7 +344,7 @@ void CPlayer::UpdateButtons()
     if (newButtons == m_uPressedButtons)
         return;
 
-    const bool extListens = g_ExtensionEvents.HasListeners(ExtensionEventKind::ClientKeyStateChanged);
+    const bool extListens = g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged);
     const auto managedCb = g_pOnClientKeyStateChangedCallback;
     if (extListens || managedCb)
     {
@@ -359,7 +359,7 @@ void CPlayer::UpdateButtons()
 
             if (extListens)
             {
-                g_ExtensionEvents.DispatchGameVoid(
+                g_ExtensionEvent.DispatchGameVoid(
                     ExtensionEventKind::ClientKeyStateChanged,
                     [&](const ListenerCallEntry& e) {
                         if (e.abi_version == 1)

@@ -29,7 +29,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
 class ISource2WorldSession;
@@ -67,7 +67,7 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::StartupServer,
         [](const ListenerCallEntry& e) {
             if (e.abi_version == 1)

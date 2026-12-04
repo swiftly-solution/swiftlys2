@@ -25,7 +25,7 @@
 
 #include <core/entrypoint.h>
 #include <engine/coreevents/coreevents.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_manager.h>
 
 #include <public/tier0/recipientfilter.h>
 #include <public/entity2/entitynetworkable.h>
@@ -90,7 +90,7 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
         NotifyPlayerSteamAuth(playerid, xuid, true, 0);
     }
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::ClientPutInServer,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -139,7 +139,7 @@ void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last)
 
     PROFILE_FUNCTION();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::Tick,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -171,7 +171,7 @@ static bool EvaluateClientConnect(int playerid, uint64_t xuid, const char* pszNa
     const char* safe_name = pszName ? pszName : "";
     const char* safe_netid = pszNetworkID ? pszNetworkID : "";
 
-    const sw_hook_result ext_res = g_ExtensionEvents.DispatchGameHook(
+    const sw_hook_result ext_res = g_ExtensionEvent.DispatchGameHook(
         ExtensionEventKind::ClientConnected,
         [&](const ListenerCallEntry& e) -> sw_hook_result {
             if (e.abi_version == 1)
@@ -249,7 +249,7 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
         NotifyPlayerSteamAuth(playerid, xuid, true, 0);
     }
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::ClientConnectionEstablished,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -278,7 +278,7 @@ void ClientDisconnectHook(void* _this, CPlayerSlot slot, int reason, const char*
 
     auto playerid = slot.Get();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::ClientDisconnected,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -302,7 +302,7 @@ void ClientVoiceHook(void* _this, CPlayerSlot slot)
 
     const int playerid = slot.Get();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::ClientVoice,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -324,7 +324,7 @@ void ClientSettingsChangedHook(void* _this, CPlayerSlot slot)
 
     const int playerid = slot.Get();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::ClientSettingsChanged,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)

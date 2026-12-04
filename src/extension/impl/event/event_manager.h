@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_extension_impl_events_events_manager_h
-#define src_extension_impl_events_events_manager_h
+#ifndef src_extension_impl_event_event_manager_h
+#define src_extension_impl_event_event_manager_h
 
 #include <api/extension/sw_extension.h>
 
@@ -96,14 +96,14 @@ struct alignas(8) ListenerSnapshot
     static void Destroy(ListenerSnapshot* snapshot) noexcept;
 };
 
-class ExtensionEventsManager
+class ExtensionEventManager
 {
 public:
-    ExtensionEventsManager() = default;
-    ~ExtensionEventsManager();
+    ExtensionEventManager() = default;
+    ~ExtensionEventManager();
 
-    ExtensionEventsManager(const ExtensionEventsManager&) = delete;
-    ExtensionEventsManager& operator=(const ExtensionEventsManager&) = delete;
+    ExtensionEventManager(const ExtensionEventManager&) = delete;
+    ExtensionEventManager& operator=(const ExtensionEventManager&) = delete;
 
     sw_event_listener Register(
         Extension* owner,
@@ -269,7 +269,7 @@ private:
     std::shared_mutex m_ConsoleUnloadMutex;
 };
 
-extern ExtensionEventsManager g_ExtensionEvents;
+extern ExtensionEventManager g_ExtensionEvent;
 
 [[nodiscard]] sw_key_kind MapButtonToKeyKind(uint32_t button) noexcept;
 

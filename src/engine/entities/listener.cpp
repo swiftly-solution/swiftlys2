@@ -20,7 +20,7 @@
 
 #include <api/interfaces/interfaces.h>
 #include <api/shared/profiler.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
 #include <mutex>
@@ -31,7 +31,7 @@ void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::EntitySpawned,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -49,7 +49,7 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
 {
     PROFILE_FUNCTION();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::EntityParentChanged,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -67,7 +67,7 @@ void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::EntityCreated,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)
@@ -98,7 +98,7 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
         transmittingBits.Unblock(entindex);
     }
 
-    g_ExtensionEvents.DispatchGameVoid(
+    g_ExtensionEvent.DispatchGameVoid(
         ExtensionEventKind::EntityDeleted,
         [&](const ListenerCallEntry& e) {
             if (e.abi_version == 1)

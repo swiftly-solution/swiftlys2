@@ -25,7 +25,7 @@
 
 struct SwCoreImpl00001;
 struct SwCoreImpl00002;
-struct SwEventsImpl00001;
+struct SwEventImpl00001;
 
 class Extension
 {
@@ -65,7 +65,7 @@ private:
     void* library_;
     std::unique_ptr<SwCoreImpl00001> core_00001_;
     std::unique_ptr<SwCoreImpl00002> core_00002_;
-    std::unique_ptr<SwEventsImpl00001> events_00001_;
+    std::unique_ptr<SwEventImpl00001> event_00001_;
     bool hot_reloaded_;
     bool initializing_;
     sw_extension_callback_fn unload_callback_;

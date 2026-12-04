@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "events_impl_00001.h"
-#include "events_manager.h"
+#include "event_impl_00001.h"
+#include "event_manager.h"
 
 #include <api/interfaces/interfaces.h>
 #include <api/memory/virtual/call.h>
@@ -31,14 +31,14 @@ namespace
 constexpr uint8_t kAbiVersion00001 = 1;
 std::atomic<int32_t> g_AddResourceOffset{-2};
 
-SwEventsImpl00001* from_self(const sw_events_00001* self) noexcept
+SwEventImpl00001* from_self(const sw_event_00001* self) noexcept
 {
-    return reinterpret_cast<SwEventsImpl00001*>(const_cast<sw_events_00001*>(self));
+    return reinterpret_cast<SwEventImpl00001*>(const_cast<sw_event_00001*>(self));
 }
 
 template <typename CallbackFn>
 sw_status register_listener(
-    const sw_events_00001* self,
+    const sw_event_00001* self,
     ExtensionEventKind kind,
     CallbackFn callback,
     void* user_data,
@@ -50,7 +50,7 @@ sw_status register_listener(
         return SW_E_INVALID_ARG;
     }
 
-    const sw_event_listener handle = g_ExtensionEvents.Register(
+    const sw_event_listener handle = g_ExtensionEvent.Register(
         from_self(self)->extension_,
         kind,
         kAbiVersion00001,
@@ -74,7 +74,7 @@ sw_status register_listener(
 }
 
 sw_status unregister(
-    const sw_events_00001* self,
+    const sw_event_00001* self,
     sw_event_listener listener
 )
 {
@@ -85,7 +85,7 @@ sw_status unregister(
         return SW_E_INVALID_ARG;
     }
 
-    if (!g_ExtensionEvents.Unregister(from_self(self)->extension_, listener))
+    if (!g_ExtensionEvent.Unregister(from_self(self)->extension_, listener))
     {
         return SW_E_INVALID_ARG;
     }
@@ -94,7 +94,7 @@ sw_status unregister(
 }
 
 sw_status add_precache_resource(
-    const sw_events_00001* self,
+    const sw_event_00001* self,
     void* resource_manifest,
     const char* path
 )
@@ -131,7 +131,7 @@ sw_status add_precache_resource(
 
 #define DEFINE_EVENT_REGISTRAR(fn_name, callback_type, event_kind) \
     sw_status fn_name( \
-        const sw_events_00001* self, \
+        const sw_event_00001* self, \
         callback_type callback, \
         void* user_data, \
         sw_event_listener* listener_out \
@@ -169,7 +169,7 @@ DEFINE_EVENT_REGISTRAR(on_console_output, sw_on_console_output_00001_fn, Console
 #undef DEFINE_EVENT_REGISTRAR
 
 sw_status on_command_execute(
-    const sw_events_00001* self,
+    const sw_event_00001* self,
     sw_hook_mode mode,
     sw_on_command_execute_00001_fn callback,
     void* user_data,
@@ -202,7 +202,7 @@ sw_status on_command_execute(
 
 } // namespace
 
-SwEventsImpl00001::SwEventsImpl00001(Extension* extension)
+SwEventImpl00001::SwEventImpl00001(Extension* extension)
     : api_{
           .unregister = unregister,
           .add_precache_resource = add_precache_resource,

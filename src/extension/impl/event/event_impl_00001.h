@@ -16,19 +16,19 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_extension_impl_events_events_impl_00001_h
-#define src_extension_impl_events_events_impl_00001_h
+#ifndef src_extension_impl_event_event_impl_00001_h
+#define src_extension_impl_event_event_impl_00001_h
 
 #include <api/extension/sw_extension.h>
 
 class Extension;
 
-struct SwEventsImpl00001
+struct SwEventImpl00001
 {
-    sw_events_00001 api_;
+    sw_event_00001 api_;
     Extension* extension_;
 
-    explicit SwEventsImpl00001(Extension* extension);
+    explicit SwEventImpl00001(Extension* extension);
 };
 
 #endif

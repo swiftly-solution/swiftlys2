@@ -22,8 +22,8 @@
 
 #include <extension/impl/core/core_impl_00001.h>
 #include <extension/impl/core/core_impl_00002.h>
-#include <extension/impl/events/events_impl_00001.h>
-#include <extension/impl/events/events_manager.h>
+#include <extension/impl/event/event_impl_00001.h>
+#include <extension/impl/event/event_manager.h>
 #include <extension/impl/memory/memory_impl_00001.h>
 #include <extension/impl/schema/schema_impl_00001.h>
 #include <extension/impl/shared/shared_impl_00001.h>
@@ -57,8 +57,8 @@ Extension::~Extension()
     FinishInitialization();
     if (unload_callback_)
         unload_callback_(unload_user_data_);
-    g_ExtensionEvents.PurgeExtension(this);
-    events_00001_.reset();
+    g_ExtensionEvent.PurgeExtension(this);
+    event_00001_.reset();
     core_00002_.reset();
     core_00001_.reset();
     unload_library(library_);
@@ -127,11 +127,11 @@ void* Extension::QueryInterface(const char* iface_name)
         return nullptr;
 
     const std::string_view iface(iface_name);
-    if (iface == SW_IFACE_EVENTS_00001)
+    if (iface == SW_IFACE_EVENT_00001)
     {
-        if (!events_00001_)
-            events_00001_ = std::make_unique<SwEventsImpl00001>(this);
-        return &events_00001_->api_;
+        if (!event_00001_)
+            event_00001_ = std::make_unique<SwEventImpl00001>(this);
+        return &event_00001_->api_;
     }
 
     if (iface == SW_IFACE_MEMORY_00001)
