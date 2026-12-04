@@ -20,24 +20,35 @@
 #define src_engine_convars_convars_h
 
 #include <api/engine/convars/convars.h>
+#include <atomic>
 #include <mutex>
 
 #include <public/tier0/icvar.h>
 #include <public/tier0/convar.h>
+
+class INetworkMessageInternal;
+class CNETMsg_SetConVar;
+template <typename T>
+class CNetMessagePB;
+
+#include <ankerl/unordered_dense.h>
 
 #include <functional>
 #include <map>
 #include <optional>
 #include <string>
 #include <string_view>
-#include <unordered_map>
 
 // lookups by const char* or string_view without creating a std::string
 struct ConvarNameHash
 {
     using is_transparent = void;
+    using is_avalanching = void;
 
-    size_t operator()(std::string_view name) const { return std::hash<std::string_view>{}(name); }
+    size_t operator()(std::string_view name) const noexcept
+    {
+        return ankerl::unordered_dense::hash<std::string_view>{}(name);
+    }
 };
 
 class CConvarManager : public IConvarManager, public IConVarListener
@@ -47,6 +58,7 @@ public:
     void Shutdown() override;
 
     void QueryClientConvar(int playerid, const std::string& cvar_name) override;
+    void ReplicateConvar(const char* cvar_name, const char* value, uint64_t player_mask) override;
     int AddQueryClientCvarCallback(std::function<void(int, std::string, std::string)> callback) override;
     void OnClientQueryCvar(int playerid, const std::string& cvar_name, const std::string& cvar_value) override;
     void OnConvarChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* new_value, const char* old_value) override;
@@ -93,7 +105,12 @@ private:
     std::map<int, std::function<void(int, std::string, std::string)>> m_queryCallbacks;
 
     std::mutex m_mtxConvars;
-    std::unordered_map<std::string, ConVarRefAbstract, ConvarNameHash, std::equal_to<>> m_convarRefs;
+    ankerl::unordered_dense::segmented_map<std::string, ConVarRefAbstract, ConvarNameHash, std::equal_to<>> m_convarRefs;
+
+    std::atomic<INetworkMessageInternal*> m_pGetCvarNetMsg{nullptr};
+    std::atomic<INetworkMessageInternal*> m_pSetConVarNetMsg{nullptr};
+    std::atomic<bool> m_bReplicateMsgInUse{false};
+    CNetMessagePB<CNETMsg_SetConVar>* m_pReplicateMsg = nullptr;
 };
 
 #endif

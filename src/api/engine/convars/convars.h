@@ -38,6 +38,7 @@ public:
     virtual void Shutdown() = 0;
 
     virtual void QueryClientConvar(int playerid, const std::string& cvar_name) = 0;
+    virtual void ReplicateConvar(const char* cvar_name, const char* value, uint64_t player_mask) = 0;
     virtual int AddQueryClientCvarCallback(std::function<void(int, std::string, std::string)> callback) = 0;
     virtual void OnClientQueryCvar(int playerid, const std::string& cvar_name, const std::string& cvar_value) = 0;
     virtual void OnConvarChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* new_value, const char* old_value) = 0;

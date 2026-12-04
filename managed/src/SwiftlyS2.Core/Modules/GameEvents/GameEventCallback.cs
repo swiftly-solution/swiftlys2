@@ -47,12 +47,18 @@ internal sealed class GameEventCallback<T> : GameEventCallback where T : IGameEv
 
     private readonly IGameEventService.GameEventHandler<T> callback;
     private readonly ILogger<GameEventCallback<T>> logger;
+    private readonly T cachedEvent;
+    private readonly GameEventAccessor cachedAccessor;
+    private int inUse;
 
     public GameEventCallback( IGameEventService.GameEventHandler<T> callback, bool isPreHook, ILoggerFactory loggerFactory, IContextedProfilerService profiler, CoreContext context )
         : base(isPreHook, loggerFactory, profiler, context)
     {
         this.callback = callback;
         logger = loggerFactory.CreateLogger<GameEventCallback<T>>();
+        cachedEvent = T.Create(0);
+        cachedAccessor = (GameEventAccessor)cachedEvent.Accessor;
+        cachedAccessor.Dispose();
     }
 
     public override uint EventHash => hash;
@@ -63,16 +69,26 @@ internal sealed class GameEventCallback<T> : GameEventCallback where T : IGameEv
     {
         try
         {
-            var eventObj = T.Create(pEvent);
+            var reuse = Interlocked.Exchange(ref inUse, 1) == 0;
+            var eventObj = reuse ? cachedEvent : T.Create(0);
+            var accessor = reuse ? cachedAccessor : (GameEventAccessor)eventObj.Accessor;
+            accessor.Attach(pEvent, pDontBroadcast != 0 && pDontBroadcast.Read<byte>() != 0);
             try
             {
                 var result = callback(eventObj);
-                pDontBroadcast.Write(eventObj.DontBroadcast);
+                if (accessor.DontBroadcastModified && pDontBroadcast != 0)
+                {
+                    pDontBroadcast.Write(accessor.DontBroadcast);
+                }
                 return result;
             }
             finally
             {
-                eventObj.Dispose();
+                accessor.Dispose();
+                if (reuse)
+                {
+                    Volatile.Write(ref inUse, 0);
+                }
             }
         }
         catch (Exception e)

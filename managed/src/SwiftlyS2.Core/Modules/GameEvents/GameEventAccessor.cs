@@ -27,17 +27,37 @@ internal enum GameEventValueKind
 
 internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
 {
+    private bool _dontBroadcast;
+    internal bool DontBroadcastModified { get; private set; }
 
-    public bool DontBroadcast { get; set; }
+    public bool DontBroadcast {
+        get => _dontBroadcast;
+        set {
+            _dontBroadcast = value;
+            DontBroadcastModified = true;
+        }
+    }
+
     private bool _IsValid = true;
 
     public GameEventAccessor( nint handle ) : base(handle)
     {
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void Attach( nint handle, bool dontBroadcast )
+    {
+        DangerousSetHandle(handle);
+        _dontBroadcast = dontBroadcast;
+        DontBroadcastModified = false;
+        _IsValid = true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Dispose()
     {
         _IsValid = false;
+        DangerousSetHandle(0);
     }
 
     private void CheckIsValid()
@@ -161,7 +181,7 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         CheckIsValid();
 
         var playerid = GetInt32(key);
-        return PlayerManagerService.PlayerObjects.TryGetValue(playerid, out var player) ? player : null;
+        return PlayerManagerService.GetPlayerObject(playerid);
     }
 
     public void SetPtr( string key, nint value )

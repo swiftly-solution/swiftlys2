@@ -12,23 +12,53 @@ internal class ConVar : IConVar
 {
     private readonly IConVarService conVarService;
 
+    private string name;
+    private nint nativeRef;
     private nint minValuePtrPtr;
     private nint maxValuePtrPtr;
 
-    protected nint MinValuePtrPtr => minValuePtrPtr != 0 ? minValuePtrPtr : (minValuePtrPtr = NativeConvars.GetMinValuePtrPtr(Name));
-    protected nint MaxValuePtrPtr => maxValuePtrPtr != 0 ? maxValuePtrPtr : (maxValuePtrPtr = NativeConvars.GetMaxValuePtrPtr(Name));
+    protected nint NativeRef {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => nativeRef != 0 ? nativeRef : ResolveNativeRef();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private nint ResolveNativeRef()
+    {
+        nativeRef = NativeConvars.FindConvarRef(name, out _, out _);
+        return nativeRef;
+    }
+
+    protected nint MinValuePtrPtr => minValuePtrPtr != 0
+        ? minValuePtrPtr
+        : (minValuePtrPtr = NativeRef != 0 ? NativeConvars.GetMinValuePtrPtrByRef(nativeRef) : NativeConvars.GetMinValuePtrPtr(Name));
+
+    protected nint MaxValuePtrPtr => maxValuePtrPtr != 0
+        ? maxValuePtrPtr
+        : (maxValuePtrPtr = NativeRef != 0 ? NativeConvars.GetMaxValuePtrPtrByRef(nativeRef) : NativeConvars.GetMaxValuePtrPtr(Name));
 
     public EConVarType Type { get; }
     public nint ValuePtr { get; }
-    public string Name { get; set; }
+    public string Name {
+        get => name;
+        set {
+            if (!string.Equals(name, value, StringComparison.Ordinal))
+            {
+                name = value;
+                nativeRef = 0;
+                minValuePtrPtr = 0;
+                maxValuePtrPtr = 0;
+            }
+        }
+    }
     public string HelpText => NativeConvars.GetDescription(Name);
-    public bool HasDefaultValue => NativeConvars.HasDefaultValue(Name);
+    public bool HasDefaultValue => NativeRef != 0 ? NativeConvars.HasDefaultValueByRef(nativeRef) : NativeConvars.HasDefaultValue(Name);
     public bool HasMinValue => MinValuePtrPtr.Read<nint>() != 0;
     public bool HasMaxValue => MaxValuePtrPtr.Read<nint>() != 0;
 
     public string ValueAsString {
-        get => NativeConvars.GetValueAsString(Name);
-        set => EnsureSet(NativeConvars.SetValueAsString(Name, value), "value", value);
+        get => NativeRef != 0 ? NativeConvars.GetValueAsStringByRef(nativeRef) : NativeConvars.GetValueAsString(Name);
+        set => EnsureSet(NativeRef != 0 ? NativeConvars.SetValueAsStringByRef(nativeRef, value) : NativeConvars.SetValueAsString(Name, value), "value", value);
     }
 
     public string MaxValueAsString {
@@ -47,17 +77,38 @@ internal class ConVar : IConVar
     }
 
     public ConvarFlags Flags {
-        get => (ConvarFlags)NativeConvars.GetFlags(Name);
-        set => NativeConvars.SetFlags(Name, (ulong)value);
+        get => (ConvarFlags)(NativeRef != 0 ? NativeConvars.GetFlagsByRef(nativeRef) : NativeConvars.GetFlags(Name));
+        set {
+            if (NativeRef != 0)
+            {
+                NativeConvars.SetFlagsByRef(nativeRef, (ulong)value);
+            }
+            else
+            {
+                NativeConvars.SetFlags(Name, (ulong)value);
+            }
+        }
     }
 
-    internal ConVar( string name, IConVarService conVarService ) : this(name, conVarService, (EConVarType)NativeConvars.GetConvarType(name))
+    internal ConVar( string name, IConVarService conVarService )
     {
+        this.name = name;
+        this.conVarService = conVarService;
+
+        nativeRef = NativeConvars.FindConvarRef(name, out var rawType, out var valuePtr);
+        Type = nativeRef != 0 ? (EConVarType)rawType : (EConVarType)NativeConvars.GetConvarType(name);
+
+        if (Type == EConVarType.EConVarType_Invalid)
+        {
+            throw new Exception($"Convar {Name} is of invalid type.");
+        }
+
+        ValuePtr = nativeRef != 0 ? valuePtr : NativeConvars.GetValuePtr(Name);
     }
 
     internal ConVar( string name, IConVarService conVarService, EConVarType type )
     {
-        Name = name;
+        this.name = name;
         Type = type;
 
         if (Type == EConVarType.EConVarType_Invalid)
@@ -65,12 +116,33 @@ internal class ConVar : IConVar
             throw new Exception($"Convar {Name} is of invalid type.");
         }
 
-        ValuePtr = NativeConvars.GetValuePtr(Name);
+        nativeRef = NativeConvars.FindConvarRef(name, out _, out var valuePtr);
+        ValuePtr = nativeRef != 0 ? valuePtr : NativeConvars.GetValuePtr(Name);
+        this.conVarService = conVarService;
+    }
+
+    internal ConVar( string name, IConVarService conVarService, EConVarType type, nint nativeRef, nint valuePtr )
+    {
+        this.name = name;
+        this.nativeRef = nativeRef;
+        Type = type;
+
+        if (Type == EConVarType.EConVarType_Invalid)
+        {
+            throw new Exception($"Convar {Name} is of invalid type.");
+        }
+
+        ValuePtr = valuePtr;
         this.conVarService = conVarService;
     }
 
     public void SetInternalAsString( string value )
     {
+        if (NativeRef != 0)
+        {
+            NativeConvars.SetValueInternalAsStringByRef(nativeRef, value);
+            return;
+        }
         NativeConvars.SetValueInternalAsString(Name, value);
     }
 
@@ -157,6 +229,12 @@ internal class ConVar<T> : ConVar, IConVar<T>
         ValidateType();
     }
 
+    internal ConVar( string name, IConVarService conVarService, EConVarType type, nint nativeRef, nint valuePtr )
+        : base(name, conVarService, type, nativeRef, valuePtr)
+    {
+        ValidateType();
+    }
+
     public void ValidateType()
     {
         if (!IsCompatibleWith(Type))
@@ -189,34 +267,69 @@ internal class ConVar<T> : ConVar, IConVar<T>
         ReplicateToClientAsString(clientId, text);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public unsafe T GetValue()
     {
         return Type != EConVarType.EConVarType_String ? Unsafe.Read<T>((void*)ValuePtr) : (T)(object)ValueAsString;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public unsafe void SetValue( T value )
     {
+        var cvarRef = NativeRef;
         if (Type != EConVarType.EConVarType_String)
         {
-            NativeConvars.SetValuePtr(Name, (nint)Unsafe.AsPointer(ref value));
+            var valuePtr = (nint)Unsafe.AsPointer(ref value);
+            if (cvarRef != 0)
+            {
+                NativeConvars.SetValueByRef(cvarRef, valuePtr);
+            }
+            else
+            {
+                NativeConvars.SetValuePtr(Name, valuePtr);
+            }
         }
         else if (value is string text)
         {
             CUtlString str = new() { Value = text };
-            NativeConvars.SetValuePtr(Name, (nint)(&str));
+            if (cvarRef != 0)
+            {
+                NativeConvars.SetValueByRef(cvarRef, (nint)(&str));
+            }
+            else
+            {
+                NativeConvars.SetValuePtr(Name, (nint)(&str));
+            }
         }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public unsafe void SetInternal( T value )
     {
+        var cvarRef = NativeRef;
         if (Type != EConVarType.EConVarType_String)
         {
-            NativeConvars.SetValueInternalPtr(Name, (nint)Unsafe.AsPointer(ref value));
+            var valuePtr = (nint)Unsafe.AsPointer(ref value);
+            if (cvarRef != 0)
+            {
+                NativeConvars.SetValueInternalByRef(cvarRef, valuePtr);
+            }
+            else
+            {
+                NativeConvars.SetValueInternalPtr(Name, valuePtr);
+            }
         }
         else
         {
             CUtlString str = new() { Value = (string)(object)value! };
-            NativeConvars.SetValueInternalPtr(Name, (nint)(&str));
+            if (cvarRef != 0)
+            {
+                NativeConvars.SetValueInternalByRef(cvarRef, (nint)(&str));
+            }
+            else
+            {
+                NativeConvars.SetValueInternalPtr(Name, (nint)(&str));
+            }
         }
     }
 
@@ -335,7 +448,8 @@ internal class ConVar<T> : ConVar, IConVar<T>
 
     private nint GetDefaultValuePtr()
     {
-        var ptr = NativeConvars.GetDefaultValuePtr(Name);
+        var cvarRef = NativeRef;
+        var ptr = cvarRef != 0 ? NativeConvars.GetDefaultValuePtrByRef(cvarRef) : NativeConvars.GetDefaultValuePtr(Name);
         return ptr != nint.Zero ? ptr : throw new Exception($"Convar {Name} doesn't have a default value.");
     }
 

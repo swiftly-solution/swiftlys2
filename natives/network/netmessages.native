@@ -10,6 +10,7 @@ string GetString = ptr netmsg, string fieldName, int32 index
 void SetString = ptr netmsg, string fieldName, int32 index, string value
 void AddString = ptr netmsg, string fieldName, string value
 bytes GetBytes = ptr netmsg, string fieldName, int32 index
+int32 GetBytesFast = ptr out, int32 capacity, ptr netmsg, string fieldName, int32 index
 void SetBytes = ptr netmsg, string fieldName, int32 index, bytes value
 void AddBytes = ptr netmsg, string fieldName, bytes value
 ptr GetNestedMessage = ptr netmsg, string fieldName

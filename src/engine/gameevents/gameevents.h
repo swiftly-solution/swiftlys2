@@ -21,13 +21,14 @@
 
 #include <api/engine/gameevents/gameevents.h>
 
+#include <ankerl/unordered_dense.h>
+
 #include <array>
 #include <atomic>
 #include <memory>
 #include <mutex>
 
 #include <set>
-#include <unordered_set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -38,6 +39,10 @@
 class CEventManager : public IEventManager, public IGameEventListener2
 {
 public:
+    static constexpr uint32_t kEventHookPre = 1u << 0;
+    static constexpr uint32_t kEventHookPost = 1u << 1;
+    static constexpr uint32_t kEventHookDirect = 1u << 2;
+
     void Initialize() override;
 
     void OnServerStartup() override;
@@ -55,7 +60,13 @@ public:
 
     void FireGameEvent(IGameEvent* event) override;
 
+    void SetEventHookMask(uint32_t event_hash, uint32_t mask) noexcept;
+    [[nodiscard]] uint32_t GetEventFlagsFast(uint32_t event_hash) const noexcept;
+
 private:
+    using EventFlagsMap = ankerl::unordered_dense::map<uint32_t, uint32_t>;
+
+    void PublishEventFlagsSnapshotLocked();
     void RegisterGameEventListenerID(std::string event_name, int id);
     void QueueListener(const std::string& event_name);
     void AddEngineListener(const std::string& event_name);
@@ -67,7 +78,9 @@ private:
     bool m_bDrainingListeners = false;
 
     std::mutex m_mtxRegisteredEvents;
-    std::unordered_set<uint32_t> m_registeredEvents;
+    EventFlagsMap m_eventFlags;
+    std::atomic<const EventFlagsMap*> m_activeEventFlags{nullptr};
+    std::vector<std::unique_ptr<EventFlagsMap>> m_eventFlagsSnapshots;
 
     struct EventListenerID
     {
@@ -83,5 +96,7 @@ private:
     std::array<std::atomic<EventListenerID*>, 256> m_eventListenerIDs{};
     std::vector<std::unique_ptr<EventListenerID>> m_eventListenerIDEntries;
 };
+
+extern CEventManager g_GameEventManager;
 
 #endif
