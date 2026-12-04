@@ -84,6 +84,11 @@ public class TextComponent : MenuComponentBase
     /// <inheritdoc/>
     public override bool NeedsRedraw( IMenuSession session, DateTime now )
     {
+        if (!MenuTextLayout.IsScrolling(Overflow) || MaxWidth < 1f)
+        {
+            return false;
+        }
+
         return MenuTextLayout.NeedsRedraw(
             RawText(session),
             Overflow,

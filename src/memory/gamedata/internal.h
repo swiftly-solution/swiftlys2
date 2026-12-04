@@ -16,37 +16,38 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_extension_host_h
-#define src_api_extension_host_h
+#ifndef src_memory_gamedata_internal_h
+#define src_memory_gamedata_internal_h
 
+#include "manager.h"
+
+#include <core/interfaces/interfaces.h>
+
+#include <nlohmann/json.hpp>
+
+#include <format>
+#include <functional>
+#include <optional>
 #include <string>
-#include <vector>
+#include <type_traits>
 
-struct ExtensionInfo
-{
-    std::string id;
-    std::string name;
-    std::string version;
-    std::string author;
-    std::string description;
-    std::string path;
-    bool initialized;
-};
+void ForEachGameDataEntry(const std::string& game, const std::string& suffix, const std::function<void(const std::string&, const nlohmann::json&)>& callback);
 
-class IExtensionHost
+template <typename T>
+[[nodiscard]] std::optional<T> ReadGameDataField(const nlohmann::json& entry, const char* kind, const std::string& key, const char* field)
 {
-public:
-    virtual void LoadExtensions(std::string origin_path) = 0;
-    virtual void UnloadExtensions() = 0;
-    virtual bool LoadExtension(const std::string& id) = 0;
-    virtual bool LoadExtensionFromPath(const std::string& path) = 0;
-    virtual bool UnloadExtension(const std::string& id) = 0;
-    virtual bool UnloadExtensionFromPath(const std::string& path) = 0;
-    virtual std::vector<ExtensionInfo> GetExtensions() = 0;
-    virtual void* GetSharedPointer(const std::string& key) = 0;
-    virtual void SetSharedPointer(const std::string& key, void* value) = 0;
-    virtual bool HasSharedPointer(const std::string& key) = 0;
-    virtual void RemoveSharedPointer(const std::string& key) = 0;
-};
+    auto it = entry.find(field);
+    bool valid = it != entry.end();
+    if constexpr (std::is_same_v<T, std::string>)
+        valid = valid && it->is_string();
+    else
+        valid = valid && it->is_number_integer();
+
+    if (!valid) {
+        g_Logger.Error("GameData", std::format("Failed to parse {} '{}'.\nError: Field '{}.{}' is missing or has the wrong type.\n", kind, key, key, field));
+        return std::nullopt;
+    }
+    return it->template get<T>();
+}
 
 #endif

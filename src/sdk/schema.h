@@ -19,15 +19,23 @@
 #ifndef src_sdk_schema_h
 #define src_sdk_schema_h
 
-#include <api/sdk/schema.h>
-#include <api/memory/virtual/call.h>
+#include <shared/hash.h>
+#include <memory/virtual/call.h>
 
+#include <public/entity2/datamap.h>
 #include <public/entity2/entityinstance.h>
 #include <public/schemasystem/schemasystem.h>
 
+#include <ankerl/unordered_dense.h>
+
 #include <cstdint>
 #include <optional>
-#include <unordered_map>
+#include <string>
+
+inline constexpr uint64_t SchemaFieldHash(const char* sClassName, const char* sMemberName) noexcept
+{
+    return (uint64_t(hash_32_fnv1a_const(sClassName)) << 32) | hash_32_fnv1a_const(sMemberName);
+}
 
 struct SchemaField
 {
@@ -38,36 +46,35 @@ struct SchemaField
     bool m_bHasVtable = false;
 };
 
-struct IdentityHasher64
-{
-    std::size_t operator()(uint64_t key) const noexcept { return static_cast<std::size_t>(key); }
-};
-
-class CSDKSchema : public ISDKSchema
+class CSDKSchema
 {
 public:
-    virtual void SetStateChanged(void* pEntity, uint64_t uHash) override;
+    void SetStateChanged(void* pEntity, uint64_t uHash);
 
-    virtual int32_t GetOffset(const char* sClassName, const char* sMemberName) override;
-    virtual int32_t GetOffset(uint64_t uHash) override;
+    int32_t GetOffset(const char* sClassName, const char* sMemberName);
+    int32_t GetOffset(uint64_t uHash);
 
-    virtual void* GetPropPtr(void* pEntity, const char* sClassName, const char* sMemberName) override;
-    virtual void* GetPropPtr(void* pEntity, uint64_t uHash) override;
+    void* GetPropPtr(void* pEntity, const char* sClassName, const char* sMemberName);
+    void* GetPropPtr(void* pEntity, uint64_t uHash);
 
-    virtual void* GetVData(void* pEntity) override;
+    void* GetVData(void* pEntity);
 
-    virtual void* GetDatamapFunction(const char* className, const char* functionName) override;
+    void* GetDatamapFunction(const char* className, const char* functionName);
 
-    virtual void Load() override;
+    void Load();
+
+    const SchemaField* FindFieldPtr(uint64_t uHash) const noexcept;
 
 private:
     void ReadClasses(CSchemaType_DeclaredClass* declClass);
 
-    std::optional<SchemaField> FindField(uint64_t uHash) const;
-    std::optional<int32_t> FindStateChangedIndex(void* pVtable) const;
+    void InsertField(uint64_t uHash, const SchemaField& field);
+    void InsertVtableOffset(void* pVtable, int32_t offset);
+    int32_t FindStateChangedIndex(void* pVtable) const noexcept;
 
-    std::unordered_map<uint64_t, SchemaField, IdentityHasher64> m_fields;
-    std::unordered_map<void*, int32_t> m_networkVarStateChangedOffsets;
+    ankerl::unordered_dense::map<uint64_t, SchemaField> m_fields;
+    ankerl::unordered_dense::map<void*, int32_t> m_vtableOffsets;
+    size_t m_networkVarCount = 0;
 };
 
 class NetworkVar {

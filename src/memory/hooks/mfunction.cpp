@@ -18,7 +18,7 @@
 
 #include "mfunction.h"
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 void MFunctionHook::SetHookFunction(void* addr, void* callback)
 {

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Players;
@@ -10,6 +11,19 @@ namespace SwiftlyS2.Core.GameEvents;
 
 internal class GameEventService : IGameEventService, IDisposable
 {
+    private static class EventObjectCache<T> where T : IGameEvent<T>
+    {
+        public static readonly string EventName = T.GetName();
+
+        [ThreadStatic]
+        public static T? CachedEvent;
+
+        [ThreadStatic]
+        public static GameEventAccessor? CachedAccessor;
+
+        [ThreadStatic]
+        public static bool InUse;
+    }
     private ILoggerFactory _LoggerFactory { get; init; }
     private CoreContext _Context { get; init; }
     private IContextedProfilerService _Profiler { get; init; }
@@ -62,36 +76,119 @@ internal class GameEventService : IGameEventService, IDisposable
         }
     }
 
-    public void Fire<T>() where T : IGameEvent<T>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static ulong BuildRealPlayersMask()
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
-
-        foreach (var (playerId, player) in PlayerManagerService.PlayerObjects)
+        var players = PlayerManagerService.ActivePlayers;
+        ulong mask = 0;
+        for (var i = 0; i < players.Length; i++)
         {
+            var player = players[i];
             if (!player.IsFakeClient)
             {
-                NativeGameEvents.FireEventToClient(handle, playerId);
+                var slot = (uint)player.Slot;
+                if (slot < 64u)
+                {
+                    mask |= 1UL << (int)slot;
+                }
             }
         }
+        return mask;
+    }
 
-        NativeGameEvents.FreeEvent(handle);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void ConfigureEventObject<T>( nint handle, Action<T> configureEvent ) where T : IGameEvent<T>
+    {
+        if (!EventObjectCache<T>.InUse)
+        {
+            var cachedEvent = EventObjectCache<T>.CachedEvent;
+            var cachedAccessor = EventObjectCache<T>.CachedAccessor;
+            if (cachedAccessor is null)
+            {
+                cachedEvent = T.Create(0);
+                cachedAccessor = (GameEventAccessor)cachedEvent.Accessor;
+                EventObjectCache<T>.CachedEvent = cachedEvent;
+                EventObjectCache<T>.CachedAccessor = cachedAccessor;
+            }
+
+            EventObjectCache<T>.InUse = true;
+            cachedAccessor.Attach(handle, false);
+            try
+            {
+                configureEvent(cachedEvent!);
+            }
+            finally
+            {
+                cachedAccessor.Dispose();
+                EventObjectCache<T>.InUse = false;
+            }
+            return;
+        }
+
+        ConfigureEventObjectReentrant(handle, configureEvent);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ConfigureEventObjectReentrant<T>( nint handle, Action<T> configureEvent ) where T : IGameEvent<T>
+    {
+        var eventObj = T.Create(0);
+        var accessor = (GameEventAccessor)eventObj.Accessor;
+        accessor.Attach(handle, false);
+        try
+        {
+            configureEvent(eventObj);
+        }
+        finally
+        {
+            accessor.Dispose();
+        }
+    }
+
+    public void Fire<T>() where T : IGameEvent<T>
+    {
+        var mask = BuildRealPlayersMask();
+        if (mask == 0)
+        {
+            return;
+        }
+
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            NativeGameEvents.FireEventToClients(handle, mask);
+        }
+        finally
+        {
+            NativeGameEvents.FreeEvent(handle);
+        }
     }
 
     public void Fire<T>( Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
-        var eventObj = T.Create(handle);
-        configureEvent(eventObj);
-        eventObj.Dispose();
-        foreach (var (playerId, player) in PlayerManagerService.PlayerObjects)
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
         {
-            if (!player.IsFakeClient)
-            {
-                NativeGameEvents.FireEventToClient(handle, playerId);
-            }
+            return;
         }
 
-        NativeGameEvents.FreeEvent(handle);
+        try
+        {
+            ConfigureEventObject(handle, configureEvent);
+            var mask = BuildRealPlayersMask();
+            if (mask != 0)
+            {
+                NativeGameEvents.FireEventToClients(handle, mask);
+            }
+        }
+        finally
+        {
+            NativeGameEvents.FreeEvent(handle);
+        }
     }
 
     public Task FireAsync<T>() where T : IGameEvent<T>
@@ -106,19 +203,39 @@ internal class GameEventService : IGameEventService, IDisposable
 
     public void FireToPlayer<T>( int slot ) where T : IGameEvent<T>
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
-        NativeGameEvents.FireEventToClient(handle, slot);
-        NativeGameEvents.FreeEvent(handle);
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            NativeGameEvents.FireEventToClient(handle, slot);
+        }
+        finally
+        {
+            NativeGameEvents.FreeEvent(handle);
+        }
     }
 
     public void FireToPlayer<T>( int slot, Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
-        var eventObj = T.Create(handle);
-        configureEvent(eventObj);
-        eventObj.Dispose();
-        NativeGameEvents.FireEventToClient(handle, slot);
-        NativeGameEvents.FreeEvent(handle);
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            ConfigureEventObject(handle, configureEvent);
+            NativeGameEvents.FireEventToClient(handle, slot);
+        }
+        finally
+        {
+            NativeGameEvents.FreeEvent(handle);
+        }
     }
 
     public Task FireToPlayerAsync<T>( int slot ) where T : IGameEvent<T>
@@ -133,17 +250,37 @@ internal class GameEventService : IGameEventService, IDisposable
 
     public void FireToServer<T>() where T : IGameEvent<T>
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
+        {
+            return;
+        }
+
         NativeGameEvents.FireEvent(handle, true);
     }
 
     public void FireToServer<T>( Action<T> configureEvent ) where T : IGameEvent<T>
     {
-        var handle = NativeGameEvents.CreateEvent(T.GetName());
-        var eventObj = T.Create(handle);
-        configureEvent(eventObj);
-        eventObj.Dispose();
-        NativeGameEvents.FireEvent(handle, true);
+        var handle = NativeGameEvents.CreateEvent(EventObjectCache<T>.EventName);
+        if (handle == 0)
+        {
+            return;
+        }
+
+        var fired = false;
+        try
+        {
+            ConfigureEventObject(handle, configureEvent);
+            fired = true;
+            NativeGameEvents.FireEvent(handle, true);
+        }
+        finally
+        {
+            if (!fired)
+            {
+                NativeGameEvents.FreeEvent(handle);
+            }
+        }
     }
 
     public Task FireToServerAsync<T>() where T : IGameEvent<T>

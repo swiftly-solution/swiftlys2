@@ -18,6 +18,8 @@ internal static class SchedulerManager
     private static readonly Lock _lock = new();
     private static long _currentTick = 0;
     private static long _currentTimeMs = 0;
+    private static volatile bool _hasTickScheduleWork;
+    private static volatile bool _hasWorldUpdateWork;
 
     private static readonly ConcurrentQueue<Action> _asyncOnTickTaskQueue = [];
     private static readonly ConcurrentQueue<Action> _asyncOnWorldUpdateTaskQueue = [];
@@ -39,8 +41,15 @@ internal static class SchedulerManager
 
     public static void OnWorldUpdate()
     {
-        ExecuteOnWorldUpdateAsyncTasks();
-        ExecuteOnWorldUpdateTimers();
+        if (!_asyncOnWorldUpdateTaskQueue.IsEmpty)
+        {
+            ExecuteOnWorldUpdateAsyncTasks();
+        }
+
+        if (_hasWorldUpdateWork)
+        {
+            ExecuteOnWorldUpdateTimers();
+        }
     }
 
     private static void ExecuteOnWorldUpdateAsyncTasks()
@@ -65,6 +74,7 @@ internal static class SchedulerManager
         lock (_lock)
         {
             (nextWorldUpdateActions, _nextWorldUpdateTasks) = (_nextWorldUpdateTasks, nextWorldUpdateSwap);
+            _hasWorldUpdateWork = false;
         }
 
         if (nextWorldUpdateActions.Count > 0)
@@ -90,8 +100,19 @@ internal static class SchedulerManager
 
     public static void OnTick()
     {
-        _currentTimeMs = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-        ExecuteOnTickAsyncTasks();
+        if (!_asyncOnTickTaskQueue.IsEmpty)
+        {
+            _currentTimeMs = Environment.TickCount64;
+            ExecuteOnTickAsyncTasks();
+        }
+
+        if (!_hasTickScheduleWork)
+        {
+            _currentTick++;
+            return;
+        }
+
+        _currentTimeMs = Environment.TickCount64;
         ExecuteOnTickTimers();
     }
 
@@ -151,6 +172,11 @@ internal static class SchedulerManager
 
                 dueTimers.Add(timer);
             }
+
+            if (_nextTickTasks.Count == 0 && _timerQueue.Count == 0 && _timerQueueMs.Count == 0 && dueTimers.Count == 0)
+            {
+                _hasTickScheduleWork = false;
+            }
         }
 
         // Execute next-tick actions outside the lock
@@ -204,17 +230,29 @@ internal static class SchedulerManager
             case TimerStep.SpinStep:
                 timer.Context.IncrementExecutionCount();
                 timer.Context.ExpectedNextTimeMs = _currentTimeMs;
-                _timerQueue.Enqueue(timer, _currentTick);
+                lock (_lock)
+                {
+                    _timerQueue.Enqueue(timer, _currentTick);
+                    _hasTickScheduleWork = true;
+                }
                 break;
             case TimerStep.WaitForTicksStep(var ticks):
                 timer.Context.IncrementExecutionCount();
                 timer.Context.ExpectedNextTimeMs = _currentTimeMs;
-                _timerQueue.Enqueue(timer, _currentTick + ticks);
+                lock (_lock)
+                {
+                    _timerQueue.Enqueue(timer, _currentTick + ticks);
+                    _hasTickScheduleWork = true;
+                }
                 break;
             case TimerStep.WaitForMillisecondsStep(var milliseconds):
                 timer.Context.IncrementExecutionCount();
                 timer.Context.ExpectedNextTimeMs += milliseconds;
-                _timerQueueMs.Enqueue(timer, timer.Context.ExpectedNextTimeMs);
+                lock (_lock)
+                {
+                    _timerQueueMs.Enqueue(timer, timer.Context.ExpectedNextTimeMs);
+                    _hasTickScheduleWork = true;
+                }
                 break;
             case TimerStep.StopStep:
                 if (timer.CancellationTokenSource.IsCancellationRequested) break;
@@ -230,6 +268,7 @@ internal static class SchedulerManager
         lock (_lock)
         {
             _nextTickTasks.Add((task, ownerToken));
+            _hasTickScheduleWork = true;
         }
     }
 
@@ -238,6 +277,7 @@ internal static class SchedulerManager
         lock (_lock)
         {
             _nextWorldUpdateTasks.Add((task, ownerToken));
+            _hasWorldUpdateWork = true;
         }
     }
 

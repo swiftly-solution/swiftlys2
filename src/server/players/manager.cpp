@@ -19,9 +19,9 @@
 #include "manager.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
-#include <api/utils/bitvec.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <utils/bitvec.h>
 
 #include <core/entrypoint.h>
 #include <engine/coreevents/coreevents.h>
@@ -31,6 +31,11 @@
 #include <public/entity2/entitynetworkable.h>
 #include <public/engine2/isource2server.h>
 #include <scripting/engine/events.h>
+
+#include <bit>
+
+std::atomic<uint64_t> g_BlockedTransmitPlayerMask{0};
+std::atomic<uint64_t> g_CustomVoicePlayerMask{0};
 
 void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last);
 
@@ -55,6 +60,9 @@ void CPlayerManager::Initialize()
 {
     PROFILE_FUNCTION();
 
+    m_activeMask.store(0, std::memory_order_release);
+    g_BlockedTransmitPlayerMask.store(0, std::memory_order_release);
+    g_CustomVoicePlayerMask.store(0, std::memory_order_release);
     for (auto& player : m_players)
         player.reset();
 }
@@ -63,8 +71,25 @@ void CPlayerManager::Shutdown()
 {
     PROFILE_FUNCTION();
 
+    m_activeMask.store(0, std::memory_order_release);
+    g_BlockedTransmitPlayerMask.store(0, std::memory_order_release);
+    g_CustomVoicePlayerMask.store(0, std::memory_order_release);
     for (auto& player : m_players)
         player.reset();
+}
+
+void CPlayerManager::SyncAllPlayerButtons() noexcept
+{
+    uint64_t mask = m_activeMask.load(std::memory_order_acquire);
+    while (mask != 0)
+    {
+        const int slot = std::countr_zero(mask);
+        mask &= (mask - 1ULL);
+        if (m_players[slot])
+        {
+            m_players[slot]->SyncButtonsSnapshot();
+        }
+    }
 }
 
 void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName, ClientPutInServerType_t type, uint64 xuid)
@@ -75,7 +100,7 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
 
     if(type == ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_HLTV)
     {
-        auto player = g_pPlayerManager->GetPlayer(slot.Get());
+        auto player = g_PlayerManager.GetPlayer(slot.Get());
         if(player)
         {
             CBitVector<8192> filledBitVector;
@@ -114,11 +139,18 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
 
     PROFILE_FUNCTION();
 
+    const uint64_t blockedPlayers = g_BlockedTransmitPlayerMask.load(std::memory_order_acquire);
+    if (blockedPlayers == 0) [[likely]]
+        return;
+
     for (int i = 0; i < infoCount; i++)
     {
         auto* pInfo = ppInfoList[i];
+        const int slot = pInfo->m_nPlayerSlot.Get();
+        if (static_cast<uint32_t>(slot) >= MAX_PLAYERS || ((blockedPlayers >> slot) & 1ULL) == 0)
+            continue;
 
-        auto player = g_pPlayerManager->GetPlayer(pInfo->m_nPlayerSlot.Get());
+        auto* player = g_PlayerManager.GetPlayer(slot);
         if (!player)
             continue;
 
@@ -128,8 +160,8 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
 
         std::lock_guard lock(blockedBits.mutex);
 
-        auto transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
-        transmitEntity->Filter(blockedBits.blockedTransmitBits);
+        auto* transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
+        blockedBits.Filter(*transmitEntity);
     }
 }
 
@@ -157,13 +189,25 @@ void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last)
     if (g_pOnGameTickCallback)
         g_pOnGameTickCallback(simulate, first, last);
 
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    uint64_t activeMask = g_PlayerManager.GetActiveMask();
+    if (activeMask != 0)
     {
-        auto player = g_pPlayerManager->GetPlayer(i);
-        if (player) player->Think();
+        const bool hasKeyStateListeners =
+            g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged) ||
+            (g_pOnClientKeyStateChangedCallback != nullptr);
+
+        while (activeMask != 0)
+        {
+            const int slot = std::countr_zero(activeMask);
+            activeMask &= (activeMask - 1ULL);
+            if (auto* player = g_PlayerManager.GetPlayer(slot))
+            {
+                player->Think(hasKeyStateListeners);
+            }
+        }
     }
 
-    g_pCrashReporter->OnTick();
+    g_CrashReporter.OnTick();
 }
 
 static bool EvaluateClientConnect(int playerid, uint64_t xuid, const char* pszName, const char* pszNetworkID)
@@ -205,7 +249,7 @@ bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint6
     PROFILE_FUNCTION();
 
     auto playerid = slot.Get();
-    auto player = g_pPlayerManager->RegisterPlayer(playerid);
+    auto player = g_PlayerManager.RegisterPlayer(playerid);
     if (!player)
     {
         return false;
@@ -214,7 +258,7 @@ bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint6
 
     if (!EvaluateClientConnect(playerid, xuid, pszName, pszNetworkID))
     {
-        g_pPlayerManager->UnregisterPlayer(playerid);
+        g_PlayerManager.UnregisterPlayer(playerid);
         return false;
     }
 
@@ -231,14 +275,14 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
 
     if (bFakePlayer)
     {
-        auto player = g_pPlayerManager->RegisterPlayer(playerid);
+        auto player = g_PlayerManager.RegisterPlayer(playerid);
         if (player)
         {
             player->SetUnauthorizedSteamID(0);
             if (!EvaluateClientConnect(playerid, 0, pszName, pszNetworkID))
             {
                 player->Kick("Connection rejected by plugin.", 0);
-                g_pPlayerManager->UnregisterPlayer(playerid);
+                g_PlayerManager.UnregisterPlayer(playerid);
                 return;
             }
         }
@@ -291,7 +335,7 @@ void ClientDisconnectHook(void* _this, CPlayerSlot slot, int reason, const char*
     if (g_pOnClientDisconnectCallback)
         g_pOnClientDisconnectCallback(playerid, reason);
 
-    g_pPlayerManager->UnregisterPlayer(playerid);
+    g_PlayerManager.UnregisterPlayer(playerid);
 }
 
 void ClientVoiceHook(void* _this, CPlayerSlot slot)
@@ -338,7 +382,7 @@ void ClientSettingsChangedHook(void* _this, CPlayerSlot slot)
         g_pOnClientSettingsChangedCallback(playerid);
 }
 
-IPlayer* CPlayerManager::RegisterPlayer(int playerid)
+CPlayer* CPlayerManager::RegisterPlayer(int playerid)
 {
     PROFILE_FUNCTION();
 
@@ -351,6 +395,7 @@ IPlayer* CPlayerManager::RegisterPlayer(int playerid)
 
     slot.emplace();
     slot->Initialize(playerid);
+    m_activeMask.fetch_or(1ULL << playerid, std::memory_order_release);
 
     return &*slot;
 }
@@ -362,22 +407,14 @@ void CPlayerManager::UnregisterPlayer(int playerid)
     if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients())
         return;
 
+    m_activeMask.fetch_and(~(1ULL << playerid), std::memory_order_release);
+
     auto& slot = m_players[playerid];
     if (!slot)
         return;
 
     slot->Shutdown();
     slot.reset();
-}
-
-IPlayer* CPlayerManager::GetPlayer(int playerid)
-{
-    PROFILE_FUNCTION();
-
-    if (playerid < 0 || playerid >= MAX_PLAYERS || !m_players[playerid])
-        return nullptr;
-
-    return &*m_players[playerid];
 }
 
 int CPlayerManager::GetPlayerCount()

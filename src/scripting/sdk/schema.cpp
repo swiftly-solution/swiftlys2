@@ -16,36 +16,36 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 void Bridge_SDK_Schema_SetStateChanged(void* pEntity, uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    g_pSDKSchema->SetStateChanged(pEntity, uHash);
+    g_SDKSchema.SetStateChanged(pEntity, uHash);
 }
 
 int32_t Bridge_SDK_Schema_GetOffset(uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    return g_pSDKSchema->GetOffset(uHash);
+    return g_SDKSchema.GetOffset(uHash);
 }
 
 void* Bridge_SDK_Schema_GetVData(void* pEntity)
 {
     PROFILE_FUNCTION();
 
-    return g_pSDKSchema->GetVData(pEntity);
+    return g_SDKSchema.GetVData(pEntity);
 }
 
 void* Bridge_SDK_Schema_GetDatamapFunction(const char* className, const char* functionName)
 {
     PROFILE_FUNCTION();
 
-    return g_pSDKSchema->GetDatamapFunction(className, functionName);
+    return g_SDKSchema.GetDatamapFunction(className, functionName);
 }
 
 DEFINE_NATIVE("Schema.SetStateChanged", Bridge_SDK_Schema_SetStateChanged);

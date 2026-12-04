@@ -18,7 +18,7 @@
 
 #include "extension.h"
 #include <api/extension/sw_extension.h>
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 #include <extension/impl/core/core_impl_00001.h>
 #include <extension/impl/core/core_impl_00002.h>

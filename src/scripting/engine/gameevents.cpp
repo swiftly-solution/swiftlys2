@@ -16,13 +16,17 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
+#include <engine/gameevents/gameevents.h>
+#include <server/players/manager.h>
 
 #include <public/entity2/entityhandle.h>
 
 #include <scripting/scripting.h>
+
+#include <bit>
 
 enum GameEventValueKind
 {
@@ -63,8 +67,11 @@ bool Bridge_GameEvents_GetValue(void* pevent, const char* key, int kind, void* o
 {
     PROFILE_FUNCTION();
 
-    WriteDefaultValue(kind, out);
-    if (!pevent) return false;
+    if (!pevent)
+    {
+        WriteDefaultValue(kind, out);
+        return false;
+    }
 
     auto* event = static_cast<IGameEvent*>(pevent);
     switch (kind)
@@ -80,7 +87,9 @@ bool Bridge_GameEvents_GetValue(void* pevent, const char* key, int kind, void* o
         case GameEventValueKind_PlayerController: *static_cast<void**>(out) = event->GetPlayerController(key); break;
         case GameEventValueKind_PlayerPawn: *static_cast<void**>(out) = event->GetPlayerPawn(key); break;
         case GameEventValueKind_PawnEntityIndex: *static_cast<int32_t*>(out) = event->GetPawnEntityIndex(key).Get(); break;
-        default: return false;
+        default:
+            WriteDefaultValue(kind, out);
+            return false;
     }
 
     return true;
@@ -115,11 +124,11 @@ char* Bridge_GameEvents_GetString(int* size, void* event, const char* key)
 
     if (!event)
     {
-        return Bridge_CopyString("", size);
+        return Bridge_CopyString("", 0, size);
     }
 
-    std::string s = static_cast<IGameEvent*>(event)->GetString(key);
-    return Bridge_CopyString(s, size);
+    const char* s = static_cast<IGameEvent*>(event)->GetString(key);
+    return Bridge_CopyString(s ? s : "", size);
 }
 
 void Bridge_GameEvents_SetString(void* event, const char* key, const char* value)
@@ -150,7 +159,7 @@ void Bridge_GameEvents_RegisterListener(const char* eventName)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEventManager->RegisterGameEventListener(eventName);
+    g_GameEventManager.RegisterGameEventListener(eventName);
 }
 
 using GameEventCallbackType = int (*)(uint32_t hash, void* event, bool* dont_broadcast);
@@ -159,14 +168,21 @@ void Bridge_GameEvents_UnregisterListener(const char* eventName)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEventManager->UnregisterGameEventListener(eventName);
+    g_GameEventManager.UnregisterGameEventListener(eventName);
+}
+
+void Bridge_GameEvents_SetEventHookMask(uint32_t hash, uint32_t mask)
+{
+    PROFILE_FUNCTION();
+
+    g_GameEventManager.SetEventHookMask(hash, mask);
 }
 
 void Bridge_GameEvents_SetListenerPreHandler(void* callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEventManager->SetGameEventFireHandler([callback_ptr](IGameEvent* event, bool& dont_broadcast, uint32_t hash) -> int
+    g_GameEventManager.SetGameEventFireHandler([callback_ptr](IGameEvent* event, bool& dont_broadcast, uint32_t hash) -> int
         {
             return reinterpret_cast<GameEventCallbackType>(callback_ptr)(hash, event, &dont_broadcast);
         });
@@ -176,7 +192,7 @@ void Bridge_GameEvents_SetListenerPostHandler(void* callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEventManager->SetPostGameEventFireHandler([callback_ptr](IGameEvent* event, bool& dont_broadcast, uint32_t hash) -> int
+    g_GameEventManager.SetPostGameEventFireHandler([callback_ptr](IGameEvent* event, bool& dont_broadcast, uint32_t hash) -> int
         {
             return reinterpret_cast<GameEventCallbackType>(callback_ptr)(hash, event, &dont_broadcast);
         });
@@ -186,14 +202,14 @@ void* Bridge_GameEvents_CreateEvent(const char* eventName)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameEventManager->GetGameEventManager()->CreateEvent(eventName);
+    return g_GameEventManager.GetGameEventManager()->CreateEvent(eventName);
 }
 
 void Bridge_GameEvents_FreeEvent(void* event)
 {
     PROFILE_FUNCTION();
 
-    g_pGameEventManager->GetGameEventManager()->FreeEvent(static_cast<IGameEvent*>(event));
+    g_GameEventManager.GetGameEventManager()->FreeEvent(static_cast<IGameEvent*>(event));
 }
 
 void Bridge_GameEvents_FireEvent(void* event, bool dontBroadcast)
@@ -202,7 +218,7 @@ void Bridge_GameEvents_FireEvent(void* event, bool dontBroadcast)
 
     if (!event) return;
 
-    g_pGameEventManager->GetGameEventManager()->FireEvent(static_cast<IGameEvent*>(event), dontBroadcast);
+    g_GameEventManager.GetGameEventManager()->FireEvent(static_cast<IGameEvent*>(event), dontBroadcast);
 }
 
 void Bridge_GameEvents_FireEventToClient(void* event, int playerid)
@@ -210,20 +226,52 @@ void Bridge_GameEvents_FireEventToClient(void* event, int playerid)
     PROFILE_FUNCTION();
 
     if (!event) return;
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return;
-    if (!player->IsListeningGameEvent(static_cast<IGameEvent*>(event)->GetID())) return;
-    player->SendGameEvent(static_cast<IGameEvent*>(event));
+    auto* gameEvent = static_cast<IGameEvent*>(event);
+    if (!player->IsListeningGameEvent(gameEvent->GetID())) return;
+    player->SendGameEvent(gameEvent);
+}
+
+void Bridge_GameEvents_FireEventToClients(void* event, uint64_t playerMask)
+{
+    PROFILE_FUNCTION();
+
+    if (!event || playerMask == 0) return;
+
+    auto* gameEvent = static_cast<IGameEvent*>(event);
+    const int eventId = gameEvent->GetID();
+    uint64_t remaining = playerMask & g_PlayerManager.GetActiveMask();
+    uint64_t listeningMask = 0;
+
+    while (remaining != 0)
+    {
+        const int slot = static_cast<int>(std::countr_zero(remaining));
+        remaining &= (remaining - 1);
+
+        if (auto* player = g_PlayerManager.GetPlayer(slot))
+        {
+            if (player->IsListeningGameEvent(eventId))
+            {
+                listeningMask |= (1ULL << slot);
+            }
+        }
+    }
+
+    if (listeningMask != 0)
+    {
+        SendGameEventToPlayerMask(gameEvent, listeningMask);
+    }
 }
 
 bool Bridge_GameEvents_IsPlayerListeningToEventName(int playerid, const char* eventName)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return false;
 
-    return player->IsListeningGameEvent(g_pGameEventManager->GetGameEventListenerID(eventName));
+    return player->IsListeningGameEvent(g_GameEventManager.GetGameEventListenerID(eventName));
 }
 
 DEFINE_NATIVE("GameEvents.GetValue", Bridge_GameEvents_GetValue);
@@ -234,10 +282,12 @@ DEFINE_NATIVE("GameEvents.IsReliable", Bridge_GameEvents_IsReliable);
 DEFINE_NATIVE("GameEvents.IsLocal", Bridge_GameEvents_IsLocal);
 DEFINE_NATIVE("GameEvents.RegisterListener", Bridge_GameEvents_RegisterListener);
 DEFINE_NATIVE("GameEvents.UnregisterListener", Bridge_GameEvents_UnregisterListener);
+DEFINE_NATIVE("GameEvents.SetEventHookMask", Bridge_GameEvents_SetEventHookMask);
 DEFINE_NATIVE("GameEvents.SetListenerPreHandler", Bridge_GameEvents_SetListenerPreHandler);
 DEFINE_NATIVE("GameEvents.SetListenerPostHandler", Bridge_GameEvents_SetListenerPostHandler);
 DEFINE_NATIVE("GameEvents.CreateEvent", Bridge_GameEvents_CreateEvent);
 DEFINE_NATIVE("GameEvents.FreeEvent", Bridge_GameEvents_FreeEvent);
 DEFINE_NATIVE("GameEvents.FireEvent", Bridge_GameEvents_FireEvent);
 DEFINE_NATIVE("GameEvents.FireEventToClient", Bridge_GameEvents_FireEventToClient);
+DEFINE_NATIVE("GameEvents.FireEventToClients", Bridge_GameEvents_FireEventToClients);
 DEFINE_NATIVE("GameEvents.IsPlayerListeningToEventName", Bridge_GameEvents_IsPlayerListeningToEventName);

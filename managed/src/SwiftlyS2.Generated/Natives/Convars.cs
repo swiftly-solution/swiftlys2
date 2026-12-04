@@ -395,4 +395,132 @@ internal static class NativeConvars
             return outString;
         }
     }
+
+    private unsafe static delegate* unmanaged<byte*, int*, nint*, nint> _FindConvarRef;
+
+    public unsafe static nint FindConvarRef(string cvarName, out int cvarType, out nint valuePtr)
+    {
+        using var cvarNameStr = new ScopedCString(cvarName);
+        fixed (byte* cvarNameBufferPtr = cvarNameStr)
+        {
+            var localType = -1;
+            nint localValuePtr = 0;
+            var ret = _FindConvarRef(cvarNameBufferPtr, &localType, &localValuePtr);
+            cvarType = localType;
+            valuePtr = localValuePtr;
+            return ret;
+        }
+    }
+
+    private unsafe static delegate* unmanaged<nint, nint, void> _SetValueByRef;
+
+    public unsafe static void SetValueByRef(nint cvarRef, nint value)
+    {
+        _SetValueByRef(cvarRef, value);
+    }
+
+    private unsafe static delegate* unmanaged<nint, nint, void> _SetValueInternalByRef;
+
+    public unsafe static void SetValueInternalByRef(nint cvarRef, nint value)
+    {
+        _SetValueInternalByRef(cvarRef, value);
+    }
+
+    private unsafe static delegate* unmanaged<nint, ulong> _GetFlagsByRef;
+
+    public unsafe static ulong GetFlagsByRef(nint cvarRef)
+    {
+        return _GetFlagsByRef(cvarRef);
+    }
+
+    private unsafe static delegate* unmanaged<nint, ulong, void> _SetFlagsByRef;
+
+    public unsafe static void SetFlagsByRef(nint cvarRef, ulong flags)
+    {
+        if (!NativeBinding.IsMainThread)
+        {
+            throw new InvalidOperationException("This method can only be called from the main thread.");
+        }
+        _SetFlagsByRef(cvarRef, flags);
+    }
+
+    private unsafe static delegate* unmanaged<nint, nint> _GetMinValuePtrPtrByRef;
+
+    public unsafe static nint GetMinValuePtrPtrByRef(nint cvarRef)
+    {
+        return _GetMinValuePtrPtrByRef(cvarRef);
+    }
+
+    private unsafe static delegate* unmanaged<nint, nint> _GetMaxValuePtrPtrByRef;
+
+    public unsafe static nint GetMaxValuePtrPtrByRef(nint cvarRef)
+    {
+        return _GetMaxValuePtrPtrByRef(cvarRef);
+    }
+
+    private unsafe static delegate* unmanaged<nint, byte> _HasDefaultValueByRef;
+
+    public unsafe static bool HasDefaultValueByRef(nint cvarRef)
+    {
+        return _HasDefaultValueByRef(cvarRef) == 1;
+    }
+
+    private unsafe static delegate* unmanaged<nint, nint> _GetDefaultValuePtrByRef;
+
+    public unsafe static nint GetDefaultValuePtrByRef(nint cvarRef)
+    {
+        return _GetDefaultValuePtrByRef(cvarRef);
+    }
+
+    private unsafe static delegate* unmanaged<nint, byte*, byte> _SetValueAsStringByRef;
+
+    public unsafe static bool SetValueAsStringByRef(nint cvarRef, string value)
+    {
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* valueBufferPtr = valueStr)
+        {
+            return _SetValueAsStringByRef(cvarRef, valueBufferPtr) == 1;
+        }
+    }
+
+    private unsafe static delegate* unmanaged<int*, nint, byte*> _GetValueAsStringByRef;
+
+    public unsafe static string GetValueAsStringByRef(nint cvarRef)
+    {
+        var length = 0;
+        var returnedPtr = _GetValueAsStringByRef(&length, cvarRef);
+        var outString = StringAlloc.CreateCSharpString((nint)returnedPtr, length);
+        NativeAllocator.Free((nint)returnedPtr);
+        return outString;
+    }
+
+    private unsafe static delegate* unmanaged<nint, byte*, void> _SetValueInternalAsStringByRef;
+
+    public unsafe static void SetValueInternalAsStringByRef(nint cvarRef, string value)
+    {
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* valueBufferPtr = valueStr)
+        {
+            _SetValueInternalAsStringByRef(cvarRef, valueBufferPtr);
+        }
+    }
+
+    private unsafe static delegate* unmanaged<byte*, byte*, ulong, void> _ReplicateConvar;
+
+    public unsafe static void ReplicateConvar(string cvarName, string value, ulong playerMask)
+    {
+        if (!NativeBinding.IsMainThread)
+        {
+            throw new InvalidOperationException("This method can only be called from the main thread.");
+        }
+        using var cvarNameStr = new ScopedCString(cvarName);
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* cvarNameBufferPtr = cvarNameStr)
+        {
+            fixed (byte* valueBufferPtr = valueStr)
+            {
+                _ReplicateConvar(cvarNameBufferPtr, valueBufferPtr, playerMask);
+            }
+        }
+    }
 }

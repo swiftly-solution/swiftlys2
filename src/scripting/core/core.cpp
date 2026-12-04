@@ -17,8 +17,8 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <thread>
 
 extern std::thread::id g_mainThreadId;

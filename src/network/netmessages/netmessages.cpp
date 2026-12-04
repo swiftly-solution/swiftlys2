@@ -21,10 +21,10 @@
 #include "cstrike15_usermessages.pb.h"
 #include "gameevents.pb.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/hookresult.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/hookresult.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
 
 #include <memory/hooks/function.h>
 #include <memory/hooks/vfunction.h>
@@ -59,7 +59,7 @@ static int DispatchClientUserMessage(int playerid, int messageid, const std::str
 {
     PROFILE_FUNCTION();
 
-    if (!g_pNetMessages->IsMessageRegistered(NetMessageHook_Client, messageid)) return 0;
+    if (!g_NetMessages.IsMessageRegistered(NetMessageHook_Client, messageid)) return 0;
 
     T innerMessage;
     if (!innerMessage.ParseFromString(payload)) return 0;
@@ -93,10 +93,10 @@ static bool SendNetMessage(CServerSideClient* client, CNetMessage* pData, NetCha
 {
     PROFILE_FUNCTION();
 
-    if (client && pData)
+    if (g_NetMessages.HasAnyHooks(NetMessageHook_ServerInternal) && client && pData && g_fnServerMessageInternalSendHandler) [[unlikely]]
     {
         int msgid = pData->GetNetMessage()->m_MessageId;
-        if (g_fnServerMessageInternalSendHandler && g_pNetMessages->IsMessageRegistered(NetMessageHook_ServerInternal, msgid))
+        if (g_NetMessages.IsMessageRegistered(NetMessageHook_ServerInternal, msgid))
         {
             auto playerid = client->GetPlayerSlot().Get();
 
@@ -114,46 +114,55 @@ static bool FilterMessage(void* client, CNetMessage* cMsg, INetChannel* netchan)
 {
     PROFILE_FUNCTION();
 
-    if (client && cMsg && g_fnClientMessageSendHandler)
+    if (client && cMsg)
     {
-        static auto playerIndex = g_pGameDataManager->GetOffsets()->Fetch("CServerSideClientBase::m_nClientSlot") - WIN_LINUX(8, 48);
-
-        auto playerid = *reinterpret_cast<int*>(reinterpret_cast<uintptr_t>(client) + playerIndex);
-        auto msgid = cMsg->GetNetMessage()->m_MessageId;
-
-        if (msgid == GE_Source1LegacyListenEvents)
+        static int s_PlayerSlotOffset = -999999;
+        if (s_PlayerSlotOffset == -999999) [[unlikely]]
         {
+            s_PlayerSlotOffset = static_cast<int>(g_GameDataManager.GetOffsets().Fetch("CServerSideClientBase::m_nClientSlot")) - WIN_LINUX(8, 48);
+        }
+
+        const int msgid = cMsg->GetNetMessage()->m_MessageId;
+
+        if (msgid == GE_Source1LegacyListenEvents) [[unlikely]]
+        {
+            const int playerid = *reinterpret_cast<const int*>(reinterpret_cast<uintptr_t>(client) + s_PlayerSlotOffset);
             auto msg = static_cast<CMsgSource1LegacyListenEvents*>(cMsg->AsProto());
             CBitVector<8192> eventIDs = {};
             auto eventArrayBits = msg->mutable_eventarraybits();
             for (int i = 0; i < eventArrayBits->size(); i++)
                 eventIDs.SetDWord(i, eventArrayBits->Get(i));
 
-            if (auto* player = g_pPlayerManager->GetPlayer(playerid))
+            if (auto* player = g_PlayerManager.GetPlayer(playerid))
                 player->SetListeningGameEvents(eventIDs);
         }
 
-        bool stopOriginal = false;
-
-        if (g_pNetMessages->IsMessageRegistered(NetMessageHook_Client, msgid))
+        if (g_NetMessages.HasAnyHooks(NetMessageHook_Client) && g_fnClientMessageSendHandler)
         {
-            auto res = g_fnClientMessageSendHandler(playerid, msgid, cMsg);
-            if (res == HookResult_Stop) return true;
-            if (res == HookResult_CancelOriginal) stopOriginal = true;
-        }
+            bool stopOriginal = false;
 
-        if (msgid == svc_UserMessage)
-        {
-            auto userMessage = static_cast<CSVCMsg_UserMessage*>(cMsg->AsProto());
-            if (userMessage)
+            if (g_NetMessages.IsMessageRegistered(NetMessageHook_Client, msgid))
             {
-                auto innerResult = DispatchClientUserMessage(playerid, *userMessage);
-                if (innerResult == HookResult_Stop) return true;
-                if (innerResult == HookResult_CancelOriginal) stopOriginal = true;
+                const int playerid = *reinterpret_cast<const int*>(reinterpret_cast<uintptr_t>(client) + s_PlayerSlotOffset);
+                auto res = g_fnClientMessageSendHandler(playerid, msgid, cMsg);
+                if (res == HookResult_Stop) return true;
+                if (res == HookResult_CancelOriginal) stopOriginal = true;
             }
-        }
 
-        if (stopOriginal) return true;
+            if (msgid == svc_UserMessage)
+            {
+                auto userMessage = static_cast<CSVCMsg_UserMessage*>(cMsg->AsProto());
+                if (userMessage)
+                {
+                    const int playerid = *reinterpret_cast<const int*>(reinterpret_cast<uintptr_t>(client) + s_PlayerSlotOffset);
+                    auto innerResult = DispatchClientUserMessage(playerid, *userMessage);
+                    if (innerResult == HookResult_Stop) return true;
+                    if (innerResult == HookResult_CancelOriginal) stopOriginal = true;
+                }
+            }
+
+            if (stopOriginal) return true;
+        }
     }
 
     PROFILE_PAUSE();
@@ -165,10 +174,10 @@ static void PostEventAbstractHook(void* _this, CSplitScreenSlot nSlot, bool bLoc
 {
     PROFILE_FUNCTION();
 
-    if (!bypassPostEventAbstractHook && g_fnServerMessageSendHandler)
+    if (!bypassPostEventAbstractHook && g_NetMessages.HasAnyHooks(NetMessageHook_Server) && pEvent && g_fnServerMessageSendHandler) [[unlikely]]
     {
         int msgid = pEvent->m_MessageId;
-        if (g_pNetMessages->IsMessageRegistered(NetMessageHook_Server, msgid))
+        if (g_NetMessages.IsMessageRegistered(NetMessageHook_Server, msgid))
         {
             auto playermask = reinterpret_cast<uint64_t*>(const_cast<uint64*>(clients));
             auto msg = const_cast<CNetMessage*>(pData);
@@ -196,7 +205,10 @@ void CNetMessages::RegisterMessageHook(NetMessageHookType type, int messageid)
 
     if (!IsValidHook(type, messageid)) return;
 
-    m_registeredMessages[type][messageid >> 6].fetch_or(1ULL << (messageid & 63), std::memory_order_release);
+    const uint64_t bit = 1ULL << (messageid & 63);
+    const uint64_t prev = m_registeredMessages[type][messageid >> 6].fetch_or(bit, std::memory_order_release);
+    if ((prev & bit) == 0)
+        m_activeHookCounts[type].fetch_add(1, std::memory_order_release);
 }
 
 void CNetMessages::UnregisterMessageHook(NetMessageHookType type, int messageid)
@@ -205,16 +217,10 @@ void CNetMessages::UnregisterMessageHook(NetMessageHookType type, int messageid)
 
     if (!IsValidHook(type, messageid)) return;
 
-    m_registeredMessages[type][messageid >> 6].fetch_and(~(1ULL << (messageid & 63)), std::memory_order_release);
-}
-
-bool CNetMessages::IsMessageRegistered(NetMessageHookType type, int messageid)
-{
-    PROFILE_FUNCTION();
-
-    if (!IsValidHook(type, messageid)) return false;
-
-    return (m_registeredMessages[type][messageid >> 6].load(std::memory_order_acquire) & (1ULL << (messageid & 63))) != 0;
+    const uint64_t bit = 1ULL << (messageid & 63);
+    const uint64_t prev = m_registeredMessages[type][messageid >> 6].fetch_and(~bit, std::memory_order_release);
+    if ((prev & bit) != 0)
+        m_activeHookCounts[type].fetch_sub(1, std::memory_order_release);
 }
 
 void CNetMessages::SetServerMessageSendHandler(std::function<int(uint64_t*, int, void*)> handler)

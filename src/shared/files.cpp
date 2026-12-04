@@ -18,7 +18,7 @@
 
 #include "files.h"
 #include "plat.h"
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 #include <public/tier0/platform.h>
 
 #include "string.h"

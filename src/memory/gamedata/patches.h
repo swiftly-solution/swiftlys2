@@ -19,8 +19,6 @@
 #ifndef src_memory_gamedata_patches_h
 #define src_memory_gamedata_patches_h
 
-#include <api/memory/gamedata/patches.h>
-
 #include <cstdint>
 #include <mutex>
 #include <string>
@@ -34,14 +32,14 @@ struct Patch
     std::vector<uint8_t> original;
 };
 
-class GameDataPatches : public IGameDataPatches
+class GameDataPatches
 {
 public:
-    void Load(const std::string& game) override;
-    bool Exists(const std::string& name) override { return m_mPatches.contains(name); }
+    void Load(const std::string& game);
+    bool Exists(const std::string& name) { return m_mPatches.contains(name); }
 
-    void Apply(const std::string& name) override;
-    void Revert(const std::string& name) override;
+    void Apply(const std::string& name);
+    void Revert(const std::string& name);
 
 private:
     std::unordered_map<std::string, Patch> m_mPatches;

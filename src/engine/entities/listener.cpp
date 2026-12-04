@@ -18,12 +18,15 @@
 
 #include "listener.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
+#include <server/players/manager.h>
+
+#include <bit>
 #include <mutex>
 
 CEntityListener g_entityListener;
@@ -91,16 +94,19 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
     auto entindex = pEntity->m_pEntity->m_EHandle.GetEntryIndex();
     if (entindex >= 0 && entindex < MAX_EDICTS)
     {
-        for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+        uint64_t blockedPlayers = g_BlockedTransmitPlayerMask.load(std::memory_order_acquire);
+        while (blockedPlayers != 0)
         {
-            auto player = g_pPlayerManager->GetPlayer(i);
+            const int slot = std::countr_zero(blockedPlayers);
+            blockedPlayers &= (blockedPlayers - 1ULL);
+
+            auto* player = g_PlayerManager.GetPlayer(slot);
             if (!player) continue;
 
             auto& transmittingBits = player->GetBlockedTransmittingBits();
             if (transmittingBits.blockedCount.load(std::memory_order_acquire) == 0) continue;
 
             std::lock_guard lock(transmittingBits.mutex);
-
             transmittingBits.Unblock(entindex);
         }
     }

@@ -19,7 +19,7 @@
 #include "entrypoint.h"
 #include "filesystem.h"
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 FileSystemFix g_FileSystemFix;
 
@@ -29,4 +29,4 @@ void StartFixes()
 
     g_FileSystemFix.Start();
 }
-
+

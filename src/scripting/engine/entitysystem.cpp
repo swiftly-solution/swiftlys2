@@ -16,15 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 void* Bridge_EntitySystem_GetEntitySystem()
 {
     PROFILE_FUNCTION();
 
-    return g_pEntSystem->GetEntitySystem();
+    return g_EntSystem.GetEntitySystem();
 }
 
 bool Bridge_EntitySystem_IsValid()

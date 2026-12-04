@@ -18,7 +18,7 @@
 
 #include "core_impl_00002.h"
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 #include <extension/extension.h>
 
 static SwCoreImpl00002* from_self(const sw_core_00002* self) noexcept

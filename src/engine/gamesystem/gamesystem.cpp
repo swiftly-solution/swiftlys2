@@ -18,17 +18,17 @@
 
 #include "gamesystem.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <public/game/igamesystemfactory.h>
 
 bool InitGameSystem()
 {
     PROFILE_FUNCTION();
 
-    void* ptr = g_pGameDataManager->GetSignatures()->Fetch("IGameSystem::InitAllSystems->pFirst");
+    void* ptr = g_GameDataManager.GetSignatures().Fetch("IGameSystem::InitAllSystems->pFirst");
     if (!ptr) {
-        g_pLogger->Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
+        g_Logger.Error("Game System", "Couldn't find signature for 'IGameSystem::InitAllSystems->pFirst'!\n");
         return false;
     }
 

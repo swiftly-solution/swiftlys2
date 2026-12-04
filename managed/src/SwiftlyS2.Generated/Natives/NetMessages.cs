@@ -121,22 +121,33 @@ internal static class NativeNetMessages
 
     private unsafe static delegate* unmanaged<byte*, nint, byte*, int, int> _GetBytes;
 
+    private unsafe static delegate* unmanaged<byte*, int, nint, byte*, int, int> _GetBytesFast;
+
     public unsafe static byte[] GetBytes(nint netmsg, string fieldName, int index)
     {
         using var fieldNameStr = new ScopedCString(fieldName);
         fixed (byte* fieldNameBufferPtr = fieldNameStr)
         {
-            var ret = _GetBytes(null, netmsg, fieldNameBufferPtr, index);
-            var pool = ArrayPool<byte>.Shared;
-            var retBuffer = pool.Rent(ret + 1);
-            fixed (byte* retBufferPtr = retBuffer)
+            const int StackCapacity = 256;
+            byte* stackBuf = stackalloc byte[StackCapacity];
+            var len = _GetBytesFast(stackBuf, StackCapacity, netmsg, fieldNameBufferPtr, index);
+            if (len <= 0)
             {
-                ret = _GetBytes(retBufferPtr, netmsg, fieldNameBufferPtr, index);
-                var retBytes = new byte[ret];
-                for (int i = 0; i < ret; i++) retBytes[i] = retBufferPtr[i];
-                pool.Return(retBuffer);
+                return [];
+            }
+
+            var retBytes = GC.AllocateUninitializedArray<byte>(len);
+            if (len <= StackCapacity)
+            {
+                new ReadOnlySpan<byte>(stackBuf, len).CopyTo(retBytes);
                 return retBytes;
             }
+
+            fixed (byte* retBytesPtr = retBytes)
+            {
+                _ = _GetBytesFast(retBytesPtr, len, netmsg, fieldNameBufferPtr, index);
+            }
+            return retBytes;
         }
     }
 

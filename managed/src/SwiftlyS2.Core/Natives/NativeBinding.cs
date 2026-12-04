@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Spectre.Console;
 
@@ -6,18 +8,44 @@ namespace SwiftlyS2.Core.Natives;
 
 internal class NativeBinding
 {
-    public static bool IsMainThread => NativeCore.IsMainThread();
+    [ThreadStatic]
+    private static byte t_mainThreadState; // 0 = unknown, 1 = main thread, 2 = non-main thread
 
+    public static bool IsMainThread {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get {
+            var state = t_mainThreadState;
+            return state != 0 ? state == 1 : ResolveMainThreadState();
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool ResolveMainThreadState()
+    {
+        var isMain = NativeCore.IsMainThread();
+        t_mainThreadState = isMain ? (byte)1 : (byte)2;
+        return isMain;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void ThrowIfNonMainThread()
     {
         if (!IsMainThread)
         {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
+            ThrowNonMainThreadException();
         }
+    }
+
+    [DoesNotReturn]
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ThrowNonMainThreadException()
+    {
+        throw new InvalidOperationException("This method can only be called from the main thread.");
     }
 
     public static void BindNatives( IntPtr nativeTable, int nativeTableSize )
     {
+        t_mainThreadState = 1;
         var currentClassname = "";
         var currentFunctionName = "";
 

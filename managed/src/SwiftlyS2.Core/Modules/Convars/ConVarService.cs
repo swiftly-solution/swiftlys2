@@ -61,22 +61,22 @@ internal class ConVarService : IConVarService
 {
     private static readonly Dictionary<(int ClientId, string Name), Queue<Action<string>>> _pendingQueries = [];
     private static readonly Lock _pendingQueriesLock = new();
-    private INetMessageService _netMessageService;
-    private CNETMsg_SetConVar? _setConVarMessage;
 
     public ConVarService( INetMessageService netMessageService )
     {
-        _netMessageService = netMessageService;
+        _ = netMessageService;
     }
 
     public IConVar<T>? Find<T>( string name )
     {
-        return !NativeConvars.ExistsConvar(name) ? null : (IConVar<T>)new ConVar<T>(name, this);
+        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        return nativeRef == 0 ? null : new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr);
     }
 
     public IConVar? FindAsString( string name )
     {
-        return !NativeConvars.ExistsConvar(name) ? null : (IConVar)new ConVar(name, this);
+        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        return nativeRef == 0 ? null : new ConVar(name, this, (EConVarType)type, nativeRef, valuePtr);
     }
 
     public unsafe IConVar<T> Create<T>( string name, string helpMessage, T defaultValue, ConvarFlags flags = ConvarFlags.NONE )
@@ -119,50 +119,49 @@ internal class ConVarService : IConVarService
 
     public IConVar<T> CreateOrFind<T>( string name, string helpMessage, T defaultValue, ConvarFlags flags = ConvarFlags.NONE )
     {
-        return NativeConvars.ExistsConvar(name) ? new ConVar<T>(name, this) : Create(name, helpMessage, defaultValue, flags);
+        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        return nativeRef != 0
+            ? new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr)
+            : Create(name, helpMessage, defaultValue, flags);
     }
 
     public IConVar<T> CreateOrFind<T>( string name, string helpMessage, T defaultValue, T? minValue, T? maxValue, ConvarFlags flags = ConvarFlags.NONE ) where T : unmanaged
     {
-        return NativeConvars.ExistsConvar(name) ? new ConVar<T>(name, this) : Create(name, helpMessage, defaultValue, minValue, maxValue, flags);
+        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        return nativeRef != 0
+            ? new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr)
+            : Create(name, helpMessage, defaultValue, minValue, maxValue, flags);
     }
 
-    private void Replicate( string name, string value, int? clientId )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void Replicate( string name, string value, ulong playerMask )
     {
         if (NativeBinding.IsMainThread)
         {
-            ReplicateNow(name, value, clientId);
+            NativeConvars.ReplicateConvar(name, value, playerMask);
             return;
         }
 
-        _ = SchedulerManager.QueueOrNow(() => ReplicateNow(name, value, clientId));
+        ScheduleReplicate(name, value, playerMask);
     }
 
-    private void ReplicateNow( string name, string value, int? clientId )
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ScheduleReplicate( string name, string value, ulong playerMask )
     {
-        var msg = _setConVarMessage ??= _netMessageService.Create<CNETMsg_SetConVar>();
-
-        msg.Convars.Cvars.Clear();
-        var cvar = msg.Convars.Cvars.Add();
-        cvar.Name = name;
-        cvar.Value = value;
-
-        msg.Recipients.RemoveAllPlayers();
-        if (clientId is { } id)
-        {
-            msg.Recipients.AddRecipient(id);
-        }
-        else
-        {
-            msg.Recipients.AddAllPlayers();
-        }
-
-        msg.Send();
+        _ = SchedulerManager.QueueOrNow(() => NativeConvars.ReplicateConvar(name, value, playerMask));
     }
 
-    public void ReplicateToClient( int clientId, string name, string value ) => Replicate(name, value, clientId);
+    public void ReplicateToClient( int clientId, string name, string value )
+    {
+        if ((uint)clientId >= 64u)
+        {
+            throw new IndexOutOfRangeException("PlayerID out of range (0-63).");
+        }
 
-    public void ReplicateToAll( string name, string value ) => Replicate(name, value, null);
+        Replicate(name, value, 1UL << clientId);
+    }
+
+    public void ReplicateToAll( string name, string value ) => Replicate(name, value, ulong.MaxValue);
 
     private static unsafe void CreateStringConVar( string name, string helpMessage, string value, ConvarFlags flags )
     {

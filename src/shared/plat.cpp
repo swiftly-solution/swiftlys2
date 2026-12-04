@@ -1,5 +1,5 @@
 #include "plat.h"
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 #include <cstring>
 
 #include <safetyhook/safetyhook.hpp>

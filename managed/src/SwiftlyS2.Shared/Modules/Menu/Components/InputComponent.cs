@@ -10,6 +10,7 @@ namespace SwiftlyS2.Shared.Menu.Components;
 public class InputComponent : MenuValueComponent<string>
 {
     private int maxLength = 16;
+    private volatile bool hasStatusHistory;
 
     /// <summary>
     /// Creates an input.
@@ -96,9 +97,18 @@ public class InputComponent : MenuValueComponent<string>
     /// <inheritdoc/>
     public override bool NeedsRedraw( IMenuSession session, DateTime now )
     {
-        var state = session.GetState<InputState>(this);
+        if (base.NeedsRedraw(session, now))
+        {
+            return true;
+        }
 
-        return base.NeedsRedraw(session, now) || (state.Status is not null && now >= state.StatusUntil);
+        if (!hasStatusHistory)
+        {
+            return false;
+        }
+
+        var state = session.GetState<InputState>(this);
+        return state.Status is not null && now >= state.StatusUntil;
     }
 
     /// <inheritdoc/>
@@ -197,6 +207,7 @@ public class InputComponent : MenuValueComponent<string>
         state.Status = accepted ? AcceptedText ?? translate("menu.input.accepted") : InvalidText ?? translate("menu.input.invalid");
         state.StatusColor = accepted ? AcceptedColor : InvalidColor;
         state.StatusUntil = DateTime.UtcNow.AddMilliseconds(StatusDurationMs);
+        hasStatusHistory = true;
 
         session.Invalidate();
         return true;

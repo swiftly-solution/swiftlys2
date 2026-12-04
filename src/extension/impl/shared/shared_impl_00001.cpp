@@ -18,8 +18,8 @@
 
 #include "shared_impl_00001.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 namespace
 {
@@ -35,10 +35,10 @@ sw_status get_shared_pointer(
     if (!self || !key || !shared_pointer_out)
         return SW_E_INVALID_ARG;
 
-    if (!g_pExtensionHost->HasSharedPointer(key))
+    if (!g_ExtensionHost.HasSharedPointer(key))
         return SW_E_INVALID_ARG;
 
-    *shared_pointer_out = g_pExtensionHost->GetSharedPointer(key);
+    *shared_pointer_out = g_ExtensionHost.GetSharedPointer(key);
     return SW_OK;
 }
 
@@ -53,7 +53,7 @@ sw_status set_shared_pointer(
     if (!self || !key)
         return SW_E_INVALID_ARG;
 
-    g_pExtensionHost->SetSharedPointer(key, shared_pointer);
+    g_ExtensionHost.SetSharedPointer(key, shared_pointer);
     return SW_OK;
 }
 
@@ -68,7 +68,7 @@ sw_status has_shared_pointer(
     if (!self || !key || !result_out)
         return SW_E_INVALID_ARG;
 
-    *result_out = g_pExtensionHost->HasSharedPointer(key) ? 1 : 0;
+    *result_out = g_ExtensionHost.HasSharedPointer(key) ? 1 : 0;
     return SW_OK;
 }
 
@@ -82,9 +82,9 @@ sw_status remove_shared_pointer(
     if (!self || !key)
         return SW_E_INVALID_ARG;
 
-    if (!g_pExtensionHost->HasSharedPointer(key))
+    if (!g_ExtensionHost.HasSharedPointer(key))
         return SW_E_INVALID_ARG;
-    g_pExtensionHost->RemoveSharedPointer(key);
+    g_ExtensionHost.RemoveSharedPointer(key);
     return SW_OK;
 }
 

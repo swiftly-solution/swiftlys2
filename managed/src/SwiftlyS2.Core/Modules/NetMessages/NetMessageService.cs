@@ -1,5 +1,7 @@
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Core.Natives;
+using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.NetMessages;
 using SwiftlyS2.Shared.Profiler;
 
@@ -84,8 +86,47 @@ internal class NetMessageService : INetMessageService, IDisposable
     {
         var handle = AllocateNetMessage(T.MessageId);
         var message = T.Wrap(handle, true);
-        configureMessage(message);
-        message.Send();
+        if (NativeBinding.IsMainThread)
+        {
+            try
+            {
+                configureMessage(message);
+                message.Send();
+            }
+            finally
+            {
+                message.Dispose();
+            }
+            return;
+        }
+
+        SendFromWorkerThread(message, configureMessage);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void SendFromWorkerThread<T>( T message, Action<T> configureMessage ) where T : ITypedProtobuf<T>, INetMessage<T>, IDisposable
+    {
+        try
+        {
+            configureMessage(message);
+        }
+        catch
+        {
+            message.Dispose();
+            throw;
+        }
+
+        _ = SchedulerManager.QueueOrNow(() =>
+        {
+            try
+            {
+                message.Send();
+            }
+            finally
+            {
+                message.Dispose();
+            }
+        });
     }
 
     public void Dispose()

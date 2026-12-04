@@ -16,8 +16,6 @@ internal partial class CBasePlayerControllerImpl : CBasePlayerController
     public IPlayer? ToPlayer()
     {
         if (!IsValid) return null;
-        if (!PlayerManagerService.PlayerObjects.TryGetValue((int)(Index - 1), out var player)) return null;
-
-        return player;
+        return PlayerManagerService.GetPlayerObject((int)Index - 1);
     }
 }

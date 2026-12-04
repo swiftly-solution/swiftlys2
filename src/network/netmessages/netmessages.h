@@ -19,29 +19,51 @@
 #ifndef src_network_netmessages_netmessages_h
 #define src_network_netmessages_netmessages_h
 
-#include <api/network/netmessages/netmessages.h>
-
 #include <atomic>
+#include <cstdint>
+#include <functional>
 
  // ofc you need to stay here
 #include <public/engine2/igameeventsystem.h>
 
-class CNetMessages : public INetMessages
+enum NetMessageHookType : int
+{
+    NetMessageHook_Server = 0,
+    NetMessageHook_Client = 1,
+    NetMessageHook_ServerInternal = 2,
+    NetMessageHook_Count
+};
+
+class CNetMessages
 {
 public:
-    void RegisterMessageHook(NetMessageHookType type, int messageid) override;
-    void UnregisterMessageHook(NetMessageHookType type, int messageid) override;
-    [[nodiscard]] bool IsMessageRegistered(NetMessageHookType type, int messageid) override;
+    void RegisterMessageHook(NetMessageHookType type, int messageid);
+    void UnregisterMessageHook(NetMessageHookType type, int messageid);
 
-    void SetServerMessageSendHandler(std::function<int(uint64_t*, int, void*)> handler) override;
-    void SetClientMessageSendHandler(std::function<int(int, int, void*)> handler) override;
-    void SetServerMessageInternalSendHandler(std::function<int(int, int, void*)> handler) override;
+    void SetServerMessageSendHandler(std::function<int(uint64_t*, int, void*)> handler);
+    void SetClientMessageSendHandler(std::function<int(int, int, void*)> handler);
+    void SetServerMessageInternalSendHandler(std::function<int(int, int, void*)> handler);
+
+    [[nodiscard]] bool HasAnyHooks(NetMessageHookType type) const noexcept
+    {
+        return m_activeHookCounts[type].load(std::memory_order_acquire) != 0;
+    }
+
+    [[nodiscard]] bool IsMessageRegistered(NetMessageHookType type, int messageid) const noexcept
+    {
+        if (static_cast<uint32_t>(messageid) >= static_cast<uint32_t>(MESSAGE_COUNT)) [[unlikely]]
+            return false;
+        return (m_registeredMessages[type][messageid >> 6].load(std::memory_order_acquire) & (1ULL << (messageid & 63))) != 0;
+    }
 
 private:
     [[nodiscard]] static bool IsValidHook(NetMessageHookType type, int messageid);
 
     static constexpr int MESSAGE_COUNT = 16385;
     std::atomic<uint64_t> m_registeredMessages[NetMessageHook_Count][(MESSAGE_COUNT + 63) / 64]{};
+    std::atomic<uint32_t> m_activeHookCounts[NetMessageHook_Count]{};
 };
+
+extern CNetMessages g_NetMessages;
 
 #endif

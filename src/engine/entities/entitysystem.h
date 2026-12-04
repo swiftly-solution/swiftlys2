@@ -19,13 +19,13 @@
 #ifndef src_engine_entities_entitysystem_h
 #define src_engine_entities_entitysystem_h
 
-#include <api/engine/entities/entitysystem.h>
+#include <public/entity2/entitysystem.h>
 
-class CEntSystem : public IEntitySystem
+class CEntSystem
 {
 public:
-    void Shutdown() override;
-    [[nodiscard]] CEntitySystem* GetEntitySystem() override;
+    void Shutdown();
+    [[nodiscard]] CEntitySystem* GetEntitySystem();
 };
 
 #endif

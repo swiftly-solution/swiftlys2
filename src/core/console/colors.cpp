@@ -18,7 +18,7 @@
 
 #include "colors.h"
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 #ifdef _WIN32
 #include <Windows.h>

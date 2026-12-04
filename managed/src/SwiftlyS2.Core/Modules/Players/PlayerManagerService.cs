@@ -1,7 +1,12 @@
 ﻿using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Scheduler;
+using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.SchemaDefinitions;
+using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Shared.EntitySystem;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -13,11 +18,21 @@ namespace SwiftlyS2.Core.Players;
 
 internal class PlayerManagerService : IPlayerManagerService
 {
+    private const int MaxPlayerSlots = 64;
+
     private readonly ITranslationService _translationService;
     private readonly IEntitySystemService _entitySystemService;
     private readonly IEngineService _engineService;
+
+    private static readonly Lock _slotLock = new();
+    private static readonly Player?[] _playersBySlot = new Player?[MaxPlayerSlots];
+    private static Player[] _activePlayersSnapshot = [];
+    private static nint _pawnComponentChainerOffset = -1;
+
     public static ConcurrentDictionary<int, IPlayer> PlayerObjects { get; } = new();
     public static ConcurrentDictionary<ulong, IPlayer> SessionIdToPlayerObjects { get; } = new();
+
+    internal static Player[] ActivePlayers => Volatile.Read(ref _activePlayersSnapshot);
 
     public PlayerManagerService( ITranslationService translationService, IEntitySystemService entitySystemService, IEngineService engineService )
     {
@@ -26,28 +41,116 @@ internal class PlayerManagerService : IPlayerManagerService
         _engineService = engineService;
     }
 
-    public static void RegisterPlayerObject( int playerid, ulong unauthorizedSteamID )
+    private static void RebuildActiveSnapshotLocked()
     {
-        UnregisterPlayerObject(playerid);
-        var player = new Player(playerid, unauthorizedSteamID);
-        _ = PlayerObjects.TryAdd(playerid, player);
-        _ = SessionIdToPlayerObjects.TryAdd(player.SessionId, player);
+        var count = 0;
+        for (var i = 0; i < MaxPlayerSlots; i++)
+        {
+            if (_playersBySlot[i] is not null) count++;
+        }
+
+        if (count == 0)
+        {
+            Volatile.Write(ref _activePlayersSnapshot, []);
+            return;
+        }
+
+        var arr = new Player[count];
+        var dst = 0;
+        for (var i = 0; i < MaxPlayerSlots; i++)
+        {
+            var p = _playersBySlot[i];
+            if (p is not null) arr[dst++] = p;
+        }
+        Volatile.Write(ref _activePlayersSnapshot, arr);
     }
 
+    public static void RegisterPlayerObject( int playerid, ulong unauthorizedSteamID )
+    {
+        lock (_slotLock)
+        {
+            UnregisterPlayerObjectLocked(playerid);
+            var player = new Player(playerid, unauthorizedSteamID);
+            if ((uint)playerid < MaxPlayerSlots)
+            {
+                Volatile.Write(ref _playersBySlot[playerid], player);
+                RebuildActiveSnapshotLocked();
+            }
+            PlayerObjects[playerid] = player;
+            SessionIdToPlayerObjects[player.SessionId] = player;
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Player? GetPlayerObject( int playerid )
     {
-        return PlayerObjects.TryGetValue(playerid, out var player) ? (Player)player : null;
+        return (uint)playerid < MaxPlayerSlots
+            ? Volatile.Read(ref _playersBySlot[playerid])
+            : (PlayerObjects.TryGetValue(playerid, out var player) ? (Player)player : null);
     }
 
     public static void UnregisterPlayerObject( int playerid )
     {
-        if (PlayerObjects.TryGetValue(playerid, out var player))
+        lock (_slotLock)
         {
-            var p = (Player)player;
-            _ = SessionIdToPlayerObjects.TryRemove(p.SessionId, out var _);
-            p.Dispose();
-            _ = PlayerObjects.TryRemove(playerid, out var _);
+            UnregisterPlayerObjectLocked(playerid);
         }
+    }
+
+    private static void UnregisterPlayerObjectLocked( int playerid )
+    {
+        Player? existing = null;
+        if ((uint)playerid < MaxPlayerSlots)
+        {
+            existing = _playersBySlot[playerid];
+            if (existing is not null)
+            {
+                Volatile.Write(ref _playersBySlot[playerid], null);
+                RebuildActiveSnapshotLocked();
+            }
+        }
+
+        if (PlayerObjects.TryRemove(playerid, out var dictPlayer))
+        {
+            existing ??= (Player)dictPlayer;
+        }
+
+        if (existing is not null)
+        {
+            _ = SessionIdToPlayerObjects.TryRemove(existing.SessionId, out _);
+            existing.Dispose();
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static IPlayer? ResolvePlayerFromControllerPtr( nint controllerPtr )
+    {
+        if (controllerPtr == 0) return null;
+        if (EntityManager.GetEntityByAddress(controllerPtr) is not CEntityInstanceImpl ctrl) return null;
+        return GetPlayerObject((int)ctrl.Index - 1);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static IPlayer? ResolvePlayerFromPawnPtr( nint pawnPtr )
+    {
+        if (pawnPtr == 0) return null;
+        if (EntityManager.GetEntityByAddress(pawnPtr) is not CBasePlayerPawn trackedPawn) return null;
+        if (trackedPawn.Controller.Value is not CEntityInstanceImpl ctrl) return null;
+        return GetPlayerObject((int)ctrl.Index - 1);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static IPlayer? ResolvePlayerFromPawnComponentPtr( nint componentPtr )
+    {
+        if (componentPtr == 0) return null;
+        var offset = _pawnComponentChainerOffset;
+        if (offset == -1)
+        {
+            offset = Schema.GetOffset(0x8B6AC9BCF63F0E7D);
+            _pawnComponentChainerOffset = offset;
+        }
+        var pawnPtr = componentPtr.Read<nint>(offset);
+        return pawnPtr != 0 ? ResolvePlayerFromPawnPtr(pawnPtr) : null;
     }
 
     public int PlayerCount => NativePlayerManager.GetPlayerCount();
@@ -61,10 +164,8 @@ internal class PlayerManagerService : IPlayerManagerService
         NativePlayerManager.ClearAllBlockedTransmitEntity();
     }
 
-    public IPlayer? GetPlayer( int playerid )
-    {
-        return PlayerObjects.TryGetValue(playerid, out var player) ? player : null;
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public IPlayer? GetPlayer( int playerid ) => GetPlayerObject(playerid);
 
     public IPlayer? GetPlayerFromController( CBasePlayerController controller )
     {
@@ -76,10 +177,8 @@ internal class PlayerManagerService : IPlayerManagerService
         return pawn.ToPlayer();
     }
 
-    public bool IsPlayerOnline( int playerid )
-    {
-        return PlayerObjects.ContainsKey(playerid);
-    }
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool IsPlayerOnline( int playerid ) => GetPlayerObject(playerid) is not null;
 
     public void SendMessage( MessageType kind, string message )
     {
@@ -96,9 +195,10 @@ internal class PlayerManagerService : IPlayerManagerService
         NativePlayerManager.ShouldBlockTransmitEntity(entityid, shouldBlockTransmit);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IEnumerable<IPlayer> GetAllPlayers()
     {
-        return PlayerObjects.Values;
+        return Volatile.Read(ref _activePlayersSnapshot);
     }
 
     public IEnumerable<IPlayer> GetAllValidPlayers()
@@ -201,19 +301,16 @@ internal class PlayerManagerService : IPlayerManagerService
 
     private List<IPlayer> Collect( bool botsOnly, int team, bool aliveOnly )
     {
-        var result = new List<IPlayer>(PlayerObjects.Count);
-        foreach (var p in PlayerObjects.Values)
+        var snapshot = Volatile.Read(ref _activePlayersSnapshot);
+        var result = new List<IPlayer>(snapshot.Length);
+        for (var i = 0; i < snapshot.Length; i++)
         {
-            if (!p.IsValid) continue;
+            var p = snapshot[i];
             if (botsOnly && !p.IsFakeClient) continue;
+            if (!p.TryGetValidPawn(out var pawn)) continue;
 
-            if (team != -1 || aliveOnly)
-            {
-                var pawn = p.Pawn;
-                if (pawn == null) continue;
-                if (team != -1 && pawn.TeamNum != team) continue;
-                if (aliveOnly && pawn.LifeState != (byte)LifeState_t.LIFE_ALIVE) continue;
-            }
+            if (team != -1 && pawn.TeamNum != team) continue;
+            if (aliveOnly && pawn.LifeState != (byte)LifeState_t.LIFE_ALIVE) continue;
 
             result.Add(p);
         }
@@ -318,9 +415,10 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public void SendMessage( MessageType kind, Func<IPlayer, ILocalizer, string> messageCallback )
     {
-        var players = GetAllPlayers();
-        foreach (var player in players)
+        var players = Volatile.Read(ref _activePlayersSnapshot);
+        for (var i = 0; i < players.Length; i++)
         {
+            var player = players[i];
             var localizer = _translationService.GetPlayerLocalizer(player);
             player.SendMessage(kind, messageCallback(player, localizer));
         }
@@ -328,9 +426,10 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public void SendMessage( MessageType kind, Func<IPlayer, ILocalizer, string> messageCallback, int htmlDuration = 5000 )
     {
-        var players = GetAllPlayers();
-        foreach (var player in players)
+        var players = Volatile.Read(ref _activePlayersSnapshot);
+        for (var i = 0; i < players.Length; i++)
         {
+            var player = players[i];
             var localizer = _translationService.GetPlayerLocalizer(player);
             player.SendMessage(kind, messageCallback(player, localizer), htmlDuration);
         }
@@ -348,8 +447,10 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public IPlayer? GetPlayerFromSteamId( ulong steamId, bool allowUnauthorized = true )
     {
-        foreach (var p in GetAllPlayers())
+        var snapshot = Volatile.Read(ref _activePlayersSnapshot);
+        for (var i = 0; i < snapshot.Length; i++)
         {
+            var p = snapshot[i];
             if (allowUnauthorized)
             {
                 if (p.SteamID == steamId || p.UnauthorizedSteamID == steamId) return p;

@@ -16,19 +16,33 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_monitor_crashreporter_crashreporter_h
-#define src_api_monitor_crashreporter_crashreporter_h
+#include "profiler.h"
+#include <core/interfaces/interfaces.h>
 
-#include <string>
-
-class ICrashReporter
+ProfilerScope::ProfilerScope(const char* name, std::source_location location) : m_name(name ? name : location.function_name())
 {
-public:
-    virtual void Init() = 0;
-    virtual void Shutdown() = 0;
+    Resume();
+}
 
-    virtual void ReportPreventionIncident(std::string category, std::string reason) = 0;
-    virtual void OnTick() = 0;
-};
+void ProfilerScope::Resume()
+{
+    if (m_active || !g_pTracer)
+        return;
 
-#endif
+    m_active = true;
+    g_pTracer->CustomBegin(m_name, "SwiftlyS2-Core");
+}
+
+void ProfilerScope::Pause()
+{
+    if (!m_active)
+        return;
+
+    g_pTracer->CustomEnd(m_name);
+    m_active = false;
+}
+
+ProfilerScope::~ProfilerScope()
+{
+    Pause();
+}

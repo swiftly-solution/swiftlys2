@@ -19,10 +19,10 @@
 #include "convars.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 #include <public/tier0/recipientfilter.h>
 #include <public/engine2/serversideclient.h>
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 #include <optional>
 #include <vector>
@@ -45,14 +45,14 @@ static void ChangedConvarCallback(ConVarRefAbstract* ref, CSplitScreenSlot nSlot
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->OnConvarChanged(ref, nSlot, pNewValue, pOldValue);
+    g_ConvarManager.OnConvarChanged(ref, nSlot, pNewValue, pOldValue);
 }
 
 static bool OnConvarQuery(CServerSideClientBase* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& msg)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->OnClientQueryCvar(client->GetPlayerSlot().Get(), msg.name(), msg.value());
+    g_ConvarManager.OnClientQueryCvar(client->GetPlayerSlot().Get(), msg.name(), msg.value());
 
     PROFILE_PAUSE();
 
@@ -98,7 +98,7 @@ void CConvarManager::Initialize()
         m_bShuttingDown = false;
     }
 
-    if (bool* unlockedCvars = std::get_if<bool>(&g_pConfiguration->GetValue("core.Unlocker.Convars")))
+    if (bool* unlockedCvars = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.Convars")))
     {
         if (*unlockedCvars == true)
         {
@@ -112,11 +112,11 @@ void CConvarManager::Initialize()
                 unlockedConvars++;
             }
 
-            g_pLogger->Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
+            g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
         }
     }
 
-    if (bool* unlockedConCommands = std::get_if<bool>(&g_pConfiguration->GetValue("core.Unlocker.ConCommands")))
+    if (bool* unlockedConCommands = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.ConCommands")))
     {
         if (*unlockedConCommands == true)
         {
@@ -131,7 +131,7 @@ void CConvarManager::Initialize()
                 unlockedCommands++;
             }
 
-            g_pLogger->Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
+            g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
         }
     }
 }
@@ -147,13 +147,27 @@ void CConvarManager::Shutdown()
 
     UpdateChangeCallback();
     UpdateCreationListener();
+
+    if (m_pReplicateMsg && !m_bReplicateMsgInUse.exchange(true, std::memory_order_acquire))
+    {
+        delete m_pReplicateMsg;
+        m_pReplicateMsg = nullptr;
+        m_bReplicateMsgInUse.store(false, std::memory_order_release);
+    }
 }
 
 void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_name)
 {
     PROFILE_FUNCTION();
 
-    auto netmsg = g_pGameNetworkMessages->FindNetworkMessagePartial("GetCvarValue");
+    auto* netmsg = m_pGetCvarNetMsg.load(std::memory_order_acquire);
+    if (!netmsg) [[unlikely]]
+    {
+        netmsg = g_pGameNetworkMessages->FindNetworkMessagePartial("GetCvarValue");
+        if (!netmsg) return;
+        m_pGetCvarNetMsg.store(netmsg, std::memory_order_release);
+    }
+
     auto msg = netmsg->AllocateMessage()->ToPB<CSVCMsg_GetCvarValue>();
 
     msg->set_cvar_name(cvar_name);
@@ -166,6 +180,57 @@ void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_nam
     bypassPostEventAbstractHook = false;
 
     delete msg;
+}
+
+void CConvarManager::ReplicateConvar(const char* cvar_name, const char* value, uint64_t player_mask)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvar_name || !value || player_mask == 0) return;
+
+    auto* netmsg = m_pSetConVarNetMsg.load(std::memory_order_acquire);
+    if (!netmsg) [[unlikely]]
+    {
+        netmsg = g_pGameNetworkMessages->FindNetworkMessageById(net_SetConVar);
+        if (!netmsg) return;
+        m_pSetConVarNetMsg.store(netmsg, std::memory_order_release);
+    }
+
+    CNetMessagePB<CNETMsg_SetConVar>* msg = nullptr;
+    const bool acquiredReusable = !m_bReplicateMsgInUse.exchange(true, std::memory_order_acquire);
+    if (acquiredReusable)
+    {
+        if (!m_pReplicateMsg) [[unlikely]]
+        {
+            m_pReplicateMsg = netmsg->AllocateMessage()->ToPB<CNETMsg_SetConVar>();
+        }
+        msg = m_pReplicateMsg;
+    }
+    else
+    {
+        msg = netmsg->AllocateMessage()->ToPB<CNETMsg_SetConVar>();
+    }
+
+    auto* convars = msg->mutable_convars();
+    CMsg_CVars_CVar* entry = convars->cvars_size() > 0 ? convars->mutable_cvars(0) : convars->add_cvars();
+    entry->set_name(cvar_name);
+    entry->set_value(value);
+
+    CRecipientFilter filter;
+    *reinterpret_cast<uint64_t*>(const_cast<uint32_t*>(filter.GetRecipients().Base())) = player_mask;
+
+    bypassPostEventAbstractHook = true;
+    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+    bypassPostEventAbstractHook = false;
+
+    if (acquiredReusable)
+    {
+        m_bReplicateMsgInUse.store(false, std::memory_order_release);
+    }
+    else
+    {
+        delete msg;
+    }
 }
 
 int CConvarManager::AddQueryClientCvarCallback(std::function<void(int, std::string, std::string)> callback)

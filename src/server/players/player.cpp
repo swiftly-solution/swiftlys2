@@ -19,8 +19,8 @@
 #include "player.h"
 
 #include <public/tier0/recipientfilter.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 #include <public/engine2/igameeventsystem.h>
 #include <public/networksystem/inetworkmessages.h>
@@ -37,28 +37,63 @@
 #include <bit>
 #include <vector>
 
-constexpr uint64_t CBaseEntity_m_iTeamNum = SchemaFieldHash("CBaseEntity", "m_iTeamNum");
+static constexpr uint64_t CBaseEntity_m_iTeamNum = SchemaFieldHash("CBaseEntity", "m_iTeamNum");
 
-constexpr uint64_t CBasePlayerController_m_iszPlayerName = SchemaFieldHash("CBasePlayerController", "m_iszPlayerName");
-constexpr uint64_t CCSPlayerController_m_pActionTrackingServices = SchemaFieldHash("CCSPlayerController", "m_pActionTrackingServices");
-constexpr uint64_t CCSPlayer_ActionTrackingServices_m_matchStats = SchemaFieldHash("CCSPlayerController_ActionTrackingServices", "m_matchStats");
-constexpr uint64_t CSPerRoundStats_t_m_iKills = SchemaFieldHash("CSPerRoundStats_t", "m_iKills");
+static constexpr uint64_t CBasePlayerController_m_iszPlayerName = SchemaFieldHash("CBasePlayerController", "m_iszPlayerName");
+static constexpr uint64_t CCSPlayerController_m_pActionTrackingServices = SchemaFieldHash("CCSPlayerController", "m_pActionTrackingServices");
+static constexpr uint64_t CCSPlayer_ActionTrackingServices_m_matchStats = SchemaFieldHash("CCSPlayerController_ActionTrackingServices", "m_matchStats");
+static constexpr uint64_t CSPerRoundStats_t_m_iKills = SchemaFieldHash("CSPerRoundStats_t", "m_iKills");
 
-constexpr uint64_t CBasePlayerController_m_hPawn = SchemaFieldHash("CBasePlayerController", "m_hPawn");
-constexpr uint64_t CCSPlayerController_m_hPlayerPawn = SchemaFieldHash("CCSPlayerController", "m_hPlayerPawn");
+static constexpr uint64_t CBasePlayerController_m_hPawn = SchemaFieldHash("CBasePlayerController", "m_hPawn");
+static constexpr uint64_t CCSPlayerController_m_hPlayerPawn = SchemaFieldHash("CCSPlayerController", "m_hPlayerPawn");
 
-constexpr uint64_t CBasePlayerPawn_m_pMovementServices = SchemaFieldHash("CBasePlayerPawn", "m_pMovementServices");
-constexpr uint64_t CPlayer_MovementServices_m_nButtons = SchemaFieldHash("CPlayer_MovementServices", "m_nButtons");
-constexpr uint64_t CInButtonState_m_pButtonStates = SchemaFieldHash("CInButtonState", "m_pButtonStates");
+static constexpr uint64_t CBasePlayerPawn_m_pMovementServices = SchemaFieldHash("CBasePlayerPawn", "m_pMovementServices");
+static constexpr uint64_t CPlayer_MovementServices_m_nButtons = SchemaFieldHash("CPlayer_MovementServices", "m_nButtons");
+static constexpr uint64_t CInButtonState_m_pButtonStates = SchemaFieldHash("CInButtonState", "m_pButtonStates");
+
+struct PlayerSchemaOffsets
+{
+    int32_t teamNum = -1;
+    int32_t playerName = -1;
+    int32_t actionTrackingServices = -1;
+    int32_t matchStats = -1;
+    int32_t kills = -1;
+    int32_t pawn = -1;
+    int32_t playerPawn = -1;
+    int32_t movementServices = -1;
+    int32_t buttons = -1;
+    int32_t buttonStates = -1;
+    bool resolved = false;
+};
+
+static PlayerSchemaOffsets s_PlayerOffsets;
+
+static const PlayerSchemaOffsets& GetPlayerOffsets() noexcept
+{
+    if (!s_PlayerOffsets.resolved) [[unlikely]]
+    {
+        s_PlayerOffsets.teamNum = g_SDKSchema.GetOffset(CBaseEntity_m_iTeamNum);
+        s_PlayerOffsets.playerName = g_SDKSchema.GetOffset(CBasePlayerController_m_iszPlayerName);
+        s_PlayerOffsets.actionTrackingServices = g_SDKSchema.GetOffset(CCSPlayerController_m_pActionTrackingServices);
+        s_PlayerOffsets.matchStats = g_SDKSchema.GetOffset(CCSPlayer_ActionTrackingServices_m_matchStats);
+        s_PlayerOffsets.kills = g_SDKSchema.GetOffset(CSPerRoundStats_t_m_iKills);
+        s_PlayerOffsets.pawn = g_SDKSchema.GetOffset(CBasePlayerController_m_hPawn);
+        s_PlayerOffsets.playerPawn = g_SDKSchema.GetOffset(CCSPlayerController_m_hPlayerPawn);
+        s_PlayerOffsets.movementServices = g_SDKSchema.GetOffset(CBasePlayerPawn_m_pMovementServices);
+        s_PlayerOffsets.buttons = g_SDKSchema.GetOffset(CPlayer_MovementServices_m_nButtons);
+        s_PlayerOffsets.buttonStates = g_SDKSchema.GetOffset(CInButtonState_m_pButtonStates);
+        s_PlayerOffsets.resolved = s_PlayerOffsets.pawn >= 0 && s_PlayerOffsets.buttonStates >= 0;
+    }
+    return s_PlayerOffsets;
+}
 
 extern bool bypassPostEventAbstractHook;
 
-static void* GetHandleEntity(void* owner, uint64_t hash)
+static void* GetHandleEntityAtOffset(void* owner, int32_t offset) noexcept
 {
-    PROFILE_FUNCTION();
-
-    auto handle = static_cast<CHandle<CEntityInstance>*>(g_pSDKSchema->GetPropPtr(owner, hash));
-    return handle ? handle->Get() : nullptr;
+    if (!owner || offset < 0) return nullptr;
+    auto* handle = reinterpret_cast<CHandle<CEntityInstance>*>(static_cast<uint8_t*>(owner) + offset);
+    return handle->Get();
 }
 
 CServerSideClientBase* GetServerSideClient(int playerid)
@@ -101,9 +136,15 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
         parts.push_back(std::move(msg));
     }
 
-    auto netmsg = g_pGameNetworkMessages->FindNetworkMessageById(UM_TextMsg);
-    if (!netmsg)
-        return;
+    static std::atomic<INetworkMessageInternal*> s_pTextMsgNetMsg{nullptr};
+    auto* netmsg = s_pTextMsgNetMsg.load(std::memory_order_acquire);
+    if (!netmsg) [[unlikely]]
+    {
+        netmsg = g_pGameNetworkMessages->FindNetworkMessageById(UM_TextMsg);
+        if (!netmsg)
+            return;
+        s_pTextMsgNetMsg.store(netmsg, std::memory_order_release);
+    }
 
     for (const auto& part : parts)
     {
@@ -123,7 +164,7 @@ void CPlayer::EnsureCenterMessageEvent()
     PROFILE_FUNCTION();
 
     if (!m_pCenterMessageEvent)
-        m_pCenterMessageEvent = g_pGameEventManager->GetGameEventManager()->CreateEvent("show_survival_respawn_status", true);
+        m_pCenterMessageEvent = g_GameEventManager.GetGameEventManager()->CreateEvent("show_survival_respawn_status", true);
 }
 
 void CPlayer::Initialize(int playerid)
@@ -134,6 +175,25 @@ void CPlayer::Initialize(int playerid)
     m_uUnauthorizedSteamID = 0;
     m_eSteamAuthState = SteamAuthState::Pending;
     m_uPressedButtons = 0;
+    m_bHasCenterDisplay.store(false, std::memory_order_relaxed);
+    m_bHasCenterMessage.store(false, std::memory_order_relaxed);
+    m_centerMenuVersion.store(0, std::memory_order_relaxed);
+    m_appliedCenterMenuVersion = 0;
+    m_uCenterKeepaliveTicks = 0;
+    m_bCenterContentDirty = false;
+    m_bCenterEventNeedsInit = true;
+    m_centerMessageEndTime = {};
+    m_sCenterMessageText.clear();
+    m_sCenterMenuScratch.clear();
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        m_sCenterMenuText.clear();
+    }
+    m_bvBlockedTransmittingEntities.ownerSlot = playerid;
+    if (static_cast<uint32_t>(playerid) < 64u)
+    {
+        g_CustomVoicePlayerMask.fetch_and(~(1ULL << playerid), std::memory_order_release);
+    }
 
     EnsureCenterMessageEvent();
 }
@@ -142,13 +202,36 @@ void CPlayer::Shutdown()
 {
     PROFILE_FUNCTION();
 
+    m_bvBlockedTransmittingEntities.UnblockAll();
+    if (static_cast<uint32_t>(m_iPlayerId) < 64u)
+    {
+        g_CustomVoicePlayerMask.fetch_and(~(1ULL << m_iPlayerId), std::memory_order_release);
+    }
+
     m_iPlayerId = -1;
     m_uUnauthorizedSteamID = 0;
     m_eSteamAuthState = SteamAuthState::Pending;
     m_uPressedButtons = 0;
+    m_bHasCenterDisplay.store(false, std::memory_order_relaxed);
+    m_bHasCenterMessage.store(false, std::memory_order_relaxed);
+    m_centerMenuVersion.store(0, std::memory_order_relaxed);
+    m_appliedCenterMenuVersion = 0;
+    m_uCenterKeepaliveTicks = 0;
+    m_bCenterContentDirty = false;
+    m_bCenterEventNeedsInit = true;
+    m_centerMessageEndTime = {};
+    m_sCenterMessageText.clear();
+    m_sCenterMenuScratch.clear();
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        m_sCenterMenuText.clear();
+    }
 
-    g_pGameEventManager->GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
-    m_pCenterMessageEvent = nullptr;
+    if (m_pCenterMessageEvent)
+    {
+        g_GameEventManager.GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
+        m_pCenterMessageEvent = nullptr;
+    }
 }
 
 void CPlayer::SendMsg(MessageType type, const std::string& message, int duration)
@@ -160,11 +243,18 @@ void CPlayer::SendMsg(MessageType type, const std::string& message, int duration
         if (message.empty())
         {
             m_centerMessageEndTime = {};
+            m_sCenterMessageText.clear();
+            m_bHasCenterMessage.store(false, std::memory_order_release);
+            m_bCenterContentDirty = true;
+            m_bHasCenterDisplay.store(HasMenuShown(), std::memory_order_release);
         }
         else
         {
             m_centerMessageEndTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(duration);
             m_sCenterMessageText = message;
+            m_bHasCenterMessage.store(true, std::memory_order_release);
+            m_bCenterContentDirty = true;
+            m_bHasCenterDisplay.store(true, std::memory_order_release);
         }
         return;
     }
@@ -177,11 +267,22 @@ void* CPlayer::GetController()
 {
     PROFILE_FUNCTION();
 
-    auto entitySystem = g_pEntSystem->GetEntitySystem();
+    auto entitySystem = g_EntSystem.GetEntitySystem();
     if (!entitySystem)
         return nullptr;
 
     return entitySystem->GetEntityInstance(CEntityIndex(m_iPlayerId + 1));
+}
+
+int CPlayer::ReadTeamNum() noexcept
+{
+    void* controller = GetController();
+    if (!controller) return -1;
+
+    const auto& offs = GetPlayerOffsets();
+    if (offs.teamNum < 0) return -1;
+
+    return *reinterpret_cast<const int*>(static_cast<const uint8_t*>(controller) + offs.teamNum);
 }
 
 std::optional<int> CPlayer::GetTeam()
@@ -192,11 +293,11 @@ std::optional<int> CPlayer::GetTeam()
     if (!controller)
         return std::nullopt;
 
-    auto team = static_cast<int*>(g_pSDKSchema->GetPropPtr(controller, CBaseEntity_m_iTeamNum));
-    if (!team)
+    const auto& offs = GetPlayerOffsets();
+    if (offs.teamNum < 0)
         return std::nullopt;
 
-    return *team;
+    return *reinterpret_cast<const int*>(static_cast<const uint8_t*>(controller) + offs.teamNum);
 }
 
 int32_t CPlayer::GetKills()
@@ -207,16 +308,16 @@ int32_t CPlayer::GetKills()
     if (!controller)
         return 0;
 
-    auto servicesPtr = static_cast<void**>(g_pSDKSchema->GetPropPtr(controller, CCSPlayerController_m_pActionTrackingServices));
-    if (!servicesPtr || !*servicesPtr)
+    const auto& offs = GetPlayerOffsets();
+    if (offs.actionTrackingServices < 0 || offs.matchStats < 0 || offs.kills < 0)
         return 0;
 
-    auto matchStats = g_pSDKSchema->GetPropPtr(*servicesPtr, CCSPlayer_ActionTrackingServices_m_matchStats);
-    if (!matchStats)
+    void* services = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(controller) + offs.actionTrackingServices);
+    if (!services)
         return 0;
 
-    auto kills = static_cast<int32_t*>(g_pSDKSchema->GetPropPtr(matchStats, CSPerRoundStats_t_m_iKills));
-    return kills ? *kills : 0;
+    const uint8_t* matchStats = static_cast<const uint8_t*>(services) + offs.matchStats;
+    return *reinterpret_cast<const int32_t*>(matchStats + offs.kills);
 }
 
 const char* CPlayer::GetName()
@@ -227,43 +328,48 @@ const char* CPlayer::GetName()
     if (!controller)
         return "";
 
-    auto name = static_cast<const char*>(g_pSDKSchema->GetPropPtr(controller, CBasePlayerController_m_iszPlayerName));
-    return name ? name : "";
+    const auto& offs = GetPlayerOffsets();
+    if (offs.playerName < 0)
+        return "";
+
+    return reinterpret_cast<const char*>(static_cast<const uint8_t*>(controller) + offs.playerName);
 }
 
 void* CPlayer::GetPawn()
 {
     PROFILE_FUNCTION();
 
-    return GetHandleEntity(GetController(), CBasePlayerController_m_hPawn);
+    return GetHandleEntityAtOffset(GetController(), GetPlayerOffsets().pawn);
 }
 
 void* CPlayer::GetPlayerPawn()
 {
     PROFILE_FUNCTION();
 
-    return GetHandleEntity(GetController(), CCSPlayerController_m_hPlayerPawn);
+    return GetHandleEntityAtOffset(GetController(), GetPlayerOffsets().playerPawn);
 }
 
-ListenOverride& CPlayer::GetListenOverride(int targetid)
+void CPlayer::RefreshCustomVoiceState() noexcept
 {
-    PROFILE_FUNCTION();
+    if (static_cast<uint32_t>(m_iPlayerId) >= 64u) return;
 
-    return m_uListenMap[targetid];
-}
+    bool custom = (m_uVoiceFlags != VoiceFlagValue::Speak_Normal) || !m_bvSelfMutes.IsAllClear();
+    if (!custom)
+    {
+        for (int i = 0; i < 66; ++i)
+        {
+            if (m_uListenMap[i] != ListenOverride::Listen_Default)
+            {
+                custom = true;
+                break;
+            }
+        }
+    }
 
-VoiceFlagValue& CPlayer::GetVoiceFlags()
-{
-    PROFILE_FUNCTION();
-
-    return m_uVoiceFlags;
-}
-
-CPlayerBitVec& CPlayer::GetSelfMutes()
-{
-    PROFILE_FUNCTION();
-
-    return m_bvSelfMutes;
+    if (custom)
+        g_CustomVoicePlayerMask.fetch_or(1ULL << m_iPlayerId, std::memory_order_release);
+    else
+        g_CustomVoicePlayerMask.fetch_and(~(1ULL << m_iPlayerId), std::memory_order_release);
 }
 
 std::string CPlayer::GetIPAddress()
@@ -287,61 +393,111 @@ void CPlayer::Kick(const std::string& sReason, int uReason)
     g_pGameEngine->KickClient(m_iPlayerId, sReason.c_str(), (ENetworkDisconnectionReason)uReason);
 }
 
-BlockedTransmitInfo& CPlayer::GetBlockedTransmittingBits()
-{
-    PROFILE_FUNCTION();
-
-    return m_bvBlockedTransmittingEntities;
-}
-
 void CPlayer::UpdateCenterMessage()
 {
     PROFILE_FUNCTION();
 
-    std::string menuText;
+    if (!m_bHasCenterDisplay.load(std::memory_order_acquire)) [[likely]]
+        return;
+
+    bool contentChanged = m_bCenterContentDirty;
+    m_bCenterContentDirty = false;
+
+    const uint64_t ver = m_centerMenuVersion.load(std::memory_order_acquire);
+    if (ver != m_appliedCenterMenuVersion) [[unlikely]]
     {
         std::lock_guard lock(m_centerMenuMutex);
-        menuText = m_sCenterMenuText;
+        m_sCenterMenuScratch.assign(m_sCenterMenuText);
+        m_appliedCenterMenuVersion = m_centerMenuVersion.load(std::memory_order_relaxed);
+        contentChanged = true;
     }
 
-    const bool showMenu = !menuText.empty();
-    const bool showMessage = !showMenu && m_centerMessageEndTime >= std::chrono::steady_clock::now();
+    const bool showMenu = !m_sCenterMenuScratch.empty();
+    bool showMessage = false;
+    if (!showMenu && m_bHasCenterMessage.load(std::memory_order_acquire))
+    {
+        showMessage = m_centerMessageEndTime != std::chrono::steady_clock::time_point{} &&
+            m_centerMessageEndTime >= std::chrono::steady_clock::now();
+    }
+
     if (!showMenu && !showMessage)
     {
         m_centerMessageEndTime = {};
+        m_bHasCenterMessage.store(false, std::memory_order_release);
+        m_uCenterKeepaliveTicks = 0;
+        if (m_centerMenuVersion.load(std::memory_order_acquire) == m_appliedCenterMenuVersion)
+        {
+            m_bHasCenterDisplay.store(false, std::memory_order_release);
+        }
         return;
     }
 
-    EnsureCenterMessageEvent();
+    // show_survival_respawn_status carries duration=1s (64 ticks); resend immediately on any content
+    // change and otherwise refresh every 16 ticks (250ms, 4x margin) to eliminate 93.75% of redundant
+    // serialization & network packets while keeping HUD updates zero-latency and flicker-free.
+    static constexpr uint32_t kCenterKeepaliveIntervalTicks = 16;
+    if (!contentChanged && ++m_uCenterKeepaliveTicks < kCenterKeepaliveIntervalTicks) [[likely]]
+        return;
 
-    m_pCenterMessageEvent->SetString("loc_token", (showMenu ? menuText : m_sCenterMessageText).c_str());
-    m_pCenterMessageEvent->SetInt("duration", 1);
-    m_pCenterMessageEvent->SetInt("userid", m_iPlayerId);
+    m_uCenterKeepaliveTicks = 0;
+
+    EnsureCenterMessageEvent();
+    if (!m_pCenterMessageEvent)
+        return;
+
+    if (contentChanged || m_bCenterEventNeedsInit)
+    {
+        m_pCenterMessageEvent->SetString("loc_token", (showMenu ? m_sCenterMenuScratch : m_sCenterMessageText).c_str());
+        m_pCenterMessageEvent->SetInt("duration", 1);
+        m_pCenterMessageEvent->SetInt("userid", m_iPlayerId);
+        m_bCenterEventNeedsInit = false;
+    }
+
     SendGameEvent(m_pCenterMessageEvent);
+}
+
+uint64_t CPlayer::ReadCurrentButtonsMask() noexcept
+{
+    void* pawn = GetPawn();
+    if (!pawn)
+        return 0;
+
+    const auto& offs = GetPlayerOffsets();
+    if (offs.movementServices < 0 || offs.buttons < 0 || offs.buttonStates < 0)
+        return 0;
+
+    void* movementServices = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(pawn) + offs.movementServices);
+    if (!movementServices)
+        return 0;
+
+    const uint8_t* buttons = static_cast<const uint8_t*>(movementServices) + offs.buttons;
+    return *reinterpret_cast<const uint64_t*>(buttons + offs.buttonStates);
+}
+
+void CPlayer::SyncButtonsSnapshot() noexcept
+{
+    m_uPressedButtons = ReadCurrentButtonsMask();
 }
 
 void CPlayer::UpdateButtons()
 {
     PROFILE_FUNCTION();
 
-    auto pawn = GetPawn();
+    void* pawn = GetPawn();
     if (!pawn)
         return;
 
-    auto movementServices = static_cast<void**>(g_pSDKSchema->GetPropPtr(pawn, CBasePlayerPawn_m_pMovementServices));
+    const auto& offs = GetPlayerOffsets();
+    if (offs.movementServices < 0 || offs.buttons < 0 || offs.buttonStates < 0)
+        return;
+
+    void* movementServices = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(pawn) + offs.movementServices);
     if (!movementServices)
         return;
 
-    auto buttons = g_pSDKSchema->GetPropPtr(*movementServices, CPlayer_MovementServices_m_nButtons);
-    if(!buttons)
-        return;
-
-    auto states = static_cast<uint64_t*>(g_pSDKSchema->GetPropPtr(buttons, CInButtonState_m_pButtonStates));
-    if (!states)
-        return;
-
-    const uint64_t newButtons = *states;
-    if (newButtons == m_uPressedButtons)
+    const uint8_t* buttons = static_cast<const uint8_t*>(movementServices) + offs.buttons;
+    const uint64_t newButtons = *reinterpret_cast<const uint64_t*>(buttons + offs.buttonStates);
+    if (newButtons == m_uPressedButtons) [[likely]]
         return;
 
     const bool extListens = g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged);
@@ -386,28 +542,52 @@ void CPlayer::UpdateButtons()
     m_uPressedButtons = newButtons;
 }
 
-void CPlayer::Think()
+void CPlayer::Think(bool hasKeyStateListeners)
 {
-    PROFILE_FUNCTION();
-
     UpdateCenterMessage();
-    UpdateButtons();
+    if (hasKeyStateListeners)
+    {
+        UpdateButtons();
+    }
 }
 
 void CPlayer::RenderMenuCenterText(const std::string& text)
 {
     PROFILE_FUNCTION();
 
-    std::lock_guard lock(m_centerMenuMutex);
-    m_sCenterMenuText = text;
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        m_sCenterMenuText = text;
+        m_centerMenuVersion.fetch_add(1, std::memory_order_release);
+    }
+
+    if (!text.empty())
+    {
+        m_bHasCenterDisplay.store(true, std::memory_order_release);
+    }
+    else if (!m_bHasCenterMessage.load(std::memory_order_acquire))
+    {
+        m_bHasCenterDisplay.store(false, std::memory_order_release);
+    }
 }
 
 void CPlayer::ClearRenderMenuCenterText()
 {
     PROFILE_FUNCTION();
 
-    std::lock_guard lock(m_centerMenuMutex);
-    m_sCenterMenuText.clear();
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        if (!m_sCenterMenuText.empty())
+        {
+            m_sCenterMenuText.clear();
+            m_centerMenuVersion.fetch_add(1, std::memory_order_release);
+        }
+    }
+
+    if (!m_bHasCenterMessage.load(std::memory_order_acquire))
+    {
+        m_bHasCenterDisplay.store(false, std::memory_order_release);
+    }
 }
 
 bool CPlayer::HasMenuShown()
@@ -434,23 +614,67 @@ void CPlayer::SetListeningGameEvents(CBitVector<8192>& eventIDs)
     m_listeningGameEvents.CopyFrom(eventIDs);
 }
 
+void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
+{
+    PROFILE_FUNCTION();
+
+    if (!event || playerMask == 0) return;
+
+    static std::atomic<INetworkMessageInternal*> s_pLegacyGameEventNetMsg{nullptr};
+    auto* msg = s_pLegacyGameEventNetMsg.load(std::memory_order_acquire);
+    if (!msg) [[unlikely]]
+    {
+        msg = g_pGameNetworkMessages->FindNetworkMessageById(GE_Source1LegacyGameEvent);
+        if (!msg) return;
+        s_pLegacyGameEventNetMsg.store(msg, std::memory_order_release);
+    }
+
+    static std::atomic<bool> s_bReusableEventInUse{false};
+    static CNetMessagePB<CMsgSource1LegacyGameEvent>* s_pReusableEventData = nullptr;
+
+    CNetMessagePB<CMsgSource1LegacyGameEvent>* data = nullptr;
+    const bool acquiredReusable = !s_bReusableEventInUse.exchange(true, std::memory_order_acquire);
+    if (acquiredReusable)
+    {
+        if (!s_pReusableEventData) [[unlikely]]
+        {
+            s_pReusableEventData = msg->AllocateMessage()->ToPB<CMsgSource1LegacyGameEvent>();
+        }
+        else
+        {
+            s_pReusableEventData->Clear();
+        }
+        data = s_pReusableEventData;
+    }
+    else
+    {
+        data = msg->AllocateMessage()->ToPB<CMsgSource1LegacyGameEvent>();
+    }
+
+    CRecipientFilter filter;
+    *reinterpret_cast<uint64_t*>(const_cast<uint32_t*>(filter.GetRecipients().Base())) = playerMask;
+
+    bypassPostEventAbstractHook = true;
+    g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
+    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
+    bypassPostEventAbstractHook = false;
+
+    if (acquiredReusable)
+    {
+        s_bReusableEventInUse.store(false, std::memory_order_release);
+    }
+    else
+    {
+        delete data;
+    }
+}
+
 void CPlayer::SendGameEvent(IGameEvent* event)
 {
     PROFILE_FUNCTION();
 
-    if(!event) return;
-
-    auto msg = g_pGameNetworkMessages->FindNetworkMessageById(GE_Source1LegacyGameEvent);
-    if(!msg) return;
-
-    auto data = msg->AllocateMessage()->ToPB<CMsgSource1LegacyGameEvent>();
-    CSingleUserRecipientFilter filter(m_iPlayerId);
-
-    bypassPostEventAbstractHook = true;
-    g_pGameEventManager->GetGameEventManager()->SerializeEvent(event, data);
-    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
-    delete data;
-    bypassPostEventAbstractHook = false;
+    if (!event || static_cast<uint32_t>(m_iPlayerId) >= 64u) return;
+    SendGameEventToPlayerMask(event, 1ULL << m_iPlayerId);
 }
 
 void CPlayer::SetUnauthorizedSteamID(uint64_t steamID)

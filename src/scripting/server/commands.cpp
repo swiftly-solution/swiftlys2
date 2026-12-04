@@ -16,11 +16,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
-#include <api/shared/string.h>
+#include <shared/string.h>
 
 typedef void (*CommandCallback)(const char*, int, const char*, const char*, const char*, uint8_t);
 typedef int (*ClientCommandCallback)(int, const char*);
@@ -30,14 +30,14 @@ uint64_t Bridge_Commands_RegisterCommand(const char* commandName, bool registerR
 {
     PROFILE_FUNCTION();
 
-    return g_pServerCommands->RegisterCommand(commandName, registerRaw, helpText);
+    return g_ServerCommands.RegisterCommand(commandName, registerRaw, helpText);
 }
 
 void Bridge_Commands_SetCommandHandler(CommandCallback callback)
 {
     PROFILE_FUNCTION();
 
-    g_pServerCommands->SetCommandHandler(
+    g_ServerCommands.SetCommandHandler(
         [callback](const std::string& commandName, int playerid, const std::vector<std::string>& args, const std::string& originalCommandName, const std::string& selectedPrefix, bool isSilentCommand) -> void
         {
             std::string imploded_args = implode(args, "\x01");
@@ -50,28 +50,28 @@ void Bridge_Commands_UnregisterCommand(uint64_t callbackID)
 {
     PROFILE_FUNCTION();
 
-    g_pServerCommands->UnregisterCommand(callbackID);
+    g_ServerCommands.UnregisterCommand(callbackID);
 }
 
 uint8_t Bridge_Commands_IsCommandRegistered(const char* commandName)
 {
     PROFILE_FUNCTION();
 
-    return g_pServerCommands->IsCommandRegistered(commandName) ? 1 : 0;
+    return g_ServerCommands.IsCommandRegistered(commandName) ? 1 : 0;
 }
 
 uint64_t Bridge_Commands_RegisterAlias(const char* alias, const char* command, bool registerRaw)
 {
     PROFILE_FUNCTION();
 
-    return g_pServerCommands->RegisterAlias(alias, command, registerRaw);
+    return g_ServerCommands.RegisterAlias(alias, command, registerRaw);
 }
 
 void Bridge_Commands_UnregisterAlias(uint64_t callbackID)
 {
     PROFILE_FUNCTION();
 
-    g_pServerCommands->UnregisterAlias(callbackID);
+    g_ServerCommands.UnregisterAlias(callbackID);
 }
 
 void Bridge_Commands_SetClientCommandHandler(ClientCommandCallback callback)
@@ -80,11 +80,11 @@ void Bridge_Commands_SetClientCommandHandler(ClientCommandCallback callback)
 
     if (!callback)
     {
-        g_pServerCommands->SetClientCommandHandler(nullptr);
+        g_ServerCommands.SetClientCommandHandler(nullptr);
         return;
     }
 
-    g_pServerCommands->SetClientCommandHandler([callback](int playerid, const char* command) -> int {
+    g_ServerCommands.SetClientCommandHandler([callback](int playerid, const char* command) -> int {
         return callback(playerid, command);
         });
 }
@@ -95,11 +95,11 @@ void Bridge_Commands_SetClientChatHandler(ClientChatCallback callback)
 
     if (!callback)
     {
-        g_pServerCommands->SetClientChatHandler(nullptr);
+        g_ServerCommands.SetClientChatHandler(nullptr);
         return;
     }
 
-    g_pServerCommands->SetClientChatHandler([callback](int playerid, const std::string& text, bool teamonly) -> int {
+    g_ServerCommands.SetClientChatHandler([callback](int playerid, const std::string& text, bool teamonly) -> int {
         return callback(playerid, text.c_str(), teamonly ? 1 : 0);
         });
 }

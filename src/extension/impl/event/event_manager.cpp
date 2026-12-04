@@ -18,8 +18,10 @@
 
 #include "event_manager.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <scripting/engine/events.h>
+#include <server/players/manager.h>
 
 #include <algorithm>
 #include <limits>
@@ -153,21 +155,21 @@ void ExtensionEventManager::Shutdown()
         }
     }
 
-    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)] != 0 && g_pConvarManager)
+    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)] != 0)
     {
-        g_pConvarManager->RemoveGlobalChangeListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)]);
+        g_ConvarManager.RemoveGlobalChangeListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)]);
     }
-    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)] != 0 && g_pConvarManager)
+    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)] != 0)
     {
-        g_pConvarManager->RemoveConvarCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)]);
+        g_ConvarManager.RemoveConvarCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarCreated)]);
     }
-    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)] != 0 && g_pConvarManager)
+    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)] != 0)
     {
-        g_pConvarManager->RemoveConCommandCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)]);
+        g_ConvarManager.RemoveConCommandCreatedListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConCommandCreated)]);
     }
-    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)] != 0 && g_pConsoleOutput)
+    if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)] != 0)
     {
-        g_pConsoleOutput->RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
+        g_ConsoleOutput.RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
     }
 }
 
@@ -462,6 +464,11 @@ void ExtensionEventManager::CollectRetiredSnapshots()
 
 void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
 {
+    if (kind == ExtensionEventKind::ClientKeyStateChanged && g_pOnClientKeyStateChangedCallback == nullptr)
+    {
+        g_PlayerManager.SyncAllPlayerButtons();
+    }
+
     if (static_cast<size_t>(kind) < kGameThreadEventCount)
     {
         return;
@@ -476,44 +483,32 @@ void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
     switch (kind)
     {
         case ExtensionEventKind::ConVarValueChanged:
-            if (g_pConvarManager)
-            {
-                m_EngineListenerIds[async_idx] = g_pConvarManager->AddGlobalChangeListener(
-                    [](const char* name, int slot, const char* new_val, const char* old_val) {
-                        g_ExtensionEvent.DispatchConVarValueChanged(name, slot, new_val, old_val);
-                    }
-                );
-            }
+            m_EngineListenerIds[async_idx] = g_ConvarManager.AddGlobalChangeListener(
+                [](const char* name, int slot, const char* new_val, const char* old_val) {
+                    g_ExtensionEvent.DispatchConVarValueChanged(name, slot, new_val, old_val);
+                }
+            );
             break;
         case ExtensionEventKind::ConVarCreated:
-            if (g_pConvarManager)
-            {
-                m_EngineListenerIds[async_idx] = g_pConvarManager->AddConvarCreatedListener(
-                    [](const char* name) {
-                        g_ExtensionEvent.DispatchConVarCreated(name);
-                    }
-                );
-            }
+            m_EngineListenerIds[async_idx] = g_ConvarManager.AddConvarCreatedListener(
+                [](const char* name) {
+                    g_ExtensionEvent.DispatchConVarCreated(name);
+                }
+            );
             break;
         case ExtensionEventKind::ConCommandCreated:
-            if (g_pConvarManager)
-            {
-                m_EngineListenerIds[async_idx] = g_pConvarManager->AddConCommandCreatedListener(
-                    [](const char* name) {
-                        g_ExtensionEvent.DispatchConCommandCreated(name);
-                    }
-                );
-            }
+            m_EngineListenerIds[async_idx] = g_ConvarManager.AddConCommandCreatedListener(
+                [](const char* name) {
+                    g_ExtensionEvent.DispatchConCommandCreated(name);
+                }
+            );
             break;
         case ExtensionEventKind::ConsoleOutput:
-            if (g_pConsoleOutput)
-            {
-                m_EngineListenerIds[async_idx] = g_pConsoleOutput->AddConsoleListener(
-                    [](const std::string& message) {
-                        g_ExtensionEvent.DispatchConsoleOutput(message.c_str());
-                    }
-                );
-            }
+            m_EngineListenerIds[async_idx] = g_ConsoleOutput.AddConsoleListener(
+                [](const std::string& message) {
+                    g_ExtensionEvent.DispatchConsoleOutput(message.c_str());
+                }
+            );
             break;
         default:
             break;
@@ -538,28 +533,16 @@ void ExtensionEventManager::OnLastListenerLocked(ExtensionEventKind kind)
     switch (kind)
     {
         case ExtensionEventKind::ConVarValueChanged:
-            if (g_pConvarManager)
-            {
-                g_pConvarManager->RemoveGlobalChangeListener(id);
-            }
+            g_ConvarManager.RemoveGlobalChangeListener(id);
             break;
         case ExtensionEventKind::ConVarCreated:
-            if (g_pConvarManager)
-            {
-                g_pConvarManager->RemoveConvarCreatedListener(id);
-            }
+            g_ConvarManager.RemoveConvarCreatedListener(id);
             break;
         case ExtensionEventKind::ConCommandCreated:
-            if (g_pConvarManager)
-            {
-                g_pConvarManager->RemoveConCommandCreatedListener(id);
-            }
+            g_ConvarManager.RemoveConCommandCreatedListener(id);
             break;
         case ExtensionEventKind::ConsoleOutput:
-            if (g_pConsoleOutput)
-            {
-                g_pConsoleOutput->RemoveConsoleListener(id);
-            }
+            g_ConsoleOutput.RemoveConsoleListener(id);
             break;
         default:
             break;

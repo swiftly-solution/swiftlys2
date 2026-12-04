@@ -17,21 +17,21 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 bool Bridge_GameData_Signatures_Exists(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameDataManager->GetSignatures()->Exists(name);
+    return g_GameDataManager.GetSignatures().Exists(name);
 }
 
 void* Bridge_GameData_Signatures_Fetch(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameDataManager->GetSignatures()->Fetch(name);
+    return g_GameDataManager.GetSignatures().Fetch(name);
 }
 
 DEFINE_NATIVE("Signatures.Exists", Bridge_GameData_Signatures_Exists);

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <public/tier0/convar.h>
 #include <public/tier0/utlstring.h>
 #include <scripting/scripting.h>
@@ -34,21 +34,21 @@ ConVarRefAbstract& GetConVarRef(const char* cvarName)
 {
     PROFILE_FUNCTION();
 
-    return g_pConvarManager->GetConvarRef(cvarName);
+    return g_ConvarManager.GetConvarRef(cvarName);
 }
 
 void Bridge_Convars_QueryClientConvar(int playerid, const char* cvarName)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->QueryClientConvar(playerid, cvarName);
+    g_ConvarManager.QueryClientConvar(playerid, cvarName);
 }
 
 int Bridge_Convars_AddQueryClientCvarCallback(QueryClientCvarCallback callback)
 {
     PROFILE_FUNCTION();
 
-    return g_pConvarManager->AddQueryClientCvarCallback([callback](int playerid, std::string cvarName, std::string cvarValue) -> void {
+    return g_ConvarManager.AddQueryClientCvarCallback([callback](int playerid, std::string cvarName, std::string cvarValue) -> void {
         callback(playerid, cvarName.c_str(), cvarValue.c_str());
         });
 }
@@ -113,7 +113,7 @@ void Bridge_Convars_CreateConvar(const char* convarName, int cvarType, uint64_t 
         if (maxValue != nullptr) maxValueOptional = ReadConvarValue(type, maxValue);
     }
 
-    g_pConvarManager->CreateConvar(convarName, type, cvarFlags, helpMessage, ReadConvarValue(type, defaultValue), minValueOptional, maxValueOptional);
+    g_ConvarManager.CreateConvar(convarName, type, cvarFlags, helpMessage, ReadConvarValue(type, defaultValue), minValueOptional, maxValueOptional);
 }
 
 bool Bridge_Convars_ExistsConvar(const char* convarName)
@@ -152,7 +152,7 @@ uint64_t Bridge_Convars_AddGlobalChangeListener(GlobalChangeListenerCallback cal
 {
     PROFILE_FUNCTION();
 
-    return g_pConvarManager->AddGlobalChangeListener([callback](const char* convarName, int slot, const char* newValue, const char* oldValue) -> void {
+    return g_ConvarManager.AddGlobalChangeListener([callback](const char* convarName, int slot, const char* newValue, const char* oldValue) -> void {
         callback(convarName, slot, newValue, oldValue);
         });
 }
@@ -161,14 +161,14 @@ void Bridge_Convars_RemoveGlobalChangeListener(uint64_t listenerID)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->RemoveGlobalChangeListener(listenerID);
+    g_ConvarManager.RemoveGlobalChangeListener(listenerID);
 }
 
 uint64_t Bridge_Convars_AddConvarCreatedListener(ConvarNameCallback callback)
 {
     PROFILE_FUNCTION();
 
-    return g_pConvarManager->AddConvarCreatedListener([callback](const char* convarName) -> void {
+    return g_ConvarManager.AddConvarCreatedListener([callback](const char* convarName) -> void {
         callback(convarName);
         });
 }
@@ -177,14 +177,14 @@ void Bridge_Convars_RemoveConvarCreatedListener(uint64_t listenerID)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->RemoveConvarCreatedListener(listenerID);
+    g_ConvarManager.RemoveConvarCreatedListener(listenerID);
 }
 
 uint64_t Bridge_Convars_AddConCommandCreatedListener(ConvarNameCallback callback)
 {
     PROFILE_FUNCTION();
 
-    return g_pConvarManager->AddConCommandCreatedListener([callback](const char* convarName) -> void {
+    return g_ConvarManager.AddConCommandCreatedListener([callback](const char* convarName) -> void {
         callback(convarName);
         });
 }
@@ -193,7 +193,7 @@ void Bridge_Convars_RemoveConCommandCreatedListener(uint64_t listenerID)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->RemoveConCommandCreatedListener(listenerID);
+    g_ConvarManager.RemoveConCommandCreatedListener(listenerID);
 }
 
 void* Bridge_Convars_GetMinValuePtrPtr(const char* cvarName)
@@ -359,14 +359,134 @@ void Bridge_Convars_SetValueInternalAsString(const char* cvarName, const char* v
     cvar.SetValueInternal(0, &v);
 }
 
+void* Bridge_Convars_FindConvarRef(const char* convarName, int* outType, void** outValuePtr)
+{
+    PROFILE_FUNCTION();
+
+    auto& cvar = GetConVarRef(convarName);
+    if (!cvar.IsValidRef() || !cvar.IsConVarDataValid())
+    {
+        if (outType) *outType = static_cast<int>(EConVarType_Invalid);
+        if (outValuePtr) *outValuePtr = nullptr;
+        return nullptr;
+    }
+
+    if (outType) *outType = static_cast<int>(cvar.GetType());
+    if (outValuePtr) *outValuePtr = cvar.GetConVarData()->Value(0);
+    return &cvar;
+}
+
+void Bridge_Convars_SetValueByRef(void* cvarRef, void* value)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return;
+    static_cast<ConVarRefAbstract*>(cvarRef)->SetOrQueueValueInternal(0, static_cast<CVValue_t*>(value));
+}
+
+void Bridge_Convars_SetValueInternalByRef(void* cvarRef, void* value)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return;
+    bypassConvarCallbacks = true;
+    static_cast<ConVarRefAbstract*>(cvarRef)->SetValueInternal(0, static_cast<CVValue_t*>(value));
+    bypassConvarCallbacks = false;
+}
+
+uint64_t Bridge_Convars_GetFlagsByRef(void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return 0;
+    return static_cast<ConVarRefAbstract*>(cvarRef)->GetConVarData()->m_nFlags;
+}
+
+void Bridge_Convars_SetFlagsByRef(void* cvarRef, uint64_t flags)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return;
+    static_cast<ConVarRefAbstract*>(cvarRef)->GetConVarData()->m_nFlags = flags;
+}
+
+void* Bridge_Convars_GetMinValuePtrPtrByRef(void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return nullptr;
+    return &static_cast<ConVarRefAbstract*>(cvarRef)->GetConVarData()->m_minValue;
+}
+
+void* Bridge_Convars_GetMaxValuePtrPtrByRef(void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return nullptr;
+    return &static_cast<ConVarRefAbstract*>(cvarRef)->GetConVarData()->m_maxValue;
+}
+
+bool Bridge_Convars_HasDefaultValueByRef(void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return false;
+    return static_cast<ConVarRefAbstract*>(cvarRef)->HasDefault();
+}
+
+void* Bridge_Convars_GetDefaultValuePtrByRef(void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return nullptr;
+    return static_cast<ConVarRefAbstract*>(cvarRef)->GetConVarData()->DefaultValue();
+}
+
+bool Bridge_Convars_SetValueAsStringByRef(void* cvarRef, const char* value)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return false;
+    bypassConvarCallbacks = true;
+    bool result = static_cast<ConVarRefAbstract*>(cvarRef)->SetString(CUtlString(value), CSplitScreenSlot(0));
+    bypassConvarCallbacks = false;
+    return result;
+}
+
+char* Bridge_Convars_GetValueAsStringByRef(int* size, void* cvarRef)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return Bridge_CopyString("", 0, size);
+    CBufferString buf;
+    static_cast<ConVarRefAbstract*>(cvarRef)->GetValueAsString(buf, CSplitScreenSlot(0));
+    return Bridge_CopyString(buf.Get(), size);
+}
+
+void Bridge_Convars_SetValueInternalAsStringByRef(void* cvarRef, const char* value)
+{
+    PROFILE_FUNCTION();
+
+    if (!cvarRef) return;
+    auto* cvar = static_cast<ConVarRefAbstract*>(cvarRef);
+    CVValue_t v;
+    cvar->GetConVarData()->TypeTraits()->StringToValue(value, &v);
+    cvar->SetValueInternal(0, &v);
+}
+
+void Bridge_Convars_ReplicateConvar(const char* cvarName, const char* value, uint64_t playerMask)
+{
+    PROFILE_FUNCTION();
+
+    g_ConvarManager.ReplicateConvar(cvarName, value, playerMask);
+}
+
 char* Bridge_Convars_GetDescription(int* size, const char* cvarName)
 {
     PROFILE_FUNCTION();
 
     auto& cvar = GetConVarRef(cvarName);
-    std::string s = cvar.GetHelpText();
-
-    return Bridge_CopyString(s.c_str(), size);
+    return Bridge_CopyString(cvar.GetHelpText(), size);
 }
 
 DEFINE_NATIVE("Convars.QueryClientConvar", Bridge_Convars_QueryClientConvar);
@@ -399,3 +519,16 @@ DEFINE_NATIVE("Convars.SetMaxValueAsString", Bridge_Convars_SetMaxValueAsString)
 DEFINE_NATIVE("Convars.GetMaxValueAsString", Bridge_Convars_GetMaxValueAsString);
 DEFINE_NATIVE("Convars.SetValueInternalAsString", Bridge_Convars_SetValueInternalAsString);
 DEFINE_NATIVE("Convars.GetDescription", Bridge_Convars_GetDescription);
+DEFINE_NATIVE("Convars.FindConvarRef", Bridge_Convars_FindConvarRef);
+DEFINE_NATIVE("Convars.SetValueByRef", Bridge_Convars_SetValueByRef);
+DEFINE_NATIVE("Convars.SetValueInternalByRef", Bridge_Convars_SetValueInternalByRef);
+DEFINE_NATIVE("Convars.GetFlagsByRef", Bridge_Convars_GetFlagsByRef);
+DEFINE_NATIVE("Convars.SetFlagsByRef", Bridge_Convars_SetFlagsByRef);
+DEFINE_NATIVE("Convars.GetMinValuePtrPtrByRef", Bridge_Convars_GetMinValuePtrPtrByRef);
+DEFINE_NATIVE("Convars.GetMaxValuePtrPtrByRef", Bridge_Convars_GetMaxValuePtrPtrByRef);
+DEFINE_NATIVE("Convars.HasDefaultValueByRef", Bridge_Convars_HasDefaultValueByRef);
+DEFINE_NATIVE("Convars.GetDefaultValuePtrByRef", Bridge_Convars_GetDefaultValuePtrByRef);
+DEFINE_NATIVE("Convars.SetValueAsStringByRef", Bridge_Convars_SetValueAsStringByRef);
+DEFINE_NATIVE("Convars.GetValueAsStringByRef", Bridge_Convars_GetValueAsStringByRef);
+DEFINE_NATIVE("Convars.SetValueInternalAsStringByRef", Bridge_Convars_SetValueInternalAsStringByRef);
+DEFINE_NATIVE("Convars.ReplicateConvar", Bridge_Convars_ReplicateConvar);

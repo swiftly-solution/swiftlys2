@@ -19,30 +19,39 @@
 #ifndef src_monitor_logger_logger_h
 #define src_monitor_logger_logger_h
 
-#include <api/monitor/logger/logger.h>
-
 #include <string>
 #include <string_view>
 
-class Logger : public ILogger
+enum class LogType
+{
+    TRACE,
+    DEBUG,
+    INFO,
+    WARNING,
+    ERR,
+    CRITICAL,
+    NONE
+};
+
+class Logger
 {
 public:
-    void Log(LogType type, const std::string& message) override;
-    void Log(LogType type, const std::string& category, const std::string& message) override;
+    void Log(LogType type, const std::string& message);
+    void Log(LogType type, const std::string& category, const std::string& message);
 
-    void Trace(const std::string& message) override { Log(LogType::TRACE, message); }
-    void Debug(const std::string& message) override { Log(LogType::DEBUG, message); }
-    void Info(const std::string& message) override { Log(LogType::INFO, message); }
-    void Warning(const std::string& message) override { Log(LogType::WARNING, message); }
-    void Error(const std::string& message) override { Log(LogType::ERR, message); }
-    void Critical(const std::string& message) override { Log(LogType::CRITICAL, message); }
+    void Trace(const std::string& message) { Log(LogType::TRACE, message); }
+    void Debug(const std::string& message) { Log(LogType::DEBUG, message); }
+    void Info(const std::string& message) { Log(LogType::INFO, message); }
+    void Warning(const std::string& message) { Log(LogType::WARNING, message); }
+    void Error(const std::string& message) { Log(LogType::ERR, message); }
+    void Critical(const std::string& message) { Log(LogType::CRITICAL, message); }
 
-    void Trace(const std::string& category, const std::string& message) override { Log(LogType::TRACE, category, message); }
-    void Debug(const std::string& category, const std::string& message) override { Log(LogType::DEBUG, category, message); }
-    void Info(const std::string& category, const std::string& message) override { Log(LogType::INFO, category, message); }
-    void Warning(const std::string& category, const std::string& message) override { Log(LogType::WARNING, category, message); }
-    void Error(const std::string& category, const std::string& message) override { Log(LogType::ERR, category, message); }
-    void Critical(const std::string& category, const std::string& message) override { Log(LogType::CRITICAL, category, message); }
+    void Trace(const std::string& category, const std::string& message) { Log(LogType::TRACE, category, message); }
+    void Debug(const std::string& category, const std::string& message) { Log(LogType::DEBUG, category, message); }
+    void Info(const std::string& category, const std::string& message) { Log(LogType::INFO, category, message); }
+    void Warning(const std::string& category, const std::string& message) { Log(LogType::WARNING, category, message); }
+    void Error(const std::string& category, const std::string& message) { Log(LogType::ERR, category, message); }
+    void Critical(const std::string& category, const std::string& message) { Log(LogType::CRITICAL, category, message); }
 
     static void SetMinLevel(std::string_view level);
 

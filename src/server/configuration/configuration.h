@@ -19,24 +19,46 @@
 #ifndef src_server_configuration_h
 #define src_server_configuration_h
 
-#include <api/server/configuration/configuration.h>
-
 #include <atomic>
+#include <map>
 #include <shared_mutex>
+#include <string>
+#include <variant>
+#include <vector>
 
-class Configuration : public IConfiguration
+struct ValueStruct;
+
+using ValueType = std::variant<int, float, double, bool, std::string, std::vector<ValueStruct>, std::map<ValueStruct, ValueStruct>>;
+
+struct ValueStruct
+{
+    ValueType value;
+
+    bool operator<(const ValueStruct& other) const
+    {
+        return value.index() < other.value.index() ||
+            (value.index() == other.value.index() && value < other.value);
+    }
+
+    bool operator==(const ValueStruct& other) const
+    {
+        return value == other.value;
+    }
+};
+
+class Configuration
 {
 public:
-    void InitializeExamples() override;
+    void InitializeExamples();
 
-    bool Load() override;
-    bool IsLoaded() override { return m_bLoaded; }
+    bool Load();
+    bool IsLoaded() { return m_bLoaded; }
 
-    std::map<std::string, ValueType>& GetConfiguration() override { return m_mConfiguration; }
+    std::map<std::string, ValueType>& GetConfiguration() { return m_mConfiguration; }
 
-    ValueType& GetValue(const std::string& key) override;
-    void SetValue(const std::string& key, ValueType value) override;
-    bool HasKey(const std::string& key) override;
+    ValueType& GetValue(const std::string& key);
+    void SetValue(const std::string& key, ValueType value);
+    bool HasKey(const std::string& key);
 
 private:
     std::shared_mutex m_mutex;

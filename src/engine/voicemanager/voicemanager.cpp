@@ -19,8 +19,9 @@
 #include "voicemanager.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <server/players/manager.h>
 
 #include <cstdio>
 #include <cstring>
@@ -31,7 +32,7 @@ void ClientCommandHook(void* _this, CPlayerSlot slot, const CCommand& args);
 VFunctionHook g_SetClientListeningHook(reinterpret_cast<void*>(SetClientListeningHook), "engine2", "CEngineServer", "CEngineServer::SetClientListening");
 VFunctionHook g_ClientCommandHook(reinterpret_cast<void*>(ClientCommandHook), "server", "CSource2GameClients", "CSource2GameClients::ClientCommand");
 
-bool ResolveListen(IPlayer* receiver, IPlayer* sender, int senderSlot, bool bListen)
+static bool ResolveListen(CPlayer* receiver, CPlayer* sender, int senderSlot, bool bListen)
 {
     PROFILE_FUNCTION();
 
@@ -39,7 +40,7 @@ bool ResolveListen(IPlayer* receiver, IPlayer* sender, int senderSlot, bool bLis
     const VoiceFlagValue receiverFlags = receiver->GetVoiceFlags();
     const ListenOverride listenOverride = receiver->GetListenOverride(senderSlot);
 
-    if (receiver->GetSelfMutes().Get(senderSlot) || (senderFlags & Speak_Muted) || listenOverride == Listen_Mute)
+    if (receiver->IsSelfMuted(senderSlot) || (senderFlags & Speak_Muted) || listenOverride == Listen_Mute)
         return false;
 
     if (listenOverride == Listen_Hear || (senderFlags & Speak_All) || (receiverFlags & Speak_ListenAll))
@@ -47,10 +48,10 @@ bool ResolveListen(IPlayer* receiver, IPlayer* sender, int senderSlot, bool bLis
 
     if ((senderFlags & Speak_Team) || (receiverFlags & Speak_ListenTeam))
     {
-        auto senderTeam = sender->GetTeam();
-        auto receiverTeam = receiver->GetTeam();
-        if (senderTeam && receiverTeam)
-            return *senderTeam == *receiverTeam;
+        const int senderTeam = sender->ReadTeamNum();
+        const int receiverTeam = receiver->ReadTeamNum();
+        if (senderTeam >= 0 && receiverTeam >= 0)
+            return senderTeam == receiverTeam;
     }
 
     return bListen;
@@ -60,10 +61,22 @@ bool SetClientListeningHook(void* _this, CPlayerSlot iReceiver, CPlayerSlot iSen
 {
     PROFILE_FUNCTION();
 
-    IPlayer* receiver = g_pPlayerManager->GetPlayer(iReceiver.Get());
-    IPlayer* sender = g_pPlayerManager->GetPlayer(iSender.Get());
-    if (receiver && sender)
-        bListen = ResolveListen(receiver, sender, iSender.Get(), bListen);
+    const uint64_t customMask = g_CustomVoicePlayerMask.load(std::memory_order_acquire);
+    if (customMask != 0) [[unlikely]]
+    {
+        const int recvSlot = iReceiver.Get();
+        const int sendSlot = iSender.Get();
+        if (static_cast<uint32_t>(recvSlot) < MAX_PLAYERS && static_cast<uint32_t>(sendSlot) < MAX_PLAYERS)
+        {
+            if ((customMask & ((1ULL << recvSlot) | (1ULL << sendSlot))) != 0)
+            {
+                CPlayer* receiver = g_PlayerManager.GetPlayer(recvSlot);
+                CPlayer* sender = g_PlayerManager.GetPlayer(sendSlot);
+                if (receiver && sender)
+                    bListen = ResolveListen(receiver, sender, sendSlot, bListen);
+            }
+        }
+    }
 
     PROFILE_PAUSE();
 
@@ -74,12 +87,13 @@ void ClientCommandHook(void* _this, CPlayerSlot slot, const CCommand& args)
 {
     PROFILE_FUNCTION();
 
-    IPlayer* receiver = g_pPlayerManager->GetPlayer(slot.Get());
+    CPlayer* receiver = g_PlayerManager.GetPlayer(slot.Get());
     if (receiver && args.ArgC() > 1 && std::strcmp(args.Arg(0), "vban") == 0)
     {
         uint32_t mask = 0;
         sscanf(args.Arg(1), "%x", &mask);
         receiver->GetSelfMutes().SetDWord(0, mask);
+        receiver->RefreshCustomVoiceState();
     }
 
     PROFILE_PAUSE();
@@ -91,16 +105,17 @@ void CVoiceManager::SetClientListenOverride(int playerid, int targetid, ListenOv
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return;
-    player->GetListenOverride(targetid) = value;
+    player->SetListenOverride(targetid, value);
+    player->RefreshCustomVoiceState();
 }
 
 ListenOverride CVoiceManager::GetClientListenOverride(int playerid, int targetid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return Listen_Default;
     return player->GetListenOverride(targetid);
 }
@@ -109,17 +124,18 @@ void CVoiceManager::SetClientVoiceFlags(int playerid, VoiceFlagValue flags)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return;
 
     player->GetVoiceFlags() = flags;
+    player->RefreshCustomVoiceState();
 }
 
 VoiceFlagValue CVoiceManager::GetClientVoiceFlags(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return Speak_Normal;
     return player->GetVoiceFlags();
 }

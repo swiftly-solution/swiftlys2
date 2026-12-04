@@ -16,11 +16,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_utils_bitvec_h
-#define src_api_utils_bitvec_h
+#ifndef src_utils_bitvec_h
+#define src_utils_bitvec_h
 
-#include <cstdint>
 #include <algorithm>
+#include <cstdint>
+#include <iterator>
 
 template<int N>
 class CBitVector
@@ -84,6 +85,21 @@ public:
             auto qword_data = filter.GetQWord(i);
             if (qword_data != 0) m_uData[i] &= ~qword_data;
         }
+    }
+
+    uint64_t GetQWordUnchecked(int qword) const noexcept
+    {
+        return m_uData[qword];
+    }
+
+    void ClearQWordUnchecked(int qword) noexcept
+    {
+        m_uData[qword] = 0ULL;
+    }
+
+    void MaskOutQWordUnchecked(int qword, uint64_t mask) noexcept
+    {
+        m_uData[qword] &= ~mask;
     }
 
 private:

@@ -17,11 +17,11 @@
  ************************************************************************************************/
 
 #include "signatures.h"
-#include "manager.h"
+#include "internal.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
 
 #include <format>
 
@@ -42,14 +42,14 @@ void GameDataSignatures::Load(const std::string& game)
         else address = FindSignature(*lib, signature);
 
         if (!address) {
-            g_pLogger->Error("GameData", std::format("Couldn't find signature '{}'. (lib='{}')\n", key, *lib));
+            g_Logger.Error("GameData", std::format("Couldn't find signature '{}'. (lib='{}')\n", key, *lib));
             return;
         }
 
         m_mSignatures.emplace(key, address);
     });
 
-    g_pLogger->Info("GameData", std::format("Loaded {} signatures.\n", m_mSignatures.size()));
+    g_Logger.Info("GameData", std::format("Loaded {} signatures.\n", m_mSignatures.size()));
 }
 
 void* GameDataSignatures::Fetch(const std::string& name)

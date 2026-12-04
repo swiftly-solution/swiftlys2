@@ -19,15 +19,15 @@
 #ifndef src_memory_hooks_function_h
 #define src_memory_hooks_function_h
 
-#include <api/memory/hooks/function.h>
 #include <safetyhook/safetyhook.hpp>
 
+#include <cstdint>
 #include <functional>
 #include <string>
 
 #include "managed.h"
 
-class FunctionHook : public IFunctionHook, public IManagedHook
+class FunctionHook : public IManagedHook
 {
 public:
     FunctionHook() = default;
@@ -39,12 +39,12 @@ public:
     FunctionHook(const FunctionHook&) = delete;
     FunctionHook& operator=(const FunctionHook&) = delete;
 
-    void SetHookFunction(void* functionAddress, void* callback) override;
+    void SetHookFunction(void* functionAddress, void* callback);
 
-    void Enable() override;
-    void Disable() override;
+    void Enable();
+    void Disable();
 
-    void* GetOriginal() override;
+    void* GetOriginal();
 
     bool Install() override;
     void Uninstall() override;

@@ -19,8 +19,6 @@
 #ifndef src_server_players_manager_h
 #define src_server_players_manager_h
 
-#include <api/server/players/manager.h>
-
 #include "player.h"
 
 #include <public/steamworks/steam_api_common.h>
@@ -28,26 +26,44 @@
 #include <public/steamworks/steamclientpublic.h>
 
 #include <array>
+#include <atomic>
 #include <optional>
 
-class CPlayerManager : public IPlayerManager
+#define MAX_PLAYERS 64
+
+class CPlayerManager
 {
 public:
-    virtual void Initialize() override;
-    virtual void Shutdown() override;
+    void Initialize();
+    void Shutdown();
 
-    virtual IPlayer* RegisterPlayer(int playerid) override;
-    virtual void UnregisterPlayer(int playerid) override;
+    CPlayer* RegisterPlayer(int playerid);
+    void UnregisterPlayer(int playerid);
 
-    virtual IPlayer* GetPlayer(int playerid) override;
+    CPlayer* GetPlayer(int playerid) noexcept
+    {
+        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
+        auto& slot = m_players[playerid];
+        return slot ? &*slot : nullptr;
+    }
 
-    virtual int GetPlayerCount() override;
-    virtual int GetPlayerCap() override;
+    int GetPlayerCount();
+    int GetPlayerCap();
 
-    virtual void SendMsg(MessageType type, const std::string& message, int duration) override;
+    void SendMsg(MessageType type, const std::string& message, int duration);
+
+    uint64_t GetActiveMask() const noexcept
+    {
+        return m_activeMask.load(std::memory_order_acquire);
+    }
+
+    void SyncAllPlayerButtons() noexcept;
 
 private:
     std::array<std::optional<CPlayer>, MAX_PLAYERS> m_players;
+    std::atomic<uint64_t> m_activeMask{0};
 };
+
+extern CPlayerManager g_PlayerManager;
 
 #endif
