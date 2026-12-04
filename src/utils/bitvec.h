@@ -16,11 +16,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_utils_bitvec_h
-#define src_api_utils_bitvec_h
+#ifndef src_utils_bitvec_h
+#define src_utils_bitvec_h
 
-#include <cstdint>
 #include <algorithm>
+#include <cstdint>
+#include <iterator>
 
 template<int N>
 class CBitVector

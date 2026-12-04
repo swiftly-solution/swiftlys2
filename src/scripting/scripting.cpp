@@ -17,8 +17,8 @@
  ************************************************************************************************/
 
 #include "scripting.h"
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 #include <cstring>
 
@@ -44,7 +44,7 @@ char* Bridge_CopyString(const char* value, size_t len, int* size)
     const int outSize = static_cast<int>(len);
     *size = outSize;
 
-    char* out = static_cast<char*>(g_pMemoryAllocator->Alloc(static_cast<uint64_t>(outSize) + 1));
+    char* out = static_cast<char*>(g_MemoryAllocator.Alloc(static_cast<uint64_t>(outSize) + 1));
     if (outSize > 0 && value != nullptr)
     {
         std::memcpy(out, value, len);

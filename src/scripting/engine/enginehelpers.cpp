@@ -16,10 +16,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/files.h>
-#include <api/shared/string.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/files.h>
+#include <shared/string.h>
+#include <shared/profiler.h>
 #include <mutex>
 
 #include <core/entrypoint.h>
@@ -124,19 +124,19 @@ char* Bridge_EngineHelpers_GetMenuSettings(int* size)
 
     try {
         std::vector<std::string> settings = {
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.NavigationPrefix")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.InputMode")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Buttons.Use")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Buttons.Scroll")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Buttons.ScrollBack")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Buttons.Exit")),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Sound.Use.Name")),
-                std::to_string(std::get<double>(g_pConfiguration->GetValue("core.Menu.Sound.Use.Volume"))),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Sound.Scroll.Name")),
-                std::to_string(std::get<double>(g_pConfiguration->GetValue("core.Menu.Sound.Scroll.Volume"))),
-                std::get<std::string>(g_pConfiguration->GetValue("core.Menu.Sound.Exit.Name")),
-                std::to_string(std::get<double>(g_pConfiguration->GetValue("core.Menu.Sound.Exit.Volume"))),
-                std::to_string(std::get<int>(g_pConfiguration->GetValue("core.Menu.ItemsPerPage"))),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.NavigationPrefix")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.InputMode")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Use")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Scroll")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.ScrollBack")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Buttons.Exit")),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Use.Name")),
+                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Use.Volume"))),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Scroll.Name")),
+                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Scroll.Volume"))),
+                std::get<std::string>(g_Configuration.GetValue("core.Menu.Sound.Exit.Name")),
+                std::to_string(std::get<double>(g_Configuration.GetValue("core.Menu.Sound.Exit.Volume"))),
+                std::to_string(std::get<int>(g_Configuration.GetValue("core.Menu.ItemsPerPage"))),
         };
 
         s = implode(settings, "\x01");
@@ -170,7 +170,7 @@ void Bridge_EngineHelpers_DispatchParticleEffect(const char* particleName, uint 
 {
     PROFILE_FUNCTION();
 
-    auto func = g_pGameDataManager->GetSignatures()->Fetch("DispatchParticleEffect");
+    auto func = g_GameDataManager.GetSignatures().Fetch("DispatchParticleEffect");
     CRecipientFilter a;
     *(uint64_t*)(a.GetRecipients().Base()) = filtermask;
     reinterpret_cast<void(*)(const char*, uint, void*, byte, CUtlSymbolLarge, bool, int, CRecipientFilter, byte)>(func)(particleName, attachmentType, entity, attachmentPoint, CUtlSymbolLarge(attachmentName), resetAllParticlesOnEntity, splitScreenSlot, a, 0);

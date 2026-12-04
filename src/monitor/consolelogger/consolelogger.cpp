@@ -18,13 +18,13 @@
 
 #include "consolelogger.h"
 
-#include <api/engine/consoleoutput/consoleoutput.h>
-#include <api/interfaces/interfaces.h>
-#include <api/server/configuration/configuration.h>
-#include <api/shared/files.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <engine/consoleoutput/consoleoutput.h>
+#include <core/interfaces/interfaces.h>
+#include <server/configuration/configuration.h>
+#include <shared/files.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 #include <core/entrypoint.h>
 
 #include <format>
@@ -80,28 +80,28 @@ void ConsoleLogger::Initialize()
 {
     PROFILE_FUNCTION();
 
-    if (bool* b = std::get_if<bool>(&g_pConfiguration->GetValue("core.ConsoleLogger.Enable")))
+    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.Enable")))
         m_enabled = *b;
 
     if (!m_enabled)
         return;
 
-    if (int* i = std::get_if<int>(&g_pConfiguration->GetValue("core.ConsoleLogger.WriteIntervalMs")))
+    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.WriteIntervalMs")))
         m_writeIntervalMs = (*i > 0) ? *i : 2000;
 
-    if (bool* b = std::get_if<bool>(&g_pConfiguration->GetValue("core.ConsoleLogger.ManagedEnable")))
+    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.ManagedEnable")))
         m_managedEnabled = *b;
 
-    if (bool* b = std::get_if<bool>(&g_pConfiguration->GetValue("core.ConsoleLogger.Rotation.Enable")))
+    if (bool* b = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.Enable")))
         m_rotationEnabled = *b;
 
-    if (std::string* s = std::get_if<std::string>(&g_pConfiguration->GetValue("core.ConsoleLogger.Rotation.Mode")))
+    if (std::string* s = std::get_if<std::string>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.Mode")))
         m_rotationMode = *s;
 
-    if (int* i = std::get_if<int>(&g_pConfiguration->GetValue("core.ConsoleLogger.Rotation.MaximumFiles")))
+    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.MaximumFiles")))
         m_maxFiles = *i;
 
-    if (int* i = std::get_if<int>(&g_pConfiguration->GetValue("core.ConsoleLogger.Rotation.DeleteOlderThanHours")))
+    if (int* i = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.Rotation.DeleteOlderThanHours")))
         m_deleteOlderThanHours = *i;
 
     std::string logsBase = g_SwiftlyCore.GetCorePath() + "logs" + WIN_LINUX("\\", "/");
@@ -136,7 +136,7 @@ void ConsoleLogger::Initialize()
     m_running = true;
     m_thread = std::thread(&ConsoleLogger::WorkerThread, this);
 
-    m_listenerId = g_pConsoleOutput->AddConsoleListener([this](const std::string& message) {
+    m_listenerId = g_ConsoleOutput.AddConsoleListener([this](const std::string& message) {
         std::lock_guard<std::mutex> lock(m_mutex);
         m_queue.push(std::format("[{}] {}", GetTimestampString(), message));
         });
@@ -151,7 +151,7 @@ void ConsoleLogger::Shutdown()
 
     if (m_listenerId != UINT64_MAX)
     {
-        g_pConsoleOutput->RemoveConsoleListener(m_listenerId);
+        g_ConsoleOutput.RemoveConsoleListener(m_listenerId);
         m_listenerId = UINT64_MAX;
     }
 

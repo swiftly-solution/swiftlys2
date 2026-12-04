@@ -18,8 +18,8 @@
 
 #include "entity_manager.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 #include <public/entity2/entityidentity.h>
 #include <public/entity2/entityinstance.h>
@@ -130,15 +130,15 @@ ExtensionEntityManager::~ExtensionEntityManager()
 
 void ExtensionEntityManager::EnsureSchemaOffsets() noexcept
 {
-    if (m_SchemaOffsetsResolved || !g_pSDKSchema)
+    if (m_SchemaOffsetsResolved)
     {
         return;
     }
 
-    const int32_t ent_off = g_pSDKSchema->GetOffset("CEntityInstance", "m_pEntity");
-    const int32_t name_off = g_pSDKSchema->GetOffset("CEntityIdentity", "m_name");
-    const int32_t des_off = g_pSDKSchema->GetOffset("CEntityIdentity", "m_designerName");
-    const int32_t flags_off = g_pSDKSchema->GetOffset("CEntityIdentity", "m_flags");
+    const int32_t ent_off = g_SDKSchema.GetOffset("CEntityInstance", "m_pEntity");
+    const int32_t name_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_name");
+    const int32_t des_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_designerName");
+    const int32_t flags_off = g_SDKSchema.GetOffset("CEntityIdentity", "m_flags");
 
     if (ent_off >= 0 && name_off >= 0 && des_off >= 0 && flags_off >= 0)
     {
@@ -157,28 +157,19 @@ void ExtensionEntityManager::EnsureEngineSignatures() noexcept
         return;
     }
 
-    if (!g_pGameDataManager)
-    {
-        return;
-    }
+    auto& sigs = g_GameDataManager.GetSignatures();
 
-    auto* sigs = g_pGameDataManager->GetSignatures();
-    if (!sigs)
+    if (!m_CreateEntityByNameFn && sigs.Exists("UTIL::CreateEntityByName"))
     {
-        return;
+        m_CreateEntityByNameFn = reinterpret_cast<CreateEntityByNameFn>(sigs.Fetch("UTIL::CreateEntityByName"));
     }
-
-    if (!m_CreateEntityByNameFn && sigs->Exists("UTIL::CreateEntityByName"))
+    if (!m_DispatchSpawnFn && sigs.Exists("CBaseEntity::DispatchSpawn"))
     {
-        m_CreateEntityByNameFn = reinterpret_cast<CreateEntityByNameFn>(sigs->Fetch("UTIL::CreateEntityByName"));
+        m_DispatchSpawnFn = reinterpret_cast<DispatchSpawnFn>(sigs.Fetch("CBaseEntity::DispatchSpawn"));
     }
-    if (!m_DispatchSpawnFn && sigs->Exists("CBaseEntity::DispatchSpawn"))
+    if (!m_UtilRemoveFn && sigs.Exists("UTIL::Remove"))
     {
-        m_DispatchSpawnFn = reinterpret_cast<DispatchSpawnFn>(sigs->Fetch("CBaseEntity::DispatchSpawn"));
-    }
-    if (!m_UtilRemoveFn && sigs->Exists("UTIL::Remove"))
-    {
-        m_UtilRemoveFn = reinterpret_cast<UtilRemoveFn>(sigs->Fetch("UTIL::Remove"));
+        m_UtilRemoveFn = reinterpret_cast<UtilRemoveFn>(sigs.Fetch("UTIL::Remove"));
     }
 
     m_SignaturesResolved.store(true, std::memory_order_release);
@@ -1228,9 +1219,7 @@ void* ExtensionEntityManager::GetGameRules() noexcept
     EnsureSchemaOffsets();
     if (m_GameRulesOffset == -2)
     {
-        m_GameRulesOffset = g_pSDKSchema
-            ? g_pSDKSchema->GetOffset("CCSGameRulesProxy", "m_pGameRules")
-            : -1;
+        m_GameRulesOffset = g_SDKSchema.GetOffset("CCSGameRulesProxy", "m_pGameRules");
     }
     if (m_GameRulesOffset < 0)
     {
@@ -1404,13 +1393,8 @@ sw_status ExtensionEntityManager::SetTransmitState(
         return SW_E_INVALID_OPERATION;
     }
 
-    if (!g_pPlayerManager)
-    {
-        return SW_E_INVALID_OPERATION;
-    }
-
     const bool should_block = !transmitting;
-    const int32_t cap = g_pPlayerManager->GetPlayerCap();
+    const int32_t cap = g_PlayerManager.GetPlayerCap();
 
     if (player_id == SW_ALL_PLAYERS)
     {
@@ -1420,7 +1404,7 @@ sw_status ExtensionEntityManager::SetTransmitState(
             {
                 continue;
             }
-            auto* player = g_pPlayerManager->GetPlayer(i);
+            auto* player = g_PlayerManager.GetPlayer(i);
             if (!player)
             {
                 continue;
@@ -1448,7 +1432,7 @@ sw_status ExtensionEntityManager::SetTransmitState(
         return SW_E_INVALID_ARG;
     }
 
-    auto* player = g_pPlayerManager->GetPlayer(player_id);
+    auto* player = g_PlayerManager.GetPlayer(player_id);
     if (!player)
     {
         return SW_E_INVALID_ARG;
@@ -1500,12 +1484,12 @@ sw_status ExtensionEntityManager::IsTransmitting(
         return SW_E_INVALID_OPERATION;
     }
 
-    if (!g_pPlayerManager || player_id < 0 || player_id >= g_pPlayerManager->GetPlayerCap())
+    if (player_id < 0 || player_id >= g_PlayerManager.GetPlayerCap())
     {
         return SW_E_INVALID_ARG;
     }
 
-    auto* player = g_pPlayerManager->GetPlayer(player_id);
+    auto* player = g_PlayerManager.GetPlayer(player_id);
     if (!player)
     {
         return SW_E_INVALID_ARG;

@@ -19,18 +19,31 @@
 #ifndef src_engine_voicemanager_voicemanager_h
 #define src_engine_voicemanager_voicemanager_h
 
-#include <api/engine/voicemanager/voicemanager.h>
+enum ListenOverride
+{
+    Listen_Default = 0,
+    Listen_Mute,
+    Listen_Hear
+};
 
-#include <public/entity2/entitysystem.h>
+enum VoiceFlagValue
+{
+    Speak_Normal = 0,
+    Speak_Muted = 1 << 0,
+    Speak_All = 1 << 1,
+    Speak_ListenAll = 1 << 2,
+    Speak_Team = 1 << 3,
+    Speak_ListenTeam = 1 << 4,
+};
 
-class CVoiceManager : public IVoiceManager
+class CVoiceManager
 {
 public:
-    void SetClientListenOverride(int playerid, int targetid, ListenOverride value) override;
-    ListenOverride GetClientListenOverride(int playerid, int targetid) override;
+    void SetClientListenOverride(int playerid, int targetid, ListenOverride value);
+    ListenOverride GetClientListenOverride(int playerid, int targetid);
 
-    void SetClientVoiceFlags(int playerid, VoiceFlagValue flags) override;
-    VoiceFlagValue GetClientVoiceFlags(int playerid) override;
+    void SetClientVoiceFlags(int playerid, VoiceFlagValue flags);
+    VoiceFlagValue GetClientVoiceFlags(int playerid);
 };
 
 #endif

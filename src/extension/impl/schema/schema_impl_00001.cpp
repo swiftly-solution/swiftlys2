@@ -18,8 +18,8 @@
 
 #include "schema_impl_00001.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 namespace
 {
@@ -36,7 +36,7 @@ sw_status get_schema_offset(
     if (!self || !class_name || !field_name || !offset_out)
         return SW_E_INVALID_ARG;
 
-    int32_t offset = g_pSDKSchema->GetOffset(class_name, field_name);
+    int32_t offset = g_SDKSchema.GetOffset(class_name, field_name);
     if (offset == -1)
         return SW_E_INVALID_ARG;
 
@@ -57,10 +57,10 @@ sw_status set_state_changed(
         return SW_E_INVALID_ARG;
 
     uint64_t field_hash = SchemaFieldHash(class_name, field_name);
-    if (g_pSDKSchema->GetOffset(field_hash) == -1)
+    if (g_SDKSchema.GetOffset(field_hash) == -1)
         return SW_E_INVALID_ARG;
 
-    g_pSDKSchema->SetStateChanged(object, field_hash);
+    g_SDKSchema.SetStateChanged(object, field_hash);
     return SW_OK;
 }
 

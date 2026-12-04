@@ -19,10 +19,10 @@
 #include "convars.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 #include <public/tier0/recipientfilter.h>
 #include <public/engine2/serversideclient.h>
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 #include <optional>
 #include <vector>
@@ -45,14 +45,14 @@ static void ChangedConvarCallback(ConVarRefAbstract* ref, CSplitScreenSlot nSlot
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->OnConvarChanged(ref, nSlot, pNewValue, pOldValue);
+    g_ConvarManager.OnConvarChanged(ref, nSlot, pNewValue, pOldValue);
 }
 
 static bool OnConvarQuery(CServerSideClientBase* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& msg)
 {
     PROFILE_FUNCTION();
 
-    g_pConvarManager->OnClientQueryCvar(client->GetPlayerSlot().Get(), msg.name(), msg.value());
+    g_ConvarManager.OnClientQueryCvar(client->GetPlayerSlot().Get(), msg.name(), msg.value());
 
     PROFILE_PAUSE();
 
@@ -98,7 +98,7 @@ void CConvarManager::Initialize()
         m_bShuttingDown = false;
     }
 
-    if (bool* unlockedCvars = std::get_if<bool>(&g_pConfiguration->GetValue("core.Unlocker.Convars")))
+    if (bool* unlockedCvars = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.Convars")))
     {
         if (*unlockedCvars == true)
         {
@@ -112,11 +112,11 @@ void CConvarManager::Initialize()
                 unlockedConvars++;
             }
 
-            g_pLogger->Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
+            g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
         }
     }
 
-    if (bool* unlockedConCommands = std::get_if<bool>(&g_pConfiguration->GetValue("core.Unlocker.ConCommands")))
+    if (bool* unlockedConCommands = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.ConCommands")))
     {
         if (*unlockedConCommands == true)
         {
@@ -131,7 +131,7 @@ void CConvarManager::Initialize()
                 unlockedCommands++;
             }
 
-            g_pLogger->Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
+            g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
         }
     }
 }

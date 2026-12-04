@@ -18,8 +18,8 @@
 
 #include "coreevents.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <memory/hooks/function.h>
@@ -58,7 +58,7 @@ void CSteamAuthListener::OnValidateAuthTicket(ValidateAuthTicketResponse_t* resp
 {
     PROFILE_FUNCTION();
 
-    if (!response || !g_pPlayerManager)
+    if (!response)
     {
         return;
     }
@@ -72,10 +72,10 @@ void CSteamAuthListener::OnValidateAuthTicket(ValidateAuthTicketResponse_t* resp
     const bool authorized = (response->m_eAuthSessionResponse == k_EAuthSessionResponseOK);
     const int32_t auth_code = static_cast<int32_t>(response->m_eAuthSessionResponse);
 
-    const int cap = g_pPlayerManager->GetPlayerCap();
+    const int cap = g_PlayerManager.GetPlayerCap();
     for (int i = 0; i < cap; ++i)
     {
-        auto* player = g_pPlayerManager->GetPlayer(i);
+        auto* player = g_PlayerManager.GetPlayer(i);
         if (player && player->GetUnauthorizedSteamID() == steam_id)
         {
             NotifyPlayerSteamAuth(i, steam_id, authorized, auth_code);
@@ -306,12 +306,7 @@ void NotifyPlayerSteamAuth(int playerid, uint64_t steam_id, bool authorized, int
 {
     PROFILE_FUNCTION();
 
-    if (!g_pPlayerManager)
-    {
-        return;
-    }
-
-    auto* player = g_pPlayerManager->GetPlayer(playerid);
+    auto* player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
     {
         return;

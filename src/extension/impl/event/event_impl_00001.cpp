@@ -19,9 +19,9 @@
 #include "event_impl_00001.h"
 #include "event_manager.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/memory/virtual/call.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <memory/virtual/call.h>
+#include <shared/profiler.h>
 
 #include <atomic>
 
@@ -106,9 +106,9 @@ static sw_status add_precache_resource(
     int32_t offset = g_AddResourceOffset.load(std::memory_order_acquire);
     if (offset == -2) [[unlikely]]
     {
-        if (g_pGameDataManager && g_pGameDataManager->GetOffsets()->Exists("CEntityResourceManifest::AddResource"))
+        if (g_GameDataManager.GetOffsets().Exists("CEntityResourceManifest::AddResource"))
         {
-            offset = static_cast<int32_t>(g_pGameDataManager->GetOffsets()->Fetch("CEntityResourceManifest::AddResource"));
+            offset = static_cast<int32_t>(g_GameDataManager.GetOffsets().Fetch("CEntityResourceManifest::AddResource"));
         }
         else
         {

@@ -19,8 +19,8 @@
 #include "player.h"
 
 #include <public/tier0/recipientfilter.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 #include <public/engine2/igameeventsystem.h>
 #include <public/networksystem/inetworkmessages.h>
@@ -70,18 +70,18 @@ static PlayerSchemaOffsets s_PlayerOffsets;
 
 static const PlayerSchemaOffsets& GetPlayerOffsets() noexcept
 {
-    if (!s_PlayerOffsets.resolved && g_pSDKSchema) [[unlikely]]
+    if (!s_PlayerOffsets.resolved) [[unlikely]]
     {
-        s_PlayerOffsets.teamNum = g_pSDKSchema->GetOffset(CBaseEntity_m_iTeamNum);
-        s_PlayerOffsets.playerName = g_pSDKSchema->GetOffset(CBasePlayerController_m_iszPlayerName);
-        s_PlayerOffsets.actionTrackingServices = g_pSDKSchema->GetOffset(CCSPlayerController_m_pActionTrackingServices);
-        s_PlayerOffsets.matchStats = g_pSDKSchema->GetOffset(CCSPlayer_ActionTrackingServices_m_matchStats);
-        s_PlayerOffsets.kills = g_pSDKSchema->GetOffset(CSPerRoundStats_t_m_iKills);
-        s_PlayerOffsets.pawn = g_pSDKSchema->GetOffset(CBasePlayerController_m_hPawn);
-        s_PlayerOffsets.playerPawn = g_pSDKSchema->GetOffset(CCSPlayerController_m_hPlayerPawn);
-        s_PlayerOffsets.movementServices = g_pSDKSchema->GetOffset(CBasePlayerPawn_m_pMovementServices);
-        s_PlayerOffsets.buttons = g_pSDKSchema->GetOffset(CPlayer_MovementServices_m_nButtons);
-        s_PlayerOffsets.buttonStates = g_pSDKSchema->GetOffset(CInButtonState_m_pButtonStates);
+        s_PlayerOffsets.teamNum = g_SDKSchema.GetOffset(CBaseEntity_m_iTeamNum);
+        s_PlayerOffsets.playerName = g_SDKSchema.GetOffset(CBasePlayerController_m_iszPlayerName);
+        s_PlayerOffsets.actionTrackingServices = g_SDKSchema.GetOffset(CCSPlayerController_m_pActionTrackingServices);
+        s_PlayerOffsets.matchStats = g_SDKSchema.GetOffset(CCSPlayer_ActionTrackingServices_m_matchStats);
+        s_PlayerOffsets.kills = g_SDKSchema.GetOffset(CSPerRoundStats_t_m_iKills);
+        s_PlayerOffsets.pawn = g_SDKSchema.GetOffset(CBasePlayerController_m_hPawn);
+        s_PlayerOffsets.playerPawn = g_SDKSchema.GetOffset(CCSPlayerController_m_hPlayerPawn);
+        s_PlayerOffsets.movementServices = g_SDKSchema.GetOffset(CBasePlayerPawn_m_pMovementServices);
+        s_PlayerOffsets.buttons = g_SDKSchema.GetOffset(CPlayer_MovementServices_m_nButtons);
+        s_PlayerOffsets.buttonStates = g_SDKSchema.GetOffset(CInButtonState_m_pButtonStates);
         s_PlayerOffsets.resolved = s_PlayerOffsets.pawn >= 0 && s_PlayerOffsets.buttonStates >= 0;
     }
     return s_PlayerOffsets;
@@ -164,7 +164,7 @@ void CPlayer::EnsureCenterMessageEvent()
     PROFILE_FUNCTION();
 
     if (!m_pCenterMessageEvent)
-        m_pCenterMessageEvent = g_pGameEventManager->GetGameEventManager()->CreateEvent("show_survival_respawn_status", true);
+        m_pCenterMessageEvent = g_GameEventManager.GetGameEventManager()->CreateEvent("show_survival_respawn_status", true);
 }
 
 void CPlayer::Initialize(int playerid)
@@ -229,7 +229,7 @@ void CPlayer::Shutdown()
 
     if (m_pCenterMessageEvent)
     {
-        g_pGameEventManager->GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
+        g_GameEventManager.GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
         m_pCenterMessageEvent = nullptr;
     }
 }
@@ -267,14 +267,14 @@ void* CPlayer::GetController()
 {
     PROFILE_FUNCTION();
 
-    auto entitySystem = g_pEntSystem->GetEntitySystem();
+    auto entitySystem = g_EntSystem.GetEntitySystem();
     if (!entitySystem)
         return nullptr;
 
     return entitySystem->GetEntityInstance(CEntityIndex(m_iPlayerId + 1));
 }
 
-int CPlayer::ReadTeamNumFast() noexcept
+int CPlayer::ReadTeamNum() noexcept
 {
     void* controller = GetController();
     if (!controller) return -1;
@@ -349,15 +349,6 @@ void* CPlayer::GetPlayerPawn()
     return GetHandleEntityAtOffset(GetController(), GetPlayerOffsets().playerPawn);
 }
 
-ListenOverride& CPlayer::GetListenOverride(int targetid)
-{
-    PROFILE_FUNCTION();
-
-    static ListenOverride s_DummyOverride = ListenOverride::Listen_Default;
-    if (static_cast<uint32_t>(targetid) >= 66u) return s_DummyOverride;
-    return m_uListenMap[targetid];
-}
-
 void CPlayer::RefreshCustomVoiceState() noexcept
 {
     if (static_cast<uint32_t>(m_iPlayerId) >= 64u) return;
@@ -381,20 +372,6 @@ void CPlayer::RefreshCustomVoiceState() noexcept
         g_CustomVoicePlayerMask.fetch_and(~(1ULL << m_iPlayerId), std::memory_order_release);
 }
 
-VoiceFlagValue& CPlayer::GetVoiceFlags()
-{
-    PROFILE_FUNCTION();
-
-    return m_uVoiceFlags;
-}
-
-CPlayerBitVec& CPlayer::GetSelfMutes()
-{
-    PROFILE_FUNCTION();
-
-    return m_bvSelfMutes;
-}
-
 std::string CPlayer::GetIPAddress()
 {
     PROFILE_FUNCTION();
@@ -414,13 +391,6 @@ void CPlayer::Kick(const std::string& sReason, int uReason)
     PROFILE_FUNCTION();
 
     g_pGameEngine->KickClient(m_iPlayerId, sReason.c_str(), (ENetworkDisconnectionReason)uReason);
-}
-
-BlockedTransmitInfo& CPlayer::GetBlockedTransmittingBits()
-{
-    PROFILE_FUNCTION();
-
-    return m_bvBlockedTransmittingEntities;
 }
 
 void CPlayer::UpdateCenterMessage()
@@ -572,21 +542,13 @@ void CPlayer::UpdateButtons()
     m_uPressedButtons = newButtons;
 }
 
-void CPlayer::ThinkFast(bool hasKeyStateListeners)
+void CPlayer::Think(bool hasKeyStateListeners)
 {
     UpdateCenterMessage();
     if (hasKeyStateListeners)
     {
         UpdateButtons();
     }
-}
-
-void CPlayer::Think()
-{
-    PROFILE_FUNCTION();
-
-    UpdateCenterMessage();
-    UpdateButtons();
 }
 
 void CPlayer::RenderMenuCenterText(const std::string& text)
@@ -693,7 +655,7 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
     *reinterpret_cast<uint64_t*>(const_cast<uint32_t*>(filter.GetRecipients().Base())) = playerMask;
 
     bypassPostEventAbstractHook = true;
-    g_pGameEventManager->GetGameEventManager()->SerializeEvent(event, data);
+    g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
     g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
     bypassPostEventAbstractHook = false;
 

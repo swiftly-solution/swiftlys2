@@ -18,8 +18,8 @@
 
 #include <core/entrypoint.h>
 
-#include <api/dll/extern.h>
-#include <api/shared/profiler.h>
+#include <core/dll/extern.h>
+#include <shared/profiler.h>
 #include <s2binlib/s2binlib.h>
 
 S2BinLib004* g_pS2BinLib;

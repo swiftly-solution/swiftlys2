@@ -18,8 +18,8 @@
 
 #include "listener.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <extension/impl/entity/entity_manager.h>
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
@@ -100,10 +100,10 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
             const int slot = std::countr_zero(blockedPlayers);
             blockedPlayers &= (blockedPlayers - 1ULL);
 
-            auto* player = g_PlayerManager.GetPlayerFast(slot);
+            auto* player = g_PlayerManager.GetPlayer(slot);
             if (!player) continue;
 
-            auto& transmittingBits = player->GetBlockedTransmittingBitsFast();
+            auto& transmittingBits = player->GetBlockedTransmittingBits();
             if (transmittingBits.blockedCount.load(std::memory_order_acquire) == 0) continue;
 
             std::lock_guard lock(transmittingBits.mutex);

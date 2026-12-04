@@ -19,15 +19,15 @@
 #ifndef src_memory_hooks_vfunction_h
 #define src_memory_hooks_vfunction_h
 
-#include <api/memory/hooks/vfunction.h>
 #include <safetyhook/safetyhook.hpp>
 
+#include <cstdint>
 #include <functional>
 #include <string>
 
 #include "managed.h"
 
-class VFunctionHook : public IVFunctionHook, public IManagedHook
+class VFunctionHook : public IManagedHook
 {
 public:
     VFunctionHook() = default;
@@ -40,12 +40,12 @@ public:
     VFunctionHook(const VFunctionHook&) = delete;
     VFunctionHook& operator=(const VFunctionHook&) = delete;
 
-    void SetHookFunction(void* instance, int index, void* callback, bool is_vtable) override;
+    void SetHookFunction(void* instance, int index, void* callback, bool is_vtable);
 
-    void Enable() override;
-    void Disable() override;
+    void Enable();
+    void Disable();
 
-    void* GetOriginal() override;
+    void* GetOriginal();
 
     bool Install() override;
     void Uninstall() override;

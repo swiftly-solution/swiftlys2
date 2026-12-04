@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <memory/hooks/vfunction.h>
 #include <core/entrypoint.h>
 
@@ -59,7 +59,7 @@ static void GameFrame(void* _this, bool simulate, bool first, bool last)
         auto steamid = g_pGameEngine->GetClientSteamID(i);
         if (!steamid) continue;
 
-        auto* player = g_PlayerManager.GetPlayerFast(i);
+        auto* player = g_PlayerManager.GetPlayer(i);
         if (!player || !player->GetController()) continue;
 
         steamGameServer->BUpdateUserData(*steamid, player->GetName(), player->GetKills());

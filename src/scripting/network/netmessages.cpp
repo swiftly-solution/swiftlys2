@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 #include <public/engine2/igameeventsystem.h>
@@ -683,21 +683,21 @@ void Bridge_NetMessages_RegisterMessageHook(int hookType, int messageid)
 {
     PROFILE_FUNCTION();
 
-    g_pNetMessages->RegisterMessageHook((NetMessageHookType)hookType, messageid);
+    g_NetMessages.RegisterMessageHook((NetMessageHookType)hookType, messageid);
 }
 
 void Bridge_NetMessages_UnregisterMessageHook(int hookType, int messageid)
 {
     PROFILE_FUNCTION();
 
-    g_pNetMessages->UnregisterMessageHook((NetMessageHookType)hookType, messageid);
+    g_NetMessages.UnregisterMessageHook((NetMessageHookType)hookType, messageid);
 }
 
 void Bridge_NetMessages_SetNetMessageServerHook(ServerNetMessageCallback callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_pNetMessages->SetServerMessageSendHandler([callback_ptr](uint64_t* clients, int messageid, void* msg) {
+    g_NetMessages.SetServerMessageSendHandler([callback_ptr](uint64_t* clients, int messageid, void* msg) {
         return callback_ptr(clients, messageid, msg);
         });
 }
@@ -706,7 +706,7 @@ void Bridge_NetMessages_SetNetMessageClientHook(NetMessageCallback callback_ptr)
 {
     PROFILE_FUNCTION();
 
-    g_pNetMessages->SetClientMessageSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
+    g_NetMessages.SetClientMessageSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
         return callback_ptr(playerid, messageid, msg);
         });
 }
@@ -715,7 +715,7 @@ void Bridge_NetMessages_SetNetMessageServerHookInternal(NetMessageCallback callb
 {
     PROFILE_FUNCTION();
 
-    g_pNetMessages->SetServerMessageInternalSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
+    g_NetMessages.SetServerMessageInternalSendHandler([callback_ptr](int playerid, int messageid, void* msg) {
         return callback_ptr(playerid, messageid, msg);
         });
 }

@@ -17,7 +17,7 @@
  ************************************************************************************************/
 
 #include "jsonc.h"
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 std::string stripJsonComments(const std::string& jsonc)
 {

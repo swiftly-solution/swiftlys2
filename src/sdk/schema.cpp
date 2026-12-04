@@ -24,8 +24,8 @@
 #include <format>
 #include <vector>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <public/networksystem/networkvar.h>
 
 #include <public/entity2/entityclass.h>
@@ -52,7 +52,7 @@ const SchemaField* CSDKSchema::FindFieldPtr(uint64_t uHash) const noexcept
     return it != m_fields.end() ? &it->second : nullptr;
 }
 
-int32_t CSDKSchema::FindStateChangedIndexFast(void* pVtable) const noexcept
+int32_t CSDKSchema::FindStateChangedIndex(void* pVtable) const noexcept
 {
     if (!pVtable) [[unlikely]]
         return -1;
@@ -65,7 +65,7 @@ void CSDKSchema::Load()
 {
     PROFILE_FUNCTION();
 
-    g_pLogger->Info("SDK", "Loading SDK classes and network var vtables...\n");
+    g_Logger.Info("SDK", "Loading SDK classes and network var vtables...\n");
 
     m_fields.clear();
     m_vtableOffsets.clear();
@@ -100,8 +100,8 @@ void CSDKSchema::Load()
         }
     }
 
-    g_pLogger->Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
-    g_pLogger->Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
+    g_Logger.Info("SDK", std::format("Finished loading {} SDK classes ({} fields).\n", classCount, m_fields.size()));
+    g_Logger.Info("SDK", std::format("Loaded {} network var fields.\n", m_networkVarCount));
 
     g_pGameSchemaSystem->PrintSchemaStats("");
 }
@@ -128,7 +128,7 @@ void CSDKSchema::SetStateChanged(void* pEntity, uint64_t uHash)
     if (field.m_bHasVtable) {
         // A nested schema handle can itself point at a NetworkVar subclass,
         // e.g. fogparams_t inside CFogController. Use its actual runtime vtable.
-        const int32_t stateChanged = FindStateChangedIndexFast(*reinterpret_cast<void**>(pEntity));
+        const int32_t stateChanged = FindStateChangedIndex(*reinterpret_cast<void**>(pEntity));
         if (stateChanged != -1) {
             reinterpret_cast<NetworkVar*>(pEntity)->StateChanged(stateChanged, NetworkStateChangedData(field.m_uOffset));
             return;
@@ -192,7 +192,7 @@ void* CSDKSchema::GetDatamapFunction(const char* className, const char* function
 {
     PROFILE_FUNCTION();
 
-    auto entitySystem = g_pEntSystem->GetEntitySystem();
+    auto entitySystem = g_EntSystem.GetEntitySystem();
     if (entitySystem == nullptr) return nullptr;
 
     auto entityClassIndex = entitySystem->m_entClassesByCPPClassname.Find(className);

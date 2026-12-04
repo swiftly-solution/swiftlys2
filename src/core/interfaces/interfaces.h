@@ -16,36 +16,36 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef _api_interfaces_interfaces_h
-#define _api_interfaces_interfaces_h
+#ifndef _core_interfaces_interfaces_h
+#define _core_interfaces_interfaces_h
 
-#include <api/dll/extern.h>
+#include <core/dll/extern.h>
 #include <string>
 
-#include <api/engine/consoleoutput/consoleoutput.h>
-#include <api/engine/convars/convars.h>
-#include <api/engine/entities/entitysystem.h>
-#include <api/engine/gameevents/gameevents.h>
-#include <api/engine/voicemanager/voicemanager.h>
+#include <engine/consoleoutput/consoleoutput.h>
+#include <engine/convars/convars.h>
+#include <engine/entities/entitysystem.h>
+#include <engine/gameevents/gameevents.h>
+#include <engine/voicemanager/voicemanager.h>
 
-#include <api/memory/allocator/allocator.h>
-#include <api/memory/gamedata/manager.h>
-#include <api/memory/hooks/manager.h>
+#include <memory/allocator/allocator.h>
+#include <memory/gamedata/manager.h>
+#include <memory/hooks/manager.h>
 
-#include <api/monitor/crashreporter/crashreporter.h>
-#include <api/monitor/logger/logger.h>
+#include <monitor/crashreporter/crashreporter.h>
+#include <monitor/logger/logger.h>
 
-#include <api/network/netmessages/netmessages.h>
-#include <api/scripting/scripting.h>
+#include <network/netmessages/netmessages.h>
+#include <scripting/scripting.h>
 #include <api/tracer/tracer.h>
 
-#include <api/sdk/schema.h>
+#include <sdk/schema.h>
 
-#include <api/server/commands/manager.h>
-#include <api/server/configuration/configuration.h>
-#include <api/server/players/manager.h>
+#include <server/commands/manager.h>
+#include <server/configuration/configuration.h>
+#include <server/players/manager.h>
 
-#include <api/extension/host.h>
+#include <extension/host.h>
 
 #include <public/engine2/igameeventsystem.h>
 #include <public/engine2/igameresourceservice.h>
@@ -62,26 +62,26 @@
 #include <s2binlib/s2binlib.h>
 
 /**
- * Project Interfaces
+ * Project Singletons
  */
 
-extern ILogger* g_pLogger;
-extern IMemoryAllocator* g_pMemoryAllocator;
-extern ICrashReporter* g_pCrashReporter;
-extern IHooksManager* g_pHooksManager;
-extern IGameDataManager* g_pGameDataManager;
-extern IConfiguration* g_pConfiguration;
-extern IEntitySystem* g_pEntSystem;
-extern ISDKSchema* g_pSDKSchema;
-extern IConvarManager* g_pConvarManager;
-extern IEventManager* g_pGameEventManager;
-extern IScriptingAPI* g_pScriptingAPI;
-extern IPlayerManager* g_pPlayerManager;
-extern IVoiceManager* g_pVoiceManager;
-extern IServerCommands* g_pServerCommands;
-extern INetMessages* g_pNetMessages;
-extern IConsoleOutput* g_pConsoleOutput;
-extern IExtensionHost* g_pExtensionHost;
+extern Logger g_Logger;
+extern MemoryAllocator g_MemoryAllocator;
+extern CrashReporter g_CrashReporter;
+extern HooksManager g_HooksManager;
+extern GameDataManager g_GameDataManager;
+extern Configuration g_Configuration;
+extern CEntSystem g_EntSystem;
+extern CSDKSchema g_SDKSchema;
+extern CConvarManager g_ConvarManager;
+extern CEventManager g_GameEventManager;
+extern CScriptingAPI g_ScriptingAPI;
+extern CPlayerManager g_PlayerManager;
+extern CVoiceManager g_VoiceManager;
+extern CServerCommands g_ServerCommands;
+extern CNetMessages g_NetMessages;
+extern CConsoleOutput g_ConsoleOutput;
+extern CExtensionHost g_ExtensionHost;
 extern ITracer* g_pTracer;
 extern S2BinLib004* g_pS2BinLib;
 extern std::string g_sGameFolder;

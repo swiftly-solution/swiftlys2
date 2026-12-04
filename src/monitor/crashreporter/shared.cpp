@@ -16,16 +16,16 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "crashreporter.h"
+#include "internal.h"
 #ifdef PAGE_SIZE
 #undef PAGE_SIZE
 #endif
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/files.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/files.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 #include <core/entrypoint.h>
 
@@ -44,7 +44,7 @@ void CrashReporter::Init()
     {
         if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps"))
         {
-            g_pLogger->Error("Crash Listener", "Couldn't create dumps folder.\n");
+            g_Logger.Error("Crash Listener", "Couldn't create dumps folder.\n");
             return;
         }
     }
@@ -53,7 +53,7 @@ void CrashReporter::Init()
     {
         if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps/crashreport"))
         {
-            g_pLogger->Error("Crash Listener", "Couldn't create dumps crashreport folder.\n");
+            g_Logger.Error("Crash Listener", "Couldn't create dumps crashreport folder.\n");
             return;
         }
     }
@@ -62,7 +62,7 @@ void CrashReporter::Init()
     {
         if (!Files::CreateDir(g_SwiftlyCore.GetCorePath() + "dumps/prevention"))
         {
-            g_pLogger->Error("Crash Listener", "Couldn't create dumps prevention folder.\n");
+            g_Logger.Error("Crash Listener", "Couldn't create dumps prevention folder.\n");
             return;
         }
     }
@@ -104,7 +104,7 @@ void CrashReporter::Init()
         if (dmpRelPath.empty())
             continue;
 
-        g_pLogger->Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", dir));
+        g_Logger.Info("Crash Reporter", std::format("Recovering crashinfo.json for: {}\n", dir));
         ParseAndWriteCrashInfo(Files::GeneratePath(dmpRelPath), dir + "/crashinfo.json");
     }
 
@@ -113,7 +113,7 @@ void CrashReporter::Init()
 
     if (!Files::CreateDir(g_relativeDumpPath))
     {
-        g_pLogger->Error("Crash Listener", "Couldn't create dump directory.\n");
+        g_Logger.Error("Crash Listener", "Couldn't create dump directory.\n");
         return;
     }
 
@@ -142,9 +142,9 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
 {
     PROFILE_FUNCTION();
 
-    g_pLogger->Warning("Crash Prevention", "A crash has been prevented by Swiftly Core and the details will be listed below:\n");
-    g_pLogger->Warning("Crash Prevention", std::format("Category: {}\n", category));
-    g_pLogger->Warning("Crash Prevention", std::format("Message: {}\n", reason));
+    g_Logger.Warning("Crash Prevention", "A crash has been prevented by Swiftly Core and the details will be listed below:\n");
+    g_Logger.Warning("Crash Prevention", std::format("Category: {}\n", category));
+    g_Logger.Warning("Crash Prevention", std::format("Message: {}\n", reason));
 
     std::string file_path = std::format("{}dumps/prevention/incident.{}.log", g_SwiftlyCore.GetCorePath(), get_uuid());
     if (Files::ExistsPath(file_path))
@@ -153,7 +153,7 @@ void CrashReporter::ReportPreventionIncident(std::string category, std::string r
     }
 
     Files::Append(file_path, std::format("================================\nCategory: {}\nDetails: {}", category, reason), false);
-    g_pLogger->Warning("Crash Prevention", std::format("A log file has been created at: {}\n", file_path));
+    g_Logger.Warning("Crash Prevention", std::format("A log file has been created at: {}\n", file_path));
 }
 
 #ifndef _WIN32

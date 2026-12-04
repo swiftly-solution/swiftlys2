@@ -19,16 +19,20 @@
 #ifndef _src_scripting_scripting_h
 #define _src_scripting_scripting_h
 
-#include <api/scripting/scripting.h>
-
 #include <cstddef>
 #include <string>
 
-class CScriptingAPI : public IScriptingAPI
+struct NativeFunction
+{
+    const char* name;
+    void* function;
+};
+
+class CScriptingAPI
 {
 public:
-    virtual NativeFunction* GetNativeFunctions() override;
-    virtual int GetNativeFunctionsCount() override;
+    NativeFunction* GetNativeFunctions();
+    int GetNativeFunctionsCount();
 };
 
 const int MAX_NATIVE_FUNCTIONS = 1024;

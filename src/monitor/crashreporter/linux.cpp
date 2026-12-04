@@ -18,16 +18,16 @@
 
 #ifndef _WIN32
 
-#include "crashreporter.h"
+#include "internal.h"
 #include "tracer.h"
 #ifdef PAGE_SIZE
 #undef PAGE_SIZE
 #endif
 #include <core/entrypoint.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/files.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/files.h>
+#include <shared/profiler.h>
 #include <format>
 
 #include <common/path_helper.h>
@@ -131,14 +131,14 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
 
     if (!succeeded)
     {
-        g_pLogger->Error("Crash Reporter", std::format("Failed to write minidump to '{}'\n", mdmpPath));
+        g_Logger.Error("Crash Reporter", std::format("Failed to write minidump to '{}'\n", mdmpPath));
         ConsoleLogger_FlushForCrash();
         _exit(1);
         return succeeded;
     }
 
     g_dumpWritten = true;
-    g_pLogger->Info("Crash Reporter", std::format("Minidump written to '{}'\n", mdmpPath));
+    g_Logger.Info("Crash Reporter", std::format("Minidump written to '{}'\n", mdmpPath));
 
     google_breakpad::SimpleSymbolSupplier symbolSupplier("");
     google_breakpad::BasicSourceLineResolver resolver;
@@ -150,7 +150,7 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
     google_breakpad::Minidump mdmp(mdmpPath);
     if (!mdmp.Read())
     {
-        g_pLogger->Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpPath));
+        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpPath));
         ConsoleLogger_FlushForCrash();
         _exit(1);
         return succeeded;
@@ -160,7 +160,7 @@ bool linuxDumpCallback(const google_breakpad::MinidumpDescriptor& descriptor, vo
         google_breakpad::ProcessState processState;
         if (minidump_processor.Process(&mdmp, &processState) != google_breakpad::PROCESS_OK)
         {
-            g_pLogger->Error("Crash Reporter", "MinidumpProcessor::Process failed\n");
+            g_Logger.Error("Crash Reporter", "MinidumpProcessor::Process failed\n");
         }
         else
         {
@@ -188,14 +188,14 @@ void ParseAndWriteCrashInfo(const std::string& mdmpAbsPath, const std::string& c
     google_breakpad::Minidump mdmp(mdmpAbsPath);
     if (!mdmp.Read())
     {
-        g_pLogger->Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("Failed to read minidump from '{}'\n", mdmpAbsPath));
         return;
     }
 
     google_breakpad::ProcessState processState;
     if (minidump_processor.Process(&mdmp, &processState) != google_breakpad::PROCESS_OK)
     {
-        g_pLogger->Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpAbsPath));
+        g_Logger.Error("Crash Reporter", std::format("MinidumpProcessor::Process failed for '{}'\n", mdmpAbsPath));
         return;
     }
 

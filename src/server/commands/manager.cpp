@@ -21,11 +21,11 @@
 #include <memory>
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
-#include <api/shared/hookresult.h>
-#include <api/shared/string.h>
+#include <shared/hookresult.h>
+#include <shared/string.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -46,7 +46,7 @@ void CommandsCallback(const CCommandContext& context, const CCommand& args)
 {
     PROFILE_FUNCTION();
 
-    g_pServerCommands->HandleRegisteredCommand(context.GetPlayerSlot().Get(), args.GetCommandString());
+    g_ServerCommands.HandleRegisteredCommand(context.GetPlayerSlot().Get(), args.GetCommandString());
 }
 
 static const std::string* FindPrefix(const std::vector<std::string>& prefixes, std::string_view text)
@@ -73,8 +73,8 @@ void CServerCommands::LoadPrefixes()
     if (m_prefixesLoaded) return;
     m_prefixesLoaded = true;
 
-    m_commandPrefixes = ParsePrefixes(std::get<std::string>(g_pConfiguration->GetValue("core.CommandPrefixes")));
-    m_silentCommandPrefixes = ParsePrefixes(std::get<std::string>(g_pConfiguration->GetValue("core.CommandSilentPrefixes")));
+    m_commandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandPrefixes")));
+    m_silentCommandPrefixes = ParsePrefixes(std::get<std::string>(g_Configuration.GetValue("core.CommandSilentPrefixes")));
 }
 
 bool CServerCommands::ResolveCommandName(std::string& commandName)
@@ -102,7 +102,7 @@ int CServerCommands::HandleCommand(int playerid, const std::string& text, bool d
 {
     PROFILE_FUNCTION();
 
-    if (text.empty() || !g_pPlayerManager->GetPlayer(playerid))
+    if (text.empty() || !g_PlayerManager.GetPlayer(playerid))
     {
         return -1;
     }
@@ -219,7 +219,7 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
         std::lock_guard lock(m_mtxCommands);
         m_commandNames.erase(commandId);
         m_commands.erase(commandName);
-        g_pLogger->Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
+        g_Logger.Warning("Commands", std::format("Cannot register command \"{}\": a command with this name already exists in the engine. Use a different name (e.g. without registerRaw so it gets the \"sw_\" prefix).", commandName));
         return 0;
     }
 
@@ -330,7 +330,7 @@ void ClientCommandHook2(void* thisPtr, CPlayerSlot slot, const CCommand& args)
 {
     PROFILE_FUNCTION();
 
-    if (!g_pServerCommands->HandleClientCommand(slot.Get(), args.GetCommandString()))
+    if (!g_ServerCommands.HandleClientCommand(slot.Get(), args.GetCommandString()))
     {
         return;
     }
@@ -390,7 +390,7 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
 
     if (playerid != -1)
     {
-        if (!g_pServerCommands->HandleClientCommand(playerid, args.GetCommandString()))
+        if (!g_ServerCommands.HandleClientCommand(playerid, args.GetCommandString()))
         {
             return;
         }
@@ -399,7 +399,7 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
         const bool isTeamSay = IsAsciiCaseInsensitiveEqual(arg0, "say_team");
         if (isTeamSay || IsAsciiCaseInsensitiveEqual(arg0, "say"))
         {
-            if (!g_pPlayerManager->GetPlayer(playerid))
+            if (!g_PlayerManager.GetPlayer(playerid))
             {
                 return;
             }
@@ -410,8 +410,8 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
                 return;
             }
 
-            shouldSend = g_pServerCommands->HandleCommand(playerid, chatText, true) != 2
-                && g_pServerCommands->HandleClientChat(playerid, chatText, isTeamSay);
+            shouldSend = g_ServerCommands.HandleCommand(playerid, chatText, true) != 2
+                && g_ServerCommands.HandleClientChat(playerid, chatText, isTeamSay);
         }
     }
 
@@ -421,5 +421,5 @@ void DispatchConCommand(void* thisPtr, ConCommandRef cmd, const CCommandContext&
 
     PROFILE_RESUME();
 
-    if (!chatText.empty()) g_pServerCommands->HandleCommand(playerid, chatText, false);
+    if (!chatText.empty()) g_ServerCommands.HandleCommand(playerid, chatText, false);
 }

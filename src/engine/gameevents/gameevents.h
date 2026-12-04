@@ -19,12 +19,12 @@
 #ifndef src_engine_gameevents_gameevents_h
 #define src_engine_gameevents_gameevents_h
 
-#include <api/engine/gameevents/gameevents.h>
-
 #include <ankerl/unordered_dense.h>
 
 #include <array>
 #include <atomic>
+#include <cstdint>
+#include <functional>
 #include <memory>
 #include <mutex>
 
@@ -33,35 +33,40 @@
 #include <utility>
 #include <vector>
 
+#include <public/game/igameevents.h>
  // WHY THE ACTUAL FUCK YOU NEED THIS TO COMPILE ?????????????
 #include <public/entity2/entitysystem.h>
 
-class CEventManager : public IEventManager, public IGameEventListener2
+// to supercede, return 1
+// IGameEvent* event, bool& dont_broadcast, uint32_t hash
+using GameEventFireHandler = std::function<int(IGameEvent*, bool&, uint32_t)>;
+
+class CEventManager : public IGameEventListener2
 {
 public:
     static constexpr uint32_t kEventHookPre = 1u << 0;
     static constexpr uint32_t kEventHookPost = 1u << 1;
     static constexpr uint32_t kEventHookDirect = 1u << 2;
 
-    void Initialize() override;
+    void Initialize();
 
-    void OnServerStartup() override;
+    void OnServerStartup();
 
-    void RegisterGameEventListener(std::string event_name) override;
-    void UnregisterGameEventListener(std::string event_name) override;
-    [[nodiscard]] bool IsEventRegistered(uint32_t event_hash) override;
+    void RegisterGameEventListener(std::string event_name);
+    void UnregisterGameEventListener(std::string event_name);
+    [[nodiscard]] bool IsEventRegistered(uint32_t event_hash);
 
-    void SetGameEventFireHandler(GameEventFireHandler handler) override;
-    void SetPostGameEventFireHandler(GameEventFireHandler handler) override;
+    void SetGameEventFireHandler(GameEventFireHandler handler);
+    void SetPostGameEventFireHandler(GameEventFireHandler handler);
     
-    [[nodiscard]] int GetGameEventListenerID(std::string event_name) override;
+    [[nodiscard]] int GetGameEventListenerID(std::string event_name);
 
-    [[nodiscard]] IGameEventManager2* GetGameEventManager() override;
+    [[nodiscard]] IGameEventManager2* GetGameEventManager();
 
     void FireGameEvent(IGameEvent* event) override;
 
     void SetEventHookMask(uint32_t event_hash, uint32_t mask) noexcept;
-    [[nodiscard]] uint32_t GetEventFlagsFast(uint32_t event_hash) const noexcept;
+    [[nodiscard]] uint32_t GetEventFlags(uint32_t event_hash) const noexcept;
 
 private:
     using EventFlagsMap = ankerl::unordered_dense::map<uint32_t, uint32_t>;

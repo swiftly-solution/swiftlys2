@@ -21,13 +21,13 @@
 #include "managed/host/dynlib.h"
 #include "managed/host/strconv.h"
 
-#include <api/extension/host.h>
-#include <api/interfaces/interfaces.h>
-#include <api/memory/hooks/manager.h>
-#include <api/scripting/scripting.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <extension/host.h>
+#include <core/interfaces/interfaces.h>
+#include <memory/hooks/manager.h>
+#include <scripting/scripting.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 #include <core/managed/host/host.h>
 
@@ -75,7 +75,7 @@ static void EnsureTrailingSeparator(std::string& path)
 
 template <class T> [[nodiscard]] static T ConfigValueOr(const char* key, T fallback)
 {
-    if (const T* value = std::get_if<T>(&g_pConfiguration->GetValue(key)))
+    if (const T* value = std::get_if<T>(&g_Configuration.GetValue(key)))
         return *value;
 
     return fallback;
@@ -104,7 +104,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     EnsureTrailingSeparator(m_sLogPath);
     m_sLogPath = replace(m_sLogPath, kDefaultCorePath.data(), m_sCorePath);
 
-    g_pCrashReporter->Init();
+    g_CrashReporter.Init();
 
     g_pGameFileSystem = GetInterfaceAs<IFileSystem>(FILESYSTEM_INTERFACE_VERSION);
     g_pGameEngine = GetInterfaceAs<IVEngineServer2>(INTERFACEVERSION_VENGINESERVER);
@@ -136,17 +136,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     if (GetCurrentGame() == "unknown")
     {
         if (g_pGameEngine)
-            g_pLogger->Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
+            g_Logger.Error("Entrypoint", std::format("Unknown game detected. App ID: {}", g_pGameEngine->GetAppID()));
         else
-            g_pLogger->Error("Entrypoint", "Unknown game detected. No engine interface available.");
+            g_Logger.Error("Entrypoint", "Unknown game detected. No engine interface available.");
 
         return false;
     }
 
-    g_pConfiguration->InitializeExamples();
-    if (!g_pConfiguration->Load())
+    g_Configuration.InitializeExamples();
+    if (!g_Configuration.Load())
     {
-        g_pLogger->Error("Entrypoint", "Couldn't load the core configuration.");
+        g_Logger.Error("Entrypoint", "Couldn't load the core configuration.");
         return false;
     }
 
@@ -154,75 +154,75 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     if (profilerLevel >= 0)
         InitializeTraceAPI(GetCorePath());
 
-    g_pGameDataManager->GetOffsets()->Load(GetCurrentGame());
-    g_pGameDataManager->GetSignatures()->Load(GetCurrentGame());
-    g_pGameDataManager->GetPatches()->Load(GetCurrentGame());
+    g_GameDataManager.GetOffsets().Load(GetCurrentGame());
+    g_GameDataManager.GetSignatures().Load(GetCurrentGame());
+    g_GameDataManager.GetPatches().Load(GetCurrentGame());
 
-    g_pSDKSchema->Load();
+    g_SDKSchema.Load();
 
-    if (std::string* s = std::get_if<std::string>(&g_pConfiguration->GetValue("core.PatchesToPerform")))
+    if (std::string* s = std::get_if<std::string>(&g_Configuration.GetValue("core.PatchesToPerform")))
     {
         auto patches = explodeToSet(*s, " ");
         for (const auto& patch : patches)
         {
-            if (g_pGameDataManager->GetPatches()->Exists(patch))
+            if (g_GameDataManager.GetPatches().Exists(patch))
             {
-                g_pGameDataManager->GetPatches()->Apply(patch);
-                g_pLogger->Info("Patching", std::format("Applied patch: {}\n", patch));
+                g_GameDataManager.GetPatches().Apply(patch);
+                g_Logger.Info("Patching", std::format("Applied patch: {}\n", patch));
             }
             else
             {
-                g_pLogger->Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
+                g_Logger.Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
             }
         }
 
-        if (g_pGameDataManager->GetPatches()->Exists("SetSchemaHammerUniqueId"))
+        if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
         {
-            g_pGameDataManager->GetPatches()->Apply("SetSchemaHammerUniqueId");
-            g_pLogger->Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
+            g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
+            g_Logger.Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
         }
         else
         {
-            g_pLogger->Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
+            g_Logger.Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
         }
     }
 
-    g_pHooksManager->Initialize();
+    g_HooksManager.Initialize();
 
-    g_pConsoleOutput->Initialize();
+    g_ConsoleOutput.Initialize();
     g_ConsoleLogger.Initialize();
 
-    if (const bool* filter = std::get_if<bool>(&g_pConfiguration->GetValue("core.ConsoleFilter")); filter && *filter)
-        g_pConsoleOutput->ToggleFilter();
+    if (const bool* filter = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleFilter")); filter && *filter)
+        g_ConsoleOutput.ToggleFilter();
 
-    g_pConvarManager->Initialize();
+    g_ConvarManager.Initialize();
 
-    g_pGameEventManager->Initialize();
+    g_GameEventManager.Initialize();
 
     if (!InitGameSystem())
     {
-        g_pLogger->Error("Game System", "Couldn't initialize the Game System.\n");
+        g_Logger.Error("Game System", "Couldn't initialize the Game System.\n");
         return false;
     }
 
-    g_pPlayerManager->Initialize();
+    g_PlayerManager.Initialize();
 
     StartFixes();
 
     const std::string coreRoot = GameRelativePath(m_sCorePath);
-    g_pExtensionHost->LoadExtensions(coreRoot);
+    g_ExtensionHost.LoadExtensions(coreRoot);
 
     if (!InitializeHostFXR(coreRoot))
     {
-        g_pCrashReporter->ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), GetVersion()));
+        g_CrashReporter.ReportPreventionIncident("Managed", std::format("Couldn't initialize the .NET runtime. Make sure you installed `swiftlys2-{}-{}-with-runtimes.zip`.", WIN_LINUX("windows", "linux"), GetVersion()));
         return true;
     }
 
     bool managedLogEnabled = true;
     int managedLogInterval = 2000;
-    if (const bool* enabled = std::get_if<bool>(&g_pConfiguration->GetValue("core.ConsoleLogger.ManagedEnable")))
+    if (const bool* enabled = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.ManagedEnable")))
         managedLogEnabled = *enabled;
-    if (const int* interval = std::get_if<int>(&g_pConfiguration->GetValue("core.ConsoleLogger.WriteIntervalMs")))
+    if (const int* interval = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.WriteIntervalMs")))
         managedLogInterval = (*interval > 0) ? *interval : 2000;
 
     const std::string hide = hideLogInConsole ? str_toupper(hideLogInConsole) : "";
@@ -250,9 +250,9 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_GlobalState.steamAuthMode = ConfigValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
     g_GlobalState.s2BinLib = g_pS2BinLib;
 
-    if (!InitializeDotNetAPI(g_pScriptingAPI->GetNativeFunctions(), g_pScriptingAPI->GetNativeFunctionsCount()))
+    if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
     {
-        g_pCrashReporter->ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
+        g_CrashReporter.ReportPreventionIncident("Managed", "Couldn't initialize the .NET scripting API.");
         return true;
     }
 
@@ -263,17 +263,17 @@ bool SwiftlyCore::Unload()
 {
     PROFILE_FUNCTION();
 
-    g_pExtensionHost->UnloadExtensions();
+    g_ExtensionHost.UnloadExtensions();
     g_ExtensionEvent.Shutdown();
     ShutdownCoreEvents();
-    g_pHooksManager->Shutdown();
-    g_pPlayerManager->Shutdown();
-    g_pEntSystem->Shutdown();
-    g_pConvarManager->Shutdown();
+    g_HooksManager.Shutdown();
+    g_PlayerManager.Shutdown();
+    g_EntSystem.Shutdown();
+    g_ConvarManager.Shutdown();
 
     g_ConsoleLogger.Shutdown();
-    g_pConsoleOutput->Shutdown();
-    g_pCrashReporter->Shutdown();
+    g_ConsoleOutput.Shutdown();
+    g_CrashReporter.Shutdown();
 
     return true;
 }

@@ -19,28 +19,18 @@
 #ifndef src_memory_gamedata_manager_h
 #define src_memory_gamedata_manager_h
 
-#include <api/memory/gamedata/manager.h>
-
 #include "offsets.h"
 #include "patches.h"
 #include "signatures.h"
 
-#include <api/interfaces/interfaces.h>
-
-#include <nlohmann/json.hpp>
-
-#include <format>
-#include <functional>
-#include <optional>
 #include <string>
-#include <type_traits>
 
-class GameDataManager : public IGameDataManager
+class GameDataManager
 {
 public:
-    [[nodiscard]] IGameDataSignatures* GetSignatures() override { return &m_signatures; }
-    [[nodiscard]] IGameDataOffsets* GetOffsets() override { return &m_offsets; }
-    [[nodiscard]] IGameDataPatches* GetPatches() override { return &m_patches; }
+    [[nodiscard]] GameDataSignatures& GetSignatures() noexcept { return m_signatures; }
+    [[nodiscard]] GameDataOffsets& GetOffsets() noexcept { return m_offsets; }
+    [[nodiscard]] GameDataPatches& GetPatches() noexcept { return m_patches; }
 
 private:
     GameDataSignatures m_signatures;
@@ -49,24 +39,5 @@ private:
 };
 
 void* FindSignature(const std::string& library, const std::string& pattern);
-
-void ForEachGameDataEntry(const std::string& game, const std::string& suffix, const std::function<void(const std::string&, const nlohmann::json&)>& callback);
-
-template <typename T>
-[[nodiscard]] std::optional<T> ReadGameDataField(const nlohmann::json& entry, const char* kind, const std::string& key, const char* field)
-{
-    auto it = entry.find(field);
-    bool valid = it != entry.end();
-    if constexpr (std::is_same_v<T, std::string>)
-        valid = valid && it->is_string();
-    else
-        valid = valid && it->is_number_integer();
-
-    if (!valid) {
-        g_pLogger->Error("GameData", std::format("Failed to parse {} '{}'.\nError: Field '{}.{}' is missing or has the wrong type.\n", kind, key, key, field));
-        return std::nullopt;
-    }
-    return it->template get<T>();
-}
 
 #endif

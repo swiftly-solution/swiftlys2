@@ -19,12 +19,20 @@
 #ifndef src_engine_convars_convars_h
 #define src_engine_convars_convars_h
 
-#include <api/engine/convars/convars.h>
 #include <atomic>
+#include <functional>
+#include <map>
 #include <mutex>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <variant>
 
 #include <public/tier0/icvar.h>
 #include <public/tier0/convar.h>
+#include <public/mathlib/vector2d.h>
+#include <public/mathlib/vector.h>
+#include <public/mathlib/vector4d.h>
 
 class INetworkMessageInternal;
 class CNETMsg_SetConVar;
@@ -33,11 +41,7 @@ class CNetMessagePB;
 
 #include <ankerl/unordered_dense.h>
 
-#include <functional>
-#include <map>
-#include <optional>
-#include <string>
-#include <string_view>
+using ConvarValue = std::variant<int16_t, uint16_t, int32_t, uint32_t, int64_t, uint64_t, bool, float, double, Color, Vector2D, Vector, Vector4D, QAngle, std::string>;
 
 // lookups by const char* or string_view without creating a std::string
 struct ConvarNameHash
@@ -51,30 +55,30 @@ struct ConvarNameHash
     }
 };
 
-class CConvarManager : public IConvarManager, public IConVarListener
+class CConvarManager : public IConVarListener
 {
 public:
-    void Initialize() override;
-    void Shutdown() override;
+    void Initialize();
+    void Shutdown();
 
-    void QueryClientConvar(int playerid, const std::string& cvar_name) override;
-    void ReplicateConvar(const char* cvar_name, const char* value, uint64_t player_mask) override;
-    int AddQueryClientCvarCallback(std::function<void(int, std::string, std::string)> callback) override;
-    void OnClientQueryCvar(int playerid, const std::string& cvar_name, const std::string& cvar_value) override;
-    void OnConvarChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* new_value, const char* old_value) override;
+    void QueryClientConvar(int playerid, const std::string& cvar_name);
+    void ReplicateConvar(const char* cvar_name, const char* value, uint64_t player_mask);
+    int AddQueryClientCvarCallback(std::function<void(int, std::string, std::string)> callback);
+    void OnClientQueryCvar(int playerid, const std::string& cvar_name, const std::string& cvar_value);
+    void OnConvarChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* new_value, const char* old_value);
 
-    void CreateConvar(const std::string& cvar_name, EConVarType type, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue = std::nullopt, const std::optional<ConvarValue>& maxValue = std::nullopt) override;
+    void CreateConvar(const std::string& cvar_name, EConVarType type, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue = std::nullopt, const std::optional<ConvarValue>& maxValue = std::nullopt);
 
-    [[nodiscard]] ConVarRefAbstract& GetConvarRef(const char* cvar_name) override;
+    [[nodiscard]] ConVarRefAbstract& GetConvarRef(const char* cvar_name);
 
-    uint64_t AddGlobalChangeListener(std::function<void(const char*, int, const char*, const char*)> callback) override;
-    void RemoveGlobalChangeListener(uint64_t callback_id) override;
+    uint64_t AddGlobalChangeListener(std::function<void(const char*, int, const char*, const char*)> callback);
+    void RemoveGlobalChangeListener(uint64_t callback_id);
 
-    uint64_t AddConvarCreatedListener(std::function<void(const char*)> callback) override;
-    void RemoveConvarCreatedListener(uint64_t callback_id) override;
+    uint64_t AddConvarCreatedListener(std::function<void(const char*)> callback);
+    void RemoveConvarCreatedListener(uint64_t callback_id);
 
-    uint64_t AddConCommandCreatedListener(std::function<void(const char*)> callback) override;
-    void RemoveConCommandCreatedListener(uint64_t callback_id) override;
+    uint64_t AddConCommandCreatedListener(std::function<void(const char*)> callback);
+    void RemoveConCommandCreatedListener(uint64_t callback_id);
 
     // IConVarListener
     void OnConVarCreated(ConVarRefAbstract* pNewCvar) override;

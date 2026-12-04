@@ -25,8 +25,8 @@
 #include <string_view>
 #include <vector>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/hash.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/hash.h>
 
 std::string replace(std::string str, std::string_view from, std::string_view to);
 std::vector<std::string> explode(std::string_view str, std::string_view delimiter);

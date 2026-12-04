@@ -19,35 +19,46 @@
 #ifndef src_server_commands_manager_h
 #define src_server_commands_manager_h
 
-#include <api/server/commands/manager.h>
+#include <cstdint>
+#include <functional>
 #include <shared_mutex>
+#include <string>
+#include <vector>
 
 #include <public/tier0/convar.h>
 
 #include <ankerl/unordered_dense.h>
 
-#include <string>
-#include <vector>
+// command_name, playerid, args, original_command_name, prefix, silent
+using CommandHandler = std::function<void(const std::string&, int, const std::vector<std::string>&, const std::string&, const std::string&, bool)>;
 
-class CServerCommands : public IServerCommands
+// playerid, command, return HookResult int
+using ClientCommandHandler = std::function<int(int, const char*)>;
+
+// playerid, text, teamonly, return HookResult int
+using ClientChatHandler = std::function<int(int, const std::string&, bool)>;
+
+class CServerCommands
 {
 public:
 
-    virtual int HandleCommand(int playerid, const std::string& text, bool dryrun) override;
-    virtual void HandleRegisteredCommand(int playerid, const char* commandLine) override;
-    virtual bool HandleClientCommand(int playerid, const char* text) override;
-    virtual bool HandleClientChat(int playerid, const std::string& text, bool teamonly) override;
+    int HandleCommand(int playerid, const std::string& text, bool dryrun);
+    // called for the console commands that were registered through RegisterCommand
+    void HandleRegisteredCommand(int playerid, const char* commandLine);
+    bool HandleClientCommand(int playerid, const char* text);
+    bool HandleClientChat(int playerid, const std::string& text, bool teamonly);
 
-    virtual uint64_t RegisterCommand(std::string command_name, bool registerRaw, std::string helpText) override;
-    virtual void SetCommandHandler(CommandHandler handler) override;
-    virtual void UnregisterCommand(uint64_t command_id) override;
-    virtual bool IsCommandRegistered(std::string command_name) override;
+    // returns 0 if the command already exists
+    uint64_t RegisterCommand(std::string command_name, bool registerRaw, std::string helpText);
+    void SetCommandHandler(CommandHandler handler);
+    void UnregisterCommand(uint64_t command_id);
+    bool IsCommandRegistered(std::string command_name);
 
-    virtual uint64_t RegisterAlias(std::string alias_command, std::string command_name, bool registerRaw) override;
-    virtual void UnregisterAlias(uint64_t alias_id) override;
+    uint64_t RegisterAlias(std::string alias_command, std::string command_name, bool registerRaw);
+    void UnregisterAlias(uint64_t alias_id);
 
-    virtual void SetClientCommandHandler(ClientCommandHandler handler) override;
-    virtual void SetClientChatHandler(ClientChatHandler handler) override;
+    void SetClientCommandHandler(ClientCommandHandler handler);
+    void SetClientChatHandler(ClientChatHandler handler);
 private:
     bool ResolveCommandName(std::string& command_name);
     void LoadPrefixes();

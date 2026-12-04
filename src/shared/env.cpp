@@ -16,19 +16,18 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#ifndef src_api_memory_hooks_mfunction_h
-#define src_api_memory_hooks_mfunction_h
+#include "env.h"
+#include <shared/profiler.h>
 
-#include <cstdint>
-#include <string>
+#include <cstdlib>
 
-class IMFunctionHook
+void envvar(const char* variable, const char* value, int replace)
 {
-public:
-    virtual void SetHookFunction(void* addr, void* callback) = 0;
+    PROFILE_FUNCTION();
 
-    virtual void Enable() = 0;
-    virtual void Disable() = 0;
-};
-
+#ifdef _WIN32
+    _putenv_s(variable, value);
+#else
+    setenv(variable, value, replace);
 #endif
+}

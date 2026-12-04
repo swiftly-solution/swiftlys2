@@ -19,11 +19,11 @@
 #include "gameevents.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 
-#include <api/shared/hash.h>
-#include <api/shared/hookresult.h>
-#include <api/shared/profiler.h>
+#include <shared/hash.h>
+#include <shared/hookresult.h>
+#include <shared/profiler.h>
 
 #include <public/tier0/keyvalues.h>
 
@@ -45,7 +45,7 @@ static IGameEventManager2* ResolveGameEventManager()
 {
     PROFILE_FUNCTION();
 
-    auto address = reinterpret_cast<uintptr_t>(g_pGameDataManager->GetSignatures()->Fetch("CSource2Server::g_GameEventManager"));
+    auto address = reinterpret_cast<uintptr_t>(g_GameDataManager.GetSignatures().Fetch("CSource2Server::g_GameEventManager"));
     if (!address) return nullptr;
 
     address += 3;
@@ -105,7 +105,7 @@ static bool FireEventHook(IGameEventManager2* _this, IGameEvent* event, bool bDo
     }
 
     const uint32_t event_hash = hash_32_fnv1a_const(event->GetName());
-    const uint32_t flags = g_GameEventManager.GetEventFlagsFast(event_hash);
+    const uint32_t flags = g_GameEventManager.GetEventFlags(event_hash);
     if (flags == 0) [[likely]]
     {
         PROFILE_PAUSE();
@@ -148,7 +148,7 @@ static void StartupServerEventHook(void* _this, const GameSessionConfiguration_t
     reinterpret_cast<decltype(&StartupServerEventHook)>(g_StartupServerEventHook.GetOriginal())(_this, config, a, b);
 
     PROFILE_FUNCTION();
-    g_pGameEventManager->OnServerStartup();
+    g_GameEventManager.OnServerStartup();
 }
 
 void CEventManager::OnServerStartup()
@@ -180,7 +180,7 @@ void CEventManager::PublishEventFlagsSnapshotLocked()
     m_activeEventFlags.store(published, std::memory_order_release);
 }
 
-uint32_t CEventManager::GetEventFlagsFast(uint32_t event_hash) const noexcept
+uint32_t CEventManager::GetEventFlags(uint32_t event_hash) const noexcept
 {
     const EventFlagsMap* table = m_activeEventFlags.load(std::memory_order_acquire);
     if (!table) [[likely]]
@@ -243,7 +243,7 @@ bool CEventManager::IsEventRegistered(uint32_t event_hash)
 {
     PROFILE_FUNCTION();
 
-    return GetEventFlagsFast(event_hash) != 0;
+    return GetEventFlags(event_hash) != 0;
 }
 
 void CEventManager::SetGameEventFireHandler(GameEventFireHandler handler)
@@ -353,7 +353,7 @@ void CEventManager::AddEngineListener(const std::string& event_name)
     if (!g_gameEventManager->FindListener(this, event_name.c_str()))
         g_gameEventManager->AddListener(this, event_name.c_str(), true);
 
-    g_pLogger->Debug("Game Events", std::format("Registered listener for event '{}'.\n", event_name));
+    g_Logger.Debug("Game Events", std::format("Registered listener for event '{}'.\n", event_name));
     if (!bInitializedEvents)
     {
         bInitializedEvents = true;

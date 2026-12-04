@@ -18,9 +18,9 @@
 
 #include "filesystem.h"
 
-#include <api/shared/plat.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <shared/plat.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <core/entrypoint.h>
 
 #include <format>

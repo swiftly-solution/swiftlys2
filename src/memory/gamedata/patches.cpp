@@ -17,11 +17,11 @@
  ************************************************************************************************/
 
 #include "patches.h"
-#include "manager.h"
+#include "internal.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
 
 #include <charconv>
 #include <format>
@@ -62,21 +62,21 @@ void GameDataPatches::Load(const std::string& game)
         auto lin = ReadGameDataField<std::string>(value, "patch", key, "linux");
         if (!signature || !win || !lin) return;
 
-        if (!g_pGameDataManager->GetSignatures()->Exists(*signature)) {
-            g_pLogger->Error("GameData", std::format("Failed to parse patch '{}'.\nError: Couldn't find the signature '{}'.\n", key, *signature));
+        if (!g_GameDataManager.GetSignatures().Exists(*signature)) {
+            g_Logger.Error("GameData", std::format("Failed to parse patch '{}'.\nError: Couldn't find the signature '{}'.\n", key, *signature));
             return;
         }
 
         auto bytes = ParsePatchBytes(WIN_LINUX(*win, *lin));
         if (bytes.empty()) {
-            g_pLogger->Error("GameData", std::format("Failed to parse patch '{}'.\nError: Couldn't parse the patch bytes.\n", key));
+            g_Logger.Error("GameData", std::format("Failed to parse patch '{}'.\nError: Couldn't parse the patch bytes.\n", key));
             return;
         }
 
         m_mPatches.emplace(key, Patch{ *signature, std::move(bytes), {} });
     });
 
-    g_pLogger->Info("GameData", std::format("Loaded {} patches.\n", m_mPatches.size()));
+    g_Logger.Info("GameData", std::format("Loaded {} patches.\n", m_mPatches.size()));
 }
 
 void GameDataPatches::Apply(const std::string& name)
@@ -87,21 +87,21 @@ void GameDataPatches::Apply(const std::string& name)
 
     auto it = m_mPatches.find(name);
     if (it == m_mPatches.end()) {
-        g_pLogger->Error("GameData", std::format("Failed to apply patch '{}'.\nError: Patch doesn't exist.\n", name));
+        g_Logger.Error("GameData", std::format("Failed to apply patch '{}'.\nError: Patch doesn't exist.\n", name));
         return;
     }
 
     auto& patch = it->second;
-    auto* address = static_cast<uint8_t*>(g_pGameDataManager->GetSignatures()->Fetch(patch.signature));
+    auto* address = static_cast<uint8_t*>(g_GameDataManager.GetSignatures().Fetch(patch.signature));
     if (!address) {
-        g_pLogger->Error("GameData", std::format("Failed to apply patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
+        g_Logger.Error("GameData", std::format("Failed to apply patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
         return;
     }
 
     if (patch.original.empty()) patch.original.assign(address, address + patch.bytes.size());
 
     Plat_WriteMemory(address, patch.bytes.data(), static_cast<int>(patch.bytes.size()));
-    g_pLogger->Info("GameData", std::format("Applied patch '{}' (signature='{}', bytes_count={:02}).\n", name, patch.signature, patch.bytes.size()));
+    g_Logger.Info("GameData", std::format("Applied patch '{}' (signature='{}', bytes_count={:02}).\n", name, patch.signature, patch.bytes.size()));
 }
 
 void GameDataPatches::Revert(const std::string& name)
@@ -112,18 +112,18 @@ void GameDataPatches::Revert(const std::string& name)
 
     auto it = m_mPatches.find(name);
     if (it == m_mPatches.end() || it->second.original.empty()) {
-        g_pLogger->Error("GameData", std::format("Failed to revert patch '{}'.\nError: Patch wasn't applied or doesn't exist.\n", name));
+        g_Logger.Error("GameData", std::format("Failed to revert patch '{}'.\nError: Patch wasn't applied or doesn't exist.\n", name));
         return;
     }
 
     auto& patch = it->second;
-    void* address = g_pGameDataManager->GetSignatures()->Fetch(patch.signature);
+    void* address = g_GameDataManager.GetSignatures().Fetch(patch.signature);
     if (!address) {
-        g_pLogger->Error("GameData", std::format("Failed to revert patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
+        g_Logger.Error("GameData", std::format("Failed to revert patch '{}'.\nError: Couldn't find the signature '{}'.\n", name, patch.signature));
         return;
     }
 
     Plat_WriteMemory(address, patch.original.data(), static_cast<int>(patch.original.size()));
-    g_pLogger->Info("GameData", std::format("Reverted patch '{}' (signature='{}', bytes_count={:02}).\n", name, patch.signature, patch.original.size()));
+    g_Logger.Info("GameData", std::format("Reverted patch '{}' (signature='{}', bytes_count={:02}).\n", name, patch.signature, patch.original.size()));
     patch.original.clear();
 }

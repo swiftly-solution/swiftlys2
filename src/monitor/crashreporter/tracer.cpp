@@ -18,11 +18,11 @@
 
 #include "tracer.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/env.h>
-#include <api/shared/files.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/env.h>
+#include <shared/files.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
 
 #include <core/managed/host/strconv.h>
 
