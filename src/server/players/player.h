@@ -199,7 +199,6 @@ private:
     std::atomic<bool> m_bHasCenterMessage{false};
     std::atomic<uint64_t> m_centerMenuVersion{0};
     uint64_t m_appliedCenterMenuVersion = 0;
-    uint32_t m_uCenterKeepaliveTicks = 0;
     bool m_bCenterContentDirty = false;
     bool m_bCenterEventNeedsInit = true;
     std::chrono::steady_clock::time_point m_centerMessageEndTime;

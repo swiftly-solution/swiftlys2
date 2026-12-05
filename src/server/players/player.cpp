@@ -179,7 +179,6 @@ void CPlayer::Initialize(int playerid)
     m_bHasCenterMessage.store(false, std::memory_order_relaxed);
     m_centerMenuVersion.store(0, std::memory_order_relaxed);
     m_appliedCenterMenuVersion = 0;
-    m_uCenterKeepaliveTicks = 0;
     m_bCenterContentDirty = false;
     m_bCenterEventNeedsInit = true;
     m_centerMessageEndTime = {};
@@ -216,7 +215,6 @@ void CPlayer::Shutdown()
     m_bHasCenterMessage.store(false, std::memory_order_relaxed);
     m_centerMenuVersion.store(0, std::memory_order_relaxed);
     m_appliedCenterMenuVersion = 0;
-    m_uCenterKeepaliveTicks = 0;
     m_bCenterContentDirty = false;
     m_bCenterEventNeedsInit = true;
     m_centerMessageEndTime = {};
@@ -417,22 +415,13 @@ void CPlayer::UpdateCenterMessage()
     {
         m_centerMessageEndTime = {};
         m_bHasCenterMessage.store(false, std::memory_order_release);
-        m_uCenterKeepaliveTicks = 0;
-        if (m_centerMenuVersion.load(std::memory_order_acquire) == m_appliedCenterMenuVersion)
+        std::lock_guard lock(m_centerMenuMutex);
+        if (m_sCenterMenuText.empty() && !m_bHasCenterMessage.load(std::memory_order_acquire))
         {
             m_bHasCenterDisplay.store(false, std::memory_order_release);
         }
         return;
     }
-
-    // show_survival_respawn_status carries duration=1s (64 ticks); resend immediately on any content
-    // change and otherwise refresh every 16 ticks (250ms, 4x margin) to eliminate 93.75% of redundant
-    // serialization & network packets while keeping HUD updates zero-latency and flicker-free.
-    static constexpr uint32_t kCenterKeepaliveIntervalTicks = 16;
-    if (!contentChanged && ++m_uCenterKeepaliveTicks < kCenterKeepaliveIntervalTicks) [[likely]]
-        return;
-
-    m_uCenterKeepaliveTicks = 0;
 
     EnsureCenterMessageEvent();
     if (!m_pCenterMessageEvent)
@@ -539,8 +528,9 @@ void CPlayer::RenderMenuCenterText(const std::string& text)
 {
     PROFILE_FUNCTION();
 
+    std::lock_guard lock(m_centerMenuMutex);
+    if (m_sCenterMenuText != text)
     {
-        std::lock_guard lock(m_centerMenuMutex);
         m_sCenterMenuText = text;
         m_centerMenuVersion.fetch_add(1, std::memory_order_release);
     }
@@ -559,13 +549,11 @@ void CPlayer::ClearRenderMenuCenterText()
 {
     PROFILE_FUNCTION();
 
+    std::lock_guard lock(m_centerMenuMutex);
+    if (!m_sCenterMenuText.empty())
     {
-        std::lock_guard lock(m_centerMenuMutex);
-        if (!m_sCenterMenuText.empty())
-        {
-            m_sCenterMenuText.clear();
-            m_centerMenuVersion.fetch_add(1, std::memory_order_release);
-        }
+        m_sCenterMenuText.clear();
+        m_centerMenuVersion.fetch_add(1, std::memory_order_release);
     }
 
     if (!m_bHasCenterMessage.load(std::memory_order_acquire))
