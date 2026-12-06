@@ -67,8 +67,12 @@ public:
 
     template <class T> [[nodiscard]] T GetValueOr(const std::string& key, T defaultValue)
     {
-        if (const T* value = std::get_if(&GetValue(key)); value != nullptr)
-            return *value;
+        std::shared_lock lock(m_mutex);
+        if (const auto it = m_mConfiguration.find(key); it != m_mConfiguration.end())
+        {
+            if (const T* value = std::get_if<T>(&it->second); value != nullptr)
+                return *value;
+        }
 
         return defaultValue;
     }
