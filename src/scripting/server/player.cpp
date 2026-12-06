@@ -110,6 +110,9 @@ void Bridge_Player_SetCenterMenuRender(int playerid, const char* text)
 {
     PROFILE_FUNCTION();
 
+    if (!text)
+        return;
+
     auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
@@ -121,7 +124,7 @@ void Bridge_Player_ClearCenterMenuRender(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_PlayerManager.GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayerSlot(playerid);
     if (!player)
         return;
 

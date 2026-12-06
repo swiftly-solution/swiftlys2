@@ -64,12 +64,17 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
 
     PROFILE_FUNCTION();
 
-    if (!g_pGameEntitySystem)
+    auto* currentEntitySystem = g_pGameResources
+        ? reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler)
+        : nullptr;
+
+    if (currentEntitySystem && currentEntitySystem != g_pGameEntitySystem)
     {
-        g_pGameEntitySystem = reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler);
+        g_pGameEntitySystem = currentEntitySystem;
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
 
+    g_PlayerManager.CleanupStaleFakePlayers();
     g_ExtensionEntity.SyncFromEntitySystem(g_pGameEntitySystem);
 
     g_ExtensionEvent.DispatchGameVoid(

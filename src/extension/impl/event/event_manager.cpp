@@ -224,6 +224,13 @@ sw_event_listener ExtensionEventManager::Register(
     const bool was_empty = channel.empty();
     channel.push_back(slot_idx);
 
+    if (was_empty &&
+        kind == ExtensionEventKind::ClientKeyStateChanged &&
+        std::atomic_ref(g_pOnClientKeyStateChangedCallback).load(std::memory_order_acquire) == nullptr)
+    {
+        g_PlayerManager.RequestButtonSync();
+    }
+
     RebuildChannelLocked(kind);
     if (was_empty)
     {
@@ -464,11 +471,6 @@ void ExtensionEventManager::CollectRetiredSnapshots()
 
 void ExtensionEventManager::OnFirstListenerLocked(ExtensionEventKind kind)
 {
-    if (kind == ExtensionEventKind::ClientKeyStateChanged && g_pOnClientKeyStateChangedCallback == nullptr)
-    {
-        g_PlayerManager.SyncAllPlayerButtons();
-    }
-
     if (static_cast<size_t>(kind) < kGameThreadEventCount)
     {
         return;

@@ -22,6 +22,8 @@
 #include <scripting/engine/events.h>
 #include <server/players/manager.h>
 
+#include <atomic>
+
 DEFINE_EVENT(g_pOnGameTickCallback, void, bool, bool, bool) = nullptr;
 DEFINE_EVENT(g_pOnClientConnectCallback, bool, int, uint64_t, uint8_t) = nullptr;
 DEFINE_EVENT(g_pOnClientConnectionEstablishedCallback, void, int) = nullptr;
@@ -75,12 +77,14 @@ void Bridge_Events_RegisterOnClientKeyStateChangedCallback(void* callback)
 {
     PROFILE_FUNCTION();
 
-    const bool wasNull = (g_pOnClientKeyStateChangedCallback == nullptr);
-    g_pOnClientKeyStateChangedCallback = reinterpret_cast<decltype(g_pOnClientKeyStateChangedCallback)>(callback);
-    if (wasNull && callback != nullptr)
+    auto cbRef = std::atomic_ref(g_pOnClientKeyStateChangedCallback);
+    const auto newCb = reinterpret_cast<decltype(g_pOnClientKeyStateChangedCallback)>(callback);
+    const bool wasNull = (cbRef.load(std::memory_order_acquire) == nullptr);
+    if (wasNull && newCb != nullptr)
     {
-        g_PlayerManager.SyncAllPlayerButtons();
+        g_PlayerManager.RequestButtonSync();
     }
+    cbRef.store(newCb, std::memory_order_release);
 }
 
 void Bridge_Events_RegisterOnClientPutInServerCallback(void* callback)

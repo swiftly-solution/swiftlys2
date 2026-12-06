@@ -1,4 +1,6 @@
 using System.Collections.Concurrent;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using Spectre.Console;
@@ -79,7 +81,7 @@ internal class HookManager
                     {
                         nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
                     }
-                    cachedNextDelegate = DelegateCache<TDelegate>.Get(nextNode.BuiltPointer);
+                    cachedNextDelegate = CreateCalliBridge(nextNode.BuiltPointer);
                 }
 
                 var directTarget = cachedNextDelegate!;
@@ -109,6 +111,39 @@ internal class HookManager
 
             result = null;
             return false;
+        }
+
+        private static TDelegate CreateCalliBridge( nint targetPtr )
+        {
+            var invoke = typeof(TDelegate).GetMethod("Invoke")!;
+            var parms = invoke.GetParameters();
+            var paramTypes = new Type[parms.Length];
+            for (var i = 0; i < parms.Length; i++)
+            {
+                paramTypes[i] = parms[i].ParameterType;
+            }
+
+            var attr = typeof(TDelegate).GetCustomAttribute<UnmanagedFunctionPointerAttribute>();
+            var callConv = attr?.CallingConvention ?? CallingConvention.Winapi;
+
+            var dm = new DynamicMethod(
+                "SwHookCalliBridge",
+                invoke.ReturnType,
+                paramTypes,
+                typeof(HookManager).Module,
+                skipVisibility: true);
+
+            var il = dm.GetILGenerator();
+            for (var i = 0; i < paramTypes.Length; i++)
+            {
+                il.Emit(OpCodes.Ldarg, i);
+            }
+            il.Emit(OpCodes.Ldc_I8, (long)targetPtr);
+            il.Emit(OpCodes.Conv_I);
+            il.EmitCalli(OpCodes.Calli, callConv, invoke.ReturnType, paramTypes);
+            il.Emit(OpCodes.Ret);
+
+            return dm.CreateDelegate<TDelegate>();
         }
     }
 
@@ -229,13 +264,41 @@ internal class HookManager
                 CallbackBuilder = callbackBuilder,
             };
 
+            var createdChain = false;
             if (!chains.TryGetValue(functionAddress, out var chain))
             {
                 chain = new HookChain { FunctionAddress = functionAddress };
                 chains[functionAddress] = chain;
+                createdChain = true;
             }
             chain.Nodes.Add(node);
-            RebuildChain(chain);
+            try
+            {
+                RebuildChain(chain);
+            }
+            catch
+            {
+                _ = chain.Nodes.Remove(node);
+                if (chain.Nodes.Count == 0)
+                {
+                    if (createdChain)
+                    {
+                        _ = chains.TryRemove(functionAddress, out _);
+                    }
+                }
+                else
+                {
+                    try
+                    {
+                        RebuildChain(chain);
+                    }
+                    catch (Exception rollbackEx)
+                    {
+                        AnsiConsole.WriteException(rollbackEx);
+                    }
+                }
+                throw;
+            }
 
             return node.Id;
         }
@@ -282,18 +345,19 @@ internal class HookManager
 
     private static void RebuildChain( HookChain chain )
     {
-        if (chain.Hooked)
+        for (var i = 0; i < chain.Nodes.Count; i++)
         {
-            for (var i = 0; i < chain.Nodes.Count; i++)
-            {
-                chain.Nodes[i].Reset();
-            }
-            chain.EntryDelegate = null;
-            chain.OriginalFunctionAddress = 0;
+            chain.Nodes[i].Reset();
+        }
+        chain.EntryDelegate = null;
+        chain.OriginalFunctionAddress = 0;
+
+        if (chain.HookHandle != 0)
+        {
             NativeHooks.DeallocateHook(chain.HookHandle);
             chain.HookHandle = 0;
-            chain.Hooked = false;
         }
+        chain.Hooked = false;
 
         var count = chain.Nodes.Count;
         if (count == 0)
@@ -301,22 +365,41 @@ internal class HookManager
             return;
         }
 
-        // Build from tail (calls C++ original) back to head (entered from single native SafetyHook detour).
-        for (var i = count - 1; i >= 0; i--)
+        try
         {
-            var nextNode = (i + 1 < count) ? chain.Nodes[i + 1] : null;
-            chain.Nodes[i].Build(nextNode, chain);
+            // Build from tail (calls C++ original) back to head (entered from single native SafetyHook detour).
+            for (var i = count - 1; i >= 0; i--)
+            {
+                var nextNode = (i + 1 < count) ? chain.Nodes[i + 1] : null;
+                chain.Nodes[i].Build(nextNode, chain);
+            }
+
+            var head = chain.Nodes[0];
+            chain.EntryDelegate = head.BuiltDelegate;
+            head.BuiltPointer = Marshal.GetFunctionPointerForDelegate(head.BuiltDelegate!);
+
+            chain.HookHandle = NativeHooks.AllocateHook();
+            NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, head.BuiltPointer);
+            chain.OriginalFunctionAddress = NativeHooks.GetHookOriginal(chain.HookHandle);
+            chain.Nodes[count - 1].WarmOriginal(chain.OriginalFunctionAddress);
+            NativeHooks.EnableHook(chain.HookHandle);
+            chain.Hooked = true;
         }
-
-        var head = chain.Nodes[0];
-        chain.EntryDelegate = head.BuiltDelegate;
-        head.BuiltPointer = Marshal.GetFunctionPointerForDelegate(head.BuiltDelegate!);
-
-        chain.HookHandle = NativeHooks.AllocateHook();
-        NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, head.BuiltPointer);
-        chain.OriginalFunctionAddress = NativeHooks.GetHookOriginal(chain.HookHandle);
-        chain.Nodes[count - 1].WarmOriginal(chain.OriginalFunctionAddress);
-        NativeHooks.EnableHook(chain.HookHandle);
-        chain.Hooked = true;
+        catch
+        {
+            for (var i = 0; i < chain.Nodes.Count; i++)
+            {
+                chain.Nodes[i].Reset();
+            }
+            chain.EntryDelegate = null;
+            chain.OriginalFunctionAddress = 0;
+            if (chain.HookHandle != 0)
+            {
+                NativeHooks.DeallocateHook(chain.HookHandle);
+                chain.HookHandle = 0;
+            }
+            chain.Hooked = false;
+            throw;
+        }
     }
 }

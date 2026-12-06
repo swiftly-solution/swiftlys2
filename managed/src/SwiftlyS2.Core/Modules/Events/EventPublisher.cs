@@ -794,6 +794,7 @@ internal static class EventPublisher
     public static void OnMapUnload( string mapName )
     {
         EntitySystemService.cachedGameRulesProxy = null;
+        EntityManager.ClearSymbolCaches();
 
         var subs = Router.Get(CoreEvent.MapUnload);
         if (subs.Length == 0) return;

@@ -27,7 +27,6 @@
 
 #include <array>
 #include <atomic>
-#include <optional>
 
 #define MAX_PLAYERS 64
 
@@ -44,7 +43,13 @@ public:
     {
         if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
         auto& slot = m_players[playerid];
-        return slot ? &*slot : nullptr;
+        return slot.IsConnected() ? &slot : nullptr;
+    }
+
+    CPlayer* GetPlayerSlot(int playerid) noexcept
+    {
+        if (static_cast<uint32_t>(playerid) >= MAX_PLAYERS) return nullptr;
+        return &m_players[playerid];
     }
 
     int GetPlayerCount();
@@ -57,11 +62,24 @@ public:
         return m_activeMask.load(std::memory_order_acquire);
     }
 
+    void RequestButtonSync() noexcept
+    {
+        m_bNeedsButtonSync.store(true, std::memory_order_release);
+    }
+
+    bool ConsumeButtonSyncRequest() noexcept
+    {
+        return m_bNeedsButtonSync.load(std::memory_order_relaxed) &&
+               m_bNeedsButtonSync.exchange(false, std::memory_order_acquire);
+    }
+
     void SyncAllPlayerButtons() noexcept;
+    void CleanupStaleFakePlayers();
 
 private:
-    std::array<std::optional<CPlayer>, MAX_PLAYERS> m_players;
+    std::array<CPlayer, MAX_PLAYERS> m_players;
     std::atomic<uint64_t> m_activeMask{0};
+    std::atomic<bool> m_bNeedsButtonSync{false};
 };
 
 extern CPlayerManager g_PlayerManager;
