@@ -36,8 +36,7 @@ struct ValueStruct
 
     bool operator<(const ValueStruct& other) const
     {
-        return value.index() < other.value.index() ||
-            (value.index() == other.value.index() && value < other.value);
+        return value.index() < other.value.index() || (value.index() == other.value.index() && value < other.value);
     }
 
     bool operator==(const ValueStruct& other) const
@@ -52,13 +51,27 @@ public:
     void InitializeExamples();
 
     bool Load();
-    bool IsLoaded() { return m_bLoaded; }
+    bool IsLoaded()
+    {
+        return m_bLoaded;
+    }
 
-    std::map<std::string, ValueType>& GetConfiguration() { return m_mConfiguration; }
+    std::map<std::string, ValueType>& GetConfiguration()
+    {
+        return m_mConfiguration;
+    }
 
     ValueType& GetValue(const std::string& key);
     void SetValue(const std::string& key, ValueType value);
     bool HasKey(const std::string& key);
+
+    template <class T> [[nodiscard]] T GetValueOr(const std::string& key, T defaultValue)
+    {
+        if (const T* value = std::get_if(&GetValue(key)); value != nullptr)
+            return *value;
+
+        return defaultValue;
+    }
 
 private:
     std::shared_mutex m_mutex;

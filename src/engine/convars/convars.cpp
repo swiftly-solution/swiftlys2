@@ -20,15 +20,15 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
-#include <public/tier0/recipientfilter.h>
 #include <public/engine2/serversideclient.h>
+#include <public/tier0/recipientfilter.h>
 #include <shared/profiler.h>
 
 #include <optional>
 #include <vector>
 
-#include <public/networksystem/inetworkmessages.h>
 #include <public/engine2/igameeventsystem.h>
+#include <public/networksystem/inetworkmessages.h>
 
 #include <format>
 
@@ -56,11 +56,10 @@ static bool OnConvarQuery(CServerSideClientBase* client, const CNetMessagePB<CCL
 
     PROFILE_PAUSE();
 
-    return reinterpret_cast<bool(*)(CServerSideClientBase*, const CNetMessagePB<CCLCMsg_RespondCvarValue>&)>(g_ProcessRespondCvarValueHook.GetOriginal())(client, msg);
+    return reinterpret_cast<bool (*)(CServerSideClientBase*, const CNetMessagePB<CCLCMsg_RespondCvarValue>&)>(g_ProcessRespondCvarValueHook.GetOriginal())(client, msg);
 }
 
-template <typename Listeners>
-static std::vector<typename Listeners::mapped_type> CopyListeners(std::mutex& mutex, const Listeners& listeners)
+template <typename Listeners> static std::vector<typename Listeners::mapped_type> CopyListeners(std::mutex& mutex, const Listeners& listeners)
 {
     PROFILE_FUNCTION();
 
@@ -74,8 +73,7 @@ static std::vector<typename Listeners::mapped_type> CopyListeners(std::mutex& mu
     return copy;
 }
 
-template <typename T, typename V = T>
-static void NewConVar(const std::string& cvar_name, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
+template <typename T, typename V = T> static void NewConVar(const std::string& cvar_name, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
 {
     PROFILE_FUNCTION();
 
@@ -98,41 +96,37 @@ void CConvarManager::Initialize()
         m_bShuttingDown = false;
     }
 
-    if (bool* unlockedCvars = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.Convars")))
+    if (g_Configuration.GetValueOr("core.Unlocker.Convars", false))
     {
-        if (*unlockedCvars == true)
+        int unlockedConvars = 0;
+
+        for (ConVarRefAbstract ref(ConVarRef((uint16)0)); ref.IsValidRef(); ref = ConVarRefAbstract(ConVarRef(ref.GetAccessIndex() + 1)))
         {
-            int unlockedConvars = 0;
+            if (!ref.IsFlagSet(CONVAR_FLAGS_TO_REMOVE))
+                continue;
 
-            for (ConVarRefAbstract ref(ConVarRef((uint16)0)); ref.IsValidRef(); ref = ConVarRefAbstract(ConVarRef(ref.GetAccessIndex() + 1)))
-            {
-                if (!ref.IsFlagSet(CONVAR_FLAGS_TO_REMOVE)) continue;
-
-                ref.RemoveFlags(CONVAR_FLAGS_TO_REMOVE);
-                unlockedConvars++;
-            }
-
-            g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
+            ref.RemoveFlags(CONVAR_FLAGS_TO_REMOVE);
+            unlockedConvars++;
         }
+
+        g_Logger.Info("Unlocker", std::format("Unlocked {} convars.\n", unlockedConvars));
     }
 
-    if (bool* unlockedConCommands = std::get_if<bool>(&g_Configuration.GetValue("core.Unlocker.ConCommands")))
+    if (g_Configuration.GetValueOr("core.Unlocker.ConCommands", false))
     {
-        if (*unlockedConCommands == true)
+        int unlockedCommands = 0;
+
+        ConCommandData* data = g_pGameCvar->GetConCommandData(ConCommandRef());
+        for (ConCommandRef ref = ConCommandRef((uint16)0); ref.GetRawData() != data; ref = ConCommandRef(ref.GetAccessIndex() + 1))
         {
-            int unlockedCommands = 0;
+            if (!ref.IsFlagSet(CONVAR_FLAGS_TO_REMOVE))
+                continue;
 
-            ConCommandData* data = g_pGameCvar->GetConCommandData(ConCommandRef());
-            for (ConCommandRef ref = ConCommandRef((uint16)0); ref.GetRawData() != data; ref = ConCommandRef(ref.GetAccessIndex() + 1))
-            {
-                if (!ref.IsFlagSet(CONVAR_FLAGS_TO_REMOVE)) continue;
-
-                ref.RemoveFlags(CONVAR_FLAGS_TO_REMOVE);
-                unlockedCommands++;
-            }
-
-            g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
+            ref.RemoveFlags(CONVAR_FLAGS_TO_REMOVE);
+            unlockedCommands++;
         }
+
+        g_Logger.Info("Unlocker", std::format("Unlocked {} concommands.\n", unlockedCommands));
     }
 }
 
@@ -164,7 +158,8 @@ void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_nam
     if (!netmsg) [[unlikely]]
     {
         netmsg = g_pGameNetworkMessages->FindNetworkMessagePartial("GetCvarValue");
-        if (!netmsg) return;
+        if (!netmsg)
+            return;
         m_pGetCvarNetMsg.store(netmsg, std::memory_order_release);
     }
 
@@ -186,13 +181,15 @@ void CConvarManager::ReplicateConvar(const char* cvar_name, const char* value, u
 {
     PROFILE_FUNCTION();
 
-    if (!cvar_name || !value || player_mask == 0) return;
+    if (!cvar_name || !value || player_mask == 0)
+        return;
 
     auto* netmsg = m_pSetConVarNetMsg.load(std::memory_order_acquire);
     if (!netmsg) [[unlikely]]
     {
         netmsg = g_pGameNetworkMessages->FindNetworkMessageById(net_SetConVar);
-        if (!netmsg) return;
+        if (!netmsg)
+            return;
         m_pSetConVarNetMsg.store(netmsg, std::memory_order_release);
     }
 
@@ -280,32 +277,60 @@ void CConvarManager::CreateConvar(const std::string& cvar_name, EConVarType type
     PROFILE_FUNCTION();
 
     ConVarRefAbstract cvar(cvar_name.c_str());
-    if (cvar.IsValidRef()) return;
+    if (cvar.IsValidRef())
+        return;
 
-#define CREATE_CONVAR(data_type, variant_type) \
-    NewConVar<data_type, variant_type>(cvar_name, flags, help_message, defaultValue, minValue, maxValue)
+#define CREATE_CONVAR(data_type, variant_type) NewConVar<data_type, variant_type>(cvar_name, flags, help_message, defaultValue, minValue, maxValue)
 
     switch (type)
     {
-        case EConVarType_Int16: CREATE_CONVAR(int16, int16); break;
-        case EConVarType_UInt16: CREATE_CONVAR(uint16, uint16); break;
-        case EConVarType_Int32: CREATE_CONVAR(int32, int32); break;
-        case EConVarType_UInt32: CREATE_CONVAR(uint32, uint32); break;
-        case EConVarType_Int64: CREATE_CONVAR(int64, int64_t); break;
-        case EConVarType_UInt64: CREATE_CONVAR(uint64, uint64_t); break;
-        case EConVarType_Bool: CREATE_CONVAR(bool, bool); break;
-        case EConVarType_Float32: CREATE_CONVAR(float, float); break;
-        case EConVarType_Float64: CREATE_CONVAR(double, double); break;
-        case EConVarType_Color: CREATE_CONVAR(Color, Color); break;
-        case EConVarType_Vector2: CREATE_CONVAR(Vector2D, Vector2D); break;
-        case EConVarType_Vector3: CREATE_CONVAR(Vector, Vector); break;
-        case EConVarType_Vector4: CREATE_CONVAR(Vector4D, Vector4D); break;
-        case EConVarType_Qangle: CREATE_CONVAR(QAngle, QAngle); break;
-        case EConVarType_String:
-            new CConVar<CUtlString>(cvar_name.c_str(), flags, help_message, CUtlString(std::get<std::string>(defaultValue).c_str()));
-            break;
-        default:
-            break;
+    case EConVarType_Int16:
+        CREATE_CONVAR(int16, int16);
+        break;
+    case EConVarType_UInt16:
+        CREATE_CONVAR(uint16, uint16);
+        break;
+    case EConVarType_Int32:
+        CREATE_CONVAR(int32, int32);
+        break;
+    case EConVarType_UInt32:
+        CREATE_CONVAR(uint32, uint32);
+        break;
+    case EConVarType_Int64:
+        CREATE_CONVAR(int64, int64_t);
+        break;
+    case EConVarType_UInt64:
+        CREATE_CONVAR(uint64, uint64_t);
+        break;
+    case EConVarType_Bool:
+        CREATE_CONVAR(bool, bool);
+        break;
+    case EConVarType_Float32:
+        CREATE_CONVAR(float, float);
+        break;
+    case EConVarType_Float64:
+        CREATE_CONVAR(double, double);
+        break;
+    case EConVarType_Color:
+        CREATE_CONVAR(Color, Color);
+        break;
+    case EConVarType_Vector2:
+        CREATE_CONVAR(Vector2D, Vector2D);
+        break;
+    case EConVarType_Vector3:
+        CREATE_CONVAR(Vector, Vector);
+        break;
+    case EConVarType_Vector4:
+        CREATE_CONVAR(Vector4D, Vector4D);
+        break;
+    case EConVarType_Qangle:
+        CREATE_CONVAR(QAngle, QAngle);
+        break;
+    case EConVarType_String:
+        new CConVar<CUtlString>(cvar_name.c_str(), flags, help_message, CUtlString(std::get<std::string>(defaultValue).c_str()));
+        break;
+    default:
+        break;
     }
 
 #undef CREATE_CONVAR
@@ -421,8 +446,10 @@ void CConvarManager::UpdateChangeCallback()
     PROFILE_FUNCTION();
 
     std::unique_lock<std::mutex> lock(m_mtxListeners);
-    if (m_bUpdatingChangeCallback) return;
-    if ((!m_bShuttingDown && !m_changeListeners.empty()) == m_bChangeCallbackInstalled) return;
+    if (m_bUpdatingChangeCallback)
+        return;
+    if ((!m_bShuttingDown && !m_changeListeners.empty()) == m_bChangeCallbackInstalled)
+        return;
     m_bUpdatingChangeCallback = true;
     try
     {
@@ -441,7 +468,8 @@ void CConvarManager::UpdateChangeCallback()
     }
     catch (...)
     {
-        if (!lock.owns_lock()) lock.lock();
+        if (!lock.owns_lock())
+            lock.lock();
         m_bUpdatingChangeCallback = false;
         throw;
     }
@@ -452,8 +480,10 @@ void CConvarManager::UpdateCreationListener()
     PROFILE_FUNCTION();
 
     std::unique_lock<std::mutex> lock(m_mtxListeners);
-    if (m_bUpdatingCreationListener) return;
-    if ((!m_bShuttingDown && (!m_convarCreatedListeners.empty() || !m_conCommandCreatedListeners.empty())) == m_bCreationListenerInstalled) return;
+    if (m_bUpdatingCreationListener)
+        return;
+    if ((!m_bShuttingDown && (!m_convarCreatedListeners.empty() || !m_conCommandCreatedListeners.empty())) == m_bCreationListenerInstalled)
+        return;
     m_bUpdatingCreationListener = true;
     try
     {
@@ -472,7 +502,8 @@ void CConvarManager::UpdateCreationListener()
     }
     catch (...)
     {
-        if (!lock.owns_lock()) lock.lock();
+        if (!lock.owns_lock())
+            lock.lock();
         m_bUpdatingCreationListener = false;
         throw;
     }

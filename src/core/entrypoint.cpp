@@ -21,8 +21,8 @@
 #include "managed/host/dynlib.h"
 #include "managed/host/strconv.h"
 
-#include <extension/host.h>
 #include <core/interfaces/interfaces.h>
+#include <extension/host.h>
 #include <memory/hooks/manager.h>
 #include <scripting/scripting.h>
 #include <shared/plat.h>
@@ -71,14 +71,6 @@ static void EnsureTrailingSeparator(std::string& path)
 {
     if (!path.ends_with(kPathSeparator))
         path += kPathSeparator;
-}
-
-template <class T> [[nodiscard]] static T ConfigValueOr(const char* key, T fallback)
-{
-    if (const T* value = std::get_if<T>(&g_Configuration.GetValue(key)))
-        return *value;
-
-    return fallback;
 }
 
 [[nodiscard]] static std::string GameRelativePath(const std::string& relative)
@@ -150,7 +142,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
         return false;
     }
 
-    const int profilerLevel = ConfigValueOr<int>("core.ProfilerLevel", 0);
+    const int profilerLevel = g_Configuration.GetValueOr<int>("core.ProfilerLevel", 0);
     if (profilerLevel >= 0)
         InitializeTraceAPI(GetCorePath());
 
@@ -160,31 +152,28 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     g_SDKSchema.Load();
 
-    if (std::string* s = std::get_if<std::string>(&g_Configuration.GetValue("core.PatchesToPerform")))
+    auto patches = explodeToSet(g_Configuration.GetValueOr<std::string>("core.PatchesToPerform", ""), " ");
+    for (const auto& patch : patches)
     {
-        auto patches = explodeToSet(*s, " ");
-        for (const auto& patch : patches)
+        if (g_GameDataManager.GetPatches().Exists(patch))
         {
-            if (g_GameDataManager.GetPatches().Exists(patch))
-            {
-                g_GameDataManager.GetPatches().Apply(patch);
-                g_Logger.Info("Patching", std::format("Applied patch: {}\n", patch));
-            }
-            else
-            {
-                g_Logger.Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
-            }
-        }
-
-        if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
-        {
-            g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
-            g_Logger.Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
+            g_GameDataManager.GetPatches().Apply(patch);
+            g_Logger.Info("Patching", std::format("Applied patch: {}\n", patch));
         }
         else
         {
-            g_Logger.Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
+            g_Logger.Warning("Patching", std::format("Couldn't find patch: {}\n", patch));
         }
+    }
+
+    if (g_GameDataManager.GetPatches().Exists("SetSchemaHammerUniqueId"))
+    {
+        g_GameDataManager.GetPatches().Apply("SetSchemaHammerUniqueId");
+        g_Logger.Info("Patching", "Applied patch: SetSchemaHammerUniqueId\n");
+    }
+    else
+    {
+        g_Logger.Warning("Patching", "Couldn't find patch: SetSchemaHammerUniqueId\n");
     }
 
     g_HooksManager.Initialize();
@@ -192,7 +181,7 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
     g_ConsoleOutput.Initialize();
     g_ConsoleLogger.Initialize();
 
-    if (const bool* filter = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleFilter")); filter && *filter)
+    if (g_Configuration.GetValueOr("core.ConsoleFilter", false))
         g_ConsoleOutput.ToggleFilter();
 
     g_ConvarManager.Initialize();
@@ -218,12 +207,8 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
         return true;
     }
 
-    bool managedLogEnabled = true;
-    int managedLogInterval = 2000;
-    if (const bool* enabled = std::get_if<bool>(&g_Configuration.GetValue("core.ConsoleLogger.ManagedEnable")))
-        managedLogEnabled = *enabled;
-    if (const int* interval = std::get_if<int>(&g_Configuration.GetValue("core.ConsoleLogger.WriteIntervalMs")))
-        managedLogInterval = (*interval > 0) ? *interval : 2000;
+    bool managedLogEnabled = g_Configuration.GetValueOr("core.ConsoleLogger.ManagedEnable", true);
+    int managedLogInterval = g_Configuration.GetValueOr<int>("core.ConsoleLogger.WriteIntervalMs", 2000);
 
     const std::string hide = hideLogInConsole ? str_toupper(hideLogInConsole) : "";
     static std::string s_logPath;
@@ -237,17 +222,17 @@ bool SwiftlyCore::Load(BridgeKind_t kind, CreateIFaceFn serverFactory, CreateIFa
 
     static std::string s_pluginLoadOrder;
     static std::string s_serverLanguage;
-    s_pluginLoadOrder = ConfigValueOr<std::string>("core.PluginLoadOrder", "");
-    s_serverLanguage = ConfigValueOr<std::string>("core.Language", "en");
+    s_pluginLoadOrder = g_Configuration.GetValueOr<std::string>("core.PluginLoadOrder", "");
+    s_serverLanguage = g_Configuration.GetValueOr<std::string>("core.Language", "en");
 
     g_GlobalState.profilerLevel = profilerLevel;
-    g_GlobalState.pluginManualLoadState = ConfigValueOr<bool>("core.ManualLoadPlugins", false);
+    g_GlobalState.pluginManualLoadState = g_Configuration.GetValueOr<bool>("core.ManualLoadPlugins", false);
     g_GlobalState.pluginLoadOrder = s_pluginLoadOrder.c_str();
     g_GlobalState.serverLanguage = s_serverLanguage.c_str();
-    g_GlobalState.followingServerGuidelines = ConfigValueOr<bool>(std::format("core.Follow{}ServerGuidelines", str_toupper(GetCurrentGame())).c_str(), true);
-    g_GlobalState.usePlayerLanguage = ConfigValueOr<bool>("core.UsePlayerLanguage", true);
-    g_GlobalState.useAutoHotReload = ConfigValueOr<bool>("core.AutoHotReload", true);
-    g_GlobalState.steamAuthMode = ConfigValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
+    g_GlobalState.followingServerGuidelines = g_Configuration.GetValueOr<bool>(std::format("core.Follow{}ServerGuidelines", str_toupper(GetCurrentGame())).c_str(), true);
+    g_GlobalState.usePlayerLanguage = g_Configuration.GetValueOr<bool>("core.UsePlayerLanguage", true);
+    g_GlobalState.useAutoHotReload = g_Configuration.GetValueOr<bool>("core.AutoHotReload", true);
+    g_GlobalState.steamAuthMode = g_Configuration.GetValueOr<std::string>("core.SteamAuth.Mode", "flexible") == "strict" ? SteamAuthMode::Strict : SteamAuthMode::Flexible;
     g_GlobalState.s2BinLib = g_pS2BinLib;
 
     if (!InitializeDotNetAPI(g_ScriptingAPI.GetNativeFunctions(), g_ScriptingAPI.GetNativeFunctionsCount()))
