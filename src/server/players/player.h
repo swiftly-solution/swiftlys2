@@ -114,12 +114,18 @@ struct BlockedTransmitInfo
 
 void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& message, std::optional<int> team);
 void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask);
+void CleanupReusableGameEventData();
 
 class CPlayer
 {
 public:
     void Initialize(int playerid);
     void Shutdown();
+
+    bool IsConnected() const noexcept
+    {
+        return m_bConnected.load(std::memory_order_acquire);
+    }
 
     void SendMsg(MessageType type, const std::string& message, int duration);
 
@@ -159,6 +165,8 @@ public:
     void SetUnauthorizedSteamID(uint64_t steamID);
     uint64_t GetUnauthorizedSteamID();
     bool TryTransitionSteamAuthState(bool authorized);
+    void SetFakeClient(bool fake) noexcept { m_bFakeClient = fake; }
+    bool IsFakeClient() const noexcept { return m_bFakeClient; }
 
     /** Transmit Stuff **/
     BlockedTransmitInfo& GetBlockedTransmittingBits() noexcept { return m_bvBlockedTransmittingEntities; }
@@ -185,6 +193,8 @@ private:
     };
 
     int m_iPlayerId = -1;
+    std::atomic<bool> m_bConnected{false};
+    bool m_bFakeClient = false;
     uint64_t m_uUnauthorizedSteamID = 0;
     SteamAuthState m_eSteamAuthState = SteamAuthState::Pending;
 

@@ -105,6 +105,15 @@ internal static class EntityManager
         return ReferenceEquals(Volatile.Read(ref _bySlot[slot]), instance);
     }
 
+    internal static void ClearSymbolCaches()
+    {
+        lock (_lock)
+        {
+            _bucketBySymbol.Clear();
+            _extraSymbols.Clear();
+        }
+    }
+
     internal static string ResolveDesignerNameSymbol( nint symPtr )
     {
         if (symPtr == 0) return string.Empty;

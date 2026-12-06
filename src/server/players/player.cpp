@@ -34,7 +34,9 @@
 #include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
+#include <algorithm>
 #include <bit>
+#include <iterator>
 #include <vector>
 
 static constexpr uint64_t CBaseEntity_m_iTeamNum = SchemaFieldHash("CBaseEntity", "m_iTeamNum");
@@ -159,12 +161,33 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
     }
 }
 
+static std::atomic<bool> s_bReusableEventInUse{false};
+static CNetMessagePB<CMsgSource1LegacyGameEvent>* s_pReusableEventData = nullptr;
+
+void CleanupReusableGameEventData()
+{
+    if (!s_bReusableEventInUse.exchange(true, std::memory_order_acquire))
+    {
+        if (s_pReusableEventData)
+        {
+            delete s_pReusableEventData;
+            s_pReusableEventData = nullptr;
+        }
+        s_bReusableEventInUse.store(false, std::memory_order_release);
+    }
+}
+
 void CPlayer::EnsureCenterMessageEvent()
 {
     PROFILE_FUNCTION();
 
     if (!m_pCenterMessageEvent)
-        m_pCenterMessageEvent = g_GameEventManager.GetGameEventManager()->CreateEvent("show_survival_respawn_status", true);
+    {
+        if (auto* gem = g_GameEventManager.GetGameEventManager())
+        {
+            m_pCenterMessageEvent = gem->CreateEvent("show_survival_respawn_status", true);
+        }
+    }
 }
 
 void CPlayer::Initialize(int playerid)
@@ -172,62 +195,93 @@ void CPlayer::Initialize(int playerid)
     PROFILE_FUNCTION();
 
     m_iPlayerId = playerid;
+    m_bFakeClient = false;
     m_uUnauthorizedSteamID = 0;
     m_eSteamAuthState = SteamAuthState::Pending;
+    std::fill(std::begin(m_uListenMap), std::end(m_uListenMap), ListenOverride::Listen_Default);
+    m_uVoiceFlags = VoiceFlagValue::Speak_Normal;
+    m_bvSelfMutes = {};
+    {
+        std::lock_guard lock(m_bvBlockedTransmittingEntities.mutex);
+        m_bvBlockedTransmittingEntities.ownerSlot = playerid;
+        m_bvBlockedTransmittingEntities.UnblockAll();
+    }
+    {
+        std::lock_guard lock(m_listeningGameEventsMutex);
+        m_listeningGameEvents.ClearAll();
+    }
     m_uPressedButtons = 0;
-    m_bHasCenterDisplay.store(false, std::memory_order_relaxed);
-    m_bHasCenterMessage.store(false, std::memory_order_relaxed);
-    m_centerMenuVersion.store(0, std::memory_order_relaxed);
     m_appliedCenterMenuVersion = 0;
     m_bCenterContentDirty = false;
     m_bCenterEventNeedsInit = true;
     m_centerMessageEndTime = {};
     m_sCenterMessageText.clear();
     m_sCenterMenuScratch.clear();
-    {
-        std::lock_guard lock(m_centerMenuMutex);
-        m_sCenterMenuText.clear();
-    }
-    m_bvBlockedTransmittingEntities.ownerSlot = playerid;
     if (static_cast<uint32_t>(playerid) < 64u)
     {
         g_CustomVoicePlayerMask.fetch_and(~(1ULL << playerid), std::memory_order_release);
     }
 
     EnsureCenterMessageEvent();
+
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        m_sCenterMenuText.clear();
+        m_bHasCenterDisplay.store(false, std::memory_order_relaxed);
+        m_bHasCenterMessage.store(false, std::memory_order_relaxed);
+        m_centerMenuVersion.store(0, std::memory_order_relaxed);
+        m_bConnected.store(true, std::memory_order_release);
+    }
 }
 
 void CPlayer::Shutdown()
 {
     PROFILE_FUNCTION();
 
-    m_bvBlockedTransmittingEntities.UnblockAll();
+    {
+        std::lock_guard lock(m_centerMenuMutex);
+        m_bConnected.store(false, std::memory_order_release);
+        m_sCenterMenuText.clear();
+        m_bHasCenterDisplay.store(false, std::memory_order_release);
+        m_bHasCenterMessage.store(false, std::memory_order_release);
+        m_centerMenuVersion.store(0, std::memory_order_release);
+    }
+
+    {
+        std::lock_guard lock(m_bvBlockedTransmittingEntities.mutex);
+        m_bvBlockedTransmittingEntities.UnblockAll();
+        m_bvBlockedTransmittingEntities.ownerSlot = -1;
+    }
     if (static_cast<uint32_t>(m_iPlayerId) < 64u)
     {
         g_CustomVoicePlayerMask.fetch_and(~(1ULL << m_iPlayerId), std::memory_order_release);
     }
 
     m_iPlayerId = -1;
+    m_bFakeClient = false;
     m_uUnauthorizedSteamID = 0;
     m_eSteamAuthState = SteamAuthState::Pending;
+    std::fill(std::begin(m_uListenMap), std::end(m_uListenMap), ListenOverride::Listen_Default);
+    m_uVoiceFlags = VoiceFlagValue::Speak_Normal;
+    m_bvSelfMutes = {};
+    {
+        std::lock_guard lock(m_listeningGameEventsMutex);
+        m_listeningGameEvents.ClearAll();
+    }
     m_uPressedButtons = 0;
-    m_bHasCenterDisplay.store(false, std::memory_order_relaxed);
-    m_bHasCenterMessage.store(false, std::memory_order_relaxed);
-    m_centerMenuVersion.store(0, std::memory_order_relaxed);
     m_appliedCenterMenuVersion = 0;
     m_bCenterContentDirty = false;
     m_bCenterEventNeedsInit = true;
     m_centerMessageEndTime = {};
     m_sCenterMessageText.clear();
     m_sCenterMenuScratch.clear();
-    {
-        std::lock_guard lock(m_centerMenuMutex);
-        m_sCenterMenuText.clear();
-    }
 
     if (m_pCenterMessageEvent)
     {
-        g_GameEventManager.GetGameEventManager()->FreeEvent(m_pCenterMessageEvent);
+        if (auto* gem = g_GameEventManager.GetGameEventManager())
+        {
+            gem->FreeEvent(m_pCenterMessageEvent);
+        }
         m_pCenterMessageEvent = nullptr;
     }
 }
@@ -242,16 +296,20 @@ void CPlayer::SendMsg(MessageType type, const std::string& message, int duration
         {
             m_centerMessageEndTime = {};
             m_sCenterMessageText.clear();
-            m_bHasCenterMessage.store(false, std::memory_order_release);
             m_bCenterContentDirty = true;
-            m_bHasCenterDisplay.store(HasMenuShown(), std::memory_order_release);
+            std::lock_guard lock(m_centerMenuMutex);
+            m_bHasCenterMessage.store(false, std::memory_order_release);
+            m_bHasCenterDisplay.store(m_bConnected.load(std::memory_order_acquire) && !m_sCenterMenuText.empty(), std::memory_order_release);
         }
         else
         {
             m_centerMessageEndTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(duration);
             m_sCenterMessageText = message;
-            m_bHasCenterMessage.store(true, std::memory_order_release);
             m_bCenterContentDirty = true;
+            std::lock_guard lock(m_centerMenuMutex);
+            if (!m_bConnected.load(std::memory_order_acquire))
+                return;
+            m_bHasCenterMessage.store(true, std::memory_order_release);
             m_bHasCenterDisplay.store(true, std::memory_order_release);
         }
         return;
@@ -414,9 +472,9 @@ void CPlayer::UpdateCenterMessage()
     if (!showMenu && !showMessage)
     {
         m_centerMessageEndTime = {};
-        m_bHasCenterMessage.store(false, std::memory_order_release);
         std::lock_guard lock(m_centerMenuMutex);
-        if (m_sCenterMenuText.empty() && !m_bHasCenterMessage.load(std::memory_order_acquire))
+        m_bHasCenterMessage.store(false, std::memory_order_release);
+        if (m_sCenterMenuText.empty())
         {
             m_bHasCenterDisplay.store(false, std::memory_order_release);
         }
@@ -474,7 +532,7 @@ void CPlayer::UpdateButtons()
         return;
 
     const bool extListens = g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged);
-    const auto managedCb = g_pOnClientKeyStateChangedCallback;
+    const auto managedCb = std::atomic_ref(g_pOnClientKeyStateChangedCallback).load(std::memory_order_acquire);
     if (extListens || managedCb)
     {
         uint64_t diff = m_uPressedButtons ^ newButtons;
@@ -529,6 +587,9 @@ void CPlayer::RenderMenuCenterText(const std::string& text)
     PROFILE_FUNCTION();
 
     std::lock_guard lock(m_centerMenuMutex);
+    if (!m_bConnected.load(std::memory_order_acquire))
+        return;
+
     if (m_sCenterMenuText != text)
     {
         m_sCenterMenuText = text;
@@ -567,7 +628,7 @@ bool CPlayer::HasMenuShown()
     PROFILE_FUNCTION();
 
     std::lock_guard lock(m_centerMenuMutex);
-    return !m_sCenterMenuText.empty();
+    return m_bConnected.load(std::memory_order_acquire) && !m_sCenterMenuText.empty();
 }
 
 bool CPlayer::IsListeningGameEvent(int eventID)
@@ -600,9 +661,6 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
         if (!msg) return;
         s_pLegacyGameEventNetMsg.store(msg, std::memory_order_release);
     }
-
-    static std::atomic<bool> s_bReusableEventInUse{false};
-    static CNetMessagePB<CMsgSource1LegacyGameEvent>* s_pReusableEventData = nullptr;
 
     CNetMessagePB<CMsgSource1LegacyGameEvent>* data = nullptr;
     const bool acquiredReusable = !s_bReusableEventInUse.exchange(true, std::memory_order_acquire);

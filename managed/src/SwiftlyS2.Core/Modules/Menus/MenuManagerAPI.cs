@@ -613,10 +613,11 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
     {
         openMenus.ToList().ForEach(kvp =>
         {
+            var playerId = kvp.Key;
             var currentMenu = kvp.Value;
             while (currentMenu != null)
             {
-                var player = Core.PlayerManager.GetPlayer(kvp.Key);
+                var player = Core?.PlayerManager.GetPlayer(playerId);
                 if (player?.IsValid ?? false)
                 {
                     currentMenu.HideForPlayer(player);
@@ -624,7 +625,11 @@ internal sealed class MenuManagerAPI : IMenuManagerAPI
                 }
                 currentMenu = currentMenu.Parent.ParentMenu;
             }
-            _ = openMenus.TryRemove(kvp.Key, out _);
+            if ((uint)playerId < 64u)
+            {
+                NativePlayer.ClearCenterMenuRender(playerId);
+            }
+            _ = openMenus.TryRemove(playerId, out _);
         });
         SyncActiveHooks();
     }
