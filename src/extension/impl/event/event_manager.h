@@ -67,6 +67,7 @@ enum class ExtensionEventKind : uint8_t
 
 constexpr size_t kGameThreadEventCount = static_cast<size_t>(ExtensionEventKind::ConVarValueChanged);
 constexpr size_t kTotalExtensionEventCount = static_cast<size_t>(ExtensionEventKind::Count);
+constexpr size_t kAsyncEventCount = kTotalExtensionEventCount - kGameThreadEventCount;
 
 struct ListenerCallEntry
 {
@@ -250,6 +251,7 @@ private:
     void CollectRetiredSnapshots();
     void OnFirstListenerLocked(ExtensionEventKind kind);
     void OnLastListenerLocked(ExtensionEventKind kind);
+    void WaitAsyncDispatchBarrier(ExtensionEventKind kind);
     AsyncSnapshotPtr LoadAsyncSnapshot(ExtensionEventKind kind) const;
 
     mutable std::mutex m_Mutex;
@@ -263,10 +265,10 @@ private:
     std::atomic<uint64_t> m_QuiescentEpoch{1};
 
     mutable std::mutex m_AsyncSnapshotMutex;
-    std::array<AsyncSnapshotPtr, kTotalExtensionEventCount - kGameThreadEventCount> m_AsyncSnapshots{};
-    std::array<std::atomic<uint32_t>, kTotalExtensionEventCount - kGameThreadEventCount> m_AsyncCounts{};
-    std::array<uint64_t, kTotalExtensionEventCount - kGameThreadEventCount> m_EngineListenerIds{};
-    std::shared_mutex m_ConsoleUnloadMutex;
+    std::array<AsyncSnapshotPtr, kAsyncEventCount> m_AsyncSnapshots{};
+    std::array<std::atomic<uint32_t>, kAsyncEventCount> m_AsyncCounts{};
+    std::array<uint64_t, kAsyncEventCount> m_EngineListenerIds{};
+    std::array<std::shared_mutex, kAsyncEventCount> m_AsyncDispatchMutexes{};
 };
 
 extern ExtensionEventManager g_ExtensionEvent;

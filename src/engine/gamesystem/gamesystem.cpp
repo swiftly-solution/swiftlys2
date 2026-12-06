@@ -33,10 +33,10 @@ bool InitGameSystem()
     }
 
     auto address = reinterpret_cast<uintptr_t>(ptr) + 3;
-    const auto offset = *reinterpret_cast<uint32_t*>(address);
+    const auto offset = *reinterpret_cast<const int32_t*>(address);
     address += 4;
 
-    CBaseGameSystemFactory::SetFirstPtr(reinterpret_cast<CBaseGameSystemFactory**>(address + offset));
+    CBaseGameSystemFactory::SetFirstPtr(reinterpret_cast<CBaseGameSystemFactory**>(address + static_cast<intptr_t>(offset)));
 
     return true;
 }

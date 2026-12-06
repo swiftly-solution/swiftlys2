@@ -254,6 +254,7 @@ bool SwiftlyCore::Unload()
     g_HooksManager.Shutdown();
     g_PlayerManager.Shutdown();
     g_EntSystem.Shutdown();
+    g_ServerCommands.Shutdown();
     g_ConvarManager.Shutdown();
 
     g_ConsoleLogger.Shutdown();

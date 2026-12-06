@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared.Misc;
 
@@ -70,7 +71,9 @@ public unsafe struct KeyValues
         KeyValues* lastItem = null;
         fixed (KeyValues* ptr = &this)
         {
-            for (var current = ptr != null ? SubKeyValue : null; current != null; current = current->PeerKeyValue)
+            if (ptr == null) return null;
+
+            for (var current = ptr->DataType == KeyValuesDataType.TYPE_NONE ? ptr->SubKeyValue : null; current != null; current = current->PeerKeyValue)
             {
                 lastItem = current;
                 if (current->KeyNameCaseSensitive == keyName.Hash)
@@ -82,21 +85,29 @@ public unsafe struct KeyValues
 
         if (create)
         {
-            var item = new KeyValues();
-            item.SetName(keyName.Value);
+            var item = (KeyValues*)NativeAllocator.Alloc((ulong)sizeof(KeyValues));
+            if (item == null) return null;
+
+            *item = default;
+            item->KVSystem = KVSystem;
+            item->KeyNameCaseSensitive = (int)keyName.Hash;
+            item->PeerKeyValue = null;
 
             if (lastItem == null)
             {
-                SubKeyValue = &item;
+                fixed (KeyValues* ptr = &this)
+                {
+                    FreeOwnedString(ptr);
+                }
+                SubKeyValue = item;
             }
             else
             {
-                lastItem->PeerKeyValue = &item;
+                lastItem->PeerKeyValue = item;
             }
-            item.PeerKeyValue = null;
 
             DataType = KeyValuesDataType.TYPE_NONE;
-            return &item;
+            return item;
         }
 
         return null;
@@ -132,11 +143,14 @@ public unsafe struct KeyValues
     public string GetString( string keyName, string defaultValue = "" )
     {
         var key = FindKey(keyName);
-        return key == null || key->DataType != KeyValuesDataType.TYPE_STRING
-            ? defaultValue
-            : key->AllocatedExternalMemory
-            ? key->StringValue == nint.Zero ? string.Empty : Marshal.PtrToStringUTF8(key->StringValue)!
-            : Marshal.PtrToStringUTF8((nint)key)!;
+        if (key == null || key->DataType != KeyValuesDataType.TYPE_STRING)
+        {
+            return defaultValue;
+        }
+
+        return key->StringValue == nint.Zero
+            ? string.Empty
+            : Marshal.PtrToStringUTF8(key->StringValue) ?? string.Empty;
     }
 
     public nint GetPtr( string keyName, nint defaultValue = 0 )
@@ -186,13 +200,36 @@ public unsafe struct KeyValues
         }
     }
 
+    private static void FreeOwnedString( KeyValues* key )
+    {
+        if (key->DataType == KeyValuesDataType.TYPE_STRING && key->AllocatedExternalMemory)
+        {
+            if (key->StringValue != nint.Zero)
+            {
+                NativeAllocator.Free(key->StringValue);
+            }
+            key->StringValue = nint.Zero;
+            key->AllocatedExternalMemory = false;
+        }
+    }
+
     public void SetString( string keyName, string value )
     {
         var key = FindKey(keyName, true);
         if (key == null) return;
 
+        var text = value ?? string.Empty;
+        var byteCount = Encoding.UTF8.GetByteCount(text);
+        var buffer = NativeAllocator.Alloc((ulong)(byteCount + 1));
+        if (buffer == nint.Zero) return;
+
+        var span = new Span<byte>(buffer.ToPointer(), byteCount + 1);
+        _ = Encoding.UTF8.GetBytes(text, span);
+        span[byteCount] = 0;
+
+        FreeOwnedString(key);
         key->DataType = KeyValuesDataType.TYPE_STRING;
-        key->StringValue = StringPool.Allocate(value);
+        key->StringValue = buffer;
         key->AllocatedExternalMemory = true;
     }
 
@@ -201,6 +238,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
+        FreeOwnedString(key);
         key->DataType = KeyValuesDataType.TYPE_INT;
         key->IntegerValue = value;
     }
@@ -210,6 +248,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
+        FreeOwnedString(key);
         key->DataType = KeyValuesDataType.TYPE_FLOAT;
         key->FloatValue = value;
     }
@@ -224,6 +263,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
+        FreeOwnedString(key);
         key->DataType = KeyValuesDataType.TYPE_PTR;
         key->PointerValue = value;
     }
@@ -233,6 +273,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
+        FreeOwnedString(key);
         key->DataType = KeyValuesDataType.TYPE_COLOR;
         key->ColorValue = value;
     }

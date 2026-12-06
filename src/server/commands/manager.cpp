@@ -82,12 +82,12 @@ bool CServerCommands::ResolveCommandName(std::string& commandName)
     PROFILE_FUNCTION();
 
     auto command = m_commands.find(commandName);
-    if (command != m_commands.end() && command->second)
+    if (command != m_commands.end() && command->second && command->second->command)
         return true;
 
     commandName.insert(0, "sw_");
     command = m_commands.find(commandName);
-    if (command != m_commands.end() && command->second)
+    if (command != m_commands.end() && command->second && command->second->command)
         return true;
 
     commandName.erase(0, 3);
@@ -223,23 +223,42 @@ uint64_t CServerCommands::RegisterCommand(std::string commandName, bool register
         return 0;
     }
 
-    char* helpCopy = strdup(helpText.c_str());
-    std::unique_ptr<ConCommand> conCommand(new ConCommand(commandName.c_str(), CommandsCallback, helpCopy, CVarFlags::CLIENT_CAN_EXECUTE | CVarFlags::LINKED_CONCOMMAND));
+    auto entry = std::make_unique<RegisteredCommandEntry>();
+    entry->name = commandName;
+    entry->help = std::move(helpText);
+    entry->command = std::make_unique<ConCommand>(entry->name.c_str(), CommandsCallback, entry->help.c_str(), CVarFlags::CLIENT_CAN_EXECUTE | CVarFlags::LINKED_CONCOMMAND);
+    entry->command->RemoveFlags(CVarFlags::SERVER_CAN_EXECUTE);
 
-    if (conCommand)
-        conCommand->RemoveFlags(CVarFlags::SERVER_CAN_EXECUTE);
-
-    std::lock_guard lock(m_mtxCommands);
-    if (!conCommand)
     {
-        free(helpCopy);
-        m_commandNames.erase(commandId);
-        m_commands.erase(commandName);
-        return 0;
+        std::lock_guard lock(m_mtxCommands);
+        auto it = m_commands.find(commandName);
+        if (it != m_commands.end())
+        {
+            it->second = std::move(entry);
+            return commandId;
+        }
     }
+    return 0;
+}
 
-    m_commands.find(commandName)->second = conCommand.release();
-    return commandId;
+void CServerCommands::Shutdown()
+{
+    PROFILE_FUNCTION();
+
+    std::vector<std::unique_ptr<RegisteredCommandEntry>> entries;
+    {
+        std::lock_guard lock(m_mtxCommands);
+        entries.reserve(m_commands.size());
+        for (auto& [name, entry] : m_commands)
+        {
+            if (entry)
+                entries.push_back(std::move(entry));
+        }
+        m_commands.clear();
+        m_commandNames.clear();
+    }
+    // Destroy ConCommands outside m_mtxCommands while name/help remain alive until after ~ConCommand().
+    entries.clear();
 }
 
 void CServerCommands::SetCommandHandler(CommandHandler handler)
@@ -253,7 +272,7 @@ void CServerCommands::UnregisterCommand(uint64_t commandId)
 {
     PROFILE_FUNCTION();
 
-    ConCommand* command = nullptr;
+    std::unique_ptr<RegisteredCommandEntry> entry;
     std::string commandName;
     {
         std::lock_guard lock(m_mtxCommands);
@@ -264,13 +283,12 @@ void CServerCommands::UnregisterCommand(uint64_t commandId)
         auto commandIt = m_commands.find(commandName);
         if (commandIt != m_commands.end())
         {
-            command = commandIt->second;
-            commandIt->second = nullptr;
+            entry = std::move(commandIt->second);
         }
         m_commandNames.erase(nameIt);
     }
 
-    delete command;
+    entry.reset();
     std::lock_guard lock(m_mtxCommands);
     m_commands.erase(commandName);
 }
@@ -299,7 +317,7 @@ uint64_t CServerCommands::RegisterAlias(std::string aliasCommand, std::string co
             return 0;
         }
 
-        helpText = m_commands.find(commandName)->second->GetHelpText();
+        helpText = m_commands.find(commandName)->second->help;
     }
 
     return RegisterCommand(aliasCommand, registerRaw, helpText);

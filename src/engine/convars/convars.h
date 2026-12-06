@@ -20,6 +20,7 @@
 #define src_engine_convars_convars_h
 
 #include <atomic>
+#include <deque>
 #include <functional>
 #include <map>
 #include <mutex>
@@ -108,8 +109,15 @@ private:
     int m_lastQueryCallbackId = 0;
     std::map<int, std::function<void(int, std::string, std::string)>> m_queryCallbacks;
 
+    struct OwnedConvarStrings
+    {
+        std::string name;
+        std::string help;
+    };
+
     std::mutex m_mtxConvars;
     ankerl::unordered_dense::segmented_map<std::string, ConVarRefAbstract, ConvarNameHash, std::equal_to<>> m_convarRefs;
+    std::deque<OwnedConvarStrings> m_ownedConvarStrings;
 
     std::atomic<INetworkMessageInternal*> m_pGetCvarNetMsg{nullptr};
     std::atomic<INetworkMessageInternal*> m_pSetConVarNetMsg{nullptr};

@@ -636,8 +636,6 @@ void Bridge_NetMessages_Clear(void* pmsg)
     msg->Clear();
 }
 
-extern bool bypassPostEventAbstractHook;
-
 void Bridge_NetMessages_SendMessageToPlayers(void* pmsg, int msgid, uint64_t playermask)
 {
     PROFILE_FUNCTION();
@@ -649,7 +647,7 @@ void Bridge_NetMessages_SendMessageToPlayers(void* pmsg, int msgid, uint64_t pla
         return;
     }
 
-    bypassPostEventAbstractHook = true;
+    ScopedBypassPostEventAbstractHook bypass;
 
     CRecipientFilter filter;
     auto& recipients = filter.GetRecipients();
@@ -659,8 +657,6 @@ void Bridge_NetMessages_SendMessageToPlayers(void* pmsg, int msgid, uint64_t pla
     *(uint64_t*)(recipients.Base()) = playermask;
 
     g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
-
-    bypassPostEventAbstractHook = false;
 }
 
 void Bridge_NetMessages_RegisterMessageHook(int hookType, int messageid)

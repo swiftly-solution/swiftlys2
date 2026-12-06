@@ -22,6 +22,7 @@
 #include <public/tier0/utlstring.h>
 #include <scripting/scripting.h>
 
+#include <mutex>
 #include <optional>
 
 using QueryClientCvarCallback = void (*)(int, const char*, const char*);
@@ -29,6 +30,48 @@ using GlobalChangeListenerCallback = void (*)(const char*, int, const char*, con
 using ConvarNameCallback = void (*)(const char*);
 
 extern bool bypassConvarCallbacks;
+
+static std::mutex s_bypassConvarCallbacksMutex;
+static int s_bypassConvarCallbacksDepth = 0;
+
+struct ScopedBypassConvarCallbacks
+{
+    ScopedBypassConvarCallbacks() noexcept
+    {
+        std::lock_guard<std::mutex> lock(s_bypassConvarCallbacksMutex);
+        if (++s_bypassConvarCallbacksDepth == 1)
+            bypassConvarCallbacks = true;
+    }
+
+    ~ScopedBypassConvarCallbacks() noexcept
+    {
+        std::lock_guard<std::mutex> lock(s_bypassConvarCallbacksMutex);
+        if (--s_bypassConvarCallbacksDepth == 0)
+            bypassConvarCallbacks = false;
+    }
+
+    ScopedBypassConvarCallbacks(const ScopedBypassConvarCallbacks&) = delete;
+    ScopedBypassConvarCallbacks& operator=(const ScopedBypassConvarCallbacks&) = delete;
+};
+
+struct ScopedCVValue
+{
+    CVarTypeTraits* traits;
+    CVValue_t value;
+
+    explicit ScopedCVValue(CVarTypeTraits* t) : traits(t)
+    {
+        traits->Construct(&value);
+    }
+
+    ~ScopedCVValue()
+    {
+        traits->Destruct(&value);
+    }
+
+    ScopedCVValue(const ScopedCVValue&) = delete;
+    ScopedCVValue& operator=(const ScopedCVValue&) = delete;
+};
 
 ConVarRefAbstract& GetConVarRef(const char* cvarName)
 {
@@ -103,7 +146,7 @@ void Bridge_Convars_CreateConvar(const char* convarName, int cvarType, uint64_t 
     PROFILE_FUNCTION();
 
     auto type = static_cast<EConVarType>(cvarType);
-    if (!defaultValue) return;
+    if (!convarName || !defaultValue) return;
 
     std::optional<ConvarValue> minValueOptional;
     std::optional<ConvarValue> maxValueOptional;
@@ -248,22 +291,17 @@ void Bridge_Convars_SetValueInternalPtr(const char* cvarName, void* value)
 {
     PROFILE_FUNCTION();
 
-    bypassConvarCallbacks = true;
+    ScopedBypassConvarCallbacks bypass;
     auto& cvar = GetConVarRef(cvarName);
     cvar.SetValueInternal(0, static_cast<CVValue_t*>(value));
-    bypassConvarCallbacks = false;
 }
 
 bool Bridge_Convars_SetValueAsString(const char* cvarName, const char* value)
 {
     PROFILE_FUNCTION();
 
-    bypassConvarCallbacks = true;
     auto& cvar = GetConVarRef(cvarName);
-    bool result = cvar.SetString(CUtlString(value), CSplitScreenSlot(0));
-    bypassConvarCallbacks = false;
-
-    return result;
+    return cvar.SetString(CUtlString(value), CSplitScreenSlot(0));
 }
 
 char* Bridge_Convars_GetValueAsString(int* size, const char* cvarName)
@@ -353,10 +391,20 @@ void Bridge_Convars_SetValueInternalAsString(const char* cvarName, const char* v
 {
     PROFILE_FUNCTION();
 
+    if (!cvarName || !value) return;
+
     auto& cvar = GetConVarRef(cvarName);
-    CVValue_t v;
-    cvar.GetConVarData()->TypeTraits()->StringToValue(value, &v);
-    cvar.SetValueInternal(0, &v);
+    if (!cvar.IsValidRef() || !cvar.IsConVarDataValid()) return;
+
+    auto* traits = cvar.GetConVarData()->TypeTraits();
+    if (!traits) return;
+
+    ScopedCVValue v(traits);
+    if (traits->StringToValue(value, &v.value))
+    {
+        ScopedBypassConvarCallbacks bypass;
+        cvar.SetValueInternal(0, &v.value);
+    }
 }
 
 void* Bridge_Convars_FindConvarRef(const char* convarName, int* outType, void** outValuePtr)
@@ -389,9 +437,8 @@ void Bridge_Convars_SetValueInternalByRef(void* cvarRef, void* value)
     PROFILE_FUNCTION();
 
     if (!cvarRef) return;
-    bypassConvarCallbacks = true;
+    ScopedBypassConvarCallbacks bypass;
     static_cast<ConVarRefAbstract*>(cvarRef)->SetValueInternal(0, static_cast<CVValue_t*>(value));
-    bypassConvarCallbacks = false;
 }
 
 uint64_t Bridge_Convars_GetFlagsByRef(void* cvarRef)
@@ -447,10 +494,7 @@ bool Bridge_Convars_SetValueAsStringByRef(void* cvarRef, const char* value)
     PROFILE_FUNCTION();
 
     if (!cvarRef) return false;
-    bypassConvarCallbacks = true;
-    bool result = static_cast<ConVarRefAbstract*>(cvarRef)->SetString(CUtlString(value), CSplitScreenSlot(0));
-    bypassConvarCallbacks = false;
-    return result;
+    return static_cast<ConVarRefAbstract*>(cvarRef)->SetString(CUtlString(value), CSplitScreenSlot(0));
 }
 
 char* Bridge_Convars_GetValueAsStringByRef(int* size, void* cvarRef)
@@ -467,11 +511,19 @@ void Bridge_Convars_SetValueInternalAsStringByRef(void* cvarRef, const char* val
 {
     PROFILE_FUNCTION();
 
-    if (!cvarRef) return;
+    if (!cvarRef || !value) return;
     auto* cvar = static_cast<ConVarRefAbstract*>(cvarRef);
-    CVValue_t v;
-    cvar->GetConVarData()->TypeTraits()->StringToValue(value, &v);
-    cvar->SetValueInternal(0, &v);
+    if (!cvar->IsValidRef() || !cvar->IsConVarDataValid()) return;
+
+    auto* traits = cvar->GetConVarData()->TypeTraits();
+    if (!traits) return;
+
+    ScopedCVValue v(traits);
+    if (traits->StringToValue(value, &v.value))
+    {
+        ScopedBypassConvarCallbacks bypass;
+        cvar->SetValueInternal(0, &v.value);
+    }
 }
 
 void Bridge_Convars_ReplicateConvar(const char* cvarName, const char* value, uint64_t playerMask)

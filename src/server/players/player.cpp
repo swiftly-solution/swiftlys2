@@ -32,6 +32,7 @@
 #include <public/engine2/serversideclient.h>
 #include <public/engine2/networkgameserverbase.h>
 #include <extension/impl/event/event_manager.h>
+#include <network/netmessages/netmessages.h>
 #include <scripting/engine/events.h>
 
 #include <algorithm>
@@ -88,8 +89,6 @@ static const PlayerSchemaOffsets& GetPlayerOffsets() noexcept
     }
     return s_PlayerOffsets;
 }
-
-extern bool bypassPostEventAbstractHook;
 
 static void* GetHandleEntityAtOffset(void* owner, int32_t offset) noexcept
 {
@@ -154,9 +153,10 @@ void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& 
         pmsg->set_dest(static_cast<int>(type));
         pmsg->add_param(part);
 
-        bypassPostEventAbstractHook = true;
-        g_pGameEventSystem->PostEventAbstract(-1, false, filter, netmsg, pmsg, 0);
-        bypassPostEventAbstractHook = false;
+        {
+            ScopedBypassPostEventAbstractHook bypass;
+            g_pGameEventSystem->PostEventAbstract(-1, false, filter, netmsg, pmsg, 0);
+        }
         delete pmsg;
     }
 }
@@ -684,10 +684,11 @@ void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask)
     CRecipientFilter filter;
     *reinterpret_cast<uint64_t*>(const_cast<uint32_t*>(filter.GetRecipients().Base())) = playerMask;
 
-    bypassPostEventAbstractHook = true;
-    g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
-    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
-    bypassPostEventAbstractHook = false;
+    {
+        ScopedBypassPostEventAbstractHook bypass;
+        g_GameEventManager.GetGameEventManager()->SerializeEvent(event, data);
+        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, msg, data, 0);
+    }
 
     if (acquiredReusable)
     {

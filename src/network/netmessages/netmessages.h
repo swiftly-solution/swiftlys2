@@ -66,4 +66,16 @@ private:
 
 extern CNetMessages g_NetMessages;
 
+[[nodiscard]] bool IsPostEventAbstractHookBypassed() noexcept;
+
+class ScopedBypassPostEventAbstractHook
+{
+public:
+    ScopedBypassPostEventAbstractHook() noexcept;
+    ~ScopedBypassPostEventAbstractHook() noexcept;
+
+    ScopedBypassPostEventAbstractHook(const ScopedBypassPostEventAbstractHook&) = delete;
+    ScopedBypassPostEventAbstractHook& operator=(const ScopedBypassPostEventAbstractHook&) = delete;
+};
+
 #endif

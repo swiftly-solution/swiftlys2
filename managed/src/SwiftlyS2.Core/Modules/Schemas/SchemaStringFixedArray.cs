@@ -1,4 +1,3 @@
-using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Shared.Schemas;
 
 namespace SwiftlyS2.Core.Schemas;
@@ -7,10 +6,14 @@ internal class SchemaStringFixedArray( nint handle, ulong hash, int elementCount
 {
     public new string this[int index] {
         get {
-            return Schema.GetString(base[index].Read<nint>());
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, ElementCount);
+            return Schema.GetString(base[index]);
         }
         set {
-            Schema.SetString(base[index], 0, value);
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, ElementCount);
+            Schema.SetString(_Handle, (nint)index * ElementSize, value);
         }
     }
 }

@@ -41,23 +41,28 @@ internal class HookManager
 
         protected override void ClearCache()
         {
-            cachedNextDelegate = null;
+            Volatile.Write(ref cachedNextDelegate, null);
         }
 
         public override void WarmOriginal( nint originalPtr )
         {
             if (originalPtr != nint.Zero)
             {
-                cachedNextDelegate = DelegateCache<TDelegate>.Get(originalPtr);
+                Volatile.Write(ref cachedNextDelegate, DelegateCache<TDelegate>.Get(originalPtr));
             }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private TDelegate ResolveOriginalSlow( HookChain chain )
         {
-            var resolved = DelegateCache<TDelegate>.Get(chain.OriginalFunctionAddress);
-            cachedNextDelegate = resolved;
-            return resolved;
+            var origAddr = chain.Hooked ? chain.OriginalFunctionAddress : nint.Zero;
+            if (origAddr != nint.Zero)
+            {
+                return DelegateCache<TDelegate>.Get(origAddr);
+            }
+
+            // Re-entrant hook removal detached the detour before next() ran: invoke the unhooked target directly.
+            return DelegateCache<TDelegate>.Get(chain.FunctionAddress);
         }
 
         public override void Build( HookNode? nextNode, HookChain chain )
@@ -69,11 +74,11 @@ internal class HookManager
             {
                 if (nextNode.BuiltDelegate is TDelegate typedNext)
                 {
-                    cachedNextDelegate = typedNext;
+                    Volatile.Write(ref cachedNextDelegate, typedNext);
                 }
                 else if (TryRebindManagedDelegate(nextNode.BuiltDelegate!, out var rebound))
                 {
-                    cachedNextDelegate = rebound;
+                    Volatile.Write(ref cachedNextDelegate, rebound);
                 }
                 else
                 {
@@ -81,15 +86,15 @@ internal class HookManager
                     {
                         nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
                     }
-                    cachedNextDelegate = CreateCalliBridge(nextNode.BuiltPointer);
+                    Volatile.Write(ref cachedNextDelegate, CreateCalliBridge(nextNode.BuiltPointer));
                 }
 
-                var directTarget = cachedNextDelegate!;
+                var directTarget = Volatile.Read(ref cachedNextDelegate)!;
                 nextGetter = () => directTarget;
             }
             else
             {
-                nextGetter = () => cachedNextDelegate ?? ResolveOriginalSlow(chain);
+                nextGetter = () => Volatile.Read(ref cachedNextDelegate) ?? ResolveOriginalSlow(chain);
             }
 
             BuiltDelegate = CallbackBuilder(nextGetter);
@@ -113,14 +118,98 @@ internal class HookManager
             return false;
         }
 
+        private static bool IsBlittableValueType( Type type )
+        {
+            if (type.IsPointer || type.IsEnum || type == typeof(nint) || type == typeof(nuint))
+            {
+                return true;
+            }
+
+            if (type.IsPrimitive)
+            {
+                return type != typeof(bool) && type != typeof(char);
+            }
+
+            if (!type.IsValueType || type.IsGenericTypeDefinition)
+            {
+                return false;
+            }
+
+            foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+            {
+                if (!IsBlittableValueType(field.FieldType))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static Type GetUnmanagedBoolType( ParameterInfo parameter )
+        {
+            return parameter.GetCustomAttribute<MarshalAsAttribute>()?.Value switch {
+                UnmanagedType.I1 or UnmanagedType.U1 => typeof(byte),
+                UnmanagedType.VariantBool => typeof(short),
+                _ => typeof(int),
+            };
+        }
+
         private static TDelegate CreateCalliBridge( nint targetPtr )
         {
             var invoke = typeof(TDelegate).GetMethod("Invoke")!;
             var parms = invoke.GetParameters();
-            var paramTypes = new Type[parms.Length];
+            var managedParamTypes = new Type[parms.Length];
+            var calliParamTypes = new Type[parms.Length];
+
             for (var i = 0; i < parms.Length; i++)
             {
-                paramTypes[i] = parms[i].ParameterType;
+                var paramType = parms[i].ParameterType;
+                managedParamTypes[i] = paramType;
+
+                if (paramType == typeof(bool))
+                {
+                    calliParamTypes[i] = GetUnmanagedBoolType(parms[i]);
+                }
+                else if (paramType.IsByRef)
+                {
+                    var elemType = paramType.GetElementType()!;
+                    if (!IsBlittableValueType(elemType))
+                    {
+                        throw new NotSupportedException(
+                            $"Cannot bridge incompatible hook delegate '{typeof(TDelegate).Name}' across non-blittable byref parameter '{parms[i].Name}' ({elemType.Name}).");
+                    }
+                    calliParamTypes[i] = typeof(nint);
+                }
+                else if (IsBlittableValueType(paramType))
+                {
+                    calliParamTypes[i] = paramType;
+                }
+                else
+                {
+                    throw new NotSupportedException(
+                        $"Cannot bridge incompatible hook delegate '{typeof(TDelegate).Name}' across non-blittable parameter '{parms[i].Name}' ({paramType.Name}).");
+                }
+            }
+
+            var managedReturnType = invoke.ReturnType;
+            Type calliReturnType;
+            if (managedReturnType == typeof(void))
+            {
+                calliReturnType = typeof(void);
+            }
+            else if (managedReturnType == typeof(bool))
+            {
+                calliReturnType = GetUnmanagedBoolType(invoke.ReturnParameter);
+            }
+            else if (IsBlittableValueType(managedReturnType))
+            {
+                calliReturnType = managedReturnType;
+            }
+            else
+            {
+                throw new NotSupportedException(
+                    $"Cannot bridge incompatible hook delegate '{typeof(TDelegate).Name}' across non-blittable return type '{managedReturnType.Name}'.");
             }
 
             var attr = typeof(TDelegate).GetCustomAttribute<UnmanagedFunctionPointerAttribute>();
@@ -128,19 +217,49 @@ internal class HookManager
 
             var dm = new DynamicMethod(
                 "SwHookCalliBridge",
-                invoke.ReturnType,
-                paramTypes,
+                managedReturnType,
+                managedParamTypes,
                 typeof(HookManager).Module,
                 skipVisibility: true);
 
             var il = dm.GetILGenerator();
-            for (var i = 0; i < paramTypes.Length; i++)
+            for (var i = 0; i < parms.Length; i++)
             {
-                il.Emit(OpCodes.Ldarg, i);
+                var paramType = managedParamTypes[i];
+                if (paramType == typeof(bool))
+                {
+                    il.Emit(OpCodes.Ldarg, i);
+                    il.Emit(OpCodes.Ldc_I4_0);
+                    il.Emit(OpCodes.Cgt_Un);
+                    if (calliParamTypes[i] == typeof(short))
+                    {
+                        il.Emit(OpCodes.Neg);
+                    }
+                }
+                else if (paramType.IsByRef)
+                {
+                    var pinnedLocal = il.DeclareLocal(paramType, pinned: true);
+                    il.Emit(OpCodes.Ldarg, i);
+                    il.Emit(OpCodes.Stloc, pinnedLocal);
+                    il.Emit(OpCodes.Ldloc, pinnedLocal);
+                    il.Emit(OpCodes.Conv_I);
+                }
+                else
+                {
+                    il.Emit(OpCodes.Ldarg, i);
+                }
             }
+
             il.Emit(OpCodes.Ldc_I8, (long)targetPtr);
             il.Emit(OpCodes.Conv_I);
-            il.EmitCalli(OpCodes.Calli, callConv, invoke.ReturnType, paramTypes);
+            il.EmitCalli(OpCodes.Calli, callConv, calliReturnType, calliParamTypes);
+
+            if (managedReturnType == typeof(bool))
+            {
+                il.Emit(OpCodes.Ldc_I4_0);
+                il.Emit(OpCodes.Cgt_Un);
+            }
+
             il.Emit(OpCodes.Ret);
 
             return dm.CreateDelegate<TDelegate>();
@@ -156,11 +275,26 @@ internal class HookManager
 
     private class HookChain
     {
-        public bool Hooked { get; set; } = false;
+        private bool hooked;
+        private nint originalFunctionAddress;
+
+        public bool Hooked
+        {
+            get => Volatile.Read(ref hooked);
+            set => Volatile.Write(ref hooked, value);
+        }
+
         public required nint FunctionAddress { get; set; }
         public nint HookHandle { get; set; }
-        public nint OriginalFunctionAddress { get; set; }
+
+        public nint OriginalFunctionAddress
+        {
+            get => Volatile.Read(ref originalFunctionAddress);
+            set => Volatile.Write(ref originalFunctionAddress, value);
+        }
+
         public Delegate? EntryDelegate { get; set; }
+        public List<Delegate>? ActiveDelegates { get; set; }
         public List<HookNode> Nodes { get; } = [];
     }
 
@@ -190,9 +324,14 @@ internal class HookManager
 
     public nint GetOriginal( nint functionAddress )
     {
-        return chains.TryGetValue(functionAddress, out var chain)
-            ? (!chain.Hooked ? functionAddress : chain.OriginalFunctionAddress)
-            : nint.Zero;
+        if (!chains.TryGetValue(functionAddress, out var chain))
+            return nint.Zero;
+
+        if (!chain.Hooked)
+            return functionAddress;
+
+        var orig = chain.OriginalFunctionAddress;
+        return orig != nint.Zero ? orig : functionAddress;
     }
 
     public Guid AddMidHook( nint address, MidHookDelegate callback )
@@ -335,21 +474,30 @@ internal class HookManager
         {
             foreach (var chain in chains.Values)
             {
-                if (chain.Nodes.RemoveAll(n => nodeIds.Contains(n.Id)) == 0)
+                List<HookNode>? removed = null;
+                for (var i = chain.Nodes.Count - 1; i >= 0; i--)
+                {
+                    if (nodeIds.Contains(chain.Nodes[i].Id))
+                    {
+                        (removed ??= []).Add(chain.Nodes[i]);
+                        chain.Nodes.RemoveAt(i);
+                    }
+                }
+
+                if (removed is null)
                     continue;
 
-                RebuildChain(chain);
+                RebuildChain(chain, removed);
             }
         }
     }
 
-    private static void RebuildChain( HookChain chain )
+    private static void RebuildChain( HookChain chain, List<HookNode>? removedNodes = null )
     {
-        for (var i = 0; i < chain.Nodes.Count; i++)
-        {
-            chain.Nodes[i].Reset();
-        }
-        chain.EntryDelegate = null;
+        var oldRoots = chain.ActiveDelegates;
+        var oldEntry = chain.EntryDelegate;
+
+        chain.Hooked = false;
         chain.OriginalFunctionAddress = 0;
 
         if (chain.HookHandle != 0)
@@ -357,7 +505,25 @@ internal class HookManager
             NativeHooks.DeallocateHook(chain.HookHandle);
             chain.HookHandle = 0;
         }
-        chain.Hooked = false;
+
+        // Keep prior entry and chained delegates rooted until SafetyHook has detached the live detour.
+        GC.KeepAlive(oldRoots);
+        GC.KeepAlive(oldEntry);
+
+        chain.ActiveDelegates = null;
+        chain.EntryDelegate = null;
+
+        for (var i = 0; i < chain.Nodes.Count; i++)
+        {
+            chain.Nodes[i].Reset();
+        }
+        if (removedNodes is not null)
+        {
+            for (var i = 0; i < removedNodes.Count; i++)
+            {
+                removedNodes[i].Reset();
+            }
+        }
 
         var count = chain.Nodes.Count;
         if (count == 0)
@@ -368,37 +534,54 @@ internal class HookManager
         try
         {
             // Build from tail (calls C++ original) back to head (entered from single native SafetyHook detour).
+            var newRoots = new List<Delegate>(count);
             for (var i = count - 1; i >= 0; i--)
             {
                 var nextNode = (i + 1 < count) ? chain.Nodes[i + 1] : null;
                 chain.Nodes[i].Build(nextNode, chain);
+                newRoots.Add(chain.Nodes[i].BuiltDelegate!);
             }
 
             var head = chain.Nodes[0];
+            chain.ActiveDelegates = newRoots;
             chain.EntryDelegate = head.BuiltDelegate;
             head.BuiltPointer = Marshal.GetFunctionPointerForDelegate(head.BuiltDelegate!);
 
             chain.HookHandle = NativeHooks.AllocateHook();
             NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, head.BuiltPointer);
-            chain.OriginalFunctionAddress = NativeHooks.GetHookOriginal(chain.HookHandle);
-            chain.Nodes[count - 1].WarmOriginal(chain.OriginalFunctionAddress);
+            var origAddr = NativeHooks.GetHookOriginal(chain.HookHandle);
+            if (origAddr == nint.Zero)
+            {
+                throw new InvalidOperationException($"Failed to obtain original trampoline address for hook at 0x{chain.FunctionAddress:X}.");
+            }
+
+            chain.OriginalFunctionAddress = origAddr;
+            chain.Nodes[count - 1].WarmOriginal(origAddr);
             NativeHooks.EnableHook(chain.HookHandle);
             chain.Hooked = true;
         }
         catch
         {
-            for (var i = 0; i < chain.Nodes.Count; i++)
-            {
-                chain.Nodes[i].Reset();
-            }
-            chain.EntryDelegate = null;
+            var failedRoots = chain.ActiveDelegates;
+            var failedEntry = chain.EntryDelegate;
+
+            chain.Hooked = false;
             chain.OriginalFunctionAddress = 0;
             if (chain.HookHandle != 0)
             {
                 NativeHooks.DeallocateHook(chain.HookHandle);
                 chain.HookHandle = 0;
             }
-            chain.Hooked = false;
+
+            GC.KeepAlive(failedRoots);
+            GC.KeepAlive(failedEntry);
+
+            chain.ActiveDelegates = null;
+            chain.EntryDelegate = null;
+            for (var i = 0; i < chain.Nodes.Count; i++)
+            {
+                chain.Nodes[i].Reset();
+            }
             throw;
         }
     }

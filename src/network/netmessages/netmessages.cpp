@@ -38,7 +38,22 @@
 
 static constexpr uintptr_t kProtoToNetMessageOffset = 48;
 
-bool bypassPostEventAbstractHook = false;
+static thread_local int tl_bypassPostEventAbstractHookDepth = 0;
+
+bool IsPostEventAbstractHookBypassed() noexcept
+{
+    return tl_bypassPostEventAbstractHookDepth > 0;
+}
+
+ScopedBypassPostEventAbstractHook::ScopedBypassPostEventAbstractHook() noexcept
+{
+    ++tl_bypassPostEventAbstractHookDepth;
+}
+
+ScopedBypassPostEventAbstractHook::~ScopedBypassPostEventAbstractHook() noexcept
+{
+    --tl_bypassPostEventAbstractHookDepth;
+}
 
 static std::function<int(uint64_t*, int, void*)> g_fnServerMessageSendHandler;
 static std::function<int(int, int, void*)> g_fnClientMessageSendHandler;
@@ -174,7 +189,7 @@ static void PostEventAbstractHook(void* _this, CSplitScreenSlot nSlot, bool bLoc
 {
     PROFILE_FUNCTION();
 
-    if (!bypassPostEventAbstractHook && g_NetMessages.HasAnyHooks(NetMessageHook_Server) && pEvent && g_fnServerMessageSendHandler) [[unlikely]]
+    if (!IsPostEventAbstractHookBypassed() && g_NetMessages.HasAnyHooks(NetMessageHook_Server) && clients && pEvent && pData && g_fnServerMessageSendHandler) [[unlikely]]
     {
         int msgid = pEvent->m_MessageId;
         if (g_NetMessages.IsMessageRegistered(NetMessageHook_Server, msgid))
