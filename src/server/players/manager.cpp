@@ -113,7 +113,8 @@ void CPlayerManager::CleanupStaleFakePlayers()
         if (!player.IsConnected() || !player.IsFakeClient())
             continue;
 
-        if (g_pGameEngine->GetPlayerUserId(CPlayerSlot(slot)).Get() >= 0)
+        const auto uid = g_pGameEngine->GetPlayerUserId(CPlayerSlot(slot));
+        if (uid != CPlayerUserId(-1))
             continue;
 
         g_ExtensionEvent.DispatchGameVoid(
