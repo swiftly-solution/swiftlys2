@@ -11,9 +11,9 @@ internal class PermissionManager : IPermissionManager
 {
     private Dictionary<ulong, HashSet<string>> _playerPermissions = [];
     private readonly Dictionary<ulong, HashSet<string>> _temporaryPlayerPermissions = [];
-    private Dictionary<string, List<string>> _subPermissions = [];
-    private readonly Dictionary<string, HashSet<string>> _temporarySubPermissions = [];
-    private List<string> _defaultPermissions = [];
+    private Dictionary<string, string[]> _subPermissions = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, HashSet<string>> _temporarySubPermissions = new(StringComparer.Ordinal);
+    private string[] _defaultPermissions = [];
     private volatile CacheState _cache = new(CreateCustomPlayersMap());
     private readonly Lock _lock = new();
 
@@ -46,22 +46,39 @@ internal class PermissionManager : IPermissionManager
     {
         lock (_lock)
         {
+            var seenPlayers = new HashSet<ulong>(config.Players.Count);
             var nextPlayers = new Dictionary<ulong, HashSet<string>>(config.Players.Count);
             foreach (var (key, perms) in config.Players)
             {
                 var playerId = ulong.Parse(key);
+                if (!seenPlayers.Add(playerId))
+                {
+                    throw new ArgumentException($"An item with the same key has already been added. Key: {playerId}", nameof(config));
+                }
+
                 if (perms.Count > 0)
                 {
                     nextPlayers[playerId] = new HashSet<string>(perms);
                 }
             }
 
-            _defaultPermissions = config.PermissionGroups.TryGetValue("__default", out var value) ? value : [];
-            _playerPermissions = nextPlayers;
-            _subPermissions = config.PermissionGroups;
+            var nextDefault = config.PermissionGroups.TryGetValue("__default", out var defaultGroup) && defaultGroup.Count > 0
+                ? defaultGroup.ToArray()
+                : [];
 
-            var customPlayers = CreateCustomPlayersMap(_playerPermissions.Count + _temporaryPlayerPermissions.Count);
-            foreach (var playerId in _playerPermissions.Keys)
+            // Copy into an owned Ordinal dictionary so expansion matches prior GetSubPermissions()
+            // semantics regardless of config comparer and is isolated from external mutation.
+            var nextSubPermissions = new Dictionary<string, string[]>(config.PermissionGroups.Count, StringComparer.Ordinal);
+            foreach (var (group, subs) in config.PermissionGroups)
+            {
+                if (subs.Count > 0)
+                {
+                    nextSubPermissions[group] = [.. subs];
+                }
+            }
+
+            var customPlayers = CreateCustomPlayersMap(nextPlayers.Count + _temporaryPlayerPermissions.Count);
+            foreach (var playerId in nextPlayers.Keys)
             {
                 _ = customPlayers.TryAdd(playerId, 0);
             }
@@ -70,6 +87,9 @@ internal class PermissionManager : IPermissionManager
                 _ = customPlayers.TryAdd(playerId, 0);
             }
 
+            _defaultPermissions = nextDefault;
+            _playerPermissions = nextPlayers;
+            _subPermissions = nextSubPermissions;
             _cache = new CacheState(customPlayers);
         }
     }
@@ -82,8 +102,11 @@ internal class PermissionManager : IPermissionManager
             return cached;
         }
 
-        if (!cache.CustomPlayers.ContainsKey(playerId)
-            && cache.Default is { } defaultCached
+        // Read Default first: once cache.Default is non-null, any subsequent graph mutation
+        // replaces _cache, so confirming ReferenceEquals(_cache, cache) after ContainsKey
+        // ensures defaultCached was active at the instant playerId had no custom entries.
+        if (cache.Default is { } defaultCached
+            && !cache.CustomPlayers.ContainsKey(playerId)
             && ReferenceEquals(_cache, cache))
         {
             return defaultCached;
@@ -118,14 +141,14 @@ internal class PermissionManager : IPermissionManager
 
     private ResolvedPermissions BuildResolvedPermissions( HashSet<string>? basePerms, HashSet<string>? tempPerms )
     {
-        var seedCount = (basePerms?.Count ?? 0) + (tempPerms?.Count ?? 0) + _defaultPermissions.Count;
+        var seedCount = (basePerms?.Count ?? 0) + (tempPerms?.Count ?? 0) + _defaultPermissions.Length;
         if (seedCount == 0)
         {
             return ResolvedPermissions.Empty;
         }
 
-        var visited = new HashSet<string>(seedCount);
-        var expanded = new List<string>(seedCount);
+        var visited = new HashSet<string>();
+        var expanded = new List<string>();
 
         if (basePerms is not null)
         {
@@ -186,18 +209,31 @@ internal class PermissionManager : IPermissionManager
             }
         }
 
+        expanded.TrimExcess();
         return ResolvedPermissions.Create(expanded);
     }
 
-    private void InvalidatePlayerLocked( ulong playerId )
+    private void SyncPlayerCacheLocked( ulong playerId, bool addedNewTempBucket )
     {
         var cache = _cache;
+        var hasBase = _playerPermissions.ContainsKey(playerId);
+        var hasCustom = hasBase || _temporaryPlayerPermissions.ContainsKey(playerId);
+
+        // When transitioning default -> custom, record membership before evicting any snapshot.
+        // When transitioning custom -> default, evict the snapshot before clearing membership.
+        if (addedNewTempBucket && !hasBase)
+        {
+            _ = cache.CustomPlayers.TryAdd(playerId, 0);
+        }
+
+        // ContainsKey avoids acquiring ConcurrentDictionary's internal write lock on misses;
+        // safe because all writes to cache.Players are serialized under _lock.
         if (cache.Players is { } players && players.ContainsKey(playerId))
         {
             _ = players.TryRemove(playerId, out _);
         }
 
-        if (!_playerPermissions.ContainsKey(playerId) && !_temporaryPlayerPermissions.ContainsKey(playerId))
+        if (!hasCustom)
         {
             _ = cache.CustomPlayers.TryRemove(playerId, out _);
         }
@@ -214,11 +250,9 @@ internal class PermissionManager : IPermissionManager
 
     public bool PlayerHasPermissions( ulong playerId, IEnumerable<string> permissions )
     {
-        ResolvedPermissions? resolved = null;
         foreach (var permission in permissions)
         {
-            resolved ??= GetResolvedPermissions(playerId);
-            if (!resolved.Contains(permission))
+            if (!PlayerHasPermission(playerId, permission))
             {
                 return false;
             }
@@ -249,16 +283,7 @@ internal class PermissionManager : IPermissionManager
                 return;
             }
 
-            var cache = _cache;
-            if (created && !_playerPermissions.ContainsKey(playerId))
-            {
-                _ = cache.CustomPlayers.TryAdd(playerId, 0);
-            }
-
-            if (cache.Players is { } players && players.ContainsKey(playerId))
-            {
-                _ = players.TryRemove(playerId, out _);
-            }
+            SyncPlayerCacheLocked(playerId, addedNewTempBucket: created);
         }
     }
 
@@ -290,7 +315,7 @@ internal class PermissionManager : IPermissionManager
                 return;
             }
 
-            InvalidatePlayerLocked(playerId);
+            SyncPlayerCacheLocked(playerId, addedNewTempBucket: false);
         }
     }
 
@@ -342,7 +367,7 @@ internal class PermissionManager : IPermissionManager
                 return;
             }
 
-            InvalidatePlayerLocked(playerId);
+            SyncPlayerCacheLocked(playerId, addedNewTempBucket: false);
         }
     }
 
@@ -366,13 +391,14 @@ internal class PermissionManager : IPermissionManager
 
     private sealed class ResolvedPermissions
     {
-        public static readonly ResolvedPermissions Empty = new(ReadOnlyCollection<string>.Empty, false, null, null, null, []);
+        public static readonly ResolvedPermissions Empty = new(ReadOnlyCollection<string>.Empty, false, null, null, null, [], false);
 
         private readonly bool _hasWildcardAll;
         private readonly HashSet<string>? _exact;
         private readonly string? _singleDotPrefix;
         private readonly DotPrefixNode? _dotTrie;
         private readonly string[] _otherPrefixes;
+        private readonly bool _otherPrefixesSorted;
 
         public ReadOnlyCollection<string> AllPermissions { get; }
 
@@ -382,7 +408,8 @@ internal class PermissionManager : IPermissionManager
             HashSet<string>? exact,
             string? singleDotPrefix,
             DotPrefixNode? dotTrie,
-            string[] otherPrefixes )
+            string[] otherPrefixes,
+            bool otherPrefixesSorted )
         {
             AllPermissions = allPermissions;
             _hasWildcardAll = hasWildcardAll;
@@ -390,6 +417,7 @@ internal class PermissionManager : IPermissionManager
             _singleDotPrefix = singleDotPrefix;
             _dotTrie = dotTrie;
             _otherPrefixes = otherPrefixes;
+            _otherPrefixesSorted = otherPrefixesSorted;
         }
 
         public static ResolvedPermissions Create( List<string> expanded )
@@ -401,6 +429,7 @@ internal class PermissionManager : IPermissionManager
 
             var all = expanded.AsReadOnly();
             var hasWildcardAll = false;
+            var hasTrailingHighSurrogate = false;
             HashSet<string>? exact = null;
             string? singleDotPrefix = null;
             DotPrefixNode? dotTrie = null;
@@ -451,17 +480,32 @@ internal class PermissionManager : IPermissionManager
                     break;
                 }
 
+                var otherPrefix = perm[..^2];
+                if (char.IsHighSurrogate(otherPrefix[^1]))
+                {
+                    hasTrailingHighSurrogate = true;
+                }
+
                 otherPrefixes ??= [];
-                otherPrefixes.Add(perm[..^2]);
+                otherPrefixes.Add(otherPrefix);
             }
 
             if (hasWildcardAll)
             {
-                return new ResolvedPermissions(all, true, null, null, null, []);
+                return new ResolvedPermissions(all, true, null, null, null, [], false);
             }
 
-            var normalizedOther = otherPrefixes is null ? [] : NormalizePrefixes(otherPrefixes);
-            return new ResolvedPermissions(all, false, exact, singleDotPrefix, dotTrie, normalizedOther);
+            if (otherPrefixes is null)
+            {
+                return new ResolvedPermissions(all, false, exact, singleDotPrefix, dotTrie, [], false);
+            }
+
+            // A trailing lone high surrogate produced by perm[..^2] breaks StartsWith monotonicity
+            // under OrdinalIgnoreCase code-point ordering (ICU orders supplementary pairs after U+E000),
+            // so fall back to linear StartsWith matching without prefix pruning.
+            var sorted = !hasTrailingHighSurrogate;
+            var normalizedOther = sorted ? NormalizePrefixes(otherPrefixes) : DeduplicatePrefixes(otherPrefixes);
+            return new ResolvedPermissions(all, false, exact, singleDotPrefix, dotTrie, normalizedOther, sorted);
         }
 
         public bool Contains( string permission )
@@ -486,7 +530,9 @@ internal class PermissionManager : IPermissionManager
                 return true;
             }
 
-            return _otherPrefixes.Length > 0 && MatchesOtherPrefix(_otherPrefixes, permission);
+            return _otherPrefixes.Length > 0 && (_otherPrefixesSorted
+                ? MatchesOtherPrefixSorted(_otherPrefixes, permission)
+                : MatchesOtherPrefixLinear(_otherPrefixes, permission));
         }
 
         private static bool MatchesDotPrefixString( string prefix, string target )
@@ -591,7 +637,15 @@ internal class PermissionManager : IPermissionManager
             return result;
         }
 
-        private static bool MatchesOtherPrefix( string[] prefixes, string target )
+        private static string[] DeduplicatePrefixes( List<string> prefixes )
+        {
+            var set = new HashSet<string>(prefixes, StringComparer.OrdinalIgnoreCase);
+            var result = new string[set.Count];
+            set.CopyTo(result);
+            return result;
+        }
+
+        private static bool MatchesOtherPrefixSorted( string[] prefixes, string target )
         {
             var index = Array.BinarySearch(prefixes, target, StringComparer.OrdinalIgnoreCase);
             if (index >= 0)
@@ -601,6 +655,19 @@ internal class PermissionManager : IPermissionManager
 
             var predecessor = (~index) - 1;
             return predecessor >= 0 && target.StartsWith(prefixes[predecessor], StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool MatchesOtherPrefixLinear( string[] prefixes, string target )
+        {
+            for (var i = 0; i < prefixes.Length; i++)
+            {
+                if (target.StartsWith(prefixes[i], StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

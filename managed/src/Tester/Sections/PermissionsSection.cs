@@ -207,6 +207,28 @@ public sealed class PermissionsSection( ISwiftlyCore core ) : Section(core)
             Expect(!Perm.PlayerHasPermission(Other, $"{P}.b"), "other retained removed permission");
         });
 
+        Isolated(t, "Non-dot wildcard truncating a surrogate pair still matches supplementary query", () =>
+        {
+            Perm.AddPermission(Fake, "*x\U00010400z");
+            Perm.AddPermission(Fake, "*x\uE000yz");
+            Expect(Perm.PlayerHasPermission(Fake, "*x\U00010400"), "surrogate-split prefix missed");
+            Expect(Perm.PlayerHasPermission(Fake, "*x\uE000q"), "bmp prefix missed");
+            Expect(!Perm.PlayerHasPermission(Fake, "*x\uD802"), "unrelated surrogate granted");
+        });
+
+        Isolated(t, "PlayerHasPermissions observes mutations performed during lazy enumeration", () =>
+        {
+            Perm.AddPermission(Fake, $"{P}.a");
+            Perm.AddPermission(Fake, $"{P}.b");
+            IEnumerable<string> LazyPerms()
+            {
+                yield return $"{P}.a";
+                Perm.RemovePermission(Fake, $"{P}.b");
+                yield return $"{P}.b";
+            }
+            Expect(!Perm.PlayerHasPermissions(Fake, LazyPerms()), "stale snapshot returned true after mid-iteration revoke");
+        });
+
         Isolated(t, "GetPlayerPermissions lists granted and inherited, without duplicates", () =>
         {
             Perm.AddSubPermission($"{P}.g", $"{P}.child");
