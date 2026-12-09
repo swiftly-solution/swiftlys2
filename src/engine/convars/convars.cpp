@@ -271,9 +271,37 @@ void CConvarManager::OnConCommandCreated(ConCommand* pNewCommand)
         listener(pNewCommand->GetName());
 }
 
+static bool IsSupportedConvarType(EConVarType type) noexcept
+{
+    switch (type)
+    {
+    case EConVarType_Int16:
+    case EConVarType_UInt16:
+    case EConVarType_Int32:
+    case EConVarType_UInt32:
+    case EConVarType_Int64:
+    case EConVarType_UInt64:
+    case EConVarType_Bool:
+    case EConVarType_Float32:
+    case EConVarType_Float64:
+    case EConVarType_Color:
+    case EConVarType_Vector2:
+    case EConVarType_Vector3:
+    case EConVarType_Vector4:
+    case EConVarType_Qangle:
+    case EConVarType_String:
+        return true;
+    default:
+        return false;
+    }
+}
+
 void CConvarManager::CreateConvar(const std::string& cvar_name, EConVarType type, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
 {
     PROFILE_FUNCTION();
+
+    if (!IsSupportedConvarType(type))
+        return;
 
     ConVarRefAbstract cvar(cvar_name.c_str());
     if (cvar.IsValidRef())

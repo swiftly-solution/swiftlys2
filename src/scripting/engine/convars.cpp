@@ -291,8 +291,12 @@ void Bridge_Convars_SetValueInternalPtr(const char* cvarName, void* value)
 {
     PROFILE_FUNCTION();
 
-    ScopedBypassConvarCallbacks bypass;
+    if (!cvarName || !value) return;
+
     auto& cvar = GetConVarRef(cvarName);
+    if (!cvar.IsValidRef() || !cvar.IsConVarDataValid()) return;
+
+    ScopedBypassConvarCallbacks bypass;
     cvar.SetValueInternal(0, static_cast<CVValue_t*>(value));
 }
 
@@ -300,7 +304,11 @@ bool Bridge_Convars_SetValueAsString(const char* cvarName, const char* value)
 {
     PROFILE_FUNCTION();
 
+    if (!cvarName || !value) return false;
+
     auto& cvar = GetConVarRef(cvarName);
+    if (!cvar.IsValidRef() || !cvar.IsConVarDataValid()) return false;
+
     return cvar.SetString(CUtlString(value), CSplitScreenSlot(0));
 }
 
@@ -436,9 +444,12 @@ void Bridge_Convars_SetValueInternalByRef(void* cvarRef, void* value)
 {
     PROFILE_FUNCTION();
 
-    if (!cvarRef) return;
+    if (!cvarRef || !value) return;
+    auto* cvar = static_cast<ConVarRefAbstract*>(cvarRef);
+    if (!cvar->IsValidRef() || !cvar->IsConVarDataValid()) return;
+
     ScopedBypassConvarCallbacks bypass;
-    static_cast<ConVarRefAbstract*>(cvarRef)->SetValueInternal(0, static_cast<CVValue_t*>(value));
+    cvar->SetValueInternal(0, static_cast<CVValue_t*>(value));
 }
 
 uint64_t Bridge_Convars_GetFlagsByRef(void* cvarRef)
@@ -493,8 +504,11 @@ bool Bridge_Convars_SetValueAsStringByRef(void* cvarRef, const char* value)
 {
     PROFILE_FUNCTION();
 
-    if (!cvarRef) return false;
-    return static_cast<ConVarRefAbstract*>(cvarRef)->SetString(CUtlString(value), CSplitScreenSlot(0));
+    if (!cvarRef || !value) return false;
+    auto* cvar = static_cast<ConVarRefAbstract*>(cvarRef);
+    if (!cvar->IsValidRef() || !cvar->IsConVarDataValid()) return false;
+
+    return cvar->SetString(CUtlString(value), CSplitScreenSlot(0));
 }
 
 char* Bridge_Convars_GetValueAsStringByRef(int* size, void* cvarRef)

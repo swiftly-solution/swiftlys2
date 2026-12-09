@@ -86,7 +86,7 @@ internal class HookManager
                     {
                         nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
                     }
-                    Volatile.Write(ref cachedNextDelegate, CreateCalliBridge(nextNode.BuiltPointer));
+                    Volatile.Write(ref cachedNextDelegate, CreateCalliBridge(nextNode.BuiltDelegate!, nextNode.BuiltPointer));
                 }
 
                 var directTarget = Volatile.Read(ref cachedNextDelegate)!;
@@ -130,7 +130,7 @@ internal class HookManager
                 return type != typeof(bool) && type != typeof(char);
             }
 
-            if (!type.IsValueType || type.IsGenericTypeDefinition)
+            if (!type.IsValueType || type.IsGenericTypeDefinition || type.IsAutoLayout)
             {
                 return false;
             }
@@ -155,7 +155,7 @@ internal class HookManager
             };
         }
 
-        private static TDelegate CreateCalliBridge( nint targetPtr )
+        private static TDelegate CreateCalliBridge( Delegate targetDelegate, nint targetPtr )
         {
             var invoke = typeof(TDelegate).GetMethod("Invoke")!;
             var parms = invoke.GetParameters();
@@ -215,20 +215,26 @@ internal class HookManager
             var attr = typeof(TDelegate).GetCustomAttribute<UnmanagedFunctionPointerAttribute>();
             var callConv = attr?.CallingConvention ?? CallingConvention.Winapi;
 
+            // Bind targetDelegate as hidden arg 0 so the bridge delegate roots the underlying UMEntryThunk.
+            var dmParamTypes = new Type[managedParamTypes.Length + 1];
+            dmParamTypes[0] = typeof(object);
+            managedParamTypes.CopyTo(dmParamTypes, 1);
+
             var dm = new DynamicMethod(
                 "SwHookCalliBridge",
                 managedReturnType,
-                managedParamTypes,
+                dmParamTypes,
                 typeof(HookManager).Module,
                 skipVisibility: true);
 
             var il = dm.GetILGenerator();
-            for (var i = 0; i < parms.Length; i++)
+            for (var i = 0; i < managedParamTypes.Length; i++)
             {
                 var paramType = managedParamTypes[i];
+                var argIndex = i + 1;
                 if (paramType == typeof(bool))
                 {
-                    il.Emit(OpCodes.Ldarg, i);
+                    il.Emit(OpCodes.Ldarg, argIndex);
                     il.Emit(OpCodes.Ldc_I4_0);
                     il.Emit(OpCodes.Cgt_Un);
                     if (calliParamTypes[i] == typeof(short))
@@ -239,14 +245,14 @@ internal class HookManager
                 else if (paramType.IsByRef)
                 {
                     var pinnedLocal = il.DeclareLocal(paramType, pinned: true);
-                    il.Emit(OpCodes.Ldarg, i);
+                    il.Emit(OpCodes.Ldarg, argIndex);
                     il.Emit(OpCodes.Stloc, pinnedLocal);
                     il.Emit(OpCodes.Ldloc, pinnedLocal);
                     il.Emit(OpCodes.Conv_I);
                 }
                 else
                 {
-                    il.Emit(OpCodes.Ldarg, i);
+                    il.Emit(OpCodes.Ldarg, argIndex);
                 }
             }
 
@@ -262,7 +268,7 @@ internal class HookManager
 
             il.Emit(OpCodes.Ret);
 
-            return dm.CreateDelegate<TDelegate>();
+            return dm.CreateDelegate<TDelegate>(targetDelegate);
         }
     }
 
