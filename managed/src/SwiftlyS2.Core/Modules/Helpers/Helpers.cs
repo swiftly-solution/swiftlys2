@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Collections.Frozen;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.SchemaDefinitions;
 using SwiftlyS2.Shared.Helpers;
@@ -124,16 +125,25 @@ internal class HelpersService : IHelpers
         return GetWeaponCSDataFromKey((int)itemDefinitionIndex);
     }
 
-    public string? GetClassnameByDefinitionIndex( int itemDefinitionIndex )
+    private static readonly FrozenDictionary<string, int> DefinitionIndexByClassname =
+        WeaponItemDefinitionIndices.ToFrozenDictionary(StringComparer.Ordinal);
+
+    private static readonly FrozenDictionary<int, string> ClassnameByDefinitionIndex = BuildReverseLookup();
+
+    private static FrozenDictionary<int, string> BuildReverseLookup()
     {
+        var reverse = new Dictionary<int, string>(WeaponItemDefinitionIndices.Count);
         foreach (var kvp in WeaponItemDefinitionIndices)
         {
-            if (kvp.Value == itemDefinitionIndex)
-            {
-                return kvp.Key;
-            }
+            _ = reverse.TryAdd(kvp.Value, kvp.Key);
         }
-        return null;
+
+        return reverse.ToFrozenDictionary();
+    }
+
+    public string? GetClassnameByDefinitionIndex( int itemDefinitionIndex )
+    {
+        return ClassnameByDefinitionIndex.GetValueOrDefault(itemDefinitionIndex);
     }
 
     public string? GetClassnameByDefinitionIndex( ItemDefinitionIndex itemDefinitionIndex )
@@ -143,7 +153,7 @@ internal class HelpersService : IHelpers
 
     public int? GetDefinitionIndexByClassname( string classname )
     {
-        return WeaponItemDefinitionIndices.TryGetValue(classname, out var index) ? index : null;
+        return DefinitionIndexByClassname.TryGetValue(classname, out var index) ? index : null;
     }
 
 }
