@@ -164,6 +164,71 @@ public sealed class PermissionsSection( ISwiftlyCore core ) : Section(core)
             Expect(Perm.PlayerHasPermission(Fake, $"{P}.wide.x"), "wildcard child not honoured");
         });
 
+        Isolated(t, "Sub-permission diamond DAG terminates on miss without duplicates", () =>
+        {
+            Perm.AddSubPermission($"{P}.a", $"{P}.b");
+            Perm.AddSubPermission($"{P}.a", $"{P}.c");
+            Perm.AddSubPermission($"{P}.b", $"{P}.d");
+            Perm.AddSubPermission($"{P}.c", $"{P}.d");
+            Perm.AddPermission(Fake, $"{P}.a");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.d"), "diamond sink not reachable");
+            Expect(!Perm.PlayerHasPermission(Fake, $"{P}.missing"), "unrelated permission granted");
+            var list = Perm.GetPlayerPermissions(Fake).ToList();
+            Equal(list.Count, list.Distinct().Count(), "diamond produced duplicate entries");
+        });
+
+        Isolated(t, "Multiple overlapping wildcards honour broadest prefix in either order", () =>
+        {
+            Perm.AddPermission(Fake, $"{P}.wide.sub.*");
+            Perm.AddPermission(Fake, $"{P}.wide.*");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.wide"), "broad prefix exact missed");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.wide.other"), "broad prefix child missed");
+            Expect(!Perm.PlayerHasPermission(Fake, $"{P}.widecat"), "sibling sharing prefix granted");
+
+            Perm.AddPermission(Other, $"{P}.wide.*");
+            Perm.AddPermission(Other, $"{P}.wide.sub.*");
+            Expect(Perm.PlayerHasPermission(Other, $"{P}.wide.sub.leaf"), "nested child missed");
+            Expect(Perm.PlayerHasPermission(Other, $"{P}.wide.other"), "broad child missed");
+        });
+
+        Isolated(t, "Per-player mutation does not alter another player's permissions", () =>
+        {
+            Perm.AddPermission(Fake, $"{P}.a");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.a"), "precondition granted");
+            Expect(!Perm.PlayerHasPermission(Fake, $"{P}.b"), "precondition denied");
+
+            Perm.AddPermission(Other, $"{P}.b");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.a"), "lost permission after other Add");
+            Expect(!Perm.PlayerHasPermission(Fake, $"{P}.b"), "gained permission after other Add");
+            Expect(Perm.PlayerHasPermission(Other, $"{P}.b"), "other missing added permission");
+
+            Perm.RemovePermission(Other, $"{P}.b");
+            Expect(Perm.PlayerHasPermission(Fake, $"{P}.a"), "lost permission after other Remove");
+            Expect(!Perm.PlayerHasPermission(Other, $"{P}.b"), "other retained removed permission");
+        });
+
+        Isolated(t, "Non-dot wildcard truncating a surrogate pair still matches supplementary query", () =>
+        {
+            Perm.AddPermission(Fake, "*x\U00010400z");
+            Perm.AddPermission(Fake, "*x\uE000yz");
+            Expect(Perm.PlayerHasPermission(Fake, "*x\U00010400"), "surrogate-split prefix missed");
+            Expect(Perm.PlayerHasPermission(Fake, "*x\uE000q"), "bmp prefix missed");
+            Expect(!Perm.PlayerHasPermission(Fake, "*x\uD802"), "unrelated surrogate granted");
+        });
+
+        Isolated(t, "PlayerHasPermissions observes mutations performed during lazy enumeration", () =>
+        {
+            Perm.AddPermission(Fake, $"{P}.a");
+            Perm.AddPermission(Fake, $"{P}.b");
+            IEnumerable<string> LazyPerms()
+            {
+                yield return $"{P}.a";
+                Perm.RemovePermission(Fake, $"{P}.b");
+                yield return $"{P}.b";
+            }
+            Expect(!Perm.PlayerHasPermissions(Fake, LazyPerms()), "stale snapshot returned true after mid-iteration revoke");
+        });
+
         Isolated(t, "GetPlayerPermissions lists granted and inherited, without duplicates", () =>
         {
             Perm.AddSubPermission($"{P}.g", $"{P}.child");
