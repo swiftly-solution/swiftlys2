@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Memory;
+using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.SchemaDefinitions;
 using Tester.Framework;
 using static Tester.Framework.TestContext;
@@ -165,6 +166,36 @@ public sealed class MemorySection( ISwiftlyCore core ) : Section(core)
             finally { mem.Free(p); }
         });
 
+        t.Test("KeyValues transitions between sections, inline strings and external strings", () =>
+        {
+            unsafe
+            {
+                KeyValues parent = default;
+                parent.SetName("parent");
+                var root = new KeyValues { StoredSubKey = true, SubKeyValue = &parent };
+                try
+                {
+                    parent.SetString("child", "long child value");
+                    Expect(root.GetFirstTrueSubKey() == &parent && root.GetFirstValue() == null, "section iteration");
+                    Expect(parent.StoredSubKey && parent.GetFirstSubKey() != null, "child is visible");
+
+                    root.SetString("parent", "测试ab");
+                    Expect(parent.AllocatedExternalMemory, "eight UTF-8 bytes need external storage");
+                    Equal("测试ab", root.GetString("parent"), "external value");
+                    Expect(parent.GetFirstSubKey() == null && parent.FindLastSubKey() == null, "old children removed");
+                    Expect(root.GetFirstValue() == &parent && root.GetFirstTrueSubKey() == null, "value iteration");
+
+                    root.SetString("parent", "测试a");
+                    Expect(!parent.AllocatedExternalMemory, "seven UTF-8 bytes fit inline");
+                    Equal("测试a", root.GetString("parent"), "inline value");
+                    parent.SetInt("child", 0);
+                    var child = parent.GetFirstSubKey();
+                    Expect(child != null && !child->IsEmpty(), "zero is a value");
+                }
+                finally { root.SetInt("parent", 0); }
+            }
+        });
+
         t.Test("GetUnmanagedFunctionByAddress calls a native function pointer", () =>
         {
             var fn = mem.GetUnmanagedFunctionByAddress<AddFn>(AddPtr);
@@ -172,6 +203,7 @@ public sealed class MemorySection( ISwiftlyCore core ) : Section(core)
             Equal(AddPtr, fn.Address, "Address");
             Equal(5, fn.Call(2, 3), "Call");
             Equal(5, fn.CallOriginal(2, 3), "CallOriginal (no hook installed)");
+            Expect(ReferenceEquals(fn.CallOriginal, fn.CallOriginal), "CallOriginal delegate is cached");
         });
 
         t.Test("Same address and delegate type returns the cached wrapper", () =>

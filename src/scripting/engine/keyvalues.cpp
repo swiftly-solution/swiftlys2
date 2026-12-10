@@ -18,6 +18,7 @@
 
 #include <core/interfaces/interfaces.h>
 #include <shared/profiler.h>
+#include <public/tier0/keyvalues.h>
 #include <public/tier0/keyvaluessystem.h>
 #include <scripting/scripting.h>
 
@@ -36,5 +37,48 @@ char* Bridge_KeyValuesSystem_GetStringForSymbol(int* size, int32_t symbol)
     return Bridge_CopyString(str, size);
 }
 
+uint32_t Bridge_KeyValuesSystem_GetSymbol(IKeyValuesSystem* system, const char* name)
+{
+    PROFILE_FUNCTION();
+
+    return (system ? system : KeyValuesSystem())->GetSymbolForString(name, true).Get();
+}
+
+const char* Bridge_KeyValuesSystem_GetSymbolName(IKeyValuesSystem* system, uint32_t symbol)
+{
+    PROFILE_FUNCTION();
+
+    return (system ? system : KeyValuesSystem())->GetStringForSymbol(HKeySymbol(symbol));
+}
+
+void Bridge_KeyValuesSystem_Clear(KeyValues* key)
+{
+    PROFILE_FUNCTION();
+
+    if (key)
+        key->Clear();
+}
+
+KeyValues* Bridge_KeyValuesSystem_CreateKey(IKeyValuesSystem* system, uint32_t symbol)
+{
+    PROFILE_FUNCTION();
+
+    const char* name = (system ? system : KeyValuesSystem())->GetStringForSymbol(HKeySymbol(symbol));
+    return name ? new KeyValues(name, system) : nullptr;
+}
+
+void Bridge_KeyValuesSystem_SetString(KeyValues* key, const char* value)
+{
+    PROFILE_FUNCTION();
+
+    if (key)
+        key->SetString(nullptr, value);
+}
+
 DEFINE_NATIVE("KeyValuesSystem.GetSymbolForString", Bridge_KeyValuesSystem_GetSymbolForString);
 DEFINE_NATIVE("KeyValuesSystem.GetStringForSymbol", Bridge_KeyValuesSystem_GetStringForSymbol);
+DEFINE_NATIVE("KeyValuesSystem.GetSymbol", Bridge_KeyValuesSystem_GetSymbol);
+DEFINE_NATIVE("KeyValuesSystem.GetSymbolName", Bridge_KeyValuesSystem_GetSymbolName);
+DEFINE_NATIVE("KeyValuesSystem.Clear", Bridge_KeyValuesSystem_Clear);
+DEFINE_NATIVE("KeyValuesSystem.CreateKey", Bridge_KeyValuesSystem_CreateKey);
+DEFINE_NATIVE("KeyValuesSystem.SetString", Bridge_KeyValuesSystem_SetString);

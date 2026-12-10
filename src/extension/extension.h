@@ -55,6 +55,8 @@ public:
     const std::string& GetAuthor() const { return author_; }
     const std::string& GetDescription() const { return description_; }
 private:
+    friend class ExtensionEventManager;
+    bool event_registration_closed_ = false; // Guarded by ExtensionEventManager::m_Mutex.
     bool initialized_;
     std::string id_;
     std::string path_;

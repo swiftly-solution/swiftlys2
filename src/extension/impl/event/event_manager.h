@@ -31,6 +31,8 @@
 #include <shared_mutex>
 #include <vector>
 
+#include <ankerl/unordered_dense.h>
+
 class Extension;
 
 enum class ExtensionEventKind : uint8_t
@@ -116,6 +118,7 @@ public:
 
     bool Unregister(Extension* owner, sw_event_listener handle);
     void PurgeExtension(Extension* owner);
+    bool IsInAsyncDispatch() const noexcept;
     void Shutdown();
 
     void AdvanceQuiescentEpoch() noexcept;
@@ -266,9 +269,32 @@ private:
 
     mutable std::mutex m_AsyncSnapshotMutex;
     std::array<AsyncSnapshotPtr, kAsyncEventCount> m_AsyncSnapshots{};
+    struct PendingAsyncBarrierState
+    {
+        std::array<uint32_t, kAsyncEventCount> inflight_unregisters{};
+        uint8_t deferred_mask = 0;
+
+        bool Empty() const noexcept
+        {
+            if (deferred_mask != 0)
+            {
+                return false;
+            }
+            for (uint32_t count : inflight_unregisters)
+            {
+                if (count != 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+    };
+
     std::array<std::atomic<uint32_t>, kAsyncEventCount> m_AsyncCounts{};
     std::array<uint64_t, kAsyncEventCount> m_EngineListenerIds{};
     std::array<std::shared_mutex, kAsyncEventCount> m_AsyncDispatchMutexes{};
+    ankerl::unordered_dense::map<Extension*, PendingAsyncBarrierState> m_PendingAsyncBarriers;
 };
 
 extern ExtensionEventManager g_ExtensionEvent;

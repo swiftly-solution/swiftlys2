@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using Spectre.Console;
 using SwiftlyS2.Core.Memory;
 using SwiftlyS2.Core.Natives;
+using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Memory;
 
 namespace SwiftlyS2.Core.Hooks;
@@ -15,89 +16,133 @@ internal unsafe delegate void MidHookInternalDelegate( void* contextPtr );
 
 internal class HookManager
 {
+    private sealed class HookGeneration
+    {
+        private static readonly ConcurrentDictionary<HookGeneration, byte> retiredGenerations = new();
+
+        private int activeCalls;
+        private int graceElapsed;
+        private int reclaimed;
+
+        public nint HookHandle;
+        public Delegate? InnerDelegate;
+        public Delegate? EntryDelegate;
+        public nint OriginalFunctionAddress;
+        public Delegate? OriginalDelegate;
+        public List<Delegate>? ActiveDelegates;
+
+        public void Enter()
+        {
+            _ = Interlocked.Increment(ref activeCalls);
+        }
+
+        public void Exit()
+        {
+            if (Interlocked.Decrement(ref activeCalls) == 0 && Volatile.Read(ref graceElapsed) != 0)
+            {
+                TryReclaim();
+            }
+        }
+
+        public void Retire( HookChain chain )
+        {
+            var handle = Volatile.Read(ref HookHandle);
+            if (handle != 0)
+            {
+                NativeHooks.DisableHook(handle);
+            }
+
+            chain.ActiveGeneration = null;
+            retiredGenerations[this] = 0;
+            SchedulerManager.NextWorldUpdate(MarkGraceElapsed, CancellationToken.None);
+        }
+
+        private void MarkGraceElapsed()
+        {
+            // Full fence prevents reordering with the activeCalls check below.
+            _ = Interlocked.Exchange(ref graceElapsed, 1);
+            if (Volatile.Read(ref activeCalls) == 0)
+            {
+                TryReclaim();
+            }
+        }
+
+        private void TryReclaim()
+        {
+            if (Interlocked.Exchange(ref reclaimed, 1) != 0)
+            {
+                return;
+            }
+
+            var handle = Interlocked.Exchange(ref HookHandle, 0);
+            if (handle != 0)
+            {
+                NativeHooks.DeallocateHook(handle);
+            }
+
+            InnerDelegate = null;
+            EntryDelegate = null;
+            ActiveDelegates = null;
+            OriginalDelegate = null;
+            _ = retiredGenerations.TryRemove(this, out _);
+        }
+    }
+
+    private static readonly MethodInfo HookGenerationEnterMethod =
+        typeof(HookGeneration).GetMethod(nameof(HookGeneration.Enter), BindingFlags.Instance | BindingFlags.Public)!;
+    private static readonly MethodInfo HookGenerationExitMethod =
+        typeof(HookGeneration).GetMethod(nameof(HookGeneration.Exit), BindingFlags.Instance | BindingFlags.Public)!;
+    private static readonly FieldInfo HookGenerationInnerDelegateField =
+        typeof(HookGeneration).GetField(nameof(HookGeneration.InnerDelegate), BindingFlags.Instance | BindingFlags.Public)!;
+
     private abstract class HookNode
     {
         public required Guid Id { get; init; }
         public Delegate? BuiltDelegate { get; set; }
         public nint BuiltPointer { get; set; }
 
-        public abstract void Build( HookNode? nextNode, HookChain chain );
-        public abstract void WarmOriginal( nint originalPtr );
+        public abstract void Build( HookNode? nextNode, HookGeneration generation );
+        public abstract Delegate WrapEntry( HookGeneration generation );
 
         public void Reset()
         {
             BuiltDelegate = null;
             BuiltPointer = nint.Zero;
-            ClearCache();
         }
-
-        protected abstract void ClearCache();
     }
 
     private sealed class HookNode<TDelegate> : HookNode where TDelegate : Delegate
     {
         public required Func<Func<TDelegate>, TDelegate> CallbackBuilder { get; init; }
-        private TDelegate? cachedNextDelegate;
 
-        protected override void ClearCache()
+        public override void Build( HookNode? nextNode, HookGeneration generation )
         {
-            Volatile.Write(ref cachedNextDelegate, null);
-        }
-
-        public override void WarmOriginal( nint originalPtr )
-        {
-            if (originalPtr != nint.Zero)
+            TDelegate directTarget;
+            if (nextNode is null)
             {
-                Volatile.Write(ref cachedNextDelegate, DelegateCache<TDelegate>.Get(originalPtr));
+                directTarget = DelegateCache<TDelegate>.Get(generation.OriginalFunctionAddress);
+                generation.OriginalDelegate = directTarget;
             }
-        }
-
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private TDelegate ResolveOriginalSlow( HookChain chain )
-        {
-            var origAddr = chain.Hooked ? chain.OriginalFunctionAddress : nint.Zero;
-            if (origAddr != nint.Zero)
+            else if (nextNode.BuiltDelegate is TDelegate typedNext)
             {
-                return DelegateCache<TDelegate>.Get(origAddr);
+                directTarget = typedNext;
             }
-
-            // Re-entrant hook removal detached the detour before next() ran: invoke the unhooked target directly.
-            return DelegateCache<TDelegate>.Get(chain.FunctionAddress);
-        }
-
-        public override void Build( HookNode? nextNode, HookChain chain )
-        {
-            ClearCache();
-
-            Func<TDelegate> nextGetter;
-            if (nextNode is not null)
+            else if (TryRebindManagedDelegate(nextNode.BuiltDelegate!, out var rebound))
             {
-                if (nextNode.BuiltDelegate is TDelegate typedNext)
-                {
-                    Volatile.Write(ref cachedNextDelegate, typedNext);
-                }
-                else if (TryRebindManagedDelegate(nextNode.BuiltDelegate!, out var rebound))
-                {
-                    Volatile.Write(ref cachedNextDelegate, rebound);
-                }
-                else
-                {
-                    if (nextNode.BuiltPointer == nint.Zero)
-                    {
-                        nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
-                    }
-                    Volatile.Write(ref cachedNextDelegate, CreateCalliBridge(nextNode.BuiltDelegate!, nextNode.BuiltPointer));
-                }
-
-                var directTarget = Volatile.Read(ref cachedNextDelegate)!;
-                nextGetter = () => directTarget;
+                directTarget = rebound!;
             }
             else
             {
-                nextGetter = () => Volatile.Read(ref cachedNextDelegate) ?? ResolveOriginalSlow(chain);
+                if (nextNode.BuiltPointer == nint.Zero)
+                {
+                    nextNode.BuiltPointer = Marshal.GetFunctionPointerForDelegate(nextNode.BuiltDelegate!);
+                }
+                directTarget = CreateCalliBridge(nextNode.BuiltDelegate!, nextNode.BuiltPointer);
             }
 
-            BuiltDelegate = CallbackBuilder(nextGetter);
+            // The entry guard protects the entire chain, including an eagerly resolved next().
+            BuiltDelegate = CallbackBuilder(() => directTarget)
+                ?? throw new InvalidOperationException("The hook builder returned a null callback.");
         }
 
         private static bool TryRebindManagedDelegate( Delegate source, out TDelegate? result )
@@ -270,6 +315,111 @@ internal class HookManager
 
             return dm.CreateDelegate<TDelegate>(targetDelegate);
         }
+
+        private sealed class OriginalCall( HookChain chain, TDelegate unhooked )
+        {
+            public TDelegate Acquire( out HookGeneration? lease )
+            {
+                lease = null;
+                while (chain.ActiveGeneration is { } current)
+                {
+                    current.Enter();
+                    // Retirement can race the first read. Only use a still-published trampoline.
+                    if (chain.ActiveGeneration == current)
+                    {
+                        lease = current;
+                        return current.OriginalDelegate as TDelegate
+                            ?? DelegateCache<TDelegate>.Get(current.OriginalFunctionAddress);
+                    }
+                    current.Exit();
+                }
+                return unhooked;
+            }
+        }
+
+        private static readonly Lazy<DynamicMethod> EntryGuard = new(() => CreateGuard(false));
+        private static readonly Lazy<DynamicMethod> OriginalGuard = new(() => CreateGuard(true));
+
+        public override Delegate WrapEntry( HookGeneration generation ) =>
+            EntryGuard.Value.CreateDelegate<TDelegate>(generation);
+
+        public static TDelegate WrapOriginal( HookChain chain, TDelegate unhooked ) =>
+            OriginalGuard.Value.CreateDelegate<TDelegate>(new OriginalCall(chain, unhooked));
+
+        private static DynamicMethod CreateGuard( bool original )
+        {
+            var invoke = typeof(TDelegate).GetMethod("Invoke")!;
+            var parms = invoke.GetParameters();
+            var dmParamTypes = new Type[parms.Length + 1];
+            dmParamTypes[0] = original ? typeof(OriginalCall) : typeof(HookGeneration);
+            for (var i = 0; i < parms.Length; i++)
+            {
+                dmParamTypes[i + 1] = parms[i].ParameterType;
+            }
+
+            var returnType = invoke.ReturnType;
+            var dm = new DynamicMethod(
+                original ? "SwHookOriginalGuard" : "SwHookActiveGuard",
+                returnType,
+                dmParamTypes,
+                typeof(HookManager).Module,
+                skipVisibility: true);
+
+            var il = dm.GetILGenerator();
+            var returnLocal = returnType != typeof(void) ? il.DeclareLocal(returnType) : null;
+
+            var lease = original ? il.DeclareLocal(typeof(HookGeneration)) : null;
+            if (lease is not null)
+            {
+                _ = il.BeginExceptionBlock();
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Ldloca, lease);
+                il.Emit(OpCodes.Call, typeof(OriginalCall).GetMethod(nameof(OriginalCall.Acquire))!);
+            }
+            else
+            {
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Call, HookGenerationEnterMethod);
+                _ = il.BeginExceptionBlock();
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Ldfld, HookGenerationInnerDelegateField);
+                il.Emit(OpCodes.Castclass, typeof(TDelegate));
+            }
+            for (var i = 0; i < parms.Length; i++)
+            {
+                il.Emit(OpCodes.Ldarg, i + 1);
+            }
+            il.Emit(OpCodes.Callvirt, invoke);
+            if (returnLocal is not null)
+            {
+                il.Emit(OpCodes.Stloc, returnLocal);
+            }
+
+            il.BeginFinallyBlock();
+            if (lease is not null)
+            {
+                var done = il.DefineLabel();
+                il.Emit(OpCodes.Ldloc, lease);
+                il.Emit(OpCodes.Brfalse, done);
+                il.Emit(OpCodes.Ldloc, lease);
+                il.Emit(OpCodes.Call, HookGenerationExitMethod);
+                il.MarkLabel(done);
+            }
+            else
+            {
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Call, HookGenerationExitMethod);
+            }
+            il.EndExceptionBlock();
+
+            if (returnLocal is not null)
+            {
+                il.Emit(OpCodes.Ldloc, returnLocal);
+            }
+            il.Emit(OpCodes.Ret);
+
+            return dm;
+        }
     }
 
     private class MidHookNode
@@ -279,28 +429,10 @@ internal class HookManager
         public required MidHookDelegate BuiltDelegate { get; init; }
     }
 
-    private class HookChain
+    private sealed class HookChain
     {
-        private bool hooked;
-        private nint originalFunctionAddress;
-
-        public bool Hooked
-        {
-            get => Volatile.Read(ref hooked);
-            set => Volatile.Write(ref hooked, value);
-        }
-
-        public required nint FunctionAddress { get; set; }
-        public nint HookHandle { get; set; }
-
-        public nint OriginalFunctionAddress
-        {
-            get => Volatile.Read(ref originalFunctionAddress);
-            set => Volatile.Write(ref originalFunctionAddress, value);
-        }
-
-        public Delegate? EntryDelegate { get; set; }
-        public List<Delegate>? ActiveDelegates { get; set; }
+        public required nint FunctionAddress { get; init; }
+        public volatile HookGeneration? ActiveGeneration;
         public List<HookNode> Nodes { get; } = [];
     }
 
@@ -323,22 +455,12 @@ internal class HookManager
         return midChains.TryGetValue(address, out var chain) && chain.Hooked;
     }
 
-    public bool IsHooked( nint functionAddress )
-    {
-        return chains.TryGetValue(functionAddress, out var chain) && chain.Hooked;
-    }
+    // A cached CallOriginal delegate follows this same chain through removal and reinstallation.
+    private HookChain GetChain( nint address ) =>
+        chains.GetOrAdd(address, static key => new HookChain { FunctionAddress = key });
 
-    public nint GetOriginal( nint functionAddress )
-    {
-        if (!chains.TryGetValue(functionAddress, out var chain))
-            return nint.Zero;
-
-        if (!chain.Hooked)
-            return functionAddress;
-
-        var orig = chain.OriginalFunctionAddress;
-        return orig != nint.Zero ? orig : functionAddress;
-    }
+    public TDelegate CreateOriginalCaller<TDelegate>( nint address, TDelegate unhooked ) where TDelegate : Delegate =>
+        HookNode<TDelegate>.WrapOriginal(GetChain(address), unhooked);
 
     public Guid AddMidHook( nint address, MidHookDelegate callback )
     {
@@ -409,13 +531,7 @@ internal class HookManager
                 CallbackBuilder = callbackBuilder,
             };
 
-            var createdChain = false;
-            if (!chains.TryGetValue(functionAddress, out var chain))
-            {
-                chain = new HookChain { FunctionAddress = functionAddress };
-                chains[functionAddress] = chain;
-                createdChain = true;
-            }
+            var chain = GetChain(functionAddress);
             chain.Nodes.Add(node);
             try
             {
@@ -424,14 +540,7 @@ internal class HookManager
             catch
             {
                 _ = chain.Nodes.Remove(node);
-                if (chain.Nodes.Count == 0)
-                {
-                    if (createdChain)
-                    {
-                        _ = chains.TryRemove(functionAddress, out _);
-                    }
-                }
-                else
+                if (chain.Nodes.Count != 0)
                 {
                     try
                     {
@@ -500,24 +609,8 @@ internal class HookManager
 
     private static void RebuildChain( HookChain chain, List<HookNode>? removedNodes = null )
     {
-        var oldRoots = chain.ActiveDelegates;
-        var oldEntry = chain.EntryDelegate;
-
-        chain.Hooked = false;
-        chain.OriginalFunctionAddress = 0;
-
-        if (chain.HookHandle != 0)
-        {
-            NativeHooks.DeallocateHook(chain.HookHandle);
-            chain.HookHandle = 0;
-        }
-
-        // Keep prior entry and chained delegates rooted until SafetyHook has detached the live detour.
-        GC.KeepAlive(oldRoots);
-        GC.KeepAlive(oldEntry);
-
-        chain.ActiveDelegates = null;
-        chain.EntryDelegate = null;
+        // Stop new entries before unpublishing the old trampoline and starting its grace period.
+        chain.ActiveGeneration?.Retire(chain);
 
         for (var i = 0; i < chain.Nodes.Count; i++)
         {
@@ -537,53 +630,48 @@ internal class HookManager
             return;
         }
 
+        var newRoots = new List<Delegate>(count);
+        var newGeneration = new HookGeneration { ActiveDelegates = newRoots };
         try
         {
-            // Build from tail (calls C++ original) back to head (entered from single native SafetyHook detour).
-            var newRoots = new List<Delegate>(count);
-            for (var i = count - 1; i >= 0; i--)
-            {
-                var nextNode = (i + 1 < count) ? chain.Nodes[i + 1] : null;
-                chain.Nodes[i].Build(nextNode, chain);
-                newRoots.Add(chain.Nodes[i].BuiltDelegate!);
-            }
-
+            // SetHook creates a disabled hook. Resolve the trampoline before calling any builder.
             var head = chain.Nodes[0];
-            chain.ActiveDelegates = newRoots;
-            chain.EntryDelegate = head.BuiltDelegate;
-            head.BuiltPointer = Marshal.GetFunctionPointerForDelegate(head.BuiltDelegate!);
+            var guardedEntry = head.WrapEntry(newGeneration);
+            newGeneration.EntryDelegate = guardedEntry;
+            var entryPointer = Marshal.GetFunctionPointerForDelegate(guardedEntry);
 
-            chain.HookHandle = NativeHooks.AllocateHook();
-            NativeHooks.SetHook(chain.HookHandle, chain.FunctionAddress, head.BuiltPointer);
-            var origAddr = NativeHooks.GetHookOriginal(chain.HookHandle);
+            newGeneration.HookHandle = NativeHooks.AllocateHook();
+            NativeHooks.SetHook(newGeneration.HookHandle, chain.FunctionAddress, entryPointer);
+            var origAddr = NativeHooks.GetHookOriginal(newGeneration.HookHandle);
             if (origAddr == nint.Zero)
             {
                 throw new InvalidOperationException($"Failed to obtain original trampoline address for hook at 0x{chain.FunctionAddress:X}.");
             }
 
-            chain.OriginalFunctionAddress = origAddr;
-            chain.Nodes[count - 1].WarmOriginal(origAddr);
-            NativeHooks.EnableHook(chain.HookHandle);
-            chain.Hooked = true;
+            newGeneration.OriginalFunctionAddress = origAddr;
+            for (var i = count - 1; i >= 0; i--)
+            {
+                var nextNode = i + 1 < count ? chain.Nodes[i + 1] : null;
+                chain.Nodes[i].Build(nextNode, newGeneration);
+                newRoots.Add(chain.Nodes[i].BuiltDelegate!);
+            }
+
+            newGeneration.InnerDelegate = head.BuiltDelegate;
+            chain.ActiveGeneration = newGeneration;
+            NativeHooks.EnableHook(newGeneration.HookHandle);
         }
         catch
         {
-            var failedRoots = chain.ActiveDelegates;
-            var failedEntry = chain.EntryDelegate;
-
-            chain.Hooked = false;
-            chain.OriginalFunctionAddress = 0;
-            if (chain.HookHandle != 0)
+            if (chain.ActiveGeneration == newGeneration)
             {
-                NativeHooks.DeallocateHook(chain.HookHandle);
-                chain.HookHandle = 0;
+                // CallOriginal may already have acquired this generation.
+                newGeneration.Retire(chain);
+            }
+            else if (newGeneration.HookHandle != 0)
+            {
+                NativeHooks.DeallocateHook(newGeneration.HookHandle);
             }
 
-            GC.KeepAlive(failedRoots);
-            GC.KeepAlive(failedEntry);
-
-            chain.ActiveDelegates = null;
-            chain.EntryDelegate = null;
             for (var i = 0; i < chain.Nodes.Count; i++)
             {
                 chain.Nodes[i].Reset();

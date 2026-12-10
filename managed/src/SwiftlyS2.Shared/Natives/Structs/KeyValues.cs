@@ -73,7 +73,7 @@ public unsafe struct KeyValues
         {
             if (ptr == null) return null;
 
-            for (var current = ptr->DataType == KeyValuesDataType.TYPE_NONE ? ptr->SubKeyValue : null; current != null; current = current->PeerKeyValue)
+            for (var current = ptr->StoredSubKey ? ptr->SubKeyValue : null; current != null; current = current->PeerKeyValue)
             {
                 lastItem = current;
                 if (current->KeyNameCaseSensitive == keyName.Hash)
@@ -85,21 +85,18 @@ public unsafe struct KeyValues
 
         if (create)
         {
-            var item = (KeyValues*)NativeAllocator.Alloc((ulong)sizeof(KeyValues));
+            // The SDK destroys child nodes through KeyValues::operator delete.
+            var item = (KeyValues*)NativeKeyValuesSystem.CreateKey(KVSystem, keyName.Hash);
             if (item == null) return null;
-
-            *item = default;
-            item->KVSystem = KVSystem;
-            item->KeyNameCaseSensitive = (int)keyName.Hash;
-            item->PeerKeyValue = null;
 
             if (lastItem == null)
             {
                 fixed (KeyValues* ptr = &this)
                 {
-                    FreeOwnedString(ptr);
+                    ClearOwnedData(ptr);
                 }
                 SubKeyValue = item;
+                StoredSubKey = true;
             }
             else
             {
@@ -115,10 +112,7 @@ public unsafe struct KeyValues
 
     public KeyValues* FindKey( string keyName, bool create = false )
     {
-        var keySymbol = new HKeySymbol {
-            Value = keyName
-        };
-
+        var keySymbol = new HKeySymbol { Hash = NativeKeyValuesSystem.GetSymbol(KVSystem, keyName) };
         return FindKey(keySymbol, create);
     }
 
@@ -148,6 +142,13 @@ public unsafe struct KeyValues
             return defaultValue;
         }
 
+        if (!key->AllocatedExternalMemory)
+        {
+            var inlineBytes = new ReadOnlySpan<byte>(key, 8);
+            var nul = inlineBytes.IndexOf((byte)0);
+            return Encoding.UTF8.GetString(nul >= 0 ? inlineBytes[..nul] : inlineBytes);
+        }
+
         return key->StringValue == nint.Zero
             ? string.Empty
             : Marshal.PtrToStringUTF8(key->StringValue) ?? string.Empty;
@@ -171,21 +172,16 @@ public unsafe struct KeyValues
         return intValue != 0;
     }
 
-    public bool IsEmpty()
-    {
-        fixed (KeyValues* ptr = &this)
-        {
-            return ptr->SubKeyValue == null;
-        }
-    }
+    public bool IsEmpty() => DataType == KeyValuesDataType.TYPE_NONE && GetFirstSubKey() == null;
 
     public string GetName()
     {
         fixed (KeyValues* ptr = &this)
         {
             if (ptr == null) return string.Empty;
-            var symbol = new HKeySymbol { Hash = (uint)ptr->KeyNameCaseSensitive };
-            return symbol.Value;
+            // The symbol table owns the returned string.
+            var name = NativeKeyValuesSystem.GetSymbolName(ptr->KVSystem, (uint)ptr->KeyNameCaseSensitive);
+            return Marshal.PtrToStringUTF8(name) ?? string.Empty;
         }
     }
 
@@ -194,22 +190,16 @@ public unsafe struct KeyValues
         fixed (KeyValues* ptr = &this)
         {
             if (ptr == null) return;
-            var symbol = new HKeySymbol();
-            symbol.Value = name;
-            ptr->KeyNameCaseSensitive = (int)symbol.Hash;
+            ptr->KeyNameCaseSensitive = (int)NativeKeyValuesSystem.GetSymbol(ptr->KVSystem, name);
         }
     }
 
-    private static void FreeOwnedString( KeyValues* key )
+    private static void ClearOwnedData( KeyValues* key )
     {
-        if (key->DataType == KeyValuesDataType.TYPE_STRING && key->AllocatedExternalMemory)
+        // Only the SDK knows how to release all descendants and externally stored values.
+        if (key->StoredSubKey || key->AllocatedExternalMemory)
         {
-            if (key->StringValue != nint.Zero)
-            {
-                NativeAllocator.Free(key->StringValue);
-            }
-            key->StringValue = nint.Zero;
-            key->AllocatedExternalMemory = false;
+            NativeKeyValuesSystem.Clear((nint)key);
         }
     }
 
@@ -219,18 +209,20 @@ public unsafe struct KeyValues
         if (key == null) return;
 
         var text = value ?? string.Empty;
-        var byteCount = Encoding.UTF8.GetByteCount(text);
-        var buffer = NativeAllocator.Alloc((ulong)(byteCount + 1));
-        if (buffer == nint.Zero) return;
+        if (text.Length < sizeof(ulong) && Encoding.UTF8.GetByteCount(text) < sizeof(ulong))
+        {
+            ClearOwnedData(key);
+            key->UInt64Value = 0;
+            _ = Encoding.UTF8.GetBytes(text, new Span<byte>(key, sizeof(ulong)));
+            key->DataType = KeyValuesDataType.TYPE_STRING;
+            return;
+        }
 
-        var span = new Span<byte>(buffer.ToPointer(), byteCount + 1);
-        _ = Encoding.UTF8.GetBytes(text, span);
-        span[byteCount] = 0;
-
-        FreeOwnedString(key);
-        key->DataType = KeyValuesDataType.TYPE_STRING;
-        key->StringValue = buffer;
-        key->AllocatedExternalMemory = true;
+        if (key->StoredSubKey)
+        {
+            NativeKeyValuesSystem.Clear((nint)key);
+        }
+        NativeKeyValuesSystem.SetString((nint)key, text);
     }
 
     public void SetInt( string keyName, int value )
@@ -238,7 +230,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
-        FreeOwnedString(key);
+        ClearOwnedData(key);
         key->DataType = KeyValuesDataType.TYPE_INT;
         key->IntegerValue = value;
     }
@@ -248,7 +240,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
-        FreeOwnedString(key);
+        ClearOwnedData(key);
         key->DataType = KeyValuesDataType.TYPE_FLOAT;
         key->FloatValue = value;
     }
@@ -263,7 +255,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
-        FreeOwnedString(key);
+        ClearOwnedData(key);
         key->DataType = KeyValuesDataType.TYPE_PTR;
         key->PointerValue = value;
     }
@@ -273,7 +265,7 @@ public unsafe struct KeyValues
         var key = FindKey(keyName, true);
         if (key == null) return;
 
-        FreeOwnedString(key);
+        ClearOwnedData(key);
         key->DataType = KeyValuesDataType.TYPE_COLOR;
         key->ColorValue = value;
     }
@@ -282,7 +274,8 @@ public unsafe struct KeyValues
     {
         fixed (KeyValues* ptr = &this)
         {
-            return ptr != null ? ptr->SubKeyValue : null;
+            // Clear() can leave the old union bits intact after releasing the children.
+            return ptr != null && ptr->StoredSubKey ? ptr->SubKeyValue : null;
         }
     }
 
@@ -296,56 +289,30 @@ public unsafe struct KeyValues
 
     public KeyValues* FindLastSubKey()
     {
-        KeyValues* lastItem = null;
-        fixed (KeyValues* ptr = &this)
+        var last = GetFirstSubKey();
+        while (last != null && last->PeerKeyValue != null)
         {
-            for (var current = ptr != null ? SubKeyValue : null; current != null; current = current->PeerKeyValue)
-            {
-                lastItem = current;
-            }
+            last = last->PeerKeyValue;
         }
-        return lastItem;
+        return last;
     }
 
-    public KeyValues* GetFirstTrueSubKey()
+    private static KeyValues* FindNextOfKind( KeyValues* current, bool section )
     {
-        fixed (KeyValues* ptr = &this)
+        while (current != null && (current->DataType == KeyValuesDataType.TYPE_NONE) != section)
         {
-            for (var current = ptr != null ? SubKeyValue : null; current != null; current = current->PeerKeyValue)
-            {
-                if (current->DataType != KeyValuesDataType.TYPE_NONE)
-                {
-                    return current;
-                }
-            }
-            return null;
+            current = current->PeerKeyValue;
         }
+        return current;
     }
 
-    public KeyValues* GetNextTrueSubKey()
-    {
-        fixed (KeyValues* ptr = &this)
-        {
-            for (var current = ptr != null ? ptr->PeerKeyValue : null; current != null; current = current->PeerKeyValue)
-            {
-                if (current->DataType != KeyValuesDataType.TYPE_NONE)
-                {
-                    return current;
-                }
-            }
-            return null;
-        }
-    }
+    public KeyValues* GetFirstTrueSubKey() => FindNextOfKind(GetFirstSubKey(), true);
 
-    public KeyValues* GetFirstValue()
-    {
-        return GetFirstTrueSubKey();
-    }
+    public KeyValues* GetNextTrueSubKey() => FindNextOfKind(GetNextKey(), true);
 
-    public KeyValues* GetNextValue()
-    {
-        return GetNextTrueSubKey();
-    }
+    public KeyValues* GetFirstValue() => FindNextOfKind(GetFirstSubKey(), false);
+
+    public KeyValues* GetNextValue() => FindNextOfKind(GetNextKey(), false);
 
     public KeyValuesDataType GetDataType()
     {
