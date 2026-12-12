@@ -20,6 +20,7 @@
 #include <memory/hooks/vfunction.h>
 
 #include <core/interfaces/interfaces.h>
+#include <network/netmessages/netmessages.h>
 #include <public/engine2/serversideclient.h>
 #include <public/tier0/recipientfilter.h>
 #include <shared/profiler.h>
@@ -38,8 +39,6 @@
 
 static bool OnConvarQuery(CServerSideClientBase* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& msg);
 VFunctionHook g_ProcessRespondCvarValueHook(reinterpret_cast<void*>(OnConvarQuery), "engine2", "CServerSideClient", "CServerSideClient::ProcessRespondCvarValue");
-
-extern bool bypassPostEventAbstractHook;
 
 static void ChangedConvarCallback(ConVarRefAbstract* ref, CSplitScreenSlot nSlot, const char* pNewValue, const char* pOldValue, [[maybe_unused]] ConVarUserInfoSet_t* userData)
 {
@@ -73,7 +72,7 @@ template <typename Listeners> static std::vector<typename Listeners::mapped_type
     return copy;
 }
 
-template <typename T, typename V = T> static void NewConVar(const std::string& cvar_name, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
+template <typename T, typename V = T> static void NewConVar(const char* cvar_name, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
 {
     PROFILE_FUNCTION();
 
@@ -84,7 +83,7 @@ template <typename T, typename V = T> static void NewConVar(const std::string& c
     auto min = hasMin ? static_cast<T>(std::get<V>(*minValue)) : defaultOrZero;
     auto max = hasMax ? static_cast<T>(std::get<V>(*maxValue)) : defaultOrZero;
 
-    new CConVar<T>(cvar_name.c_str(), flags, help_message, defaultOrZero, hasMin, min, hasMax, max);
+    new CConVar<T>(cvar_name, flags, help_message, defaultOrZero, hasMin, min, hasMax, max);
 }
 
 void CConvarManager::Initialize()
@@ -167,12 +166,11 @@ void CConvarManager::QueryClientConvar(int playerid, const std::string& cvar_nam
 
     msg->set_cvar_name(cvar_name);
 
-    bypassPostEventAbstractHook = true;
-
-    CSingleUserRecipientFilter filter(playerid);
-    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
-
-    bypassPostEventAbstractHook = false;
+    {
+        ScopedBypassPostEventAbstractHook bypass;
+        CSingleUserRecipientFilter filter(playerid);
+        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+    }
 
     delete msg;
 }
@@ -216,9 +214,10 @@ void CConvarManager::ReplicateConvar(const char* cvar_name, const char* value, u
     CRecipientFilter filter;
     *reinterpret_cast<uint64_t*>(const_cast<uint32_t*>(filter.GetRecipients().Base())) = player_mask;
 
-    bypassPostEventAbstractHook = true;
-    g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
-    bypassPostEventAbstractHook = false;
+    {
+        ScopedBypassPostEventAbstractHook bypass;
+        g_pGameEventSystem->PostEventAbstract(-1, false, &filter, netmsg, msg, 0);
+    }
 
     if (acquiredReusable)
     {
@@ -272,15 +271,52 @@ void CConvarManager::OnConCommandCreated(ConCommand* pNewCommand)
         listener(pNewCommand->GetName());
 }
 
+static bool IsSupportedConvarType(EConVarType type) noexcept
+{
+    switch (type)
+    {
+    case EConVarType_Int16:
+    case EConVarType_UInt16:
+    case EConVarType_Int32:
+    case EConVarType_UInt32:
+    case EConVarType_Int64:
+    case EConVarType_UInt64:
+    case EConVarType_Bool:
+    case EConVarType_Float32:
+    case EConVarType_Float64:
+    case EConVarType_Color:
+    case EConVarType_Vector2:
+    case EConVarType_Vector3:
+    case EConVarType_Vector4:
+    case EConVarType_Qangle:
+    case EConVarType_String:
+        return true;
+    default:
+        return false;
+    }
+}
+
 void CConvarManager::CreateConvar(const std::string& cvar_name, EConVarType type, uint64_t flags, const char* help_message, const ConvarValue& defaultValue, const std::optional<ConvarValue>& minValue, const std::optional<ConvarValue>& maxValue)
 {
     PROFILE_FUNCTION();
+
+    if (!IsSupportedConvarType(type))
+        return;
 
     ConVarRefAbstract cvar(cvar_name.c_str());
     if (cvar.IsValidRef())
         return;
 
-#define CREATE_CONVAR(data_type, variant_type) NewConVar<data_type, variant_type>(cvar_name, flags, help_message, defaultValue, minValue, maxValue)
+    const char* persistentName = nullptr;
+    const char* persistentHelp = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(m_mtxConvars);
+        auto& stored = m_ownedConvarStrings.emplace_back(OwnedConvarStrings{ cvar_name, help_message ? help_message : "" });
+        persistentName = stored.name.c_str();
+        persistentHelp = stored.help.c_str();
+    }
+
+#define CREATE_CONVAR(data_type, variant_type) NewConVar<data_type, variant_type>(persistentName, flags, persistentHelp, defaultValue, minValue, maxValue)
 
     switch (type)
     {
@@ -327,7 +363,7 @@ void CConvarManager::CreateConvar(const std::string& cvar_name, EConVarType type
         CREATE_CONVAR(QAngle, QAngle);
         break;
     case EConVarType_String:
-        new CConVar<CUtlString>(cvar_name.c_str(), flags, help_message, CUtlString(std::get<std::string>(defaultValue).c_str()));
+        new CConVar<CUtlString>(persistentName, flags, persistentHelp, CUtlString(std::get<std::string>(defaultValue).c_str()));
         break;
     default:
         break;

@@ -19,6 +19,7 @@
 #include "event_manager.h"
 
 #include <core/interfaces/interfaces.h>
+#include <extension/extension.h>
 #include <shared/profiler.h>
 #include <scripting/engine/events.h>
 #include <server/players/manager.h>
@@ -33,7 +34,34 @@ extern std::thread::id g_mainThreadId;
 ExtensionEventManager g_ExtensionEvent;
 
 static constexpr std::align_val_t kSnapshotAlignment{64};
-static thread_local bool tl_InConsoleDispatch = false;
+static thread_local std::array<uint32_t, kAsyncEventCount> tl_AsyncDispatchDepth{};
+static thread_local uint32_t tl_TotalAsyncDispatchDepth = 0;
+
+struct ScopedAsyncDispatchGuard
+{
+    size_t async_idx;
+    std::shared_lock<std::shared_mutex> lock;
+
+    ScopedAsyncDispatchGuard(std::shared_mutex& mtx, size_t idx)
+        : async_idx(idx)
+    {
+        if (tl_AsyncDispatchDepth[async_idx] == 0)
+        {
+            lock = std::shared_lock<std::shared_mutex>(mtx);
+        }
+        ++tl_AsyncDispatchDepth[async_idx];
+        ++tl_TotalAsyncDispatchDepth;
+    }
+
+    ~ScopedAsyncDispatchGuard() noexcept
+    {
+        --tl_TotalAsyncDispatchDepth;
+        --tl_AsyncDispatchDepth[async_idx];
+    }
+
+    ScopedAsyncDispatchGuard(const ScopedAsyncDispatchGuard&) = delete;
+    ScopedAsyncDispatchGuard& operator=(const ScopedAsyncDispatchGuard&) = delete;
+};
 
 static constexpr std::array<sw_key_kind, 64> BuildButtonToKeyKindTable() noexcept
 {
@@ -153,6 +181,7 @@ void ExtensionEventManager::Shutdown()
             listener_ids_to_remove[i] = m_EngineListenerIds[i];
             m_EngineListenerIds[i] = 0;
         }
+        m_PendingAsyncBarriers.clear();
     }
 
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConVarValueChanged)] != 0)
@@ -170,6 +199,14 @@ void ExtensionEventManager::Shutdown()
     if (listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)] != 0)
     {
         g_ConsoleOutput.RemoveConsoleListener(listener_ids_to_remove[AsyncIndex(ExtensionEventKind::ConsoleOutput)]);
+    }
+
+    for (size_t async_idx = 0; async_idx < kAsyncEventCount; ++async_idx)
+    {
+        if (tl_AsyncDispatchDepth[async_idx] == 0)
+        {
+            std::unique_lock<std::shared_mutex> barrier(m_AsyncDispatchMutexes[async_idx]);
+        }
     }
 }
 
@@ -189,6 +226,10 @@ sw_event_listener ExtensionEventManager::Register(
     }
 
     std::lock_guard<std::mutex> lock(m_Mutex);
+    if (owner->event_registration_closed_)
+    {
+        return SW_INVALID_LISTENER;
+    }
 
     uint32_t slot_idx = 0;
     if (!m_FreeSlots.empty())
@@ -258,34 +299,73 @@ bool ExtensionEventManager::Unregister(Extension* owner, sw_event_listener handl
 
     const uint32_t slot_idx = raw_slot - 1;
 
-    std::lock_guard<std::mutex> lock(m_Mutex);
-    if (slot_idx >= m_Slots.size())
+    ExtensionEventKind removed_kind = ExtensionEventKind::Tick;
+    bool wait_now = false;
     {
-        return false;
+        std::lock_guard<std::mutex> lock(m_Mutex);
+        if (slot_idx >= m_Slots.size())
+        {
+            return false;
+        }
+
+        RegistrationSlot& slot = m_Slots[slot_idx];
+        if (slot.owner != owner || slot.active_gen.load(std::memory_order_relaxed) != gen)
+        {
+            return false;
+        }
+
+        removed_kind = slot.kind;
+        slot.active_gen.store(0, std::memory_order_release);
+        slot.owner = nullptr;
+        slot.fn = nullptr;
+        slot.user_data = nullptr;
+        m_FreeSlots.push_back(slot_idx);
+
+        auto& channel = m_ChannelSlots[static_cast<size_t>(removed_kind)];
+        std::erase(channel, slot_idx);
+
+        RebuildChannelLocked(removed_kind);
+        if (channel.empty())
+        {
+            OnLastListenerLocked(removed_kind);
+        }
+
+        if (static_cast<size_t>(removed_kind) >= kGameThreadEventCount)
+        {
+            const size_t async_idx = AsyncIndex(removed_kind);
+            if (tl_TotalAsyncDispatchDepth == 0)
+            {
+                // Track in-flight unregister waits under m_Mutex so a concurrent PurgeExtension
+                // cannot observe an empty slot list and return before the barrier completes.
+                ++m_PendingAsyncBarriers[owner].inflight_unregisters[async_idx];
+                wait_now = true;
+            }
+            else
+            {
+                // Defer waiting when called from inside any async dispatch to prevent cross-channel AB-BA deadlocks.
+                m_PendingAsyncBarriers[owner].deferred_mask |= static_cast<uint8_t>(1u << async_idx);
+            }
+        }
     }
 
-    RegistrationSlot& slot = m_Slots[slot_idx];
-    if (slot.owner != owner || slot.active_gen.load(std::memory_order_relaxed) != gen)
+    if (wait_now)
     {
-        return false;
+        WaitAsyncDispatchBarrier(removed_kind);
+
+        std::lock_guard<std::mutex> lock(m_Mutex);
+        if (auto it = m_PendingAsyncBarriers.find(owner); it != m_PendingAsyncBarriers.end())
+        {
+            const size_t async_idx = AsyncIndex(removed_kind);
+            if (it->second.inflight_unregisters[async_idx] > 0)
+            {
+                --it->second.inflight_unregisters[async_idx];
+            }
+            if (it->second.Empty())
+            {
+                m_PendingAsyncBarriers.erase(it);
+            }
+        }
     }
-
-    const ExtensionEventKind kind = slot.kind;
-    slot.active_gen.store(0, std::memory_order_release);
-    slot.owner = nullptr;
-    slot.fn = nullptr;
-    slot.user_data = nullptr;
-    m_FreeSlots.push_back(slot_idx);
-
-    auto& channel = m_ChannelSlots[static_cast<size_t>(kind)];
-    std::erase(channel, slot_idx);
-
-    RebuildChannelLocked(kind);
-    if (channel.empty())
-    {
-        OnLastListenerLocked(kind);
-    }
-
     return true;
 }
 
@@ -298,9 +378,11 @@ void ExtensionEventManager::PurgeExtension(Extension* owner)
         return;
     }
 
-    bool had_console_listener = false;
+    std::array<bool, kAsyncEventCount> purged_async_channels{};
     {
         std::lock_guard<std::mutex> lock(m_Mutex);
+        // In-flight callbacks can still try to register while we wait for them below.
+        owner->event_registration_closed_ = true;
 
         std::array<bool, kTotalExtensionEventCount> dirty_channels{};
         for (uint32_t slot_idx = 0; slot_idx < static_cast<uint32_t>(m_Slots.size()); ++slot_idx)
@@ -312,9 +394,9 @@ void ExtensionEventManager::PurgeExtension(Extension* owner)
             }
 
             const ExtensionEventKind kind = slot.kind;
-            if (kind == ExtensionEventKind::ConsoleOutput)
+            if (static_cast<size_t>(kind) >= kGameThreadEventCount)
             {
-                had_console_listener = true;
+                purged_async_channels[AsyncIndex(kind)] = true;
             }
 
             slot.active_gen.store(0, std::memory_order_release);
@@ -341,12 +423,53 @@ void ExtensionEventManager::PurgeExtension(Extension* owner)
                 OnLastListenerLocked(kind);
             }
         }
+
+        if (auto pending_it = m_PendingAsyncBarriers.find(owner); pending_it != m_PendingAsyncBarriers.end())
+        {
+            PendingAsyncBarrierState& state = pending_it->second;
+            for (size_t async_idx = 0; async_idx < kAsyncEventCount; ++async_idx)
+            {
+                if (state.inflight_unregisters[async_idx] > 0 ||
+                    (state.deferred_mask & static_cast<uint8_t>(1u << async_idx)) != 0)
+                {
+                    purged_async_channels[async_idx] = true;
+                }
+            }
+            state.deferred_mask = 0;
+            if (state.Empty())
+            {
+                m_PendingAsyncBarriers.erase(pending_it);
+            }
+        }
     }
 
-    // Ensure any in-flight callback on the console worker thread returns before dlclose/FreeLibrary.
-    if (had_console_listener && !tl_InConsoleDispatch)
+    // Ensure any in-flight async callbacks on other threads return before dlclose/FreeLibrary.
+    // Wait on every purged channel not currently active on this thread's call stack.
+    for (size_t async_idx = 0; async_idx < kAsyncEventCount; ++async_idx)
     {
-        std::unique_lock<std::shared_mutex> console_barrier(m_ConsoleUnloadMutex);
+        if (purged_async_channels[async_idx] && tl_AsyncDispatchDepth[async_idx] == 0)
+        {
+            std::unique_lock<std::shared_mutex> barrier(m_AsyncDispatchMutexes[async_idx]);
+        }
+    }
+}
+
+bool ExtensionEventManager::IsInAsyncDispatch() const noexcept
+{
+    return tl_TotalAsyncDispatchDepth != 0;
+}
+
+void ExtensionEventManager::WaitAsyncDispatchBarrier(ExtensionEventKind kind)
+{
+    if (static_cast<size_t>(kind) < kGameThreadEventCount)
+    {
+        return;
+    }
+
+    if (tl_TotalAsyncDispatchDepth == 0)
+    {
+        const size_t async_idx = AsyncIndex(kind);
+        std::unique_lock<std::shared_mutex> barrier(m_AsyncDispatchMutexes[async_idx]);
     }
 }
 
@@ -561,6 +684,9 @@ void ExtensionEventManager::DispatchConVarValueChanged(const char* name, int32_t
 {
     PROFILE_FUNCTION();
 
+    const size_t async_idx = AsyncIndex(ExtensionEventKind::ConVarValueChanged);
+    ScopedAsyncDispatchGuard dispatch_guard(m_AsyncDispatchMutexes[async_idx], async_idx);
+
     AsyncSnapshotPtr snap = LoadAsyncSnapshot(ExtensionEventKind::ConVarValueChanged);
     if (!snap)
     {
@@ -595,6 +721,9 @@ void ExtensionEventManager::DispatchConVarCreated(const char* name)
 {
     PROFILE_FUNCTION();
 
+    const size_t async_idx = AsyncIndex(ExtensionEventKind::ConVarCreated);
+    ScopedAsyncDispatchGuard dispatch_guard(m_AsyncDispatchMutexes[async_idx], async_idx);
+
     AsyncSnapshotPtr snap = LoadAsyncSnapshot(ExtensionEventKind::ConVarCreated);
     if (!snap)
     {
@@ -620,6 +749,9 @@ void ExtensionEventManager::DispatchConVarCreated(const char* name)
 void ExtensionEventManager::DispatchConCommandCreated(const char* name)
 {
     PROFILE_FUNCTION();
+
+    const size_t async_idx = AsyncIndex(ExtensionEventKind::ConCommandCreated);
+    ScopedAsyncDispatchGuard dispatch_guard(m_AsyncDispatchMutexes[async_idx], async_idx);
 
     AsyncSnapshotPtr snap = LoadAsyncSnapshot(ExtensionEventKind::ConCommandCreated);
     if (!snap)
@@ -647,19 +779,8 @@ void ExtensionEventManager::DispatchConsoleOutput(const char* message)
 {
     PROFILE_FUNCTION();
 
-    std::shared_lock<std::shared_mutex> console_guard(m_ConsoleUnloadMutex);
-    struct ScopedConsoleFlag
-    {
-        bool prev;
-        ScopedConsoleFlag() noexcept : prev(tl_InConsoleDispatch)
-        {
-            tl_InConsoleDispatch = true;
-        }
-        ~ScopedConsoleFlag() noexcept
-        {
-            tl_InConsoleDispatch = prev;
-        }
-    } flag_guard;
+    const size_t async_idx = AsyncIndex(ExtensionEventKind::ConsoleOutput);
+    ScopedAsyncDispatchGuard dispatch_guard(m_AsyncDispatchMutexes[async_idx], async_idx);
 
     AsyncSnapshotPtr snap = LoadAsyncSnapshot(ExtensionEventKind::ConsoleOutput);
     if (snap)

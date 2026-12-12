@@ -62,6 +62,13 @@ void Bridge_Hooks_EnableHook(void* hook)
     static_cast<FunctionHook*>(hook)->Enable();
 }
 
+void Bridge_Hooks_DisableHook(void* hook)
+{
+    PROFILE_FUNCTION();
+
+    static_cast<FunctionHook*>(hook)->Disable();
+}
+
 void Bridge_Hooks_EnableMHook(void* hook)
 {
     PROFILE_FUNCTION();
@@ -89,6 +96,7 @@ DEFINE_NATIVE("Hooks.DeallocateHook", Bridge_Hooks_DeallocateHook);
 DEFINE_NATIVE("Hooks.SetHook", Bridge_Hooks_SetHook);
 DEFINE_NATIVE("Hooks.SetMHook", Bridge_Hooks_SetMHook);
 DEFINE_NATIVE("Hooks.EnableHook", Bridge_Hooks_EnableHook);
+DEFINE_NATIVE("Hooks.DisableHook", Bridge_Hooks_DisableHook);
 DEFINE_NATIVE("Hooks.EnableMHook", Bridge_Hooks_EnableMHook);
 DEFINE_NATIVE("Hooks.DisableMHook", Bridge_Hooks_DisableMHook);
 DEFINE_NATIVE("Hooks.GetHookOriginal", Bridge_Hooks_GetHookOriginal);

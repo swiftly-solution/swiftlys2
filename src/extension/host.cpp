@@ -27,6 +27,7 @@
 #include <shared/profiler.h>
 #include <core/interfaces/interfaces.h>
 #include <core/managed/host/dynlib.h>
+#include <extension/impl/event/event_manager.h>
 #include "extension.h"
 #include "init.h"
 
@@ -225,6 +226,12 @@ bool CExtensionHost::UnloadExtension(const std::string& id)
 
     if (updating_extensions_ || id.empty())
         return false;
+
+    if (g_ExtensionEvent.IsInAsyncDispatch())
+    {
+        g_Logger.Error("Extension", std::format("Cannot synchronously unload extension '{}' from inside an async event callback.\n", id));
+        return false;
+    }
 
     const auto it = std::find_if(extensions_.begin(), extensions_.end(), [&](const auto& ext) { return ext->GetId() == id; });
     if (it == extensions_.end())

@@ -21,6 +21,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <shared_mutex>
 #include <string>
 #include <vector>
@@ -57,14 +58,24 @@ public:
     uint64_t RegisterAlias(std::string alias_command, std::string command_name, bool registerRaw);
     void UnregisterAlias(uint64_t alias_id);
 
+    void Shutdown();
+
     void SetClientCommandHandler(ClientCommandHandler handler);
     void SetClientChatHandler(ClientChatHandler handler);
 private:
+    struct RegisteredCommandEntry
+    {
+        std::string name;
+        std::string help;
+        // Destroyed before name/help so ~ConCommand() sees valid strings during unregistration.
+        std::unique_ptr<ConCommand> command;
+    };
+
     bool ResolveCommandName(std::string& command_name);
     void LoadPrefixes();
 
     std::shared_mutex m_mtxCommands;
-    ankerl::unordered_dense::map<std::string, ConCommand*> m_commands;
+    ankerl::unordered_dense::map<std::string, std::unique_ptr<RegisteredCommandEntry>> m_commands;
     ankerl::unordered_dense::map<uint64_t, std::string> m_commandNames;
     uint64_t m_lastCommandId = 0;
 

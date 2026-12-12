@@ -146,6 +146,9 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
 {
     PROFILE_FUNCTION();
 
+    if (!command)
+        return;
+
     auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
@@ -162,7 +165,7 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
     }
     else
     {
-        g_pGameEngine->ClientCommand(playerid, command);
+        g_pGameEngine->ClientCommand(playerid, "%s", command);
     }
 }
 

@@ -1,4 +1,5 @@
 using System.Text;
+using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Menu;
 using SwiftlyS2.Shared.Players;
 
@@ -17,17 +18,32 @@ internal sealed class ChatMenuRenderer : IMenuRenderer
 
     public void Render( IMenuRenderContext context )
     {
-        var player = context.Player;
-
-        for (var i = 0; i < BlankLinesBefore; i++)
+        var lines = BuildLines(context);
+        if (!context.Session.IsOpen)
         {
-            player.SendChat(" ");
+            return;
         }
 
-        foreach (var line in BuildLines(context))
+        var blankLines = BlankLinesBefore;
+        _ = SchedulerManager.QueueOrNow(() =>
         {
-            player.SendChat(line);
-        }
+            if (!context.Session.IsOpen || !context.Player.IsValid)
+            {
+                return;
+            }
+
+            var player = context.Player;
+
+            for (var i = 0; i < blankLines; i++)
+            {
+                player.SendChat(" ");
+            }
+
+            foreach (var line in lines)
+            {
+                player.SendChat(line);
+            }
+        });
     }
 
     public void Clear( IPlayer player )
