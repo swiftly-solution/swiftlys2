@@ -396,18 +396,14 @@ internal static class NativeConvars
         }
     }
 
-    private unsafe static delegate* unmanaged<byte*, int*, nint*, nint> _FindConvarRef;
+    private unsafe static delegate* unmanaged<byte*, nint, nint, nint> _FindConvarRef;
 
-    public unsafe static nint FindConvarRef(string cvarName, out int cvarType, out nint valuePtr)
+    public unsafe static nint FindConvarRef(string cvarName, nint outType, nint outValuePtr)
     {
         using var cvarNameStr = new ScopedCString(cvarName);
         fixed (byte* cvarNameBufferPtr = cvarNameStr)
         {
-            var localType = -1;
-            nint localValuePtr = 0;
-            var ret = _FindConvarRef(cvarNameBufferPtr, &localType, &localValuePtr);
-            cvarType = localType;
-            valuePtr = localValuePtr;
+            var ret = _FindConvarRef(cvarNameBufferPtr, outType, outValuePtr);
             return ret;
         }
     }
@@ -430,7 +426,8 @@ internal static class NativeConvars
 
     public unsafe static ulong GetFlagsByRef(nint cvarRef)
     {
-        return _GetFlagsByRef(cvarRef);
+        var ret = _GetFlagsByRef(cvarRef);
+        return ret;
     }
 
     private unsafe static delegate* unmanaged<nint, ulong, void> _SetFlagsByRef;
@@ -448,28 +445,32 @@ internal static class NativeConvars
 
     public unsafe static nint GetMinValuePtrPtrByRef(nint cvarRef)
     {
-        return _GetMinValuePtrPtrByRef(cvarRef);
+        var ret = _GetMinValuePtrPtrByRef(cvarRef);
+        return ret;
     }
 
     private unsafe static delegate* unmanaged<nint, nint> _GetMaxValuePtrPtrByRef;
 
     public unsafe static nint GetMaxValuePtrPtrByRef(nint cvarRef)
     {
-        return _GetMaxValuePtrPtrByRef(cvarRef);
+        var ret = _GetMaxValuePtrPtrByRef(cvarRef);
+        return ret;
     }
 
     private unsafe static delegate* unmanaged<nint, byte> _HasDefaultValueByRef;
 
     public unsafe static bool HasDefaultValueByRef(nint cvarRef)
     {
-        return _HasDefaultValueByRef(cvarRef) == 1;
+        var ret = _HasDefaultValueByRef(cvarRef);
+        return ret == 1;
     }
 
     private unsafe static delegate* unmanaged<nint, nint> _GetDefaultValuePtrByRef;
 
     public unsafe static nint GetDefaultValuePtrByRef(nint cvarRef)
     {
-        return _GetDefaultValuePtrByRef(cvarRef);
+        var ret = _GetDefaultValuePtrByRef(cvarRef);
+        return ret;
     }
 
     private unsafe static delegate* unmanaged<nint, byte*, byte> _SetValueAsStringByRef;
@@ -479,7 +480,8 @@ internal static class NativeConvars
         using var valueStr = new ScopedCString(value);
         fixed (byte* valueBufferPtr = valueStr)
         {
-            return _SetValueAsStringByRef(cvarRef, valueBufferPtr) == 1;
+            var ret = _SetValueAsStringByRef(cvarRef, valueBufferPtr);
+            return ret == 1;
         }
     }
 
