@@ -19,59 +19,184 @@
 #ifndef src_server_players_player_h
 #define src_server_players_player_h
 
-#include <api/server/players/player.h>
+#include <engine/voicemanager/voicemanager.h>
+#include <utils/bitvec.h>
 
+#include <public/const.h>
 #include <public/game/igameevents.h>
+#include <public/tier0/bitvec.h>
 #include <public/tier0/recipientfilter.h>
 
+#include "networkbasetypes.pb.h"
+
+#include <atomic>
+#include <bit>
 #include <chrono>
+#include <cstdint>
 #include <mutex>
 #include <optional>
 #include <string>
 
-void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& message, std::optional<int> team);
+enum MessageType : uint8_t
+{
+    Notify = 1,
+    Console = 2,
+    Chat = 3,
+    Center = 4,
+    ChatEOT = 5,
+    Alert = 6,
+    CenterHTML = 100,
+};
 
-class CPlayer : public IPlayer
+extern std::atomic<uint64_t> g_BlockedTransmitPlayerMask;
+extern std::atomic<uint64_t> g_CustomVoicePlayerMask;
+
+struct BlockedTransmitInfo
+{
+    static constexpr int NUM_QWORDS = (MAX_EDICTS + 63) >> 6;
+
+    CBitVector<MAX_EDICTS> blockedTransmitBits;
+    CBitVector<NUM_QWORDS> activeQWords;
+    std::mutex mutex;
+    std::atomic<int> blockedCount{0};
+    int ownerSlot = -1;
+
+    void Block(int entityidx)
+    {
+        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
+        if (blockedTransmitBits.IsBitSet(entityidx)) return;
+        blockedTransmitBits.Set(entityidx);
+        activeQWords.Set(entityidx >> 6);
+        const int prev = blockedCount.fetch_add(1, std::memory_order_release);
+        if (prev == 0 && static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_or(1ULL << ownerSlot, std::memory_order_release);
+        }
+    }
+
+    void Unblock(int entityidx)
+    {
+        if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
+        if (!blockedTransmitBits.IsBitSet(entityidx)) return;
+        blockedTransmitBits.Clear(entityidx);
+        const int qword = entityidx >> 6;
+        if (blockedTransmitBits.GetQWordUnchecked(qword) == 0ULL)
+        {
+            activeQWords.Clear(qword);
+        }
+        const int prev = blockedCount.fetch_sub(1, std::memory_order_release);
+        if (prev == 1 && static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
+        }
+    }
+
+    void UnblockAll()
+    {
+        activeQWords.ForEachSetBit([this](int qword) {
+            blockedTransmitBits.ClearQWordUnchecked(qword);
+        });
+        activeQWords.ClearAll();
+        blockedCount.store(0, std::memory_order_release);
+        if (static_cast<uint32_t>(ownerSlot) < 64u)
+        {
+            g_BlockedTransmitPlayerMask.fetch_and(~(1ULL << ownerSlot), std::memory_order_release);
+        }
+    }
+
+    void Filter(CBitVector<MAX_EDICTS>& target) const noexcept
+    {
+        activeQWords.ForEachSetBit([&](int qword) {
+            target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
+        });
+    }
+};
+
+void PostTextMsg(IRecipientFilter* filter, MessageType type, const std::string& message, std::optional<int> team);
+void SendGameEventToPlayerMask(IGameEvent* event, uint64_t playerMask);
+void CleanupReusableGameEventData();
+
+class CPlayer
 {
 public:
-    virtual void Initialize(int playerid) override;
-    virtual void Shutdown() override;
+    void Initialize(int playerid);
+    void Shutdown();
 
-    virtual void SendMsg(MessageType type, const std::string& message, int duration) override;
+    bool IsConnected() const noexcept
+    {
+        return m_bConnected.load(std::memory_order_acquire);
+    }
 
-    virtual void* GetController() override;
-    virtual void* GetPawn() override;
-    virtual void* GetPlayerPawn() override;
-    virtual std::optional<int> GetTeam() override;
-    virtual int32_t GetKills() override;
-    virtual const char* GetName() override;
+    void SendMsg(MessageType type, const std::string& message, int duration);
 
-    virtual ListenOverride& GetListenOverride(int targetid) override;
-    virtual VoiceFlagValue& GetVoiceFlags() override;
-    virtual CPlayerBitVec& GetSelfMutes() override;
+    /** Player SDK Classes **/
+    void* GetController();
+    void* GetPawn();
+    void* GetPlayerPawn();
+    std::optional<int> GetTeam();
+    int ReadTeamNum() noexcept;
+    int32_t GetKills();
+    const char* GetName();
 
+    /** Voice Manager **/
+    ListenOverride GetListenOverride(int targetid) const noexcept
+    {
+        return static_cast<uint32_t>(targetid) < 66u ? m_uListenMap[targetid] : ListenOverride::Listen_Default;
+    }
+    void SetListenOverride(int targetid, ListenOverride value) noexcept
+    {
+        if (static_cast<uint32_t>(targetid) < 66u) m_uListenMap[targetid] = value;
+    }
+    VoiceFlagValue& GetVoiceFlags() noexcept { return m_uVoiceFlags; }
+    VoiceFlagValue GetVoiceFlags() const noexcept { return m_uVoiceFlags; }
+    CPlayerBitVec& GetSelfMutes() noexcept { return m_bvSelfMutes; }
+    bool IsSelfMuted(int targetid) const noexcept
+    {
+        return static_cast<uint32_t>(targetid) < 64u && m_bvSelfMutes.IsBitSet(targetid);
+    }
+    void RefreshCustomVoiceState() noexcept;
 
-    virtual std::string GetIPAddress() override;
-    virtual void Kick(const std::string& sReason, int uReason) override;
-    virtual void SetListeningGameEvents(CBitVector<8192>& eventIDs) override;
-    virtual bool IsListeningGameEvent(int eventID) override;
-    virtual void SendGameEvent(IGameEvent* event) override;
+    /** Engine Stuff **/
+    std::string GetIPAddress();
+    void Kick(const std::string& sReason, int uReason);
+    void SetListeningGameEvents(CBitVector<8192>& eventIDs);
+    bool IsListeningGameEvent(int eventID);
+    void SendGameEvent(IGameEvent* event);
+    void SetUnauthorizedSteamID(uint64_t steamID);
+    uint64_t GetUnauthorizedSteamID();
+    bool TryTransitionSteamAuthState(bool authorized);
+    void SetFakeClient(bool fake) noexcept { m_bFakeClient = fake; }
+    bool IsFakeClient() const noexcept { return m_bFakeClient; }
 
-    virtual BlockedTransmitInfo& GetBlockedTransmittingBits() override;
+    /** Transmit Stuff **/
+    BlockedTransmitInfo& GetBlockedTransmittingBits() noexcept { return m_bvBlockedTransmittingEntities; }
 
-    virtual void Think() override;
+    void Think(bool hasKeyStateListeners = true);
+    void SyncButtonsSnapshot() noexcept;
 
     /** Menus! **/
-    virtual void RenderMenuCenterText(const std::string& text) override;
-    virtual void ClearRenderMenuCenterText() override;
-    virtual bool HasMenuShown() override;
+    void RenderMenuCenterText(const std::string& text);
+    void ClearRenderMenuCenterText();
+    bool HasMenuShown();
 
 private:
     void UpdateCenterMessage();
     void UpdateButtons();
+    bool TryReadCurrentButtonsMask(uint64_t& outMask) noexcept;
     void EnsureCenterMessageEvent();
 
+    enum class SteamAuthState : uint8_t
+    {
+        Pending = 0,
+        Authorized = 1,
+        Failed = 2,
+    };
+
     int m_iPlayerId = -1;
+    std::atomic<bool> m_bConnected{false};
+    bool m_bFakeClient = false;
+    uint64_t m_uUnauthorizedSteamID = 0;
+    SteamAuthState m_eSteamAuthState = SteamAuthState::Pending;
 
     ListenOverride m_uListenMap[66] = {};
     VoiceFlagValue m_uVoiceFlags = VoiceFlagValue::Speak_Normal;
@@ -80,8 +205,15 @@ private:
     BlockedTransmitInfo m_bvBlockedTransmittingEntities = {};
     uint64_t m_uPressedButtons = 0;
 
+    std::atomic<bool> m_bHasCenterDisplay{false};
+    std::atomic<bool> m_bHasCenterMessage{false};
+    std::atomic<uint64_t> m_centerMenuVersion{0};
+    uint64_t m_appliedCenterMenuVersion = 0;
+    bool m_bCenterContentDirty = false;
+    bool m_bCenterEventNeedsInit = true;
     std::chrono::steady_clock::time_point m_centerMessageEndTime;
     std::string m_sCenterMessageText;
+    std::string m_sCenterMenuScratch;
     IGameEvent* m_pCenterMessageEvent = nullptr;
 
     std::mutex m_centerMenuMutex;

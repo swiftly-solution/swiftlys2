@@ -1,4 +1,6 @@
-﻿using SwiftlyS2.Core.Engine;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using SwiftlyS2.Core.Engine;
 using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.GameHooks;
@@ -22,6 +24,7 @@ namespace SwiftlyS2.Core.Players;
 internal class Player : IPlayer, IDisposable
 {
     private static readonly Atomic<ulong> nextSessionId = new(999);
+    private static readonly CCSPlayerControllerImpl InvalidController = new(0);
 
     private readonly long connectedAt;
     private readonly string ipAddress;
@@ -31,7 +34,7 @@ internal class Player : IPlayer, IDisposable
     private CSteamID _steamID;
     internal Language _language = TranslationService.ServerLanguage;
 
-    private readonly Atomic<bool> isAuthorized = new(false);
+    private readonly Atomic<int> authState = new(0);
 
     public Player( int pid, ulong unauthorizedSteamID )
     {
@@ -45,7 +48,8 @@ internal class Player : IPlayer, IDisposable
 
     internal void ChangeAuthorizationState( bool authorized )
     {
-        if (isAuthorized.Exchange(authorized) == authorized) return;
+        var nextState = authorized ? 1 : 2;
+        if (authState.Exchange(nextState) == nextState) return;
 
         if (authorized) EventPublisher.OnClientSteamAuthorize(Slot);
         else EventPublisher.OnClientSteamAuthorizeFail(Slot);
@@ -72,7 +76,7 @@ internal class Player : IPlayer, IDisposable
     public bool IsAuthorized {
         get {
             ThrowIfDisposed();
-            return isAuthorized.Load();
+            return authState.Load() == 1;
         }
     }
 
@@ -105,17 +109,53 @@ internal class Player : IPlayer, IDisposable
     }
 
     public CCSPlayerController Controller {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get {
             ThrowIfDisposed();
-            return EntityManager.GetEntityByIndex((uint)(Slot + 1)) as CCSPlayerControllerImpl ?? new CCSPlayerControllerImpl(0);
+            return EntityManager.GetEntityByIndex((uint)(Slot + 1)) as CCSPlayerControllerImpl ?? InvalidController;
         }
     }
 
     public CCSPlayerController RequiredController => Controller is { IsValid: true } controller ? controller : throw new InvalidOperationException("Controller is not valid");
-    public CBasePlayerPawn? Pawn => Controller is { IsValid: true } ? Controller.Pawn.Value : null;
+
+    public CBasePlayerPawn? Pawn {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get {
+            ThrowIfDisposed();
+            return EntityManager.GetEntityByIndex((uint)(Slot + 1)) is CCSPlayerControllerImpl ctrl ? ctrl.Pawn.Value : null;
+        }
+    }
+
     public CBasePlayerPawn RequiredPawn => Pawn is { IsValid: true } pawn ? pawn : throw new InvalidOperationException("Pawn is not valid");
-    public CCSPlayerPawn? PlayerPawn => Controller is { IsValid: true } ? Controller.PlayerPawn.Value : null;
+
+    public CCSPlayerPawn? PlayerPawn {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get {
+            ThrowIfDisposed();
+            return EntityManager.GetEntityByIndex((uint)(Slot + 1)) is CCSPlayerControllerImpl ctrl ? ctrl.PlayerPawn.Value : null;
+        }
+    }
+
     public CCSPlayerPawn RequiredPlayerPawn => PlayerPawn is { IsValid: true } pawn ? pawn : throw new InvalidOperationException("PlayerPawn is not valid");
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal bool TryGetValidPawn( [NotNullWhen(true)] out CBasePlayerPawn? pawn )
+    {
+        if (_disposed || EntityManager.GetEntityByIndex((uint)(Slot + 1)) is not CCSPlayerControllerImpl ctrl)
+        {
+            pawn = null;
+            return false;
+        }
+
+        if (ctrl.IsHLTV || ctrl.Connected != PlayerConnectedState.Connected)
+        {
+            pawn = null;
+            return false;
+        }
+
+        pawn = ctrl.Pawn.Value;
+        return pawn is not null;
+    }
 
     public GameButtonFlags PressedButtons {
         get {
@@ -150,12 +190,15 @@ internal class Player : IPlayer, IDisposable
         }
     }
 
-    public bool IsValid =>
-        !_disposed &&
-        Controller is { IsValid: true, IsHLTV: false, Connected: PlayerConnectedState.Connected } &&
-        Pawn is { IsValid: true };
+    public bool IsValid {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => TryGetValidPawn(out _);
+    }
 
-    public bool IsAlive => IsValid && Pawn!.LifeState == (byte)LifeState_t.LIFE_ALIVE;
+    public bool IsAlive {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => TryGetValidPawn(out var pawn) && pawn.LifeState == (byte)LifeState_t.LIFE_ALIVE;
+    }
 
     private readonly Atomic<bool> isFirstSpawn = new(true);
     public bool IsFirstSpawn {

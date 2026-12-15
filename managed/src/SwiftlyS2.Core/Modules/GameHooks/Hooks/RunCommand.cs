@@ -1,4 +1,5 @@
 using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.Players;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Memory;
 using SwiftlyS2.Shared.Misc;
@@ -22,11 +23,7 @@ internal static partial class GameHooksPublisher
         {
             return ( pMovementServices, pUserCmd ) =>
             {
-
-                var dummy = _pawnComponentPool.Rent();
-                dummy.DangerousSetHandle(pMovementServices);
-                var player = dummy.ToPlayer();
-                _pawnComponentPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(pMovementServices);
                 if (player == null) return next()(pMovementServices, pUserCmd);
 
                 var userCmdImpl = _userCmdPool.Rent();

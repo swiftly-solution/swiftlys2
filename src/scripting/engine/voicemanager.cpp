@@ -16,36 +16,36 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 void Bridge_VoiceManager_SetClientListenOverride(int playerid, int targetid, int override)
 {
     PROFILE_FUNCTION();
 
-    g_pVoiceManager->SetClientListenOverride(playerid, targetid, (ListenOverride)override);
+    g_VoiceManager.SetClientListenOverride(playerid, targetid, (ListenOverride)override);
 }
 
 int Bridge_VoiceManager_GetClientListenOverride(int playerid, int targetid)
 {
     PROFILE_FUNCTION();
 
-    return static_cast<int>(g_pVoiceManager->GetClientListenOverride(playerid, targetid));
+    return static_cast<int>(g_VoiceManager.GetClientListenOverride(playerid, targetid));
 }
 
 void Bridge_VoiceManager_SetClientVoiceFlags(int playerid, int flags)
 {
     PROFILE_FUNCTION();
 
-    g_pVoiceManager->SetClientVoiceFlags(playerid, (VoiceFlagValue)flags);
+    g_VoiceManager.SetClientVoiceFlags(playerid, (VoiceFlagValue)flags);
 }
 
 int Bridge_VoiceManager_GetClientVoiceFlags(int playerid)
 {
     PROFILE_FUNCTION();
 
-    return static_cast<int>(g_pVoiceManager->GetClientVoiceFlags(playerid));
+    return static_cast<int>(g_VoiceManager.GetClientVoiceFlags(playerid));
 }
 
 DEFINE_NATIVE("VoiceManager.SetClientListenOverride", Bridge_VoiceManager_SetClientListenOverride);

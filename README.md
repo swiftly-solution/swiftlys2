@@ -88,7 +88,7 @@ https://swiftlys2.net/docs/development/getting-started/
 ```
 SwiftlyS2/
 ├── src/                         # C++ core framework
-│   ├── api/                     # C++ API interfaces
+│   ├── api/                     # External C++ extension & tracer ABI
 │   ├── core/                    # Core framework logic
 │   ├── engine/                  # Source 2 engine integration
 │   ├── memory/                  # Memory management
@@ -96,7 +96,9 @@ SwiftlyS2/
 │   ├── network/                 # Network handling
 │   ├── scripting/               # Native Exports
 │   ├── sdk/                     # SDK Dumper
-│   └── server/                  # Server management
+│   ├── server/                  # Server management
+│   ├── shared/                  # Shared utilities
+│   └── utils/                   # Low-level utility data structures
 ├── managed/                     # C# managed layer
 │   └── src/                     # C# managed source code
 │       ├── SwiftlyS2.Core/      # Core C# APIs

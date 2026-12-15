@@ -19,16 +19,23 @@
 #include "manager.h"
 #include <memory/hooks/vfunction.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
-#include <api/utils/bitvec.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <utils/bitvec.h>
 
 #include <core/entrypoint.h>
+#include <engine/coreevents/coreevents.h>
+#include <extension/impl/event/event_manager.h>
 
 #include <public/tier0/recipientfilter.h>
 #include <public/entity2/entitynetworkable.h>
 #include <public/engine2/isource2server.h>
 #include <scripting/engine/events.h>
+
+#include <bit>
+
+std::atomic<uint64_t> g_BlockedTransmitPlayerMask{0};
+std::atomic<uint64_t> g_CustomVoicePlayerMask{0};
 
 void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last);
 
@@ -36,12 +43,16 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
 bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, bool unk1, CBufferString* pRejectReason);
 void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, const char* pszAddress, bool bFakePlayer);
 void ClientDisconnectHook(void* _this, CPlayerSlot slot, int reason, const char* pszName, uint64 xuid, const char* pszNetworkID);
+void ClientVoiceHook(void* _this, CPlayerSlot slot);
+void ClientSettingsChangedHook(void* _this, CPlayerSlot slot);
 void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCount, CBitVec<16384>& unionTransmitEdicts, CBitVec<16384>& unk, const Entity2Networkable_t** pNetworkables, const uint16_t* pEntityIndicies, int nEntities);
 
 VFunctionHook g_ClientConnectHook(reinterpret_cast<void*>(ClientConnectHook), "server", "CSource2GameClients", "CSource2GameClients::ClientConnect");
 VFunctionHook g_OnClientConnectedHook(reinterpret_cast<void*>(OnClientConnectedHook), "server", "CSource2GameClients", "CSource2GameClients::OnClientConnected");
 VFunctionHook g_ClientDisconnectHook(reinterpret_cast<void*>(ClientDisconnectHook), "server", "CSource2GameClients", "CSource2GameClients::ClientDisconnect");
 VFunctionHook g_ClientPutInServerHook(reinterpret_cast<void*>(OnClientPutInServerHook), "server", "CSource2GameClients", "CSource2GameClients::ClientPutInServer");
+VFunctionHook g_ClientVoiceHook(reinterpret_cast<void*>(ClientVoiceHook), "server", "CSource2GameClients", "CSource2GameClients::ClientVoice");
+VFunctionHook g_ClientSettingsChangedHook(reinterpret_cast<void*>(ClientSettingsChangedHook), "server", "CSource2GameClients", "CSource2GameClients::ClientSettingsChanged");
 VFunctionHook g_CheckTransmitHook(reinterpret_cast<void*>(CheckTransmitHook), "server", "CSource2GameEntities", "CSource2GameEntities::CheckTransmit");
 VFunctionHook g_OnGameFramePlayerHook(reinterpret_cast<void*>(OnGameFramePlayerHook), "server", "CSource2Server", "CSource2Server::GameFrame");
 
@@ -49,16 +60,82 @@ void CPlayerManager::Initialize()
 {
     PROFILE_FUNCTION();
 
+    m_activeMask.store(0, std::memory_order_release);
+    m_bNeedsButtonSync.store(false, std::memory_order_release);
+    g_BlockedTransmitPlayerMask.store(0, std::memory_order_release);
+    g_CustomVoicePlayerMask.store(0, std::memory_order_release);
     for (auto& player : m_players)
-        player.reset();
+        player.Shutdown();
 }
 
 void CPlayerManager::Shutdown()
 {
     PROFILE_FUNCTION();
 
+    m_activeMask.store(0, std::memory_order_release);
+    m_bNeedsButtonSync.store(false, std::memory_order_release);
+    g_BlockedTransmitPlayerMask.store(0, std::memory_order_release);
+    g_CustomVoicePlayerMask.store(0, std::memory_order_release);
     for (auto& player : m_players)
-        player.reset();
+        player.Shutdown();
+
+    CleanupReusableGameEventData();
+}
+
+void CPlayerManager::SyncAllPlayerButtons() noexcept
+{
+    uint64_t mask = m_activeMask.load(std::memory_order_acquire);
+    while (mask != 0)
+    {
+        const int slot = std::countr_zero(mask);
+        mask &= (mask - 1ULL);
+        if (m_players[slot].IsConnected())
+        {
+            m_players[slot].SyncButtonsSnapshot();
+        }
+    }
+}
+
+void CPlayerManager::CleanupStaleFakePlayers()
+{
+    PROFILE_FUNCTION();
+
+    if (!g_pGameEngine)
+        return;
+
+    uint64_t mask = m_activeMask.load(std::memory_order_acquire);
+    while (mask != 0)
+    {
+        const int slot = std::countr_zero(mask);
+        mask &= (mask - 1ULL);
+
+        auto& player = m_players[slot];
+        if (!player.IsConnected() || !player.IsFakeClient())
+            continue;
+
+        const auto uid = g_pGameEngine->GetPlayerUserId(CPlayerSlot(slot));
+        if (uid != CPlayerUserId(-1))
+            continue;
+
+        g_ExtensionEvent.DispatchGameVoid(
+            ExtensionEventKind::ClientDisconnected,
+            [&](const ListenerCallEntry& e) {
+                if (e.abi_version == 1)
+                {
+                    reinterpret_cast<sw_on_client_disconnected_00001_fn>(e.fn)(
+                        slot,
+                        static_cast<int>(ENetworkDisconnectionReason::NETWORK_DISCONNECT_SHUTDOWN),
+                        e.user_data
+                    );
+                }
+            }
+        );
+
+        if (g_pOnClientDisconnectCallback)
+            g_pOnClientDisconnectCallback(slot, static_cast<int>(ENetworkDisconnectionReason::NETWORK_DISCONNECT_SHUTDOWN));
+
+        UnregisterPlayer(slot);
+    }
 }
 
 void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName, ClientPutInServerType_t type, uint64 xuid)
@@ -69,7 +146,7 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
 
     if(type == ClientPutInServerType_t::CLIENT_PUT_IN_SERVER_HLTV)
     {
-        auto player = g_pPlayerManager->GetPlayer(slot.Get());
+        auto player = g_PlayerManager.GetPlayer(slot.Get());
         if(player)
         {
             CBitVector<8192> filledBitVector;
@@ -78,8 +155,28 @@ void OnClientPutInServerHook(void* _this, CPlayerSlot slot, char const* pszName,
         }
     }
 
+    const int playerid = slot.Get();
+    if (g_pGameEngine->IsClientFullyAuthenticated(slot))
+    {
+        NotifyPlayerSteamAuth(playerid, xuid, true, 0);
+    }
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::ClientPutInServer,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_client_put_in_server_00001_fn>(e.fn)(
+                    playerid,
+                    static_cast<sw_client_kind>(type),
+                    e.user_data
+                );
+            }
+        }
+    );
+
     if (g_pOnClientPutInServerCallback)
-        g_pOnClientPutInServerCallback(slot.Get(), type, g_pGameEngine->IsClientFullyAuthenticated(slot));
+        g_pOnClientPutInServerCallback(playerid, type);
 }
 
 void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCount, CBitVec<16384>& unionTransmitEdicts, CBitVec<16384>& unk, const Entity2Networkable_t** pNetworkables, const uint16_t* pEntityIndicies, int nEntities)
@@ -88,11 +185,18 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
 
     PROFILE_FUNCTION();
 
+    const uint64_t blockedPlayers = g_BlockedTransmitPlayerMask.load(std::memory_order_acquire);
+    if (blockedPlayers == 0) [[likely]]
+        return;
+
     for (int i = 0; i < infoCount; i++)
     {
         auto* pInfo = ppInfoList[i];
+        const int slot = pInfo->m_nPlayerSlot.Get();
+        if (static_cast<uint32_t>(slot) >= MAX_PLAYERS || ((blockedPlayers >> slot) & 1ULL) == 0)
+            continue;
 
-        auto player = g_pPlayerManager->GetPlayer(pInfo->m_nPlayerSlot.Get());
+        auto* player = g_PlayerManager.GetPlayer(slot);
         if (!player)
             continue;
 
@@ -102,8 +206,8 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
 
         std::lock_guard lock(blockedBits.mutex);
 
-        auto transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
-        transmitEntity->Filter(blockedBits.blockedTransmitBits);
+        auto* transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
+        blockedBits.Filter(*transmitEntity);
     }
 }
 
@@ -113,16 +217,82 @@ void OnGameFramePlayerHook(void* _this, bool simulate, bool first, bool last)
 
     PROFILE_FUNCTION();
 
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::Tick,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_tick_00001_fn>(e.fn)(
+                    simulate ? 1 : 0,
+                    first ? 1 : 0,
+                    last ? 1 : 0,
+                    e.user_data
+                );
+            }
+        }
+    );
+
     if (g_pOnGameTickCallback)
         g_pOnGameTickCallback(simulate, first, last);
 
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    const bool hasKeyStateListeners =
+        g_ExtensionEvent.HasListeners(ExtensionEventKind::ClientKeyStateChanged) ||
+        (std::atomic_ref(g_pOnClientKeyStateChangedCallback).load(std::memory_order_acquire) != nullptr);
+
+    if (g_PlayerManager.ConsumeButtonSyncRequest()) [[unlikely]]
     {
-        auto player = g_pPlayerManager->GetPlayer(i);
-        if (player) player->Think();
+        g_PlayerManager.SyncAllPlayerButtons();
     }
 
-    g_pCrashReporter->OnTick();
+    uint64_t activeMask = g_PlayerManager.GetActiveMask();
+    if (activeMask != 0)
+    {
+        while (activeMask != 0)
+        {
+            const int slot = std::countr_zero(activeMask);
+            activeMask &= (activeMask - 1ULL);
+            if (auto* player = g_PlayerManager.GetPlayer(slot))
+            {
+                player->Think(hasKeyStateListeners);
+            }
+        }
+    }
+
+    g_CrashReporter.OnTick();
+}
+
+static bool EvaluateClientConnect(int playerid, uint64_t xuid, const char* pszName, const char* pszNetworkID)
+{
+    const char* safe_name = pszName ? pszName : "";
+    const char* safe_netid = pszNetworkID ? pszNetworkID : "";
+
+    const sw_hook_result ext_res = g_ExtensionEvent.DispatchGameHook(
+        ExtensionEventKind::ClientConnected,
+        [&](const ListenerCallEntry& e) -> sw_hook_result {
+            if (e.abi_version == 1)
+            {
+                return reinterpret_cast<sw_on_client_connected_00001_fn>(e.fn)(
+                    playerid,
+                    xuid,
+                    safe_name,
+                    safe_netid,
+                    e.user_data
+                );
+            }
+            return SW_HOOK_CONTINUE;
+        }
+    );
+
+    if (ext_res == SW_HOOK_STOP)
+        return false;
+
+    if (g_pOnClientConnectCallback)
+    {
+        if (!g_pOnClientConnectCallback(playerid, xuid, static_cast<uint8_t>(ext_res)))
+            return false;
+    }
+
+    return ext_res != SW_HOOK_CANCEL_ORIGINAL;
 }
 
 bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, bool unk1, CBufferString* pRejectReason)
@@ -130,19 +300,17 @@ bool ClientConnectHook(void* _this, CPlayerSlot slot, const char* pszName, uint6
     PROFILE_FUNCTION();
 
     auto playerid = slot.Get();
-    auto player = g_pPlayerManager->RegisterPlayer(playerid);
+    auto player = g_PlayerManager.RegisterPlayer(playerid);
     if (!player)
     {
         return false;
     }
+    player->SetUnauthorizedSteamID(xuid);
 
-    if (g_pOnClientConnectCallback)
+    if (!EvaluateClientConnect(playerid, xuid, pszName, pszNetworkID))
     {
-        if (!g_pOnClientConnectCallback(playerid, xuid))
-        {
-            g_pPlayerManager->UnregisterPlayer(playerid);
-            return false;
-        }
+        g_PlayerManager.UnregisterPlayer(playerid);
+        return false;
     }
 
     PROFILE_PAUSE();
@@ -158,20 +326,42 @@ void OnClientConnectedHook(void* _this, CPlayerSlot slot, const char* pszName, u
 
     if (bFakePlayer)
     {
-        auto player = g_pPlayerManager->RegisterPlayer(playerid);
+        auto player = g_PlayerManager.RegisterPlayer(playerid);
         if (player)
         {
-            if (g_pOnClientConnectCallback && !g_pOnClientConnectCallback(playerid, 0))
+            player->SetFakeClient(true);
+            player->SetUnauthorizedSteamID(0);
+            if (!EvaluateClientConnect(playerid, 0, pszName, pszNetworkID))
             {
                 player->Kick("Connection rejected by plugin.", 0);
-                g_pPlayerManager->UnregisterPlayer(playerid);
+                g_PlayerManager.UnregisterPlayer(playerid);
                 return;
             }
         }
     }
 
+    if (g_pGameEngine->IsClientFullyAuthenticated(slot))
+    {
+        NotifyPlayerSteamAuth(playerid, xuid, true, 0);
+    }
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::ClientConnectionEstablished,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_client_connection_established_00001_fn>(e.fn)(
+                    playerid,
+                    xuid,
+                    bFakePlayer ? 1 : 0,
+                    e.user_data
+                );
+            }
+        }
+    );
+
     if (g_pOnClientConnectionEstablishedCallback)
-        g_pOnClientConnectionEstablishedCallback(playerid, g_pGameEngine->IsClientFullyAuthenticated(slot));
+        g_pOnClientConnectionEstablishedCallback(playerid);
 
     reinterpret_cast<decltype(&OnClientConnectedHook)>(g_OnClientConnectedHook.GetOriginal())(_this, slot, pszName, xuid, pszNetworkID, pszAddress, bFakePlayer);
 }
@@ -184,52 +374,97 @@ void ClientDisconnectHook(void* _this, CPlayerSlot slot, int reason, const char*
 
     auto playerid = slot.Get();
 
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::ClientDisconnected,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_client_disconnected_00001_fn>(e.fn)(playerid, reason, e.user_data);
+            }
+        }
+    );
+
     if (g_pOnClientDisconnectCallback)
         g_pOnClientDisconnectCallback(playerid, reason);
 
-    g_pPlayerManager->UnregisterPlayer(playerid);
+    g_PlayerManager.UnregisterPlayer(playerid);
 }
 
-IPlayer* CPlayerManager::RegisterPlayer(int playerid)
+void ClientVoiceHook(void* _this, CPlayerSlot slot)
+{
+    reinterpret_cast<decltype(&ClientVoiceHook)>(g_ClientVoiceHook.GetOriginal())(_this, slot);
+
+    PROFILE_FUNCTION();
+
+    const int playerid = slot.Get();
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::ClientVoice,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_client_voice_00001_fn>(e.fn)(playerid, e.user_data);
+            }
+        }
+    );
+
+    if (g_pOnClientVoiceCallback)
+        g_pOnClientVoiceCallback(playerid);
+}
+
+void ClientSettingsChangedHook(void* _this, CPlayerSlot slot)
+{
+    reinterpret_cast<decltype(&ClientSettingsChangedHook)>(g_ClientSettingsChangedHook.GetOriginal())(_this, slot);
+
+    PROFILE_FUNCTION();
+
+    const int playerid = slot.Get();
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::ClientSettingsChanged,
+        [&](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_client_settings_changed_00001_fn>(e.fn)(playerid, e.user_data);
+            }
+        }
+    );
+
+    if (g_pOnClientSettingsChangedCallback)
+        g_pOnClientSettingsChangedCallback(playerid);
+}
+
+CPlayer* CPlayerManager::RegisterPlayer(int playerid)
 {
     PROFILE_FUNCTION();
 
-    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients())
+    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients() || playerid >= MAX_PLAYERS)
         return nullptr;
 
     auto& slot = m_players[playerid];
-    if (slot)
+    if (slot.IsConnected())
         UnregisterPlayer(playerid);
 
-    slot.emplace();
-    slot->Initialize(playerid);
+    slot.Initialize(playerid);
+    m_activeMask.fetch_or(1ULL << playerid, std::memory_order_release);
 
-    return &*slot;
+    return &slot;
 }
 
 void CPlayerManager::UnregisterPlayer(int playerid)
 {
     PROFILE_FUNCTION();
 
-    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients())
+    if (playerid < 0 || playerid >= g_SwiftlyCore.GetMaxGameClients() || playerid >= MAX_PLAYERS)
         return;
+
+    m_activeMask.fetch_and(~(1ULL << playerid), std::memory_order_release);
 
     auto& slot = m_players[playerid];
-    if (!slot)
+    if (!slot.IsConnected())
         return;
 
-    slot->Shutdown();
-    slot.reset();
-}
-
-IPlayer* CPlayerManager::GetPlayer(int playerid)
-{
-    PROFILE_FUNCTION();
-
-    if (playerid < 0 || playerid >= MAX_PLAYERS || !m_players[playerid])
-        return nullptr;
-
-    return &*m_players[playerid];
+    slot.Shutdown();
 }
 
 int CPlayerManager::GetPlayerCount()

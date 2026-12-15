@@ -19,19 +19,20 @@
 #ifndef src_engine_consoleoutput_consoleoutput_h
 #define src_engine_consoleoutput_consoleoutput_h
 
-#include <api/engine/consoleoutput/consoleoutput.h>
-#include <mutex>
-
 #include <atomic>
 #include <cstdarg>
+#include <cstdint>
+#include <functional>
 #include <map>
 #include <memory>
+#include <mutex>
+#include <string>
 #include <thread>
 #include <vector>
 
 struct ConsoleFilter;
 
-class CConsoleOutput : public IConsoleOutput
+class CConsoleOutput
 {
 public:
     CConsoleOutput();
@@ -39,17 +40,17 @@ public:
 
     [[nodiscard]] bool ProcessLogMessage(const char* str, va_list* args);
 
-    void Initialize() override;
-    void Shutdown() override;
+    void Initialize();
+    void Shutdown();
 
-    void ReloadFilterConfiguration() override;
-    void ToggleFilter() override;
-    [[nodiscard]] bool IsEnabled() override;
-    [[nodiscard]] bool NeedsFiltering(char* text) override;
-    [[nodiscard]] std::string GetCounterText() override;
+    void ReloadFilterConfiguration();
+    void ToggleFilter();
+    [[nodiscard]] bool IsEnabled();
+    [[nodiscard]] bool NeedsFiltering(char* text);
+    [[nodiscard]] std::string GetCounterText();
 
-    uint64_t AddConsoleListener(std::function<void(const std::string&)> callback) override;
-    void RemoveConsoleListener(uint64_t id) override;
+    uint64_t AddConsoleListener(std::function<void(const std::string&)> callback);
+    void RemoveConsoleListener(uint64_t id);
 
 private:
     static constexpr uint32_t FILTER_ENABLED = 1;

@@ -16,12 +16,12 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "manager.h"
+#include "internal.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/files.h>
-#include <api/shared/jsonc.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/files.h>
+#include <shared/jsonc.h>
+#include <shared/profiler.h>
 
 #include <core/entrypoint.h>
 
@@ -49,7 +49,7 @@ void ForEachGameDataEntry(const std::string& game, const std::string& suffix, co
                 callback(key, value);
         }
         catch (const nlohmann::json::exception& e) {
-            g_pLogger->Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", file, e.what()));
+            g_Logger.Error("GameData", std::format("Failed to parse file '{}'.\nError: {}.\n", file, e.what()));
         }
     }
 }

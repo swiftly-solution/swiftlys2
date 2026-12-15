@@ -30,19 +30,9 @@ internal class UnmanagedFunction<TDelegate> : UnmanagedFunction, IUnmanagedFunct
 
     public new nint Address { get; private set; }
 
-    public TDelegate CallOriginal {
-        get {
-            if (_HookManager.IsHooked(Address))
-            {
-                var original = _HookManager.GetOriginal(Address);
-                if (original != nint.Zero)
-                {
-                    return DelegateCache<TDelegate>.Get(original);
-                }
-            }
-            return Call;
-        }
-    }
+    private TDelegate? originalCaller;
+
+    public TDelegate CallOriginal => originalCaller ??= _HookManager.CreateOriginalCaller(Address, Call);
 
     public TDelegate Call { get; private set; }
 
@@ -62,7 +52,7 @@ internal class UnmanagedFunction<TDelegate> : UnmanagedFunction, IUnmanagedFunct
 
     public Guid AddHook( Func<Func<TDelegate>, TDelegate> callbackBuilder )
     {
-        var id = _HookManager.AddHook(Address, ( builder ) => callbackBuilder(() => DelegateCache<TDelegate>.Get(builder())));
+        var id = _HookManager.AddHook(Address, callbackBuilder);
         Hooks.Add(id);
         return id;
     }

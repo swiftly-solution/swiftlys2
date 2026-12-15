@@ -17,11 +17,11 @@
  ************************************************************************************************/
 
 #include "offsets.h"
-#include "manager.h"
+#include "internal.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/plat.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/plat.h>
+#include <shared/profiler.h>
 
 #include <format>
 
@@ -31,7 +31,7 @@ void GameDataOffsets::Load(const std::string& game)
 
     ForEachGameDataEntry(game, "offsets.jsonc", [this](const std::string& key, const nlohmann::json& value) {
         if (m_mOffsets.contains(key)) {
-            g_pLogger->Warning("GameData", std::format("Offset '{}' is already defined. Skipping...\n", key));
+            g_Logger.Warning("GameData", std::format("Offset '{}' is already defined. Skipping...\n", key));
             return;
         }
 
@@ -42,7 +42,7 @@ void GameDataOffsets::Load(const std::string& game)
         m_mOffsets.emplace(key, WIN_LINUX(*win, *lin));
     });
 
-    g_pLogger->Info("GameData", std::format("Loaded {} offsets.\n", m_mOffsets.size()));
+    g_Logger.Info("GameData", std::format("Loaded {} offsets.\n", m_mOffsets.size()));
 }
 
 int GameDataOffsets::Fetch(const std::string& name)

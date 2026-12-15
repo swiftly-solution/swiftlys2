@@ -21,28 +21,37 @@
 
 #include "extension.h"
 
-#include <api/extension/host.h>
-
 #include <memory>
 #include <string>
 #include <vector>
 #include <unordered_map>
 
-class CExtensionHost : public IExtensionHost
+struct ExtensionInfo
+{
+    std::string id;
+    std::string name;
+    std::string version;
+    std::string author;
+    std::string description;
+    std::string path;
+    bool initialized;
+};
+
+class CExtensionHost
 {
 public:
     ~CExtensionHost();
-    virtual void LoadExtensions(std::string origin_path) override;
-    virtual void UnloadExtensions() override;
-    virtual bool LoadExtension(const std::string& id) override;
-    virtual bool LoadExtensionFromPath(const std::string& path) override;
-    virtual bool UnloadExtension(const std::string& id) override;
-    virtual bool UnloadExtensionFromPath(const std::string& path) override;
-    virtual std::vector<ExtensionInfo> GetExtensions() override;
-    virtual void* GetSharedPointer(const std::string& key) override;
-    virtual void SetSharedPointer(const std::string& key, void* value) override;
-    virtual bool HasSharedPointer(const std::string& key) override;
-    virtual void RemoveSharedPointer(const std::string& key) override;
+    void LoadExtensions(std::string origin_path);
+    void UnloadExtensions();
+    bool LoadExtension(const std::string& id);
+    bool LoadExtensionFromPath(const std::string& path);
+    bool UnloadExtension(const std::string& id);
+    bool UnloadExtensionFromPath(const std::string& path);
+    std::vector<ExtensionInfo> GetExtensions();
+    void* GetSharedPointer(const std::string& key);
+    void SetSharedPointer(const std::string& key, void* value);
+    bool HasSharedPointer(const std::string& key);
+    void RemoveSharedPointer(const std::string& key);
 private:
     bool LoadExtensionFromPath(const std::string& id, const std::string& path, bool hotreloaded);
     void NotifyAllExtensionsLoaded();

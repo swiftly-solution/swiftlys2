@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 #include <public/engine2/serversideclient.h>
@@ -26,7 +26,7 @@ void Bridge_Player_SendMessage(int playerid, int kind, const char* message, int 
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
 
@@ -37,7 +37,7 @@ char* Bridge_Player_GetIPAddress(int* size, int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return Bridge_CopyString("", size);
 
@@ -50,7 +50,7 @@ void Bridge_Player_Kick(int playerid, const char* reason, int gamereason)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
 
@@ -64,10 +64,12 @@ void Bridge_Player_ShouldBlockTransmitEntity(int playerid, int entityidx, bool s
     if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
     if (playerid + 1 == entityidx) return;
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return;
 
     auto& bv = player->GetBlockedTransmittingBits();
+    if (!shouldBlockTransmit && bv.blockedCount.load(std::memory_order_acquire) == 0) return;
+
     std::lock_guard<std::mutex> lock(bv.mutex);
 
     if (shouldBlockTransmit) bv.Block(entityidx);
@@ -81,10 +83,12 @@ bool Bridge_Player_IsTransmitEntityBlocked(int playerid, int entityidx)
     if (entityidx < 0 || entityidx >= MAX_EDICTS) return false;
     if (playerid + 1 == entityidx) return false;
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player) return false;
 
     auto& bv = player->GetBlockedTransmittingBits();
+    if (bv.blockedCount.load(std::memory_order_acquire) == 0) return false;
+
     std::lock_guard<std::mutex> lock(bv.mutex);
     return bv.blockedTransmitBits.IsBitSet(entityidx);
 }
@@ -93,7 +97,7 @@ void Bridge_Player_ClearTransmitEntityBlocked(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
 
@@ -106,7 +110,10 @@ void Bridge_Player_SetCenterMenuRender(int playerid, const char* text)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    if (!text)
+        return;
+
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
 
@@ -117,7 +124,7 @@ void Bridge_Player_ClearCenterMenuRender(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayerSlot(playerid);
     if (!player)
         return;
 
@@ -128,7 +135,7 @@ bool Bridge_Player_HasMenuShown(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return false;
 
@@ -139,7 +146,10 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    if (!command)
+        return;
+
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return;
 
@@ -155,7 +165,7 @@ void Bridge_Player_ExecuteCommand(int playerid, const char* command)
     }
     else
     {
-        g_pGameEngine->ClientCommand(playerid, command);
+        g_pGameEngine->ClientCommand(playerid, "%s", command);
     }
 }
 
@@ -170,7 +180,7 @@ char* Bridge_Player_GetClientConvarValue(int* size, int playerid, const char* co
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return Bridge_CopyString("", size);
 
@@ -184,7 +194,7 @@ void* Bridge_Player_GetServerSideClient(int playerid)
 {
     PROFILE_FUNCTION();
 
-    auto player = g_pPlayerManager->GetPlayer(playerid);
+    auto player = g_PlayerManager.GetPlayer(playerid);
     if (!player)
         return nullptr;
 

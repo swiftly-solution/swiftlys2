@@ -103,6 +103,13 @@ internal static class NativeGameEvents
         }
     }
 
+    private unsafe static delegate* unmanaged<uint, uint, void> _SetEventHookMask;
+
+    public unsafe static void SetEventHookMask(uint hash, uint mask)
+    {
+        _SetEventHookMask(hash, mask);
+    }
+
     private unsafe static delegate* unmanaged<nint, void> _SetListenerPreHandler;
 
     /// <summary>
@@ -162,6 +169,17 @@ internal static class NativeGameEvents
             throw new InvalidOperationException("This method can only be called from the main thread.");
         }
         _FireEventToClient(_event, playerid);
+    }
+
+    private unsafe static delegate* unmanaged<nint, ulong, void> _FireEventToClients;
+
+    public unsafe static void FireEventToClients(nint _event, ulong playerMask)
+    {
+        if (!NativeBinding.IsMainThread)
+        {
+            throw new InvalidOperationException("This method can only be called from the main thread.");
+        }
+        _FireEventToClients(_event, playerMask);
     }
 
     private unsafe static delegate* unmanaged<int, byte*, byte> _IsPlayerListeningToEventName;

@@ -140,6 +140,18 @@ internal static class NativeNetMessages
         }
     }
 
+    private unsafe static delegate* unmanaged<nint, int, nint, byte*, int, int> _GetBytesFast;
+
+    public unsafe static int GetBytesFast(nint outBuffer, int capacity, nint netmsg, string fieldName, int index)
+    {
+        using var fieldNameStr = new ScopedCString(fieldName);
+        fixed (byte* fieldNameBufferPtr = fieldNameStr)
+        {
+            var ret = _GetBytesFast(outBuffer, capacity, netmsg, fieldNameBufferPtr, index);
+            return ret;
+        }
+    }
+
     private unsafe static delegate* unmanaged<nint, byte*, int, byte*, int, void> _SetBytes;
 
     public unsafe static void SetBytes(nint netmsg, string fieldName, int index, byte[] value)

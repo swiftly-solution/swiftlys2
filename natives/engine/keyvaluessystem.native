@@ -2,3 +2,8 @@ class KeyValuesSystem
 
 uint32 GetSymbolForString = string str
 string GetStringForSymbol = uint32 symbol
+uint32 GetSymbol = ptr system, string name
+ptr GetSymbolName = ptr system, uint32 symbol
+void Clear = ptr key
+ptr CreateKey = ptr system, uint32 symbol
+void SetString = ptr key, string value

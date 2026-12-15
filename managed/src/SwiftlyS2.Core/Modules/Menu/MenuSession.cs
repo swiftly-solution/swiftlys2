@@ -10,8 +10,8 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
     private readonly Dictionary<(string ComponentId, Type StateType), object> componentState = [];
     private readonly Lock stateLock = new();
 
-    private bool isOpen = true;
-    private bool isDirty = true;
+    private volatile bool isOpen = true;
+    private volatile bool isDirty = true;
     private int pageOffset;
     private int focusedIndex;
     private IReadOnlyList<IMenuComponent> pageSelectables = [];
@@ -23,13 +23,11 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
     public MenuInstance Instance => menu;
 
     public bool IsOpen {
-        get { lock (stateLock) { return isOpen; } }
-        internal set { lock (stateLock) { isOpen = value; } }
+        get => isOpen;
+        internal set => isOpen = value;
     }
 
-    public bool IsDirty {
-        get { lock (stateLock) { return isDirty; } }
-    }
+    public bool IsDirty => isDirty;
 
     public int PageOffset {
         get { lock (stateLock) { return pageOffset; } }
@@ -144,10 +142,7 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
 
     public void Invalidate()
     {
-        lock (stateLock)
-        {
-            isDirty = true;
-        }
+        isDirty = true;
     }
 
     public void Close()
@@ -157,10 +152,7 @@ internal sealed class MenuSession( MenuInstance menu, IPlayer player, MenuChatCa
 
     internal void ClearDirty()
     {
-        lock (stateLock)
-        {
-            isDirty = false;
-        }
+        isDirty = false;
     }
 
     internal void ClampFocus()

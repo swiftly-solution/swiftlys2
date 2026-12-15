@@ -18,17 +18,24 @@ internal sealed class CenterHtmlMenuRenderer : IMenuRenderer
 
     public void Render( IMenuRenderContext context )
     {
-        NativePlayer.SetCenterMenuRender(context.Player.PlayerID, Build(context));
-    }
-
-    public void Clear( IPlayer player )
-    {
-        if (!player.IsValid)
+        var html = Build(context);
+        if (!context.Session.IsOpen)
         {
             return;
         }
 
-        NativePlayer.ClearCenterMenuRender(player.PlayerID);
+        NativePlayer.SetCenterMenuRender(context.Player.PlayerID, html);
+    }
+
+    public void Clear( IPlayer player )
+    {
+        var playerId = player.PlayerID;
+        if ((uint)playerId >= 64u)
+        {
+            return;
+        }
+
+        NativePlayer.ClearCenterMenuRender(playerId);
     }
 
     internal string Build( IMenuRenderContext context )

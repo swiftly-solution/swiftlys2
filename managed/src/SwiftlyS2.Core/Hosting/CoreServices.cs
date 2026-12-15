@@ -28,10 +28,7 @@ internal static class CoreServices
         typeof(TraceManager),
         typeof(PermissionManager),
         typeof(DatabaseConnectionManager),
-        typeof(CoreHookService),
-        typeof(CoreVoiceService),
         typeof(CorePlayerService),
-        typeof(GameSystemService),
         typeof(CoreCommandService),
         typeof(MenuManagerAPI),
         typeof(MenuManagerAPIService),
@@ -61,11 +58,8 @@ internal static class CoreServices
 
     private static readonly Type[] Eager =
     [
-        typeof(CoreHookService),
-        typeof(CoreVoiceService),
         typeof(CoreTranslationService),
         typeof(CorePlayerService),
-        typeof(GameSystemService),
         typeof(PermissionManager),
         typeof(MenuManagerAPIService),
         typeof(MenuRuntimeService),

@@ -16,9 +16,9 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include "crashreporter.h"
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include "internal.h"
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <core/entrypoint.h>
 #include <format>
 #include <nlohmann/json.hpp>
@@ -104,6 +104,9 @@ void PrintManagedFrames(nlohmann::json& managed_entry, std::vector<Event>& frame
 
 void PrintManaged(std::map<uint32_t, std::vector<Event>>& managedFrames, nlohmann::json& managedArray)
 {
+    if (!g_pTracer)
+        return;
+
     for (auto& [thread_id, frames] : managedFrames)
     {
         managedArray.push_back({

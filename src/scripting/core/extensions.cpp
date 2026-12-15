@@ -17,8 +17,8 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 #include <nlohmann/json.hpp>
 
@@ -27,7 +27,7 @@ char* Bridge_Extensions_GetExtensions(int* size)
     PROFILE_FUNCTION();
 
     nlohmann::json result = nlohmann::json::array();
-    for (const auto& ext : g_pExtensionHost->GetExtensions())
+    for (const auto& ext : g_ExtensionHost.GetExtensions())
     {
         result.push_back({
             {"id", ext.id},
@@ -47,35 +47,35 @@ bool Bridge_Extensions_Load(const char* id)
 {
     PROFILE_FUNCTION();
 
-    return id && g_pExtensionHost->LoadExtension(id);
+    return id && g_ExtensionHost.LoadExtension(id);
 }
 
 bool Bridge_Extensions_Unload(const char* id)
 {
     PROFILE_FUNCTION();
 
-    return id && g_pExtensionHost->UnloadExtension(id);
+    return id && g_ExtensionHost.UnloadExtension(id);
 }
 
 bool Bridge_Extensions_LoadFromPath(const char* path)
 {
     PROFILE_FUNCTION();
 
-    return path && g_pExtensionHost->LoadExtensionFromPath(path);
+    return path && g_ExtensionHost.LoadExtensionFromPath(path);
 }
 
 bool Bridge_Extensions_UnloadFromPath(const char* path)
 {
     PROFILE_FUNCTION();
 
-    return path && g_pExtensionHost->UnloadExtensionFromPath(path);
+    return path && g_ExtensionHost.UnloadExtensionFromPath(path);
 }
 
 void* Bridge_Extensions_GetSharedPointer(const char* key)
 {
     PROFILE_FUNCTION();
 
-    return key ? g_pExtensionHost->GetSharedPointer(key) : nullptr;
+    return key ? g_ExtensionHost.GetSharedPointer(key) : nullptr;
 }
 
 void Bridge_Extensions_SetSharedPointer(const char* key, void* pointer)
@@ -83,14 +83,14 @@ void Bridge_Extensions_SetSharedPointer(const char* key, void* pointer)
     PROFILE_FUNCTION();
 
     if (key)
-        g_pExtensionHost->SetSharedPointer(key, pointer);
+        g_ExtensionHost.SetSharedPointer(key, pointer);
 }
 
 bool Bridge_Extensions_HasSharedPointer(const char* key)
 {
     PROFILE_FUNCTION();
 
-    return key && g_pExtensionHost->HasSharedPointer(key);
+    return key && g_ExtensionHost.HasSharedPointer(key);
 }
 
 void Bridge_Extensions_RemoveSharedPointer(const char* key)
@@ -98,7 +98,7 @@ void Bridge_Extensions_RemoveSharedPointer(const char* key)
     PROFILE_FUNCTION();
 
     if (key)
-        g_pExtensionHost->RemoveSharedPointer(key);
+        g_ExtensionHost.RemoveSharedPointer(key);
 }
 
 DEFINE_NATIVE("Extensions.GetExtensions", Bridge_Extensions_GetExtensions);

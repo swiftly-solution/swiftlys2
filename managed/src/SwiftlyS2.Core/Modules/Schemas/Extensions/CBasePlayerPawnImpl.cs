@@ -1,4 +1,5 @@
 using SwiftlyS2.Core.Natives;
+using SwiftlyS2.Core.Players;
 using SwiftlyS2.Core.Services;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Players;
@@ -108,6 +109,6 @@ internal partial class CBasePlayerPawnImpl : CBasePlayerPawn
 
     public IPlayer? ToPlayer()
     {
-        return !IsValid ? null : (Controller.Value?.ToPlayer());
+        return PlayerManagerService.ResolvePlayerFromPawnPtr(_Handle);
     }
 }

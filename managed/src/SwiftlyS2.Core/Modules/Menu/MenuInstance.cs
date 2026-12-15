@@ -9,6 +9,7 @@ namespace SwiftlyS2.Core.Menu;
 internal sealed class MenuInstance : IMenu
 {
     private volatile IMenuComponent[][] regions = [[], [], []];
+    private volatile bool hasBodyRowSources;
 
     private readonly Dictionary<int, MenuSession> sessions = [];
     private readonly Lock sessionLock = new();
@@ -131,6 +132,7 @@ internal sealed class MenuInstance : IMenu
             if (removed)
             {
                 regions = next;
+                hasBodyRowSources = ContainsRowSource(next[(int)MenuRegion.Body]);
             }
         }
 
@@ -162,10 +164,17 @@ internal sealed class MenuInstance : IMenu
     {
         ObjectDisposedException.ThrowIf(IsDisposed, this);
 
-        return PlayerManagerService.PlayerObjects.Values
-            .Where(player => player.IsValid && !player.IsFakeClient && (player.Controller?.IsValid ?? false))
-            .Select(Open)
-            .ToList();
+        var active = PlayerManagerService.ActivePlayers;
+        var opened = new List<IMenuSession>(active.Length);
+        for (var i = 0; i < active.Length; i++)
+        {
+            var player = active[i];
+            if (player.IsValid && !player.IsFakeClient && (player.Controller?.IsValid ?? false))
+            {
+                opened.Add(Open(player));
+            }
+        }
+        return opened;
     }
 
     public void Close( IPlayer player )
@@ -219,13 +228,26 @@ internal sealed class MenuInstance : IMenu
         lock (componentLock)
         {
             regions = [[], [], []];
+            hasBodyRowSources = false;
         }
     }
 
     internal IMenuComponent[] Snapshot( MenuRegion region, IMenuSession session )
     {
         var source = regions[(int)region];
-        return region == MenuRegion.Body ? ExpandRows(source, session) : source;
+        return region == MenuRegion.Body && hasBodyRowSources ? ExpandRows(source, session) : source;
+    }
+
+    private static bool ContainsRowSource( IMenuComponent[] components )
+    {
+        for (var i = 0; i < components.Length; i++)
+        {
+            if (components[i] is IMenuRowSource)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private IMenuComponent[] ExpandRows( IMenuComponent[] source, IMenuSession session )
@@ -345,6 +367,10 @@ internal sealed class MenuInstance : IMenu
             var next = regions.ToArray();
             next[(int)region] = change(next[(int)region]);
             regions = next;
+            if (region == MenuRegion.Body)
+            {
+                hasBodyRowSources = ContainsRowSource(next[(int)MenuRegion.Body]);
+            }
         }
     }
 

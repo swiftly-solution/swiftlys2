@@ -89,7 +89,7 @@ internal class EntitySystemService : IEntitySystemService, IDisposable
         }
         cachedGameRulesProxy = null;
 
-        if (GetAllEntitiesByClass<CCSGameRulesProxy>().FirstOrDefault() is CCSGameRulesProxy proxy)
+        if (EntityManager.GetFirstByDesignerName<CCSGameRulesProxy>("cs_gamerules") is CCSGameRulesProxy proxy)
         {
             cachedGameRulesProxy = proxy;
             return proxy.GameRules;
@@ -104,14 +104,12 @@ internal class EntitySystemService : IEntitySystemService, IDisposable
 
     public IEnumerable<T> GetAllEntitiesByClass<T>() where T : class, ISchemaClass<T>
     {
-        return GetAllEntities().OfType<T>();
+        return EntityManager.GetAllEntitiesByClass<T>();
     }
 
     public IEnumerable<T> GetAllEntitiesByDesignerName<T>( string designerName ) where T : class, ISchemaClass<T>
     {
-        return GetAllEntities()
-            .Where(entity => entity.DesignerName == designerName)
-            .Select(entity => (entity as T)!);
+        return EntityManager.GetAllEntitiesByDesignerName<T>(designerName);
     }
 
     public T? GetEntityByIndex<T>( uint index ) where T : class, ISchemaClass<T>

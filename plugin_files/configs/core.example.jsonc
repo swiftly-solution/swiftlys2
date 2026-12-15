@@ -7,6 +7,7 @@
         "/"
     ],
     "AutoHotReload": true,
+    // -1 = disable CoreCLR profiler/tracer completely (0 runtime overhead), 0 = attach tracer idle, 1 = start profiling on boot.
     "ProfilerLevel": 0,
     "ConsoleFilter": true,
     "ConsoleLogger": {

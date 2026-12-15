@@ -18,8 +18,8 @@
 
 #include "manager.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 #include <format>
 #include <vector>
@@ -47,46 +47,46 @@ void UnregisterManagedHook(IManagedHook* hook)
     std::erase(*g_pManagedHooks, hook);
 }
 
-IFunctionHook* HooksManager::CreateFunctionHook()
+FunctionHook* HooksManager::CreateFunctionHook()
 {
     PROFILE_FUNCTION();
 
     return new FunctionHook();
 }
 
-IVFunctionHook* HooksManager::CreateVFunctionHook()
+VFunctionHook* HooksManager::CreateVFunctionHook()
 {
     PROFILE_FUNCTION();
 
     return new VFunctionHook();
 }
 
-IMFunctionHook* HooksManager::CreateMFunctionHook()
+MFunctionHook* HooksManager::CreateMFunctionHook()
 {
     PROFILE_FUNCTION();
 
     return new MFunctionHook();
 }
 
-void HooksManager::DestroyFunctionHook(IFunctionHook* hook)
+void HooksManager::DestroyFunctionHook(FunctionHook* hook)
 {
     PROFILE_FUNCTION();
 
-    delete static_cast<FunctionHook*>(hook);
+    delete hook;
 }
 
-void HooksManager::DestroyVFunctionHook(IVFunctionHook* hook)
+void HooksManager::DestroyVFunctionHook(VFunctionHook* hook)
 {
     PROFILE_FUNCTION();
 
-    delete static_cast<VFunctionHook*>(hook);
+    delete hook;
 }
 
-void HooksManager::DestroyMFunctionHook(IMFunctionHook* hook)
+void HooksManager::DestroyMFunctionHook(MFunctionHook* hook)
 {
     PROFILE_FUNCTION();
 
-    delete static_cast<MFunctionHook*>(hook);
+    delete hook;
 }
 
 void HooksManager::Initialize()
@@ -101,7 +101,7 @@ void HooksManager::Initialize()
     for (auto* hook : *g_pManagedHooks)
     {
         if (!hook->Install())
-            g_pLogger->Warning("Hooks", std::format("Couldn't install the hook '{}'.\n", hook->GetName()));
+            g_Logger.Warning("Hooks", std::format("Couldn't install the hook '{}'.\n", hook->GetName()));
     }
 }
 

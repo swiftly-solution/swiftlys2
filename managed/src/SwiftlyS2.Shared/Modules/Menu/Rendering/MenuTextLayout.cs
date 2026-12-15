@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace SwiftlyS2.Shared.Menu;
 
 /// <summary>
@@ -70,6 +68,7 @@ public static class MenuTextLayout
     public const int MinimumIntervalMs = 15;
 
     private const string Ellipsis = "...";
+    private static readonly float EllipsisWidth = Helper.EstimateTextWidth(Ellipsis);
 
     /// <summary>
     /// Fits text into a width budget, advancing the animation when one is running.
@@ -96,17 +95,27 @@ public static class MenuTextLayout
             return text;
         }
 
-        if (Helper.EstimateTextWidth(text) <= maxWidth)
+        if (overflow == MenuTextOverflow.TruncateBothEnds)
+        {
+            var totalWidth = Helper.EstimateTextWidth(text);
+            if (totalWidth <= maxWidth)
+            {
+                state.Offset = 0;
+                return text;
+            }
+
+            return TruncateBothEnds(text, maxWidth, totalWidth);
+        }
+
+        if (!ExceedsWidth(text, maxWidth))
         {
             state.Offset = 0;
             return text;
         }
 
-        return overflow switch {
-            MenuTextOverflow.TruncateEnd => TruncateEnd(text, maxWidth),
-            MenuTextOverflow.TruncateBothEnds => TruncateBothEnds(text, maxWidth),
-            _ => Scroll(text, overflow, maxWidth, state, now, updateIntervalMs, pauseIntervalMs)
-        };
+        return overflow == MenuTextOverflow.TruncateEnd
+            ? TruncateEnd(text, maxWidth)
+            : Scroll(text, overflow, maxWidth, state, now, updateIntervalMs, pauseIntervalMs);
     }
 
     /// <summary>
@@ -132,17 +141,12 @@ public static class MenuTextLayout
             return false;
         }
 
-        if (Helper.EstimateTextWidth(text) <= maxWidth)
+        if (now < state.PauseUntil || (now - state.LastUpdate).TotalMilliseconds < Math.Max(MinimumIntervalMs, updateIntervalMs))
         {
             return false;
         }
 
-        if (now < state.PauseUntil)
-        {
-            return false;
-        }
-
-        return (now - state.LastUpdate).TotalMilliseconds >= Math.Max(MinimumIntervalMs, updateIntervalMs);
+        return ExceedsWidth(text, maxWidth);
     }
 
     /// <summary>
@@ -156,6 +160,21 @@ public static class MenuTextLayout
             or MenuTextOverflow.ScrollLeftLoop
             or MenuTextOverflow.ScrollRightLoop;
 
+    private static bool ExceedsWidth( string text, float maxWidth )
+    {
+        double sum = 0;
+        for (var i = 0; i < text.Length; i++)
+        {
+            sum += Helper.GetCharWidth(text[i]);
+            if ((float)sum > maxWidth)
+            {
+                return true;
+            }
+        }
+
+        return !((float)sum <= maxWidth);
+    }
+
     private static string Scroll(
         string text,
         MenuTextOverflow overflow,
@@ -168,11 +187,29 @@ public static class MenuTextLayout
         var loops = overflow is MenuTextOverflow.ScrollLeftLoop or MenuTextOverflow.ScrollRightLoop;
         var towardsStart = overflow is MenuTextOverflow.ScrollLeftFade or MenuTextOverflow.ScrollLeftLoop;
 
-        var source = loops
-            ? towardsStart ? $"{text.TrimEnd()} " : $" {text.TrimStart()}"
-            : text;
+        var trimmedStart = 0;
+        var trimmedLength = text.Length;
+        if (loops)
+        {
+            if (towardsStart)
+            {
+                while (trimmedLength > 0 && char.IsWhiteSpace(text[trimmedLength - 1]))
+                {
+                    trimmedLength--;
+                }
+            }
+            else
+            {
+                while (trimmedStart < text.Length && char.IsWhiteSpace(text[trimmedStart]))
+                {
+                    trimmedStart++;
+                }
 
-        var cycle = loops ? source.Length : source.Length + 1;
+                trimmedLength = text.Length - trimmedStart;
+            }
+        }
+
+        var cycle = trimmedLength + 1;
         var interval = Math.Max(MinimumIntervalMs, updateIntervalMs);
         var pause = Math.Max(MinimumIntervalMs, pauseIntervalMs);
 
@@ -190,20 +227,20 @@ public static class MenuTextLayout
         var offset = cycle <= 0 ? 0 : Math.Clamp(state.Offset, 0, cycle - 1);
 
         return loops
-            ? WindowLooping(source, maxWidth, offset, towardsStart)
-            : WindowFading(source, maxWidth, offset, towardsStart);
+            ? WindowLooping(text, trimmedStart, trimmedLength, maxWidth, offset, towardsStart)
+            : WindowFading(text, maxWidth, offset, towardsStart);
     }
 
     private static string WindowFading( string text, float maxWidth, int offset, bool towardsStart )
     {
-        var window = new StringBuilder();
         var width = 0f;
 
         if (towardsStart)
         {
-            for (var index = offset; index < text.Length; index++)
+            var end = offset;
+            for (; end < text.Length; end++)
             {
-                var charWidth = Helper.GetCharWidth(text[index]);
+                var charWidth = Helper.GetCharWidth(text[end]);
 
                 if (width + charWidth > maxWidth)
                 {
@@ -211,13 +248,19 @@ public static class MenuTextLayout
                 }
 
                 width += charWidth;
-                _ = window.Append(text[index]);
             }
 
-            return window.ToString();
+            return end <= offset ? string.Empty : text.Substring(offset, end - offset);
         }
 
-        for (var index = text.Length - offset - 1; index >= 0; index--)
+        var last = text.Length - offset - 1;
+        if (last < 0)
+        {
+            return string.Empty;
+        }
+
+        var start = last + 1;
+        for (var index = last; index >= 0; index--)
         {
             var charWidth = Helper.GetCharWidth(text[index]);
 
@@ -227,22 +270,34 @@ public static class MenuTextLayout
             }
 
             width += charWidth;
-            _ = window.Insert(0, text[index]);
+            start = index;
         }
 
-        return window.ToString();
+        return start > last ? string.Empty : text.Substring(start, last - start + 1);
     }
 
-    private static string WindowLooping( string text, float maxWidth, int offset, bool towardsStart )
+    private static string WindowLooping(
+        string text,
+        int trimmedStart,
+        int trimmedLength,
+        float maxWidth,
+        int offset,
+        bool towardsStart )
     {
-        var start = towardsStart ? offset : (text.Length - offset) % text.Length;
-        var window = new StringBuilder();
+        var length = trimmedLength + 1;
+        var start = towardsStart ? offset : (length - offset) % length;
         var width = 0f;
+        var count = 0;
 
-        for (var step = 0; step < text.Length; step++)
+        for (var step = 0; step < length; step++)
         {
-            var character = text[(start + step) % text.Length];
-            var charWidth = Helper.GetCharWidth(character);
+            var index = start + step;
+            if (index >= length)
+            {
+                index -= length;
+            }
+
+            var charWidth = Helper.GetCharWidth(GetLoopChar(text, trimmedStart, trimmedLength, towardsStart, index));
 
             if (width + charWidth > maxWidth)
             {
@@ -250,27 +305,61 @@ public static class MenuTextLayout
             }
 
             width += charWidth;
-            _ = window.Append(character);
+            count++;
         }
 
-        return window.ToString();
+        if (count == 0)
+        {
+            return string.Empty;
+        }
+
+        if (towardsStart && start + count <= trimmedLength)
+        {
+            return text.Substring(trimmedStart + start, count);
+        }
+
+        if (!towardsStart && start > 0 && start + count <= length)
+        {
+            return text.Substring(trimmedStart + start - 1, count);
+        }
+
+        return string.Create(count, (text, trimmedStart, trimmedLength, length, start, towardsStart), static ( dst, state ) =>
+        {
+            for (var i = 0; i < dst.Length; i++)
+            {
+                var index = state.start + i;
+                if (index >= state.length)
+                {
+                    index -= state.length;
+                }
+
+                dst[i] = GetLoopChar(state.text, state.trimmedStart, state.trimmedLength, state.towardsStart, index);
+            }
+        });
+    }
+
+    private static char GetLoopChar( string text, int trimmedStart, int trimmedLength, bool towardsStart, int index )
+    {
+        return towardsStart
+            ? (index < trimmedLength ? text[trimmedStart + index] : ' ')
+            : (index == 0 ? ' ' : text[trimmedStart + index - 1]);
     }
 
     private static string TruncateEnd( string text, float maxWidth )
     {
-        var budget = maxWidth - Helper.EstimateTextWidth(Ellipsis);
+        var budget = maxWidth - EllipsisWidth;
 
         if (budget <= 0f)
         {
             return Ellipsis;
         }
 
-        var kept = new StringBuilder();
+        var end = 0;
         var width = 0f;
 
-        foreach (var character in text)
+        for (; end < text.Length; end++)
         {
-            var charWidth = Helper.GetCharWidth(character);
+            var charWidth = Helper.GetCharWidth(text[end]);
 
             if (width + charWidth > budget)
             {
@@ -278,16 +367,14 @@ public static class MenuTextLayout
             }
 
             width += charWidth;
-            _ = kept.Append(character);
         }
 
-        return $"{kept}{Ellipsis}";
+        return end == 0 ? Ellipsis : string.Concat(text.AsSpan(0, end), Ellipsis);
     }
 
-    private static string TruncateBothEnds( string text, float maxWidth )
+    private static string TruncateBothEnds( string text, float maxWidth, float totalWidth )
     {
-        var total = Helper.EstimateTextWidth(text);
-        var excess = total - maxWidth;
+        var excess = totalWidth - maxWidth;
 
         if (excess <= 0f)
         {
@@ -296,19 +383,20 @@ public static class MenuTextLayout
 
         var skip = 0;
         var skipped = 0f;
+        var halfExcess = excess / 2f;
 
-        while (skip < text.Length && skipped < excess / 2f)
+        while (skip < text.Length && skipped < halfExcess)
         {
             skipped += Helper.GetCharWidth(text[skip]);
             skip++;
         }
 
-        var kept = new StringBuilder();
+        var end = skip;
         var width = 0f;
 
-        for (var index = skip; index < text.Length; index++)
+        for (; end < text.Length; end++)
         {
-            var charWidth = Helper.GetCharWidth(text[index]);
+            var charWidth = Helper.GetCharWidth(text[end]);
 
             if (width + charWidth > maxWidth)
             {
@@ -316,9 +404,8 @@ public static class MenuTextLayout
             }
 
             width += charWidth;
-            _ = kept.Append(text[index]);
         }
 
-        return kept.ToString();
+        return end <= skip ? string.Empty : text.Substring(skip, end - skip);
     }
 }

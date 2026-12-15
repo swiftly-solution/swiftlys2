@@ -9,7 +9,7 @@ internal class TimerContext : ITimerContext
 
     public TimerContext()
     {
-        ExpectedNextTimeMs = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+        ExpectedNextTimeMs = Environment.TickCount64;
         ExecutionCount = 0;
     }
 

@@ -11,7 +11,7 @@ public interface IUnmanagedFunction<TDelegate> where TDelegate : Delegate
 
     /// <summary>
     /// The unhooked original function delegate.
-    /// Call this if you don't want your invocation to be hooked.
+    /// This delegate can be cached across hook changes.
     /// </summary>
     public TDelegate CallOriginal { get; }
 
@@ -23,9 +23,8 @@ public interface IUnmanagedFunction<TDelegate> where TDelegate : Delegate
 
     /// <summary>
     /// Hook a native function at the specified address with a managed callback.
-    /// The <paramref name="callbackBuilder"/> receives the pointer to the "next" function in the chain
-    /// (previous callback if any, or the original function pointer if this is the first callback),
-    /// and must return a delegate matching the native function signature with proper calling convention.
+    /// The builder can resolve next() immediately or inside the callback. Invoke the resulting
+    /// delegate only during that callback. For independent calls use <see cref="CallOriginal"/>.
     /// </summary>
     /// <param name="callbackBuilder">Builder that receives the next function pointer and returns the managed callback.</param>
     /// <returns>a guid for the hook.</returns>

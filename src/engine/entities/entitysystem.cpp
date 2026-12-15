@@ -27,8 +27,10 @@
 
 #include "listener.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <extension/impl/entity/entity_manager.h>
+#include <extension/impl/event/event_manager.h>
 #include <scripting/engine/events.h>
 
 class ISource2WorldSession;
@@ -50,6 +52,8 @@ void CEntSystem::Shutdown()
 {
     PROFILE_FUNCTION();
 
+    g_ExtensionEntity.Shutdown();
+
     if (g_pGameEntitySystem)
         g_pGameEntitySystem->RemoveListenerEntity(&g_entityListener);
 }
@@ -60,11 +64,28 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
 
     PROFILE_FUNCTION();
 
-    if (!g_pGameEntitySystem)
+    auto* currentEntitySystem = g_pGameResources
+        ? reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler)
+        : nullptr;
+
+    if (currentEntitySystem && currentEntitySystem != g_pGameEntitySystem)
     {
-        g_pGameEntitySystem = reinterpret_cast<CGameEntitySystem*>(g_pGameResources->m_pEntityResourceManifestHandler);
+        g_pGameEntitySystem = currentEntitySystem;
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
+
+    g_PlayerManager.CleanupStaleFakePlayers();
+    g_ExtensionEntity.SyncFromEntitySystem(g_pGameEntitySystem);
+
+    g_ExtensionEvent.DispatchGameVoid(
+        ExtensionEventKind::StartupServer,
+        [](const ListenerCallEntry& e) {
+            if (e.abi_version == 1)
+            {
+                reinterpret_cast<sw_on_startup_server_00001_fn>(e.fn)(e.user_data);
+            }
+        }
+    );
 
     if (g_pOnStartupServerCallback)
         g_pOnStartupServerCallback();

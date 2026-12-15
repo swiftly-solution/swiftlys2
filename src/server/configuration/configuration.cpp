@@ -18,11 +18,11 @@
 
 #include "configuration.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/files.h>
-#include <api/shared/jsonc.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/files.h>
+#include <shared/jsonc.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 
 #include <core/entrypoint.h>
@@ -148,7 +148,7 @@ struct CoreConfig
             if (node[i].is_string())
                 items.push_back(node[i].get<std::string>());
             else
-                g_pLogger->Error("Configuration", std::format("The field \"{}[{}]\" is not a string in core.jsonc.", key, i));
+                g_Logger.Error("Configuration", std::format("The field \"{}[{}]\" is not a string in core.jsonc.", key, i));
         }
 
         values["core." + key] = implode(items, delimiter);
@@ -247,7 +247,7 @@ bool Configuration::Load()
     }
     catch (json::parse_error& e)
     {
-        g_pLogger->Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", path, e.what()));
+        g_Logger.Error("Configuration", std::format("Failed to parse the core configuration ('{}').\nError: {}.\n", path, e.what()));
     }
 
     m_bLoaded = true;

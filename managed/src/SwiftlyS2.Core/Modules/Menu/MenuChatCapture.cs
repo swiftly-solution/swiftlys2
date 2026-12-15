@@ -14,6 +14,7 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
     private ICommandService? commands;
     private Guid hook;
     private bool hooked;
+    private bool sessionsActive;
 
     public void Attach( ICommandService commandService, Func<int, string, bool> selector )
     {
@@ -21,19 +22,42 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
         {
             commands = commandService;
             this.selector = selector;
+            SyncHookLocked();
         }
+    }
 
-        EnsureHooked();
+    public void SetSessionsActive( bool active )
+    {
+        lock (hookLock)
+        {
+            if (sessionsActive == active)
+            {
+                return;
+            }
+            sessionsActive = active;
+            SyncHookLocked();
+        }
+    }
+
+    public void EnsureAttachedHook()
+    {
+        SetSessionsActive(true);
     }
 
     public IDisposable Capture( int playerId, Func<string, bool> handler )
     {
-        EnsureHooked();
         handlers[playerId] = handler;
+        SyncHook();
         return new Handle(this, playerId, handler);
     }
 
-    public void Release( int playerId ) => _ = handlers.TryRemove(playerId, out _);
+    public void Release( int playerId )
+    {
+        if (handlers.TryRemove(playerId, out _) && handlers.IsEmpty)
+        {
+            SyncHook();
+        }
+    }
 
     public void Dispose()
     {
@@ -46,6 +70,7 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
                 commands.UnhookClientChat(hook);
             }
 
+            sessionsActive = false;
             hooked = false;
             hook = Guid.Empty;
             commands = null;
@@ -53,15 +78,19 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
         }
     }
 
-    private void EnsureHooked()
+    private void SyncHook()
     {
         lock (hookLock)
         {
-            if (hooked)
-            {
-                return;
-            }
+            SyncHookLocked();
+        }
+    }
 
+    private void SyncHookLocked()
+    {
+        var shouldHook = sessionsActive || !handlers.IsEmpty;
+        if (shouldHook && !hooked)
+        {
             if (commands is null)
             {
                 logger.LogWarning("Menu chat capture was requested before the menu framework finished starting.");
@@ -70,6 +99,16 @@ internal sealed class MenuChatCapture( ILogger<MenuChatCapture> logger ) : IDisp
 
             hook = commands.HookClientChat(OnClientChat);
             hooked = true;
+        }
+        else if (!shouldHook && hooked)
+        {
+            if (commands is not null)
+            {
+                commands.UnhookClientChat(hook);
+            }
+
+            hook = Guid.Empty;
+            hooked = false;
         }
     }
 

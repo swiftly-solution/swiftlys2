@@ -33,4 +33,50 @@ internal static class NativeKeyValuesSystem
         NativeAllocator.Free((nint)returnedPtr);
         return outString;
     }
+
+    private unsafe static delegate* unmanaged<nint, byte*, uint> _GetSymbol;
+
+    public unsafe static uint GetSymbol(nint system, string name)
+    {
+        using var nameStr = new ScopedCString(name);
+        fixed (byte* nameBufferPtr = nameStr)
+        {
+            var ret = _GetSymbol(system, nameBufferPtr);
+            return ret;
+        }
+    }
+
+    private unsafe static delegate* unmanaged<nint, uint, nint> _GetSymbolName;
+
+    public unsafe static nint GetSymbolName(nint system, uint symbol)
+    {
+        var ret = _GetSymbolName(system, symbol);
+        return ret;
+    }
+
+    private unsafe static delegate* unmanaged<nint, void> _Clear;
+
+    public unsafe static void Clear(nint key)
+    {
+        _Clear(key);
+    }
+
+    private unsafe static delegate* unmanaged<nint, uint, nint> _CreateKey;
+
+    public unsafe static nint CreateKey(nint system, uint symbol)
+    {
+        var ret = _CreateKey(system, symbol);
+        return ret;
+    }
+
+    private unsafe static delegate* unmanaged<nint, byte*, void> _SetString;
+
+    public unsafe static void SetString(nint key, string value)
+    {
+        using var valueStr = new ScopedCString(value);
+        fixed (byte* valueBufferPtr = valueStr)
+        {
+            _SetString(key, valueBufferPtr);
+        }
+    }
 }

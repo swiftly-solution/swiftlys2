@@ -17,21 +17,21 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 bool Bridge_GameData_Offsets_Exists(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameDataManager->GetOffsets()->Exists(name);
+    return g_GameDataManager.GetOffsets().Exists(name);
 }
 
 int Bridge_GameData_Offsets_Fetch(const char* name)
 {
     PROFILE_FUNCTION();
 
-    return g_pGameDataManager->GetOffsets()->Fetch(name);
+    return g_GameDataManager.GetOffsets().Fetch(name);
 }
 
 DEFINE_NATIVE("Offsets.Exists", Bridge_GameData_Offsets_Exists);

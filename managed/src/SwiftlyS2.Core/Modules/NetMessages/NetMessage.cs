@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Natives;
@@ -49,6 +50,7 @@ internal class NetMessage<T> : TypedProtobuf<T>, INativeHandle, IDisposable
         }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Send()
     {
         CheckIsManuallyAllocated();
@@ -59,6 +61,12 @@ internal class NetMessage<T> : TypedProtobuf<T>, INativeHandle, IDisposable
             return;
         }
 
+        ScheduleSend();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void ScheduleSend()
+    {
         _ = SchedulerManager.QueueOrNow(() =>
         {
             CheckIsManuallyAllocated();

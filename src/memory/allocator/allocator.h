@@ -19,20 +19,18 @@
 #ifndef src_memory_allocator_allocator_h
 #define src_memory_allocator_allocator_h
 
-#include <api/memory/allocator/allocator.h>
-
 #include <cstdint>
 
-class MemoryAllocator : public IMemoryAllocator
+class MemoryAllocator
 {
 public:
-    void* Alloc(uint64_t size) override;
+    void* Alloc(uint64_t size);
 
-    void Free(void* ptr) override;
-    void* Resize(void* ptr, uint64_t newSize) override;
+    void Free(void* ptr);
+    void* Resize(void* ptr, uint64_t newSize);
 
-    void Copy(void* dest, void* src, uint64_t size) override;
-    void Move(void* dest, void* src, uint64_t size) override;
+    void Copy(void* dest, void* src, uint64_t size);
+    void Move(void* dest, void* src, uint64_t size);
 };
 
 #endif

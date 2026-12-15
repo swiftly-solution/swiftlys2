@@ -18,9 +18,9 @@
 
 #include <memory/hooks/function.h>
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
-#include <api/shared/string.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
+#include <shared/string.h>
 
 #include <format>
 #include <string>
@@ -48,7 +48,7 @@ void __fastcall PreloadDLLHook(HMODULE hModule)
             std::string normalized = str_tolower(replace(modulePath, "/", "\\"));
             if (normalized.contains("\\bin\\managed\\") || normalized.contains("\\resources\\exports\\"))
             {
-                g_pLogger->Info("PreloadDLL", std::format("Skipping DLL: {}\n", modulePath));
+                g_Logger.Info("PreloadDLL", std::format("Skipping DLL: {}\n", modulePath));
                 return;
             }
         }

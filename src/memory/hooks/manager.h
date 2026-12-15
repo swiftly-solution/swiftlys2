@@ -19,25 +19,23 @@
 #ifndef src_memory_hooks_manager_h
 #define src_memory_hooks_manager_h
 
-#include <api/memory/hooks/manager.h>
-
 #include "function.h"
 #include "mfunction.h"
 #include "vfunction.h"
 
-class HooksManager : public IHooksManager
+class HooksManager
 {
 public:
-    void Initialize() override;
-    void Shutdown() override;
+    void Initialize();
+    void Shutdown();
 
-    IFunctionHook* CreateFunctionHook() override;
-    IVFunctionHook* CreateVFunctionHook() override;
-    IMFunctionHook* CreateMFunctionHook() override;
+    FunctionHook* CreateFunctionHook();
+    VFunctionHook* CreateVFunctionHook();
+    MFunctionHook* CreateMFunctionHook();
 
-    void DestroyFunctionHook(IFunctionHook* hook) override;
-    void DestroyVFunctionHook(IVFunctionHook* hook) override;
-    void DestroyMFunctionHook(IMFunctionHook* hook) override;
+    void DestroyFunctionHook(FunctionHook* hook);
+    void DestroyVFunctionHook(VFunctionHook* hook);
+    void DestroyMFunctionHook(MFunctionHook* hook);
 };
 
 #endif

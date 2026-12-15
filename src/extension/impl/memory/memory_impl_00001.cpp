@@ -18,8 +18,8 @@
 
 #include "memory_impl_00001.h"
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <core/entrypoint.h>
 #include <limits>
 
@@ -37,7 +37,7 @@ sw_status alloc(
     if (!self || !pointer_out)
         return SW_E_INVALID_ARG;
 
-    *pointer_out = g_pMemoryAllocator->Alloc(size);
+    *pointer_out = g_MemoryAllocator.Alloc(size);
     if (!*pointer_out)
         return SW_E_FAILED;
     return SW_OK;
@@ -53,7 +53,7 @@ sw_status free(
     if (!self)
         return SW_E_INVALID_ARG;
 
-    g_pMemoryAllocator->Free(pointer);
+    g_MemoryAllocator.Free(pointer);
     return SW_OK;
 }
 
@@ -69,7 +69,7 @@ sw_status resize(
     if (!self || !pointer_out)
         return SW_E_INVALID_ARG;
 
-    *pointer_out = g_pMemoryAllocator->Resize(pointer, new_size);
+    *pointer_out = g_MemoryAllocator.Resize(pointer, new_size);
     return SW_OK;
 }
 
@@ -89,7 +89,7 @@ sw_status hook_address(
     *handle_out = nullptr;
     *original_out = nullptr;
 
-    auto hook = g_pHooksManager->CreateFunctionHook();
+    auto hook = g_HooksManager.CreateFunctionHook();
     if (!hook)
         return SW_E_FAILED;
     hook->SetHookFunction(address, hook_callback);
@@ -97,7 +97,7 @@ sw_status hook_address(
     void* original = hook->GetOriginal();
     if (!original)
     {
-        g_pHooksManager->DestroyFunctionHook(hook);
+        g_HooksManager.DestroyFunctionHook(hook);
         return SW_E_FAILED;
     }
 
@@ -118,10 +118,10 @@ sw_status unhook_address(
     if (!self || !handle)
         return SW_E_INVALID_ARG;
 
-    IFunctionHook* hook = reinterpret_cast<IFunctionHook*>(const_cast<sw_hook_handle>(handle));
+    FunctionHook* hook = reinterpret_cast<FunctionHook*>(const_cast<sw_hook_handle>(handle));
 
     hook->Disable();
-    g_pHooksManager->DestroyFunctionHook(hook);
+    g_HooksManager.DestroyFunctionHook(hook);
     return SW_OK;
 }
 
@@ -142,7 +142,7 @@ sw_status hook_vtable(
     *handle_out = nullptr;
     *original_out = nullptr;
 
-    IVFunctionHook* hook = g_pHooksManager->CreateVFunctionHook();
+    VFunctionHook* hook = g_HooksManager.CreateVFunctionHook();
     if (!hook)
         return SW_E_FAILED;
     hook->SetHookFunction(vtable, offset, hook_callback, true);
@@ -150,7 +150,7 @@ sw_status hook_vtable(
     void* original = hook->GetOriginal();
     if (!original)
     {
-        g_pHooksManager->DestroyVFunctionHook(hook);
+        g_HooksManager.DestroyVFunctionHook(hook);
         return SW_E_FAILED;
     }
 
@@ -171,10 +171,10 @@ sw_status unhook_vtable(
     if (!self || !handle)
         return SW_E_INVALID_ARG;
 
-    IVFunctionHook* hook = reinterpret_cast<IVFunctionHook*>(const_cast<sw_hook_handle>(handle));
+    VFunctionHook* hook = reinterpret_cast<VFunctionHook*>(const_cast<sw_hook_handle>(handle));
 
     hook->Disable();
-    g_pHooksManager->DestroyVFunctionHook(hook);
+    g_HooksManager.DestroyVFunctionHook(hook);
     return SW_OK;
 }
 
@@ -189,10 +189,10 @@ sw_status gamedata_resolve_signature(
     if (!self || !name || !address_out)
         return SW_E_INVALID_ARG;
 
-    if (!g_pGameDataManager->GetSignatures()->Exists(name))
+    if (!g_GameDataManager.GetSignatures().Exists(name))
         return SW_E_INVALID_ARG;
 
-    void* result = g_pGameDataManager->GetSignatures()->Fetch(name);
+    void* result = g_GameDataManager.GetSignatures().Fetch(name);
     *address_out = result;
     if (!result)
         return SW_E_FAILED;
@@ -211,10 +211,10 @@ sw_status gamedata_get_offset(
     if (!self || !name || !offset_out)
         return SW_E_INVALID_ARG;
 
-    if (!g_pGameDataManager->GetOffsets()->Exists(name))
+    if (!g_GameDataManager.GetOffsets().Exists(name))
         return SW_E_INVALID_ARG;
 
-    uint32_t result = g_pGameDataManager->GetOffsets()->Fetch(name);
+    uint32_t result = g_GameDataManager.GetOffsets().Fetch(name);
     *offset_out = result;
 
     return SW_OK;

@@ -16,10 +16,10 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 #include <scripting/scripting.h>
 
-#include <api/shared/profiler.h>
+#include <shared/profiler.h>
 
 using ConsoleListenerCallback = void (*)(const char*);
 
@@ -27,7 +27,7 @@ uint64_t Bridge_ConsoleOutput_AddConsoleListener(ConsoleListenerCallback callbac
 {
     PROFILE_FUNCTION();
 
-    return g_pConsoleOutput->AddConsoleListener([callback](const std::string& text) {
+    return g_ConsoleOutput.AddConsoleListener([callback](const std::string& text) {
         callback(text.c_str());
         });
 }
@@ -36,42 +36,42 @@ void Bridge_ConsoleOutput_RemoveConsoleListener(uint64_t listenerId)
 {
     PROFILE_FUNCTION();
 
-    g_pConsoleOutput->RemoveConsoleListener(listenerId);
+    g_ConsoleOutput.RemoveConsoleListener(listenerId);
 }
 
 bool Bridge_ConsoleOutput_IsEnabled()
 {
     PROFILE_FUNCTION();
 
-    return g_pConsoleOutput->IsEnabled();
+    return g_ConsoleOutput.IsEnabled();
 }
 
 void Bridge_ConsoleOutput_ToggleFilter()
 {
     PROFILE_FUNCTION();
 
-    g_pConsoleOutput->ToggleFilter();
+    g_ConsoleOutput.ToggleFilter();
 }
 
 void Bridge_ConsoleOutput_ReloadFilterConfiguration()
 {
     PROFILE_FUNCTION();
 
-    g_pConsoleOutput->ReloadFilterConfiguration();
+    g_ConsoleOutput.ReloadFilterConfiguration();
 }
 
 bool Bridge_ConsoleOutput_NeedsFiltering(const char* text)
 {
     PROFILE_FUNCTION();
 
-    return g_pConsoleOutput->NeedsFiltering(const_cast<char*>(text));
+    return g_ConsoleOutput.NeedsFiltering(const_cast<char*>(text));
 }
 
 char* Bridge_ConsoleOutput_GetCounterText(int* size)
 {
     PROFILE_FUNCTION();
 
-    std::string counterText = g_pConsoleOutput->GetCounterText();
+    std::string counterText = g_ConsoleOutput.GetCounterText();
 
     return Bridge_CopyString(counterText, size);
 }

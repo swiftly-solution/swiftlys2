@@ -1,6 +1,7 @@
 using System.Reflection;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Helpers;
+using SwiftlyS2.Shared.Menu;
 using Tester.Framework;
 using static Tester.Framework.TestContext;
 
@@ -141,6 +142,61 @@ public sealed class HelpersSection( ISwiftlyCore core ) : Section(core)
                     if (!ReferenceEquals(warm, h.GetWeaponCSDataFromKey(ItemDefinitionIndex.Ak47))) { bad.Add($"worker {w}"); return; }
             })).ToArray());
             Expect(bad.IsEmpty, string.Join(", ", bad));
+        });
+
+        t.Test("Helper.Colored handles plain, leading bracket, nested, unknown, case-sensitive, and long strings", () =>
+        {
+            Equal("", "".Colored(), "empty");
+            var plain = "hello world";
+            Expect(ReferenceEquals(plain, plain.Colored()), "plain string should return same instance");
+            var unknownMid = "hello [unknown] world";
+            Expect(ReferenceEquals(unknownMid, unknownMid.Colored()), "unknown mid-tag should return same instance");
+            Equal(" [unknown]", "[unknown]".Colored(), "leading unknown bracket prepends space");
+            Equal(" [RED]", "[RED]".Colored(), "color codes are case-sensitive");
+            Equal(" \u0007hi \u000Bthere\u0001", "[red]hi [blue]there[/]".Colored(), "multiple color codes");
+            Equal(" [\u0007", "[[red]".Colored(), "nested leading bracket");
+            Equal("a[\u0004b", "a[[green]b".Colored(), "nested mid bracket");
+            Equal(" \u0003x", "[lightpurple]x".Colored(), "max-length tag");
+            var longText = new string('a', 600) + "[gold]" + new string('b', 600);
+            Equal(new string('a', 600) + "\u0010" + new string('b', 600), longText.Colored(), "pooled buffer path");
+        });
+
+        t.Test("Helper.ParseHexColor parses RGB, RGBA, ARGB, 12-digit fallback, and rejects invalid", () =>
+        {
+            Equal((255, 128, 0, 255), Helper.ParseHexColor("#ff8000"), "RGB");
+            Equal((15, 8, 0, 255), Helper.ParseHexColor("#f80"), "short RGB");
+            Equal((17, 34, 51, 68), Helper.ParseHexColor("#11223344"), "RGBA");
+            Equal((34, 51, 68, 17), Helper.ParseHexColor("#11223344", alphaFirst: true), "ARGB");
+            Equal((15, 15, 15, 15), Helper.ParseHexColor("#00f00f00f00f"), "12-digit fallback to 4 groups");
+            Equal(((int?)null, (int?)null, (int?)null, (int?)null), Helper.ParseHexColor("ff0000"), "missing #");
+            Equal(((int?)null, (int?)null, (int?)null, (int?)null), Helper.ParseHexColor("#12345"), "invalid length");
+            Equal(((int?)null, (int?)null, (int?)null, (int?)null), Helper.ParseHexColor("#gggggg"), "non-hex");
+        });
+
+        t.Test("MenuTextLayout overflow modes and NeedsRedraw match expected slices", () =>
+        {
+            var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var s1 = new MenuTextScrollState { LastUpdate = now };
+            Equal("abc...", MenuTextLayout.Apply("abcdefghij", MenuTextOverflow.TruncateEnd, 6f, s1, now), "TruncateEnd");
+            Equal("cdefgh", MenuTextLayout.Apply("abcdefghij", MenuTextOverflow.TruncateBothEnds, 6f, s1, now), "TruncateBothEnds");
+
+            var sLeft = new MenuTextScrollState { Offset = 2, LastUpdate = now };
+            Equal("cdef", MenuTextLayout.Apply("abcdefgh", MenuTextOverflow.ScrollLeftFade, 4f, sLeft, now), "ScrollLeftFade");
+
+            var sRight = new MenuTextScrollState { Offset = 2, LastUpdate = now };
+            Equal("cdef", MenuTextLayout.Apply("abcdefgh", MenuTextOverflow.ScrollRightFade, 4f, sRight, now), "ScrollRightFade");
+
+            var sRightEnd = new MenuTextScrollState { Offset = 8, LastUpdate = now };
+            Equal("", MenuTextLayout.Apply("abcdefgh", MenuTextOverflow.ScrollRightFade, 4f, sRightEnd, now), "ScrollRightFade past head");
+
+            var sLoopLeft = new MenuTextScrollState { Offset = 6, LastUpdate = now };
+            Equal("gh a", MenuTextLayout.Apply("abcdefgh  ", MenuTextOverflow.ScrollLeftLoop, 4f, sLoopLeft, now), "ScrollLeftLoop wrap with trailing spaces");
+
+            var sLoopRight = new MenuTextScrollState { Offset = 2, LastUpdate = now };
+            Equal("gh a", MenuTextLayout.Apply("  abcdefgh", MenuTextOverflow.ScrollRightLoop, 4f, sLoopRight, now), "ScrollRightLoop wrap with leading spaces");
+
+            Expect(!MenuTextLayout.NeedsRedraw("abcdefgh", MenuTextOverflow.ScrollLeftLoop, 4f, sLoopLeft, now.AddMilliseconds(50)), "NeedsRedraw before interval");
+            Expect(MenuTextLayout.NeedsRedraw("abcdefgh", MenuTextOverflow.ScrollLeftLoop, 4f, sLoopLeft, now.AddMilliseconds(150)), "NeedsRedraw after interval");
         });
 
         return Task.CompletedTask;

@@ -7,22 +7,44 @@ namespace SwiftlyS2.Core.Menu;
 internal sealed class MenuRenderWorker( ILogger<MenuRenderWorker> logger ) : IDisposable
 {
     private readonly BlockingCollection<Job> jobs = new();
+    private readonly Lock startLock = new();
 
     private Thread? thread;
+    private volatile bool disposed;
 
     public void Start()
     {
-        if (thread is not null)
+        EnsureStarted();
+    }
+
+    private void EnsureStarted()
+    {
+        if (Volatile.Read(ref thread) is not null || disposed)
         {
             return;
         }
 
-        thread = new Thread(Run) { IsBackground = true, Name = "SwiftlyS2 Menu Render" };
-        thread.Start();
+        lock (startLock)
+        {
+            if (thread is not null || disposed)
+            {
+                return;
+            }
+
+            var worker = new Thread(Run) { IsBackground = true, Name = "SwiftlyS2 Menu Render" };
+            Volatile.Write(ref thread, worker);
+            worker.Start();
+        }
     }
 
     public void Enqueue( MenuSession session, IMenuRenderer renderer, MenuRenderContext context )
     {
+        if (disposed)
+        {
+            return;
+        }
+
+        EnsureStarted();
         jobs.Add(new Job(session, renderer, context));
     }
 
@@ -48,8 +70,20 @@ internal sealed class MenuRenderWorker( ILogger<MenuRenderWorker> logger ) : IDi
 
     public void Dispose()
     {
+        Thread? worker;
+        lock (startLock)
+        {
+            if (disposed)
+            {
+                return;
+            }
+
+            disposed = true;
+            worker = thread;
+        }
+
         jobs.CompleteAdding();
-        _ = thread?.Join(TimeSpan.FromSeconds(2));
+        _ = worker?.Join(TimeSpan.FromSeconds(2));
         jobs.Dispose();
     }
 

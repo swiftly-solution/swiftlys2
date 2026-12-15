@@ -28,7 +28,15 @@ internal static partial class GameHooksPublisher
                 dummy.DangerousSetHandle(pEntityIdentity);
 
                 var entityIdentity = dummy;
-                if (!entityIdentity.IsValid || !entityIdentity.EntityInstance.IsValid)
+                if (!entityIdentity.IsValid)
+                {
+                    _entityIdentityPool.Return(entityIdentity);
+                    next()(pEntityIdentity, pInputName, pActivator, pCaller, pVariant, unk1, unk2);
+                    return;
+                }
+
+                var entityInstance = entityIdentity.EntityInstance;
+                if (!entityInstance.IsValid)
                 {
                     _entityIdentityPool.Return(entityIdentity);
                     next()(pEntityIdentity, pInputName, pActivator, pCaller, pVariant, unk1, unk2);
@@ -42,8 +50,8 @@ internal static partial class GameHooksPublisher
                 var preCtx = new AcceptInputEntityPreContext {
                     Params = new AcceptInputEntityParams {
                         Identity = entityIdentity,
-                        EntityInstance = entityIdentity.EntityInstance,
-                        DesignerName = entityIdentity.DesignerName,
+                        EntityInstance = entityInstance,
+                        DesignerName = entityInstance.DesignerName,
                         InputName = inputName,
                         Activator = activator,
                         Caller = caller,

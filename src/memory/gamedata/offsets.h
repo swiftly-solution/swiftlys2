@@ -19,17 +19,15 @@
 #ifndef src_memory_gamedata_offsets_h
 #define src_memory_gamedata_offsets_h
 
-#include <api/memory/gamedata/offsets.h>
-
 #include <string>
 #include <unordered_map>
 
-class GameDataOffsets : public IGameDataOffsets
+class GameDataOffsets
 {
 public:
-    void Load(const std::string& game) override;
-    bool Exists(const std::string& name) override { return m_mOffsets.contains(name); }
-    int Fetch(const std::string& name) override;
+    void Load(const std::string& game);
+    bool Exists(const std::string& name) { return m_mOffsets.contains(name); }
+    int Fetch(const std::string& name);
 
 private:
     std::unordered_map<std::string, int> m_mOffsets;

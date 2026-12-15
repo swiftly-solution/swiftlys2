@@ -17,42 +17,42 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 
 void* Bridge_Memory_Alloc(uint64_t size)
 {
     PROFILE_FUNCTION();
 
-    return g_pMemoryAllocator->Alloc(size);
+    return g_MemoryAllocator.Alloc(size);
 }
 
 void Bridge_Memory_Free(void* ptr)
 {
     PROFILE_FUNCTION();
 
-    g_pMemoryAllocator->Free(ptr);
+    g_MemoryAllocator.Free(ptr);
 }
 
 void* Bridge_Memory_Resize(void* ptr, uint64_t newSize)
 {
     PROFILE_FUNCTION();
 
-    return g_pMemoryAllocator->Resize(ptr, newSize);
+    return g_MemoryAllocator.Resize(ptr, newSize);
 }
 
 void Bridge_Memory_Copy(void* dest, void* src, uint64_t size)
 {
     PROFILE_FUNCTION();
 
-    g_pMemoryAllocator->Copy(dest, src, size);
+    g_MemoryAllocator.Copy(dest, src, size);
 }
 
 void Bridge_Memory_Move(void* dest, void* src, uint64_t size)
 {
     PROFILE_FUNCTION();
 
-    g_pMemoryAllocator->Move(dest, src, size);
+    g_MemoryAllocator.Move(dest, src, size);
 }
 
 DEFINE_NATIVE("Allocator.Alloc", Bridge_Memory_Alloc);

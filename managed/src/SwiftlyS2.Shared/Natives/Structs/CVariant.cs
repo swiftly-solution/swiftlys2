@@ -122,13 +122,31 @@ public interface CVariantDefaultAllocator : IVariantAllocator
 }
 
 [StructLayout(LayoutKind.Sequential, Size = 0x8)]
-internal unsafe struct CVariantData
+internal struct CVariantData
 {
     public nint data;
 
-    public nint ThisPointer => (nint)Unsafe.AsPointer(ref this);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public void Write<T>( T value ) where T : unmanaged
+    {
+        if (Unsafe.SizeOf<T>() > Unsafe.SizeOf<nint>())
+        {
+            throw new ArgumentOutOfRangeException(nameof(value), $"Type {typeof(T).Name} exceeds inline CVariant storage size.");
+        }
+        Unsafe.As<nint, T>(ref data) = value;
+    }
 
-    public bool TryGetInnerPointer( out nint ptr )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public T Read<T>() where T : unmanaged
+    {
+        if (Unsafe.SizeOf<T>() > Unsafe.SizeOf<nint>())
+        {
+            throw new InvalidOperationException($"Type {typeof(T).Name} exceeds inline CVariant storage size.");
+        }
+        return Unsafe.As<nint, T>(ref data);
+    }
+
+    public readonly bool TryGetInnerPointer( out nint ptr )
     {
         ptr = data;
         return ptr.IsValidPtr();
@@ -166,85 +184,85 @@ public struct CVariant<TAllocator> : IDisposable
     {
         Free();
         DataType = VariantFieldType.FIELD_BOOLEAN;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetChar( char value )
     {
         Free();
         DataType = VariantFieldType.FIELD_CHARACTER;
-        Data.ThisPointer.Write(value);
+        Data.Write((byte)value);
     }
     public void SetShort( short value )
     {
         Free();
         DataType = VariantFieldType.FIELD_INT16;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetUShort( ushort value )
     {
         Free();
         DataType = VariantFieldType.FIELD_UINT16;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetInt( int value )
     {
         Free();
         DataType = VariantFieldType.FIELD_INT32;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetUInt( uint value )
     {
         Free();
         DataType = VariantFieldType.FIELD_UINT32;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetLong( long value )
     {
         Free();
         DataType = VariantFieldType.FIELD_INT64;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetULong( ulong value )
     {
         Free();
         DataType = VariantFieldType.FIELD_UINT64;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetFloat( float value )
     {
         Free();
         DataType = VariantFieldType.FIELD_FLOAT32;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetDouble( double value )
     {
         Free();
         DataType = VariantFieldType.FIELD_FLOAT64;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetResourceHandle( ResourceHandle value )
     {
         Free();
         DataType = VariantFieldType.FIELD_RESOURCE;
-        Data.ThisPointer.Write(value);
+        CopyData(value);
     }
     public void SetUtlStringToken( CUtlStringToken value )
     {
         Free();
         DataType = VariantFieldType.FIELD_UTLSTRINGTOKEN;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetHScript( HSCRIPT value )
     {
         Free();
         DataType = VariantFieldType.FIELD_HSCRIPT;
-        Data.ThisPointer.Write(value);
+        Data.Write(value);
     }
     public void SetHandle( ICHandle value )
     {
         Free();
         DataType = VariantFieldType.FIELD_EHANDLE;
-        Data.ThisPointer.Write(value.Raw);
+        Data.Write(value.Raw);
     }
     public void SetString( string value )
     {
@@ -254,7 +272,7 @@ public struct CVariant<TAllocator> : IDisposable
         var buffer = TAllocator.Alloc((ulong)(len + 1));
         buffer.CopyFrom(Encoding.UTF8.GetBytes(value));
         buffer.Write(len, (byte)0);
-        Data.ThisPointer.Write(buffer);
+        Data.data = buffer;
         SetAllocated();
     }
     public void SetVector2D( Vector2D value )
@@ -291,7 +309,7 @@ public struct CVariant<TAllocator> : IDisposable
     {
         Free();
         DataType = VariantFieldType.FIELD_COLOR32;
-        CopyData(value);
+        Data.Write(value);
     }
 
     public void Set<T>( T value )
@@ -399,7 +417,13 @@ public struct CVariant<TAllocator> : IDisposable
     }
     public bool TryGetChar( [MaybeNullWhen(false)] out char value )
     {
-        return TryGetUnmanaged(out value, VariantFieldType.FIELD_CHARACTER);
+        if (TryGetUnmanaged(out byte raw, VariantFieldType.FIELD_CHARACTER))
+        {
+            value = (char)raw;
+            return true;
+        }
+        value = default;
+        return false;
     }
     public bool TryGetInt16( [MaybeNullWhen(false)] out short value )
     {
@@ -435,7 +459,7 @@ public struct CVariant<TAllocator> : IDisposable
     }
     public bool TryGetResourceHandle( [MaybeNullWhen(false)] out ResourceHandle value )
     {
-        return TryGetUnmanaged(out value, VariantFieldType.FIELD_RESOURCE);
+        return TryGetAllocated(out value, VariantFieldType.FIELD_RESOURCE);
     }
     public bool TryGetUtlStringToken( [MaybeNullWhen(false)] out CUtlStringToken value )
     {
@@ -460,7 +484,7 @@ public struct CVariant<TAllocator> : IDisposable
         }
         else
         {
-            value = new CHandle<T>(Data.ThisPointer.Read<uint>());
+            value = new CHandle<T>(Data.Read<uint>());
             return true;
         }
     }
@@ -486,13 +510,13 @@ public struct CVariant<TAllocator> : IDisposable
     }
     public bool TryGetColor( [MaybeNullWhen(false)] out Color value )
     {
-        return TryGetAllocated(out value, VariantFieldType.FIELD_COLOR32);
+        return TryGetUnmanaged(out value, VariantFieldType.FIELD_COLOR32);
     }
     public bool TryGetString( [MaybeNullWhen(false)] out string value )
     {
         if (TryGetUnmanaged(out nint ptr, VariantFieldType.FIELD_CSTRING))
         {
-            value = Marshal.PtrToStringUTF8(ptr)!;
+            value = ptr == 0 ? string.Empty : Marshal.PtrToStringUTF8(ptr)!;
             return true;
         }
         else
@@ -600,7 +624,7 @@ public struct CVariant<TAllocator> : IDisposable
                 TAllocator.Free(ptr);
             }
         }
-        Data.ThisPointer.Write(0);
+        Data.data = 0;
         Flags &= ~CVFlags.FREE;
         DataType = VariantFieldType.FIELD_VOID;
     }
@@ -616,7 +640,7 @@ public struct CVariant<TAllocator> : IDisposable
         {
             var memory = TAllocator.Alloc((ulong)sizeof(T));
             memory.Write(value);
-            Data.ThisPointer.Write(memory);
+            Data.data = memory;
             SetAllocated();
         }
     }
@@ -636,7 +660,7 @@ public struct CVariant<TAllocator> : IDisposable
         }
         else
         {
-            value = Data.ThisPointer.Read<T>();
+            value = Data.Read<T>();
             return true;
         }
     }

@@ -61,6 +61,13 @@ internal static class NativeHooks
         _EnableHook(hook);
     }
 
+    private unsafe static delegate* unmanaged<nint, void> _DisableHook;
+
+    public unsafe static void DisableHook(nint hook)
+    {
+        _DisableHook(hook);
+    }
+
     private unsafe static delegate* unmanaged<nint, void> _EnableMHook;
 
     public unsafe static void EnableMHook(nint hook)

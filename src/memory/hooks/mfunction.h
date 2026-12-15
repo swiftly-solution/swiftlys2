@@ -19,16 +19,17 @@
 #ifndef src_memory_hooks_mfunction_h
 #define src_memory_hooks_mfunction_h
 
-#include <api/memory/hooks/mfunction.h>
 #include <safetyhook/safetyhook.hpp>
 
-class MFunctionHook : public IMFunctionHook
+#include <cstdint>
+
+class MFunctionHook
 {
 public:
-    void SetHookFunction(void* addr, void* callback) override;
+    void SetHookFunction(void* addr, void* callback);
 
-    void Enable() override;
-    void Disable() override;
+    void Enable();
+    void Disable();
 
 private:
     SafetyHookMid m_oHook;

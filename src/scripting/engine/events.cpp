@@ -17,22 +17,33 @@
  ************************************************************************************************/
 
 #include <scripting/scripting.h>
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/engine/events.h>
+#include <server/players/manager.h>
+
+#include <atomic>
 
 DEFINE_EVENT(g_pOnGameTickCallback, void, bool, bool, bool) = nullptr;
-DEFINE_EVENT(g_pOnClientConnectCallback, bool, int, uint64_t) = nullptr;
-DEFINE_EVENT(g_pOnClientConnectionEstablishedCallback, void, int, bool) = nullptr;
+DEFINE_EVENT(g_pOnClientConnectCallback, bool, int, uint64_t, uint8_t) = nullptr;
+DEFINE_EVENT(g_pOnClientConnectionEstablishedCallback, void, int) = nullptr;
 DEFINE_EVENT(g_pOnClientDisconnectCallback, void, int, int) = nullptr;
 DEFINE_EVENT(g_pOnClientKeyStateChangedCallback, void, int, uint32_t, bool) = nullptr;
-DEFINE_EVENT(g_pOnClientPutInServerCallback, void, int, int, bool) = nullptr;
+DEFINE_EVENT(g_pOnClientPutInServerCallback, void, int, int) = nullptr;
+DEFINE_EVENT(g_pOnClientVoiceCallback, void, int) = nullptr;
+DEFINE_EVENT(g_pOnClientSettingsChangedCallback, void, int) = nullptr;
+DEFINE_EVENT(g_pOnClientSteamAuthorizeCallback, void, int, bool) = nullptr;
 DEFINE_EVENT(g_pOnEntityCreatedCallback, void, void*) = nullptr;
 DEFINE_EVENT(g_pOnEntityDeletedCallback, void, void*) = nullptr;
 DEFINE_EVENT(g_pOnEntityParentChangedCallback, void, void*, void*) = nullptr;
 DEFINE_EVENT(g_pOnEntitySpawnedCallback, void, void*) = nullptr;
 DEFINE_EVENT(g_pOnPreworldUpdateCallback, void, bool) = nullptr;
 DEFINE_EVENT(g_pOnStartupServerCallback, void) = nullptr;
+DEFINE_EVENT(g_pOnMapLoadCallback, void, const char*, const char*) = nullptr;
+DEFINE_EVENT(g_pOnMapUnloadCallback, void, const char*) = nullptr;
+DEFINE_EVENT(g_pOnSteamAPIActivatedCallback, void) = nullptr;
+DEFINE_EVENT(g_pOnPrecacheResourceCallback, void, void*) = nullptr;
+DEFINE_EVENT(g_pOnCommandExecuteCallback, int32_t, void*, int32_t) = nullptr;
 
 void Bridge_Events_RegisterOnGameTickCallback(void* callback)
 {
@@ -66,7 +77,14 @@ void Bridge_Events_RegisterOnClientKeyStateChangedCallback(void* callback)
 {
     PROFILE_FUNCTION();
 
-    g_pOnClientKeyStateChangedCallback = reinterpret_cast<decltype(g_pOnClientKeyStateChangedCallback)>(callback);
+    auto cbRef = std::atomic_ref(g_pOnClientKeyStateChangedCallback);
+    const auto newCb = reinterpret_cast<decltype(g_pOnClientKeyStateChangedCallback)>(callback);
+    const bool wasNull = (cbRef.load(std::memory_order_acquire) == nullptr);
+    if (wasNull && newCb != nullptr)
+    {
+        g_PlayerManager.RequestButtonSync();
+    }
+    cbRef.store(newCb, std::memory_order_release);
 }
 
 void Bridge_Events_RegisterOnClientPutInServerCallback(void* callback)
@@ -74,6 +92,27 @@ void Bridge_Events_RegisterOnClientPutInServerCallback(void* callback)
     PROFILE_FUNCTION();
 
     g_pOnClientPutInServerCallback = reinterpret_cast<decltype(g_pOnClientPutInServerCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnClientVoiceCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnClientVoiceCallback = reinterpret_cast<decltype(g_pOnClientVoiceCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnClientSettingsChangedCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnClientSettingsChangedCallback = reinterpret_cast<decltype(g_pOnClientSettingsChangedCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnClientSteamAuthorizeCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnClientSteamAuthorizeCallback = reinterpret_cast<decltype(g_pOnClientSteamAuthorizeCallback)>(callback);
 }
 
 void Bridge_Events_RegisterOnEntityCreatedCallback(void* callback)
@@ -118,15 +157,58 @@ void Bridge_Events_RegisterOnStartupServerCallback(void* callback)
     g_pOnStartupServerCallback = reinterpret_cast<decltype(g_pOnStartupServerCallback)>(callback);
 }
 
+void Bridge_Events_RegisterOnMapLoadCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnMapLoadCallback = reinterpret_cast<decltype(g_pOnMapLoadCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnMapUnloadCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnMapUnloadCallback = reinterpret_cast<decltype(g_pOnMapUnloadCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnSteamAPIActivatedCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnSteamAPIActivatedCallback = reinterpret_cast<decltype(g_pOnSteamAPIActivatedCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnPrecacheResourceCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnPrecacheResourceCallback = reinterpret_cast<decltype(g_pOnPrecacheResourceCallback)>(callback);
+}
+
+void Bridge_Events_RegisterOnCommandExecuteCallback(void* callback)
+{
+    PROFILE_FUNCTION();
+
+    g_pOnCommandExecuteCallback = reinterpret_cast<decltype(g_pOnCommandExecuteCallback)>(callback);
+}
+
 DEFINE_NATIVE("Events.RegisterOnGameTickCallback", Bridge_Events_RegisterOnGameTickCallback);
 DEFINE_NATIVE("Events.RegisterOnClientConnectCallback", Bridge_Events_RegisterOnClientConnectCallback);
 DEFINE_NATIVE("Events.RegisterOnClientConnectionEstablishedCallback", Bridge_Events_RegisterOnClientConnectionEstablishedCallback);
-DEFINE_NATIVE("Events.RegisterOnClientDisconnectCallback",Bridge_Events_RegisterOnClientDisconnectCallback);
+DEFINE_NATIVE("Events.RegisterOnClientDisconnectCallback", Bridge_Events_RegisterOnClientDisconnectCallback);
 DEFINE_NATIVE("Events.RegisterOnClientKeyStateChangedCallback", Bridge_Events_RegisterOnClientKeyStateChangedCallback);
 DEFINE_NATIVE("Events.RegisterOnClientPutInServerCallback", Bridge_Events_RegisterOnClientPutInServerCallback);
+DEFINE_NATIVE("Events.RegisterOnClientVoiceCallback", Bridge_Events_RegisterOnClientVoiceCallback);
+DEFINE_NATIVE("Events.RegisterOnClientSettingsChangedCallback", Bridge_Events_RegisterOnClientSettingsChangedCallback);
+DEFINE_NATIVE("Events.RegisterOnClientSteamAuthorizeCallback", Bridge_Events_RegisterOnClientSteamAuthorizeCallback);
 DEFINE_NATIVE("Events.RegisterOnEntityCreatedCallback", Bridge_Events_RegisterOnEntityCreatedCallback);
 DEFINE_NATIVE("Events.RegisterOnEntityDeletedCallback", Bridge_Events_RegisterOnEntityDeletedCallback);
 DEFINE_NATIVE("Events.RegisterOnEntityParentChangedCallback", Bridge_Events_RegisterOnEntityParentChangedCallback);
 DEFINE_NATIVE("Events.RegisterOnEntitySpawnedCallback", Bridge_Events_RegisterOnEntitySpawnedCallback);
 DEFINE_NATIVE("Events.RegisterOnPreworldUpdateCallback", Bridge_Events_RegisterOnPreworldUpdateCallback);
 DEFINE_NATIVE("Events.RegisterOnStartupServerCallback", Bridge_Events_RegisterOnStartupServerCallback);
+DEFINE_NATIVE("Events.RegisterOnMapLoadCallback", Bridge_Events_RegisterOnMapLoadCallback);
+DEFINE_NATIVE("Events.RegisterOnMapUnloadCallback", Bridge_Events_RegisterOnMapUnloadCallback);
+DEFINE_NATIVE("Events.RegisterOnSteamAPIActivatedCallback", Bridge_Events_RegisterOnSteamAPIActivatedCallback);
+DEFINE_NATIVE("Events.RegisterOnPrecacheResourceCallback", Bridge_Events_RegisterOnPrecacheResourceCallback);
+DEFINE_NATIVE("Events.RegisterOnCommandExecuteCallback", Bridge_Events_RegisterOnCommandExecuteCallback);

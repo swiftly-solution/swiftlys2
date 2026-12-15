@@ -19,17 +19,15 @@
 #ifndef src_memory_gamedata_signatures_h
 #define src_memory_gamedata_signatures_h
 
-#include <api/memory/gamedata/signatures.h>
-
 #include <string>
 #include <unordered_map>
 
-class GameDataSignatures : public IGameDataSignatures
+class GameDataSignatures
 {
 public:
-    void Load(const std::string& game) override;
-    bool Exists(const std::string& name) override { return m_mSignatures.contains(name); }
-    void* Fetch(const std::string& name) override;
+    void Load(const std::string& game);
+    bool Exists(const std::string& name) { return m_mSignatures.contains(name); }
+    void* Fetch(const std::string& name);
 
 private:
     std::unordered_map<std::string, void*> m_mSignatures;

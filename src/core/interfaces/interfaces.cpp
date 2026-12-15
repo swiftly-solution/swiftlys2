@@ -16,33 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
+#include <core/interfaces/interfaces.h>
 #include <core/entrypoint.h>
-
-#include <engine/consoleoutput/consoleoutput.h>
-#include <engine/convars/convars.h>
-#include <engine/entities/entitysystem.h>
-#include <engine/gameevents/gameevents.h>
-#include <engine/voicemanager/voicemanager.h>
-
-#include <memory/allocator/allocator.h>
-#include <memory/hooks/manager.h>
-#include <memory/gamedata/manager.h>
-
-#include <monitor/logger/logger.h>
-#include <monitor/crashreporter/crashreporter.h>
-
-#include <network/netmessages/netmessages.h>
-
-#include <scripting/scripting.h>
-
-#include <sdk/schema.h>
-
-#include <server/commands/manager.h>
-#include <server/configuration/configuration.h>
-#include <server/players/manager.h>
-
-#include <extension/host.h>
 
 Logger g_Logger;
 MemoryAllocator g_MemoryAllocator;
@@ -61,24 +36,6 @@ CServerCommands g_ServerCommands;
 CNetMessages g_NetMessages;
 CConsoleOutput g_ConsoleOutput;
 CExtensionHost g_ExtensionHost;
-
-ILogger* g_pLogger = &g_Logger;
-IMemoryAllocator* g_pMemoryAllocator = &g_MemoryAllocator;
-ICrashReporter* g_pCrashReporter = &g_CrashReporter;
-IHooksManager* g_pHooksManager = &g_HooksManager;
-IGameDataManager* g_pGameDataManager = &g_GameDataManager;
-IConfiguration* g_pConfiguration = &g_Configuration;
-IEntitySystem* g_pEntSystem = &g_EntSystem;
-ISDKSchema* g_pSDKSchema = &g_SDKSchema;
-IConvarManager* g_pConvarManager = &g_ConvarManager;
-IEventManager* g_pGameEventManager = &g_GameEventManager;
-IScriptingAPI* g_pScriptingAPI = &g_ScriptingAPI;
-IPlayerManager* g_pPlayerManager = &g_PlayerManager;
-IVoiceManager* g_pVoiceManager = &g_VoiceManager;
-IServerCommands* g_pServerCommands = &g_ServerCommands;
-INetMessages* g_pNetMessages = &g_NetMessages;
-IConsoleOutput* g_pConsoleOutput = &g_ConsoleOutput;
-IExtensionHost* g_pExtensionHost = &g_ExtensionHost;
 
 IFileSystem* g_pGameFileSystem = nullptr;
 IVEngineServer2* g_pGameEngine = nullptr;

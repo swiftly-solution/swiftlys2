@@ -16,29 +16,29 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  ************************************************************************************************/
 
-#include <api/interfaces/interfaces.h>
-#include <api/shared/profiler.h>
+#include <core/interfaces/interfaces.h>
+#include <shared/profiler.h>
 #include <scripting/scripting.h>
 
 int Bridge_PlayerManager_GetPlayerCount()
 {
     PROFILE_FUNCTION();
 
-    return g_pPlayerManager->GetPlayerCount();
+    return g_PlayerManager.GetPlayerCount();
 }
 
 int Bridge_PlayerManager_GetPlayerCap()
 {
     PROFILE_FUNCTION();
 
-    return g_pPlayerManager->GetPlayerCap();
+    return g_PlayerManager.GetPlayerCap();
 }
 
 void Bridge_PlayerManager_SendMessage(int kind, const char* message, int duration)
 {
     PROFILE_FUNCTION();
 
-    g_pPlayerManager->SendMsg((MessageType)kind, message, duration);
+    g_PlayerManager.SendMsg((MessageType)kind, message, duration);
 }
 
 void Bridge_Player_ShouldBlockTransmitEntity(int playerid, int entityidx, bool shouldBlockTransmit);
@@ -49,7 +49,7 @@ void Bridge_PlayerManager_ShouldBlockTransmitEntity(int entityidx, bool shouldBl
 
     if (entityidx < 0 || entityidx >= MAX_EDICTS) return;
 
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    for (int i = 0; i < g_PlayerManager.GetPlayerCap(); i++)
         Bridge_Player_ShouldBlockTransmitEntity(i, entityidx, shouldBlockTransmit);
 }
 
@@ -59,7 +59,7 @@ void Bridge_PlayerManager_ClearAllBlockedTransmitEntity()
 {
     PROFILE_FUNCTION();
 
-    for (int i = 0; i < g_pPlayerManager->GetPlayerCap(); i++)
+    for (int i = 0; i < g_PlayerManager.GetPlayerCap(); i++)
         Bridge_Player_ClearTransmitEntityBlocked(i);
 }
 

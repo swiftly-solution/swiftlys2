@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Numerics;
+using System.Runtime.InteropServices;
 using SwiftlyS2.Shared.Players;
 
 namespace SwiftlyS2.Shared.Natives;
@@ -117,25 +118,17 @@ public struct CRecipientFilter
 
     public int GetRecipientCount()
     {
-        var count = 0;
-        for (var i = 0; i < 64; i++)
-        {
-            if ((RecipientsMask & (1UL << i)) != 0)
-            {
-                count++;
-            }
-        }
-        return count;
+        return BitOperations.PopCount(RecipientsMask);
     }
 
     public IEnumerable<int> GetRecipients()
     {
-        for (var i = 0; i < 64; i++)
+        var mask = RecipientsMask;
+        while (mask != 0)
         {
-            if ((RecipientsMask & (1UL << i)) != 0)
-            {
-                yield return i;
-            }
+            var slot = BitOperations.TrailingZeroCount(mask);
+            mask &= mask - 1;
+            yield return slot;
         }
     }
 }
