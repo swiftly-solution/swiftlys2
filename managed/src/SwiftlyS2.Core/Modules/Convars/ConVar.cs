@@ -25,7 +25,7 @@ internal class ConVar : IConVar
     [MethodImpl(MethodImplOptions.NoInlining)]
     private nint ResolveNativeRef()
     {
-        nativeRef = NativeConvars.FindConvarRef(name, out _, out _);
+        nativeRef = ConVarService.FindConvarRef(name, out _, out _);
         return nativeRef;
     }
 
@@ -95,7 +95,7 @@ internal class ConVar : IConVar
         this.name = name;
         this.conVarService = conVarService;
 
-        nativeRef = NativeConvars.FindConvarRef(name, out var rawType, out var valuePtr);
+        nativeRef = ConVarService.FindConvarRef(name, out var rawType, out var valuePtr);
         Type = nativeRef != 0 ? (EConVarType)rawType : (EConVarType)NativeConvars.GetConvarType(name);
 
         if (Type == EConVarType.EConVarType_Invalid)
@@ -116,7 +116,7 @@ internal class ConVar : IConVar
             throw new Exception($"Convar {Name} is of invalid type.");
         }
 
-        nativeRef = NativeConvars.FindConvarRef(name, out _, out var valuePtr);
+        nativeRef = ConVarService.FindConvarRef(name, out _, out var valuePtr);
         ValuePtr = nativeRef != 0 ? valuePtr : NativeConvars.GetValuePtr(Name);
         this.conVarService = conVarService;
     }

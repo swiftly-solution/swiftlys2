@@ -103,8 +103,8 @@ internal class ProtobufAccessor : NativeHandle, IProtobufAccessor
     public void SetRepeatedString( string fieldName, int index, string value ) => NativeNetMessages.SetString(Address, fieldName, index, value);
     public void AddString( string fieldName, string value ) => NativeNetMessages.AddString(Address, fieldName, value);
 
-    public byte[] GetBytes( string fieldName ) => NativeNetMessages.GetBytes(Address, fieldName, NotRepeated);
-    public byte[] GetRepeatedBytes( string fieldName, int index ) => NativeNetMessages.GetBytes(Address, fieldName, index);
+    public byte[] GetBytes( string fieldName ) => ReadBytes(fieldName, NotRepeated);
+    public byte[] GetRepeatedBytes( string fieldName, int index ) => ReadBytes(fieldName, index);
     public void SetBytes( string fieldName, byte[] value ) => NativeNetMessages.SetBytes(Address, fieldName, NotRepeated, value);
     public void SetRepeatedBytes( string fieldName, int index, byte[] value ) => NativeNetMessages.SetBytes(Address, fieldName, index, value);
     public void AddBytes( string fieldName, byte[] value ) => NativeNetMessages.AddBytes(Address, fieldName, value);
@@ -152,10 +152,34 @@ internal class ProtobufAccessor : NativeHandle, IProtobufAccessor
 
         if (typeof(T) == typeof(byte[]))
         {
-            return (T)(object)NativeNetMessages.GetBytes(Address, fieldName, index);
+            return (T)(object)ReadBytes(fieldName, index);
         }
 
         return Read<T>(fieldName, index, KindOf<T>());
+    }
+
+    private unsafe byte[] ReadBytes( string fieldName, int index )
+    {
+        const int StackCapacity = 256;
+        byte* stackBuf = stackalloc byte[StackCapacity];
+        var len = NativeNetMessages.GetBytesFast((nint)stackBuf, StackCapacity, Address, fieldName, index);
+        if (len <= 0)
+        {
+            return [];
+        }
+
+        var retBytes = GC.AllocateUninitializedArray<byte>(len);
+        if (len <= StackCapacity)
+        {
+            new ReadOnlySpan<byte>(stackBuf, len).CopyTo(retBytes);
+            return retBytes;
+        }
+
+        fixed (byte* retBytesPtr = retBytes)
+        {
+            _ = NativeNetMessages.GetBytesFast((nint)retBytesPtr, len, Address, fieldName, index);
+        }
+        return retBytes;
     }
 
     private void WriteAny<T>( string fieldName, int index, T value )

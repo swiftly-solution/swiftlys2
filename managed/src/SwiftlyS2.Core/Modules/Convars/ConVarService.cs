@@ -67,15 +67,26 @@ internal class ConVarService : IConVarService
         _ = netMessageService;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static unsafe nint FindConvarRef( string name, out int type, out nint valuePtr )
+    {
+        var localType = -1;
+        nint localValuePtr = 0;
+        var nativeRef = NativeConvars.FindConvarRef(name, (nint)(&localType), (nint)(&localValuePtr));
+        type = localType;
+        valuePtr = localValuePtr;
+        return nativeRef;
+    }
+
     public IConVar<T>? Find<T>( string name )
     {
-        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        var nativeRef = FindConvarRef(name, out var type, out var valuePtr);
         return nativeRef == 0 ? null : new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr);
     }
 
     public IConVar? FindAsString( string name )
     {
-        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        var nativeRef = FindConvarRef(name, out var type, out var valuePtr);
         return nativeRef == 0 ? null : new ConVar(name, this, (EConVarType)type, nativeRef, valuePtr);
     }
 
@@ -119,7 +130,7 @@ internal class ConVarService : IConVarService
 
     public IConVar<T> CreateOrFind<T>( string name, string helpMessage, T defaultValue, ConvarFlags flags = ConvarFlags.NONE )
     {
-        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        var nativeRef = FindConvarRef(name, out var type, out var valuePtr);
         return nativeRef != 0
             ? new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr)
             : Create(name, helpMessage, defaultValue, flags);
@@ -127,7 +138,7 @@ internal class ConVarService : IConVarService
 
     public IConVar<T> CreateOrFind<T>( string name, string helpMessage, T defaultValue, T? minValue, T? maxValue, ConvarFlags flags = ConvarFlags.NONE ) where T : unmanaged
     {
-        var nativeRef = NativeConvars.FindConvarRef(name, out var type, out var valuePtr);
+        var nativeRef = FindConvarRef(name, out var type, out var valuePtr);
         return nativeRef != 0
             ? new ConVar<T>(name, this, (EConVarType)type, nativeRef, valuePtr)
             : Create(name, helpMessage, defaultValue, minValue, maxValue, flags);
