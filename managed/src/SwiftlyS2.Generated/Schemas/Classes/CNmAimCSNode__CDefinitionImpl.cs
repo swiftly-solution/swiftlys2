@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
 {
     public CNmAimCSNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _VerticalAngleNodeIdxOffset = -1;
+    private static readonly LazySchema _VerticalAngleNodeIdxOffset = new(0xE1CD14C20A1F17AD);
 
     public ref short VerticalAngleNodeIdx
     {
         get
         {
-            if (_VerticalAngleNodeIdxOffset == -1) _VerticalAngleNodeIdxOffset = Schema.GetOffset(0xE1CD14C20A1F17AD);
-            return ref _Handle.AsRef<short>(_VerticalAngleNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_VerticalAngleNodeIdxOffset.Value);
         }
     }
-    private static nint _HorizontalAngleNodeIdxOffset = -1;
+    private static readonly LazySchema _HorizontalAngleNodeIdxOffset = new(0xE1CD14C28E2FD3DB);
 
     public ref short HorizontalAngleNodeIdx
     {
         get
         {
-            if (_HorizontalAngleNodeIdxOffset == -1) _HorizontalAngleNodeIdxOffset = Schema.GetOffset(0xE1CD14C28E2FD3DB);
-            return ref _Handle.AsRef<short>(_HorizontalAngleNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_HorizontalAngleNodeIdxOffset.Value);
         }
     }
-    private static nint _WeaponCategoryNodeIdxOffset = -1;
+    private static readonly LazySchema _WeaponCategoryNodeIdxOffset = new(0xE1CD14C216D198E4);
 
     public ref short WeaponCategoryNodeIdx
     {
         get
         {
-            if (_WeaponCategoryNodeIdxOffset == -1) _WeaponCategoryNodeIdxOffset = Schema.GetOffset(0xE1CD14C216D198E4);
-            return ref _Handle.AsRef<short>(_WeaponCategoryNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_WeaponCategoryNodeIdxOffset.Value);
         }
     }
-    private static nint _WeaponTypeNodeIdxOffset = -1;
+    private static readonly LazySchema _WeaponTypeNodeIdxOffset = new(0xE1CD14C247A17C20);
 
     public ref short WeaponTypeNodeIdx
     {
         get
         {
-            if (_WeaponTypeNodeIdxOffset == -1) _WeaponTypeNodeIdxOffset = Schema.GetOffset(0xE1CD14C247A17C20);
-            return ref _Handle.AsRef<short>(_WeaponTypeNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_WeaponTypeNodeIdxOffset.Value);
         }
     }
-    private static nint _WeaponActionNodeIdxOffset = -1;
+    private static readonly LazySchema _WeaponActionNodeIdxOffset = new(0xE1CD14C21E89B1E6);
 
     public ref short WeaponActionNodeIdx
     {
         get
         {
-            if (_WeaponActionNodeIdxOffset == -1) _WeaponActionNodeIdxOffset = Schema.GetOffset(0xE1CD14C21E89B1E6);
-            return ref _Handle.AsRef<short>(_WeaponActionNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_WeaponActionNodeIdxOffset.Value);
         }
     }
-    private static nint _WeaponDropNodeIdxOffset = -1;
+    private static readonly LazySchema _WeaponDropNodeIdxOffset = new(0xE1CD14C202143DDF);
 
     public ref short WeaponDropNodeIdx
     {
         get
         {
-            if (_WeaponDropNodeIdxOffset == -1) _WeaponDropNodeIdxOffset = Schema.GetOffset(0xE1CD14C202143DDF);
-            return ref _Handle.AsRef<short>(_WeaponDropNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_WeaponDropNodeIdxOffset.Value);
         }
     }
-    private static nint _IsDefusingNodeIdxOffset = -1;
+    private static readonly LazySchema _IsDefusingNodeIdxOffset = new(0xE1CD14C22EF39CB7);
 
     public ref short IsDefusingNodeIdx
     {
         get
         {
-            if (_IsDefusingNodeIdxOffset == -1) _IsDefusingNodeIdxOffset = Schema.GetOffset(0xE1CD14C22EF39CB7);
-            return ref _Handle.AsRef<short>(_IsDefusingNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_IsDefusingNodeIdxOffset.Value);
         }
     }
-    private static nint _CrouchWeightNodeIdxOffset = -1;
+    private static readonly LazySchema _CrouchWeightNodeIdxOffset = new(0xE1CD14C2F62E5CC2);
 
     public ref short CrouchWeightNodeIdx
     {
         get
         {
-            if (_CrouchWeightNodeIdxOffset == -1) _CrouchWeightNodeIdxOffset = Schema.GetOffset(0xE1CD14C2F62E5CC2);
-            return ref _Handle.AsRef<short>(_CrouchWeightNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_CrouchWeightNodeIdxOffset.Value);
         }
     }
-    private static nint _HandIKBlendInTimeSecondsOffset = -1;
+    private static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0xE1CD14C2CB9B86F0);
 
     public ref float HandIKBlendInTimeSeconds
     {
         get
         {
-            if (_HandIKBlendInTimeSecondsOffset == -1) _HandIKBlendInTimeSecondsOffset = Schema.GetOffset(0xE1CD14C2CB9B86F0);
-            return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset.Value);
         }
     }
-    private static nint _ActionBlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0xE1CD14C2E3226BAE);
 
     public ref float ActionBlendTimeSeconds
     {
         get
         {
-            if (_ActionBlendTimeSecondsOffset == -1) _ActionBlendTimeSecondsOffset = Schema.GetOffset(0xE1CD14C2E3226BAE);
-            return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _PlantingBlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0xE1CD14C27FD19463);
 
     public ref float PlantingBlendTimeSeconds
     {
         get
         {
-            if (_PlantingBlendTimeSecondsOffset == -1) _PlantingBlendTimeSecondsOffset = Schema.GetOffset(0xE1CD14C27FD19463);
-            return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _TransitionBlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0xE1CD14C2C42BD597);
 
     public ref float TransitionBlendTimeSeconds
     {
         get
         {
-            if (_TransitionBlendTimeSecondsOffset == -1) _TransitionBlendTimeSecondsOffset = Schema.GetOffset(0xE1CD14C2C42BD597);
-            return ref _Handle.AsRef<float>(_TransitionBlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_TransitionBlendTimeSecondsOffset.Value);
         }
     }
 

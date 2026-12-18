@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,117 +17,106 @@ internal partial class C_SmokeGrenadeProjectileImpl : C_BaseCSGrenadeProjectileI
 {
     public C_SmokeGrenadeProjectileImpl(nint handle) : base(handle) { }
 
-    private static nint _SmokeEffectTickBeginOffset = -1;
+    private static readonly LazySchema _SmokeEffectTickBeginOffset = new(0x4E65F325F5A25253);
 
     public ref int SmokeEffectTickBegin
     {
         get
         {
-            if (_SmokeEffectTickBeginOffset == -1) _SmokeEffectTickBeginOffset = Schema.GetOffset(0x4E65F325F5A25253);
-            return ref _Handle.AsRef<int>(_SmokeEffectTickBeginOffset);
+            return ref _Handle.AsRef<int>(_SmokeEffectTickBeginOffset.Value);
         }
     }
-    private static nint _DidSmokeEffectOffset = -1;
+    private static readonly LazySchema _DidSmokeEffectOffset = new(0x4E65F32581A8B092);
 
     public ref bool DidSmokeEffect
     {
         get
         {
-            if (_DidSmokeEffectOffset == -1) _DidSmokeEffectOffset = Schema.GetOffset(0x4E65F32581A8B092);
-            return ref _Handle.AsRef<bool>(_DidSmokeEffectOffset);
+            return ref _Handle.AsRef<bool>(_DidSmokeEffectOffset.Value);
         }
     }
-    private static nint _RandomSeedOffset = -1;
+    private static readonly LazySchema _RandomSeedOffset = new(0x4E65F3256388F067);
 
     public ref int RandomSeed
     {
         get
         {
-            if (_RandomSeedOffset == -1) _RandomSeedOffset = Schema.GetOffset(0x4E65F3256388F067);
-            return ref _Handle.AsRef<int>(_RandomSeedOffset);
+            return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static nint _SmokeColorOffset = -1;
+    private static readonly LazySchema _SmokeColorOffset = new(0x4E65F3257808EA9D);
 
     public ref Vector SmokeColor
     {
         get
         {
-            if (_SmokeColorOffset == -1) _SmokeColorOffset = Schema.GetOffset(0x4E65F3257808EA9D);
-            return ref _Handle.AsRef<Vector>(_SmokeColorOffset);
+            return ref _Handle.AsRef<Vector>(_SmokeColorOffset.Value);
         }
     }
-    private static nint _SmokeDetonationPosOffset = -1;
+    private static readonly LazySchema _SmokeDetonationPosOffset = new(0x4E65F325743595D7);
 
     public ref Vector SmokeDetonationPos
     {
         get
         {
-            if (_SmokeDetonationPosOffset == -1) _SmokeDetonationPosOffset = Schema.GetOffset(0x4E65F325743595D7);
-            return ref _Handle.AsRef<Vector>(_SmokeDetonationPosOffset);
+            return ref _Handle.AsRef<Vector>(_SmokeDetonationPosOffset.Value);
         }
     }
-    private static nint _VoxelFrameDataOffset = -1;
+    private static readonly LazySchema _VoxelFrameDataOffset = new(0x4E65F325E854C6C4);
     private SchemaUntypedField? _VoxelFrameDataInstance;
 
     public SchemaUntypedField VoxelFrameData
     {
         get
         {
-            if (_VoxelFrameDataOffset == -1) _VoxelFrameDataOffset = Schema.GetOffset(0x4E65F325E854C6C4);
             var instance = _VoxelFrameDataInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _VoxelFrameDataOffset);
+            instance.DangerousSetHandle(_Handle + _VoxelFrameDataOffset.Value);
             return instance;
         }
     }
-    private static nint _VoxelFrameDataSizeOffset = -1;
+    private static readonly LazySchema _VoxelFrameDataSizeOffset = new(0x4E65F325369FBFD9);
 
     public ref int VoxelFrameDataSize
     {
         get
         {
-            if (_VoxelFrameDataSizeOffset == -1) _VoxelFrameDataSizeOffset = Schema.GetOffset(0x4E65F325369FBFD9);
-            return ref _Handle.AsRef<int>(_VoxelFrameDataSizeOffset);
+            return ref _Handle.AsRef<int>(_VoxelFrameDataSizeOffset.Value);
         }
     }
-    private static nint _VoxelUpdateOffset = -1;
+    private static readonly LazySchema _VoxelUpdateOffset = new(0x4E65F325EE30DA3A);
 
     public ref int VoxelUpdate
     {
         get
         {
-            if (_VoxelUpdateOffset == -1) _VoxelUpdateOffset = Schema.GetOffset(0x4E65F325EE30DA3A);
-            return ref _Handle.AsRef<int>(_VoxelUpdateOffset);
+            return ref _Handle.AsRef<int>(_VoxelUpdateOffset.Value);
         }
     }
-    private static nint _SmokeLightProbeRegenOffset = -1;
+    private static readonly LazySchema _SmokeLightProbeRegenOffset = new(0x4E65F325A0D17A81);
 
     public ref byte SmokeLightProbeRegen
     {
         get
         {
-            if (_SmokeLightProbeRegenOffset == -1) _SmokeLightProbeRegenOffset = Schema.GetOffset(0x4E65F325A0D17A81);
-            return ref _Handle.AsRef<byte>(_SmokeLightProbeRegenOffset);
+            return ref _Handle.AsRef<byte>(_SmokeLightProbeRegenOffset.Value);
         }
     }
-    private static nint _SmokeVolumeDataReceivedOffset = -1;
+    private static readonly LazySchema _SmokeVolumeDataReceivedOffset = new(0x4E65F3253D38D99B);
 
     public ref bool SmokeVolumeDataReceived
     {
         get
         {
-            if (_SmokeVolumeDataReceivedOffset == -1) _SmokeVolumeDataReceivedOffset = Schema.GetOffset(0x4E65F3253D38D99B);
-            return ref _Handle.AsRef<bool>(_SmokeVolumeDataReceivedOffset);
+            return ref _Handle.AsRef<bool>(_SmokeVolumeDataReceivedOffset.Value);
         }
     }
-    private static nint _SmokeEffectSpawnedOffset = -1;
+    private static readonly LazySchema _SmokeEffectSpawnedOffset = new(0x4E65F325A015EA1F);
 
     public ref bool SmokeEffectSpawned
     {
         get
         {
-            if (_SmokeEffectSpawnedOffset == -1) _SmokeEffectSpawnedOffset = Schema.GetOffset(0x4E65F325A015EA1F);
-            return ref _Handle.AsRef<bool>(_SmokeEffectSpawnedOffset);
+            return ref _Handle.AsRef<bool>(_SmokeEffectSpawnedOffset.Value);
         }
     }
 

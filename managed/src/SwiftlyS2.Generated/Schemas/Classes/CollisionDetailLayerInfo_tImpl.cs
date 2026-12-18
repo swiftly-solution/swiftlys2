@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,70 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
 {
     public CollisionDetailLayerInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DescriptionOffset = -1;
+    private static readonly LazySchema _DescriptionOffset = new(0xC9EEAD04872D5AD4);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xC9EEAD04872D5AD4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xC9EEAD04872D5AD4);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _FriendlyNameOffset = -1;
+    private static readonly LazySchema _FriendlyNameOffset = new(0xC9EEAD045AD3ACAE);
 
     public string FriendlyName
     {
         get
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0xC9EEAD045AD3ACAE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FriendlyNameOffset.Value));
         }
         set
         {
-            if (_FriendlyNameOffset == -1) _FriendlyNameOffset = Schema.GetOffset(0xC9EEAD045AD3ACAE);
-            Schema.SetCUtlString(_Handle, _FriendlyNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static nint _IsQueryOnlyOffset = -1;
+    private static readonly LazySchema _IsQueryOnlyOffset = new(0xC9EEAD049B80786D);
 
     public ref bool IsQueryOnly
     {
         get
         {
-            if (_IsQueryOnlyOffset == -1) _IsQueryOnlyOffset = Schema.GetOffset(0xC9EEAD049B80786D);
-            return ref _Handle.AsRef<bool>(_IsQueryOnlyOffset);
+            return ref _Handle.AsRef<bool>(_IsQueryOnlyOffset.Value);
         }
     }
-    private static nint _ParentDetailLayerOffset = -1;
+    private static readonly LazySchema _ParentDetailLayerOffset = new(0xC9EEAD045EA332C4);
 
     public string ParentDetailLayer
     {
         get
         {
-            if (_ParentDetailLayerOffset == -1) _ParentDetailLayerOffset = Schema.GetOffset(0xC9EEAD045EA332C4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParentDetailLayerOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParentDetailLayerOffset.Value));
         }
         set
         {
-            if (_ParentDetailLayerOffset == -1) _ParentDetailLayerOffset = Schema.GetOffset(0xC9EEAD045EA332C4);
-            Schema.SetCUtlString(_Handle, _ParentDetailLayerOffset, value);
+            Schema.SetCUtlString(_Handle, _ParentDetailLayerOffset.Value, value);
         }
     }
-    private static nint _SubtreeDetailLayersOffset = -1;
+    private static readonly LazySchema _SubtreeDetailLayersOffset = new(0xC9EEAD04BF8E6F56);
 
     public ref CUtlVector<CollisionDetailLayerInfo_t__Name_t> SubtreeDetailLayers
     {
         get
         {
-            if (_SubtreeDetailLayersOffset == -1) _SubtreeDetailLayersOffset = Schema.GetOffset(0xC9EEAD04BF8E6F56);
-            return ref _Handle.AsRef<CUtlVector<CollisionDetailLayerInfo_t__Name_t>>(_SubtreeDetailLayersOffset);
+            return ref _Handle.AsRef<CUtlVector<CollisionDetailLayerInfo_t__Name_t>>(_SubtreeDetailLayersOffset.Value);
         }
     }
-    private static nint _NotPickableOffset = -1;
+    private static readonly LazySchema _NotPickableOffset = new(0xC9EEAD04BFCD5A27);
 
     public ref bool NotPickable
     {
         get
         {
-            if (_NotPickableOffset == -1) _NotPickableOffset = Schema.GetOffset(0xC9EEAD04BFCD5A27);
-            return ref _Handle.AsRef<bool>(_NotPickableOffset);
+            return ref _Handle.AsRef<bool>(_NotPickableOffset.Value);
         }
     }
 

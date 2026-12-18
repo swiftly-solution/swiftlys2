@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CGunTargetImpl : CBaseToggleImpl, CGunTarget
 {
     public CGunTargetImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0x4CB42969C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x4CB42969C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _OnOffset = -1;
+    private static readonly LazySchema _OnOffset = new(0x4CB42969DEB2AE70);
 
     public ref bool On
     {
         get
         {
-            if (_OnOffset == -1) _OnOffset = Schema.GetOffset(0x4CB42969DEB2AE70);
-            return ref _Handle.AsRef<bool>(_OnOffset);
+            return ref _Handle.AsRef<bool>(_OnOffset.Value);
         }
     }
-    private static nint _TargetEntOffset = -1;
+    private static readonly LazySchema _TargetEntOffset = new(0x4CB429692DD292D7);
 
     public ref CHandle<CBaseEntity> TargetEnt
     {
         get
         {
-            if (_TargetEntOffset == -1) _TargetEntOffset = Schema.GetOffset(0x4CB429692DD292D7);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntOffset.Value);
         }
     }
-    private static nint _OnDeathOffset = -1;
+    private static readonly LazySchema _OnDeathOffset = new(0x4CB429696F756BD2);
 
     public ref CEntityIOOutput OnDeath
     {
         get
         {
-            if (_OnDeathOffset == -1) _OnDeathOffset = Schema.GetOffset(0x4CB429696F756BD2);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDeathOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDeathOffset.Value);
         }
     }
 

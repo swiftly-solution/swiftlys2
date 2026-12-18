@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CnmGraphDocConstVectorNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CnmGraphDocConstVectorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0x420B548F6B99AEEA);
 
     public ref Vector Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x420B548F6B99AEEA);
-            return ref _Handle.AsRef<Vector>(_ValueOffset);
+            return ref _Handle.AsRef<Vector>(_ValueOffset.Value);
         }
     }
 

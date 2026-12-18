@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
 {
     public CNmRootMotionDataImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformsOffset = -1;
+    private static readonly LazySchema _TransformsOffset = new(0x2E2BC46D88C82C58);
 
     public ref CUtlVector<CTransform> Transforms
     {
         get
         {
-            if (_TransformsOffset == -1) _TransformsOffset = Schema.GetOffset(0x2E2BC46D88C82C58);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_TransformsOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_TransformsOffset.Value);
         }
     }
-    private static nint _NumFramesOffset = -1;
+    private static readonly LazySchema _NumFramesOffset = new(0x2E2BC46DF764C355);
 
     public ref int NumFrames
     {
         get
         {
-            if (_NumFramesOffset == -1) _NumFramesOffset = Schema.GetOffset(0x2E2BC46DF764C355);
-            return ref _Handle.AsRef<int>(_NumFramesOffset);
+            return ref _Handle.AsRef<int>(_NumFramesOffset.Value);
         }
     }
-    private static nint _AverageLinearVelocityOffset = -1;
+    private static readonly LazySchema _AverageLinearVelocityOffset = new(0x2E2BC46D497EE0D4);
 
     public ref float AverageLinearVelocity
     {
         get
         {
-            if (_AverageLinearVelocityOffset == -1) _AverageLinearVelocityOffset = Schema.GetOffset(0x2E2BC46D497EE0D4);
-            return ref _Handle.AsRef<float>(_AverageLinearVelocityOffset);
+            return ref _Handle.AsRef<float>(_AverageLinearVelocityOffset.Value);
         }
     }
-    private static nint _AverageAngularVelocityRadiansOffset = -1;
+    private static readonly LazySchema _AverageAngularVelocityRadiansOffset = new(0x2E2BC46D11C83D0F);
 
     public ref float AverageAngularVelocityRadians
     {
         get
         {
-            if (_AverageAngularVelocityRadiansOffset == -1) _AverageAngularVelocityRadiansOffset = Schema.GetOffset(0x2E2BC46D11C83D0F);
-            return ref _Handle.AsRef<float>(_AverageAngularVelocityRadiansOffset);
+            return ref _Handle.AsRef<float>(_AverageAngularVelocityRadiansOffset.Value);
         }
     }
-    private static nint _TotalDeltaOffset = -1;
+    private static readonly LazySchema _TotalDeltaOffset = new(0x2E2BC46D71CA0F99);
 
     public ref CTransform TotalDelta
     {
         get
         {
-            if (_TotalDeltaOffset == -1) _TotalDeltaOffset = Schema.GetOffset(0x2E2BC46D71CA0F99);
-            return ref _Handle.AsRef<CTransform>(_TotalDeltaOffset);
+            return ref _Handle.AsRef<CTransform>(_TotalDeltaOffset.Value);
         }
     }
 

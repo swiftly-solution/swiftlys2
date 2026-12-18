@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CMorphConstraintImpl : CBaseConstraintImpl, CMorphConstra
 {
     public CMorphConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetMorphOffset = -1;
+    private static readonly LazySchema _TargetMorphOffset = new(0xC24859C39FF7D337);
 
     public string TargetMorph
     {
         get
         {
-            if (_TargetMorphOffset == -1) _TargetMorphOffset = Schema.GetOffset(0xC24859C39FF7D337);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetMorphOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetMorphOffset.Value));
         }
         set
         {
-            if (_TargetMorphOffset == -1) _TargetMorphOffset = Schema.GetOffset(0xC24859C39FF7D337);
-            Schema.SetCUtlString(_Handle, _TargetMorphOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetMorphOffset.Value, value);
         }
     }
-    private static nint _SlaveChannelOffset = -1;
+    private static readonly LazySchema _SlaveChannelOffset = new(0xC24859C3A439DE4F);
 
     public ref int SlaveChannel
     {
         get
         {
-            if (_SlaveChannelOffset == -1) _SlaveChannelOffset = Schema.GetOffset(0xC24859C3A439DE4F);
-            return ref _Handle.AsRef<int>(_SlaveChannelOffset);
+            return ref _Handle.AsRef<int>(_SlaveChannelOffset.Value);
         }
     }
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0xC24859C33B1A5649);
 
     public ref float Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0xC24859C33B1A5649);
-            return ref _Handle.AsRef<float>(_MinOffset);
+            return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0xC24859C32D06B887);
 
     public ref float Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0xC24859C32D06B887);
-            return ref _Handle.AsRef<float>(_MaxOffset);
+            return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
 

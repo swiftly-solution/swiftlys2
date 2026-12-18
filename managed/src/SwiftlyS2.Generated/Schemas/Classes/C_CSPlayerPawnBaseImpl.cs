@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,278 +17,252 @@ internal partial class C_CSPlayerPawnBaseImpl : C_BasePlayerPawnImpl, C_CSPlayer
 {
     public C_CSPlayerPawnBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _PingServicesOffset = -1;
+    private static readonly LazySchema _PingServicesOffset = new(0xABB6D7437A1487DF);
     private CCSPlayer_PingServicesImpl? _PingServicesInstance;
 
     public CCSPlayer_PingServices? PingServices
     {
         get
         {
-            if (_PingServicesOffset == -1) _PingServicesOffset = Schema.GetOffset(0xABB6D7437A1487DF);
-            var ptr = _Handle.Read<nint>(_PingServicesOffset);
+            var ptr = _Handle.Read<nint>(_PingServicesOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _PingServicesInstance ??= new CCSPlayer_PingServicesImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _PreviousPlayerStateOffset = -1;
+    private static readonly LazySchema _PreviousPlayerStateOffset = new(0xABB6D743C938A91E);
 
     public ref CSPlayerState PreviousPlayerState
     {
         get
         {
-            if (_PreviousPlayerStateOffset == -1) _PreviousPlayerStateOffset = Schema.GetOffset(0xABB6D743C938A91E);
-            return ref _Handle.AsRef<CSPlayerState>(_PreviousPlayerStateOffset);
+            return ref _Handle.AsRef<CSPlayerState>(_PreviousPlayerStateOffset.Value);
         }
     }
-    private static nint _PlayerStateOffset = -1;
+    private static readonly LazySchema _PlayerStateOffset = new(0xABB6D7439F641BBA);
 
     public ref CSPlayerState PlayerState
     {
         get
         {
-            if (_PlayerStateOffset == -1) _PlayerStateOffset = Schema.GetOffset(0xABB6D7439F641BBA);
-            return ref _Handle.AsRef<CSPlayerState>(_PlayerStateOffset);
+            return ref _Handle.AsRef<CSPlayerState>(_PlayerStateOffset.Value);
         }
     }
-    private static nint _HasMovedSinceSpawnOffset = -1;
+    private static readonly LazySchema _HasMovedSinceSpawnOffset = new(0xABB6D7433D3B1C13);
 
     public ref bool HasMovedSinceSpawn
     {
         get
         {
-            if (_HasMovedSinceSpawnOffset == -1) _HasMovedSinceSpawnOffset = Schema.GetOffset(0xABB6D7433D3B1C13);
-            return ref _Handle.AsRef<bool>(_HasMovedSinceSpawnOffset);
+            return ref _Handle.AsRef<bool>(_HasMovedSinceSpawnOffset.Value);
         }
     }
-    private static nint _LastSpawnTimeIndexOffset = -1;
+    private static readonly LazySchema _LastSpawnTimeIndexOffset = new(0xABB6D7438F0EE3C1);
     private GameTime_tImpl? _LastSpawnTimeIndexInstance;
 
     public GameTime_t LastSpawnTimeIndex
     {
         get
         {
-            if (_LastSpawnTimeIndexOffset == -1) _LastSpawnTimeIndexOffset = Schema.GetOffset(0xABB6D7438F0EE3C1);
             var instance = _LastSpawnTimeIndexInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastSpawnTimeIndexOffset);
+            instance.DangerousSetHandle(_Handle + _LastSpawnTimeIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _ProgressBarDurationOffset = -1;
+    private static readonly LazySchema _ProgressBarDurationOffset = new(0xABB6D743BCF340B0);
 
     public ref int ProgressBarDuration
     {
         get
         {
-            if (_ProgressBarDurationOffset == -1) _ProgressBarDurationOffset = Schema.GetOffset(0xABB6D743BCF340B0);
-            return ref _Handle.AsRef<int>(_ProgressBarDurationOffset);
+            return ref _Handle.AsRef<int>(_ProgressBarDurationOffset.Value);
         }
     }
-    private static nint _ProgressBarStartTimeOffset = -1;
+    private static readonly LazySchema _ProgressBarStartTimeOffset = new(0xABB6D7438148DE8E);
 
     public ref float ProgressBarStartTime
     {
         get
         {
-            if (_ProgressBarStartTimeOffset == -1) _ProgressBarStartTimeOffset = Schema.GetOffset(0xABB6D7438148DE8E);
-            return ref _Handle.AsRef<float>(_ProgressBarStartTimeOffset);
+            return ref _Handle.AsRef<float>(_ProgressBarStartTimeOffset.Value);
         }
     }
-    private static nint _ClientDeathTimeOffset = -1;
+    private static readonly LazySchema _ClientDeathTimeOffset = new(0xABB6D7435A3B9DE3);
     private GameTime_tImpl? _ClientDeathTimeInstance;
 
     public GameTime_t ClientDeathTime
     {
         get
         {
-            if (_ClientDeathTimeOffset == -1) _ClientDeathTimeOffset = Schema.GetOffset(0xABB6D7435A3B9DE3);
             var instance = _ClientDeathTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ClientDeathTimeOffset);
+            instance.DangerousSetHandle(_Handle + _ClientDeathTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _FlashBangTimeOffset = -1;
+    private static readonly LazySchema _FlashBangTimeOffset = new(0xABB6D743EDCB7CA0);
 
     public ref float FlashBangTime
     {
         get
         {
-            if (_FlashBangTimeOffset == -1) _FlashBangTimeOffset = Schema.GetOffset(0xABB6D743EDCB7CA0);
-            return ref _Handle.AsRef<float>(_FlashBangTimeOffset);
+            return ref _Handle.AsRef<float>(_FlashBangTimeOffset.Value);
         }
     }
-    private static nint _FlashScreenshotAlphaOffset = -1;
+    private static readonly LazySchema _FlashScreenshotAlphaOffset = new(0xABB6D74323C4E1B5);
 
     public ref float FlashScreenshotAlpha
     {
         get
         {
-            if (_FlashScreenshotAlphaOffset == -1) _FlashScreenshotAlphaOffset = Schema.GetOffset(0xABB6D74323C4E1B5);
-            return ref _Handle.AsRef<float>(_FlashScreenshotAlphaOffset);
+            return ref _Handle.AsRef<float>(_FlashScreenshotAlphaOffset.Value);
         }
     }
-    private static nint _FlashOverlayAlphaOffset = -1;
+    private static readonly LazySchema _FlashOverlayAlphaOffset = new(0xABB6D7436A6F758B);
 
     public ref float FlashOverlayAlpha
     {
         get
         {
-            if (_FlashOverlayAlphaOffset == -1) _FlashOverlayAlphaOffset = Schema.GetOffset(0xABB6D7436A6F758B);
-            return ref _Handle.AsRef<float>(_FlashOverlayAlphaOffset);
+            return ref _Handle.AsRef<float>(_FlashOverlayAlphaOffset.Value);
         }
     }
-    private static nint _FlashBuildUpOffset = -1;
+    private static readonly LazySchema _FlashBuildUpOffset = new(0xABB6D743F7778662);
 
     public ref bool FlashBuildUp
     {
         get
         {
-            if (_FlashBuildUpOffset == -1) _FlashBuildUpOffset = Schema.GetOffset(0xABB6D743F7778662);
-            return ref _Handle.AsRef<bool>(_FlashBuildUpOffset);
+            return ref _Handle.AsRef<bool>(_FlashBuildUpOffset.Value);
         }
     }
-    private static nint _FlashDspHasBeenClearedOffset = -1;
+    private static readonly LazySchema _FlashDspHasBeenClearedOffset = new(0xABB6D7432EE8E752);
 
     public ref bool FlashDspHasBeenCleared
     {
         get
         {
-            if (_FlashDspHasBeenClearedOffset == -1) _FlashDspHasBeenClearedOffset = Schema.GetOffset(0xABB6D7432EE8E752);
-            return ref _Handle.AsRef<bool>(_FlashDspHasBeenClearedOffset);
+            return ref _Handle.AsRef<bool>(_FlashDspHasBeenClearedOffset.Value);
         }
     }
-    private static nint _FlashScreenshotHasBeenGrabbedOffset = -1;
+    private static readonly LazySchema _FlashScreenshotHasBeenGrabbedOffset = new(0xABB6D7438279F43A);
 
     public ref bool FlashScreenshotHasBeenGrabbed
     {
         get
         {
-            if (_FlashScreenshotHasBeenGrabbedOffset == -1) _FlashScreenshotHasBeenGrabbedOffset = Schema.GetOffset(0xABB6D7438279F43A);
-            return ref _Handle.AsRef<bool>(_FlashScreenshotHasBeenGrabbedOffset);
+            return ref _Handle.AsRef<bool>(_FlashScreenshotHasBeenGrabbedOffset.Value);
         }
     }
-    private static nint _FlashMaxAlphaOffset = -1;
+    private static readonly LazySchema _FlashMaxAlphaOffset = new(0xABB6D7433DCF0D29);
 
     public ref float FlashMaxAlpha
     {
         get
         {
-            if (_FlashMaxAlphaOffset == -1) _FlashMaxAlphaOffset = Schema.GetOffset(0xABB6D7433DCF0D29);
-            return ref _Handle.AsRef<float>(_FlashMaxAlphaOffset);
+            return ref _Handle.AsRef<float>(_FlashMaxAlphaOffset.Value);
         }
     }
-    private static nint _FlashDurationOffset = -1;
+    private static readonly LazySchema _FlashDurationOffset = new(0xABB6D743E5A995FB);
 
     public ref float FlashDuration
     {
         get
         {
-            if (_FlashDurationOffset == -1) _FlashDurationOffset = Schema.GetOffset(0xABB6D743E5A995FB);
-            return ref _Handle.AsRef<float>(_FlashDurationOffset);
+            return ref _Handle.AsRef<float>(_FlashDurationOffset.Value);
         }
     }
-    private static nint _ClientHealthFadeChangeTimestampOffset = -1;
+    private static readonly LazySchema _ClientHealthFadeChangeTimestampOffset = new(0xABB6D7439DD9F658);
     private GameTime_tImpl? _ClientHealthFadeChangeTimestampInstance;
 
     public GameTime_t ClientHealthFadeChangeTimestamp
     {
         get
         {
-            if (_ClientHealthFadeChangeTimestampOffset == -1) _ClientHealthFadeChangeTimestampOffset = Schema.GetOffset(0xABB6D7439DD9F658);
             var instance = _ClientHealthFadeChangeTimestampInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ClientHealthFadeChangeTimestampOffset);
+            instance.DangerousSetHandle(_Handle + _ClientHealthFadeChangeTimestampOffset.Value);
             return instance;
         }
     }
-    private static nint _ClientHealthFadeParityValueOffset = -1;
+    private static readonly LazySchema _ClientHealthFadeParityValueOffset = new(0xABB6D743AAB9C22C);
 
     public ref int ClientHealthFadeParityValue
     {
         get
         {
-            if (_ClientHealthFadeParityValueOffset == -1) _ClientHealthFadeParityValueOffset = Schema.GetOffset(0xABB6D743AAB9C22C);
-            return ref _Handle.AsRef<int>(_ClientHealthFadeParityValueOffset);
+            return ref _Handle.AsRef<int>(_ClientHealthFadeParityValueOffset.Value);
         }
     }
-    private static nint _NextThinkPushAwayOffset = -1;
+    private static readonly LazySchema _NextThinkPushAwayOffset = new(0xABB6D7436FFA746A);
 
     public ref float NextThinkPushAway
     {
         get
         {
-            if (_NextThinkPushAwayOffset == -1) _NextThinkPushAwayOffset = Schema.GetOffset(0xABB6D7436FFA746A);
-            return ref _Handle.AsRef<float>(_NextThinkPushAwayOffset);
+            return ref _Handle.AsRef<float>(_NextThinkPushAwayOffset.Value);
         }
     }
-    private static nint _CurrentMusicStartTimeOffset = -1;
+    private static readonly LazySchema _CurrentMusicStartTimeOffset = new(0xABB6D743A25D50E8);
 
     public ref float CurrentMusicStartTime
     {
         get
         {
-            if (_CurrentMusicStartTimeOffset == -1) _CurrentMusicStartTimeOffset = Schema.GetOffset(0xABB6D743A25D50E8);
-            return ref _Handle.AsRef<float>(_CurrentMusicStartTimeOffset);
+            return ref _Handle.AsRef<float>(_CurrentMusicStartTimeOffset.Value);
         }
     }
-    private static nint _MusicRoundStartTimeOffset = -1;
+    private static readonly LazySchema _MusicRoundStartTimeOffset = new(0xABB6D74310D67BEB);
 
     public ref float MusicRoundStartTime
     {
         get
         {
-            if (_MusicRoundStartTimeOffset == -1) _MusicRoundStartTimeOffset = Schema.GetOffset(0xABB6D74310D67BEB);
-            return ref _Handle.AsRef<float>(_MusicRoundStartTimeOffset);
+            return ref _Handle.AsRef<float>(_MusicRoundStartTimeOffset.Value);
         }
     }
-    private static nint _DeferStartMusicOnWarmupOffset = -1;
+    private static readonly LazySchema _DeferStartMusicOnWarmupOffset = new(0xABB6D7436EAEF3C1);
 
     public ref bool DeferStartMusicOnWarmup
     {
         get
         {
-            if (_DeferStartMusicOnWarmupOffset == -1) _DeferStartMusicOnWarmupOffset = Schema.GetOffset(0xABB6D7436EAEF3C1);
-            return ref _Handle.AsRef<bool>(_DeferStartMusicOnWarmupOffset);
+            return ref _Handle.AsRef<bool>(_DeferStartMusicOnWarmupOffset.Value);
         }
     }
-    private static nint _LastSmokeOverlayAlphaOffset = -1;
+    private static readonly LazySchema _LastSmokeOverlayAlphaOffset = new(0xABB6D743D4FB6FB4);
 
     public ref float LastSmokeOverlayAlpha
     {
         get
         {
-            if (_LastSmokeOverlayAlphaOffset == -1) _LastSmokeOverlayAlphaOffset = Schema.GetOffset(0xABB6D743D4FB6FB4);
-            return ref _Handle.AsRef<float>(_LastSmokeOverlayAlphaOffset);
+            return ref _Handle.AsRef<float>(_LastSmokeOverlayAlphaOffset.Value);
         }
     }
-    private static nint _LastSmokeAgeOffset = -1;
+    private static readonly LazySchema _LastSmokeAgeOffset = new(0xABB6D74348D139CB);
 
     public ref float LastSmokeAge
     {
         get
         {
-            if (_LastSmokeAgeOffset == -1) _LastSmokeAgeOffset = Schema.GetOffset(0xABB6D74348D139CB);
-            return ref _Handle.AsRef<float>(_LastSmokeAgeOffset);
+            return ref _Handle.AsRef<float>(_LastSmokeAgeOffset.Value);
         }
     }
-    private static nint _LastSmokeOverlayColorOffset = -1;
+    private static readonly LazySchema _LastSmokeOverlayColorOffset = new(0xABB6D743AA8076D9);
 
     public ref Vector LastSmokeOverlayColor
     {
         get
         {
-            if (_LastSmokeOverlayColorOffset == -1) _LastSmokeOverlayColorOffset = Schema.GetOffset(0xABB6D743AA8076D9);
-            return ref _Handle.AsRef<Vector>(_LastSmokeOverlayColorOffset);
+            return ref _Handle.AsRef<Vector>(_LastSmokeOverlayColorOffset.Value);
         }
     }
-    private static nint _OriginalControllerOffset = -1;
+    private static readonly LazySchema _OriginalControllerOffset = new(0xABB6D743511FAE4C);
 
     public ref CHandle<CCSPlayerController> OriginalController
     {
         get
         {
-            if (_OriginalControllerOffset == -1) _OriginalControllerOffset = Schema.GetOffset(0xABB6D743511FAE4C);
-            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_OriginalControllerOffset);
+            return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_OriginalControllerOffset.Value);
         }
     }
 

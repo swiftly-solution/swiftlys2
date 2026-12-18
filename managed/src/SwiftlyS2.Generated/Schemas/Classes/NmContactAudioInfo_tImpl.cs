@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class NmContactAudioInfo_tImpl : SchemaClass, NmContactAudioInf
 {
     public NmContactAudioInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AudioActionIDOffset = -1;
+    private static readonly LazySchema _AudioActionIDOffset = new(0xBB0BC481A70F0456);
 
     public ref CGlobalSymbol AudioActionID
     {
         get
         {
-            if (_AudioActionIDOffset == -1) _AudioActionIDOffset = Schema.GetOffset(0xBB0BC481A70F0456);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AudioActionIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AudioActionIDOffset.Value);
         }
     }
-    private static nint _AudioTypeIDOffset = -1;
+    private static readonly LazySchema _AudioTypeIDOffset = new(0xBB0BC481E0E8F6A4);
 
     public ref CGlobalSymbol AudioTypeID
     {
         get
         {
-            if (_AudioTypeIDOffset == -1) _AudioTypeIDOffset = Schema.GetOffset(0xBB0BC481E0E8F6A4);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AudioTypeIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AudioTypeIDOffset.Value);
         }
     }
-    private static nint _SoundeventOverrideIDOffset = -1;
+    private static readonly LazySchema _SoundeventOverrideIDOffset = new(0xBB0BC481A8F8F339);
 
     public ref CGlobalSymbol SoundeventOverrideID
     {
         get
         {
-            if (_SoundeventOverrideIDOffset == -1) _SoundeventOverrideIDOffset = Schema.GetOffset(0xBB0BC481A8F8F339);
-            return ref _Handle.AsRef<CGlobalSymbol>(_SoundeventOverrideIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_SoundeventOverrideIDOffset.Value);
         }
     }
 

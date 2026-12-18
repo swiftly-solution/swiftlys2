@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,110 +17,100 @@ internal partial class CAnimGraphDoc_SubtractNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_SubtractNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseInputConnectionOffset = -1;
+    private static readonly LazySchema _BaseInputConnectionOffset = new(0xA6479A4A588AAE9C);
     private CAnimGraphDoc_NodeConnectionImpl? _BaseInputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection BaseInputConnection
     {
         get
         {
-            if (_BaseInputConnectionOffset == -1) _BaseInputConnectionOffset = Schema.GetOffset(0xA6479A4A588AAE9C);
             var instance = _BaseInputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _BaseInputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _BaseInputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _SubtractInputConnectionOffset = -1;
+    private static readonly LazySchema _SubtractInputConnectionOffset = new(0xA6479A4A2D1DC6AF);
     private CAnimGraphDoc_NodeConnectionImpl? _SubtractInputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection SubtractInputConnection
     {
         get
         {
-            if (_SubtractInputConnectionOffset == -1) _SubtractInputConnectionOffset = Schema.GetOffset(0xA6479A4A2D1DC6AF);
             var instance = _SubtractInputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _SubtractInputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _SubtractInputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _TimingBehaviorOffset = -1;
+    private static readonly LazySchema _TimingBehaviorOffset = new(0xA6479A4AF9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
         get
         {
-            if (_TimingBehaviorOffset == -1) _TimingBehaviorOffset = Schema.GetOffset(0xA6479A4AF9A9BA01);
-            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset);
+            return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static nint _TimingBlendOffset = -1;
+    private static readonly LazySchema _TimingBlendOffset = new(0xA6479A4A884E1874);
 
     public ref float TimingBlend
     {
         get
         {
-            if (_TimingBlendOffset == -1) _TimingBlendOffset = Schema.GetOffset(0xA6479A4A884E1874);
-            return ref _Handle.AsRef<float>(_TimingBlendOffset);
+            return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static nint _FootMotionTimingOffset = -1;
+    private static readonly LazySchema _FootMotionTimingOffset = new(0xA6479A4ABB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
         get
         {
-            if (_FootMotionTimingOffset == -1) _FootMotionTimingOffset = Schema.GetOffset(0xA6479A4ABB17F13D);
-            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset);
+            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static nint _ApplyToFootMotionOffset = -1;
+    private static readonly LazySchema _ApplyToFootMotionOffset = new(0xA6479A4A3D831E94);
 
     public ref bool ApplyToFootMotion
     {
         get
         {
-            if (_ApplyToFootMotionOffset == -1) _ApplyToFootMotionOffset = Schema.GetOffset(0xA6479A4A3D831E94);
-            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static nint _ResetBaseOffset = -1;
+    private static readonly LazySchema _ResetBaseOffset = new(0xA6479A4AE5DBA4C5);
 
     public ref bool ResetBase
     {
         get
         {
-            if (_ResetBaseOffset == -1) _ResetBaseOffset = Schema.GetOffset(0xA6479A4AE5DBA4C5);
-            return ref _Handle.AsRef<bool>(_ResetBaseOffset);
+            return ref _Handle.AsRef<bool>(_ResetBaseOffset.Value);
         }
     }
-    private static nint _ResetSubtractOffset = -1;
+    private static readonly LazySchema _ResetSubtractOffset = new(0xA6479A4A0340247C);
 
     public ref bool ResetSubtract
     {
         get
         {
-            if (_ResetSubtractOffset == -1) _ResetSubtractOffset = Schema.GetOffset(0xA6479A4A0340247C);
-            return ref _Handle.AsRef<bool>(_ResetSubtractOffset);
+            return ref _Handle.AsRef<bool>(_ResetSubtractOffset.Value);
         }
     }
-    private static nint _ApplyChannelsSeparatelyOffset = -1;
+    private static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0xA6479A4AFF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
         get
         {
-            if (_ApplyChannelsSeparatelyOffset == -1) _ApplyChannelsSeparatelyOffset = Schema.GetOffset(0xA6479A4AFF2DBB45);
-            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset);
+            return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static nint _UseModelSpaceOffset = -1;
+    private static readonly LazySchema _UseModelSpaceOffset = new(0xA6479A4A48863521);
 
     public ref bool UseModelSpace
     {
         get
         {
-            if (_UseModelSpaceOffset == -1) _UseModelSpaceOffset = Schema.GetOffset(0xA6479A4A48863521);
-            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset);
+            return ref _Handle.AsRef<bool>(_UseModelSpaceOffset.Value);
         }
     }
 

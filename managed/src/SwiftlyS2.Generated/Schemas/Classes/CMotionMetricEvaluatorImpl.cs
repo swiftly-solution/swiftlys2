@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMotionMetricEvaluatorImpl : SchemaClass, CMotionMetricEv
 {
     public CMotionMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _MeansOffset = -1;
+    private static readonly LazySchema _MeansOffset = new(0x1C07D08DAB070085);
 
     public ref CUtlVector<float> Means
     {
         get
         {
-            if (_MeansOffset == -1) _MeansOffset = Schema.GetOffset(0x1C07D08DAB070085);
-            return ref _Handle.AsRef<CUtlVector<float>>(_MeansOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_MeansOffset.Value);
         }
     }
-    private static nint _StandardDeviationsOffset = -1;
+    private static readonly LazySchema _StandardDeviationsOffset = new(0x1C07D08D9114EB60);
 
     public ref CUtlVector<float> StandardDeviations
     {
         get
         {
-            if (_StandardDeviationsOffset == -1) _StandardDeviationsOffset = Schema.GetOffset(0x1C07D08D9114EB60);
-            return ref _Handle.AsRef<CUtlVector<float>>(_StandardDeviationsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_StandardDeviationsOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    private static readonly LazySchema _WeightOffset = new(0x1C07D08D7B81E7AB);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x1C07D08D7B81E7AB);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static nint _DimensionStartIndexOffset = -1;
+    private static readonly LazySchema _DimensionStartIndexOffset = new(0x1C07D08D3448F2E3);
 
     public ref int DimensionStartIndex
     {
         get
         {
-            if (_DimensionStartIndexOffset == -1) _DimensionStartIndexOffset = Schema.GetOffset(0x1C07D08D3448F2E3);
-            return ref _Handle.AsRef<int>(_DimensionStartIndexOffset);
+            return ref _Handle.AsRef<int>(_DimensionStartIndexOffset.Value);
         }
     }
 

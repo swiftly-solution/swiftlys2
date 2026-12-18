@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CPulseCell_TestWaitWithCursorStateImpl : CPulseCell_BaseY
 {
     public CPulseCell_TestWaitWithCursorStateImpl(nint handle) : base(handle) { }
 
-    private static nint _WakeResumeOffset = -1;
+    private static readonly LazySchema _WakeResumeOffset = new(0xB1305BB431F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume
     {
         get
         {
-            if (_WakeResumeOffset == -1) _WakeResumeOffset = Schema.GetOffset(0xB1305BB431F86DC2);
             var instance = _WakeResumeInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _WakeResumeOffset);
+            instance.DangerousSetHandle(_Handle + _WakeResumeOffset.Value);
             return instance;
         }
     }
-    private static nint _WakeFailOffset = -1;
+    private static readonly LazySchema _WakeFailOffset = new(0xB1305BB4BE921FF5);
     private CPulse_ResumePointImpl? _WakeFailInstance;
 
     public CPulse_ResumePoint WakeFail
     {
         get
         {
-            if (_WakeFailOffset == -1) _WakeFailOffset = Schema.GetOffset(0xB1305BB4BE921FF5);
             var instance = _WakeFailInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _WakeFailOffset);
+            instance.DangerousSetHandle(_Handle + _WakeFailOffset.Value);
             return instance;
         }
     }

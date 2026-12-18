@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNMEventPulseState_tImpl : SchemaClass, CNMEventPulseStat
 {
     public CNMEventPulseState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EventIDOffset = -1;
+    private static readonly LazySchema _EventIDOffset = new(0x9FAE77F49D798A72);
 
     public ref CGlobalSymbol EventID
     {
         get
         {
-            if (_EventIDOffset == -1) _EventIDOffset = Schema.GetOffset(0x9FAE77F49D798A72);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset.Value);
         }
     }
 

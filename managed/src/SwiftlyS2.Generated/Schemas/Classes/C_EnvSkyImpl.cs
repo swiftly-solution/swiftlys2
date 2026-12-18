@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class C_EnvSkyImpl : C_BaseModelEntityImpl, C_EnvSky
 {
     public C_EnvSkyImpl(nint handle) : base(handle) { }
 
-    private static nint _SkyMaterialOffset = -1;
+    private static readonly LazySchema _SkyMaterialOffset = new(0x154C4B1BC887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {
         get
         {
-            if (_SkyMaterialOffset == -1) _SkyMaterialOffset = Schema.GetOffset(0x154C4B1BC887319D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset.Value);
         }
     }
-    private static nint _SkyMaterialLightingOnlyOffset = -1;
+    private static readonly LazySchema _SkyMaterialLightingOnlyOffset = new(0x154C4B1BE01C512B);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterialLightingOnly
     {
         get
         {
-            if (_SkyMaterialLightingOnlyOffset == -1) _SkyMaterialLightingOnlyOffset = Schema.GetOffset(0x154C4B1BE01C512B);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialLightingOnlyOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialLightingOnlyOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    private static readonly LazySchema _StartDisabledOffset = new(0x154C4B1B61ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0x154C4B1B61ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _TintColorOffset = -1;
+    private static readonly LazySchema _TintColorOffset = new(0x154C4B1B50AFF21F);
 
     public ref Color TintColor
     {
         get
         {
-            if (_TintColorOffset == -1) _TintColorOffset = Schema.GetOffset(0x154C4B1B50AFF21F);
-            return ref _Handle.AsRef<Color>(_TintColorOffset);
+            return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static nint _TintColorLightingOnlyOffset = -1;
+    private static readonly LazySchema _TintColorLightingOnlyOffset = new(0x154C4B1BD8D1D8C9);
 
     public ref Color TintColorLightingOnly
     {
         get
         {
-            if (_TintColorLightingOnlyOffset == -1) _TintColorLightingOnlyOffset = Schema.GetOffset(0x154C4B1BD8D1D8C9);
-            return ref _Handle.AsRef<Color>(_TintColorLightingOnlyOffset);
+            return ref _Handle.AsRef<Color>(_TintColorLightingOnlyOffset.Value);
         }
     }
-    private static nint _BrightnessScaleOffset = -1;
+    private static readonly LazySchema _BrightnessScaleOffset = new(0x154C4B1B5EFC3AAE);
 
     public ref float BrightnessScale
     {
         get
         {
-            if (_BrightnessScaleOffset == -1) _BrightnessScaleOffset = Schema.GetOffset(0x154C4B1B5EFC3AAE);
-            return ref _Handle.AsRef<float>(_BrightnessScaleOffset);
+            return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static nint _FogTypeOffset = -1;
+    private static readonly LazySchema _FogTypeOffset = new(0x154C4B1B381735D3);
 
     public ref int FogType
     {
         get
         {
-            if (_FogTypeOffset == -1) _FogTypeOffset = Schema.GetOffset(0x154C4B1B381735D3);
-            return ref _Handle.AsRef<int>(_FogTypeOffset);
+            return ref _Handle.AsRef<int>(_FogTypeOffset.Value);
         }
     }
-    private static nint _FogMinStartOffset = -1;
+    private static readonly LazySchema _FogMinStartOffset = new(0x154C4B1B2D8BACA9);
 
     public ref float FogMinStart
     {
         get
         {
-            if (_FogMinStartOffset == -1) _FogMinStartOffset = Schema.GetOffset(0x154C4B1B2D8BACA9);
-            return ref _Handle.AsRef<float>(_FogMinStartOffset);
+            return ref _Handle.AsRef<float>(_FogMinStartOffset.Value);
         }
     }
-    private static nint _FogMinEndOffset = -1;
+    private static readonly LazySchema _FogMinEndOffset = new(0x154C4B1B9BF661F8);
 
     public ref float FogMinEnd
     {
         get
         {
-            if (_FogMinEndOffset == -1) _FogMinEndOffset = Schema.GetOffset(0x154C4B1B9BF661F8);
-            return ref _Handle.AsRef<float>(_FogMinEndOffset);
+            return ref _Handle.AsRef<float>(_FogMinEndOffset.Value);
         }
     }
-    private static nint _FogMaxStartOffset = -1;
+    private static readonly LazySchema _FogMaxStartOffset = new(0x154C4B1BDACCD72F);
 
     public ref float FogMaxStart
     {
         get
         {
-            if (_FogMaxStartOffset == -1) _FogMaxStartOffset = Schema.GetOffset(0x154C4B1BDACCD72F);
-            return ref _Handle.AsRef<float>(_FogMaxStartOffset);
+            return ref _Handle.AsRef<float>(_FogMaxStartOffset.Value);
         }
     }
-    private static nint _FogMaxEndOffset = -1;
+    private static readonly LazySchema _FogMaxEndOffset = new(0x154C4B1B1D0E34BA);
 
     public ref float FogMaxEnd
     {
         get
         {
-            if (_FogMaxEndOffset == -1) _FogMaxEndOffset = Schema.GetOffset(0x154C4B1B1D0E34BA);
-            return ref _Handle.AsRef<float>(_FogMaxEndOffset);
+            return ref _Handle.AsRef<float>(_FogMaxEndOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    private static readonly LazySchema _EnabledOffset = new(0x154C4B1B6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x154C4B1B6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
 

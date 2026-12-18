@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,56 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
 {
     public CEnvGlobalImpl(nint handle) : base(handle) { }
 
-    private static nint _OutCounterOffset = -1;
+    private static readonly LazySchema _OutCounterOffset = new(0xC5E41E3E69415251);
     private SchemaUntypedField? _OutCounterInstance;
 
     public SchemaUntypedField OutCounter
     {
         get
         {
-            if (_OutCounterOffset == -1) _OutCounterOffset = Schema.GetOffset(0xC5E41E3E69415251);
             var instance = _OutCounterInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OutCounterOffset);
+            instance.DangerousSetHandle(_Handle + _OutCounterOffset.Value);
             return instance;
         }
     }
-    private static nint _GlobalstateOffset = -1;
+    private static readonly LazySchema _GlobalstateOffset = new(0xC5E41E3E77A86653);
 
     public string Globalstate
     {
         get
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0xC5E41E3E77A86653);
-            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset));
+            return Schema.GetString(_Handle.Read<nint>(_GlobalstateOffset.Value));
         }
         set
         {
-            if (_GlobalstateOffset == -1) _GlobalstateOffset = Schema.GetOffset(0xC5E41E3E77A86653);
-            Schema.SetString(_Handle, _GlobalstateOffset, value);
+            Schema.SetString(_Handle, _GlobalstateOffset.Value, value);
         }
     }
-    private static nint _TriggermodeOffset = -1;
+    private static readonly LazySchema _TriggermodeOffset = new(0xC5E41E3E845DF22C);
 
     public ref int Triggermode
     {
         get
         {
-            if (_TriggermodeOffset == -1) _TriggermodeOffset = Schema.GetOffset(0xC5E41E3E845DF22C);
-            return ref _Handle.AsRef<int>(_TriggermodeOffset);
+            return ref _Handle.AsRef<int>(_TriggermodeOffset.Value);
         }
     }
-    private static nint _InitialstateOffset = -1;
+    private static readonly LazySchema _InitialstateOffset = new(0xC5E41E3E1E997294);
 
     public ref int Initialstate
     {
         get
         {
-            if (_InitialstateOffset == -1) _InitialstateOffset = Schema.GetOffset(0xC5E41E3E1E997294);
-            return ref _Handle.AsRef<int>(_InitialstateOffset);
+            return ref _Handle.AsRef<int>(_InitialstateOffset.Value);
         }
     }
-    private static nint _CounterOffset = -1;
+    private static readonly LazySchema _CounterOffset = new(0xC5E41E3EA311A543);
 
     public ref int Counter
     {
         get
         {
-            if (_CounterOffset == -1) _CounterOffset = Schema.GetOffset(0xC5E41E3EA311A543);
-            return ref _Handle.AsRef<int>(_CounterOffset);
+            return ref _Handle.AsRef<int>(_CounterOffset.Value);
         }
     }
 

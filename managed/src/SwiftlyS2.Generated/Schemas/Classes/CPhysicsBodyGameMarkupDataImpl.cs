@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPhysicsBodyGameMarkupDataImpl : SchemaClass, CPhysicsBod
 {
     public CPhysicsBodyGameMarkupDataImpl(nint handle) : base(handle) { }
 
-    private static nint _PhysicsBodyMarkupByBoneNameOffset = -1;
+    private static readonly LazySchema _PhysicsBodyMarkupByBoneNameOffset = new(0x29262AE188A1FE22);
     private SchemaUntypedField? _PhysicsBodyMarkupByBoneNameInstance;
 
     public SchemaUntypedField PhysicsBodyMarkupByBoneName
     {
         get
         {
-            if (_PhysicsBodyMarkupByBoneNameOffset == -1) _PhysicsBodyMarkupByBoneNameOffset = Schema.GetOffset(0x29262AE188A1FE22);
             var instance = _PhysicsBodyMarkupByBoneNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PhysicsBodyMarkupByBoneNameOffset);
+            instance.DangerousSetHandle(_Handle + _PhysicsBodyMarkupByBoneNameOffset.Value);
             return instance;
         }
     }

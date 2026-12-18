@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class C_OP_SetControlPointPositionsImpl : CParticleFunctionPreE
 {
     public C_OP_SetControlPointPositionsImpl(nint handle) : base(handle) { }
 
-    private static nint _UseWorldLocationOffset = -1;
+    private static readonly LazySchema _UseWorldLocationOffset = new(0x12B1A872F371AED7);
 
     public ref bool UseWorldLocation
     {
         get
         {
-            if (_UseWorldLocationOffset == -1) _UseWorldLocationOffset = Schema.GetOffset(0x12B1A872F371AED7);
-            return ref _Handle.AsRef<bool>(_UseWorldLocationOffset);
+            return ref _Handle.AsRef<bool>(_UseWorldLocationOffset.Value);
         }
     }
-    private static nint _OrientOffset = -1;
+    private static readonly LazySchema _OrientOffset = new(0x12B1A8727CD61854);
 
     public ref bool Orient
     {
         get
         {
-            if (_OrientOffset == -1) _OrientOffset = Schema.GetOffset(0x12B1A8727CD61854);
-            return ref _Handle.AsRef<bool>(_OrientOffset);
+            return ref _Handle.AsRef<bool>(_OrientOffset.Value);
         }
     }
-    private static nint _SetOnceOffset = -1;
+    private static readonly LazySchema _SetOnceOffset = new(0x12B1A8726B261086);
 
     public ref bool SetOnce
     {
         get
         {
-            if (_SetOnceOffset == -1) _SetOnceOffset = Schema.GetOffset(0x12B1A8726B261086);
-            return ref _Handle.AsRef<bool>(_SetOnceOffset);
+            return ref _Handle.AsRef<bool>(_SetOnceOffset.Value);
         }
     }
-    private static nint _CP1Offset = -1;
+    private static readonly LazySchema _CP1Offset = new(0x12B1A872D4B1E579);
 
     public ref int CP1
     {
         get
         {
-            if (_CP1Offset == -1) _CP1Offset = Schema.GetOffset(0x12B1A872D4B1E579);
-            return ref _Handle.AsRef<int>(_CP1Offset);
+            return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static nint _CP2Offset = -1;
+    private static readonly LazySchema _CP2Offset = new(0x12B1A872D1B1E0C0);
 
     public ref int CP2
     {
         get
         {
-            if (_CP2Offset == -1) _CP2Offset = Schema.GetOffset(0x12B1A872D1B1E0C0);
-            return ref _Handle.AsRef<int>(_CP2Offset);
+            return ref _Handle.AsRef<int>(_CP2Offset.Value);
         }
     }
-    private static nint _CP3Offset = -1;
+    private static readonly LazySchema _CP3Offset = new(0x12B1A872D2B1E253);
 
     public ref int CP3
     {
         get
         {
-            if (_CP3Offset == -1) _CP3Offset = Schema.GetOffset(0x12B1A872D2B1E253);
-            return ref _Handle.AsRef<int>(_CP3Offset);
+            return ref _Handle.AsRef<int>(_CP3Offset.Value);
         }
     }
-    private static nint _CP4Offset = -1;
+    private static readonly LazySchema _CP4Offset = new(0x12B1A872D7B1EA32);
 
     public ref int CP4
     {
         get
         {
-            if (_CP4Offset == -1) _CP4Offset = Schema.GetOffset(0x12B1A872D7B1EA32);
-            return ref _Handle.AsRef<int>(_CP4Offset);
+            return ref _Handle.AsRef<int>(_CP4Offset.Value);
         }
     }
-    private static nint _CP1PosOffset = -1;
+    private static readonly LazySchema _CP1PosOffset = new(0x12B1A872408288D9);
 
     public ref Vector CP1Pos
     {
         get
         {
-            if (_CP1PosOffset == -1) _CP1PosOffset = Schema.GetOffset(0x12B1A872408288D9);
-            return ref _Handle.AsRef<Vector>(_CP1PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static nint _CP2PosOffset = -1;
+    private static readonly LazySchema _CP2PosOffset = new(0x12B1A872862C8D46);
 
     public ref Vector CP2Pos
     {
         get
         {
-            if (_CP2PosOffset == -1) _CP2PosOffset = Schema.GetOffset(0x12B1A872862C8D46);
-            return ref _Handle.AsRef<Vector>(_CP2PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP2PosOffset.Value);
         }
     }
-    private static nint _CP3PosOffset = -1;
+    private static readonly LazySchema _CP3PosOffset = new(0x12B1A872E3C5304F);
 
     public ref Vector CP3Pos
     {
         get
         {
-            if (_CP3PosOffset == -1) _CP3PosOffset = Schema.GetOffset(0x12B1A872E3C5304F);
-            return ref _Handle.AsRef<Vector>(_CP3PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP3PosOffset.Value);
         }
     }
-    private static nint _CP4PosOffset = -1;
+    private static readonly LazySchema _CP4PosOffset = new(0x12B1A872A5E5E51C);
 
     public ref Vector CP4Pos
     {
         get
         {
-            if (_CP4PosOffset == -1) _CP4PosOffset = Schema.GetOffset(0x12B1A872A5E5E51C);
-            return ref _Handle.AsRef<Vector>(_CP4PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP4PosOffset.Value);
         }
     }
-    private static nint _HeadLocationOffset = -1;
+    private static readonly LazySchema _HeadLocationOffset = new(0x12B1A872A8ECDA78);
 
     public ref int HeadLocation
     {
         get
         {
-            if (_HeadLocationOffset == -1) _HeadLocationOffset = Schema.GetOffset(0x12B1A872A8ECDA78);
-            return ref _Handle.AsRef<int>(_HeadLocationOffset);
+            return ref _Handle.AsRef<int>(_HeadLocationOffset.Value);
         }
     }
 

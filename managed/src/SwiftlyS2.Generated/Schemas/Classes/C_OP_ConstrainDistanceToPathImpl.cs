@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,92 +17,84 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
 {
     public C_OP_ConstrainDistanceToPathImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDistanceOffset = -1;
+    private static readonly LazySchema _MinDistanceOffset = new(0x8146F787F016B7AC);
 
     public ref float MinDistance
     {
         get
         {
-            if (_MinDistanceOffset == -1) _MinDistanceOffset = Schema.GetOffset(0x8146F787F016B7AC);
-            return ref _Handle.AsRef<float>(_MinDistanceOffset);
+            return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static nint _MaxDistance0Offset = -1;
+    private static readonly LazySchema _MaxDistance0Offset = new(0x8146F7876FFBC6F0);
 
     public ref float MaxDistance0
     {
         get
         {
-            if (_MaxDistance0Offset == -1) _MaxDistance0Offset = Schema.GetOffset(0x8146F7876FFBC6F0);
-            return ref _Handle.AsRef<float>(_MaxDistance0Offset);
+            return ref _Handle.AsRef<float>(_MaxDistance0Offset.Value);
         }
     }
-    private static nint _MaxDistanceMidOffset = -1;
+    private static readonly LazySchema _MaxDistanceMidOffset = new(0x8146F7872D2B1E5A);
 
     public ref float MaxDistanceMid
     {
         get
         {
-            if (_MaxDistanceMidOffset == -1) _MaxDistanceMidOffset = Schema.GetOffset(0x8146F7872D2B1E5A);
-            return ref _Handle.AsRef<float>(_MaxDistanceMidOffset);
+            return ref _Handle.AsRef<float>(_MaxDistanceMidOffset.Value);
         }
     }
-    private static nint _MaxDistance1Offset = -1;
+    private static readonly LazySchema _MaxDistance1Offset = new(0x8146F78770FBC883);
 
     public ref float MaxDistance1
     {
         get
         {
-            if (_MaxDistance1Offset == -1) _MaxDistance1Offset = Schema.GetOffset(0x8146F78770FBC883);
-            return ref _Handle.AsRef<float>(_MaxDistance1Offset);
+            return ref _Handle.AsRef<float>(_MaxDistance1Offset.Value);
         }
     }
-    private static nint _PathParametersOffset = -1;
+    private static readonly LazySchema _PathParametersOffset = new(0x8146F7878C111646);
     private CPathParametersImpl? _PathParametersInstance;
 
     public CPathParameters PathParameters
     {
         get
         {
-            if (_PathParametersOffset == -1) _PathParametersOffset = Schema.GetOffset(0x8146F7878C111646);
             var instance = _PathParametersInstance ??= new CPathParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _PathParametersOffset);
+            instance.DangerousSetHandle(_Handle + _PathParametersOffset.Value);
             return instance;
         }
     }
-    private static nint _TravelTimeOffset = -1;
+    private static readonly LazySchema _TravelTimeOffset = new(0x8146F7870228B67A);
 
     public ref float TravelTime
     {
         get
         {
-            if (_TravelTimeOffset == -1) _TravelTimeOffset = Schema.GetOffset(0x8146F7870228B67A);
-            return ref _Handle.AsRef<float>(_TravelTimeOffset);
+            return ref _Handle.AsRef<float>(_TravelTimeOffset.Value);
         }
     }
-    private static nint _FieldScaleOffset = -1;
+    private static readonly LazySchema _FieldScaleOffset = new(0x8146F787BE94CE93);
     private ParticleAttributeIndex_tImpl? _FieldScaleInstance;
 
     public ParticleAttributeIndex_t FieldScale
     {
         get
         {
-            if (_FieldScaleOffset == -1) _FieldScaleOffset = Schema.GetOffset(0x8146F787BE94CE93);
             var instance = _FieldScaleInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldScaleOffset);
+            instance.DangerousSetHandle(_Handle + _FieldScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ManualTFieldOffset = -1;
+    private static readonly LazySchema _ManualTFieldOffset = new(0x8146F7871190C51B);
     private ParticleAttributeIndex_tImpl? _ManualTFieldInstance;
 
     public ParticleAttributeIndex_t ManualTField
     {
         get
         {
-            if (_ManualTFieldOffset == -1) _ManualTFieldOffset = Schema.GetOffset(0x8146F7871190C51B);
             var instance = _ManualTFieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ManualTFieldOffset);
+            instance.DangerousSetHandle(_Handle + _ManualTFieldOffset.Value);
             return instance;
         }
     }

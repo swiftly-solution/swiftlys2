@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class RnFace_tImpl : SchemaClass, RnFace_t
 {
     public RnFace_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EdgeOffset = -1;
+    private static readonly LazySchema _EdgeOffset = new(0xE71D75B3E2949FC8);
 
     public ref byte Edge
     {
         get
         {
-            if (_EdgeOffset == -1) _EdgeOffset = Schema.GetOffset(0xE71D75B3E2949FC8);
-            return ref _Handle.AsRef<byte>(_EdgeOffset);
+            return ref _Handle.AsRef<byte>(_EdgeOffset.Value);
         }
     }
 

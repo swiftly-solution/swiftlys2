@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
 {
     public CSeqMultiFetchFlagImpl(nint handle) : base(handle) { }
 
-    private static nint _RealtimeOffset = -1;
+    private static readonly LazySchema _RealtimeOffset = new(0xE7EB44FCB658139C);
 
     public ref bool Realtime
     {
         get
         {
-            if (_RealtimeOffset == -1) _RealtimeOffset = Schema.GetOffset(0xE7EB44FCB658139C);
-            return ref _Handle.AsRef<bool>(_RealtimeOffset);
+            return ref _Handle.AsRef<bool>(_RealtimeOffset.Value);
         }
     }
-    private static nint _CyleposeOffset = -1;
+    private static readonly LazySchema _CyleposeOffset = new(0xE7EB44FCCB757B6B);
 
     public ref bool Cylepose
     {
         get
         {
-            if (_CyleposeOffset == -1) _CyleposeOffset = Schema.GetOffset(0xE7EB44FCCB757B6B);
-            return ref _Handle.AsRef<bool>(_CyleposeOffset);
+            return ref _Handle.AsRef<bool>(_CyleposeOffset.Value);
         }
     }
-    private static nint _B0DOffset = -1;
+    private static readonly LazySchema _B0DOffset = new(0xE7EB44FC76DE6DB1);
 
     public ref bool B0D
     {
         get
         {
-            if (_B0DOffset == -1) _B0DOffset = Schema.GetOffset(0xE7EB44FC76DE6DB1);
-            return ref _Handle.AsRef<bool>(_B0DOffset);
+            return ref _Handle.AsRef<bool>(_B0DOffset.Value);
         }
     }
-    private static nint _B1DOffset = -1;
+    private static readonly LazySchema _B1DOffset = new(0xE7EB44FC50DBF348);
 
     public ref bool B1D
     {
         get
         {
-            if (_B1DOffset == -1) _B1DOffset = Schema.GetOffset(0xE7EB44FC50DBF348);
-            return ref _Handle.AsRef<bool>(_B1DOffset);
+            return ref _Handle.AsRef<bool>(_B1DOffset.Value);
         }
     }
-    private static nint _B2DOffset = -1;
+    private static readonly LazySchema _B2DOffset = new(0xE7EB44FC42E42C03);
 
     public ref bool B2D
     {
         get
         {
-            if (_B2DOffset == -1) _B2DOffset = Schema.GetOffset(0xE7EB44FC42E42C03);
-            return ref _Handle.AsRef<bool>(_B2DOffset);
+            return ref _Handle.AsRef<bool>(_B2DOffset.Value);
         }
     }
-    private static nint _B2D_TRIOffset = -1;
+    private static readonly LazySchema _B2D_TRIOffset = new(0xE7EB44FCC9FA6A0D);
 
     public ref bool B2D_TRI
     {
         get
         {
-            if (_B2D_TRIOffset == -1) _B2D_TRIOffset = Schema.GetOffset(0xE7EB44FCC9FA6A0D);
-            return ref _Handle.AsRef<bool>(_B2D_TRIOffset);
+            return ref _Handle.AsRef<bool>(_B2D_TRIOffset.Value);
         }
     }
 

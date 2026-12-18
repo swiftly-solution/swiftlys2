@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_INIT_InheritVelocityImpl : CParticleFunctionInitializer
 {
     public C_INIT_InheritVelocityImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x227ECF463F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x227ECF463F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _VelocityScaleOffset = -1;
+    private static readonly LazySchema _VelocityScaleOffset = new(0x227ECF46E161DDAA);
 
     public ref float VelocityScale
     {
         get
         {
-            if (_VelocityScaleOffset == -1) _VelocityScaleOffset = Schema.GetOffset(0x227ECF46E161DDAA);
-            return ref _Handle.AsRef<float>(_VelocityScaleOffset);
+            return ref _Handle.AsRef<float>(_VelocityScaleOffset.Value);
         }
     }
 

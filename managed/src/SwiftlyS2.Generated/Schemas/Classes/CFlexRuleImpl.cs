@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFlexRuleImpl : SchemaClass, CFlexRule
 {
     public CFlexRuleImpl(nint handle) : base(handle) { }
 
-    private static nint _FlexOffset = -1;
+    private static readonly LazySchema _FlexOffset = new(0xA92320A3D3DC2E86);
 
     public ref int Flex
     {
         get
         {
-            if (_FlexOffset == -1) _FlexOffset = Schema.GetOffset(0xA92320A3D3DC2E86);
-            return ref _Handle.AsRef<int>(_FlexOffset);
+            return ref _Handle.AsRef<int>(_FlexOffset.Value);
         }
     }
-    private static nint _FlexOpsOffset = -1;
+    private static readonly LazySchema _FlexOpsOffset = new(0xA92320A3F3F4D8D2);
 
     public ref CUtlVector<CFlexOp> FlexOps
     {
         get
         {
-            if (_FlexOpsOffset == -1) _FlexOpsOffset = Schema.GetOffset(0xA92320A3F3F4D8D2);
-            return ref _Handle.AsRef<CUtlVector<CFlexOp>>(_FlexOpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CFlexOp>>(_FlexOpsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CNmGraphDocFloatRangeComparisonNodeImpl : CNmGraphDocFlow
 {
     public CNmGraphDocFloatRangeComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _RangeOffset = -1;
+    private static readonly LazySchema _RangeOffset = new(0xEC9B7F873D639CF2);
     private SchemaUntypedField? _RangeInstance;
 
     public SchemaUntypedField Range
     {
         get
         {
-            if (_RangeOffset == -1) _RangeOffset = Schema.GetOffset(0xEC9B7F873D639CF2);
             var instance = _RangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RangeOffset);
+            instance.DangerousSetHandle(_Handle + _RangeOffset.Value);
             return instance;
         }
     }
-    private static nint _IsInclusiveCheckOffset = -1;
+    private static readonly LazySchema _IsInclusiveCheckOffset = new(0xEC9B7F875FC3DE03);
 
     public ref bool IsInclusiveCheck
     {
         get
         {
-            if (_IsInclusiveCheckOffset == -1) _IsInclusiveCheckOffset = Schema.GetOffset(0xEC9B7F875FC3DE03);
-            return ref _Handle.AsRef<bool>(_IsInclusiveCheckOffset);
+            return ref _Handle.AsRef<bool>(_IsInclusiveCheckOffset.Value);
         }
     }
 

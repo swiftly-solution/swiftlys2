@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
 {
     public C_OP_BoxConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0x111EED71B0765F37);
     private CParticleCollectionVecInputImpl? _MinInstance;
 
     public CParticleCollectionVecInput Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x111EED71B0765F37);
             var instance = _MinInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MinOffset);
+            instance.DangerousSetHandle(_Handle + _MinOffset.Value);
             return instance;
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0x111EED71BE89FCF9);
     private CParticleCollectionVecInputImpl? _MaxInstance;
 
     public CParticleCollectionVecInput Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x111EED71BE89FCF9);
             var instance = _MaxInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaxOffset);
+            instance.DangerousSetHandle(_Handle + _MaxOffset.Value);
             return instance;
         }
     }
-    private static nint _CPOffset = -1;
+    private static readonly LazySchema _CPOffset = new(0x111EED71EB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x111EED71EB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _LocalSpaceOffset = -1;
+    private static readonly LazySchema _LocalSpaceOffset = new(0x111EED7162418E6E);
 
     public ref bool LocalSpace
     {
         get
         {
-            if (_LocalSpaceOffset == -1) _LocalSpaceOffset = Schema.GetOffset(0x111EED7162418E6E);
-            return ref _Handle.AsRef<bool>(_LocalSpaceOffset);
+            return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static nint _AccountForRadiusOffset = -1;
+    private static readonly LazySchema _AccountForRadiusOffset = new(0x111EED71E4DE9E21);
 
     public ref bool AccountForRadius
     {
         get
         {
-            if (_AccountForRadiusOffset == -1) _AccountForRadiusOffset = Schema.GetOffset(0x111EED71E4DE9E21);
-            return ref _Handle.AsRef<bool>(_AccountForRadiusOffset);
+            return ref _Handle.AsRef<bool>(_AccountForRadiusOffset.Value);
         }
     }
 

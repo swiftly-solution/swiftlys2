@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocFloatAngleMathNodeImpl : CNmGraphDocFlowNodeIm
 {
     public CNmGraphDocFloatAngleMathNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OperationOffset = -1;
+    private static readonly LazySchema _OperationOffset = new(0x80B17B3EAEA59026);
 
     public ref CNmFloatAngleMathNode__Operation_t Operation
     {
         get
         {
-            if (_OperationOffset == -1) _OperationOffset = Schema.GetOffset(0x80B17B3EAEA59026);
-            return ref _Handle.AsRef<CNmFloatAngleMathNode__Operation_t>(_OperationOffset);
+            return ref _Handle.AsRef<CNmFloatAngleMathNode__Operation_t>(_OperationOffset.Value);
         }
     }
 

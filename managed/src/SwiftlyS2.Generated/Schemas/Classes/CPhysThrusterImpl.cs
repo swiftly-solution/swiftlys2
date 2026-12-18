@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPhysThrusterImpl : CPhysForceImpl, CPhysThruster
 {
     public CPhysThrusterImpl(nint handle) : base(handle) { }
 
-    private static nint _LocalOriginOffset = -1;
+    private static readonly LazySchema _LocalOriginOffset = new(0xC6E190F75672584A);
 
     public ref Vector LocalOrigin
     {
         get
         {
-            if (_LocalOriginOffset == -1) _LocalOriginOffset = Schema.GetOffset(0xC6E190F75672584A);
-            return ref _Handle.AsRef<Vector>(_LocalOriginOffset);
+            return ref _Handle.AsRef<Vector>(_LocalOriginOffset.Value);
         }
     }
 

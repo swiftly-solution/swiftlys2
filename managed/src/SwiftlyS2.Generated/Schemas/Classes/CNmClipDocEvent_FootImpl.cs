@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmClipDocEvent_FootImpl : CNmClipDocEventImpl, CNmClipDo
 {
     public CNmClipDocEvent_FootImpl(nint handle) : base(handle) { }
 
-    private static nint _PhaseOffset = -1;
+    private static readonly LazySchema _PhaseOffset = new(0x44C1A74C4846D318);
 
     public ref NmFootPhase_t Phase
     {
         get
         {
-            if (_PhaseOffset == -1) _PhaseOffset = Schema.GetOffset(0x44C1A74C4846D318);
-            return ref _Handle.AsRef<NmFootPhase_t>(_PhaseOffset);
+            return ref _Handle.AsRef<NmFootPhase_t>(_PhaseOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class FeKelagerBend2_tImpl : SchemaClass, FeKelagerBend2_t
 {
     public FeKelagerBend2_tImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightOffset = -1;
+    private static readonly LazySchema _WeightOffset = new(0x702E10E1CFFC66CB);
     private SchemaFixedArray<float>? _WeightInstance;
 
     public ISchemaFixedArray<float> Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x702E10E1CFFC66CB);
             var instance = _WeightInstance ??= new SchemaFixedArray<float>(0, 0x702E10E1CFFC66CB, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _WeightOffset);
+            instance.DangerousSetHandle(_Handle + _WeightOffset.Value);
             return instance;
         }
     }
-    private static nint _Height0Offset = -1;
+    private static readonly LazySchema _Height0Offset = new(0x702E10E1AA7896A0);
 
     public ref float Height0
     {
         get
         {
-            if (_Height0Offset == -1) _Height0Offset = Schema.GetOffset(0x702E10E1AA7896A0);
-            return ref _Handle.AsRef<float>(_Height0Offset);
+            return ref _Handle.AsRef<float>(_Height0Offset.Value);
         }
     }
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0x702E10E1CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x702E10E1CD6694B9);
             var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x702E10E1CD6694B9, 3, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _ReservedOffset = -1;
+    private static readonly LazySchema _ReservedOffset = new(0x702E10E1156749A1);
 
     public ref ushort Reserved
     {
         get
         {
-            if (_ReservedOffset == -1) _ReservedOffset = Schema.GetOffset(0x702E10E1156749A1);
-            return ref _Handle.AsRef<ushort>(_ReservedOffset);
+            return ref _Handle.AsRef<ushort>(_ReservedOffset.Value);
         }
     }
 

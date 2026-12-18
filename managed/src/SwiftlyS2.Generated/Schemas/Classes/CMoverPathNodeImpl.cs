@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,68 +17,63 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
 {
     public CMoverPathNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OnStartFromOrInSegmentOffset = -1;
+    private static readonly LazySchema _OnStartFromOrInSegmentOffset = new(0x5847AABC6622BECB);
     private SchemaUntypedField? _OnStartFromOrInSegmentInstance;
 
     public SchemaUntypedField OnStartFromOrInSegment
     {
         get
         {
-            if (_OnStartFromOrInSegmentOffset == -1) _OnStartFromOrInSegmentOffset = Schema.GetOffset(0x5847AABC6622BECB);
             var instance = _OnStartFromOrInSegmentInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnStartFromOrInSegmentOffset);
+            instance.DangerousSetHandle(_Handle + _OnStartFromOrInSegmentOffset.Value);
             return instance;
         }
     }
-    private static nint _OnStoppedAtOrInSegmentOffset = -1;
+    private static readonly LazySchema _OnStoppedAtOrInSegmentOffset = new(0x5847AABCBF4204DB);
     private SchemaUntypedField? _OnStoppedAtOrInSegmentInstance;
 
     public SchemaUntypedField OnStoppedAtOrInSegment
     {
         get
         {
-            if (_OnStoppedAtOrInSegmentOffset == -1) _OnStoppedAtOrInSegmentOffset = Schema.GetOffset(0x5847AABCBF4204DB);
             var instance = _OnStoppedAtOrInSegmentInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnStoppedAtOrInSegmentOffset);
+            instance.DangerousSetHandle(_Handle + _OnStoppedAtOrInSegmentOffset.Value);
             return instance;
         }
     }
-    private static nint _OnPassThroughOffset = -1;
+    private static readonly LazySchema _OnPassThroughOffset = new(0x5847AABC3A5F20B6);
     private SchemaUntypedField? _OnPassThroughInstance;
 
     public SchemaUntypedField OnPassThrough
     {
         get
         {
-            if (_OnPassThroughOffset == -1) _OnPassThroughOffset = Schema.GetOffset(0x5847AABC3A5F20B6);
             var instance = _OnPassThroughInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnPassThroughOffset);
+            instance.DangerousSetHandle(_Handle + _OnPassThroughOffset.Value);
             return instance;
         }
     }
-    private static nint _OnPassThroughForwardOffset = -1;
+    private static readonly LazySchema _OnPassThroughForwardOffset = new(0x5847AABCA62F443B);
     private SchemaUntypedField? _OnPassThroughForwardInstance;
 
     public SchemaUntypedField OnPassThroughForward
     {
         get
         {
-            if (_OnPassThroughForwardOffset == -1) _OnPassThroughForwardOffset = Schema.GetOffset(0x5847AABCA62F443B);
             var instance = _OnPassThroughForwardInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnPassThroughForwardOffset);
+            instance.DangerousSetHandle(_Handle + _OnPassThroughForwardOffset.Value);
             return instance;
         }
     }
-    private static nint _OnPassThroughReverseOffset = -1;
+    private static readonly LazySchema _OnPassThroughReverseOffset = new(0x5847AABC37667FA8);
     private SchemaUntypedField? _OnPassThroughReverseInstance;
 
     public SchemaUntypedField OnPassThroughReverse
     {
         get
         {
-            if (_OnPassThroughReverseOffset == -1) _OnPassThroughReverseOffset = Schema.GetOffset(0x5847AABC37667FA8);
             var instance = _OnPassThroughReverseInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnPassThroughReverseOffset);
+            instance.DangerousSetHandle(_Handle + _OnPassThroughReverseOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimationGraphVisualizerSphereImpl : CAnimationGraphVisu
 {
     public CAnimationGraphVisualizerSphereImpl(nint handle) : base(handle) { }
 
-    private static nint _WsPositionOffset = -1;
+    private static readonly LazySchema _WsPositionOffset = new(0x85D725BDCA77AB88);
 
     public ref Vector WsPosition
     {
         get
         {
-            if (_WsPositionOffset == -1) _WsPositionOffset = Schema.GetOffset(0x85D725BDCA77AB88);
-            return ref _Handle.AsRef<Vector>(_WsPositionOffset);
+            return ref _Handle.AsRef<Vector>(_WsPositionOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x85D725BD5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x85D725BD5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x85D725BDD7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x85D725BDD7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
 

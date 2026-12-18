@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmVectorInfoNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmVectorInfoNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x80D82BB895E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x80D82BB895E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _DesiredInfoOffset = -1;
+    private static readonly LazySchema _DesiredInfoOffset = new(0x80D82BB838B16675);
 
     public ref CNmVectorInfoNode__Info_t DesiredInfo
     {
         get
         {
-            if (_DesiredInfoOffset == -1) _DesiredInfoOffset = Schema.GetOffset(0x80D82BB838B16675);
-            return ref _Handle.AsRef<CNmVectorInfoNode__Info_t>(_DesiredInfoOffset);
+            return ref _Handle.AsRef<CNmVectorInfoNode__Info_t>(_DesiredInfoOffset.Value);
         }
     }
 

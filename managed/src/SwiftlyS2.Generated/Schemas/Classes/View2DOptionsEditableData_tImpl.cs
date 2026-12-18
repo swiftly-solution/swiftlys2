@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class View2DOptionsEditableData_tImpl : SchemaClass, View2DOpti
 {
     public View2DOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NudgeOffset = -1;
+    private static readonly LazySchema _NudgeOffset = new(0x8F6FE90F9F1088B8);
 
     public ref bool Nudge
     {
         get
         {
-            if (_NudgeOffset == -1) _NudgeOffset = Schema.GetOffset(0x8F6FE90F9F1088B8);
-            return ref _Handle.AsRef<bool>(_NudgeOffset);
+            return ref _Handle.AsRef<bool>(_NudgeOffset.Value);
         }
     }
-    private static nint _UsegroupcolorsOffset = -1;
+    private static readonly LazySchema _UsegroupcolorsOffset = new(0x8F6FE90F225A42FF);
 
     public ref bool Usegroupcolors
     {
         get
         {
-            if (_UsegroupcolorsOffset == -1) _UsegroupcolorsOffset = Schema.GetOffset(0x8F6FE90F225A42FF);
-            return ref _Handle.AsRef<bool>(_UsegroupcolorsOffset);
+            return ref _Handle.AsRef<bool>(_UsegroupcolorsOffset.Value);
         }
     }
-    private static nint _GridIntensityOffset = -1;
+    private static readonly LazySchema _GridIntensityOffset = new(0x8F6FE90F42AE0495);
 
     public ref int GridIntensity
     {
         get
         {
-            if (_GridIntensityOffset == -1) _GridIntensityOffset = Schema.GetOffset(0x8F6FE90F42AE0495);
-            return ref _Handle.AsRef<int>(_GridIntensityOffset);
+            return ref _Handle.AsRef<int>(_GridIntensityOffset.Value);
         }
     }
-    private static nint _ShowEntityNamesOffset = -1;
+    private static readonly LazySchema _ShowEntityNamesOffset = new(0x8F6FE90F142BF375);
 
     public ref bool ShowEntityNames
     {
         get
         {
-            if (_ShowEntityNamesOffset == -1) _ShowEntityNamesOffset = Schema.GetOffset(0x8F6FE90F142BF375);
-            return ref _Handle.AsRef<bool>(_ShowEntityNamesOffset);
+            return ref _Handle.AsRef<bool>(_ShowEntityNamesOffset.Value);
         }
     }
 

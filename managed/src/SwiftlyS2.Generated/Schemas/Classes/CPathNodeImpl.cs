@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,66 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
 {
     public CPathNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InTangentLocalOffset = -1;
+    private static readonly LazySchema _InTangentLocalOffset = new(0x14F50D7946C1388A);
 
     public ref Vector InTangentLocal
     {
         get
         {
-            if (_InTangentLocalOffset == -1) _InTangentLocalOffset = Schema.GetOffset(0x14F50D7946C1388A);
-            return ref _Handle.AsRef<Vector>(_InTangentLocalOffset);
+            return ref _Handle.AsRef<Vector>(_InTangentLocalOffset.Value);
         }
     }
-    private static nint _OutTangentLocalOffset = -1;
+    private static readonly LazySchema _OutTangentLocalOffset = new(0x14F50D79788EFFFB);
 
     public ref Vector OutTangentLocal
     {
         get
         {
-            if (_OutTangentLocalOffset == -1) _OutTangentLocalOffset = Schema.GetOffset(0x14F50D79788EFFFB);
-            return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset);
+            return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset.Value);
         }
     }
-    private static nint _StrParentPathUniqueIDOffset = -1;
+    private static readonly LazySchema _StrParentPathUniqueIDOffset = new(0x14F50D79A24D6799);
 
     public string StrParentPathUniqueID
     {
         get
         {
-            if (_StrParentPathUniqueIDOffset == -1) _StrParentPathUniqueIDOffset = Schema.GetOffset(0x14F50D79A24D6799);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrParentPathUniqueIDOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrParentPathUniqueIDOffset.Value));
         }
         set
         {
-            if (_StrParentPathUniqueIDOffset == -1) _StrParentPathUniqueIDOffset = Schema.GetOffset(0x14F50D79A24D6799);
-            Schema.SetCUtlString(_Handle, _StrParentPathUniqueIDOffset, value);
+            Schema.SetCUtlString(_Handle, _StrParentPathUniqueIDOffset.Value, value);
         }
     }
-    private static nint _StrPathNodeParameterOffset = -1;
+    private static readonly LazySchema _StrPathNodeParameterOffset = new(0x14F50D79D2ECB156);
 
     public string StrPathNodeParameter
     {
         get
         {
-            if (_StrPathNodeParameterOffset == -1) _StrPathNodeParameterOffset = Schema.GetOffset(0x14F50D79D2ECB156);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPathNodeParameterOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPathNodeParameterOffset.Value));
         }
         set
         {
-            if (_StrPathNodeParameterOffset == -1) _StrPathNodeParameterOffset = Schema.GetOffset(0x14F50D79D2ECB156);
-            Schema.SetCUtlString(_Handle, _StrPathNodeParameterOffset, value);
+            Schema.SetCUtlString(_Handle, _StrPathNodeParameterOffset.Value, value);
         }
     }
-    private static nint _XWSPrevParentOffset = -1;
+    private static readonly LazySchema _XWSPrevParentOffset = new(0x14F50D792AEC980C);
 
     public ref CTransform XWSPrevParent
     {
         get
         {
-            if (_XWSPrevParentOffset == -1) _XWSPrevParentOffset = Schema.GetOffset(0x14F50D792AEC980C);
-            return ref _Handle.AsRef<CTransform>(_XWSPrevParentOffset);
+            return ref _Handle.AsRef<CTransform>(_XWSPrevParentOffset.Value);
         }
     }
-    private static nint _PathOffset = -1;
+    private static readonly LazySchema _PathOffset = new(0x14F50D79745BC3C0);
 
     public ref CHandle<CPathWithDynamicNodes> Path
     {
         get
         {
-            if (_PathOffset == -1) _PathOffset = Schema.GetOffset(0x14F50D79745BC3C0);
-            return ref _Handle.AsRef<CHandle<CPathWithDynamicNodes>>(_PathOffset);
+            return ref _Handle.AsRef<CHandle<CPathWithDynamicNodes>>(_PathOffset.Value);
         }
     }
 

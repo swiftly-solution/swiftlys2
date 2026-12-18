@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_FuncTrackTrainImpl : C_BaseModelEntityImpl, C_FuncTrack
 {
     public C_FuncTrackTrainImpl(nint handle) : base(handle) { }
 
-    private static nint _LongAxisOffset = -1;
+    private static readonly LazySchema _LongAxisOffset = new(0x5640726DE6D8F0A);
 
     public ref int LongAxis
     {
         get
         {
-            if (_LongAxisOffset == -1) _LongAxisOffset = Schema.GetOffset(0x5640726DE6D8F0A);
-            return ref _Handle.AsRef<int>(_LongAxisOffset);
+            return ref _Handle.AsRef<int>(_LongAxisOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x56407265ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x56407265ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _LineLengthOffset = -1;
+    private static readonly LazySchema _LineLengthOffset = new(0x564072608A049AD);
 
     public ref float LineLength
     {
         get
         {
-            if (_LineLengthOffset == -1) _LineLengthOffset = Schema.GetOffset(0x564072608A049AD);
-            return ref _Handle.AsRef<float>(_LineLengthOffset);
+            return ref _Handle.AsRef<float>(_LineLengthOffset.Value);
         }
     }
 

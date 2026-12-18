@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,110 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
 {
     public CSosGroupActionSoundeventMinMaxValuesSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _StrQueryPublicFieldNameOffset = -1;
+    private static readonly LazySchema _StrQueryPublicFieldNameOffset = new(0xDC3C5E1C40839714);
 
     public string StrQueryPublicFieldName
     {
         get
         {
-            if (_StrQueryPublicFieldNameOffset == -1) _StrQueryPublicFieldNameOffset = Schema.GetOffset(0xDC3C5E1C40839714);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrQueryPublicFieldNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrQueryPublicFieldNameOffset.Value));
         }
         set
         {
-            if (_StrQueryPublicFieldNameOffset == -1) _StrQueryPublicFieldNameOffset = Schema.GetOffset(0xDC3C5E1C40839714);
-            Schema.SetCUtlString(_Handle, _StrQueryPublicFieldNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrQueryPublicFieldNameOffset.Value, value);
         }
     }
-    private static nint _StrDelayPublicFieldNameOffset = -1;
+    private static readonly LazySchema _StrDelayPublicFieldNameOffset = new(0xDC3C5E1CC2E1170D);
 
     public string StrDelayPublicFieldName
     {
         get
         {
-            if (_StrDelayPublicFieldNameOffset == -1) _StrDelayPublicFieldNameOffset = Schema.GetOffset(0xDC3C5E1CC2E1170D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDelayPublicFieldNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrDelayPublicFieldNameOffset.Value));
         }
         set
         {
-            if (_StrDelayPublicFieldNameOffset == -1) _StrDelayPublicFieldNameOffset = Schema.GetOffset(0xDC3C5E1CC2E1170D);
-            Schema.SetCUtlString(_Handle, _StrDelayPublicFieldNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrDelayPublicFieldNameOffset.Value, value);
         }
     }
-    private static nint _ExcludeStoppedSoundsOffset = -1;
+    private static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0xDC3C5E1C1BDF6FB6);
 
     public ref bool ExcludeStoppedSounds
     {
         get
         {
-            if (_ExcludeStoppedSoundsOffset == -1) _ExcludeStoppedSoundsOffset = Schema.GetOffset(0xDC3C5E1C1BDF6FB6);
-            return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset);
+            return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset.Value);
         }
     }
-    private static nint _ExcludeDelayedSoundsOffset = -1;
+    private static readonly LazySchema _ExcludeDelayedSoundsOffset = new(0xDC3C5E1CA849B37D);
 
     public ref bool ExcludeDelayedSounds
     {
         get
         {
-            if (_ExcludeDelayedSoundsOffset == -1) _ExcludeDelayedSoundsOffset = Schema.GetOffset(0xDC3C5E1CA849B37D);
-            return ref _Handle.AsRef<bool>(_ExcludeDelayedSoundsOffset);
+            return ref _Handle.AsRef<bool>(_ExcludeDelayedSoundsOffset.Value);
         }
     }
-    private static nint _ExcludeSoundsBelowThresholdOffset = -1;
+    private static readonly LazySchema _ExcludeSoundsBelowThresholdOffset = new(0xDC3C5E1CBEF10829);
 
     public ref bool ExcludeSoundsBelowThreshold
     {
         get
         {
-            if (_ExcludeSoundsBelowThresholdOffset == -1) _ExcludeSoundsBelowThresholdOffset = Schema.GetOffset(0xDC3C5E1CBEF10829);
-            return ref _Handle.AsRef<bool>(_ExcludeSoundsBelowThresholdOffset);
+            return ref _Handle.AsRef<bool>(_ExcludeSoundsBelowThresholdOffset.Value);
         }
     }
-    private static nint _ExcludeSoundsMinThresholdValueOffset = -1;
+    private static readonly LazySchema _ExcludeSoundsMinThresholdValueOffset = new(0xDC3C5E1CBAF64DF9);
 
     public ref float ExcludeSoundsMinThresholdValue
     {
         get
         {
-            if (_ExcludeSoundsMinThresholdValueOffset == -1) _ExcludeSoundsMinThresholdValueOffset = Schema.GetOffset(0xDC3C5E1CBAF64DF9);
-            return ref _Handle.AsRef<float>(_ExcludeSoundsMinThresholdValueOffset);
+            return ref _Handle.AsRef<float>(_ExcludeSoundsMinThresholdValueOffset.Value);
         }
     }
-    private static nint _ExcludSoundsAboveThresholdOffset = -1;
+    private static readonly LazySchema _ExcludSoundsAboveThresholdOffset = new(0xDC3C5E1CBD2BDEAE);
 
     public ref bool ExcludSoundsAboveThreshold
     {
         get
         {
-            if (_ExcludSoundsAboveThresholdOffset == -1) _ExcludSoundsAboveThresholdOffset = Schema.GetOffset(0xDC3C5E1CBD2BDEAE);
-            return ref _Handle.AsRef<bool>(_ExcludSoundsAboveThresholdOffset);
+            return ref _Handle.AsRef<bool>(_ExcludSoundsAboveThresholdOffset.Value);
         }
     }
-    private static nint _ExcludeSoundsMaxThresholdValueOffset = -1;
+    private static readonly LazySchema _ExcludeSoundsMaxThresholdValueOffset = new(0xDC3C5E1C67D717C7);
 
     public ref float ExcludeSoundsMaxThresholdValue
     {
         get
         {
-            if (_ExcludeSoundsMaxThresholdValueOffset == -1) _ExcludeSoundsMaxThresholdValueOffset = Schema.GetOffset(0xDC3C5E1C67D717C7);
-            return ref _Handle.AsRef<float>(_ExcludeSoundsMaxThresholdValueOffset);
+            return ref _Handle.AsRef<float>(_ExcludeSoundsMaxThresholdValueOffset.Value);
         }
     }
-    private static nint _StrMinValueNameOffset = -1;
+    private static readonly LazySchema _StrMinValueNameOffset = new(0xDC3C5E1CCF654B06);
 
     public string StrMinValueName
     {
         get
         {
-            if (_StrMinValueNameOffset == -1) _StrMinValueNameOffset = Schema.GetOffset(0xDC3C5E1CCF654B06);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMinValueNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMinValueNameOffset.Value));
         }
         set
         {
-            if (_StrMinValueNameOffset == -1) _StrMinValueNameOffset = Schema.GetOffset(0xDC3C5E1CCF654B06);
-            Schema.SetCUtlString(_Handle, _StrMinValueNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMinValueNameOffset.Value, value);
         }
     }
-    private static nint _StrMaxValueNameOffset = -1;
+    private static readonly LazySchema _StrMaxValueNameOffset = new(0xDC3C5E1CEF3A2D5C);
 
     public string StrMaxValueName
     {
         get
         {
-            if (_StrMaxValueNameOffset == -1) _StrMaxValueNameOffset = Schema.GetOffset(0xDC3C5E1CEF3A2D5C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMaxValueNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMaxValueNameOffset.Value));
         }
         set
         {
-            if (_StrMaxValueNameOffset == -1) _StrMaxValueNameOffset = Schema.GetOffset(0xDC3C5E1CEF3A2D5C);
-            Schema.SetCUtlString(_Handle, _StrMaxValueNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMaxValueNameOffset.Value, value);
         }
     }
 

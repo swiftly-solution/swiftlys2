@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,439 +17,399 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
 {
     public C_RopeKeyframeImpl(nint handle) : base(handle) { }
 
-    private static nint _LinksTouchingSomethingOffset = -1;
+    private static readonly LazySchema _LinksTouchingSomethingOffset = new(0x831E8EF7E627DDE1);
     private SchemaUntypedField? _LinksTouchingSomethingInstance;
 
     public SchemaUntypedField LinksTouchingSomething
     {
         get
         {
-            if (_LinksTouchingSomethingOffset == -1) _LinksTouchingSomethingOffset = Schema.GetOffset(0x831E8EF7E627DDE1);
             var instance = _LinksTouchingSomethingInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LinksTouchingSomethingOffset);
+            instance.DangerousSetHandle(_Handle + _LinksTouchingSomethingOffset.Value);
             return instance;
         }
     }
-    private static nint _LinksTouchingSomething1Offset = -1;
+    private static readonly LazySchema _LinksTouchingSomething1Offset = new(0x831E8EF7EFC776C5);
 
     public ref int LinksTouchingSomething1
     {
         get
         {
-            if (_LinksTouchingSomething1Offset == -1) _LinksTouchingSomething1Offset = Schema.GetOffset(0x831E8EF7EFC776C5);
-            return ref _Handle.AsRef<int>(_LinksTouchingSomething1Offset);
+            return ref _Handle.AsRef<int>(_LinksTouchingSomething1Offset.Value);
         }
     }
-    private static nint _ApplyWindOffset = -1;
+    private static readonly LazySchema _ApplyWindOffset = new(0x831E8EF71F8A2A6D);
 
     public ref bool ApplyWind
     {
         get
         {
-            if (_ApplyWindOffset == -1) _ApplyWindOffset = Schema.GetOffset(0x831E8EF71F8A2A6D);
-            return ref _Handle.AsRef<bool>(_ApplyWindOffset);
+            return ref _Handle.AsRef<bool>(_ApplyWindOffset.Value);
         }
     }
-    private static nint _PrevLockedPointsOffset = -1;
+    private static readonly LazySchema _PrevLockedPointsOffset = new(0x831E8EF7D834BA3D);
 
     public ref int PrevLockedPoints
     {
         get
         {
-            if (_PrevLockedPointsOffset == -1) _PrevLockedPointsOffset = Schema.GetOffset(0x831E8EF7D834BA3D);
-            return ref _Handle.AsRef<int>(_PrevLockedPointsOffset);
+            return ref _Handle.AsRef<int>(_PrevLockedPointsOffset.Value);
         }
     }
-    private static nint _ForcePointMoveCounterOffset = -1;
+    private static readonly LazySchema _ForcePointMoveCounterOffset = new(0x831E8EF729920626);
 
     public ref int ForcePointMoveCounter
     {
         get
         {
-            if (_ForcePointMoveCounterOffset == -1) _ForcePointMoveCounterOffset = Schema.GetOffset(0x831E8EF729920626);
-            return ref _Handle.AsRef<int>(_ForcePointMoveCounterOffset);
+            return ref _Handle.AsRef<int>(_ForcePointMoveCounterOffset.Value);
         }
     }
-    private static nint _PrevEndPointPosOffset = -1;
+    private static readonly LazySchema _PrevEndPointPosOffset = new(0x831E8EF7A90B7A95);
     private SchemaFixedArray<bool>? _PrevEndPointPosInstance;
 
     public ISchemaFixedArray<bool> PrevEndPointPos
     {
         get
         {
-            if (_PrevEndPointPosOffset == -1) _PrevEndPointPosOffset = Schema.GetOffset(0x831E8EF7A90B7A95);
             var instance = _PrevEndPointPosInstance ??= new SchemaFixedArray<bool>(0, 0x831E8EF7A90B7A95, 2, 1, 1);
-            instance.DangerousSetHandle(_Handle + _PrevEndPointPosOffset);
+            instance.DangerousSetHandle(_Handle + _PrevEndPointPosOffset.Value);
             return instance;
         }
     }
-    private static nint _PrevEndPointPos2Offset = -1;
+    private static readonly LazySchema _PrevEndPointPos2Offset = new(0x831E8EF717686869);
     private SchemaFixedArray<Vector>? _PrevEndPointPos2Instance;
 
     public ISchemaFixedArray<Vector> PrevEndPointPos2
     {
         get
         {
-            if (_PrevEndPointPos2Offset == -1) _PrevEndPointPos2Offset = Schema.GetOffset(0x831E8EF717686869);
             var instance = _PrevEndPointPos2Instance ??= new SchemaFixedArray<Vector>(0, 0x831E8EF717686869, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _PrevEndPointPos2Offset);
+            instance.DangerousSetHandle(_Handle + _PrevEndPointPos2Offset.Value);
             return instance;
         }
     }
-    private static nint _CurScrollOffset = -1;
+    private static readonly LazySchema _CurScrollOffset = new(0x831E8EF7945F115A);
 
     public ref float CurScroll
     {
         get
         {
-            if (_CurScrollOffset == -1) _CurScrollOffset = Schema.GetOffset(0x831E8EF7945F115A);
-            return ref _Handle.AsRef<float>(_CurScrollOffset);
+            return ref _Handle.AsRef<float>(_CurScrollOffset.Value);
         }
     }
-    private static nint _ScrollSpeedOffset = -1;
+    private static readonly LazySchema _ScrollSpeedOffset = new(0x831E8EF7448C9F71);
 
     public ref float ScrollSpeed
     {
         get
         {
-            if (_ScrollSpeedOffset == -1) _ScrollSpeedOffset = Schema.GetOffset(0x831E8EF7448C9F71);
-            return ref _Handle.AsRef<float>(_ScrollSpeedOffset);
+            return ref _Handle.AsRef<float>(_ScrollSpeedOffset.Value);
         }
     }
-    private static nint _RopeFlagsOffset = -1;
+    private static readonly LazySchema _RopeFlagsOffset = new(0x831E8EF72EF994F4);
 
     public ref ushort RopeFlags
     {
         get
         {
-            if (_RopeFlagsOffset == -1) _RopeFlagsOffset = Schema.GetOffset(0x831E8EF72EF994F4);
-            return ref _Handle.AsRef<ushort>(_RopeFlagsOffset);
+            return ref _Handle.AsRef<ushort>(_RopeFlagsOffset.Value);
         }
     }
-    private static nint _RopeMaterialModelIndexOffset = -1;
+    private static readonly LazySchema _RopeMaterialModelIndexOffset = new(0x831E8EF7831DE452);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> RopeMaterialModelIndex
     {
         get
         {
-            if (_RopeMaterialModelIndexOffset == -1) _RopeMaterialModelIndexOffset = Schema.GetOffset(0x831E8EF7831DE452);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_RopeMaterialModelIndexOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_RopeMaterialModelIndexOffset.Value);
         }
     }
-    private static nint _SegmentsOffset = -1;
+    private static readonly LazySchema _SegmentsOffset = new(0x831E8EF74878E17B);
 
     public ref byte Segments
     {
         get
         {
-            if (_SegmentsOffset == -1) _SegmentsOffset = Schema.GetOffset(0x831E8EF74878E17B);
-            return ref _Handle.AsRef<byte>(_SegmentsOffset);
+            return ref _Handle.AsRef<byte>(_SegmentsOffset.Value);
         }
     }
-    private static nint _StartPointOffset = -1;
+    private static readonly LazySchema _StartPointOffset = new(0x831E8EF7CCE549A9);
 
     public ref CHandle<C_BaseEntity> StartPoint
     {
         get
         {
-            if (_StartPointOffset == -1) _StartPointOffset = Schema.GetOffset(0x831E8EF7CCE549A9);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_StartPointOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_StartPointOffset.Value);
         }
     }
-    private static nint _EndPointOffset = -1;
+    private static readonly LazySchema _EndPointOffset = new(0x831E8EF75E8C8D3A);
 
     public ref CHandle<C_BaseEntity> EndPoint
     {
         get
         {
-            if (_EndPointOffset == -1) _EndPointOffset = Schema.GetOffset(0x831E8EF75E8C8D3A);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EndPointOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EndPointOffset.Value);
         }
     }
-    private static nint _StartAttachmentOffset = -1;
+    private static readonly LazySchema _StartAttachmentOffset = new(0x831E8EF71022E6F5);
     private AttachmentHandle_tImpl? _StartAttachmentInstance;
 
     public AttachmentHandle_t StartAttachment
     {
         get
         {
-            if (_StartAttachmentOffset == -1) _StartAttachmentOffset = Schema.GetOffset(0x831E8EF71022E6F5);
             var instance = _StartAttachmentInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartAttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _StartAttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _EndAttachmentOffset = -1;
+    private static readonly LazySchema _EndAttachmentOffset = new(0x831E8EF7D537713C);
     private AttachmentHandle_tImpl? _EndAttachmentInstance;
 
     public AttachmentHandle_t EndAttachment
     {
         get
         {
-            if (_EndAttachmentOffset == -1) _EndAttachmentOffset = Schema.GetOffset(0x831E8EF7D537713C);
             var instance = _EndAttachmentInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndAttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _EndAttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _SubdivOffset = -1;
+    private static readonly LazySchema _SubdivOffset = new(0x831E8EF7785F10D8);
 
     public ref byte Subdiv
     {
         get
         {
-            if (_SubdivOffset == -1) _SubdivOffset = Schema.GetOffset(0x831E8EF7785F10D8);
-            return ref _Handle.AsRef<byte>(_SubdivOffset);
+            return ref _Handle.AsRef<byte>(_SubdivOffset.Value);
         }
     }
-    private static nint _RopeLengthOffset = -1;
+    private static readonly LazySchema _RopeLengthOffset = new(0x831E8EF7C27FC78D);
 
     public ref short RopeLength
     {
         get
         {
-            if (_RopeLengthOffset == -1) _RopeLengthOffset = Schema.GetOffset(0x831E8EF7C27FC78D);
-            return ref _Handle.AsRef<short>(_RopeLengthOffset);
+            return ref _Handle.AsRef<short>(_RopeLengthOffset.Value);
         }
     }
-    private static nint _SlackOffset = -1;
+    private static readonly LazySchema _SlackOffset = new(0x831E8EF784ECDEA7);
 
     public ref short Slack
     {
         get
         {
-            if (_SlackOffset == -1) _SlackOffset = Schema.GetOffset(0x831E8EF784ECDEA7);
-            return ref _Handle.AsRef<short>(_SlackOffset);
+            return ref _Handle.AsRef<short>(_SlackOffset.Value);
         }
     }
-    private static nint _TextureScaleOffset = -1;
+    private static readonly LazySchema _TextureScaleOffset = new(0x831E8EF7A14A014E);
 
     public ref float TextureScale
     {
         get
         {
-            if (_TextureScaleOffset == -1) _TextureScaleOffset = Schema.GetOffset(0x831E8EF7A14A014E);
-            return ref _Handle.AsRef<float>(_TextureScaleOffset);
+            return ref _Handle.AsRef<float>(_TextureScaleOffset.Value);
         }
     }
-    private static nint _LockedPointsOffset = -1;
+    private static readonly LazySchema _LockedPointsOffset = new(0x831E8EF7CE6446D4);
 
     public ref byte LockedPoints
     {
         get
         {
-            if (_LockedPointsOffset == -1) _LockedPointsOffset = Schema.GetOffset(0x831E8EF7CE6446D4);
-            return ref _Handle.AsRef<byte>(_LockedPointsOffset);
+            return ref _Handle.AsRef<byte>(_LockedPointsOffset.Value);
         }
     }
-    private static nint _ChangeCountOffset = -1;
+    private static readonly LazySchema _ChangeCountOffset = new(0x831E8EF7167C12A8);
 
     public ref byte ChangeCount
     {
         get
         {
-            if (_ChangeCountOffset == -1) _ChangeCountOffset = Schema.GetOffset(0x831E8EF7167C12A8);
-            return ref _Handle.AsRef<byte>(_ChangeCountOffset);
+            return ref _Handle.AsRef<byte>(_ChangeCountOffset.Value);
         }
     }
-    private static nint _WidthOffset = -1;
+    private static readonly LazySchema _WidthOffset = new(0x831E8EF72FD9239F);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0x831E8EF72FD9239F);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _PhysicsDelegateOffset = -1;
+    private static readonly LazySchema _PhysicsDelegateOffset = new(0x831E8EF735892BF5);
     private C_RopeKeyframe__CPhysicsDelegateImpl? _PhysicsDelegateInstance;
 
     public C_RopeKeyframe__CPhysicsDelegate PhysicsDelegate
     {
         get
         {
-            if (_PhysicsDelegateOffset == -1) _PhysicsDelegateOffset = Schema.GetOffset(0x831E8EF735892BF5);
             var instance = _PhysicsDelegateInstance ??= new C_RopeKeyframe__CPhysicsDelegateImpl(0);
-            instance.DangerousSetHandle(_Handle + _PhysicsDelegateOffset);
+            instance.DangerousSetHandle(_Handle + _PhysicsDelegateOffset.Value);
             return instance;
         }
     }
-    private static nint _MaterialOffset = -1;
+    private static readonly LazySchema _MaterialOffset = new(0x831E8EF7888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
         get
         {
-            if (_MaterialOffset == -1) _MaterialOffset = Schema.GetOffset(0x831E8EF7888CE42E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static nint _TextureHeightOffset = -1;
+    private static readonly LazySchema _TextureHeightOffset = new(0x831E8EF76982C8A7);
 
     public ref int TextureHeight
     {
         get
         {
-            if (_TextureHeightOffset == -1) _TextureHeightOffset = Schema.GetOffset(0x831E8EF76982C8A7);
-            return ref _Handle.AsRef<int>(_TextureHeightOffset);
+            return ref _Handle.AsRef<int>(_TextureHeightOffset.Value);
         }
     }
-    private static nint _ImpulseOffset = -1;
+    private static readonly LazySchema _ImpulseOffset = new(0x831E8EF7D205FB34);
 
     public ref Vector Impulse
     {
         get
         {
-            if (_ImpulseOffset == -1) _ImpulseOffset = Schema.GetOffset(0x831E8EF7D205FB34);
-            return ref _Handle.AsRef<Vector>(_ImpulseOffset);
+            return ref _Handle.AsRef<Vector>(_ImpulseOffset.Value);
         }
     }
-    private static nint _PreviousImpulseOffset = -1;
+    private static readonly LazySchema _PreviousImpulseOffset = new(0x831E8EF79B5D625B);
 
     public ref Vector PreviousImpulse
     {
         get
         {
-            if (_PreviousImpulseOffset == -1) _PreviousImpulseOffset = Schema.GetOffset(0x831E8EF79B5D625B);
-            return ref _Handle.AsRef<Vector>(_PreviousImpulseOffset);
+            return ref _Handle.AsRef<Vector>(_PreviousImpulseOffset.Value);
         }
     }
-    private static nint _CurrentGustTimerOffset = -1;
+    private static readonly LazySchema _CurrentGustTimerOffset = new(0x831E8EF72306BB3C);
 
     public ref float CurrentGustTimer
     {
         get
         {
-            if (_CurrentGustTimerOffset == -1) _CurrentGustTimerOffset = Schema.GetOffset(0x831E8EF72306BB3C);
-            return ref _Handle.AsRef<float>(_CurrentGustTimerOffset);
+            return ref _Handle.AsRef<float>(_CurrentGustTimerOffset.Value);
         }
     }
-    private static nint _CurrentGustLifetimeOffset = -1;
+    private static readonly LazySchema _CurrentGustLifetimeOffset = new(0x831E8EF71744F3CC);
 
     public ref float CurrentGustLifetime
     {
         get
         {
-            if (_CurrentGustLifetimeOffset == -1) _CurrentGustLifetimeOffset = Schema.GetOffset(0x831E8EF71744F3CC);
-            return ref _Handle.AsRef<float>(_CurrentGustLifetimeOffset);
+            return ref _Handle.AsRef<float>(_CurrentGustLifetimeOffset.Value);
         }
     }
-    private static nint _TimeToNextGustOffset = -1;
+    private static readonly LazySchema _TimeToNextGustOffset = new(0x831E8EF7A17D05F1);
 
     public ref float TimeToNextGust
     {
         get
         {
-            if (_TimeToNextGustOffset == -1) _TimeToNextGustOffset = Schema.GetOffset(0x831E8EF7A17D05F1);
-            return ref _Handle.AsRef<float>(_TimeToNextGustOffset);
+            return ref _Handle.AsRef<float>(_TimeToNextGustOffset.Value);
         }
     }
-    private static nint _WindDirOffset = -1;
+    private static readonly LazySchema _WindDirOffset = new(0x831E8EF74BD3B852);
 
     public ref Vector WindDir
     {
         get
         {
-            if (_WindDirOffset == -1) _WindDirOffset = Schema.GetOffset(0x831E8EF74BD3B852);
-            return ref _Handle.AsRef<Vector>(_WindDirOffset);
+            return ref _Handle.AsRef<Vector>(_WindDirOffset.Value);
         }
     }
-    private static nint _ColorModOffset = -1;
+    private static readonly LazySchema _ColorModOffset = new(0x831E8EF70D8D56F0);
 
     public ref Vector ColorMod
     {
         get
         {
-            if (_ColorModOffset == -1) _ColorModOffset = Schema.GetOffset(0x831E8EF70D8D56F0);
-            return ref _Handle.AsRef<Vector>(_ColorModOffset);
+            return ref _Handle.AsRef<Vector>(_ColorModOffset.Value);
         }
     }
-    private static nint _CachedEndPointAttachmentPosOffset = -1;
+    private static readonly LazySchema _CachedEndPointAttachmentPosOffset = new(0x831E8EF7D96E3197);
     private SchemaFixedArray<Vector>? _CachedEndPointAttachmentPosInstance;
 
     public ISchemaFixedArray<Vector> CachedEndPointAttachmentPos
     {
         get
         {
-            if (_CachedEndPointAttachmentPosOffset == -1) _CachedEndPointAttachmentPosOffset = Schema.GetOffset(0x831E8EF7D96E3197);
             var instance = _CachedEndPointAttachmentPosInstance ??= new SchemaFixedArray<Vector>(0, 0x831E8EF7D96E3197, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentPosOffset);
+            instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentPosOffset.Value);
             return instance;
         }
     }
-    private static nint _CachedEndPointAttachmentAngleOffset = -1;
+    private static readonly LazySchema _CachedEndPointAttachmentAngleOffset = new(0x831E8EF7ED46DE1E);
     private SchemaFixedArray<QAngle>? _CachedEndPointAttachmentAngleInstance;
 
     public ISchemaFixedArray<QAngle> CachedEndPointAttachmentAngle
     {
         get
         {
-            if (_CachedEndPointAttachmentAngleOffset == -1) _CachedEndPointAttachmentAngleOffset = Schema.GetOffset(0x831E8EF7ED46DE1E);
             var instance = _CachedEndPointAttachmentAngleInstance ??= new SchemaFixedArray<QAngle>(0, 0x831E8EF7ED46DE1E, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentAngleOffset);
+            instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentAngleOffset.Value);
             return instance;
         }
     }
-    private static nint _ConstrainBetweenEndpointsOffset = -1;
+    private static readonly LazySchema _ConstrainBetweenEndpointsOffset = new(0x831E8EF705033E3C);
 
     public ref bool ConstrainBetweenEndpoints
     {
         get
         {
-            if (_ConstrainBetweenEndpointsOffset == -1) _ConstrainBetweenEndpointsOffset = Schema.GetOffset(0x831E8EF705033E3C);
-            return ref _Handle.AsRef<bool>(_ConstrainBetweenEndpointsOffset);
+            return ref _Handle.AsRef<bool>(_ConstrainBetweenEndpointsOffset.Value);
         }
     }
-    private static nint _EndPointAttachmentPositionsDirtyOffset = -1;
+    private static readonly LazySchema _EndPointAttachmentPositionsDirtyOffset = new(0x831E8EF73755EBDD);
     private SchemaUntypedField? _EndPointAttachmentPositionsDirtyInstance;
 
     public SchemaUntypedField EndPointAttachmentPositionsDirty
     {
         get
         {
-            if (_EndPointAttachmentPositionsDirtyOffset == -1) _EndPointAttachmentPositionsDirtyOffset = Schema.GetOffset(0x831E8EF73755EBDD);
             var instance = _EndPointAttachmentPositionsDirtyInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _EndPointAttachmentPositionsDirtyOffset);
+            instance.DangerousSetHandle(_Handle + _EndPointAttachmentPositionsDirtyOffset.Value);
             return instance;
         }
     }
-    private static nint _EndPointAttachmentAnglesDirtyOffset = -1;
+    private static readonly LazySchema _EndPointAttachmentAnglesDirtyOffset = new(0x831E8EF76022CA9B);
     private SchemaUntypedField? _EndPointAttachmentAnglesDirtyInstance;
 
     public SchemaUntypedField EndPointAttachmentAnglesDirty
     {
         get
         {
-            if (_EndPointAttachmentAnglesDirtyOffset == -1) _EndPointAttachmentAnglesDirtyOffset = Schema.GetOffset(0x831E8EF76022CA9B);
             var instance = _EndPointAttachmentAnglesDirtyInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _EndPointAttachmentAnglesDirtyOffset);
+            instance.DangerousSetHandle(_Handle + _EndPointAttachmentAnglesDirtyOffset.Value);
             return instance;
         }
     }
-    private static nint _NewDataThisFrameOffset = -1;
+    private static readonly LazySchema _NewDataThisFrameOffset = new(0x831E8EF72E844916);
     private SchemaUntypedField? _NewDataThisFrameInstance;
 
     public SchemaUntypedField NewDataThisFrame
     {
         get
         {
-            if (_NewDataThisFrameOffset == -1) _NewDataThisFrameOffset = Schema.GetOffset(0x831E8EF72E844916);
             var instance = _NewDataThisFrameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NewDataThisFrameOffset);
+            instance.DangerousSetHandle(_Handle + _NewDataThisFrameOffset.Value);
             return instance;
         }
     }
-    private static nint _PhysicsInittedOffset = -1;
+    private static readonly LazySchema _PhysicsInittedOffset = new(0x831E8EF7E2042F45);
     private SchemaUntypedField? _PhysicsInittedInstance;
 
     public SchemaUntypedField PhysicsInitted
     {
         get
         {
-            if (_PhysicsInittedOffset == -1) _PhysicsInittedOffset = Schema.GetOffset(0x831E8EF7E2042F45);
             var instance = _PhysicsInittedInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PhysicsInittedOffset);
+            instance.DangerousSetHandle(_Handle + _PhysicsInittedOffset.Value);
             return instance;
         }
     }

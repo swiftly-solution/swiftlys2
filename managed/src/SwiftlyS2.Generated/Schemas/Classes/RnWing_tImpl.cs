@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class RnWing_tImpl : SchemaClass, RnWing_t
 {
     public RnWing_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IndexOffset = -1;
+    private static readonly LazySchema _IndexOffset = new(0xED8A9D45B73DBE67);
     private SchemaFixedArray<int>? _IndexInstance;
 
     public ISchemaFixedArray<int> Index
     {
         get
         {
-            if (_IndexOffset == -1) _IndexOffset = Schema.GetOffset(0xED8A9D45B73DBE67);
             var instance = _IndexInstance ??= new SchemaFixedArray<int>(0, 0xED8A9D45B73DBE67, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _IndexOffset);
+            instance.DangerousSetHandle(_Handle + _IndexOffset.Value);
             return instance;
         }
     }

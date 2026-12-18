@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,55 +17,50 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
 {
     public KeyGroup_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CenterNoteOffset = -1;
+    private static readonly LazySchema _CenterNoteOffset = new(0xE9753CBC85B57A1C);
 
     public ref byte CenterNote
     {
         get
         {
-            if (_CenterNoteOffset == -1) _CenterNoteOffset = Schema.GetOffset(0xE9753CBC85B57A1C);
-            return ref _Handle.AsRef<byte>(_CenterNoteOffset);
+            return ref _Handle.AsRef<byte>(_CenterNoteOffset.Value);
         }
     }
-    private static nint _MinNoteOffset = -1;
+    private static readonly LazySchema _MinNoteOffset = new(0xE9753CBC268911CB);
 
     public ref byte MinNote
     {
         get
         {
-            if (_MinNoteOffset == -1) _MinNoteOffset = Schema.GetOffset(0xE9753CBC268911CB);
-            return ref _Handle.AsRef<byte>(_MinNoteOffset);
+            return ref _Handle.AsRef<byte>(_MinNoteOffset.Value);
         }
     }
-    private static nint _MaxNoteOffset = -1;
+    private static readonly LazySchema _MaxNoteOffset = new(0xE9753CBC79A4158D);
 
     public ref byte MaxNote
     {
         get
         {
-            if (_MaxNoteOffset == -1) _MaxNoteOffset = Schema.GetOffset(0xE9753CBC79A4158D);
-            return ref _Handle.AsRef<byte>(_MaxNoteOffset);
+            return ref _Handle.AsRef<byte>(_MaxNoteOffset.Value);
         }
     }
-    private static nint _NumVelocityZonesOffset = -1;
+    private static readonly LazySchema _NumVelocityZonesOffset = new(0xE9753CBC47D13CE7);
 
     public ref byte NumVelocityZones
     {
         get
         {
-            if (_NumVelocityZonesOffset == -1) _NumVelocityZonesOffset = Schema.GetOffset(0xE9753CBC47D13CE7);
-            return ref _Handle.AsRef<byte>(_NumVelocityZonesOffset);
+            return ref _Handle.AsRef<byte>(_NumVelocityZonesOffset.Value);
         }
     }
-    private static nint _VelocityZonesOffset = -1;
+    private static readonly LazySchema _VelocityZonesOffset = new(0xE9753CBCCDE38D17);
     private VelocityZone_tImpl? _VelocityZonesInstance;
 
     public VelocityZone_t? VelocityZones
     {
         get
         {
-            if (_VelocityZonesOffset == -1) _VelocityZonesOffset = Schema.GetOffset(0xE9753CBCCDE38D17);
-            var ptr = _Handle.Read<nint>(_VelocityZonesOffset);
+            var ptr = _Handle.Read<nint>(_VelocityZonesOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _VelocityZonesInstance ??= new VelocityZone_tImpl(0);
             instance.DangerousSetHandle(ptr);

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,80 +17,73 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
 {
     public CMeshletDescriptorImpl(nint handle) : base(handle) { }
 
-    private static nint _PackedAABBOffset = -1;
+    private static readonly LazySchema _PackedAABBOffset = new(0xAF93495D8D638233);
     private PackedAABB_tImpl? _PackedAABBInstance;
 
     public PackedAABB_t PackedAABB
     {
         get
         {
-            if (_PackedAABBOffset == -1) _PackedAABBOffset = Schema.GetOffset(0xAF93495D8D638233);
             var instance = _PackedAABBInstance ??= new PackedAABB_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PackedAABBOffset);
+            instance.DangerousSetHandle(_Handle + _PackedAABBOffset.Value);
             return instance;
         }
     }
-    private static nint _CullingDataOffset = -1;
+    private static readonly LazySchema _CullingDataOffset = new(0xAF93495DA6D54DC3);
     private CDrawCullingDataImpl? _CullingDataInstance;
 
     public CDrawCullingData CullingData
     {
         get
         {
-            if (_CullingDataOffset == -1) _CullingDataOffset = Schema.GetOffset(0xAF93495DA6D54DC3);
             var instance = _CullingDataInstance ??= new CDrawCullingDataImpl(0);
-            instance.DangerousSetHandle(_Handle + _CullingDataOffset);
+            instance.DangerousSetHandle(_Handle + _CullingDataOffset.Value);
             return instance;
         }
     }
-    private static nint _VertexOffsetOffset = -1;
+    private static readonly LazySchema _VertexOffsetOffset = new(0xAF93495DF1F6FC40);
 
     public ref uint VertexOffset
     {
         get
         {
-            if (_VertexOffsetOffset == -1) _VertexOffsetOffset = Schema.GetOffset(0xAF93495DF1F6FC40);
-            return ref _Handle.AsRef<uint>(_VertexOffsetOffset);
+            return ref _Handle.AsRef<uint>(_VertexOffsetOffset.Value);
         }
     }
-    private static nint _TriangleOffsetOffset = -1;
+    private static readonly LazySchema _TriangleOffsetOffset = new(0xAF93495DAFE22CE6);
 
     public ref uint TriangleOffset
     {
         get
         {
-            if (_TriangleOffsetOffset == -1) _TriangleOffsetOffset = Schema.GetOffset(0xAF93495DAFE22CE6);
-            return ref _Handle.AsRef<uint>(_TriangleOffsetOffset);
+            return ref _Handle.AsRef<uint>(_TriangleOffsetOffset.Value);
         }
     }
-    private static nint _VertexCountOffset = -1;
+    private static readonly LazySchema _VertexCountOffset = new(0xAF93495D12923E12);
 
     public ref byte VertexCount
     {
         get
         {
-            if (_VertexCountOffset == -1) _VertexCountOffset = Schema.GetOffset(0xAF93495D12923E12);
-            return ref _Handle.AsRef<byte>(_VertexCountOffset);
+            return ref _Handle.AsRef<byte>(_VertexCountOffset.Value);
         }
     }
-    private static nint _TriangleCountOffset = -1;
+    private static readonly LazySchema _TriangleCountOffset = new(0xAF93495D5E82E240);
 
     public ref byte TriangleCount
     {
         get
         {
-            if (_TriangleCountOffset == -1) _TriangleCountOffset = Schema.GetOffset(0xAF93495D5E82E240);
-            return ref _Handle.AsRef<byte>(_TriangleCountOffset);
+            return ref _Handle.AsRef<byte>(_TriangleCountOffset.Value);
         }
     }
-    private static nint _BoneIndexOffset = -1;
+    private static readonly LazySchema _BoneIndexOffset = new(0xAF93495D9F407B79);
 
     public ref ushort BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xAF93495D9F407B79);
-            return ref _Handle.AsRef<ushort>(_BoneIndexOffset);
+            return ref _Handle.AsRef<ushort>(_BoneIndexOffset.Value);
         }
     }
 

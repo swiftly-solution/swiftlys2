@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
 {
     public CMixPlateverbImpl(nint handle) : base(handle) { }
 
-    private static nint _PrefilterOffset = -1;
+    private static readonly LazySchema _PrefilterOffset = new(0xFCC7DD5DFAF1E06A);
 
     public ref float Prefilter
     {
         get
         {
-            if (_PrefilterOffset == -1) _PrefilterOffset = Schema.GetOffset(0xFCC7DD5DFAF1E06A);
-            return ref _Handle.AsRef<float>(_PrefilterOffset);
+            return ref _Handle.AsRef<float>(_PrefilterOffset.Value);
         }
     }
-    private static nint _InputDiffusion1Offset = -1;
+    private static readonly LazySchema _InputDiffusion1Offset = new(0xFCC7DD5D39884B67);
 
     public ref float InputDiffusion1
     {
         get
         {
-            if (_InputDiffusion1Offset == -1) _InputDiffusion1Offset = Schema.GetOffset(0xFCC7DD5D39884B67);
-            return ref _Handle.AsRef<float>(_InputDiffusion1Offset);
+            return ref _Handle.AsRef<float>(_InputDiffusion1Offset.Value);
         }
     }
-    private static nint _InputDiffusion2Offset = -1;
+    private static readonly LazySchema _InputDiffusion2Offset = new(0xFCC7DD5D3A884CFA);
 
     public ref float InputDiffusion2
     {
         get
         {
-            if (_InputDiffusion2Offset == -1) _InputDiffusion2Offset = Schema.GetOffset(0xFCC7DD5D3A884CFA);
-            return ref _Handle.AsRef<float>(_InputDiffusion2Offset);
+            return ref _Handle.AsRef<float>(_InputDiffusion2Offset.Value);
         }
     }
-    private static nint _DecayOffset = -1;
+    private static readonly LazySchema _DecayOffset = new(0xFCC7DD5DE24ABC67);
 
     public ref float Decay
     {
         get
         {
-            if (_DecayOffset == -1) _DecayOffset = Schema.GetOffset(0xFCC7DD5DE24ABC67);
-            return ref _Handle.AsRef<float>(_DecayOffset);
+            return ref _Handle.AsRef<float>(_DecayOffset.Value);
         }
     }
-    private static nint _DampOffset = -1;
+    private static readonly LazySchema _DampOffset = new(0xFCC7DD5D51CA5395);
 
     public ref float Damp
     {
         get
         {
-            if (_DampOffset == -1) _DampOffset = Schema.GetOffset(0xFCC7DD5D51CA5395);
-            return ref _Handle.AsRef<float>(_DampOffset);
+            return ref _Handle.AsRef<float>(_DampOffset.Value);
         }
     }
-    private static nint _FeedbackDiffusion1Offset = -1;
+    private static readonly LazySchema _FeedbackDiffusion1Offset = new(0xFCC7DD5DA53A60E2);
 
     public ref float FeedbackDiffusion1
     {
         get
         {
-            if (_FeedbackDiffusion1Offset == -1) _FeedbackDiffusion1Offset = Schema.GetOffset(0xFCC7DD5DA53A60E2);
-            return ref _Handle.AsRef<float>(_FeedbackDiffusion1Offset);
+            return ref _Handle.AsRef<float>(_FeedbackDiffusion1Offset.Value);
         }
     }
-    private static nint _FeedbackDiffusion2Offset = -1;
+    private static readonly LazySchema _FeedbackDiffusion2Offset = new(0xFCC7DD5DA43A5F4F);
 
     public ref float FeedbackDiffusion2
     {
         get
         {
-            if (_FeedbackDiffusion2Offset == -1) _FeedbackDiffusion2Offset = Schema.GetOffset(0xFCC7DD5DA43A5F4F);
-            return ref _Handle.AsRef<float>(_FeedbackDiffusion2Offset);
+            return ref _Handle.AsRef<float>(_FeedbackDiffusion2Offset.Value);
         }
     }
 

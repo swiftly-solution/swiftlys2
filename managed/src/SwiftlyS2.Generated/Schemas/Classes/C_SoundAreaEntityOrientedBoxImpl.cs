@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_SoundAreaEntityOrientedBoxImpl : C_SoundAreaEntityBaseI
 {
     public C_SoundAreaEntityOrientedBoxImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0xE5302BD5F4B0AA63);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0xE5302BD5F4B0AA63);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0xE5302BD5EAC4225D);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0xE5302BD5EAC4225D);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
 

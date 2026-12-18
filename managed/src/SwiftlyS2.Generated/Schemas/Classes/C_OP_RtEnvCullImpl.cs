@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,71 @@ internal partial class C_OP_RtEnvCullImpl : CParticleFunctionOperatorImpl, C_OP_
 {
     public C_OP_RtEnvCullImpl(nint handle) : base(handle) { }
 
-    private static nint _TestDirOffset = -1;
+    private static readonly LazySchema _TestDirOffset = new(0x72531BAEC17166B4);
 
     public ref Vector TestDir
     {
         get
         {
-            if (_TestDirOffset == -1) _TestDirOffset = Schema.GetOffset(0x72531BAEC17166B4);
-            return ref _Handle.AsRef<Vector>(_TestDirOffset);
+            return ref _Handle.AsRef<Vector>(_TestDirOffset.Value);
         }
     }
-    private static nint _TestNormalOffset = -1;
+    private static readonly LazySchema _TestNormalOffset = new(0x72531BAED4AC77F2);
 
     public ref Vector TestNormal
     {
         get
         {
-            if (_TestNormalOffset == -1) _TestNormalOffset = Schema.GetOffset(0x72531BAED4AC77F2);
-            return ref _Handle.AsRef<Vector>(_TestNormalOffset);
+            return ref _Handle.AsRef<Vector>(_TestNormalOffset.Value);
         }
     }
-    private static nint _CullOnMissOffset = -1;
+    private static readonly LazySchema _CullOnMissOffset = new(0x72531BAE5E118398);
 
     public ref bool CullOnMiss
     {
         get
         {
-            if (_CullOnMissOffset == -1) _CullOnMissOffset = Schema.GetOffset(0x72531BAE5E118398);
-            return ref _Handle.AsRef<bool>(_CullOnMissOffset);
+            return ref _Handle.AsRef<bool>(_CullOnMissOffset.Value);
         }
     }
-    private static nint _StickInsteadOfCullOffset = -1;
+    private static readonly LazySchema _StickInsteadOfCullOffset = new(0x72531BAE343222A2);
 
     public ref bool StickInsteadOfCull
     {
         get
         {
-            if (_StickInsteadOfCullOffset == -1) _StickInsteadOfCullOffset = Schema.GetOffset(0x72531BAE343222A2);
-            return ref _Handle.AsRef<bool>(_StickInsteadOfCullOffset);
+            return ref _Handle.AsRef<bool>(_StickInsteadOfCullOffset.Value);
         }
     }
-    private static nint _RtEnvNameOffset = -1;
+    private static readonly LazySchema _RtEnvNameOffset = new(0x72531BAEC32A9775);
 
     public string RtEnvName
     {
         get
         {
-            if (_RtEnvNameOffset == -1) _RtEnvNameOffset = Schema.GetOffset(0x72531BAEC32A9775);
-            return Schema.GetString(_Handle + _RtEnvNameOffset);
+            return Schema.GetString(_Handle + _RtEnvNameOffset.Value);
         }
         set
         {
-            if (_RtEnvNameOffset == -1) _RtEnvNameOffset = Schema.GetOffset(0x72531BAEC32A9775);
-            Schema.SetFixedString(_Handle, _RtEnvNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _RtEnvNameOffset.Value, value, 128);
         }
     }
-    private static nint _RTEnvCPOffset = -1;
+    private static readonly LazySchema _RTEnvCPOffset = new(0x72531BAE01881731);
 
     public ref int RTEnvCP
     {
         get
         {
-            if (_RTEnvCPOffset == -1) _RTEnvCPOffset = Schema.GetOffset(0x72531BAE01881731);
-            return ref _Handle.AsRef<int>(_RTEnvCPOffset);
+            return ref _Handle.AsRef<int>(_RTEnvCPOffset.Value);
         }
     }
-    private static nint _ComponentOffset = -1;
+    private static readonly LazySchema _ComponentOffset = new(0x72531BAEBFD0952C);
 
     public ref int Component
     {
         get
         {
-            if (_ComponentOffset == -1) _ComponentOffset = Schema.GetOffset(0x72531BAEBFD0952C);
-            return ref _Handle.AsRef<int>(_ComponentOffset);
+            return ref _Handle.AsRef<int>(_ComponentOffset.Value);
         }
     }
 

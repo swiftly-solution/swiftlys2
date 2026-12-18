@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPairedSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseIm
 {
     public CPairedSequenceUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PairedSequenceRoleOffset = -1;
+    private static readonly LazySchema _PairedSequenceRoleOffset = new(0xB2B6F0EB4A4CFB12);
 
     public ref CGlobalSymbol PairedSequenceRole
     {
         get
         {
-            if (_PairedSequenceRoleOffset == -1) _PairedSequenceRoleOffset = Schema.GetOffset(0xB2B6F0EB4A4CFB12);
-            return ref _Handle.AsRef<CGlobalSymbol>(_PairedSequenceRoleOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_PairedSequenceRoleOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventServerPostAdvanceTick_tImpl : EventPostAdvanceTick_t
 {
     public EventServerPostAdvanceTick_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LastTickBeforeClientUpdateOffset = -1;
+    private static readonly LazySchema _LastTickBeforeClientUpdateOffset = new(0x78790D061F345D8D);
 
     public ref bool LastTickBeforeClientUpdate
     {
         get
         {
-            if (_LastTickBeforeClientUpdateOffset == -1) _LastTickBeforeClientUpdateOffset = Schema.GetOffset(0x78790D061F345D8D);
-            return ref _Handle.AsRef<bool>(_LastTickBeforeClientUpdateOffset);
+            return ref _Handle.AsRef<bool>(_LastTickBeforeClientUpdateOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class GameAmmoTypeInfo_tImpl : AmmoTypeInfo_tImpl, GameAmmoType
 {
     public GameAmmoTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BuySizeOffset = -1;
+    private static readonly LazySchema _BuySizeOffset = new(0x64034C7E8E17434E);
 
     public ref int BuySize
     {
         get
         {
-            if (_BuySizeOffset == -1) _BuySizeOffset = Schema.GetOffset(0x64034C7E8E17434E);
-            return ref _Handle.AsRef<int>(_BuySizeOffset);
+            return ref _Handle.AsRef<int>(_BuySizeOffset.Value);
         }
     }
-    private static nint _CostOffset = -1;
+    private static readonly LazySchema _CostOffset = new(0x64034C7E919660C4);
 
     public ref int Cost
     {
         get
         {
-            if (_CostOffset == -1) _CostOffset = Schema.GetOffset(0x64034C7E919660C4);
-            return ref _Handle.AsRef<int>(_CostOffset);
+            return ref _Handle.AsRef<int>(_CostOffset.Value);
         }
     }
 

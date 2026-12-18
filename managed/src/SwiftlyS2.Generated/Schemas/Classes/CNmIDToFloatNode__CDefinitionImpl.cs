@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class CNmIDToFloatNode__CDefinitionImpl : CNmFloatValueNode__CD
 {
     public CNmIDToFloatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x9F6F687D95E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x9F6F687D95E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    private static readonly LazySchema _DefaultValueOffset = new(0x9F6F687DBBE0341F);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x9F6F687DBBE0341F);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _IDsOffset = -1;
+    private static readonly LazySchema _IDsOffset = new(0x9F6F687D0C180009);
     private SchemaUntypedField? _IDsInstance;
 
     public SchemaUntypedField IDs
     {
         get
         {
-            if (_IDsOffset == -1) _IDsOffset = Schema.GetOffset(0x9F6F687D0C180009);
             var instance = _IDsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IDsOffset);
+            instance.DangerousSetHandle(_Handle + _IDsOffset.Value);
             return instance;
         }
     }
-    private static nint _ValuesOffset = -1;
+    private static readonly LazySchema _ValuesOffset = new(0x9F6F687DFBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
     {
         get
         {
-            if (_ValuesOffset == -1) _ValuesOffset = Schema.GetOffset(0x9F6F687DFBEDDADB);
             var instance = _ValuesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ValuesOffset);
+            instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }

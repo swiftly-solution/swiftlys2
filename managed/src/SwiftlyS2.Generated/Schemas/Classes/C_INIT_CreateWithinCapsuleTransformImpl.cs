@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,143 +17,132 @@ internal partial class C_INIT_CreateWithinCapsuleTransformImpl : CParticleFuncti
 {
     public C_INIT_CreateWithinCapsuleTransformImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusMinOffset = -1;
+    private static readonly LazySchema _RadiusMinOffset = new(0xC088DBA85AD00941);
     private CPerParticleFloatInputImpl? _RadiusMinInstance;
 
     public CPerParticleFloatInput RadiusMin
     {
         get
         {
-            if (_RadiusMinOffset == -1) _RadiusMinOffset = Schema.GetOffset(0xC088DBA85AD00941);
             var instance = _RadiusMinInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusMinOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusMinOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusMaxOffset = -1;
+    private static readonly LazySchema _RadiusMaxOffset = new(0xC088DBA84CE37AEF);
     private CPerParticleFloatInputImpl? _RadiusMaxInstance;
 
     public CPerParticleFloatInput RadiusMax
     {
         get
         {
-            if (_RadiusMaxOffset == -1) _RadiusMaxOffset = Schema.GetOffset(0xC088DBA84CE37AEF);
             var instance = _RadiusMaxInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusMaxOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _HeightOffset = -1;
+    private static readonly LazySchema _HeightOffset = new(0xC088DBA86631D40E);
     private CPerParticleFloatInputImpl? _HeightInstance;
 
     public CPerParticleFloatInput Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0xC088DBA86631D40E);
             var instance = _HeightInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _HeightOffset);
+            instance.DangerousSetHandle(_Handle + _HeightOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformInputOffset = -1;
+    private static readonly LazySchema _TransformInputOffset = new(0xC088DBA8B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0xC088DBA8B3FDC289);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedMinOffset = -1;
+    private static readonly LazySchema _SpeedMinOffset = new(0xC088DBA8B989E1F8);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
     {
         get
         {
-            if (_SpeedMinOffset == -1) _SpeedMinOffset = Schema.GetOffset(0xC088DBA8B989E1F8);
             var instance = _SpeedMinInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMinOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMinOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedMaxOffset = -1;
+    private static readonly LazySchema _SpeedMaxOffset = new(0xC088DBA8CF9D8C52);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
     {
         get
         {
-            if (_SpeedMaxOffset == -1) _SpeedMaxOffset = Schema.GetOffset(0xC088DBA8CF9D8C52);
             var instance = _SpeedMaxInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedRandExpOffset = -1;
+    private static readonly LazySchema _SpeedRandExpOffset = new(0xC088DBA83303A1AA);
 
     public ref float SpeedRandExp
     {
         get
         {
-            if (_SpeedRandExpOffset == -1) _SpeedRandExpOffset = Schema.GetOffset(0xC088DBA83303A1AA);
-            return ref _Handle.AsRef<float>(_SpeedRandExpOffset);
+            return ref _Handle.AsRef<float>(_SpeedRandExpOffset.Value);
         }
     }
-    private static nint _LocalCoordinateSystemSpeedMinOffset = -1;
+    private static readonly LazySchema _LocalCoordinateSystemSpeedMinOffset = new(0xC088DBA8A4A0F1AE);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMinInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMin
     {
         get
         {
-            if (_LocalCoordinateSystemSpeedMinOffset == -1) _LocalCoordinateSystemSpeedMinOffset = Schema.GetOffset(0xC088DBA8A4A0F1AE);
             var instance = _LocalCoordinateSystemSpeedMinInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMinOffset);
+            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMinOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalCoordinateSystemSpeedMaxOffset = -1;
+    private static readonly LazySchema _LocalCoordinateSystemSpeedMaxOffset = new(0xC088DBA8968D53EC);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMaxInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMax
     {
         get
         {
-            if (_LocalCoordinateSystemSpeedMaxOffset == -1) _LocalCoordinateSystemSpeedMaxOffset = Schema.GetOffset(0xC088DBA8968D53EC);
             var instance = _LocalCoordinateSystemSpeedMaxInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMaxOffset);
+            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0xC088DBA8E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xC088DBA8E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldVelocityOffset = -1;
+    private static readonly LazySchema _FieldVelocityOffset = new(0xC088DBA8852EBFAC);
     private ParticleAttributeIndex_tImpl? _FieldVelocityInstance;
 
     public ParticleAttributeIndex_t FieldVelocity
     {
         get
         {
-            if (_FieldVelocityOffset == -1) _FieldVelocityOffset = Schema.GetOffset(0xC088DBA8852EBFAC);
             var instance = _FieldVelocityInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldVelocityOffset);
+            instance.DangerousSetHandle(_Handle + _FieldVelocityOffset.Value);
             return instance;
         }
     }

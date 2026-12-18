@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
 {
     public C_OP_FadeOutImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeOutTimeMinOffset = -1;
+    private static readonly LazySchema _FadeOutTimeMinOffset = new(0xDB3026B50D900CF6);
 
     public ref float FadeOutTimeMin
     {
         get
         {
-            if (_FadeOutTimeMinOffset == -1) _FadeOutTimeMinOffset = Schema.GetOffset(0xDB3026B50D900CF6);
-            return ref _Handle.AsRef<float>(_FadeOutTimeMinOffset);
+            return ref _Handle.AsRef<float>(_FadeOutTimeMinOffset.Value);
         }
     }
-    private static nint _FadeOutTimeMaxOffset = -1;
+    private static readonly LazySchema _FadeOutTimeMaxOffset = new(0xDB3026B5FFA37EA4);
 
     public ref float FadeOutTimeMax
     {
         get
         {
-            if (_FadeOutTimeMaxOffset == -1) _FadeOutTimeMaxOffset = Schema.GetOffset(0xDB3026B5FFA37EA4);
-            return ref _Handle.AsRef<float>(_FadeOutTimeMaxOffset);
+            return ref _Handle.AsRef<float>(_FadeOutTimeMaxOffset.Value);
         }
     }
-    private static nint _FadeOutTimeExpOffset = -1;
+    private static readonly LazySchema _FadeOutTimeExpOffset = new(0xDB3026B596AB9995);
 
     public ref float FadeOutTimeExp
     {
         get
         {
-            if (_FadeOutTimeExpOffset == -1) _FadeOutTimeExpOffset = Schema.GetOffset(0xDB3026B596AB9995);
-            return ref _Handle.AsRef<float>(_FadeOutTimeExpOffset);
+            return ref _Handle.AsRef<float>(_FadeOutTimeExpOffset.Value);
         }
     }
-    private static nint _FadeBiasOffset = -1;
+    private static readonly LazySchema _FadeBiasOffset = new(0xDB3026B5D35FA840);
 
     public ref float FadeBias
     {
         get
         {
-            if (_FadeBiasOffset == -1) _FadeBiasOffset = Schema.GetOffset(0xDB3026B5D35FA840);
-            return ref _Handle.AsRef<float>(_FadeBiasOffset);
+            return ref _Handle.AsRef<float>(_FadeBiasOffset.Value);
         }
     }
-    private static nint _ProportionalOffset = -1;
+    private static readonly LazySchema _ProportionalOffset = new(0xDB3026B5891F328A);
 
     public ref bool Proportional
     {
         get
         {
-            if (_ProportionalOffset == -1) _ProportionalOffset = Schema.GetOffset(0xDB3026B5891F328A);
-            return ref _Handle.AsRef<bool>(_ProportionalOffset);
+            return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static nint _EaseInAndOutOffset = -1;
+    private static readonly LazySchema _EaseInAndOutOffset = new(0xDB3026B5D14612BF);
 
     public ref bool EaseInAndOut
     {
         get
         {
-            if (_EaseInAndOutOffset == -1) _EaseInAndOutOffset = Schema.GetOffset(0xDB3026B5D14612BF);
-            return ref _Handle.AsRef<bool>(_EaseInAndOutOffset);
+            return ref _Handle.AsRef<bool>(_EaseInAndOutOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_Step_PublicOutputImpl : CPulseCell_BaseFlowImp
 {
     public CPulseCell_Step_PublicOutputImpl(nint handle) : base(handle) { }
 
-    private static nint _OutputIndexOffset = -1;
+    private static readonly LazySchema _OutputIndexOffset = new(0x40053C931E4D5BA0);
     private PulseRuntimeOutputIndex_tImpl? _OutputIndexInstance;
 
     public PulseRuntimeOutputIndex_t OutputIndex
     {
         get
         {
-            if (_OutputIndexOffset == -1) _OutputIndexOffset = Schema.GetOffset(0x40053C931E4D5BA0);
             var instance = _OutputIndexInstance ??= new PulseRuntimeOutputIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputIndexOffset);
+            instance.DangerousSetHandle(_Handle + _OutputIndexOffset.Value);
             return instance;
         }
     }

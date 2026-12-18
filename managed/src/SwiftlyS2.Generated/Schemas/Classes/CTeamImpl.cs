@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CTeamImpl : CBaseEntityImpl, CTeam
 {
     public CTeamImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayerControllersOffset = -1;
+    private static readonly LazySchema _PlayerControllersOffset = new(0xAF5A77E38933E302);
 
     public ref CUtlVector<CHandle<CBasePlayerController>> PlayerControllers
     {
         get
         {
-            if (_PlayerControllersOffset == -1) _PlayerControllersOffset = Schema.GetOffset(0xAF5A77E38933E302);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerController>>>(_PlayerControllersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerController>>>(_PlayerControllersOffset.Value);
         }
     }
-    private static nint _PlayersOffset = -1;
+    private static readonly LazySchema _PlayersOffset = new(0xAF5A77E307285116);
 
     public ref CUtlVector<CHandle<CBasePlayerPawn>> Players
     {
         get
         {
-            if (_PlayersOffset == -1) _PlayersOffset = Schema.GetOffset(0xAF5A77E307285116);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerPawn>>>(_PlayersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerPawn>>>(_PlayersOffset.Value);
         }
     }
-    private static nint _ScoreOffset = -1;
+    private static readonly LazySchema _ScoreOffset = new(0xAF5A77E339E7DEAE);
 
     public ref int Score
     {
         get
         {
-            if (_ScoreOffset == -1) _ScoreOffset = Schema.GetOffset(0xAF5A77E339E7DEAE);
-            return ref _Handle.AsRef<int>(_ScoreOffset);
+            return ref _Handle.AsRef<int>(_ScoreOffset.Value);
         }
     }
-    private static nint _TeamnameOffset = -1;
+    private static readonly LazySchema _TeamnameOffset = new(0xAF5A77E3AA34880A);
 
     public string Teamname
     {
         get
         {
-            if (_TeamnameOffset == -1) _TeamnameOffset = Schema.GetOffset(0xAF5A77E3AA34880A);
-            return Schema.GetString(_Handle + _TeamnameOffset);
+            return Schema.GetString(_Handle + _TeamnameOffset.Value);
         }
         set
         {
-            if (_TeamnameOffset == -1) _TeamnameOffset = Schema.GetOffset(0xAF5A77E3AA34880A);
-            Schema.SetFixedString(_Handle, _TeamnameOffset, value, 129);
+            Schema.SetFixedString(_Handle, _TeamnameOffset.Value, value, 129);
         }
     }
 

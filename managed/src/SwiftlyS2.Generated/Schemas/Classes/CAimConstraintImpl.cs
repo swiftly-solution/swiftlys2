@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAimConstraintImpl : CBaseConstraintImpl, CAimConstraint
 {
     public CAimConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _AimOffsetOffset = -1;
+    private static readonly LazySchema _AimOffsetOffset = new(0x6C67AB6C43737FEA);
 
     public ref Quaternion AimOffset
     {
         get
         {
-            if (_AimOffsetOffset == -1) _AimOffsetOffset = Schema.GetOffset(0x6C67AB6C43737FEA);
-            return ref _Handle.AsRef<Quaternion>(_AimOffsetOffset);
+            return ref _Handle.AsRef<Quaternion>(_AimOffsetOffset.Value);
         }
     }
-    private static nint _UpTypeOffset = -1;
+    private static readonly LazySchema _UpTypeOffset = new(0x6C67AB6C038EA2BC);
 
     public ref uint UpType
     {
         get
         {
-            if (_UpTypeOffset == -1) _UpTypeOffset = Schema.GetOffset(0x6C67AB6C038EA2BC);
-            return ref _Handle.AsRef<uint>(_UpTypeOffset);
+            return ref _Handle.AsRef<uint>(_UpTypeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPropDoorRotatingBreakableImpl : CPropDoorRotatingImpl, C
 {
     public CPropDoorRotatingBreakableImpl(nint handle) : base(handle) { }
 
-    private static nint _BreakableOffset = -1;
+    private static readonly LazySchema _BreakableOffset = new(0xCB925ACA549B5310);
 
     public ref bool Breakable
     {
         get
         {
-            if (_BreakableOffset == -1) _BreakableOffset = Schema.GetOffset(0xCB925ACA549B5310);
-            return ref _Handle.AsRef<bool>(_BreakableOffset);
+            return ref _Handle.AsRef<bool>(_BreakableOffset.Value);
         }
     }
-    private static nint _IsAbleToCloseAreaPortalsOffset = -1;
+    private static readonly LazySchema _IsAbleToCloseAreaPortalsOffset = new(0xCB925ACAAC381C84);
 
     public ref bool IsAbleToCloseAreaPortals
     {
         get
         {
-            if (_IsAbleToCloseAreaPortalsOffset == -1) _IsAbleToCloseAreaPortalsOffset = Schema.GetOffset(0xCB925ACAAC381C84);
-            return ref _Handle.AsRef<bool>(_IsAbleToCloseAreaPortalsOffset);
+            return ref _Handle.AsRef<bool>(_IsAbleToCloseAreaPortalsOffset.Value);
         }
     }
-    private static nint _CurrentDamageStateOffset = -1;
+    private static readonly LazySchema _CurrentDamageStateOffset = new(0xCB925ACA29591458);
 
     public ref int CurrentDamageState
     {
         get
         {
-            if (_CurrentDamageStateOffset == -1) _CurrentDamageStateOffset = Schema.GetOffset(0xCB925ACA29591458);
-            return ref _Handle.AsRef<int>(_CurrentDamageStateOffset);
+            return ref _Handle.AsRef<int>(_CurrentDamageStateOffset.Value);
         }
     }
-    private static nint _DamageStatesOffset = -1;
+    private static readonly LazySchema _DamageStatesOffset = new(0xCB925ACA4FD16F52);
 
     public ref CUtlVector<SchemaUntypedField> DamageStates
     {
         get
         {
-            if (_DamageStatesOffset == -1) _DamageStatesOffset = Schema.GetOffset(0xCB925ACA4FD16F52);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_DamageStatesOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_DamageStatesOffset.Value);
         }
     }
 

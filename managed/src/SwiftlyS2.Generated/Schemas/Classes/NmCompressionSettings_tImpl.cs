@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,106 +17,97 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
 {
     public NmCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TranslationRangeXOffset = -1;
+    private static readonly LazySchema _TranslationRangeXOffset = new(0xA8EC8858BF2C2B);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeXInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeX
     {
         get
         {
-            if (_TranslationRangeXOffset == -1) _TranslationRangeXOffset = Schema.GetOffset(0xA8EC8858BF2C2B);
             var instance = _TranslationRangeXInstance ??= new NmCompressionSettings_t__QuantizationRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TranslationRangeXOffset);
+            instance.DangerousSetHandle(_Handle + _TranslationRangeXOffset.Value);
             return instance;
         }
     }
-    private static nint _TranslationRangeYOffset = -1;
+    private static readonly LazySchema _TranslationRangeYOffset = new(0xA8EC8857BF2A98);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeYInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeY
     {
         get
         {
-            if (_TranslationRangeYOffset == -1) _TranslationRangeYOffset = Schema.GetOffset(0xA8EC8857BF2A98);
             var instance = _TranslationRangeYInstance ??= new NmCompressionSettings_t__QuantizationRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TranslationRangeYOffset);
+            instance.DangerousSetHandle(_Handle + _TranslationRangeYOffset.Value);
             return instance;
         }
     }
-    private static nint _TranslationRangeZOffset = -1;
+    private static readonly LazySchema _TranslationRangeZOffset = new(0xA8EC885ABF2F51);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeZInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeZ
     {
         get
         {
-            if (_TranslationRangeZOffset == -1) _TranslationRangeZOffset = Schema.GetOffset(0xA8EC885ABF2F51);
             var instance = _TranslationRangeZInstance ??= new NmCompressionSettings_t__QuantizationRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TranslationRangeZOffset);
+            instance.DangerousSetHandle(_Handle + _TranslationRangeZOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleRangeOffset = -1;
+    private static readonly LazySchema _ScaleRangeOffset = new(0xA8EC88E96F803E);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _ScaleRangeInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t ScaleRange
     {
         get
         {
-            if (_ScaleRangeOffset == -1) _ScaleRangeOffset = Schema.GetOffset(0xA8EC88E96F803E);
             var instance = _ScaleRangeInstance ??= new NmCompressionSettings_t__QuantizationRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScaleRangeOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleRangeOffset.Value);
             return instance;
         }
     }
-    private static nint _TrackReadOffsetOffset = -1;
+    private static readonly LazySchema _TrackReadOffsetOffset = new(0xA8EC88177A1647);
 
     public ref int TrackReadOffset
     {
         get
         {
-            if (_TrackReadOffsetOffset == -1) _TrackReadOffsetOffset = Schema.GetOffset(0xA8EC88177A1647);
-            return ref _Handle.AsRef<int>(_TrackReadOffsetOffset);
+            return ref _Handle.AsRef<int>(_TrackReadOffsetOffset.Value);
         }
     }
-    private static nint _ConstantRotationOffset = -1;
+    private static readonly LazySchema _ConstantRotationOffset = new(0xA8EC88C609717F);
 
     public ref Quaternion ConstantRotation
     {
         get
         {
-            if (_ConstantRotationOffset == -1) _ConstantRotationOffset = Schema.GetOffset(0xA8EC88C609717F);
-            return ref _Handle.AsRef<Quaternion>(_ConstantRotationOffset);
+            return ref _Handle.AsRef<Quaternion>(_ConstantRotationOffset.Value);
         }
     }
-    private static nint _IsRotationStaticOffset = -1;
+    private static readonly LazySchema _IsRotationStaticOffset = new(0xA8EC88D75373C5);
 
     public ref bool IsRotationStatic
     {
         get
         {
-            if (_IsRotationStaticOffset == -1) _IsRotationStaticOffset = Schema.GetOffset(0xA8EC88D75373C5);
-            return ref _Handle.AsRef<bool>(_IsRotationStaticOffset);
+            return ref _Handle.AsRef<bool>(_IsRotationStaticOffset.Value);
         }
     }
-    private static nint _IsTranslationStaticOffset = -1;
+    private static readonly LazySchema _IsTranslationStaticOffset = new(0xA8EC888ABDF382);
 
     public ref bool IsTranslationStatic
     {
         get
         {
-            if (_IsTranslationStaticOffset == -1) _IsTranslationStaticOffset = Schema.GetOffset(0xA8EC888ABDF382);
-            return ref _Handle.AsRef<bool>(_IsTranslationStaticOffset);
+            return ref _Handle.AsRef<bool>(_IsTranslationStaticOffset.Value);
         }
     }
-    private static nint _IsScaleStaticOffset = -1;
+    private static readonly LazySchema _IsScaleStaticOffset = new(0xA8EC88FDB26607);
 
     public ref bool IsScaleStatic
     {
         get
         {
-            if (_IsScaleStaticOffset == -1) _IsScaleStaticOffset = Schema.GetOffset(0xA8EC88FDB26607);
-            return ref _Handle.AsRef<bool>(_IsScaleStaticOffset);
+            return ref _Handle.AsRef<bool>(_IsScaleStaticOffset.Value);
         }
     }
 

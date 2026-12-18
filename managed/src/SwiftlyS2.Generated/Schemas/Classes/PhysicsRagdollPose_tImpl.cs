@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class PhysicsRagdollPose_tImpl : SchemaClass, PhysicsRagdollPos
 {
     public PhysicsRagdollPose_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RelativeTransformsOffset = -1;
+    private static readonly LazySchema _RelativeTransformsOffset = new(0x54A98BF925B7C80);
 
     public ref CUtlVector<CTransform> RelativeTransforms
     {
         get
         {
-            if (_RelativeTransformsOffset == -1) _RelativeTransformsOffset = Schema.GetOffset(0x54A98BF925B7C80);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_RelativeTransformsOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_RelativeTransformsOffset.Value);
         }
     }
-    private static nint _OwnerOffset = -1;
+    private static readonly LazySchema _OwnerOffset = new(0x54A98BFF6D89572);
 
     public ref CHandle<CBaseEntity> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0x54A98BFF6D89572);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset.Value);
         }
     }
-    private static nint _SetFromDebugHistoryOffset = -1;
+    private static readonly LazySchema _SetFromDebugHistoryOffset = new(0x54A98BF136013F6);
 
     public ref bool SetFromDebugHistory
     {
         get
         {
-            if (_SetFromDebugHistoryOffset == -1) _SetFromDebugHistoryOffset = Schema.GetOffset(0x54A98BF136013F6);
-            return ref _Handle.AsRef<bool>(_SetFromDebugHistoryOffset);
+            return ref _Handle.AsRef<bool>(_SetFromDebugHistoryOffset.Value);
         }
     }
 

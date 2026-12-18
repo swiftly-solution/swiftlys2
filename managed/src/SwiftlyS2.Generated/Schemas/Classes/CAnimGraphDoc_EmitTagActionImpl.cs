@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAnimGraphDoc_EmitTagActionImpl : CAnimGraphDoc_ActionImp
 {
     public CAnimGraphDoc_EmitTagActionImpl(nint handle) : base(handle) { }
 
-    private static nint _TagOffset = -1;
+    private static readonly LazySchema _TagOffset = new(0x446896A98419ADB3);
     private AnimTagIDImpl? _TagInstance;
 
     public AnimTagID Tag
     {
         get
         {
-            if (_TagOffset == -1) _TagOffset = Schema.GetOffset(0x446896A98419ADB3);
             var instance = _TagInstance ??= new AnimTagIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TagOffset);
+            instance.DangerousSetHandle(_Handle + _TagOffset.Value);
             return instance;
         }
     }

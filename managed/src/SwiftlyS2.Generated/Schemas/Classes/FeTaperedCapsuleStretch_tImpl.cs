@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class FeTaperedCapsuleStretch_tImpl : SchemaClass, FeTaperedCap
 {
     public FeTaperedCapsuleStretch_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0x627474D0CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0x627474D0CD6694B9);
             var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x627474D0CD6694B9, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _CollisionMaskOffset = -1;
+    private static readonly LazySchema _CollisionMaskOffset = new(0x627474D00ED3454F);
 
     public ref ushort CollisionMask
     {
         get
         {
-            if (_CollisionMaskOffset == -1) _CollisionMaskOffset = Schema.GetOffset(0x627474D00ED3454F);
-            return ref _Handle.AsRef<ushort>(_CollisionMaskOffset);
+            return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static nint _DummyOffset = -1;
+    private static readonly LazySchema _DummyOffset = new(0x627474D0CD8BAE5F);
 
     public ref ushort Dummy
     {
         get
         {
-            if (_DummyOffset == -1) _DummyOffset = Schema.GetOffset(0x627474D0CD8BAE5F);
-            return ref _Handle.AsRef<ushort>(_DummyOffset);
+            return ref _Handle.AsRef<ushort>(_DummyOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x627474D095FBF7AD);
     private SchemaFixedArray<float>? _RadiusInstance;
 
     public ISchemaFixedArray<float> Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x627474D095FBF7AD);
             var instance = _RadiusInstance ??= new SchemaFixedArray<float>(0, 0x627474D095FBF7AD, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _RadiusOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_GlobalLightImpl : C_BaseEntityImpl, C_GlobalLight
 {
     public C_GlobalLightImpl(nint handle) : base(handle) { }
 
-    private static nint _WindClothForceHandleOffset = -1;
+    private static readonly LazySchema _WindClothForceHandleOffset = new(0xFE3192F05542DD2E);
 
     public ref ushort WindClothForceHandle
     {
         get
         {
-            if (_WindClothForceHandleOffset == -1) _WindClothForceHandleOffset = Schema.GetOffset(0xFE3192F05542DD2E);
-            return ref _Handle.AsRef<ushort>(_WindClothForceHandleOffset);
+            return ref _Handle.AsRef<ushort>(_WindClothForceHandleOffset.Value);
         }
     }
 

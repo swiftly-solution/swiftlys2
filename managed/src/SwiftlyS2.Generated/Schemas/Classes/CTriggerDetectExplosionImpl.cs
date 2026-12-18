@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CTriggerDetectExplosionImpl : CBaseTriggerImpl, CTriggerD
 {
     public CTriggerDetectExplosionImpl(nint handle) : base(handle) { }
 
-    private static nint _OnDetectedExplosionOffset = -1;
+    private static readonly LazySchema _OnDetectedExplosionOffset = new(0xEDC17DD03CDD7F71);
 
     public ref CEntityIOOutput OnDetectedExplosion
     {
         get
         {
-            if (_OnDetectedExplosionOffset == -1) _OnDetectedExplosionOffset = Schema.GetOffset(0xEDC17DD03CDD7F71);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetectedExplosionOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDetectedExplosionOffset.Value);
         }
     }
 

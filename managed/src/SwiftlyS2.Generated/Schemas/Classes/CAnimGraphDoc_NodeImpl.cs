@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,56 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_NodeImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x7692535663D22D49);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7692535663D22D49);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x7692535663D22D49);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _PositionOffset = -1;
+    private static readonly LazySchema _PositionOffset = new(0x76925356E092EE6A);
 
     public ref Vector2D Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x76925356E092EE6A);
-            return ref _Handle.AsRef<Vector2D>(_PositionOffset);
+            return ref _Handle.AsRef<Vector2D>(_PositionOffset.Value);
         }
     }
-    private static nint _NodeIDOffset = -1;
+    private static readonly LazySchema _NodeIDOffset = new(0x769253560FD6755C);
     private AnimNodeIDImpl? _NodeIDInstance;
 
     public AnimNodeID NodeID
     {
         get
         {
-            if (_NodeIDOffset == -1) _NodeIDOffset = Schema.GetOffset(0x769253560FD6755C);
             var instance = _NodeIDInstance ??= new AnimNodeIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _NodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _NodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _DebugThisNodeOffset = -1;
+    private static readonly LazySchema _DebugThisNodeOffset = new(0x769253565F169688);
 
     public ref bool DebugThisNode
     {
         get
         {
-            if (_DebugThisNodeOffset == -1) _DebugThisNodeOffset = Schema.GetOffset(0x769253565F169688);
-            return ref _Handle.AsRef<bool>(_DebugThisNodeOffset);
+            return ref _Handle.AsRef<bool>(_DebugThisNodeOffset.Value);
         }
     }
-    private static nint _NetworkModeOffset = -1;
+    private static readonly LazySchema _NetworkModeOffset = new(0x76925356E3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {
         get
         {
-            if (_NetworkModeOffset == -1) _NetworkModeOffset = Schema.GetOffset(0x76925356E3307112);
-            return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset);
+            return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset.Value);
         }
     }
 

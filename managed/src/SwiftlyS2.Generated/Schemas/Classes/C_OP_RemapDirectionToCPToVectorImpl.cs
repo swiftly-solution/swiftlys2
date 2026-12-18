@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,72 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
 {
     public C_OP_RemapDirectionToCPToVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _CPOffset = -1;
+    private static readonly LazySchema _CPOffset = new(0x80443C5BEB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x80443C5BEB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x80443C5BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x80443C5BE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleOffset = -1;
+    private static readonly LazySchema _ScaleOffset = new(0x80443C5BB731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x80443C5BB731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _OffsetRotOffset = -1;
+    private static readonly LazySchema _OffsetRotOffset = new(0x80443C5BB414F849);
 
     public ref float OffsetRot
     {
         get
         {
-            if (_OffsetRotOffset == -1) _OffsetRotOffset = Schema.GetOffset(0x80443C5BB414F849);
-            return ref _Handle.AsRef<float>(_OffsetRotOffset);
+            return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static nint _OffsetAxisOffset = -1;
+    private static readonly LazySchema _OffsetAxisOffset = new(0x80443C5BFAB4918F);
 
     public ref Vector OffsetAxis
     {
         get
         {
-            if (_OffsetAxisOffset == -1) _OffsetAxisOffset = Schema.GetOffset(0x80443C5BFAB4918F);
-            return ref _Handle.AsRef<Vector>(_OffsetAxisOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetAxisOffset.Value);
         }
     }
-    private static nint _NormalizeOffset = -1;
+    private static readonly LazySchema _NormalizeOffset = new(0x80443C5B48BC424C);
 
     public ref bool Normalize
     {
         get
         {
-            if (_NormalizeOffset == -1) _NormalizeOffset = Schema.GetOffset(0x80443C5B48BC424C);
-            return ref _Handle.AsRef<bool>(_NormalizeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static nint _FieldStrengthOffset = -1;
+    private static readonly LazySchema _FieldStrengthOffset = new(0x80443C5BDBA3663E);
     private ParticleAttributeIndex_tImpl? _FieldStrengthInstance;
 
     public ParticleAttributeIndex_t FieldStrength
     {
         get
         {
-            if (_FieldStrengthOffset == -1) _FieldStrengthOffset = Schema.GetOffset(0x80443C5BDBA3663E);
             var instance = _FieldStrengthInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldStrengthOffset);
+            instance.DangerousSetHandle(_Handle + _FieldStrengthOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,249 +17,224 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
 {
     public CSoundOpvarSetPointEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _OnEnterOffset = -1;
+    private static readonly LazySchema _OnEnterOffset = new(0x20C7B9D2BEFE0C56);
 
     public ref CEntityIOOutput OnEnter
     {
         get
         {
-            if (_OnEnterOffset == -1) _OnEnterOffset = Schema.GetOffset(0x20C7B9D2BEFE0C56);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEnterOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEnterOffset.Value);
         }
     }
-    private static nint _OnExitOffset = -1;
+    private static readonly LazySchema _OnExitOffset = new(0x20C7B9D2DBE3B800);
 
     public ref CEntityIOOutput OnExit
     {
         get
         {
-            if (_OnExitOffset == -1) _OnExitOffset = Schema.GetOffset(0x20C7B9D2DBE3B800);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnExitOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnExitOffset.Value);
         }
     }
-    private static nint _AutoDisableOffset = -1;
+    private static readonly LazySchema _AutoDisableOffset = new(0x20C7B9D2EB2D561E);
 
     public ref bool AutoDisable
     {
         get
         {
-            if (_AutoDisableOffset == -1) _AutoDisableOffset = Schema.GetOffset(0x20C7B9D2EB2D561E);
-            return ref _Handle.AsRef<bool>(_AutoDisableOffset);
+            return ref _Handle.AsRef<bool>(_AutoDisableOffset.Value);
         }
     }
-    private static nint _DistanceMinOffset = -1;
+    private static readonly LazySchema _DistanceMinOffset = new(0x20C7B9D2EFD80FE4);
 
     public ref float DistanceMin
     {
         get
         {
-            if (_DistanceMinOffset == -1) _DistanceMinOffset = Schema.GetOffset(0x20C7B9D2EFD80FE4);
-            return ref _Handle.AsRef<float>(_DistanceMinOffset);
+            return ref _Handle.AsRef<float>(_DistanceMinOffset.Value);
         }
     }
-    private static nint _DistanceMaxOffset = -1;
+    private static readonly LazySchema _DistanceMaxOffset = new(0x20C7B9D2FDEBADA6);
 
     public ref float DistanceMax
     {
         get
         {
-            if (_DistanceMaxOffset == -1) _DistanceMaxOffset = Schema.GetOffset(0x20C7B9D2FDEBADA6);
-            return ref _Handle.AsRef<float>(_DistanceMaxOffset);
+            return ref _Handle.AsRef<float>(_DistanceMaxOffset.Value);
         }
     }
-    private static nint _DistanceMapMinOffset = -1;
+    private static readonly LazySchema _DistanceMapMinOffset = new(0x20C7B9D20597EACA);
 
     public ref float DistanceMapMin
     {
         get
         {
-            if (_DistanceMapMinOffset == -1) _DistanceMapMinOffset = Schema.GetOffset(0x20C7B9D20597EACA);
-            return ref _Handle.AsRef<float>(_DistanceMapMinOffset);
+            return ref _Handle.AsRef<float>(_DistanceMapMinOffset.Value);
         }
     }
-    private static nint _DistanceMapMaxOffset = -1;
+    private static readonly LazySchema _DistanceMapMaxOffset = new(0x20C7B9D20FAB8240);
 
     public ref float DistanceMapMax
     {
         get
         {
-            if (_DistanceMapMaxOffset == -1) _DistanceMapMaxOffset = Schema.GetOffset(0x20C7B9D20FAB8240);
-            return ref _Handle.AsRef<float>(_DistanceMapMaxOffset);
+            return ref _Handle.AsRef<float>(_DistanceMapMaxOffset.Value);
         }
     }
-    private static nint _OcclusionRadiusOffset = -1;
+    private static readonly LazySchema _OcclusionRadiusOffset = new(0x20C7B9D289718616);
 
     public ref float OcclusionRadius
     {
         get
         {
-            if (_OcclusionRadiusOffset == -1) _OcclusionRadiusOffset = Schema.GetOffset(0x20C7B9D289718616);
-            return ref _Handle.AsRef<float>(_OcclusionRadiusOffset);
+            return ref _Handle.AsRef<float>(_OcclusionRadiusOffset.Value);
         }
     }
-    private static nint _OcclusionMinOffset = -1;
+    private static readonly LazySchema _OcclusionMinOffset = new(0x20C7B9D262E6EDCC);
 
     public ref float OcclusionMin
     {
         get
         {
-            if (_OcclusionMinOffset == -1) _OcclusionMinOffset = Schema.GetOffset(0x20C7B9D262E6EDCC);
-            return ref _Handle.AsRef<float>(_OcclusionMinOffset);
+            return ref _Handle.AsRef<float>(_OcclusionMinOffset.Value);
         }
     }
-    private static nint _OcclusionMaxOffset = -1;
+    private static readonly LazySchema _OcclusionMaxOffset = new(0x20C7B9D270D37C1E);
 
     public ref float OcclusionMax
     {
         get
         {
-            if (_OcclusionMaxOffset == -1) _OcclusionMaxOffset = Schema.GetOffset(0x20C7B9D270D37C1E);
-            return ref _Handle.AsRef<float>(_OcclusionMaxOffset);
+            return ref _Handle.AsRef<float>(_OcclusionMaxOffset.Value);
         }
     }
-    private static nint _ValSetOnDisableOffset = -1;
+    private static readonly LazySchema _ValSetOnDisableOffset = new(0x20C7B9D2B0981239);
 
     public ref float ValSetOnDisable
     {
         get
         {
-            if (_ValSetOnDisableOffset == -1) _ValSetOnDisableOffset = Schema.GetOffset(0x20C7B9D2B0981239);
-            return ref _Handle.AsRef<float>(_ValSetOnDisableOffset);
+            return ref _Handle.AsRef<float>(_ValSetOnDisableOffset.Value);
         }
     }
-    private static nint _SetValueOnDisableOffset = -1;
+    private static readonly LazySchema _SetValueOnDisableOffset = new(0x20C7B9D2C65C0E77);
 
     public ref bool SetValueOnDisable
     {
         get
         {
-            if (_SetValueOnDisableOffset == -1) _SetValueOnDisableOffset = Schema.GetOffset(0x20C7B9D2C65C0E77);
-            return ref _Handle.AsRef<bool>(_SetValueOnDisableOffset);
+            return ref _Handle.AsRef<bool>(_SetValueOnDisableOffset.Value);
         }
     }
-    private static nint _ReloadingOffset = -1;
+    private static readonly LazySchema _ReloadingOffset = new(0x20C7B9D2214BCD0C);
 
     public ref bool Reloading
     {
         get
         {
-            if (_ReloadingOffset == -1) _ReloadingOffset = Schema.GetOffset(0x20C7B9D2214BCD0C);
-            return ref _Handle.AsRef<bool>(_ReloadingOffset);
+            return ref _Handle.AsRef<bool>(_ReloadingOffset.Value);
         }
     }
-    private static nint _SimulationModeOffset = -1;
+    private static readonly LazySchema _SimulationModeOffset = new(0x20C7B9D2F03B8CF9);
 
     public ref int SimulationMode
     {
         get
         {
-            if (_SimulationModeOffset == -1) _SimulationModeOffset = Schema.GetOffset(0x20C7B9D2F03B8CF9);
-            return ref _Handle.AsRef<int>(_SimulationModeOffset);
+            return ref _Handle.AsRef<int>(_SimulationModeOffset.Value);
         }
     }
-    private static nint _VisibilitySamplesOffset = -1;
+    private static readonly LazySchema _VisibilitySamplesOffset = new(0x20C7B9D26F7CDB90);
 
     public ref int VisibilitySamples
     {
         get
         {
-            if (_VisibilitySamplesOffset == -1) _VisibilitySamplesOffset = Schema.GetOffset(0x20C7B9D26F7CDB90);
-            return ref _Handle.AsRef<int>(_VisibilitySamplesOffset);
+            return ref _Handle.AsRef<int>(_VisibilitySamplesOffset.Value);
         }
     }
-    private static nint _DynamicProxyPointOffset = -1;
+    private static readonly LazySchema _DynamicProxyPointOffset = new(0x20C7B9D27E7B7DE0);
 
     public ref Vector DynamicProxyPoint
     {
         get
         {
-            if (_DynamicProxyPointOffset == -1) _DynamicProxyPointOffset = Schema.GetOffset(0x20C7B9D27E7B7DE0);
-            return ref _Handle.AsRef<Vector>(_DynamicProxyPointOffset);
+            return ref _Handle.AsRef<Vector>(_DynamicProxyPointOffset.Value);
         }
     }
-    private static nint _DynamicMaximumOcclusionOffset = -1;
+    private static readonly LazySchema _DynamicMaximumOcclusionOffset = new(0x20C7B9D22C356E6F);
 
     public ref float DynamicMaximumOcclusion
     {
         get
         {
-            if (_DynamicMaximumOcclusionOffset == -1) _DynamicMaximumOcclusionOffset = Schema.GetOffset(0x20C7B9D22C356E6F);
-            return ref _Handle.AsRef<float>(_DynamicMaximumOcclusionOffset);
+            return ref _Handle.AsRef<float>(_DynamicMaximumOcclusionOffset.Value);
         }
     }
-    private static nint _DynamicEntityOffset = -1;
+    private static readonly LazySchema _DynamicEntityOffset = new(0x20C7B9D235753447);
 
     public ref CHandle<CEntityInstance> DynamicEntity
     {
         get
         {
-            if (_DynamicEntityOffset == -1) _DynamicEntityOffset = Schema.GetOffset(0x20C7B9D235753447);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_DynamicEntityOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_DynamicEntityOffset.Value);
         }
     }
-    private static nint _DynamicEntityNameOffset = -1;
+    private static readonly LazySchema _DynamicEntityNameOffset = new(0x20C7B9D28FB78B06);
 
     public string DynamicEntityName
     {
         get
         {
-            if (_DynamicEntityNameOffset == -1) _DynamicEntityNameOffset = Schema.GetOffset(0x20C7B9D28FB78B06);
-            return Schema.GetString(_Handle.Read<nint>(_DynamicEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_DynamicEntityNameOffset.Value));
         }
         set
         {
-            if (_DynamicEntityNameOffset == -1) _DynamicEntityNameOffset = Schema.GetOffset(0x20C7B9D28FB78B06);
-            Schema.SetString(_Handle, _DynamicEntityNameOffset, value);
+            Schema.SetString(_Handle, _DynamicEntityNameOffset.Value, value);
         }
     }
-    private static nint _PathingDistanceNormFactorOffset = -1;
+    private static readonly LazySchema _PathingDistanceNormFactorOffset = new(0x20C7B9D25735CE5A);
 
     public ref float PathingDistanceNormFactor
     {
         get
         {
-            if (_PathingDistanceNormFactorOffset == -1) _PathingDistanceNormFactorOffset = Schema.GetOffset(0x20C7B9D25735CE5A);
-            return ref _Handle.AsRef<float>(_PathingDistanceNormFactorOffset);
+            return ref _Handle.AsRef<float>(_PathingDistanceNormFactorOffset.Value);
         }
     }
-    private static nint _PathingSourcePosOffset = -1;
+    private static readonly LazySchema _PathingSourcePosOffset = new(0x20C7B9D209C40953);
 
     public ref Vector PathingSourcePos
     {
         get
         {
-            if (_PathingSourcePosOffset == -1) _PathingSourcePosOffset = Schema.GetOffset(0x20C7B9D209C40953);
-            return ref _Handle.AsRef<Vector>(_PathingSourcePosOffset);
+            return ref _Handle.AsRef<Vector>(_PathingSourcePosOffset.Value);
         }
     }
-    private static nint _PathingListenerPosOffset = -1;
+    private static readonly LazySchema _PathingListenerPosOffset = new(0x20C7B9D271BDE848);
 
     public ref Vector PathingListenerPos
     {
         get
         {
-            if (_PathingListenerPosOffset == -1) _PathingListenerPosOffset = Schema.GetOffset(0x20C7B9D271BDE848);
-            return ref _Handle.AsRef<Vector>(_PathingListenerPosOffset);
+            return ref _Handle.AsRef<Vector>(_PathingListenerPosOffset.Value);
         }
     }
-    private static nint _PathingDirectionOffset = -1;
+    private static readonly LazySchema _PathingDirectionOffset = new(0x20C7B9D2CFA4D6D3);
 
     public ref Vector PathingDirection
     {
         get
         {
-            if (_PathingDirectionOffset == -1) _PathingDirectionOffset = Schema.GetOffset(0x20C7B9D2CFA4D6D3);
-            return ref _Handle.AsRef<Vector>(_PathingDirectionOffset);
+            return ref _Handle.AsRef<Vector>(_PathingDirectionOffset.Value);
         }
     }
-    private static nint _PathingSourceIndexOffset = -1;
+    private static readonly LazySchema _PathingSourceIndexOffset = new(0x20C7B9D2830DE611);
 
     public ref int PathingSourceIndex
     {
         get
         {
-            if (_PathingSourceIndexOffset == -1) _PathingSourceIndexOffset = Schema.GetOffset(0x20C7B9D2830DE611);
-            return ref _Handle.AsRef<int>(_PathingSourceIndexOffset);
+            return ref _Handle.AsRef<int>(_PathingSourceIndexOffset.Value);
         }
     }
 

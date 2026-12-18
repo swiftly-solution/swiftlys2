@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,78 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioCompressedReverbImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    private static readonly LazySchema _ChannelsOffset = new(0x24585BA15A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x24585BA15A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _BandsOffset = -1;
+    private static readonly LazySchema _BandsOffset = new(0x24585BA104C6EFF3);
 
     public ref int Bands
     {
         get
         {
-            if (_BandsOffset == -1) _BandsOffset = Schema.GetOffset(0x24585BA104C6EFF3);
-            return ref _Handle.AsRef<int>(_BandsOffset);
+            return ref _Handle.AsRef<int>(_BandsOffset.Value);
         }
     }
-    private static nint _BinsOffset = -1;
+    private static readonly LazySchema _BinsOffset = new(0x24585BA1F736569B);
 
     public ref int Bins
     {
         get
         {
-            if (_BinsOffset == -1) _BinsOffset = Schema.GetOffset(0x24585BA1F736569B);
-            return ref _Handle.AsRef<int>(_BinsOffset);
+            return ref _Handle.AsRef<int>(_BinsOffset.Value);
         }
     }
-    private static nint _ProbesOffset = -1;
+    private static readonly LazySchema _ProbesOffset = new(0x24585BA165F7EBE2);
 
     public ref int Probes
     {
         get
         {
-            if (_ProbesOffset == -1) _ProbesOffset = Schema.GetOffset(0x24585BA165F7EBE2);
-            return ref _Handle.AsRef<int>(_ProbesOffset);
+            return ref _Handle.AsRef<int>(_ProbesOffset.Value);
         }
     }
-    private static nint _NumSingularValuesOffset = -1;
+    private static readonly LazySchema _NumSingularValuesOffset = new(0x24585BA1ED86817C);
 
     public ref CUtlVector<int> NumSingularValues
     {
         get
         {
-            if (_NumSingularValuesOffset == -1) _NumSingularValuesOffset = Schema.GetOffset(0x24585BA1ED86817C);
-            return ref _Handle.AsRef<CUtlVector<int>>(_NumSingularValuesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_NumSingularValuesOffset.Value);
         }
     }
-    private static nint _DictionaryOffset = -1;
+    private static readonly LazySchema _DictionaryOffset = new(0x24585BA1B44CDC95);
 
     public ref CUtlVector<float> Dictionary
     {
         get
         {
-            if (_DictionaryOffset == -1) _DictionaryOffset = Schema.GetOffset(0x24585BA1B44CDC95);
-            return ref _Handle.AsRef<CUtlVector<float>>(_DictionaryOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_DictionaryOffset.Value);
         }
     }
-    private static nint _CompressedDataOffset = -1;
+    private static readonly LazySchema _CompressedDataOffset = new(0x24585BA163D78AFC);
 
     public ref CUtlVector<float> CompressedData
     {
         get
         {
-            if (_CompressedDataOffset == -1) _CompressedDataOffset = Schema.GetOffset(0x24585BA163D78AFC);
-            return ref _Handle.AsRef<CUtlVector<float>>(_CompressedDataOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_CompressedDataOffset.Value);
         }
     }
-    private static nint _CompressedData1Offset = -1;
+    private static readonly LazySchema _CompressedData1Offset = new(0x24585BA170F8437A);
     private SchemaUntypedField? _CompressedData1Instance;
 
     public SchemaUntypedField CompressedData1
     {
         get
         {
-            if (_CompressedData1Offset == -1) _CompressedData1Offset = Schema.GetOffset(0x24585BA170F8437A);
             var instance = _CompressedData1Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CompressedData1Offset);
+            instance.DangerousSetHandle(_Handle + _CompressedData1Offset.Value);
             return instance;
         }
     }

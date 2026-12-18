@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,184 +17,166 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
 {
     public C_EnvVolumetricFogVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _ActiveOffset = -1;
+    private static readonly LazySchema _ActiveOffset = new(0x3A1C5F1C8334208F);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0x3A1C5F1C8334208F);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _BoxMinsOffset = -1;
+    private static readonly LazySchema _BoxMinsOffset = new(0x3A1C5F1CD8201373);
 
     public ref Vector BoxMins
     {
         get
         {
-            if (_BoxMinsOffset == -1) _BoxMinsOffset = Schema.GetOffset(0x3A1C5F1CD8201373);
-            return ref _Handle.AsRef<Vector>(_BoxMinsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static nint _BoxMaxsOffset = -1;
+    private static readonly LazySchema _BoxMaxsOffset = new(0x3A1C5F1C817A3B31);
 
     public ref Vector BoxMaxs
     {
         get
         {
-            if (_BoxMaxsOffset == -1) _BoxMaxsOffset = Schema.GetOffset(0x3A1C5F1C817A3B31);
-            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    private static readonly LazySchema _StartDisabledOffset = new(0x3A1C5F1C61ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0x3A1C5F1C61ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _IndirectUseLPVsOffset = -1;
+    private static readonly LazySchema _IndirectUseLPVsOffset = new(0x3A1C5F1CF6508E3D);
 
     public ref bool IndirectUseLPVs
     {
         get
         {
-            if (_IndirectUseLPVsOffset == -1) _IndirectUseLPVsOffset = Schema.GetOffset(0x3A1C5F1CF6508E3D);
-            return ref _Handle.AsRef<bool>(_IndirectUseLPVsOffset);
+            return ref _Handle.AsRef<bool>(_IndirectUseLPVsOffset.Value);
         }
     }
-    private static nint _StrengthOffset = -1;
+    private static readonly LazySchema _StrengthOffset = new(0x3A1C5F1C8F67AF1A);
 
     public ref float Strength
     {
         get
         {
-            if (_StrengthOffset == -1) _StrengthOffset = Schema.GetOffset(0x3A1C5F1C8F67AF1A);
-            return ref _Handle.AsRef<float>(_StrengthOffset);
+            return ref _Handle.AsRef<float>(_StrengthOffset.Value);
         }
     }
-    private static nint _FalloffShapeOffset = -1;
+    private static readonly LazySchema _FalloffShapeOffset = new(0x3A1C5F1C413F21CA);
 
     public ref int FalloffShape
     {
         get
         {
-            if (_FalloffShapeOffset == -1) _FalloffShapeOffset = Schema.GetOffset(0x3A1C5F1C413F21CA);
-            return ref _Handle.AsRef<int>(_FalloffShapeOffset);
+            return ref _Handle.AsRef<int>(_FalloffShapeOffset.Value);
         }
     }
-    private static nint _FalloffExponentOffset = -1;
+    private static readonly LazySchema _FalloffExponentOffset = new(0x3A1C5F1CE4B7D948);
 
     public ref float FalloffExponent
     {
         get
         {
-            if (_FalloffExponentOffset == -1) _FalloffExponentOffset = Schema.GetOffset(0x3A1C5F1CE4B7D948);
-            return ref _Handle.AsRef<float>(_FalloffExponentOffset);
+            return ref _Handle.AsRef<float>(_FalloffExponentOffset.Value);
         }
     }
-    private static nint _HeightFogDepthOffset = -1;
+    private static readonly LazySchema _HeightFogDepthOffset = new(0x3A1C5F1CE7A4BA15);
 
     public ref float HeightFogDepth
     {
         get
         {
-            if (_HeightFogDepthOffset == -1) _HeightFogDepthOffset = Schema.GetOffset(0x3A1C5F1CE7A4BA15);
-            return ref _Handle.AsRef<float>(_HeightFogDepthOffset);
+            return ref _Handle.AsRef<float>(_HeightFogDepthOffset.Value);
         }
     }
-    private static nint _HeightFogEdgeWidthOffset = -1;
+    private static readonly LazySchema _HeightFogEdgeWidthOffset = new(0x3A1C5F1C4605AE81);
 
     public ref float HeightFogEdgeWidth
     {
         get
         {
-            if (_HeightFogEdgeWidthOffset == -1) _HeightFogEdgeWidthOffset = Schema.GetOffset(0x3A1C5F1C4605AE81);
-            return ref _Handle.AsRef<float>(_HeightFogEdgeWidthOffset);
+            return ref _Handle.AsRef<float>(_HeightFogEdgeWidthOffset.Value);
         }
     }
-    private static nint _IndirectLightStrengthOffset = -1;
+    private static readonly LazySchema _IndirectLightStrengthOffset = new(0x3A1C5F1C1CE20160);
 
     public ref float IndirectLightStrength
     {
         get
         {
-            if (_IndirectLightStrengthOffset == -1) _IndirectLightStrengthOffset = Schema.GetOffset(0x3A1C5F1C1CE20160);
-            return ref _Handle.AsRef<float>(_IndirectLightStrengthOffset);
+            return ref _Handle.AsRef<float>(_IndirectLightStrengthOffset.Value);
         }
     }
-    private static nint _SunLightStrengthOffset = -1;
+    private static readonly LazySchema _SunLightStrengthOffset = new(0x3A1C5F1CDE47D3A2);
 
     public ref float SunLightStrength
     {
         get
         {
-            if (_SunLightStrengthOffset == -1) _SunLightStrengthOffset = Schema.GetOffset(0x3A1C5F1CDE47D3A2);
-            return ref _Handle.AsRef<float>(_SunLightStrengthOffset);
+            return ref _Handle.AsRef<float>(_SunLightStrengthOffset.Value);
         }
     }
-    private static nint _NoiseStrengthOffset = -1;
+    private static readonly LazySchema _NoiseStrengthOffset = new(0x3A1C5F1C556ED5D0);
 
     public ref float NoiseStrength
     {
         get
         {
-            if (_NoiseStrengthOffset == -1) _NoiseStrengthOffset = Schema.GetOffset(0x3A1C5F1C556ED5D0);
-            return ref _Handle.AsRef<float>(_NoiseStrengthOffset);
+            return ref _Handle.AsRef<float>(_NoiseStrengthOffset.Value);
         }
     }
-    private static nint _TintColorOffset = -1;
+    private static readonly LazySchema _TintColorOffset = new(0x3A1C5F1CAF2613F3);
 
     public ref Color TintColor
     {
         get
         {
-            if (_TintColorOffset == -1) _TintColorOffset = Schema.GetOffset(0x3A1C5F1CAF2613F3);
-            return ref _Handle.AsRef<Color>(_TintColorOffset);
+            return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static nint _OverrideTintColorOffset = -1;
+    private static readonly LazySchema _OverrideTintColorOffset = new(0x3A1C5F1CF384934B);
 
     public ref bool OverrideTintColor
     {
         get
         {
-            if (_OverrideTintColorOffset == -1) _OverrideTintColorOffset = Schema.GetOffset(0x3A1C5F1CF384934B);
-            return ref _Handle.AsRef<bool>(_OverrideTintColorOffset);
+            return ref _Handle.AsRef<bool>(_OverrideTintColorOffset.Value);
         }
     }
-    private static nint _OverrideIndirectLightStrengthOffset = -1;
+    private static readonly LazySchema _OverrideIndirectLightStrengthOffset = new(0x3A1C5F1C9AA2A58C);
 
     public ref bool OverrideIndirectLightStrength
     {
         get
         {
-            if (_OverrideIndirectLightStrengthOffset == -1) _OverrideIndirectLightStrengthOffset = Schema.GetOffset(0x3A1C5F1C9AA2A58C);
-            return ref _Handle.AsRef<bool>(_OverrideIndirectLightStrengthOffset);
+            return ref _Handle.AsRef<bool>(_OverrideIndirectLightStrengthOffset.Value);
         }
     }
-    private static nint _OverrideSunLightStrengthOffset = -1;
+    private static readonly LazySchema _OverrideSunLightStrengthOffset = new(0x3A1C5F1C892B7A46);
 
     public ref bool OverrideSunLightStrength
     {
         get
         {
-            if (_OverrideSunLightStrengthOffset == -1) _OverrideSunLightStrengthOffset = Schema.GetOffset(0x3A1C5F1C892B7A46);
-            return ref _Handle.AsRef<bool>(_OverrideSunLightStrengthOffset);
+            return ref _Handle.AsRef<bool>(_OverrideSunLightStrengthOffset.Value);
         }
     }
-    private static nint _OverrideNoiseStrengthOffset = -1;
+    private static readonly LazySchema _OverrideNoiseStrengthOffset = new(0x3A1C5F1C47655E8C);
 
     public ref bool OverrideNoiseStrength
     {
         get
         {
-            if (_OverrideNoiseStrengthOffset == -1) _OverrideNoiseStrengthOffset = Schema.GetOffset(0x3A1C5F1C47655E8C);
-            return ref _Handle.AsRef<bool>(_OverrideNoiseStrengthOffset);
+            return ref _Handle.AsRef<bool>(_OverrideNoiseStrengthOffset.Value);
         }
     }
 

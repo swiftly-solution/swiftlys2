@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,102 +17,93 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
 {
     public CVoiceContainerShapedNoiseImpl(nint handle) : base(handle) { }
 
-    private static nint _UseCurveForFrequencyOffset = -1;
+    private static readonly LazySchema _UseCurveForFrequencyOffset = new(0xC58213629099DACC);
 
     public ref bool UseCurveForFrequency
     {
         get
         {
-            if (_UseCurveForFrequencyOffset == -1) _UseCurveForFrequencyOffset = Schema.GetOffset(0xC58213629099DACC);
-            return ref _Handle.AsRef<bool>(_UseCurveForFrequencyOffset);
+            return ref _Handle.AsRef<bool>(_UseCurveForFrequencyOffset.Value);
         }
     }
-    private static nint _FrequencyOffset = -1;
+    private static readonly LazySchema _FrequencyOffset = new(0xC5821362D2C16DD7);
 
     public ref float Frequency
     {
         get
         {
-            if (_FrequencyOffset == -1) _FrequencyOffset = Schema.GetOffset(0xC5821362D2C16DD7);
-            return ref _Handle.AsRef<float>(_FrequencyOffset);
+            return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static nint _FrequencySweepOffset = -1;
+    private static readonly LazySchema _FrequencySweepOffset = new(0xC5821362B670CD0F);
     private SchemaUntypedField? _FrequencySweepInstance;
 
     public SchemaUntypedField FrequencySweep
     {
         get
         {
-            if (_FrequencySweepOffset == -1) _FrequencySweepOffset = Schema.GetOffset(0xC5821362B670CD0F);
             var instance = _FrequencySweepInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FrequencySweepOffset);
+            instance.DangerousSetHandle(_Handle + _FrequencySweepOffset.Value);
             return instance;
         }
     }
-    private static nint _UseCurveForResonanceOffset = -1;
+    private static readonly LazySchema _UseCurveForResonanceOffset = new(0xC582136265C91FBE);
 
     public ref bool UseCurveForResonance
     {
         get
         {
-            if (_UseCurveForResonanceOffset == -1) _UseCurveForResonanceOffset = Schema.GetOffset(0xC582136265C91FBE);
-            return ref _Handle.AsRef<bool>(_UseCurveForResonanceOffset);
+            return ref _Handle.AsRef<bool>(_UseCurveForResonanceOffset.Value);
         }
     }
-    private static nint _ResonanceOffset = -1;
+    private static readonly LazySchema _ResonanceOffset = new(0xC582136283BEE2DD);
 
     public ref float Resonance
     {
         get
         {
-            if (_ResonanceOffset == -1) _ResonanceOffset = Schema.GetOffset(0xC582136283BEE2DD);
-            return ref _Handle.AsRef<float>(_ResonanceOffset);
+            return ref _Handle.AsRef<float>(_ResonanceOffset.Value);
         }
     }
-    private static nint _ResonanceSweepOffset = -1;
+    private static readonly LazySchema _ResonanceSweepOffset = new(0xC582136250CFD679);
     private SchemaUntypedField? _ResonanceSweepInstance;
 
     public SchemaUntypedField ResonanceSweep
     {
         get
         {
-            if (_ResonanceSweepOffset == -1) _ResonanceSweepOffset = Schema.GetOffset(0xC582136250CFD679);
             var instance = _ResonanceSweepInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ResonanceSweepOffset);
+            instance.DangerousSetHandle(_Handle + _ResonanceSweepOffset.Value);
             return instance;
         }
     }
-    private static nint _UseCurveForAmplitudeOffset = -1;
+    private static readonly LazySchema _UseCurveForAmplitudeOffset = new(0xC5821362F8970DD3);
 
     public ref bool UseCurveForAmplitude
     {
         get
         {
-            if (_UseCurveForAmplitudeOffset == -1) _UseCurveForAmplitudeOffset = Schema.GetOffset(0xC5821362F8970DD3);
-            return ref _Handle.AsRef<bool>(_UseCurveForAmplitudeOffset);
+            return ref _Handle.AsRef<bool>(_UseCurveForAmplitudeOffset.Value);
         }
     }
-    private static nint _GainInDecibelsOffset = -1;
+    private static readonly LazySchema _GainInDecibelsOffset = new(0xC5821362528C3F88);
 
     public ref float GainInDecibels
     {
         get
         {
-            if (_GainInDecibelsOffset == -1) _GainInDecibelsOffset = Schema.GetOffset(0xC5821362528C3F88);
-            return ref _Handle.AsRef<float>(_GainInDecibelsOffset);
+            return ref _Handle.AsRef<float>(_GainInDecibelsOffset.Value);
         }
     }
-    private static nint _GainSweepOffset = -1;
+    private static readonly LazySchema _GainSweepOffset = new(0xC582136246A13F7A);
     private SchemaUntypedField? _GainSweepInstance;
 
     public SchemaUntypedField GainSweep
     {
         get
         {
-            if (_GainSweepOffset == -1) _GainSweepOffset = Schema.GetOffset(0xC582136246A13F7A);
             var instance = _GainSweepInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _GainSweepOffset);
+            instance.DangerousSetHandle(_Handle + _GainSweepOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CAnimationGraphVisualizerPrimitiveBaseImpl : SchemaClass,
 {
     public CAnimationGraphVisualizerPrimitiveBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x5204B0848ED6D5CD);
 
     public ref CAnimationGraphVisualizerPrimitiveType Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x5204B0848ED6D5CD);
-            return ref _Handle.AsRef<CAnimationGraphVisualizerPrimitiveType>(_TypeOffset);
+            return ref _Handle.AsRef<CAnimationGraphVisualizerPrimitiveType>(_TypeOffset.Value);
         }
     }
-    private static nint _OwningAnimNodePathsOffset = -1;
+    private static readonly LazySchema _OwningAnimNodePathsOffset = new(0x5204B08461A2E55C);
     private SchemaClassFixedArray<AnimNodeID>? _OwningAnimNodePathsInstance;
 
     public ISchemaClassFixedArray<AnimNodeID> OwningAnimNodePaths
     {
         get
         {
-            if (_OwningAnimNodePathsOffset == -1) _OwningAnimNodePathsOffset = Schema.GetOffset(0x5204B08461A2E55C);
             var instance = _OwningAnimNodePathsInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 0x5204B08461A2E55C, 11, 4, 4);
-            instance.DangerousSetHandle(_Handle + _OwningAnimNodePathsOffset);
+            instance.DangerousSetHandle(_Handle + _OwningAnimNodePathsOffset.Value);
             return instance;
         }
     }
-    private static nint _OwningAnimNodePathCountOffset = -1;
+    private static readonly LazySchema _OwningAnimNodePathCountOffset = new(0x5204B0844241A972);
 
     public ref int OwningAnimNodePathCount
     {
         get
         {
-            if (_OwningAnimNodePathCountOffset == -1) _OwningAnimNodePathCountOffset = Schema.GetOffset(0x5204B0844241A972);
-            return ref _Handle.AsRef<int>(_OwningAnimNodePathCountOffset);
+            return ref _Handle.AsRef<int>(_OwningAnimNodePathCountOffset.Value);
         }
     }
 

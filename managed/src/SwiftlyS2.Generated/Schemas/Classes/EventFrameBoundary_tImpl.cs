@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventFrameBoundary_tImpl : SchemaClass, EventFrameBoundar
 {
     public EventFrameBoundary_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FrameTimeOffset = -1;
+    private static readonly LazySchema _FrameTimeOffset = new(0xDFF6C21659DF875);
 
     public ref float FrameTime
     {
         get
         {
-            if (_FrameTimeOffset == -1) _FrameTimeOffset = Schema.GetOffset(0xDFF6C21659DF875);
-            return ref _Handle.AsRef<float>(_FrameTimeOffset);
+            return ref _Handle.AsRef<float>(_FrameTimeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
 {
     public C_INIT_GlobalScaleImpl(nint handle) : base(handle) { }
 
-    private static nint _ScaleOffset = -1;
+    private static readonly LazySchema _ScaleOffset = new(0xE0588671B731A42F);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0xE0588671B731A42F);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _ScaleControlPointNumberOffset = -1;
+    private static readonly LazySchema _ScaleControlPointNumberOffset = new(0xE05886719A649261);
 
     public ref int ScaleControlPointNumber
     {
         get
         {
-            if (_ScaleControlPointNumberOffset == -1) _ScaleControlPointNumberOffset = Schema.GetOffset(0xE05886719A649261);
-            return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0xE05886713F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xE05886713F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _ScaleRadiusOffset = -1;
+    private static readonly LazySchema _ScaleRadiusOffset = new(0xE0588671714DF6EF);
 
     public ref bool ScaleRadius
     {
         get
         {
-            if (_ScaleRadiusOffset == -1) _ScaleRadiusOffset = Schema.GetOffset(0xE0588671714DF6EF);
-            return ref _Handle.AsRef<bool>(_ScaleRadiusOffset);
+            return ref _Handle.AsRef<bool>(_ScaleRadiusOffset.Value);
         }
     }
-    private static nint _ScalePositionOffset = -1;
+    private static readonly LazySchema _ScalePositionOffset = new(0xE05886713AD08CD6);
 
     public ref bool ScalePosition
     {
         get
         {
-            if (_ScalePositionOffset == -1) _ScalePositionOffset = Schema.GetOffset(0xE05886713AD08CD6);
-            return ref _Handle.AsRef<bool>(_ScalePositionOffset);
+            return ref _Handle.AsRef<bool>(_ScalePositionOffset.Value);
         }
     }
-    private static nint _ScaleVelocityOffset = -1;
+    private static readonly LazySchema _ScaleVelocityOffset = new(0xE058867117A59666);
 
     public ref bool ScaleVelocity
     {
         get
         {
-            if (_ScaleVelocityOffset == -1) _ScaleVelocityOffset = Schema.GetOffset(0xE058867117A59666);
-            return ref _Handle.AsRef<bool>(_ScaleVelocityOffset);
+            return ref _Handle.AsRef<bool>(_ScaleVelocityOffset.Value);
         }
     }
 

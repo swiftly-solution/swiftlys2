@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,78 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
 {
     public C_OP_SetControlPointOrientationImpl(nint handle) : base(handle) { }
 
-    private static nint _UseWorldLocationOffset = -1;
+    private static readonly LazySchema _UseWorldLocationOffset = new(0x2461079CF371AED7);
 
     public ref bool UseWorldLocation
     {
         get
         {
-            if (_UseWorldLocationOffset == -1) _UseWorldLocationOffset = Schema.GetOffset(0x2461079CF371AED7);
-            return ref _Handle.AsRef<bool>(_UseWorldLocationOffset);
+            return ref _Handle.AsRef<bool>(_UseWorldLocationOffset.Value);
         }
     }
-    private static nint _RandomizeOffset = -1;
+    private static readonly LazySchema _RandomizeOffset = new(0x2461079C4C98CC9C);
 
     public ref bool Randomize
     {
         get
         {
-            if (_RandomizeOffset == -1) _RandomizeOffset = Schema.GetOffset(0x2461079C4C98CC9C);
-            return ref _Handle.AsRef<bool>(_RandomizeOffset);
+            return ref _Handle.AsRef<bool>(_RandomizeOffset.Value);
         }
     }
-    private static nint _SetOnceOffset = -1;
+    private static readonly LazySchema _SetOnceOffset = new(0x2461079C6B261086);
 
     public ref bool SetOnce
     {
         get
         {
-            if (_SetOnceOffset == -1) _SetOnceOffset = Schema.GetOffset(0x2461079C6B261086);
-            return ref _Handle.AsRef<bool>(_SetOnceOffset);
+            return ref _Handle.AsRef<bool>(_SetOnceOffset.Value);
         }
     }
-    private static nint _CPOffset = -1;
+    private static readonly LazySchema _CPOffset = new(0x2461079CEB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x2461079CEB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _HeadLocationOffset = -1;
+    private static readonly LazySchema _HeadLocationOffset = new(0x2461079CA8ECDA78);
 
     public ref int HeadLocation
     {
         get
         {
-            if (_HeadLocationOffset == -1) _HeadLocationOffset = Schema.GetOffset(0x2461079CA8ECDA78);
-            return ref _Handle.AsRef<int>(_HeadLocationOffset);
+            return ref _Handle.AsRef<int>(_HeadLocationOffset.Value);
         }
     }
-    private static nint _RotationOffset = -1;
+    private static readonly LazySchema _RotationOffset = new(0x2461079C1992E6BF);
 
     public ref QAngle Rotation
     {
         get
         {
-            if (_RotationOffset == -1) _RotationOffset = Schema.GetOffset(0x2461079C1992E6BF);
-            return ref _Handle.AsRef<QAngle>(_RotationOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static nint _RotationBOffset = -1;
+    private static readonly LazySchema _RotationBOffset = new(0x2461079C3F41A047);
 
     public ref QAngle RotationB
     {
         get
         {
-            if (_RotationBOffset == -1) _RotationBOffset = Schema.GetOffset(0x2461079C3F41A047);
-            return ref _Handle.AsRef<QAngle>(_RotationBOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationBOffset.Value);
         }
     }
-    private static nint _InterpolationOffset = -1;
+    private static readonly LazySchema _InterpolationOffset = new(0x2461079CCF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation
     {
         get
         {
-            if (_InterpolationOffset == -1) _InterpolationOffset = Schema.GetOffset(0x2461079CCF55B987);
             var instance = _InterpolationInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InterpolationOffset);
+            instance.DangerousSetHandle(_Handle + _InterpolationOffset.Value);
             return instance;
         }
     }

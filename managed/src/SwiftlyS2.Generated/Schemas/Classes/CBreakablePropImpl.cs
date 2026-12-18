@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,381 +17,341 @@ internal partial class CBreakablePropImpl : CBasePropImpl, CBreakableProp
 {
     public CBreakablePropImpl(nint handle) : base(handle) { }
 
-    private static nint _CPropDataComponentOffset = -1;
+    private static readonly LazySchema _CPropDataComponentOffset = new(0xD9F5AF34ACBC1DDE);
     private CPropDataComponentImpl? _CPropDataComponentInstance;
 
     public CPropDataComponent CPropDataComponent
     {
         get
         {
-            if (_CPropDataComponentOffset == -1) _CPropDataComponentOffset = Schema.GetOffset(0xD9F5AF34ACBC1DDE);
             var instance = _CPropDataComponentInstance ??= new CPropDataComponentImpl(0);
-            instance.DangerousSetHandle(_Handle + _CPropDataComponentOffset);
+            instance.DangerousSetHandle(_Handle + _CPropDataComponentOffset.Value);
             return instance;
         }
     }
-    private static nint _OnStartDeathOffset = -1;
+    private static readonly LazySchema _OnStartDeathOffset = new(0xD9F5AF34F3ED4C8E);
 
     public ref CEntityIOOutput OnStartDeath
     {
         get
         {
-            if (_OnStartDeathOffset == -1) _OnStartDeathOffset = Schema.GetOffset(0xD9F5AF34F3ED4C8E);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartDeathOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartDeathOffset.Value);
         }
     }
-    private static nint _OnBreakOffset = -1;
+    private static readonly LazySchema _OnBreakOffset = new(0xD9F5AF3446BFEC4F);
 
     public ref CEntityIOOutput OnBreak
     {
         get
         {
-            if (_OnBreakOffset == -1) _OnBreakOffset = Schema.GetOffset(0xD9F5AF3446BFEC4F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBreakOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBreakOffset.Value);
         }
     }
-    private static nint _OnHealthChangedOffset = -1;
+    private static readonly LazySchema _OnHealthChangedOffset = new(0xD9F5AF34EAC125B2);
     private SchemaUntypedField? _OnHealthChangedInstance;
 
     public SchemaUntypedField OnHealthChanged
     {
         get
         {
-            if (_OnHealthChangedOffset == -1) _OnHealthChangedOffset = Schema.GetOffset(0xD9F5AF34EAC125B2);
             var instance = _OnHealthChangedInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OnHealthChangedOffset);
+            instance.DangerousSetHandle(_Handle + _OnHealthChangedOffset.Value);
             return instance;
         }
     }
-    private static nint _OnTakeDamageOffset = -1;
+    private static readonly LazySchema _OnTakeDamageOffset = new(0xD9F5AF34CC9E35D2);
 
     public ref CEntityIOOutput OnTakeDamage
     {
         get
         {
-            if (_OnTakeDamageOffset == -1) _OnTakeDamageOffset = Schema.GetOffset(0xD9F5AF34CC9E35D2);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTakeDamageOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTakeDamageOffset.Value);
         }
     }
-    private static nint _ImpactEnergyScaleOffset = -1;
+    private static readonly LazySchema _ImpactEnergyScaleOffset = new(0xD9F5AF34C66BAC1B);
 
     public ref float ImpactEnergyScale
     {
         get
         {
-            if (_ImpactEnergyScaleOffset == -1) _ImpactEnergyScaleOffset = Schema.GetOffset(0xD9F5AF34C66BAC1B);
-            return ref _Handle.AsRef<float>(_ImpactEnergyScaleOffset);
+            return ref _Handle.AsRef<float>(_ImpactEnergyScaleOffset.Value);
         }
     }
-    private static nint _MinHealthDmgOffset = -1;
+    private static readonly LazySchema _MinHealthDmgOffset = new(0xD9F5AF3491F14A4A);
 
     public ref int MinHealthDmg
     {
         get
         {
-            if (_MinHealthDmgOffset == -1) _MinHealthDmgOffset = Schema.GetOffset(0xD9F5AF3491F14A4A);
-            return ref _Handle.AsRef<int>(_MinHealthDmgOffset);
+            return ref _Handle.AsRef<int>(_MinHealthDmgOffset.Value);
         }
     }
-    private static nint _PreferredCarryAnglesOffset = -1;
+    private static readonly LazySchema _PreferredCarryAnglesOffset = new(0xD9F5AF349778BEE9);
 
     public ref QAngle PreferredCarryAngles
     {
         get
         {
-            if (_PreferredCarryAnglesOffset == -1) _PreferredCarryAnglesOffset = Schema.GetOffset(0xD9F5AF349778BEE9);
-            return ref _Handle.AsRef<QAngle>(_PreferredCarryAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_PreferredCarryAnglesOffset.Value);
         }
     }
-    private static nint _PressureDelayOffset = -1;
+    private static readonly LazySchema _PressureDelayOffset = new(0xD9F5AF344852270B);
 
     public ref float PressureDelay
     {
         get
         {
-            if (_PressureDelayOffset == -1) _PressureDelayOffset = Schema.GetOffset(0xD9F5AF344852270B);
-            return ref _Handle.AsRef<float>(_PressureDelayOffset);
+            return ref _Handle.AsRef<float>(_PressureDelayOffset.Value);
         }
     }
-    private static nint _DefBurstScaleOffset = -1;
+    private static readonly LazySchema _DefBurstScaleOffset = new(0xD9F5AF348D3953C6);
 
     public ref float DefBurstScale
     {
         get
         {
-            if (_DefBurstScaleOffset == -1) _DefBurstScaleOffset = Schema.GetOffset(0xD9F5AF348D3953C6);
-            return ref _Handle.AsRef<float>(_DefBurstScaleOffset);
+            return ref _Handle.AsRef<float>(_DefBurstScaleOffset.Value);
         }
     }
-    private static nint _DefBurstOffsetOffset = -1;
+    private static readonly LazySchema _DefBurstOffsetOffset = new(0xD9F5AF341E951FF1);
 
     public ref Vector DefBurstOffset
     {
         get
         {
-            if (_DefBurstOffsetOffset == -1) _DefBurstOffsetOffset = Schema.GetOffset(0xD9F5AF341E951FF1);
-            return ref _Handle.AsRef<Vector>(_DefBurstOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_DefBurstOffsetOffset.Value);
         }
     }
-    private static nint _BreakerOffset = -1;
+    private static readonly LazySchema _BreakerOffset = new(0xD9F5AF34161604FD);
 
     public ref CHandle<CBaseEntity> Breaker
     {
         get
         {
-            if (_BreakerOffset == -1) _BreakerOffset = Schema.GetOffset(0xD9F5AF34161604FD);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_BreakerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_BreakerOffset.Value);
         }
     }
-    private static nint _PerformanceModeOffset = -1;
+    private static readonly LazySchema _PerformanceModeOffset = new(0xD9F5AF34C12B4C52);
 
     public ref PerformanceMode_t PerformanceMode
     {
         get
         {
-            if (_PerformanceModeOffset == -1) _PerformanceModeOffset = Schema.GetOffset(0xD9F5AF34C12B4C52);
-            return ref _Handle.AsRef<PerformanceMode_t>(_PerformanceModeOffset);
+            return ref _Handle.AsRef<PerformanceMode_t>(_PerformanceModeOffset.Value);
         }
     }
-    private static nint _PreventDamageBeforeTimeOffset = -1;
+    private static readonly LazySchema _PreventDamageBeforeTimeOffset = new(0xD9F5AF34431B46E8);
     private GameTime_tImpl? _PreventDamageBeforeTimeInstance;
 
     public GameTime_t PreventDamageBeforeTime
     {
         get
         {
-            if (_PreventDamageBeforeTimeOffset == -1) _PreventDamageBeforeTimeOffset = Schema.GetOffset(0xD9F5AF34431B46E8);
             var instance = _PreventDamageBeforeTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PreventDamageBeforeTimeOffset);
+            instance.DangerousSetHandle(_Handle + _PreventDamageBeforeTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _BreakableContentsTypeOffset = -1;
+    private static readonly LazySchema _BreakableContentsTypeOffset = new(0xD9F5AF34C332D3A2);
 
     public ref BreakableContentsType_t BreakableContentsType
     {
         get
         {
-            if (_BreakableContentsTypeOffset == -1) _BreakableContentsTypeOffset = Schema.GetOffset(0xD9F5AF34C332D3A2);
-            return ref _Handle.AsRef<BreakableContentsType_t>(_BreakableContentsTypeOffset);
+            return ref _Handle.AsRef<BreakableContentsType_t>(_BreakableContentsTypeOffset.Value);
         }
     }
-    private static nint _StrBreakableContentsPropGroupOverrideOffset = -1;
+    private static readonly LazySchema _StrBreakableContentsPropGroupOverrideOffset = new(0xD9F5AF34FEDC11AB);
 
     public string StrBreakableContentsPropGroupOverride
     {
         get
         {
-            if (_StrBreakableContentsPropGroupOverrideOffset == -1) _StrBreakableContentsPropGroupOverrideOffset = Schema.GetOffset(0xD9F5AF34FEDC11AB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBreakableContentsPropGroupOverrideOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBreakableContentsPropGroupOverrideOffset.Value));
         }
         set
         {
-            if (_StrBreakableContentsPropGroupOverrideOffset == -1) _StrBreakableContentsPropGroupOverrideOffset = Schema.GetOffset(0xD9F5AF34FEDC11AB);
-            Schema.SetCUtlString(_Handle, _StrBreakableContentsPropGroupOverrideOffset, value);
+            Schema.SetCUtlString(_Handle, _StrBreakableContentsPropGroupOverrideOffset.Value, value);
         }
     }
-    private static nint _StrBreakableContentsParticleOverrideOffset = -1;
+    private static readonly LazySchema _StrBreakableContentsParticleOverrideOffset = new(0xD9F5AF3461C07367);
 
     public string StrBreakableContentsParticleOverride
     {
         get
         {
-            if (_StrBreakableContentsParticleOverrideOffset == -1) _StrBreakableContentsParticleOverrideOffset = Schema.GetOffset(0xD9F5AF3461C07367);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBreakableContentsParticleOverrideOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrBreakableContentsParticleOverrideOffset.Value));
         }
         set
         {
-            if (_StrBreakableContentsParticleOverrideOffset == -1) _StrBreakableContentsParticleOverrideOffset = Schema.GetOffset(0xD9F5AF3461C07367);
-            Schema.SetCUtlString(_Handle, _StrBreakableContentsParticleOverrideOffset, value);
+            Schema.SetCUtlString(_Handle, _StrBreakableContentsParticleOverrideOffset.Value, value);
         }
     }
-    private static nint _HasBreakPiecesOrCommandsOffset = -1;
+    private static readonly LazySchema _HasBreakPiecesOrCommandsOffset = new(0xD9F5AF348BD56C36);
 
     public ref bool HasBreakPiecesOrCommands
     {
         get
         {
-            if (_HasBreakPiecesOrCommandsOffset == -1) _HasBreakPiecesOrCommandsOffset = Schema.GetOffset(0xD9F5AF348BD56C36);
-            return ref _Handle.AsRef<bool>(_HasBreakPiecesOrCommandsOffset);
+            return ref _Handle.AsRef<bool>(_HasBreakPiecesOrCommandsOffset.Value);
         }
     }
-    private static nint _ExplodeDamageOffset = -1;
+    private static readonly LazySchema _ExplodeDamageOffset = new(0xD9F5AF34EADCF523);
 
     public ref float ExplodeDamage
     {
         get
         {
-            if (_ExplodeDamageOffset == -1) _ExplodeDamageOffset = Schema.GetOffset(0xD9F5AF34EADCF523);
-            return ref _Handle.AsRef<float>(_ExplodeDamageOffset);
+            return ref _Handle.AsRef<float>(_ExplodeDamageOffset.Value);
         }
     }
-    private static nint _ExplodeRadiusOffset = -1;
+    private static readonly LazySchema _ExplodeRadiusOffset = new(0xD9F5AF34229BEC64);
 
     public ref float ExplodeRadius
     {
         get
         {
-            if (_ExplodeRadiusOffset == -1) _ExplodeRadiusOffset = Schema.GetOffset(0xD9F5AF34229BEC64);
-            return ref _Handle.AsRef<float>(_ExplodeRadiusOffset);
+            return ref _Handle.AsRef<float>(_ExplodeRadiusOffset.Value);
         }
     }
-    private static nint _ExplosionTypeOffset = -1;
+    private static readonly LazySchema _ExplosionTypeOffset = new(0xD9F5AF344867BD6D);
 
     public ref CGlobalSymbol ExplosionType
     {
         get
         {
-            if (_ExplosionTypeOffset == -1) _ExplosionTypeOffset = Schema.GetOffset(0xD9F5AF344867BD6D);
-            return ref _Handle.AsRef<CGlobalSymbol>(_ExplosionTypeOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_ExplosionTypeOffset.Value);
         }
     }
-    private static nint _ExplosionDelayOffset = -1;
+    private static readonly LazySchema _ExplosionDelayOffset = new(0xD9F5AF349DB4A86F);
 
     public ref float ExplosionDelay
     {
         get
         {
-            if (_ExplosionDelayOffset == -1) _ExplosionDelayOffset = Schema.GetOffset(0xD9F5AF349DB4A86F);
-            return ref _Handle.AsRef<float>(_ExplosionDelayOffset);
+            return ref _Handle.AsRef<float>(_ExplosionDelayOffset.Value);
         }
     }
-    private static nint _ExplosionBuildupSoundOffset = -1;
+    private static readonly LazySchema _ExplosionBuildupSoundOffset = new(0xD9F5AF34835ABA6C);
 
     public string ExplosionBuildupSound
     {
         get
         {
-            if (_ExplosionBuildupSoundOffset == -1) _ExplosionBuildupSoundOffset = Schema.GetOffset(0xD9F5AF34835ABA6C);
-            return Schema.GetString(_Handle.Read<nint>(_ExplosionBuildupSoundOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ExplosionBuildupSoundOffset.Value));
         }
         set
         {
-            if (_ExplosionBuildupSoundOffset == -1) _ExplosionBuildupSoundOffset = Schema.GetOffset(0xD9F5AF34835ABA6C);
-            Schema.SetString(_Handle, _ExplosionBuildupSoundOffset, value);
+            Schema.SetString(_Handle, _ExplosionBuildupSoundOffset.Value, value);
         }
     }
-    private static nint _ExplosionCustomEffectOffset = -1;
+    private static readonly LazySchema _ExplosionCustomEffectOffset = new(0xD9F5AF34BC8BEFBE);
 
     public string ExplosionCustomEffect
     {
         get
         {
-            if (_ExplosionCustomEffectOffset == -1) _ExplosionCustomEffectOffset = Schema.GetOffset(0xD9F5AF34BC8BEFBE);
-            return Schema.GetString(_Handle.Read<nint>(_ExplosionCustomEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ExplosionCustomEffectOffset.Value));
         }
         set
         {
-            if (_ExplosionCustomEffectOffset == -1) _ExplosionCustomEffectOffset = Schema.GetOffset(0xD9F5AF34BC8BEFBE);
-            Schema.SetString(_Handle, _ExplosionCustomEffectOffset, value);
+            Schema.SetString(_Handle, _ExplosionCustomEffectOffset.Value, value);
         }
     }
-    private static nint _ExplosionCustomSoundOffset = -1;
+    private static readonly LazySchema _ExplosionCustomSoundOffset = new(0xD9F5AF34E729842A);
 
     public string ExplosionCustomSound
     {
         get
         {
-            if (_ExplosionCustomSoundOffset == -1) _ExplosionCustomSoundOffset = Schema.GetOffset(0xD9F5AF34E729842A);
-            return Schema.GetString(_Handle.Read<nint>(_ExplosionCustomSoundOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ExplosionCustomSoundOffset.Value));
         }
         set
         {
-            if (_ExplosionCustomSoundOffset == -1) _ExplosionCustomSoundOffset = Schema.GetOffset(0xD9F5AF34E729842A);
-            Schema.SetString(_Handle, _ExplosionCustomSoundOffset, value);
+            Schema.SetString(_Handle, _ExplosionCustomSoundOffset.Value, value);
         }
     }
-    private static nint _ExplosionModifierOffset = -1;
+    private static readonly LazySchema _ExplosionModifierOffset = new(0xD9F5AF34531D2849);
 
     public string ExplosionModifier
     {
         get
         {
-            if (_ExplosionModifierOffset == -1) _ExplosionModifierOffset = Schema.GetOffset(0xD9F5AF34531D2849);
-            return Schema.GetString(_Handle.Read<nint>(_ExplosionModifierOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ExplosionModifierOffset.Value));
         }
         set
         {
-            if (_ExplosionModifierOffset == -1) _ExplosionModifierOffset = Schema.GetOffset(0xD9F5AF34531D2849);
-            Schema.SetString(_Handle, _ExplosionModifierOffset, value);
+            Schema.SetString(_Handle, _ExplosionModifierOffset.Value, value);
         }
     }
-    private static nint _PhysicsAttackerOffset = -1;
+    private static readonly LazySchema _PhysicsAttackerOffset = new(0xD9F5AF347A5EB877);
 
     public ref CHandle<CBasePlayerPawn> PhysicsAttacker
     {
         get
         {
-            if (_PhysicsAttackerOffset == -1) _PhysicsAttackerOffset = Schema.GetOffset(0xD9F5AF347A5EB877);
-            return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_PhysicsAttackerOffset);
+            return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_PhysicsAttackerOffset.Value);
         }
     }
-    private static nint _LastPhysicsInfluenceTimeOffset = -1;
+    private static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0xD9F5AF345B5C0E32);
     private GameTime_tImpl? _LastPhysicsInfluenceTimeInstance;
 
     public GameTime_t LastPhysicsInfluenceTime
     {
         get
         {
-            if (_LastPhysicsInfluenceTimeOffset == -1) _LastPhysicsInfluenceTimeOffset = Schema.GetOffset(0xD9F5AF345B5C0E32);
             var instance = _LastPhysicsInfluenceTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastPhysicsInfluenceTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastPhysicsInfluenceTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _DefaultFadeScaleOffset = -1;
+    private static readonly LazySchema _DefaultFadeScaleOffset = new(0xD9F5AF344DA9700C);
 
     public ref float DefaultFadeScale
     {
         get
         {
-            if (_DefaultFadeScaleOffset == -1) _DefaultFadeScaleOffset = Schema.GetOffset(0xD9F5AF344DA9700C);
-            return ref _Handle.AsRef<float>(_DefaultFadeScaleOffset);
+            return ref _Handle.AsRef<float>(_DefaultFadeScaleOffset.Value);
         }
     }
-    private static nint _LastAttackerOffset = -1;
+    private static readonly LazySchema _LastAttackerOffset = new(0xD9F5AF3465CAEF84);
 
     public ref CHandle<CBaseEntity> LastAttacker
     {
         get
         {
-            if (_LastAttackerOffset == -1) _LastAttackerOffset = Schema.GetOffset(0xD9F5AF3465CAEF84);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LastAttackerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LastAttackerOffset.Value);
         }
     }
-    private static nint _PuntSoundOffset = -1;
+    private static readonly LazySchema _PuntSoundOffset = new(0xD9F5AF34FB0FC5DB);
 
     public string PuntSound
     {
         get
         {
-            if (_PuntSoundOffset == -1) _PuntSoundOffset = Schema.GetOffset(0xD9F5AF34FB0FC5DB);
-            return Schema.GetString(_Handle.Read<nint>(_PuntSoundOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PuntSoundOffset.Value));
         }
         set
         {
-            if (_PuntSoundOffset == -1) _PuntSoundOffset = Schema.GetOffset(0xD9F5AF34FB0FC5DB);
-            Schema.SetString(_Handle, _PuntSoundOffset, value);
+            Schema.SetString(_Handle, _PuntSoundOffset.Value, value);
         }
     }
-    private static nint _UsePuntSoundOffset = -1;
+    private static readonly LazySchema _UsePuntSoundOffset = new(0xD9F5AF34BA328938);
 
     public ref bool UsePuntSound
     {
         get
         {
-            if (_UsePuntSoundOffset == -1) _UsePuntSoundOffset = Schema.GetOffset(0xD9F5AF34BA328938);
-            return ref _Handle.AsRef<bool>(_UsePuntSoundOffset);
+            return ref _Handle.AsRef<bool>(_UsePuntSoundOffset.Value);
         }
     }
-    private static nint _OriginalBlockLOSOffset = -1;
+    private static readonly LazySchema _OriginalBlockLOSOffset = new(0xD9F5AF34A80D357B);
 
     public ref bool OriginalBlockLOS
     {
         get
         {
-            if (_OriginalBlockLOSOffset == -1) _OriginalBlockLOSOffset = Schema.GetOffset(0xD9F5AF34A80D357B);
-            return ref _Handle.AsRef<bool>(_OriginalBlockLOSOffset);
+            return ref _Handle.AsRef<bool>(_OriginalBlockLOSOffset.Value);
         }
     }
 

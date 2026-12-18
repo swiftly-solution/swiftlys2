@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CRangeIntImpl : SchemaClass, CRangeInt
 {
     public CRangeIntImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0xF42199F07F437844);
     private SchemaFixedArray<int>? _ValueInstance;
 
     public ISchemaFixedArray<int> Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xF42199F07F437844);
             var instance = _ValueInstance ??= new SchemaFixedArray<int>(0, 0xF42199F07F437844, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ValueOffset);
+            instance.DangerousSetHandle(_Handle + _ValueOffset.Value);
             return instance;
         }
     }

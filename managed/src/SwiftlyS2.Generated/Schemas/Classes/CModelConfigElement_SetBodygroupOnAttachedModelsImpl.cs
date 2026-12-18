@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CModelConfigElement_SetBodygroupOnAttachedModelsImpl : CM
 {
     public CModelConfigElement_SetBodygroupOnAttachedModelsImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupNameOffset = -1;
+    private static readonly LazySchema _GroupNameOffset = new(0xCC9BDB84E0A55E67);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xCC9BDB84E0A55E67);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xCC9BDB84E0A55E67);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static nint _ChoiceOffset = -1;
+    private static readonly LazySchema _ChoiceOffset = new(0xCC9BDB847CC11192);
 
     public ref int Choice
     {
         get
         {
-            if (_ChoiceOffset == -1) _ChoiceOffset = Schema.GetOffset(0xCC9BDB847CC11192);
-            return ref _Handle.AsRef<int>(_ChoiceOffset);
+            return ref _Handle.AsRef<int>(_ChoiceOffset.Value);
         }
     }
 

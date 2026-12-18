@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
 {
     public C_INIT_RandomSequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceMinOffset = -1;
+    private static readonly LazySchema _SequenceMinOffset = new(0x78382338D30682F0);
 
     public ref int SequenceMin
     {
         get
         {
-            if (_SequenceMinOffset == -1) _SequenceMinOffset = Schema.GetOffset(0x78382338D30682F0);
-            return ref _Handle.AsRef<int>(_SequenceMinOffset);
+            return ref _Handle.AsRef<int>(_SequenceMinOffset.Value);
         }
     }
-    private static nint _SequenceMaxOffset = -1;
+    private static readonly LazySchema _SequenceMaxOffset = new(0x78382338C8F2EB7A);
 
     public ref int SequenceMax
     {
         get
         {
-            if (_SequenceMaxOffset == -1) _SequenceMaxOffset = Schema.GetOffset(0x78382338C8F2EB7A);
-            return ref _Handle.AsRef<int>(_SequenceMaxOffset);
+            return ref _Handle.AsRef<int>(_SequenceMaxOffset.Value);
         }
     }
-    private static nint _ShuffleOffset = -1;
+    private static readonly LazySchema _ShuffleOffset = new(0x7838233828BD2B2E);
 
     public ref bool Shuffle
     {
         get
         {
-            if (_ShuffleOffset == -1) _ShuffleOffset = Schema.GetOffset(0x7838233828BD2B2E);
-            return ref _Handle.AsRef<bool>(_ShuffleOffset);
+            return ref _Handle.AsRef<bool>(_ShuffleOffset.Value);
         }
     }
-    private static nint _LinearOffset = -1;
+    private static readonly LazySchema _LinearOffset = new(0x78382338B9313720);
 
     public ref bool Linear
     {
         get
         {
-            if (_LinearOffset == -1) _LinearOffset = Schema.GetOffset(0x78382338B9313720);
-            return ref _Handle.AsRef<bool>(_LinearOffset);
+            return ref _Handle.AsRef<bool>(_LinearOffset.Value);
         }
     }
-    private static nint _WeightedListOffset = -1;
+    private static readonly LazySchema _WeightedListOffset = new(0x783823385554D8B8);
 
     public ref CUtlVector<SequenceWeightedList_t> WeightedList
     {
         get
         {
-            if (_WeightedListOffset == -1) _WeightedListOffset = Schema.GetOffset(0x783823385554D8B8);
-            return ref _Handle.AsRef<CUtlVector<SequenceWeightedList_t>>(_WeightedListOffset);
+            return ref _Handle.AsRef<CUtlVector<SequenceWeightedList_t>>(_WeightedListOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPulseRuntimeMethodArgImpl : SchemaClass, CPulseRuntimeMe
 {
     public CPulseRuntimeMethodArgImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xA8B175BCCAE8A266);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xA8B175BCCAE8A266);
             var instance = _NameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NameOffset);
+            instance.DangerousSetHandle(_Handle + _NameOffset.Value);
             return instance;
         }
     }
-    private static nint _DescriptionOffset = -1;
+    private static readonly LazySchema _DescriptionOffset = new(0xA8B175BC678744E9);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xA8B175BC678744E9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xA8B175BC678744E9);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xA8B175BC8ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xA8B175BC8ED6D5CD);
             var instance = _TypeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TypeOffset);
+            instance.DangerousSetHandle(_Handle + _TypeOffset.Value);
             return instance;
         }
     }

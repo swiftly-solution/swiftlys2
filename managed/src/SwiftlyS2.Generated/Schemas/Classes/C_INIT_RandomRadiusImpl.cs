@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_RandomRadiusImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_RandomRadiusImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusMinOffset = -1;
+    private static readonly LazySchema _RadiusMinOffset = new(0xE9419C037AEB467F);
 
     public ref float RadiusMin
     {
         get
         {
-            if (_RadiusMinOffset == -1) _RadiusMinOffset = Schema.GetOffset(0xE9419C037AEB467F);
-            return ref _Handle.AsRef<float>(_RadiusMinOffset);
+            return ref _Handle.AsRef<float>(_RadiusMinOffset.Value);
         }
     }
-    private static nint _RadiusMaxOffset = -1;
+    private static readonly LazySchema _RadiusMaxOffset = new(0xE9419C0388D641D1);
 
     public ref float RadiusMax
     {
         get
         {
-            if (_RadiusMaxOffset == -1) _RadiusMaxOffset = Schema.GetOffset(0xE9419C0388D641D1);
-            return ref _Handle.AsRef<float>(_RadiusMaxOffset);
+            return ref _Handle.AsRef<float>(_RadiusMaxOffset.Value);
         }
     }
-    private static nint _RadiusRandExponentOffset = -1;
+    private static readonly LazySchema _RadiusRandExponentOffset = new(0xE9419C03D4637A31);
 
     public ref float RadiusRandExponent
     {
         get
         {
-            if (_RadiusRandExponentOffset == -1) _RadiusRandExponentOffset = Schema.GetOffset(0xE9419C03D4637A31);
-            return ref _Handle.AsRef<float>(_RadiusRandExponentOffset);
+            return ref _Handle.AsRef<float>(_RadiusRandExponentOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
 {
     public ragdoll_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ListOffset = -1;
+    private static readonly LazySchema _ListOffset = new(0xC7E89F530CFB5881);
 
     public ref CUtlVector<ragdollelement_t> List
     {
         get
         {
-            if (_ListOffset == -1) _ListOffset = Schema.GetOffset(0xC7E89F530CFB5881);
-            return ref _Handle.AsRef<CUtlVector<ragdollelement_t>>(_ListOffset);
+            return ref _Handle.AsRef<CUtlVector<ragdollelement_t>>(_ListOffset.Value);
         }
     }
-    private static nint _HierarchyJointsOffset = -1;
+    private static readonly LazySchema _HierarchyJointsOffset = new(0xC7E89F534421F4B5);
 
     public ref CUtlVector<ragdollhierarchyjoint_t> HierarchyJoints
     {
         get
         {
-            if (_HierarchyJointsOffset == -1) _HierarchyJointsOffset = Schema.GetOffset(0xC7E89F534421F4B5);
-            return ref _Handle.AsRef<CUtlVector<ragdollhierarchyjoint_t>>(_HierarchyJointsOffset);
+            return ref _Handle.AsRef<CUtlVector<ragdollhierarchyjoint_t>>(_HierarchyJointsOffset.Value);
         }
     }
-    private static nint _BoneIndexOffset = -1;
+    private static readonly LazySchema _BoneIndexOffset = new(0xC7E89F534FEF9075);
 
     public ref CUtlVector<int> BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xC7E89F534FEF9075);
-            return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndexOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _AllowStretchOffset = -1;
+    private static readonly LazySchema _AllowStretchOffset = new(0xC7E89F5350E37D6F);
 
     public ref bool AllowStretch
     {
         get
         {
-            if (_AllowStretchOffset == -1) _AllowStretchOffset = Schema.GetOffset(0xC7E89F5350E37D6F);
-            return ref _Handle.AsRef<bool>(_AllowStretchOffset);
+            return ref _Handle.AsRef<bool>(_AllowStretchOffset.Value);
         }
     }
-    private static nint _UnusedOffset = -1;
+    private static readonly LazySchema _UnusedOffset = new(0xC7E89F5385CF281B);
 
     public ref bool Unused
     {
         get
         {
-            if (_UnusedOffset == -1) _UnusedOffset = Schema.GetOffset(0xC7E89F5385CF281B);
-            return ref _Handle.AsRef<bool>(_UnusedOffset);
+            return ref _Handle.AsRef<bool>(_UnusedOffset.Value);
         }
     }
 

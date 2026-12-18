@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFuncPlatRotImpl : CFuncPlatImpl, CFuncPlatRot
 {
     public CFuncPlatRotImpl(nint handle) : base(handle) { }
 
-    private static nint _EndOffset = -1;
+    private static readonly LazySchema _EndOffset = new(0xF566498E5B29CFCA);
 
     public ref QAngle End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0xF566498E5B29CFCA);
-            return ref _Handle.AsRef<QAngle>(_EndOffset);
+            return ref _Handle.AsRef<QAngle>(_EndOffset.Value);
         }
     }
-    private static nint _StartOffset = -1;
+    private static readonly LazySchema _StartOffset = new(0xF566498EA539BEFF);
 
     public ref QAngle Start
     {
         get
         {
-            if (_StartOffset == -1) _StartOffset = Schema.GetOffset(0xF566498EA539BEFF);
-            return ref _Handle.AsRef<QAngle>(_StartOffset);
+            return ref _Handle.AsRef<QAngle>(_StartOffset.Value);
         }
     }
 

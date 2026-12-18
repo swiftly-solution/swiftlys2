@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,93 +17,85 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
 {
     public C_OP_RenderGpuImplicitImpl(nint handle) : base(handle) { }
 
-    private static nint _UsePerParticleRadiusOffset = -1;
+    private static readonly LazySchema _UsePerParticleRadiusOffset = new(0xF780A8E2CB5B403);
 
     public ref bool UsePerParticleRadius
     {
         get
         {
-            if (_UsePerParticleRadiusOffset == -1) _UsePerParticleRadiusOffset = Schema.GetOffset(0xF780A8E2CB5B403);
-            return ref _Handle.AsRef<bool>(_UsePerParticleRadiusOffset);
+            return ref _Handle.AsRef<bool>(_UsePerParticleRadiusOffset.Value);
         }
     }
-    private static nint _VertexCountKbOffset = -1;
+    private static readonly LazySchema _VertexCountKbOffset = new(0xF780A8E6064907B);
 
     public ref uint VertexCountKb
     {
         get
         {
-            if (_VertexCountKbOffset == -1) _VertexCountKbOffset = Schema.GetOffset(0xF780A8E6064907B);
-            return ref _Handle.AsRef<uint>(_VertexCountKbOffset);
+            return ref _Handle.AsRef<uint>(_VertexCountKbOffset.Value);
         }
     }
-    private static nint _IndexCountKbOffset = -1;
+    private static readonly LazySchema _IndexCountKbOffset = new(0xF780A8E6CDECFF7);
 
     public ref uint IndexCountKb
     {
         get
         {
-            if (_IndexCountKbOffset == -1) _IndexCountKbOffset = Schema.GetOffset(0xF780A8E6CDECFF7);
-            return ref _Handle.AsRef<uint>(_IndexCountKbOffset);
+            return ref _Handle.AsRef<uint>(_IndexCountKbOffset.Value);
         }
     }
-    private static nint _GridSizeOffset = -1;
+    private static readonly LazySchema _GridSizeOffset = new(0xF780A8E456E2F5C);
     private CParticleCollectionRendererFloatInputImpl? _GridSizeInstance;
 
     public CParticleCollectionRendererFloatInput GridSize
     {
         get
         {
-            if (_GridSizeOffset == -1) _GridSizeOffset = Schema.GetOffset(0xF780A8E456E2F5C);
             var instance = _GridSizeInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _GridSizeOffset);
+            instance.DangerousSetHandle(_Handle + _GridSizeOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    private static readonly LazySchema _RadiusScaleOffset = new(0xF780A8E15F78967);
     private CParticleCollectionRendererFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionRendererFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0xF780A8E15F78967);
             var instance = _RadiusScaleInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _IsosurfaceThresholdOffset = -1;
+    private static readonly LazySchema _IsosurfaceThresholdOffset = new(0xF780A8E32E25824);
     private CParticleCollectionRendererFloatInputImpl? _IsosurfaceThresholdInstance;
 
     public CParticleCollectionRendererFloatInput IsosurfaceThreshold
     {
         get
         {
-            if (_IsosurfaceThresholdOffset == -1) _IsosurfaceThresholdOffset = Schema.GetOffset(0xF780A8E32E25824);
             var instance = _IsosurfaceThresholdInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _IsosurfaceThresholdOffset);
+            instance.DangerousSetHandle(_Handle + _IsosurfaceThresholdOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleCPOffset = -1;
+    private static readonly LazySchema _ScaleCPOffset = new(0xF780A8EDE3CC5E6);
 
     public ref int ScaleCP
     {
         get
         {
-            if (_ScaleCPOffset == -1) _ScaleCPOffset = Schema.GetOffset(0xF780A8EDE3CC5E6);
-            return ref _Handle.AsRef<int>(_ScaleCPOffset);
+            return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static nint _MaterialOffset = -1;
+    private static readonly LazySchema _MaterialOffset = new(0xF780A8E888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
         get
         {
-            if (_MaterialOffset == -1) _MaterialOffset = Schema.GetOffset(0xF780A8E888CE42E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
 

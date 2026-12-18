@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class NavGravity_tImpl : SchemaClass, NavGravity_t
 {
     public NavGravity_tImpl(nint handle) : base(handle) { }
 
-    private static nint _GravityOffset = -1;
+    private static readonly LazySchema _GravityOffset = new(0xAF45EC63A5AE4779);
 
     public ref Vector Gravity
     {
         get
         {
-            if (_GravityOffset == -1) _GravityOffset = Schema.GetOffset(0xAF45EC63A5AE4779);
-            return ref _Handle.AsRef<Vector>(_GravityOffset);
+            return ref _Handle.AsRef<Vector>(_GravityOffset.Value);
         }
     }
-    private static nint _DefaultOffset = -1;
+    private static readonly LazySchema _DefaultOffset = new(0xAF45EC6385F067BE);
 
     public ref bool Default
     {
         get
         {
-            if (_DefaultOffset == -1) _DefaultOffset = Schema.GetOffset(0xAF45EC6385F067BE);
-            return ref _Handle.AsRef<bool>(_DefaultOffset);
+            return ref _Handle.AsRef<bool>(_DefaultOffset.Value);
         }
     }
 

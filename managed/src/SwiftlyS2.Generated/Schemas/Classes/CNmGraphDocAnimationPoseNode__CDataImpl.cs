@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CNmGraphDocAnimationPoseNode__CDataImpl : CNmGraphDocVari
 {
     public CNmGraphDocAnimationPoseNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipOffset = -1;
+    private static readonly LazySchema _ClipOffset = new(0x695ED8A910ECBF9B);
 
     public string Clip
     {
         get
         {
-            if (_ClipOffset == -1) _ClipOffset = Schema.GetOffset(0x695ED8A910ECBF9B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipOffset.Value));
         }
         set
         {
-            if (_ClipOffset == -1) _ClipOffset = Schema.GetOffset(0x695ED8A910ECBF9B);
-            Schema.SetCUtlString(_Handle, _ClipOffset, value);
+            Schema.SetCUtlString(_Handle, _ClipOffset.Value, value);
         }
     }
-    private static nint _VariationTimeValueOffset = -1;
+    private static readonly LazySchema _VariationTimeValueOffset = new(0x695ED8A9673D45EC);
 
     public ref float VariationTimeValue
     {
         get
         {
-            if (_VariationTimeValueOffset == -1) _VariationTimeValueOffset = Schema.GetOffset(0x695ED8A9673D45EC);
-            return ref _Handle.AsRef<float>(_VariationTimeValueOffset);
+            return ref _Handle.AsRef<float>(_VariationTimeValueOffset.Value);
         }
     }
 

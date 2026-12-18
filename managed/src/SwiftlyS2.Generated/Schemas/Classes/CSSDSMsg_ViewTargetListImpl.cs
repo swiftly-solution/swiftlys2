@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,38 @@ internal partial class CSSDSMsg_ViewTargetListImpl : SchemaClass, CSSDSMsg_ViewT
 {
     public CSSDSMsg_ViewTargetListImpl(nint handle) : base(handle) { }
 
-    private static nint _ViewIdOffset = -1;
+    private static readonly LazySchema _ViewIdOffset = new(0xD53B3083E976CB25);
     private SceneViewId_tImpl? _ViewIdInstance;
 
     public SceneViewId_t ViewId
     {
         get
         {
-            if (_ViewIdOffset == -1) _ViewIdOffset = Schema.GetOffset(0xD53B3083E976CB25);
             var instance = _ViewIdInstance ??= new SceneViewId_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ViewIdOffset);
+            instance.DangerousSetHandle(_Handle + _ViewIdOffset.Value);
             return instance;
         }
     }
-    private static nint _ViewNameOffset = -1;
+    private static readonly LazySchema _ViewNameOffset = new(0xD53B3083BA5BBDBB);
 
     public string ViewName
     {
         get
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0xD53B3083BA5BBDBB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset.Value));
         }
         set
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0xD53B3083BA5BBDBB);
-            Schema.SetCUtlString(_Handle, _ViewNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ViewNameOffset.Value, value);
         }
     }
-    private static nint _TargetsOffset = -1;
+    private static readonly LazySchema _TargetsOffset = new(0xD53B30832FF8E661);
 
     public ref CUtlVector<CSSDSMsg_ViewTarget> Targets
     {
         get
         {
-            if (_TargetsOffset == -1) _TargetsOffset = Schema.GetOffset(0xD53B30832FF8E661);
-            return ref _Handle.AsRef<CUtlVector<CSSDSMsg_ViewTarget>>(_TargetsOffset);
+            return ref _Handle.AsRef<CUtlVector<CSSDSMsg_ViewTarget>>(_TargetsOffset.Value);
         }
     }
 

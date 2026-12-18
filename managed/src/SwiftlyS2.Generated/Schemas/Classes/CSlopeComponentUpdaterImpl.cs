@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,91 +17,84 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
 {
     public CSlopeComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _TraceDistanceOffset = -1;
+    private static readonly LazySchema _TraceDistanceOffset = new(0xC0FC4829B2F3B0F7);
 
     public ref float TraceDistance
     {
         get
         {
-            if (_TraceDistanceOffset == -1) _TraceDistanceOffset = Schema.GetOffset(0xC0FC4829B2F3B0F7);
-            return ref _Handle.AsRef<float>(_TraceDistanceOffset);
+            return ref _Handle.AsRef<float>(_TraceDistanceOffset.Value);
         }
     }
-    private static nint _SlopeAngleOffset = -1;
+    private static readonly LazySchema _SlopeAngleOffset = new(0xC0FC4829ED49556D);
     private CAnimParamHandleImpl? _SlopeAngleInstance;
 
     public CAnimParamHandle SlopeAngle
     {
         get
         {
-            if (_SlopeAngleOffset == -1) _SlopeAngleOffset = Schema.GetOffset(0xC0FC4829ED49556D);
             var instance = _SlopeAngleInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeAngleFrontOffset = -1;
+    private static readonly LazySchema _SlopeAngleFrontOffset = new(0xC0FC48291ED54070);
     private CAnimParamHandleImpl? _SlopeAngleFrontInstance;
 
     public CAnimParamHandle SlopeAngleFront
     {
         get
         {
-            if (_SlopeAngleFrontOffset == -1) _SlopeAngleFrontOffset = Schema.GetOffset(0xC0FC48291ED54070);
             var instance = _SlopeAngleFrontInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleFrontOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleFrontOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeAngleSideOffset = -1;
+    private static readonly LazySchema _SlopeAngleSideOffset = new(0xC0FC4829E6ADA076);
     private CAnimParamHandleImpl? _SlopeAngleSideInstance;
 
     public CAnimParamHandle SlopeAngleSide
     {
         get
         {
-            if (_SlopeAngleSideOffset == -1) _SlopeAngleSideOffset = Schema.GetOffset(0xC0FC4829E6ADA076);
             var instance = _SlopeAngleSideInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeAngleSideOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeAngleSideOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeHeadingOffset = -1;
+    private static readonly LazySchema _SlopeHeadingOffset = new(0xC0FC482945A85028);
     private CAnimParamHandleImpl? _SlopeHeadingInstance;
 
     public CAnimParamHandle SlopeHeading
     {
         get
         {
-            if (_SlopeHeadingOffset == -1) _SlopeHeadingOffset = Schema.GetOffset(0xC0FC482945A85028);
             var instance = _SlopeHeadingInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeHeadingOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeHeadingOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeNormalOffset = -1;
+    private static readonly LazySchema _SlopeNormalOffset = new(0xC0FC48292A185DE5);
     private CAnimParamHandleImpl? _SlopeNormalInstance;
 
     public CAnimParamHandle SlopeNormal
     {
         get
         {
-            if (_SlopeNormalOffset == -1) _SlopeNormalOffset = Schema.GetOffset(0xC0FC48292A185DE5);
             var instance = _SlopeNormalInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeNormalOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeNormalOffset.Value);
             return instance;
         }
     }
-    private static nint _SlopeNormal_WorldSpaceOffset = -1;
+    private static readonly LazySchema _SlopeNormal_WorldSpaceOffset = new(0xC0FC48290CCD648C);
     private CAnimParamHandleImpl? _SlopeNormal_WorldSpaceInstance;
 
     public CAnimParamHandle SlopeNormal_WorldSpace
     {
         get
         {
-            if (_SlopeNormal_WorldSpaceOffset == -1) _SlopeNormal_WorldSpaceOffset = Schema.GetOffset(0xC0FC48290CCD648C);
             var instance = _SlopeNormal_WorldSpaceInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _SlopeNormal_WorldSpaceOffset);
+            instance.DangerousSetHandle(_Handle + _SlopeNormal_WorldSpaceOffset.Value);
             return instance;
         }
     }

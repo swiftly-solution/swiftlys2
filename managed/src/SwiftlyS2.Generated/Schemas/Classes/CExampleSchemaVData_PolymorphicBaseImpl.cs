@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CExampleSchemaVData_PolymorphicBaseImpl : SchemaClass, CE
 {
     public CExampleSchemaVData_PolymorphicBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseOffset = -1;
+    private static readonly LazySchema _BaseOffset = new(0x2CEB124160282B7C);
 
     public ref int Base
     {
         get
         {
-            if (_BaseOffset == -1) _BaseOffset = Schema.GetOffset(0x2CEB124160282B7C);
-            return ref _Handle.AsRef<int>(_BaseOffset);
+            return ref _Handle.AsRef<int>(_BaseOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class SolveIKChainPoseOpFixedSettings_tImpl : SchemaClass, Solv
 {
     public SolveIKChainPoseOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ChainsToSolveDataOffset = -1;
+    private static readonly LazySchema _ChainsToSolveDataOffset = new(0x983BF8BD94B979E5);
 
     public ref CUtlVector<ChainToSolveData_t> ChainsToSolveData
     {
         get
         {
-            if (_ChainsToSolveDataOffset == -1) _ChainsToSolveDataOffset = Schema.GetOffset(0x983BF8BD94B979E5);
-            return ref _Handle.AsRef<CUtlVector<ChainToSolveData_t>>(_ChainsToSolveDataOffset);
+            return ref _Handle.AsRef<CUtlVector<ChainToSolveData_t>>(_ChainsToSolveDataOffset.Value);
         }
     }
 

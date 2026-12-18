@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CNmBodyGroupEventImpl : CNmEventImpl, CNmBodyGroupEvent
 {
     public CNmBodyGroupEventImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetOffset = -1;
+    private static readonly LazySchema _TargetOffset = new(0xBC3A0016FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xBC3A0016FA08A9E8);
-            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset);
+            return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static nint _GroupNameOffset = -1;
+    private static readonly LazySchema _GroupNameOffset = new(0xBC3A0016025FB2C7);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xBC3A0016025FB2C7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xBC3A0016025FB2C7);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static nint _ChoiceNameOffset = -1;
+    private static readonly LazySchema _ChoiceNameOffset = new(0xBC3A001606409935);
 
     public string ChoiceName
     {
         get
         {
-            if (_ChoiceNameOffset == -1) _ChoiceNameOffset = Schema.GetOffset(0xBC3A001606409935);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceNameOffset.Value));
         }
         set
         {
-            if (_ChoiceNameOffset == -1) _ChoiceNameOffset = Schema.GetOffset(0xBC3A001606409935);
-            Schema.SetCUtlString(_Handle, _ChoiceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ChoiceNameOffset.Value, value);
         }
     }
 

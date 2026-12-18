@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CNmLegacyEventImpl : CNmEventImpl, CNmLegacyEvent
 {
     public CNmLegacyEventImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimEventClassNameOffset = -1;
+    private static readonly LazySchema _AnimEventClassNameOffset = new(0x78C36574C276DA33);
 
     public string AnimEventClassName
     {
         get
         {
-            if (_AnimEventClassNameOffset == -1) _AnimEventClassNameOffset = Schema.GetOffset(0x78C36574C276DA33);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimEventClassNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AnimEventClassNameOffset.Value));
         }
         set
         {
-            if (_AnimEventClassNameOffset == -1) _AnimEventClassNameOffset = Schema.GetOffset(0x78C36574C276DA33);
-            Schema.SetCUtlString(_Handle, _AnimEventClassNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AnimEventClassNameOffset.Value, value);
         }
     }
-    private static nint _KVOffset = -1;
+    private static readonly LazySchema _KVOffset = new(0x78C36574F70B8074);
     private SchemaUntypedField? _KVInstance;
 
     public SchemaUntypedField KV
     {
         get
         {
-            if (_KVOffset == -1) _KVOffset = Schema.GetOffset(0x78C36574F70B8074);
             var instance = _KVInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _KVOffset);
+            instance.DangerousSetHandle(_Handle + _KVOffset.Value);
             return instance;
         }
     }

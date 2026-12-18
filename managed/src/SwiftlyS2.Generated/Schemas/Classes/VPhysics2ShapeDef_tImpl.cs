@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
 {
     public VPhysics2ShapeDef_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SpheresOffset = -1;
+    private static readonly LazySchema _SpheresOffset = new(0xB5A68CEBBFDA8091);
 
     public ref CUtlLeanVector<RnSphereDesc_t, int> Spheres
     {
         get
         {
-            if (_SpheresOffset == -1) _SpheresOffset = Schema.GetOffset(0xB5A68CEBBFDA8091);
-            return ref _Handle.AsRef<CUtlLeanVector<RnSphereDesc_t, int>>(_SpheresOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnSphereDesc_t, int>>(_SpheresOffset.Value);
         }
     }
-    private static nint _CapsulesOffset = -1;
+    private static readonly LazySchema _CapsulesOffset = new(0xB5A68CEBF8737C4D);
 
     public ref CUtlLeanVector<RnCapsuleDesc_t, int> Capsules
     {
         get
         {
-            if (_CapsulesOffset == -1) _CapsulesOffset = Schema.GetOffset(0xB5A68CEBF8737C4D);
-            return ref _Handle.AsRef<CUtlLeanVector<RnCapsuleDesc_t, int>>(_CapsulesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnCapsuleDesc_t, int>>(_CapsulesOffset.Value);
         }
     }
-    private static nint _HullsOffset = -1;
+    private static readonly LazySchema _HullsOffset = new(0xB5A68CEB31F7453F);
 
     public ref CUtlLeanVector<RnHullDesc_t, int> Hulls
     {
         get
         {
-            if (_HullsOffset == -1) _HullsOffset = Schema.GetOffset(0xB5A68CEB31F7453F);
-            return ref _Handle.AsRef<CUtlLeanVector<RnHullDesc_t, int>>(_HullsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnHullDesc_t, int>>(_HullsOffset.Value);
         }
     }
-    private static nint _MeshesOffset = -1;
+    private static readonly LazySchema _MeshesOffset = new(0xB5A68CEBC0F01FD8);
 
     public ref CUtlLeanVector<RnMeshDesc_t, int> Meshes
     {
         get
         {
-            if (_MeshesOffset == -1) _MeshesOffset = Schema.GetOffset(0xB5A68CEBC0F01FD8);
-            return ref _Handle.AsRef<CUtlLeanVector<RnMeshDesc_t, int>>(_MeshesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnMeshDesc_t, int>>(_MeshesOffset.Value);
         }
     }
-    private static nint _CompoundsOffset = -1;
+    private static readonly LazySchema _CompoundsOffset = new(0xB5A68CEBB561D89D);
 
     public ref CUtlLeanVector<RnCompoundDesc_t, int> Compounds
     {
         get
         {
-            if (_CompoundsOffset == -1) _CompoundsOffset = Schema.GetOffset(0xB5A68CEBB561D89D);
-            return ref _Handle.AsRef<CUtlLeanVector<RnCompoundDesc_t, int>>(_CompoundsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<RnCompoundDesc_t, int>>(_CompoundsOffset.Value);
         }
     }
-    private static nint _CollisionAttributeIndicesOffset = -1;
+    private static readonly LazySchema _CollisionAttributeIndicesOffset = new(0xB5A68CEB86453EB2);
 
     public ref CUtlVector<ushort> CollisionAttributeIndices
     {
         get
         {
-            if (_CollisionAttributeIndicesOffset == -1) _CollisionAttributeIndicesOffset = Schema.GetOffset(0xB5A68CEB86453EB2);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_CollisionAttributeIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_CollisionAttributeIndicesOffset.Value);
         }
     }
 

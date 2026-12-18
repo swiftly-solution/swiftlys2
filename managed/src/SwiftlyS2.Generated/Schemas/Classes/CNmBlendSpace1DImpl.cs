@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmBlendSpace1DImpl : SchemaClass, CNmBlendSpace1D
 {
     public CNmBlendSpace1DImpl(nint handle) : base(handle) { }
 
-    private static nint _PointsOffset = -1;
+    private static readonly LazySchema _PointsOffset = new(0xF9411CE118915D66);
 
     public ref CUtlVector<CNmBlendSpace1D__Point_t> Points
     {
         get
         {
-            if (_PointsOffset == -1) _PointsOffset = Schema.GetOffset(0xF9411CE118915D66);
-            return ref _Handle.AsRef<CUtlVector<CNmBlendSpace1D__Point_t>>(_PointsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmBlendSpace1D__Point_t>>(_PointsOffset.Value);
         }
     }
 

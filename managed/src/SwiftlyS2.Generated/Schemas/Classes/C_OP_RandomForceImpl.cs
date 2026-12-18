@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_RandomForceImpl : CParticleFunctionForceImpl, C_OP_R
 {
     public C_OP_RandomForceImpl(nint handle) : base(handle) { }
 
-    private static nint _MinForceOffset = -1;
+    private static readonly LazySchema _MinForceOffset = new(0x4BB81519FA8D2AE2);
 
     public ref Vector MinForce
     {
         get
         {
-            if (_MinForceOffset == -1) _MinForceOffset = Schema.GetOffset(0x4BB81519FA8D2AE2);
-            return ref _Handle.AsRef<Vector>(_MinForceOffset);
+            return ref _Handle.AsRef<Vector>(_MinForceOffset.Value);
         }
     }
-    private static nint _MaxForceOffset = -1;
+    private static readonly LazySchema _MaxForceOffset = new(0x4BB815192324D8D8);
 
     public ref Vector MaxForce
     {
         get
         {
-            if (_MaxForceOffset == -1) _MaxForceOffset = Schema.GetOffset(0x4BB815192324D8D8);
-            return ref _Handle.AsRef<Vector>(_MaxForceOffset);
+            return ref _Handle.AsRef<Vector>(_MaxForceOffset.Value);
         }
     }
 

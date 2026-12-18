@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class BaseSceneObjectOverride_tImpl : SchemaClass, BaseSceneObj
 {
     public BaseSceneObjectOverride_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SceneObjectIndexOffset = -1;
+    private static readonly LazySchema _SceneObjectIndexOffset = new(0xDC119FF44026A3B8);
 
     public ref uint SceneObjectIndex
     {
         get
         {
-            if (_SceneObjectIndexOffset == -1) _SceneObjectIndexOffset = Schema.GetOffset(0xDC119FF44026A3B8);
-            return ref _Handle.AsRef<uint>(_SceneObjectIndexOffset);
+            return ref _Handle.AsRef<uint>(_SceneObjectIndexOffset.Value);
         }
     }
 

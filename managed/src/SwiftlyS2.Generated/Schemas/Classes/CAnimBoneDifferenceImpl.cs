@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
 {
     public CAnimBoneDifferenceImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xCC65F41E4D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xCC65F41E4D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _ParentOffset = -1;
+    private static readonly LazySchema _ParentOffset = new(0xCC65F41E2FF7A69D);
 
     public ref CBufferString Parent
     {
         get
         {
-            if (_ParentOffset == -1) _ParentOffset = Schema.GetOffset(0xCC65F41E2FF7A69D);
-            return ref _Handle.AsRef<CBufferString>(_ParentOffset);
+            return ref _Handle.AsRef<CBufferString>(_ParentOffset.Value);
         }
     }
-    private static nint _PosErrorOffset = -1;
+    private static readonly LazySchema _PosErrorOffset = new(0xCC65F41E48F0F4CD);
 
     public ref Vector PosError
     {
         get
         {
-            if (_PosErrorOffset == -1) _PosErrorOffset = Schema.GetOffset(0xCC65F41E48F0F4CD);
-            return ref _Handle.AsRef<Vector>(_PosErrorOffset);
+            return ref _Handle.AsRef<Vector>(_PosErrorOffset.Value);
         }
     }
-    private static nint _HasRotationOffset = -1;
+    private static readonly LazySchema _HasRotationOffset = new(0xCC65F41E84FE2D9D);
 
     public ref bool HasRotation
     {
         get
         {
-            if (_HasRotationOffset == -1) _HasRotationOffset = Schema.GetOffset(0xCC65F41E84FE2D9D);
-            return ref _Handle.AsRef<bool>(_HasRotationOffset);
+            return ref _Handle.AsRef<bool>(_HasRotationOffset.Value);
         }
     }
-    private static nint _HasMovementOffset = -1;
+    private static readonly LazySchema _HasMovementOffset = new(0xCC65F41E07AC967A);
 
     public ref bool HasMovement
     {
         get
         {
-            if (_HasMovementOffset == -1) _HasMovementOffset = Schema.GetOffset(0xCC65F41E07AC967A);
-            return ref _Handle.AsRef<bool>(_HasMovementOffset);
+            return ref _Handle.AsRef<bool>(_HasMovementOffset.Value);
         }
     }
 

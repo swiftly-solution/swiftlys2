@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,61 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
 {
     public CFootstepLandedAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _FootstepTypeOffset = -1;
+    private static readonly LazySchema _FootstepTypeOffset = new(0xD5058C6793F974DB);
 
     public ref FootstepLandedFootSoundType_t FootstepType
     {
         get
         {
-            if (_FootstepTypeOffset == -1) _FootstepTypeOffset = Schema.GetOffset(0xD5058C6793F974DB);
-            return ref _Handle.AsRef<FootstepLandedFootSoundType_t>(_FootstepTypeOffset);
+            return ref _Handle.AsRef<FootstepLandedFootSoundType_t>(_FootstepTypeOffset.Value);
         }
     }
-    private static nint _OverrideSoundNameOffset = -1;
+    private static readonly LazySchema _OverrideSoundNameOffset = new(0xD5058C67FEE552B7);
 
     public string OverrideSoundName
     {
         get
         {
-            if (_OverrideSoundNameOffset == -1) _OverrideSoundNameOffset = Schema.GetOffset(0xD5058C67FEE552B7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OverrideSoundNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OverrideSoundNameOffset.Value));
         }
         set
         {
-            if (_OverrideSoundNameOffset == -1) _OverrideSoundNameOffset = Schema.GetOffset(0xD5058C67FEE552B7);
-            Schema.SetCUtlString(_Handle, _OverrideSoundNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OverrideSoundNameOffset.Value, value);
         }
     }
-    private static nint _DebugAnimSourceStringOffset = -1;
+    private static readonly LazySchema _DebugAnimSourceStringOffset = new(0xD5058C676912A1B9);
 
     public string DebugAnimSourceString
     {
         get
         {
-            if (_DebugAnimSourceStringOffset == -1) _DebugAnimSourceStringOffset = Schema.GetOffset(0xD5058C676912A1B9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DebugAnimSourceStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DebugAnimSourceStringOffset.Value));
         }
         set
         {
-            if (_DebugAnimSourceStringOffset == -1) _DebugAnimSourceStringOffset = Schema.GetOffset(0xD5058C676912A1B9);
-            Schema.SetCUtlString(_Handle, _DebugAnimSourceStringOffset, value);
+            Schema.SetCUtlString(_Handle, _DebugAnimSourceStringOffset.Value, value);
         }
     }
-    private static nint _BoneNameOffset = -1;
+    private static readonly LazySchema _BoneNameOffset = new(0xD5058C6707D0902C);
 
     public string BoneName
     {
         get
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0xD5058C6707D0902C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset.Value));
         }
         set
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0xD5058C6707D0902C);
-            Schema.SetCUtlString(_Handle, _BoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static nint _FootstepJumpPhaseOffset = -1;
+    private static readonly LazySchema _FootstepJumpPhaseOffset = new(0xD5058C67F3E99D9A);
 
     public ref FootstepJumpPhase_t FootstepJumpPhase
     {
         get
         {
-            if (_FootstepJumpPhaseOffset == -1) _FootstepJumpPhaseOffset = Schema.GetOffset(0xD5058C67F3E99D9A);
-            return ref _Handle.AsRef<FootstepJumpPhase_t>(_FootstepJumpPhaseOffset);
+            return ref _Handle.AsRef<FootstepJumpPhase_t>(_FootstepJumpPhaseOffset.Value);
         }
     }
 

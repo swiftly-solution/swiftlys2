@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
 {
     public FollowTargetOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneIndexOffset = -1;
+    private static readonly LazySchema _BoneIndexOffset = new(0xF6423DF66AFA4155);
 
     public ref int BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xF6423DF66AFA4155);
-            return ref _Handle.AsRef<int>(_BoneIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _BoneTargetOffset = -1;
+    private static readonly LazySchema _BoneTargetOffset = new(0xF6423DF60E626FD2);
 
     public ref bool BoneTarget
     {
         get
         {
-            if (_BoneTargetOffset == -1) _BoneTargetOffset = Schema.GetOffset(0xF6423DF60E626FD2);
-            return ref _Handle.AsRef<bool>(_BoneTargetOffset);
+            return ref _Handle.AsRef<bool>(_BoneTargetOffset.Value);
         }
     }
-    private static nint _BoneTargetIndexOffset = -1;
+    private static readonly LazySchema _BoneTargetIndexOffset = new(0xF6423DF62218DF46);
 
     public ref int BoneTargetIndex
     {
         get
         {
-            if (_BoneTargetIndexOffset == -1) _BoneTargetIndexOffset = Schema.GetOffset(0xF6423DF62218DF46);
-            return ref _Handle.AsRef<int>(_BoneTargetIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneTargetIndexOffset.Value);
         }
     }
-    private static nint _WorldCoodinateTargetOffset = -1;
+    private static readonly LazySchema _WorldCoodinateTargetOffset = new(0xF6423DF60B5B2B16);
 
     public ref bool WorldCoodinateTarget
     {
         get
         {
-            if (_WorldCoodinateTargetOffset == -1) _WorldCoodinateTargetOffset = Schema.GetOffset(0xF6423DF60B5B2B16);
-            return ref _Handle.AsRef<bool>(_WorldCoodinateTargetOffset);
+            return ref _Handle.AsRef<bool>(_WorldCoodinateTargetOffset.Value);
         }
     }
-    private static nint _MatchTargetOrientationOffset = -1;
+    private static readonly LazySchema _MatchTargetOrientationOffset = new(0xF6423DF642E0C3DB);
 
     public ref bool MatchTargetOrientation
     {
         get
         {
-            if (_MatchTargetOrientationOffset == -1) _MatchTargetOrientationOffset = Schema.GetOffset(0xF6423DF642E0C3DB);
-            return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset);
+            return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset.Value);
         }
     }
 

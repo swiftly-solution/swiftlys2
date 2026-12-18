@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
 {
     public CAnimGraphDoc_PlayerInputMotorImpl(nint handle) : base(handle) { }
 
-    private static nint _SampleTimesOffset = -1;
+    private static readonly LazySchema _SampleTimesOffset = new(0x314C1356471975DF);
 
     public ref CUtlVector<float> SampleTimes
     {
         get
         {
-            if (_SampleTimesOffset == -1) _SampleTimesOffset = Schema.GetOffset(0x314C1356471975DF);
-            return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset.Value);
         }
     }
-    private static nint _UseAccelerationOffset = -1;
+    private static readonly LazySchema _UseAccelerationOffset = new(0x314C1356254F8B08);
 
     public ref bool UseAcceleration
     {
         get
         {
-            if (_UseAccelerationOffset == -1) _UseAccelerationOffset = Schema.GetOffset(0x314C1356254F8B08);
-            return ref _Handle.AsRef<bool>(_UseAccelerationOffset);
+            return ref _Handle.AsRef<bool>(_UseAccelerationOffset.Value);
         }
     }
-    private static nint _SpringConstantOffset = -1;
+    private static readonly LazySchema _SpringConstantOffset = new(0x314C1356CE2260BE);
 
     public ref float SpringConstant
     {
         get
         {
-            if (_SpringConstantOffset == -1) _SpringConstantOffset = Schema.GetOffset(0x314C1356CE2260BE);
-            return ref _Handle.AsRef<float>(_SpringConstantOffset);
+            return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static nint _AnticipationDistanceOffset = -1;
+    private static readonly LazySchema _AnticipationDistanceOffset = new(0x314C135664273401);
 
     public ref float AnticipationDistance
     {
         get
         {
-            if (_AnticipationDistanceOffset == -1) _AnticipationDistanceOffset = Schema.GetOffset(0x314C135664273401);
-            return ref _Handle.AsRef<float>(_AnticipationDistanceOffset);
+            return ref _Handle.AsRef<float>(_AnticipationDistanceOffset.Value);
         }
     }
-    private static nint _AnticipationPosParamNameOffset = -1;
+    private static readonly LazySchema _AnticipationPosParamNameOffset = new(0x314C1356EBBAA830);
 
     public string AnticipationPosParamName
     {
         get
         {
-            if (_AnticipationPosParamNameOffset == -1) _AnticipationPosParamNameOffset = Schema.GetOffset(0x314C1356EBBAA830);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AnticipationPosParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AnticipationPosParamNameOffset.Value));
         }
         set
         {
-            if (_AnticipationPosParamNameOffset == -1) _AnticipationPosParamNameOffset = Schema.GetOffset(0x314C1356EBBAA830);
-            Schema.SetCUtlString(_Handle, _AnticipationPosParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AnticipationPosParamNameOffset.Value, value);
         }
     }
-    private static nint _AnticipationPosParamOffset = -1;
+    private static readonly LazySchema _AnticipationPosParamOffset = new(0x314C1356C3BF072B);
     private AnimParamIDImpl? _AnticipationPosParamInstance;
 
     public AnimParamID AnticipationPosParam
     {
         get
         {
-            if (_AnticipationPosParamOffset == -1) _AnticipationPosParamOffset = Schema.GetOffset(0x314C1356C3BF072B);
             var instance = _AnticipationPosParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnticipationPosParamOffset);
+            instance.DangerousSetHandle(_Handle + _AnticipationPosParamOffset.Value);
             return instance;
         }
     }
-    private static nint _AnticipationHeadingParamNameOffset = -1;
+    private static readonly LazySchema _AnticipationHeadingParamNameOffset = new(0x314C13560803781C);
 
     public string AnticipationHeadingParamName
     {
         get
         {
-            if (_AnticipationHeadingParamNameOffset == -1) _AnticipationHeadingParamNameOffset = Schema.GetOffset(0x314C13560803781C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AnticipationHeadingParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AnticipationHeadingParamNameOffset.Value));
         }
         set
         {
-            if (_AnticipationHeadingParamNameOffset == -1) _AnticipationHeadingParamNameOffset = Schema.GetOffset(0x314C13560803781C);
-            Schema.SetCUtlString(_Handle, _AnticipationHeadingParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AnticipationHeadingParamNameOffset.Value, value);
         }
     }
-    private static nint _AnticipationHeadingParamOffset = -1;
+    private static readonly LazySchema _AnticipationHeadingParamOffset = new(0x314C1356D8BD043F);
     private AnimParamIDImpl? _AnticipationHeadingParamInstance;
 
     public AnimParamID AnticipationHeadingParam
     {
         get
         {
-            if (_AnticipationHeadingParamOffset == -1) _AnticipationHeadingParamOffset = Schema.GetOffset(0x314C1356D8BD043F);
             var instance = _AnticipationHeadingParamInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnticipationHeadingParamOffset);
+            instance.DangerousSetHandle(_Handle + _AnticipationHeadingParamOffset.Value);
             return instance;
         }
     }

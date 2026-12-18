@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CGenericShapeProxyImpl : SchemaClass, CGenericShapeProxy
 {
     public CGenericShapeProxyImpl(nint handle) : base(handle) { }
 
-    private static nint _VertsOffset = -1;
+    private static readonly LazySchema _VertsOffset = new(0xCEAA54A4FCD95543);
     private SchemaUntypedField? _VertsInstance;
 
     public SchemaUntypedField Verts
     {
         get
         {
-            if (_VertsOffset == -1) _VertsOffset = Schema.GetOffset(0xCEAA54A4FCD95543);
             var instance = _VertsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _VertsOffset);
+            instance.DangerousSetHandle(_Handle + _VertsOffset.Value);
             return instance;
         }
     }

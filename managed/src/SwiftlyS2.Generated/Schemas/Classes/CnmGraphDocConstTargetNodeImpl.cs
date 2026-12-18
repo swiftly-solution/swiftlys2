@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CnmGraphDocConstTargetNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CnmGraphDocConstTargetNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _RotationOffset = -1;
+    private static readonly LazySchema _RotationOffset = new(0x695D4B316B0B23FF);
 
     public ref QAngle Rotation
     {
         get
         {
-            if (_RotationOffset == -1) _RotationOffset = Schema.GetOffset(0x695D4B316B0B23FF);
-            return ref _Handle.AsRef<QAngle>(_RotationOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static nint _TranslationOffset = -1;
+    private static readonly LazySchema _TranslationOffset = new(0x695D4B3157AF3A4C);
 
     public ref Vector Translation
     {
         get
         {
-            if (_TranslationOffset == -1) _TranslationOffset = Schema.GetOffset(0x695D4B3157AF3A4C);
-            return ref _Handle.AsRef<Vector>(_TranslationOffset);
+            return ref _Handle.AsRef<Vector>(_TranslationOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPhysSurfacePropertiesVehicleImpl : SchemaClass, CPhysSur
 {
     public CPhysSurfacePropertiesVehicleImpl(nint handle) : base(handle) { }
 
-    private static nint _WheelDragOffset = -1;
+    private static readonly LazySchema _WheelDragOffset = new(0x5B1104DCC04986AE);
 
     public ref float WheelDrag
     {
         get
         {
-            if (_WheelDragOffset == -1) _WheelDragOffset = Schema.GetOffset(0x5B1104DCC04986AE);
-            return ref _Handle.AsRef<float>(_WheelDragOffset);
+            return ref _Handle.AsRef<float>(_WheelDragOffset.Value);
         }
     }
-    private static nint _WheelFrictionScaleOffset = -1;
+    private static readonly LazySchema _WheelFrictionScaleOffset = new(0x5B1104DC7A6D9A4C);
 
     public ref float WheelFrictionScale
     {
         get
         {
-            if (_WheelFrictionScaleOffset == -1) _WheelFrictionScaleOffset = Schema.GetOffset(0x5B1104DC7A6D9A4C);
-            return ref _Handle.AsRef<float>(_WheelFrictionScaleOffset);
+            return ref _Handle.AsRef<float>(_WheelFrictionScaleOffset.Value);
         }
     }
 

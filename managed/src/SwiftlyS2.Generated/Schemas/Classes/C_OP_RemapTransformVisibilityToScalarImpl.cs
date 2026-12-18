@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,90 +17,82 @@ internal partial class C_OP_RemapTransformVisibilityToScalarImpl : CParticleFunc
 {
     public C_OP_RemapTransformVisibilityToScalarImpl(nint handle) : base(handle) { }
 
-    private static nint _SetMethodOffset = -1;
+    private static readonly LazySchema _SetMethodOffset = new(0x3CE3C8AFFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0x3CE3C8AFFB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _TransformInputOffset = -1;
+    private static readonly LazySchema _TransformInputOffset = new(0x3CE3C8AFB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x3CE3C8AFB3FDC289);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x3CE3C8AFE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x3CE3C8AFE5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _InputMinOffset = -1;
+    private static readonly LazySchema _InputMinOffset = new(0x3CE3C8AFE88A0D0F);
 
     public ref float InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0x3CE3C8AFE88A0D0F);
-            return ref _Handle.AsRef<float>(_InputMinOffset);
+            return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    private static readonly LazySchema _InputMaxOffset = new(0x3CE3C8AFD6766901);
 
     public ref float InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0x3CE3C8AFD6766901);
-            return ref _Handle.AsRef<float>(_InputMaxOffset);
+            return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0x3CE3C8AF5F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x3CE3C8AF5F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0x3CE3C8AF51A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x3CE3C8AF51A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x3CE3C8AF5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x3CE3C8AF5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,119 +17,109 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
 {
     public C_INIT_CreateInEpitrochoidImpl(nint handle) : base(handle) { }
 
-    private static nint _Component1Offset = -1;
+    private static readonly LazySchema _Component1Offset = new(0x3B16C41F125ABCA7);
 
     public ref int Component1
     {
         get
         {
-            if (_Component1Offset == -1) _Component1Offset = Schema.GetOffset(0x3B16C41F125ABCA7);
-            return ref _Handle.AsRef<int>(_Component1Offset);
+            return ref _Handle.AsRef<int>(_Component1Offset.Value);
         }
     }
-    private static nint _Component2Offset = -1;
+    private static readonly LazySchema _Component2Offset = new(0x3B16C41F135ABE3A);
 
     public ref int Component2
     {
         get
         {
-            if (_Component2Offset == -1) _Component2Offset = Schema.GetOffset(0x3B16C41F135ABE3A);
-            return ref _Handle.AsRef<int>(_Component2Offset);
+            return ref _Handle.AsRef<int>(_Component2Offset.Value);
         }
     }
-    private static nint _TransformInputOffset = -1;
+    private static readonly LazySchema _TransformInputOffset = new(0x3B16C41FB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x3B16C41FB3FDC289);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _ParticleDensityOffset = -1;
+    private static readonly LazySchema _ParticleDensityOffset = new(0x3B16C41FF720B9EF);
     private CPerParticleFloatInputImpl? _ParticleDensityInstance;
 
     public CPerParticleFloatInput ParticleDensity
     {
         get
         {
-            if (_ParticleDensityOffset == -1) _ParticleDensityOffset = Schema.GetOffset(0x3B16C41FF720B9EF);
             var instance = _ParticleDensityInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParticleDensityOffset);
+            instance.DangerousSetHandle(_Handle + _ParticleDensityOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetOffset = -1;
+    private static readonly LazySchema _OffsetOffset = new(0x3B16C41F7F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0x3B16C41F7F14BA34);
             var instance = _OffsetInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OffsetOffset);
+            instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }
-    private static nint _Radius1Offset = -1;
+    private static readonly LazySchema _Radius1Offset = new(0x3B16C41FB10C67F4);
     private CPerParticleFloatInputImpl? _Radius1Instance;
 
     public CPerParticleFloatInput Radius1
     {
         get
         {
-            if (_Radius1Offset == -1) _Radius1Offset = Schema.GetOffset(0x3B16C41FB10C67F4);
             var instance = _Radius1Instance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Radius1Offset);
+            instance.DangerousSetHandle(_Handle + _Radius1Offset.Value);
             return instance;
         }
     }
-    private static nint _Radius2Offset = -1;
+    private static readonly LazySchema _Radius2Offset = new(0x3B16C41FB40C6CAD);
     private CPerParticleFloatInputImpl? _Radius2Instance;
 
     public CPerParticleFloatInput Radius2
     {
         get
         {
-            if (_Radius2Offset == -1) _Radius2Offset = Schema.GetOffset(0x3B16C41FB40C6CAD);
             var instance = _Radius2Instance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Radius2Offset);
+            instance.DangerousSetHandle(_Handle + _Radius2Offset.Value);
             return instance;
         }
     }
-    private static nint _UseCountOffset = -1;
+    private static readonly LazySchema _UseCountOffset = new(0x3B16C41F8836B9AB);
 
     public ref bool UseCount
     {
         get
         {
-            if (_UseCountOffset == -1) _UseCountOffset = Schema.GetOffset(0x3B16C41F8836B9AB);
-            return ref _Handle.AsRef<bool>(_UseCountOffset);
+            return ref _Handle.AsRef<bool>(_UseCountOffset.Value);
         }
     }
-    private static nint _UseLocalCoordsOffset = -1;
+    private static readonly LazySchema _UseLocalCoordsOffset = new(0x3B16C41F8AB11575);
 
     public ref bool UseLocalCoords
     {
         get
         {
-            if (_UseLocalCoordsOffset == -1) _UseLocalCoordsOffset = Schema.GetOffset(0x3B16C41F8AB11575);
-            return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset);
+            return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset.Value);
         }
     }
-    private static nint _OffsetExistingPosOffset = -1;
+    private static readonly LazySchema _OffsetExistingPosOffset = new(0x3B16C41F79DD329B);
 
     public ref bool OffsetExistingPos
     {
         get
         {
-            if (_OffsetExistingPosOffset == -1) _OffsetExistingPosOffset = Schema.GetOffset(0x3B16C41F79DD329B);
-            return ref _Handle.AsRef<bool>(_OffsetExistingPosOffset);
+            return ref _Handle.AsRef<bool>(_OffsetExistingPosOffset.Value);
         }
     }
 

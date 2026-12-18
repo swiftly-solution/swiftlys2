@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,204 +17,184 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
 {
     public CLevelsColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _InputBlackPointRGBOffset = -1;
+    private static readonly LazySchema _InputBlackPointRGBOffset = new(0xCF94B741184E8043);
 
     public ref int InputBlackPointRGB
     {
         get
         {
-            if (_InputBlackPointRGBOffset == -1) _InputBlackPointRGBOffset = Schema.GetOffset(0xCF94B741184E8043);
-            return ref _Handle.AsRef<int>(_InputBlackPointRGBOffset);
+            return ref _Handle.AsRef<int>(_InputBlackPointRGBOffset.Value);
         }
     }
-    private static nint _InputBlackPointROffset = -1;
+    private static readonly LazySchema _InputBlackPointROffset = new(0xCF94B741D7E1C786);
 
     public ref int InputBlackPointR
     {
         get
         {
-            if (_InputBlackPointROffset == -1) _InputBlackPointROffset = Schema.GetOffset(0xCF94B741D7E1C786);
-            return ref _Handle.AsRef<int>(_InputBlackPointROffset);
+            return ref _Handle.AsRef<int>(_InputBlackPointROffset.Value);
         }
     }
-    private static nint _InputBlackPointGOffset = -1;
+    private static readonly LazySchema _InputBlackPointGOffset = new(0xCF94B741ECE1E895);
 
     public ref int InputBlackPointG
     {
         get
         {
-            if (_InputBlackPointGOffset == -1) _InputBlackPointGOffset = Schema.GetOffset(0xCF94B741ECE1E895);
-            return ref _Handle.AsRef<int>(_InputBlackPointGOffset);
+            return ref _Handle.AsRef<int>(_InputBlackPointGOffset.Value);
         }
     }
-    private static nint _InputBlackPointBOffset = -1;
+    private static readonly LazySchema _InputBlackPointBOffset = new(0xCF94B741E7E1E0B6);
 
     public ref int InputBlackPointB
     {
         get
         {
-            if (_InputBlackPointBOffset == -1) _InputBlackPointBOffset = Schema.GetOffset(0xCF94B741E7E1E0B6);
-            return ref _Handle.AsRef<int>(_InputBlackPointBOffset);
+            return ref _Handle.AsRef<int>(_InputBlackPointBOffset.Value);
         }
     }
-    private static nint _InputWhitePointRGBOffset = -1;
+    private static readonly LazySchema _InputWhitePointRGBOffset = new(0xCF94B741AD9BD2C9);
 
     public ref int InputWhitePointRGB
     {
         get
         {
-            if (_InputWhitePointRGBOffset == -1) _InputWhitePointRGBOffset = Schema.GetOffset(0xCF94B741AD9BD2C9);
-            return ref _Handle.AsRef<int>(_InputWhitePointRGBOffset);
+            return ref _Handle.AsRef<int>(_InputWhitePointRGBOffset.Value);
         }
     }
-    private static nint _InputWhitePointROffset = -1;
+    private static readonly LazySchema _InputWhitePointROffset = new(0xCF94B741C41066AC);
 
     public ref int InputWhitePointR
     {
         get
         {
-            if (_InputWhitePointROffset == -1) _InputWhitePointROffset = Schema.GetOffset(0xCF94B741C41066AC);
-            return ref _Handle.AsRef<int>(_InputWhitePointROffset);
+            return ref _Handle.AsRef<int>(_InputWhitePointROffset.Value);
         }
     }
-    private static nint _InputWhitePointGOffset = -1;
+    private static readonly LazySchema _InputWhitePointGOffset = new(0xCF94B741D1107B23);
 
     public ref int InputWhitePointG
     {
         get
         {
-            if (_InputWhitePointGOffset == -1) _InputWhitePointGOffset = Schema.GetOffset(0xCF94B741D1107B23);
-            return ref _Handle.AsRef<int>(_InputWhitePointGOffset);
+            return ref _Handle.AsRef<int>(_InputWhitePointGOffset.Value);
         }
     }
-    private static nint _InputWhitePointBOffset = -1;
+    private static readonly LazySchema _InputWhitePointBOffset = new(0xCF94B741D4107FDC);
 
     public ref int InputWhitePointB
     {
         get
         {
-            if (_InputWhitePointBOffset == -1) _InputWhitePointBOffset = Schema.GetOffset(0xCF94B741D4107FDC);
-            return ref _Handle.AsRef<int>(_InputWhitePointBOffset);
+            return ref _Handle.AsRef<int>(_InputWhitePointBOffset.Value);
         }
     }
-    private static nint _OutputBlackPointRGBOffset = -1;
+    private static readonly LazySchema _OutputBlackPointRGBOffset = new(0xCF94B74141047A2A);
 
     public ref int OutputBlackPointRGB
     {
         get
         {
-            if (_OutputBlackPointRGBOffset == -1) _OutputBlackPointRGBOffset = Schema.GetOffset(0xCF94B74141047A2A);
-            return ref _Handle.AsRef<int>(_OutputBlackPointRGBOffset);
+            return ref _Handle.AsRef<int>(_OutputBlackPointRGBOffset.Value);
         }
     }
-    private static nint _OutputBlackPointROffset = -1;
+    private static readonly LazySchema _OutputBlackPointROffset = new(0xCF94B74107058FE3);
 
     public ref int OutputBlackPointR
     {
         get
         {
-            if (_OutputBlackPointROffset == -1) _OutputBlackPointROffset = Schema.GetOffset(0xCF94B74107058FE3);
-            return ref _Handle.AsRef<int>(_OutputBlackPointROffset);
+            return ref _Handle.AsRef<int>(_OutputBlackPointROffset.Value);
         }
     }
-    private static nint _OutputBlackPointGOffset = -1;
+    private static readonly LazySchema _OutputBlackPointGOffset = new(0xCF94B741FA057B6C);
 
     public ref int OutputBlackPointG
     {
         get
         {
-            if (_OutputBlackPointGOffset == -1) _OutputBlackPointGOffset = Schema.GetOffset(0xCF94B741FA057B6C);
-            return ref _Handle.AsRef<int>(_OutputBlackPointGOffset);
+            return ref _Handle.AsRef<int>(_OutputBlackPointGOffset.Value);
         }
     }
-    private static nint _OutputBlackPointBOffset = -1;
+    private static readonly LazySchema _OutputBlackPointBOffset = new(0xCF94B741F70576B3);
 
     public ref int OutputBlackPointB
     {
         get
         {
-            if (_OutputBlackPointBOffset == -1) _OutputBlackPointBOffset = Schema.GetOffset(0xCF94B741F70576B3);
-            return ref _Handle.AsRef<int>(_OutputBlackPointBOffset);
+            return ref _Handle.AsRef<int>(_OutputBlackPointBOffset.Value);
         }
     }
-    private static nint _OutputWhitePointRGBOffset = -1;
+    private static readonly LazySchema _OutputWhitePointRGBOffset = new(0xCF94B741A6D73438);
 
     public ref int OutputWhitePointRGB
     {
         get
         {
-            if (_OutputWhitePointRGBOffset == -1) _OutputWhitePointRGBOffset = Schema.GetOffset(0xCF94B741A6D73438);
-            return ref _Handle.AsRef<int>(_OutputWhitePointRGBOffset);
+            return ref _Handle.AsRef<int>(_OutputWhitePointRGBOffset.Value);
         }
     }
-    private static nint _OutputWhitePointROffset = -1;
+    private static readonly LazySchema _OutputWhitePointROffset = new(0xCF94B74108AE3DA9);
 
     public ref int OutputWhitePointR
     {
         get
         {
-            if (_OutputWhitePointROffset == -1) _OutputWhitePointROffset = Schema.GetOffset(0xCF94B74108AE3DA9);
-            return ref _Handle.AsRef<int>(_OutputWhitePointROffset);
+            return ref _Handle.AsRef<int>(_OutputWhitePointROffset.Value);
         }
     }
-    private static nint _OutputWhitePointGOffset = -1;
+    private static readonly LazySchema _OutputWhitePointGOffset = new(0xCF94B741FBAE2932);
 
     public ref int OutputWhitePointG
     {
         get
         {
-            if (_OutputWhitePointGOffset == -1) _OutputWhitePointGOffset = Schema.GetOffset(0xCF94B741FBAE2932);
-            return ref _Handle.AsRef<int>(_OutputWhitePointGOffset);
+            return ref _Handle.AsRef<int>(_OutputWhitePointGOffset.Value);
         }
     }
-    private static nint _OutputWhitePointBOffset = -1;
+    private static readonly LazySchema _OutputWhitePointBOffset = new(0xCF94B741F8AE2479);
 
     public ref int OutputWhitePointB
     {
         get
         {
-            if (_OutputWhitePointBOffset == -1) _OutputWhitePointBOffset = Schema.GetOffset(0xCF94B741F8AE2479);
-            return ref _Handle.AsRef<int>(_OutputWhitePointBOffset);
+            return ref _Handle.AsRef<int>(_OutputWhitePointBOffset.Value);
         }
     }
-    private static nint _GammaRGBOffset = -1;
+    private static readonly LazySchema _GammaRGBOffset = new(0xCF94B741289375B7);
 
     public ref float GammaRGB
     {
         get
         {
-            if (_GammaRGBOffset == -1) _GammaRGBOffset = Schema.GetOffset(0xCF94B741289375B7);
-            return ref _Handle.AsRef<float>(_GammaRGBOffset);
+            return ref _Handle.AsRef<float>(_GammaRGBOffset.Value);
         }
     }
-    private static nint _GammaROffset = -1;
+    private static readonly LazySchema _GammaROffset = new(0xCF94B741AD468DD2);
 
     public ref float GammaR
     {
         get
         {
-            if (_GammaROffset == -1) _GammaROffset = Schema.GetOffset(0xCF94B741AD468DD2);
-            return ref _Handle.AsRef<float>(_GammaROffset);
+            return ref _Handle.AsRef<float>(_GammaROffset.Value);
         }
     }
-    private static nint _GammaGOffset = -1;
+    private static readonly LazySchema _GammaGOffset = new(0xCF94B741BA46A249);
 
     public ref float GammaG
     {
         get
         {
-            if (_GammaGOffset == -1) _GammaGOffset = Schema.GetOffset(0xCF94B741BA46A249);
-            return ref _Handle.AsRef<float>(_GammaGOffset);
+            return ref _Handle.AsRef<float>(_GammaGOffset.Value);
         }
     }
-    private static nint _GammaBOffset = -1;
+    private static readonly LazySchema _GammaBOffset = new(0xCF94B741BD46A702);
 
     public ref float GammaB
     {
         get
         {
-            if (_GammaBOffset == -1) _GammaBOffset = Schema.GetOffset(0xCF94B741BD46A702);
-            return ref _Handle.AsRef<float>(_GammaBOffset);
+            return ref _Handle.AsRef<float>(_GammaBOffset.Value);
         }
     }
 

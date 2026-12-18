@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CScriptTriggerPushImpl : CTriggerPushImpl, CScriptTrigger
 {
     public CScriptTriggerPushImpl(nint handle) : base(handle) { }
 
-    private static nint _ExtentOffset = -1;
+    private static readonly LazySchema _ExtentOffset = new(0x22B0DC1B7AB1ED15);
 
     public ref Vector Extent
     {
         get
         {
-            if (_ExtentOffset == -1) _ExtentOffset = Schema.GetOffset(0x22B0DC1B7AB1ED15);
-            return ref _Handle.AsRef<Vector>(_ExtentOffset);
+            return ref _Handle.AsRef<Vector>(_ExtentOffset.Value);
         }
     }
 

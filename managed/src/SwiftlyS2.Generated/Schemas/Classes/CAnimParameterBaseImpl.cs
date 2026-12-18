@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,92 +17,82 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
 {
     public CAnimParameterBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x9E097C8F4D8F5786);
 
     public ref CGlobalSymbol Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9E097C8F4D8F5786);
-            return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset.Value);
         }
     }
-    private static nint _CommentOffset = -1;
+    private static readonly LazySchema _CommentOffset = new(0x9E097C8F88A0B4DF);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x9E097C8F88A0B4DF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x9E097C8F88A0B4DF);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _GroupOffset = -1;
+    private static readonly LazySchema _GroupOffset = new(0x9E097C8F9FC645AC);
 
     public string Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x9E097C8F9FC645AC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset.Value));
         }
         set
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x9E097C8F9FC645AC);
-            Schema.SetCUtlString(_Handle, _GroupOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static nint _IdOffset = -1;
+    private static readonly LazySchema _IdOffset = new(0x9E097C8FB4B6E980);
     private AnimParamIDImpl? _IdInstance;
 
     public AnimParamID Id
     {
         get
         {
-            if (_IdOffset == -1) _IdOffset = Schema.GetOffset(0x9E097C8FB4B6E980);
             var instance = _IdInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _IdOffset);
+            instance.DangerousSetHandle(_Handle + _IdOffset.Value);
             return instance;
         }
     }
-    private static nint _ComponentNameOffset = -1;
+    private static readonly LazySchema _ComponentNameOffset = new(0x9E097C8F7CAC3EA3);
 
     public string ComponentName
     {
         get
         {
-            if (_ComponentNameOffset == -1) _ComponentNameOffset = Schema.GetOffset(0x9E097C8F7CAC3EA3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentNameOffset.Value));
         }
         set
         {
-            if (_ComponentNameOffset == -1) _ComponentNameOffset = Schema.GetOffset(0x9E097C8F7CAC3EA3);
-            Schema.SetCUtlString(_Handle, _ComponentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ComponentNameOffset.Value, value);
         }
     }
-    private static nint _NetworkingRequestedOffset = -1;
+    private static readonly LazySchema _NetworkingRequestedOffset = new(0x9E097C8FE57548D5);
 
     public ref bool NetworkingRequested
     {
         get
         {
-            if (_NetworkingRequestedOffset == -1) _NetworkingRequestedOffset = Schema.GetOffset(0x9E097C8FE57548D5);
-            return ref _Handle.AsRef<bool>(_NetworkingRequestedOffset);
+            return ref _Handle.AsRef<bool>(_NetworkingRequestedOffset.Value);
         }
     }
-    private static nint _IsReferencedOffset = -1;
+    private static readonly LazySchema _IsReferencedOffset = new(0x9E097C8FCEABFB2A);
 
     public ref bool IsReferenced
     {
         get
         {
-            if (_IsReferencedOffset == -1) _IsReferencedOffset = Schema.GetOffset(0x9E097C8FCEABFB2A);
-            return ref _Handle.AsRef<bool>(_IsReferencedOffset);
+            return ref _Handle.AsRef<bool>(_IsReferencedOffset.Value);
         }
     }
 

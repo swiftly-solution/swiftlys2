@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class ragdollhierarchyjoint_tImpl : SchemaClass, ragdollhierarc
 {
     public ragdollhierarchyjoint_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentIndexOffset = -1;
+    private static readonly LazySchema _ParentIndexOffset = new(0x3D7AD556FE49C863);
 
     public ref int ParentIndex
     {
         get
         {
-            if (_ParentIndexOffset == -1) _ParentIndexOffset = Schema.GetOffset(0x3D7AD556FE49C863);
-            return ref _Handle.AsRef<int>(_ParentIndexOffset);
+            return ref _Handle.AsRef<int>(_ParentIndexOffset.Value);
         }
     }
-    private static nint _ChildIndexOffset = -1;
+    private static readonly LazySchema _ChildIndexOffset = new(0x3D7AD556226EC483);
 
     public ref int ChildIndex
     {
         get
         {
-            if (_ChildIndexOffset == -1) _ChildIndexOffset = Schema.GetOffset(0x3D7AD556226EC483);
-            return ref _Handle.AsRef<int>(_ChildIndexOffset);
+            return ref _Handle.AsRef<int>(_ChildIndexOffset.Value);
         }
     }
 

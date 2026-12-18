@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class SoundOpvarTraceResult_tImpl : SchemaClass, SoundOpvarTrac
 {
     public SoundOpvarTraceResult_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PosOffset = -1;
+    private static readonly LazySchema _PosOffset = new(0xF93EB0CBE5D6FAFD);
 
     public ref Vector Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0xF93EB0CBE5D6FAFD);
-            return ref _Handle.AsRef<Vector>(_PosOffset);
+            return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static nint _DidHitOffset = -1;
+    private static readonly LazySchema _DidHitOffset = new(0xF93EB0CBA8217B9F);
 
     public ref bool DidHit
     {
         get
         {
-            if (_DidHitOffset == -1) _DidHitOffset = Schema.GetOffset(0xF93EB0CBA8217B9F);
-            return ref _Handle.AsRef<bool>(_DidHitOffset);
+            return ref _Handle.AsRef<bool>(_DidHitOffset.Value);
         }
     }
-    private static nint _DistSqrToCenterOffset = -1;
+    private static readonly LazySchema _DistSqrToCenterOffset = new(0xF93EB0CB96618227);
 
     public ref float DistSqrToCenter
     {
         get
         {
-            if (_DistSqrToCenterOffset == -1) _DistSqrToCenterOffset = Schema.GetOffset(0xF93EB0CB96618227);
-            return ref _Handle.AsRef<float>(_DistSqrToCenterOffset);
+            return ref _Handle.AsRef<float>(_DistSqrToCenterOffset.Value);
         }
     }
 

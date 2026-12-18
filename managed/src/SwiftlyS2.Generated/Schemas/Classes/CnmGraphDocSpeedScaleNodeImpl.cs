@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CnmGraphDocSpeedScaleNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CnmGraphDocSpeedScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _MultiplierOffset = -1;
+    private static readonly LazySchema _MultiplierOffset = new(0x2B9B7912A8E53394);
 
     public ref float Multiplier
     {
         get
         {
-            if (_MultiplierOffset == -1) _MultiplierOffset = Schema.GetOffset(0x2B9B7912A8E53394);
-            return ref _Handle.AsRef<float>(_MultiplierOffset);
+            return ref _Handle.AsRef<float>(_MultiplierOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,40 +17,37 @@ internal partial class CPulseCell_Outflow_ListenForAnimgraphTagImpl : CPulseCell
 {
     public CPulseCell_Outflow_ListenForAnimgraphTagImpl(nint handle) : base(handle) { }
 
-    private static nint _OnStartOffset = -1;
+    private static readonly LazySchema _OnStartOffset = new(0xAD79BF78C3FE848C);
     private CPulse_ResumePointImpl? _OnStartInstance;
 
     public CPulse_ResumePoint OnStart
     {
         get
         {
-            if (_OnStartOffset == -1) _OnStartOffset = Schema.GetOffset(0xAD79BF78C3FE848C);
             var instance = _OnStartInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnStartOffset);
+            instance.DangerousSetHandle(_Handle + _OnStartOffset.Value);
             return instance;
         }
     }
-    private static nint _OnEndOffset = -1;
+    private static readonly LazySchema _OnEndOffset = new(0xAD79BF78B88A4375);
     private CPulse_ResumePointImpl? _OnEndInstance;
 
     public CPulse_ResumePoint OnEnd
     {
         get
         {
-            if (_OnEndOffset == -1) _OnEndOffset = Schema.GetOffset(0xAD79BF78B88A4375);
             var instance = _OnEndInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnEndOffset);
+            instance.DangerousSetHandle(_Handle + _OnEndOffset.Value);
             return instance;
         }
     }
-    private static nint _TagNameOffset = -1;
+    private static readonly LazySchema _TagNameOffset = new(0xAD79BF78647DC278);
 
     public ref CGlobalSymbol TagName
     {
         get
         {
-            if (_TagNameOffset == -1) _TagNameOffset = Schema.GetOffset(0xAD79BF78647DC278);
-            return ref _Handle.AsRef<CGlobalSymbol>(_TagNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_TagNameOffset.Value);
         }
     }
 

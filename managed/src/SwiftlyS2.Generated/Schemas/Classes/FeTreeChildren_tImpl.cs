@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class FeTreeChildren_tImpl : SchemaClass, FeTreeChildren_t
 {
     public FeTreeChildren_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildOffset = -1;
+    private static readonly LazySchema _ChildOffset = new(0xD4BAF4A0E8CD59A1);
     private SchemaFixedArray<ushort>? _ChildInstance;
 
     public ISchemaFixedArray<ushort> Child
     {
         get
         {
-            if (_ChildOffset == -1) _ChildOffset = Schema.GetOffset(0xD4BAF4A0E8CD59A1);
             var instance = _ChildInstance ??= new SchemaFixedArray<ushort>(0, 0xD4BAF4A0E8CD59A1, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _ChildOffset);
+            instance.DangerousSetHandle(_Handle + _ChildOffset.Value);
             return instance;
         }
     }

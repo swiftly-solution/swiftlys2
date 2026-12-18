@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CNmParameterizedBlendNode__BlendRange_tImpl : SchemaClass
 {
     public CNmParameterizedBlendNode__BlendRange_tImpl(nint handle) : base(handle) { }
 
-    private static nint _InputIdx0Offset = -1;
+    private static readonly LazySchema _InputIdx0Offset = new(0x17812ECC5A8983D2);
 
     public ref short InputIdx0
     {
         get
         {
-            if (_InputIdx0Offset == -1) _InputIdx0Offset = Schema.GetOffset(0x17812ECC5A8983D2);
-            return ref _Handle.AsRef<short>(_InputIdx0Offset);
+            return ref _Handle.AsRef<short>(_InputIdx0Offset.Value);
         }
     }
-    private static nint _InputIdx1Offset = -1;
+    private static readonly LazySchema _InputIdx1Offset = new(0x17812ECC5B898565);
 
     public ref short InputIdx1
     {
         get
         {
-            if (_InputIdx1Offset == -1) _InputIdx1Offset = Schema.GetOffset(0x17812ECC5B898565);
-            return ref _Handle.AsRef<short>(_InputIdx1Offset);
+            return ref _Handle.AsRef<short>(_InputIdx1Offset.Value);
         }
     }
-    private static nint _ParameterValueRangeOffset = -1;
+    private static readonly LazySchema _ParameterValueRangeOffset = new(0x17812ECC64AF37AE);
     private SchemaUntypedField? _ParameterValueRangeInstance;
 
     public SchemaUntypedField ParameterValueRange
     {
         get
         {
-            if (_ParameterValueRangeOffset == -1) _ParameterValueRangeOffset = Schema.GetOffset(0x17812ECC64AF37AE);
             var instance = _ParameterValueRangeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParameterValueRangeOffset);
+            instance.DangerousSetHandle(_Handle + _ParameterValueRangeOffset.Value);
             return instance;
         }
     }

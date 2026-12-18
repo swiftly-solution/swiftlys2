@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class C_OP_RenderTextImpl : CParticleFunctionRendererImpl, C_OP
 {
     public C_OP_RenderTextImpl(nint handle) : base(handle) { }
 
-    private static nint _OutlineColorOffset = -1;
+    private static readonly LazySchema _OutlineColorOffset = new(0x376BB2E675B94BB0);
 
     public ref Color OutlineColor
     {
         get
         {
-            if (_OutlineColorOffset == -1) _OutlineColorOffset = Schema.GetOffset(0x376BB2E675B94BB0);
-            return ref _Handle.AsRef<Color>(_OutlineColorOffset);
+            return ref _Handle.AsRef<Color>(_OutlineColorOffset.Value);
         }
     }
-    private static nint _DefaultTextOffset = -1;
+    private static readonly LazySchema _DefaultTextOffset = new(0x376BB2E67556AF5D);
 
     public string DefaultText
     {
         get
         {
-            if (_DefaultTextOffset == -1) _DefaultTextOffset = Schema.GetOffset(0x376BB2E67556AF5D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultTextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultTextOffset.Value));
         }
         set
         {
-            if (_DefaultTextOffset == -1) _DefaultTextOffset = Schema.GetOffset(0x376BB2E67556AF5D);
-            Schema.SetCUtlString(_Handle, _DefaultTextOffset, value);
+            Schema.SetCUtlString(_Handle, _DefaultTextOffset.Value, value);
         }
     }
 

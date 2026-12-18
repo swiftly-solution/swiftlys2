@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CBaseConstraintImpl : CBoneConstraintBaseImpl, CBaseConst
 {
     public CBaseConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xE972C2844D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE972C2844D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE972C2844D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _UpVectorOffset = -1;
+    private static readonly LazySchema _UpVectorOffset = new(0xE972C28487645F1B);
 
     public ref Vector UpVector
     {
         get
         {
-            if (_UpVectorOffset == -1) _UpVectorOffset = Schema.GetOffset(0xE972C28487645F1B);
-            return ref _Handle.AsRef<Vector>(_UpVectorOffset);
+            return ref _Handle.AsRef<Vector>(_UpVectorOffset.Value);
         }
     }
-    private static nint _SlavesOffset = -1;
+    private static readonly LazySchema _SlavesOffset = new(0xE972C284A62BA9E9);
 
     public ref CUtlLeanVector<CConstraintSlave, int> Slaves
     {
         get
         {
-            if (_SlavesOffset == -1) _SlavesOffset = Schema.GetOffset(0xE972C284A62BA9E9);
-            return ref _Handle.AsRef<CUtlLeanVector<CConstraintSlave, int>>(_SlavesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CConstraintSlave, int>>(_SlavesOffset.Value);
         }
     }
-    private static nint _TargetsOffset = -1;
+    private static readonly LazySchema _TargetsOffset = new(0xE972C28436A2FF01);
 
     public ref CUtlVector<CConstraintTarget> Targets
     {
         get
         {
-            if (_TargetsOffset == -1) _TargetsOffset = Schema.GetOffset(0xE972C28436A2FF01);
-            return ref _Handle.AsRef<CUtlVector<CConstraintTarget>>(_TargetsOffset);
+            return ref _Handle.AsRef<CUtlVector<CConstraintTarget>>(_TargetsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
 {
     public VMixUtilityDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OpOffset = -1;
+    private static readonly LazySchema _OpOffset = new(0x9B3640C11384687E);
 
     public ref VMixChannelOperation_t Op
     {
         get
         {
-            if (_OpOffset == -1) _OpOffset = Schema.GetOffset(0x9B3640C11384687E);
-            return ref _Handle.AsRef<VMixChannelOperation_t>(_OpOffset);
+            return ref _Handle.AsRef<VMixChannelOperation_t>(_OpOffset.Value);
         }
     }
-    private static nint _InputPanOffset = -1;
+    private static readonly LazySchema _InputPanOffset = new(0x9B3640C17E813E04);
 
     public ref float InputPan
     {
         get
         {
-            if (_InputPanOffset == -1) _InputPanOffset = Schema.GetOffset(0x9B3640C17E813E04);
-            return ref _Handle.AsRef<float>(_InputPanOffset);
+            return ref _Handle.AsRef<float>(_InputPanOffset.Value);
         }
     }
-    private static nint _OutputBalanceOffset = -1;
+    private static readonly LazySchema _OutputBalanceOffset = new(0x9B3640C1730ED266);
 
     public ref float OutputBalance
     {
         get
         {
-            if (_OutputBalanceOffset == -1) _OutputBalanceOffset = Schema.GetOffset(0x9B3640C1730ED266);
-            return ref _Handle.AsRef<float>(_OutputBalanceOffset);
+            return ref _Handle.AsRef<float>(_OutputBalanceOffset.Value);
         }
     }
-    private static nint _FldbOutputGainOffset = -1;
+    private static readonly LazySchema _FldbOutputGainOffset = new(0x9B3640C167F97C23);
 
     public ref float FldbOutputGain
     {
         get
         {
-            if (_FldbOutputGainOffset == -1) _FldbOutputGainOffset = Schema.GetOffset(0x9B3640C167F97C23);
-            return ref _Handle.AsRef<float>(_FldbOutputGainOffset);
+            return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static nint _BassMonoOffset = -1;
+    private static readonly LazySchema _BassMonoOffset = new(0x9B3640C1C65EDB7D);
 
     public ref bool BassMono
     {
         get
         {
-            if (_BassMonoOffset == -1) _BassMonoOffset = Schema.GetOffset(0x9B3640C1C65EDB7D);
-            return ref _Handle.AsRef<bool>(_BassMonoOffset);
+            return ref _Handle.AsRef<bool>(_BassMonoOffset.Value);
         }
     }
-    private static nint _BassFreqOffset = -1;
+    private static readonly LazySchema _BassFreqOffset = new(0x9B3640C13E71CC5A);
 
     public ref float BassFreq
     {
         get
         {
-            if (_BassFreqOffset == -1) _BassFreqOffset = Schema.GetOffset(0x9B3640C13E71CC5A);
-            return ref _Handle.AsRef<float>(_BassFreqOffset);
+            return ref _Handle.AsRef<float>(_BassFreqOffset.Value);
         }
     }
 

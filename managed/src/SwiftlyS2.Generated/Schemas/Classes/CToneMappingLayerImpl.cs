@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CToneMappingLayerImpl : CColorCorrectionLayerImpl, CToneM
 {
     public CToneMappingLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamsOffset = -1;
+    private static readonly LazySchema _ParamsOffset = new(0x2F5EECE9640EA8F3);
     private PostProcessingTonemapParameters_tImpl? _ParamsInstance;
 
     public PostProcessingTonemapParameters_t Params
     {
         get
         {
-            if (_ParamsOffset == -1) _ParamsOffset = Schema.GetOffset(0x2F5EECE9640EA8F3);
             var instance = _ParamsInstance ??= new PostProcessingTonemapParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamsOffset);
+            instance.DangerousSetHandle(_Handle + _ParamsOffset.Value);
             return instance;
         }
     }

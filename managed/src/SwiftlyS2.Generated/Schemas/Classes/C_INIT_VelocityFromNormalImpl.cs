@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_VelocityFromNormalImpl : CParticleFunctionInitiali
 {
     public C_INIT_VelocityFromNormalImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedMinOffset = -1;
+    private static readonly LazySchema _SpeedMinOffset = new(0x33D27066B989E1F8);
 
     public ref float SpeedMin
     {
         get
         {
-            if (_SpeedMinOffset == -1) _SpeedMinOffset = Schema.GetOffset(0x33D27066B989E1F8);
-            return ref _Handle.AsRef<float>(_SpeedMinOffset);
+            return ref _Handle.AsRef<float>(_SpeedMinOffset.Value);
         }
     }
-    private static nint _SpeedMaxOffset = -1;
+    private static readonly LazySchema _SpeedMaxOffset = new(0x33D27066CF9D8C52);
 
     public ref float SpeedMax
     {
         get
         {
-            if (_SpeedMaxOffset == -1) _SpeedMaxOffset = Schema.GetOffset(0x33D27066CF9D8C52);
-            return ref _Handle.AsRef<float>(_SpeedMaxOffset);
+            return ref _Handle.AsRef<float>(_SpeedMaxOffset.Value);
         }
     }
-    private static nint _IgnoreDtOffset = -1;
+    private static readonly LazySchema _IgnoreDtOffset = new(0x33D27066330C0603);
 
     public ref bool IgnoreDt
     {
         get
         {
-            if (_IgnoreDtOffset == -1) _IgnoreDtOffset = Schema.GetOffset(0x33D27066330C0603);
-            return ref _Handle.AsRef<bool>(_IgnoreDtOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreDtOffset.Value);
         }
     }
 

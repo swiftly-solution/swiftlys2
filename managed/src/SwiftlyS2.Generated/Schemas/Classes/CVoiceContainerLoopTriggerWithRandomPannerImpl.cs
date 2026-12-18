@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CVoiceContainerLoopTriggerWithRandomPannerImpl : CVoiceCo
 {
     public CVoiceContainerLoopTriggerWithRandomPannerImpl(nint handle) : base(handle) { }
 
-    private static nint _RandomPannerControlsOffset = -1;
+    private static readonly LazySchema _RandomPannerControlsOffset = new(0x20EAB9B0788B5490);
     private CRandomPannerControlsImpl? _RandomPannerControlsInstance;
 
     public CRandomPannerControls RandomPannerControls
     {
         get
         {
-            if (_RandomPannerControlsOffset == -1) _RandomPannerControlsOffset = Schema.GetOffset(0x20EAB9B0788B5490);
             var instance = _RandomPannerControlsInstance ??= new CRandomPannerControlsImpl(0);
-            instance.DangerousSetHandle(_Handle + _RandomPannerControlsOffset);
+            instance.DangerousSetHandle(_Handle + _RandomPannerControlsOffset.Value);
             return instance;
         }
     }

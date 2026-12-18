@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,162 +17,147 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
 {
     public CAnimDescImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xF48A66664D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF48A66664D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0xF48A6666DC74A14C);
     private CAnimDesc_FlagImpl? _FlagsInstance;
 
     public CAnimDesc_Flag Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xF48A6666DC74A14C);
             var instance = _FlagsInstance ??= new CAnimDesc_FlagImpl(0);
-            instance.DangerousSetHandle(_Handle + _FlagsOffset);
+            instance.DangerousSetHandle(_Handle + _FlagsOffset.Value);
             return instance;
         }
     }
-    private static nint _FpsOffset = -1;
+    private static readonly LazySchema _FpsOffset = new(0xF48A6666BDD34AA8);
 
     public ref float Fps
     {
         get
         {
-            if (_FpsOffset == -1) _FpsOffset = Schema.GetOffset(0xF48A6666BDD34AA8);
-            return ref _Handle.AsRef<float>(_FpsOffset);
+            return ref _Handle.AsRef<float>(_FpsOffset.Value);
         }
     }
-    private static nint _DataOffset = -1;
+    private static readonly LazySchema _DataOffset = new(0xF48A66661621C725);
     private CAnimEncodedFramesImpl? _DataInstance;
 
     public CAnimEncodedFrames Data
     {
         get
         {
-            if (_DataOffset == -1) _DataOffset = Schema.GetOffset(0xF48A66661621C725);
             var instance = _DataInstance ??= new CAnimEncodedFramesImpl(0);
-            instance.DangerousSetHandle(_Handle + _DataOffset);
+            instance.DangerousSetHandle(_Handle + _DataOffset.Value);
             return instance;
         }
     }
-    private static nint _MovementArrayOffset = -1;
+    private static readonly LazySchema _MovementArrayOffset = new(0xF48A6666A7A8E615);
 
     public ref CUtlVector<CAnimMovement> MovementArray
     {
         get
         {
-            if (_MovementArrayOffset == -1) _MovementArrayOffset = Schema.GetOffset(0xF48A6666A7A8E615);
-            return ref _Handle.AsRef<CUtlVector<CAnimMovement>>(_MovementArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimMovement>>(_MovementArrayOffset.Value);
         }
     }
-    private static nint _XInitialOffsetOffset = -1;
+    private static readonly LazySchema _XInitialOffsetOffset = new(0xF48A6666BAB8D6AA);
 
     public ref CTransform XInitialOffset
     {
         get
         {
-            if (_XInitialOffsetOffset == -1) _XInitialOffsetOffset = Schema.GetOffset(0xF48A6666BAB8D6AA);
-            return ref _Handle.AsRef<CTransform>(_XInitialOffsetOffset);
+            return ref _Handle.AsRef<CTransform>(_XInitialOffsetOffset.Value);
         }
     }
-    private static nint _EventArrayOffset = -1;
+    private static readonly LazySchema _EventArrayOffset = new(0xF48A6666B9FB599C);
 
     public ref CUtlVector<CAnimEventDefinition> EventArray
     {
         get
         {
-            if (_EventArrayOffset == -1) _EventArrayOffset = Schema.GetOffset(0xF48A6666B9FB599C);
-            return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset.Value);
         }
     }
-    private static nint _ActivityArrayOffset = -1;
+    private static readonly LazySchema _ActivityArrayOffset = new(0xF48A666638F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {
         get
         {
-            if (_ActivityArrayOffset == -1) _ActivityArrayOffset = Schema.GetOffset(0xF48A666638F0ACE1);
-            return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset.Value);
         }
     }
-    private static nint _HierarchyArrayOffset = -1;
+    private static readonly LazySchema _HierarchyArrayOffset = new(0xF48A6666A806B925);
 
     public ref CUtlVector<CAnimLocalHierarchy> HierarchyArray
     {
         get
         {
-            if (_HierarchyArrayOffset == -1) _HierarchyArrayOffset = Schema.GetOffset(0xF48A6666A806B925);
-            return ref _Handle.AsRef<CUtlVector<CAnimLocalHierarchy>>(_HierarchyArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimLocalHierarchy>>(_HierarchyArrayOffset.Value);
         }
     }
-    private static nint _FramestalltimeOffset = -1;
+    private static readonly LazySchema _FramestalltimeOffset = new(0xF48A666641995711);
 
     public ref float Framestalltime
     {
         get
         {
-            if (_FramestalltimeOffset == -1) _FramestalltimeOffset = Schema.GetOffset(0xF48A666641995711);
-            return ref _Handle.AsRef<float>(_FramestalltimeOffset);
+            return ref _Handle.AsRef<float>(_FramestalltimeOffset.Value);
         }
     }
-    private static nint _RootMinOffset = -1;
+    private static readonly LazySchema _RootMinOffset = new(0xF48A66666EC1D517);
 
     public ref Vector RootMin
     {
         get
         {
-            if (_RootMinOffset == -1) _RootMinOffset = Schema.GetOffset(0xF48A66666EC1D517);
-            return ref _Handle.AsRef<Vector>(_RootMinOffset);
+            return ref _Handle.AsRef<Vector>(_RootMinOffset.Value);
         }
     }
-    private static nint _RootMaxOffset = -1;
+    private static readonly LazySchema _RootMaxOffset = new(0xF48A66667CD572D9);
 
     public ref Vector RootMax
     {
         get
         {
-            if (_RootMaxOffset == -1) _RootMaxOffset = Schema.GetOffset(0xF48A66667CD572D9);
-            return ref _Handle.AsRef<Vector>(_RootMaxOffset);
+            return ref _Handle.AsRef<Vector>(_RootMaxOffset.Value);
         }
     }
-    private static nint _BoneWorldMinOffset = -1;
+    private static readonly LazySchema _BoneWorldMinOffset = new(0xF48A66663E4E9D3F);
 
     public ref CUtlVector<Vector> BoneWorldMin
     {
         get
         {
-            if (_BoneWorldMinOffset == -1) _BoneWorldMinOffset = Schema.GetOffset(0xF48A66663E4E9D3F);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMinOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMinOffset.Value);
         }
     }
-    private static nint _BoneWorldMaxOffset = -1;
+    private static readonly LazySchema _BoneWorldMaxOffset = new(0xF48A66664C3B2B91);
 
     public ref CUtlVector<Vector> BoneWorldMax
     {
         get
         {
-            if (_BoneWorldMaxOffset == -1) _BoneWorldMaxOffset = Schema.GetOffset(0xF48A66664C3B2B91);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMaxOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMaxOffset.Value);
         }
     }
-    private static nint _SequenceParamsOffset = -1;
+    private static readonly LazySchema _SequenceParamsOffset = new(0xF48A666645F20F3E);
     private CAnimSequenceParamsImpl? _SequenceParamsInstance;
 
     public CAnimSequenceParams SequenceParams
     {
         get
         {
-            if (_SequenceParamsOffset == -1) _SequenceParamsOffset = Schema.GetOffset(0xF48A666645F20F3E);
             var instance = _SequenceParamsInstance ??= new CAnimSequenceParamsImpl(0);
-            instance.DangerousSetHandle(_Handle + _SequenceParamsOffset);
+            instance.DangerousSetHandle(_Handle + _SequenceParamsOffset.Value);
             return instance;
         }
     }

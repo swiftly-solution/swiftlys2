@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimDecoderImpl : SchemaClass, CAnimDecoder
 {
     public CAnimDecoderImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xA6D7DF2D6750BACB);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xA6D7DF2D6750BACB);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _VersionOffset = -1;
+    private static readonly LazySchema _VersionOffset = new(0xA6D7DF2DB0AB8B1B);
 
     public ref int Version
     {
         get
         {
-            if (_VersionOffset == -1) _VersionOffset = Schema.GetOffset(0xA6D7DF2DB0AB8B1B);
-            return ref _Handle.AsRef<int>(_VersionOffset);
+            return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xA6D7DF2D18853D59);
 
     public ref int Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xA6D7DF2D18853D59);
-            return ref _Handle.AsRef<int>(_TypeOffset);
+            return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
 

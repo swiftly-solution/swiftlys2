@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
 {
     public CEnvLaserImpl(nint handle) : base(handle) { }
 
-    private static nint _LaserTargetOffset = -1;
+    private static readonly LazySchema _LaserTargetOffset = new(0x83A2D3C8C257F4D);
 
     public string LaserTarget
     {
         get
         {
-            if (_LaserTargetOffset == -1) _LaserTargetOffset = Schema.GetOffset(0x83A2D3C8C257F4D);
-            return Schema.GetString(_Handle.Read<nint>(_LaserTargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LaserTargetOffset.Value));
         }
         set
         {
-            if (_LaserTargetOffset == -1) _LaserTargetOffset = Schema.GetOffset(0x83A2D3C8C257F4D);
-            Schema.SetString(_Handle, _LaserTargetOffset, value);
+            Schema.SetString(_Handle, _LaserTargetOffset.Value, value);
         }
     }
-    private static nint _SpriteOffset = -1;
+    private static readonly LazySchema _SpriteOffset = new(0x83A2D3CEFBFA166);
 
     public ref CHandle<CSprite> Sprite
     {
         get
         {
-            if (_SpriteOffset == -1) _SpriteOffset = Schema.GetOffset(0x83A2D3CEFBFA166);
-            return ref _Handle.AsRef<CHandle<CSprite>>(_SpriteOffset);
+            return ref _Handle.AsRef<CHandle<CSprite>>(_SpriteOffset.Value);
         }
     }
-    private static nint _SpriteNameOffset = -1;
+    private static readonly LazySchema _SpriteNameOffset = new(0x83A2D3C096530FF);
 
     public string SpriteName
     {
         get
         {
-            if (_SpriteNameOffset == -1) _SpriteNameOffset = Schema.GetOffset(0x83A2D3C096530FF);
-            return Schema.GetString(_Handle.Read<nint>(_SpriteNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpriteNameOffset.Value));
         }
         set
         {
-            if (_SpriteNameOffset == -1) _SpriteNameOffset = Schema.GetOffset(0x83A2D3C096530FF);
-            Schema.SetString(_Handle, _SpriteNameOffset, value);
+            Schema.SetString(_Handle, _SpriteNameOffset.Value, value);
         }
     }
-    private static nint _FirePositionOffset = -1;
+    private static readonly LazySchema _FirePositionOffset = new(0x83A2D3C2A7C404E);
 
     public ref Vector FirePosition
     {
         get
         {
-            if (_FirePositionOffset == -1) _FirePositionOffset = Schema.GetOffset(0x83A2D3C2A7C404E);
-            return ref _Handle.AsRef<Vector>(_FirePositionOffset);
+            return ref _Handle.AsRef<Vector>(_FirePositionOffset.Value);
         }
     }
-    private static nint _StartFrameOffset = -1;
+    private static readonly LazySchema _StartFrameOffset = new(0x83A2D3CB534B906);
 
     public ref float StartFrame
     {
         get
         {
-            if (_StartFrameOffset == -1) _StartFrameOffset = Schema.GetOffset(0x83A2D3CB534B906);
-            return ref _Handle.AsRef<float>(_StartFrameOffset);
+            return ref _Handle.AsRef<float>(_StartFrameOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_RadiusDecayImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_RadiusDecayImpl(nint handle) : base(handle) { }
 
-    private static nint _MinRadiusOffset = -1;
+    private static readonly LazySchema _MinRadiusOffset = new(0x119375431D07C7B7);
 
     public ref float MinRadius
     {
         get
         {
-            if (_MinRadiusOffset == -1) _MinRadiusOffset = Schema.GetOffset(0x119375431D07C7B7);
-            return ref _Handle.AsRef<float>(_MinRadiusOffset);
+            return ref _Handle.AsRef<float>(_MinRadiusOffset.Value);
         }
     }
 

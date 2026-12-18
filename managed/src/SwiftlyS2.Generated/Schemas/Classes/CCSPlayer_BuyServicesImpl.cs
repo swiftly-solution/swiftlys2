@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCSPlayer_BuyServicesImpl : CPlayerPawnComponentImpl, CCS
 {
     public CCSPlayer_BuyServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _SellbackPurchaseEntriesOffset = -1;
+    private static readonly LazySchema _SellbackPurchaseEntriesOffset = new(0xF0C2C12231D8CF7F);
 
     public ref CUtlVector<SellbackPurchaseEntry_t> SellbackPurchaseEntries
     {
         get
         {
-            if (_SellbackPurchaseEntriesOffset == -1) _SellbackPurchaseEntriesOffset = Schema.GetOffset(0xF0C2C12231D8CF7F);
-            return ref _Handle.AsRef<CUtlVector<SellbackPurchaseEntry_t>>(_SellbackPurchaseEntriesOffset);
+            return ref _Handle.AsRef<CUtlVector<SellbackPurchaseEntry_t>>(_SellbackPurchaseEntriesOffset.Value);
         }
     }
 

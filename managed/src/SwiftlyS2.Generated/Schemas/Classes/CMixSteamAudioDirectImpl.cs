@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
 {
     public CMixSteamAudioDirectImpl(nint handle) : base(handle) { }
 
-    private static nint _ApplyDistanceAttenuationOffset = -1;
+    private static readonly LazySchema _ApplyDistanceAttenuationOffset = new(0xA0CAA49703424CA4);
 
     public ref bool ApplyDistanceAttenuation
     {
         get
         {
-            if (_ApplyDistanceAttenuationOffset == -1) _ApplyDistanceAttenuationOffset = Schema.GetOffset(0xA0CAA49703424CA4);
-            return ref _Handle.AsRef<bool>(_ApplyDistanceAttenuationOffset);
+            return ref _Handle.AsRef<bool>(_ApplyDistanceAttenuationOffset.Value);
         }
     }
-    private static nint _ApplyAirAbsorptionOffset = -1;
+    private static readonly LazySchema _ApplyAirAbsorptionOffset = new(0xA0CAA4974115A520);
 
     public ref bool ApplyAirAbsorption
     {
         get
         {
-            if (_ApplyAirAbsorptionOffset == -1) _ApplyAirAbsorptionOffset = Schema.GetOffset(0xA0CAA4974115A520);
-            return ref _Handle.AsRef<bool>(_ApplyAirAbsorptionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyAirAbsorptionOffset.Value);
         }
     }
-    private static nint _ApplyDirectivityOffset = -1;
+    private static readonly LazySchema _ApplyDirectivityOffset = new(0xA0CAA497A4D49563);
 
     public ref bool ApplyDirectivity
     {
         get
         {
-            if (_ApplyDirectivityOffset == -1) _ApplyDirectivityOffset = Schema.GetOffset(0xA0CAA497A4D49563);
-            return ref _Handle.AsRef<bool>(_ApplyDirectivityOffset);
+            return ref _Handle.AsRef<bool>(_ApplyDirectivityOffset.Value);
         }
     }
-    private static nint _ApplyOcclusionOffset = -1;
+    private static readonly LazySchema _ApplyOcclusionOffset = new(0xA0CAA49742E2B03C);
 
     public ref bool ApplyOcclusion
     {
         get
         {
-            if (_ApplyOcclusionOffset == -1) _ApplyOcclusionOffset = Schema.GetOffset(0xA0CAA49742E2B03C);
-            return ref _Handle.AsRef<bool>(_ApplyOcclusionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyOcclusionOffset.Value);
         }
     }
-    private static nint _ApplyTransmissionOffset = -1;
+    private static readonly LazySchema _ApplyTransmissionOffset = new(0xA0CAA4976178FCC7);
 
     public ref bool ApplyTransmission
     {
         get
         {
-            if (_ApplyTransmissionOffset == -1) _ApplyTransmissionOffset = Schema.GetOffset(0xA0CAA4976178FCC7);
-            return ref _Handle.AsRef<bool>(_ApplyTransmissionOffset);
+            return ref _Handle.AsRef<bool>(_ApplyTransmissionOffset.Value);
         }
     }
-    private static nint _DipoleWeightOffset = -1;
+    private static readonly LazySchema _DipoleWeightOffset = new(0xA0CAA49727FFC152);
 
     public ref float DipoleWeight
     {
         get
         {
-            if (_DipoleWeightOffset == -1) _DipoleWeightOffset = Schema.GetOffset(0xA0CAA49727FFC152);
-            return ref _Handle.AsRef<float>(_DipoleWeightOffset);
+            return ref _Handle.AsRef<float>(_DipoleWeightOffset.Value);
         }
     }
-    private static nint _DipolePowerOffset = -1;
+    private static readonly LazySchema _DipolePowerOffset = new(0xA0CAA497674443DB);
 
     public ref float DipolePower
     {
         get
         {
-            if (_DipolePowerOffset == -1) _DipolePowerOffset = Schema.GetOffset(0xA0CAA497674443DB);
-            return ref _Handle.AsRef<float>(_DipolePowerOffset);
+            return ref _Handle.AsRef<float>(_DipolePowerOffset.Value);
         }
     }
-    private static nint _OcclusionOffset = -1;
+    private static readonly LazySchema _OcclusionOffset = new(0xA0CAA49795CE8530);
 
     public ref float Occlusion
     {
         get
         {
-            if (_OcclusionOffset == -1) _OcclusionOffset = Schema.GetOffset(0xA0CAA49795CE8530);
-            return ref _Handle.AsRef<float>(_OcclusionOffset);
+            return ref _Handle.AsRef<float>(_OcclusionOffset.Value);
         }
     }
-    private static nint _TransmissionLowOffset = -1;
+    private static readonly LazySchema _TransmissionLowOffset = new(0xA0CAA497EBFB7543);
 
     public ref float TransmissionLow
     {
         get
         {
-            if (_TransmissionLowOffset == -1) _TransmissionLowOffset = Schema.GetOffset(0xA0CAA497EBFB7543);
-            return ref _Handle.AsRef<float>(_TransmissionLowOffset);
+            return ref _Handle.AsRef<float>(_TransmissionLowOffset.Value);
         }
     }
-    private static nint _TransmissionMidOffset = -1;
+    private static readonly LazySchema _TransmissionMidOffset = new(0xA0CAA4977EBE6917);
 
     public ref float TransmissionMid
     {
         get
         {
-            if (_TransmissionMidOffset == -1) _TransmissionMidOffset = Schema.GetOffset(0xA0CAA4977EBE6917);
-            return ref _Handle.AsRef<float>(_TransmissionMidOffset);
+            return ref _Handle.AsRef<float>(_TransmissionMidOffset.Value);
         }
     }
-    private static nint _TransmissionHighOffset = -1;
+    private static readonly LazySchema _TransmissionHighOffset = new(0xA0CAA497F9D8D35F);
 
     public ref float TransmissionHigh
     {
         get
         {
-            if (_TransmissionHighOffset == -1) _TransmissionHighOffset = Schema.GetOffset(0xA0CAA497F9D8D35F);
-            return ref _Handle.AsRef<float>(_TransmissionHighOffset);
+            return ref _Handle.AsRef<float>(_TransmissionHighOffset.Value);
         }
     }
-    private static nint _TransmissionOffset = -1;
+    private static readonly LazySchema _TransmissionOffset = new(0xA0CAA4972C245045);
 
     public ref CUtlVector<float> Transmission
     {
         get
         {
-            if (_TransmissionOffset == -1) _TransmissionOffset = Schema.GetOffset(0xA0CAA4972C245045);
-            return ref _Handle.AsRef<CUtlVector<float>>(_TransmissionOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_TransmissionOffset.Value);
         }
     }
 

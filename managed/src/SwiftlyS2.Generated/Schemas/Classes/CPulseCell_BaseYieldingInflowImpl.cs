@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CPulseCell_BaseYieldingInflowImpl : CPulseCell_BaseFlowIm
 {
     public CPulseCell_BaseYieldingInflowImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseFlow_OnAfterCancelOffset = -1;
+    private static readonly LazySchema _BaseFlow_OnAfterCancelOffset = new(0x9A860DAD56A57A30);
     private CPulse_ResumePointImpl? _BaseFlow_OnAfterCancelInstance;
 
     public CPulse_ResumePoint BaseFlow_OnAfterCancel
     {
         get
         {
-            if (_BaseFlow_OnAfterCancelOffset == -1) _BaseFlow_OnAfterCancelOffset = Schema.GetOffset(0x9A860DAD56A57A30);
             var instance = _BaseFlow_OnAfterCancelInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _BaseFlow_OnAfterCancelOffset);
+            instance.DangerousSetHandle(_Handle + _BaseFlow_OnAfterCancelOffset.Value);
             return instance;
         }
     }
-    private static nint _BaseFlow_WhileActiveOffset = -1;
+    private static readonly LazySchema _BaseFlow_WhileActiveOffset = new(0x9A860DAD51C198E0);
     private CPulse_ResumePointImpl? _BaseFlow_WhileActiveInstance;
 
     public CPulse_ResumePoint BaseFlow_WhileActive
     {
         get
         {
-            if (_BaseFlow_WhileActiveOffset == -1) _BaseFlow_WhileActiveOffset = Schema.GetOffset(0x9A860DAD51C198E0);
             var instance = _BaseFlow_WhileActiveInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _BaseFlow_WhileActiveOffset);
+            instance.DangerousSetHandle(_Handle + _BaseFlow_WhileActiveOffset.Value);
             return instance;
         }
     }

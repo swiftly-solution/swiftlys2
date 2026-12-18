@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class HUDPanelHasClass_tImpl : SchemaClass, HUDPanelHasClass_t
 {
     public HUDPanelHasClass_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PanelIdIndexOffset = -1;
+    private static readonly LazySchema _PanelIdIndexOffset = new(0xD075B0170205D770);
 
     public ref ushort PanelIdIndex
     {
         get
         {
-            if (_PanelIdIndexOffset == -1) _PanelIdIndexOffset = Schema.GetOffset(0xD075B0170205D770);
-            return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset);
+            return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset.Value);
         }
     }
-    private static nint _ClassNameIndexOffset = -1;
+    private static readonly LazySchema _ClassNameIndexOffset = new(0xD075B0171A3CDF9C);
 
     public ref ushort ClassNameIndex
     {
         get
         {
-            if (_ClassNameIndexOffset == -1) _ClassNameIndexOffset = Schema.GetOffset(0xD075B0171A3CDF9C);
-            return ref _Handle.AsRef<ushort>(_ClassNameIndexOffset);
+            return ref _Handle.AsRef<ushort>(_ClassNameIndexOffset.Value);
         }
     }
-    private static nint _ClassStatusOffset = -1;
+    private static readonly LazySchema _ClassStatusOffset = new(0xD075B017E81FD25A);
 
     public ref EHudPanelClassStatus_t ClassStatus
     {
         get
         {
-            if (_ClassStatusOffset == -1) _ClassStatusOffset = Schema.GetOffset(0xD075B017E81FD25A);
-            return ref _Handle.AsRef<EHudPanelClassStatus_t>(_ClassStatusOffset);
+            return ref _Handle.AsRef<EHudPanelClassStatus_t>(_ClassStatusOffset.Value);
         }
     }
 

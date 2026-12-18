@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_Inflow_GraphHookImpl : CPulseCell_Inflow_BaseE
 {
     public CPulseCell_Inflow_GraphHookImpl(nint handle) : base(handle) { }
 
-    private static nint _HookNameOffset = -1;
+    private static readonly LazySchema _HookNameOffset = new(0xEA4B2E6FA19F4D11);
     private SchemaUntypedField? _HookNameInstance;
 
     public SchemaUntypedField HookName
     {
         get
         {
-            if (_HookNameOffset == -1) _HookNameOffset = Schema.GetOffset(0xEA4B2E6FA19F4D11);
             var instance = _HookNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _HookNameOffset);
+            instance.DangerousSetHandle(_Handle + _HookNameOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,109 +17,98 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
 {
     public C_CSGO_MapPreviewCameraPathNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentPathUniqueIDOffset = -1;
+    private static readonly LazySchema _ParentPathUniqueIDOffset = new(0xCDE37C02C2958DE1);
 
     public string ParentPathUniqueID
     {
         get
         {
-            if (_ParentPathUniqueIDOffset == -1) _ParentPathUniqueIDOffset = Schema.GetOffset(0xCDE37C02C2958DE1);
-            return Schema.GetString(_Handle.Read<nint>(_ParentPathUniqueIDOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ParentPathUniqueIDOffset.Value));
         }
         set
         {
-            if (_ParentPathUniqueIDOffset == -1) _ParentPathUniqueIDOffset = Schema.GetOffset(0xCDE37C02C2958DE1);
-            Schema.SetString(_Handle, _ParentPathUniqueIDOffset, value);
+            Schema.SetString(_Handle, _ParentPathUniqueIDOffset.Value, value);
         }
     }
-    private static nint _PathIndexOffset = -1;
+    private static readonly LazySchema _PathIndexOffset = new(0xCDE37C0289292F1E);
 
     public ref int PathIndex
     {
         get
         {
-            if (_PathIndexOffset == -1) _PathIndexOffset = Schema.GetOffset(0xCDE37C0289292F1E);
-            return ref _Handle.AsRef<int>(_PathIndexOffset);
+            return ref _Handle.AsRef<int>(_PathIndexOffset.Value);
         }
     }
-    private static nint _InTangentLocalOffset = -1;
+    private static readonly LazySchema _InTangentLocalOffset = new(0xCDE37C0246C1388A);
 
     public ref Vector InTangentLocal
     {
         get
         {
-            if (_InTangentLocalOffset == -1) _InTangentLocalOffset = Schema.GetOffset(0xCDE37C0246C1388A);
-            return ref _Handle.AsRef<Vector>(_InTangentLocalOffset);
+            return ref _Handle.AsRef<Vector>(_InTangentLocalOffset.Value);
         }
     }
-    private static nint _OutTangentLocalOffset = -1;
+    private static readonly LazySchema _OutTangentLocalOffset = new(0xCDE37C02788EFFFB);
 
     public ref Vector OutTangentLocal
     {
         get
         {
-            if (_OutTangentLocalOffset == -1) _OutTangentLocalOffset = Schema.GetOffset(0xCDE37C02788EFFFB);
-            return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset);
+            return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset.Value);
         }
     }
-    private static nint _FOVOffset = -1;
+    private static readonly LazySchema _FOVOffset = new(0xCDE37C024B90D74E);
 
     public ref float FOV
     {
         get
         {
-            if (_FOVOffset == -1) _FOVOffset = Schema.GetOffset(0xCDE37C024B90D74E);
-            return ref _Handle.AsRef<float>(_FOVOffset);
+            return ref _Handle.AsRef<float>(_FOVOffset.Value);
         }
     }
-    private static nint _CameraSpeedOffset = -1;
+    private static readonly LazySchema _CameraSpeedOffset = new(0xCDE37C02FC215D0B);
 
     public ref float CameraSpeed
     {
         get
         {
-            if (_CameraSpeedOffset == -1) _CameraSpeedOffset = Schema.GetOffset(0xCDE37C02FC215D0B);
-            return ref _Handle.AsRef<float>(_CameraSpeedOffset);
+            return ref _Handle.AsRef<float>(_CameraSpeedOffset.Value);
         }
     }
-    private static nint _EaseInOffset = -1;
+    private static readonly LazySchema _EaseInOffset = new(0xCDE37C024514C026);
 
     public ref float EaseIn
     {
         get
         {
-            if (_EaseInOffset == -1) _EaseInOffset = Schema.GetOffset(0xCDE37C024514C026);
-            return ref _Handle.AsRef<float>(_EaseInOffset);
+            return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static nint _EaseOutOffset = -1;
+    private static readonly LazySchema _EaseOutOffset = new(0xCDE37C0246B49C07);
 
     public ref float EaseOut
     {
         get
         {
-            if (_EaseOutOffset == -1) _EaseOutOffset = Schema.GetOffset(0xCDE37C0246B49C07);
-            return ref _Handle.AsRef<float>(_EaseOutOffset);
+            return ref _Handle.AsRef<float>(_EaseOutOffset.Value);
         }
     }
-    private static nint _InTangentWorldOffset = -1;
+    private static readonly LazySchema _InTangentWorldOffset = new(0xCDE37C025AFE0691);
 
     public ref Vector InTangentWorld
     {
         get
         {
-            if (_InTangentWorldOffset == -1) _InTangentWorldOffset = Schema.GetOffset(0xCDE37C025AFE0691);
-            return ref _Handle.AsRef<Vector>(_InTangentWorldOffset);
+            return ref _Handle.AsRef<Vector>(_InTangentWorldOffset.Value);
         }
     }
-    private static nint _OutTangentWorldOffset = -1;
+    private static readonly LazySchema _OutTangentWorldOffset = new(0xCDE37C02281307C4);
 
     public ref Vector OutTangentWorld
     {
         get
         {
-            if (_OutTangentWorldOffset == -1) _OutTangentWorldOffset = Schema.GetOffset(0xCDE37C02281307C4);
-            return ref _Handle.AsRef<Vector>(_OutTangentWorldOffset);
+            return ref _Handle.AsRef<Vector>(_OutTangentWorldOffset.Value);
         }
     }
 

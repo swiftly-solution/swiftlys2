@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CMixSteamAudioHybridReverbImpl : CMixPropertyBaseImpl, CM
 {
     public CMixSteamAudioHybridReverbImpl(nint handle) : base(handle) { }
 
-    private static nint _ReverbTimeLowOffset = -1;
+    private static readonly LazySchema _ReverbTimeLowOffset = new(0x241B62D060D6A1F4);
 
     public ref float ReverbTimeLow
     {
         get
         {
-            if (_ReverbTimeLowOffset == -1) _ReverbTimeLowOffset = Schema.GetOffset(0x241B62D060D6A1F4);
-            return ref _Handle.AsRef<float>(_ReverbTimeLowOffset);
+            return ref _Handle.AsRef<float>(_ReverbTimeLowOffset.Value);
         }
     }
-    private static nint _ReverbTimeMidOffset = -1;
+    private static readonly LazySchema _ReverbTimeMidOffset = new(0x241B62D0CA9F83DC);
 
     public ref float ReverbTimeMid
     {
         get
         {
-            if (_ReverbTimeMidOffset == -1) _ReverbTimeMidOffset = Schema.GetOffset(0x241B62D0CA9F83DC);
-            return ref _Handle.AsRef<float>(_ReverbTimeMidOffset);
+            return ref _Handle.AsRef<float>(_ReverbTimeMidOffset.Value);
         }
     }
-    private static nint _ReverbTimeHighOffset = -1;
+    private static readonly LazySchema _ReverbTimeHighOffset = new(0x241B62D00BE39BEE);
 
     public ref float ReverbTimeHigh
     {
         get
         {
-            if (_ReverbTimeHighOffset == -1) _ReverbTimeHighOffset = Schema.GetOffset(0x241B62D00BE39BEE);
-            return ref _Handle.AsRef<float>(_ReverbTimeHighOffset);
+            return ref _Handle.AsRef<float>(_ReverbTimeHighOffset.Value);
         }
     }
-    private static nint _ReverbTimeOffset = -1;
+    private static readonly LazySchema _ReverbTimeOffset = new(0x241B62D08BD62124);
 
     public ref CUtlVector<float> ReverbTime
     {
         get
         {
-            if (_ReverbTimeOffset == -1) _ReverbTimeOffset = Schema.GetOffset(0x241B62D08BD62124);
-            return ref _Handle.AsRef<CUtlVector<float>>(_ReverbTimeOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_ReverbTimeOffset.Value);
         }
     }
 

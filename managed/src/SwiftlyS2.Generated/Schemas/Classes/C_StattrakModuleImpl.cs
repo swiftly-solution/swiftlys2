@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_StattrakModuleImpl : C_CS2WeaponModuleBaseImpl, C_Statt
 {
     public C_StattrakModuleImpl(nint handle) : base(handle) { }
 
-    private static nint _KnifeOffset = -1;
+    private static readonly LazySchema _KnifeOffset = new(0xDB379D9B34CE44BA);
 
     public ref bool Knife
     {
         get
         {
-            if (_KnifeOffset == -1) _KnifeOffset = Schema.GetOffset(0xDB379D9B34CE44BA);
-            return ref _Handle.AsRef<bool>(_KnifeOffset);
+            return ref _Handle.AsRef<bool>(_KnifeOffset.Value);
         }
     }
 

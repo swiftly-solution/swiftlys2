@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class C_INIT_ColorLitPerParticleImpl : CParticleFunctionInitial
 {
     public C_INIT_ColorLitPerParticleImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorMinOffset = -1;
+    private static readonly LazySchema _ColorMinOffset = new(0xA196BF87552A5834);
 
     public ref Color ColorMin
     {
         get
         {
-            if (_ColorMinOffset == -1) _ColorMinOffset = Schema.GetOffset(0xA196BF87552A5834);
-            return ref _Handle.AsRef<Color>(_ColorMinOffset);
+            return ref _Handle.AsRef<Color>(_ColorMinOffset.Value);
         }
     }
-    private static nint _ColorMaxOffset = -1;
+    private static readonly LazySchema _ColorMaxOffset = new(0xA196BF87433DC396);
 
     public ref Color ColorMax
     {
         get
         {
-            if (_ColorMaxOffset == -1) _ColorMaxOffset = Schema.GetOffset(0xA196BF87433DC396);
-            return ref _Handle.AsRef<Color>(_ColorMaxOffset);
+            return ref _Handle.AsRef<Color>(_ColorMaxOffset.Value);
         }
     }
-    private static nint _TintMinOffset = -1;
+    private static readonly LazySchema _TintMinOffset = new(0xA196BF8750B36A60);
 
     public ref Color TintMin
     {
         get
         {
-            if (_TintMinOffset == -1) _TintMinOffset = Schema.GetOffset(0xA196BF8750B36A60);
-            return ref _Handle.AsRef<Color>(_TintMinOffset);
+            return ref _Handle.AsRef<Color>(_TintMinOffset.Value);
         }
     }
-    private static nint _TintMaxOffset = -1;
+    private static readonly LazySchema _TintMaxOffset = new(0xA196BF8766A0054A);
 
     public ref Color TintMax
     {
         get
         {
-            if (_TintMaxOffset == -1) _TintMaxOffset = Schema.GetOffset(0xA196BF8766A0054A);
-            return ref _Handle.AsRef<Color>(_TintMaxOffset);
+            return ref _Handle.AsRef<Color>(_TintMaxOffset.Value);
         }
     }
-    private static nint _TintPercOffset = -1;
+    private static readonly LazySchema _TintPercOffset = new(0xA196BF87E32BE3C6);
 
     public ref float TintPerc
     {
         get
         {
-            if (_TintPercOffset == -1) _TintPercOffset = Schema.GetOffset(0xA196BF87E32BE3C6);
-            return ref _Handle.AsRef<float>(_TintPercOffset);
+            return ref _Handle.AsRef<float>(_TintPercOffset.Value);
         }
     }
-    private static nint _TintBlendModeOffset = -1;
+    private static readonly LazySchema _TintBlendModeOffset = new(0xA196BF87B80E5314);
 
     public ref ParticleColorBlendMode_t TintBlendMode
     {
         get
         {
-            if (_TintBlendModeOffset == -1) _TintBlendModeOffset = Schema.GetOffset(0xA196BF87B80E5314);
-            return ref _Handle.AsRef<ParticleColorBlendMode_t>(_TintBlendModeOffset);
+            return ref _Handle.AsRef<ParticleColorBlendMode_t>(_TintBlendModeOffset.Value);
         }
     }
-    private static nint _LightAmplificationOffset = -1;
+    private static readonly LazySchema _LightAmplificationOffset = new(0xA196BF87C8D7C0AD);
 
     public ref float LightAmplification
     {
         get
         {
-            if (_LightAmplificationOffset == -1) _LightAmplificationOffset = Schema.GetOffset(0xA196BF87C8D7C0AD);
-            return ref _Handle.AsRef<float>(_LightAmplificationOffset);
+            return ref _Handle.AsRef<float>(_LightAmplificationOffset.Value);
         }
     }
 

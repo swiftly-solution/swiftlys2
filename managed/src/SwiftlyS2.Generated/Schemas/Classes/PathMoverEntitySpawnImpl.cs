@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class PathMoverEntitySpawnImpl : SchemaClass, PathMoverEntitySp
 {
     public PathMoverEntitySpawnImpl(nint handle) : base(handle) { }
 
-    private static nint _MoverOffset = -1;
+    private static readonly LazySchema _MoverOffset = new(0x5D73FCD3B39FF614);
 
     public ref CHandle<CFuncMover> Mover
     {
         get
         {
-            if (_MoverOffset == -1) _MoverOffset = Schema.GetOffset(0x5D73FCD3B39FF614);
-            return ref _Handle.AsRef<CHandle<CFuncMover>>(_MoverOffset);
+            return ref _Handle.AsRef<CHandle<CFuncMover>>(_MoverOffset.Value);
         }
     }
-    private static nint _OtherEntitiesOffset = -1;
+    private static readonly LazySchema _OtherEntitiesOffset = new(0x5D73FCD3303E251A);
 
     public ref CUtlVector<CHandle<CBaseEntity>> OtherEntities
     {
         get
         {
-            if (_OtherEntitiesOffset == -1) _OtherEntitiesOffset = Schema.GetOffset(0x5D73FCD3303E251A);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_OtherEntitiesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_OtherEntitiesOffset.Value);
         }
     }
-    private static nint _SpawnNumberOffset = -1;
+    private static readonly LazySchema _SpawnNumberOffset = new(0x5D73FCD36C730DFD);
 
     public ref int SpawnNumber
     {
         get
         {
-            if (_SpawnNumberOffset == -1) _SpawnNumberOffset = Schema.GetOffset(0x5D73FCD36C730DFD);
-            return ref _Handle.AsRef<int>(_SpawnNumberOffset);
+            return ref _Handle.AsRef<int>(_SpawnNumberOffset.Value);
         }
     }
 

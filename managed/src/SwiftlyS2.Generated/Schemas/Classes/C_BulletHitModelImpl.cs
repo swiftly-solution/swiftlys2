@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
 {
     public C_BulletHitModelImpl(nint handle) : base(handle) { }
 
-    private static nint _MatLocalOffset = -1;
+    private static readonly LazySchema _MatLocalOffset = new(0xDAA54AFDA23F2FA0);
 
     public ref matrix3x4_t MatLocal
     {
         get
         {
-            if (_MatLocalOffset == -1) _MatLocalOffset = Schema.GetOffset(0xDAA54AFDA23F2FA0);
-            return ref _Handle.AsRef<matrix3x4_t>(_MatLocalOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_MatLocalOffset.Value);
         }
     }
-    private static nint _BoneIndexOffset = -1;
+    private static readonly LazySchema _BoneIndexOffset = new(0xDAA54AFD2A3ADD7E);
 
     public ref int BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xDAA54AFD2A3ADD7E);
-            return ref _Handle.AsRef<int>(_BoneIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _PlayerParentOffset = -1;
+    private static readonly LazySchema _PlayerParentOffset = new(0xDAA54AFDD4C41CD6);
 
     public ref CHandle<C_BaseEntity> PlayerParent
     {
         get
         {
-            if (_PlayerParentOffset == -1) _PlayerParentOffset = Schema.GetOffset(0xDAA54AFDD4C41CD6);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_PlayerParentOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_PlayerParentOffset.Value);
         }
     }
-    private static nint _IsHitOffset = -1;
+    private static readonly LazySchema _IsHitOffset = new(0xDAA54AFD1F0402FA);
 
     public ref bool IsHit
     {
         get
         {
-            if (_IsHitOffset == -1) _IsHitOffset = Schema.GetOffset(0xDAA54AFD1F0402FA);
-            return ref _Handle.AsRef<bool>(_IsHitOffset);
+            return ref _Handle.AsRef<bool>(_IsHitOffset.Value);
         }
     }
-    private static nint _TimeCreatedOffset = -1;
+    private static readonly LazySchema _TimeCreatedOffset = new(0xDAA54AFD2B85079A);
 
     public ref float TimeCreated
     {
         get
         {
-            if (_TimeCreatedOffset == -1) _TimeCreatedOffset = Schema.GetOffset(0xDAA54AFD2B85079A);
-            return ref _Handle.AsRef<float>(_TimeCreatedOffset);
+            return ref _Handle.AsRef<float>(_TimeCreatedOffset.Value);
         }
     }
-    private static nint _StartPosOffset = -1;
+    private static readonly LazySchema _StartPosOffset = new(0xDAA54AFD26654BFF);
 
     public ref Vector StartPos
     {
         get
         {
-            if (_StartPosOffset == -1) _StartPosOffset = Schema.GetOffset(0xDAA54AFD26654BFF);
-            return ref _Handle.AsRef<Vector>(_StartPosOffset);
+            return ref _Handle.AsRef<Vector>(_StartPosOffset.Value);
         }
     }
 

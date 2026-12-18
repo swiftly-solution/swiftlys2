@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
 {
     public PostProcessingLocalContrastParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LocalContrastStrengthOffset = -1;
+    private static readonly LazySchema _LocalContrastStrengthOffset = new(0x43910BD66A89DF05);
 
     public ref float LocalContrastStrength
     {
         get
         {
-            if (_LocalContrastStrengthOffset == -1) _LocalContrastStrengthOffset = Schema.GetOffset(0x43910BD66A89DF05);
-            return ref _Handle.AsRef<float>(_LocalContrastStrengthOffset);
+            return ref _Handle.AsRef<float>(_LocalContrastStrengthOffset.Value);
         }
     }
-    private static nint _LocalContrastEdgeStrengthOffset = -1;
+    private static readonly LazySchema _LocalContrastEdgeStrengthOffset = new(0x43910BD6CC517324);
 
     public ref float LocalContrastEdgeStrength
     {
         get
         {
-            if (_LocalContrastEdgeStrengthOffset == -1) _LocalContrastEdgeStrengthOffset = Schema.GetOffset(0x43910BD6CC517324);
-            return ref _Handle.AsRef<float>(_LocalContrastEdgeStrengthOffset);
+            return ref _Handle.AsRef<float>(_LocalContrastEdgeStrengthOffset.Value);
         }
     }
-    private static nint _LocalContrastVignetteStartOffset = -1;
+    private static readonly LazySchema _LocalContrastVignetteStartOffset = new(0x43910BD633264BD6);
 
     public ref float LocalContrastVignetteStart
     {
         get
         {
-            if (_LocalContrastVignetteStartOffset == -1) _LocalContrastVignetteStartOffset = Schema.GetOffset(0x43910BD633264BD6);
-            return ref _Handle.AsRef<float>(_LocalContrastVignetteStartOffset);
+            return ref _Handle.AsRef<float>(_LocalContrastVignetteStartOffset.Value);
         }
     }
-    private static nint _LocalContrastVignetteEndOffset = -1;
+    private static readonly LazySchema _LocalContrastVignetteEndOffset = new(0x43910BD689634873);
 
     public ref float LocalContrastVignetteEnd
     {
         get
         {
-            if (_LocalContrastVignetteEndOffset == -1) _LocalContrastVignetteEndOffset = Schema.GetOffset(0x43910BD689634873);
-            return ref _Handle.AsRef<float>(_LocalContrastVignetteEndOffset);
+            return ref _Handle.AsRef<float>(_LocalContrastVignetteEndOffset.Value);
         }
     }
-    private static nint _LocalContrastVignetteBlurOffset = -1;
+    private static readonly LazySchema _LocalContrastVignetteBlurOffset = new(0x43910BD6D8C40957);
 
     public ref float LocalContrastVignetteBlur
     {
         get
         {
-            if (_LocalContrastVignetteBlurOffset == -1) _LocalContrastVignetteBlurOffset = Schema.GetOffset(0x43910BD6D8C40957);
-            return ref _Handle.AsRef<float>(_LocalContrastVignetteBlurOffset);
+            return ref _Handle.AsRef<float>(_LocalContrastVignetteBlurOffset.Value);
         }
     }
 

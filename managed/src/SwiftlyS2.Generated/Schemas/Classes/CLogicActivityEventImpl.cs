@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CLogicActivityEventImpl : CLogicalEntityImpl, CLogicActiv
 {
     public CLogicActivityEventImpl(nint handle) : base(handle) { }
 
-    private static nint _EventTypeOffset = -1;
+    private static readonly LazySchema _EventTypeOffset = new(0xB778F4F7E1F9AA93);
 
     public ref int EventType
     {
         get
         {
-            if (_EventTypeOffset == -1) _EventTypeOffset = Schema.GetOffset(0xB778F4F7E1F9AA93);
-            return ref _Handle.AsRef<int>(_EventTypeOffset);
+            return ref _Handle.AsRef<int>(_EventTypeOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    private static readonly LazySchema _DurationOffset = new(0xB778F4F7BC5E3BAB);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0xB778F4F7BC5E3BAB);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _SourceEntityNameOffset = -1;
+    private static readonly LazySchema _SourceEntityNameOffset = new(0xB778F4F76C1387C0);
 
     public string SourceEntityName
     {
         get
         {
-            if (_SourceEntityNameOffset == -1) _SourceEntityNameOffset = Schema.GetOffset(0xB778F4F76C1387C0);
-            return Schema.GetString(_Handle.Read<nint>(_SourceEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SourceEntityNameOffset.Value));
         }
         set
         {
-            if (_SourceEntityNameOffset == -1) _SourceEntityNameOffset = Schema.GetOffset(0xB778F4F76C1387C0);
-            Schema.SetString(_Handle, _SourceEntityNameOffset, value);
+            Schema.SetString(_Handle, _SourceEntityNameOffset.Value, value);
         }
     }
-    private static nint _SourceOffset = -1;
+    private static readonly LazySchema _SourceOffset = new(0xB778F4F733D3CD82);
 
     public ref CHandle<CEntityInstance> Source
     {
         get
         {
-            if (_SourceOffset == -1) _SourceOffset = Schema.GetOffset(0xB778F4F733D3CD82);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_SourceOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_SourceOffset.Value);
         }
     }
 

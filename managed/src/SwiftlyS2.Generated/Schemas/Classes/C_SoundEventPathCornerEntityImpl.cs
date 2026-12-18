@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_SoundEventPathCornerEntityImpl : C_SoundEventMultiPoint
 {
     public C_SoundEventPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _CornerPairsNetworkedOffset = -1;
+    private static readonly LazySchema _CornerPairsNetworkedOffset = new(0xB00D08974C7A9B2C);
     private SchemaUntypedField? _CornerPairsNetworkedInstance;
 
     public SchemaUntypedField CornerPairsNetworked
     {
         get
         {
-            if (_CornerPairsNetworkedOffset == -1) _CornerPairsNetworkedOffset = Schema.GetOffset(0xB00D08974C7A9B2C);
             var instance = _CornerPairsNetworkedInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CornerPairsNetworkedOffset);
+            instance.DangerousSetHandle(_Handle + _CornerPairsNetworkedOffset.Value);
             return instance;
         }
     }

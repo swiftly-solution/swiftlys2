@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
 {
     public levellist_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MapNameOffset = -1;
+    private static readonly LazySchema _MapNameOffset = new(0xE2DE0512CE11EF47);
 
     public string MapName
     {
         get
         {
-            if (_MapNameOffset == -1) _MapNameOffset = Schema.GetOffset(0xE2DE0512CE11EF47);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_MapNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_MapNameOffset.Value));
         }
         set
         {
-            if (_MapNameOffset == -1) _MapNameOffset = Schema.GetOffset(0xE2DE0512CE11EF47);
-            Schema.SetCUtlString(_Handle, _MapNameOffset, value);
+            Schema.SetCUtlString(_Handle, _MapNameOffset.Value, value);
         }
     }
-    private static nint _LandmarkNameOffset = -1;
+    private static readonly LazySchema _LandmarkNameOffset = new(0xE2DE05122DEE941D);
 
     public string LandmarkName
     {
         get
         {
-            if (_LandmarkNameOffset == -1) _LandmarkNameOffset = Schema.GetOffset(0xE2DE05122DEE941D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_LandmarkNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_LandmarkNameOffset.Value));
         }
         set
         {
-            if (_LandmarkNameOffset == -1) _LandmarkNameOffset = Schema.GetOffset(0xE2DE05122DEE941D);
-            Schema.SetCUtlString(_Handle, _LandmarkNameOffset, value);
+            Schema.SetCUtlString(_Handle, _LandmarkNameOffset.Value, value);
         }
     }
-    private static nint _EntLandmarkOffset = -1;
+    private static readonly LazySchema _EntLandmarkOffset = new(0xE2DE0512279EC234);
 
     public ref CHandle<CEntityInstance> EntLandmark
     {
         get
         {
-            if (_EntLandmarkOffset == -1) _EntLandmarkOffset = Schema.GetOffset(0xE2DE0512279EC234);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntLandmarkOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntLandmarkOffset.Value);
         }
     }
-    private static nint _LandmarkOriginOffset = -1;
+    private static readonly LazySchema _LandmarkOriginOffset = new(0xE2DE0512F1602B9F);
 
     public ref Vector LandmarkOrigin
     {
         get
         {
-            if (_LandmarkOriginOffset == -1) _LandmarkOriginOffset = Schema.GetOffset(0xE2DE0512F1602B9F);
-            return ref _Handle.AsRef<Vector>(_LandmarkOriginOffset);
+            return ref _Handle.AsRef<Vector>(_LandmarkOriginOffset.Value);
         }
     }
-    private static nint _LandmarkAnglesOffset = -1;
+    private static readonly LazySchema _LandmarkAnglesOffset = new(0xE2DE0512D96AD741);
 
     public ref QAngle LandmarkAngles
     {
         get
         {
-            if (_LandmarkAnglesOffset == -1) _LandmarkAnglesOffset = Schema.GetOffset(0xE2DE0512D96AD741);
-            return ref _Handle.AsRef<QAngle>(_LandmarkAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_LandmarkAnglesOffset.Value);
         }
     }
 

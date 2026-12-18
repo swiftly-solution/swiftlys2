@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CGrenadeTracerImpl : C_BaseModelEntityImpl, CGrenadeTrace
 {
     public CGrenadeTracerImpl(nint handle) : base(handle) { }
 
-    private static nint _TracerDurationOffset = -1;
+    private static readonly LazySchema _TracerDurationOffset = new(0x39CF3C792388BF66);
 
     public ref float TracerDuration
     {
         get
         {
-            if (_TracerDurationOffset == -1) _TracerDurationOffset = Schema.GetOffset(0x39CF3C792388BF66);
-            return ref _Handle.AsRef<float>(_TracerDurationOffset);
+            return ref _Handle.AsRef<float>(_TracerDurationOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x39CF3C7918853D59);
 
     public ref GrenadeType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x39CF3C7918853D59);
-            return ref _Handle.AsRef<GrenadeType_t>(_TypeOffset);
+            return ref _Handle.AsRef<GrenadeType_t>(_TypeOffset.Value);
         }
     }
 

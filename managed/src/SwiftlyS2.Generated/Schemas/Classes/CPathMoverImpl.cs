@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,66 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
 {
     public CPathMoverImpl(nint handle) : base(handle) { }
 
-    private static nint _MoversOffset = -1;
+    private static readonly LazySchema _MoversOffset = new(0x459CE4C65C9C4C93);
 
     public ref CUtlVector<CHandle<CFuncMover>> Movers
     {
         get
         {
-            if (_MoversOffset == -1) _MoversOffset = Schema.GetOffset(0x459CE4C65C9C4C93);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_MoversOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_MoversOffset.Value);
         }
     }
-    private static nint _SpawnersOffset = -1;
+    private static readonly LazySchema _SpawnersOffset = new(0x459CE4C66B28B874);
 
     public ref CUtlVector<CHandle<CPathMoverEntitySpawner>> Spawners
     {
         get
         {
-            if (_SpawnersOffset == -1) _SpawnersOffset = Schema.GetOffset(0x459CE4C66B28B874);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CPathMoverEntitySpawner>>>(_SpawnersOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CPathMoverEntitySpawner>>>(_SpawnersOffset.Value);
         }
     }
-    private static nint _MoverSpawnerNameOffset = -1;
+    private static readonly LazySchema _MoverSpawnerNameOffset = new(0x459CE4C65C6B2861);
 
     public string MoverSpawnerName
     {
         get
         {
-            if (_MoverSpawnerNameOffset == -1) _MoverSpawnerNameOffset = Schema.GetOffset(0x459CE4C65C6B2861);
-            return Schema.GetString(_Handle.Read<nint>(_MoverSpawnerNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MoverSpawnerNameOffset.Value));
         }
         set
         {
-            if (_MoverSpawnerNameOffset == -1) _MoverSpawnerNameOffset = Schema.GetOffset(0x459CE4C65C6B2861);
-            Schema.SetString(_Handle, _MoverSpawnerNameOffset, value);
+            Schema.SetString(_Handle, _MoverSpawnerNameOffset.Value, value);
         }
     }
-    private static nint _MoverRouterOffset = -1;
+    private static readonly LazySchema _MoverRouterOffset = new(0x459CE4C6BC5064D1);
 
     public ref CHandle<CFuncMoverRouter> MoverRouter
     {
         get
         {
-            if (_MoverRouterOffset == -1) _MoverRouterOffset = Schema.GetOffset(0x459CE4C6BC5064D1);
-            return ref _Handle.AsRef<CHandle<CFuncMoverRouter>>(_MoverRouterOffset);
+            return ref _Handle.AsRef<CHandle<CFuncMoverRouter>>(_MoverRouterOffset.Value);
         }
     }
-    private static nint _MoverRouterNameOffset = -1;
+    private static readonly LazySchema _MoverRouterNameOffset = new(0x459CE4C68D3E59D0);
 
     public string MoverRouterName
     {
         get
         {
-            if (_MoverRouterNameOffset == -1) _MoverRouterNameOffset = Schema.GetOffset(0x459CE4C68D3E59D0);
-            return Schema.GetString(_Handle.Read<nint>(_MoverRouterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MoverRouterNameOffset.Value));
         }
         set
         {
-            if (_MoverRouterNameOffset == -1) _MoverRouterNameOffset = Schema.GetOffset(0x459CE4C68D3E59D0);
-            Schema.SetString(_Handle, _MoverRouterNameOffset, value);
+            Schema.SetString(_Handle, _MoverRouterNameOffset.Value, value);
         }
     }
-    private static nint _SampleSpacingOffset = -1;
+    private static readonly LazySchema _SampleSpacingOffset = new(0x459CE4C6F46CEE26);
 
     public ref float SampleSpacing
     {
         get
         {
-            if (_SampleSpacingOffset == -1) _SampleSpacingOffset = Schema.GetOffset(0x459CE4C6F46CEE26);
-            return ref _Handle.AsRef<float>(_SampleSpacingOffset);
+            return ref _Handle.AsRef<float>(_SampleSpacingOffset.Value);
         }
     }
 

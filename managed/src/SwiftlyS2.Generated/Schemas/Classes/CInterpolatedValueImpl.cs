@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
 {
     public CInterpolatedValueImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTimeOffset = -1;
+    private static readonly LazySchema _StartTimeOffset = new(0xF00CC97467FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xF00CC97467FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _EndTimeOffset = -1;
+    private static readonly LazySchema _EndTimeOffset = new(0xF00CC9742041DF9D);
 
     public ref float EndTime
     {
         get
         {
-            if (_EndTimeOffset == -1) _EndTimeOffset = Schema.GetOffset(0xF00CC9742041DF9D);
-            return ref _Handle.AsRef<float>(_EndTimeOffset);
+            return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static nint _StartValueOffset = -1;
+    private static readonly LazySchema _StartValueOffset = new(0xF00CC97451C82C2A);
 
     public ref float StartValue
     {
         get
         {
-            if (_StartValueOffset == -1) _StartValueOffset = Schema.GetOffset(0xF00CC97451C82C2A);
-            return ref _Handle.AsRef<float>(_StartValueOffset);
+            return ref _Handle.AsRef<float>(_StartValueOffset.Value);
         }
     }
-    private static nint _EndValueOffset = -1;
+    private static readonly LazySchema _EndValueOffset = new(0xF00CC9746EDBBCD5);
 
     public ref float EndValue
     {
         get
         {
-            if (_EndValueOffset == -1) _EndValueOffset = Schema.GetOffset(0xF00CC9746EDBBCD5);
-            return ref _Handle.AsRef<float>(_EndValueOffset);
+            return ref _Handle.AsRef<float>(_EndValueOffset.Value);
         }
     }
-    private static nint _InterpTypeOffset = -1;
+    private static readonly LazySchema _InterpTypeOffset = new(0xF00CC974EAD5EAD7);
 
     public ref int InterpType
     {
         get
         {
-            if (_InterpTypeOffset == -1) _InterpTypeOffset = Schema.GetOffset(0xF00CC974EAD5EAD7);
-            return ref _Handle.AsRef<int>(_InterpTypeOffset);
+            return ref _Handle.AsRef<int>(_InterpTypeOffset.Value);
         }
     }
 

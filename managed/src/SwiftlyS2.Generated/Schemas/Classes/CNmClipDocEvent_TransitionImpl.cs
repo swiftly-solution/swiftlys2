@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CNmClipDocEvent_TransitionImpl : CNmClipDocEventImpl, CNm
 {
     public CNmClipDocEvent_TransitionImpl(nint handle) : base(handle) { }
 
-    private static nint _RuleOffset = -1;
+    private static readonly LazySchema _RuleOffset = new(0xD7DD9F9BBA097173);
 
     public ref NmTransitionRule_t Rule
     {
         get
         {
-            if (_RuleOffset == -1) _RuleOffset = Schema.GetOffset(0xD7DD9F9BBA097173);
-            return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset);
+            return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset.Value);
         }
     }
-    private static nint _OptionalIDOffset = -1;
+    private static readonly LazySchema _OptionalIDOffset = new(0xD7DD9F9BBBD372DC);
 
     public string OptionalID
     {
         get
         {
-            if (_OptionalIDOffset == -1) _OptionalIDOffset = Schema.GetOffset(0xD7DD9F9BBBD372DC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OptionalIDOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OptionalIDOffset.Value));
         }
         set
         {
-            if (_OptionalIDOffset == -1) _OptionalIDOffset = Schema.GetOffset(0xD7DD9F9BBBD372DC);
-            Schema.SetCUtlString(_Handle, _OptionalIDOffset, value);
+            Schema.SetCUtlString(_Handle, _OptionalIDOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CHitBoxSetListImpl : SchemaClass, CHitBoxSetList
 {
     public CHitBoxSetListImpl(nint handle) : base(handle) { }
 
-    private static nint _HitBoxSetsOffset = -1;
+    private static readonly LazySchema _HitBoxSetsOffset = new(0x2FE1303444ABBA1A);
 
     public ref CUtlVector<CHitBoxSet> HitBoxSets
     {
         get
         {
-            if (_HitBoxSetsOffset == -1) _HitBoxSetsOffset = Schema.GetOffset(0x2FE1303444ABBA1A);
-            return ref _Handle.AsRef<CUtlVector<CHitBoxSet>>(_HitBoxSetsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHitBoxSet>>(_HitBoxSetsOffset.Value);
         }
     }
 

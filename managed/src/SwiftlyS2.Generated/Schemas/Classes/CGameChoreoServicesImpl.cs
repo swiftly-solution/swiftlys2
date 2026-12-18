@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
 {
     public CGameChoreoServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _OwnerOffset = -1;
+    private static readonly LazySchema _OwnerOffset = new(0xF5FFE2B2F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0xF5FFE2B2F6D89572);
-            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static nint _ScriptedSequenceOffset = -1;
+    private static readonly LazySchema _ScriptedSequenceOffset = new(0xF5FFE2B2E43BF85C);
 
     public ref CHandle<CScriptedSequence> ScriptedSequence
     {
         get
         {
-            if (_ScriptedSequenceOffset == -1) _ScriptedSequenceOffset = Schema.GetOffset(0xF5FFE2B2E43BF85C);
-            return ref _Handle.AsRef<CHandle<CScriptedSequence>>(_ScriptedSequenceOffset);
+            return ref _Handle.AsRef<CHandle<CScriptedSequence>>(_ScriptedSequenceOffset.Value);
         }
     }
-    private static nint _ScriptStateOffset = -1;
+    private static readonly LazySchema _ScriptStateOffset = new(0xF5FFE2B2E4CD331F);
 
     public ref IChoreoServices__ScriptState_t ScriptState
     {
         get
         {
-            if (_ScriptStateOffset == -1) _ScriptStateOffset = Schema.GetOffset(0xF5FFE2B2E4CD331F);
-            return ref _Handle.AsRef<IChoreoServices__ScriptState_t>(_ScriptStateOffset);
+            return ref _Handle.AsRef<IChoreoServices__ScriptState_t>(_ScriptStateOffset.Value);
         }
     }
-    private static nint _ChoreoStateOffset = -1;
+    private static readonly LazySchema _ChoreoStateOffset = new(0xF5FFE2B251730DD8);
 
     public ref IChoreoServices__ChoreoState_t ChoreoState
     {
         get
         {
-            if (_ChoreoStateOffset == -1) _ChoreoStateOffset = Schema.GetOffset(0xF5FFE2B251730DD8);
-            return ref _Handle.AsRef<IChoreoServices__ChoreoState_t>(_ChoreoStateOffset);
+            return ref _Handle.AsRef<IChoreoServices__ChoreoState_t>(_ChoreoStateOffset.Value);
         }
     }
-    private static nint _TimeStartedStateOffset = -1;
+    private static readonly LazySchema _TimeStartedStateOffset = new(0xF5FFE2B20BD38900);
     private GameTime_tImpl? _TimeStartedStateInstance;
 
     public GameTime_t TimeStartedState
     {
         get
         {
-            if (_TimeStartedStateOffset == -1) _TimeStartedStateOffset = Schema.GetOffset(0xF5FFE2B20BD38900);
             var instance = _TimeStartedStateInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TimeStartedStateOffset);
+            instance.DangerousSetHandle(_Handle + _TimeStartedStateOffset.Value);
             return instance;
         }
     }

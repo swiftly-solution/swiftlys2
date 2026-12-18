@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,345 +17,309 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
 {
     public C_EconItemViewImpl(nint handle) : base(handle) { }
 
-    private static nint _InventoryImageRgbaRequestedOffset = -1;
+    private static readonly LazySchema _InventoryImageRgbaRequestedOffset = new(0x3753663C5AFD907E);
 
     public ref bool InventoryImageRgbaRequested
     {
         get
         {
-            if (_InventoryImageRgbaRequestedOffset == -1) _InventoryImageRgbaRequestedOffset = Schema.GetOffset(0x3753663C5AFD907E);
-            return ref _Handle.AsRef<bool>(_InventoryImageRgbaRequestedOffset);
+            return ref _Handle.AsRef<bool>(_InventoryImageRgbaRequestedOffset.Value);
         }
     }
-    private static nint _InventoryImageTriedCacheOffset = -1;
+    private static readonly LazySchema _InventoryImageTriedCacheOffset = new(0x3753663C20B213BE);
 
     public ref bool InventoryImageTriedCache
     {
         get
         {
-            if (_InventoryImageTriedCacheOffset == -1) _InventoryImageTriedCacheOffset = Schema.GetOffset(0x3753663C20B213BE);
-            return ref _Handle.AsRef<bool>(_InventoryImageTriedCacheOffset);
+            return ref _Handle.AsRef<bool>(_InventoryImageTriedCacheOffset.Value);
         }
     }
-    private static nint _InventoryImageRgbaWidthOffset = -1;
+    private static readonly LazySchema _InventoryImageRgbaWidthOffset = new(0x3753663C1E5437DA);
 
     public ref int InventoryImageRgbaWidth
     {
         get
         {
-            if (_InventoryImageRgbaWidthOffset == -1) _InventoryImageRgbaWidthOffset = Schema.GetOffset(0x3753663C1E5437DA);
-            return ref _Handle.AsRef<int>(_InventoryImageRgbaWidthOffset);
+            return ref _Handle.AsRef<int>(_InventoryImageRgbaWidthOffset.Value);
         }
     }
-    private static nint _InventoryImageRgbaHeightOffset = -1;
+    private static readonly LazySchema _InventoryImageRgbaHeightOffset = new(0x3753663C2B81DEB5);
 
     public ref int InventoryImageRgbaHeight
     {
         get
         {
-            if (_InventoryImageRgbaHeightOffset == -1) _InventoryImageRgbaHeightOffset = Schema.GetOffset(0x3753663C2B81DEB5);
-            return ref _Handle.AsRef<int>(_InventoryImageRgbaHeightOffset);
+            return ref _Handle.AsRef<int>(_InventoryImageRgbaHeightOffset.Value);
         }
     }
-    private static nint _CurrentLoadCachedFileNameOffset = -1;
+    private static readonly LazySchema _CurrentLoadCachedFileNameOffset = new(0x3753663C23CED1AA);
 
     public string CurrentLoadCachedFileName
     {
         get
         {
-            if (_CurrentLoadCachedFileNameOffset == -1) _CurrentLoadCachedFileNameOffset = Schema.GetOffset(0x3753663C23CED1AA);
-            return Schema.GetString(_Handle + _CurrentLoadCachedFileNameOffset);
+            return Schema.GetString(_Handle + _CurrentLoadCachedFileNameOffset.Value);
         }
         set
         {
-            if (_CurrentLoadCachedFileNameOffset == -1) _CurrentLoadCachedFileNameOffset = Schema.GetOffset(0x3753663C23CED1AA);
-            Schema.SetFixedString(_Handle, _CurrentLoadCachedFileNameOffset, value, 260);
+            Schema.SetFixedString(_Handle, _CurrentLoadCachedFileNameOffset.Value, value, 260);
         }
     }
-    private static nint _RestoreCustomMaterialAfterPrecacheOffset = -1;
+    private static readonly LazySchema _RestoreCustomMaterialAfterPrecacheOffset = new(0x3753663C33E8AE5A);
 
     public ref bool RestoreCustomMaterialAfterPrecache
     {
         get
         {
-            if (_RestoreCustomMaterialAfterPrecacheOffset == -1) _RestoreCustomMaterialAfterPrecacheOffset = Schema.GetOffset(0x3753663C33E8AE5A);
-            return ref _Handle.AsRef<bool>(_RestoreCustomMaterialAfterPrecacheOffset);
+            return ref _Handle.AsRef<bool>(_RestoreCustomMaterialAfterPrecacheOffset.Value);
         }
     }
-    private static nint _ItemDefinitionIndexOffset = -1;
+    private static readonly LazySchema _ItemDefinitionIndexOffset = new(0x3753663CA2CCB41A);
 
     public ref ushort ItemDefinitionIndex
     {
         get
         {
-            if (_ItemDefinitionIndexOffset == -1) _ItemDefinitionIndexOffset = Schema.GetOffset(0x3753663CA2CCB41A);
-            return ref _Handle.AsRef<ushort>(_ItemDefinitionIndexOffset);
+            return ref _Handle.AsRef<ushort>(_ItemDefinitionIndexOffset.Value);
         }
     }
-    private static nint _EntityQualityOffset = -1;
+    private static readonly LazySchema _EntityQualityOffset = new(0x3753663C6A67D4C4);
 
     public ref int EntityQuality
     {
         get
         {
-            if (_EntityQualityOffset == -1) _EntityQualityOffset = Schema.GetOffset(0x3753663C6A67D4C4);
-            return ref _Handle.AsRef<int>(_EntityQualityOffset);
+            return ref _Handle.AsRef<int>(_EntityQualityOffset.Value);
         }
     }
-    private static nint _EntityLevelOffset = -1;
+    private static readonly LazySchema _EntityLevelOffset = new(0x3753663C55EF3B5F);
 
     public ref uint EntityLevel
     {
         get
         {
-            if (_EntityLevelOffset == -1) _EntityLevelOffset = Schema.GetOffset(0x3753663C55EF3B5F);
-            return ref _Handle.AsRef<uint>(_EntityLevelOffset);
+            return ref _Handle.AsRef<uint>(_EntityLevelOffset.Value);
         }
     }
-    private static nint _ItemIDOffset = -1;
+    private static readonly LazySchema _ItemIDOffset = new(0x3753663C34B55816);
 
     public ref ulong ItemID
     {
         get
         {
-            if (_ItemIDOffset == -1) _ItemIDOffset = Schema.GetOffset(0x3753663C34B55816);
-            return ref _Handle.AsRef<ulong>(_ItemIDOffset);
+            return ref _Handle.AsRef<ulong>(_ItemIDOffset.Value);
         }
     }
-    private static nint _ItemIDHighOffset = -1;
+    private static readonly LazySchema _ItemIDHighOffset = new(0x3753663C373EE446);
 
     public ref uint ItemIDHigh
     {
         get
         {
-            if (_ItemIDHighOffset == -1) _ItemIDHighOffset = Schema.GetOffset(0x3753663C373EE446);
-            return ref _Handle.AsRef<uint>(_ItemIDHighOffset);
+            return ref _Handle.AsRef<uint>(_ItemIDHighOffset.Value);
         }
     }
-    private static nint _ItemIDLowOffset = -1;
+    private static readonly LazySchema _ItemIDLowOffset = new(0x3753663C0DF29C2C);
 
     public ref uint ItemIDLow
     {
         get
         {
-            if (_ItemIDLowOffset == -1) _ItemIDLowOffset = Schema.GetOffset(0x3753663C0DF29C2C);
-            return ref _Handle.AsRef<uint>(_ItemIDLowOffset);
+            return ref _Handle.AsRef<uint>(_ItemIDLowOffset.Value);
         }
     }
-    private static nint _AccountIDOffset = -1;
+    private static readonly LazySchema _AccountIDOffset = new(0x3753663CC65DE986);
 
     public ref uint AccountID
     {
         get
         {
-            if (_AccountIDOffset == -1) _AccountIDOffset = Schema.GetOffset(0x3753663CC65DE986);
-            return ref _Handle.AsRef<uint>(_AccountIDOffset);
+            return ref _Handle.AsRef<uint>(_AccountIDOffset.Value);
         }
     }
-    private static nint _InventoryPositionOffset = -1;
+    private static readonly LazySchema _InventoryPositionOffset = new(0x3753663C92F42873);
 
     public ref uint InventoryPosition
     {
         get
         {
-            if (_InventoryPositionOffset == -1) _InventoryPositionOffset = Schema.GetOffset(0x3753663C92F42873);
-            return ref _Handle.AsRef<uint>(_InventoryPositionOffset);
+            return ref _Handle.AsRef<uint>(_InventoryPositionOffset.Value);
         }
     }
-    private static nint _InitializedOffset = -1;
+    private static readonly LazySchema _InitializedOffset = new(0x3753663C0710ABDD);
 
     public ref bool Initialized
     {
         get
         {
-            if (_InitializedOffset == -1) _InitializedOffset = Schema.GetOffset(0x3753663C0710ABDD);
-            return ref _Handle.AsRef<bool>(_InitializedOffset);
+            return ref _Handle.AsRef<bool>(_InitializedOffset.Value);
         }
     }
-    private static nint _DisallowSOCOffset = -1;
+    private static readonly LazySchema _DisallowSOCOffset = new(0x3753663C216DB5E3);
 
     public ref bool DisallowSOC
     {
         get
         {
-            if (_DisallowSOCOffset == -1) _DisallowSOCOffset = Schema.GetOffset(0x3753663C216DB5E3);
-            return ref _Handle.AsRef<bool>(_DisallowSOCOffset);
+            return ref _Handle.AsRef<bool>(_DisallowSOCOffset.Value);
         }
     }
-    private static nint _IsStoreItemOffset = -1;
+    private static readonly LazySchema _IsStoreItemOffset = new(0x3753663CC620B69D);
 
     public ref bool IsStoreItem
     {
         get
         {
-            if (_IsStoreItemOffset == -1) _IsStoreItemOffset = Schema.GetOffset(0x3753663CC620B69D);
-            return ref _Handle.AsRef<bool>(_IsStoreItemOffset);
+            return ref _Handle.AsRef<bool>(_IsStoreItemOffset.Value);
         }
     }
-    private static nint _IsTradeItemOffset = -1;
+    private static readonly LazySchema _IsTradeItemOffset = new(0x3753663CF0FD6A22);
 
     public ref bool IsTradeItem
     {
         get
         {
-            if (_IsTradeItemOffset == -1) _IsTradeItemOffset = Schema.GetOffset(0x3753663CF0FD6A22);
-            return ref _Handle.AsRef<bool>(_IsTradeItemOffset);
+            return ref _Handle.AsRef<bool>(_IsTradeItemOffset.Value);
         }
     }
-    private static nint _EntityQuantityOffset = -1;
+    private static readonly LazySchema _EntityQuantityOffset = new(0x3753663C0802B73E);
 
     public ref int EntityQuantity
     {
         get
         {
-            if (_EntityQuantityOffset == -1) _EntityQuantityOffset = Schema.GetOffset(0x3753663C0802B73E);
-            return ref _Handle.AsRef<int>(_EntityQuantityOffset);
+            return ref _Handle.AsRef<int>(_EntityQuantityOffset.Value);
         }
     }
-    private static nint _RarityOverrideOffset = -1;
+    private static readonly LazySchema _RarityOverrideOffset = new(0x3753663CB77F0387);
 
     public ref int RarityOverride
     {
         get
         {
-            if (_RarityOverrideOffset == -1) _RarityOverrideOffset = Schema.GetOffset(0x3753663CB77F0387);
-            return ref _Handle.AsRef<int>(_RarityOverrideOffset);
+            return ref _Handle.AsRef<int>(_RarityOverrideOffset.Value);
         }
     }
-    private static nint _QualityOverrideOffset = -1;
+    private static readonly LazySchema _QualityOverrideOffset = new(0x3753663CBD89EC1D);
 
     public ref int QualityOverride
     {
         get
         {
-            if (_QualityOverrideOffset == -1) _QualityOverrideOffset = Schema.GetOffset(0x3753663CBD89EC1D);
-            return ref _Handle.AsRef<int>(_QualityOverrideOffset);
+            return ref _Handle.AsRef<int>(_QualityOverrideOffset.Value);
         }
     }
-    private static nint _OriginOverrideOffset = -1;
+    private static readonly LazySchema _OriginOverrideOffset = new(0x3753663C5CCD594E);
 
     public ref int OriginOverride
     {
         get
         {
-            if (_OriginOverrideOffset == -1) _OriginOverrideOffset = Schema.GetOffset(0x3753663C5CCD594E);
-            return ref _Handle.AsRef<int>(_OriginOverrideOffset);
+            return ref _Handle.AsRef<int>(_OriginOverrideOffset.Value);
         }
     }
-    private static nint _StyleOverrideOffset = -1;
+    private static readonly LazySchema _StyleOverrideOffset = new(0x3753663C0C9DBF63);
 
     public ref byte StyleOverride
     {
         get
         {
-            if (_StyleOverrideOffset == -1) _StyleOverrideOffset = Schema.GetOffset(0x3753663C0C9DBF63);
-            return ref _Handle.AsRef<byte>(_StyleOverrideOffset);
+            return ref _Handle.AsRef<byte>(_StyleOverrideOffset.Value);
         }
     }
-    private static nint _ClientFlagsOffset = -1;
+    private static readonly LazySchema _ClientFlagsOffset = new(0x3753663C417D6890);
 
     public ref byte ClientFlags
     {
         get
         {
-            if (_ClientFlagsOffset == -1) _ClientFlagsOffset = Schema.GetOffset(0x3753663C417D6890);
-            return ref _Handle.AsRef<byte>(_ClientFlagsOffset);
+            return ref _Handle.AsRef<byte>(_ClientFlagsOffset.Value);
         }
     }
-    private static nint _AttributeListOffset = -1;
+    private static readonly LazySchema _AttributeListOffset = new(0x3753663CEF065D97);
     private CAttributeListImpl? _AttributeListInstance;
 
     public CAttributeList AttributeList
     {
         get
         {
-            if (_AttributeListOffset == -1) _AttributeListOffset = Schema.GetOffset(0x3753663CEF065D97);
             var instance = _AttributeListInstance ??= new CAttributeListImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttributeListOffset);
+            instance.DangerousSetHandle(_Handle + _AttributeListOffset.Value);
             return instance;
         }
     }
-    private static nint _NetworkedDynamicAttributesOffset = -1;
+    private static readonly LazySchema _NetworkedDynamicAttributesOffset = new(0x3753663CB576449C);
     private CAttributeListImpl? _NetworkedDynamicAttributesInstance;
 
     public CAttributeList NetworkedDynamicAttributes
     {
         get
         {
-            if (_NetworkedDynamicAttributesOffset == -1) _NetworkedDynamicAttributesOffset = Schema.GetOffset(0x3753663CB576449C);
             var instance = _NetworkedDynamicAttributesInstance ??= new CAttributeListImpl(0);
-            instance.DangerousSetHandle(_Handle + _NetworkedDynamicAttributesOffset);
+            instance.DangerousSetHandle(_Handle + _NetworkedDynamicAttributesOffset.Value);
             return instance;
         }
     }
-    private static nint _CustomNameOffset = -1;
+    private static readonly LazySchema _CustomNameOffset = new(0x3753663CAFD12EE8);
 
     public string CustomName
     {
         get
         {
-            if (_CustomNameOffset == -1) _CustomNameOffset = Schema.GetOffset(0x3753663CAFD12EE8);
-            return Schema.GetString(_Handle + _CustomNameOffset);
+            return Schema.GetString(_Handle + _CustomNameOffset.Value);
         }
         set
         {
-            if (_CustomNameOffset == -1) _CustomNameOffset = Schema.GetOffset(0x3753663CAFD12EE8);
-            Schema.SetFixedString(_Handle, _CustomNameOffset, value, 161);
+            Schema.SetFixedString(_Handle, _CustomNameOffset.Value, value, 161);
         }
     }
-    private static nint _CustomNameOverrideOffset = -1;
+    private static readonly LazySchema _CustomNameOverrideOffset = new(0x3753663CA74A6ED8);
 
     public string CustomNameOverride
     {
         get
         {
-            if (_CustomNameOverrideOffset == -1) _CustomNameOverrideOffset = Schema.GetOffset(0x3753663CA74A6ED8);
-            return Schema.GetString(_Handle + _CustomNameOverrideOffset);
+            return Schema.GetString(_Handle + _CustomNameOverrideOffset.Value);
         }
         set
         {
-            if (_CustomNameOverrideOffset == -1) _CustomNameOverrideOffset = Schema.GetOffset(0x3753663CA74A6ED8);
-            Schema.SetFixedString(_Handle, _CustomNameOverrideOffset, value, 161);
+            Schema.SetFixedString(_Handle, _CustomNameOverrideOffset.Value, value, 161);
         }
     }
-    private static nint _CustomNameOverride2Offset = -1;
+    private static readonly LazySchema _CustomNameOverride2Offset = new(0x3753663C442C9A5E);
 
     public string CustomNameOverride2
     {
         get
         {
-            if (_CustomNameOverride2Offset == -1) _CustomNameOverride2Offset = Schema.GetOffset(0x3753663C442C9A5E);
-            return Schema.GetString(_Handle + _CustomNameOverride2Offset);
+            return Schema.GetString(_Handle + _CustomNameOverride2Offset.Value);
         }
         set
         {
-            if (_CustomNameOverride2Offset == -1) _CustomNameOverride2Offset = Schema.GetOffset(0x3753663C442C9A5E);
-            Schema.SetFixedString(_Handle, _CustomNameOverride2Offset, value, 161);
+            Schema.SetFixedString(_Handle, _CustomNameOverride2Offset.Value, value, 161);
         }
     }
-    private static nint _CustomNameOverride3Offset = -1;
+    private static readonly LazySchema _CustomNameOverride3Offset = new(0x3753663C452C9BF1);
 
     public string CustomNameOverride3
     {
         get
         {
-            if (_CustomNameOverride3Offset == -1) _CustomNameOverride3Offset = Schema.GetOffset(0x3753663C452C9BF1);
-            return Schema.GetString(_Handle + _CustomNameOverride3Offset);
+            return Schema.GetString(_Handle + _CustomNameOverride3Offset.Value);
         }
         set
         {
-            if (_CustomNameOverride3Offset == -1) _CustomNameOverride3Offset = Schema.GetOffset(0x3753663C452C9BF1);
-            Schema.SetFixedString(_Handle, _CustomNameOverride3Offset, value, 161);
+            Schema.SetFixedString(_Handle, _CustomNameOverride3Offset.Value, value, 161);
         }
     }
-    private static nint _InitializedTagsOffset = -1;
+    private static readonly LazySchema _InitializedTagsOffset = new(0x3753663C49D33578);
 
     public ref bool InitializedTags
     {
         get
         {
-            if (_InitializedTagsOffset == -1) _InitializedTagsOffset = Schema.GetOffset(0x3753663C49D33578);
-            return ref _Handle.AsRef<bool>(_InitializedTagsOffset);
+            return ref _Handle.AsRef<bool>(_InitializedTagsOffset.Value);
         }
     }
 

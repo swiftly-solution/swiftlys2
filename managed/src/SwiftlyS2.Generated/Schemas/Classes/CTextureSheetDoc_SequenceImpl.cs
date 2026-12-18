@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,57 +17,52 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
 {
     public CTextureSheetDoc_SequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelModeOffset = -1;
+    private static readonly LazySchema _ChannelModeOffset = new(0xBC4C6EACB92CA87);
 
     public ref SequenceChannelMode_t ChannelMode
     {
         get
         {
-            if (_ChannelModeOffset == -1) _ChannelModeOffset = Schema.GetOffset(0xBC4C6EACB92CA87);
-            return ref _Handle.AsRef<SequenceChannelMode_t>(_ChannelModeOffset);
+            return ref _Handle.AsRef<SequenceChannelMode_t>(_ChannelModeOffset.Value);
         }
     }
-    private static nint _LoopModeOffset = -1;
+    private static readonly LazySchema _LoopModeOffset = new(0xBC4C6EAB1FCEBF4);
 
     public ref SequenceLoopMode_t LoopMode
     {
         get
         {
-            if (_LoopModeOffset == -1) _LoopModeOffset = Schema.GetOffset(0xBC4C6EAB1FCEBF4);
-            return ref _Handle.AsRef<SequenceLoopMode_t>(_LoopModeOffset);
+            return ref _Handle.AsRef<SequenceLoopMode_t>(_LoopModeOffset.Value);
         }
     }
-    private static nint _AlphaCropModeOffset = -1;
+    private static readonly LazySchema _AlphaCropModeOffset = new(0xBC4C6EA0E168106);
 
     public ref SequenceAlphaCropMode_t AlphaCropMode
     {
         get
         {
-            if (_AlphaCropModeOffset == -1) _AlphaCropModeOffset = Schema.GetOffset(0xBC4C6EA0E168106);
-            return ref _Handle.AsRef<SequenceAlphaCropMode_t>(_AlphaCropModeOffset);
+            return ref _Handle.AsRef<SequenceAlphaCropMode_t>(_AlphaCropModeOffset.Value);
         }
     }
-    private static nint _DecalParamsOffset = -1;
+    private static readonly LazySchema _DecalParamsOffset = new(0xBC4C6EA9CDA4054);
     private CTextureSheetDoc_SequenceDecalParamsImpl? _DecalParamsInstance;
 
     public CTextureSheetDoc_SequenceDecalParams DecalParams
     {
         get
         {
-            if (_DecalParamsOffset == -1) _DecalParamsOffset = Schema.GetOffset(0xBC4C6EA9CDA4054);
             var instance = _DecalParamsInstance ??= new CTextureSheetDoc_SequenceDecalParamsImpl(0);
-            instance.DangerousSetHandle(_Handle + _DecalParamsOffset);
+            instance.DangerousSetHandle(_Handle + _DecalParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _FramesOffset = -1;
+    private static readonly LazySchema _FramesOffset = new(0xBC4C6EAEA11EACF);
 
     public ref CUtlVector<CTextureSheetDoc_Frame> Frames
     {
         get
         {
-            if (_FramesOffset == -1) _FramesOffset = Schema.GetOffset(0xBC4C6EAEA11EACF);
-            return ref _Handle.AsRef<CUtlVector<CTextureSheetDoc_Frame>>(_FramesOffset);
+            return ref _Handle.AsRef<CUtlVector<CTextureSheetDoc_Frame>>(_FramesOffset.Value);
         }
     }
 

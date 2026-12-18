@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,274 +17,250 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
 {
     public C_OP_RenderCablesImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusScaleOffset = -1;
+    private static readonly LazySchema _RadiusScaleOffset = new(0x16498877A7A20159);
     private CParticleCollectionFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x16498877A7A20159);
             var instance = _RadiusScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _AlphaScaleOffset = -1;
+    private static readonly LazySchema _AlphaScaleOffset = new(0x16498877EC6D3C25);
     private CParticleCollectionFloatInputImpl? _AlphaScaleInstance;
 
     public CParticleCollectionFloatInput AlphaScale
     {
         get
         {
-            if (_AlphaScaleOffset == -1) _AlphaScaleOffset = Schema.GetOffset(0x16498877EC6D3C25);
             var instance = _AlphaScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _AlphaScaleOffset);
+            instance.DangerousSetHandle(_Handle + _AlphaScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorScaleOffset = -1;
+    private static readonly LazySchema _ColorScaleOffset = new(0x164988779F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
     {
         get
         {
-            if (_ColorScaleOffset == -1) _ColorScaleOffset = Schema.GetOffset(0x164988779F9BB8BA);
             var instance = _ColorScaleInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ColorScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ColorScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorBlendTypeOffset = -1;
+    private static readonly LazySchema _ColorBlendTypeOffset = new(0x16498877DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
         get
         {
-            if (_ColorBlendTypeOffset == -1) _ColorBlendTypeOffset = Schema.GetOffset(0x16498877DBC6EFCF);
-            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset);
+            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static nint _MaterialOffset = -1;
+    private static readonly LazySchema _MaterialOffset = new(0x16498877888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
         get
         {
-            if (_MaterialOffset == -1) _MaterialOffset = Schema.GetOffset(0x16498877888CE42E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static nint _TextureRepetitionModeOffset = -1;
+    private static readonly LazySchema _TextureRepetitionModeOffset = new(0x164988777CB37DBC);
 
     public ref TextureRepetitionMode_t TextureRepetitionMode
     {
         get
         {
-            if (_TextureRepetitionModeOffset == -1) _TextureRepetitionModeOffset = Schema.GetOffset(0x164988777CB37DBC);
-            return ref _Handle.AsRef<TextureRepetitionMode_t>(_TextureRepetitionModeOffset);
+            return ref _Handle.AsRef<TextureRepetitionMode_t>(_TextureRepetitionModeOffset.Value);
         }
     }
-    private static nint _TextureRepeatsPerSegmentOffset = -1;
+    private static readonly LazySchema _TextureRepeatsPerSegmentOffset = new(0x164988774C265576);
     private CParticleCollectionFloatInputImpl? _TextureRepeatsPerSegmentInstance;
 
     public CParticleCollectionFloatInput TextureRepeatsPerSegment
     {
         get
         {
-            if (_TextureRepeatsPerSegmentOffset == -1) _TextureRepeatsPerSegmentOffset = Schema.GetOffset(0x164988774C265576);
             var instance = _TextureRepeatsPerSegmentInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TextureRepeatsPerSegmentOffset);
+            instance.DangerousSetHandle(_Handle + _TextureRepeatsPerSegmentOffset.Value);
             return instance;
         }
     }
-    private static nint _TextureRepeatsCircumferenceOffset = -1;
+    private static readonly LazySchema _TextureRepeatsCircumferenceOffset = new(0x1649887730DF1DF3);
     private CParticleCollectionFloatInputImpl? _TextureRepeatsCircumferenceInstance;
 
     public CParticleCollectionFloatInput TextureRepeatsCircumference
     {
         get
         {
-            if (_TextureRepeatsCircumferenceOffset == -1) _TextureRepeatsCircumferenceOffset = Schema.GetOffset(0x1649887730DF1DF3);
             var instance = _TextureRepeatsCircumferenceInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TextureRepeatsCircumferenceOffset);
+            instance.DangerousSetHandle(_Handle + _TextureRepeatsCircumferenceOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorMapOffsetVOffset = -1;
+    private static readonly LazySchema _ColorMapOffsetVOffset = new(0x164988773012E667);
     private CParticleCollectionFloatInputImpl? _ColorMapOffsetVInstance;
 
     public CParticleCollectionFloatInput ColorMapOffsetV
     {
         get
         {
-            if (_ColorMapOffsetVOffset == -1) _ColorMapOffsetVOffset = Schema.GetOffset(0x164988773012E667);
             var instance = _ColorMapOffsetVInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ColorMapOffsetVOffset);
+            instance.DangerousSetHandle(_Handle + _ColorMapOffsetVOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorMapOffsetUOffset = -1;
+    private static readonly LazySchema _ColorMapOffsetUOffset = new(0x164988773112E7FA);
     private CParticleCollectionFloatInputImpl? _ColorMapOffsetUInstance;
 
     public CParticleCollectionFloatInput ColorMapOffsetU
     {
         get
         {
-            if (_ColorMapOffsetUOffset == -1) _ColorMapOffsetUOffset = Schema.GetOffset(0x164988773112E7FA);
             var instance = _ColorMapOffsetUInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ColorMapOffsetUOffset);
+            instance.DangerousSetHandle(_Handle + _ColorMapOffsetUOffset.Value);
             return instance;
         }
     }
-    private static nint _NormalMapOffsetVOffset = -1;
+    private static readonly LazySchema _NormalMapOffsetVOffset = new(0x164988775228495D);
     private CParticleCollectionFloatInputImpl? _NormalMapOffsetVInstance;
 
     public CParticleCollectionFloatInput NormalMapOffsetV
     {
         get
         {
-            if (_NormalMapOffsetVOffset == -1) _NormalMapOffsetVOffset = Schema.GetOffset(0x164988775228495D);
             var instance = _NormalMapOffsetVInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NormalMapOffsetVOffset);
+            instance.DangerousSetHandle(_Handle + _NormalMapOffsetVOffset.Value);
             return instance;
         }
     }
-    private static nint _NormalMapOffsetUOffset = -1;
+    private static readonly LazySchema _NormalMapOffsetUOffset = new(0x164988774F2844A4);
     private CParticleCollectionFloatInputImpl? _NormalMapOffsetUInstance;
 
     public CParticleCollectionFloatInput NormalMapOffsetU
     {
         get
         {
-            if (_NormalMapOffsetUOffset == -1) _NormalMapOffsetUOffset = Schema.GetOffset(0x164988774F2844A4);
             var instance = _NormalMapOffsetUInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NormalMapOffsetUOffset);
+            instance.DangerousSetHandle(_Handle + _NormalMapOffsetUOffset.Value);
             return instance;
         }
     }
-    private static nint _DrawCableCapsOffset = -1;
+    private static readonly LazySchema _DrawCableCapsOffset = new(0x164988773CBBA5F9);
 
     public ref bool DrawCableCaps
     {
         get
         {
-            if (_DrawCableCapsOffset == -1) _DrawCableCapsOffset = Schema.GetOffset(0x164988773CBBA5F9);
-            return ref _Handle.AsRef<bool>(_DrawCableCapsOffset);
+            return ref _Handle.AsRef<bool>(_DrawCableCapsOffset.Value);
         }
     }
-    private static nint _CapRoundnessOffset = -1;
+    private static readonly LazySchema _CapRoundnessOffset = new(0x164988775B126564);
 
     public ref float CapRoundness
     {
         get
         {
-            if (_CapRoundnessOffset == -1) _CapRoundnessOffset = Schema.GetOffset(0x164988775B126564);
-            return ref _Handle.AsRef<float>(_CapRoundnessOffset);
+            return ref _Handle.AsRef<float>(_CapRoundnessOffset.Value);
         }
     }
-    private static nint _CapOffsetAmountOffset = -1;
+    private static readonly LazySchema _CapOffsetAmountOffset = new(0x1649887729E8FA5E);
 
     public ref float CapOffsetAmount
     {
         get
         {
-            if (_CapOffsetAmountOffset == -1) _CapOffsetAmountOffset = Schema.GetOffset(0x1649887729E8FA5E);
-            return ref _Handle.AsRef<float>(_CapOffsetAmountOffset);
+            return ref _Handle.AsRef<float>(_CapOffsetAmountOffset.Value);
         }
     }
-    private static nint _TessScaleOffset = -1;
+    private static readonly LazySchema _TessScaleOffset = new(0x16498877EE9C9570);
 
     public ref float TessScale
     {
         get
         {
-            if (_TessScaleOffset == -1) _TessScaleOffset = Schema.GetOffset(0x16498877EE9C9570);
-            return ref _Handle.AsRef<float>(_TessScaleOffset);
+            return ref _Handle.AsRef<float>(_TessScaleOffset.Value);
         }
     }
-    private static nint _MinTesselationOffset = -1;
+    private static readonly LazySchema _MinTesselationOffset = new(0x16498877ECCEE8B4);
 
     public ref int MinTesselation
     {
         get
         {
-            if (_MinTesselationOffset == -1) _MinTesselationOffset = Schema.GetOffset(0x16498877ECCEE8B4);
-            return ref _Handle.AsRef<int>(_MinTesselationOffset);
+            return ref _Handle.AsRef<int>(_MinTesselationOffset.Value);
         }
     }
-    private static nint _MaxTesselationOffset = -1;
+    private static readonly LazySchema _MaxTesselationOffset = new(0x16498877B609C442);
 
     public ref int MaxTesselation
     {
         get
         {
-            if (_MaxTesselationOffset == -1) _MaxTesselationOffset = Schema.GetOffset(0x16498877B609C442);
-            return ref _Handle.AsRef<int>(_MaxTesselationOffset);
+            return ref _Handle.AsRef<int>(_MaxTesselationOffset.Value);
         }
     }
-    private static nint _RoundnessOffset = -1;
+    private static readonly LazySchema _RoundnessOffset = new(0x1649887761078EC0);
 
     public ref int Roundness
     {
         get
         {
-            if (_RoundnessOffset == -1) _RoundnessOffset = Schema.GetOffset(0x1649887761078EC0);
-            return ref _Handle.AsRef<int>(_RoundnessOffset);
+            return ref _Handle.AsRef<int>(_RoundnessOffset.Value);
         }
     }
-    private static nint _ForceRoundnessFixedOffset = -1;
+    private static readonly LazySchema _ForceRoundnessFixedOffset = new(0x16498877D74D29BF);
 
     public ref bool ForceRoundnessFixed
     {
         get
         {
-            if (_ForceRoundnessFixedOffset == -1) _ForceRoundnessFixedOffset = Schema.GetOffset(0x16498877D74D29BF);
-            return ref _Handle.AsRef<bool>(_ForceRoundnessFixedOffset);
+            return ref _Handle.AsRef<bool>(_ForceRoundnessFixedOffset.Value);
         }
     }
-    private static nint _OnlyRenderInEffectsBloomPassOffset = -1;
+    private static readonly LazySchema _OnlyRenderInEffectsBloomPassOffset = new(0x16498877D6FA0FBC);
 
     public ref bool OnlyRenderInEffectsBloomPass
     {
         get
         {
-            if (_OnlyRenderInEffectsBloomPassOffset == -1) _OnlyRenderInEffectsBloomPassOffset = Schema.GetOffset(0x16498877D6FA0FBC);
-            return ref _Handle.AsRef<bool>(_OnlyRenderInEffectsBloomPassOffset);
+            return ref _Handle.AsRef<bool>(_OnlyRenderInEffectsBloomPassOffset.Value);
         }
     }
-    private static nint _LightingTransformOffset = -1;
+    private static readonly LazySchema _LightingTransformOffset = new(0x164988776557F58F);
     private CParticleTransformInputImpl? _LightingTransformInstance;
 
     public CParticleTransformInput LightingTransform
     {
         get
         {
-            if (_LightingTransformOffset == -1) _LightingTransformOffset = Schema.GetOffset(0x164988776557F58F);
             var instance = _LightingTransformInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LightingTransformOffset);
+            instance.DangerousSetHandle(_Handle + _LightingTransformOffset.Value);
             return instance;
         }
     }
-    private static nint _MaterialFloatVarsOffset = -1;
+    private static readonly LazySchema _MaterialFloatVarsOffset = new(0x164988777A7B4D6C);
 
     public ref CUtlLeanVector<FloatInputMaterialVariable_t, int> MaterialFloatVars
     {
         get
         {
-            if (_MaterialFloatVarsOffset == -1) _MaterialFloatVarsOffset = Schema.GetOffset(0x164988777A7B4D6C);
-            return ref _Handle.AsRef<CUtlLeanVector<FloatInputMaterialVariable_t, int>>(_MaterialFloatVarsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<FloatInputMaterialVariable_t, int>>(_MaterialFloatVarsOffset.Value);
         }
     }
-    private static nint _MaterialVecVarsOffset = -1;
+    private static readonly LazySchema _MaterialVecVarsOffset = new(0x16498877E670B944);
 
     public ref CUtlLeanVector<VecInputMaterialVariable_t, int> MaterialVecVars
     {
         get
         {
-            if (_MaterialVecVarsOffset == -1) _MaterialVecVarsOffset = Schema.GetOffset(0x16498877E670B944);
-            return ref _Handle.AsRef<CUtlLeanVector<VecInputMaterialVariable_t, int>>(_MaterialVecVarsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<VecInputMaterialVariable_t, int>>(_MaterialVecVarsOffset.Value);
         }
     }
 

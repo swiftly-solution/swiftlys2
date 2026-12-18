@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
 {
     public CPulseGraphExecutionHistoryImpl(nint handle) : base(handle) { }
 
-    private static nint _InstanceIDOffset = -1;
+    private static readonly LazySchema _InstanceIDOffset = new(0x2DC54ABB24192813);
     private PulseGraphInstanceID_tImpl? _InstanceIDInstance;
 
     public PulseGraphInstanceID_t InstanceID
     {
         get
         {
-            if (_InstanceIDOffset == -1) _InstanceIDOffset = Schema.GetOffset(0x2DC54ABB24192813);
             var instance = _InstanceIDInstance ??= new PulseGraphInstanceID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _InstanceIDOffset);
+            instance.DangerousSetHandle(_Handle + _InstanceIDOffset.Value);
             return instance;
         }
     }
-    private static nint _StrFileNameOffset = -1;
+    private static readonly LazySchema _StrFileNameOffset = new(0x2DC54ABB51B717E5);
 
     public string StrFileName
     {
         get
         {
-            if (_StrFileNameOffset == -1) _StrFileNameOffset = Schema.GetOffset(0x2DC54ABB51B717E5);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrFileNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrFileNameOffset.Value));
         }
         set
         {
-            if (_StrFileNameOffset == -1) _StrFileNameOffset = Schema.GetOffset(0x2DC54ABB51B717E5);
-            Schema.SetCUtlString(_Handle, _StrFileNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrFileNameOffset.Value, value);
         }
     }
-    private static nint _HistoryOffset = -1;
+    private static readonly LazySchema _HistoryOffset = new(0x2DC54ABBCFBC2CBF);
 
     public ref CUtlVector<PointerTo<PulseGraphExecutionHistoryEntry_t>> History
     {
         get
         {
-            if (_HistoryOffset == -1) _HistoryOffset = Schema.GetOffset(0x2DC54ABBCFBC2CBF);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<PulseGraphExecutionHistoryEntry_t>>>(_HistoryOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<PulseGraphExecutionHistoryEntry_t>>>(_HistoryOffset.Value);
         }
     }
-    private static nint _MapCellDescOffset = -1;
+    private static readonly LazySchema _MapCellDescOffset = new(0x2DC54ABB7E9FEC74);
     private SchemaUntypedField? _MapCellDescInstance;
 
     public SchemaUntypedField MapCellDesc
     {
         get
         {
-            if (_MapCellDescOffset == -1) _MapCellDescOffset = Schema.GetOffset(0x2DC54ABB7E9FEC74);
             var instance = _MapCellDescInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MapCellDescOffset);
+            instance.DangerousSetHandle(_Handle + _MapCellDescOffset.Value);
             return instance;
         }
     }
-    private static nint _MapCursorDescOffset = -1;
+    private static readonly LazySchema _MapCursorDescOffset = new(0x2DC54ABBED035BB6);
     private SchemaUntypedField? _MapCursorDescInstance;
 
     public SchemaUntypedField MapCursorDesc
     {
         get
         {
-            if (_MapCursorDescOffset == -1) _MapCursorDescOffset = Schema.GetOffset(0x2DC54ABBED035BB6);
             var instance = _MapCursorDescInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MapCursorDescOffset);
+            instance.DangerousSetHandle(_Handle + _MapCursorDescOffset.Value);
             return instance;
         }
     }

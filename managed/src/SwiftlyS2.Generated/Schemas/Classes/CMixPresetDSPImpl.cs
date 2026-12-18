@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CMixPresetDSPImpl : CMixPropertyBaseImpl, CMixPresetDSP
 {
     public CMixPresetDSPImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    private static readonly LazySchema _ChannelsOffset = new(0x70DDCC365A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0x70DDCC365A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _EffectNameOffset = -1;
+    private static readonly LazySchema _EffectNameOffset = new(0x70DDCC364DF4F5CF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x70DDCC364DF4F5CF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x70DDCC364DF4F5CF);
-            Schema.SetCUtlString(_Handle, _EffectNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static nint _XFadeOffset = -1;
+    private static readonly LazySchema _XFadeOffset = new(0x70DDCC368BA73023);
 
     public ref float XFade
     {
         get
         {
-            if (_XFadeOffset == -1) _XFadeOffset = Schema.GetOffset(0x70DDCC368BA73023);
-            return ref _Handle.AsRef<float>(_XFadeOffset);
+            return ref _Handle.AsRef<float>(_XFadeOffset.Value);
         }
     }
 

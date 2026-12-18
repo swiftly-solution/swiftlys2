@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,334 +17,303 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
 {
     public CBaseAnimGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimationAlgorithmOffset = -1;
+    private static readonly LazySchema _AnimationAlgorithmOffset = new(0xFA1FB81E9E954FFE);
 
     public ref AnimationAlgorithm_t AnimationAlgorithm
     {
         get
         {
-            if (_AnimationAlgorithmOffset == -1) _AnimationAlgorithmOffset = Schema.GetOffset(0xFA1FB81E9E954FFE);
-            return ref _Handle.AsRef<AnimationAlgorithm_t>(_AnimationAlgorithmOffset);
+            return ref _Handle.AsRef<AnimationAlgorithm_t>(_AnimationAlgorithmOffset.Value);
         }
     }
-    private static nint _NextExternalGraphHandleOffset = -1;
+    private static readonly LazySchema _NextExternalGraphHandleOffset = new(0xFA1FB81E8F65A277);
     private ExternalAnimGraphHandle_tImpl? _NextExternalGraphHandleInstance;
 
     public ExternalAnimGraphHandle_t NextExternalGraphHandle
     {
         get
         {
-            if (_NextExternalGraphHandleOffset == -1) _NextExternalGraphHandleOffset = Schema.GetOffset(0xFA1FB81E8F65A277);
             var instance = _NextExternalGraphHandleInstance ??= new ExternalAnimGraphHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextExternalGraphHandleOffset);
+            instance.DangerousSetHandle(_Handle + _NextExternalGraphHandleOffset.Value);
             return instance;
         }
     }
-    private static nint _SecondarySkeletonSlotIDsOffset = -1;
+    private static readonly LazySchema _SecondarySkeletonSlotIDsOffset = new(0xFA1FB81E62810C10);
 
     public ref CUtlVector<CGlobalSymbol> SecondarySkeletonSlotIDs
     {
         get
         {
-            if (_SecondarySkeletonSlotIDsOffset == -1) _SecondarySkeletonSlotIDsOffset = Schema.GetOffset(0xFA1FB81E62810C10);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_SecondarySkeletonSlotIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_SecondarySkeletonSlotIDsOffset.Value);
         }
     }
-    private static nint _SecondarySkeletonsOffset = -1;
+    private static readonly LazySchema _SecondarySkeletonsOffset = new(0xFA1FB81E1648EB2B);
 
     public ref CUtlVector<CHandle<CBaseAnimGraph>> SecondarySkeletons
     {
         get
         {
-            if (_SecondarySkeletonsOffset == -1) _SecondarySkeletonsOffset = Schema.GetOffset(0xFA1FB81E1648EB2B);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseAnimGraph>>>(_SecondarySkeletonsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseAnimGraph>>>(_SecondarySkeletonsOffset.Value);
         }
     }
-    private static nint _SecondarySkeletonMasterCountOffset = -1;
+    private static readonly LazySchema _SecondarySkeletonMasterCountOffset = new(0xFA1FB81E33016DEB);
 
     public ref int SecondarySkeletonMasterCount
     {
         get
         {
-            if (_SecondarySkeletonMasterCountOffset == -1) _SecondarySkeletonMasterCountOffset = Schema.GetOffset(0xFA1FB81E33016DEB);
-            return ref _Handle.AsRef<int>(_SecondarySkeletonMasterCountOffset);
+            return ref _Handle.AsRef<int>(_SecondarySkeletonMasterCountOffset.Value);
         }
     }
-    private static nint _SoundSyncTimeOffset = -1;
+    private static readonly LazySchema _SoundSyncTimeOffset = new(0xFA1FB81EE52B5EB4);
 
     public ref float SoundSyncTime
     {
         get
         {
-            if (_SoundSyncTimeOffset == -1) _SoundSyncTimeOffset = Schema.GetOffset(0xFA1FB81EE52B5EB4);
-            return ref _Handle.AsRef<float>(_SoundSyncTimeOffset);
+            return ref _Handle.AsRef<float>(_SoundSyncTimeOffset.Value);
         }
     }
-    private static nint _ActiveIKChainMaskOffset = -1;
+    private static readonly LazySchema _ActiveIKChainMaskOffset = new(0xFA1FB81E070EB774);
 
     public ref uint ActiveIKChainMask
     {
         get
         {
-            if (_ActiveIKChainMaskOffset == -1) _ActiveIKChainMaskOffset = Schema.GetOffset(0xFA1FB81E070EB774);
-            return ref _Handle.AsRef<uint>(_ActiveIKChainMaskOffset);
+            return ref _Handle.AsRef<uint>(_ActiveIKChainMaskOffset.Value);
         }
     }
-    private static nint _SequenceOffset = -1;
+    private static readonly LazySchema _SequenceOffset = new(0xFA1FB81EE0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
     {
         get
         {
-            if (_SequenceOffset == -1) _SequenceOffset = Schema.GetOffset(0xFA1FB81EE0A0598E);
             var instance = _SequenceInstance ??= new HSequenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SequenceOffset);
+            instance.DangerousSetHandle(_Handle + _SequenceOffset.Value);
             return instance;
         }
     }
-    private static nint _SeqStartTimeOffset = -1;
+    private static readonly LazySchema _SeqStartTimeOffset = new(0xFA1FB81E9120356F);
     private GameTime_tImpl? _SeqStartTimeInstance;
 
     public GameTime_t SeqStartTime
     {
         get
         {
-            if (_SeqStartTimeOffset == -1) _SeqStartTimeOffset = Schema.GetOffset(0xFA1FB81E9120356F);
             var instance = _SeqStartTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SeqStartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _SeqStartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _SeqFixedCycleOffset = -1;
+    private static readonly LazySchema _SeqFixedCycleOffset = new(0xFA1FB81E77103EAE);
 
     public ref float SeqFixedCycle
     {
         get
         {
-            if (_SeqFixedCycleOffset == -1) _SeqFixedCycleOffset = Schema.GetOffset(0xFA1FB81E77103EAE);
-            return ref _Handle.AsRef<float>(_SeqFixedCycleOffset);
+            return ref _Handle.AsRef<float>(_SeqFixedCycleOffset.Value);
         }
     }
-    private static nint _AnimLoopModeOffset = -1;
+    private static readonly LazySchema _AnimLoopModeOffset = new(0xFA1FB81E9C9688D9);
 
     public ref AnimLoopMode_t AnimLoopMode
     {
         get
         {
-            if (_AnimLoopModeOffset == -1) _AnimLoopModeOffset = Schema.GetOffset(0xFA1FB81E9C9688D9);
-            return ref _Handle.AsRef<AnimLoopMode_t>(_AnimLoopModeOffset);
+            return ref _Handle.AsRef<AnimLoopMode_t>(_AnimLoopModeOffset.Value);
         }
     }
-    private static nint _PlaybackRateOffset = -1;
+    private static readonly LazySchema _PlaybackRateOffset = new(0xFA1FB81EC396F9D8);
 
     public ref CNetworkedQuantizedFloat PlaybackRate
     {
         get
         {
-            if (_PlaybackRateOffset == -1) _PlaybackRateOffset = Schema.GetOffset(0xFA1FB81EC396F9D8);
-            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_PlaybackRateOffset);
+            return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_PlaybackRateOffset.Value);
         }
     }
-    private static nint _NotifyStateOffset = -1;
+    private static readonly LazySchema _NotifyStateOffset = new(0xFA1FB81EEEDBFC3D);
 
     public ref SequenceFinishNotifyState_t NotifyState
     {
         get
         {
-            if (_NotifyStateOffset == -1) _NotifyStateOffset = Schema.GetOffset(0xFA1FB81EEEDBFC3D);
-            return ref _Handle.AsRef<SequenceFinishNotifyState_t>(_NotifyStateOffset);
+            return ref _Handle.AsRef<SequenceFinishNotifyState_t>(_NotifyStateOffset.Value);
         }
     }
-    private static nint _NetworkedAnimationInputsChangedOffset = -1;
+    private static readonly LazySchema _NetworkedAnimationInputsChangedOffset = new(0xFA1FB81E97092075);
 
     public ref bool NetworkedAnimationInputsChanged
     {
         get
         {
-            if (_NetworkedAnimationInputsChangedOffset == -1) _NetworkedAnimationInputsChangedOffset = Schema.GetOffset(0xFA1FB81E97092075);
-            return ref _Handle.AsRef<bool>(_NetworkedAnimationInputsChangedOffset);
+            return ref _Handle.AsRef<bool>(_NetworkedAnimationInputsChangedOffset.Value);
         }
     }
-    private static nint _NetworkedSequenceChangedOffset = -1;
+    private static readonly LazySchema _NetworkedSequenceChangedOffset = new(0xFA1FB81E9A05208F);
 
     public ref bool NetworkedSequenceChanged
     {
         get
         {
-            if (_NetworkedSequenceChangedOffset == -1) _NetworkedSequenceChangedOffset = Schema.GetOffset(0xFA1FB81E9A05208F);
-            return ref _Handle.AsRef<bool>(_NetworkedSequenceChangedOffset);
+            return ref _Handle.AsRef<bool>(_NetworkedSequenceChangedOffset.Value);
         }
     }
-    private static nint _LastUpdateSkippedOffset = -1;
+    private static readonly LazySchema _LastUpdateSkippedOffset = new(0xFA1FB81E53472D94);
 
     public ref bool LastUpdateSkipped
     {
         get
         {
-            if (_LastUpdateSkippedOffset == -1) _LastUpdateSkippedOffset = Schema.GetOffset(0xFA1FB81E53472D94);
-            return ref _Handle.AsRef<bool>(_LastUpdateSkippedOffset);
+            return ref _Handle.AsRef<bool>(_LastUpdateSkippedOffset.Value);
         }
     }
-    private static nint _SequenceFinishedOffset = -1;
+    private static readonly LazySchema _SequenceFinishedOffset = new(0xFA1FB81E5DB8EB16);
 
     public ref bool SequenceFinished
     {
         get
         {
-            if (_SequenceFinishedOffset == -1) _SequenceFinishedOffset = Schema.GetOffset(0xFA1FB81E5DB8EB16);
-            return ref _Handle.AsRef<bool>(_SequenceFinishedOffset);
+            return ref _Handle.AsRef<bool>(_SequenceFinishedOffset.Value);
         }
     }
-    private static nint _PrevAnimUpdateTickOffset = -1;
+    private static readonly LazySchema _PrevAnimUpdateTickOffset = new(0xFA1FB81EF7E0158D);
     private GameTick_tImpl? _PrevAnimUpdateTickInstance;
 
     public GameTick_t PrevAnimUpdateTick
     {
         get
         {
-            if (_PrevAnimUpdateTickOffset == -1) _PrevAnimUpdateTickOffset = Schema.GetOffset(0xFA1FB81EF7E0158D);
             var instance = _PrevAnimUpdateTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PrevAnimUpdateTickOffset);
+            instance.DangerousSetHandle(_Handle + _PrevAnimUpdateTickOffset.Value);
             return instance;
         }
     }
-    private static nint _GraphDefinitionAG2Offset = -1;
+    private static readonly LazySchema _GraphDefinitionAG2Offset = new(0xFA1FB81EBE14922A);
 
     public ref CStrongHandle<InfoForResourceTypeCNmGraphDefinition> GraphDefinitionAG2
     {
         get
         {
-            if (_GraphDefinitionAG2Offset == -1) _GraphDefinitionAG2Offset = Schema.GetOffset(0xFA1FB81EBE14922A);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmGraphDefinition>>(_GraphDefinitionAG2Offset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmGraphDefinition>>(_GraphDefinitionAG2Offset.Value);
         }
     }
-    private static nint _SerializePoseRecipeAG2SlotsOffset = -1;
+    private static readonly LazySchema _SerializePoseRecipeAG2SlotsOffset = new(0xFA1FB81ED2D78F11);
 
     public ref CUtlVector<AnimGraph2SerializedPoseRecipeSlot_t> SerializePoseRecipeAG2Slots
     {
         get
         {
-            if (_SerializePoseRecipeAG2SlotsOffset == -1) _SerializePoseRecipeAG2SlotsOffset = Schema.GetOffset(0xFA1FB81ED2D78F11);
-            return ref _Handle.AsRef<CUtlVector<AnimGraph2SerializedPoseRecipeSlot_t>>(_SerializePoseRecipeAG2SlotsOffset);
+            return ref _Handle.AsRef<CUtlVector<AnimGraph2SerializedPoseRecipeSlot_t>>(_SerializePoseRecipeAG2SlotsOffset.Value);
         }
     }
-    private static nint _SerializePoseRecipeAG2DynamicOffset = -1;
+    private static readonly LazySchema _SerializePoseRecipeAG2DynamicOffset = new(0xFA1FB81ECBD8C5E5);
 
     public ref CUtlVector<byte> SerializePoseRecipeAG2Dynamic
     {
         get
         {
-            if (_SerializePoseRecipeAG2DynamicOffset == -1) _SerializePoseRecipeAG2DynamicOffset = Schema.GetOffset(0xFA1FB81ECBD8C5E5);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_SerializePoseRecipeAG2DynamicOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_SerializePoseRecipeAG2DynamicOffset.Value);
         }
     }
-    private static nint _SerializePoseRecipeAG2ActiveSlotOffset = -1;
+    private static readonly LazySchema _SerializePoseRecipeAG2ActiveSlotOffset = new(0xFA1FB81E4788E56E);
 
     public ref uint SerializePoseRecipeAG2ActiveSlot
     {
         get
         {
-            if (_SerializePoseRecipeAG2ActiveSlotOffset == -1) _SerializePoseRecipeAG2ActiveSlotOffset = Schema.GetOffset(0xFA1FB81E4788E56E);
-            return ref _Handle.AsRef<uint>(_SerializePoseRecipeAG2ActiveSlotOffset);
+            return ref _Handle.AsRef<uint>(_SerializePoseRecipeAG2ActiveSlotOffset.Value);
         }
     }
-    private static nint _SerializePoseRecipeVersionAG2Offset = -1;
+    private static readonly LazySchema _SerializePoseRecipeVersionAG2Offset = new(0xFA1FB81EC099725C);
 
     public ref int SerializePoseRecipeVersionAG2
     {
         get
         {
-            if (_SerializePoseRecipeVersionAG2Offset == -1) _SerializePoseRecipeVersionAG2Offset = Schema.GetOffset(0xFA1FB81EC099725C);
-            return ref _Handle.AsRef<int>(_SerializePoseRecipeVersionAG2Offset);
+            return ref _Handle.AsRef<int>(_SerializePoseRecipeVersionAG2Offset.Value);
         }
     }
-    private static nint _ServerGraphInstanceIterationOffset = -1;
+    private static readonly LazySchema _ServerGraphInstanceIterationOffset = new(0xFA1FB81E86F9DE00);
 
     public ref int ServerGraphInstanceIteration
     {
         get
         {
-            if (_ServerGraphInstanceIterationOffset == -1) _ServerGraphInstanceIterationOffset = Schema.GetOffset(0xFA1FB81E86F9DE00);
-            return ref _Handle.AsRef<int>(_ServerGraphInstanceIterationOffset);
+            return ref _Handle.AsRef<int>(_ServerGraphInstanceIterationOffset.Value);
         }
     }
-    private static nint _ServerSerializationContextIterationOffset = -1;
+    private static readonly LazySchema _ServerSerializationContextIterationOffset = new(0xFA1FB81ED9F8A6D4);
 
     public ref int ServerSerializationContextIteration
     {
         get
         {
-            if (_ServerSerializationContextIterationOffset == -1) _ServerSerializationContextIterationOffset = Schema.GetOffset(0xFA1FB81ED9F8A6D4);
-            return ref _Handle.AsRef<int>(_ServerSerializationContextIterationOffset);
+            return ref _Handle.AsRef<int>(_ServerSerializationContextIterationOffset.Value);
         }
     }
-    private static nint _PrimaryGraphIdOffset = -1;
+    private static readonly LazySchema _PrimaryGraphIdOffset = new(0xFA1FB81E1B851336);
     private ResourceId_tImpl? _PrimaryGraphIdInstance;
 
     public ResourceId_t PrimaryGraphId
     {
         get
         {
-            if (_PrimaryGraphIdOffset == -1) _PrimaryGraphIdOffset = Schema.GetOffset(0xFA1FB81E1B851336);
             var instance = _PrimaryGraphIdInstance ??= new ResourceId_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PrimaryGraphIdOffset);
+            instance.DangerousSetHandle(_Handle + _PrimaryGraphIdOffset.Value);
             return instance;
         }
     }
-    private static nint _ExternalGraphIdsOffset = -1;
+    private static readonly LazySchema _ExternalGraphIdsOffset = new(0xFA1FB81E7C340F74);
 
     public ref CUtlVector<ResourceId_t> ExternalGraphIds
     {
         get
         {
-            if (_ExternalGraphIdsOffset == -1) _ExternalGraphIdsOffset = Schema.GetOffset(0xFA1FB81E7C340F74);
-            return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalGraphIdsOffset);
+            return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalGraphIdsOffset.Value);
         }
     }
-    private static nint _ExternalClipIdsOffset = -1;
+    private static readonly LazySchema _ExternalClipIdsOffset = new(0xFA1FB81E8916FFC6);
 
     public ref CUtlVector<ResourceId_t> ExternalClipIds
     {
         get
         {
-            if (_ExternalClipIdsOffset == -1) _ExternalClipIdsOffset = Schema.GetOffset(0xFA1FB81E8916FFC6);
-            return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalClipIdsOffset);
+            return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalClipIdsOffset.Value);
         }
     }
-    private static nint _AnimGraph2IdentifierOffset = -1;
+    private static readonly LazySchema _AnimGraph2IdentifierOffset = new(0xFA1FB81E5B44850A);
 
     public ref CGlobalSymbol AnimGraph2Identifier
     {
         get
         {
-            if (_AnimGraph2IdentifierOffset == -1) _AnimGraph2IdentifierOffset = Schema.GetOffset(0xFA1FB81E5B44850A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AnimGraph2IdentifierOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AnimGraph2IdentifierOffset.Value);
         }
     }
-    private static nint _GraphInstanceAG2Offset = -1;
+    private static readonly LazySchema _GraphInstanceAG2Offset = new(0xFA1FB81E1D1203E0);
     private CAnimGraph2InstancePtrImpl? _GraphInstanceAG2Instance;
 
     public CAnimGraph2InstancePtr GraphInstanceAG2
     {
         get
         {
-            if (_GraphInstanceAG2Offset == -1) _GraphInstanceAG2Offset = Schema.GetOffset(0xFA1FB81E1D1203E0);
             var instance = _GraphInstanceAG2Instance ??= new CAnimGraph2InstancePtrImpl(0);
-            instance.DangerousSetHandle(_Handle + _GraphInstanceAG2Offset);
+            instance.DangerousSetHandle(_Handle + _GraphInstanceAG2Offset.Value);
             return instance;
         }
     }
-    private static nint _ExternalGraphsOffset = -1;
+    private static readonly LazySchema _ExternalGraphsOffset = new(0xFA1FB81E932F0BC3);
     private CExternalAnimGraphListImpl? _ExternalGraphsInstance;
 
     public CExternalAnimGraphList ExternalGraphs
     {
         get
         {
-            if (_ExternalGraphsOffset == -1) _ExternalGraphsOffset = Schema.GetOffset(0xFA1FB81E932F0BC3);
             var instance = _ExternalGraphsInstance ??= new CExternalAnimGraphListImpl(0);
-            instance.DangerousSetHandle(_Handle + _ExternalGraphsOffset);
+            instance.DangerousSetHandle(_Handle + _ExternalGraphsOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,226 +17,208 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
 {
     public CVoiceContainerVsndTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _NamespaceOffset = -1;
+    private static readonly LazySchema _NamespaceOffset = new(0x840EB43E6245CFC0);
 
     public string Namespace
     {
         get
         {
-            if (_NamespaceOffset == -1) _NamespaceOffset = Schema.GetOffset(0x840EB43E6245CFC0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NamespaceOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NamespaceOffset.Value));
         }
         set
         {
-            if (_NamespaceOffset == -1) _NamespaceOffset = Schema.GetOffset(0x840EB43E6245CFC0);
-            Schema.SetCUtlString(_Handle, _NamespaceOffset, value);
+            Schema.SetCUtlString(_Handle, _NamespaceOffset.Value, value);
         }
     }
-    private static nint _Slot1Offset = -1;
+    private static readonly LazySchema _Slot1Offset = new(0x840EB43E3B0D1A60);
     private CVsndTriggerSlotImpl? _Slot1Instance;
 
     public CVsndTriggerSlot Slot1
     {
         get
         {
-            if (_Slot1Offset == -1) _Slot1Offset = Schema.GetOffset(0x840EB43E3B0D1A60);
             var instance = _Slot1Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot1Offset);
+            instance.DangerousSetHandle(_Handle + _Slot1Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot2Offset = -1;
+    private static readonly LazySchema _Slot2Offset = new(0x840EB43E3E0D1F19);
     private CVsndTriggerSlotImpl? _Slot2Instance;
 
     public CVsndTriggerSlot Slot2
     {
         get
         {
-            if (_Slot2Offset == -1) _Slot2Offset = Schema.GetOffset(0x840EB43E3E0D1F19);
             var instance = _Slot2Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot2Offset);
+            instance.DangerousSetHandle(_Handle + _Slot2Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot3Offset = -1;
+    private static readonly LazySchema _Slot3Offset = new(0x840EB43E3D0D1D86);
     private CVsndTriggerSlotImpl? _Slot3Instance;
 
     public CVsndTriggerSlot Slot3
     {
         get
         {
-            if (_Slot3Offset == -1) _Slot3Offset = Schema.GetOffset(0x840EB43E3D0D1D86);
             var instance = _Slot3Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot3Offset);
+            instance.DangerousSetHandle(_Handle + _Slot3Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot4Offset = -1;
+    private static readonly LazySchema _Slot4Offset = new(0x840EB43E400D223F);
     private CVsndTriggerSlotImpl? _Slot4Instance;
 
     public CVsndTriggerSlot Slot4
     {
         get
         {
-            if (_Slot4Offset == -1) _Slot4Offset = Schema.GetOffset(0x840EB43E400D223F);
             var instance = _Slot4Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot4Offset);
+            instance.DangerousSetHandle(_Handle + _Slot4Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot5Offset = -1;
+    private static readonly LazySchema _Slot5Offset = new(0x840EB43E3F0D20AC);
     private CVsndTriggerSlotImpl? _Slot5Instance;
 
     public CVsndTriggerSlot Slot5
     {
         get
         {
-            if (_Slot5Offset == -1) _Slot5Offset = Schema.GetOffset(0x840EB43E3F0D20AC);
             var instance = _Slot5Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot5Offset);
+            instance.DangerousSetHandle(_Handle + _Slot5Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot6Offset = -1;
+    private static readonly LazySchema _Slot6Offset = new(0x840EB43E420D2565);
     private CVsndTriggerSlotImpl? _Slot6Instance;
 
     public CVsndTriggerSlot Slot6
     {
         get
         {
-            if (_Slot6Offset == -1) _Slot6Offset = Schema.GetOffset(0x840EB43E420D2565);
             var instance = _Slot6Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot6Offset);
+            instance.DangerousSetHandle(_Handle + _Slot6Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot7Offset = -1;
+    private static readonly LazySchema _Slot7Offset = new(0x840EB43E410D23D2);
     private CVsndTriggerSlotImpl? _Slot7Instance;
 
     public CVsndTriggerSlot Slot7
     {
         get
         {
-            if (_Slot7Offset == -1) _Slot7Offset = Schema.GetOffset(0x840EB43E410D23D2);
             var instance = _Slot7Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot7Offset);
+            instance.DangerousSetHandle(_Handle + _Slot7Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot8Offset = -1;
+    private static readonly LazySchema _Slot8Offset = new(0x840EB43E440D288B);
     private CVsndTriggerSlotImpl? _Slot8Instance;
 
     public CVsndTriggerSlot Slot8
     {
         get
         {
-            if (_Slot8Offset == -1) _Slot8Offset = Schema.GetOffset(0x840EB43E440D288B);
             var instance = _Slot8Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot8Offset);
+            instance.DangerousSetHandle(_Handle + _Slot8Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot9Offset = -1;
+    private static readonly LazySchema _Slot9Offset = new(0x840EB43E430D26F8);
     private CVsndTriggerSlotImpl? _Slot9Instance;
 
     public CVsndTriggerSlot Slot9
     {
         get
         {
-            if (_Slot9Offset == -1) _Slot9Offset = Schema.GetOffset(0x840EB43E430D26F8);
             var instance = _Slot9Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot9Offset);
+            instance.DangerousSetHandle(_Handle + _Slot9Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot10Offset = -1;
+    private static readonly LazySchema _Slot10Offset = new(0x840EB43E45A06BF0);
     private CVsndTriggerSlotImpl? _Slot10Instance;
 
     public CVsndTriggerSlot Slot10
     {
         get
         {
-            if (_Slot10Offset == -1) _Slot10Offset = Schema.GetOffset(0x840EB43E45A06BF0);
             var instance = _Slot10Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot10Offset);
+            instance.DangerousSetHandle(_Handle + _Slot10Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot11Offset = -1;
+    private static readonly LazySchema _Slot11Offset = new(0x840EB43E46A06D83);
     private CVsndTriggerSlotImpl? _Slot11Instance;
 
     public CVsndTriggerSlot Slot11
     {
         get
         {
-            if (_Slot11Offset == -1) _Slot11Offset = Schema.GetOffset(0x840EB43E46A06D83);
             var instance = _Slot11Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot11Offset);
+            instance.DangerousSetHandle(_Handle + _Slot11Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot12Offset = -1;
+    private static readonly LazySchema _Slot12Offset = new(0x840EB43E47A06F16);
     private CVsndTriggerSlotImpl? _Slot12Instance;
 
     public CVsndTriggerSlot Slot12
     {
         get
         {
-            if (_Slot12Offset == -1) _Slot12Offset = Schema.GetOffset(0x840EB43E47A06F16);
             var instance = _Slot12Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot12Offset);
+            instance.DangerousSetHandle(_Handle + _Slot12Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot13Offset = -1;
+    private static readonly LazySchema _Slot13Offset = new(0x840EB43E48A070A9);
     private CVsndTriggerSlotImpl? _Slot13Instance;
 
     public CVsndTriggerSlot Slot13
     {
         get
         {
-            if (_Slot13Offset == -1) _Slot13Offset = Schema.GetOffset(0x840EB43E48A070A9);
             var instance = _Slot13Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot13Offset);
+            instance.DangerousSetHandle(_Handle + _Slot13Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot14Offset = -1;
+    private static readonly LazySchema _Slot14Offset = new(0x840EB43E49A0723C);
     private CVsndTriggerSlotImpl? _Slot14Instance;
 
     public CVsndTriggerSlot Slot14
     {
         get
         {
-            if (_Slot14Offset == -1) _Slot14Offset = Schema.GetOffset(0x840EB43E49A0723C);
             var instance = _Slot14Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot14Offset);
+            instance.DangerousSetHandle(_Handle + _Slot14Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot15Offset = -1;
+    private static readonly LazySchema _Slot15Offset = new(0x840EB43E4AA073CF);
     private CVsndTriggerSlotImpl? _Slot15Instance;
 
     public CVsndTriggerSlot Slot15
     {
         get
         {
-            if (_Slot15Offset == -1) _Slot15Offset = Schema.GetOffset(0x840EB43E4AA073CF);
             var instance = _Slot15Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot15Offset);
+            instance.DangerousSetHandle(_Handle + _Slot15Offset.Value);
             return instance;
         }
     }
-    private static nint _Slot16Offset = -1;
+    private static readonly LazySchema _Slot16Offset = new(0x840EB43E4BA07562);
     private CVsndTriggerSlotImpl? _Slot16Instance;
 
     public CVsndTriggerSlot Slot16
     {
         get
         {
-            if (_Slot16Offset == -1) _Slot16Offset = Schema.GetOffset(0x840EB43E4BA07562);
             var instance = _Slot16Instance ??= new CVsndTriggerSlotImpl(0);
-            instance.DangerousSetHandle(_Handle + _Slot16Offset);
+            instance.DangerousSetHandle(_Handle + _Slot16Offset.Value);
             return instance;
         }
     }

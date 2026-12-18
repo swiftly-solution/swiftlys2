@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmGraphDocTimeConditionNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocTimeConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ComparandOffset = -1;
+    private static readonly LazySchema _ComparandOffset = new(0x6CA4DF950CF10B48);
 
     public ref float Comparand
     {
         get
         {
-            if (_ComparandOffset == -1) _ComparandOffset = Schema.GetOffset(0x6CA4DF950CF10B48);
-            return ref _Handle.AsRef<float>(_ComparandOffset);
+            return ref _Handle.AsRef<float>(_ComparandOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x6CA4DF950F04B4ED);
 
     public ref CNmTimeConditionNode__ComparisonType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x6CA4DF950F04B4ED);
-            return ref _Handle.AsRef<CNmTimeConditionNode__ComparisonType_t>(_TypeOffset);
+            return ref _Handle.AsRef<CNmTimeConditionNode__ComparisonType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _OperatorOffset = -1;
+    private static readonly LazySchema _OperatorOffset = new(0x6CA4DF958ABE049D);
 
     public ref CNmTimeConditionNode__Operator_t Operator
     {
         get
         {
-            if (_OperatorOffset == -1) _OperatorOffset = Schema.GetOffset(0x6CA4DF958ABE049D);
-            return ref _Handle.AsRef<CNmTimeConditionNode__Operator_t>(_OperatorOffset);
+            return ref _Handle.AsRef<CNmTimeConditionNode__Operator_t>(_OperatorOffset.Value);
         }
     }
 

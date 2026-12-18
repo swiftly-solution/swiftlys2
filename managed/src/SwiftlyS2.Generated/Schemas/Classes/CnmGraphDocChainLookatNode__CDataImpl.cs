@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,62 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
 {
     public CnmGraphDocChainLookatNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _EndEffectorBoneNameOffset = -1;
+    private static readonly LazySchema _EndEffectorBoneNameOffset = new(0xE2360255EB49B31B);
 
     public string EndEffectorBoneName
     {
         get
         {
-            if (_EndEffectorBoneNameOffset == -1) _EndEffectorBoneNameOffset = Schema.GetOffset(0xE2360255EB49B31B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EndEffectorBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EndEffectorBoneNameOffset.Value));
         }
         set
         {
-            if (_EndEffectorBoneNameOffset == -1) _EndEffectorBoneNameOffset = Schema.GetOffset(0xE2360255EB49B31B);
-            Schema.SetCUtlString(_Handle, _EndEffectorBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EndEffectorBoneNameOffset.Value, value);
         }
     }
-    private static nint _EndEffectorForwardAxisOffset = -1;
+    private static readonly LazySchema _EndEffectorForwardAxisOffset = new(0xE2360255FB45FDBE);
 
     public ref Vector EndEffectorForwardAxis
     {
         get
         {
-            if (_EndEffectorForwardAxisOffset == -1) _EndEffectorForwardAxisOffset = Schema.GetOffset(0xE2360255FB45FDBE);
-            return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset);
+            return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset.Value);
         }
     }
-    private static nint _EndEffectorOffsetOffset = -1;
+    private static readonly LazySchema _EndEffectorOffsetOffset = new(0xE23602559CBCDDD9);
 
     public ref Vector EndEffectorOffset
     {
         get
         {
-            if (_EndEffectorOffsetOffset == -1) _EndEffectorOffsetOffset = Schema.GetOffset(0xE23602559CBCDDD9);
-            return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset.Value);
         }
     }
-    private static nint _ChainLengthOffset = -1;
+    private static readonly LazySchema _ChainLengthOffset = new(0xE2360255ACB94336);
 
     public ref byte ChainLength
     {
         get
         {
-            if (_ChainLengthOffset == -1) _ChainLengthOffset = Schema.GetOffset(0xE2360255ACB94336);
-            return ref _Handle.AsRef<byte>(_ChainLengthOffset);
+            return ref _Handle.AsRef<byte>(_ChainLengthOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xE23602556D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xE23602556D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _ChainWeightsOffset = -1;
+    private static readonly LazySchema _ChainWeightsOffset = new(0xE236025561882157);
 
     public ref CUtlVector<float> ChainWeights
     {
         get
         {
-            if (_ChainWeightsOffset == -1) _ChainWeightsOffset = Schema.GetOffset(0xE236025561882157);
-            return ref _Handle.AsRef<CUtlVector<float>>(_ChainWeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_ChainWeightsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
 {
     public PulseGraphExecutionHistoryCursorDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AncestorCursorIDsOffset = -1;
+    private static readonly LazySchema _AncestorCursorIDsOffset = new(0xC94C4C1C39FD1094);
 
     public ref CUtlVector<PulseCursorID_t> AncestorCursorIDs
     {
         get
         {
-            if (_AncestorCursorIDsOffset == -1) _AncestorCursorIDsOffset = Schema.GetOffset(0xC94C4C1C39FD1094);
-            return ref _Handle.AsRef<CUtlVector<PulseCursorID_t>>(_AncestorCursorIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<PulseCursorID_t>>(_AncestorCursorIDsOffset.Value);
         }
     }
-    private static nint _SpawnNodeIDOffset = -1;
+    private static readonly LazySchema _SpawnNodeIDOffset = new(0xC94C4C1C95FE4E15);
     private PulseDocNodeID_tImpl? _SpawnNodeIDInstance;
 
     public PulseDocNodeID_t SpawnNodeID
     {
         get
         {
-            if (_SpawnNodeIDOffset == -1) _SpawnNodeIDOffset = Schema.GetOffset(0xC94C4C1C95FE4E15);
             var instance = _SpawnNodeIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpawnNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _SpawnNodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _RetiredAtNodeIDOffset = -1;
+    private static readonly LazySchema _RetiredAtNodeIDOffset = new(0xC94C4C1C7FD10E42);
     private PulseDocNodeID_tImpl? _RetiredAtNodeIDInstance;
 
     public PulseDocNodeID_t RetiredAtNodeID
     {
         get
         {
-            if (_RetiredAtNodeIDOffset == -1) _RetiredAtNodeIDOffset = Schema.GetOffset(0xC94C4C1C7FD10E42);
             var instance = _RetiredAtNodeIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _RetiredAtNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _RetiredAtNodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _LastReferencedOffset = -1;
+    private static readonly LazySchema _LastReferencedOffset = new(0xC94C4C1C22F5B0C8);
 
     public ref float LastReferenced
     {
         get
         {
-            if (_LastReferencedOffset == -1) _LastReferencedOffset = Schema.GetOffset(0xC94C4C1C22F5B0C8);
-            return ref _Handle.AsRef<float>(_LastReferencedOffset);
+            return ref _Handle.AsRef<float>(_LastReferencedOffset.Value);
         }
     }
-    private static nint _LastValidEntryIdxOffset = -1;
+    private static readonly LazySchema _LastValidEntryIdxOffset = new(0xC94C4C1CBFAF995E);
 
     public ref int LastValidEntryIdx
     {
         get
         {
-            if (_LastValidEntryIdxOffset == -1) _LastValidEntryIdxOffset = Schema.GetOffset(0xC94C4C1CBFAF995E);
-            return ref _Handle.AsRef<int>(_LastValidEntryIdxOffset);
+            return ref _Handle.AsRef<int>(_LastValidEntryIdxOffset.Value);
         }
     }
-    private static nint _WasAnObservableComputationOffset = -1;
+    private static readonly LazySchema _WasAnObservableComputationOffset = new(0xC94C4C1C451F142F);
 
     public ref bool WasAnObservableComputation
     {
         get
         {
-            if (_WasAnObservableComputationOffset == -1) _WasAnObservableComputationOffset = Schema.GetOffset(0xC94C4C1C451F142F);
-            return ref _Handle.AsRef<bool>(_WasAnObservableComputationOffset);
+            return ref _Handle.AsRef<bool>(_WasAnObservableComputationOffset.Value);
         }
     }
 

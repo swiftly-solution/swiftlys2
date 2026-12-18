@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CTriggerTeleportImpl : CBaseTriggerImpl, CTriggerTeleport
 {
     public CTriggerTeleportImpl(nint handle) : base(handle) { }
 
-    private static nint _LandmarkOffset = -1;
+    private static readonly LazySchema _LandmarkOffset = new(0xA6381755DF022EC4);
 
     public string Landmark
     {
         get
         {
-            if (_LandmarkOffset == -1) _LandmarkOffset = Schema.GetOffset(0xA6381755DF022EC4);
-            return Schema.GetString(_Handle.Read<nint>(_LandmarkOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LandmarkOffset.Value));
         }
         set
         {
-            if (_LandmarkOffset == -1) _LandmarkOffset = Schema.GetOffset(0xA6381755DF022EC4);
-            Schema.SetString(_Handle, _LandmarkOffset, value);
+            Schema.SetString(_Handle, _LandmarkOffset.Value, value);
         }
     }
-    private static nint _UseLandmarkAnglesOffset = -1;
+    private static readonly LazySchema _UseLandmarkAnglesOffset = new(0xA638175528C3B2F4);
 
     public ref bool UseLandmarkAngles
     {
         get
         {
-            if (_UseLandmarkAnglesOffset == -1) _UseLandmarkAnglesOffset = Schema.GetOffset(0xA638175528C3B2F4);
-            return ref _Handle.AsRef<bool>(_UseLandmarkAnglesOffset);
+            return ref _Handle.AsRef<bool>(_UseLandmarkAnglesOffset.Value);
         }
     }
-    private static nint _MirrorPlayerOffset = -1;
+    private static readonly LazySchema _MirrorPlayerOffset = new(0xA638175563293A1B);
 
     public ref bool MirrorPlayer
     {
         get
         {
-            if (_MirrorPlayerOffset == -1) _MirrorPlayerOffset = Schema.GetOffset(0xA638175563293A1B);
-            return ref _Handle.AsRef<bool>(_MirrorPlayerOffset);
+            return ref _Handle.AsRef<bool>(_MirrorPlayerOffset.Value);
         }
     }
-    private static nint _CheckDestIfClearForPlayerOffset = -1;
+    private static readonly LazySchema _CheckDestIfClearForPlayerOffset = new(0xA638175514792115);
 
     public ref bool CheckDestIfClearForPlayer
     {
         get
         {
-            if (_CheckDestIfClearForPlayerOffset == -1) _CheckDestIfClearForPlayerOffset = Schema.GetOffset(0xA638175514792115);
-            return ref _Handle.AsRef<bool>(_CheckDestIfClearForPlayerOffset);
+            return ref _Handle.AsRef<bool>(_CheckDestIfClearForPlayerOffset.Value);
         }
     }
 

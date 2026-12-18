@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,40 +17,37 @@ internal partial class C_OP_RenderClientPhysicsImpulseImpl : CParticleFunctionRe
 {
     public C_OP_RenderClientPhysicsImpulseImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x618F365ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x618F365ACFC08D);
             var instance = _RadiusInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _MagnitudeOffset = -1;
+    private static readonly LazySchema _MagnitudeOffset = new(0x618F36ED0A1D8B);
     private CPerParticleFloatInputImpl? _MagnitudeInstance;
 
     public CPerParticleFloatInput Magnitude
     {
         get
         {
-            if (_MagnitudeOffset == -1) _MagnitudeOffset = Schema.GetOffset(0x618F36ED0A1D8B);
             var instance = _MagnitudeInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MagnitudeOffset);
+            instance.DangerousSetHandle(_Handle + _MagnitudeOffset.Value);
             return instance;
         }
     }
-    private static nint _SimIdFilterOffset = -1;
+    private static readonly LazySchema _SimIdFilterOffset = new(0x618F36C5FA023F);
 
     public ref int SimIdFilter
     {
         get
         {
-            if (_SimIdFilterOffset == -1) _SimIdFilterOffset = Schema.GetOffset(0x618F36C5FA023F);
-            return ref _Handle.AsRef<int>(_SimIdFilterOffset);
+            return ref _Handle.AsRef<int>(_SimIdFilterOffset.Value);
         }
     }
 

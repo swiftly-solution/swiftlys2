@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,65 +17,60 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
 {
     public C_OP_GameLiquidSpillImpl(nint handle) : base(handle) { }
 
-    private static nint _LiquidContentsFieldOffset = -1;
+    private static readonly LazySchema _LiquidContentsFieldOffset = new(0xB07185274F9A10CB);
     private CParticleCollectionFloatInputImpl? _LiquidContentsFieldInstance;
 
     public CParticleCollectionFloatInput LiquidContentsField
     {
         get
         {
-            if (_LiquidContentsFieldOffset == -1) _LiquidContentsFieldOffset = Schema.GetOffset(0xB07185274F9A10CB);
             var instance = _LiquidContentsFieldInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LiquidContentsFieldOffset);
+            instance.DangerousSetHandle(_Handle + _LiquidContentsFieldOffset.Value);
             return instance;
         }
     }
-    private static nint _ExpirationTimeOffset = -1;
+    private static readonly LazySchema _ExpirationTimeOffset = new(0xB07185272A34213F);
     private CParticleCollectionFloatInputImpl? _ExpirationTimeInstance;
 
     public CParticleCollectionFloatInput ExpirationTime
     {
         get
         {
-            if (_ExpirationTimeOffset == -1) _ExpirationTimeOffset = Schema.GetOffset(0xB07185272A34213F);
             var instance = _ExpirationTimeInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ExpirationTimeOffset);
+            instance.DangerousSetHandle(_Handle + _ExpirationTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xB07185275ACFC08D);
     private CParticleCollectionFloatInputImpl? _RadiusInstance;
 
     public CParticleCollectionFloatInput Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xB07185275ACFC08D);
             var instance = _RadiusInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _CheckExposedToSkyOffset = -1;
+    private static readonly LazySchema _CheckExposedToSkyOffset = new(0xB07185270385F99D);
 
     public ref bool CheckExposedToSky
     {
         get
         {
-            if (_CheckExposedToSkyOffset == -1) _CheckExposedToSkyOffset = Schema.GetOffset(0xB07185270385F99D);
-            return ref _Handle.AsRef<bool>(_CheckExposedToSkyOffset);
+            return ref _Handle.AsRef<bool>(_CheckExposedToSkyOffset.Value);
         }
     }
-    private static nint _AmountAttributeOffset = -1;
+    private static readonly LazySchema _AmountAttributeOffset = new(0xB071852755424147);
     private ParticleAttributeIndex_tImpl? _AmountAttributeInstance;
 
     public ParticleAttributeIndex_t AmountAttribute
     {
         get
         {
-            if (_AmountAttributeOffset == -1) _AmountAttributeOffset = Schema.GetOffset(0xB071852755424147);
             var instance = _AmountAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AmountAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _AmountAttributeOffset.Value);
             return instance;
         }
     }

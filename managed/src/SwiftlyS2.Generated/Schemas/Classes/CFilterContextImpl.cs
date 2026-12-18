@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CFilterContextImpl : CBaseFilterImpl, CFilterContext
 {
     public CFilterContextImpl(nint handle) : base(handle) { }
 
-    private static nint _FilterContextOffset = -1;
+    private static readonly LazySchema _FilterContextOffset = new(0xA9DA7EEFF90438D1);
 
     public string FilterContext
     {
         get
         {
-            if (_FilterContextOffset == -1) _FilterContextOffset = Schema.GetOffset(0xA9DA7EEFF90438D1);
-            return Schema.GetString(_Handle.Read<nint>(_FilterContextOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FilterContextOffset.Value));
         }
         set
         {
-            if (_FilterContextOffset == -1) _FilterContextOffset = Schema.GetOffset(0xA9DA7EEFF90438D1);
-            Schema.SetString(_Handle, _FilterContextOffset, value);
+            Schema.SetString(_Handle, _FilterContextOffset.Value, value);
         }
     }
 

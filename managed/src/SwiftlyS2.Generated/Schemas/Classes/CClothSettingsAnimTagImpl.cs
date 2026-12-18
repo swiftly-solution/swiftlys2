@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CClothSettingsAnimTagImpl : CAnimTagBaseImpl, CClothSetti
 {
     public CClothSettingsAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _StiffnessOffset = -1;
+    private static readonly LazySchema _StiffnessOffset = new(0xF6B586864344C684);
 
     public ref float Stiffness
     {
         get
         {
-            if (_StiffnessOffset == -1) _StiffnessOffset = Schema.GetOffset(0xF6B586864344C684);
-            return ref _Handle.AsRef<float>(_StiffnessOffset);
+            return ref _Handle.AsRef<float>(_StiffnessOffset.Value);
         }
     }
-    private static nint _EaseInOffset = -1;
+    private static readonly LazySchema _EaseInOffset = new(0xF6B586864514C026);
 
     public ref float EaseIn
     {
         get
         {
-            if (_EaseInOffset == -1) _EaseInOffset = Schema.GetOffset(0xF6B586864514C026);
-            return ref _Handle.AsRef<float>(_EaseInOffset);
+            return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static nint _EaseOutOffset = -1;
+    private static readonly LazySchema _EaseOutOffset = new(0xF6B5868646B49C07);
 
     public ref float EaseOut
     {
         get
         {
-            if (_EaseOutOffset == -1) _EaseOutOffset = Schema.GetOffset(0xF6B5868646B49C07);
-            return ref _Handle.AsRef<float>(_EaseOutOffset);
+            return ref _Handle.AsRef<float>(_EaseOutOffset.Value);
         }
     }
-    private static nint _VertexSetOffset = -1;
+    private static readonly LazySchema _VertexSetOffset = new(0xF6B586863EE1A571);
 
     public string VertexSet
     {
         get
         {
-            if (_VertexSetOffset == -1) _VertexSetOffset = Schema.GetOffset(0xF6B586863EE1A571);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VertexSetOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VertexSetOffset.Value));
         }
         set
         {
-            if (_VertexSetOffset == -1) _VertexSetOffset = Schema.GetOffset(0xF6B586863EE1A571);
-            Schema.SetCUtlString(_Handle, _VertexSetOffset, value);
+            Schema.SetCUtlString(_Handle, _VertexSetOffset.Value, value);
         }
     }
 

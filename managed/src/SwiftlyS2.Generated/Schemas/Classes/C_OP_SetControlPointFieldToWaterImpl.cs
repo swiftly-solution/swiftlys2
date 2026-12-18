@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_SetControlPointFieldToWaterImpl : CParticleFunctionP
 {
     public C_OP_SetControlPointFieldToWaterImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceCPOffset = -1;
+    private static readonly LazySchema _SourceCPOffset = new(0x77BA8CA24C01E3B7);
 
     public ref int SourceCP
     {
         get
         {
-            if (_SourceCPOffset == -1) _SourceCPOffset = Schema.GetOffset(0x77BA8CA24C01E3B7);
-            return ref _Handle.AsRef<int>(_SourceCPOffset);
+            return ref _Handle.AsRef<int>(_SourceCPOffset.Value);
         }
     }
-    private static nint _DestCPOffset = -1;
+    private static readonly LazySchema _DestCPOffset = new(0x77BA8CA2E27355DA);
 
     public ref int DestCP
     {
         get
         {
-            if (_DestCPOffset == -1) _DestCPOffset = Schema.GetOffset(0x77BA8CA2E27355DA);
-            return ref _Handle.AsRef<int>(_DestCPOffset);
+            return ref _Handle.AsRef<int>(_DestCPOffset.Value);
         }
     }
-    private static nint _CPFieldOffset = -1;
+    private static readonly LazySchema _CPFieldOffset = new(0x77BA8CA250B79876);
 
     public ref int CPField
     {
         get
         {
-            if (_CPFieldOffset == -1) _CPFieldOffset = Schema.GetOffset(0x77BA8CA250B79876);
-            return ref _Handle.AsRef<int>(_CPFieldOffset);
+            return ref _Handle.AsRef<int>(_CPFieldOffset.Value);
         }
     }
 

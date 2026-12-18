@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CStepsRemainingMetricEvaluatorImpl : CMotionMetricEvaluat
 {
     public CStepsRemainingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _FootIndicesOffset = -1;
+    private static readonly LazySchema _FootIndicesOffset = new(0xDDD8E3884C840316);
 
     public ref CUtlVector<int> FootIndices
     {
         get
         {
-            if (_FootIndicesOffset == -1) _FootIndicesOffset = Schema.GetOffset(0xDDD8E3884C840316);
-            return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset.Value);
         }
     }
-    private static nint _MinStepsRemainingOffset = -1;
+    private static readonly LazySchema _MinStepsRemainingOffset = new(0xDDD8E388382CE1FC);
 
     public ref float MinStepsRemaining
     {
         get
         {
-            if (_MinStepsRemainingOffset == -1) _MinStepsRemainingOffset = Schema.GetOffset(0xDDD8E388382CE1FC);
-            return ref _Handle.AsRef<float>(_MinStepsRemainingOffset);
+            return ref _Handle.AsRef<float>(_MinStepsRemainingOffset.Value);
         }
     }
 

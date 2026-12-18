@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,41 +17,37 @@ internal partial class CAnimGraphDoc_MotionItemGroupImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_MotionItemGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _MotionsOffset = -1;
+    private static readonly LazySchema _MotionsOffset = new(0x4F96AA46C12C855C);
 
     public ref CUtlVector<SchemaUntypedField> Motions
     {
         get
         {
-            if (_MotionsOffset == -1) _MotionsOffset = Schema.GetOffset(0x4F96AA46C12C855C);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionsOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x4F96AA464D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x4F96AA464D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x4F96AA464D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _ConditionsOffset = -1;
+    private static readonly LazySchema _ConditionsOffset = new(0x4F96AA46EDDF6757);
     private CAnimGraphDoc_ConditionContainerImpl? _ConditionsInstance;
 
     public CAnimGraphDoc_ConditionContainer Conditions
     {
         get
         {
-            if (_ConditionsOffset == -1) _ConditionsOffset = Schema.GetOffset(0x4F96AA46EDDF6757);
             var instance = _ConditionsInstance ??= new CAnimGraphDoc_ConditionContainerImpl(0);
-            instance.DangerousSetHandle(_Handle + _ConditionsOffset);
+            instance.DangerousSetHandle(_Handle + _ConditionsOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmIsExternalPoseSetNode__CDefinitionImpl : CNmBoolValueN
 {
     public CNmIsExternalPoseSetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ExternalPoseNodeIdxOffset = -1;
+    private static readonly LazySchema _ExternalPoseNodeIdxOffset = new(0xB81951058EE54182);
 
     public ref short ExternalPoseNodeIdx
     {
         get
         {
-            if (_ExternalPoseNodeIdxOffset == -1) _ExternalPoseNodeIdxOffset = Schema.GetOffset(0xB81951058EE54182);
-            return ref _Handle.AsRef<short>(_ExternalPoseNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ExternalPoseNodeIdxOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CBodyComponentBaseAnimGraphImpl : CBodyComponentSkeletonI
 {
     public CBodyComponentBaseAnimGraphImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimationControllerOffset = -1;
+    private static readonly LazySchema _AnimationControllerOffset = new(0xD004A34F552AD749);
     private CBaseAnimGraphControllerImpl? _AnimationControllerInstance;
 
     public CBaseAnimGraphController AnimationController
     {
         get
         {
-            if (_AnimationControllerOffset == -1) _AnimationControllerOffset = Schema.GetOffset(0xD004A34F552AD749);
             var instance = _AnimationControllerInstance ??= new CBaseAnimGraphControllerImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnimationControllerOffset);
+            instance.DangerousSetHandle(_Handle + _AnimationControllerOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CPulseGraphInstance_TestDomainImpl : CBasePulseGraphInsta
 {
     public CPulseGraphInstance_TestDomainImpl(nint handle) : base(handle) { }
 
-    private static nint _IsRunningUnitTestsOffset = -1;
+    private static readonly LazySchema _IsRunningUnitTestsOffset = new(0x1731648B356A8543);
 
     public ref bool IsRunningUnitTests
     {
         get
         {
-            if (_IsRunningUnitTestsOffset == -1) _IsRunningUnitTestsOffset = Schema.GetOffset(0x1731648B356A8543);
-            return ref _Handle.AsRef<bool>(_IsRunningUnitTestsOffset);
+            return ref _Handle.AsRef<bool>(_IsRunningUnitTestsOffset.Value);
         }
     }
-    private static nint _ExplicitTimeSteppingOffset = -1;
+    private static readonly LazySchema _ExplicitTimeSteppingOffset = new(0x1731648BBDBCBA9A);
 
     public ref bool ExplicitTimeStepping
     {
         get
         {
-            if (_ExplicitTimeSteppingOffset == -1) _ExplicitTimeSteppingOffset = Schema.GetOffset(0x1731648BBDBCBA9A);
-            return ref _Handle.AsRef<bool>(_ExplicitTimeSteppingOffset);
+            return ref _Handle.AsRef<bool>(_ExplicitTimeSteppingOffset.Value);
         }
     }
-    private static nint _ExpectingToDestroyWithYieldedCursorsOffset = -1;
+    private static readonly LazySchema _ExpectingToDestroyWithYieldedCursorsOffset = new(0x1731648B8134CF7A);
 
     public ref bool ExpectingToDestroyWithYieldedCursors
     {
         get
         {
-            if (_ExpectingToDestroyWithYieldedCursorsOffset == -1) _ExpectingToDestroyWithYieldedCursorsOffset = Schema.GetOffset(0x1731648B8134CF7A);
-            return ref _Handle.AsRef<bool>(_ExpectingToDestroyWithYieldedCursorsOffset);
+            return ref _Handle.AsRef<bool>(_ExpectingToDestroyWithYieldedCursorsOffset.Value);
         }
     }
-    private static nint _QuietTracepointsOffset = -1;
+    private static readonly LazySchema _QuietTracepointsOffset = new(0x1731648B8C15006B);
 
     public ref bool QuietTracepoints
     {
         get
         {
-            if (_QuietTracepointsOffset == -1) _QuietTracepointsOffset = Schema.GetOffset(0x1731648B8C15006B);
-            return ref _Handle.AsRef<bool>(_QuietTracepointsOffset);
+            return ref _Handle.AsRef<bool>(_QuietTracepointsOffset.Value);
         }
     }
-    private static nint _ExpectingCursorTerminatedDueToMaxInstructionsOffset = -1;
+    private static readonly LazySchema _ExpectingCursorTerminatedDueToMaxInstructionsOffset = new(0x1731648BF984A235);
 
     public ref bool ExpectingCursorTerminatedDueToMaxInstructions
     {
         get
         {
-            if (_ExpectingCursorTerminatedDueToMaxInstructionsOffset == -1) _ExpectingCursorTerminatedDueToMaxInstructionsOffset = Schema.GetOffset(0x1731648BF984A235);
-            return ref _Handle.AsRef<bool>(_ExpectingCursorTerminatedDueToMaxInstructionsOffset);
+            return ref _Handle.AsRef<bool>(_ExpectingCursorTerminatedDueToMaxInstructionsOffset.Value);
         }
     }
-    private static nint _CursorsTerminatedDueToMaxInstructionsOffset = -1;
+    private static readonly LazySchema _CursorsTerminatedDueToMaxInstructionsOffset = new(0x1731648B8061C3CB);
 
     public ref int CursorsTerminatedDueToMaxInstructions
     {
         get
         {
-            if (_CursorsTerminatedDueToMaxInstructionsOffset == -1) _CursorsTerminatedDueToMaxInstructionsOffset = Schema.GetOffset(0x1731648B8061C3CB);
-            return ref _Handle.AsRef<int>(_CursorsTerminatedDueToMaxInstructionsOffset);
+            return ref _Handle.AsRef<int>(_CursorsTerminatedDueToMaxInstructionsOffset.Value);
         }
     }
-    private static nint _NextValidateIndexOffset = -1;
+    private static readonly LazySchema _NextValidateIndexOffset = new(0x1731648B5AE2F20E);
 
     public ref int NextValidateIndex
     {
         get
         {
-            if (_NextValidateIndexOffset == -1) _NextValidateIndexOffset = Schema.GetOffset(0x1731648B5AE2F20E);
-            return ref _Handle.AsRef<int>(_NextValidateIndexOffset);
+            return ref _Handle.AsRef<int>(_NextValidateIndexOffset.Value);
         }
     }
-    private static nint _TracepointsOffset = -1;
+    private static readonly LazySchema _TracepointsOffset = new(0x1731648B04FCE4C9);
 
     public ref CUtlVector<CUtlString> Tracepoints
     {
         get
         {
-            if (_TracepointsOffset == -1) _TracepointsOffset = Schema.GetOffset(0x1731648B04FCE4C9);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_TracepointsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_TracepointsOffset.Value);
         }
     }
-    private static nint _TestYesOrNoPathOffset = -1;
+    private static readonly LazySchema _TestYesOrNoPathOffset = new(0x1731648B1322BA21);
 
     public ref bool TestYesOrNoPath
     {
         get
         {
-            if (_TestYesOrNoPathOffset == -1) _TestYesOrNoPathOffset = Schema.GetOffset(0x1731648B1322BA21);
-            return ref _Handle.AsRef<bool>(_TestYesOrNoPathOffset);
+            return ref _Handle.AsRef<bool>(_TestYesOrNoPathOffset.Value);
         }
     }
 

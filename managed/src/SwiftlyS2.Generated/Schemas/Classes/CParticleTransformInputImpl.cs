@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
 {
     public CParticleTransformInputImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x9DF3328C18853D59);
 
     public ref ParticleTransformType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x9DF3328C18853D59);
-            return ref _Handle.AsRef<ParticleTransformType_t>(_TypeOffset);
+            return ref _Handle.AsRef<ParticleTransformType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _NamedValueOffset = -1;
+    private static readonly LazySchema _NamedValueOffset = new(0x9DF3328CE0618727);
     private SchemaUntypedField? _NamedValueInstance;
 
     public SchemaUntypedField NamedValue
     {
         get
         {
-            if (_NamedValueOffset == -1) _NamedValueOffset = Schema.GetOffset(0x9DF3328CE0618727);
             var instance = _NamedValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NamedValueOffset);
+            instance.DangerousSetHandle(_Handle + _NamedValueOffset.Value);
             return instance;
         }
     }
-    private static nint _FollowNamedValueOffset = -1;
+    private static readonly LazySchema _FollowNamedValueOffset = new(0x9DF3328C0F6CBBBA);
 
     public ref bool FollowNamedValue
     {
         get
         {
-            if (_FollowNamedValueOffset == -1) _FollowNamedValueOffset = Schema.GetOffset(0x9DF3328C0F6CBBBA);
-            return ref _Handle.AsRef<bool>(_FollowNamedValueOffset);
+            return ref _Handle.AsRef<bool>(_FollowNamedValueOffset.Value);
         }
     }
-    private static nint _SupportsDisabledOffset = -1;
+    private static readonly LazySchema _SupportsDisabledOffset = new(0x9DF3328CCCD6A201);
 
     public ref bool SupportsDisabled
     {
         get
         {
-            if (_SupportsDisabledOffset == -1) _SupportsDisabledOffset = Schema.GetOffset(0x9DF3328CCCD6A201);
-            return ref _Handle.AsRef<bool>(_SupportsDisabledOffset);
+            return ref _Handle.AsRef<bool>(_SupportsDisabledOffset.Value);
         }
     }
-    private static nint _UseOrientationOffset = -1;
+    private static readonly LazySchema _UseOrientationOffset = new(0x9DF3328C8DAE39FE);
 
     public ref bool UseOrientation
     {
         get
         {
-            if (_UseOrientationOffset == -1) _UseOrientationOffset = Schema.GetOffset(0x9DF3328C8DAE39FE);
-            return ref _Handle.AsRef<bool>(_UseOrientationOffset);
+            return ref _Handle.AsRef<bool>(_UseOrientationOffset.Value);
         }
     }
-    private static nint _ControlPointOffset = -1;
+    private static readonly LazySchema _ControlPointOffset = new(0x9DF3328C0D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0x9DF3328C0D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static nint _ControlPointRangeMaxOffset = -1;
+    private static readonly LazySchema _ControlPointRangeMaxOffset = new(0x9DF3328CE07DB935);
 
     public ref int ControlPointRangeMax
     {
         get
         {
-            if (_ControlPointRangeMaxOffset == -1) _ControlPointRangeMaxOffset = Schema.GetOffset(0x9DF3328CE07DB935);
-            return ref _Handle.AsRef<int>(_ControlPointRangeMaxOffset);
+            return ref _Handle.AsRef<int>(_ControlPointRangeMaxOffset.Value);
         }
     }
-    private static nint _EndCPGrowthTimeOffset = -1;
+    private static readonly LazySchema _EndCPGrowthTimeOffset = new(0x9DF3328CC156B981);
 
     public ref float EndCPGrowthTime
     {
         get
         {
-            if (_EndCPGrowthTimeOffset == -1) _EndCPGrowthTimeOffset = Schema.GetOffset(0x9DF3328CC156B981);
-            return ref _Handle.AsRef<float>(_EndCPGrowthTimeOffset);
+            return ref _Handle.AsRef<float>(_EndCPGrowthTimeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class TestComponent_tImpl : SchemaClass, TestComponent_t
 {
     public TestComponent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ComponentDataOffset = -1;
+    private static readonly LazySchema _ComponentDataOffset = new(0xF9BE36BBF07BDB48);
 
     public string ComponentData
     {
         get
         {
-            if (_ComponentDataOffset == -1) _ComponentDataOffset = Schema.GetOffset(0xF9BE36BBF07BDB48);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentDataOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComponentDataOffset.Value));
         }
         set
         {
-            if (_ComponentDataOffset == -1) _ComponentDataOffset = Schema.GetOffset(0xF9BE36BBF07BDB48);
-            Schema.SetCUtlString(_Handle, _ComponentDataOffset, value);
+            Schema.SetCUtlString(_Handle, _ComponentDataOffset.Value, value);
         }
     }
 

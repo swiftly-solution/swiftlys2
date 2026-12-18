@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAssetWarningImpl : SchemaClass, CAssetWarning
 {
     public CAssetWarningImpl(nint handle) : base(handle) { }
 
-    private static nint _TitleOffset = -1;
+    private static readonly LazySchema _TitleOffset = new(0xC93C4FEA32B76A89);
 
     public ref CBufferString Title
     {
         get
         {
-            if (_TitleOffset == -1) _TitleOffset = Schema.GetOffset(0xC93C4FEA32B76A89);
-            return ref _Handle.AsRef<CBufferString>(_TitleOffset);
+            return ref _Handle.AsRef<CBufferString>(_TitleOffset.Value);
         }
     }
-    private static nint _MessageOffset = -1;
+    private static readonly LazySchema _MessageOffset = new(0xC93C4FEACBF47A64);
 
     public ref CBufferString Message
     {
         get
         {
-            if (_MessageOffset == -1) _MessageOffset = Schema.GetOffset(0xC93C4FEACBF47A64);
-            return ref _Handle.AsRef<CBufferString>(_MessageOffset);
+            return ref _Handle.AsRef<CBufferString>(_MessageOffset.Value);
         }
     }
-    private static nint _ChecksOffset = -1;
+    private static readonly LazySchema _ChecksOffset = new(0xC93C4FEA1DB01E5C);
 
     public ref CUtlVector<CAssetWarningCheck> Checks
     {
         get
         {
-            if (_ChecksOffset == -1) _ChecksOffset = Schema.GetOffset(0xC93C4FEA1DB01E5C);
-            return ref _Handle.AsRef<CUtlVector<CAssetWarningCheck>>(_ChecksOffset);
+            return ref _Handle.AsRef<CUtlVector<CAssetWarningCheck>>(_ChecksOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
 {
     public C_INIT_SetHitboxToModelImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x7129E7BA3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x7129E7BA3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _ForceInModelOffset = -1;
+    private static readonly LazySchema _ForceInModelOffset = new(0x7129E7BAA3C747AC);
 
     public ref int ForceInModel
     {
         get
         {
-            if (_ForceInModelOffset == -1) _ForceInModelOffset = Schema.GetOffset(0x7129E7BAA3C747AC);
-            return ref _Handle.AsRef<int>(_ForceInModelOffset);
+            return ref _Handle.AsRef<int>(_ForceInModelOffset.Value);
         }
     }
-    private static nint _EvenDistributionOffset = -1;
+    private static readonly LazySchema _EvenDistributionOffset = new(0x7129E7BA84932067);
 
     public ref bool EvenDistribution
     {
         get
         {
-            if (_EvenDistributionOffset == -1) _EvenDistributionOffset = Schema.GetOffset(0x7129E7BA84932067);
-            return ref _Handle.AsRef<bool>(_EvenDistributionOffset);
+            return ref _Handle.AsRef<bool>(_EvenDistributionOffset.Value);
         }
     }
-    private static nint _DesiredHitboxOffset = -1;
+    private static readonly LazySchema _DesiredHitboxOffset = new(0x7129E7BAFD09531B);
 
     public ref int DesiredHitbox
     {
         get
         {
-            if (_DesiredHitboxOffset == -1) _DesiredHitboxOffset = Schema.GetOffset(0x7129E7BAFD09531B);
-            return ref _Handle.AsRef<int>(_DesiredHitboxOffset);
+            return ref _Handle.AsRef<int>(_DesiredHitboxOffset.Value);
         }
     }
-    private static nint _HitBoxScaleOffset = -1;
+    private static readonly LazySchema _HitBoxScaleOffset = new(0x7129E7BA58EE3FB7);
     private CParticleCollectionVecInputImpl? _HitBoxScaleInstance;
 
     public CParticleCollectionVecInput HitBoxScale
     {
         get
         {
-            if (_HitBoxScaleOffset == -1) _HitBoxScaleOffset = Schema.GetOffset(0x7129E7BA58EE3FB7);
             var instance = _HitBoxScaleInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _HitBoxScaleOffset);
+            instance.DangerousSetHandle(_Handle + _HitBoxScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _DirectionBiasOffset = -1;
+    private static readonly LazySchema _DirectionBiasOffset = new(0x7129E7BA5A1697CF);
 
     public ref Vector DirectionBias
     {
         get
         {
-            if (_DirectionBiasOffset == -1) _DirectionBiasOffset = Schema.GetOffset(0x7129E7BA5A1697CF);
-            return ref _Handle.AsRef<Vector>(_DirectionBiasOffset);
+            return ref _Handle.AsRef<Vector>(_DirectionBiasOffset.Value);
         }
     }
-    private static nint _MaintainHitboxOffset = -1;
+    private static readonly LazySchema _MaintainHitboxOffset = new(0x7129E7BAF2061926);
 
     public ref bool MaintainHitbox
     {
         get
         {
-            if (_MaintainHitboxOffset == -1) _MaintainHitboxOffset = Schema.GetOffset(0x7129E7BAF2061926);
-            return ref _Handle.AsRef<bool>(_MaintainHitboxOffset);
+            return ref _Handle.AsRef<bool>(_MaintainHitboxOffset.Value);
         }
     }
-    private static nint _UseBonesOffset = -1;
+    private static readonly LazySchema _UseBonesOffset = new(0x7129E7BA10D1938B);
 
     public ref bool UseBones
     {
         get
         {
-            if (_UseBonesOffset == -1) _UseBonesOffset = Schema.GetOffset(0x7129E7BA10D1938B);
-            return ref _Handle.AsRef<bool>(_UseBonesOffset);
+            return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static nint _HitboxSetNameOffset = -1;
+    private static readonly LazySchema _HitboxSetNameOffset = new(0x7129E7BA6A21BB0E);
 
     public string HitboxSetName
     {
         get
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x7129E7BA6A21BB0E);
-            return Schema.GetString(_Handle + _HitboxSetNameOffset);
+            return Schema.GetString(_Handle + _HitboxSetNameOffset.Value);
         }
         set
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x7129E7BA6A21BB0E);
-            Schema.SetFixedString(_Handle, _HitboxSetNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static nint _ShellSizeOffset = -1;
+    private static readonly LazySchema _ShellSizeOffset = new(0x7129E7BA04D01B22);
     private CParticleCollectionFloatInputImpl? _ShellSizeInstance;
 
     public CParticleCollectionFloatInput ShellSize
     {
         get
         {
-            if (_ShellSizeOffset == -1) _ShellSizeOffset = Schema.GetOffset(0x7129E7BA04D01B22);
             var instance = _ShellSizeInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ShellSizeOffset);
+            instance.DangerousSetHandle(_Handle + _ShellSizeOffset.Value);
             return instance;
         }
     }

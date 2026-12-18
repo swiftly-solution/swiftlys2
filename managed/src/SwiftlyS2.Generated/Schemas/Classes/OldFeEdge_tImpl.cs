@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,132 +17,120 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
 {
     public OldFeEdge_tImpl(nint handle) : base(handle) { }
 
-    private static nint _KOffset = -1;
+    private static readonly LazySchema _KOffset = new(0xBAF074C17C12054C);
     private SchemaFixedArray<float>? _KInstance;
 
     public ISchemaFixedArray<float> K
     {
         get
         {
-            if (_KOffset == -1) _KOffset = Schema.GetOffset(0xBAF074C17C12054C);
             var instance = _KInstance ??= new SchemaFixedArray<float>(0, 0xBAF074C17C12054C, 3, 4, 4);
-            instance.DangerousSetHandle(_Handle + _KOffset);
+            instance.DangerousSetHandle(_Handle + _KOffset.Value);
             return instance;
         }
     }
-    private static nint _InvAOffset = -1;
+    private static readonly LazySchema _InvAOffset = new(0xBAF074C1518D5F7B);
 
     public ref float InvA
     {
         get
         {
-            if (_InvAOffset == -1) _InvAOffset = Schema.GetOffset(0xBAF074C1518D5F7B);
-            return ref _Handle.AsRef<float>(_InvAOffset);
+            return ref _Handle.AsRef<float>(_InvAOffset.Value);
         }
     }
-    private static nint _TOffset = -1;
+    private static readonly LazySchema _TOffset = new(0xBAF074C1F10C3DA3);
 
     public ref float T
     {
         get
         {
-            if (_TOffset == -1) _TOffset = Schema.GetOffset(0xBAF074C1F10C3DA3);
-            return ref _Handle.AsRef<float>(_TOffset);
+            return ref _Handle.AsRef<float>(_TOffset.Value);
         }
     }
-    private static nint _ThetaRelaxedOffset = -1;
+    private static readonly LazySchema _ThetaRelaxedOffset = new(0xBAF074C14C35B770);
 
     public ref float ThetaRelaxed
     {
         get
         {
-            if (_ThetaRelaxedOffset == -1) _ThetaRelaxedOffset = Schema.GetOffset(0xBAF074C14C35B770);
-            return ref _Handle.AsRef<float>(_ThetaRelaxedOffset);
+            return ref _Handle.AsRef<float>(_ThetaRelaxedOffset.Value);
         }
     }
-    private static nint _ThetaFactorOffset = -1;
+    private static readonly LazySchema _ThetaFactorOffset = new(0xBAF074C165B8FFDA);
 
     public ref float ThetaFactor
     {
         get
         {
-            if (_ThetaFactorOffset == -1) _ThetaFactorOffset = Schema.GetOffset(0xBAF074C165B8FFDA);
-            return ref _Handle.AsRef<float>(_ThetaFactorOffset);
+            return ref _Handle.AsRef<float>(_ThetaFactorOffset.Value);
         }
     }
-    private static nint _C01Offset = -1;
+    private static readonly LazySchema _C01Offset = new(0xBAF074C13DE93555);
 
     public ref float C01
     {
         get
         {
-            if (_C01Offset == -1) _C01Offset = Schema.GetOffset(0xBAF074C13DE93555);
-            return ref _Handle.AsRef<float>(_C01Offset);
+            return ref _Handle.AsRef<float>(_C01Offset.Value);
         }
     }
-    private static nint _C02Offset = -1;
+    private static readonly LazySchema _C02Offset = new(0xBAF074C13AE9309C);
 
     public ref float C02
     {
         get
         {
-            if (_C02Offset == -1) _C02Offset = Schema.GetOffset(0xBAF074C13AE9309C);
-            return ref _Handle.AsRef<float>(_C02Offset);
+            return ref _Handle.AsRef<float>(_C02Offset.Value);
         }
     }
-    private static nint _C03Offset = -1;
+    private static readonly LazySchema _C03Offset = new(0xBAF074C13BE9322F);
 
     public ref float C03
     {
         get
         {
-            if (_C03Offset == -1) _C03Offset = Schema.GetOffset(0xBAF074C13BE9322F);
-            return ref _Handle.AsRef<float>(_C03Offset);
+            return ref _Handle.AsRef<float>(_C03Offset.Value);
         }
     }
-    private static nint _C04Offset = -1;
+    private static readonly LazySchema _C04Offset = new(0xBAF074C138E92D76);
 
     public ref float C04
     {
         get
         {
-            if (_C04Offset == -1) _C04Offset = Schema.GetOffset(0xBAF074C138E92D76);
-            return ref _Handle.AsRef<float>(_C04Offset);
+            return ref _Handle.AsRef<float>(_C04Offset.Value);
         }
     }
-    private static nint _AxialModelDistOffset = -1;
+    private static readonly LazySchema _AxialModelDistOffset = new(0xBAF074C1E53980E9);
 
     public ref float AxialModelDist
     {
         get
         {
-            if (_AxialModelDistOffset == -1) _AxialModelDistOffset = Schema.GetOffset(0xBAF074C1E53980E9);
-            return ref _Handle.AsRef<float>(_AxialModelDistOffset);
+            return ref _Handle.AsRef<float>(_AxialModelDistOffset.Value);
         }
     }
-    private static nint _AxialModelWeightsOffset = -1;
+    private static readonly LazySchema _AxialModelWeightsOffset = new(0xBAF074C1D9CDB73E);
     private SchemaFixedArray<float>? _AxialModelWeightsInstance;
 
     public ISchemaFixedArray<float> AxialModelWeights
     {
         get
         {
-            if (_AxialModelWeightsOffset == -1) _AxialModelWeightsOffset = Schema.GetOffset(0xBAF074C1D9CDB73E);
             var instance = _AxialModelWeightsInstance ??= new SchemaFixedArray<float>(0, 0xBAF074C1D9CDB73E, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _AxialModelWeightsOffset);
+            instance.DangerousSetHandle(_Handle + _AxialModelWeightsOffset.Value);
             return instance;
         }
     }
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0xBAF074C1F6FB9B19);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xBAF074C1F6FB9B19);
             var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xBAF074C1F6FB9B19, 4, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }

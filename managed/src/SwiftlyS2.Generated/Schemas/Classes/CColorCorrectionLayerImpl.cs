@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,45 @@ internal partial class CColorCorrectionLayerImpl : SchemaClass, CColorCorrection
 {
     public CColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x56C7CEA4D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x56C7CEA4D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x56C7CEA4D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _OpacityPercentOffset = -1;
+    private static readonly LazySchema _OpacityPercentOffset = new(0x56C7CEA79B5A93B);
 
     public ref int OpacityPercent
     {
         get
         {
-            if (_OpacityPercentOffset == -1) _OpacityPercentOffset = Schema.GetOffset(0x56C7CEA79B5A93B);
-            return ref _Handle.AsRef<int>(_OpacityPercentOffset);
+            return ref _Handle.AsRef<int>(_OpacityPercentOffset.Value);
         }
     }
-    private static nint _VisibleOffset = -1;
+    private static readonly LazySchema _VisibleOffset = new(0x56C7CEA73EEB681);
 
     public ref bool Visible
     {
         get
         {
-            if (_VisibleOffset == -1) _VisibleOffset = Schema.GetOffset(0x56C7CEA73EEB681);
-            return ref _Handle.AsRef<bool>(_VisibleOffset);
+            return ref _Handle.AsRef<bool>(_VisibleOffset.Value);
         }
     }
-    private static nint _LayerMaskOffset = -1;
+    private static readonly LazySchema _LayerMaskOffset = new(0x56C7CEADE43E2B8);
     private CLayerMaskImpl? _LayerMaskInstance;
 
     public CLayerMask? LayerMask
     {
         get
         {
-            if (_LayerMaskOffset == -1) _LayerMaskOffset = Schema.GetOffset(0x56C7CEADE43E2B8);
-            var ptr = _Handle.Read<nint>(_LayerMaskOffset);
+            var ptr = _Handle.Read<nint>(_LayerMaskOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _LayerMaskInstance ??= new CLayerMaskImpl(0);
             instance.DangerousSetHandle(ptr);

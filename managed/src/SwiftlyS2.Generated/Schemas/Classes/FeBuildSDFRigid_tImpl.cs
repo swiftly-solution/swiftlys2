@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FeBuildSDFRigid_tImpl : FeSDFRigid_tImpl, FeBuildSDFRigid
 {
     public FeBuildSDFRigid_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PriorityOffset = -1;
+    private static readonly LazySchema _PriorityOffset = new(0x8C389301E7EFB335);
 
     public ref int Priority
     {
         get
         {
-            if (_PriorityOffset == -1) _PriorityOffset = Schema.GetOffset(0x8C389301E7EFB335);
-            return ref _Handle.AsRef<int>(_PriorityOffset);
+            return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static nint _VertexMapHashOffset = -1;
+    private static readonly LazySchema _VertexMapHashOffset = new(0x8C38930106BCA0A3);
 
     public ref uint VertexMapHash
     {
         get
         {
-            if (_VertexMapHashOffset == -1) _VertexMapHashOffset = Schema.GetOffset(0x8C38930106BCA0A3);
-            return ref _Handle.AsRef<uint>(_VertexMapHashOffset);
+            return ref _Handle.AsRef<uint>(_VertexMapHashOffset.Value);
         }
     }
-    private static nint _AntitunnelGroupBitsOffset = -1;
+    private static readonly LazySchema _AntitunnelGroupBitsOffset = new(0x8C389301A5C6E91A);
 
     public ref uint AntitunnelGroupBits
     {
         get
         {
-            if (_AntitunnelGroupBitsOffset == -1) _AntitunnelGroupBitsOffset = Schema.GetOffset(0x8C389301A5C6E91A);
-            return ref _Handle.AsRef<uint>(_AntitunnelGroupBitsOffset);
+            return ref _Handle.AsRef<uint>(_AntitunnelGroupBitsOffset.Value);
         }
     }
 

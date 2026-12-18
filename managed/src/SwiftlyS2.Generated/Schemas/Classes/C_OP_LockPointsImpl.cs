@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_LockPointsImpl(nint handle) : base(handle) { }
 
-    private static nint _MinColOffset = -1;
+    private static readonly LazySchema _MinColOffset = new(0x68C45815E41E1FFB);
 
     public ref int MinCol
     {
         get
         {
-            if (_MinColOffset == -1) _MinColOffset = Schema.GetOffset(0x68C45815E41E1FFB);
-            return ref _Handle.AsRef<int>(_MinColOffset);
+            return ref _Handle.AsRef<int>(_MinColOffset.Value);
         }
     }
-    private static nint _MaxColOffset = -1;
+    private static readonly LazySchema _MaxColOffset = new(0x68C45815EC9939A1);
 
     public ref int MaxCol
     {
         get
         {
-            if (_MaxColOffset == -1) _MaxColOffset = Schema.GetOffset(0x68C45815EC9939A1);
-            return ref _Handle.AsRef<int>(_MaxColOffset);
+            return ref _Handle.AsRef<int>(_MaxColOffset.Value);
         }
     }
-    private static nint _MinRowOffset = -1;
+    private static readonly LazySchema _MinRowOffset = new(0x68C45815199E3CF1);
 
     public ref int MinRow
     {
         get
         {
-            if (_MinRowOffset == -1) _MinRowOffset = Schema.GetOffset(0x68C45815199E3CF1);
-            return ref _Handle.AsRef<int>(_MinRowOffset);
+            return ref _Handle.AsRef<int>(_MinRowOffset.Value);
         }
     }
-    private static nint _MaxRowOffset = -1;
+    private static readonly LazySchema _MaxRowOffset = new(0x68C458157E297EEB);
 
     public ref int MaxRow
     {
         get
         {
-            if (_MaxRowOffset == -1) _MaxRowOffset = Schema.GetOffset(0x68C458157E297EEB);
-            return ref _Handle.AsRef<int>(_MaxRowOffset);
+            return ref _Handle.AsRef<int>(_MaxRowOffset.Value);
         }
     }
-    private static nint _ControlPointOffset = -1;
+    private static readonly LazySchema _ControlPointOffset = new(0x68C458150D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0x68C458150D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static nint _BlendValueOffset = -1;
+    private static readonly LazySchema _BlendValueOffset = new(0x68C45815E14CD067);
 
     public ref float BlendValue
     {
         get
         {
-            if (_BlendValueOffset == -1) _BlendValueOffset = Schema.GetOffset(0x68C45815E14CD067);
-            return ref _Handle.AsRef<float>(_BlendValueOffset);
+            return ref _Handle.AsRef<float>(_BlendValueOffset.Value);
         }
     }
 

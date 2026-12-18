@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAnimGraphDoc_NodeManagerImpl : SchemaClass, CAnimGraphDo
 {
     public CAnimGraphDoc_NodeManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _NodesOffset = -1;
+    private static readonly LazySchema _NodesOffset = new(0x925D90D5780F027A);
     private SchemaUntypedField? _NodesInstance;
 
     public SchemaUntypedField Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0x925D90D5780F027A);
             var instance = _NodesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NodesOffset);
+            instance.DangerousSetHandle(_Handle + _NodesOffset.Value);
             return instance;
         }
     }

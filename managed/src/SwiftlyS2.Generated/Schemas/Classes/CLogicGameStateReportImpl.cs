@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CLogicGameStateReportImpl : CBaseEntityImpl, CLogicGameSt
 {
     public CLogicGameStateReportImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0xC21D32F93A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xC21D32F93A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
 

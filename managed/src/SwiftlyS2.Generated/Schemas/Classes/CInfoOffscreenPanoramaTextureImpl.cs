@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,144 +17,128 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
 {
     public CInfoOffscreenPanoramaTextureImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x584660AF3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x584660AF3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _EnableMipGenOffset = -1;
+    private static readonly LazySchema _EnableMipGenOffset = new(0x584660AF87DE47EA);
 
     public ref bool EnableMipGen
     {
         get
         {
-            if (_EnableMipGenOffset == -1) _EnableMipGenOffset = Schema.GetOffset(0x584660AF87DE47EA);
-            return ref _Handle.AsRef<bool>(_EnableMipGenOffset);
+            return ref _Handle.AsRef<bool>(_EnableMipGenOffset.Value);
         }
     }
-    private static nint _ResolutionXOffset = -1;
+    private static readonly LazySchema _ResolutionXOffset = new(0x584660AF6C22DC51);
 
     public ref int ResolutionX
     {
         get
         {
-            if (_ResolutionXOffset == -1) _ResolutionXOffset = Schema.GetOffset(0x584660AF6C22DC51);
-            return ref _Handle.AsRef<int>(_ResolutionXOffset);
+            return ref _Handle.AsRef<int>(_ResolutionXOffset.Value);
         }
     }
-    private static nint _ResolutionYOffset = -1;
+    private static readonly LazySchema _ResolutionYOffset = new(0x584660AF6B22DABE);
 
     public ref int ResolutionY
     {
         get
         {
-            if (_ResolutionYOffset == -1) _ResolutionYOffset = Schema.GetOffset(0x584660AF6B22DABE);
-            return ref _Handle.AsRef<int>(_ResolutionYOffset);
+            return ref _Handle.AsRef<int>(_ResolutionYOffset.Value);
         }
     }
-    private static nint _PanelTypeOffset = -1;
+    private static readonly LazySchema _PanelTypeOffset = new(0x584660AFE57D8536);
 
     public string PanelType
     {
         get
         {
-            if (_PanelTypeOffset == -1) _PanelTypeOffset = Schema.GetOffset(0x584660AFE57D8536);
-            return Schema.GetString(_Handle.Read<nint>(_PanelTypeOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PanelTypeOffset.Value));
         }
         set
         {
-            if (_PanelTypeOffset == -1) _PanelTypeOffset = Schema.GetOffset(0x584660AFE57D8536);
-            Schema.SetString(_Handle, _PanelTypeOffset, value);
+            Schema.SetString(_Handle, _PanelTypeOffset.Value, value);
         }
     }
-    private static nint _LayoutFileNameOffset = -1;
+    private static readonly LazySchema _LayoutFileNameOffset = new(0x584660AF5D1172FB);
 
     public string LayoutFileName
     {
         get
         {
-            if (_LayoutFileNameOffset == -1) _LayoutFileNameOffset = Schema.GetOffset(0x584660AF5D1172FB);
-            return Schema.GetString(_Handle.Read<nint>(_LayoutFileNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LayoutFileNameOffset.Value));
         }
         set
         {
-            if (_LayoutFileNameOffset == -1) _LayoutFileNameOffset = Schema.GetOffset(0x584660AF5D1172FB);
-            Schema.SetString(_Handle, _LayoutFileNameOffset, value);
+            Schema.SetString(_Handle, _LayoutFileNameOffset.Value, value);
         }
     }
-    private static nint _RenderAttrNameOffset = -1;
+    private static readonly LazySchema _RenderAttrNameOffset = new(0x584660AFE624CDC1);
 
     public string RenderAttrName
     {
         get
         {
-            if (_RenderAttrNameOffset == -1) _RenderAttrNameOffset = Schema.GetOffset(0x584660AFE624CDC1);
-            return Schema.GetString(_Handle.Read<nint>(_RenderAttrNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_RenderAttrNameOffset.Value));
         }
         set
         {
-            if (_RenderAttrNameOffset == -1) _RenderAttrNameOffset = Schema.GetOffset(0x584660AFE624CDC1);
-            Schema.SetString(_Handle, _RenderAttrNameOffset, value);
+            Schema.SetString(_Handle, _RenderAttrNameOffset.Value, value);
         }
     }
-    private static nint _TargetEntitiesOffset = -1;
+    private static readonly LazySchema _TargetEntitiesOffset = new(0x584660AFA0100A93);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> TargetEntities
     {
         get
         {
-            if (_TargetEntitiesOffset == -1) _TargetEntitiesOffset = Schema.GetOffset(0x584660AFA0100A93);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_TargetEntitiesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_TargetEntitiesOffset.Value);
         }
     }
-    private static nint _TargetChangeCountOffset = -1;
+    private static readonly LazySchema _TargetChangeCountOffset = new(0x584660AF309CAEAB);
 
     public ref int TargetChangeCount
     {
         get
         {
-            if (_TargetChangeCountOffset == -1) _TargetChangeCountOffset = Schema.GetOffset(0x584660AF309CAEAB);
-            return ref _Handle.AsRef<int>(_TargetChangeCountOffset);
+            return ref _Handle.AsRef<int>(_TargetChangeCountOffset.Value);
         }
     }
-    private static nint _CSSClassesOffset = -1;
+    private static readonly LazySchema _CSSClassesOffset = new(0x584660AFCB74D1DC);
 
     public ref CUtlVector<SchemaUntypedField> CSSClasses
     {
         get
         {
-            if (_CSSClassesOffset == -1) _CSSClassesOffset = Schema.GetOffset(0x584660AFCB74D1DC);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_CSSClassesOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_CSSClassesOffset.Value);
         }
     }
-    private static nint _TargetsNameOffset = -1;
+    private static readonly LazySchema _TargetsNameOffset = new(0x584660AF82C9ED45);
 
     public string TargetsName
     {
         get
         {
-            if (_TargetsNameOffset == -1) _TargetsNameOffset = Schema.GetOffset(0x584660AF82C9ED45);
-            return Schema.GetString(_Handle.Read<nint>(_TargetsNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetsNameOffset.Value));
         }
         set
         {
-            if (_TargetsNameOffset == -1) _TargetsNameOffset = Schema.GetOffset(0x584660AF82C9ED45);
-            Schema.SetString(_Handle, _TargetsNameOffset, value);
+            Schema.SetString(_Handle, _TargetsNameOffset.Value, value);
         }
     }
-    private static nint _AdditionalTargetEntitiesOffset = -1;
+    private static readonly LazySchema _AdditionalTargetEntitiesOffset = new(0x584660AFD38E792A);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> AdditionalTargetEntities
     {
         get
         {
-            if (_AdditionalTargetEntitiesOffset == -1) _AdditionalTargetEntitiesOffset = Schema.GetOffset(0x584660AFD38E792A);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_AdditionalTargetEntitiesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_AdditionalTargetEntitiesOffset.Value);
         }
     }
 

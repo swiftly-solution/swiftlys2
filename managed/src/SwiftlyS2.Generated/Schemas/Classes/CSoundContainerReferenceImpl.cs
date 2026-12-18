@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,45 @@ internal partial class CSoundContainerReferenceImpl : SchemaClass, CSoundContain
 {
     public CSoundContainerReferenceImpl(nint handle) : base(handle) { }
 
-    private static nint _NamespaceOffset = -1;
+    private static readonly LazySchema _NamespaceOffset = new(0x4663CCA16245CFC0);
 
     public string Namespace
     {
         get
         {
-            if (_NamespaceOffset == -1) _NamespaceOffset = Schema.GetOffset(0x4663CCA16245CFC0);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NamespaceOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NamespaceOffset.Value));
         }
         set
         {
-            if (_NamespaceOffset == -1) _NamespaceOffset = Schema.GetOffset(0x4663CCA16245CFC0);
-            Schema.SetCUtlString(_Handle, _NamespaceOffset, value);
+            Schema.SetCUtlString(_Handle, _NamespaceOffset.Value, value);
         }
     }
-    private static nint _UseReferenceOffset = -1;
+    private static readonly LazySchema _UseReferenceOffset = new(0x4663CCA145BCD5C9);
 
     public ref bool UseReference
     {
         get
         {
-            if (_UseReferenceOffset == -1) _UseReferenceOffset = Schema.GetOffset(0x4663CCA145BCD5C9);
-            return ref _Handle.AsRef<bool>(_UseReferenceOffset);
+            return ref _Handle.AsRef<bool>(_UseReferenceOffset.Value);
         }
     }
-    private static nint _SoundOffset = -1;
+    private static readonly LazySchema _SoundOffset = new(0x4663CCA14E1C4FB4);
 
     public ref CStrongHandle<InfoForResourceTypeCVoiceContainerBase> Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0x4663CCA14E1C4FB4);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SoundOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SoundOffset.Value);
         }
     }
-    private static nint _Sound1Offset = -1;
+    private static readonly LazySchema _Sound1Offset = new(0x4663CCA13D8D58B6);
     private CVoiceContainerBaseImpl? _Sound1Instance;
 
     public CVoiceContainerBase? Sound1
     {
         get
         {
-            if (_Sound1Offset == -1) _Sound1Offset = Schema.GetOffset(0x4663CCA13D8D58B6);
-            var ptr = _Handle.Read<nint>(_Sound1Offset);
+            var ptr = _Handle.Read<nint>(_Sound1Offset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _Sound1Instance ??= new CVoiceContainerBaseImpl(0);
             instance.DangerousSetHandle(ptr);

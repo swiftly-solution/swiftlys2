@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CHitboxComponentImpl : CEntityComponentImpl, CHitboxCompo
 {
     public CHitboxComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _BoundsExpandRadiusOffset = -1;
+    private static readonly LazySchema _BoundsExpandRadiusOffset = new(0x8148DEC366FA148C);
 
     public ref float BoundsExpandRadius
     {
         get
         {
-            if (_BoundsExpandRadiusOffset == -1) _BoundsExpandRadiusOffset = Schema.GetOffset(0x8148DEC366FA148C);
-            return ref _Handle.AsRef<float>(_BoundsExpandRadiusOffset);
+            return ref _Handle.AsRef<float>(_BoundsExpandRadiusOffset.Value);
         }
     }
 

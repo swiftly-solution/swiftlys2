@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,102 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
 {
     public PermModelInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x1B48585FCE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x1B48585FCE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _HullMinOffset = -1;
+    private static readonly LazySchema _HullMinOffset = new(0x1B48585FAC1193D6);
 
     public ref Vector HullMin
     {
         get
         {
-            if (_HullMinOffset == -1) _HullMinOffset = Schema.GetOffset(0x1B48585FAC1193D6);
-            return ref _Handle.AsRef<Vector>(_HullMinOffset);
+            return ref _Handle.AsRef<Vector>(_HullMinOffset.Value);
         }
     }
-    private static nint _HullMaxOffset = -1;
+    private static readonly LazySchema _HullMaxOffset = new(0x1B48585F9E269884);
 
     public ref Vector HullMax
     {
         get
         {
-            if (_HullMaxOffset == -1) _HullMaxOffset = Schema.GetOffset(0x1B48585F9E269884);
-            return ref _Handle.AsRef<Vector>(_HullMaxOffset);
+            return ref _Handle.AsRef<Vector>(_HullMaxOffset.Value);
         }
     }
-    private static nint _ViewMinOffset = -1;
+    private static readonly LazySchema _ViewMinOffset = new(0x1B48585F22A936E8);
 
     public ref Vector ViewMin
     {
         get
         {
-            if (_ViewMinOffset == -1) _ViewMinOffset = Schema.GetOffset(0x1B48585F22A936E8);
-            return ref _Handle.AsRef<Vector>(_ViewMinOffset);
+            return ref _Handle.AsRef<Vector>(_ViewMinOffset.Value);
         }
     }
-    private static nint _ViewMaxOffset = -1;
+    private static readonly LazySchema _ViewMaxOffset = new(0x1B48585F18BCAEE2);
 
     public ref Vector ViewMax
     {
         get
         {
-            if (_ViewMaxOffset == -1) _ViewMaxOffset = Schema.GetOffset(0x1B48585F18BCAEE2);
-            return ref _Handle.AsRef<Vector>(_ViewMaxOffset);
+            return ref _Handle.AsRef<Vector>(_ViewMaxOffset.Value);
         }
     }
-    private static nint _MassOffset = -1;
+    private static readonly LazySchema _MassOffset = new(0x1B48585FCD83D263);
 
     public ref float Mass
     {
         get
         {
-            if (_MassOffset == -1) _MassOffset = Schema.GetOffset(0x1B48585FCD83D263);
-            return ref _Handle.AsRef<float>(_MassOffset);
+            return ref _Handle.AsRef<float>(_MassOffset.Value);
         }
     }
-    private static nint _EyePositionOffset = -1;
+    private static readonly LazySchema _EyePositionOffset = new(0x1B48585FA0F51EB1);
 
     public ref Vector EyePosition
     {
         get
         {
-            if (_EyePositionOffset == -1) _EyePositionOffset = Schema.GetOffset(0x1B48585FA0F51EB1);
-            return ref _Handle.AsRef<Vector>(_EyePositionOffset);
+            return ref _Handle.AsRef<Vector>(_EyePositionOffset.Value);
         }
     }
-    private static nint _MaxEyeDeflectionOffset = -1;
+    private static readonly LazySchema _MaxEyeDeflectionOffset = new(0x1B48585F1C6CE157);
 
     public ref float MaxEyeDeflection
     {
         get
         {
-            if (_MaxEyeDeflectionOffset == -1) _MaxEyeDeflectionOffset = Schema.GetOffset(0x1B48585F1C6CE157);
-            return ref _Handle.AsRef<float>(_MaxEyeDeflectionOffset);
+            return ref _Handle.AsRef<float>(_MaxEyeDeflectionOffset.Value);
         }
     }
-    private static nint _SurfacePropertyOffset = -1;
+    private static readonly LazySchema _SurfacePropertyOffset = new(0x1B48585F1A25534C);
 
     public string SurfaceProperty
     {
         get
         {
-            if (_SurfacePropertyOffset == -1) _SurfacePropertyOffset = Schema.GetOffset(0x1B48585F1A25534C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SurfacePropertyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SurfacePropertyOffset.Value));
         }
         set
         {
-            if (_SurfacePropertyOffset == -1) _SurfacePropertyOffset = Schema.GetOffset(0x1B48585F1A25534C);
-            Schema.SetCUtlString(_Handle, _SurfacePropertyOffset, value);
+            Schema.SetCUtlString(_Handle, _SurfacePropertyOffset.Value, value);
         }
     }
-    private static nint _KeyValueTextOffset = -1;
+    private static readonly LazySchema _KeyValueTextOffset = new(0x1B48585F2156929E);
 
     public string KeyValueText
     {
         get
         {
-            if (_KeyValueTextOffset == -1) _KeyValueTextOffset = Schema.GetOffset(0x1B48585F2156929E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_KeyValueTextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_KeyValueTextOffset.Value));
         }
         set
         {
-            if (_KeyValueTextOffset == -1) _KeyValueTextOffset = Schema.GetOffset(0x1B48585F2156929E);
-            Schema.SetCUtlString(_Handle, _KeyValueTextOffset, value);
+            Schema.SetCUtlString(_Handle, _KeyValueTextOffset.Value, value);
         }
     }
 

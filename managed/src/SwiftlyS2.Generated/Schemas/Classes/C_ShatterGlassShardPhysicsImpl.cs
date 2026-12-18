@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_ShatterGlassShardPhysicsImpl : C_BaseModelEntityImpl, C
 {
     public C_ShatterGlassShardPhysicsImpl(nint handle) : base(handle) { }
 
-    private static nint _ShardDescOffset = -1;
+    private static readonly LazySchema _ShardDescOffset = new(0xD88BCB992CBF17C6);
     private shard_model_desc_tImpl? _ShardDescInstance;
 
     public shard_model_desc_t ShardDesc
     {
         get
         {
-            if (_ShardDescOffset == -1) _ShardDescOffset = Schema.GetOffset(0xD88BCB992CBF17C6);
             var instance = _ShardDescInstance ??= new shard_model_desc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ShardDescOffset);
+            instance.DangerousSetHandle(_Handle + _ShardDescOffset.Value);
             return instance;
         }
     }

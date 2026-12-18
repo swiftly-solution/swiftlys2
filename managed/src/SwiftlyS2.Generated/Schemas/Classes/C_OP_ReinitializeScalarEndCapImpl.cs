@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_OP_ReinitializeScalarEndCapImpl : CParticleFunctionOper
 {
     public C_OP_ReinitializeScalarEndCapImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0xC52E8D41E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xC52E8D41E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0xC52E8D415F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0xC52E8D415F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0xC52E8D4151A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0xC52E8D4151A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
 

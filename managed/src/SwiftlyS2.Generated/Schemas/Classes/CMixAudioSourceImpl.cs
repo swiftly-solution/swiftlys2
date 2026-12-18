@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CMixAudioSourceImpl : CMixPropertyBaseImpl, CMixAudioSour
 {
     public CMixAudioSourceImpl(nint handle) : base(handle) { }
 
-    private static nint _KvContainerOffset = -1;
+    private static readonly LazySchema _KvContainerOffset = new(0x7573D7ABE436AC5B);
     private SchemaUntypedField? _KvContainerInstance;
 
     public SchemaUntypedField KvContainer
     {
         get
         {
-            if (_KvContainerOffset == -1) _KvContainerOffset = Schema.GetOffset(0x7573D7ABE436AC5B);
             var instance = _KvContainerInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _KvContainerOffset);
+            instance.DangerousSetHandle(_Handle + _KvContainerOffset.Value);
             return instance;
         }
     }

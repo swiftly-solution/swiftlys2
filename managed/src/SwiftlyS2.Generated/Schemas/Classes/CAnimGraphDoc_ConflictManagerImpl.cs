@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimGraphDoc_ConflictManagerImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ConflictManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _ConflictsOffset = -1;
+    private static readonly LazySchema _ConflictsOffset = new(0xE8DA1997CBA22314);
 
     public ref CUtlVector<SchemaUntypedField> Conflicts
     {
         get
         {
-            if (_ConflictsOffset == -1) _ConflictsOffset = Schema.GetOffset(0xE8DA1997CBA22314);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ConflictsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ConflictsOffset.Value);
         }
     }
 

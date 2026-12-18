@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
 {
     public CAnimEventDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _FrameOffset = -1;
+    private static readonly LazySchema _FrameOffset = new(0x27C8C8BC494AFF02);
 
     public ref int Frame
     {
         get
         {
-            if (_FrameOffset == -1) _FrameOffset = Schema.GetOffset(0x27C8C8BC494AFF02);
-            return ref _Handle.AsRef<int>(_FrameOffset);
+            return ref _Handle.AsRef<int>(_FrameOffset.Value);
         }
     }
-    private static nint _EndFrameOffset = -1;
+    private static readonly LazySchema _EndFrameOffset = new(0x27C8C8BCEA91BD07);
 
     public ref int EndFrame
     {
         get
         {
-            if (_EndFrameOffset == -1) _EndFrameOffset = Schema.GetOffset(0x27C8C8BCEA91BD07);
-            return ref _Handle.AsRef<int>(_EndFrameOffset);
+            return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
-    private static nint _CycleOffset = -1;
+    private static readonly LazySchema _CycleOffset = new(0x27C8C8BC0C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x27C8C8BC0C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    private static readonly LazySchema _DurationOffset = new(0x27C8C8BCBC5E3BAB);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x27C8C8BCBC5E3BAB);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static nint _EventDataOffset = -1;
+    private static readonly LazySchema _EventDataOffset = new(0x27C8C8BC03E547A7);
     private SchemaUntypedField? _EventDataInstance;
 
     public SchemaUntypedField EventData
     {
         get
         {
-            if (_EventDataOffset == -1) _EventDataOffset = Schema.GetOffset(0x27C8C8BC03E547A7);
             var instance = _EventDataInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _EventDataOffset);
+            instance.DangerousSetHandle(_Handle + _EventDataOffset.Value);
             return instance;
         }
     }
-    private static nint _LegacyOptionsOffset = -1;
+    private static readonly LazySchema _LegacyOptionsOffset = new(0x27C8C8BCD613D4A1);
 
     public ref CBufferString LegacyOptions
     {
         get
         {
-            if (_LegacyOptionsOffset == -1) _LegacyOptionsOffset = Schema.GetOffset(0x27C8C8BCD613D4A1);
-            return ref _Handle.AsRef<CBufferString>(_LegacyOptionsOffset);
+            return ref _Handle.AsRef<CBufferString>(_LegacyOptionsOffset.Value);
         }
     }
-    private static nint _EventNameOffset = -1;
+    private static readonly LazySchema _EventNameOffset = new(0x27C8C8BC464F847D);
 
     public ref CGlobalSymbol EventName
     {
         get
         {
-            if (_EventNameOffset == -1) _EventNameOffset = Schema.GetOffset(0x27C8C8BC464F847D);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EventNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EventNameOffset.Value);
         }
     }
 

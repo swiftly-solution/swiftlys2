@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class TagStatusImpl : SchemaClass, TagStatus
 {
     public TagStatusImpl(nint handle) : base(handle) { }
 
-    private static nint _TagStatusOffset = -1;
+    private static readonly LazySchema _TagStatusOffset = new(0xE24342A56AC527C5);
 
     public ref TagActionStatus TagStatus
     {
         get
         {
-            if (_TagStatusOffset == -1) _TagStatusOffset = Schema.GetOffset(0xE24342A56AC527C5);
-            return ref _Handle.AsRef<TagActionStatus>(_TagStatusOffset);
+            return ref _Handle.AsRef<TagActionStatus>(_TagStatusOffset.Value);
         }
     }
-    private static nint _TagStartAnimTimeOffset = -1;
+    private static readonly LazySchema _TagStartAnimTimeOffset = new(0xE24342A5D6A7F39F);
 
     public ref float TagStartAnimTime
     {
         get
         {
-            if (_TagStartAnimTimeOffset == -1) _TagStartAnimTimeOffset = Schema.GetOffset(0xE24342A5D6A7F39F);
-            return ref _Handle.AsRef<float>(_TagStartAnimTimeOffset);
+            return ref _Handle.AsRef<float>(_TagStartAnimTimeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
 {
     public ModelEmbeddedMesh_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x9EB0DD6ECAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9EB0DD6ECAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9EB0DD6ECAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _MeshIndexOffset = -1;
+    private static readonly LazySchema _MeshIndexOffset = new(0x9EB0DD6E07C0EC64);
 
     public ref int MeshIndex
     {
         get
         {
-            if (_MeshIndexOffset == -1) _MeshIndexOffset = Schema.GetOffset(0x9EB0DD6E07C0EC64);
-            return ref _Handle.AsRef<int>(_MeshIndexOffset);
+            return ref _Handle.AsRef<int>(_MeshIndexOffset.Value);
         }
     }
-    private static nint _DataBlockOffset = -1;
+    private static readonly LazySchema _DataBlockOffset = new(0x9EB0DD6E3D4FDE56);
 
     public ref int DataBlock
     {
         get
         {
-            if (_DataBlockOffset == -1) _DataBlockOffset = Schema.GetOffset(0x9EB0DD6E3D4FDE56);
-            return ref _Handle.AsRef<int>(_DataBlockOffset);
+            return ref _Handle.AsRef<int>(_DataBlockOffset.Value);
         }
     }
-    private static nint _MorphBlockOffset = -1;
+    private static readonly LazySchema _MorphBlockOffset = new(0x9EB0DD6E73C9235E);
 
     public ref int MorphBlock
     {
         get
         {
-            if (_MorphBlockOffset == -1) _MorphBlockOffset = Schema.GetOffset(0x9EB0DD6E73C9235E);
-            return ref _Handle.AsRef<int>(_MorphBlockOffset);
+            return ref _Handle.AsRef<int>(_MorphBlockOffset.Value);
         }
     }
-    private static nint _VertexBuffersOffset = -1;
+    private static readonly LazySchema _VertexBuffersOffset = new(0x9EB0DD6E967BB5EA);
 
     public ref CUtlVector<ModelMeshBufferData_t> VertexBuffers
     {
         get
         {
-            if (_VertexBuffersOffset == -1) _VertexBuffersOffset = Schema.GetOffset(0x9EB0DD6E967BB5EA);
-            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_VertexBuffersOffset);
+            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_VertexBuffersOffset.Value);
         }
     }
-    private static nint _IndexBuffersOffset = -1;
+    private static readonly LazySchema _IndexBuffersOffset = new(0x9EB0DD6EF9221876);
 
     public ref CUtlVector<ModelMeshBufferData_t> IndexBuffers
     {
         get
         {
-            if (_IndexBuffersOffset == -1) _IndexBuffersOffset = Schema.GetOffset(0x9EB0DD6EF9221876);
-            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_IndexBuffersOffset);
+            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_IndexBuffersOffset.Value);
         }
     }
-    private static nint _ToolsBuffersOffset = -1;
+    private static readonly LazySchema _ToolsBuffersOffset = new(0x9EB0DD6ED56473DF);
 
     public ref CUtlVector<ModelMeshBufferData_t> ToolsBuffers
     {
         get
         {
-            if (_ToolsBuffersOffset == -1) _ToolsBuffersOffset = Schema.GetOffset(0x9EB0DD6ED56473DF);
-            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_ToolsBuffersOffset);
+            return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_ToolsBuffersOffset.Value);
         }
     }
-    private static nint _VBIBBlockOffset = -1;
+    private static readonly LazySchema _VBIBBlockOffset = new(0x9EB0DD6EF5E4DCB7);
 
     public ref int VBIBBlock
     {
         get
         {
-            if (_VBIBBlockOffset == -1) _VBIBBlockOffset = Schema.GetOffset(0x9EB0DD6EF5E4DCB7);
-            return ref _Handle.AsRef<int>(_VBIBBlockOffset);
+            return ref _Handle.AsRef<int>(_VBIBBlockOffset.Value);
         }
     }
-    private static nint _ToolsVBBlockOffset = -1;
+    private static readonly LazySchema _ToolsVBBlockOffset = new(0x9EB0DD6EB4D00411);
 
     public ref int ToolsVBBlock
     {
         get
         {
-            if (_ToolsVBBlockOffset == -1) _ToolsVBBlockOffset = Schema.GetOffset(0x9EB0DD6EB4D00411);
-            return ref _Handle.AsRef<int>(_ToolsVBBlockOffset);
+            return ref _Handle.AsRef<int>(_ToolsVBBlockOffset.Value);
         }
     }
 

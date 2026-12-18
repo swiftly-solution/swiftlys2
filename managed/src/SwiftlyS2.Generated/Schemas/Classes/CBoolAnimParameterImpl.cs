@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CBoolAnimParameterImpl : CConcreteAnimParameterImpl, CBoo
 {
     public CBoolAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    private static readonly LazySchema _DefaultValueOffset = new(0x3BF60C6A26126DF);
 
     public ref bool DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x3BF60C6A26126DF);
-            return ref _Handle.AsRef<bool>(_DefaultValueOffset);
+            return ref _Handle.AsRef<bool>(_DefaultValueOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_PlaySequence__CursorState_tImpl : SchemaClass,
 {
     public CPulseCell_PlaySequence__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetOffset = -1;
+    private static readonly LazySchema _TargetOffset = new(0x2C22B771CE35901A);
 
     public ref CHandle<CBaseAnimGraph> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x2C22B771CE35901A);
-            return ref _Handle.AsRef<CHandle<CBaseAnimGraph>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseAnimGraph>>(_TargetOffset.Value);
         }
     }
 

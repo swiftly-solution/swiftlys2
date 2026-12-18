@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
 {
     public CVoiceContainerLoopXFadeImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundOffset = -1;
+    private static readonly LazySchema _SoundOffset = new(0x5815536D4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0x5815536D4E1C4FB4);
             var instance = _SoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundOffset);
+            instance.DangerousSetHandle(_Handle + _SoundOffset.Value);
             return instance;
         }
     }
-    private static nint _LoopEndOffset = -1;
+    private static readonly LazySchema _LoopEndOffset = new(0x5815536DF25EF00A);
 
     public ref float LoopEnd
     {
         get
         {
-            if (_LoopEndOffset == -1) _LoopEndOffset = Schema.GetOffset(0x5815536DF25EF00A);
-            return ref _Handle.AsRef<float>(_LoopEndOffset);
+            return ref _Handle.AsRef<float>(_LoopEndOffset.Value);
         }
     }
-    private static nint _LoopStartOffset = -1;
+    private static readonly LazySchema _LoopStartOffset = new(0x5815536D2157C63F);
 
     public ref float LoopStart
     {
         get
         {
-            if (_LoopStartOffset == -1) _LoopStartOffset = Schema.GetOffset(0x5815536D2157C63F);
-            return ref _Handle.AsRef<float>(_LoopStartOffset);
+            return ref _Handle.AsRef<float>(_LoopStartOffset.Value);
         }
     }
-    private static nint _FadeOutOffset = -1;
+    private static readonly LazySchema _FadeOutOffset = new(0x5815536DFEBCE80B);
 
     public ref float FadeOut
     {
         get
         {
-            if (_FadeOutOffset == -1) _FadeOutOffset = Schema.GetOffset(0x5815536DFEBCE80B);
-            return ref _Handle.AsRef<float>(_FadeOutOffset);
+            return ref _Handle.AsRef<float>(_FadeOutOffset.Value);
         }
     }
-    private static nint _FadeInOffset = -1;
+    private static readonly LazySchema _FadeInOffset = new(0x5815536DFCA835D2);
 
     public ref float FadeIn
     {
         get
         {
-            if (_FadeInOffset == -1) _FadeInOffset = Schema.GetOffset(0x5815536DFCA835D2);
-            return ref _Handle.AsRef<float>(_FadeInOffset);
+            return ref _Handle.AsRef<float>(_FadeInOffset.Value);
         }
     }
-    private static nint _PlayHeadOffset = -1;
+    private static readonly LazySchema _PlayHeadOffset = new(0x5815536D2F1158D9);
 
     public ref bool PlayHead
     {
         get
         {
-            if (_PlayHeadOffset == -1) _PlayHeadOffset = Schema.GetOffset(0x5815536D2F1158D9);
-            return ref _Handle.AsRef<bool>(_PlayHeadOffset);
+            return ref _Handle.AsRef<bool>(_PlayHeadOffset.Value);
         }
     }
-    private static nint _PlayTailOffset = -1;
+    private static readonly LazySchema _PlayTailOffset = new(0x5815536D77C04419);
 
     public ref bool PlayTail
     {
         get
         {
-            if (_PlayTailOffset == -1) _PlayTailOffset = Schema.GetOffset(0x5815536D77C04419);
-            return ref _Handle.AsRef<bool>(_PlayTailOffset);
+            return ref _Handle.AsRef<bool>(_PlayTailOffset.Value);
         }
     }
-    private static nint _EqualPowOffset = -1;
+    private static readonly LazySchema _EqualPowOffset = new(0x5815536DCA06F463);
 
     public ref bool EqualPow
     {
         get
         {
-            if (_EqualPowOffset == -1) _EqualPowOffset = Schema.GetOffset(0x5815536DCA06F463);
-            return ref _Handle.AsRef<bool>(_EqualPowOffset);
+            return ref _Handle.AsRef<bool>(_EqualPowOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class FeBandBendLimit_tImpl : SchemaClass, FeBandBendLimit_t
 {
     public FeBandBendLimit_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DistMinOffset = -1;
+    private static readonly LazySchema _DistMinOffset = new(0xB667406005D5EE89);
 
     public ref float DistMin
     {
         get
         {
-            if (_DistMinOffset == -1) _DistMinOffset = Schema.GetOffset(0xB667406005D5EE89);
-            return ref _Handle.AsRef<float>(_DistMinOffset);
+            return ref _Handle.AsRef<float>(_DistMinOffset.Value);
         }
     }
-    private static nint _DistMaxOffset = -1;
+    private static readonly LazySchema _DistMaxOffset = new(0xB6674060F7C250C7);
 
     public ref float DistMax
     {
         get
         {
-            if (_DistMaxOffset == -1) _DistMaxOffset = Schema.GetOffset(0xB6674060F7C250C7);
-            return ref _Handle.AsRef<float>(_DistMaxOffset);
+            return ref _Handle.AsRef<float>(_DistMaxOffset.Value);
         }
     }
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0xB6674060CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xB6674060CD6694B9);
             var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xB6674060CD6694B9, 6, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }

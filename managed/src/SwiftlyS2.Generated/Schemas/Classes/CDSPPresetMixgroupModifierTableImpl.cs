@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CDSPPresetMixgroupModifierTableImpl : SchemaClass, CDSPPr
 {
     public CDSPPresetMixgroupModifierTableImpl(nint handle) : base(handle) { }
 
-    private static nint _TableOffset = -1;
+    private static readonly LazySchema _TableOffset = new(0xB4266D22715EA0FF);
 
     public ref CUtlVector<CDspPresetModifierList> Table
     {
         get
         {
-            if (_TableOffset == -1) _TableOffset = Schema.GetOffset(0xB4266D22715EA0FF);
-            return ref _Handle.AsRef<CUtlVector<CDspPresetModifierList>>(_TableOffset);
+            return ref _Handle.AsRef<CUtlVector<CDspPresetModifierList>>(_TableOffset.Value);
         }
     }
 

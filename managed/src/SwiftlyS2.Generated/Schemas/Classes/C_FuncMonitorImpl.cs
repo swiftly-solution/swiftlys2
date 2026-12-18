@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,84 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
 {
     public C_FuncMonitorImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetCameraOffset = -1;
+    private static readonly LazySchema _TargetCameraOffset = new(0x4AC911D9DE5A6027);
 
     public string TargetCamera
     {
         get
         {
-            if (_TargetCameraOffset == -1) _TargetCameraOffset = Schema.GetOffset(0x4AC911D9DE5A6027);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetCameraOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetCameraOffset.Value));
         }
         set
         {
-            if (_TargetCameraOffset == -1) _TargetCameraOffset = Schema.GetOffset(0x4AC911D9DE5A6027);
-            Schema.SetCUtlString(_Handle, _TargetCameraOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetCameraOffset.Value, value);
         }
     }
-    private static nint _ResolutionEnumOffset = -1;
+    private static readonly LazySchema _ResolutionEnumOffset = new(0x4AC911D97A397BAA);
 
     public ref int ResolutionEnum
     {
         get
         {
-            if (_ResolutionEnumOffset == -1) _ResolutionEnumOffset = Schema.GetOffset(0x4AC911D97A397BAA);
-            return ref _Handle.AsRef<int>(_ResolutionEnumOffset);
+            return ref _Handle.AsRef<int>(_ResolutionEnumOffset.Value);
         }
     }
-    private static nint _RenderShadowsOffset = -1;
+    private static readonly LazySchema _RenderShadowsOffset = new(0x4AC911D9B664410E);
 
     public ref bool RenderShadows
     {
         get
         {
-            if (_RenderShadowsOffset == -1) _RenderShadowsOffset = Schema.GetOffset(0x4AC911D9B664410E);
-            return ref _Handle.AsRef<bool>(_RenderShadowsOffset);
+            return ref _Handle.AsRef<bool>(_RenderShadowsOffset.Value);
         }
     }
-    private static nint _UseUniqueColorTargetOffset = -1;
+    private static readonly LazySchema _UseUniqueColorTargetOffset = new(0x4AC911D953B28E5B);
 
     public ref bool UseUniqueColorTarget
     {
         get
         {
-            if (_UseUniqueColorTargetOffset == -1) _UseUniqueColorTargetOffset = Schema.GetOffset(0x4AC911D953B28E5B);
-            return ref _Handle.AsRef<bool>(_UseUniqueColorTargetOffset);
+            return ref _Handle.AsRef<bool>(_UseUniqueColorTargetOffset.Value);
         }
     }
-    private static nint _BrushModelNameOffset = -1;
+    private static readonly LazySchema _BrushModelNameOffset = new(0x4AC911D985323213);
 
     public string BrushModelName
     {
         get
         {
-            if (_BrushModelNameOffset == -1) _BrushModelNameOffset = Schema.GetOffset(0x4AC911D985323213);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BrushModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BrushModelNameOffset.Value));
         }
         set
         {
-            if (_BrushModelNameOffset == -1) _BrushModelNameOffset = Schema.GetOffset(0x4AC911D985323213);
-            Schema.SetCUtlString(_Handle, _BrushModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BrushModelNameOffset.Value, value);
         }
     }
-    private static nint _TargetCamera1Offset = -1;
+    private static readonly LazySchema _TargetCamera1Offset = new(0x4AC911D9CC7D5969);
 
     public ref CHandle<C_BaseEntity> TargetCamera1
     {
         get
         {
-            if (_TargetCamera1Offset == -1) _TargetCamera1Offset = Schema.GetOffset(0x4AC911D9CC7D5969);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetCamera1Offset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetCamera1Offset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    private static readonly LazySchema _EnabledOffset = new(0x4AC911D96154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x4AC911D96154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _Draw3DSkyboxOffset = -1;
+    private static readonly LazySchema _Draw3DSkyboxOffset = new(0x4AC911D9A37E21FE);
 
     public ref bool Draw3DSkybox
     {
         get
         {
-            if (_Draw3DSkyboxOffset == -1) _Draw3DSkyboxOffset = Schema.GetOffset(0x4AC911D9A37E21FE);
-            return ref _Handle.AsRef<bool>(_Draw3DSkyboxOffset);
+            return ref _Handle.AsRef<bool>(_Draw3DSkyboxOffset.Value);
         }
     }
 

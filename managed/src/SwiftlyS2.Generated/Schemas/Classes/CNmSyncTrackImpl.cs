@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CNmSyncTrackImpl : SchemaClass, CNmSyncTrack
 {
     public CNmSyncTrackImpl(nint handle) : base(handle) { }
 
-    private static nint _SyncEventsOffset = -1;
+    private static readonly LazySchema _SyncEventsOffset = new(0x29C7FA0336BAB4FF);
     private SchemaUntypedField? _SyncEventsInstance;
 
     public SchemaUntypedField SyncEvents
     {
         get
         {
-            if (_SyncEventsOffset == -1) _SyncEventsOffset = Schema.GetOffset(0x29C7FA0336BAB4FF);
             var instance = _SyncEventsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SyncEventsOffset);
+            instance.DangerousSetHandle(_Handle + _SyncEventsOffset.Value);
             return instance;
         }
     }
-    private static nint _StartEventOffsetOffset = -1;
+    private static readonly LazySchema _StartEventOffsetOffset = new(0x29C7FA03DDBC640E);
 
     public ref int StartEventOffset
     {
         get
         {
-            if (_StartEventOffsetOffset == -1) _StartEventOffsetOffset = Schema.GetOffset(0x29C7FA03DDBC640E);
-            return ref _Handle.AsRef<int>(_StartEventOffsetOffset);
+            return ref _Handle.AsRef<int>(_StartEventOffsetOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventClientProcessNetworking_tImpl : SchemaClass, EventCl
 {
     public EventClientProcessNetworking_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TickCountOffset = -1;
+    private static readonly LazySchema _TickCountOffset = new(0x89FEDE50E25E6B27);
 
     public ref int TickCount
     {
         get
         {
-            if (_TickCountOffset == -1) _TickCountOffset = Schema.GetOffset(0x89FEDE50E25E6B27);
-            return ref _Handle.AsRef<int>(_TickCountOffset);
+            return ref _Handle.AsRef<int>(_TickCountOffset.Value);
         }
     }
 

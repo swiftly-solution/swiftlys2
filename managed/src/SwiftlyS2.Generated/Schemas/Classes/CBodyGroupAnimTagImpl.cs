@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBodyGroupAnimTagImpl : CAnimTagBaseImpl, CBodyGroupAnimT
 {
     public CBodyGroupAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _PriorityOffset = -1;
+    private static readonly LazySchema _PriorityOffset = new(0x4FBB343CE7EFB335);
 
     public ref int Priority
     {
         get
         {
-            if (_PriorityOffset == -1) _PriorityOffset = Schema.GetOffset(0x4FBB343CE7EFB335);
-            return ref _Handle.AsRef<int>(_PriorityOffset);
+            return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static nint _BodyGroupSettingsOffset = -1;
+    private static readonly LazySchema _BodyGroupSettingsOffset = new(0x4FBB343C3BE7BAE1);
 
     public ref CUtlVector<CBodyGroupSetting> BodyGroupSettings
     {
         get
         {
-            if (_BodyGroupSettingsOffset == -1) _BodyGroupSettingsOffset = Schema.GetOffset(0x4FBB343C3BE7BAE1);
-            return ref _Handle.AsRef<CUtlVector<CBodyGroupSetting>>(_BodyGroupSettingsOffset);
+            return ref _Handle.AsRef<CUtlVector<CBodyGroupSetting>>(_BodyGroupSettingsOffset.Value);
         }
     }
 

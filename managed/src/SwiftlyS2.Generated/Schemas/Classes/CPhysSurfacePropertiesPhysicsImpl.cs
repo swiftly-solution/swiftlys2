@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
 {
     public CPhysSurfacePropertiesPhysicsImpl(nint handle) : base(handle) { }
 
-    private static nint _FrictionOffset = -1;
+    private static readonly LazySchema _FrictionOffset = new(0xF44ED88D5DBDE05B);
 
     public ref float Friction
     {
         get
         {
-            if (_FrictionOffset == -1) _FrictionOffset = Schema.GetOffset(0xF44ED88D5DBDE05B);
-            return ref _Handle.AsRef<float>(_FrictionOffset);
+            return ref _Handle.AsRef<float>(_FrictionOffset.Value);
         }
     }
-    private static nint _ElasticityOffset = -1;
+    private static readonly LazySchema _ElasticityOffset = new(0xF44ED88DEFAD1ED4);
 
     public ref float Elasticity
     {
         get
         {
-            if (_ElasticityOffset == -1) _ElasticityOffset = Schema.GetOffset(0xF44ED88DEFAD1ED4);
-            return ref _Handle.AsRef<float>(_ElasticityOffset);
+            return ref _Handle.AsRef<float>(_ElasticityOffset.Value);
         }
     }
-    private static nint _DensityOffset = -1;
+    private static readonly LazySchema _DensityOffset = new(0xF44ED88D870F96BB);
 
     public ref float Density
     {
         get
         {
-            if (_DensityOffset == -1) _DensityOffset = Schema.GetOffset(0xF44ED88D870F96BB);
-            return ref _Handle.AsRef<float>(_DensityOffset);
+            return ref _Handle.AsRef<float>(_DensityOffset.Value);
         }
     }
-    private static nint _ThicknessOffset = -1;
+    private static readonly LazySchema _ThicknessOffset = new(0xF44ED88D5B5FCC35);
 
     public ref float Thickness
     {
         get
         {
-            if (_ThicknessOffset == -1) _ThicknessOffset = Schema.GetOffset(0xF44ED88D5B5FCC35);
-            return ref _Handle.AsRef<float>(_ThicknessOffset);
+            return ref _Handle.AsRef<float>(_ThicknessOffset.Value);
         }
     }
-    private static nint _SoftContactFrequencyOffset = -1;
+    private static readonly LazySchema _SoftContactFrequencyOffset = new(0xF44ED88D2103A65B);
 
     public ref float SoftContactFrequency
     {
         get
         {
-            if (_SoftContactFrequencyOffset == -1) _SoftContactFrequencyOffset = Schema.GetOffset(0xF44ED88D2103A65B);
-            return ref _Handle.AsRef<float>(_SoftContactFrequencyOffset);
+            return ref _Handle.AsRef<float>(_SoftContactFrequencyOffset.Value);
         }
     }
-    private static nint _SoftContactDampingRatioOffset = -1;
+    private static readonly LazySchema _SoftContactDampingRatioOffset = new(0xF44ED88D1FD70102);
 
     public ref float SoftContactDampingRatio
     {
         get
         {
-            if (_SoftContactDampingRatioOffset == -1) _SoftContactDampingRatioOffset = Schema.GetOffset(0xF44ED88D1FD70102);
-            return ref _Handle.AsRef<float>(_SoftContactDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_SoftContactDampingRatioOffset.Value);
         }
     }
 

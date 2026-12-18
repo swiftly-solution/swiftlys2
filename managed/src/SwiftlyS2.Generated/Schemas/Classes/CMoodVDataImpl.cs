@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CMoodVDataImpl : SchemaClass, CMoodVData
 {
     public CMoodVDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelNameOffset = -1;
+    private static readonly LazySchema _ModelNameOffset = new(0x3C9F4201002A227C);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x3C9F4201002A227C);
             var instance = _ModelNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ModelNameOffset);
+            instance.DangerousSetHandle(_Handle + _ModelNameOffset.Value);
             return instance;
         }
     }
-    private static nint _MoodTypeOffset = -1;
+    private static readonly LazySchema _MoodTypeOffset = new(0x3C9F42019039BEAA);
 
     public ref MoodType_t MoodType
     {
         get
         {
-            if (_MoodTypeOffset == -1) _MoodTypeOffset = Schema.GetOffset(0x3C9F42019039BEAA);
-            return ref _Handle.AsRef<MoodType_t>(_MoodTypeOffset);
+            return ref _Handle.AsRef<MoodType_t>(_MoodTypeOffset.Value);
         }
     }
-    private static nint _AnimationLayersOffset = -1;
+    private static readonly LazySchema _AnimationLayersOffset = new(0x3C9F420179729D37);
 
     public ref CUtlVector<MoodAnimationLayer_t> AnimationLayers
     {
         get
         {
-            if (_AnimationLayersOffset == -1) _AnimationLayersOffset = Schema.GetOffset(0x3C9F420179729D37);
-            return ref _Handle.AsRef<CUtlVector<MoodAnimationLayer_t>>(_AnimationLayersOffset);
+            return ref _Handle.AsRef<CUtlVector<MoodAnimationLayer_t>>(_AnimationLayersOffset.Value);
         }
     }
 

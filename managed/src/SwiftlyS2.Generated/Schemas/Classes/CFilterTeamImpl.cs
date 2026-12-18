@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CFilterTeamImpl : CBaseFilterImpl, CFilterTeam
 {
     public CFilterTeamImpl(nint handle) : base(handle) { }
 
-    private static nint _FilterTeamOffset = -1;
+    private static readonly LazySchema _FilterTeamOffset = new(0x46DA651D4D36160F);
 
     public ref int FilterTeam
     {
         get
         {
-            if (_FilterTeamOffset == -1) _FilterTeamOffset = Schema.GetOffset(0x46DA651D4D36160F);
-            return ref _Handle.AsRef<int>(_FilterTeamOffset);
+            return ref _Handle.AsRef<int>(_FilterTeamOffset.Value);
         }
     }
 

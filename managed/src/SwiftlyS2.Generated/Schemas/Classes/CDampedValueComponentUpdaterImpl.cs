@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CDampedValueComponentUpdaterImpl : CAnimComponentUpdaterI
 {
     public CDampedValueComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemsOffset = -1;
+    private static readonly LazySchema _ItemsOffset = new(0x9FFDDC9E7A87EDAF);
 
     public ref CUtlVector<CDampedValueUpdateItem> Items
     {
         get
         {
-            if (_ItemsOffset == -1) _ItemsOffset = Schema.GetOffset(0x9FFDDC9E7A87EDAF);
-            return ref _Handle.AsRef<CUtlVector<CDampedValueUpdateItem>>(_ItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<CDampedValueUpdateItem>>(_ItemsOffset.Value);
         }
     }
 

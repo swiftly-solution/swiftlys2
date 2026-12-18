@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CModelConfigElementImpl : SchemaClass, CModelConfigElemen
 {
     public CModelConfigElementImpl(nint handle) : base(handle) { }
 
-    private static nint _ElementNameOffset = -1;
+    private static readonly LazySchema _ElementNameOffset = new(0x240CE3EFEBDAB614);
 
     public string ElementName
     {
         get
         {
-            if (_ElementNameOffset == -1) _ElementNameOffset = Schema.GetOffset(0x240CE3EFEBDAB614);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ElementNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ElementNameOffset.Value));
         }
         set
         {
-            if (_ElementNameOffset == -1) _ElementNameOffset = Schema.GetOffset(0x240CE3EFEBDAB614);
-            Schema.SetCUtlString(_Handle, _ElementNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ElementNameOffset.Value, value);
         }
     }
-    private static nint _NestedElementsOffset = -1;
+    private static readonly LazySchema _NestedElementsOffset = new(0x240CE3EFA31BDBC3);
 
     public ref CUtlVector<PointerTo<CModelConfigElement>> NestedElements
     {
         get
         {
-            if (_NestedElementsOffset == -1) _NestedElementsOffset = Schema.GetOffset(0x240CE3EFA31BDBC3);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfigElement>>>(_NestedElementsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfigElement>>>(_NestedElementsOffset.Value);
         }
     }
 

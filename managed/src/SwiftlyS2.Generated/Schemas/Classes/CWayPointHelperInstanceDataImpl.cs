@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CWayPointHelperInstanceDataImpl : SchemaClass, CWayPointH
 {
     public CWayPointHelperInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _MovementOffset = -1;
+    private static readonly LazySchema _MovementOffset = new(0x2B35DC8AC72B27FC);
 
     public ref Vector Movement
     {
         get
         {
-            if (_MovementOffset == -1) _MovementOffset = Schema.GetOffset(0x2B35DC8AC72B27FC);
-            return ref _Handle.AsRef<Vector>(_MovementOffset);
+            return ref _Handle.AsRef<Vector>(_MovementOffset.Value);
         }
     }
-    private static nint _RotationOffset = -1;
+    private static readonly LazySchema _RotationOffset = new(0x2B35DC8A379AFF0B);
 
     public ref QAngle Rotation
     {
         get
         {
-            if (_RotationOffset == -1) _RotationOffset = Schema.GetOffset(0x2B35DC8A379AFF0B);
-            return ref _Handle.AsRef<QAngle>(_RotationOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static nint _WaypointPosWSOffset = -1;
+    private static readonly LazySchema _WaypointPosWSOffset = new(0x2B35DC8AE6239AAE);
 
     public ref Vector WaypointPosWS
     {
         get
         {
-            if (_WaypointPosWSOffset == -1) _WaypointPosWSOffset = Schema.GetOffset(0x2B35DC8AE6239AAE);
-            return ref _Handle.AsRef<Vector>(_WaypointPosWSOffset);
+            return ref _Handle.AsRef<Vector>(_WaypointPosWSOffset.Value);
         }
     }
-    private static nint _StopUpdatingWaypointPosOffset = -1;
+    private static readonly LazySchema _StopUpdatingWaypointPosOffset = new(0x2B35DC8A6867CCDA);
 
     public ref bool StopUpdatingWaypointPos
     {
         get
         {
-            if (_StopUpdatingWaypointPosOffset == -1) _StopUpdatingWaypointPosOffset = Schema.GetOffset(0x2B35DC8A6867CCDA);
-            return ref _Handle.AsRef<bool>(_StopUpdatingWaypointPosOffset);
+            return ref _Handle.AsRef<bool>(_StopUpdatingWaypointPosOffset.Value);
         }
     }
 

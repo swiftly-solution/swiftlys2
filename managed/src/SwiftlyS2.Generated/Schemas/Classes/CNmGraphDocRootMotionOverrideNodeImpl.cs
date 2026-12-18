@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
 {
     public CNmGraphDocRootMotionOverrideNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxLinearVelocityOffset = -1;
+    private static readonly LazySchema _MaxLinearVelocityOffset = new(0x2302773B1B307CF1);
 
     public ref float MaxLinearVelocity
     {
         get
         {
-            if (_MaxLinearVelocityOffset == -1) _MaxLinearVelocityOffset = Schema.GetOffset(0x2302773B1B307CF1);
-            return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset);
+            return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset.Value);
         }
     }
-    private static nint _MaxAngularVelocityDegreesOffset = -1;
+    private static readonly LazySchema _MaxAngularVelocityDegreesOffset = new(0x2302773B6F2F0275);
 
     public ref float MaxAngularVelocityDegrees
     {
         get
         {
-            if (_MaxAngularVelocityDegreesOffset == -1) _MaxAngularVelocityDegreesOffset = Schema.GetOffset(0x2302773B6F2F0275);
-            return ref _Handle.AsRef<float>(_MaxAngularVelocityDegreesOffset);
+            return ref _Handle.AsRef<float>(_MaxAngularVelocityDegreesOffset.Value);
         }
     }
-    private static nint _OverrideMoveDirXOffset = -1;
+    private static readonly LazySchema _OverrideMoveDirXOffset = new(0x2302773B8BE38E01);
 
     public ref bool OverrideMoveDirX
     {
         get
         {
-            if (_OverrideMoveDirXOffset == -1) _OverrideMoveDirXOffset = Schema.GetOffset(0x2302773B8BE38E01);
-            return ref _Handle.AsRef<bool>(_OverrideMoveDirXOffset);
+            return ref _Handle.AsRef<bool>(_OverrideMoveDirXOffset.Value);
         }
     }
-    private static nint _OverrideMoveDirYOffset = -1;
+    private static readonly LazySchema _OverrideMoveDirYOffset = new(0x2302773B8AE38C6E);
 
     public ref bool OverrideMoveDirY
     {
         get
         {
-            if (_OverrideMoveDirYOffset == -1) _OverrideMoveDirYOffset = Schema.GetOffset(0x2302773B8AE38C6E);
-            return ref _Handle.AsRef<bool>(_OverrideMoveDirYOffset);
+            return ref _Handle.AsRef<bool>(_OverrideMoveDirYOffset.Value);
         }
     }
-    private static nint _OverrideMoveDirZOffset = -1;
+    private static readonly LazySchema _OverrideMoveDirZOffset = new(0x2302773B89E38ADB);
 
     public ref bool OverrideMoveDirZ
     {
         get
         {
-            if (_OverrideMoveDirZOffset == -1) _OverrideMoveDirZOffset = Schema.GetOffset(0x2302773B89E38ADB);
-            return ref _Handle.AsRef<bool>(_OverrideMoveDirZOffset);
+            return ref _Handle.AsRef<bool>(_OverrideMoveDirZOffset.Value);
         }
     }
-    private static nint _AllowPitchForFacingOffset = -1;
+    private static readonly LazySchema _AllowPitchForFacingOffset = new(0x2302773B81C44741);
 
     public ref bool AllowPitchForFacing
     {
         get
         {
-            if (_AllowPitchForFacingOffset == -1) _AllowPitchForFacingOffset = Schema.GetOffset(0x2302773B81C44741);
-            return ref _Handle.AsRef<bool>(_AllowPitchForFacingOffset);
+            return ref _Handle.AsRef<bool>(_AllowPitchForFacingOffset.Value);
         }
     }
-    private static nint _ListenForRootMotionEventsOffset = -1;
+    private static readonly LazySchema _ListenForRootMotionEventsOffset = new(0x2302773B7636BBDA);
 
     public ref bool ListenForRootMotionEvents
     {
         get
         {
-            if (_ListenForRootMotionEventsOffset == -1) _ListenForRootMotionEventsOffset = Schema.GetOffset(0x2302773B7636BBDA);
-            return ref _Handle.AsRef<bool>(_ListenForRootMotionEventsOffset);
+            return ref _Handle.AsRef<bool>(_ListenForRootMotionEventsOffset.Value);
         }
     }
 

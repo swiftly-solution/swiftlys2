@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,68 +17,63 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
 {
     public CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl(nint handle) : base(handle) { }
 
-    private static nint _Out1Offset = -1;
+    private static readonly LazySchema _Out1Offset = new(0xB412A25905F293AA);
     private SignatureOutflow_ContinueImpl? _Out1Instance;
 
     public SignatureOutflow_Continue Out1
     {
         get
         {
-            if (_Out1Offset == -1) _Out1Offset = Schema.GetOffset(0xB412A25905F293AA);
             var instance = _Out1Instance ??= new SignatureOutflow_ContinueImpl(0);
-            instance.DangerousSetHandle(_Handle + _Out1Offset);
+            instance.DangerousSetHandle(_Handle + _Out1Offset.Value);
             return instance;
         }
     }
-    private static nint _AsyncChild1Offset = -1;
+    private static readonly LazySchema _AsyncChild1Offset = new(0xB412A2592CEBF78A);
     private SignatureOutflow_ContinueImpl? _AsyncChild1Instance;
 
     public SignatureOutflow_Continue AsyncChild1
     {
         get
         {
-            if (_AsyncChild1Offset == -1) _AsyncChild1Offset = Schema.GetOffset(0xB412A2592CEBF78A);
             var instance = _AsyncChild1Instance ??= new SignatureOutflow_ContinueImpl(0);
-            instance.DangerousSetHandle(_Handle + _AsyncChild1Offset);
+            instance.DangerousSetHandle(_Handle + _AsyncChild1Offset.Value);
             return instance;
         }
     }
-    private static nint _AsyncChild2Offset = -1;
+    private static readonly LazySchema _AsyncChild2Offset = new(0xB412A2592BEBF5F7);
     private SignatureOutflow_ContinueImpl? _AsyncChild2Instance;
 
     public SignatureOutflow_Continue AsyncChild2
     {
         get
         {
-            if (_AsyncChild2Offset == -1) _AsyncChild2Offset = Schema.GetOffset(0xB412A2592BEBF5F7);
             var instance = _AsyncChild2Instance ??= new SignatureOutflow_ContinueImpl(0);
-            instance.DangerousSetHandle(_Handle + _AsyncChild2Offset);
+            instance.DangerousSetHandle(_Handle + _AsyncChild2Offset.Value);
             return instance;
         }
     }
-    private static nint _YieldResume1Offset = -1;
+    private static readonly LazySchema _YieldResume1Offset = new(0xB412A2596063DFA8);
     private SignatureOutflow_ResumeImpl? _YieldResume1Instance;
 
     public SignatureOutflow_Resume YieldResume1
     {
         get
         {
-            if (_YieldResume1Offset == -1) _YieldResume1Offset = Schema.GetOffset(0xB412A2596063DFA8);
             var instance = _YieldResume1Instance ??= new SignatureOutflow_ResumeImpl(0);
-            instance.DangerousSetHandle(_Handle + _YieldResume1Offset);
+            instance.DangerousSetHandle(_Handle + _YieldResume1Offset.Value);
             return instance;
         }
     }
-    private static nint _YieldResume2Offset = -1;
+    private static readonly LazySchema _YieldResume2Offset = new(0xB412A2596363E461);
     private SignatureOutflow_ResumeImpl? _YieldResume2Instance;
 
     public SignatureOutflow_Resume YieldResume2
     {
         get
         {
-            if (_YieldResume2Offset == -1) _YieldResume2Offset = Schema.GetOffset(0xB412A2596363E461);
             var instance = _YieldResume2Instance ??= new SignatureOutflow_ResumeImpl(0);
-            instance.DangerousSetHandle(_Handle + _YieldResume2Offset);
+            instance.DangerousSetHandle(_Handle + _YieldResume2Offset.Value);
             return instance;
         }
     }

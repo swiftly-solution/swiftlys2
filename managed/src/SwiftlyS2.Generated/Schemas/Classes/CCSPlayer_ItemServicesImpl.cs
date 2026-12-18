@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CCSPlayer_ItemServicesImpl : CPlayer_ItemServicesImpl, CC
 {
     public CCSPlayer_ItemServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _HasDefuserOffset = -1;
+    private static readonly LazySchema _HasDefuserOffset = new(0x6BB85EAD5AF87AF5);
 
     public ref bool HasDefuser
     {
         get
         {
-            if (_HasDefuserOffset == -1) _HasDefuserOffset = Schema.GetOffset(0x6BB85EAD5AF87AF5);
-            return ref _Handle.AsRef<bool>(_HasDefuserOffset);
+            return ref _Handle.AsRef<bool>(_HasDefuserOffset.Value);
         }
     }
-    private static nint _HasHelmetOffset = -1;
+    private static readonly LazySchema _HasHelmetOffset = new(0x6BB85EAD4240B6F6);
 
     public ref bool HasHelmet
     {
         get
         {
-            if (_HasHelmetOffset == -1) _HasHelmetOffset = Schema.GetOffset(0x6BB85EAD4240B6F6);
-            return ref _Handle.AsRef<bool>(_HasHelmetOffset);
+            return ref _Handle.AsRef<bool>(_HasHelmetOffset.Value);
         }
     }
 

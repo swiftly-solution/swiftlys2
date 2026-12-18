@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
 {
     public CMixEnvelopeTriggerImpl(nint handle) : base(handle) { }
 
-    private static nint _BaseValueOffset = -1;
+    private static readonly LazySchema _BaseValueOffset = new(0xB6C7429CB5B71A9B);
 
     public ref float BaseValue
     {
         get
         {
-            if (_BaseValueOffset == -1) _BaseValueOffset = Schema.GetOffset(0xB6C7429CB5B71A9B);
-            return ref _Handle.AsRef<float>(_BaseValueOffset);
+            return ref _Handle.AsRef<float>(_BaseValueOffset.Value);
         }
     }
-    private static nint _DestinationValueOffset = -1;
+    private static readonly LazySchema _DestinationValueOffset = new(0xB6C7429C05945C0A);
 
     public ref float DestinationValue
     {
         get
         {
-            if (_DestinationValueOffset == -1) _DestinationValueOffset = Schema.GetOffset(0xB6C7429C05945C0A);
-            return ref _Handle.AsRef<float>(_DestinationValueOffset);
+            return ref _Handle.AsRef<float>(_DestinationValueOffset.Value);
         }
     }
-    private static nint _AttackTimeOffset = -1;
+    private static readonly LazySchema _AttackTimeOffset = new(0xB6C7429CC5A41DD6);
 
     public ref float AttackTime
     {
         get
         {
-            if (_AttackTimeOffset == -1) _AttackTimeOffset = Schema.GetOffset(0xB6C7429CC5A41DD6);
-            return ref _Handle.AsRef<float>(_AttackTimeOffset);
+            return ref _Handle.AsRef<float>(_AttackTimeOffset.Value);
         }
     }
-    private static nint _HoldTimeOffset = -1;
+    private static readonly LazySchema _HoldTimeOffset = new(0xB6C7429C0A26F66F);
 
     public ref float HoldTime
     {
         get
         {
-            if (_HoldTimeOffset == -1) _HoldTimeOffset = Schema.GetOffset(0xB6C7429C0A26F66F);
-            return ref _Handle.AsRef<float>(_HoldTimeOffset);
+            return ref _Handle.AsRef<float>(_HoldTimeOffset.Value);
         }
     }
-    private static nint _ReleaseTimeOffset = -1;
+    private static readonly LazySchema _ReleaseTimeOffset = new(0xB6C7429C86296445);
 
     public ref float ReleaseTime
     {
         get
         {
-            if (_ReleaseTimeOffset == -1) _ReleaseTimeOffset = Schema.GetOffset(0xB6C7429C86296445);
-            return ref _Handle.AsRef<float>(_ReleaseTimeOffset);
+            return ref _Handle.AsRef<float>(_ReleaseTimeOffset.Value);
         }
     }
 

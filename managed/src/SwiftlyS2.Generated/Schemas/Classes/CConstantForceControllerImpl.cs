@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class CConstantForceControllerImpl : SchemaClass, CConstantForc
 {
     public CConstantForceControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _LinearOffset = -1;
+    private static readonly LazySchema _LinearOffset = new(0x37030A8D6B6D1260);
 
     public ref Vector Linear
     {
         get
         {
-            if (_LinearOffset == -1) _LinearOffset = Schema.GetOffset(0x37030A8D6B6D1260);
-            return ref _Handle.AsRef<Vector>(_LinearOffset);
+            return ref _Handle.AsRef<Vector>(_LinearOffset.Value);
         }
     }
-    private static nint _AngularOffset = -1;
+    private static readonly LazySchema _AngularOffset = new(0x37030A8D74E0EB09);
     private SchemaUntypedField? _AngularInstance;
 
     public SchemaUntypedField Angular
     {
         get
         {
-            if (_AngularOffset == -1) _AngularOffset = Schema.GetOffset(0x37030A8D74E0EB09);
             var instance = _AngularInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AngularOffset);
+            instance.DangerousSetHandle(_Handle + _AngularOffset.Value);
             return instance;
         }
     }
-    private static nint _LinearSaveOffset = -1;
+    private static readonly LazySchema _LinearSaveOffset = new(0x37030A8D96B9953D);
 
     public ref Vector LinearSave
     {
         get
         {
-            if (_LinearSaveOffset == -1) _LinearSaveOffset = Schema.GetOffset(0x37030A8D96B9953D);
-            return ref _Handle.AsRef<Vector>(_LinearSaveOffset);
+            return ref _Handle.AsRef<Vector>(_LinearSaveOffset.Value);
         }
     }
-    private static nint _AngularSaveOffset = -1;
+    private static readonly LazySchema _AngularSaveOffset = new(0x37030A8D8294323C);
     private SchemaUntypedField? _AngularSaveInstance;
 
     public SchemaUntypedField AngularSave
     {
         get
         {
-            if (_AngularSaveOffset == -1) _AngularSaveOffset = Schema.GetOffset(0x37030A8D8294323C);
             var instance = _AngularSaveInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AngularSaveOffset);
+            instance.DangerousSetHandle(_Handle + _AngularSaveOffset.Value);
             return instance;
         }
     }

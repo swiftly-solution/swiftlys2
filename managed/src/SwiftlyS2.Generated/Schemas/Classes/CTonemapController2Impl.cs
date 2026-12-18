@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CTonemapController2Impl : CBaseEntityImpl, CTonemapContro
 {
     public CTonemapController2Impl(nint handle) : base(handle) { }
 
-    private static nint _AutoExposureMinOffset = -1;
+    private static readonly LazySchema _AutoExposureMinOffset = new(0xD2B5E9D27D8FC60B);
 
     public ref float AutoExposureMin
     {
         get
         {
-            if (_AutoExposureMinOffset == -1) _AutoExposureMinOffset = Schema.GetOffset(0xD2B5E9D27D8FC60B);
-            return ref _Handle.AsRef<float>(_AutoExposureMinOffset);
+            return ref _Handle.AsRef<float>(_AutoExposureMinOffset.Value);
         }
     }
-    private static nint _AutoExposureMaxOffset = -1;
+    private static readonly LazySchema _AutoExposureMaxOffset = new(0xD2B5E9D2937C60F5);
 
     public ref float AutoExposureMax
     {
         get
         {
-            if (_AutoExposureMaxOffset == -1) _AutoExposureMaxOffset = Schema.GetOffset(0xD2B5E9D2937C60F5);
-            return ref _Handle.AsRef<float>(_AutoExposureMaxOffset);
+            return ref _Handle.AsRef<float>(_AutoExposureMaxOffset.Value);
         }
     }
-    private static nint _ExposureAdaptationSpeedUpOffset = -1;
+    private static readonly LazySchema _ExposureAdaptationSpeedUpOffset = new(0xD2B5E9D2D587708B);
 
     public ref float ExposureAdaptationSpeedUp
     {
         get
         {
-            if (_ExposureAdaptationSpeedUpOffset == -1) _ExposureAdaptationSpeedUpOffset = Schema.GetOffset(0xD2B5E9D2D587708B);
-            return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedUpOffset);
+            return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedUpOffset.Value);
         }
     }
-    private static nint _ExposureAdaptationSpeedDownOffset = -1;
+    private static readonly LazySchema _ExposureAdaptationSpeedDownOffset = new(0xD2B5E9D232DAF29E);
 
     public ref float ExposureAdaptationSpeedDown
     {
         get
         {
-            if (_ExposureAdaptationSpeedDownOffset == -1) _ExposureAdaptationSpeedDownOffset = Schema.GetOffset(0xD2B5E9D232DAF29E);
-            return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedDownOffset);
+            return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedDownOffset.Value);
         }
     }
-    private static nint _TonemapEVSmoothingRangeOffset = -1;
+    private static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0xD2B5E9D29C2546CB);
 
     public ref float TonemapEVSmoothingRange
     {
         get
         {
-            if (_TonemapEVSmoothingRangeOffset == -1) _TonemapEVSmoothingRangeOffset = Schema.GetOffset(0xD2B5E9D29C2546CB);
-            return ref _Handle.AsRef<float>(_TonemapEVSmoothingRangeOffset);
+            return ref _Handle.AsRef<float>(_TonemapEVSmoothingRangeOffset.Value);
         }
     }
 

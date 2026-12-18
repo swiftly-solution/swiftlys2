@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmStateNode__TimedEvent_tImpl : SchemaClass, CNmStateNod
 {
     public CNmStateNode__TimedEvent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    private static readonly LazySchema _IDOffset = new(0x256373A95066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x256373A95066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _TimeValueSecondsOffset = -1;
+    private static readonly LazySchema _TimeValueSecondsOffset = new(0x256373A3B175F1C);
 
     public ref float TimeValueSeconds
     {
         get
         {
-            if (_TimeValueSecondsOffset == -1) _TimeValueSecondsOffset = Schema.GetOffset(0x256373A3B175F1C);
-            return ref _Handle.AsRef<float>(_TimeValueSecondsOffset);
+            return ref _Handle.AsRef<float>(_TimeValueSecondsOffset.Value);
         }
     }
-    private static nint _ComparisionOperatorOffset = -1;
+    private static readonly LazySchema _ComparisionOperatorOffset = new(0x256373A5C6D84A1);
 
     public ref CNmStateNode__TimedEvent_t__Comparison_t ComparisionOperator
     {
         get
         {
-            if (_ComparisionOperatorOffset == -1) _ComparisionOperatorOffset = Schema.GetOffset(0x256373A5C6D84A1);
-            return ref _Handle.AsRef<CNmStateNode__TimedEvent_t__Comparison_t>(_ComparisionOperatorOffset);
+            return ref _Handle.AsRef<CNmStateNode__TimedEvent_t__Comparison_t>(_ComparisionOperatorOffset.Value);
         }
     }
 

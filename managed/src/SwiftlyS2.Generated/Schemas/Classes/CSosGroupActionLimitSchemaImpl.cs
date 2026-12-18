@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
 {
     public CSosGroupActionLimitSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxCountOffset = -1;
+    private static readonly LazySchema _MaxCountOffset = new(0xE06D795E64BED864);
 
     public ref int MaxCount
     {
         get
         {
-            if (_MaxCountOffset == -1) _MaxCountOffset = Schema.GetOffset(0xE06D795E64BED864);
-            return ref _Handle.AsRef<int>(_MaxCountOffset);
+            return ref _Handle.AsRef<int>(_MaxCountOffset.Value);
         }
     }
-    private static nint _StopTypeOffset = -1;
+    private static readonly LazySchema _StopTypeOffset = new(0xE06D795E13397259);
 
     public ref SosActionStopType_t StopType
     {
         get
         {
-            if (_StopTypeOffset == -1) _StopTypeOffset = Schema.GetOffset(0xE06D795E13397259);
-            return ref _Handle.AsRef<SosActionStopType_t>(_StopTypeOffset);
+            return ref _Handle.AsRef<SosActionStopType_t>(_StopTypeOffset.Value);
         }
     }
-    private static nint _SortTypeOffset = -1;
+    private static readonly LazySchema _SortTypeOffset = new(0xE06D795E2E0E44B5);
 
     public ref SosActionLimitSortType_t SortType
     {
         get
         {
-            if (_SortTypeOffset == -1) _SortTypeOffset = Schema.GetOffset(0xE06D795E2E0E44B5);
-            return ref _Handle.AsRef<SosActionLimitSortType_t>(_SortTypeOffset);
+            return ref _Handle.AsRef<SosActionLimitSortType_t>(_SortTypeOffset.Value);
         }
     }
-    private static nint _StopImmediateOffset = -1;
+    private static readonly LazySchema _StopImmediateOffset = new(0xE06D795E358D6B9A);
 
     public ref bool StopImmediate
     {
         get
         {
-            if (_StopImmediateOffset == -1) _StopImmediateOffset = Schema.GetOffset(0xE06D795E358D6B9A);
-            return ref _Handle.AsRef<bool>(_StopImmediateOffset);
+            return ref _Handle.AsRef<bool>(_StopImmediateOffset.Value);
         }
     }
-    private static nint _CountStoppedOffset = -1;
+    private static readonly LazySchema _CountStoppedOffset = new(0xE06D795EF40B23D5);
 
     public ref bool CountStopped
     {
         get
         {
-            if (_CountStoppedOffset == -1) _CountStoppedOffset = Schema.GetOffset(0xE06D795EF40B23D5);
-            return ref _Handle.AsRef<bool>(_CountStoppedOffset);
+            return ref _Handle.AsRef<bool>(_CountStoppedOffset.Value);
         }
     }
 

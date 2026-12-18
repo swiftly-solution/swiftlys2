@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_BaseImpl : SchemaClass, CPulseCell_Base
 {
     public CPulseCell_BaseImpl(nint handle) : base(handle) { }
 
-    private static nint _EditorNodeIDOffset = -1;
+    private static readonly LazySchema _EditorNodeIDOffset = new(0xA1B689158D964CBD);
     private PulseDocNodeID_tImpl? _EditorNodeIDInstance;
 
     public PulseDocNodeID_t EditorNodeID
     {
         get
         {
-            if (_EditorNodeIDOffset == -1) _EditorNodeIDOffset = Schema.GetOffset(0xA1B689158D964CBD);
             var instance = _EditorNodeIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EditorNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _EditorNodeIDOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
 {
     public CMorphRectDataImpl(nint handle) : base(handle) { }
 
-    private static nint _XLeftDstOffset = -1;
+    private static readonly LazySchema _XLeftDstOffset = new(0xB12257C224FC92D5);
 
     public ref short XLeftDst
     {
         get
         {
-            if (_XLeftDstOffset == -1) _XLeftDstOffset = Schema.GetOffset(0xB12257C224FC92D5);
-            return ref _Handle.AsRef<short>(_XLeftDstOffset);
+            return ref _Handle.AsRef<short>(_XLeftDstOffset.Value);
         }
     }
-    private static nint _YTopDstOffset = -1;
+    private static readonly LazySchema _YTopDstOffset = new(0xB12257C291EBF0D2);
 
     public ref short YTopDst
     {
         get
         {
-            if (_YTopDstOffset == -1) _YTopDstOffset = Schema.GetOffset(0xB12257C291EBF0D2);
-            return ref _Handle.AsRef<short>(_YTopDstOffset);
+            return ref _Handle.AsRef<short>(_YTopDstOffset.Value);
         }
     }
-    private static nint _UWidthSrcOffset = -1;
+    private static readonly LazySchema _UWidthSrcOffset = new(0xB12257C29F37ECB8);
 
     public ref float UWidthSrc
     {
         get
         {
-            if (_UWidthSrcOffset == -1) _UWidthSrcOffset = Schema.GetOffset(0xB12257C29F37ECB8);
-            return ref _Handle.AsRef<float>(_UWidthSrcOffset);
+            return ref _Handle.AsRef<float>(_UWidthSrcOffset.Value);
         }
     }
-    private static nint _VHeightSrcOffset = -1;
+    private static readonly LazySchema _VHeightSrcOffset = new(0xB12257C230C84BA2);
 
     public ref float VHeightSrc
     {
         get
         {
-            if (_VHeightSrcOffset == -1) _VHeightSrcOffset = Schema.GetOffset(0xB12257C230C84BA2);
-            return ref _Handle.AsRef<float>(_VHeightSrcOffset);
+            return ref _Handle.AsRef<float>(_VHeightSrcOffset.Value);
         }
     }
-    private static nint _BundleDatasOffset = -1;
+    private static readonly LazySchema _BundleDatasOffset = new(0xB12257C255A3B6A2);
 
     public ref CUtlVector<CMorphBundleData> BundleDatas
     {
         get
         {
-            if (_BundleDatasOffset == -1) _BundleDatasOffset = Schema.GetOffset(0xB12257C255A3B6A2);
-            return ref _Handle.AsRef<CUtlVector<CMorphBundleData>>(_BundleDatasOffset);
+            return ref _Handle.AsRef<CUtlVector<CMorphBundleData>>(_BundleDatasOffset.Value);
         }
     }
 

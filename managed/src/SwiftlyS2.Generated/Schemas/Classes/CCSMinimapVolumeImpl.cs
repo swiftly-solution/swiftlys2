@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CCSMinimapVolumeImpl : CBaseTriggerImpl, CCSMinimapVolume
 {
     public CCSMinimapVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _StrMinimapNameOffset = -1;
+    private static readonly LazySchema _StrMinimapNameOffset = new(0x282C61996A34881C);
 
     public string StrMinimapName
     {
         get
         {
-            if (_StrMinimapNameOffset == -1) _StrMinimapNameOffset = Schema.GetOffset(0x282C61996A34881C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMinimapNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrMinimapNameOffset.Value));
         }
         set
         {
-            if (_StrMinimapNameOffset == -1) _StrMinimapNameOffset = Schema.GetOffset(0x282C61996A34881C);
-            Schema.SetCUtlString(_Handle, _StrMinimapNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrMinimapNameOffset.Value, value);
         }
     }
 

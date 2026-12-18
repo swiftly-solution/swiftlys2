@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,101 +17,93 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
 {
     public CVoiceContainerParameterBlenderImpl(nint handle) : base(handle) { }
 
-    private static nint _FirstSoundOffset = -1;
+    private static readonly LazySchema _FirstSoundOffset = new(0xEC5F1A42666B0138);
     private CSoundContainerReferenceImpl? _FirstSoundInstance;
 
     public CSoundContainerReference FirstSound
     {
         get
         {
-            if (_FirstSoundOffset == -1) _FirstSoundOffset = Schema.GetOffset(0xEC5F1A42666B0138);
             var instance = _FirstSoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _FirstSoundOffset);
+            instance.DangerousSetHandle(_Handle + _FirstSoundOffset.Value);
             return instance;
         }
     }
-    private static nint _SecondSoundOffset = -1;
+    private static readonly LazySchema _SecondSoundOffset = new(0xEC5F1A42A2BC3E5C);
     private CSoundContainerReferenceImpl? _SecondSoundInstance;
 
     public CSoundContainerReference SecondSound
     {
         get
         {
-            if (_SecondSoundOffset == -1) _SecondSoundOffset = Schema.GetOffset(0xEC5F1A42A2BC3E5C);
             var instance = _SecondSoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SecondSoundOffset);
+            instance.DangerousSetHandle(_Handle + _SecondSoundOffset.Value);
             return instance;
         }
     }
-    private static nint _EnableOcclusionBlendOffset = -1;
+    private static readonly LazySchema _EnableOcclusionBlendOffset = new(0xEC5F1A42041C67C2);
 
     public ref bool EnableOcclusionBlend
     {
         get
         {
-            if (_EnableOcclusionBlendOffset == -1) _EnableOcclusionBlendOffset = Schema.GetOffset(0xEC5F1A42041C67C2);
-            return ref _Handle.AsRef<bool>(_EnableOcclusionBlendOffset);
+            return ref _Handle.AsRef<bool>(_EnableOcclusionBlendOffset.Value);
         }
     }
-    private static nint _Curve1Offset = -1;
+    private static readonly LazySchema _Curve1Offset = new(0xEC5F1A423B9F58DF);
     private SchemaUntypedField? _Curve1Instance;
 
     public SchemaUntypedField Curve1
     {
         get
         {
-            if (_Curve1Offset == -1) _Curve1Offset = Schema.GetOffset(0xEC5F1A423B9F58DF);
             var instance = _Curve1Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _Curve1Offset);
+            instance.DangerousSetHandle(_Handle + _Curve1Offset.Value);
             return instance;
         }
     }
-    private static nint _Curve2Offset = -1;
+    private static readonly LazySchema _Curve2Offset = new(0xEC5F1A423C9F5A72);
     private SchemaUntypedField? _Curve2Instance;
 
     public SchemaUntypedField Curve2
     {
         get
         {
-            if (_Curve2Offset == -1) _Curve2Offset = Schema.GetOffset(0xEC5F1A423C9F5A72);
             var instance = _Curve2Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _Curve2Offset);
+            instance.DangerousSetHandle(_Handle + _Curve2Offset.Value);
             return instance;
         }
     }
-    private static nint _EnableDistanceBlendOffset = -1;
+    private static readonly LazySchema _EnableDistanceBlendOffset = new(0xEC5F1A428EDC5388);
 
     public ref bool EnableDistanceBlend
     {
         get
         {
-            if (_EnableDistanceBlendOffset == -1) _EnableDistanceBlendOffset = Schema.GetOffset(0xEC5F1A428EDC5388);
-            return ref _Handle.AsRef<bool>(_EnableDistanceBlendOffset);
+            return ref _Handle.AsRef<bool>(_EnableDistanceBlendOffset.Value);
         }
     }
-    private static nint _Curve3Offset = -1;
+    private static readonly LazySchema _Curve3Offset = new(0xEC5F1A423D9F5C05);
     private SchemaUntypedField? _Curve3Instance;
 
     public SchemaUntypedField Curve3
     {
         get
         {
-            if (_Curve3Offset == -1) _Curve3Offset = Schema.GetOffset(0xEC5F1A423D9F5C05);
             var instance = _Curve3Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _Curve3Offset);
+            instance.DangerousSetHandle(_Handle + _Curve3Offset.Value);
             return instance;
         }
     }
-    private static nint _Curve4Offset = -1;
+    private static readonly LazySchema _Curve4Offset = new(0xEC5F1A42369F5100);
     private SchemaUntypedField? _Curve4Instance;
 
     public SchemaUntypedField Curve4
     {
         get
         {
-            if (_Curve4Offset == -1) _Curve4Offset = Schema.GetOffset(0xEC5F1A42369F5100);
             var instance = _Curve4Instance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _Curve4Offset);
+            instance.DangerousSetHandle(_Handle + _Curve4Offset.Value);
             return instance;
         }
     }

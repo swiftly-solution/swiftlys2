@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
 {
     public CRagdollPropAttachedImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneIndexAttachedOffset = -1;
+    private static readonly LazySchema _BoneIndexAttachedOffset = new(0x4601EA84AECB2AA5);
 
     public ref uint BoneIndexAttached
     {
         get
         {
-            if (_BoneIndexAttachedOffset == -1) _BoneIndexAttachedOffset = Schema.GetOffset(0x4601EA84AECB2AA5);
-            return ref _Handle.AsRef<uint>(_BoneIndexAttachedOffset);
+            return ref _Handle.AsRef<uint>(_BoneIndexAttachedOffset.Value);
         }
     }
-    private static nint _RagdollAttachedObjectIndexOffset = -1;
+    private static readonly LazySchema _RagdollAttachedObjectIndexOffset = new(0x4601EA84D09DB439);
 
     public ref uint RagdollAttachedObjectIndex
     {
         get
         {
-            if (_RagdollAttachedObjectIndexOffset == -1) _RagdollAttachedObjectIndexOffset = Schema.GetOffset(0x4601EA84D09DB439);
-            return ref _Handle.AsRef<uint>(_RagdollAttachedObjectIndexOffset);
+            return ref _Handle.AsRef<uint>(_RagdollAttachedObjectIndexOffset.Value);
         }
     }
-    private static nint _AttachmentPointBoneSpaceOffset = -1;
+    private static readonly LazySchema _AttachmentPointBoneSpaceOffset = new(0x4601EA849ABB7B0E);
 
     public ref Vector AttachmentPointBoneSpace
     {
         get
         {
-            if (_AttachmentPointBoneSpaceOffset == -1) _AttachmentPointBoneSpaceOffset = Schema.GetOffset(0x4601EA849ABB7B0E);
-            return ref _Handle.AsRef<Vector>(_AttachmentPointBoneSpaceOffset);
+            return ref _Handle.AsRef<Vector>(_AttachmentPointBoneSpaceOffset.Value);
         }
     }
-    private static nint _AttachmentPointRagdollSpaceOffset = -1;
+    private static readonly LazySchema _AttachmentPointRagdollSpaceOffset = new(0x4601EA84AD8AE911);
 
     public ref Vector AttachmentPointRagdollSpace
     {
         get
         {
-            if (_AttachmentPointRagdollSpaceOffset == -1) _AttachmentPointRagdollSpaceOffset = Schema.GetOffset(0x4601EA84AD8AE911);
-            return ref _Handle.AsRef<Vector>(_AttachmentPointRagdollSpaceOffset);
+            return ref _Handle.AsRef<Vector>(_AttachmentPointRagdollSpaceOffset.Value);
         }
     }
-    private static nint _ShouldDetachOffset = -1;
+    private static readonly LazySchema _ShouldDetachOffset = new(0x4601EA84ABADEB5D);
 
     public ref bool ShouldDetach
     {
         get
         {
-            if (_ShouldDetachOffset == -1) _ShouldDetachOffset = Schema.GetOffset(0x4601EA84ABADEB5D);
-            return ref _Handle.AsRef<bool>(_ShouldDetachOffset);
+            return ref _Handle.AsRef<bool>(_ShouldDetachOffset.Value);
         }
     }
-    private static nint _ShouldDeleteAttachedActivationRecordOffset = -1;
+    private static readonly LazySchema _ShouldDeleteAttachedActivationRecordOffset = new(0x4601EA84BCB3F894);
 
     public ref bool ShouldDeleteAttachedActivationRecord
     {
         get
         {
-            if (_ShouldDeleteAttachedActivationRecordOffset == -1) _ShouldDeleteAttachedActivationRecordOffset = Schema.GetOffset(0x4601EA84BCB3F894);
-            return ref _Handle.AsRef<bool>(_ShouldDeleteAttachedActivationRecordOffset);
+            return ref _Handle.AsRef<bool>(_ShouldDeleteAttachedActivationRecordOffset.Value);
         }
     }
 

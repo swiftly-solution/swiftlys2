@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,82 +17,74 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
 {
     public CAnimGraphDoc_StateStatusConditionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceValueOffset = -1;
+    private static readonly LazySchema _SourceValueOffset = new(0x1FAE081ACE391DE9);
 
     public ref StateValue SourceValue
     {
         get
         {
-            if (_SourceValueOffset == -1) _SourceValueOffset = Schema.GetOffset(0x1FAE081ACE391DE9);
-            return ref _Handle.AsRef<StateValue>(_SourceValueOffset);
+            return ref _Handle.AsRef<StateValue>(_SourceValueOffset.Value);
         }
     }
-    private static nint _ComparisonValueTypeOffset = -1;
+    private static readonly LazySchema _ComparisonValueTypeOffset = new(0x1FAE081A6AA52395);
 
     public ref StateComparisonValueType ComparisonValueType
     {
         get
         {
-            if (_ComparisonValueTypeOffset == -1) _ComparisonValueTypeOffset = Schema.GetOffset(0x1FAE081A6AA52395);
-            return ref _Handle.AsRef<StateComparisonValueType>(_ComparisonValueTypeOffset);
+            return ref _Handle.AsRef<StateComparisonValueType>(_ComparisonValueTypeOffset.Value);
         }
     }
-    private static nint _ComparisonFixedValueOffset = -1;
+    private static readonly LazySchema _ComparisonFixedValueOffset = new(0x1FAE081A157D27BF);
 
     public ref float ComparisonFixedValue
     {
         get
         {
-            if (_ComparisonFixedValueOffset == -1) _ComparisonFixedValueOffset = Schema.GetOffset(0x1FAE081A157D27BF);
-            return ref _Handle.AsRef<float>(_ComparisonFixedValueOffset);
+            return ref _Handle.AsRef<float>(_ComparisonFixedValueOffset.Value);
         }
     }
-    private static nint _ComparisonStateValueOffset = -1;
+    private static readonly LazySchema _ComparisonStateValueOffset = new(0x1FAE081ACD7E0946);
 
     public ref StateValue ComparisonStateValue
     {
         get
         {
-            if (_ComparisonStateValueOffset == -1) _ComparisonStateValueOffset = Schema.GetOffset(0x1FAE081ACD7E0946);
-            return ref _Handle.AsRef<StateValue>(_ComparisonStateValueOffset);
+            return ref _Handle.AsRef<StateValue>(_ComparisonStateValueOffset.Value);
         }
     }
-    private static nint _ComparisonParamNameOffset = -1;
+    private static readonly LazySchema _ComparisonParamNameOffset = new(0x1FAE081A8C840EE6);
 
     public string ComparisonParamName
     {
         get
         {
-            if (_ComparisonParamNameOffset == -1) _ComparisonParamNameOffset = Schema.GetOffset(0x1FAE081A8C840EE6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonParamNameOffset.Value));
         }
         set
         {
-            if (_ComparisonParamNameOffset == -1) _ComparisonParamNameOffset = Schema.GetOffset(0x1FAE081A8C840EE6);
-            Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset.Value, value);
         }
     }
-    private static nint _ComparisonParamIDOffset = -1;
+    private static readonly LazySchema _ComparisonParamIDOffset = new(0x1FAE081A727BE180);
     private AnimParamIDImpl? _ComparisonParamIDInstance;
 
     public AnimParamID ComparisonParamID
     {
         get
         {
-            if (_ComparisonParamIDOffset == -1) _ComparisonParamIDOffset = Schema.GetOffset(0x1FAE081A727BE180);
             var instance = _ComparisonParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ComparisonParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _ComparisonParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _ComparisonOpOffset = -1;
+    private static readonly LazySchema _ComparisonOpOffset = new(0x1FAE081ABC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
         get
         {
-            if (_ComparisonOpOffset == -1) _ComparisonOpOffset = Schema.GetOffset(0x1FAE081ABC2AB253);
-            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset);
+            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
 

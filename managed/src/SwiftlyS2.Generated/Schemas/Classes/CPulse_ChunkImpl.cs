@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class CPulse_ChunkImpl : SchemaClass, CPulse_Chunk
 {
     public CPulse_ChunkImpl(nint handle) : base(handle) { }
 
-    private static nint _InstructionsOffset = -1;
+    private static readonly LazySchema _InstructionsOffset = new(0x816932094D358BC4);
 
     public ref CUtlLeanVector<PGDInstruction_t, int> Instructions
     {
         get
         {
-            if (_InstructionsOffset == -1) _InstructionsOffset = Schema.GetOffset(0x816932094D358BC4);
-            return ref _Handle.AsRef<CUtlLeanVector<PGDInstruction_t, int>>(_InstructionsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<PGDInstruction_t, int>>(_InstructionsOffset.Value);
         }
     }
-    private static nint _RegistersOffset = -1;
+    private static readonly LazySchema _RegistersOffset = new(0x81693209BB828A49);
 
     public ref CUtlLeanVector<CPulse_RegisterInfo, int> Registers
     {
         get
         {
-            if (_RegistersOffset == -1) _RegistersOffset = Schema.GetOffset(0x81693209BB828A49);
-            return ref _Handle.AsRef<CUtlLeanVector<CPulse_RegisterInfo, int>>(_RegistersOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CPulse_RegisterInfo, int>>(_RegistersOffset.Value);
         }
     }
-    private static nint _InstructionDebugInfosOffset = -1;
+    private static readonly LazySchema _InstructionDebugInfosOffset = new(0x816932095788D5D7);
 
     public ref CUtlLeanVector<CPulse_InstructionDebug, int> InstructionDebugInfos
     {
         get
         {
-            if (_InstructionDebugInfosOffset == -1) _InstructionDebugInfosOffset = Schema.GetOffset(0x816932095788D5D7);
-            return ref _Handle.AsRef<CUtlLeanVector<CPulse_InstructionDebug, int>>(_InstructionDebugInfosOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CPulse_InstructionDebug, int>>(_InstructionDebugInfosOffset.Value);
         }
     }
-    private static nint _TempVarBankOffset = -1;
+    private static readonly LazySchema _TempVarBankOffset = new(0x81693209344EDC2E);
     private PulseRuntimeTempVarBankIndex_tImpl? _TempVarBankInstance;
 
     public PulseRuntimeTempVarBankIndex_t TempVarBank
     {
         get
         {
-            if (_TempVarBankOffset == -1) _TempVarBankOffset = Schema.GetOffset(0x81693209344EDC2E);
             var instance = _TempVarBankInstance ??= new PulseRuntimeTempVarBankIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TempVarBankOffset);
+            instance.DangerousSetHandle(_Handle + _TempVarBankOffset.Value);
             return instance;
         }
     }

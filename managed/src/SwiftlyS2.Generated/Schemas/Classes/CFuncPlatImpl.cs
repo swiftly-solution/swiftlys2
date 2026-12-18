@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CFuncPlatImpl : CBasePlatTrainImpl, CFuncPlat
 {
     public CFuncPlatImpl(nint handle) : base(handle) { }
 
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0x57400D65C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x57400D65C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _NoiseOffset = -1;
+    private static readonly LazySchema _NoiseOffset = new(0x57400D651F22B8CC);
 
     public string Noise
     {
         get
         {
-            if (_NoiseOffset == -1) _NoiseOffset = Schema.GetOffset(0x57400D651F22B8CC);
-            return Schema.GetString(_Handle.Read<nint>(_NoiseOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NoiseOffset.Value));
         }
         set
         {
-            if (_NoiseOffset == -1) _NoiseOffset = Schema.GetOffset(0x57400D651F22B8CC);
-            Schema.SetString(_Handle, _NoiseOffset, value);
+            Schema.SetString(_Handle, _NoiseOffset.Value, value);
         }
     }
 

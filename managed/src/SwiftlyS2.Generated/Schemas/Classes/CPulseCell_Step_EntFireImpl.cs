@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CPulseCell_Step_EntFireImpl : CPulseCell_BaseFlowImpl, CP
 {
     public CPulseCell_Step_EntFireImpl(nint handle) : base(handle) { }
 
-    private static nint _InputOffset = -1;
+    private static readonly LazySchema _InputOffset = new(0xF0F9E958942A24FB);
 
     public string Input
     {
         get
         {
-            if (_InputOffset == -1) _InputOffset = Schema.GetOffset(0xF0F9E958942A24FB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_InputOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_InputOffset.Value));
         }
         set
         {
-            if (_InputOffset == -1) _InputOffset = Schema.GetOffset(0xF0F9E958942A24FB);
-            Schema.SetCUtlString(_Handle, _InputOffset, value);
+            Schema.SetCUtlString(_Handle, _InputOffset.Value, value);
         }
     }
 

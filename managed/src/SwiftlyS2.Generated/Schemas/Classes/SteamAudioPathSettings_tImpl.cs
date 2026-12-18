@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class SteamAudioPathSettings_tImpl : SchemaClass, SteamAudioPat
 {
     public SteamAudioPathSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NumVisSamplesOffset = -1;
+    private static readonly LazySchema _NumVisSamplesOffset = new(0x5A34F40E431E0D0A);
 
     public ref int NumVisSamples
     {
         get
         {
-            if (_NumVisSamplesOffset == -1) _NumVisSamplesOffset = Schema.GetOffset(0x5A34F40E431E0D0A);
-            return ref _Handle.AsRef<int>(_NumVisSamplesOffset);
+            return ref _Handle.AsRef<int>(_NumVisSamplesOffset.Value);
         }
     }
-    private static nint _ProbeVisRadiusOffset = -1;
+    private static readonly LazySchema _ProbeVisRadiusOffset = new(0x5A34F40E63BAD7F9);
 
     public ref float ProbeVisRadius
     {
         get
         {
-            if (_ProbeVisRadiusOffset == -1) _ProbeVisRadiusOffset = Schema.GetOffset(0x5A34F40E63BAD7F9);
-            return ref _Handle.AsRef<float>(_ProbeVisRadiusOffset);
+            return ref _Handle.AsRef<float>(_ProbeVisRadiusOffset.Value);
         }
     }
-    private static nint _ProbeVisThresholdOffset = -1;
+    private static readonly LazySchema _ProbeVisThresholdOffset = new(0x5A34F40E523FBBD6);
 
     public ref float ProbeVisThreshold
     {
         get
         {
-            if (_ProbeVisThresholdOffset == -1) _ProbeVisThresholdOffset = Schema.GetOffset(0x5A34F40E523FBBD6);
-            return ref _Handle.AsRef<float>(_ProbeVisThresholdOffset);
+            return ref _Handle.AsRef<float>(_ProbeVisThresholdOffset.Value);
         }
     }
-    private static nint _ProbePathRangeOffset = -1;
+    private static readonly LazySchema _ProbePathRangeOffset = new(0x5A34F40E0B806101);
 
     public ref float ProbePathRange
     {
         get
         {
-            if (_ProbePathRangeOffset == -1) _ProbePathRangeOffset = Schema.GetOffset(0x5A34F40E0B806101);
-            return ref _Handle.AsRef<float>(_ProbePathRangeOffset);
+            return ref _Handle.AsRef<float>(_ProbePathRangeOffset.Value);
         }
     }
 

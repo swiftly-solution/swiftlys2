@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
 {
     public CLogicGameEventListenerImpl(nint handle) : base(handle) { }
 
-    private static nint _OnEventFiredOffset = -1;
+    private static readonly LazySchema _OnEventFiredOffset = new(0xB18EF22E84EA158);
 
     public ref CEntityIOOutput OnEventFired
     {
         get
         {
-            if (_OnEventFiredOffset == -1) _OnEventFiredOffset = Schema.GetOffset(0xB18EF22E84EA158);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnEventFiredOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnEventFiredOffset.Value);
         }
     }
-    private static nint _GameEventNameOffset = -1;
+    private static readonly LazySchema _GameEventNameOffset = new(0xB18EF22C6581BAE);
 
     public string GameEventName
     {
         get
         {
-            if (_GameEventNameOffset == -1) _GameEventNameOffset = Schema.GetOffset(0xB18EF22C6581BAE);
-            return Schema.GetString(_Handle.Read<nint>(_GameEventNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_GameEventNameOffset.Value));
         }
         set
         {
-            if (_GameEventNameOffset == -1) _GameEventNameOffset = Schema.GetOffset(0xB18EF22C6581BAE);
-            Schema.SetString(_Handle, _GameEventNameOffset, value);
+            Schema.SetString(_Handle, _GameEventNameOffset.Value, value);
         }
     }
-    private static nint _GameEventItemOffset = -1;
+    private static readonly LazySchema _GameEventItemOffset = new(0xB18EF22ACB669EE);
 
     public string GameEventItem
     {
         get
         {
-            if (_GameEventItemOffset == -1) _GameEventItemOffset = Schema.GetOffset(0xB18EF22ACB669EE);
-            return Schema.GetString(_Handle.Read<nint>(_GameEventItemOffset));
+            return Schema.GetString(_Handle.Read<nint>(_GameEventItemOffset.Value));
         }
         set
         {
-            if (_GameEventItemOffset == -1) _GameEventItemOffset = Schema.GetOffset(0xB18EF22ACB669EE);
-            Schema.SetString(_Handle, _GameEventItemOffset, value);
+            Schema.SetString(_Handle, _GameEventItemOffset.Value, value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    private static readonly LazySchema _EnabledOffset = new(0xB18EF226154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0xB18EF226154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    private static readonly LazySchema _StartDisabledOffset = new(0xB18EF2261ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0xB18EF2261ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
 

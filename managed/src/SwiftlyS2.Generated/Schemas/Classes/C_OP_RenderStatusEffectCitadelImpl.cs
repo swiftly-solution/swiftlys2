@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
 {
     public C_OP_RenderStatusEffectCitadelImpl(nint handle) : base(handle) { }
 
-    private static nint _TextureColorWarpOffset = -1;
+    private static readonly LazySchema _TextureColorWarpOffset = new(0x3A3089C2C99DEE43);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureColorWarp
     {
         get
         {
-            if (_TextureColorWarpOffset == -1) _TextureColorWarpOffset = Schema.GetOffset(0x3A3089C2C99DEE43);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureColorWarpOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureColorWarpOffset.Value);
         }
     }
-    private static nint _TextureNormalOffset = -1;
+    private static readonly LazySchema _TextureNormalOffset = new(0x3A3089C298E8363D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureNormal
     {
         get
         {
-            if (_TextureNormalOffset == -1) _TextureNormalOffset = Schema.GetOffset(0x3A3089C298E8363D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureNormalOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureNormalOffset.Value);
         }
     }
-    private static nint _TextureMetalnessOffset = -1;
+    private static readonly LazySchema _TextureMetalnessOffset = new(0x3A3089C25ABD9B42);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureMetalness
     {
         get
         {
-            if (_TextureMetalnessOffset == -1) _TextureMetalnessOffset = Schema.GetOffset(0x3A3089C25ABD9B42);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureMetalnessOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureMetalnessOffset.Value);
         }
     }
-    private static nint _TextureRoughnessOffset = -1;
+    private static readonly LazySchema _TextureRoughnessOffset = new(0x3A3089C2BD0AD95C);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureRoughness
     {
         get
         {
-            if (_TextureRoughnessOffset == -1) _TextureRoughnessOffset = Schema.GetOffset(0x3A3089C2BD0AD95C);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureRoughnessOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureRoughnessOffset.Value);
         }
     }
-    private static nint _TextureSelfIllumOffset = -1;
+    private static readonly LazySchema _TextureSelfIllumOffset = new(0x3A3089C2D815240D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureSelfIllum
     {
         get
         {
-            if (_TextureSelfIllumOffset == -1) _TextureSelfIllumOffset = Schema.GetOffset(0x3A3089C2D815240D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureSelfIllumOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureSelfIllumOffset.Value);
         }
     }
-    private static nint _TextureDetailOffset = -1;
+    private static readonly LazySchema _TextureDetailOffset = new(0x3A3089C28D414A8F);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureDetail
     {
         get
         {
-            if (_TextureDetailOffset == -1) _TextureDetailOffset = Schema.GetOffset(0x3A3089C28D414A8F);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureDetailOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureDetailOffset.Value);
         }
     }
 

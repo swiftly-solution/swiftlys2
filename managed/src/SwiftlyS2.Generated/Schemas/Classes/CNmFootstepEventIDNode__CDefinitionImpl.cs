@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CNmFootstepEventIDNode__CDefinitionImpl : CNmIDValueNode_
 {
     public CNmFootstepEventIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceStateNodeIdxOffset = -1;
+    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x2CDDA43263F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0x2CDDA43263F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static nint _EventConditionRulesOffset = -1;
+    private static readonly LazySchema _EventConditionRulesOffset = new(0x2CDDA432A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
     {
         get
         {
-            if (_EventConditionRulesOffset == -1) _EventConditionRulesOffset = Schema.GetOffset(0x2CDDA432A904315F);
             var instance = _EventConditionRulesInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset);
+            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset.Value);
             return instance;
         }
     }

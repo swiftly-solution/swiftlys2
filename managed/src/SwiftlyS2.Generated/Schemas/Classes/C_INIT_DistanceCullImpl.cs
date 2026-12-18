@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_INIT_DistanceCullImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_DistanceCullImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointOffset = -1;
+    private static readonly LazySchema _ControlPointOffset = new(0x78EE30C90D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0x78EE30C90D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    private static readonly LazySchema _DistanceOffset = new(0x78EE30C900DC4A68);
     private CParticleCollectionFloatInputImpl? _DistanceInstance;
 
     public CParticleCollectionFloatInput Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x78EE30C900DC4A68);
             var instance = _DistanceInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistanceOffset);
+            instance.DangerousSetHandle(_Handle + _DistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _CullInsideOffset = -1;
+    private static readonly LazySchema _CullInsideOffset = new(0x78EE30C9293E00AD);
 
     public ref bool CullInside
     {
         get
         {
-            if (_CullInsideOffset == -1) _CullInsideOffset = Schema.GetOffset(0x78EE30C9293E00AD);
-            return ref _Handle.AsRef<bool>(_CullInsideOffset);
+            return ref _Handle.AsRef<bool>(_CullInsideOffset.Value);
         }
     }
 

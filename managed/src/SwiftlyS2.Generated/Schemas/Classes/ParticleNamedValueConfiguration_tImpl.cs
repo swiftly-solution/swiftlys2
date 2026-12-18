@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,77 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
 {
     public ParticleNamedValueConfiguration_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ConfigNameOffset = -1;
+    private static readonly LazySchema _ConfigNameOffset = new(0x4C42AD0EA7B74064);
 
     public string ConfigName
     {
         get
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0x4C42AD0EA7B74064);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset.Value));
         }
         set
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0x4C42AD0EA7B74064);
-            Schema.SetCUtlString(_Handle, _ConfigNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static nint _ConfigValueOffset = -1;
+    private static readonly LazySchema _ConfigValueOffset = new(0x4C42AD0ECF981D3C);
     private SchemaUntypedField? _ConfigValueInstance;
 
     public SchemaUntypedField ConfigValue
     {
         get
         {
-            if (_ConfigValueOffset == -1) _ConfigValueOffset = Schema.GetOffset(0x4C42AD0ECF981D3C);
             var instance = _ConfigValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ConfigValueOffset);
+            instance.DangerousSetHandle(_Handle + _ConfigValueOffset.Value);
             return instance;
         }
     }
-    private static nint _BoundValuePathOffset = -1;
+    private static readonly LazySchema _BoundValuePathOffset = new(0x4C42AD0ED4977C9F);
 
     public string BoundValuePath
     {
         get
         {
-            if (_BoundValuePathOffset == -1) _BoundValuePathOffset = Schema.GetOffset(0x4C42AD0ED4977C9F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BoundValuePathOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BoundValuePathOffset.Value));
         }
         set
         {
-            if (_BoundValuePathOffset == -1) _BoundValuePathOffset = Schema.GetOffset(0x4C42AD0ED4977C9F);
-            Schema.SetCUtlString(_Handle, _BoundValuePathOffset, value);
+            Schema.SetCUtlString(_Handle, _BoundValuePathOffset.Value, value);
         }
     }
-    private static nint _AttachTypeOffset = -1;
+    private static readonly LazySchema _AttachTypeOffset = new(0x4C42AD0E432E8381);
 
     public ref ParticleAttachment_t AttachType
     {
         get
         {
-            if (_AttachTypeOffset == -1) _AttachTypeOffset = Schema.GetOffset(0x4C42AD0E432E8381);
-            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachTypeOffset);
+            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachTypeOffset.Value);
         }
     }
-    private static nint _StrEntityScopeOffset = -1;
+    private static readonly LazySchema _StrEntityScopeOffset = new(0x4C42AD0ECCAF0621);
 
     public string StrEntityScope
     {
         get
         {
-            if (_StrEntityScopeOffset == -1) _StrEntityScopeOffset = Schema.GetOffset(0x4C42AD0ECCAF0621);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrEntityScopeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrEntityScopeOffset.Value));
         }
         set
         {
-            if (_StrEntityScopeOffset == -1) _StrEntityScopeOffset = Schema.GetOffset(0x4C42AD0ECCAF0621);
-            Schema.SetCUtlString(_Handle, _StrEntityScopeOffset, value);
+            Schema.SetCUtlString(_Handle, _StrEntityScopeOffset.Value, value);
         }
     }
-    private static nint _StrAttachmentNameOffset = -1;
+    private static readonly LazySchema _StrAttachmentNameOffset = new(0x4C42AD0EEB143B4E);
 
     public string StrAttachmentName
     {
         get
         {
-            if (_StrAttachmentNameOffset == -1) _StrAttachmentNameOffset = Schema.GetOffset(0x4C42AD0EEB143B4E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrAttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrAttachmentNameOffset.Value));
         }
         set
         {
-            if (_StrAttachmentNameOffset == -1) _StrAttachmentNameOffset = Schema.GetOffset(0x4C42AD0EEB143B4E);
-            Schema.SetCUtlString(_Handle, _StrAttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StrAttachmentNameOffset.Value, value);
         }
     }
 

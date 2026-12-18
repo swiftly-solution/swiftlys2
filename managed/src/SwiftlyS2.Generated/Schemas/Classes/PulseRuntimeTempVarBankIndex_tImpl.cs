@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class PulseRuntimeTempVarBankIndex_tImpl : SchemaClass, PulseRu
 {
     public PulseRuntimeTempVarBankIndex_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0xC56A2E46DCB0894A);
 
     public ref short Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xC56A2E46DCB0894A);
-            return ref _Handle.AsRef<short>(_ValueOffset);
+            return ref _Handle.AsRef<short>(_ValueOffset.Value);
         }
     }
 

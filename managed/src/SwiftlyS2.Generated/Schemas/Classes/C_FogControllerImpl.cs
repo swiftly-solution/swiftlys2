@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class C_FogControllerImpl : C_BaseEntityImpl, C_FogController
 {
     public C_FogControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _FogOffset = -1;
+    private static readonly LazySchema _FogOffset = new(0x5A6D6F4D9014635F);
     private fogparams_tImpl? _FogInstance;
 
     public fogparams_t Fog
     {
         get
         {
-            if (_FogOffset == -1) _FogOffset = Schema.GetOffset(0x5A6D6F4D9014635F);
             var instance = _FogInstance ??= new fogparams_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FogOffset);
+            instance.DangerousSetHandle(_Handle + _FogOffset.Value);
             return instance;
         }
     }
-    private static nint _UseAnglesOffset = -1;
+    private static readonly LazySchema _UseAnglesOffset = new(0x5A6D6F4D434C3DB4);
 
     public ref bool UseAngles
     {
         get
         {
-            if (_UseAnglesOffset == -1) _UseAnglesOffset = Schema.GetOffset(0x5A6D6F4D434C3DB4);
-            return ref _Handle.AsRef<bool>(_UseAnglesOffset);
+            return ref _Handle.AsRef<bool>(_UseAnglesOffset.Value);
         }
     }
-    private static nint _ChangedVariablesOffset = -1;
+    private static readonly LazySchema _ChangedVariablesOffset = new(0x5A6D6F4DBC173F39);
 
     public ref int ChangedVariables
     {
         get
         {
-            if (_ChangedVariablesOffset == -1) _ChangedVariablesOffset = Schema.GetOffset(0x5A6D6F4DBC173F39);
-            return ref _Handle.AsRef<int>(_ChangedVariablesOffset);
+            return ref _Handle.AsRef<int>(_ChangedVariablesOffset.Value);
         }
     }
 

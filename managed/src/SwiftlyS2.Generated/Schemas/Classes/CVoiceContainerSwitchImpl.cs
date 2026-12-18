@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CVoiceContainerSwitchImpl : CVoiceContainerBaseImpl, CVoi
 {
     public CVoiceContainerSwitchImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundsToPlayOffset = -1;
+    private static readonly LazySchema _SoundsToPlayOffset = new(0x79EA569BDCB5F70E);
 
     public ref CUtlVector<CSoundContainerReference> SoundsToPlay
     {
         get
         {
-            if (_SoundsToPlayOffset == -1) _SoundsToPlayOffset = Schema.GetOffset(0x79EA569BDCB5F70E);
-            return ref _Handle.AsRef<CUtlVector<CSoundContainerReference>>(_SoundsToPlayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSoundContainerReference>>(_SoundsToPlayOffset.Value);
         }
     }
 

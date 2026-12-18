@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class CNmSkeleton__ContactConfig_tImpl : SchemaClass, CNmSkelet
 {
     public CNmSkeleton__ContactConfig_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    private static readonly LazySchema _IDOffset = new(0x4AC56A1195066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x4AC56A1195066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _BoneIdxOffset = -1;
+    private static readonly LazySchema _BoneIdxOffset = new(0x4AC56A110E26A9C2);
 
     public ref int BoneIdx
     {
         get
         {
-            if (_BoneIdxOffset == -1) _BoneIdxOffset = Schema.GetOffset(0x4AC56A110E26A9C2);
-            return ref _Handle.AsRef<int>(_BoneIdxOffset);
+            return ref _Handle.AsRef<int>(_BoneIdxOffset.Value);
         }
     }
-    private static nint _BoneLocalProbeDirOffset = -1;
+    private static readonly LazySchema _BoneLocalProbeDirOffset = new(0x4AC56A11063397CB);
 
     public ref Vector BoneLocalProbeDir
     {
         get
         {
-            if (_BoneLocalProbeDirOffset == -1) _BoneLocalProbeDirOffset = Schema.GetOffset(0x4AC56A11063397CB);
-            return ref _Handle.AsRef<Vector>(_BoneLocalProbeDirOffset);
+            return ref _Handle.AsRef<Vector>(_BoneLocalProbeDirOffset.Value);
         }
     }
-    private static nint _ProbeMaxDistOffset = -1;
+    private static readonly LazySchema _ProbeMaxDistOffset = new(0x4AC56A115C5F9033);
 
     public ref float ProbeMaxDist
     {
         get
         {
-            if (_ProbeMaxDistOffset == -1) _ProbeMaxDistOffset = Schema.GetOffset(0x4AC56A115C5F9033);
-            return ref _Handle.AsRef<float>(_ProbeMaxDistOffset);
+            return ref _Handle.AsRef<float>(_ProbeMaxDistOffset.Value);
         }
     }
-    private static nint _AudioInfoOffset = -1;
+    private static readonly LazySchema _AudioInfoOffset = new(0x4AC56A119821F741);
     private NmContactAudioInfo_tImpl? _AudioInfoInstance;
 
     public NmContactAudioInfo_t AudioInfo
     {
         get
         {
-            if (_AudioInfoOffset == -1) _AudioInfoOffset = Schema.GetOffset(0x4AC56A119821F741);
             var instance = _AudioInfoInstance ??= new NmContactAudioInfo_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AudioInfoOffset);
+            instance.DangerousSetHandle(_Handle + _AudioInfoOffset.Value);
             return instance;
         }
     }

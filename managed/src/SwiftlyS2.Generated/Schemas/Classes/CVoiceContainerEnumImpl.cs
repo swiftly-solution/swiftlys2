@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CVoiceContainerEnumImpl : CVoiceContainerBaseImpl, CVoice
 {
     public CVoiceContainerEnumImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundsToPlayOffset = -1;
+    private static readonly LazySchema _SoundsToPlayOffset = new(0x7B05DBE2DCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
     {
         get
         {
-            if (_SoundsToPlayOffset == -1) _SoundsToPlayOffset = Schema.GetOffset(0x7B05DBE2DCB5F70E);
             var instance = _SoundsToPlayInstance ??= new CSoundContainerReferenceArrayImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset);
+            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset.Value);
             return instance;
         }
     }
-    private static nint _SelectionOffset = -1;
+    private static readonly LazySchema _SelectionOffset = new(0x7B05DBE242040D4A);
 
     public ref int Selection
     {
         get
         {
-            if (_SelectionOffset == -1) _SelectionOffset = Schema.GetOffset(0x7B05DBE242040D4A);
-            return ref _Handle.AsRef<int>(_SelectionOffset);
+            return ref _Handle.AsRef<int>(_SelectionOffset.Value);
         }
     }
-    private static nint _CrossfadeTimeOffset = -1;
+    private static readonly LazySchema _CrossfadeTimeOffset = new(0x7B05DBE2C5C1DD52);
 
     public ref float CrossfadeTime
     {
         get
         {
-            if (_CrossfadeTimeOffset == -1) _CrossfadeTimeOffset = Schema.GetOffset(0x7B05DBE2C5C1DD52);
-            return ref _Handle.AsRef<float>(_CrossfadeTimeOffset);
+            return ref _Handle.AsRef<float>(_CrossfadeTimeOffset.Value);
         }
     }
 

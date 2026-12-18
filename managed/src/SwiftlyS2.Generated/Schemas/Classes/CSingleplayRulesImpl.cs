@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSingleplayRulesImpl : CGameRulesImpl, CSingleplayRules
 {
     public CSingleplayRulesImpl(nint handle) : base(handle) { }
 
-    private static nint _SinglePlayerGameEndingOffset = -1;
+    private static readonly LazySchema _SinglePlayerGameEndingOffset = new(0x633D071BAD9EAF1D);
 
     public ref bool SinglePlayerGameEnding
     {
         get
         {
-            if (_SinglePlayerGameEndingOffset == -1) _SinglePlayerGameEndingOffset = Schema.GetOffset(0x633D071BAD9EAF1D);
-            return ref _Handle.AsRef<bool>(_SinglePlayerGameEndingOffset);
+            return ref _Handle.AsRef<bool>(_SinglePlayerGameEndingOffset.Value);
         }
     }
 

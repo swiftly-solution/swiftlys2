@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,129 +17,116 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
 {
     public CEnvEntityMakerImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityMinsOffset = -1;
+    private static readonly LazySchema _EntityMinsOffset = new(0x5EC16696C39F1E27);
 
     public ref Vector EntityMins
     {
         get
         {
-            if (_EntityMinsOffset == -1) _EntityMinsOffset = Schema.GetOffset(0x5EC16696C39F1E27);
-            return ref _Handle.AsRef<Vector>(_EntityMinsOffset);
+            return ref _Handle.AsRef<Vector>(_EntityMinsOffset.Value);
         }
     }
-    private static nint _EntityMaxsOffset = -1;
+    private static readonly LazySchema _EntityMaxsOffset = new(0x5EC166965CBE958D);
 
     public ref Vector EntityMaxs
     {
         get
         {
-            if (_EntityMaxsOffset == -1) _EntityMaxsOffset = Schema.GetOffset(0x5EC166965CBE958D);
-            return ref _Handle.AsRef<Vector>(_EntityMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_EntityMaxsOffset.Value);
         }
     }
-    private static nint _CurrentInstanceOffset = -1;
+    private static readonly LazySchema _CurrentInstanceOffset = new(0x5EC166969C4BA153);
 
     public ref CHandle<CBaseEntity> CurrentInstance
     {
         get
         {
-            if (_CurrentInstanceOffset == -1) _CurrentInstanceOffset = Schema.GetOffset(0x5EC166969C4BA153);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentInstanceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentInstanceOffset.Value);
         }
     }
-    private static nint _CurrentBlockerOffset = -1;
+    private static readonly LazySchema _CurrentBlockerOffset = new(0x5EC1669684284A72);
 
     public ref CHandle<CBaseEntity> CurrentBlocker
     {
         get
         {
-            if (_CurrentBlockerOffset == -1) _CurrentBlockerOffset = Schema.GetOffset(0x5EC1669684284A72);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentBlockerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentBlockerOffset.Value);
         }
     }
-    private static nint _BlockerOriginOffset = -1;
+    private static readonly LazySchema _BlockerOriginOffset = new(0x5EC16696987D753F);
 
     public ref Vector BlockerOrigin
     {
         get
         {
-            if (_BlockerOriginOffset == -1) _BlockerOriginOffset = Schema.GetOffset(0x5EC16696987D753F);
-            return ref _Handle.AsRef<Vector>(_BlockerOriginOffset);
+            return ref _Handle.AsRef<Vector>(_BlockerOriginOffset.Value);
         }
     }
-    private static nint _PostSpawnDirectionOffset = -1;
+    private static readonly LazySchema _PostSpawnDirectionOffset = new(0x5EC16696226D1B99);
 
     public ref QAngle PostSpawnDirection
     {
         get
         {
-            if (_PostSpawnDirectionOffset == -1) _PostSpawnDirectionOffset = Schema.GetOffset(0x5EC16696226D1B99);
-            return ref _Handle.AsRef<QAngle>(_PostSpawnDirectionOffset);
+            return ref _Handle.AsRef<QAngle>(_PostSpawnDirectionOffset.Value);
         }
     }
-    private static nint _PostSpawnDirectionVarianceOffset = -1;
+    private static readonly LazySchema _PostSpawnDirectionVarianceOffset = new(0x5EC166965FA89D66);
 
     public ref float PostSpawnDirectionVariance
     {
         get
         {
-            if (_PostSpawnDirectionVarianceOffset == -1) _PostSpawnDirectionVarianceOffset = Schema.GetOffset(0x5EC166965FA89D66);
-            return ref _Handle.AsRef<float>(_PostSpawnDirectionVarianceOffset);
+            return ref _Handle.AsRef<float>(_PostSpawnDirectionVarianceOffset.Value);
         }
     }
-    private static nint _PostSpawnSpeedOffset = -1;
+    private static readonly LazySchema _PostSpawnSpeedOffset = new(0x5EC16696C4D43237);
 
     public ref float PostSpawnSpeed
     {
         get
         {
-            if (_PostSpawnSpeedOffset == -1) _PostSpawnSpeedOffset = Schema.GetOffset(0x5EC16696C4D43237);
-            return ref _Handle.AsRef<float>(_PostSpawnSpeedOffset);
+            return ref _Handle.AsRef<float>(_PostSpawnSpeedOffset.Value);
         }
     }
-    private static nint _PostSpawnUseAnglesOffset = -1;
+    private static readonly LazySchema _PostSpawnUseAnglesOffset = new(0x5EC1669689448F21);
 
     public ref bool PostSpawnUseAngles
     {
         get
         {
-            if (_PostSpawnUseAnglesOffset == -1) _PostSpawnUseAnglesOffset = Schema.GetOffset(0x5EC1669689448F21);
-            return ref _Handle.AsRef<bool>(_PostSpawnUseAnglesOffset);
+            return ref _Handle.AsRef<bool>(_PostSpawnUseAnglesOffset.Value);
         }
     }
-    private static nint _TemplateOffset = -1;
+    private static readonly LazySchema _TemplateOffset = new(0x5EC16696F24EC223);
 
     public string Template
     {
         get
         {
-            if (_TemplateOffset == -1) _TemplateOffset = Schema.GetOffset(0x5EC16696F24EC223);
-            return Schema.GetString(_Handle.Read<nint>(_TemplateOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TemplateOffset.Value));
         }
         set
         {
-            if (_TemplateOffset == -1) _TemplateOffset = Schema.GetOffset(0x5EC16696F24EC223);
-            Schema.SetString(_Handle, _TemplateOffset, value);
+            Schema.SetString(_Handle, _TemplateOffset.Value, value);
         }
     }
-    private static nint _OutputOnSpawnedOffset = -1;
+    private static readonly LazySchema _OutputOnSpawnedOffset = new(0x5EC1669629B86CFF);
 
     public ref CEntityIOOutput OutputOnSpawned
     {
         get
         {
-            if (_OutputOnSpawnedOffset == -1) _OutputOnSpawnedOffset = Schema.GetOffset(0x5EC1669629B86CFF);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnSpawnedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnSpawnedOffset.Value);
         }
     }
-    private static nint _OutputOnFailedSpawnOffset = -1;
+    private static readonly LazySchema _OutputOnFailedSpawnOffset = new(0x5EC16696EBDC0A35);
 
     public ref CEntityIOOutput OutputOnFailedSpawn
     {
         get
         {
-            if (_OutputOnFailedSpawnOffset == -1) _OutputOnFailedSpawnOffset = Schema.GetOffset(0x5EC16696EBDC0A35);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnFailedSpawnOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnFailedSpawnOffset.Value);
         }
     }
 

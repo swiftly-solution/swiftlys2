@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
 {
     public C_CSWeaponBaseGunImpl(nint handle) : base(handle) { }
 
-    private static nint _ZoomLevelOffset = -1;
+    private static readonly LazySchema _ZoomLevelOffset = new(0x8686A87E444E63A0);
 
     public ref int ZoomLevel
     {
         get
         {
-            if (_ZoomLevelOffset == -1) _ZoomLevelOffset = Schema.GetOffset(0x8686A87E444E63A0);
-            return ref _Handle.AsRef<int>(_ZoomLevelOffset);
+            return ref _Handle.AsRef<int>(_ZoomLevelOffset.Value);
         }
     }
-    private static nint _BurstShotsRemainingOffset = -1;
+    private static readonly LazySchema _BurstShotsRemainingOffset = new(0x8686A87EF53841A5);
 
     public ref int BurstShotsRemaining
     {
         get
         {
-            if (_BurstShotsRemainingOffset == -1) _BurstShotsRemainingOffset = Schema.GetOffset(0x8686A87EF53841A5);
-            return ref _Handle.AsRef<int>(_BurstShotsRemainingOffset);
+            return ref _Handle.AsRef<int>(_BurstShotsRemainingOffset.Value);
         }
     }
-    private static nint _SilencerBodygroupOffset = -1;
+    private static readonly LazySchema _SilencerBodygroupOffset = new(0x8686A87EC8B5745E);
 
     public ref int SilencerBodygroup
     {
         get
         {
-            if (_SilencerBodygroupOffset == -1) _SilencerBodygroupOffset = Schema.GetOffset(0x8686A87EC8B5745E);
-            return ref _Handle.AsRef<int>(_SilencerBodygroupOffset);
+            return ref _Handle.AsRef<int>(_SilencerBodygroupOffset.Value);
         }
     }
-    private static nint _SilencedModelIndexOffset = -1;
+    private static readonly LazySchema _SilencedModelIndexOffset = new(0x8686A87E78E5CAAB);
 
     public ref int SilencedModelIndex
     {
         get
         {
-            if (_SilencedModelIndexOffset == -1) _SilencedModelIndexOffset = Schema.GetOffset(0x8686A87E78E5CAAB);
-            return ref _Handle.AsRef<int>(_SilencedModelIndexOffset);
+            return ref _Handle.AsRef<int>(_SilencedModelIndexOffset.Value);
         }
     }
-    private static nint _InPrecacheOffset = -1;
+    private static readonly LazySchema _InPrecacheOffset = new(0x8686A87E495003CB);
 
     public ref bool InPrecache
     {
         get
         {
-            if (_InPrecacheOffset == -1) _InPrecacheOffset = Schema.GetOffset(0x8686A87E495003CB);
-            return ref _Handle.AsRef<bool>(_InPrecacheOffset);
+            return ref _Handle.AsRef<bool>(_InPrecacheOffset.Value);
         }
     }
-    private static nint _NeedsBoltActionOffset = -1;
+    private static readonly LazySchema _NeedsBoltActionOffset = new(0x8686A87E3632E797);
 
     public ref bool NeedsBoltAction
     {
         get
         {
-            if (_NeedsBoltActionOffset == -1) _NeedsBoltActionOffset = Schema.GetOffset(0x8686A87E3632E797);
-            return ref _Handle.AsRef<bool>(_NeedsBoltActionOffset);
+            return ref _Handle.AsRef<bool>(_NeedsBoltActionOffset.Value);
         }
     }
-    private static nint _RevolverCylinderIdxOffset = -1;
+    private static readonly LazySchema _RevolverCylinderIdxOffset = new(0x8686A87E19D0E90B);
 
     public ref int RevolverCylinderIdx
     {
         get
         {
-            if (_RevolverCylinderIdxOffset == -1) _RevolverCylinderIdxOffset = Schema.GetOffset(0x8686A87E19D0E90B);
-            return ref _Handle.AsRef<int>(_RevolverCylinderIdxOffset);
+            return ref _Handle.AsRef<int>(_RevolverCylinderIdxOffset.Value);
         }
     }
 

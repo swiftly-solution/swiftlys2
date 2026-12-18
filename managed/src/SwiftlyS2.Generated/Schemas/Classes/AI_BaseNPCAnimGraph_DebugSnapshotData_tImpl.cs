@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
 {
     public AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Ag2_update_idOffset = -1;
+    private static readonly LazySchema _Ag2_update_idOffset = new(0xC191B83C8397CF91);
 
     public ref int Ag2_update_id
     {
         get
         {
-            if (_Ag2_update_idOffset == -1) _Ag2_update_idOffset = Schema.GetOffset(0xC191B83C8397CF91);
-            return ref _Handle.AsRef<int>(_Ag2_update_idOffset);
+            return ref _Handle.AsRef<int>(_Ag2_update_idOffset.Value);
         }
     }
-    private static nint _E_action_desiredOffset = -1;
+    private static readonly LazySchema _E_action_desiredOffset = new(0xC191B83C18A816AA);
 
     public ref CGlobalSymbol E_action_desired
     {
         get
         {
-            if (_E_action_desiredOffset == -1) _E_action_desiredOffset = Schema.GetOffset(0xC191B83C18A816AA);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_desiredOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_desiredOffset.Value);
         }
     }
-    private static nint _E_action_handshake_restartOffset = -1;
+    private static readonly LazySchema _E_action_handshake_restartOffset = new(0xC191B83C1708CA55);
 
     public ref CGlobalSymbol E_action_handshake_restart
     {
         get
         {
-            if (_E_action_handshake_restartOffset == -1) _E_action_handshake_restartOffset = Schema.GetOffset(0xC191B83C1708CA55);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_restartOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_restartOffset.Value);
         }
     }
-    private static nint _E_action_handshake_body_authority_currentOffset = -1;
+    private static readonly LazySchema _E_action_handshake_body_authority_currentOffset = new(0xC191B83CECA167D2);
 
     public ref CGlobalSymbol E_action_handshake_body_authority_current
     {
         get
         {
-            if (_E_action_handshake_body_authority_currentOffset == -1) _E_action_handshake_body_authority_currentOffset = Schema.GetOffset(0xC191B83CECA167D2);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_currentOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_currentOffset.Value);
         }
     }
-    private static nint _E_action_handshake_body_authority_desiredOffset = -1;
+    private static readonly LazySchema _E_action_handshake_body_authority_desiredOffset = new(0xC191B83C26FDC22D);
 
     public ref CGlobalSymbol E_action_handshake_body_authority_desired
     {
         get
         {
-            if (_E_action_handshake_body_authority_desiredOffset == -1) _E_action_handshake_body_authority_desiredOffset = Schema.GetOffset(0xC191B83C26FDC22D);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_desiredOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_desiredOffset.Value);
         }
     }
-    private static nint _E_movement_type_desiredOffset = -1;
+    private static readonly LazySchema _E_movement_type_desiredOffset = new(0xC191B83C3F404754);
 
     public ref CGlobalSymbol E_movement_type_desired
     {
         get
         {
-            if (_E_movement_type_desiredOffset == -1) _E_movement_type_desiredOffset = Schema.GetOffset(0xC191B83C3F404754);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_type_desiredOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_type_desiredOffset.Value);
         }
     }
-    private static nint _E_movement_handshake_restartOffset = -1;
+    private static readonly LazySchema _E_movement_handshake_restartOffset = new(0xC191B83C628A4C1A);
 
     public ref CGlobalSymbol E_movement_handshake_restart
     {
         get
         {
-            if (_E_movement_handshake_restartOffset == -1) _E_movement_handshake_restartOffset = Schema.GetOffset(0xC191B83C628A4C1A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_restartOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_restartOffset.Value);
         }
     }
-    private static nint _E_movement_handshake_body_authority_currentOffset = -1;
+    private static readonly LazySchema _E_movement_handshake_body_authority_currentOffset = new(0xC191B83C2FC6C293);
 
     public ref CGlobalSymbol E_movement_handshake_body_authority_current
     {
         get
         {
-            if (_E_movement_handshake_body_authority_currentOffset == -1) _E_movement_handshake_body_authority_currentOffset = Schema.GetOffset(0xC191B83C2FC6C293);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_body_authority_currentOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_body_authority_currentOffset.Value);
         }
     }
-    private static nint _E_movement_handshake_body_authority_desiredOffset = -1;
+    private static readonly LazySchema _E_movement_handshake_body_authority_desiredOffset = new(0xC191B83C981EDC70);
 
     public ref CGlobalSymbol E_movement_handshake_body_authority_desired
     {
         get
         {
-            if (_E_movement_handshake_body_authority_desiredOffset == -1) _E_movement_handshake_body_authority_desiredOffset = Schema.GetOffset(0xC191B83C981EDC70);
-            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_body_authority_desiredOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_body_authority_desiredOffset.Value);
         }
     }
 

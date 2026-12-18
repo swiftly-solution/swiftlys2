@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
 {
     public C_OP_SetControlPointsToParticleImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildGroupIDOffset = -1;
+    private static readonly LazySchema _ChildGroupIDOffset = new(0x119EA308E3F3C965);
 
     public ref int ChildGroupID
     {
         get
         {
-            if (_ChildGroupIDOffset == -1) _ChildGroupIDOffset = Schema.GetOffset(0x119EA308E3F3C965);
-            return ref _Handle.AsRef<int>(_ChildGroupIDOffset);
+            return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static nint _FirstControlPointOffset = -1;
+    private static readonly LazySchema _FirstControlPointOffset = new(0x119EA30872117650);
 
     public ref int FirstControlPoint
     {
         get
         {
-            if (_FirstControlPointOffset == -1) _FirstControlPointOffset = Schema.GetOffset(0x119EA30872117650);
-            return ref _Handle.AsRef<int>(_FirstControlPointOffset);
+            return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static nint _NumControlPointsOffset = -1;
+    private static readonly LazySchema _NumControlPointsOffset = new(0x119EA308551EBC4F);
 
     public ref int NumControlPoints
     {
         get
         {
-            if (_NumControlPointsOffset == -1) _NumControlPointsOffset = Schema.GetOffset(0x119EA308551EBC4F);
-            return ref _Handle.AsRef<int>(_NumControlPointsOffset);
+            return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static nint _FirstSourcePointOffset = -1;
+    private static readonly LazySchema _FirstSourcePointOffset = new(0x119EA3089D7DC18E);
 
     public ref int FirstSourcePoint
     {
         get
         {
-            if (_FirstSourcePointOffset == -1) _FirstSourcePointOffset = Schema.GetOffset(0x119EA3089D7DC18E);
-            return ref _Handle.AsRef<int>(_FirstSourcePointOffset);
+            return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static nint _ReverseOffset = -1;
+    private static readonly LazySchema _ReverseOffset = new(0x119EA308EA4E22E5);
 
     public ref bool Reverse
     {
         get
         {
-            if (_ReverseOffset == -1) _ReverseOffset = Schema.GetOffset(0x119EA308EA4E22E5);
-            return ref _Handle.AsRef<bool>(_ReverseOffset);
+            return ref _Handle.AsRef<bool>(_ReverseOffset.Value);
         }
     }
-    private static nint _SetOrientationOffset = -1;
+    private static readonly LazySchema _SetOrientationOffset = new(0x119EA308E1390E37);
 
     public ref bool SetOrientation
     {
         get
         {
-            if (_SetOrientationOffset == -1) _SetOrientationOffset = Schema.GetOffset(0x119EA308E1390E37);
-            return ref _Handle.AsRef<bool>(_SetOrientationOffset);
+            return ref _Handle.AsRef<bool>(_SetOrientationOffset.Value);
         }
     }
-    private static nint _OrientationModeOffset = -1;
+    private static readonly LazySchema _OrientationModeOffset = new(0x119EA308272947BA);
 
     public ref ParticleOrientationSetMode_t OrientationMode
     {
         get
         {
-            if (_OrientationModeOffset == -1) _OrientationModeOffset = Schema.GetOffset(0x119EA308272947BA);
-            return ref _Handle.AsRef<ParticleOrientationSetMode_t>(_OrientationModeOffset);
+            return ref _Handle.AsRef<ParticleOrientationSetMode_t>(_OrientationModeOffset.Value);
         }
     }
-    private static nint _SetParentOffset = -1;
+    private static readonly LazySchema _SetParentOffset = new(0x119EA3082D8246B7);
 
     public ref ParticleParentSetMode_t SetParent
     {
         get
         {
-            if (_SetParentOffset == -1) _SetParentOffset = Schema.GetOffset(0x119EA3082D8246B7);
-            return ref _Handle.AsRef<ParticleParentSetMode_t>(_SetParentOffset);
+            return ref _Handle.AsRef<ParticleParentSetMode_t>(_SetParentOffset.Value);
         }
     }
 

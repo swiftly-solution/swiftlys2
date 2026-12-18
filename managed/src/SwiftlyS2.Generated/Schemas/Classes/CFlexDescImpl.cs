@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CFlexDescImpl : SchemaClass, CFlexDesc
 {
     public CFlexDescImpl(nint handle) : base(handle) { }
 
-    private static nint _FacsOffset = -1;
+    private static readonly LazySchema _FacsOffset = new(0xF8B9C4900514A8FF);
 
     public string Facs
     {
         get
         {
-            if (_FacsOffset == -1) _FacsOffset = Schema.GetOffset(0xF8B9C4900514A8FF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FacsOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FacsOffset.Value));
         }
         set
         {
-            if (_FacsOffset == -1) _FacsOffset = Schema.GetOffset(0xF8B9C4900514A8FF);
-            Schema.SetCUtlString(_Handle, _FacsOffset, value);
+            Schema.SetCUtlString(_Handle, _FacsOffset.Value, value);
         }
     }
 

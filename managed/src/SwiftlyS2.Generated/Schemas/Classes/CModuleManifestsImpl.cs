@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CModuleManifestsImpl : SchemaClass, CModuleManifests
 {
     public CModuleManifestsImpl(nint handle) : base(handle) { }
 
-    private static nint _ManifestsOffset = -1;
+    private static readonly LazySchema _ManifestsOffset = new(0x5FC7277CD523D1B5);
 
     public ref CUtlVector<CManifestInfo> Manifests
     {
         get
         {
-            if (_ManifestsOffset == -1) _ManifestsOffset = Schema.GetOffset(0x5FC7277CD523D1B5);
-            return ref _Handle.AsRef<CUtlVector<CManifestInfo>>(_ManifestsOffset);
+            return ref _Handle.AsRef<CUtlVector<CManifestInfo>>(_ManifestsOffset.Value);
         }
     }
 

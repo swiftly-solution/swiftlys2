@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class C_OP_SetControlPointPositionToRandomActiveCPImpl : CParti
 {
     public C_OP_SetControlPointPositionToRandomActiveCPImpl(nint handle) : base(handle) { }
 
-    private static nint _CP1Offset = -1;
+    private static readonly LazySchema _CP1Offset = new(0x7B108D36D4B1E579);
 
     public ref int CP1
     {
         get
         {
-            if (_CP1Offset == -1) _CP1Offset = Schema.GetOffset(0x7B108D36D4B1E579);
-            return ref _Handle.AsRef<int>(_CP1Offset);
+            return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static nint _HeadLocationMinOffset = -1;
+    private static readonly LazySchema _HeadLocationMinOffset = new(0x7B108D360E904014);
 
     public ref int HeadLocationMin
     {
         get
         {
-            if (_HeadLocationMinOffset == -1) _HeadLocationMinOffset = Schema.GetOffset(0x7B108D360E904014);
-            return ref _Handle.AsRef<int>(_HeadLocationMinOffset);
+            return ref _Handle.AsRef<int>(_HeadLocationMinOffset.Value);
         }
     }
-    private static nint _HeadLocationMaxOffset = -1;
+    private static readonly LazySchema _HeadLocationMaxOffset = new(0x7B108D36FCA53E76);
 
     public ref int HeadLocationMax
     {
         get
         {
-            if (_HeadLocationMaxOffset == -1) _HeadLocationMaxOffset = Schema.GetOffset(0x7B108D36FCA53E76);
-            return ref _Handle.AsRef<int>(_HeadLocationMaxOffset);
+            return ref _Handle.AsRef<int>(_HeadLocationMaxOffset.Value);
         }
     }
-    private static nint _ResetRateOffset = -1;
+    private static readonly LazySchema _ResetRateOffset = new(0x7B108D369E741FFC);
     private CParticleCollectionFloatInputImpl? _ResetRateInstance;
 
     public CParticleCollectionFloatInput ResetRate
     {
         get
         {
-            if (_ResetRateOffset == -1) _ResetRateOffset = Schema.GetOffset(0x7B108D369E741FFC);
             var instance = _ResetRateInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ResetRateOffset);
+            instance.DangerousSetHandle(_Handle + _ResetRateOffset.Value);
             return instance;
         }
     }

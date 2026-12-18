@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_Outflow_CycleOrdered__InstanceState_tImpl : Sc
 {
     public CPulseCell_Outflow_CycleOrdered__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NextIndexOffset = -1;
+    private static readonly LazySchema _NextIndexOffset = new(0xB3EBE505EFEC0D98);
 
     public ref int NextIndex
     {
         get
         {
-            if (_NextIndexOffset == -1) _NextIndexOffset = Schema.GetOffset(0xB3EBE505EFEC0D98);
-            return ref _Handle.AsRef<int>(_NextIndexOffset);
+            return ref _Handle.AsRef<int>(_NextIndexOffset.Value);
         }
     }
 

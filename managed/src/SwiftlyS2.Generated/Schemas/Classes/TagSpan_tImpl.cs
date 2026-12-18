@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class TagSpan_tImpl : SchemaClass, TagSpan_t
 {
     public TagSpan_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TagIndexOffset = -1;
+    private static readonly LazySchema _TagIndexOffset = new(0xA2611404D66997C9);
 
     public ref int TagIndex
     {
         get
         {
-            if (_TagIndexOffset == -1) _TagIndexOffset = Schema.GetOffset(0xA2611404D66997C9);
-            return ref _Handle.AsRef<int>(_TagIndexOffset);
+            return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static nint _StartCycleOffset = -1;
+    private static readonly LazySchema _StartCycleOffset = new(0xA26114043A764D4F);
 
     public ref float StartCycle
     {
         get
         {
-            if (_StartCycleOffset == -1) _StartCycleOffset = Schema.GetOffset(0xA26114043A764D4F);
-            return ref _Handle.AsRef<float>(_StartCycleOffset);
+            return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static nint _EndCycleOffset = -1;
+    private static readonly LazySchema _EndCycleOffset = new(0xA26114040B523694);
 
     public ref float EndCycle
     {
         get
         {
-            if (_EndCycleOffset == -1) _EndCycleOffset = Schema.GetOffset(0xA26114040B523694);
-            return ref _Handle.AsRef<float>(_EndCycleOffset);
+            return ref _Handle.AsRef<float>(_EndCycleOffset.Value);
         }
     }
 

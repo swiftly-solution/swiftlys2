@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAnimGraphDoc_FinishedConditionImpl : CAnimGraphDoc_Condi
 {
     public CAnimGraphDoc_FinishedConditionImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionOffset = -1;
+    private static readonly LazySchema _OptionOffset = new(0x6627D63985C51534);
 
     public ref FinishedConditionOption Option
     {
         get
         {
-            if (_OptionOffset == -1) _OptionOffset = Schema.GetOffset(0x6627D63985C51534);
-            return ref _Handle.AsRef<FinishedConditionOption>(_OptionOffset);
+            return ref _Handle.AsRef<FinishedConditionOption>(_OptionOffset.Value);
         }
     }
-    private static nint _IsFinishedOffset = -1;
+    private static readonly LazySchema _IsFinishedOffset = new(0x6627D639F0384393);
 
     public ref bool IsFinished
     {
         get
         {
-            if (_IsFinishedOffset == -1) _IsFinishedOffset = Schema.GetOffset(0x6627D639F0384393);
-            return ref _Handle.AsRef<bool>(_IsFinishedOffset);
+            return ref _Handle.AsRef<bool>(_IsFinishedOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CIronSightControllerImpl : SchemaClass, CIronSightControl
 {
     public CIronSightControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _IronSightAvailableOffset = -1;
+    private static readonly LazySchema _IronSightAvailableOffset = new(0x9E147D3131BCE9D3);
 
     public ref bool IronSightAvailable
     {
         get
         {
-            if (_IronSightAvailableOffset == -1) _IronSightAvailableOffset = Schema.GetOffset(0x9E147D3131BCE9D3);
-            return ref _Handle.AsRef<bool>(_IronSightAvailableOffset);
+            return ref _Handle.AsRef<bool>(_IronSightAvailableOffset.Value);
         }
     }
-    private static nint _IronSightAmountOffset = -1;
+    private static readonly LazySchema _IronSightAmountOffset = new(0x9E147D31D64422F6);
 
     public ref float IronSightAmount
     {
         get
         {
-            if (_IronSightAmountOffset == -1) _IronSightAmountOffset = Schema.GetOffset(0x9E147D31D64422F6);
-            return ref _Handle.AsRef<float>(_IronSightAmountOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountOffset.Value);
         }
     }
-    private static nint _IronSightAmountGainedOffset = -1;
+    private static readonly LazySchema _IronSightAmountGainedOffset = new(0x9E147D316631E9A0);
 
     public ref float IronSightAmountGained
     {
         get
         {
-            if (_IronSightAmountGainedOffset == -1) _IronSightAmountGainedOffset = Schema.GetOffset(0x9E147D316631E9A0);
-            return ref _Handle.AsRef<float>(_IronSightAmountGainedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountGainedOffset.Value);
         }
     }
-    private static nint _IronSightAmountBiasedOffset = -1;
+    private static readonly LazySchema _IronSightAmountBiasedOffset = new(0x9E147D31526716FA);
 
     public ref float IronSightAmountBiased
     {
         get
         {
-            if (_IronSightAmountBiasedOffset == -1) _IronSightAmountBiasedOffset = Schema.GetOffset(0x9E147D31526716FA);
-            return ref _Handle.AsRef<float>(_IronSightAmountBiasedOffset);
+            return ref _Handle.AsRef<float>(_IronSightAmountBiasedOffset.Value);
         }
     }
 

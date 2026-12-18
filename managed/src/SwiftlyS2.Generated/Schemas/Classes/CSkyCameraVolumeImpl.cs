@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,119 +17,107 @@ internal partial class CSkyCameraVolumeImpl : CBaseEntityImpl, CSkyCameraVolume
 {
     public CSkyCameraVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _BoxMinsOffset = -1;
+    private static readonly LazySchema _BoxMinsOffset = new(0xD23367F6D8201373);
 
     public ref Vector BoxMins
     {
         get
         {
-            if (_BoxMinsOffset == -1) _BoxMinsOffset = Schema.GetOffset(0xD23367F6D8201373);
-            return ref _Handle.AsRef<Vector>(_BoxMinsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static nint _BoxMaxsOffset = -1;
+    private static readonly LazySchema _BoxMaxsOffset = new(0xD23367F6817A3B31);
 
     public ref Vector BoxMaxs
     {
         get
         {
-            if (_BoxMaxsOffset == -1) _BoxMaxsOffset = Schema.GetOffset(0xD23367F6817A3B31);
-            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static nint _TargetOffset = -1;
+    private static readonly LazySchema _TargetOffset = new(0xD23367F6CE35901A);
 
     public ref CHandle<CSkyCameraVolumeTarget> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xD23367F6CE35901A);
-            return ref _Handle.AsRef<CHandle<CSkyCameraVolumeTarget>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<CSkyCameraVolumeTarget>>(_TargetOffset.Value);
         }
     }
-    private static nint _PriorityOffset = -1;
+    private static readonly LazySchema _PriorityOffset = new(0xD23367F6E7EFB335);
 
     public ref int Priority
     {
         get
         {
-            if (_PriorityOffset == -1) _PriorityOffset = Schema.GetOffset(0xD23367F6E7EFB335);
-            return ref _Handle.AsRef<int>(_PriorityOffset);
+            return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static nint _IsEnabledOffset = -1;
+    private static readonly LazySchema _IsEnabledOffset = new(0xD23367F65360D70E);
 
     public ref bool IsEnabled
     {
         get
         {
-            if (_IsEnabledOffset == -1) _IsEnabledOffset = Schema.GetOffset(0xD23367F65360D70E);
-            return ref _Handle.AsRef<bool>(_IsEnabledOffset);
+            return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
-    private static nint _SkyboxBlurEffectOffset = -1;
+    private static readonly LazySchema _SkyboxBlurEffectOffset = new(0xD23367F612BA6523);
 
     public ref bool SkyboxBlurEffect
     {
         get
         {
-            if (_SkyboxBlurEffectOffset == -1) _SkyboxBlurEffectOffset = Schema.GetOffset(0xD23367F612BA6523);
-            return ref _Handle.AsRef<bool>(_SkyboxBlurEffectOffset);
+            return ref _Handle.AsRef<bool>(_SkyboxBlurEffectOffset.Value);
         }
     }
-    private static nint _BlurOriginOffset = -1;
+    private static readonly LazySchema _BlurOriginOffset = new(0xD23367F6606F3596);
 
     public ref Vector BlurOrigin
     {
         get
         {
-            if (_BlurOriginOffset == -1) _BlurOriginOffset = Schema.GetOffset(0xD23367F6606F3596);
-            return ref _Handle.AsRef<Vector>(_BlurOriginOffset);
+            return ref _Handle.AsRef<Vector>(_BlurOriginOffset.Value);
         }
     }
-    private static nint _SkyboxReceivesWorldCsmOffset = -1;
+    private static readonly LazySchema _SkyboxReceivesWorldCsmOffset = new(0xD23367F6DDE36058);
 
     public ref bool SkyboxReceivesWorldCsm
     {
         get
         {
-            if (_SkyboxReceivesWorldCsmOffset == -1) _SkyboxReceivesWorldCsmOffset = Schema.GetOffset(0xD23367F6DDE36058);
-            return ref _Handle.AsRef<bool>(_SkyboxReceivesWorldCsmOffset);
+            return ref _Handle.AsRef<bool>(_SkyboxReceivesWorldCsmOffset.Value);
         }
     }
-    private static nint _WorldReceivesSkyboxCsmOffset = -1;
+    private static readonly LazySchema _WorldReceivesSkyboxCsmOffset = new(0xD23367F61AEA31A8);
 
     public ref bool WorldReceivesSkyboxCsm
     {
         get
         {
-            if (_WorldReceivesSkyboxCsmOffset == -1) _WorldReceivesSkyboxCsmOffset = Schema.GetOffset(0xD23367F61AEA31A8);
-            return ref _Handle.AsRef<bool>(_WorldReceivesSkyboxCsmOffset);
+            return ref _Handle.AsRef<bool>(_WorldReceivesSkyboxCsmOffset.Value);
         }
     }
-    private static nint _StartDisabledOffset = -1;
+    private static readonly LazySchema _StartDisabledOffset = new(0xD23367F661ED0C4F);
 
     public ref bool StartDisabled
     {
         get
         {
-            if (_StartDisabledOffset == -1) _StartDisabledOffset = Schema.GetOffset(0xD23367F661ED0C4F);
-            return ref _Handle.AsRef<bool>(_StartDisabledOffset);
+            return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static nint _TargetNameOffset = -1;
+    private static readonly LazySchema _TargetNameOffset = new(0xD23367F615772BC3);
 
     public string TargetName
     {
         get
         {
-            if (_TargetNameOffset == -1) _TargetNameOffset = Schema.GetOffset(0xD23367F615772BC3);
-            return Schema.GetString(_Handle.Read<nint>(_TargetNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetNameOffset.Value));
         }
         set
         {
-            if (_TargetNameOffset == -1) _TargetNameOffset = Schema.GetOffset(0xD23367F615772BC3);
-            Schema.SetString(_Handle, _TargetNameOffset, value);
+            Schema.SetString(_Handle, _TargetNameOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmStateCompletedConditionNode__CDefinitionImpl : CNmBool
 {
     public CNmStateCompletedConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceStateNodeIdxOffset = -1;
+    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x4C5A15CA63F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0x4C5A15CA63F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static nint _TransitionDurationOverrideNodeIdxOffset = -1;
+    private static readonly LazySchema _TransitionDurationOverrideNodeIdxOffset = new(0x4C5A15CACD97BBA1);
 
     public ref short TransitionDurationOverrideNodeIdx
     {
         get
         {
-            if (_TransitionDurationOverrideNodeIdxOffset == -1) _TransitionDurationOverrideNodeIdxOffset = Schema.GetOffset(0x4C5A15CACD97BBA1);
-            return ref _Handle.AsRef<short>(_TransitionDurationOverrideNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TransitionDurationOverrideNodeIdxOffset.Value);
         }
     }
-    private static nint _TransitionDurationSecondsOffset = -1;
+    private static readonly LazySchema _TransitionDurationSecondsOffset = new(0x4C5A15CAD5E92B1D);
 
     public ref float TransitionDurationSeconds
     {
         get
         {
-            if (_TransitionDurationSecondsOffset == -1) _TransitionDurationSecondsOffset = Schema.GetOffset(0x4C5A15CAD5E92B1D);
-            return ref _Handle.AsRef<float>(_TransitionDurationSecondsOffset);
+            return ref _Handle.AsRef<float>(_TransitionDurationSecondsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CTestDomainDerived_CursorImpl : CPulseExecCursorImpl, CTe
 {
     public CTestDomainDerived_CursorImpl(nint handle) : base(handle) { }
 
-    private static nint _CursorValueAOffset = -1;
+    private static readonly LazySchema _CursorValueAOffset = new(0x7D1D938EF43E6EDB);
 
     public ref int CursorValueA
     {
         get
         {
-            if (_CursorValueAOffset == -1) _CursorValueAOffset = Schema.GetOffset(0x7D1D938EF43E6EDB);
-            return ref _Handle.AsRef<int>(_CursorValueAOffset);
+            return ref _Handle.AsRef<int>(_CursorValueAOffset.Value);
         }
     }
-    private static nint _CursorValueBOffset = -1;
+    private static readonly LazySchema _CursorValueBOffset = new(0x7D1D938EF53E706E);
 
     public ref int CursorValueB
     {
         get
         {
-            if (_CursorValueBOffset == -1) _CursorValueBOffset = Schema.GetOffset(0x7D1D938EF53E706E);
-            return ref _Handle.AsRef<int>(_CursorValueBOffset);
+            return ref _Handle.AsRef<int>(_CursorValueBOffset.Value);
         }
     }
 

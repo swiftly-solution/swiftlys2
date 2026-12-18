@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,139 +17,123 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
 {
     public CInputTextureImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x958E51194D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x958E51194D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x958E51194D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _FileNameOffset = -1;
+    private static readonly LazySchema _FileNameOffset = new(0x958E5119C8D68508);
 
     public string FileName
     {
         get
         {
-            if (_FileNameOffset == -1) _FileNameOffset = Schema.GetOffset(0x958E5119C8D68508);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FileNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FileNameOffset.Value));
         }
         set
         {
-            if (_FileNameOffset == -1) _FileNameOffset = Schema.GetOffset(0x958E5119C8D68508);
-            Schema.SetCUtlString(_Handle, _FileNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FileNameOffset.Value, value);
         }
     }
-    private static nint _ColorSpaceOffset = -1;
+    private static readonly LazySchema _ColorSpaceOffset = new(0x958E51194311D09E);
 
     public string ColorSpace
     {
         get
         {
-            if (_ColorSpaceOffset == -1) _ColorSpaceOffset = Schema.GetOffset(0x958E51194311D09E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ColorSpaceOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ColorSpaceOffset.Value));
         }
         set
         {
-            if (_ColorSpaceOffset == -1) _ColorSpaceOffset = Schema.GetOffset(0x958E51194311D09E);
-            Schema.SetCUtlString(_Handle, _ColorSpaceOffset, value);
+            Schema.SetCUtlString(_Handle, _ColorSpaceOffset.Value, value);
         }
     }
-    private static nint _FileExtOffset = -1;
+    private static readonly LazySchema _FileExtOffset = new(0x958E51196AB837DE);
 
     public string FileExt
     {
         get
         {
-            if (_FileExtOffset == -1) _FileExtOffset = Schema.GetOffset(0x958E51196AB837DE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FileExtOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FileExtOffset.Value));
         }
         set
         {
-            if (_FileExtOffset == -1) _FileExtOffset = Schema.GetOffset(0x958E51196AB837DE);
-            Schema.SetCUtlString(_Handle, _FileExtOffset, value);
+            Schema.SetCUtlString(_Handle, _FileExtOffset.Value, value);
         }
     }
-    private static nint _MinBitsPerChannelOffset = -1;
+    private static readonly LazySchema _MinBitsPerChannelOffset = new(0x958E5119083A5839);
 
     public ref int MinBitsPerChannel
     {
         get
         {
-            if (_MinBitsPerChannelOffset == -1) _MinBitsPerChannelOffset = Schema.GetOffset(0x958E5119083A5839);
-            return ref _Handle.AsRef<int>(_MinBitsPerChannelOffset);
+            return ref _Handle.AsRef<int>(_MinBitsPerChannelOffset.Value);
         }
     }
-    private static nint _TypeStringOffset = -1;
+    private static readonly LazySchema _TypeStringOffset = new(0x958E51197B7FC800);
 
     public string TypeString
     {
         get
         {
-            if (_TypeStringOffset == -1) _TypeStringOffset = Schema.GetOffset(0x958E51197B7FC800);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TypeStringOffset.Value));
         }
         set
         {
-            if (_TypeStringOffset == -1) _TypeStringOffset = Schema.GetOffset(0x958E51197B7FC800);
-            Schema.SetCUtlString(_Handle, _TypeStringOffset, value);
+            Schema.SetCUtlString(_Handle, _TypeStringOffset.Value, value);
         }
     }
-    private static nint _PassThroughToCompiledVtexOffset = -1;
+    private static readonly LazySchema _PassThroughToCompiledVtexOffset = new(0x958E511930AEA62C);
 
     public ref bool PassThroughToCompiledVtex
     {
         get
         {
-            if (_PassThroughToCompiledVtexOffset == -1) _PassThroughToCompiledVtexOffset = Schema.GetOffset(0x958E511930AEA62C);
-            return ref _Handle.AsRef<bool>(_PassThroughToCompiledVtexOffset);
+            return ref _Handle.AsRef<bool>(_PassThroughToCompiledVtexOffset.Value);
         }
     }
-    private static nint _N3DSliceCountOffset = -1;
+    private static readonly LazySchema _N3DSliceCountOffset = new(0x958E511939876D1B);
 
     public ref int N3DSliceCount
     {
         get
         {
-            if (_N3DSliceCountOffset == -1) _N3DSliceCountOffset = Schema.GetOffset(0x958E511939876D1B);
-            return ref _Handle.AsRef<int>(_N3DSliceCountOffset);
+            return ref _Handle.AsRef<int>(_N3DSliceCountOffset.Value);
         }
     }
-    private static nint _N3DSliceWidthOffset = -1;
+    private static readonly LazySchema _N3DSliceWidthOffset = new(0x958E51196D4E3380);
 
     public ref int N3DSliceWidth
     {
         get
         {
-            if (_N3DSliceWidthOffset == -1) _N3DSliceWidthOffset = Schema.GetOffset(0x958E51196D4E3380);
-            return ref _Handle.AsRef<int>(_N3DSliceWidthOffset);
+            return ref _Handle.AsRef<int>(_N3DSliceWidthOffset.Value);
         }
     }
-    private static nint _N3DSliceHeightOffset = -1;
+    private static readonly LazySchema _N3DSliceHeightOffset = new(0x958E511971331B37);
 
     public ref int N3DSliceHeight
     {
         get
         {
-            if (_N3DSliceHeightOffset == -1) _N3DSliceHeightOffset = Schema.GetOffset(0x958E511971331B37);
-            return ref _Handle.AsRef<int>(_N3DSliceHeightOffset);
+            return ref _Handle.AsRef<int>(_N3DSliceHeightOffset.Value);
         }
     }
-    private static nint _ImageProcessorArrayOffset = -1;
+    private static readonly LazySchema _ImageProcessorArrayOffset = new(0x958E5119CAB705C7);
 
     public ref CUtlVector<CImageProcessor> ImageProcessorArray
     {
         get
         {
-            if (_ImageProcessorArrayOffset == -1) _ImageProcessorArrayOffset = Schema.GetOffset(0x958E5119CAB705C7);
-            return ref _Handle.AsRef<CUtlVector<CImageProcessor>>(_ImageProcessorArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CImageProcessor>>(_ImageProcessorArrayOffset.Value);
         }
     }
 

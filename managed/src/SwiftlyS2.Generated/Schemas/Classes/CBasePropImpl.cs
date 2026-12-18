@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CBasePropImpl : CBaseAnimGraphImpl, CBaseProp
 {
     public CBasePropImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelOverrodeBlockLOSOffset = -1;
+    private static readonly LazySchema _ModelOverrodeBlockLOSOffset = new(0x14D39FA24CF7EDF1);
 
     public ref bool ModelOverrodeBlockLOS
     {
         get
         {
-            if (_ModelOverrodeBlockLOSOffset == -1) _ModelOverrodeBlockLOSOffset = Schema.GetOffset(0x14D39FA24CF7EDF1);
-            return ref _Handle.AsRef<bool>(_ModelOverrodeBlockLOSOffset);
+            return ref _Handle.AsRef<bool>(_ModelOverrodeBlockLOSOffset.Value);
         }
     }
-    private static nint _ShapeTypeOffset = -1;
+    private static readonly LazySchema _ShapeTypeOffset = new(0x14D39FA23BE42771);
 
     public ref int ShapeType
     {
         get
         {
-            if (_ShapeTypeOffset == -1) _ShapeTypeOffset = Schema.GetOffset(0x14D39FA23BE42771);
-            return ref _Handle.AsRef<int>(_ShapeTypeOffset);
+            return ref _Handle.AsRef<int>(_ShapeTypeOffset.Value);
         }
     }
-    private static nint _ConformToCollisionBoundsOffset = -1;
+    private static readonly LazySchema _ConformToCollisionBoundsOffset = new(0x14D39FA2A98E60A1);
 
     public ref bool ConformToCollisionBounds
     {
         get
         {
-            if (_ConformToCollisionBoundsOffset == -1) _ConformToCollisionBoundsOffset = Schema.GetOffset(0x14D39FA2A98E60A1);
-            return ref _Handle.AsRef<bool>(_ConformToCollisionBoundsOffset);
+            return ref _Handle.AsRef<bool>(_ConformToCollisionBoundsOffset.Value);
         }
     }
-    private static nint _MPreferredCatchTransformOffset = -1;
+    private static readonly LazySchema _MPreferredCatchTransformOffset = new(0x14D39FA2CC626070);
 
     public ref CTransform MPreferredCatchTransform
     {
         get
         {
-            if (_MPreferredCatchTransformOffset == -1) _MPreferredCatchTransformOffset = Schema.GetOffset(0x14D39FA2CC626070);
-            return ref _Handle.AsRef<CTransform>(_MPreferredCatchTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_MPreferredCatchTransformOffset.Value);
         }
     }
 

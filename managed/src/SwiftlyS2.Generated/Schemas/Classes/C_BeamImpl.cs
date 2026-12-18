@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,243 +17,220 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
 {
     public C_BeamImpl(nint handle) : base(handle) { }
 
-    private static nint _FrameRateOffset = -1;
+    private static readonly LazySchema _FrameRateOffset = new(0x8485EE4074BE5A46);
 
     public ref float FrameRate
     {
         get
         {
-            if (_FrameRateOffset == -1) _FrameRateOffset = Schema.GetOffset(0x8485EE4074BE5A46);
-            return ref _Handle.AsRef<float>(_FrameRateOffset);
+            return ref _Handle.AsRef<float>(_FrameRateOffset.Value);
         }
     }
-    private static nint _HDRColorScaleOffset = -1;
+    private static readonly LazySchema _HDRColorScaleOffset = new(0x8485EE40C930B3E8);
 
     public ref float HDRColorScale
     {
         get
         {
-            if (_HDRColorScaleOffset == -1) _HDRColorScaleOffset = Schema.GetOffset(0x8485EE40C930B3E8);
-            return ref _Handle.AsRef<float>(_HDRColorScaleOffset);
+            return ref _Handle.AsRef<float>(_HDRColorScaleOffset.Value);
         }
     }
-    private static nint _FireTimeOffset = -1;
+    private static readonly LazySchema _FireTimeOffset = new(0x8485EE40873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
     {
         get
         {
-            if (_FireTimeOffset == -1) _FireTimeOffset = Schema.GetOffset(0x8485EE40873CD172);
             var instance = _FireTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FireTimeOffset);
+            instance.DangerousSetHandle(_Handle + _FireTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _DamageOffset = -1;
+    private static readonly LazySchema _DamageOffset = new(0x8485EE40DC60E53E);
 
     public ref float Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0x8485EE40DC60E53E);
-            return ref _Handle.AsRef<float>(_DamageOffset);
+            return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static nint _NumBeamEntsOffset = -1;
+    private static readonly LazySchema _NumBeamEntsOffset = new(0x8485EE40D7D7CDFA);
 
     public ref byte NumBeamEnts
     {
         get
         {
-            if (_NumBeamEntsOffset == -1) _NumBeamEntsOffset = Schema.GetOffset(0x8485EE40D7D7CDFA);
-            return ref _Handle.AsRef<byte>(_NumBeamEntsOffset);
+            return ref _Handle.AsRef<byte>(_NumBeamEntsOffset.Value);
         }
     }
-    private static nint _QueryHandleHaloOffset = -1;
+    private static readonly LazySchema _QueryHandleHaloOffset = new(0x8485EE404C159A5F);
 
     public ref int QueryHandleHalo
     {
         get
         {
-            if (_QueryHandleHaloOffset == -1) _QueryHandleHaloOffset = Schema.GetOffset(0x8485EE404C159A5F);
-            return ref _Handle.AsRef<int>(_QueryHandleHaloOffset);
+            return ref _Handle.AsRef<int>(_QueryHandleHaloOffset.Value);
         }
     }
-    private static nint _BaseMaterialOffset = -1;
+    private static readonly LazySchema _BaseMaterialOffset = new(0x8485EE405B164FBF);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> BaseMaterial
     {
         get
         {
-            if (_BaseMaterialOffset == -1) _BaseMaterialOffset = Schema.GetOffset(0x8485EE405B164FBF);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_BaseMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_BaseMaterialOffset.Value);
         }
     }
-    private static nint _HaloIndexOffset = -1;
+    private static readonly LazySchema _HaloIndexOffset = new(0x8485EE40F6B595E1);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> HaloIndex
     {
         get
         {
-            if (_HaloIndexOffset == -1) _HaloIndexOffset = Schema.GetOffset(0x8485EE40F6B595E1);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_HaloIndexOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_HaloIndexOffset.Value);
         }
     }
-    private static nint _BeamTypeOffset = -1;
+    private static readonly LazySchema _BeamTypeOffset = new(0x8485EE40E65D2926);
 
     public ref BeamType_t BeamType
     {
         get
         {
-            if (_BeamTypeOffset == -1) _BeamTypeOffset = Schema.GetOffset(0x8485EE40E65D2926);
-            return ref _Handle.AsRef<BeamType_t>(_BeamTypeOffset);
+            return ref _Handle.AsRef<BeamType_t>(_BeamTypeOffset.Value);
         }
     }
-    private static nint _BeamFlagsOffset = -1;
+    private static readonly LazySchema _BeamFlagsOffset = new(0x8485EE40BB875091);
 
     public ref uint BeamFlags
     {
         get
         {
-            if (_BeamFlagsOffset == -1) _BeamFlagsOffset = Schema.GetOffset(0x8485EE40BB875091);
-            return ref _Handle.AsRef<uint>(_BeamFlagsOffset);
+            return ref _Handle.AsRef<uint>(_BeamFlagsOffset.Value);
         }
     }
-    private static nint _AttachEntityOffset = -1;
+    private static readonly LazySchema _AttachEntityOffset = new(0x8485EE406BCDCAD1);
     private SchemaFixedArray<CHandle<C_BaseEntity>>? _AttachEntityInstance;
 
     public ISchemaFixedArray<CHandle<C_BaseEntity>> AttachEntity
     {
         get
         {
-            if (_AttachEntityOffset == -1) _AttachEntityOffset = Schema.GetOffset(0x8485EE406BCDCAD1);
             var instance = _AttachEntityInstance ??= new SchemaFixedArray<CHandle<C_BaseEntity>>(0, 0x8485EE406BCDCAD1, 10, 4, 4);
-            instance.DangerousSetHandle(_Handle + _AttachEntityOffset);
+            instance.DangerousSetHandle(_Handle + _AttachEntityOffset.Value);
             return instance;
         }
     }
-    private static nint _AttachIndexOffset = -1;
+    private static readonly LazySchema _AttachIndexOffset = new(0x8485EE40502E5BEC);
     private SchemaClassFixedArray<AttachmentHandle_t>? _AttachIndexInstance;
 
     public ISchemaClassFixedArray<AttachmentHandle_t> AttachIndex
     {
         get
         {
-            if (_AttachIndexOffset == -1) _AttachIndexOffset = Schema.GetOffset(0x8485EE40502E5BEC);
             var instance = _AttachIndexInstance ??= new SchemaClassFixedArray<AttachmentHandle_t>(0, 0x8485EE40502E5BEC, 10, 1, 1);
-            instance.DangerousSetHandle(_Handle + _AttachIndexOffset);
+            instance.DangerousSetHandle(_Handle + _AttachIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _WidthOffset = -1;
+    private static readonly LazySchema _WidthOffset = new(0x8485EE405A6716D3);
 
     public ref float Width
     {
         get
         {
-            if (_WidthOffset == -1) _WidthOffset = Schema.GetOffset(0x8485EE405A6716D3);
-            return ref _Handle.AsRef<float>(_WidthOffset);
+            return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static nint _EndWidthOffset = -1;
+    private static readonly LazySchema _EndWidthOffset = new(0x8485EE4031E2A13A);
 
     public ref float EndWidth
     {
         get
         {
-            if (_EndWidthOffset == -1) _EndWidthOffset = Schema.GetOffset(0x8485EE4031E2A13A);
-            return ref _Handle.AsRef<float>(_EndWidthOffset);
+            return ref _Handle.AsRef<float>(_EndWidthOffset.Value);
         }
     }
-    private static nint _FadeLengthOffset = -1;
+    private static readonly LazySchema _FadeLengthOffset = new(0x8485EE40BDBE91AF);
 
     public ref float FadeLength
     {
         get
         {
-            if (_FadeLengthOffset == -1) _FadeLengthOffset = Schema.GetOffset(0x8485EE40BDBE91AF);
-            return ref _Handle.AsRef<float>(_FadeLengthOffset);
+            return ref _Handle.AsRef<float>(_FadeLengthOffset.Value);
         }
     }
-    private static nint _HaloScaleOffset = -1;
+    private static readonly LazySchema _HaloScaleOffset = new(0x8485EE40E01B893B);
 
     public ref float HaloScale
     {
         get
         {
-            if (_HaloScaleOffset == -1) _HaloScaleOffset = Schema.GetOffset(0x8485EE40E01B893B);
-            return ref _Handle.AsRef<float>(_HaloScaleOffset);
+            return ref _Handle.AsRef<float>(_HaloScaleOffset.Value);
         }
     }
-    private static nint _AmplitudeOffset = -1;
+    private static readonly LazySchema _AmplitudeOffset = new(0x8485EE406B89E71E);
 
     public ref float Amplitude
     {
         get
         {
-            if (_AmplitudeOffset == -1) _AmplitudeOffset = Schema.GetOffset(0x8485EE406B89E71E);
-            return ref _Handle.AsRef<float>(_AmplitudeOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static nint _StartFrameOffset = -1;
+    private static readonly LazySchema _StartFrameOffset = new(0x8485EE40EE6DF5C0);
 
     public ref float StartFrame
     {
         get
         {
-            if (_StartFrameOffset == -1) _StartFrameOffset = Schema.GetOffset(0x8485EE40EE6DF5C0);
-            return ref _Handle.AsRef<float>(_StartFrameOffset);
+            return ref _Handle.AsRef<float>(_StartFrameOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0x8485EE40288671E4);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x8485EE40288671E4);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _FrameOffset = -1;
+    private static readonly LazySchema _FrameOffset = new(0x8485EE40F836C9F4);
 
     public ref float Frame
     {
         get
         {
-            if (_FrameOffset == -1) _FrameOffset = Schema.GetOffset(0x8485EE40F836C9F4);
-            return ref _Handle.AsRef<float>(_FrameOffset);
+            return ref _Handle.AsRef<float>(_FrameOffset.Value);
         }
     }
-    private static nint _TurnedOffOffset = -1;
+    private static readonly LazySchema _TurnedOffOffset = new(0x8485EE40EC469948);
 
     public ref bool TurnedOff
     {
         get
         {
-            if (_TurnedOffOffset == -1) _TurnedOffOffset = Schema.GetOffset(0x8485EE40EC469948);
-            return ref _Handle.AsRef<bool>(_TurnedOffOffset);
+            return ref _Handle.AsRef<bool>(_TurnedOffOffset.Value);
         }
     }
-    private static nint _EndPosOffset = -1;
+    private static readonly LazySchema _EndPosOffset = new(0x8485EE408DD24760);
 
     public ref Vector EndPos
     {
         get
         {
-            if (_EndPosOffset == -1) _EndPosOffset = Schema.GetOffset(0x8485EE408DD24760);
-            return ref _Handle.AsRef<Vector>(_EndPosOffset);
+            return ref _Handle.AsRef<Vector>(_EndPosOffset.Value);
         }
     }
-    private static nint _EndEntityOffset = -1;
+    private static readonly LazySchema _EndEntityOffset = new(0x8485EE4061070A9F);
 
     public ref CHandle<C_BaseEntity> EndEntity
     {
         get
         {
-            if (_EndEntityOffset == -1) _EndEntityOffset = Schema.GetOffset(0x8485EE4061070A9F);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EndEntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EndEntityOffset.Value);
         }
     }
 

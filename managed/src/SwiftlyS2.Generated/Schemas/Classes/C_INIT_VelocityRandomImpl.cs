@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,88 +17,81 @@ internal partial class C_INIT_VelocityRandomImpl : CParticleFunctionInitializerI
 {
     public C_INIT_VelocityRandomImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0xFCCBA9E3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xFCCBA9E3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _SpeedMinOffset = -1;
+    private static readonly LazySchema _SpeedMinOffset = new(0xFCCBA9EB989E1F8);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
     {
         get
         {
-            if (_SpeedMinOffset == -1) _SpeedMinOffset = Schema.GetOffset(0xFCCBA9EB989E1F8);
             var instance = _SpeedMinInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMinOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMinOffset.Value);
             return instance;
         }
     }
-    private static nint _SpeedMaxOffset = -1;
+    private static readonly LazySchema _SpeedMaxOffset = new(0xFCCBA9ECF9D8C52);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
     {
         get
         {
-            if (_SpeedMaxOffset == -1) _SpeedMaxOffset = Schema.GetOffset(0xFCCBA9ECF9D8C52);
             var instance = _SpeedMaxInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalCoordinateSystemSpeedMinOffset = -1;
+    private static readonly LazySchema _LocalCoordinateSystemSpeedMinOffset = new(0xFCCBA9EA4A0F1AE);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMinInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMin
     {
         get
         {
-            if (_LocalCoordinateSystemSpeedMinOffset == -1) _LocalCoordinateSystemSpeedMinOffset = Schema.GetOffset(0xFCCBA9EA4A0F1AE);
             var instance = _LocalCoordinateSystemSpeedMinInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMinOffset);
+            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMinOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalCoordinateSystemSpeedMaxOffset = -1;
+    private static readonly LazySchema _LocalCoordinateSystemSpeedMaxOffset = new(0xFCCBA9E968D53EC);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMaxInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMax
     {
         get
         {
-            if (_LocalCoordinateSystemSpeedMaxOffset == -1) _LocalCoordinateSystemSpeedMaxOffset = Schema.GetOffset(0xFCCBA9E968D53EC);
             var instance = _LocalCoordinateSystemSpeedMaxInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMaxOffset);
+            instance.DangerousSetHandle(_Handle + _LocalCoordinateSystemSpeedMaxOffset.Value);
             return instance;
         }
     }
-    private static nint _IgnoreDTOffset = -1;
+    private static readonly LazySchema _IgnoreDTOffset = new(0xFCCBA9E530C3863);
 
     public ref bool IgnoreDT
     {
         get
         {
-            if (_IgnoreDTOffset == -1) _IgnoreDTOffset = Schema.GetOffset(0xFCCBA9E530C3863);
-            return ref _Handle.AsRef<bool>(_IgnoreDTOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreDTOffset.Value);
         }
     }
-    private static nint _RandomnessParametersOffset = -1;
+    private static readonly LazySchema _RandomnessParametersOffset = new(0xFCCBA9E7EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters
     {
         get
         {
-            if (_RandomnessParametersOffset == -1) _RandomnessParametersOffset = Schema.GetOffset(0xFCCBA9E7EDF50AD);
             var instance = _RandomnessParametersInstance ??= new CRandomNumberGeneratorParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset);
+            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset.Value);
             return instance;
         }
     }

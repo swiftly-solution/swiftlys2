@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CModelConfigElement_UserPickImpl : CModelConfigElementImp
 {
     public CModelConfigElement_UserPickImpl(nint handle) : base(handle) { }
 
-    private static nint _ChoicesOffset = -1;
+    private static readonly LazySchema _ChoicesOffset = new(0x9AB617A69E9959BF);
 
     public ref CUtlVector<CUtlString> Choices
     {
         get
         {
-            if (_ChoicesOffset == -1) _ChoicesOffset = Schema.GetOffset(0x9AB617A69E9959BF);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ChoicesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ChoicesOffset.Value);
         }
     }
 

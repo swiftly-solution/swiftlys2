@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CFootStrideImpl : SchemaClass, CFootStride
 {
     public CFootStrideImpl(nint handle) : base(handle) { }
 
-    private static nint _DefinitionOffset = -1;
+    private static readonly LazySchema _DefinitionOffset = new(0x6093B6FA95E6F40);
     private CFootCycleDefinitionImpl? _DefinitionInstance;
 
     public CFootCycleDefinition Definition
     {
         get
         {
-            if (_DefinitionOffset == -1) _DefinitionOffset = Schema.GetOffset(0x6093B6FA95E6F40);
             var instance = _DefinitionInstance ??= new CFootCycleDefinitionImpl(0);
-            instance.DangerousSetHandle(_Handle + _DefinitionOffset);
+            instance.DangerousSetHandle(_Handle + _DefinitionOffset.Value);
             return instance;
         }
     }
-    private static nint _TrajectoriesOffset = -1;
+    private static readonly LazySchema _TrajectoriesOffset = new(0x6093B6F7964C78C);
     private CFootTrajectoriesImpl? _TrajectoriesInstance;
 
     public CFootTrajectories Trajectories
     {
         get
         {
-            if (_TrajectoriesOffset == -1) _TrajectoriesOffset = Schema.GetOffset(0x6093B6F7964C78C);
             var instance = _TrajectoriesInstance ??= new CFootTrajectoriesImpl(0);
-            instance.DangerousSetHandle(_Handle + _TrajectoriesOffset);
+            instance.DangerousSetHandle(_Handle + _TrajectoriesOffset.Value);
             return instance;
         }
     }

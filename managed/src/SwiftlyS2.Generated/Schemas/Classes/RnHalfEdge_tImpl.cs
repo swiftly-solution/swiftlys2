@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class RnHalfEdge_tImpl : SchemaClass, RnHalfEdge_t
 {
     public RnHalfEdge_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NextOffset = -1;
+    private static readonly LazySchema _NextOffset = new(0xB67DE42E8D575D9C);
 
     public ref byte Next
     {
         get
         {
-            if (_NextOffset == -1) _NextOffset = Schema.GetOffset(0xB67DE42E8D575D9C);
-            return ref _Handle.AsRef<byte>(_NextOffset);
+            return ref _Handle.AsRef<byte>(_NextOffset.Value);
         }
     }
-    private static nint _TwinOffset = -1;
+    private static readonly LazySchema _TwinOffset = new(0xB67DE42EF8C9A257);
 
     public ref byte Twin
     {
         get
         {
-            if (_TwinOffset == -1) _TwinOffset = Schema.GetOffset(0xB67DE42EF8C9A257);
-            return ref _Handle.AsRef<byte>(_TwinOffset);
+            return ref _Handle.AsRef<byte>(_TwinOffset.Value);
         }
     }
-    private static nint _OriginOffset = -1;
+    private static readonly LazySchema _OriginOffset = new(0xB67DE42E57B6C543);
 
     public ref byte Origin
     {
         get
         {
-            if (_OriginOffset == -1) _OriginOffset = Schema.GetOffset(0xB67DE42E57B6C543);
-            return ref _Handle.AsRef<byte>(_OriginOffset);
+            return ref _Handle.AsRef<byte>(_OriginOffset.Value);
         }
     }
-    private static nint _FaceOffset = -1;
+    private static readonly LazySchema _FaceOffset = new(0xB67DE42EABBCFB38);
 
     public ref byte Face
     {
         get
         {
-            if (_FaceOffset == -1) _FaceOffset = Schema.GetOffset(0xB67DE42EABBCFB38);
-            return ref _Handle.AsRef<byte>(_FaceOffset);
+            return ref _Handle.AsRef<byte>(_FaceOffset.Value);
         }
     }
 

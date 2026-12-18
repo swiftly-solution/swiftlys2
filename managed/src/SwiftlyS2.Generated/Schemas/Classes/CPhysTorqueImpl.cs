@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPhysTorqueImpl : CPhysForceImpl, CPhysTorque
 {
     public CPhysTorqueImpl(nint handle) : base(handle) { }
 
-    private static nint _AxisOffset = -1;
+    private static readonly LazySchema _AxisOffset = new(0x6EADFD042B06DE94);
 
     public ref Vector Axis
     {
         get
         {
-            if (_AxisOffset == -1) _AxisOffset = Schema.GetOffset(0x6EADFD042B06DE94);
-            return ref _Handle.AsRef<Vector>(_AxisOffset);
+            return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
 

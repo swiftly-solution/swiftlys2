@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
 {
     public CDestructiblePartImpl(nint handle) : base(handle) { }
 
-    private static nint _DebugNameOffset = -1;
+    private static readonly LazySchema _DebugNameOffset = new(0xD9E4C935CAC1909B);
 
     public ref CGlobalSymbol DebugName
     {
         get
         {
-            if (_DebugNameOffset == -1) _DebugNameOffset = Schema.GetOffset(0xD9E4C935CAC1909B);
-            return ref _Handle.AsRef<CGlobalSymbol>(_DebugNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_DebugNameOffset.Value);
         }
     }
-    private static nint _HitGroupOffset = -1;
+    private static readonly LazySchema _HitGroupOffset = new(0xD9E4C9359C854D19);
 
     public ref HitGroup_t HitGroup
     {
         get
         {
-            if (_HitGroupOffset == -1) _HitGroupOffset = Schema.GetOffset(0xD9E4C9359C854D19);
-            return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset);
+            return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset.Value);
         }
     }
-    private static nint _DisableHitGroupWhenDestroyedOffset = -1;
+    private static readonly LazySchema _DisableHitGroupWhenDestroyedOffset = new(0xD9E4C935AA847E82);
 
     public ref bool DisableHitGroupWhenDestroyed
     {
         get
         {
-            if (_DisableHitGroupWhenDestroyedOffset == -1) _DisableHitGroupWhenDestroyedOffset = Schema.GetOffset(0xD9E4C935AA847E82);
-            return ref _Handle.AsRef<bool>(_DisableHitGroupWhenDestroyedOffset);
+            return ref _Handle.AsRef<bool>(_DisableHitGroupWhenDestroyedOffset.Value);
         }
     }
-    private static nint _OtherHitgroupsToDestroyWhenFullyDestructedOffset = -1;
+    private static readonly LazySchema _OtherHitgroupsToDestroyWhenFullyDestructedOffset = new(0xD9E4C9352ECFEA5A);
 
     public ref CUtlVector<HitGroup_t> OtherHitgroupsToDestroyWhenFullyDestructed
     {
         get
         {
-            if (_OtherHitgroupsToDestroyWhenFullyDestructedOffset == -1) _OtherHitgroupsToDestroyWhenFullyDestructedOffset = Schema.GetOffset(0xD9E4C9352ECFEA5A);
-            return ref _Handle.AsRef<CUtlVector<HitGroup_t>>(_OtherHitgroupsToDestroyWhenFullyDestructedOffset);
+            return ref _Handle.AsRef<CUtlVector<HitGroup_t>>(_OtherHitgroupsToDestroyWhenFullyDestructedOffset.Value);
         }
     }
-    private static nint _OnlyDestroyWhenGibbingOffset = -1;
+    private static readonly LazySchema _OnlyDestroyWhenGibbingOffset = new(0xD9E4C9350F77EEC1);
 
     public ref bool OnlyDestroyWhenGibbing
     {
         get
         {
-            if (_OnlyDestroyWhenGibbingOffset == -1) _OnlyDestroyWhenGibbingOffset = Schema.GetOffset(0xD9E4C9350F77EEC1);
-            return ref _Handle.AsRef<bool>(_OnlyDestroyWhenGibbingOffset);
+            return ref _Handle.AsRef<bool>(_OnlyDestroyWhenGibbingOffset.Value);
         }
     }
-    private static nint _BodyGroupNameOffset = -1;
+    private static readonly LazySchema _BodyGroupNameOffset = new(0xD9E4C935FFA38852);
 
     public ref CGlobalSymbol BodyGroupName
     {
         get
         {
-            if (_BodyGroupNameOffset == -1) _BodyGroupNameOffset = Schema.GetOffset(0xD9E4C935FFA38852);
-            return ref _Handle.AsRef<CGlobalSymbol>(_BodyGroupNameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_BodyGroupNameOffset.Value);
         }
     }
-    private static nint _DamageLevelsOffset = -1;
+    private static readonly LazySchema _DamageLevelsOffset = new(0xD9E4C9353B88DC4F);
 
     public ref CUtlVector<CDestructiblePart_DamageLevel> DamageLevels
     {
         get
         {
-            if (_DamageLevelsOffset == -1) _DamageLevelsOffset = Schema.GetOffset(0xD9E4C9353B88DC4F);
-            return ref _Handle.AsRef<CUtlVector<CDestructiblePart_DamageLevel>>(_DamageLevelsOffset);
+            return ref _Handle.AsRef<CUtlVector<CDestructiblePart_DamageLevel>>(_DamageLevelsOffset.Value);
         }
     }
 

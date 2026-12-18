@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class CDestructiblePartsComponentImpl : SchemaClass, CDestructi
 {
     public CDestructiblePartsComponentImpl(nint handle) : base(handle) { }
 
-    private static nint ___m_pChainEntityOffset = -1;
+    private static readonly LazySchema ___m_pChainEntityOffset = new(0xE69A9E51F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
         get
         {
-            if (___m_pChainEntityOffset == -1) ___m_pChainEntityOffset = Schema.GetOffset(0xE69A9E51F63F0E7D);
-            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset);
+            return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static nint _DamageTakenByHitGroupOffset = -1;
+    private static readonly LazySchema _DamageTakenByHitGroupOffset = new(0xE69A9E51F137427A);
 
     public ref CUtlVector<ushort> DamageTakenByHitGroup
     {
         get
         {
-            if (_DamageTakenByHitGroupOffset == -1) _DamageTakenByHitGroupOffset = Schema.GetOffset(0xE69A9E51F137427A);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_DamageTakenByHitGroupOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_DamageTakenByHitGroupOffset.Value);
         }
     }
-    private static nint _OwnerOffset = -1;
+    private static readonly LazySchema _OwnerOffset = new(0xE69A9E51F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0xE69A9E51F6D89572);
-            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static nint _AnimGraphDestructibleGraphControllerOffset = -1;
+    private static readonly LazySchema _AnimGraphDestructibleGraphControllerOffset = new(0xE69A9E5185A33CD0);
     private CAnimGraphControllerPtrImpl? _AnimGraphDestructibleGraphControllerInstance;
 
     public CAnimGraphControllerPtr AnimGraphDestructibleGraphController
     {
         get
         {
-            if (_AnimGraphDestructibleGraphControllerOffset == -1) _AnimGraphDestructibleGraphControllerOffset = Schema.GetOffset(0xE69A9E5185A33CD0);
             var instance = _AnimGraphDestructibleGraphControllerInstance ??= new CAnimGraphControllerPtrImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnimGraphDestructibleGraphControllerOffset);
+            instance.DangerousSetHandle(_Handle + _AnimGraphDestructibleGraphControllerOffset.Value);
             return instance;
         }
     }

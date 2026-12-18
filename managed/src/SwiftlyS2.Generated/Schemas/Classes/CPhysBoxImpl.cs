@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,204 +17,182 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
 {
     public CPhysBoxImpl(nint handle) : base(handle) { }
 
-    private static nint _DamageTypeOffset = -1;
+    private static readonly LazySchema _DamageTypeOffset = new(0x914B502B17488B28);
 
     public ref int DamageType
     {
         get
         {
-            if (_DamageTypeOffset == -1) _DamageTypeOffset = Schema.GetOffset(0x914B502B17488B28);
-            return ref _Handle.AsRef<int>(_DamageTypeOffset);
+            return ref _Handle.AsRef<int>(_DamageTypeOffset.Value);
         }
     }
-    private static nint _DamageToEnableMotionOffset = -1;
+    private static readonly LazySchema _DamageToEnableMotionOffset = new(0x914B502B6A217278);
 
     public ref int DamageToEnableMotion
     {
         get
         {
-            if (_DamageToEnableMotionOffset == -1) _DamageToEnableMotionOffset = Schema.GetOffset(0x914B502B6A217278);
-            return ref _Handle.AsRef<int>(_DamageToEnableMotionOffset);
+            return ref _Handle.AsRef<int>(_DamageToEnableMotionOffset.Value);
         }
     }
-    private static nint _ForceToEnableMotionOffset = -1;
+    private static readonly LazySchema _ForceToEnableMotionOffset = new(0x914B502B95BEED1A);
 
     public ref float ForceToEnableMotion
     {
         get
         {
-            if (_ForceToEnableMotionOffset == -1) _ForceToEnableMotionOffset = Schema.GetOffset(0x914B502B95BEED1A);
-            return ref _Handle.AsRef<float>(_ForceToEnableMotionOffset);
+            return ref _Handle.AsRef<float>(_ForceToEnableMotionOffset.Value);
         }
     }
-    private static nint _HoverPosePositionOffset = -1;
+    private static readonly LazySchema _HoverPosePositionOffset = new(0x914B502BE70418E3);
 
     public ref Vector HoverPosePosition
     {
         get
         {
-            if (_HoverPosePositionOffset == -1) _HoverPosePositionOffset = Schema.GetOffset(0x914B502BE70418E3);
-            return ref _Handle.AsRef<Vector>(_HoverPosePositionOffset);
+            return ref _Handle.AsRef<Vector>(_HoverPosePositionOffset.Value);
         }
     }
-    private static nint _HoverPoseAnglesOffset = -1;
+    private static readonly LazySchema _HoverPoseAnglesOffset = new(0x914B502B086A1BC6);
 
     public ref QAngle HoverPoseAngles
     {
         get
         {
-            if (_HoverPoseAnglesOffset == -1) _HoverPoseAnglesOffset = Schema.GetOffset(0x914B502B086A1BC6);
-            return ref _Handle.AsRef<QAngle>(_HoverPoseAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_HoverPoseAnglesOffset.Value);
         }
     }
-    private static nint _NotSolidToWorldOffset = -1;
+    private static readonly LazySchema _NotSolidToWorldOffset = new(0x914B502B13A06DE8);
 
     public ref bool NotSolidToWorld
     {
         get
         {
-            if (_NotSolidToWorldOffset == -1) _NotSolidToWorldOffset = Schema.GetOffset(0x914B502B13A06DE8);
-            return ref _Handle.AsRef<bool>(_NotSolidToWorldOffset);
+            return ref _Handle.AsRef<bool>(_NotSolidToWorldOffset.Value);
         }
     }
-    private static nint _EnableUseOutputOffset = -1;
+    private static readonly LazySchema _EnableUseOutputOffset = new(0x914B502B2426C360);
 
     public ref bool EnableUseOutput
     {
         get
         {
-            if (_EnableUseOutputOffset == -1) _EnableUseOutputOffset = Schema.GetOffset(0x914B502B2426C360);
-            return ref _Handle.AsRef<bool>(_EnableUseOutputOffset);
+            return ref _Handle.AsRef<bool>(_EnableUseOutputOffset.Value);
         }
     }
-    private static nint _HoverPoseFlagsOffset = -1;
+    private static readonly LazySchema _HoverPoseFlagsOffset = new(0x914B502BE0BEF17B);
 
     public ref HoverPoseFlags_t HoverPoseFlags
     {
         get
         {
-            if (_HoverPoseFlagsOffset == -1) _HoverPoseFlagsOffset = Schema.GetOffset(0x914B502BE0BEF17B);
-            return ref _Handle.AsRef<HoverPoseFlags_t>(_HoverPoseFlagsOffset);
+            return ref _Handle.AsRef<HoverPoseFlags_t>(_HoverPoseFlagsOffset.Value);
         }
     }
-    private static nint _TouchOutputPerEntityDelayOffset = -1;
+    private static readonly LazySchema _TouchOutputPerEntityDelayOffset = new(0x914B502B0F1EF0C0);
 
     public ref float TouchOutputPerEntityDelay
     {
         get
         {
-            if (_TouchOutputPerEntityDelayOffset == -1) _TouchOutputPerEntityDelayOffset = Schema.GetOffset(0x914B502B0F1EF0C0);
-            return ref _Handle.AsRef<float>(_TouchOutputPerEntityDelayOffset);
+            return ref _Handle.AsRef<float>(_TouchOutputPerEntityDelayOffset.Value);
         }
     }
-    private static nint _CollisionGroupOffset = -1;
+    private static readonly LazySchema _CollisionGroupOffset = new(0x914B502B6426430E);
 
     public string CollisionGroup
     {
         get
         {
-            if (_CollisionGroupOffset == -1) _CollisionGroupOffset = Schema.GetOffset(0x914B502B6426430E);
-            return Schema.GetString(_Handle.Read<nint>(_CollisionGroupOffset));
+            return Schema.GetString(_Handle.Read<nint>(_CollisionGroupOffset.Value));
         }
         set
         {
-            if (_CollisionGroupOffset == -1) _CollisionGroupOffset = Schema.GetOffset(0x914B502B6426430E);
-            Schema.SetString(_Handle, _CollisionGroupOffset, value);
+            Schema.SetString(_Handle, _CollisionGroupOffset.Value, value);
         }
     }
-    private static nint _InteractsAsOffset = -1;
+    private static readonly LazySchema _InteractsAsOffset = new(0x914B502B488FC5DC);
 
     public string InteractsAs
     {
         get
         {
-            if (_InteractsAsOffset == -1) _InteractsAsOffset = Schema.GetOffset(0x914B502B488FC5DC);
-            return Schema.GetString(_Handle.Read<nint>(_InteractsAsOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InteractsAsOffset.Value));
         }
         set
         {
-            if (_InteractsAsOffset == -1) _InteractsAsOffset = Schema.GetOffset(0x914B502B488FC5DC);
-            Schema.SetString(_Handle, _InteractsAsOffset, value);
+            Schema.SetString(_Handle, _InteractsAsOffset.Value, value);
         }
     }
-    private static nint _InteractsWithOffset = -1;
+    private static readonly LazySchema _InteractsWithOffset = new(0x914B502B84AB4214);
 
     public string InteractsWith
     {
         get
         {
-            if (_InteractsWithOffset == -1) _InteractsWithOffset = Schema.GetOffset(0x914B502B84AB4214);
-            return Schema.GetString(_Handle.Read<nint>(_InteractsWithOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InteractsWithOffset.Value));
         }
         set
         {
-            if (_InteractsWithOffset == -1) _InteractsWithOffset = Schema.GetOffset(0x914B502B84AB4214);
-            Schema.SetString(_Handle, _InteractsWithOffset, value);
+            Schema.SetString(_Handle, _InteractsWithOffset.Value, value);
         }
     }
-    private static nint _InteractsExcludeOffset = -1;
+    private static readonly LazySchema _InteractsExcludeOffset = new(0x914B502BECFBE0D6);
 
     public string InteractsExclude
     {
         get
         {
-            if (_InteractsExcludeOffset == -1) _InteractsExcludeOffset = Schema.GetOffset(0x914B502BECFBE0D6);
-            return Schema.GetString(_Handle.Read<nint>(_InteractsExcludeOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InteractsExcludeOffset.Value));
         }
         set
         {
-            if (_InteractsExcludeOffset == -1) _InteractsExcludeOffset = Schema.GetOffset(0x914B502BECFBE0D6);
-            Schema.SetString(_Handle, _InteractsExcludeOffset, value);
+            Schema.SetString(_Handle, _InteractsExcludeOffset.Value, value);
         }
     }
-    private static nint _OnDamagedOffset = -1;
+    private static readonly LazySchema _OnDamagedOffset = new(0x914B502B1667F41F);
 
     public ref CEntityIOOutput OnDamaged
     {
         get
         {
-            if (_OnDamagedOffset == -1) _OnDamagedOffset = Schema.GetOffset(0x914B502B1667F41F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnDamagedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnDamagedOffset.Value);
         }
     }
-    private static nint _OnAwakenedOffset = -1;
+    private static readonly LazySchema _OnAwakenedOffset = new(0x914B502B03EDBB66);
 
     public ref CEntityIOOutput OnAwakened
     {
         get
         {
-            if (_OnAwakenedOffset == -1) _OnAwakenedOffset = Schema.GetOffset(0x914B502B03EDBB66);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnAwakenedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnAwakenedOffset.Value);
         }
     }
-    private static nint _OnMotionEnabledOffset = -1;
+    private static readonly LazySchema _OnMotionEnabledOffset = new(0x914B502BBB216C9F);
 
     public ref CEntityIOOutput OnMotionEnabled
     {
         get
         {
-            if (_OnMotionEnabledOffset == -1) _OnMotionEnabledOffset = Schema.GetOffset(0x914B502BBB216C9F);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMotionEnabledOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMotionEnabledOffset.Value);
         }
     }
-    private static nint _OnPlayerUseOffset = -1;
+    private static readonly LazySchema _OnPlayerUseOffset = new(0x914B502B611C9A14);
 
     public ref CEntityIOOutput OnPlayerUse
     {
         get
         {
-            if (_OnPlayerUseOffset == -1) _OnPlayerUseOffset = Schema.GetOffset(0x914B502B611C9A14);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerUseOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerUseOffset.Value);
         }
     }
-    private static nint _OnStartTouchOffset = -1;
+    private static readonly LazySchema _OnStartTouchOffset = new(0x914B502BB4E38193);
 
     public ref CEntityIOOutput OnStartTouch
     {
         get
         {
-            if (_OnStartTouchOffset == -1) _OnStartTouchOffset = Schema.GetOffset(0x914B502BB4E38193);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset.Value);
         }
     }
 

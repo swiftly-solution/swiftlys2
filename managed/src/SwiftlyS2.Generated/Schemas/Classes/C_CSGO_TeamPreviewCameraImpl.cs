@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_CSGO_TeamPreviewCameraImpl : C_CSGO_MapPreviewCameraPat
 {
     public C_CSGO_TeamPreviewCameraImpl(nint handle) : base(handle) { }
 
-    private static nint _VariantOffset = -1;
+    private static readonly LazySchema _VariantOffset = new(0x8EC5BA78B2DB2B42);
 
     public ref int Variant
     {
         get
         {
-            if (_VariantOffset == -1) _VariantOffset = Schema.GetOffset(0x8EC5BA78B2DB2B42);
-            return ref _Handle.AsRef<int>(_VariantOffset);
+            return ref _Handle.AsRef<int>(_VariantOffset.Value);
         }
     }
 

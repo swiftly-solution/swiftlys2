@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,38 @@ internal partial class CGraphPreviewListImpl : SchemaClass, CGraphPreviewList
 {
     public CGraphPreviewListImpl(nint handle) : base(handle) { }
 
-    private static nint _VolumeOffset = -1;
+    private static readonly LazySchema _VolumeOffset = new(0x7A40C4727647E0C9);
 
     public ref float Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0x7A40C4727647E0C9);
-            return ref _Handle.AsRef<float>(_VolumeOffset);
+            return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static nint _PreviewListOffset = -1;
+    private static readonly LazySchema _PreviewListOffset = new(0x7A40C4727035D7DF);
     private CPreviewListImpl? _PreviewListInstance;
 
     public CPreviewList PreviewList
     {
         get
         {
-            if (_PreviewListOffset == -1) _PreviewListOffset = Schema.GetOffset(0x7A40C4727035D7DF);
             var instance = _PreviewListInstance ??= new CPreviewListImpl(0);
-            instance.DangerousSetHandle(_Handle + _PreviewListOffset);
+            instance.DangerousSetHandle(_Handle + _PreviewListOffset.Value);
             return instance;
         }
     }
-    private static nint _PreviewGraphNameOffset = -1;
+    private static readonly LazySchema _PreviewGraphNameOffset = new(0x7A40C4721B481FA6);
 
     public string PreviewGraphName
     {
         get
         {
-            if (_PreviewGraphNameOffset == -1) _PreviewGraphNameOffset = Schema.GetOffset(0x7A40C4721B481FA6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewGraphNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewGraphNameOffset.Value));
         }
         set
         {
-            if (_PreviewGraphNameOffset == -1) _PreviewGraphNameOffset = Schema.GetOffset(0x7A40C4721B481FA6);
-            Schema.SetCUtlString(_Handle, _PreviewGraphNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PreviewGraphNameOffset.Value, value);
         }
     }
 

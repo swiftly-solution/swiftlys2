@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CHandshakeAnimTagBaseImpl : CAnimTagBaseImpl, CHandshakeA
 {
     public CHandshakeAnimTagBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _IsDisableTagOffset = -1;
+    private static readonly LazySchema _IsDisableTagOffset = new(0x73566C0F04E21131);
 
     public ref bool IsDisableTag
     {
         get
         {
-            if (_IsDisableTagOffset == -1) _IsDisableTagOffset = Schema.GetOffset(0x73566C0F04E21131);
-            return ref _Handle.AsRef<bool>(_IsDisableTagOffset);
+            return ref _Handle.AsRef<bool>(_IsDisableTagOffset.Value);
         }
     }
 

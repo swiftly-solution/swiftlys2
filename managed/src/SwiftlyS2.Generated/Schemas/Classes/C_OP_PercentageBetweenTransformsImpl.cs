@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,113 +17,103 @@ internal partial class C_OP_PercentageBetweenTransformsImpl : CParticleFunctionO
 {
     public C_OP_PercentageBetweenTransformsImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x37F3E6E6E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x37F3E6E6E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _InputMinOffset = -1;
+    private static readonly LazySchema _InputMinOffset = new(0x37F3E6E6E88A0D0F);
 
     public ref float InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0x37F3E6E6E88A0D0F);
-            return ref _Handle.AsRef<float>(_InputMinOffset);
+            return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    private static readonly LazySchema _InputMaxOffset = new(0x37F3E6E6D6766901);
 
     public ref float InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0x37F3E6E6D6766901);
-            return ref _Handle.AsRef<float>(_InputMaxOffset);
+            return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0x37F3E6E65F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x37F3E6E65F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0x37F3E6E651A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x37F3E6E651A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _TransformStartOffset = -1;
+    private static readonly LazySchema _TransformStartOffset = new(0x37F3E6E6D94FA7F9);
     private CParticleTransformInputImpl? _TransformStartInstance;
 
     public CParticleTransformInput TransformStart
     {
         get
         {
-            if (_TransformStartOffset == -1) _TransformStartOffset = Schema.GetOffset(0x37F3E6E6D94FA7F9);
             var instance = _TransformStartInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformStartOffset);
+            instance.DangerousSetHandle(_Handle + _TransformStartOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformEndOffset = -1;
+    private static readonly LazySchema _TransformEndOffset = new(0x37F3E6E60C3277C8);
     private CParticleTransformInputImpl? _TransformEndInstance;
 
     public CParticleTransformInput TransformEnd
     {
         get
         {
-            if (_TransformEndOffset == -1) _TransformEndOffset = Schema.GetOffset(0x37F3E6E60C3277C8);
             var instance = _TransformEndInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformEndOffset);
+            instance.DangerousSetHandle(_Handle + _TransformEndOffset.Value);
             return instance;
         }
     }
-    private static nint _SetMethodOffset = -1;
+    private static readonly LazySchema _SetMethodOffset = new(0x37F3E6E6FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0x37F3E6E6FB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _ActiveRangeOffset = -1;
+    private static readonly LazySchema _ActiveRangeOffset = new(0x37F3E6E63FA53B84);
 
     public ref bool ActiveRange
     {
         get
         {
-            if (_ActiveRangeOffset == -1) _ActiveRangeOffset = Schema.GetOffset(0x37F3E6E63FA53B84);
-            return ref _Handle.AsRef<bool>(_ActiveRangeOffset);
+            return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static nint _RadialCheckOffset = -1;
+    private static readonly LazySchema _RadialCheckOffset = new(0x37F3E6E6496187DE);
 
     public ref bool RadialCheck
     {
         get
         {
-            if (_RadialCheckOffset == -1) _RadialCheckOffset = Schema.GetOffset(0x37F3E6E6496187DE);
-            return ref _Handle.AsRef<bool>(_RadialCheckOffset);
+            return ref _Handle.AsRef<bool>(_RadialCheckOffset.Value);
         }
     }
 

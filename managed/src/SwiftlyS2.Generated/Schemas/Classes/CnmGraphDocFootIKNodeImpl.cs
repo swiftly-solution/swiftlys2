@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CnmGraphDocFootIKNodeImpl : CNmGraphDocVariationDataNodeI
 {
     public CnmGraphDocFootIKNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x129E9E55F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0x129E9E55F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static nint _BlendModeOffset = -1;
+    private static readonly LazySchema _BlendModeOffset = new(0x129E9E58D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0x129E9E58D5006AB);
-            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
 

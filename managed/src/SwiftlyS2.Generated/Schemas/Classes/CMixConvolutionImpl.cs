@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CMixConvolutionImpl : CMixPropertyBaseImpl, CMixConvoluti
 {
     public CMixConvolutionImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    private static readonly LazySchema _DescOffset = new(0x7EF6830627917BC0);
     private VMixConvolutionDesc_tImpl? _DescInstance;
 
     public VMixConvolutionDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0x7EF6830627917BC0);
             var instance = _DescInstance ??= new VMixConvolutionDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }

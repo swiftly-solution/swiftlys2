@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CLightRigVMapImpl : SchemaClass, CLightRigVMap
 {
     public CLightRigVMapImpl(nint handle) : base(handle) { }
 
-    private static nint _MapNameOffset = -1;
+    private static readonly LazySchema _MapNameOffset = new(0x84B49E84546CE6CA);
     private SchemaUntypedField? _MapNameInstance;
 
     public SchemaUntypedField MapName
     {
         get
         {
-            if (_MapNameOffset == -1) _MapNameOffset = Schema.GetOffset(0x84B49E84546CE6CA);
             var instance = _MapNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MapNameOffset);
+            instance.DangerousSetHandle(_Handle + _MapNameOffset.Value);
             return instance;
         }
     }
-    private static nint _Render3DSkyboxOffset = -1;
+    private static readonly LazySchema _Render3DSkyboxOffset = new(0x84B49E842D0FCAAC);
 
     public ref bool Render3DSkybox
     {
         get
         {
-            if (_Render3DSkyboxOffset == -1) _Render3DSkyboxOffset = Schema.GetOffset(0x84B49E842D0FCAAC);
-            return ref _Handle.AsRef<bool>(_Render3DSkyboxOffset);
+            return ref _Handle.AsRef<bool>(_Render3DSkyboxOffset.Value);
         }
     }
-    private static nint _ParticlesTraceAgainstMapOffset = -1;
+    private static readonly LazySchema _ParticlesTraceAgainstMapOffset = new(0x84B49E84BA315FE6);
 
     public ref bool ParticlesTraceAgainstMap
     {
         get
         {
-            if (_ParticlesTraceAgainstMapOffset == -1) _ParticlesTraceAgainstMapOffset = Schema.GetOffset(0x84B49E84BA315FE6);
-            return ref _Handle.AsRef<bool>(_ParticlesTraceAgainstMapOffset);
+            return ref _Handle.AsRef<bool>(_ParticlesTraceAgainstMapOffset.Value);
         }
     }
 

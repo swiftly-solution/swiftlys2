@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_CSGO_PreviewPlayerImpl : C_CSPlayerPawnImpl, C_CSGO_Pre
 {
     public C_CSGO_PreviewPlayerImpl(nint handle) : base(handle) { }
 
-    private static nint _AnimgraphCharacterModeStringOffset = -1;
+    private static readonly LazySchema _AnimgraphCharacterModeStringOffset = new(0x9E22D435A3B1C545);
 
     public ref CGlobalSymbol AnimgraphCharacterModeString
     {
         get
         {
-            if (_AnimgraphCharacterModeStringOffset == -1) _AnimgraphCharacterModeStringOffset = Schema.GetOffset(0x9E22D435A3B1C545);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AnimgraphCharacterModeStringOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AnimgraphCharacterModeStringOffset.Value);
         }
     }
-    private static nint _InitialModelScaleOffset = -1;
+    private static readonly LazySchema _InitialModelScaleOffset = new(0x9E22D43529183C78);
 
     public ref float InitialModelScale
     {
         get
         {
-            if (_InitialModelScaleOffset == -1) _InitialModelScaleOffset = Schema.GetOffset(0x9E22D43529183C78);
-            return ref _Handle.AsRef<float>(_InitialModelScaleOffset);
+            return ref _Handle.AsRef<float>(_InitialModelScaleOffset.Value);
         }
     }
 

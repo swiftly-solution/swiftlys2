@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CCSPlayer_HostageServicesImpl : CPlayerPawnComponentImpl,
 {
     public CCSPlayer_HostageServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _CarriedHostageOffset = -1;
+    private static readonly LazySchema _CarriedHostageOffset = new(0x1742920F695FDF3C);
 
     public ref CHandle<CBaseEntity> CarriedHostage
     {
         get
         {
-            if (_CarriedHostageOffset == -1) _CarriedHostageOffset = Schema.GetOffset(0x1742920F695FDF3C);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CarriedHostageOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CarriedHostageOffset.Value);
         }
     }
-    private static nint _CarriedHostagePropOffset = -1;
+    private static readonly LazySchema _CarriedHostagePropOffset = new(0x1742920F7270EB65);
 
     public ref CHandle<CBaseEntity> CarriedHostageProp
     {
         get
         {
-            if (_CarriedHostagePropOffset == -1) _CarriedHostagePropOffset = Schema.GetOffset(0x1742920F7270EB65);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CarriedHostagePropOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CarriedHostagePropOffset.Value);
         }
     }
 

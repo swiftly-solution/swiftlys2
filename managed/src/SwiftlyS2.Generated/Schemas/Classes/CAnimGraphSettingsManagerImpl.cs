@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimGraphSettingsManagerImpl : SchemaClass, CAnimGraphSe
 {
     public CAnimGraphSettingsManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _SettingsGroupsOffset = -1;
+    private static readonly LazySchema _SettingsGroupsOffset = new(0x53B994DB178D6408);
 
     public ref CUtlVector<SchemaUntypedField> SettingsGroups
     {
         get
         {
-            if (_SettingsGroupsOffset == -1) _SettingsGroupsOffset = Schema.GetOffset(0x53B994DB178D6408);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_SettingsGroupsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_SettingsGroupsOffset.Value);
         }
     }
 

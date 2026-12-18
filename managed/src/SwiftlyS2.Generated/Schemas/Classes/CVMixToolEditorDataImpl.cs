@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CVMixToolEditorDataImpl : SchemaClass, CVMixToolEditorDat
 {
     public CVMixToolEditorDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SelectedGraphOffset = -1;
+    private static readonly LazySchema _SelectedGraphOffset = new(0x39ED1DC54697C664);
 
     public ref int SelectedGraph
     {
         get
         {
-            if (_SelectedGraphOffset == -1) _SelectedGraphOffset = Schema.GetOffset(0x39ED1DC54697C664);
-            return ref _Handle.AsRef<int>(_SelectedGraphOffset);
+            return ref _Handle.AsRef<int>(_SelectedGraphOffset.Value);
         }
     }
-    private static nint _SelectedEffectPresetOffset = -1;
+    private static readonly LazySchema _SelectedEffectPresetOffset = new(0x39ED1DC55BFB1792);
 
     public ref int SelectedEffectPreset
     {
         get
         {
-            if (_SelectedEffectPresetOffset == -1) _SelectedEffectPresetOffset = Schema.GetOffset(0x39ED1DC55BFB1792);
-            return ref _Handle.AsRef<int>(_SelectedEffectPresetOffset);
+            return ref _Handle.AsRef<int>(_SelectedEffectPresetOffset.Value);
         }
     }
 

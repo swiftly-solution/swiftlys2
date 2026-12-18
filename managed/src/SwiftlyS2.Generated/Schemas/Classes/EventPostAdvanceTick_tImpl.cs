@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class EventPostAdvanceTick_tImpl : EventSimulate_tImpl, EventPo
 {
     public EventPostAdvanceTick_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CurrentTickOffset = -1;
+    private static readonly LazySchema _CurrentTickOffset = new(0xE5D2DBB33C23687B);
 
     public ref int CurrentTick
     {
         get
         {
-            if (_CurrentTickOffset == -1) _CurrentTickOffset = Schema.GetOffset(0xE5D2DBB33C23687B);
-            return ref _Handle.AsRef<int>(_CurrentTickOffset);
+            return ref _Handle.AsRef<int>(_CurrentTickOffset.Value);
         }
     }
-    private static nint _CurrentTickThisFrameOffset = -1;
+    private static readonly LazySchema _CurrentTickThisFrameOffset = new(0xE5D2DBB309CE99F8);
 
     public ref int CurrentTickThisFrame
     {
         get
         {
-            if (_CurrentTickThisFrameOffset == -1) _CurrentTickThisFrameOffset = Schema.GetOffset(0xE5D2DBB309CE99F8);
-            return ref _Handle.AsRef<int>(_CurrentTickThisFrameOffset);
+            return ref _Handle.AsRef<int>(_CurrentTickThisFrameOffset.Value);
         }
     }
-    private static nint _TotalTicksThisFrameOffset = -1;
+    private static readonly LazySchema _TotalTicksThisFrameOffset = new(0xE5D2DBB324EA7826);
 
     public ref int TotalTicksThisFrame
     {
         get
         {
-            if (_TotalTicksThisFrameOffset == -1) _TotalTicksThisFrameOffset = Schema.GetOffset(0xE5D2DBB324EA7826);
-            return ref _Handle.AsRef<int>(_TotalTicksThisFrameOffset);
+            return ref _Handle.AsRef<int>(_TotalTicksThisFrameOffset.Value);
         }
     }
-    private static nint _TotalTicksOffset = -1;
+    private static readonly LazySchema _TotalTicksOffset = new(0xE5D2DBB345397B31);
 
     public ref int TotalTicks
     {
         get
         {
-            if (_TotalTicksOffset == -1) _TotalTicksOffset = Schema.GetOffset(0xE5D2DBB345397B31);
-            return ref _Handle.AsRef<int>(_TotalTicksOffset);
+            return ref _Handle.AsRef<int>(_TotalTicksOffset.Value);
         }
     }
 

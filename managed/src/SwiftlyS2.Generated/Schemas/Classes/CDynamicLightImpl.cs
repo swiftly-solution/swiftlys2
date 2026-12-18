@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CDynamicLightImpl : CBaseModelEntityImpl, CDynamicLight
 {
     public CDynamicLightImpl(nint handle) : base(handle) { }
 
-    private static nint _ActualFlagsOffset = -1;
+    private static readonly LazySchema _ActualFlagsOffset = new(0x5256F8E9E685EDEE);
 
     public ref byte ActualFlags
     {
         get
         {
-            if (_ActualFlagsOffset == -1) _ActualFlagsOffset = Schema.GetOffset(0x5256F8E9E685EDEE);
-            return ref _Handle.AsRef<byte>(_ActualFlagsOffset);
+            return ref _Handle.AsRef<byte>(_ActualFlagsOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x5256F8E936B92FAC);
 
     public ref byte Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x5256F8E936B92FAC);
-            return ref _Handle.AsRef<byte>(_FlagsOffset);
+            return ref _Handle.AsRef<byte>(_FlagsOffset.Value);
         }
     }
-    private static nint _LightStyleOffset = -1;
+    private static readonly LazySchema _LightStyleOffset = new(0x5256F8E965232F30);
 
     public ref byte LightStyle
     {
         get
         {
-            if (_LightStyleOffset == -1) _LightStyleOffset = Schema.GetOffset(0x5256F8E965232F30);
-            return ref _Handle.AsRef<byte>(_LightStyleOffset);
+            return ref _Handle.AsRef<byte>(_LightStyleOffset.Value);
         }
     }
-    private static nint _OnOffset = -1;
+    private static readonly LazySchema _OnOffset = new(0x5256F8E9DF026050);
 
     public ref bool On
     {
         get
         {
-            if (_OnOffset == -1) _OnOffset = Schema.GetOffset(0x5256F8E9DF026050);
-            return ref _Handle.AsRef<bool>(_OnOffset);
+            return ref _Handle.AsRef<bool>(_OnOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x5256F8E97C5B0533);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x5256F8E97C5B0533);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ExponentOffset = -1;
+    private static readonly LazySchema _ExponentOffset = new(0x5256F8E99BCA80C6);
 
     public ref int Exponent
     {
         get
         {
-            if (_ExponentOffset == -1) _ExponentOffset = Schema.GetOffset(0x5256F8E99BCA80C6);
-            return ref _Handle.AsRef<int>(_ExponentOffset);
+            return ref _Handle.AsRef<int>(_ExponentOffset.Value);
         }
     }
-    private static nint _InnerAngleOffset = -1;
+    private static readonly LazySchema _InnerAngleOffset = new(0x5256F8E91D12DC0E);
 
     public ref float InnerAngle
     {
         get
         {
-            if (_InnerAngleOffset == -1) _InnerAngleOffset = Schema.GetOffset(0x5256F8E91D12DC0E);
-            return ref _Handle.AsRef<float>(_InnerAngleOffset);
+            return ref _Handle.AsRef<float>(_InnerAngleOffset.Value);
         }
     }
-    private static nint _OuterAngleOffset = -1;
+    private static readonly LazySchema _OuterAngleOffset = new(0x5256F8E9328680EF);
 
     public ref float OuterAngle
     {
         get
         {
-            if (_OuterAngleOffset == -1) _OuterAngleOffset = Schema.GetOffset(0x5256F8E9328680EF);
-            return ref _Handle.AsRef<float>(_OuterAngleOffset);
+            return ref _Handle.AsRef<float>(_OuterAngleOffset.Value);
         }
     }
-    private static nint _SpotRadiusOffset = -1;
+    private static readonly LazySchema _SpotRadiusOffset = new(0x5256F8E993FBE5BB);
 
     public ref float SpotRadius
     {
         get
         {
-            if (_SpotRadiusOffset == -1) _SpotRadiusOffset = Schema.GetOffset(0x5256F8E993FBE5BB);
-            return ref _Handle.AsRef<float>(_SpotRadiusOffset);
+            return ref _Handle.AsRef<float>(_SpotRadiusOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,249 +17,225 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
 {
     public CPathMoverEntitySpawnerImpl(nint handle) : base(handle) { }
 
-    private static nint _TemplateChoiceStrategyOffset = -1;
+    private static readonly LazySchema _TemplateChoiceStrategyOffset = new(0x384C46FFB04862F8);
 
     public ref CPathMoverEntitySpawner__TemplateChoiceStrategy_t TemplateChoiceStrategy
     {
         get
         {
-            if (_TemplateChoiceStrategyOffset == -1) _TemplateChoiceStrategyOffset = Schema.GetOffset(0x384C46FFB04862F8);
-            return ref _Handle.AsRef<CPathMoverEntitySpawner__TemplateChoiceStrategy_t>(_TemplateChoiceStrategyOffset);
+            return ref _Handle.AsRef<CPathMoverEntitySpawner__TemplateChoiceStrategy_t>(_TemplateChoiceStrategyOffset.Value);
         }
     }
-    private static nint _SpawnTemplatesOffset = -1;
+    private static readonly LazySchema _SpawnTemplatesOffset = new(0x384C46FF10ABEA92);
     private SchemaStringFixedArray? _SpawnTemplatesInstance;
 
     public ISchemaStringFixedArray SpawnTemplates
     {
         get
         {
-            if (_SpawnTemplatesOffset == -1) _SpawnTemplatesOffset = Schema.GetOffset(0x384C46FF10ABEA92);
             var instance = _SpawnTemplatesInstance ??= new SchemaStringFixedArray(0, 0x384C46FF10ABEA92, 4, 8, 8);
-            instance.DangerousSetHandle(_Handle + _SpawnTemplatesOffset);
+            instance.DangerousSetHandle(_Handle + _SpawnTemplatesOffset.Value);
             return instance;
         }
     }
-    private static nint _SpawnTemplateParamsOffset = -1;
+    private static readonly LazySchema _SpawnTemplateParamsOffset = new(0x384C46FFF3A2F8E3);
     private SchemaFixedArray<int>? _SpawnTemplateParamsInstance;
 
     public ISchemaFixedArray<int> SpawnTemplateParams
     {
         get
         {
-            if (_SpawnTemplateParamsOffset == -1) _SpawnTemplateParamsOffset = Schema.GetOffset(0x384C46FFF3A2F8E3);
             var instance = _SpawnTemplateParamsInstance ??= new SchemaFixedArray<int>(0, 0x384C46FFF3A2F8E3, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _SpawnTemplateParamsOffset);
+            instance.DangerousSetHandle(_Handle + _SpawnTemplateParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _SpawnTemplateCountOffset = -1;
+    private static readonly LazySchema _SpawnTemplateCountOffset = new(0x384C46FF72FB2044);
     private SchemaFixedArray<int>? _SpawnTemplateCountInstance;
 
     public ISchemaFixedArray<int> SpawnTemplateCount
     {
         get
         {
-            if (_SpawnTemplateCountOffset == -1) _SpawnTemplateCountOffset = Schema.GetOffset(0x384C46FF72FB2044);
             var instance = _SpawnTemplateCountInstance ??= new SchemaFixedArray<int>(0, 0x384C46FF72FB2044, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _SpawnTemplateCountOffset);
+            instance.DangerousSetHandle(_Handle + _SpawnTemplateCountOffset.Value);
             return instance;
         }
     }
-    private static nint _SpawnIndexOffset = -1;
+    private static readonly LazySchema _SpawnIndexOffset = new(0x384C46FF8DF7BC68);
 
     public ref int SpawnIndex
     {
         get
         {
-            if (_SpawnIndexOffset == -1) _SpawnIndexOffset = Schema.GetOffset(0x384C46FF8DF7BC68);
-            return ref _Handle.AsRef<int>(_SpawnIndexOffset);
+            return ref _Handle.AsRef<int>(_SpawnIndexOffset.Value);
         }
     }
-    private static nint _PathMoverOffset = -1;
+    private static readonly LazySchema _PathMoverOffset = new(0x384C46FFAFA877CD);
 
     public ref CHandle<CPathMover> PathMover
     {
         get
         {
-            if (_PathMoverOffset == -1) _PathMoverOffset = Schema.GetOffset(0x384C46FFAFA877CD);
-            return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset);
+            return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset.Value);
         }
     }
-    private static nint _SpawnFrequencySecondsOffset = -1;
+    private static readonly LazySchema _SpawnFrequencySecondsOffset = new(0x384C46FFF890D931);
 
     public ref float SpawnFrequencySeconds
     {
         get
         {
-            if (_SpawnFrequencySecondsOffset == -1) _SpawnFrequencySecondsOffset = Schema.GetOffset(0x384C46FFF890D931);
-            return ref _Handle.AsRef<float>(_SpawnFrequencySecondsOffset);
+            return ref _Handle.AsRef<float>(_SpawnFrequencySecondsOffset.Value);
         }
     }
-    private static nint _SpawnFrequencyDistToNearestMoverOffset = -1;
+    private static readonly LazySchema _SpawnFrequencyDistToNearestMoverOffset = new(0x384C46FF91F5EC1E);
 
     public ref float SpawnFrequencyDistToNearestMover
     {
         get
         {
-            if (_SpawnFrequencyDistToNearestMoverOffset == -1) _SpawnFrequencyDistToNearestMoverOffset = Schema.GetOffset(0x384C46FF91F5EC1E);
-            return ref _Handle.AsRef<float>(_SpawnFrequencyDistToNearestMoverOffset);
+            return ref _Handle.AsRef<float>(_SpawnFrequencyDistToNearestMoverOffset.Value);
         }
     }
-    private static nint _MapSpawnedMoverTemplatesOffset = -1;
+    private static readonly LazySchema _MapSpawnedMoverTemplatesOffset = new(0x384C46FF143D8DBD);
     private SchemaUntypedField? _MapSpawnedMoverTemplatesInstance;
 
     public SchemaUntypedField MapSpawnedMoverTemplates
     {
         get
         {
-            if (_MapSpawnedMoverTemplatesOffset == -1) _MapSpawnedMoverTemplatesOffset = Schema.GetOffset(0x384C46FF143D8DBD);
             var instance = _MapSpawnedMoverTemplatesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MapSpawnedMoverTemplatesOffset);
+            instance.DangerousSetHandle(_Handle + _MapSpawnedMoverTemplatesOffset.Value);
             return instance;
         }
     }
-    private static nint _MaxActiveOffset = -1;
+    private static readonly LazySchema _MaxActiveOffset = new(0x384C46FF6DE0BAFF);
 
     public ref int MaxActive
     {
         get
         {
-            if (_MaxActiveOffset == -1) _MaxActiveOffset = Schema.GetOffset(0x384C46FF6DE0BAFF);
-            return ref _Handle.AsRef<int>(_MaxActiveOffset);
+            return ref _Handle.AsRef<int>(_MaxActiveOffset.Value);
         }
     }
-    private static nint _SpawnNumOffset = -1;
+    private static readonly LazySchema _SpawnNumOffset = new(0x384C46FF59316F2C);
 
     public ref int SpawnNum
     {
         get
         {
-            if (_SpawnNumOffset == -1) _SpawnNumOffset = Schema.GetOffset(0x384C46FF59316F2C);
-            return ref _Handle.AsRef<int>(_SpawnNumOffset);
+            return ref _Handle.AsRef<int>(_SpawnNumOffset.Value);
         }
     }
-    private static nint _LastSpawnTimeOffset = -1;
+    private static readonly LazySchema _LastSpawnTimeOffset = new(0x384C46FFB880B76B);
     private GameTime_tImpl? _LastSpawnTimeInstance;
 
     public GameTime_t LastSpawnTime
     {
         get
         {
-            if (_LastSpawnTimeOffset == -1) _LastSpawnTimeOffset = Schema.GetOffset(0x384C46FFB880B76B);
             var instance = _LastSpawnTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastSpawnTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastSpawnTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _EnabledOffset = -1;
+    private static readonly LazySchema _EnabledOffset = new(0x384C46FF6154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x384C46FF6154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static nint _DestroyMoverOnArrivedAtEndOffset = -1;
+    private static readonly LazySchema _DestroyMoverOnArrivedAtEndOffset = new(0x384C46FFD79A547E);
 
     public ref bool DestroyMoverOnArrivedAtEnd
     {
         get
         {
-            if (_DestroyMoverOnArrivedAtEndOffset == -1) _DestroyMoverOnArrivedAtEndOffset = Schema.GetOffset(0x384C46FFD79A547E);
-            return ref _Handle.AsRef<bool>(_DestroyMoverOnArrivedAtEndOffset);
+            return ref _Handle.AsRef<bool>(_DestroyMoverOnArrivedAtEndOffset.Value);
         }
     }
-    private static nint _QueuedRemovalsOffset = -1;
+    private static readonly LazySchema _QueuedRemovalsOffset = new(0x384C46FF4D2E059D);
 
     public ref CUtlVector<CHandle<CFuncMover>> QueuedRemovals
     {
         get
         {
-            if (_QueuedRemovalsOffset == -1) _QueuedRemovalsOffset = Schema.GetOffset(0x384C46FF4D2E059D);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_QueuedRemovalsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_QueuedRemovalsOffset.Value);
         }
     }
-    private static nint _OnTemplateSpawnedOffset = -1;
+    private static readonly LazySchema _OnTemplateSpawnedOffset = new(0x384C46FF1B88D298);
 
     public ref CEntityIOOutput OnTemplateSpawned
     {
         get
         {
-            if (_OnTemplateSpawnedOffset == -1) _OnTemplateSpawnedOffset = Schema.GetOffset(0x384C46FF1B88D298);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateSpawnedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateSpawnedOffset.Value);
         }
     }
-    private static nint _OnTemplateGroupSpawnedOffset = -1;
+    private static readonly LazySchema _OnTemplateGroupSpawnedOffset = new(0x384C46FF68DF3B81);
 
     public ref CEntityIOOutput OnTemplateGroupSpawned
     {
         get
         {
-            if (_OnTemplateGroupSpawnedOffset == -1) _OnTemplateGroupSpawnedOffset = Schema.GetOffset(0x384C46FF68DF3B81);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateGroupSpawnedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateGroupSpawnedOffset.Value);
         }
     }
-    private static nint _PathMoverNameOffset = -1;
+    private static readonly LazySchema _PathMoverNameOffset = new(0x384C46FF6D7B04A0);
 
     public string PathMoverName
     {
         get
         {
-            if (_PathMoverNameOffset == -1) _PathMoverNameOffset = Schema.GetOffset(0x384C46FF6D7B04A0);
-            return Schema.GetString(_Handle.Read<nint>(_PathMoverNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PathMoverNameOffset.Value));
         }
         set
         {
-            if (_PathMoverNameOffset == -1) _PathMoverNameOffset = Schema.GetOffset(0x384C46FF6D7B04A0);
-            Schema.SetString(_Handle, _PathMoverNameOffset, value);
+            Schema.SetString(_Handle, _PathMoverNameOffset.Value, value);
         }
     }
-    private static nint _PrepopulateOnSpawnOffset = -1;
+    private static readonly LazySchema _PrepopulateOnSpawnOffset = new(0x384C46FF09787B48);
 
     public ref bool PrepopulateOnSpawn
     {
         get
         {
-            if (_PrepopulateOnSpawnOffset == -1) _PrepopulateOnSpawnOffset = Schema.GetOffset(0x384C46FF09787B48);
-            return ref _Handle.AsRef<bool>(_PrepopulateOnSpawnOffset);
+            return ref _Handle.AsRef<bool>(_PrepopulateOnSpawnOffset.Value);
         }
     }
-    private static nint _PathNodeStartNameOffset = -1;
+    private static readonly LazySchema _PathNodeStartNameOffset = new(0x384C46FF67888139);
 
     public string PathNodeStartName
     {
         get
         {
-            if (_PathNodeStartNameOffset == -1) _PathNodeStartNameOffset = Schema.GetOffset(0x384C46FF67888139);
-            return Schema.GetString(_Handle.Read<nint>(_PathNodeStartNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PathNodeStartNameOffset.Value));
         }
         set
         {
-            if (_PathNodeStartNameOffset == -1) _PathNodeStartNameOffset = Schema.GetOffset(0x384C46FF67888139);
-            Schema.SetString(_Handle, _PathNodeStartNameOffset, value);
+            Schema.SetString(_Handle, _PathNodeStartNameOffset.Value, value);
         }
     }
-    private static nint _MoverSpawnPosOffset = -1;
+    private static readonly LazySchema _MoverSpawnPosOffset = new(0x384C46FF76FD76F1);
 
     public ref Vector MoverSpawnPos
     {
         get
         {
-            if (_MoverSpawnPosOffset == -1) _MoverSpawnPosOffset = Schema.GetOffset(0x384C46FF76FD76F1);
-            return ref _Handle.AsRef<Vector>(_MoverSpawnPosOffset);
+            return ref _Handle.AsRef<Vector>(_MoverSpawnPosOffset.Value);
         }
     }
-    private static nint _RunningDebugThinkOffset = -1;
+    private static readonly LazySchema _RunningDebugThinkOffset = new(0x384C46FF0C788A8D);
 
     public ref bool RunningDebugThink
     {
         get
         {
-            if (_RunningDebugThinkOffset == -1) _RunningDebugThinkOffset = Schema.GetOffset(0x384C46FF0C788A8D);
-            return ref _Handle.AsRef<bool>(_RunningDebugThinkOffset);
+            return ref _Handle.AsRef<bool>(_RunningDebugThinkOffset.Value);
         }
     }
 

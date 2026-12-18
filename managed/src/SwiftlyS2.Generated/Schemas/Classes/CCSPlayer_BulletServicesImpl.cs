@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCSPlayer_BulletServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CCSPlayer_BulletServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _TotalHitsOnServerOffset = -1;
+    private static readonly LazySchema _TotalHitsOnServerOffset = new(0x39B0E99E8006CF29);
 
     public ref int TotalHitsOnServer
     {
         get
         {
-            if (_TotalHitsOnServerOffset == -1) _TotalHitsOnServerOffset = Schema.GetOffset(0x39B0E99E8006CF29);
-            return ref _Handle.AsRef<int>(_TotalHitsOnServerOffset);
+            return ref _Handle.AsRef<int>(_TotalHitsOnServerOffset.Value);
         }
     }
 

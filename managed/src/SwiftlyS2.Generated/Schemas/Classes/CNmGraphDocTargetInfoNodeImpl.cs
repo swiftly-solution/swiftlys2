@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocTargetInfoNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocTargetInfoNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InfoTypeOffset = -1;
+    private static readonly LazySchema _InfoTypeOffset = new(0xF719CA64CE6BA20D);
 
     public ref CNmTargetInfoNode__Info_t InfoType
     {
         get
         {
-            if (_InfoTypeOffset == -1) _InfoTypeOffset = Schema.GetOffset(0xF719CA64CE6BA20D);
-            return ref _Handle.AsRef<CNmTargetInfoNode__Info_t>(_InfoTypeOffset);
+            return ref _Handle.AsRef<CNmTargetInfoNode__Info_t>(_InfoTypeOffset.Value);
         }
     }
-    private static nint _IsWorldSpaceTargetOffset = -1;
+    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF719CA64B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
         get
         {
-            if (_IsWorldSpaceTargetOffset == -1) _IsWorldSpaceTargetOffset = Schema.GetOffset(0xF719CA64B81D53F2);
-            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CNmGraphDocFloatRemapNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocFloatRemapNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputRangeOffset = -1;
+    private static readonly LazySchema _InputRangeOffset = new(0xA9BB0AE096AEBF0);
     private CNmGraphDocFloatRemapNode__RemapRange_tImpl? _InputRangeInstance;
 
     public CNmGraphDocFloatRemapNode__RemapRange_t InputRange
     {
         get
         {
-            if (_InputRangeOffset == -1) _InputRangeOffset = Schema.GetOffset(0xA9BB0AE096AEBF0);
             var instance = _InputRangeInstance ??= new CNmGraphDocFloatRemapNode__RemapRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputRangeOffset);
+            instance.DangerousSetHandle(_Handle + _InputRangeOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputRangeOffset = -1;
+    private static readonly LazySchema _OutputRangeOffset = new(0xA9BB0AE37E0CA29);
     private CNmGraphDocFloatRemapNode__RemapRange_tImpl? _OutputRangeInstance;
 
     public CNmGraphDocFloatRemapNode__RemapRange_t OutputRange
     {
         get
         {
-            if (_OutputRangeOffset == -1) _OutputRangeOffset = Schema.GetOffset(0xA9BB0AE37E0CA29);
             var instance = _OutputRangeInstance ??= new CNmGraphDocFloatRemapNode__RemapRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputRangeOffset);
+            instance.DangerousSetHandle(_Handle + _OutputRangeOffset.Value);
             return instance;
         }
     }

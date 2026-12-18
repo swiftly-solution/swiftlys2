@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmVirtualParameterTargetNode__CDefinitionImpl : CNmTarge
 {
     public CNmVirtualParameterTargetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildNodeIdxOffset = -1;
+    private static readonly LazySchema _ChildNodeIdxOffset = new(0xB17F7CE05C29A73C);
 
     public ref short ChildNodeIdx
     {
         get
         {
-            if (_ChildNodeIdxOffset == -1) _ChildNodeIdxOffset = Schema.GetOffset(0xB17F7CE05C29A73C);
-            return ref _Handle.AsRef<short>(_ChildNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ChildNodeIdxOffset.Value);
         }
     }
 

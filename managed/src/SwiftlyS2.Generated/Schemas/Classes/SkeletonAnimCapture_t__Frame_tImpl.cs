@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,97 +17,88 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
 {
     public SkeletonAnimCapture_t__Frame_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeOffset = -1;
+    private static readonly LazySchema _TimeOffset = new(0x413CC2EEC957229E);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0x413CC2EEC957229E);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static nint _StampOffset = -1;
+    private static readonly LazySchema _StampOffset = new(0x413CC2EE11943004);
     private SkeletonAnimCapture_t__FrameStamp_tImpl? _StampInstance;
 
     public SkeletonAnimCapture_t__FrameStamp_t Stamp
     {
         get
         {
-            if (_StampOffset == -1) _StampOffset = Schema.GetOffset(0x413CC2EE11943004);
             var instance = _StampInstance ??= new SkeletonAnimCapture_t__FrameStamp_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StampOffset);
+            instance.DangerousSetHandle(_Handle + _StampOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformOffset = -1;
+    private static readonly LazySchema _TransformOffset = new(0x413CC2EE6EC5209B);
 
     public ref CTransform Transform
     {
         get
         {
-            if (_TransformOffset == -1) _TransformOffset = Schema.GetOffset(0x413CC2EE6EC5209B);
-            return ref _Handle.AsRef<CTransform>(_TransformOffset);
+            return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static nint _TeleportOffset = -1;
+    private static readonly LazySchema _TeleportOffset = new(0x413CC2EEE663C11E);
 
     public ref bool Teleport
     {
         get
         {
-            if (_TeleportOffset == -1) _TeleportOffset = Schema.GetOffset(0x413CC2EEE663C11E);
-            return ref _Handle.AsRef<bool>(_TeleportOffset);
+            return ref _Handle.AsRef<bool>(_TeleportOffset.Value);
         }
     }
-    private static nint _CompositeBonesOffset = -1;
+    private static readonly LazySchema _CompositeBonesOffset = new(0x413CC2EE5F49062B);
 
     public ref CUtlVector<CTransform> CompositeBones
     {
         get
         {
-            if (_CompositeBonesOffset == -1) _CompositeBonesOffset = Schema.GetOffset(0x413CC2EE5F49062B);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_CompositeBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_CompositeBonesOffset.Value);
         }
     }
-    private static nint _SimStateBonesOffset = -1;
+    private static readonly LazySchema _SimStateBonesOffset = new(0x413CC2EE5DAE9398);
 
     public ref CUtlVector<CTransform> SimStateBones
     {
         get
         {
-            if (_SimStateBonesOffset == -1) _SimStateBonesOffset = Schema.GetOffset(0x413CC2EE5DAE9398);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_SimStateBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_SimStateBonesOffset.Value);
         }
     }
-    private static nint _FeModelAnimsOffset = -1;
+    private static readonly LazySchema _FeModelAnimsOffset = new(0x413CC2EE62EC797D);
 
     public ref CUtlVector<CTransform> FeModelAnims
     {
         get
         {
-            if (_FeModelAnimsOffset == -1) _FeModelAnimsOffset = Schema.GetOffset(0x413CC2EE62EC797D);
-            return ref _Handle.AsRef<CUtlVector<CTransform>>(_FeModelAnimsOffset);
+            return ref _Handle.AsRef<CUtlVector<CTransform>>(_FeModelAnimsOffset.Value);
         }
     }
-    private static nint _FeModelPosOffset = -1;
+    private static readonly LazySchema _FeModelPosOffset = new(0x413CC2EECA74E7F5);
 
     public ref CUtlVector<Vector> FeModelPos
     {
         get
         {
-            if (_FeModelPosOffset == -1) _FeModelPosOffset = Schema.GetOffset(0x413CC2EECA74E7F5);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_FeModelPosOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_FeModelPosOffset.Value);
         }
     }
-    private static nint _FlexControllerWeightsOffset = -1;
+    private static readonly LazySchema _FlexControllerWeightsOffset = new(0x413CC2EECA3D8033);
 
     public ref CUtlVector<float> FlexControllerWeights
     {
         get
         {
-            if (_FlexControllerWeightsOffset == -1) _FlexControllerWeightsOffset = Schema.GetOffset(0x413CC2EECA3D8033);
-            return ref _Handle.AsRef<CUtlVector<float>>(_FlexControllerWeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_FlexControllerWeightsOffset.Value);
         }
     }
 

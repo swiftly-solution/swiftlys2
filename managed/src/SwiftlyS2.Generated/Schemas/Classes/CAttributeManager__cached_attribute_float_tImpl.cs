@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CAttributeManager__cached_attribute_float_tImpl : SchemaC
 {
     public CAttributeManager__cached_attribute_float_tImpl(nint handle) : base(handle) { }
 
-    private static nint _InOffset = -1;
+    private static readonly LazySchema _InOffset = new(0xE3C5A1BAD526F734);
 
     public ref float In
     {
         get
         {
-            if (_InOffset == -1) _InOffset = Schema.GetOffset(0xE3C5A1BAD526F734);
-            return ref _Handle.AsRef<float>(_InOffset);
+            return ref _Handle.AsRef<float>(_InOffset.Value);
         }
     }
-    private static nint _AttribHookOffset = -1;
+    private static readonly LazySchema _AttribHookOffset = new(0xE3C5A1BACD388D67);
 
     public string AttribHook
     {
         get
         {
-            if (_AttribHookOffset == -1) _AttribHookOffset = Schema.GetOffset(0xE3C5A1BACD388D67);
-            return Schema.GetString(_Handle.Read<nint>(_AttribHookOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AttribHookOffset.Value));
         }
         set
         {
-            if (_AttribHookOffset == -1) _AttribHookOffset = Schema.GetOffset(0xE3C5A1BACD388D67);
-            Schema.SetString(_Handle, _AttribHookOffset, value);
+            Schema.SetString(_Handle, _AttribHookOffset.Value, value);
         }
     }
-    private static nint _OutOffset = -1;
+    private static readonly LazySchema _OutOffset = new(0xE3C5A1BA546B7BE1);
 
     public ref float Out
     {
         get
         {
-            if (_OutOffset == -1) _OutOffset = Schema.GetOffset(0xE3C5A1BA546B7BE1);
-            return ref _Handle.AsRef<float>(_OutOffset);
+            return ref _Handle.AsRef<float>(_OutOffset.Value);
         }
     }
 

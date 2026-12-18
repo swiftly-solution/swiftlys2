@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
 {
     public PostProcessingFogScatteringParameters_tImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xAE3B2EF52E1F6E07);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xAE3B2EF52E1F6E07);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ScaleOffset = -1;
+    private static readonly LazySchema _ScaleOffset = new(0xAE3B2EF555E6EFAD);
 
     public ref float Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0xAE3B2EF555E6EFAD);
-            return ref _Handle.AsRef<float>(_ScaleOffset);
+            return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static nint _CubemapScaleOffset = -1;
+    private static readonly LazySchema _CubemapScaleOffset = new(0xAE3B2EF593A389D0);
 
     public ref float CubemapScale
     {
         get
         {
-            if (_CubemapScaleOffset == -1) _CubemapScaleOffset = Schema.GetOffset(0xAE3B2EF593A389D0);
-            return ref _Handle.AsRef<float>(_CubemapScaleOffset);
+            return ref _Handle.AsRef<float>(_CubemapScaleOffset.Value);
         }
     }
-    private static nint _VolumetricScaleOffset = -1;
+    private static readonly LazySchema _VolumetricScaleOffset = new(0xAE3B2EF515A15A21);
 
     public ref float VolumetricScale
     {
         get
         {
-            if (_VolumetricScaleOffset == -1) _VolumetricScaleOffset = Schema.GetOffset(0xAE3B2EF515A15A21);
-            return ref _Handle.AsRef<float>(_VolumetricScaleOffset);
+            return ref _Handle.AsRef<float>(_VolumetricScaleOffset.Value);
         }
     }
-    private static nint _GradientScaleOffset = -1;
+    private static readonly LazySchema _GradientScaleOffset = new(0xAE3B2EF58473F465);
 
     public ref float GradientScale
     {
         get
         {
-            if (_GradientScaleOffset == -1) _GradientScaleOffset = Schema.GetOffset(0xAE3B2EF58473F465);
-            return ref _Handle.AsRef<float>(_GradientScaleOffset);
+            return ref _Handle.AsRef<float>(_GradientScaleOffset.Value);
         }
     }
-    private static nint _WaterScaleOffset = -1;
+    private static readonly LazySchema _WaterScaleOffset = new(0xAE3B2EF5A973E52E);
 
     public ref float WaterScale
     {
         get
         {
-            if (_WaterScaleOffset == -1) _WaterScaleOffset = Schema.GetOffset(0xAE3B2EF5A973E52E);
-            return ref _Handle.AsRef<float>(_WaterScaleOffset);
+            return ref _Handle.AsRef<float>(_WaterScaleOffset.Value);
         }
     }
-    private static nint _WaterDensityOffset = -1;
+    private static readonly LazySchema _WaterDensityOffset = new(0xAE3B2EF52C55B87C);
 
     public ref float WaterDensity
     {
         get
         {
-            if (_WaterDensityOffset == -1) _WaterDensityOffset = Schema.GetOffset(0xAE3B2EF52C55B87C);
-            return ref _Handle.AsRef<float>(_WaterDensityOffset);
+            return ref _Handle.AsRef<float>(_WaterDensityOffset.Value);
         }
     }
-    private static nint _WaterDepthBlurRadiusOffset = -1;
+    private static readonly LazySchema _WaterDepthBlurRadiusOffset = new(0xAE3B2EF52C22ADB2);
 
     public ref float WaterDepthBlurRadius
     {
         get
         {
-            if (_WaterDepthBlurRadiusOffset == -1) _WaterDepthBlurRadiusOffset = Schema.GetOffset(0xAE3B2EF52C22ADB2);
-            return ref _Handle.AsRef<float>(_WaterDepthBlurRadiusOffset);
+            return ref _Handle.AsRef<float>(_WaterDepthBlurRadiusOffset.Value);
         }
     }
 

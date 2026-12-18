@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CVoiceContainerSelectorImpl : CVoiceContainerBaseImpl, CV
 {
     public CVoiceContainerSelectorImpl(nint handle) : base(handle) { }
 
-    private static nint _ModeOffset = -1;
+    private static readonly LazySchema _ModeOffset = new(0xF16C473A90FD5BB2);
 
     public ref PlayBackMode_t Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0xF16C473A90FD5BB2);
-            return ref _Handle.AsRef<PlayBackMode_t>(_ModeOffset);
+            return ref _Handle.AsRef<PlayBackMode_t>(_ModeOffset.Value);
         }
     }
-    private static nint _SoundsToPlayOffset = -1;
+    private static readonly LazySchema _SoundsToPlayOffset = new(0xF16C473ADCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
     {
         get
         {
-            if (_SoundsToPlayOffset == -1) _SoundsToPlayOffset = Schema.GetOffset(0xF16C473ADCB5F70E);
             var instance = _SoundsToPlayInstance ??= new CSoundContainerReferenceArrayImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset);
+            instance.DangerousSetHandle(_Handle + _SoundsToPlayOffset.Value);
             return instance;
         }
     }
-    private static nint _ProbabilityWeightsOffset = -1;
+    private static readonly LazySchema _ProbabilityWeightsOffset = new(0xF16C473A6DABFC99);
 
     public ref CUtlVector<float> ProbabilityWeights
     {
         get
         {
-            if (_ProbabilityWeightsOffset == -1) _ProbabilityWeightsOffset = Schema.GetOffset(0xF16C473A6DABFC99);
-            return ref _Handle.AsRef<CUtlVector<float>>(_ProbabilityWeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_ProbabilityWeightsOffset.Value);
         }
     }
 

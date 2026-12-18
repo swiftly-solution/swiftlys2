@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CNmGraphDocControlParameterNodeImpl : CNmGraphDocParamete
 {
     public CNmGraphDocControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _DictionaryParameterBindingOffset = -1;
+    private static readonly LazySchema _DictionaryParameterBindingOffset = new(0x50C60E55C301A001);
     private SchemaUntypedField? _DictionaryParameterBindingInstance;
 
     public SchemaUntypedField DictionaryParameterBinding
     {
         get
         {
-            if (_DictionaryParameterBindingOffset == -1) _DictionaryParameterBindingOffset = Schema.GetOffset(0x50C60E55C301A001);
             var instance = _DictionaryParameterBindingInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DictionaryParameterBindingOffset);
+            instance.DangerousSetHandle(_Handle + _DictionaryParameterBindingOffset.Value);
             return instance;
         }
     }

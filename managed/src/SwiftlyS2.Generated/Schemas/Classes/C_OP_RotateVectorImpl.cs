@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,79 +17,72 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_RotateVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x43DEF471E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x43DEF471E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _RotAxisMinOffset = -1;
+    private static readonly LazySchema _RotAxisMinOffset = new(0x43DEF471E51ED175);
 
     public ref Vector RotAxisMin
     {
         get
         {
-            if (_RotAxisMinOffset == -1) _RotAxisMinOffset = Schema.GetOffset(0x43DEF471E51ED175);
-            return ref _Handle.AsRef<Vector>(_RotAxisMinOffset);
+            return ref _Handle.AsRef<Vector>(_RotAxisMinOffset.Value);
         }
     }
-    private static nint _RotAxisMaxOffset = -1;
+    private static readonly LazySchema _RotAxisMaxOffset = new(0x43DEF471CF32368B);
 
     public ref Vector RotAxisMax
     {
         get
         {
-            if (_RotAxisMaxOffset == -1) _RotAxisMaxOffset = Schema.GetOffset(0x43DEF471CF32368B);
-            return ref _Handle.AsRef<Vector>(_RotAxisMaxOffset);
+            return ref _Handle.AsRef<Vector>(_RotAxisMaxOffset.Value);
         }
     }
-    private static nint _RotRateMinOffset = -1;
+    private static readonly LazySchema _RotRateMinOffset = new(0x43DEF4710EE55F62);
 
     public ref float RotRateMin
     {
         get
         {
-            if (_RotRateMinOffset == -1) _RotRateMinOffset = Schema.GetOffset(0x43DEF4710EE55F62);
-            return ref _Handle.AsRef<float>(_RotRateMinOffset);
+            return ref _Handle.AsRef<float>(_RotRateMinOffset.Value);
         }
     }
-    private static nint _RotRateMaxOffset = -1;
+    private static readonly LazySchema _RotRateMaxOffset = new(0x43DEF471F8D1B508);
 
     public ref float RotRateMax
     {
         get
         {
-            if (_RotRateMaxOffset == -1) _RotRateMaxOffset = Schema.GetOffset(0x43DEF471F8D1B508);
-            return ref _Handle.AsRef<float>(_RotRateMaxOffset);
+            return ref _Handle.AsRef<float>(_RotRateMaxOffset.Value);
         }
     }
-    private static nint _NormalizeOffset = -1;
+    private static readonly LazySchema _NormalizeOffset = new(0x43DEF47148BC424C);
 
     public ref bool Normalize
     {
         get
         {
-            if (_NormalizeOffset == -1) _NormalizeOffset = Schema.GetOffset(0x43DEF47148BC424C);
-            return ref _Handle.AsRef<bool>(_NormalizeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static nint _ScaleOffset = -1;
+    private static readonly LazySchema _ScaleOffset = new(0x43DEF471B731A42F);
     private CPerParticleFloatInputImpl? _ScaleInstance;
 
     public CPerParticleFloatInput Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0x43DEF471B731A42F);
             var instance = _ScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleOffset.Value);
             return instance;
         }
     }

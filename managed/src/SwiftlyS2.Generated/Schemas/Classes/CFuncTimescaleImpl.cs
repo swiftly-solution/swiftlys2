@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
 {
     public CFuncTimescaleImpl(nint handle) : base(handle) { }
 
-    private static nint _DesiredTimescaleOffset = -1;
+    private static readonly LazySchema _DesiredTimescaleOffset = new(0x93388D41E4EE9A68);
 
     public ref float DesiredTimescale
     {
         get
         {
-            if (_DesiredTimescaleOffset == -1) _DesiredTimescaleOffset = Schema.GetOffset(0x93388D41E4EE9A68);
-            return ref _Handle.AsRef<float>(_DesiredTimescaleOffset);
+            return ref _Handle.AsRef<float>(_DesiredTimescaleOffset.Value);
         }
     }
-    private static nint _AccelerationOffset = -1;
+    private static readonly LazySchema _AccelerationOffset = new(0x93388D41071E739B);
 
     public ref float Acceleration
     {
         get
         {
-            if (_AccelerationOffset == -1) _AccelerationOffset = Schema.GetOffset(0x93388D41071E739B);
-            return ref _Handle.AsRef<float>(_AccelerationOffset);
+            return ref _Handle.AsRef<float>(_AccelerationOffset.Value);
         }
     }
-    private static nint _MinBlendRateOffset = -1;
+    private static readonly LazySchema _MinBlendRateOffset = new(0x93388D41E90D5E26);
 
     public ref float MinBlendRate
     {
         get
         {
-            if (_MinBlendRateOffset == -1) _MinBlendRateOffset = Schema.GetOffset(0x93388D41E90D5E26);
-            return ref _Handle.AsRef<float>(_MinBlendRateOffset);
+            return ref _Handle.AsRef<float>(_MinBlendRateOffset.Value);
         }
     }
-    private static nint _BlendDeltaMultiplierOffset = -1;
+    private static readonly LazySchema _BlendDeltaMultiplierOffset = new(0x93388D413D2158F7);
 
     public ref float BlendDeltaMultiplier
     {
         get
         {
-            if (_BlendDeltaMultiplierOffset == -1) _BlendDeltaMultiplierOffset = Schema.GetOffset(0x93388D413D2158F7);
-            return ref _Handle.AsRef<float>(_BlendDeltaMultiplierOffset);
+            return ref _Handle.AsRef<float>(_BlendDeltaMultiplierOffset.Value);
         }
     }
-    private static nint _IsStartedOffset = -1;
+    private static readonly LazySchema _IsStartedOffset = new(0x93388D41C4A4378E);
 
     public ref bool IsStarted
     {
         get
         {
-            if (_IsStartedOffset == -1) _IsStartedOffset = Schema.GetOffset(0x93388D41C4A4378E);
-            return ref _Handle.AsRef<bool>(_IsStartedOffset);
+            return ref _Handle.AsRef<bool>(_IsStartedOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,109 +17,96 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
 {
     public CExternalToolInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _ExecutableOffset = -1;
+    private static readonly LazySchema _ExecutableOffset = new(0xBDCFBFEFA4BC4A8D);
 
     public string Executable
     {
         get
         {
-            if (_ExecutableOffset == -1) _ExecutableOffset = Schema.GetOffset(0xBDCFBFEFA4BC4A8D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ExecutableOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ExecutableOffset.Value));
         }
         set
         {
-            if (_ExecutableOffset == -1) _ExecutableOffset = Schema.GetOffset(0xBDCFBFEFA4BC4A8D);
-            Schema.SetCUtlString(_Handle, _ExecutableOffset, value);
+            Schema.SetCUtlString(_Handle, _ExecutableOffset.Value, value);
         }
     }
-    private static nint _ArgsOffset = -1;
+    private static readonly LazySchema _ArgsOffset = new(0xBDCFBFEFDAB98BBC);
 
     public string Args
     {
         get
         {
-            if (_ArgsOffset == -1) _ArgsOffset = Schema.GetOffset(0xBDCFBFEFDAB98BBC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ArgsOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ArgsOffset.Value));
         }
         set
         {
-            if (_ArgsOffset == -1) _ArgsOffset = Schema.GetOffset(0xBDCFBFEFDAB98BBC);
-            Schema.SetCUtlString(_Handle, _ArgsOffset, value);
+            Schema.SetCUtlString(_Handle, _ArgsOffset.Value, value);
         }
     }
-    private static nint _ArgsWithLineColumnOffset = -1;
+    private static readonly LazySchema _ArgsWithLineColumnOffset = new(0xBDCFBFEF369526BC);
 
     public string ArgsWithLineColumn
     {
         get
         {
-            if (_ArgsWithLineColumnOffset == -1) _ArgsWithLineColumnOffset = Schema.GetOffset(0xBDCFBFEF369526BC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ArgsWithLineColumnOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ArgsWithLineColumnOffset.Value));
         }
         set
         {
-            if (_ArgsWithLineColumnOffset == -1) _ArgsWithLineColumnOffset = Schema.GetOffset(0xBDCFBFEF369526BC);
-            Schema.SetCUtlString(_Handle, _ArgsWithLineColumnOffset, value);
+            Schema.SetCUtlString(_Handle, _ArgsWithLineColumnOffset.Value, value);
         }
     }
-    private static nint _WorkingDirOffset = -1;
+    private static readonly LazySchema _WorkingDirOffset = new(0xBDCFBFEF716F9D3F);
 
     public string WorkingDir
     {
         get
         {
-            if (_WorkingDirOffset == -1) _WorkingDirOffset = Schema.GetOffset(0xBDCFBFEF716F9D3F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_WorkingDirOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_WorkingDirOffset.Value));
         }
         set
         {
-            if (_WorkingDirOffset == -1) _WorkingDirOffset = Schema.GetOffset(0xBDCFBFEF716F9D3F);
-            Schema.SetCUtlString(_Handle, _WorkingDirOffset, value);
+            Schema.SetCUtlString(_Handle, _WorkingDirOffset.Value, value);
         }
     }
-    private static nint _MatchSystemExecutableOffset = -1;
+    private static readonly LazySchema _MatchSystemExecutableOffset = new(0xBDCFBFEFC73EA4D7);
 
     public string MatchSystemExecutable
     {
         get
         {
-            if (_MatchSystemExecutableOffset == -1) _MatchSystemExecutableOffset = Schema.GetOffset(0xBDCFBFEFC73EA4D7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_MatchSystemExecutableOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_MatchSystemExecutableOffset.Value));
         }
         set
         {
-            if (_MatchSystemExecutableOffset == -1) _MatchSystemExecutableOffset = Schema.GetOffset(0xBDCFBFEFC73EA4D7);
-            Schema.SetCUtlString(_Handle, _MatchSystemExecutableOffset, value);
+            Schema.SetCUtlString(_Handle, _MatchSystemExecutableOffset.Value, value);
         }
     }
-    private static nint _SupportedExtsOffset = -1;
+    private static readonly LazySchema _SupportedExtsOffset = new(0xBDCFBFEF87126589);
 
     public ref CUtlVector<CUtlString> SupportedExts
     {
         get
         {
-            if (_SupportedExtsOffset == -1) _SupportedExtsOffset = Schema.GetOffset(0xBDCFBFEF87126589);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SupportedExtsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SupportedExtsOffset.Value);
         }
     }
-    private static nint _PriorityExtsOffset = -1;
+    private static readonly LazySchema _PriorityExtsOffset = new(0xBDCFBFEFB3FFA269);
 
     public ref CUtlVector<CUtlString> PriorityExts
     {
         get
         {
-            if (_PriorityExtsOffset == -1) _PriorityExtsOffset = Schema.GetOffset(0xBDCFBFEFB3FFA269);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PriorityExtsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PriorityExtsOffset.Value);
         }
     }
-    private static nint _DebugCommandlineOffset = -1;
+    private static readonly LazySchema _DebugCommandlineOffset = new(0xBDCFBFEF21AE642B);
 
     public ref bool DebugCommandline
     {
         get
         {
-            if (_DebugCommandlineOffset == -1) _DebugCommandlineOffset = Schema.GetOffset(0xBDCFBFEF21AE642B);
-            return ref _Handle.AsRef<bool>(_DebugCommandlineOffset);
+            return ref _Handle.AsRef<bool>(_DebugCommandlineOffset.Value);
         }
     }
 

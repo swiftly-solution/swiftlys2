@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class Dop26_tImpl : SchemaClass, Dop26_t
 {
     public Dop26_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SupportOffset = -1;
+    private static readonly LazySchema _SupportOffset = new(0xBBAD032FAD766CEA);
     private SchemaFixedArray<float>? _SupportInstance;
 
     public ISchemaFixedArray<float> Support
     {
         get
         {
-            if (_SupportOffset == -1) _SupportOffset = Schema.GetOffset(0xBBAD032FAD766CEA);
             var instance = _SupportInstance ??= new SchemaFixedArray<float>(0, 0xBBAD032FAD766CEA, 26, 4, 4);
-            instance.DangerousSetHandle(_Handle + _SupportOffset);
+            instance.DangerousSetHandle(_Handle + _SupportOffset.Value);
             return instance;
         }
     }

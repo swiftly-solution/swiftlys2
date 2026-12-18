@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class C_INIT_RandomVectorImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_RandomVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0x9B672752B0765F37);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x9B672752B0765F37);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0x9B672752BE89FCF9);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x9B672752BE89FCF9);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x9B672752E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x9B672752E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _RandomnessParametersOffset = -1;
+    private static readonly LazySchema _RandomnessParametersOffset = new(0x9B6727527EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters
     {
         get
         {
-            if (_RandomnessParametersOffset == -1) _RandomnessParametersOffset = Schema.GetOffset(0x9B6727527EDF50AD);
             var instance = _RandomnessParametersInstance ??= new CRandomNumberGeneratorParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset);
+            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset.Value);
             return instance;
         }
     }

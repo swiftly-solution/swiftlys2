@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,63 +17,58 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
 {
     public C_OP_ScreenSpacePositionOfTargetImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetPositionOffset = -1;
+    private static readonly LazySchema _TargetPositionOffset = new(0x5FF537BA554C563B);
     private CPerParticleVecInputImpl? _TargetPositionInstance;
 
     public CPerParticleVecInput TargetPosition
     {
         get
         {
-            if (_TargetPositionOffset == -1) _TargetPositionOffset = Schema.GetOffset(0x5FF537BA554C563B);
             var instance = _TargetPositionInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetPositionOffset);
+            instance.DangerousSetHandle(_Handle + _TargetPositionOffset.Value);
             return instance;
         }
     }
-    private static nint _OututBehindnessOffset = -1;
+    private static readonly LazySchema _OututBehindnessOffset = new(0x5FF537BADB123D49);
 
     public ref bool OututBehindness
     {
         get
         {
-            if (_OututBehindnessOffset == -1) _OututBehindnessOffset = Schema.GetOffset(0x5FF537BADB123D49);
-            return ref _Handle.AsRef<bool>(_OututBehindnessOffset);
+            return ref _Handle.AsRef<bool>(_OututBehindnessOffset.Value);
         }
     }
-    private static nint _BehindFieldOutputOffset = -1;
+    private static readonly LazySchema _BehindFieldOutputOffset = new(0x5FF537BA69F4F392);
     private ParticleAttributeIndex_tImpl? _BehindFieldOutputInstance;
 
     public ParticleAttributeIndex_t BehindFieldOutput
     {
         get
         {
-            if (_BehindFieldOutputOffset == -1) _BehindFieldOutputOffset = Schema.GetOffset(0x5FF537BA69F4F392);
             var instance = _BehindFieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BehindFieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _BehindFieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _BehindOutputRemapOffset = -1;
+    private static readonly LazySchema _BehindOutputRemapOffset = new(0x5FF537BA4B35FBF3);
     private CParticleRemapFloatInputImpl? _BehindOutputRemapInstance;
 
     public CParticleRemapFloatInput BehindOutputRemap
     {
         get
         {
-            if (_BehindOutputRemapOffset == -1) _BehindOutputRemapOffset = Schema.GetOffset(0x5FF537BA4B35FBF3);
             var instance = _BehindOutputRemapInstance ??= new CParticleRemapFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _BehindOutputRemapOffset);
+            instance.DangerousSetHandle(_Handle + _BehindOutputRemapOffset.Value);
             return instance;
         }
     }
-    private static nint _BehindSetMethodOffset = -1;
+    private static readonly LazySchema _BehindSetMethodOffset = new(0x5FF537BAFE7A7BDA);
 
     public ref ParticleSetMethod_t BehindSetMethod
     {
         get
         {
-            if (_BehindSetMethodOffset == -1) _BehindSetMethodOffset = Schema.GetOffset(0x5FF537BAFE7A7BDA);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_BehindSetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_BehindSetMethodOffset.Value);
         }
     }
 

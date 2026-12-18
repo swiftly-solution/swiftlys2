@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class FeSimdPrism_tImpl : SchemaClass, FeSimdPrism_t
 {
     public FeSimdPrism_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0xB5845781CD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xB5845781CD6694B9);
             var instance = _NodeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _VolumeOffset = -1;
+    private static readonly LazySchema _VolumeOffset = new(0xB5845781CD3B35E9);
 
     public ref fltx4 Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0xB5845781CD3B35E9);
-            return ref _Handle.AsRef<fltx4>(_VolumeOffset);
+            return ref _Handle.AsRef<fltx4>(_VolumeOffset.Value);
         }
     }
 

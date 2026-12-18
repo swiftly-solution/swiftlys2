@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFutureFacingMetricEvaluatorImpl : CMotionMetricEvaluator
 {
     public CFutureFacingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static nint _DistanceOffset = -1;
+    private static readonly LazySchema _DistanceOffset = new(0x6A3CD0D400DC4A68);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x6A3CD0D400DC4A68);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _TimeOffset = -1;
+    private static readonly LazySchema _TimeOffset = new(0x6A3CD0D4C957229E);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0x6A3CD0D4C957229E);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
 

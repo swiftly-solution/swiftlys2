@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_RectLightImpl : C_BarnLightImpl, C_RectLight
 {
     public C_RectLightImpl(nint handle) : base(handle) { }
 
-    private static nint _ShowLightOffset = -1;
+    private static readonly LazySchema _ShowLightOffset = new(0x6C1572E3D67BC720);
 
     public ref bool ShowLight
     {
         get
         {
-            if (_ShowLightOffset == -1) _ShowLightOffset = Schema.GetOffset(0x6C1572E3D67BC720);
-            return ref _Handle.AsRef<bool>(_ShowLightOffset);
+            return ref _Handle.AsRef<bool>(_ShowLightOffset.Value);
         }
     }
 

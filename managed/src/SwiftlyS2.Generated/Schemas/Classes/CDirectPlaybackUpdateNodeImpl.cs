@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CDirectPlaybackUpdateNodeImpl : CUnaryUpdateNodeImpl, CDi
 {
     public CDirectPlaybackUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _FinishEarlyOffset = -1;
+    private static readonly LazySchema _FinishEarlyOffset = new(0x4E1CBFEFC2E75991);
 
     public ref bool FinishEarly
     {
         get
         {
-            if (_FinishEarlyOffset == -1) _FinishEarlyOffset = Schema.GetOffset(0x4E1CBFEFC2E75991);
-            return ref _Handle.AsRef<bool>(_FinishEarlyOffset);
+            return ref _Handle.AsRef<bool>(_FinishEarlyOffset.Value);
         }
     }
-    private static nint _ResetOnFinishOffset = -1;
+    private static readonly LazySchema _ResetOnFinishOffset = new(0x4E1CBFEFD5293C96);
 
     public ref bool ResetOnFinish
     {
         get
         {
-            if (_ResetOnFinishOffset == -1) _ResetOnFinishOffset = Schema.GetOffset(0x4E1CBFEFD5293C96);
-            return ref _Handle.AsRef<bool>(_ResetOnFinishOffset);
+            return ref _Handle.AsRef<bool>(_ResetOnFinishOffset.Value);
         }
     }
-    private static nint _AllTagsOffset = -1;
+    private static readonly LazySchema _AllTagsOffset = new(0x4E1CBFEF7A57C5AD);
 
     public ref CUtlVector<CDirectPlaybackTagData> AllTags
     {
         get
         {
-            if (_AllTagsOffset == -1) _AllTagsOffset = Schema.GetOffset(0x4E1CBFEF7A57C5AD);
-            return ref _Handle.AsRef<CUtlVector<CDirectPlaybackTagData>>(_AllTagsOffset);
+            return ref _Handle.AsRef<CUtlVector<CDirectPlaybackTagData>>(_AllTagsOffset.Value);
         }
     }
 

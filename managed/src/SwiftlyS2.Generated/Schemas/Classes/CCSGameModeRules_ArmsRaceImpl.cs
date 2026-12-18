@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCSGameModeRules_ArmsRaceImpl : CCSGameModeRulesImpl, CCS
 {
     public CCSGameModeRules_ArmsRaceImpl(nint handle) : base(handle) { }
 
-    private static nint _WeaponSequenceOffset = -1;
+    private static readonly LazySchema _WeaponSequenceOffset = new(0xDFFFC2FB1426444C);
 
     public ref CUtlVector<CUtlString> WeaponSequence
     {
         get
         {
-            if (_WeaponSequenceOffset == -1) _WeaponSequenceOffset = Schema.GetOffset(0xDFFFC2FB1426444C);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_WeaponSequenceOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_WeaponSequenceOffset.Value);
         }
     }
 

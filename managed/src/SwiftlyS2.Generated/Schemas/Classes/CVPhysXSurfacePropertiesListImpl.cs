@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CVPhysXSurfacePropertiesListImpl : SchemaClass, CVPhysXSu
 {
     public CVPhysXSurfacePropertiesListImpl(nint handle) : base(handle) { }
 
-    private static nint _SurfacePropertiesListOffset = -1;
+    private static readonly LazySchema _SurfacePropertiesListOffset = new(0x46700CAAC149A2D);
 
     public ref CUtlVector<PointerTo<CPhysSurfaceProperties>> SurfacePropertiesList
     {
         get
         {
-            if (_SurfacePropertiesListOffset == -1) _SurfacePropertiesListOffset = Schema.GetOffset(0x46700CAAC149A2D);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPhysSurfaceProperties>>>(_SurfacePropertiesListOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPhysSurfaceProperties>>>(_SurfacePropertiesListOffset.Value);
         }
     }
 

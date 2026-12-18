@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,112 +17,101 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
 {
     public CAmbientGenericImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xD45BE96FA921CA53);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xD45BE96FA921CA53);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _MaxRadiusOffset = -1;
+    private static readonly LazySchema _MaxRadiusOffset = new(0xD45BE96F89E61C15);
 
     public ref float MaxRadius
     {
         get
         {
-            if (_MaxRadiusOffset == -1) _MaxRadiusOffset = Schema.GetOffset(0xD45BE96F89E61C15);
-            return ref _Handle.AsRef<float>(_MaxRadiusOffset);
+            return ref _Handle.AsRef<float>(_MaxRadiusOffset.Value);
         }
     }
-    private static nint _SoundLevelOffset = -1;
+    private static readonly LazySchema _SoundLevelOffset = new(0xD45BE96FB69D19BB);
 
     public ref soundlevel_t SoundLevel
     {
         get
         {
-            if (_SoundLevelOffset == -1) _SoundLevelOffset = Schema.GetOffset(0xD45BE96FB69D19BB);
-            return ref _Handle.AsRef<soundlevel_t>(_SoundLevelOffset);
+            return ref _Handle.AsRef<soundlevel_t>(_SoundLevelOffset.Value);
         }
     }
-    private static nint _DpvOffset = -1;
+    private static readonly LazySchema _DpvOffset = new(0xD45BE96FD7C5AFFD);
     private dynpitchvol_tImpl? _DpvInstance;
 
     public dynpitchvol_t Dpv
     {
         get
         {
-            if (_DpvOffset == -1) _DpvOffset = Schema.GetOffset(0xD45BE96FD7C5AFFD);
             var instance = _DpvInstance ??= new dynpitchvol_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DpvOffset);
+            instance.DangerousSetHandle(_Handle + _DpvOffset.Value);
             return instance;
         }
     }
-    private static nint _ActiveOffset = -1;
+    private static readonly LazySchema _ActiveOffset = new(0xD45BE96FC4EB465B);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0xD45BE96FC4EB465B);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _LoopingOffset = -1;
+    private static readonly LazySchema _LoopingOffset = new(0xD45BE96F4FEBC8C1);
 
     public ref bool Looping
     {
         get
         {
-            if (_LoopingOffset == -1) _LoopingOffset = Schema.GetOffset(0xD45BE96F4FEBC8C1);
-            return ref _Handle.AsRef<bool>(_LoopingOffset);
+            return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static nint _SoundOffset = -1;
+    private static readonly LazySchema _SoundOffset = new(0xD45BE96F5FF1867C);
 
     public ref CGameSoundEventName Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0xD45BE96F5FF1867C);
-            return ref _Handle.AsRef<CGameSoundEventName>(_SoundOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_SoundOffset.Value);
         }
     }
-    private static nint _SourceEntNameOffset = -1;
+    private static readonly LazySchema _SourceEntNameOffset = new(0xD45BE96F2FABBF97);
 
     public string SourceEntName
     {
         get
         {
-            if (_SourceEntNameOffset == -1) _SourceEntNameOffset = Schema.GetOffset(0xD45BE96F2FABBF97);
-            return Schema.GetString(_Handle.Read<nint>(_SourceEntNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SourceEntNameOffset.Value));
         }
         set
         {
-            if (_SourceEntNameOffset == -1) _SourceEntNameOffset = Schema.GetOffset(0xD45BE96F2FABBF97);
-            Schema.SetString(_Handle, _SourceEntNameOffset, value);
+            Schema.SetString(_Handle, _SourceEntNameOffset.Value, value);
         }
     }
-    private static nint _SoundSourceOffset = -1;
+    private static readonly LazySchema _SoundSourceOffset = new(0xD45BE96FA2036C43);
 
     public ref CHandle<CBaseEntity> SoundSource
     {
         get
         {
-            if (_SoundSourceOffset == -1) _SoundSourceOffset = Schema.GetOffset(0xD45BE96FA2036C43);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SoundSourceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SoundSourceOffset.Value);
         }
     }
-    private static nint _SoundSourceEntIndexOffset = -1;
+    private static readonly LazySchema _SoundSourceEntIndexOffset = new(0xD45BE96F5C1CB026);
 
     public ref uint SoundSourceEntIndex
     {
         get
         {
-            if (_SoundSourceEntIndexOffset == -1) _SoundSourceEntIndexOffset = Schema.GetOffset(0xD45BE96F5C1CB026);
-            return ref _Handle.AsRef<uint>(_SoundSourceEntIndexOffset);
+            return ref _Handle.AsRef<uint>(_SoundSourceEntIndexOffset.Value);
         }
     }
 

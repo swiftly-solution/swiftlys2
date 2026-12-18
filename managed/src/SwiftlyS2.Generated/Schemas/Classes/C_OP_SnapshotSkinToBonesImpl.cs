@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
 {
     public C_OP_SnapshotSkinToBonesImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformNormalsOffset = -1;
+    private static readonly LazySchema _TransformNormalsOffset = new(0xCA48FCF83C6BFD75);
 
     public ref bool TransformNormals
     {
         get
         {
-            if (_TransformNormalsOffset == -1) _TransformNormalsOffset = Schema.GetOffset(0xCA48FCF83C6BFD75);
-            return ref _Handle.AsRef<bool>(_TransformNormalsOffset);
+            return ref _Handle.AsRef<bool>(_TransformNormalsOffset.Value);
         }
     }
-    private static nint _TransformRadiiOffset = -1;
+    private static readonly LazySchema _TransformRadiiOffset = new(0xCA48FCF88183F664);
 
     public ref bool TransformRadii
     {
         get
         {
-            if (_TransformRadiiOffset == -1) _TransformRadiiOffset = Schema.GetOffset(0xCA48FCF88183F664);
-            return ref _Handle.AsRef<bool>(_TransformRadiiOffset);
+            return ref _Handle.AsRef<bool>(_TransformRadiiOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0xCA48FCF83F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xCA48FCF83F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _LifeTimeFadeStartOffset = -1;
+    private static readonly LazySchema _LifeTimeFadeStartOffset = new(0xCA48FCF895A2845A);
 
     public ref float LifeTimeFadeStart
     {
         get
         {
-            if (_LifeTimeFadeStartOffset == -1) _LifeTimeFadeStartOffset = Schema.GetOffset(0xCA48FCF895A2845A);
-            return ref _Handle.AsRef<float>(_LifeTimeFadeStartOffset);
+            return ref _Handle.AsRef<float>(_LifeTimeFadeStartOffset.Value);
         }
     }
-    private static nint _LifeTimeFadeEndOffset = -1;
+    private static readonly LazySchema _LifeTimeFadeEndOffset = new(0xCA48FCF8222841EF);
 
     public ref float LifeTimeFadeEnd
     {
         get
         {
-            if (_LifeTimeFadeEndOffset == -1) _LifeTimeFadeEndOffset = Schema.GetOffset(0xCA48FCF8222841EF);
-            return ref _Handle.AsRef<float>(_LifeTimeFadeEndOffset);
+            return ref _Handle.AsRef<float>(_LifeTimeFadeEndOffset.Value);
         }
     }
-    private static nint _JumpThresholdOffset = -1;
+    private static readonly LazySchema _JumpThresholdOffset = new(0xCA48FCF8B6BB1AD6);
 
     public ref float JumpThreshold
     {
         get
         {
-            if (_JumpThresholdOffset == -1) _JumpThresholdOffset = Schema.GetOffset(0xCA48FCF8B6BB1AD6);
-            return ref _Handle.AsRef<float>(_JumpThresholdOffset);
+            return ref _Handle.AsRef<float>(_JumpThresholdOffset.Value);
         }
     }
-    private static nint _PrevPosScaleOffset = -1;
+    private static readonly LazySchema _PrevPosScaleOffset = new(0xCA48FCF846CED122);
 
     public ref float PrevPosScale
     {
         get
         {
-            if (_PrevPosScaleOffset == -1) _PrevPosScaleOffset = Schema.GetOffset(0xCA48FCF846CED122);
-            return ref _Handle.AsRef<float>(_PrevPosScaleOffset);
+            return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
 

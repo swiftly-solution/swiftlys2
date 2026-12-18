@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,162 +17,147 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
 {
     public CSplineConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _AnchorOffsetRestoreOffset = -1;
+    private static readonly LazySchema _AnchorOffsetRestoreOffset = new(0xC2DC06A0E08CAB0B);
 
     public ref Vector AnchorOffsetRestore
     {
         get
         {
-            if (_AnchorOffsetRestoreOffset == -1) _AnchorOffsetRestoreOffset = Schema.GetOffset(0xC2DC06A0E08CAB0B);
-            return ref _Handle.AsRef<Vector>(_AnchorOffsetRestoreOffset);
+            return ref _Handle.AsRef<Vector>(_AnchorOffsetRestoreOffset.Value);
         }
     }
-    private static nint _SplineEntityOffset = -1;
+    private static readonly LazySchema _SplineEntityOffset = new(0xC2DC06A0C3BD15D5);
 
     public ref CHandle<CBaseEntity> SplineEntity
     {
         get
         {
-            if (_SplineEntityOffset == -1) _SplineEntityOffset = Schema.GetOffset(0xC2DC06A0C3BD15D5);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SplineEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SplineEntityOffset.Value);
         }
     }
-    private static nint _SplineBodyOffset = -1;
+    private static readonly LazySchema _SplineBodyOffset = new(0xC2DC06A0D6C1EF02);
     private IPhysicsBodyImpl? _SplineBodyInstance;
 
     public IPhysicsBody? SplineBody
     {
         get
         {
-            if (_SplineBodyOffset == -1) _SplineBodyOffset = Schema.GetOffset(0xC2DC06A0D6C1EF02);
-            var ptr = _Handle.Read<nint>(_SplineBodyOffset);
+            var ptr = _Handle.Read<nint>(_SplineBodyOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _SplineBodyInstance ??= new IPhysicsBodyImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _EnableLateralConstraintOffset = -1;
+    private static readonly LazySchema _EnableLateralConstraintOffset = new(0xC2DC06A0B19E8CC2);
 
     public ref bool EnableLateralConstraint
     {
         get
         {
-            if (_EnableLateralConstraintOffset == -1) _EnableLateralConstraintOffset = Schema.GetOffset(0xC2DC06A0B19E8CC2);
-            return ref _Handle.AsRef<bool>(_EnableLateralConstraintOffset);
+            return ref _Handle.AsRef<bool>(_EnableLateralConstraintOffset.Value);
         }
     }
-    private static nint _EnableVerticalConstraintOffset = -1;
+    private static readonly LazySchema _EnableVerticalConstraintOffset = new(0xC2DC06A0767B49F3);
 
     public ref bool EnableVerticalConstraint
     {
         get
         {
-            if (_EnableVerticalConstraintOffset == -1) _EnableVerticalConstraintOffset = Schema.GetOffset(0xC2DC06A0767B49F3);
-            return ref _Handle.AsRef<bool>(_EnableVerticalConstraintOffset);
+            return ref _Handle.AsRef<bool>(_EnableVerticalConstraintOffset.Value);
         }
     }
-    private static nint _EnableAngularConstraintOffset = -1;
+    private static readonly LazySchema _EnableAngularConstraintOffset = new(0xC2DC06A0F98A5C8B);
 
     public ref bool EnableAngularConstraint
     {
         get
         {
-            if (_EnableAngularConstraintOffset == -1) _EnableAngularConstraintOffset = Schema.GetOffset(0xC2DC06A0F98A5C8B);
-            return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset);
+            return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset.Value);
         }
     }
-    private static nint _EnableLimitOffset = -1;
+    private static readonly LazySchema _EnableLimitOffset = new(0xC2DC06A044207D3D);
 
     public ref bool EnableLimit
     {
         get
         {
-            if (_EnableLimitOffset == -1) _EnableLimitOffset = Schema.GetOffset(0xC2DC06A044207D3D);
-            return ref _Handle.AsRef<bool>(_EnableLimitOffset);
+            return ref _Handle.AsRef<bool>(_EnableLimitOffset.Value);
         }
     }
-    private static nint _FireEventsOnPathOffset = -1;
+    private static readonly LazySchema _FireEventsOnPathOffset = new(0xC2DC06A00576E172);
 
     public ref bool FireEventsOnPath
     {
         get
         {
-            if (_FireEventsOnPathOffset == -1) _FireEventsOnPathOffset = Schema.GetOffset(0xC2DC06A00576E172);
-            return ref _Handle.AsRef<bool>(_FireEventsOnPathOffset);
+            return ref _Handle.AsRef<bool>(_FireEventsOnPathOffset.Value);
         }
     }
-    private static nint _LinearFrequencyOffset = -1;
+    private static readonly LazySchema _LinearFrequencyOffset = new(0xC2DC06A02FE6B034);
 
     public ref float LinearFrequency
     {
         get
         {
-            if (_LinearFrequencyOffset == -1) _LinearFrequencyOffset = Schema.GetOffset(0xC2DC06A02FE6B034);
-            return ref _Handle.AsRef<float>(_LinearFrequencyOffset);
+            return ref _Handle.AsRef<float>(_LinearFrequencyOffset.Value);
         }
     }
-    private static nint _LinarDampingRatioOffset = -1;
+    private static readonly LazySchema _LinarDampingRatioOffset = new(0xC2DC06A0E8F28508);
 
     public ref float LinarDampingRatio
     {
         get
         {
-            if (_LinarDampingRatioOffset == -1) _LinarDampingRatioOffset = Schema.GetOffset(0xC2DC06A0E8F28508);
-            return ref _Handle.AsRef<float>(_LinarDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_LinarDampingRatioOffset.Value);
         }
     }
-    private static nint _JointFrictionOffset = -1;
+    private static readonly LazySchema _JointFrictionOffset = new(0xC2DC06A05CA9FD47);
 
     public ref float JointFriction
     {
         get
         {
-            if (_JointFrictionOffset == -1) _JointFrictionOffset = Schema.GetOffset(0xC2DC06A05CA9FD47);
-            return ref _Handle.AsRef<float>(_JointFrictionOffset);
+            return ref _Handle.AsRef<float>(_JointFrictionOffset.Value);
         }
     }
-    private static nint _TransitionTimeOffset = -1;
+    private static readonly LazySchema _TransitionTimeOffset = new(0xC2DC06A08D4BFC39);
 
     public ref float TransitionTime
     {
         get
         {
-            if (_TransitionTimeOffset == -1) _TransitionTimeOffset = Schema.GetOffset(0xC2DC06A08D4BFC39);
-            return ref _Handle.AsRef<float>(_TransitionTimeOffset);
+            return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static nint _PreSolveAnchorPosOffset = -1;
+    private static readonly LazySchema _PreSolveAnchorPosOffset = new(0xC2DC06A0C7C3B9AE);
 
     public ref Vector PreSolveAnchorPos
     {
         get
         {
-            if (_PreSolveAnchorPosOffset == -1) _PreSolveAnchorPosOffset = Schema.GetOffset(0xC2DC06A0C7C3B9AE);
-            return ref _Handle.AsRef<Vector>(_PreSolveAnchorPosOffset);
+            return ref _Handle.AsRef<Vector>(_PreSolveAnchorPosOffset.Value);
         }
     }
-    private static nint _StartTransitionTimeOffset = -1;
+    private static readonly LazySchema _StartTransitionTimeOffset = new(0xC2DC06A0527F6AA9);
     private GameTime_tImpl? _StartTransitionTimeInstance;
 
     public GameTime_t StartTransitionTime
     {
         get
         {
-            if (_StartTransitionTimeOffset == -1) _StartTransitionTimeOffset = Schema.GetOffset(0xC2DC06A0527F6AA9);
             var instance = _StartTransitionTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTransitionTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTransitionTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _TangentSpaceAnchorAtTransitionStartOffset = -1;
+    private static readonly LazySchema _TangentSpaceAnchorAtTransitionStartOffset = new(0xC2DC06A0743F2C75);
 
     public ref Vector TangentSpaceAnchorAtTransitionStart
     {
         get
         {
-            if (_TangentSpaceAnchorAtTransitionStartOffset == -1) _TangentSpaceAnchorAtTransitionStartOffset = Schema.GetOffset(0xC2DC06A0743F2C75);
-            return ref _Handle.AsRef<Vector>(_TangentSpaceAnchorAtTransitionStartOffset);
+            return ref _Handle.AsRef<Vector>(_TangentSpaceAnchorAtTransitionStartOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class EventBugBugComplete_tImpl : SchemaClass, EventBugBugCompl
 {
     public EventBugBugComplete_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PayloadOffset = -1;
+    private static readonly LazySchema _PayloadOffset = new(0x55D3BCF778E9157F);
     private EventBugBug_tImpl? _PayloadInstance;
 
     public EventBugBug_t? Payload
     {
         get
         {
-            if (_PayloadOffset == -1) _PayloadOffset = Schema.GetOffset(0x55D3BCF778E9157F);
-            var ptr = _Handle.Read<nint>(_PayloadOffset);
+            var ptr = _Handle.Read<nint>(_PayloadOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _PayloadInstance ??= new EventBugBug_tImpl(0);
             instance.DangerousSetHandle(ptr);

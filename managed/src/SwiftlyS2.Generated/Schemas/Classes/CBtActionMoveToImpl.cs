@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,168 +17,151 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
 {
     public CBtActionMoveToImpl(nint handle) : base(handle) { }
 
-    private static nint _DestinationInputKeyOffset = -1;
+    private static readonly LazySchema _DestinationInputKeyOffset = new(0xD3E75386EA98FEAB);
 
     public string DestinationInputKey
     {
         get
         {
-            if (_DestinationInputKeyOffset == -1) _DestinationInputKeyOffset = Schema.GetOffset(0xD3E75386EA98FEAB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DestinationInputKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DestinationInputKeyOffset.Value));
         }
         set
         {
-            if (_DestinationInputKeyOffset == -1) _DestinationInputKeyOffset = Schema.GetOffset(0xD3E75386EA98FEAB);
-            Schema.SetCUtlString(_Handle, _DestinationInputKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _DestinationInputKeyOffset.Value, value);
         }
     }
-    private static nint _HidingSpotInputKeyOffset = -1;
+    private static readonly LazySchema _HidingSpotInputKeyOffset = new(0xD3E75386B3449D70);
 
     public string HidingSpotInputKey
     {
         get
         {
-            if (_HidingSpotInputKeyOffset == -1) _HidingSpotInputKeyOffset = Schema.GetOffset(0xD3E75386B3449D70);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_HidingSpotInputKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_HidingSpotInputKeyOffset.Value));
         }
         set
         {
-            if (_HidingSpotInputKeyOffset == -1) _HidingSpotInputKeyOffset = Schema.GetOffset(0xD3E75386B3449D70);
-            Schema.SetCUtlString(_Handle, _HidingSpotInputKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _HidingSpotInputKeyOffset.Value, value);
         }
     }
-    private static nint _ThreatInputKeyOffset = -1;
+    private static readonly LazySchema _ThreatInputKeyOffset = new(0xD3E75386E8FD875B);
 
     public string ThreatInputKey
     {
         get
         {
-            if (_ThreatInputKeyOffset == -1) _ThreatInputKeyOffset = Schema.GetOffset(0xD3E75386E8FD875B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ThreatInputKeyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ThreatInputKeyOffset.Value));
         }
         set
         {
-            if (_ThreatInputKeyOffset == -1) _ThreatInputKeyOffset = Schema.GetOffset(0xD3E75386E8FD875B);
-            Schema.SetCUtlString(_Handle, _ThreatInputKeyOffset, value);
+            Schema.SetCUtlString(_Handle, _ThreatInputKeyOffset.Value, value);
         }
     }
-    private static nint _DestinationOffset = -1;
+    private static readonly LazySchema _DestinationOffset = new(0xD3E753868964CB9F);
 
     public ref Vector Destination
     {
         get
         {
-            if (_DestinationOffset == -1) _DestinationOffset = Schema.GetOffset(0xD3E753868964CB9F);
-            return ref _Handle.AsRef<Vector>(_DestinationOffset);
+            return ref _Handle.AsRef<Vector>(_DestinationOffset.Value);
         }
     }
-    private static nint _AutoLookAdjustOffset = -1;
+    private static readonly LazySchema _AutoLookAdjustOffset = new(0xD3E75386CC24EFB6);
 
     public ref bool AutoLookAdjust
     {
         get
         {
-            if (_AutoLookAdjustOffset == -1) _AutoLookAdjustOffset = Schema.GetOffset(0xD3E75386CC24EFB6);
-            return ref _Handle.AsRef<bool>(_AutoLookAdjustOffset);
+            return ref _Handle.AsRef<bool>(_AutoLookAdjustOffset.Value);
         }
     }
-    private static nint _ComputePathOffset = -1;
+    private static readonly LazySchema _ComputePathOffset = new(0xD3E75386E6332AE9);
 
     public ref bool ComputePath
     {
         get
         {
-            if (_ComputePathOffset == -1) _ComputePathOffset = Schema.GetOffset(0xD3E75386E6332AE9);
-            return ref _Handle.AsRef<bool>(_ComputePathOffset);
+            return ref _Handle.AsRef<bool>(_ComputePathOffset.Value);
         }
     }
-    private static nint _DamagingAreasPenaltyCostOffset = -1;
+    private static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0xD3E753868B6813F3);
 
     public ref float DamagingAreasPenaltyCost
     {
         get
         {
-            if (_DamagingAreasPenaltyCostOffset == -1) _DamagingAreasPenaltyCostOffset = Schema.GetOffset(0xD3E753868B6813F3);
-            return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset);
+            return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset.Value);
         }
     }
-    private static nint _CheckApproximateCornersTimerOffset = -1;
+    private static readonly LazySchema _CheckApproximateCornersTimerOffset = new(0xD3E7538689360D84);
     private CountdownTimerImpl? _CheckApproximateCornersTimerInstance;
 
     public CountdownTimer CheckApproximateCornersTimer
     {
         get
         {
-            if (_CheckApproximateCornersTimerOffset == -1) _CheckApproximateCornersTimerOffset = Schema.GetOffset(0xD3E7538689360D84);
             var instance = _CheckApproximateCornersTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _CheckApproximateCornersTimerOffset);
+            instance.DangerousSetHandle(_Handle + _CheckApproximateCornersTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _CheckHighPriorityItemOffset = -1;
+    private static readonly LazySchema _CheckHighPriorityItemOffset = new(0xD3E7538619EE60B4);
     private CountdownTimerImpl? _CheckHighPriorityItemInstance;
 
     public CountdownTimer CheckHighPriorityItem
     {
         get
         {
-            if (_CheckHighPriorityItemOffset == -1) _CheckHighPriorityItemOffset = Schema.GetOffset(0xD3E7538619EE60B4);
             var instance = _CheckHighPriorityItemInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _CheckHighPriorityItemOffset);
+            instance.DangerousSetHandle(_Handle + _CheckHighPriorityItemOffset.Value);
             return instance;
         }
     }
-    private static nint _RepathTimerOffset = -1;
+    private static readonly LazySchema _RepathTimerOffset = new(0xD3E753866BF3B99C);
     private CountdownTimerImpl? _RepathTimerInstance;
 
     public CountdownTimer RepathTimer
     {
         get
         {
-            if (_RepathTimerOffset == -1) _RepathTimerOffset = Schema.GetOffset(0xD3E753866BF3B99C);
             var instance = _RepathTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _RepathTimerOffset);
+            instance.DangerousSetHandle(_Handle + _RepathTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _ArrivalEpsilonOffset = -1;
+    private static readonly LazySchema _ArrivalEpsilonOffset = new(0xD3E75386193730DE);
 
     public ref float ArrivalEpsilon
     {
         get
         {
-            if (_ArrivalEpsilonOffset == -1) _ArrivalEpsilonOffset = Schema.GetOffset(0xD3E75386193730DE);
-            return ref _Handle.AsRef<float>(_ArrivalEpsilonOffset);
+            return ref _Handle.AsRef<float>(_ArrivalEpsilonOffset.Value);
         }
     }
-    private static nint _AdditionalArrivalEpsilon2DOffset = -1;
+    private static readonly LazySchema _AdditionalArrivalEpsilon2DOffset = new(0xD3E7538601105845);
 
     public ref float AdditionalArrivalEpsilon2D
     {
         get
         {
-            if (_AdditionalArrivalEpsilon2DOffset == -1) _AdditionalArrivalEpsilon2DOffset = Schema.GetOffset(0xD3E7538601105845);
-            return ref _Handle.AsRef<float>(_AdditionalArrivalEpsilon2DOffset);
+            return ref _Handle.AsRef<float>(_AdditionalArrivalEpsilon2DOffset.Value);
         }
     }
-    private static nint _HidingSpotCheckDistanceThresholdOffset = -1;
+    private static readonly LazySchema _HidingSpotCheckDistanceThresholdOffset = new(0xD3E75386BA171B2E);
 
     public ref float HidingSpotCheckDistanceThreshold
     {
         get
         {
-            if (_HidingSpotCheckDistanceThresholdOffset == -1) _HidingSpotCheckDistanceThresholdOffset = Schema.GetOffset(0xD3E75386BA171B2E);
-            return ref _Handle.AsRef<float>(_HidingSpotCheckDistanceThresholdOffset);
+            return ref _Handle.AsRef<float>(_HidingSpotCheckDistanceThresholdOffset.Value);
         }
     }
-    private static nint _NearestAreaDistanceThresholdOffset = -1;
+    private static readonly LazySchema _NearestAreaDistanceThresholdOffset = new(0xD3E75386C5DEF260);
 
     public ref float NearestAreaDistanceThreshold
     {
         get
         {
-            if (_NearestAreaDistanceThresholdOffset == -1) _NearestAreaDistanceThresholdOffset = Schema.GetOffset(0xD3E75386C5DEF260);
-            return ref _Handle.AsRef<float>(_NearestAreaDistanceThresholdOffset);
+            return ref _Handle.AsRef<float>(_NearestAreaDistanceThresholdOffset.Value);
         }
     }
 

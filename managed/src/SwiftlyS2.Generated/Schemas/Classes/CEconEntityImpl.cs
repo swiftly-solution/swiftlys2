@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,97 +17,88 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
 {
     public CEconEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _AttributeManagerOffset = -1;
+    private static readonly LazySchema _AttributeManagerOffset = new(0xCD91F684537B0586);
     private CAttributeContainerImpl? _AttributeManagerInstance;
 
     public CAttributeContainer AttributeManager
     {
         get
         {
-            if (_AttributeManagerOffset == -1) _AttributeManagerOffset = Schema.GetOffset(0xCD91F684537B0586);
             var instance = _AttributeManagerInstance ??= new CAttributeContainerImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttributeManagerOffset);
+            instance.DangerousSetHandle(_Handle + _AttributeManagerOffset.Value);
             return instance;
         }
     }
-    private static nint _OriginalOwnerXuidLowOffset = -1;
+    private static readonly LazySchema _OriginalOwnerXuidLowOffset = new(0xCD91F6843C990CE3);
 
     public ref uint OriginalOwnerXuidLow
     {
         get
         {
-            if (_OriginalOwnerXuidLowOffset == -1) _OriginalOwnerXuidLowOffset = Schema.GetOffset(0xCD91F6843C990CE3);
-            return ref _Handle.AsRef<uint>(_OriginalOwnerXuidLowOffset);
+            return ref _Handle.AsRef<uint>(_OriginalOwnerXuidLowOffset.Value);
         }
     }
-    private static nint _OriginalOwnerXuidHighOffset = -1;
+    private static readonly LazySchema _OriginalOwnerXuidHighOffset = new(0xCD91F6842628947F);
 
     public ref uint OriginalOwnerXuidHigh
     {
         get
         {
-            if (_OriginalOwnerXuidHighOffset == -1) _OriginalOwnerXuidHighOffset = Schema.GetOffset(0xCD91F6842628947F);
-            return ref _Handle.AsRef<uint>(_OriginalOwnerXuidHighOffset);
+            return ref _Handle.AsRef<uint>(_OriginalOwnerXuidHighOffset.Value);
         }
     }
-    private static nint _FallbackPaintKitOffset = -1;
+    private static readonly LazySchema _FallbackPaintKitOffset = new(0xCD91F6840A12D48F);
 
     public ref int FallbackPaintKit
     {
         get
         {
-            if (_FallbackPaintKitOffset == -1) _FallbackPaintKitOffset = Schema.GetOffset(0xCD91F6840A12D48F);
-            return ref _Handle.AsRef<int>(_FallbackPaintKitOffset);
+            return ref _Handle.AsRef<int>(_FallbackPaintKitOffset.Value);
         }
     }
-    private static nint _FallbackSeedOffset = -1;
+    private static readonly LazySchema _FallbackSeedOffset = new(0xCD91F684A1B165B2);
 
     public ref int FallbackSeed
     {
         get
         {
-            if (_FallbackSeedOffset == -1) _FallbackSeedOffset = Schema.GetOffset(0xCD91F684A1B165B2);
-            return ref _Handle.AsRef<int>(_FallbackSeedOffset);
+            return ref _Handle.AsRef<int>(_FallbackSeedOffset.Value);
         }
     }
-    private static nint _FallbackWearOffset = -1;
+    private static readonly LazySchema _FallbackWearOffset = new(0xCD91F68486253266);
 
     public ref float FallbackWear
     {
         get
         {
-            if (_FallbackWearOffset == -1) _FallbackWearOffset = Schema.GetOffset(0xCD91F68486253266);
-            return ref _Handle.AsRef<float>(_FallbackWearOffset);
+            return ref _Handle.AsRef<float>(_FallbackWearOffset.Value);
         }
     }
-    private static nint _FallbackStatTrakOffset = -1;
+    private static readonly LazySchema _FallbackStatTrakOffset = new(0xCD91F68467ECC1E7);
 
     public ref int FallbackStatTrak
     {
         get
         {
-            if (_FallbackStatTrakOffset == -1) _FallbackStatTrakOffset = Schema.GetOffset(0xCD91F68467ECC1E7);
-            return ref _Handle.AsRef<int>(_FallbackStatTrakOffset);
+            return ref _Handle.AsRef<int>(_FallbackStatTrakOffset.Value);
         }
     }
-    private static nint _OldProvideeOffset = -1;
+    private static readonly LazySchema _OldProvideeOffset = new(0xCD91F684289C89E0);
 
     public ref CHandle<CBaseEntity> OldProvidee
     {
         get
         {
-            if (_OldProvideeOffset == -1) _OldProvideeOffset = Schema.GetOffset(0xCD91F684289C89E0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OldProvideeOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OldProvideeOffset.Value);
         }
     }
-    private static nint _OldOwnerClassOffset = -1;
+    private static readonly LazySchema _OldOwnerClassOffset = new(0xCD91F684D62FABE8);
 
     public ref int OldOwnerClass
     {
         get
         {
-            if (_OldOwnerClassOffset == -1) _OldOwnerClassOffset = Schema.GetOffset(0xCD91F684D62FABE8);
-            return ref _Handle.AsRef<int>(_OldOwnerClassOffset);
+            return ref _Handle.AsRef<int>(_OldOwnerClassOffset.Value);
         }
     }
 

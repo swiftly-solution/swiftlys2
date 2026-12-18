@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CNmTwoBoneIKTaskImpl : CNmPoseTaskImpl, CNmTwoBoneIKTask
 {
     public CNmTwoBoneIKTaskImpl(nint handle) : base(handle) { }
 
-    private static nint _EffectorBoneIdxOffset = -1;
+    private static readonly LazySchema _EffectorBoneIdxOffset = new(0xE29DE6F8A9C233BE);
 
     public ref int EffectorBoneIdx
     {
         get
         {
-            if (_EffectorBoneIdxOffset == -1) _EffectorBoneIdxOffset = Schema.GetOffset(0xE29DE6F8A9C233BE);
-            return ref _Handle.AsRef<int>(_EffectorBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_EffectorBoneIdxOffset.Value);
         }
     }
-    private static nint _EffectorTargetBoneIdxOffset = -1;
+    private static readonly LazySchema _EffectorTargetBoneIdxOffset = new(0xE29DE6F83A19E0D9);
 
     public ref int EffectorTargetBoneIdx
     {
         get
         {
-            if (_EffectorTargetBoneIdxOffset == -1) _EffectorTargetBoneIdxOffset = Schema.GetOffset(0xE29DE6F83A19E0D9);
-            return ref _Handle.AsRef<int>(_EffectorTargetBoneIdxOffset);
+            return ref _Handle.AsRef<int>(_EffectorTargetBoneIdxOffset.Value);
         }
     }
-    private static nint _TargetTransformOffset = -1;
+    private static readonly LazySchema _TargetTransformOffset = new(0xE29DE6F8B1497974);
 
     public ref CTransform TargetTransform
     {
         get
         {
-            if (_TargetTransformOffset == -1) _TargetTransformOffset = Schema.GetOffset(0xE29DE6F8B1497974);
-            return ref _Handle.AsRef<CTransform>(_TargetTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_TargetTransformOffset.Value);
         }
     }
 

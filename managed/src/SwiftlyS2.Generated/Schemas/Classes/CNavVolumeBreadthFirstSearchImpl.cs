@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNavVolumeBreadthFirstSearchImpl : CNavVolumeCalculatedVe
 {
     public CNavVolumeBreadthFirstSearchImpl(nint handle) : base(handle) { }
 
-    private static nint _StartPosOffset = -1;
+    private static readonly LazySchema _StartPosOffset = new(0x7C16FC090FE14C1B);
 
     public ref Vector StartPos
     {
         get
         {
-            if (_StartPosOffset == -1) _StartPosOffset = Schema.GetOffset(0x7C16FC090FE14C1B);
-            return ref _Handle.AsRef<Vector>(_StartPosOffset);
+            return ref _Handle.AsRef<Vector>(_StartPosOffset.Value);
         }
     }
-    private static nint _SearchDistOffset = -1;
+    private static readonly LazySchema _SearchDistOffset = new(0x7C16FC098227285F);
 
     public ref float SearchDist
     {
         get
         {
-            if (_SearchDistOffset == -1) _SearchDistOffset = Schema.GetOffset(0x7C16FC098227285F);
-            return ref _Handle.AsRef<float>(_SearchDistOffset);
+            return ref _Handle.AsRef<float>(_SearchDistOffset.Value);
         }
     }
 

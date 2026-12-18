@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
 {
     public CInfoDynamicShadowHintImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x46DDE8EE3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x46DDE8EE3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _RangeOffset = -1;
+    private static readonly LazySchema _RangeOffset = new(0x46DDE8EE3FC92844);
 
     public ref float Range
     {
         get
         {
-            if (_RangeOffset == -1) _RangeOffset = Schema.GetOffset(0x46DDE8EE3FC92844);
-            return ref _Handle.AsRef<float>(_RangeOffset);
+            return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static nint _ImportanceOffset = -1;
+    private static readonly LazySchema _ImportanceOffset = new(0x46DDE8EE85D7F083);
 
     public ref int Importance
     {
         get
         {
-            if (_ImportanceOffset == -1) _ImportanceOffset = Schema.GetOffset(0x46DDE8EE85D7F083);
-            return ref _Handle.AsRef<int>(_ImportanceOffset);
+            return ref _Handle.AsRef<int>(_ImportanceOffset.Value);
         }
     }
-    private static nint _LightChoiceOffset = -1;
+    private static readonly LazySchema _LightChoiceOffset = new(0x46DDE8EED82DFBD8);
 
     public ref int LightChoice
     {
         get
         {
-            if (_LightChoiceOffset == -1) _LightChoiceOffset = Schema.GetOffset(0x46DDE8EED82DFBD8);
-            return ref _Handle.AsRef<int>(_LightChoiceOffset);
+            return ref _Handle.AsRef<int>(_LightChoiceOffset.Value);
         }
     }
-    private static nint _LightOffset = -1;
+    private static readonly LazySchema _LightOffset = new(0x46DDE8EEF68359B1);
 
     public ref CHandle<CBaseEntity> Light
     {
         get
         {
-            if (_LightOffset == -1) _LightOffset = Schema.GetOffset(0x46DDE8EEF68359B1);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LightOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LightOffset.Value);
         }
     }
 

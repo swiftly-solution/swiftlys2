@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FeNodeReverseOffset_tImpl : SchemaClass, FeNodeReverseOff
 {
     public FeNodeReverseOffset_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    private static readonly LazySchema _OffsetOffset = new(0xA3D68D6AB2913856);
 
     public ref Vector Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xA3D68D6AB2913856);
-            return ref _Handle.AsRef<Vector>(_OffsetOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static nint _BoneCtrlOffset = -1;
+    private static readonly LazySchema _BoneCtrlOffset = new(0xA3D68D6AE9730872);
 
     public ref ushort BoneCtrl
     {
         get
         {
-            if (_BoneCtrlOffset == -1) _BoneCtrlOffset = Schema.GetOffset(0xA3D68D6AE9730872);
-            return ref _Handle.AsRef<ushort>(_BoneCtrlOffset);
+            return ref _Handle.AsRef<ushort>(_BoneCtrlOffset.Value);
         }
     }
-    private static nint _TargetNodeOffset = -1;
+    private static readonly LazySchema _TargetNodeOffset = new(0xA3D68D6A817BD540);
 
     public ref ushort TargetNode
     {
         get
         {
-            if (_TargetNodeOffset == -1) _TargetNodeOffset = Schema.GetOffset(0xA3D68D6A817BD540);
-            return ref _Handle.AsRef<ushort>(_TargetNodeOffset);
+            return ref _Handle.AsRef<ushort>(_TargetNodeOffset.Value);
         }
     }
 

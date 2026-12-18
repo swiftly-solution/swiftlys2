@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CAnimGraphDoc_CommentNodeImpl : CAnimGraphDoc_NodeImpl, C
 {
     public CAnimGraphDoc_CommentNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _CommentTextOffset = -1;
+    private static readonly LazySchema _CommentTextOffset = new(0x5E644787F83EE73D);
 
     public string CommentText
     {
         get
         {
-            if (_CommentTextOffset == -1) _CommentTextOffset = Schema.GetOffset(0x5E644787F83EE73D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentTextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentTextOffset.Value));
         }
         set
         {
-            if (_CommentTextOffset == -1) _CommentTextOffset = Schema.GetOffset(0x5E644787F83EE73D);
-            Schema.SetCUtlString(_Handle, _CommentTextOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentTextOffset.Value, value);
         }
     }
-    private static nint _SizeOffset = -1;
+    private static readonly LazySchema _SizeOffset = new(0x5E644787E3F672FC);
 
     public ref Vector2D Size
     {
         get
         {
-            if (_SizeOffset == -1) _SizeOffset = Schema.GetOffset(0x5E644787E3F672FC);
-            return ref _Handle.AsRef<Vector2D>(_SizeOffset);
+            return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x5E6447878005F278);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x5E6447878005F278);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
 

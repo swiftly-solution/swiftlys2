@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
 {
     public CEnvSparkImpl(nint handle) : base(handle) { }
 
-    private static nint _DelayOffset = -1;
+    private static readonly LazySchema _DelayOffset = new(0x3BACCABA7D68FD6E);
 
     public ref float Delay
     {
         get
         {
-            if (_DelayOffset == -1) _DelayOffset = Schema.GetOffset(0x3BACCABA7D68FD6E);
-            return ref _Handle.AsRef<float>(_DelayOffset);
+            return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static nint _MagnitudeOffset = -1;
+    private static readonly LazySchema _MagnitudeOffset = new(0x3BACCABA0C71BDF1);
 
     public ref int Magnitude
     {
         get
         {
-            if (_MagnitudeOffset == -1) _MagnitudeOffset = Schema.GetOffset(0x3BACCABA0C71BDF1);
-            return ref _Handle.AsRef<int>(_MagnitudeOffset);
+            return ref _Handle.AsRef<int>(_MagnitudeOffset.Value);
         }
     }
-    private static nint _TrailLengthOffset = -1;
+    private static readonly LazySchema _TrailLengthOffset = new(0x3BACCABA65AAB1A7);
 
     public ref int TrailLength
     {
         get
         {
-            if (_TrailLengthOffset == -1) _TrailLengthOffset = Schema.GetOffset(0x3BACCABA65AAB1A7);
-            return ref _Handle.AsRef<int>(_TrailLengthOffset);
+            return ref _Handle.AsRef<int>(_TrailLengthOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x3BACCABA18853D59);
 
     public ref int Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x3BACCABA18853D59);
-            return ref _Handle.AsRef<int>(_TypeOffset);
+            return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static nint _OnSparkOffset = -1;
+    private static readonly LazySchema _OnSparkOffset = new(0x3BACCABA67E1EE5D);
 
     public ref CEntityIOOutput OnSpark
     {
         get
         {
-            if (_OnSparkOffset == -1) _OnSparkOffset = Schema.GetOffset(0x3BACCABA67E1EE5D);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSparkOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSparkOffset.Value);
         }
     }
 

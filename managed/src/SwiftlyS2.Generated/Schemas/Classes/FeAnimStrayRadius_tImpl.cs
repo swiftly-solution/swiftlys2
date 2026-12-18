@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class FeAnimStrayRadius_tImpl : SchemaClass, FeAnimStrayRadius_
 {
     public FeAnimStrayRadius_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOffset = -1;
+    private static readonly LazySchema _NodeOffset = new(0xF06BE9BCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            if (_NodeOffset == -1) _NodeOffset = Schema.GetOffset(0xF06BE9BCD6694B9);
             var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xF06BE9BCD6694B9, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _NodeOffset);
+            instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static nint _MaxDistOffset = -1;
+    private static readonly LazySchema _MaxDistOffset = new(0xF06BE9BC9FFDD57);
 
     public ref float MaxDist
     {
         get
         {
-            if (_MaxDistOffset == -1) _MaxDistOffset = Schema.GetOffset(0xF06BE9BC9FFDD57);
-            return ref _Handle.AsRef<float>(_MaxDistOffset);
+            return ref _Handle.AsRef<float>(_MaxDistOffset.Value);
         }
     }
-    private static nint _RelaxationFactorOffset = -1;
+    private static readonly LazySchema _RelaxationFactorOffset = new(0xF06BE9B357F3BFF);
 
     public ref float RelaxationFactor
     {
         get
         {
-            if (_RelaxationFactorOffset == -1) _RelaxationFactorOffset = Schema.GetOffset(0xF06BE9B357F3BFF);
-            return ref _Handle.AsRef<float>(_RelaxationFactorOffset);
+            return ref _Handle.AsRef<float>(_RelaxationFactorOffset.Value);
         }
     }
 

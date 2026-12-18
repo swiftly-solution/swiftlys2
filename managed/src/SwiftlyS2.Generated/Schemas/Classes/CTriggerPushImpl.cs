@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,89 +17,80 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
 {
     public CTriggerPushImpl(nint handle) : base(handle) { }
 
-    private static nint _PushEntitySpaceOffset = -1;
+    private static readonly LazySchema _PushEntitySpaceOffset = new(0x92E0F2F21952BFD6);
 
     public ref QAngle PushEntitySpace
     {
         get
         {
-            if (_PushEntitySpaceOffset == -1) _PushEntitySpaceOffset = Schema.GetOffset(0x92E0F2F21952BFD6);
-            return ref _Handle.AsRef<QAngle>(_PushEntitySpaceOffset);
+            return ref _Handle.AsRef<QAngle>(_PushEntitySpaceOffset.Value);
         }
     }
-    private static nint _PushDirEntitySpaceOffset = -1;
+    private static readonly LazySchema _PushDirEntitySpaceOffset = new(0x92E0F2F2A3C4D4F3);
 
     public ref Vector PushDirEntitySpace
     {
         get
         {
-            if (_PushDirEntitySpaceOffset == -1) _PushDirEntitySpaceOffset = Schema.GetOffset(0x92E0F2F2A3C4D4F3);
-            return ref _Handle.AsRef<Vector>(_PushDirEntitySpaceOffset);
+            return ref _Handle.AsRef<Vector>(_PushDirEntitySpaceOffset.Value);
         }
     }
-    private static nint _TriggerOnStartTouchOffset = -1;
+    private static readonly LazySchema _TriggerOnStartTouchOffset = new(0x92E0F2F2365C0A51);
 
     public ref bool TriggerOnStartTouch
     {
         get
         {
-            if (_TriggerOnStartTouchOffset == -1) _TriggerOnStartTouchOffset = Schema.GetOffset(0x92E0F2F2365C0A51);
-            return ref _Handle.AsRef<bool>(_TriggerOnStartTouchOffset);
+            return ref _Handle.AsRef<bool>(_TriggerOnStartTouchOffset.Value);
         }
     }
-    private static nint _UsePathSimpleOffset = -1;
+    private static readonly LazySchema _UsePathSimpleOffset = new(0x92E0F2F21BFD6EF1);
 
     public ref bool UsePathSimple
     {
         get
         {
-            if (_UsePathSimpleOffset == -1) _UsePathSimpleOffset = Schema.GetOffset(0x92E0F2F21BFD6EF1);
-            return ref _Handle.AsRef<bool>(_UsePathSimpleOffset);
+            return ref _Handle.AsRef<bool>(_UsePathSimpleOffset.Value);
         }
     }
-    private static nint _PathSimpleNameOffset = -1;
+    private static readonly LazySchema _PathSimpleNameOffset = new(0x92E0F2F2AB7E7D7F);
 
     public string PathSimpleName
     {
         get
         {
-            if (_PathSimpleNameOffset == -1) _PathSimpleNameOffset = Schema.GetOffset(0x92E0F2F2AB7E7D7F);
-            return Schema.GetString(_Handle.Read<nint>(_PathSimpleNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PathSimpleNameOffset.Value));
         }
         set
         {
-            if (_PathSimpleNameOffset == -1) _PathSimpleNameOffset = Schema.GetOffset(0x92E0F2F2AB7E7D7F);
-            Schema.SetString(_Handle, _PathSimpleNameOffset, value);
+            Schema.SetString(_Handle, _PathSimpleNameOffset.Value, value);
         }
     }
-    private static nint _PathSimpleOffset = -1;
+    private static readonly LazySchema _PathSimpleOffset = new(0x92E0F2F2FA868DCC);
 
     public ref CHandle<CPathSimple> PathSimple
     {
         get
         {
-            if (_PathSimpleOffset == -1) _PathSimpleOffset = Schema.GetOffset(0x92E0F2F2FA868DCC);
-            return ref _Handle.AsRef<CHandle<CPathSimple>>(_PathSimpleOffset);
+            return ref _Handle.AsRef<CHandle<CPathSimple>>(_PathSimpleOffset.Value);
         }
     }
-    private static nint _SplinePushTypeOffset = -1;
+    private static readonly LazySchema _SplinePushTypeOffset = new(0x92E0F2F229A29DE0);
 
     public ref uint SplinePushType
     {
         get
         {
-            if (_SplinePushTypeOffset == -1) _SplinePushTypeOffset = Schema.GetOffset(0x92E0F2F229A29DE0);
-            return ref _Handle.AsRef<uint>(_SplinePushTypeOffset);
+            return ref _Handle.AsRef<uint>(_SplinePushTypeOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0x92E0F2F2C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x92E0F2F2C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class SelectedEditItemInfo_tImpl : SchemaClass, SelectedEditIte
 {
     public SelectedEditItemInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EditItemsOffset = -1;
+    private static readonly LazySchema _EditItemsOffset = new(0xDF4D8E78F11EB01B);
 
     public ref CUtlVector<SosEditItemInfo_t> EditItems
     {
         get
         {
-            if (_EditItemsOffset == -1) _EditItemsOffset = Schema.GetOffset(0xDF4D8E78F11EB01B);
-            return ref _Handle.AsRef<CUtlVector<SosEditItemInfo_t>>(_EditItemsOffset);
+            return ref _Handle.AsRef<CUtlVector<SosEditItemInfo_t>>(_EditItemsOffset.Value);
         }
     }
 

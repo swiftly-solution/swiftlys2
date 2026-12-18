@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimGraphDoc_StateListImpl : SchemaClass, CAnimGraphDoc_
 {
     public CAnimGraphDoc_StateListImpl(nint handle) : base(handle) { }
 
-    private static nint _StatesOffset = -1;
+    private static readonly LazySchema _StatesOffset = new(0x9FFE62976F284CFF);
 
     public ref CUtlVector<PointerTo<CAnimGraphDoc_State>> States
     {
         get
         {
-            if (_StatesOffset == -1) _StatesOffset = Schema.GetOffset(0x9FFE62976F284CFF);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CAnimGraphDoc_State>>>(_StatesOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CAnimGraphDoc_State>>>(_StatesOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,147 +17,133 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
 {
     public CSequenceGroupDataImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xF2F9B8263D22D49);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xF2F9B8263D22D49);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0xF2F9B82CE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xF2F9B82CE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _LocalSequenceNameArrayOffset = -1;
+    private static readonly LazySchema _LocalSequenceNameArrayOffset = new(0xF2F9B820E9F09FF);
 
     public ref CUtlVector<CBufferString> LocalSequenceNameArray
     {
         get
         {
-            if (_LocalSequenceNameArrayOffset == -1) _LocalSequenceNameArrayOffset = Schema.GetOffset(0xF2F9B820E9F09FF);
-            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalSequenceNameArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalSequenceNameArrayOffset.Value);
         }
     }
-    private static nint _LocalS1SeqDescArrayOffset = -1;
+    private static readonly LazySchema _LocalS1SeqDescArrayOffset = new(0xF2F9B828BEF5ECB);
 
     public ref CUtlVector<CSeqS1SeqDesc> LocalS1SeqDescArray
     {
         get
         {
-            if (_LocalS1SeqDescArrayOffset == -1) _LocalS1SeqDescArrayOffset = Schema.GetOffset(0xF2F9B828BEF5ECB);
-            return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalS1SeqDescArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalS1SeqDescArrayOffset.Value);
         }
     }
-    private static nint _LocalMultiSeqDescArrayOffset = -1;
+    private static readonly LazySchema _LocalMultiSeqDescArrayOffset = new(0xF2F9B82DC0E5EC6);
 
     public ref CUtlVector<CSeqS1SeqDesc> LocalMultiSeqDescArray
     {
         get
         {
-            if (_LocalMultiSeqDescArrayOffset == -1) _LocalMultiSeqDescArrayOffset = Schema.GetOffset(0xF2F9B82DC0E5EC6);
-            return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalMultiSeqDescArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalMultiSeqDescArrayOffset.Value);
         }
     }
-    private static nint _LocalSynthAnimDescArrayOffset = -1;
+    private static readonly LazySchema _LocalSynthAnimDescArrayOffset = new(0xF2F9B82BD6C1F83);
 
     public ref CUtlVector<CSeqSynthAnimDesc> LocalSynthAnimDescArray
     {
         get
         {
-            if (_LocalSynthAnimDescArrayOffset == -1) _LocalSynthAnimDescArrayOffset = Schema.GetOffset(0xF2F9B82BD6C1F83);
-            return ref _Handle.AsRef<CUtlVector<CSeqSynthAnimDesc>>(_LocalSynthAnimDescArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqSynthAnimDesc>>(_LocalSynthAnimDescArrayOffset.Value);
         }
     }
-    private static nint _LocalCmdSeqDescArrayOffset = -1;
+    private static readonly LazySchema _LocalCmdSeqDescArrayOffset = new(0xF2F9B822371FDAB);
 
     public ref CUtlVector<CSeqCmdSeqDesc> LocalCmdSeqDescArray
     {
         get
         {
-            if (_LocalCmdSeqDescArrayOffset == -1) _LocalCmdSeqDescArrayOffset = Schema.GetOffset(0xF2F9B822371FDAB);
-            return ref _Handle.AsRef<CUtlVector<CSeqCmdSeqDesc>>(_LocalCmdSeqDescArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqCmdSeqDesc>>(_LocalCmdSeqDescArrayOffset.Value);
         }
     }
-    private static nint _LocalBoneMaskArrayOffset = -1;
+    private static readonly LazySchema _LocalBoneMaskArrayOffset = new(0xF2F9B82C880268F);
 
     public ref CUtlVector<CSeqBoneMaskList> LocalBoneMaskArray
     {
         get
         {
-            if (_LocalBoneMaskArrayOffset == -1) _LocalBoneMaskArrayOffset = Schema.GetOffset(0xF2F9B82C880268F);
-            return ref _Handle.AsRef<CUtlVector<CSeqBoneMaskList>>(_LocalBoneMaskArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqBoneMaskList>>(_LocalBoneMaskArrayOffset.Value);
         }
     }
-    private static nint _LocalScaleSetArrayOffset = -1;
+    private static readonly LazySchema _LocalScaleSetArrayOffset = new(0xF2F9B8241FDCDAB);
 
     public ref CUtlVector<CSeqScaleSet> LocalScaleSetArray
     {
         get
         {
-            if (_LocalScaleSetArrayOffset == -1) _LocalScaleSetArrayOffset = Schema.GetOffset(0xF2F9B8241FDCDAB);
-            return ref _Handle.AsRef<CUtlVector<CSeqScaleSet>>(_LocalScaleSetArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqScaleSet>>(_LocalScaleSetArrayOffset.Value);
         }
     }
-    private static nint _LocalBoneNameArrayOffset = -1;
+    private static readonly LazySchema _LocalBoneNameArrayOffset = new(0xF2F9B82B86CAC56);
 
     public ref CUtlVector<CBufferString> LocalBoneNameArray
     {
         get
         {
-            if (_LocalBoneNameArrayOffset == -1) _LocalBoneNameArrayOffset = Schema.GetOffset(0xF2F9B82B86CAC56);
-            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalBoneNameArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalBoneNameArrayOffset.Value);
         }
     }
-    private static nint _LocalNodeNameOffset = -1;
+    private static readonly LazySchema _LocalNodeNameOffset = new(0xF2F9B82EDCB530F);
 
     public ref CBufferString LocalNodeName
     {
         get
         {
-            if (_LocalNodeNameOffset == -1) _LocalNodeNameOffset = Schema.GetOffset(0xF2F9B82EDCB530F);
-            return ref _Handle.AsRef<CBufferString>(_LocalNodeNameOffset);
+            return ref _Handle.AsRef<CBufferString>(_LocalNodeNameOffset.Value);
         }
     }
-    private static nint _LocalPoseParamArrayOffset = -1;
+    private static readonly LazySchema _LocalPoseParamArrayOffset = new(0xF2F9B82FF654A73);
 
     public ref CUtlVector<CSeqPoseParamDesc> LocalPoseParamArray
     {
         get
         {
-            if (_LocalPoseParamArrayOffset == -1) _LocalPoseParamArrayOffset = Schema.GetOffset(0xF2F9B82FF654A73);
-            return ref _Handle.AsRef<CUtlVector<CSeqPoseParamDesc>>(_LocalPoseParamArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqPoseParamDesc>>(_LocalPoseParamArrayOffset.Value);
         }
     }
-    private static nint _KeyValuesOffset = -1;
+    private static readonly LazySchema _KeyValuesOffset = new(0xF2F9B8221578BC2);
     private SchemaUntypedField? _KeyValuesInstance;
 
     public SchemaUntypedField KeyValues
     {
         get
         {
-            if (_KeyValuesOffset == -1) _KeyValuesOffset = Schema.GetOffset(0xF2F9B8221578BC2);
             var instance = _KeyValuesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _KeyValuesOffset);
+            instance.DangerousSetHandle(_Handle + _KeyValuesOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalIKAutoplayLockArrayOffset = -1;
+    private static readonly LazySchema _LocalIKAutoplayLockArrayOffset = new(0xF2F9B82AD4D3FFB);
 
     public ref CUtlVector<CSeqIKLock> LocalIKAutoplayLockArray
     {
         get
         {
-            if (_LocalIKAutoplayLockArrayOffset == -1) _LocalIKAutoplayLockArrayOffset = Schema.GetOffset(0xF2F9B82AD4D3FFB);
-            return ref _Handle.AsRef<CUtlVector<CSeqIKLock>>(_LocalIKAutoplayLockArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CSeqIKLock>>(_LocalIKAutoplayLockArrayOffset.Value);
         }
     }
 

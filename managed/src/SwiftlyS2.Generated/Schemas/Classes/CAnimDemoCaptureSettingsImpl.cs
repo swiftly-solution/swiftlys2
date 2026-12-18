@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,159 +17,143 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
 {
     public CAnimDemoCaptureSettingsImpl(nint handle) : base(handle) { }
 
-    private static nint _ErrorRangeSplineRotationOffset = -1;
+    private static readonly LazySchema _ErrorRangeSplineRotationOffset = new(0xD4FC71974DBFEF49);
 
     public ref Vector2D ErrorRangeSplineRotation
     {
         get
         {
-            if (_ErrorRangeSplineRotationOffset == -1) _ErrorRangeSplineRotationOffset = Schema.GetOffset(0xD4FC71974DBFEF49);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineRotationOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineRotationOffset.Value);
         }
     }
-    private static nint _ErrorRangeSplineTranslationOffset = -1;
+    private static readonly LazySchema _ErrorRangeSplineTranslationOffset = new(0xD4FC71972D53C5DE);
 
     public ref Vector2D ErrorRangeSplineTranslation
     {
         get
         {
-            if (_ErrorRangeSplineTranslationOffset == -1) _ErrorRangeSplineTranslationOffset = Schema.GetOffset(0xD4FC71972D53C5DE);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineTranslationOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineTranslationOffset.Value);
         }
     }
-    private static nint _ErrorRangeSplineScaleOffset = -1;
+    private static readonly LazySchema _ErrorRangeSplineScaleOffset = new(0xD4FC7197E6E421C7);
 
     public ref Vector2D ErrorRangeSplineScale
     {
         get
         {
-            if (_ErrorRangeSplineScaleOffset == -1) _ErrorRangeSplineScaleOffset = Schema.GetOffset(0xD4FC7197E6E421C7);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineScaleOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineScaleOffset.Value);
         }
     }
-    private static nint _IkRotation_MaxSplineErrorOffset = -1;
+    private static readonly LazySchema _IkRotation_MaxSplineErrorOffset = new(0xD4FC71971DA8FCB5);
 
     public ref float IkRotation_MaxSplineError
     {
         get
         {
-            if (_IkRotation_MaxSplineErrorOffset == -1) _IkRotation_MaxSplineErrorOffset = Schema.GetOffset(0xD4FC71971DA8FCB5);
-            return ref _Handle.AsRef<float>(_IkRotation_MaxSplineErrorOffset);
+            return ref _Handle.AsRef<float>(_IkRotation_MaxSplineErrorOffset.Value);
         }
     }
-    private static nint _IkTranslation_MaxSplineErrorOffset = -1;
+    private static readonly LazySchema _IkTranslation_MaxSplineErrorOffset = new(0xD4FC719732DF1990);
 
     public ref float IkTranslation_MaxSplineError
     {
         get
         {
-            if (_IkTranslation_MaxSplineErrorOffset == -1) _IkTranslation_MaxSplineErrorOffset = Schema.GetOffset(0xD4FC719732DF1990);
-            return ref _Handle.AsRef<float>(_IkTranslation_MaxSplineErrorOffset);
+            return ref _Handle.AsRef<float>(_IkTranslation_MaxSplineErrorOffset.Value);
         }
     }
-    private static nint _ErrorRangeQuantizationRotationOffset = -1;
+    private static readonly LazySchema _ErrorRangeQuantizationRotationOffset = new(0xD4FC7197D6AADA59);
 
     public ref Vector2D ErrorRangeQuantizationRotation
     {
         get
         {
-            if (_ErrorRangeQuantizationRotationOffset == -1) _ErrorRangeQuantizationRotationOffset = Schema.GetOffset(0xD4FC7197D6AADA59);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationRotationOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationRotationOffset.Value);
         }
     }
-    private static nint _ErrorRangeQuantizationTranslationOffset = -1;
+    private static readonly LazySchema _ErrorRangeQuantizationTranslationOffset = new(0xD4FC71975BCCF6AE);
 
     public ref Vector2D ErrorRangeQuantizationTranslation
     {
         get
         {
-            if (_ErrorRangeQuantizationTranslationOffset == -1) _ErrorRangeQuantizationTranslationOffset = Schema.GetOffset(0xD4FC71975BCCF6AE);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationTranslationOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationTranslationOffset.Value);
         }
     }
-    private static nint _ErrorRangeQuantizationScaleOffset = -1;
+    private static readonly LazySchema _ErrorRangeQuantizationScaleOffset = new(0xD4FC7197E7487A37);
 
     public ref Vector2D ErrorRangeQuantizationScale
     {
         get
         {
-            if (_ErrorRangeQuantizationScaleOffset == -1) _ErrorRangeQuantizationScaleOffset = Schema.GetOffset(0xD4FC7197E7487A37);
-            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationScaleOffset);
+            return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationScaleOffset.Value);
         }
     }
-    private static nint _IkRotation_MaxQuantizationErrorOffset = -1;
+    private static readonly LazySchema _IkRotation_MaxQuantizationErrorOffset = new(0xD4FC71973F1ED56D);
 
     public ref float IkRotation_MaxQuantizationError
     {
         get
         {
-            if (_IkRotation_MaxQuantizationErrorOffset == -1) _IkRotation_MaxQuantizationErrorOffset = Schema.GetOffset(0xD4FC71973F1ED56D);
-            return ref _Handle.AsRef<float>(_IkRotation_MaxQuantizationErrorOffset);
+            return ref _Handle.AsRef<float>(_IkRotation_MaxQuantizationErrorOffset.Value);
         }
     }
-    private static nint _IkTranslation_MaxQuantizationErrorOffset = -1;
+    private static readonly LazySchema _IkTranslation_MaxQuantizationErrorOffset = new(0xD4FC7197BF5570E8);
 
     public ref float IkTranslation_MaxQuantizationError
     {
         get
         {
-            if (_IkTranslation_MaxQuantizationErrorOffset == -1) _IkTranslation_MaxQuantizationErrorOffset = Schema.GetOffset(0xD4FC7197BF5570E8);
-            return ref _Handle.AsRef<float>(_IkTranslation_MaxQuantizationErrorOffset);
+            return ref _Handle.AsRef<float>(_IkTranslation_MaxQuantizationErrorOffset.Value);
         }
     }
-    private static nint _BaseSequenceOffset = -1;
+    private static readonly LazySchema _BaseSequenceOffset = new(0xD4FC719704AABA45);
 
     public string BaseSequence
     {
         get
         {
-            if (_BaseSequenceOffset == -1) _BaseSequenceOffset = Schema.GetOffset(0xD4FC719704AABA45);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BaseSequenceOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BaseSequenceOffset.Value));
         }
         set
         {
-            if (_BaseSequenceOffset == -1) _BaseSequenceOffset = Schema.GetOffset(0xD4FC719704AABA45);
-            Schema.SetCUtlString(_Handle, _BaseSequenceOffset, value);
+            Schema.SetCUtlString(_Handle, _BaseSequenceOffset.Value, value);
         }
     }
-    private static nint _BaseSequenceFrameOffset = -1;
+    private static readonly LazySchema _BaseSequenceFrameOffset = new(0xD4FC71972BAAA932);
 
     public ref int BaseSequenceFrame
     {
         get
         {
-            if (_BaseSequenceFrameOffset == -1) _BaseSequenceFrameOffset = Schema.GetOffset(0xD4FC71972BAAA932);
-            return ref _Handle.AsRef<int>(_BaseSequenceFrameOffset);
+            return ref _Handle.AsRef<int>(_BaseSequenceFrameOffset.Value);
         }
     }
-    private static nint _BoneSelectionModeOffset = -1;
+    private static readonly LazySchema _BoneSelectionModeOffset = new(0xD4FC71971C4BEF04);
 
     public ref EDemoBoneSelectionMode BoneSelectionMode
     {
         get
         {
-            if (_BoneSelectionModeOffset == -1) _BoneSelectionModeOffset = Schema.GetOffset(0xD4FC71971C4BEF04);
-            return ref _Handle.AsRef<EDemoBoneSelectionMode>(_BoneSelectionModeOffset);
+            return ref _Handle.AsRef<EDemoBoneSelectionMode>(_BoneSelectionModeOffset.Value);
         }
     }
-    private static nint _BonesOffset = -1;
+    private static readonly LazySchema _BonesOffset = new(0xD4FC71970FDA60D4);
 
     public ref CUtlVector<BoneDemoCaptureSettings_t> Bones
     {
         get
         {
-            if (_BonesOffset == -1) _BonesOffset = Schema.GetOffset(0xD4FC71970FDA60D4);
-            return ref _Handle.AsRef<CUtlVector<BoneDemoCaptureSettings_t>>(_BonesOffset);
+            return ref _Handle.AsRef<CUtlVector<BoneDemoCaptureSettings_t>>(_BonesOffset.Value);
         }
     }
-    private static nint _IkChainsOffset = -1;
+    private static readonly LazySchema _IkChainsOffset = new(0xD4FC7197A467D4E7);
 
     public ref CUtlVector<IKDemoCaptureSettings_t> IkChains
     {
         get
         {
-            if (_IkChainsOffset == -1) _IkChainsOffset = Schema.GetOffset(0xD4FC7197A467D4E7);
-            return ref _Handle.AsRef<CUtlVector<IKDemoCaptureSettings_t>>(_IkChainsOffset);
+            return ref _Handle.AsRef<CUtlVector<IKDemoCaptureSettings_t>>(_IkChainsOffset.Value);
         }
     }
 

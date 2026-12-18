@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,392 +17,354 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
 {
     public CFuncTrackTrainImpl(nint handle) : base(handle) { }
 
-    private static nint _PpathOffset = -1;
+    private static readonly LazySchema _PpathOffset = new(0x416637FB5A26CD88);
 
     public ref CHandle<CPathTrack> Ppath
     {
         get
         {
-            if (_PpathOffset == -1) _PpathOffset = Schema.GetOffset(0x416637FB5A26CD88);
-            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpathOffset);
+            return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpathOffset.Value);
         }
     }
-    private static nint _LengthOffset = -1;
+    private static readonly LazySchema _LengthOffset = new(0x416637FB3AFED1B5);
 
     public ref float Length
     {
         get
         {
-            if (_LengthOffset == -1) _LengthOffset = Schema.GetOffset(0x416637FB3AFED1B5);
-            return ref _Handle.AsRef<float>(_LengthOffset);
+            return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static nint _PosPrevOffset = -1;
+    private static readonly LazySchema _PosPrevOffset = new(0x416637FB359844A8);
 
     public ref Vector PosPrev
     {
         get
         {
-            if (_PosPrevOffset == -1) _PosPrevOffset = Schema.GetOffset(0x416637FB359844A8);
-            return ref _Handle.AsRef<Vector>(_PosPrevOffset);
+            return ref _Handle.AsRef<Vector>(_PosPrevOffset.Value);
         }
     }
-    private static nint _PrevOffset = -1;
+    private static readonly LazySchema _PrevOffset = new(0x416637FB560A937E);
 
     public ref QAngle Prev
     {
         get
         {
-            if (_PrevOffset == -1) _PrevOffset = Schema.GetOffset(0x416637FB560A937E);
-            return ref _Handle.AsRef<QAngle>(_PrevOffset);
+            return ref _Handle.AsRef<QAngle>(_PrevOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0x416637FBC631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0x416637FBC631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static nint _ControlMinsOffset = -1;
+    private static readonly LazySchema _ControlMinsOffset = new(0x416637FB8E95DFBB);
 
     public ref Vector ControlMins
     {
         get
         {
-            if (_ControlMinsOffset == -1) _ControlMinsOffset = Schema.GetOffset(0x416637FB8E95DFBB);
-            return ref _Handle.AsRef<Vector>(_ControlMinsOffset);
+            return ref _Handle.AsRef<Vector>(_ControlMinsOffset.Value);
         }
     }
-    private static nint _ControlMaxsOffset = -1;
+    private static readonly LazySchema _ControlMaxsOffset = new(0x416637FBE56D54C9);
 
     public ref Vector ControlMaxs
     {
         get
         {
-            if (_ControlMaxsOffset == -1) _ControlMaxsOffset = Schema.GetOffset(0x416637FBE56D54C9);
-            return ref _Handle.AsRef<Vector>(_ControlMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_ControlMaxsOffset.Value);
         }
     }
-    private static nint _LastBlockPosOffset = -1;
+    private static readonly LazySchema _LastBlockPosOffset = new(0x416637FB93D6BD54);
 
     public ref Vector LastBlockPos
     {
         get
         {
-            if (_LastBlockPosOffset == -1) _LastBlockPosOffset = Schema.GetOffset(0x416637FB93D6BD54);
-            return ref _Handle.AsRef<Vector>(_LastBlockPosOffset);
+            return ref _Handle.AsRef<Vector>(_LastBlockPosOffset.Value);
         }
     }
-    private static nint _LastBlockTickOffset = -1;
+    private static readonly LazySchema _LastBlockTickOffset = new(0x416637FBBAD8855B);
 
     public ref int LastBlockTick
     {
         get
         {
-            if (_LastBlockTickOffset == -1) _LastBlockTickOffset = Schema.GetOffset(0x416637FBBAD8855B);
-            return ref _Handle.AsRef<int>(_LastBlockTickOffset);
+            return ref _Handle.AsRef<int>(_LastBlockTickOffset.Value);
         }
     }
-    private static nint _VolumeOffset = -1;
+    private static readonly LazySchema _VolumeOffset = new(0x416637FB7647E0C9);
 
     public ref float Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0x416637FB7647E0C9);
-            return ref _Handle.AsRef<float>(_VolumeOffset);
+            return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static nint _BankOffset = -1;
+    private static readonly LazySchema _BankOffset = new(0x416637FB80D0525D);
 
     public ref float Bank
     {
         get
         {
-            if (_BankOffset == -1) _BankOffset = Schema.GetOffset(0x416637FB80D0525D);
-            return ref _Handle.AsRef<float>(_BankOffset);
+            return ref _Handle.AsRef<float>(_BankOffset.Value);
         }
     }
-    private static nint _OldSpeedOffset = -1;
+    private static readonly LazySchema _OldSpeedOffset = new(0x416637FB6FB3C229);
 
     public ref float OldSpeed
     {
         get
         {
-            if (_OldSpeedOffset == -1) _OldSpeedOffset = Schema.GetOffset(0x416637FB6FB3C229);
-            return ref _Handle.AsRef<float>(_OldSpeedOffset);
+            return ref _Handle.AsRef<float>(_OldSpeedOffset.Value);
         }
     }
-    private static nint _BlockDamageOffset = -1;
+    private static readonly LazySchema _BlockDamageOffset = new(0x416637FBA5348091);
 
     public ref float BlockDamage
     {
         get
         {
-            if (_BlockDamageOffset == -1) _BlockDamageOffset = Schema.GetOffset(0x416637FBA5348091);
-            return ref _Handle.AsRef<float>(_BlockDamageOffset);
+            return ref _Handle.AsRef<float>(_BlockDamageOffset.Value);
         }
     }
-    private static nint _HeightOffset = -1;
+    private static readonly LazySchema _HeightOffset = new(0x416637FB8A71EDE2);
 
     public ref float Height
     {
         get
         {
-            if (_HeightOffset == -1) _HeightOffset = Schema.GetOffset(0x416637FB8A71EDE2);
-            return ref _Handle.AsRef<float>(_HeightOffset);
+            return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static nint _MaxSpeedOffset = -1;
+    private static readonly LazySchema _MaxSpeedOffset = new(0x416637FB992A9164);
 
     public ref float MaxSpeed
     {
         get
         {
-            if (_MaxSpeedOffset == -1) _MaxSpeedOffset = Schema.GetOffset(0x416637FB992A9164);
-            return ref _Handle.AsRef<float>(_MaxSpeedOffset);
+            return ref _Handle.AsRef<float>(_MaxSpeedOffset.Value);
         }
     }
-    private static nint _DirOffset = -1;
+    private static readonly LazySchema _DirOffset = new(0x416637FBD9FF9EB4);
 
     public ref float Dir
     {
         get
         {
-            if (_DirOffset == -1) _DirOffset = Schema.GetOffset(0x416637FBD9FF9EB4);
-            return ref _Handle.AsRef<float>(_DirOffset);
+            return ref _Handle.AsRef<float>(_DirOffset.Value);
         }
     }
-    private static nint _SoundMoveOffset = -1;
+    private static readonly LazySchema _SoundMoveOffset = new(0x416637FB73E14089);
 
     public ref CGameSoundEventName SoundMove
     {
         get
         {
-            if (_SoundMoveOffset == -1) _SoundMoveOffset = Schema.GetOffset(0x416637FB73E14089);
-            return ref _Handle.AsRef<CGameSoundEventName>(_SoundMoveOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_SoundMoveOffset.Value);
         }
     }
-    private static nint _SoundMovePingOffset = -1;
+    private static readonly LazySchema _SoundMovePingOffset = new(0x416637FB68B489FD);
 
     public ref CGameSoundEventName SoundMovePing
     {
         get
         {
-            if (_SoundMovePingOffset == -1) _SoundMovePingOffset = Schema.GetOffset(0x416637FB68B489FD);
-            return ref _Handle.AsRef<CGameSoundEventName>(_SoundMovePingOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_SoundMovePingOffset.Value);
         }
     }
-    private static nint _SoundStartOffset = -1;
+    private static readonly LazySchema _SoundStartOffset = new(0x416637FB7CA15A30);
 
     public ref CGameSoundEventName SoundStart
     {
         get
         {
-            if (_SoundStartOffset == -1) _SoundStartOffset = Schema.GetOffset(0x416637FB7CA15A30);
-            return ref _Handle.AsRef<CGameSoundEventName>(_SoundStartOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_SoundStartOffset.Value);
         }
     }
-    private static nint _SoundStopOffset = -1;
+    private static readonly LazySchema _SoundStopOffset = new(0x416637FB34D8E0B4);
 
     public ref CGameSoundEventName SoundStop
     {
         get
         {
-            if (_SoundStopOffset == -1) _SoundStopOffset = Schema.GetOffset(0x416637FB34D8E0B4);
-            return ref _Handle.AsRef<CGameSoundEventName>(_SoundStopOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_SoundStopOffset.Value);
         }
     }
-    private static nint _StrPathTargetOffset = -1;
+    private static readonly LazySchema _StrPathTargetOffset = new(0x416637FB7AF8129A);
 
     public ref CGameSoundEventName StrPathTarget
     {
         get
         {
-            if (_StrPathTargetOffset == -1) _StrPathTargetOffset = Schema.GetOffset(0x416637FB7AF8129A);
-            return ref _Handle.AsRef<CGameSoundEventName>(_StrPathTargetOffset);
+            return ref _Handle.AsRef<CGameSoundEventName>(_StrPathTargetOffset.Value);
         }
     }
-    private static nint _MoveSoundMinDurationOffset = -1;
+    private static readonly LazySchema _MoveSoundMinDurationOffset = new(0x416637FB00A53693);
 
     public ref float MoveSoundMinDuration
     {
         get
         {
-            if (_MoveSoundMinDurationOffset == -1) _MoveSoundMinDurationOffset = Schema.GetOffset(0x416637FB00A53693);
-            return ref _Handle.AsRef<float>(_MoveSoundMinDurationOffset);
+            return ref _Handle.AsRef<float>(_MoveSoundMinDurationOffset.Value);
         }
     }
-    private static nint _MoveSoundMaxDurationOffset = -1;
+    private static readonly LazySchema _MoveSoundMaxDurationOffset = new(0x416637FBA06C5829);
 
     public ref float MoveSoundMaxDuration
     {
         get
         {
-            if (_MoveSoundMaxDurationOffset == -1) _MoveSoundMaxDurationOffset = Schema.GetOffset(0x416637FBA06C5829);
-            return ref _Handle.AsRef<float>(_MoveSoundMaxDurationOffset);
+            return ref _Handle.AsRef<float>(_MoveSoundMaxDurationOffset.Value);
         }
     }
-    private static nint _NextMoveSoundTimeOffset = -1;
+    private static readonly LazySchema _NextMoveSoundTimeOffset = new(0x416637FB05BD176B);
     private GameTime_tImpl? _NextMoveSoundTimeInstance;
 
     public GameTime_t NextMoveSoundTime
     {
         get
         {
-            if (_NextMoveSoundTimeOffset == -1) _NextMoveSoundTimeOffset = Schema.GetOffset(0x416637FB05BD176B);
             var instance = _NextMoveSoundTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextMoveSoundTimeOffset);
+            instance.DangerousSetHandle(_Handle + _NextMoveSoundTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _MoveSoundMinPitchOffset = -1;
+    private static readonly LazySchema _MoveSoundMinPitchOffset = new(0x416637FBFED455E3);
 
     public ref float MoveSoundMinPitch
     {
         get
         {
-            if (_MoveSoundMinPitchOffset == -1) _MoveSoundMinPitchOffset = Schema.GetOffset(0x416637FBFED455E3);
-            return ref _Handle.AsRef<float>(_MoveSoundMinPitchOffset);
+            return ref _Handle.AsRef<float>(_MoveSoundMinPitchOffset.Value);
         }
     }
-    private static nint _MoveSoundMaxPitchOffset = -1;
+    private static readonly LazySchema _MoveSoundMaxPitchOffset = new(0x416637FBE1C88895);
 
     public ref float MoveSoundMaxPitch
     {
         get
         {
-            if (_MoveSoundMaxPitchOffset == -1) _MoveSoundMaxPitchOffset = Schema.GetOffset(0x416637FBE1C88895);
-            return ref _Handle.AsRef<float>(_MoveSoundMaxPitchOffset);
+            return ref _Handle.AsRef<float>(_MoveSoundMaxPitchOffset.Value);
         }
     }
-    private static nint _OrientationTypeOffset = -1;
+    private static readonly LazySchema _OrientationTypeOffset = new(0x416637FB468ECE0A);
 
     public ref TrainOrientationType_t OrientationType
     {
         get
         {
-            if (_OrientationTypeOffset == -1) _OrientationTypeOffset = Schema.GetOffset(0x416637FB468ECE0A);
-            return ref _Handle.AsRef<TrainOrientationType_t>(_OrientationTypeOffset);
+            return ref _Handle.AsRef<TrainOrientationType_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static nint _VelocityTypeOffset = -1;
+    private static readonly LazySchema _VelocityTypeOffset = new(0x416637FBA952DF0B);
 
     public ref TrainVelocityType_t VelocityType
     {
         get
         {
-            if (_VelocityTypeOffset == -1) _VelocityTypeOffset = Schema.GetOffset(0x416637FBA952DF0B);
-            return ref _Handle.AsRef<TrainVelocityType_t>(_VelocityTypeOffset);
+            return ref _Handle.AsRef<TrainVelocityType_t>(_VelocityTypeOffset.Value);
         }
     }
-    private static nint _OnStartOffset = -1;
+    private static readonly LazySchema _OnStartOffset = new(0x416637FBC3FE848C);
 
     public ref CEntityIOOutput OnStart
     {
         get
         {
-            if (_OnStartOffset == -1) _OnStartOffset = Schema.GetOffset(0x416637FBC3FE848C);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnStartOffset.Value);
         }
     }
-    private static nint _OnNextOffset = -1;
+    private static readonly LazySchema _OnNextOffset = new(0x416637FBFE51ADC1);
 
     public ref CEntityIOOutput OnNext
     {
         get
         {
-            if (_OnNextOffset == -1) _OnNextOffset = Schema.GetOffset(0x416637FBFE51ADC1);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnNextOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnNextOffset.Value);
         }
     }
-    private static nint _OnArrivedAtDestinationNodeOffset = -1;
+    private static readonly LazySchema _OnArrivedAtDestinationNodeOffset = new(0x416637FBCAE21100);
 
     public ref CEntityIOOutput OnArrivedAtDestinationNode
     {
         get
         {
-            if (_OnArrivedAtDestinationNodeOffset == -1) _OnArrivedAtDestinationNodeOffset = Schema.GetOffset(0x416637FBCAE21100);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnArrivedAtDestinationNodeOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnArrivedAtDestinationNodeOffset.Value);
         }
     }
-    private static nint _ManualSpeedChangesOffset = -1;
+    private static readonly LazySchema _ManualSpeedChangesOffset = new(0x416637FBB3C37B9B);
 
     public ref bool ManualSpeedChanges
     {
         get
         {
-            if (_ManualSpeedChangesOffset == -1) _ManualSpeedChangesOffset = Schema.GetOffset(0x416637FBB3C37B9B);
-            return ref _Handle.AsRef<bool>(_ManualSpeedChangesOffset);
+            return ref _Handle.AsRef<bool>(_ManualSpeedChangesOffset.Value);
         }
     }
-    private static nint _DesiredSpeedOffset = -1;
+    private static readonly LazySchema _DesiredSpeedOffset = new(0x416637FBF7F86D26);
 
     public ref float DesiredSpeed
     {
         get
         {
-            if (_DesiredSpeedOffset == -1) _DesiredSpeedOffset = Schema.GetOffset(0x416637FBF7F86D26);
-            return ref _Handle.AsRef<float>(_DesiredSpeedOffset);
+            return ref _Handle.AsRef<float>(_DesiredSpeedOffset.Value);
         }
     }
-    private static nint _SpeedChangeTimeOffset = -1;
+    private static readonly LazySchema _SpeedChangeTimeOffset = new(0x416637FBCC334417);
     private GameTime_tImpl? _SpeedChangeTimeInstance;
 
     public GameTime_t SpeedChangeTime
     {
         get
         {
-            if (_SpeedChangeTimeOffset == -1) _SpeedChangeTimeOffset = Schema.GetOffset(0x416637FBCC334417);
             var instance = _SpeedChangeTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpeedChangeTimeOffset);
+            instance.DangerousSetHandle(_Handle + _SpeedChangeTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _AccelSpeedOffset = -1;
+    private static readonly LazySchema _AccelSpeedOffset = new(0x416637FB345C91CC);
 
     public ref float AccelSpeed
     {
         get
         {
-            if (_AccelSpeedOffset == -1) _AccelSpeedOffset = Schema.GetOffset(0x416637FB345C91CC);
-            return ref _Handle.AsRef<float>(_AccelSpeedOffset);
+            return ref _Handle.AsRef<float>(_AccelSpeedOffset.Value);
         }
     }
-    private static nint _DecelSpeedOffset = -1;
+    private static readonly LazySchema _DecelSpeedOffset = new(0x416637FBC85D7DF7);
 
     public ref float DecelSpeed
     {
         get
         {
-            if (_DecelSpeedOffset == -1) _DecelSpeedOffset = Schema.GetOffset(0x416637FBC85D7DF7);
-            return ref _Handle.AsRef<float>(_DecelSpeedOffset);
+            return ref _Handle.AsRef<float>(_DecelSpeedOffset.Value);
         }
     }
-    private static nint _AccelToSpeedOffset = -1;
+    private static readonly LazySchema _AccelToSpeedOffset = new(0x416637FB540D38C1);
 
     public ref bool AccelToSpeed
     {
         get
         {
-            if (_AccelToSpeedOffset == -1) _AccelToSpeedOffset = Schema.GetOffset(0x416637FB540D38C1);
-            return ref _Handle.AsRef<bool>(_AccelToSpeedOffset);
+            return ref _Handle.AsRef<bool>(_AccelToSpeedOffset.Value);
         }
     }
-    private static nint _NextMPSoundTimeOffset = -1;
+    private static readonly LazySchema _NextMPSoundTimeOffset = new(0x416637FB251847DB);
     private GameTime_tImpl? _NextMPSoundTimeInstance;
 
     public GameTime_t NextMPSoundTime
     {
         get
         {
-            if (_NextMPSoundTimeOffset == -1) _NextMPSoundTimeOffset = Schema.GetOffset(0x416637FB251847DB);
             var instance = _NextMPSoundTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextMPSoundTimeOffset);
+            instance.DangerousSetHandle(_Handle + _NextMPSoundTimeOffset.Value);
             return instance;
         }
     }

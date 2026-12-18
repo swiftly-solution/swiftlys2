@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CResponseQueueImpl : SchemaClass, CResponseQueue
 {
     public CResponseQueueImpl(nint handle) : base(handle) { }
 
-    private static nint _ExpresserTargetsOffset = -1;
+    private static readonly LazySchema _ExpresserTargetsOffset = new(0xBA9C485870CCA05A);
 
     public ref CUtlVector<PointerTo<CAI_Expresser>> ExpresserTargets
     {
         get
         {
-            if (_ExpresserTargetsOffset == -1) _ExpresserTargetsOffset = Schema.GetOffset(0xBA9C485870CCA05A);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CAI_Expresser>>>(_ExpresserTargetsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CAI_Expresser>>>(_ExpresserTargetsOffset.Value);
         }
     }
 

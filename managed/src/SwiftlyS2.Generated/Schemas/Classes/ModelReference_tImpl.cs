@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class ModelReference_tImpl : SchemaClass, ModelReference_t
 {
     public ModelReference_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelOffset = -1;
+    private static readonly LazySchema _ModelOffset = new(0x72F202EC1CD79E7A);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
         get
         {
-            if (_ModelOffset == -1) _ModelOffset = Schema.GetOffset(0x72F202EC1CD79E7A);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static nint _RelativeProbabilityOfSpawnOffset = -1;
+    private static readonly LazySchema _RelativeProbabilityOfSpawnOffset = new(0x72F202ECDBFCAD1E);
 
     public ref float RelativeProbabilityOfSpawn
     {
         get
         {
-            if (_RelativeProbabilityOfSpawnOffset == -1) _RelativeProbabilityOfSpawnOffset = Schema.GetOffset(0x72F202ECDBFCAD1E);
-            return ref _Handle.AsRef<float>(_RelativeProbabilityOfSpawnOffset);
+            return ref _Handle.AsRef<float>(_RelativeProbabilityOfSpawnOffset.Value);
         }
     }
 

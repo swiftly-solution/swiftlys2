@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPathHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CPathHe
 {
     public CPathHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _StoppingRadiusOffset = -1;
+    private static readonly LazySchema _StoppingRadiusOffset = new(0xB24262C3172E3D9);
 
     public ref float StoppingRadius
     {
         get
         {
-            if (_StoppingRadiusOffset == -1) _StoppingRadiusOffset = Schema.GetOffset(0xB24262C3172E3D9);
-            return ref _Handle.AsRef<float>(_StoppingRadiusOffset);
+            return ref _Handle.AsRef<float>(_StoppingRadiusOffset.Value);
         }
     }
-    private static nint _StoppingSpeedScaleOffset = -1;
+    private static readonly LazySchema _StoppingSpeedScaleOffset = new(0xB24262CA2389D04);
 
     public ref float StoppingSpeedScale
     {
         get
         {
-            if (_StoppingSpeedScaleOffset == -1) _StoppingSpeedScaleOffset = Schema.GetOffset(0xB24262CA2389D04);
-            return ref _Handle.AsRef<float>(_StoppingSpeedScaleOffset);
+            return ref _Handle.AsRef<float>(_StoppingSpeedScaleOffset.Value);
         }
     }
 

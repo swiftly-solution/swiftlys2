@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CLocalContrastLayerImpl : CColorCorrectionLayerImpl, CLoc
 {
     public CLocalContrastLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamsOffset = -1;
+    private static readonly LazySchema _ParamsOffset = new(0x4AB63BD8640EA8F3);
     private PostProcessingLocalContrastParameters_tImpl? _ParamsInstance;
 
     public PostProcessingLocalContrastParameters_t Params
     {
         get
         {
-            if (_ParamsOffset == -1) _ParamsOffset = Schema.GetOffset(0x4AB63BD8640EA8F3);
             var instance = _ParamsInstance ??= new PostProcessingLocalContrastParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamsOffset);
+            instance.DangerousSetHandle(_Handle + _ParamsOffset.Value);
             return instance;
         }
     }

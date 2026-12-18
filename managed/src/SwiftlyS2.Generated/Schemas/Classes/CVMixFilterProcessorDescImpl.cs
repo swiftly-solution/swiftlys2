@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class CVMixFilterProcessorDescImpl : CVMixBaseProcessorDescImpl
 {
     public CVMixFilterProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    private static readonly LazySchema _DescOffset = new(0xCDEFD84927917BC0);
     private VMixFilterDesc_tImpl? _DescInstance;
 
     public VMixFilterDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0xCDEFD84927917BC0);
             var instance = _DescInstance ??= new VMixFilterDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamCutoffFreqOffset = -1;
+    private static readonly LazySchema _ParamCutoffFreqOffset = new(0xCDEFD8494066AD81);
     private CVMixParameterFloatImpl? _ParamCutoffFreqInstance;
 
     public CVMixParameterFloat ParamCutoffFreq
     {
         get
         {
-            if (_ParamCutoffFreqOffset == -1) _ParamCutoffFreqOffset = Schema.GetOffset(0xCDEFD8494066AD81);
             var instance = _ParamCutoffFreqInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamCutoffFreqOffset);
+            instance.DangerousSetHandle(_Handle + _ParamCutoffFreqOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamQOffset = -1;
+    private static readonly LazySchema _ParamQOffset = new(0xCDEFD849460E79B9);
     private CVMixParameterFloatImpl? _ParamQInstance;
 
     public CVMixParameterFloat ParamQ
     {
         get
         {
-            if (_ParamQOffset == -1) _ParamQOffset = Schema.GetOffset(0xCDEFD849460E79B9);
             var instance = _ParamQInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamQOffset);
+            instance.DangerousSetHandle(_Handle + _ParamQOffset.Value);
             return instance;
         }
     }

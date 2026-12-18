@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
 {
     public DynamicVolumeDef_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceOffset = -1;
+    private static readonly LazySchema _SourceOffset = new(0x9D661554D0835C78);
 
     public ref CHandle<CBaseEntity> Source
     {
         get
         {
-            if (_SourceOffset == -1) _SourceOffset = Schema.GetOffset(0x9D661554D0835C78);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SourceOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SourceOffset.Value);
         }
     }
-    private static nint _TargetOffset = -1;
+    private static readonly LazySchema _TargetOffset = new(0x9D661554FA08A9E8);
 
     public ref CHandle<CBaseEntity> Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0x9D661554FA08A9E8);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static nint _HullIdxOffset = -1;
+    private static readonly LazySchema _HullIdxOffset = new(0x9D661554595B303D);
 
     public ref int HullIdx
     {
         get
         {
-            if (_HullIdxOffset == -1) _HullIdxOffset = Schema.GetOffset(0x9D661554595B303D);
-            return ref _Handle.AsRef<int>(_HullIdxOffset);
+            return ref _Handle.AsRef<int>(_HullIdxOffset.Value);
         }
     }
-    private static nint _SourceAnchorPosOffset = -1;
+    private static readonly LazySchema _SourceAnchorPosOffset = new(0x9D661554E6AC3899);
 
     public ref Vector SourceAnchorPos
     {
         get
         {
-            if (_SourceAnchorPosOffset == -1) _SourceAnchorPosOffset = Schema.GetOffset(0x9D661554E6AC3899);
-            return ref _Handle.AsRef<Vector>(_SourceAnchorPosOffset);
+            return ref _Handle.AsRef<Vector>(_SourceAnchorPosOffset.Value);
         }
     }
-    private static nint _TargetAnchorPosOffset = -1;
+    private static readonly LazySchema _TargetAnchorPosOffset = new(0x9D6615540976AD91);
 
     public ref Vector TargetAnchorPos
     {
         get
         {
-            if (_TargetAnchorPosOffset == -1) _TargetAnchorPosOffset = Schema.GetOffset(0x9D6615540976AD91);
-            return ref _Handle.AsRef<Vector>(_TargetAnchorPosOffset);
+            return ref _Handle.AsRef<Vector>(_TargetAnchorPosOffset.Value);
         }
     }
-    private static nint _AreaSrcOffset = -1;
+    private static readonly LazySchema _AreaSrcOffset = new(0x9D661554E55D859E);
 
     public ref uint AreaSrc
     {
         get
         {
-            if (_AreaSrcOffset == -1) _AreaSrcOffset = Schema.GetOffset(0x9D661554E55D859E);
-            return ref _Handle.AsRef<uint>(_AreaSrcOffset);
+            return ref _Handle.AsRef<uint>(_AreaSrcOffset.Value);
         }
     }
-    private static nint _AreaDstOffset = -1;
+    private static readonly LazySchema _AreaDstOffset = new(0x9D66155487799313);
 
     public ref uint AreaDst
     {
         get
         {
-            if (_AreaDstOffset == -1) _AreaDstOffset = Schema.GetOffset(0x9D66155487799313);
-            return ref _Handle.AsRef<uint>(_AreaDstOffset);
+            return ref _Handle.AsRef<uint>(_AreaDstOffset.Value);
         }
     }
-    private static nint _AttachedOffset = -1;
+    private static readonly LazySchema _AttachedOffset = new(0x9D6615544C8B6515);
 
     public ref bool Attached
     {
         get
         {
-            if (_AttachedOffset == -1) _AttachedOffset = Schema.GetOffset(0x9D6615544C8B6515);
-            return ref _Handle.AsRef<bool>(_AttachedOffset);
+            return ref _Handle.AsRef<bool>(_AttachedOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,185 +17,169 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
 {
     public TextureControls_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FinalTextureScaleUOffset = -1;
+    private static readonly LazySchema _FinalTextureScaleUOffset = new(0x6019C255986FEDD1);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureScaleUInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureScaleU
     {
         get
         {
-            if (_FinalTextureScaleUOffset == -1) _FinalTextureScaleUOffset = Schema.GetOffset(0x6019C255986FEDD1);
             var instance = _FinalTextureScaleUInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FinalTextureScaleUOffset);
+            instance.DangerousSetHandle(_Handle + _FinalTextureScaleUOffset.Value);
             return instance;
         }
     }
-    private static nint _FinalTextureScaleVOffset = -1;
+    private static readonly LazySchema _FinalTextureScaleVOffset = new(0x6019C255956FE918);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureScaleVInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureScaleV
     {
         get
         {
-            if (_FinalTextureScaleVOffset == -1) _FinalTextureScaleVOffset = Schema.GetOffset(0x6019C255956FE918);
             var instance = _FinalTextureScaleVInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FinalTextureScaleVOffset);
+            instance.DangerousSetHandle(_Handle + _FinalTextureScaleVOffset.Value);
             return instance;
         }
     }
-    private static nint _FinalTextureOffsetUOffset = -1;
+    private static readonly LazySchema _FinalTextureOffsetUOffset = new(0x6019C25524B7447E);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureOffsetUInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureOffsetU
     {
         get
         {
-            if (_FinalTextureOffsetUOffset == -1) _FinalTextureOffsetUOffset = Schema.GetOffset(0x6019C25524B7447E);
             var instance = _FinalTextureOffsetUInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FinalTextureOffsetUOffset);
+            instance.DangerousSetHandle(_Handle + _FinalTextureOffsetUOffset.Value);
             return instance;
         }
     }
-    private static nint _FinalTextureOffsetVOffset = -1;
+    private static readonly LazySchema _FinalTextureOffsetVOffset = new(0x6019C25523B742EB);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureOffsetVInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureOffsetV
     {
         get
         {
-            if (_FinalTextureOffsetVOffset == -1) _FinalTextureOffsetVOffset = Schema.GetOffset(0x6019C25523B742EB);
             var instance = _FinalTextureOffsetVInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FinalTextureOffsetVOffset);
+            instance.DangerousSetHandle(_Handle + _FinalTextureOffsetVOffset.Value);
             return instance;
         }
     }
-    private static nint _FinalTextureUVRotationOffset = -1;
+    private static readonly LazySchema _FinalTextureUVRotationOffset = new(0x6019C2550D61C771);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureUVRotationInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureUVRotation
     {
         get
         {
-            if (_FinalTextureUVRotationOffset == -1) _FinalTextureUVRotationOffset = Schema.GetOffset(0x6019C2550D61C771);
             var instance = _FinalTextureUVRotationInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FinalTextureUVRotationOffset);
+            instance.DangerousSetHandle(_Handle + _FinalTextureUVRotationOffset.Value);
             return instance;
         }
     }
-    private static nint _ZoomScaleOffset = -1;
+    private static readonly LazySchema _ZoomScaleOffset = new(0x6019C25565643B72);
     private CParticleCollectionRendererFloatInputImpl? _ZoomScaleInstance;
 
     public CParticleCollectionRendererFloatInput ZoomScale
     {
         get
         {
-            if (_ZoomScaleOffset == -1) _ZoomScaleOffset = Schema.GetOffset(0x6019C25565643B72);
             var instance = _ZoomScaleInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ZoomScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ZoomScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _DistortionOffset = -1;
+    private static readonly LazySchema _DistortionOffset = new(0x6019C25570283608);
     private CParticleCollectionRendererFloatInputImpl? _DistortionInstance;
 
     public CParticleCollectionRendererFloatInput Distortion
     {
         get
         {
-            if (_DistortionOffset == -1) _DistortionOffset = Schema.GetOffset(0x6019C25570283608);
             var instance = _DistortionInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DistortionOffset);
+            instance.DangerousSetHandle(_Handle + _DistortionOffset.Value);
             return instance;
         }
     }
-    private static nint _RandomizeOffsetsOffset = -1;
+    private static readonly LazySchema _RandomizeOffsetsOffset = new(0x6019C25541B7E31C);
 
     public ref bool RandomizeOffsets
     {
         get
         {
-            if (_RandomizeOffsetsOffset == -1) _RandomizeOffsetsOffset = Schema.GetOffset(0x6019C25541B7E31C);
-            return ref _Handle.AsRef<bool>(_RandomizeOffsetsOffset);
+            return ref _Handle.AsRef<bool>(_RandomizeOffsetsOffset.Value);
         }
     }
-    private static nint _ClampUVsOffset = -1;
+    private static readonly LazySchema _ClampUVsOffset = new(0x6019C255993F389C);
 
     public ref bool ClampUVs
     {
         get
         {
-            if (_ClampUVsOffset == -1) _ClampUVsOffset = Schema.GetOffset(0x6019C255993F389C);
-            return ref _Handle.AsRef<bool>(_ClampUVsOffset);
+            return ref _Handle.AsRef<bool>(_ClampUVsOffset.Value);
         }
     }
-    private static nint _PerParticleBlendOffset = -1;
+    private static readonly LazySchema _PerParticleBlendOffset = new(0x6019C25569A29D11);
 
     public ref SpriteCardPerParticleScale_t PerParticleBlend
     {
         get
         {
-            if (_PerParticleBlendOffset == -1) _PerParticleBlendOffset = Schema.GetOffset(0x6019C25569A29D11);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleBlendOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleBlendOffset.Value);
         }
     }
-    private static nint _PerParticleScaleOffset = -1;
+    private static readonly LazySchema _PerParticleScaleOffset = new(0x6019C255E1BE0540);
 
     public ref SpriteCardPerParticleScale_t PerParticleScale
     {
         get
         {
-            if (_PerParticleScaleOffset == -1) _PerParticleScaleOffset = Schema.GetOffset(0x6019C255E1BE0540);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleScaleOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleScaleOffset.Value);
         }
     }
-    private static nint _PerParticleOffsetUOffset = -1;
+    private static readonly LazySchema _PerParticleOffsetUOffset = new(0x6019C2559749CC58);
 
     public ref SpriteCardPerParticleScale_t PerParticleOffsetU
     {
         get
         {
-            if (_PerParticleOffsetUOffset == -1) _PerParticleOffsetUOffset = Schema.GetOffset(0x6019C2559749CC58);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetUOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetUOffset.Value);
         }
     }
-    private static nint _PerParticleOffsetVOffset = -1;
+    private static readonly LazySchema _PerParticleOffsetVOffset = new(0x6019C2559A49D111);
 
     public ref SpriteCardPerParticleScale_t PerParticleOffsetV
     {
         get
         {
-            if (_PerParticleOffsetVOffset == -1) _PerParticleOffsetVOffset = Schema.GetOffset(0x6019C2559A49D111);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetVOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetVOffset.Value);
         }
     }
-    private static nint _PerParticleRotationOffset = -1;
+    private static readonly LazySchema _PerParticleRotationOffset = new(0x6019C2557AD51358);
 
     public ref SpriteCardPerParticleScale_t PerParticleRotation
     {
         get
         {
-            if (_PerParticleRotationOffset == -1) _PerParticleRotationOffset = Schema.GetOffset(0x6019C2557AD51358);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleRotationOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleRotationOffset.Value);
         }
     }
-    private static nint _PerParticleZoomOffset = -1;
+    private static readonly LazySchema _PerParticleZoomOffset = new(0x6019C255F0492151);
 
     public ref SpriteCardPerParticleScale_t PerParticleZoom
     {
         get
         {
-            if (_PerParticleZoomOffset == -1) _PerParticleZoomOffset = Schema.GetOffset(0x6019C255F0492151);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleZoomOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleZoomOffset.Value);
         }
     }
-    private static nint _PerParticleDistortionOffset = -1;
+    private static readonly LazySchema _PerParticleDistortionOffset = new(0x6019C2553A9977DD);
 
     public ref SpriteCardPerParticleScale_t PerParticleDistortion
     {
         get
         {
-            if (_PerParticleDistortionOffset == -1) _PerParticleDistortionOffset = Schema.GetOffset(0x6019C2553A9977DD);
-            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleDistortionOffset);
+            return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleDistortionOffset.Value);
         }
     }
 

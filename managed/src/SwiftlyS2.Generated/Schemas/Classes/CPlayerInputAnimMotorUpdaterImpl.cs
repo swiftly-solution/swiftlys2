@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
 {
     public CPlayerInputAnimMotorUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _SampleTimesOffset = -1;
+    private static readonly LazySchema _SampleTimesOffset = new(0xA117CC02471975DF);
 
     public ref CUtlVector<float> SampleTimes
     {
         get
         {
-            if (_SampleTimesOffset == -1) _SampleTimesOffset = Schema.GetOffset(0xA117CC02471975DF);
-            return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset.Value);
         }
     }
-    private static nint _SpringConstantOffset = -1;
+    private static readonly LazySchema _SpringConstantOffset = new(0xA117CC02CE2260BE);
 
     public ref float SpringConstant
     {
         get
         {
-            if (_SpringConstantOffset == -1) _SpringConstantOffset = Schema.GetOffset(0xA117CC02CE2260BE);
-            return ref _Handle.AsRef<float>(_SpringConstantOffset);
+            return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static nint _AnticipationDistanceOffset = -1;
+    private static readonly LazySchema _AnticipationDistanceOffset = new(0xA117CC0264273401);
 
     public ref float AnticipationDistance
     {
         get
         {
-            if (_AnticipationDistanceOffset == -1) _AnticipationDistanceOffset = Schema.GetOffset(0xA117CC0264273401);
-            return ref _Handle.AsRef<float>(_AnticipationDistanceOffset);
+            return ref _Handle.AsRef<float>(_AnticipationDistanceOffset.Value);
         }
     }
-    private static nint _AnticipationPosParamOffset = -1;
+    private static readonly LazySchema _AnticipationPosParamOffset = new(0xA117CC0286389829);
     private CAnimParamHandleImpl? _AnticipationPosParamInstance;
 
     public CAnimParamHandle AnticipationPosParam
     {
         get
         {
-            if (_AnticipationPosParamOffset == -1) _AnticipationPosParamOffset = Schema.GetOffset(0xA117CC0286389829);
             var instance = _AnticipationPosParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnticipationPosParamOffset);
+            instance.DangerousSetHandle(_Handle + _AnticipationPosParamOffset.Value);
             return instance;
         }
     }
-    private static nint _AnticipationHeadingParamOffset = -1;
+    private static readonly LazySchema _AnticipationHeadingParamOffset = new(0xA117CC02095DAB6D);
     private CAnimParamHandleImpl? _AnticipationHeadingParamInstance;
 
     public CAnimParamHandle AnticipationHeadingParam
     {
         get
         {
-            if (_AnticipationHeadingParamOffset == -1) _AnticipationHeadingParamOffset = Schema.GetOffset(0xA117CC02095DAB6D);
             var instance = _AnticipationHeadingParamInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnticipationHeadingParamOffset);
+            instance.DangerousSetHandle(_Handle + _AnticipationHeadingParamOffset.Value);
             return instance;
         }
     }
-    private static nint _UseAccelerationOffset = -1;
+    private static readonly LazySchema _UseAccelerationOffset = new(0xA117CC02254F8B08);
 
     public ref bool UseAcceleration
     {
         get
         {
-            if (_UseAccelerationOffset == -1) _UseAccelerationOffset = Schema.GetOffset(0xA117CC02254F8B08);
-            return ref _Handle.AsRef<bool>(_UseAccelerationOffset);
+            return ref _Handle.AsRef<bool>(_UseAccelerationOffset.Value);
         }
     }
 

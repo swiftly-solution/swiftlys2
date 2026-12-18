@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
 {
     public CNmGraphDocFloatCurveEventNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _MatchIDOffset = -1;
+    private static readonly LazySchema _MatchIDOffset = new(0xE680723C6242D38B);
 
     public ref CGlobalSymbol MatchID
     {
         get
         {
-            if (_MatchIDOffset == -1) _MatchIDOffset = Schema.GetOffset(0xE680723C6242D38B);
-            return ref _Handle.AsRef<CGlobalSymbol>(_MatchIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_MatchIDOffset.Value);
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    private static readonly LazySchema _DefaultValueOffset = new(0xE680723C700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xE680723C700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _PriorityRuleOffset = -1;
+    private static readonly LazySchema _PriorityRuleOffset = new(0xE680723C16C8898F);
 
     public ref NmEventPriorityRule_t PriorityRule
     {
         get
         {
-            if (_PriorityRuleOffset == -1) _PriorityRuleOffset = Schema.GetOffset(0xE680723C16C8898F);
-            return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset);
+            return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset.Value);
         }
     }
-    private static nint _LimitSearchToSourceStateOffset = -1;
+    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0xE680723C15D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
         get
         {
-            if (_LimitSearchToSourceStateOffset == -1) _LimitSearchToSourceStateOffset = Schema.GetOffset(0xE680723C15D4BD01);
-            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset);
+            return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static nint _IgnoreInactiveBranchEventsOffset = -1;
+    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0xE680723C40B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
         get
         {
-            if (_IgnoreInactiveBranchEventsOffset == -1) _IgnoreInactiveBranchEventsOffset = Schema.GetOffset(0xE680723C40B77877);
-            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
 

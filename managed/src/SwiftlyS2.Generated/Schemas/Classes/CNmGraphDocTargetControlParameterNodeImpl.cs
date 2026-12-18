@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
 {
     public CNmGraphDocTargetControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _IsSetOffset = -1;
+    private static readonly LazySchema _IsSetOffset = new(0x942A86F84307E3B3);
 
     public ref bool IsSet
     {
         get
         {
-            if (_IsSetOffset == -1) _IsSetOffset = Schema.GetOffset(0x942A86F84307E3B3);
-            return ref _Handle.AsRef<bool>(_IsSetOffset);
+            return ref _Handle.AsRef<bool>(_IsSetOffset.Value);
         }
     }
-    private static nint _IsBoneIDOffset = -1;
+    private static readonly LazySchema _IsBoneIDOffset = new(0x942A86F8109A89D2);
 
     public ref bool IsBoneID
     {
         get
         {
-            if (_IsBoneIDOffset == -1) _IsBoneIDOffset = Schema.GetOffset(0x942A86F8109A89D2);
-            return ref _Handle.AsRef<bool>(_IsBoneIDOffset);
+            return ref _Handle.AsRef<bool>(_IsBoneIDOffset.Value);
         }
     }
-    private static nint _TargetOrientationOffset = -1;
+    private static readonly LazySchema _TargetOrientationOffset = new(0x942A86F873373E02);
 
     public ref QAngle TargetOrientation
     {
         get
         {
-            if (_TargetOrientationOffset == -1) _TargetOrientationOffset = Schema.GetOffset(0x942A86F873373E02);
-            return ref _Handle.AsRef<QAngle>(_TargetOrientationOffset);
+            return ref _Handle.AsRef<QAngle>(_TargetOrientationOffset.Value);
         }
     }
-    private static nint _TargetPositionOffset = -1;
+    private static readonly LazySchema _TargetPositionOffset = new(0x942A86F88026C47B);
 
     public ref Vector TargetPosition
     {
         get
         {
-            if (_TargetPositionOffset == -1) _TargetPositionOffset = Schema.GetOffset(0x942A86F88026C47B);
-            return ref _Handle.AsRef<Vector>(_TargetPositionOffset);
+            return ref _Handle.AsRef<Vector>(_TargetPositionOffset.Value);
         }
     }
-    private static nint _PreviewStartBoneIDOffset = -1;
+    private static readonly LazySchema _PreviewStartBoneIDOffset = new(0x942A86F873BAA76A);
 
     public ref CGlobalSymbol PreviewStartBoneID
     {
         get
         {
-            if (_PreviewStartBoneIDOffset == -1) _PreviewStartBoneIDOffset = Schema.GetOffset(0x942A86F873BAA76A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_PreviewStartBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_PreviewStartBoneIDOffset.Value);
         }
     }
 

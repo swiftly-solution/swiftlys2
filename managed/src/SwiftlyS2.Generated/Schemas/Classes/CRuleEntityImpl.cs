@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CRuleEntityImpl : CBaseModelEntityImpl, CRuleEntity
 {
     public CRuleEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _MasterOffset = -1;
+    private static readonly LazySchema _MasterOffset = new(0x5C9BFE2FAC57FE5B);
 
     public string Master
     {
         get
         {
-            if (_MasterOffset == -1) _MasterOffset = Schema.GetOffset(0x5C9BFE2FAC57FE5B);
-            return Schema.GetString(_Handle.Read<nint>(_MasterOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MasterOffset.Value));
         }
         set
         {
-            if (_MasterOffset == -1) _MasterOffset = Schema.GetOffset(0x5C9BFE2FAC57FE5B);
-            Schema.SetString(_Handle, _MasterOffset, value);
+            Schema.SetString(_Handle, _MasterOffset.Value, value);
         }
     }
 

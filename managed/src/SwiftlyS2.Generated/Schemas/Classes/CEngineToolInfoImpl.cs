@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,120 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
 {
     public CEngineToolInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _LibraryOffset = -1;
+    private static readonly LazySchema _LibraryOffset = new(0xAC7DD6A37F96D50);
 
     public string Library
     {
         get
         {
-            if (_LibraryOffset == -1) _LibraryOffset = Schema.GetOffset(0xAC7DD6A37F96D50);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_LibraryOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_LibraryOffset.Value));
         }
         set
         {
-            if (_LibraryOffset == -1) _LibraryOffset = Schema.GetOffset(0xAC7DD6A37F96D50);
-            Schema.SetCUtlString(_Handle, _LibraryOffset, value);
+            Schema.SetCUtlString(_Handle, _LibraryOffset.Value, value);
         }
     }
-    private static nint _InterfaceNameOffset = -1;
+    private static readonly LazySchema _InterfaceNameOffset = new(0xAC7DD6ABBE55A13);
 
     public string InterfaceName
     {
         get
         {
-            if (_InterfaceNameOffset == -1) _InterfaceNameOffset = Schema.GetOffset(0xAC7DD6ABBE55A13);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_InterfaceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_InterfaceNameOffset.Value));
         }
         set
         {
-            if (_InterfaceNameOffset == -1) _InterfaceNameOffset = Schema.GetOffset(0xAC7DD6ABBE55A13);
-            Schema.SetCUtlString(_Handle, _InterfaceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _InterfaceNameOffset.Value, value);
         }
     }
-    private static nint _ShowInRevisionSubMenuOffset = -1;
+    private static readonly LazySchema _ShowInRevisionSubMenuOffset = new(0xAC7DD6A916755C7);
 
     public ref bool ShowInRevisionSubMenu
     {
         get
         {
-            if (_ShowInRevisionSubMenuOffset == -1) _ShowInRevisionSubMenuOffset = Schema.GetOffset(0xAC7DD6A916755C7);
-            return ref _Handle.AsRef<bool>(_ShowInRevisionSubMenuOffset);
+            return ref _Handle.AsRef<bool>(_ShowInRevisionSubMenuOffset.Value);
         }
     }
-    private static nint _ShowInToolsMenuOffset = -1;
+    private static readonly LazySchema _ShowInToolsMenuOffset = new(0xAC7DD6A0EA6972D);
 
     public ref bool ShowInToolsMenu
     {
         get
         {
-            if (_ShowInToolsMenuOffset == -1) _ShowInToolsMenuOffset = Schema.GetOffset(0xAC7DD6A0EA6972D);
-            return ref _Handle.AsRef<bool>(_ShowInToolsMenuOffset);
+            return ref _Handle.AsRef<bool>(_ShowInToolsMenuOffset.Value);
         }
     }
-    private static nint _IsSecondaryToolOffset = -1;
+    private static readonly LazySchema _IsSecondaryToolOffset = new(0xAC7DD6A96FC4103);
 
     public ref bool IsSecondaryTool
     {
         get
         {
-            if (_IsSecondaryToolOffset == -1) _IsSecondaryToolOffset = Schema.GetOffset(0xAC7DD6A96FC4103);
-            return ref _Handle.AsRef<bool>(_IsSecondaryToolOffset);
+            return ref _Handle.AsRef<bool>(_IsSecondaryToolOffset.Value);
         }
     }
-    private static nint _DoNotWarnAboutLargeAssetBatchesOffset = -1;
+    private static readonly LazySchema _DoNotWarnAboutLargeAssetBatchesOffset = new(0xAC7DD6A46C4D3B1);
 
     public ref bool DoNotWarnAboutLargeAssetBatches
     {
         get
         {
-            if (_DoNotWarnAboutLargeAssetBatchesOffset == -1) _DoNotWarnAboutLargeAssetBatchesOffset = Schema.GetOffset(0xAC7DD6A46C4D3B1);
-            return ref _Handle.AsRef<bool>(_DoNotWarnAboutLargeAssetBatchesOffset);
+            return ref _Handle.AsRef<bool>(_DoNotWarnAboutLargeAssetBatchesOffset.Value);
         }
     }
-    private static nint _IsWorkshopManagerToolOffset = -1;
+    private static readonly LazySchema _IsWorkshopManagerToolOffset = new(0xAC7DD6A29817DCD);
 
     public ref bool IsWorkshopManagerTool
     {
         get
         {
-            if (_IsWorkshopManagerToolOffset == -1) _IsWorkshopManagerToolOffset = Schema.GetOffset(0xAC7DD6A29817DCD);
-            return ref _Handle.AsRef<bool>(_IsWorkshopManagerToolOffset);
+            return ref _Handle.AsRef<bool>(_IsWorkshopManagerToolOffset.Value);
         }
     }
-    private static nint _IsWorkshopItemToolOffset = -1;
+    private static readonly LazySchema _IsWorkshopItemToolOffset = new(0xAC7DD6AC6F8273D);
 
     public ref bool IsWorkshopItemTool
     {
         get
         {
-            if (_IsWorkshopItemToolOffset == -1) _IsWorkshopItemToolOffset = Schema.GetOffset(0xAC7DD6AC6F8273D);
-            return ref _Handle.AsRef<bool>(_IsWorkshopItemToolOffset);
+            return ref _Handle.AsRef<bool>(_IsWorkshopItemToolOffset.Value);
         }
     }
-    private static nint _CanHighlightSubassetsOffset = -1;
+    private static readonly LazySchema _CanHighlightSubassetsOffset = new(0xAC7DD6AC53630FA);
 
     public ref bool CanHighlightSubassets
     {
         get
         {
-            if (_CanHighlightSubassetsOffset == -1) _CanHighlightSubassetsOffset = Schema.GetOffset(0xAC7DD6AC53630FA);
-            return ref _Handle.AsRef<bool>(_CanHighlightSubassetsOffset);
+            return ref _Handle.AsRef<bool>(_CanHighlightSubassetsOffset.Value);
         }
     }
-    private static nint _AssetTypesOffset = -1;
+    private static readonly LazySchema _AssetTypesOffset = new(0xAC7DD6A6C2AC4F0);
 
     public ref CUtlVector<CUtlString> AssetTypes
     {
         get
         {
-            if (_AssetTypesOffset == -1) _AssetTypesOffset = Schema.GetOffset(0xAC7DD6A6C2AC4F0);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_AssetTypesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_AssetTypesOffset.Value);
         }
     }
-    private static nint _LimitToModsOffset = -1;
+    private static readonly LazySchema _LimitToModsOffset = new(0xAC7DD6A7C371728);
 
     public ref CUtlVector<CUtlString> LimitToMods
     {
         get
         {
-            if (_LimitToModsOffset == -1) _LimitToModsOffset = Schema.GetOffset(0xAC7DD6A7C371728);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LimitToModsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LimitToModsOffset.Value);
         }
     }
-    private static nint _ExcludeFromModsOffset = -1;
+    private static readonly LazySchema _ExcludeFromModsOffset = new(0xAC7DD6A01089B94);
 
     public ref CUtlVector<CUtlString> ExcludeFromMods
     {
         get
         {
-            if (_ExcludeFromModsOffset == -1) _ExcludeFromModsOffset = Schema.GetOffset(0xAC7DD6A01089B94);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ExcludeFromModsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ExcludeFromModsOffset.Value);
         }
     }
 

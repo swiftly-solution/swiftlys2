@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,145 +17,132 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
 {
     public AimMatrixOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AttachmentOffset = -1;
+    private static readonly LazySchema _AttachmentOffset = new(0xE059B1E02C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
     {
         get
         {
-            if (_AttachmentOffset == -1) _AttachmentOffset = Schema.GetOffset(0xE059B1E02C5CA308);
             var instance = _AttachmentInstance ??= new CAnimAttachmentImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _DampingOffset = -1;
+    private static readonly LazySchema _DampingOffset = new(0xE059B1E015440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0xE059B1E015440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }
-    private static nint _PoseCacheHandlesOffset = -1;
+    private static readonly LazySchema _PoseCacheHandlesOffset = new(0xE059B1E0E7BA8E61);
     private SchemaClassFixedArray<CPoseHandle>? _PoseCacheHandlesInstance;
 
     public ISchemaClassFixedArray<CPoseHandle> PoseCacheHandles
     {
         get
         {
-            if (_PoseCacheHandlesOffset == -1) _PoseCacheHandlesOffset = Schema.GetOffset(0xE059B1E0E7BA8E61);
             var instance = _PoseCacheHandlesInstance ??= new SchemaClassFixedArray<CPoseHandle>(0, 0xE059B1E0E7BA8E61, 10, 4, 2);
-            instance.DangerousSetHandle(_Handle + _PoseCacheHandlesOffset);
+            instance.DangerousSetHandle(_Handle + _PoseCacheHandlesOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendModeOffset = -1;
+    private static readonly LazySchema _BlendModeOffset = new(0xE059B1E0DBED6224);
 
     public ref AimMatrixBlendMode BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0xE059B1E0DBED6224);
-            return ref _Handle.AsRef<AimMatrixBlendMode>(_BlendModeOffset);
+            return ref _Handle.AsRef<AimMatrixBlendMode>(_BlendModeOffset.Value);
         }
     }
-    private static nint _MaxYawAngleOffset = -1;
+    private static readonly LazySchema _MaxYawAngleOffset = new(0xE059B1E049BAD4B1);
 
     public ref float MaxYawAngle
     {
         get
         {
-            if (_MaxYawAngleOffset == -1) _MaxYawAngleOffset = Schema.GetOffset(0xE059B1E049BAD4B1);
-            return ref _Handle.AsRef<float>(_MaxYawAngleOffset);
+            return ref _Handle.AsRef<float>(_MaxYawAngleOffset.Value);
         }
     }
-    private static nint _MaxPitchAngleOffset = -1;
+    private static readonly LazySchema _MaxPitchAngleOffset = new(0xE059B1E0AE96A782);
 
     public ref float MaxPitchAngle
     {
         get
         {
-            if (_MaxPitchAngleOffset == -1) _MaxPitchAngleOffset = Schema.GetOffset(0xE059B1E0AE96A782);
-            return ref _Handle.AsRef<float>(_MaxPitchAngleOffset);
+            return ref _Handle.AsRef<float>(_MaxPitchAngleOffset.Value);
         }
     }
-    private static nint _SequenceMaxFrameOffset = -1;
+    private static readonly LazySchema _SequenceMaxFrameOffset = new(0xE059B1E05FD0AE0B);
 
     public ref int SequenceMaxFrame
     {
         get
         {
-            if (_SequenceMaxFrameOffset == -1) _SequenceMaxFrameOffset = Schema.GetOffset(0xE059B1E05FD0AE0B);
-            return ref _Handle.AsRef<int>(_SequenceMaxFrameOffset);
+            return ref _Handle.AsRef<int>(_SequenceMaxFrameOffset.Value);
         }
     }
-    private static nint _BoneMaskIndexOffset = -1;
+    private static readonly LazySchema _BoneMaskIndexOffset = new(0xE059B1E04871547D);
 
     public ref int BoneMaskIndex
     {
         get
         {
-            if (_BoneMaskIndexOffset == -1) _BoneMaskIndexOffset = Schema.GetOffset(0xE059B1E04871547D);
-            return ref _Handle.AsRef<int>(_BoneMaskIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneMaskIndexOffset.Value);
         }
     }
-    private static nint _TargetIsPositionOffset = -1;
+    private static readonly LazySchema _TargetIsPositionOffset = new(0xE059B1E014C34163);
 
     public ref bool TargetIsPosition
     {
         get
         {
-            if (_TargetIsPositionOffset == -1) _TargetIsPositionOffset = Schema.GetOffset(0xE059B1E014C34163);
-            return ref _Handle.AsRef<bool>(_TargetIsPositionOffset);
+            return ref _Handle.AsRef<bool>(_TargetIsPositionOffset.Value);
         }
     }
-    private static nint _UseBiasAndClampOffset = -1;
+    private static readonly LazySchema _UseBiasAndClampOffset = new(0xE059B1E0F71F7341);
 
     public ref bool UseBiasAndClamp
     {
         get
         {
-            if (_UseBiasAndClampOffset == -1) _UseBiasAndClampOffset = Schema.GetOffset(0xE059B1E0F71F7341);
-            return ref _Handle.AsRef<bool>(_UseBiasAndClampOffset);
+            return ref _Handle.AsRef<bool>(_UseBiasAndClampOffset.Value);
         }
     }
-    private static nint _BiasAndClampYawOffsetOffset = -1;
+    private static readonly LazySchema _BiasAndClampYawOffsetOffset = new(0xE059B1E07D3789F6);
 
     public ref float BiasAndClampYawOffset
     {
         get
         {
-            if (_BiasAndClampYawOffsetOffset == -1) _BiasAndClampYawOffsetOffset = Schema.GetOffset(0xE059B1E07D3789F6);
-            return ref _Handle.AsRef<float>(_BiasAndClampYawOffsetOffset);
+            return ref _Handle.AsRef<float>(_BiasAndClampYawOffsetOffset.Value);
         }
     }
-    private static nint _BiasAndClampPitchOffsetOffset = -1;
+    private static readonly LazySchema _BiasAndClampPitchOffsetOffset = new(0xE059B1E08421472F);
 
     public ref float BiasAndClampPitchOffset
     {
         get
         {
-            if (_BiasAndClampPitchOffsetOffset == -1) _BiasAndClampPitchOffsetOffset = Schema.GetOffset(0xE059B1E08421472F);
-            return ref _Handle.AsRef<float>(_BiasAndClampPitchOffsetOffset);
+            return ref _Handle.AsRef<float>(_BiasAndClampPitchOffsetOffset.Value);
         }
     }
-    private static nint _BiasAndClampBlendCurveOffset = -1;
+    private static readonly LazySchema _BiasAndClampBlendCurveOffset = new(0xE059B1E0D81016FE);
     private CBlendCurveImpl? _BiasAndClampBlendCurveInstance;
 
     public CBlendCurve BiasAndClampBlendCurve
     {
         get
         {
-            if (_BiasAndClampBlendCurveOffset == -1) _BiasAndClampBlendCurveOffset = Schema.GetOffset(0xE059B1E0D81016FE);
             var instance = _BiasAndClampBlendCurveInstance ??= new CBlendCurveImpl(0);
-            instance.DangerousSetHandle(_Handle + _BiasAndClampBlendCurveOffset);
+            instance.DangerousSetHandle(_Handle + _BiasAndClampBlendCurveOffset.Value);
             return instance;
         }
     }

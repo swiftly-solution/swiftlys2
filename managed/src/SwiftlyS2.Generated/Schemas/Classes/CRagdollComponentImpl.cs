@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
 {
     public CRagdollComponentImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListsOffset = -1;
+    private static readonly LazySchema _WeightListsOffset = new(0xB34E4860F50C4582);
 
     public ref CUtlVector<CAnimGraphDoc_RigidBodyWeightList> WeightLists
     {
         get
         {
-            if (_WeightListsOffset == -1) _WeightListsOffset = Schema.GetOffset(0xB34E4860F50C4582);
-            return ref _Handle.AsRef<CUtlVector<CAnimGraphDoc_RigidBodyWeightList>>(_WeightListsOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimGraphDoc_RigidBodyWeightList>>(_WeightListsOffset.Value);
         }
     }
-    private static nint _SpringFrequencyMinOffset = -1;
+    private static readonly LazySchema _SpringFrequencyMinOffset = new(0xB34E486037C769A4);
 
     public ref float SpringFrequencyMin
     {
         get
         {
-            if (_SpringFrequencyMinOffset == -1) _SpringFrequencyMinOffset = Schema.GetOffset(0xB34E486037C769A4);
-            return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset);
+            return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset.Value);
         }
     }
-    private static nint _SpringFrequencyMaxOffset = -1;
+    private static readonly LazySchema _SpringFrequencyMaxOffset = new(0xB34E486045DB0766);
 
     public ref float SpringFrequencyMax
     {
         get
         {
-            if (_SpringFrequencyMaxOffset == -1) _SpringFrequencyMaxOffset = Schema.GetOffset(0xB34E486045DB0766);
-            return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset);
+            return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset.Value);
         }
     }
-    private static nint _MaxStretchOffset = -1;
+    private static readonly LazySchema _MaxStretchOffset = new(0xB34E4860BCF894C4);
 
     public ref float MaxStretch
     {
         get
         {
-            if (_MaxStretchOffset == -1) _MaxStretchOffset = Schema.GetOffset(0xB34E4860BCF894C4);
-            return ref _Handle.AsRef<float>(_MaxStretchOffset);
+            return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static nint _SolidCollisionAtZeroWeightOffset = -1;
+    private static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xB34E486083AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {
         get
         {
-            if (_SolidCollisionAtZeroWeightOffset == -1) _SolidCollisionAtZeroWeightOffset = Schema.GetOffset(0xB34E486083AB44C3);
-            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset);
+            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset.Value);
         }
     }
 

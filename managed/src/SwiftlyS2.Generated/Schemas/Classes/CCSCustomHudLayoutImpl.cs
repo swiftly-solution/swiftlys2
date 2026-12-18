@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,82 +17,74 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
 {
     public CCSCustomHudLayoutImpl(nint handle) : base(handle) { }
 
-    private static nint _StrLayoutOffset = -1;
+    private static readonly LazySchema _StrLayoutOffset = new(0x8D6B5DA6F7FB9036);
 
     public string StrLayout
     {
         get
         {
-            if (_StrLayoutOffset == -1) _StrLayoutOffset = Schema.GetOffset(0x8D6B5DA6F7FB9036);
-            return Schema.GetString(_Handle.Read<nint>(_StrLayoutOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrLayoutOffset.Value));
         }
         set
         {
-            if (_StrLayoutOffset == -1) _StrLayoutOffset = Schema.GetOffset(0x8D6B5DA6F7FB9036);
-            Schema.SetString(_Handle, _StrLayoutOffset, value);
+            Schema.SetString(_Handle, _StrLayoutOffset.Value, value);
         }
     }
-    private static nint _ObservableOffset = -1;
+    private static readonly LazySchema _ObservableOffset = new(0x8D6B5DA6B19746C8);
 
     public ref bool Observable
     {
         get
         {
-            if (_ObservableOffset == -1) _ObservableOffset = Schema.GetOffset(0x8D6B5DA6B19746C8);
-            return ref _Handle.AsRef<bool>(_ObservableOffset);
+            return ref _Handle.AsRef<bool>(_ObservableOffset.Value);
         }
     }
-    private static nint _PlayerLayoutStatesOffset = -1;
+    private static readonly LazySchema _PlayerLayoutStatesOffset = new(0x8D6B5DA6A9304E98);
 
     public ref CUtlVector<CCSCustomHudLayoutState> PlayerLayoutStates
     {
         get
         {
-            if (_PlayerLayoutStatesOffset == -1) _PlayerLayoutStatesOffset = Schema.GetOffset(0x8D6B5DA6A9304E98);
-            return ref _Handle.AsRef<CUtlVector<CCSCustomHudLayoutState>>(_PlayerLayoutStatesOffset);
+            return ref _Handle.AsRef<CUtlVector<CCSCustomHudLayoutState>>(_PlayerLayoutStatesOffset.Value);
         }
     }
-    private static nint _GlobalLayoutStateOffset = -1;
+    private static readonly LazySchema _GlobalLayoutStateOffset = new(0x8D6B5DA66973065D);
     private CCSCustomHudLayoutStateImpl? _GlobalLayoutStateInstance;
 
     public CCSCustomHudLayoutState GlobalLayoutState
     {
         get
         {
-            if (_GlobalLayoutStateOffset == -1) _GlobalLayoutStateOffset = Schema.GetOffset(0x8D6B5DA66973065D);
             var instance = _GlobalLayoutStateInstance ??= new CCSCustomHudLayoutStateImpl(0);
-            instance.DangerousSetHandle(_Handle + _GlobalLayoutStateOffset);
+            instance.DangerousSetHandle(_Handle + _GlobalLayoutStateOffset.Value);
             return instance;
         }
     }
-    private static nint _PanelIdsOffset = -1;
+    private static readonly LazySchema _PanelIdsOffset = new(0x8D6B5DA6E1F230A9);
 
     public ref CUtlVector<CUtlString> PanelIds
     {
         get
         {
-            if (_PanelIdsOffset == -1) _PanelIdsOffset = Schema.GetOffset(0x8D6B5DA6E1F230A9);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PanelIdsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PanelIdsOffset.Value);
         }
     }
-    private static nint _ClassNamesOffset = -1;
+    private static readonly LazySchema _ClassNamesOffset = new(0x8D6B5DA6E822781D);
 
     public ref CUtlVector<CUtlString> ClassNames
     {
         get
         {
-            if (_ClassNamesOffset == -1) _ClassNamesOffset = Schema.GetOffset(0x8D6B5DA6E822781D);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ClassNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ClassNamesOffset.Value);
         }
     }
-    private static nint _DialogVariableNamesOffset = -1;
+    private static readonly LazySchema _DialogVariableNamesOffset = new(0x8D6B5DA6671A338B);
 
     public ref CUtlVector<CUtlString> DialogVariableNames
     {
         get
         {
-            if (_DialogVariableNamesOffset == -1) _DialogVariableNamesOffset = Schema.GetOffset(0x8D6B5DA6671A338B);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DialogVariableNamesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DialogVariableNamesOffset.Value);
         }
     }
 

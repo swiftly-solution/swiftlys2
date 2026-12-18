@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,45 +17,41 @@ internal partial class CEntityInstanceImpl : SchemaClass, CEntityInstance
 {
     public CEntityInstanceImpl(nint handle) : base(handle) { }
 
-    private static nint _PrivateVScriptsOffset = -1;
+    private static readonly LazySchema _PrivateVScriptsOffset = new(0xB6DD442EB087F3B2);
 
     public string PrivateVScripts
     {
         get
         {
-            if (_PrivateVScriptsOffset == -1) _PrivateVScriptsOffset = Schema.GetOffset(0xB6DD442EB087F3B2);
-            return Schema.GetString(_Handle.Read<nint>(_PrivateVScriptsOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PrivateVScriptsOffset.Value));
         }
         set
         {
-            if (_PrivateVScriptsOffset == -1) _PrivateVScriptsOffset = Schema.GetOffset(0xB6DD442EB087F3B2);
-            Schema.SetString(_Handle, _PrivateVScriptsOffset, value);
+            Schema.SetString(_Handle, _PrivateVScriptsOffset.Value, value);
         }
     }
-    private static nint _EntityOffset = -1;
+    private static readonly LazySchema _EntityOffset = new(0xB6DD442EA8A45978);
     private CEntityIdentityImpl? _EntityInstance;
 
     public CEntityIdentity? Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xB6DD442EA8A45978);
-            var ptr = _Handle.Read<nint>(_EntityOffset);
+            var ptr = _Handle.Read<nint>(_EntityOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _EntityInstance ??= new CEntityIdentityImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _CScriptComponentOffset = -1;
+    private static readonly LazySchema _CScriptComponentOffset = new(0xB6DD442E3F4202B4);
     private CScriptComponentImpl? _CScriptComponentInstance;
 
     public CScriptComponent? CScriptComponent
     {
         get
         {
-            if (_CScriptComponentOffset == -1) _CScriptComponentOffset = Schema.GetOffset(0xB6DD442E3F4202B4);
-            var ptr = _Handle.Read<nint>(_CScriptComponentOffset);
+            var ptr = _Handle.Read<nint>(_CScriptComponentOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _CScriptComponentInstance ??= new CScriptComponentImpl(0);
             instance.DangerousSetHandle(ptr);

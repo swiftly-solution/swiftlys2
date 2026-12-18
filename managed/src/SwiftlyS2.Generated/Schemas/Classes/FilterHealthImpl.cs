@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FilterHealthImpl : CBaseFilterImpl, FilterHealth
 {
     public FilterHealthImpl(nint handle) : base(handle) { }
 
-    private static nint _AdrenalineActiveOffset = -1;
+    private static readonly LazySchema _AdrenalineActiveOffset = new(0x4DD06C81671CFB30);
 
     public ref bool AdrenalineActive
     {
         get
         {
-            if (_AdrenalineActiveOffset == -1) _AdrenalineActiveOffset = Schema.GetOffset(0x4DD06C81671CFB30);
-            return ref _Handle.AsRef<bool>(_AdrenalineActiveOffset);
+            return ref _Handle.AsRef<bool>(_AdrenalineActiveOffset.Value);
         }
     }
-    private static nint _HealthMinOffset = -1;
+    private static readonly LazySchema _HealthMinOffset = new(0x4DD06C8117D5C166);
 
     public ref int HealthMin
     {
         get
         {
-            if (_HealthMinOffset == -1) _HealthMinOffset = Schema.GetOffset(0x4DD06C8117D5C166);
-            return ref _Handle.AsRef<int>(_HealthMinOffset);
+            return ref _Handle.AsRef<int>(_HealthMinOffset.Value);
         }
     }
-    private static nint _HealthMaxOffset = -1;
+    private static readonly LazySchema _HealthMaxOffset = new(0x4DD06C8129E96574);
 
     public ref int HealthMax
     {
         get
         {
-            if (_HealthMaxOffset == -1) _HealthMaxOffset = Schema.GetOffset(0x4DD06C8129E96574);
-            return ref _Handle.AsRef<int>(_HealthMaxOffset);
+            return ref _Handle.AsRef<int>(_HealthMaxOffset.Value);
         }
     }
 

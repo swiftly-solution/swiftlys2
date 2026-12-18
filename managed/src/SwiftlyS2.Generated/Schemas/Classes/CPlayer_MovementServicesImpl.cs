@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,193 +17,175 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CPlayer_MovementServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _ImpulseOffset = -1;
+    private static readonly LazySchema _ImpulseOffset = new(0xD5BDF2892107CA68);
 
     public ref int Impulse
     {
         get
         {
-            if (_ImpulseOffset == -1) _ImpulseOffset = Schema.GetOffset(0xD5BDF2892107CA68);
-            return ref _Handle.AsRef<int>(_ImpulseOffset);
+            return ref _Handle.AsRef<int>(_ImpulseOffset.Value);
         }
     }
-    private static nint _ButtonsOffset = -1;
+    private static readonly LazySchema _ButtonsOffset = new(0xD5BDF28998CCEF82);
     private CInButtonStateImpl? _ButtonsInstance;
 
     public CInButtonState Buttons
     {
         get
         {
-            if (_ButtonsOffset == -1) _ButtonsOffset = Schema.GetOffset(0xD5BDF28998CCEF82);
             var instance = _ButtonsInstance ??= new CInButtonStateImpl(0);
-            instance.DangerousSetHandle(_Handle + _ButtonsOffset);
+            instance.DangerousSetHandle(_Handle + _ButtonsOffset.Value);
             return instance;
         }
     }
-    private static nint _QueuedButtonDownMaskOffset = -1;
+    private static readonly LazySchema _QueuedButtonDownMaskOffset = new(0xD5BDF28939CFB260);
 
     public ref ulong QueuedButtonDownMask
     {
         get
         {
-            if (_QueuedButtonDownMaskOffset == -1) _QueuedButtonDownMaskOffset = Schema.GetOffset(0xD5BDF28939CFB260);
-            return ref _Handle.AsRef<ulong>(_QueuedButtonDownMaskOffset);
+            return ref _Handle.AsRef<ulong>(_QueuedButtonDownMaskOffset.Value);
         }
     }
-    private static nint _QueuedButtonChangeMaskOffset = -1;
+    private static readonly LazySchema _QueuedButtonChangeMaskOffset = new(0xD5BDF289FC832F1C);
 
     public ref ulong QueuedButtonChangeMask
     {
         get
         {
-            if (_QueuedButtonChangeMaskOffset == -1) _QueuedButtonChangeMaskOffset = Schema.GetOffset(0xD5BDF289FC832F1C);
-            return ref _Handle.AsRef<ulong>(_QueuedButtonChangeMaskOffset);
+            return ref _Handle.AsRef<ulong>(_QueuedButtonChangeMaskOffset.Value);
         }
     }
-    private static nint _ButtonDoublePressedOffset = -1;
+    private static readonly LazySchema _ButtonDoublePressedOffset = new(0xD5BDF289E6C8CA6E);
 
     public ref ulong ButtonDoublePressed
     {
         get
         {
-            if (_ButtonDoublePressedOffset == -1) _ButtonDoublePressedOffset = Schema.GetOffset(0xD5BDF289E6C8CA6E);
-            return ref _Handle.AsRef<ulong>(_ButtonDoublePressedOffset);
+            return ref _Handle.AsRef<ulong>(_ButtonDoublePressedOffset.Value);
         }
     }
-    private static nint _ButtonPressedCmdNumberOffset = -1;
+    private static readonly LazySchema _ButtonPressedCmdNumberOffset = new(0xD5BDF289A7854580);
     private SchemaFixedArray<uint>? _ButtonPressedCmdNumberInstance;
 
     public ISchemaFixedArray<uint> ButtonPressedCmdNumber
     {
         get
         {
-            if (_ButtonPressedCmdNumberOffset == -1) _ButtonPressedCmdNumberOffset = Schema.GetOffset(0xD5BDF289A7854580);
             var instance = _ButtonPressedCmdNumberInstance ??= new SchemaFixedArray<uint>(0, 0xD5BDF289A7854580, 64, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ButtonPressedCmdNumberOffset);
+            instance.DangerousSetHandle(_Handle + _ButtonPressedCmdNumberOffset.Value);
             return instance;
         }
     }
-    private static nint _LastCommandNumberProcessedOffset = -1;
+    private static readonly LazySchema _LastCommandNumberProcessedOffset = new(0xD5BDF2899927F73D);
 
     public ref uint LastCommandNumberProcessed
     {
         get
         {
-            if (_LastCommandNumberProcessedOffset == -1) _LastCommandNumberProcessedOffset = Schema.GetOffset(0xD5BDF2899927F73D);
-            return ref _Handle.AsRef<uint>(_LastCommandNumberProcessedOffset);
+            return ref _Handle.AsRef<uint>(_LastCommandNumberProcessedOffset.Value);
         }
     }
-    private static nint _ToggleButtonDownMaskOffset = -1;
+    private static readonly LazySchema _ToggleButtonDownMaskOffset = new(0xD5BDF28907E86F99);
 
     public ref ulong ToggleButtonDownMask
     {
         get
         {
-            if (_ToggleButtonDownMaskOffset == -1) _ToggleButtonDownMaskOffset = Schema.GetOffset(0xD5BDF28907E86F99);
-            return ref _Handle.AsRef<ulong>(_ToggleButtonDownMaskOffset);
+            return ref _Handle.AsRef<ulong>(_ToggleButtonDownMaskOffset.Value);
         }
     }
-    private static nint _CmdForwardMoveOffset = -1;
+    private static readonly LazySchema _CmdForwardMoveOffset = new(0xD5BDF2893976C40F);
 
     public ref float CmdForwardMove
     {
         get
         {
-            if (_CmdForwardMoveOffset == -1) _CmdForwardMoveOffset = Schema.GetOffset(0xD5BDF2893976C40F);
-            return ref _Handle.AsRef<float>(_CmdForwardMoveOffset);
+            return ref _Handle.AsRef<float>(_CmdForwardMoveOffset.Value);
         }
     }
-    private static nint _CmdLeftMoveOffset = -1;
+    private static readonly LazySchema _CmdLeftMoveOffset = new(0xD5BDF289B20FCC65);
 
     public ref float CmdLeftMove
     {
         get
         {
-            if (_CmdLeftMoveOffset == -1) _CmdLeftMoveOffset = Schema.GetOffset(0xD5BDF289B20FCC65);
-            return ref _Handle.AsRef<float>(_CmdLeftMoveOffset);
+            return ref _Handle.AsRef<float>(_CmdLeftMoveOffset.Value);
         }
     }
-    private static nint _CmdUpMoveOffset = -1;
+    private static readonly LazySchema _CmdUpMoveOffset = new(0xD5BDF289FD400A25);
 
     public ref float CmdUpMove
     {
         get
         {
-            if (_CmdUpMoveOffset == -1) _CmdUpMoveOffset = Schema.GetOffset(0xD5BDF289FD400A25);
-            return ref _Handle.AsRef<float>(_CmdUpMoveOffset);
+            return ref _Handle.AsRef<float>(_CmdUpMoveOffset.Value);
         }
     }
-    private static nint _MaxspeedOffset = -1;
+    private static readonly LazySchema _MaxspeedOffset = new(0xD5BDF289468F90F2);
 
     public ref float Maxspeed
     {
         get
         {
-            if (_MaxspeedOffset == -1) _MaxspeedOffset = Schema.GetOffset(0xD5BDF289468F90F2);
-            return ref _Handle.AsRef<float>(_MaxspeedOffset);
+            return ref _Handle.AsRef<float>(_MaxspeedOffset.Value);
         }
     }
-    private static nint _ForceSubtickMoveWhenOffset = -1;
+    private static readonly LazySchema _ForceSubtickMoveWhenOffset = new(0xD5BDF28999115A07);
     private SchemaFixedArray<float>? _ForceSubtickMoveWhenInstance;
 
     public ISchemaFixedArray<float> ForceSubtickMoveWhen
     {
         get
         {
-            if (_ForceSubtickMoveWhenOffset == -1) _ForceSubtickMoveWhenOffset = Schema.GetOffset(0xD5BDF28999115A07);
             var instance = _ForceSubtickMoveWhenInstance ??= new SchemaFixedArray<float>(0, 0xD5BDF28999115A07, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ForceSubtickMoveWhenOffset);
+            instance.DangerousSetHandle(_Handle + _ForceSubtickMoveWhenOffset.Value);
             return instance;
         }
     }
-    private static nint _ForwardMoveOffset = -1;
+    private static readonly LazySchema _ForwardMoveOffset = new(0xD5BDF289806C78A9);
 
     public ref float ForwardMove
     {
         get
         {
-            if (_ForwardMoveOffset == -1) _ForwardMoveOffset = Schema.GetOffset(0xD5BDF289806C78A9);
-            return ref _Handle.AsRef<float>(_ForwardMoveOffset);
+            return ref _Handle.AsRef<float>(_ForwardMoveOffset.Value);
         }
     }
-    private static nint _LeftMoveOffset = -1;
+    private static readonly LazySchema _LeftMoveOffset = new(0xD5BDF289C4CF0D13);
 
     public ref float LeftMove
     {
         get
         {
-            if (_LeftMoveOffset == -1) _LeftMoveOffset = Schema.GetOffset(0xD5BDF289C4CF0D13);
-            return ref _Handle.AsRef<float>(_LeftMoveOffset);
+            return ref _Handle.AsRef<float>(_LeftMoveOffset.Value);
         }
     }
-    private static nint _UpMoveOffset = -1;
+    private static readonly LazySchema _UpMoveOffset = new(0xD5BDF289B1E2D2B7);
 
     public ref float UpMove
     {
         get
         {
-            if (_UpMoveOffset == -1) _UpMoveOffset = Schema.GetOffset(0xD5BDF289B1E2D2B7);
-            return ref _Handle.AsRef<float>(_UpMoveOffset);
+            return ref _Handle.AsRef<float>(_UpMoveOffset.Value);
         }
     }
-    private static nint _LastMovementImpulsesOffset = -1;
+    private static readonly LazySchema _LastMovementImpulsesOffset = new(0xD5BDF2890B87214C);
 
     public ref Vector LastMovementImpulses
     {
         get
         {
-            if (_LastMovementImpulsesOffset == -1) _LastMovementImpulsesOffset = Schema.GetOffset(0xD5BDF2890B87214C);
-            return ref _Handle.AsRef<Vector>(_LastMovementImpulsesOffset);
+            return ref _Handle.AsRef<Vector>(_LastMovementImpulsesOffset.Value);
         }
     }
-    private static nint _OldViewAnglesOffset = -1;
+    private static readonly LazySchema _OldViewAnglesOffset = new(0xD5BDF28935A27A27);
 
     public ref QAngle OldViewAngles
     {
         get
         {
-            if (_OldViewAnglesOffset == -1) _OldViewAnglesOffset = Schema.GetOffset(0xD5BDF28935A27A27);
-            return ref _Handle.AsRef<QAngle>(_OldViewAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_OldViewAnglesOffset.Value);
         }
     }
 

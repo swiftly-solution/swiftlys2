@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class RnCapsuleDesc_tImpl : RnShapeDesc_tImpl, RnCapsuleDesc_t
 {
     public RnCapsuleDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CapsuleOffset = -1;
+    private static readonly LazySchema _CapsuleOffset = new(0x842345E29A32484C);
     private RnCapsule_tImpl? _CapsuleInstance;
 
     public RnCapsule_t Capsule
     {
         get
         {
-            if (_CapsuleOffset == -1) _CapsuleOffset = Schema.GetOffset(0x842345E29A32484C);
             var instance = _CapsuleInstance ??= new RnCapsule_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _CapsuleOffset);
+            instance.DangerousSetHandle(_Handle + _CapsuleOffset.Value);
             return instance;
         }
     }

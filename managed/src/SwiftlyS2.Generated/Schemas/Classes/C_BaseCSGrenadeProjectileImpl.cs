@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,173 +17,157 @@ internal partial class C_BaseCSGrenadeProjectileImpl : C_BaseGrenadeImpl, C_Base
 {
     public C_BaseCSGrenadeProjectileImpl(nint handle) : base(handle) { }
 
-    private static nint _InitialPositionOffset = -1;
+    private static readonly LazySchema _InitialPositionOffset = new(0x534181257E9CA9C4);
 
     public ref Vector InitialPosition
     {
         get
         {
-            if (_InitialPositionOffset == -1) _InitialPositionOffset = Schema.GetOffset(0x534181257E9CA9C4);
-            return ref _Handle.AsRef<Vector>(_InitialPositionOffset);
+            return ref _Handle.AsRef<Vector>(_InitialPositionOffset.Value);
         }
     }
-    private static nint _InitialVelocityOffset = -1;
+    private static readonly LazySchema _InitialVelocityOffset = new(0x534181257C20BD90);
 
     public ref Vector InitialVelocity
     {
         get
         {
-            if (_InitialVelocityOffset == -1) _InitialVelocityOffset = Schema.GetOffset(0x534181257C20BD90);
-            return ref _Handle.AsRef<Vector>(_InitialVelocityOffset);
+            return ref _Handle.AsRef<Vector>(_InitialVelocityOffset.Value);
         }
     }
-    private static nint _BouncesOffset = -1;
+    private static readonly LazySchema _BouncesOffset = new(0x534181256B81EBCE);
 
     public ref int Bounces
     {
         get
         {
-            if (_BouncesOffset == -1) _BouncesOffset = Schema.GetOffset(0x534181256B81EBCE);
-            return ref _Handle.AsRef<int>(_BouncesOffset);
+            return ref _Handle.AsRef<int>(_BouncesOffset.Value);
         }
     }
-    private static nint _ExplodeEffectIndexOffset = -1;
+    private static readonly LazySchema _ExplodeEffectIndexOffset = new(0x53418125178B5975);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ExplodeEffectIndex
     {
         get
         {
-            if (_ExplodeEffectIndexOffset == -1) _ExplodeEffectIndexOffset = Schema.GetOffset(0x53418125178B5975);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ExplodeEffectIndexOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ExplodeEffectIndexOffset.Value);
         }
     }
-    private static nint _ExplodeEffectTickBeginOffset = -1;
+    private static readonly LazySchema _ExplodeEffectTickBeginOffset = new(0x534181252F04F603);
 
     public ref int ExplodeEffectTickBegin
     {
         get
         {
-            if (_ExplodeEffectTickBeginOffset == -1) _ExplodeEffectTickBeginOffset = Schema.GetOffset(0x534181252F04F603);
-            return ref _Handle.AsRef<int>(_ExplodeEffectTickBeginOffset);
+            return ref _Handle.AsRef<int>(_ExplodeEffectTickBeginOffset.Value);
         }
     }
-    private static nint _ExplodeEffectOriginOffset = -1;
+    private static readonly LazySchema _ExplodeEffectOriginOffset = new(0x53418125AA7B4525);
 
     public ref Vector ExplodeEffectOrigin
     {
         get
         {
-            if (_ExplodeEffectOriginOffset == -1) _ExplodeEffectOriginOffset = Schema.GetOffset(0x53418125AA7B4525);
-            return ref _Handle.AsRef<Vector>(_ExplodeEffectOriginOffset);
+            return ref _Handle.AsRef<Vector>(_ExplodeEffectOriginOffset.Value);
         }
     }
-    private static nint _SpawnTimeOffset = -1;
+    private static readonly LazySchema _SpawnTimeOffset = new(0x534181259596A16B);
     private GameTime_tImpl? _SpawnTimeInstance;
 
     public GameTime_t SpawnTime
     {
         get
         {
-            if (_SpawnTimeOffset == -1) _SpawnTimeOffset = Schema.GetOffset(0x534181259596A16B);
             var instance = _SpawnTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SpawnTimeOffset);
+            instance.DangerousSetHandle(_Handle + _SpawnTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _LastTrailLinePosOffset = -1;
+    private static readonly LazySchema _LastTrailLinePosOffset = new(0x534181259BB28D41);
 
     public ref Vector LastTrailLinePos
     {
         get
         {
-            if (_LastTrailLinePosOffset == -1) _LastTrailLinePosOffset = Schema.GetOffset(0x534181259BB28D41);
-            return ref _Handle.AsRef<Vector>(_LastTrailLinePosOffset);
+            return ref _Handle.AsRef<Vector>(_LastTrailLinePosOffset.Value);
         }
     }
-    private static nint _NextTrailLineTimeOffset = -1;
+    private static readonly LazySchema _NextTrailLineTimeOffset = new(0x53418125D607EB11);
     private GameTime_tImpl? _NextTrailLineTimeInstance;
 
     public GameTime_t NextTrailLineTime
     {
         get
         {
-            if (_NextTrailLineTimeOffset == -1) _NextTrailLineTimeOffset = Schema.GetOffset(0x53418125D607EB11);
             var instance = _NextTrailLineTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextTrailLineTimeOffset);
+            instance.DangerousSetHandle(_Handle + _NextTrailLineTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _ExplodeEffectBeganOffset = -1;
+    private static readonly LazySchema _ExplodeEffectBeganOffset = new(0x53418125D091AEF4);
 
     public ref bool ExplodeEffectBegan
     {
         get
         {
-            if (_ExplodeEffectBeganOffset == -1) _ExplodeEffectBeganOffset = Schema.GetOffset(0x53418125D091AEF4);
-            return ref _Handle.AsRef<bool>(_ExplodeEffectBeganOffset);
+            return ref _Handle.AsRef<bool>(_ExplodeEffectBeganOffset.Value);
         }
     }
-    private static nint _CanCreateGrenadeTrailOffset = -1;
+    private static readonly LazySchema _CanCreateGrenadeTrailOffset = new(0x53418125F67B3413);
 
     public ref bool CanCreateGrenadeTrail
     {
         get
         {
-            if (_CanCreateGrenadeTrailOffset == -1) _CanCreateGrenadeTrailOffset = Schema.GetOffset(0x53418125F67B3413);
-            return ref _Handle.AsRef<bool>(_CanCreateGrenadeTrailOffset);
+            return ref _Handle.AsRef<bool>(_CanCreateGrenadeTrailOffset.Value);
         }
     }
-    private static nint _SnapshotTrajectoryEffectIndexOffset = -1;
+    private static readonly LazySchema _SnapshotTrajectoryEffectIndexOffset = new(0x5341812511DF0B33);
     private ParticleIndex_tImpl? _SnapshotTrajectoryEffectIndexInstance;
 
     public ParticleIndex_t SnapshotTrajectoryEffectIndex
     {
         get
         {
-            if (_SnapshotTrajectoryEffectIndexOffset == -1) _SnapshotTrajectoryEffectIndexOffset = Schema.GetOffset(0x5341812511DF0B33);
             var instance = _SnapshotTrajectoryEffectIndexInstance ??= new ParticleIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SnapshotTrajectoryEffectIndexOffset);
+            instance.DangerousSetHandle(_Handle + _SnapshotTrajectoryEffectIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _SnapshotTrajectoryParticleSnapshotOffset = -1;
+    private static readonly LazySchema _SnapshotTrajectoryParticleSnapshotOffset = new(0x534181252531B274);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> SnapshotTrajectoryParticleSnapshot
     {
         get
         {
-            if (_SnapshotTrajectoryParticleSnapshotOffset == -1) _SnapshotTrajectoryParticleSnapshotOffset = Schema.GetOffset(0x534181252531B274);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_SnapshotTrajectoryParticleSnapshotOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_SnapshotTrajectoryParticleSnapshotOffset.Value);
         }
     }
-    private static nint _TrajectoryTrailPointsOffset = -1;
+    private static readonly LazySchema _TrajectoryTrailPointsOffset = new(0x534181250D987574);
 
     public ref CUtlVector<Vector> TrajectoryTrailPoints
     {
         get
         {
-            if (_TrajectoryTrailPointsOffset == -1) _TrajectoryTrailPointsOffset = Schema.GetOffset(0x534181250D987574);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_TrajectoryTrailPointsOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_TrajectoryTrailPointsOffset.Value);
         }
     }
-    private static nint _TrajectoryTrailPointCreationTimesOffset = -1;
+    private static readonly LazySchema _TrajectoryTrailPointCreationTimesOffset = new(0x534181251D8375FC);
 
     public ref CUtlVector<float> TrajectoryTrailPointCreationTimes
     {
         get
         {
-            if (_TrajectoryTrailPointCreationTimesOffset == -1) _TrajectoryTrailPointCreationTimesOffset = Schema.GetOffset(0x534181251D8375FC);
-            return ref _Handle.AsRef<CUtlVector<float>>(_TrajectoryTrailPointCreationTimesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_TrajectoryTrailPointCreationTimesOffset.Value);
         }
     }
-    private static nint _TrajectoryTrailEffectCreationTimeOffset = -1;
+    private static readonly LazySchema _TrajectoryTrailEffectCreationTimeOffset = new(0x53418125B45D3D0F);
 
     public ref float TrajectoryTrailEffectCreationTime
     {
         get
         {
-            if (_TrajectoryTrailEffectCreationTimeOffset == -1) _TrajectoryTrailEffectCreationTimeOffset = Schema.GetOffset(0x53418125B45D3D0F);
-            return ref _Handle.AsRef<float>(_TrajectoryTrailEffectCreationTimeOffset);
+            return ref _Handle.AsRef<float>(_TrajectoryTrailEffectCreationTimeOffset.Value);
         }
     }
 

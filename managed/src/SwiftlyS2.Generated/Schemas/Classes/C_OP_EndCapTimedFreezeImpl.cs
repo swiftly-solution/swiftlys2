@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_OP_EndCapTimedFreezeImpl : CParticleFunctionOperatorImp
 {
     public C_OP_EndCapTimedFreezeImpl(nint handle) : base(handle) { }
 
-    private static nint _FreezeTimeOffset = -1;
+    private static readonly LazySchema _FreezeTimeOffset = new(0xE8E243ACEAB1B29);
     private CParticleCollectionFloatInputImpl? _FreezeTimeInstance;
 
     public CParticleCollectionFloatInput FreezeTime
     {
         get
         {
-            if (_FreezeTimeOffset == -1) _FreezeTimeOffset = Schema.GetOffset(0xE8E243ACEAB1B29);
             var instance = _FreezeTimeInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FreezeTimeOffset);
+            instance.DangerousSetHandle(_Handle + _FreezeTimeOffset.Value);
             return instance;
         }
     }

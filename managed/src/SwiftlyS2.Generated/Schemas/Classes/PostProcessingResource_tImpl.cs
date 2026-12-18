@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,171 +17,156 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
 {
     public PostProcessingResource_tImpl(nint handle) : base(handle) { }
 
-    private static nint _HasTonemapParamsOffset = -1;
+    private static readonly LazySchema _HasTonemapParamsOffset = new(0x81127543E6A6D70D);
 
     public ref bool HasTonemapParams
     {
         get
         {
-            if (_HasTonemapParamsOffset == -1) _HasTonemapParamsOffset = Schema.GetOffset(0x81127543E6A6D70D);
-            return ref _Handle.AsRef<bool>(_HasTonemapParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasTonemapParamsOffset.Value);
         }
     }
-    private static nint _ToneMapParamsOffset = -1;
+    private static readonly LazySchema _ToneMapParamsOffset = new(0x811275437AD3669B);
     private PostProcessingTonemapParameters_tImpl? _ToneMapParamsInstance;
 
     public PostProcessingTonemapParameters_t ToneMapParams
     {
         get
         {
-            if (_ToneMapParamsOffset == -1) _ToneMapParamsOffset = Schema.GetOffset(0x811275437AD3669B);
             var instance = _ToneMapParamsInstance ??= new PostProcessingTonemapParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ToneMapParamsOffset);
+            instance.DangerousSetHandle(_Handle + _ToneMapParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _HasBloomParamsOffset = -1;
+    private static readonly LazySchema _HasBloomParamsOffset = new(0x81127543754C1410);
 
     public ref bool HasBloomParams
     {
         get
         {
-            if (_HasBloomParamsOffset == -1) _HasBloomParamsOffset = Schema.GetOffset(0x81127543754C1410);
-            return ref _Handle.AsRef<bool>(_HasBloomParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasBloomParamsOffset.Value);
         }
     }
-    private static nint _BloomParamsOffset = -1;
+    private static readonly LazySchema _BloomParamsOffset = new(0x81127543CEC3092A);
     private PostProcessingBloomParameters_tImpl? _BloomParamsInstance;
 
     public PostProcessingBloomParameters_t BloomParams
     {
         get
         {
-            if (_BloomParamsOffset == -1) _BloomParamsOffset = Schema.GetOffset(0x81127543CEC3092A);
             var instance = _BloomParamsInstance ??= new PostProcessingBloomParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BloomParamsOffset);
+            instance.DangerousSetHandle(_Handle + _BloomParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _HasVignetteParamsOffset = -1;
+    private static readonly LazySchema _HasVignetteParamsOffset = new(0x81127543593E9813);
 
     public ref bool HasVignetteParams
     {
         get
         {
-            if (_HasVignetteParamsOffset == -1) _HasVignetteParamsOffset = Schema.GetOffset(0x81127543593E9813);
-            return ref _Handle.AsRef<bool>(_HasVignetteParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasVignetteParamsOffset.Value);
         }
     }
-    private static nint _VignetteParamsOffset = -1;
+    private static readonly LazySchema _VignetteParamsOffset = new(0x81127543FBBFC5B9);
     private PostProcessingVignetteParameters_tImpl? _VignetteParamsInstance;
 
     public PostProcessingVignetteParameters_t VignetteParams
     {
         get
         {
-            if (_VignetteParamsOffset == -1) _VignetteParamsOffset = Schema.GetOffset(0x81127543FBBFC5B9);
             var instance = _VignetteParamsInstance ??= new PostProcessingVignetteParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _VignetteParamsOffset);
+            instance.DangerousSetHandle(_Handle + _VignetteParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _HasLocalContrastParamsOffset = -1;
+    private static readonly LazySchema _HasLocalContrastParamsOffset = new(0x81127543247F8B76);
 
     public ref bool HasLocalContrastParams
     {
         get
         {
-            if (_HasLocalContrastParamsOffset == -1) _HasLocalContrastParamsOffset = Schema.GetOffset(0x81127543247F8B76);
-            return ref _Handle.AsRef<bool>(_HasLocalContrastParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasLocalContrastParamsOffset.Value);
         }
     }
-    private static nint _LocalConstrastParamsOffset = -1;
+    private static readonly LazySchema _LocalConstrastParamsOffset = new(0x811275437AB7080F);
     private PostProcessingLocalContrastParameters_tImpl? _LocalConstrastParamsInstance;
 
     public PostProcessingLocalContrastParameters_t LocalConstrastParams
     {
         get
         {
-            if (_LocalConstrastParamsOffset == -1) _LocalConstrastParamsOffset = Schema.GetOffset(0x811275437AB7080F);
             var instance = _LocalConstrastParamsInstance ??= new PostProcessingLocalContrastParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalConstrastParamsOffset);
+            instance.DangerousSetHandle(_Handle + _LocalConstrastParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorCorrectionVolumeDimOffset = -1;
+    private static readonly LazySchema _ColorCorrectionVolumeDimOffset = new(0x81127543BF8A2F78);
 
     public ref int ColorCorrectionVolumeDim
     {
         get
         {
-            if (_ColorCorrectionVolumeDimOffset == -1) _ColorCorrectionVolumeDimOffset = Schema.GetOffset(0x81127543BF8A2F78);
-            return ref _Handle.AsRef<int>(_ColorCorrectionVolumeDimOffset);
+            return ref _Handle.AsRef<int>(_ColorCorrectionVolumeDimOffset.Value);
         }
     }
-    private static nint _ColorCorrectionVolumeDataOffset = -1;
+    private static readonly LazySchema _ColorCorrectionVolumeDataOffset = new(0x81127543211CF8FA);
 
     public ref CUtlBinaryBlock ColorCorrectionVolumeData
     {
         get
         {
-            if (_ColorCorrectionVolumeDataOffset == -1) _ColorCorrectionVolumeDataOffset = Schema.GetOffset(0x81127543211CF8FA);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_ColorCorrectionVolumeDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_ColorCorrectionVolumeDataOffset.Value);
         }
     }
-    private static nint _HasColorCorrectionOffset = -1;
+    private static readonly LazySchema _HasColorCorrectionOffset = new(0x811275434EDD24C6);
 
     public ref bool HasColorCorrection
     {
         get
         {
-            if (_HasColorCorrectionOffset == -1) _HasColorCorrectionOffset = Schema.GetOffset(0x811275434EDD24C6);
-            return ref _Handle.AsRef<bool>(_HasColorCorrectionOffset);
+            return ref _Handle.AsRef<bool>(_HasColorCorrectionOffset.Value);
         }
     }
-    private static nint _HasFogScatteringParamsOffset = -1;
+    private static readonly LazySchema _HasFogScatteringParamsOffset = new(0x81127543EBB4887D);
 
     public ref bool HasFogScatteringParams
     {
         get
         {
-            if (_HasFogScatteringParamsOffset == -1) _HasFogScatteringParamsOffset = Schema.GetOffset(0x81127543EBB4887D);
-            return ref _Handle.AsRef<bool>(_HasFogScatteringParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasFogScatteringParamsOffset.Value);
         }
     }
-    private static nint _FogScatteringParamsOffset = -1;
+    private static readonly LazySchema _FogScatteringParamsOffset = new(0x8112754373861903);
     private PostProcessingFogScatteringParameters_tImpl? _FogScatteringParamsInstance;
 
     public PostProcessingFogScatteringParameters_t FogScatteringParams
     {
         get
         {
-            if (_FogScatteringParamsOffset == -1) _FogScatteringParamsOffset = Schema.GetOffset(0x8112754373861903);
             var instance = _FogScatteringParamsInstance ??= new PostProcessingFogScatteringParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FogScatteringParamsOffset);
+            instance.DangerousSetHandle(_Handle + _FogScatteringParamsOffset.Value);
             return instance;
         }
     }
-    private static nint _HasLocalExposureParamsOffset = -1;
+    private static readonly LazySchema _HasLocalExposureParamsOffset = new(0x81127543713ED0F1);
 
     public ref bool HasLocalExposureParams
     {
         get
         {
-            if (_HasLocalExposureParamsOffset == -1) _HasLocalExposureParamsOffset = Schema.GetOffset(0x81127543713ED0F1);
-            return ref _Handle.AsRef<bool>(_HasLocalExposureParamsOffset);
+            return ref _Handle.AsRef<bool>(_HasLocalExposureParamsOffset.Value);
         }
     }
-    private static nint _LocalExposureParamsOffset = -1;
+    private static readonly LazySchema _LocalExposureParamsOffset = new(0x81127543A03A73BB);
     private PostProcessingLocalExposureParameters_tImpl? _LocalExposureParamsInstance;
 
     public PostProcessingLocalExposureParameters_t LocalExposureParams
     {
         get
         {
-            if (_LocalExposureParamsOffset == -1) _LocalExposureParamsOffset = Schema.GetOffset(0x81127543A03A73BB);
             var instance = _LocalExposureParamsInstance ??= new PostProcessingLocalExposureParameters_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LocalExposureParamsOffset);
+            instance.DangerousSetHandle(_Handle + _LocalExposureParamsOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CMapSharedEnvironmentImpl : CLogicalEntityImpl, CMapShare
 {
     public CMapSharedEnvironmentImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetMapNameOffset = -1;
+    private static readonly LazySchema _TargetMapNameOffset = new(0xDA50C2DE129742FD);
 
     public string TargetMapName
     {
         get
         {
-            if (_TargetMapNameOffset == -1) _TargetMapNameOffset = Schema.GetOffset(0xDA50C2DE129742FD);
-            return Schema.GetString(_Handle.Read<nint>(_TargetMapNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetMapNameOffset.Value));
         }
         set
         {
-            if (_TargetMapNameOffset == -1) _TargetMapNameOffset = Schema.GetOffset(0xDA50C2DE129742FD);
-            Schema.SetString(_Handle, _TargetMapNameOffset, value);
+            Schema.SetString(_Handle, _TargetMapNameOffset.Value, value);
         }
     }
 

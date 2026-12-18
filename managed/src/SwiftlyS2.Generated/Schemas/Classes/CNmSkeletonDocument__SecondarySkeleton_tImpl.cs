@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CNmSkeletonDocument__SecondarySkeleton_tImpl : SchemaClas
 {
     public CNmSkeletonDocument__SecondarySkeleton_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SkeletonOffset = -1;
+    private static readonly LazySchema _SkeletonOffset = new(0xEEFE71E77F030E);
 
     public string Skeleton
     {
         get
         {
-            if (_SkeletonOffset == -1) _SkeletonOffset = Schema.GetOffset(0xEEFE71E77F030E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SkeletonOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SkeletonOffset.Value));
         }
         set
         {
-            if (_SkeletonOffset == -1) _SkeletonOffset = Schema.GetOffset(0xEEFE71E77F030E);
-            Schema.SetCUtlString(_Handle, _SkeletonOffset, value);
+            Schema.SetCUtlString(_Handle, _SkeletonOffset.Value, value);
         }
     }
-    private static nint _AttachToBoneIDOffset = -1;
+    private static readonly LazySchema _AttachToBoneIDOffset = new(0xEEFE71B2F06B3A);
 
     public ref CGlobalSymbol AttachToBoneID
     {
         get
         {
-            if (_AttachToBoneIDOffset == -1) _AttachToBoneIDOffset = Schema.GetOffset(0xEEFE71B2F06B3A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AttachToBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AttachToBoneIDOffset.Value);
         }
     }
 

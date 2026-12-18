@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,116 +17,106 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
 {
     public CTargetSelectorUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _AngleModeOffset = -1;
+    private static readonly LazySchema _AngleModeOffset = new(0x37AB6CCBD21DC8BC);
 
     public ref TargetSelectorAngleMode_t AngleMode
     {
         get
         {
-            if (_AngleModeOffset == -1) _AngleModeOffset = Schema.GetOffset(0x37AB6CCBD21DC8BC);
-            return ref _Handle.AsRef<TargetSelectorAngleMode_t>(_AngleModeOffset);
+            return ref _Handle.AsRef<TargetSelectorAngleMode_t>(_AngleModeOffset.Value);
         }
     }
-    private static nint _ChildrenOffset = -1;
+    private static readonly LazySchema _ChildrenOffset = new(0x37AB6CCB7415FA72);
 
     public ref CUtlVector<CAnimUpdateNodeRef> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x37AB6CCB7415FA72);
-            return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset.Value);
         }
     }
-    private static nint _TargetPositionOffset = -1;
+    private static readonly LazySchema _TargetPositionOffset = new(0x37AB6CCBD1F40125);
     private CAnimParamHandleImpl? _TargetPositionInstance;
 
     public CAnimParamHandle TargetPosition
     {
         get
         {
-            if (_TargetPositionOffset == -1) _TargetPositionOffset = Schema.GetOffset(0x37AB6CCBD1F40125);
             var instance = _TargetPositionInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetPositionOffset);
+            instance.DangerousSetHandle(_Handle + _TargetPositionOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetFacePositionParameterOffset = -1;
+    private static readonly LazySchema _TargetFacePositionParameterOffset = new(0x37AB6CCB1102D56F);
     private CAnimParamHandleImpl? _TargetFacePositionParameterInstance;
 
     public CAnimParamHandle TargetFacePositionParameter
     {
         get
         {
-            if (_TargetFacePositionParameterOffset == -1) _TargetFacePositionParameterOffset = Schema.GetOffset(0x37AB6CCB1102D56F);
             var instance = _TargetFacePositionParameterInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetFacePositionParameterOffset);
+            instance.DangerousSetHandle(_Handle + _TargetFacePositionParameterOffset.Value);
             return instance;
         }
     }
-    private static nint _MoveHeadingParameterOffset = -1;
+    private static readonly LazySchema _MoveHeadingParameterOffset = new(0x37AB6CCB3A7267CF);
     private CAnimParamHandleImpl? _MoveHeadingParameterInstance;
 
     public CAnimParamHandle MoveHeadingParameter
     {
         get
         {
-            if (_MoveHeadingParameterOffset == -1) _MoveHeadingParameterOffset = Schema.GetOffset(0x37AB6CCB3A7267CF);
             var instance = _MoveHeadingParameterInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _MoveHeadingParameterOffset);
+            instance.DangerousSetHandle(_Handle + _MoveHeadingParameterOffset.Value);
             return instance;
         }
     }
-    private static nint _DesiredMoveHeadingParameterOffset = -1;
+    private static readonly LazySchema _DesiredMoveHeadingParameterOffset = new(0x37AB6CCBC6298DFB);
     private CAnimParamHandleImpl? _DesiredMoveHeadingParameterInstance;
 
     public CAnimParamHandle DesiredMoveHeadingParameter
     {
         get
         {
-            if (_DesiredMoveHeadingParameterOffset == -1) _DesiredMoveHeadingParameterOffset = Schema.GetOffset(0x37AB6CCBC6298DFB);
             var instance = _DesiredMoveHeadingParameterInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _DesiredMoveHeadingParameterOffset);
+            instance.DangerousSetHandle(_Handle + _DesiredMoveHeadingParameterOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetPositionIsWorldSpaceOffset = -1;
+    private static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0x37AB6CCBABCF9ECD);
 
     public ref bool TargetPositionIsWorldSpace
     {
         get
         {
-            if (_TargetPositionIsWorldSpaceOffset == -1) _TargetPositionIsWorldSpaceOffset = Schema.GetOffset(0x37AB6CCBABCF9ECD);
-            return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset.Value);
         }
     }
-    private static nint _TargetFacePositionIsWorldSpaceOffset = -1;
+    private static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0x37AB6CCB504B4258);
 
     public ref bool TargetFacePositionIsWorldSpace
     {
         get
         {
-            if (_TargetFacePositionIsWorldSpaceOffset == -1) _TargetFacePositionIsWorldSpaceOffset = Schema.GetOffset(0x37AB6CCB504B4258);
-            return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset.Value);
         }
     }
-    private static nint _EnablePhaseMatchingOffset = -1;
+    private static readonly LazySchema _EnablePhaseMatchingOffset = new(0x37AB6CCB6BC1372A);
 
     public ref bool EnablePhaseMatching
     {
         get
         {
-            if (_EnablePhaseMatchingOffset == -1) _EnablePhaseMatchingOffset = Schema.GetOffset(0x37AB6CCB6BC1372A);
-            return ref _Handle.AsRef<bool>(_EnablePhaseMatchingOffset);
+            return ref _Handle.AsRef<bool>(_EnablePhaseMatchingOffset.Value);
         }
     }
-    private static nint _PhaseMatchingMaxRootMotionSkipOffset = -1;
+    private static readonly LazySchema _PhaseMatchingMaxRootMotionSkipOffset = new(0x37AB6CCB547A4008);
 
     public ref float PhaseMatchingMaxRootMotionSkip
     {
         get
         {
-            if (_PhaseMatchingMaxRootMotionSkipOffset == -1) _PhaseMatchingMaxRootMotionSkipOffset = Schema.GetOffset(0x37AB6CCB547A4008);
-            return ref _Handle.AsRef<float>(_PhaseMatchingMaxRootMotionSkipOffset);
+            return ref _Handle.AsRef<float>(_PhaseMatchingMaxRootMotionSkipOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class JiggleBoneSettingsList_tImpl : SchemaClass, JiggleBoneSet
 {
     public JiggleBoneSettingsList_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneSettingsOffset = -1;
+    private static readonly LazySchema _BoneSettingsOffset = new(0xD234E39D689AEBE2);
 
     public ref CUtlVector<JiggleBoneSettings_t> BoneSettings
     {
         get
         {
-            if (_BoneSettingsOffset == -1) _BoneSettingsOffset = Schema.GetOffset(0xD234E39D689AEBE2);
-            return ref _Handle.AsRef<CUtlVector<JiggleBoneSettings_t>>(_BoneSettingsOffset);
+            return ref _Handle.AsRef<CUtlVector<JiggleBoneSettings_t>>(_BoneSettingsOffset.Value);
         }
     }
 

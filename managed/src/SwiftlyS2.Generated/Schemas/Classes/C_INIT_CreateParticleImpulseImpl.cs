@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,63 +17,58 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
 {
     public C_INIT_CreateParticleImpulseImpl(nint handle) : base(handle) { }
 
-    private static nint _InputRadiusOffset = -1;
+    private static readonly LazySchema _InputRadiusOffset = new(0x1617EF931F5CA2F9);
     private CPerParticleFloatInputImpl? _InputRadiusInstance;
 
     public CPerParticleFloatInput InputRadius
     {
         get
         {
-            if (_InputRadiusOffset == -1) _InputRadiusOffset = Schema.GetOffset(0x1617EF931F5CA2F9);
             var instance = _InputRadiusInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputRadiusOffset);
+            instance.DangerousSetHandle(_Handle + _InputRadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _InputMagnitudeOffset = -1;
+    private static readonly LazySchema _InputMagnitudeOffset = new(0x1617EF938E8975B7);
     private CPerParticleFloatInputImpl? _InputMagnitudeInstance;
 
     public CPerParticleFloatInput InputMagnitude
     {
         get
         {
-            if (_InputMagnitudeOffset == -1) _InputMagnitudeOffset = Schema.GetOffset(0x1617EF938E8975B7);
             var instance = _InputMagnitudeInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputMagnitudeOffset);
+            instance.DangerousSetHandle(_Handle + _InputMagnitudeOffset.Value);
             return instance;
         }
     }
-    private static nint _FalloffFunctionOffset = -1;
+    private static readonly LazySchema _FalloffFunctionOffset = new(0x1617EF93A7D5FD7D);
 
     public ref ParticleFalloffFunction_t FalloffFunction
     {
         get
         {
-            if (_FalloffFunctionOffset == -1) _FalloffFunctionOffset = Schema.GetOffset(0x1617EF93A7D5FD7D);
-            return ref _Handle.AsRef<ParticleFalloffFunction_t>(_FalloffFunctionOffset);
+            return ref _Handle.AsRef<ParticleFalloffFunction_t>(_FalloffFunctionOffset.Value);
         }
     }
-    private static nint _InputFalloffExpOffset = -1;
+    private static readonly LazySchema _InputFalloffExpOffset = new(0x1617EF9356063396);
     private CPerParticleFloatInputImpl? _InputFalloffExpInstance;
 
     public CPerParticleFloatInput InputFalloffExp
     {
         get
         {
-            if (_InputFalloffExpOffset == -1) _InputFalloffExpOffset = Schema.GetOffset(0x1617EF9356063396);
             var instance = _InputFalloffExpInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputFalloffExpOffset);
+            instance.DangerousSetHandle(_Handle + _InputFalloffExpOffset.Value);
             return instance;
         }
     }
-    private static nint _ImpulseTypeOffset = -1;
+    private static readonly LazySchema _ImpulseTypeOffset = new(0x1617EF9309B21020);
 
     public ref ParticleImpulseType_t ImpulseType
     {
         get
         {
-            if (_ImpulseTypeOffset == -1) _ImpulseTypeOffset = Schema.GetOffset(0x1617EF9309B21020);
-            return ref _Handle.AsRef<ParticleImpulseType_t>(_ImpulseTypeOffset);
+            return ref _Handle.AsRef<ParticleImpulseType_t>(_ImpulseTypeOffset.Value);
         }
     }
 

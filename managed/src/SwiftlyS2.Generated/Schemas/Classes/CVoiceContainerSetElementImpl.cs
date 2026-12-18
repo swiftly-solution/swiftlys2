@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CVoiceContainerSetElementImpl : SchemaClass, CVoiceContai
 {
     public CVoiceContainerSetElementImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundOffset = -1;
+    private static readonly LazySchema _SoundOffset = new(0x1280027B4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound
     {
         get
         {
-            if (_SoundOffset == -1) _SoundOffset = Schema.GetOffset(0x1280027B4E1C4FB4);
             var instance = _SoundInstance ??= new CSoundContainerReferenceImpl(0);
-            instance.DangerousSetHandle(_Handle + _SoundOffset);
+            instance.DangerousSetHandle(_Handle + _SoundOffset.Value);
             return instance;
         }
     }
-    private static nint _VolumeDBOffset = -1;
+    private static readonly LazySchema _VolumeDBOffset = new(0x1280027B3197E3EF);
 
     public ref float VolumeDB
     {
         get
         {
-            if (_VolumeDBOffset == -1) _VolumeDBOffset = Schema.GetOffset(0x1280027B3197E3EF);
-            return ref _Handle.AsRef<float>(_VolumeDBOffset);
+            return ref _Handle.AsRef<float>(_VolumeDBOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,84 @@ internal partial class CPhysFixedImpl : CPhysConstraintImpl, CPhysFixed
 {
     public CPhysFixedImpl(nint handle) : base(handle) { }
 
-    private static nint _LinearFrequencyOffset = -1;
+    private static readonly LazySchema _LinearFrequencyOffset = new(0x8E8A38382FE6B034);
 
     public ref float LinearFrequency
     {
         get
         {
-            if (_LinearFrequencyOffset == -1) _LinearFrequencyOffset = Schema.GetOffset(0x8E8A38382FE6B034);
-            return ref _Handle.AsRef<float>(_LinearFrequencyOffset);
+            return ref _Handle.AsRef<float>(_LinearFrequencyOffset.Value);
         }
     }
-    private static nint _LinearDampingRatioOffset = -1;
+    private static readonly LazySchema _LinearDampingRatioOffset = new(0x8E8A383882438FAF);
 
     public ref float LinearDampingRatio
     {
         get
         {
-            if (_LinearDampingRatioOffset == -1) _LinearDampingRatioOffset = Schema.GetOffset(0x8E8A383882438FAF);
-            return ref _Handle.AsRef<float>(_LinearDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_LinearDampingRatioOffset.Value);
         }
     }
-    private static nint _AngularFrequencyOffset = -1;
+    private static readonly LazySchema _AngularFrequencyOffset = new(0x8E8A383836D56C7B);
 
     public ref float AngularFrequency
     {
         get
         {
-            if (_AngularFrequencyOffset == -1) _AngularFrequencyOffset = Schema.GetOffset(0x8E8A383836D56C7B);
-            return ref _Handle.AsRef<float>(_AngularFrequencyOffset);
+            return ref _Handle.AsRef<float>(_AngularFrequencyOffset.Value);
         }
     }
-    private static nint _AngularDampingRatioOffset = -1;
+    private static readonly LazySchema _AngularDampingRatioOffset = new(0x8E8A3838689E74E2);
 
     public ref float AngularDampingRatio
     {
         get
         {
-            if (_AngularDampingRatioOffset == -1) _AngularDampingRatioOffset = Schema.GetOffset(0x8E8A3838689E74E2);
-            return ref _Handle.AsRef<float>(_AngularDampingRatioOffset);
+            return ref _Handle.AsRef<float>(_AngularDampingRatioOffset.Value);
         }
     }
-    private static nint _EnableLinearConstraintOffset = -1;
+    private static readonly LazySchema _EnableLinearConstraintOffset = new(0x8E8A383868F4518C);
 
     public ref bool EnableLinearConstraint
     {
         get
         {
-            if (_EnableLinearConstraintOffset == -1) _EnableLinearConstraintOffset = Schema.GetOffset(0x8E8A383868F4518C);
-            return ref _Handle.AsRef<bool>(_EnableLinearConstraintOffset);
+            return ref _Handle.AsRef<bool>(_EnableLinearConstraintOffset.Value);
         }
     }
-    private static nint _EnableAngularConstraintOffset = -1;
+    private static readonly LazySchema _EnableAngularConstraintOffset = new(0x8E8A3838F98A5C8B);
 
     public ref bool EnableAngularConstraint
     {
         get
         {
-            if (_EnableAngularConstraintOffset == -1) _EnableAngularConstraintOffset = Schema.GetOffset(0x8E8A3838F98A5C8B);
-            return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset);
+            return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset.Value);
         }
     }
-    private static nint _BoneName1Offset = -1;
+    private static readonly LazySchema _BoneName1Offset = new(0x8E8A3838EA2A0C6A);
 
     public string BoneName1
     {
         get
         {
-            if (_BoneName1Offset == -1) _BoneName1Offset = Schema.GetOffset(0x8E8A3838EA2A0C6A);
-            return Schema.GetString(_Handle.Read<nint>(_BoneName1Offset));
+            return Schema.GetString(_Handle.Read<nint>(_BoneName1Offset.Value));
         }
         set
         {
-            if (_BoneName1Offset == -1) _BoneName1Offset = Schema.GetOffset(0x8E8A3838EA2A0C6A);
-            Schema.SetString(_Handle, _BoneName1Offset, value);
+            Schema.SetString(_Handle, _BoneName1Offset.Value, value);
         }
     }
-    private static nint _BoneName2Offset = -1;
+    private static readonly LazySchema _BoneName2Offset = new(0x8E8A3838E92A0AD7);
 
     public string BoneName2
     {
         get
         {
-            if (_BoneName2Offset == -1) _BoneName2Offset = Schema.GetOffset(0x8E8A3838E92A0AD7);
-            return Schema.GetString(_Handle.Read<nint>(_BoneName2Offset));
+            return Schema.GetString(_Handle.Read<nint>(_BoneName2Offset.Value));
         }
         set
         {
-            if (_BoneName2Offset == -1) _BoneName2Offset = Schema.GetOffset(0x8E8A3838E92A0AD7);
-            Schema.SetString(_Handle, _BoneName2Offset, value);
+            Schema.SetString(_Handle, _BoneName2Offset.Value, value);
         }
     }
 

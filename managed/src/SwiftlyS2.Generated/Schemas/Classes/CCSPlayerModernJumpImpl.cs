@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,103 +17,94 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
 {
     public CCSPlayerModernJumpImpl(nint handle) : base(handle) { }
 
-    private static nint _LastActualJumpPressTickOffset = -1;
+    private static readonly LazySchema _LastActualJumpPressTickOffset = new(0x8CD8CF82BF93929F);
     private GameTick_tImpl? _LastActualJumpPressTickInstance;
 
     public GameTick_t LastActualJumpPressTick
     {
         get
         {
-            if (_LastActualJumpPressTickOffset == -1) _LastActualJumpPressTickOffset = Schema.GetOffset(0x8CD8CF82BF93929F);
             var instance = _LastActualJumpPressTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastActualJumpPressTickOffset);
+            instance.DangerousSetHandle(_Handle + _LastActualJumpPressTickOffset.Value);
             return instance;
         }
     }
-    private static nint _LastActualJumpPressFracOffset = -1;
+    private static readonly LazySchema _LastActualJumpPressFracOffset = new(0x8CD8CF82EFA846D4);
 
     public ref float LastActualJumpPressFrac
     {
         get
         {
-            if (_LastActualJumpPressFracOffset == -1) _LastActualJumpPressFracOffset = Schema.GetOffset(0x8CD8CF82EFA846D4);
-            return ref _Handle.AsRef<float>(_LastActualJumpPressFracOffset);
+            return ref _Handle.AsRef<float>(_LastActualJumpPressFracOffset.Value);
         }
     }
-    private static nint _LastUsableJumpPressTickOffset = -1;
+    private static readonly LazySchema _LastUsableJumpPressTickOffset = new(0x8CD8CF8276B8735D);
     private GameTick_tImpl? _LastUsableJumpPressTickInstance;
 
     public GameTick_t LastUsableJumpPressTick
     {
         get
         {
-            if (_LastUsableJumpPressTickOffset == -1) _LastUsableJumpPressTickOffset = Schema.GetOffset(0x8CD8CF8276B8735D);
             var instance = _LastUsableJumpPressTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastUsableJumpPressTickOffset);
+            instance.DangerousSetHandle(_Handle + _LastUsableJumpPressTickOffset.Value);
             return instance;
         }
     }
-    private static nint _LastUsableJumpPressFracOffset = -1;
+    private static readonly LazySchema _LastUsableJumpPressFracOffset = new(0x8CD8CF8285D28572);
 
     public ref float LastUsableJumpPressFrac
     {
         get
         {
-            if (_LastUsableJumpPressFracOffset == -1) _LastUsableJumpPressFracOffset = Schema.GetOffset(0x8CD8CF8285D28572);
-            return ref _Handle.AsRef<float>(_LastUsableJumpPressFracOffset);
+            return ref _Handle.AsRef<float>(_LastUsableJumpPressFracOffset.Value);
         }
     }
-    private static nint _LastLandedTickOffset = -1;
+    private static readonly LazySchema _LastLandedTickOffset = new(0x8CD8CF82680C80AC);
     private GameTick_tImpl? _LastLandedTickInstance;
 
     public GameTick_t LastLandedTick
     {
         get
         {
-            if (_LastLandedTickOffset == -1) _LastLandedTickOffset = Schema.GetOffset(0x8CD8CF82680C80AC);
             var instance = _LastLandedTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastLandedTickOffset);
+            instance.DangerousSetHandle(_Handle + _LastLandedTickOffset.Value);
             return instance;
         }
     }
-    private static nint _LastLandedFracOffset = -1;
+    private static readonly LazySchema _LastLandedFracOffset = new(0x8CD8CF8276080263);
 
     public ref float LastLandedFrac
     {
         get
         {
-            if (_LastLandedFracOffset == -1) _LastLandedFracOffset = Schema.GetOffset(0x8CD8CF8276080263);
-            return ref _Handle.AsRef<float>(_LastLandedFracOffset);
+            return ref _Handle.AsRef<float>(_LastLandedFracOffset.Value);
         }
     }
-    private static nint _LastLandedVelocityXOffset = -1;
+    private static readonly LazySchema _LastLandedVelocityXOffset = new(0x8CD8CF82B72D3B94);
 
     public ref float LastLandedVelocityX
     {
         get
         {
-            if (_LastLandedVelocityXOffset == -1) _LastLandedVelocityXOffset = Schema.GetOffset(0x8CD8CF82B72D3B94);
-            return ref _Handle.AsRef<float>(_LastLandedVelocityXOffset);
+            return ref _Handle.AsRef<float>(_LastLandedVelocityXOffset.Value);
         }
     }
-    private static nint _LastLandedVelocityYOffset = -1;
+    private static readonly LazySchema _LastLandedVelocityYOffset = new(0x8CD8CF82B82D3D27);
 
     public ref float LastLandedVelocityY
     {
         get
         {
-            if (_LastLandedVelocityYOffset == -1) _LastLandedVelocityYOffset = Schema.GetOffset(0x8CD8CF82B82D3D27);
-            return ref _Handle.AsRef<float>(_LastLandedVelocityYOffset);
+            return ref _Handle.AsRef<float>(_LastLandedVelocityYOffset.Value);
         }
     }
-    private static nint _LastLandedVelocityZOffset = -1;
+    private static readonly LazySchema _LastLandedVelocityZOffset = new(0x8CD8CF82B92D3EBA);
 
     public ref float LastLandedVelocityZ
     {
         get
         {
-            if (_LastLandedVelocityZOffset == -1) _LastLandedVelocityZOffset = Schema.GetOffset(0x8CD8CF82B92D3EBA);
-            return ref _Handle.AsRef<float>(_LastLandedVelocityZOffset);
+            return ref _Handle.AsRef<float>(_LastLandedVelocityZOffset.Value);
         }
     }
 

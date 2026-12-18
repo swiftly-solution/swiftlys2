@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CNmVectorCreateNode__CDefinitionImpl : CNmVectorValueNode
 {
     public CNmVectorCreateNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputVectorValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputVectorValueNodeIdxOffset = new(0xA7AE86C01EF0C864);
 
     public ref short InputVectorValueNodeIdx
     {
         get
         {
-            if (_InputVectorValueNodeIdxOffset == -1) _InputVectorValueNodeIdxOffset = Schema.GetOffset(0xA7AE86C01EF0C864);
-            return ref _Handle.AsRef<short>(_InputVectorValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputVectorValueNodeIdxOffset.Value);
         }
     }
-    private static nint _InputValueXNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueXNodeIdxOffset = new(0xA7AE86C0F25367BB);
 
     public ref short InputValueXNodeIdx
     {
         get
         {
-            if (_InputValueXNodeIdxOffset == -1) _InputValueXNodeIdxOffset = Schema.GetOffset(0xA7AE86C0F25367BB);
-            return ref _Handle.AsRef<short>(_InputValueXNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueXNodeIdxOffset.Value);
         }
     }
-    private static nint _InputValueYNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueYNodeIdxOffset = new(0xA7AE86C0D056A5E2);
 
     public ref short InputValueYNodeIdx
     {
         get
         {
-            if (_InputValueYNodeIdxOffset == -1) _InputValueYNodeIdxOffset = Schema.GetOffset(0xA7AE86C0D056A5E2);
-            return ref _Handle.AsRef<short>(_InputValueYNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueYNodeIdxOffset.Value);
         }
     }
-    private static nint _InputValueZNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueZNodeIdxOffset = new(0xA7AE86C05ED1BD45);
 
     public ref short InputValueZNodeIdx
     {
         get
         {
-            if (_InputValueZNodeIdxOffset == -1) _InputValueZNodeIdxOffset = Schema.GetOffset(0xA7AE86C05ED1BD45);
-            return ref _Handle.AsRef<short>(_InputValueZNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueZNodeIdxOffset.Value);
         }
     }
 

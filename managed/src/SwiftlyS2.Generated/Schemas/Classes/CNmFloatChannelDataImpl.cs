@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
 {
     public CNmFloatChannelDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SkeletonOffset = -1;
+    private static readonly LazySchema _SkeletonOffset = new(0x15A8736EE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
         get
         {
-            if (_SkeletonOffset == -1) _SkeletonOffset = Schema.GetOffset(0x15A8736EE77F030E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
-    private static nint _SetIDOffset = -1;
+    private static readonly LazySchema _SetIDOffset = new(0x15A8736EA6BAFC6E);
 
     public ref CGlobalSymbol SetID
     {
         get
         {
-            if (_SetIDOffset == -1) _SetIDOffset = Schema.GetOffset(0x15A8736EA6BAFC6E);
-            return ref _Handle.AsRef<CGlobalSymbol>(_SetIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_SetIDOffset.Value);
         }
     }
-    private static nint _ChannelSettingsOffset = -1;
+    private static readonly LazySchema _ChannelSettingsOffset = new(0x15A8736EC7F9ACA9);
 
     public ref CUtlVector<CNmFloatChannelData__ChannelSettings_t> ChannelSettings
     {
         get
         {
-            if (_ChannelSettingsOffset == -1) _ChannelSettingsOffset = Schema.GetOffset(0x15A8736EC7F9ACA9);
-            return ref _Handle.AsRef<CUtlVector<CNmFloatChannelData__ChannelSettings_t>>(_ChannelSettingsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmFloatChannelData__ChannelSettings_t>>(_ChannelSettingsOffset.Value);
         }
     }
-    private static nint _CompressedDataOffset = -1;
+    private static readonly LazySchema _CompressedDataOffset = new(0x15A8736ED28B783C);
 
     public ref CUtlVector<ushort> CompressedData
     {
         get
         {
-            if (_CompressedDataOffset == -1) _CompressedDataOffset = Schema.GetOffset(0x15A8736ED28B783C);
-            return ref _Handle.AsRef<CUtlVector<ushort>>(_CompressedDataOffset);
+            return ref _Handle.AsRef<CUtlVector<ushort>>(_CompressedDataOffset.Value);
         }
     }
-    private static nint _CompressedOffsetsOffset = -1;
+    private static readonly LazySchema _CompressedOffsetsOffset = new(0x15A8736EAB9F5B74);
 
     public ref CUtlVector<uint> CompressedOffsets
     {
         get
         {
-            if (_CompressedOffsetsOffset == -1) _CompressedOffsetsOffset = Schema.GetOffset(0x15A8736EAB9F5B74);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_CompressedOffsetsOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_CompressedOffsetsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_INIT_RandomTrailLengthImpl : CParticleFunctionInitializ
 {
     public C_INIT_RandomTrailLengthImpl(nint handle) : base(handle) { }
 
-    private static nint _MinLengthOffset = -1;
+    private static readonly LazySchema _MinLengthOffset = new(0x6418031B95FB8E51);
 
     public ref float MinLength
     {
         get
         {
-            if (_MinLengthOffset == -1) _MinLengthOffset = Schema.GetOffset(0x6418031B95FB8E51);
-            return ref _Handle.AsRef<float>(_MinLengthOffset);
+            return ref _Handle.AsRef<float>(_MinLengthOffset.Value);
         }
     }
-    private static nint _MaxLengthOffset = -1;
+    private static readonly LazySchema _MaxLengthOffset = new(0x6418031B87A8B4C7);
 
     public ref float MaxLength
     {
         get
         {
-            if (_MaxLengthOffset == -1) _MaxLengthOffset = Schema.GetOffset(0x6418031B87A8B4C7);
-            return ref _Handle.AsRef<float>(_MaxLengthOffset);
+            return ref _Handle.AsRef<float>(_MaxLengthOffset.Value);
         }
     }
-    private static nint _LengthRandExponentOffset = -1;
+    private static readonly LazySchema _LengthRandExponentOffset = new(0x6418031B41B064A7);
 
     public ref float LengthRandExponent
     {
         get
         {
-            if (_LengthRandExponentOffset == -1) _LengthRandExponentOffset = Schema.GetOffset(0x6418031B41B064A7);
-            return ref _Handle.AsRef<float>(_LengthRandExponentOffset);
+            return ref _Handle.AsRef<float>(_LengthRandExponentOffset.Value);
         }
     }
 

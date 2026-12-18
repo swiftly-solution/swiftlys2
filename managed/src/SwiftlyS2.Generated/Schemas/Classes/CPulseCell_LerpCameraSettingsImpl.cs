@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CPulseCell_LerpCameraSettingsImpl : CPulseCell_BaseLerpIm
 {
     public CPulseCell_LerpCameraSettingsImpl(nint handle) : base(handle) { }
 
-    private static nint _SecondsOffset = -1;
+    private static readonly LazySchema _SecondsOffset = new(0xA4A5850773C6938C);
 
     public ref float Seconds
     {
         get
         {
-            if (_SecondsOffset == -1) _SecondsOffset = Schema.GetOffset(0xA4A5850773C6938C);
-            return ref _Handle.AsRef<float>(_SecondsOffset);
+            return ref _Handle.AsRef<float>(_SecondsOffset.Value);
         }
     }
-    private static nint _StartOffset = -1;
+    private static readonly LazySchema _StartOffset = new(0xA4A58507FF7CBA5F);
     private PointCameraSettings_tImpl? _StartInstance;
 
     public PointCameraSettings_t Start
     {
         get
         {
-            if (_StartOffset == -1) _StartOffset = Schema.GetOffset(0xA4A58507FF7CBA5F);
             var instance = _StartInstance ??= new PointCameraSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartOffset);
+            instance.DangerousSetHandle(_Handle + _StartOffset.Value);
             return instance;
         }
     }
-    private static nint _EndOffset = -1;
+    private static readonly LazySchema _EndOffset = new(0xA4A58507F624CF2A);
     private PointCameraSettings_tImpl? _EndInstance;
 
     public PointCameraSettings_t End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0xA4A58507F624CF2A);
             var instance = _EndInstance ??= new PointCameraSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndOffset);
+            instance.DangerousSetHandle(_Handle + _EndOffset.Value);
             return instance;
         }
     }

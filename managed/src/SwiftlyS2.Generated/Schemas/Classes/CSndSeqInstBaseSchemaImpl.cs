@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
 {
     public CSndSeqInstBaseSchemaImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xEEA54D3618853D59);
 
     public ref SndSeqInstrumentType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xEEA54D3618853D59);
-            return ref _Handle.AsRef<SndSeqInstrumentType_t>(_TypeOffset);
+            return ref _Handle.AsRef<SndSeqInstrumentType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _StopCurrentEventsOffset = -1;
+    private static readonly LazySchema _StopCurrentEventsOffset = new(0xEEA54D3613A9CEBF);
 
     public ref bool StopCurrentEvents
     {
         get
         {
-            if (_StopCurrentEventsOffset == -1) _StopCurrentEventsOffset = Schema.GetOffset(0xEEA54D3613A9CEBF);
-            return ref _Handle.AsRef<bool>(_StopCurrentEventsOffset);
+            return ref _Handle.AsRef<bool>(_StopCurrentEventsOffset.Value);
         }
     }
-    private static nint _BPMOffset = -1;
+    private static readonly LazySchema _BPMOffset = new(0xEEA54D36E4D810F8);
 
     public ref float BPM
     {
         get
         {
-            if (_BPMOffset == -1) _BPMOffset = Schema.GetOffset(0xEEA54D36E4D810F8);
-            return ref _Handle.AsRef<float>(_BPMOffset);
+            return ref _Handle.AsRef<float>(_BPMOffset.Value);
         }
     }
-    private static nint _BPMFactorOffset = -1;
+    private static readonly LazySchema _BPMFactorOffset = new(0xEEA54D36DC81506B);
 
     public ref float BPMFactor
     {
         get
         {
-            if (_BPMFactorOffset == -1) _BPMFactorOffset = Schema.GetOffset(0xEEA54D36DC81506B);
-            return ref _Handle.AsRef<float>(_BPMFactorOffset);
+            return ref _Handle.AsRef<float>(_BPMFactorOffset.Value);
         }
     }
-    private static nint _BPMInvFactorOffset = -1;
+    private static readonly LazySchema _BPMInvFactorOffset = new(0xEEA54D365569EE9C);
 
     public ref float BPMInvFactor
     {
         get
         {
-            if (_BPMInvFactorOffset == -1) _BPMInvFactorOffset = Schema.GetOffset(0xEEA54D365569EE9C);
-            return ref _Handle.AsRef<float>(_BPMInvFactorOffset);
+            return ref _Handle.AsRef<float>(_BPMInvFactorOffset.Value);
         }
     }
 

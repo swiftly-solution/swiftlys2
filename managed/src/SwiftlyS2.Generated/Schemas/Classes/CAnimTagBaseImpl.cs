@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,56 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
 {
     public CAnimTagBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x8F7709C44D8F5786);
 
     public ref CGlobalSymbol Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x8F7709C44D8F5786);
-            return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset.Value);
         }
     }
-    private static nint _CommentOffset = -1;
+    private static readonly LazySchema _CommentOffset = new(0x8F7709C488A0B4DF);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x8F7709C488A0B4DF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0x8F7709C488A0B4DF);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _GroupOffset = -1;
+    private static readonly LazySchema _GroupOffset = new(0x8F7709C49FC645AC);
 
     public ref CGlobalSymbol Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x8F7709C49FC645AC);
-            return ref _Handle.AsRef<CGlobalSymbol>(_GroupOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_GroupOffset.Value);
         }
     }
-    private static nint _TagIDOffset = -1;
+    private static readonly LazySchema _TagIDOffset = new(0x8F7709C41F65DDFE);
     private AnimTagIDImpl? _TagIDInstance;
 
     public AnimTagID TagID
     {
         get
         {
-            if (_TagIDOffset == -1) _TagIDOffset = Schema.GetOffset(0x8F7709C41F65DDFE);
             var instance = _TagIDInstance ??= new AnimTagIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TagIDOffset);
+            instance.DangerousSetHandle(_Handle + _TagIDOffset.Value);
             return instance;
         }
     }
-    private static nint _IsReferencedOffset = -1;
+    private static readonly LazySchema _IsReferencedOffset = new(0x8F7709C4CEABFB2A);
 
     public ref bool IsReferenced
     {
         get
         {
-            if (_IsReferencedOffset == -1) _IsReferencedOffset = Schema.GetOffset(0x8F7709C4CEABFB2A);
-            return ref _Handle.AsRef<bool>(_IsReferencedOffset);
+            return ref _Handle.AsRef<bool>(_IsReferencedOffset.Value);
         }
     }
 

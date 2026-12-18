@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class NoiseOscillatorDef_tImpl : SchemaClass, NoiseOscillatorDe
 {
     public NoiseOscillatorDef_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PhaseOffset = -1;
+    private static readonly LazySchema _PhaseOffset = new(0xB33CBEA13C22A9CA);
 
     public ref float Phase
     {
         get
         {
-            if (_PhaseOffset == -1) _PhaseOffset = Schema.GetOffset(0xB33CBEA13C22A9CA);
-            return ref _Handle.AsRef<float>(_PhaseOffset);
+            return ref _Handle.AsRef<float>(_PhaseOffset.Value);
         }
     }
-    private static nint _FrequencyOffset = -1;
+    private static readonly LazySchema _FrequencyOffset = new(0xB33CBEA1D2C16DD7);
 
     public ref float Frequency
     {
         get
         {
-            if (_FrequencyOffset == -1) _FrequencyOffset = Schema.GetOffset(0xB33CBEA1D2C16DD7);
-            return ref _Handle.AsRef<float>(_FrequencyOffset);
+            return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static nint _AmplitudeOffset = -1;
+    private static readonly LazySchema _AmplitudeOffset = new(0xB33CBEA1B44B0E18);
 
     public ref float Amplitude
     {
         get
         {
-            if (_AmplitudeOffset == -1) _AmplitudeOffset = Schema.GetOffset(0xB33CBEA1B44B0E18);
-            return ref _Handle.AsRef<float>(_AmplitudeOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
 

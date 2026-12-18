@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class Relationship_tImpl : SchemaClass, Relationship_t
 {
     public Relationship_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DispositionOffset = -1;
+    private static readonly LazySchema _DispositionOffset = new(0xD0FE62280D365234);
 
     public ref Disposition_t Disposition
     {
         get
         {
-            if (_DispositionOffset == -1) _DispositionOffset = Schema.GetOffset(0xD0FE62280D365234);
-            return ref _Handle.AsRef<Disposition_t>(_DispositionOffset);
+            return ref _Handle.AsRef<Disposition_t>(_DispositionOffset.Value);
         }
     }
-    private static nint _PriorityOffset = -1;
+    private static readonly LazySchema _PriorityOffset = new(0xD0FE622894E4E309);
 
     public ref int Priority
     {
         get
         {
-            if (_PriorityOffset == -1) _PriorityOffset = Schema.GetOffset(0xD0FE622894E4E309);
-            return ref _Handle.AsRef<int>(_PriorityOffset);
+            return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
 

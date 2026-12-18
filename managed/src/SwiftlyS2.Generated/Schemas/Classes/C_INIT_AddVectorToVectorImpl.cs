@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,72 +17,66 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
 {
     public C_INIT_AddVectorToVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _ScaleOffset = -1;
+    private static readonly LazySchema _ScaleOffset = new(0xFBD8AC005F596B51);
 
     public ref Vector Scale
     {
         get
         {
-            if (_ScaleOffset == -1) _ScaleOffset = Schema.GetOffset(0xFBD8AC005F596B51);
-            return ref _Handle.AsRef<Vector>(_ScaleOffset);
+            return ref _Handle.AsRef<Vector>(_ScaleOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0xFBD8AC00E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0xFBD8AC00E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _FieldInputOffset = -1;
+    private static readonly LazySchema _FieldInputOffset = new(0xFBD8AC00AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
     {
         get
         {
-            if (_FieldInputOffset == -1) _FieldInputOffset = Schema.GetOffset(0xFBD8AC00AE775669);
             var instance = _FieldInputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldInputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldInputOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetMinOffset = -1;
+    private static readonly LazySchema _OffsetMinOffset = new(0xFBD8AC00ABED1082);
 
     public ref Vector OffsetMin
     {
         get
         {
-            if (_OffsetMinOffset == -1) _OffsetMinOffset = Schema.GetOffset(0xFBD8AC00ABED1082);
-            return ref _Handle.AsRef<Vector>(_OffsetMinOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static nint _OffsetMaxOffset = -1;
+    private static readonly LazySchema _OffsetMaxOffset = new(0xFBD8AC0095D96628);
 
     public ref Vector OffsetMax
     {
         get
         {
-            if (_OffsetMaxOffset == -1) _OffsetMaxOffset = Schema.GetOffset(0xFBD8AC0095D96628);
-            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static nint _RandomnessParametersOffset = -1;
+    private static readonly LazySchema _RandomnessParametersOffset = new(0xFBD8AC007EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters
     {
         get
         {
-            if (_RandomnessParametersOffset == -1) _RandomnessParametersOffset = Schema.GetOffset(0xFBD8AC007EDF50AD);
             var instance = _RandomnessParametersInstance ??= new CRandomNumberGeneratorParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset);
+            instance.DangerousSetHandle(_Handle + _RandomnessParametersOffset.Value);
             return instance;
         }
     }

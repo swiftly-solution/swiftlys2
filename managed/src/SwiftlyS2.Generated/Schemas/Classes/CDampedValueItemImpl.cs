@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,138 +17,124 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
 {
     public CDampedValueItemImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueTypeOffset = -1;
+    private static readonly LazySchema _ValueTypeOffset = new(0xF436EBF19230252A);
 
     public ref DampedValueType ValueType
     {
         get
         {
-            if (_ValueTypeOffset == -1) _ValueTypeOffset = Schema.GetOffset(0xF436EBF19230252A);
-            return ref _Handle.AsRef<DampedValueType>(_ValueTypeOffset);
+            return ref _Handle.AsRef<DampedValueType>(_ValueTypeOffset.Value);
         }
     }
-    private static nint _FloatParamNameInOffset = -1;
+    private static readonly LazySchema _FloatParamNameInOffset = new(0xF436EBF10F50863A);
 
     public string FloatParamNameIn
     {
         get
         {
-            if (_FloatParamNameInOffset == -1) _FloatParamNameInOffset = Schema.GetOffset(0xF436EBF10F50863A);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FloatParamNameInOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FloatParamNameInOffset.Value));
         }
         set
         {
-            if (_FloatParamNameInOffset == -1) _FloatParamNameInOffset = Schema.GetOffset(0xF436EBF10F50863A);
-            Schema.SetCUtlString(_Handle, _FloatParamNameInOffset, value);
+            Schema.SetCUtlString(_Handle, _FloatParamNameInOffset.Value, value);
         }
     }
-    private static nint _FloatParamNameOutOffset = -1;
+    private static readonly LazySchema _FloatParamNameOutOffset = new(0xF436EBF1E53CECD3);
 
     public string FloatParamNameOut
     {
         get
         {
-            if (_FloatParamNameOutOffset == -1) _FloatParamNameOutOffset = Schema.GetOffset(0xF436EBF1E53CECD3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FloatParamNameOutOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FloatParamNameOutOffset.Value));
         }
         set
         {
-            if (_FloatParamNameOutOffset == -1) _FloatParamNameOutOffset = Schema.GetOffset(0xF436EBF1E53CECD3);
-            Schema.SetCUtlString(_Handle, _FloatParamNameOutOffset, value);
+            Schema.SetCUtlString(_Handle, _FloatParamNameOutOffset.Value, value);
         }
     }
-    private static nint _VectorParamNameInOffset = -1;
+    private static readonly LazySchema _VectorParamNameInOffset = new(0xF436EBF1193E11F7);
 
     public string VectorParamNameIn
     {
         get
         {
-            if (_VectorParamNameInOffset == -1) _VectorParamNameInOffset = Schema.GetOffset(0xF436EBF1193E11F7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VectorParamNameInOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VectorParamNameInOffset.Value));
         }
         set
         {
-            if (_VectorParamNameInOffset == -1) _VectorParamNameInOffset = Schema.GetOffset(0xF436EBF1193E11F7);
-            Schema.SetCUtlString(_Handle, _VectorParamNameInOffset, value);
+            Schema.SetCUtlString(_Handle, _VectorParamNameInOffset.Value, value);
         }
     }
-    private static nint _VectorParamNameOutOffset = -1;
+    private static readonly LazySchema _VectorParamNameOutOffset = new(0xF436EBF1C76FCB7C);
 
     public string VectorParamNameOut
     {
         get
         {
-            if (_VectorParamNameOutOffset == -1) _VectorParamNameOutOffset = Schema.GetOffset(0xF436EBF1C76FCB7C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VectorParamNameOutOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VectorParamNameOutOffset.Value));
         }
         set
         {
-            if (_VectorParamNameOutOffset == -1) _VectorParamNameOutOffset = Schema.GetOffset(0xF436EBF1C76FCB7C);
-            Schema.SetCUtlString(_Handle, _VectorParamNameOutOffset, value);
+            Schema.SetCUtlString(_Handle, _VectorParamNameOutOffset.Value, value);
         }
     }
-    private static nint _FloatParamInOffset = -1;
+    private static readonly LazySchema _FloatParamInOffset = new(0xF436EBF184BA1B9D);
     private AnimParamIDImpl? _FloatParamInInstance;
 
     public AnimParamID FloatParamIn
     {
         get
         {
-            if (_FloatParamInOffset == -1) _FloatParamInOffset = Schema.GetOffset(0xF436EBF184BA1B9D);
             var instance = _FloatParamInInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _FloatParamInOffset);
+            instance.DangerousSetHandle(_Handle + _FloatParamInOffset.Value);
             return instance;
         }
     }
-    private static nint _FloatParamOutOffset = -1;
+    private static readonly LazySchema _FloatParamOutOffset = new(0xF436EBF1A79A87A6);
     private AnimParamIDImpl? _FloatParamOutInstance;
 
     public AnimParamID FloatParamOut
     {
         get
         {
-            if (_FloatParamOutOffset == -1) _FloatParamOutOffset = Schema.GetOffset(0xF436EBF1A79A87A6);
             var instance = _FloatParamOutInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _FloatParamOutOffset);
+            instance.DangerousSetHandle(_Handle + _FloatParamOutOffset.Value);
             return instance;
         }
     }
-    private static nint _VectorParamInOffset = -1;
+    private static readonly LazySchema _VectorParamInOffset = new(0xF436EBF11F329800);
     private AnimParamIDImpl? _VectorParamInInstance;
 
     public AnimParamID VectorParamIn
     {
         get
         {
-            if (_VectorParamInOffset == -1) _VectorParamInOffset = Schema.GetOffset(0xF436EBF11F329800);
             var instance = _VectorParamInInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _VectorParamInOffset);
+            instance.DangerousSetHandle(_Handle + _VectorParamInOffset.Value);
             return instance;
         }
     }
-    private static nint _VectorParamOutOffset = -1;
+    private static readonly LazySchema _VectorParamOutOffset = new(0xF436EBF1724238C5);
     private AnimParamIDImpl? _VectorParamOutInstance;
 
     public AnimParamID VectorParamOut
     {
         get
         {
-            if (_VectorParamOutOffset == -1) _VectorParamOutOffset = Schema.GetOffset(0xF436EBF1724238C5);
             var instance = _VectorParamOutInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _VectorParamOutOffset);
+            instance.DangerousSetHandle(_Handle + _VectorParamOutOffset.Value);
             return instance;
         }
     }
-    private static nint _DampingOffset = -1;
+    private static readonly LazySchema _DampingOffset = new(0xF436EBF115440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0xF436EBF115440FB5);
             var instance = _DampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _DampingOffset);
+            instance.DangerousSetHandle(_Handle + _DampingOffset.Value);
             return instance;
         }
     }

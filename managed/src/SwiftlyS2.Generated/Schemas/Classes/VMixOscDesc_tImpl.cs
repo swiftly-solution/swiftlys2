@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class VMixOscDesc_tImpl : SchemaClass, VMixOscDesc_t
 {
     public VMixOscDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OscTypeOffset = -1;
+    private static readonly LazySchema _OscTypeOffset = new(0x414F0016106B4054);
 
     public ref VMixLFOShape_t OscType
     {
         get
         {
-            if (_OscTypeOffset == -1) _OscTypeOffset = Schema.GetOffset(0x414F0016106B4054);
-            return ref _Handle.AsRef<VMixLFOShape_t>(_OscTypeOffset);
+            return ref _Handle.AsRef<VMixLFOShape_t>(_OscTypeOffset.Value);
         }
     }
-    private static nint _FreqOffset = -1;
+    private static readonly LazySchema _FreqOffset = new(0x414F00164E0B0897);
 
     public ref float Freq
     {
         get
         {
-            if (_FreqOffset == -1) _FreqOffset = Schema.GetOffset(0x414F00164E0B0897);
-            return ref _Handle.AsRef<float>(_FreqOffset);
+            return ref _Handle.AsRef<float>(_FreqOffset.Value);
         }
     }
-    private static nint _PhaseOffset = -1;
+    private static readonly LazySchema _PhaseOffset = new(0x414F00163C22A9CA);
 
     public ref float Phase
     {
         get
         {
-            if (_PhaseOffset == -1) _PhaseOffset = Schema.GetOffset(0x414F00163C22A9CA);
-            return ref _Handle.AsRef<float>(_PhaseOffset);
+            return ref _Handle.AsRef<float>(_PhaseOffset.Value);
         }
     }
 

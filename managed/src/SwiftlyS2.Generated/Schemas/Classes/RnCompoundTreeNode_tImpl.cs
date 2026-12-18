@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class RnCompoundTreeNode_tImpl : SchemaClass, RnCompoundTreeNod
 {
     public RnCompoundTreeNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0xA6F03DD7F4B0AA63);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0xA6F03DD7F4B0AA63);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0xA6F03DD7EAC4225D);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0xA6F03DD7EAC4225D);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xA6F03DD718853D59);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xA6F03DD718853D59);
             var instance = _TypeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TypeOffset);
+            instance.DangerousSetHandle(_Handle + _TypeOffset.Value);
             return instance;
         }
     }
-    private static nint _SubtreeEndOrCompoundIdOffset = -1;
+    private static readonly LazySchema _SubtreeEndOrCompoundIdOffset = new(0xA6F03DD794F576CF);
     private SchemaUntypedField? _SubtreeEndOrCompoundIdInstance;
 
     public SchemaUntypedField SubtreeEndOrCompoundId
     {
         get
         {
-            if (_SubtreeEndOrCompoundIdOffset == -1) _SubtreeEndOrCompoundIdOffset = Schema.GetOffset(0xA6F03DD794F576CF);
             var instance = _SubtreeEndOrCompoundIdInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SubtreeEndOrCompoundIdOffset);
+            instance.DangerousSetHandle(_Handle + _SubtreeEndOrCompoundIdOffset.Value);
             return instance;
         }
     }

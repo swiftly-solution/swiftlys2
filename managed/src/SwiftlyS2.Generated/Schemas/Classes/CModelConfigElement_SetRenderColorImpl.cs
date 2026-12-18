@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CModelConfigElement_SetRenderColorImpl : CModelConfigElem
 {
     public CModelConfigElement_SetRenderColorImpl(nint handle) : base(handle) { }
 
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x4B560F27D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x4B560F27D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
 

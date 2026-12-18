@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CModelConfigElement_RandomColorImpl : CModelConfigElement
 {
     public CModelConfigElement_RandomColorImpl(nint handle) : base(handle) { }
 
-    private static nint _GradientOffset = -1;
+    private static readonly LazySchema _GradientOffset = new(0x375CC66605C95F25);
     private SchemaUntypedField? _GradientInstance;
 
     public SchemaUntypedField Gradient
     {
         get
         {
-            if (_GradientOffset == -1) _GradientOffset = Schema.GetOffset(0x375CC66605C95F25);
             var instance = _GradientInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _GradientOffset);
+            instance.DangerousSetHandle(_Handle + _GradientOffset.Value);
             return instance;
         }
     }

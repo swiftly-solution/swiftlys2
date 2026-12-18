@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
 {
     public CSoundOpvarSetOBBWindEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _MinsOffset = -1;
+    private static readonly LazySchema _MinsOffset = new(0xEC8310EF421BB730);
 
     public ref Vector Mins
     {
         get
         {
-            if (_MinsOffset == -1) _MinsOffset = Schema.GetOffset(0xEC8310EF421BB730);
-            return ref _Handle.AsRef<Vector>(_MinsOffset);
+            return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static nint _MaxsOffset = -1;
+    private static readonly LazySchema _MaxsOffset = new(0xEC8310EFC0C1CE6A);
 
     public ref Vector Maxs
     {
         get
         {
-            if (_MaxsOffset == -1) _MaxsOffset = Schema.GetOffset(0xEC8310EFC0C1CE6A);
-            return ref _Handle.AsRef<Vector>(_MaxsOffset);
+            return ref _Handle.AsRef<Vector>(_MaxsOffset.Value);
         }
     }
-    private static nint _DistanceMinsOffset = -1;
+    private static readonly LazySchema _DistanceMinsOffset = new(0xEC8310EF84189833);
 
     public ref Vector DistanceMins
     {
         get
         {
-            if (_DistanceMinsOffset == -1) _DistanceMinsOffset = Schema.GetOffset(0xEC8310EF84189833);
-            return ref _Handle.AsRef<Vector>(_DistanceMinsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceMinsOffset.Value);
         }
     }
-    private static nint _DistanceMaxsOffset = -1;
+    private static readonly LazySchema _DistanceMaxsOffset = new(0xEC8310EF2AF856F1);
 
     public ref Vector DistanceMaxs
     {
         get
         {
-            if (_DistanceMaxsOffset == -1) _DistanceMaxsOffset = Schema.GetOffset(0xEC8310EF2AF856F1);
-            return ref _Handle.AsRef<Vector>(_DistanceMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_DistanceMaxsOffset.Value);
         }
     }
-    private static nint _WindMinOffset = -1;
+    private static readonly LazySchema _WindMinOffset = new(0xEC8310EF24871B93);
 
     public ref float WindMin
     {
         get
         {
-            if (_WindMinOffset == -1) _WindMinOffset = Schema.GetOffset(0xEC8310EF24871B93);
-            return ref _Handle.AsRef<float>(_WindMinOffset);
+            return ref _Handle.AsRef<float>(_WindMinOffset.Value);
         }
     }
-    private static nint _WindMaxOffset = -1;
+    private static readonly LazySchema _WindMaxOffset = new(0xEC8310EF3A9C58ED);
 
     public ref float WindMax
     {
         get
         {
-            if (_WindMaxOffset == -1) _WindMaxOffset = Schema.GetOffset(0xEC8310EF3A9C58ED);
-            return ref _Handle.AsRef<float>(_WindMaxOffset);
+            return ref _Handle.AsRef<float>(_WindMaxOffset.Value);
         }
     }
-    private static nint _WindMapMinOffset = -1;
+    private static readonly LazySchema _WindMapMinOffset = new(0xEC8310EF2A2DE5A7);
 
     public ref float WindMapMin
     {
         get
         {
-            if (_WindMapMinOffset == -1) _WindMapMinOffset = Schema.GetOffset(0xEC8310EF2A2DE5A7);
-            return ref _Handle.AsRef<float>(_WindMapMinOffset);
+            return ref _Handle.AsRef<float>(_WindMapMinOffset.Value);
         }
     }
-    private static nint _WindMapMaxOffset = -1;
+    private static readonly LazySchema _WindMapMaxOffset = new(0xEC8310EF1842E409);
 
     public ref float WindMapMax
     {
         get
         {
-            if (_WindMapMaxOffset == -1) _WindMapMaxOffset = Schema.GetOffset(0xEC8310EF1842E409);
-            return ref _Handle.AsRef<float>(_WindMapMaxOffset);
+            return ref _Handle.AsRef<float>(_WindMapMaxOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,89 +17,79 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
 {
     public CNmSoundEventImpl(nint handle) : base(handle) { }
 
-    private static nint _RelevanceOffset = -1;
+    private static readonly LazySchema _RelevanceOffset = new(0xDC15E5261E3F4008);
 
     public ref CNmEventRelevance_t Relevance
     {
         get
         {
-            if (_RelevanceOffset == -1) _RelevanceOffset = Schema.GetOffset(0xDC15E5261E3F4008);
-            return ref _Handle.AsRef<CNmEventRelevance_t>(_RelevanceOffset);
+            return ref _Handle.AsRef<CNmEventRelevance_t>(_RelevanceOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xDC15E5264D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xDC15E5264D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xDC15E5264D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _PositionOffset = -1;
+    private static readonly LazySchema _PositionOffset = new(0xDC15E5264B57E0AA);
 
     public ref CNmSoundEvent__Position_t Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0xDC15E5264B57E0AA);
-            return ref _Handle.AsRef<CNmSoundEvent__Position_t>(_PositionOffset);
+            return ref _Handle.AsRef<CNmSoundEvent__Position_t>(_PositionOffset.Value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    private static readonly LazySchema _AttachmentNameOffset = new(0xDC15E526295DA9CB);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0xDC15E526295DA9CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0xDC15E526295DA9CB);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _TagsOffset = -1;
+    private static readonly LazySchema _TagsOffset = new(0xDC15E526B46C8540);
 
     public string Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0xDC15E526B46C8540);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TagsOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TagsOffset.Value));
         }
         set
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0xDC15E526B46C8540);
-            Schema.SetCUtlString(_Handle, _TagsOffset, value);
+            Schema.SetCUtlString(_Handle, _TagsOffset.Value, value);
         }
     }
-    private static nint _ContinuePlayingSoundAtDurationEndOffset = -1;
+    private static readonly LazySchema _ContinuePlayingSoundAtDurationEndOffset = new(0xDC15E5262CB53E61);
 
     public ref bool ContinuePlayingSoundAtDurationEnd
     {
         get
         {
-            if (_ContinuePlayingSoundAtDurationEndOffset == -1) _ContinuePlayingSoundAtDurationEndOffset = Schema.GetOffset(0xDC15E5262CB53E61);
-            return ref _Handle.AsRef<bool>(_ContinuePlayingSoundAtDurationEndOffset);
+            return ref _Handle.AsRef<bool>(_ContinuePlayingSoundAtDurationEndOffset.Value);
         }
     }
-    private static nint _DurationInterruptionThresholdOffset = -1;
+    private static readonly LazySchema _DurationInterruptionThresholdOffset = new(0xDC15E5269F1AA35B);
 
     public ref float DurationInterruptionThreshold
     {
         get
         {
-            if (_DurationInterruptionThresholdOffset == -1) _DurationInterruptionThresholdOffset = Schema.GetOffset(0xDC15E5269F1AA35B);
-            return ref _Handle.AsRef<float>(_DurationInterruptionThresholdOffset);
+            return ref _Handle.AsRef<float>(_DurationInterruptionThresholdOffset.Value);
         }
     }
 

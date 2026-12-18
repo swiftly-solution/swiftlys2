@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,126 +17,115 @@ internal partial class CAnimGraphDoc_TargetSelectorNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_TargetSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildrenOffset = -1;
+    private static readonly LazySchema _ChildrenOffset = new(0x26A931A67415FA72);
 
     public ref CUtlVector<CTargetSelectorChild> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x26A931A67415FA72);
-            return ref _Handle.AsRef<CUtlVector<CTargetSelectorChild>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlVector<CTargetSelectorChild>>(_ChildrenOffset.Value);
         }
     }
-    private static nint _LinearRootMotionModeOffset = -1;
+    private static readonly LazySchema _LinearRootMotionModeOffset = new(0x26A931A69318C494);
 
     public ref TargetWarpLinearRootMotionMode LinearRootMotionMode
     {
         get
         {
-            if (_LinearRootMotionModeOffset == -1) _LinearRootMotionModeOffset = Schema.GetOffset(0x26A931A69318C494);
-            return ref _Handle.AsRef<TargetWarpLinearRootMotionMode>(_LinearRootMotionModeOffset);
+            return ref _Handle.AsRef<TargetWarpLinearRootMotionMode>(_LinearRootMotionModeOffset.Value);
         }
     }
-    private static nint _AngleModeOffset = -1;
+    private static readonly LazySchema _AngleModeOffset = new(0x26A931A6D21DC8BC);
 
     public ref TargetSelectorAngleMode_t AngleMode
     {
         get
         {
-            if (_AngleModeOffset == -1) _AngleModeOffset = Schema.GetOffset(0x26A931A6D21DC8BC);
-            return ref _Handle.AsRef<TargetSelectorAngleMode_t>(_AngleModeOffset);
+            return ref _Handle.AsRef<TargetSelectorAngleMode_t>(_AngleModeOffset.Value);
         }
     }
-    private static nint _MoveHeadingParamIDOffset = -1;
+    private static readonly LazySchema _MoveHeadingParamIDOffset = new(0x26A931A65BE61036);
     private AnimParamIDImpl? _MoveHeadingParamIDInstance;
 
     public AnimParamID MoveHeadingParamID
     {
         get
         {
-            if (_MoveHeadingParamIDOffset == -1) _MoveHeadingParamIDOffset = Schema.GetOffset(0x26A931A65BE61036);
             var instance = _MoveHeadingParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _MoveHeadingParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _MoveHeadingParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _DesiredMoveHeadingParamIDOffset = -1;
+    private static readonly LazySchema _DesiredMoveHeadingParamIDOffset = new(0x26A931A690C16EE6);
     private AnimParamIDImpl? _DesiredMoveHeadingParamIDInstance;
 
     public AnimParamID DesiredMoveHeadingParamID
     {
         get
         {
-            if (_DesiredMoveHeadingParamIDOffset == -1) _DesiredMoveHeadingParamIDOffset = Schema.GetOffset(0x26A931A690C16EE6);
             var instance = _DesiredMoveHeadingParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _DesiredMoveHeadingParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _DesiredMoveHeadingParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetPositionParamIDOffset = -1;
+    private static readonly LazySchema _TargetPositionParamIDOffset = new(0x26A931A694334525);
     private AnimParamIDImpl? _TargetPositionParamIDInstance;
 
     public AnimParamID TargetPositionParamID
     {
         get
         {
-            if (_TargetPositionParamIDOffset == -1) _TargetPositionParamIDOffset = Schema.GetOffset(0x26A931A694334525);
             var instance = _TargetPositionParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetPositionParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _TargetPositionParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetPositionIsWorldSpaceOffset = -1;
+    private static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0x26A931A6ABCF9ECD);
 
     public ref bool TargetPositionIsWorldSpace
     {
         get
         {
-            if (_TargetPositionIsWorldSpaceOffset == -1) _TargetPositionIsWorldSpaceOffset = Schema.GetOffset(0x26A931A6ABCF9ECD);
-            return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset.Value);
         }
     }
-    private static nint _TargetFacePositionParamIDOffset = -1;
+    private static readonly LazySchema _TargetFacePositionParamIDOffset = new(0x26A931A65B0104B2);
     private AnimParamIDImpl? _TargetFacePositionParamIDInstance;
 
     public AnimParamID TargetFacePositionParamID
     {
         get
         {
-            if (_TargetFacePositionParamIDOffset == -1) _TargetFacePositionParamIDOffset = Schema.GetOffset(0x26A931A65B0104B2);
             var instance = _TargetFacePositionParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetFacePositionParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _TargetFacePositionParamIDOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetFacePositionIsWorldSpaceOffset = -1;
+    private static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0x26A931A6504B4258);
 
     public ref bool TargetFacePositionIsWorldSpace
     {
         get
         {
-            if (_TargetFacePositionIsWorldSpaceOffset == -1) _TargetFacePositionIsWorldSpaceOffset = Schema.GetOffset(0x26A931A6504B4258);
-            return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset.Value);
         }
     }
-    private static nint _EnablePhaseMatchingOffset = -1;
+    private static readonly LazySchema _EnablePhaseMatchingOffset = new(0x26A931A66BC1372A);
 
     public ref bool EnablePhaseMatching
     {
         get
         {
-            if (_EnablePhaseMatchingOffset == -1) _EnablePhaseMatchingOffset = Schema.GetOffset(0x26A931A66BC1372A);
-            return ref _Handle.AsRef<bool>(_EnablePhaseMatchingOffset);
+            return ref _Handle.AsRef<bool>(_EnablePhaseMatchingOffset.Value);
         }
     }
-    private static nint _PhaseMatchingMaxRootMotionSkipOffset = -1;
+    private static readonly LazySchema _PhaseMatchingMaxRootMotionSkipOffset = new(0x26A931A6547A4008);
 
     public ref float PhaseMatchingMaxRootMotionSkip
     {
         get
         {
-            if (_PhaseMatchingMaxRootMotionSkipOffset == -1) _PhaseMatchingMaxRootMotionSkipOffset = Schema.GetOffset(0x26A931A6547A4008);
-            return ref _Handle.AsRef<float>(_PhaseMatchingMaxRootMotionSkipOffset);
+            return ref _Handle.AsRef<float>(_PhaseMatchingMaxRootMotionSkipOffset.Value);
         }
     }
 

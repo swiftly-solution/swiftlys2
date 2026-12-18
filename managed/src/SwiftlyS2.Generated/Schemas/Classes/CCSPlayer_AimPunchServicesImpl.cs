@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
 {
     public CCSPlayer_AimPunchServicesImpl(nint handle) : base(handle) { }
 
-    private static nint _PredictableBaseTickOffset = -1;
+    private static readonly LazySchema _PredictableBaseTickOffset = new(0xDFFC786DC958216A);
     private GameTick_tImpl? _PredictableBaseTickInstance;
 
     public GameTick_t PredictableBaseTick
     {
         get
         {
-            if (_PredictableBaseTickOffset == -1) _PredictableBaseTickOffset = Schema.GetOffset(0xDFFC786DC958216A);
             var instance = _PredictableBaseTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PredictableBaseTickOffset);
+            instance.DangerousSetHandle(_Handle + _PredictableBaseTickOffset.Value);
             return instance;
         }
     }
-    private static nint _PredictableBaseTickInterpAmountOffset = -1;
+    private static readonly LazySchema _PredictableBaseTickInterpAmountOffset = new(0xDFFC786D8B6226DC);
 
     public ref float PredictableBaseTickInterpAmount
     {
         get
         {
-            if (_PredictableBaseTickInterpAmountOffset == -1) _PredictableBaseTickInterpAmountOffset = Schema.GetOffset(0xDFFC786D8B6226DC);
-            return ref _Handle.AsRef<float>(_PredictableBaseTickInterpAmountOffset);
+            return ref _Handle.AsRef<float>(_PredictableBaseTickInterpAmountOffset.Value);
         }
     }
-    private static nint _PredictableBaseAngleOffset = -1;
+    private static readonly LazySchema _PredictableBaseAngleOffset = new(0xDFFC786D480B1352);
 
     public ref QAngle PredictableBaseAngle
     {
         get
         {
-            if (_PredictableBaseAngleOffset == -1) _PredictableBaseAngleOffset = Schema.GetOffset(0xDFFC786D480B1352);
-            return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleOffset);
+            return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleOffset.Value);
         }
     }
-    private static nint _PredictableBaseAngleVelOffset = -1;
+    private static readonly LazySchema _PredictableBaseAngleVelOffset = new(0xDFFC786D10CC32A5);
 
     public ref QAngle PredictableBaseAngleVel
     {
         get
         {
-            if (_PredictableBaseAngleVelOffset == -1) _PredictableBaseAngleVelOffset = Schema.GetOffset(0xDFFC786D10CC32A5);
-            return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleVelOffset);
+            return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleVelOffset.Value);
         }
     }
-    private static nint _UnpredictableBaseTickOffset = -1;
+    private static readonly LazySchema _UnpredictableBaseTickOffset = new(0xDFFC786DD8B95A17);
     private GameTick_tImpl? _UnpredictableBaseTickInstance;
 
     public GameTick_t UnpredictableBaseTick
     {
         get
         {
-            if (_UnpredictableBaseTickOffset == -1) _UnpredictableBaseTickOffset = Schema.GetOffset(0xDFFC786DD8B95A17);
             var instance = _UnpredictableBaseTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _UnpredictableBaseTickOffset);
+            instance.DangerousSetHandle(_Handle + _UnpredictableBaseTickOffset.Value);
             return instance;
         }
     }
-    private static nint _UnpredictableBaseAngleOffset = -1;
+    private static readonly LazySchema _UnpredictableBaseAngleOffset = new(0xDFFC786DD6BE4DE1);
 
     public ref QAngle UnpredictableBaseAngle
     {
         get
         {
-            if (_UnpredictableBaseAngleOffset == -1) _UnpredictableBaseAngleOffset = Schema.GetOffset(0xDFFC786DD6BE4DE1);
-            return ref _Handle.AsRef<QAngle>(_UnpredictableBaseAngleOffset);
+            return ref _Handle.AsRef<QAngle>(_UnpredictableBaseAngleOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_Outflow_CycleRandomImpl : CPulseCell_BaseFlowI
 {
     public CPulseCell_Outflow_CycleRandomImpl(nint handle) : base(handle) { }
 
-    private static nint _OutputsOffset = -1;
+    private static readonly LazySchema _OutputsOffset = new(0xF24A555AA38A89D5);
 
     public ref CUtlVector<CPulse_OutflowConnection> Outputs
     {
         get
         {
-            if (_OutputsOffset == -1) _OutputsOffset = Schema.GetOffset(0xF24A555AA38A89D5);
-            return ref _Handle.AsRef<CUtlVector<CPulse_OutflowConnection>>(_OutputsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_OutflowConnection>>(_OutputsOffset.Value);
         }
     }
 

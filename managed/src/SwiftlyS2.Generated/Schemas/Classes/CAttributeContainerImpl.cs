@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CAttributeContainerImpl : CAttributeManagerImpl, CAttribu
 {
     public CAttributeContainerImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemOffset = -1;
+    private static readonly LazySchema _ItemOffset = new(0x554833CDDCE71866);
     private CEconItemViewImpl? _ItemInstance;
 
     public CEconItemView Item
     {
         get
         {
-            if (_ItemOffset == -1) _ItemOffset = Schema.GetOffset(0x554833CDDCE71866);
             var instance = _ItemInstance ??= new CEconItemViewImpl(0);
-            instance.DangerousSetHandle(_Handle + _ItemOffset);
+            instance.DangerousSetHandle(_Handle + _ItemOffset.Value);
             return instance;
         }
     }

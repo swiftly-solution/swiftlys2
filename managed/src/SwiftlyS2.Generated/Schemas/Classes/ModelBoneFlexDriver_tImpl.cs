@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class ModelBoneFlexDriver_tImpl : SchemaClass, ModelBoneFlexDri
 {
     public ModelBoneFlexDriver_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneNameOffset = -1;
+    private static readonly LazySchema _BoneNameOffset = new(0xBCBDE5AAFDEE0E0C);
 
     public string BoneName
     {
         get
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0xBCBDE5AAFDEE0E0C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BoneNameOffset.Value));
         }
         set
         {
-            if (_BoneNameOffset == -1) _BoneNameOffset = Schema.GetOffset(0xBCBDE5AAFDEE0E0C);
-            Schema.SetCUtlString(_Handle, _BoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static nint _BoneNameTokenOffset = -1;
+    private static readonly LazySchema _BoneNameTokenOffset = new(0xBCBDE5AA44D1E369);
 
     public ref uint BoneNameToken
     {
         get
         {
-            if (_BoneNameTokenOffset == -1) _BoneNameTokenOffset = Schema.GetOffset(0xBCBDE5AA44D1E369);
-            return ref _Handle.AsRef<uint>(_BoneNameTokenOffset);
+            return ref _Handle.AsRef<uint>(_BoneNameTokenOffset.Value);
         }
     }
-    private static nint _ControlsOffset = -1;
+    private static readonly LazySchema _ControlsOffset = new(0xBCBDE5AA5FCAD2B7);
 
     public ref CUtlVector<ModelBoneFlexDriverControl_t> Controls
     {
         get
         {
-            if (_ControlsOffset == -1) _ControlsOffset = Schema.GetOffset(0xBCBDE5AA5FCAD2B7);
-            return ref _Handle.AsRef<CUtlVector<ModelBoneFlexDriverControl_t>>(_ControlsOffset);
+            return ref _Handle.AsRef<CUtlVector<ModelBoneFlexDriverControl_t>>(_ControlsOffset.Value);
         }
     }
 

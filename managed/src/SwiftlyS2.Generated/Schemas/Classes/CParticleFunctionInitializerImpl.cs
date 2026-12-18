@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CParticleFunctionInitializerImpl : CParticleFunctionImpl,
 {
     public CParticleFunctionInitializerImpl(nint handle) : base(handle) { }
 
-    private static nint _AssociatedEmitterIndexOffset = -1;
+    private static readonly LazySchema _AssociatedEmitterIndexOffset = new(0xA224E6D8D47B3DA5);
 
     public ref int AssociatedEmitterIndex
     {
         get
         {
-            if (_AssociatedEmitterIndexOffset == -1) _AssociatedEmitterIndexOffset = Schema.GetOffset(0xA224E6D8D47B3DA5);
-            return ref _Handle.AsRef<int>(_AssociatedEmitterIndexOffset);
+            return ref _Handle.AsRef<int>(_AssociatedEmitterIndexOffset.Value);
         }
     }
 

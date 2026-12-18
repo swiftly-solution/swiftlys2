@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CRagdollMagnetImpl : CPointEntityImpl, CRagdollMagnet
 {
     public CRagdollMagnetImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x7C6BA43F3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x7C6BA43F3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x7C6BA43FA921CA53);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x7C6BA43FA921CA53);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ForceOffset = -1;
+    private static readonly LazySchema _ForceOffset = new(0x7C6BA43FB9B6AFA4);
 
     public ref float Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0x7C6BA43FB9B6AFA4);
-            return ref _Handle.AsRef<float>(_ForceOffset);
+            return ref _Handle.AsRef<float>(_ForceOffset.Value);
         }
     }
-    private static nint _AxisOffset = -1;
+    private static readonly LazySchema _AxisOffset = new(0x7C6BA43F2B06DE94);
 
     public ref Vector Axis
     {
         get
         {
-            if (_AxisOffset == -1) _AxisOffset = Schema.GetOffset(0x7C6BA43F2B06DE94);
-            return ref _Handle.AsRef<Vector>(_AxisOffset);
+            return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
 

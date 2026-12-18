@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
 {
     public WorldBuilderParams_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDrawVolumeSizeOffset = -1;
+    private static readonly LazySchema _MinDrawVolumeSizeOffset = new(0x37270ACBA9648390);
 
     public ref float MinDrawVolumeSize
     {
         get
         {
-            if (_MinDrawVolumeSizeOffset == -1) _MinDrawVolumeSizeOffset = Schema.GetOffset(0x37270ACBA9648390);
-            return ref _Handle.AsRef<float>(_MinDrawVolumeSizeOffset);
+            return ref _Handle.AsRef<float>(_MinDrawVolumeSizeOffset.Value);
         }
     }
-    private static nint _BuildBakedLightingOffset = -1;
+    private static readonly LazySchema _BuildBakedLightingOffset = new(0x37270ACBCF369FF6);
 
     public ref bool BuildBakedLighting
     {
         get
         {
-            if (_BuildBakedLightingOffset == -1) _BuildBakedLightingOffset = Schema.GetOffset(0x37270ACBCF369FF6);
-            return ref _Handle.AsRef<bool>(_BuildBakedLightingOffset);
+            return ref _Handle.AsRef<bool>(_BuildBakedLightingOffset.Value);
         }
     }
-    private static nint _AggregateInstanceStreamsOffset = -1;
+    private static readonly LazySchema _AggregateInstanceStreamsOffset = new(0x37270ACB36B2AE78);
 
     public ref bool AggregateInstanceStreams
     {
         get
         {
-            if (_AggregateInstanceStreamsOffset == -1) _AggregateInstanceStreamsOffset = Schema.GetOffset(0x37270ACB36B2AE78);
-            return ref _Handle.AsRef<bool>(_AggregateInstanceStreamsOffset);
+            return ref _Handle.AsRef<bool>(_AggregateInstanceStreamsOffset.Value);
         }
     }
-    private static nint _BakedLightingInfoOffset = -1;
+    private static readonly LazySchema _BakedLightingInfoOffset = new(0x37270ACBC2128E04);
     private BakedLightingInfo_tImpl? _BakedLightingInfoInstance;
 
     public BakedLightingInfo_t BakedLightingInfo
     {
         get
         {
-            if (_BakedLightingInfoOffset == -1) _BakedLightingInfoOffset = Schema.GetOffset(0x37270ACBC2128E04);
             var instance = _BakedLightingInfoInstance ??= new BakedLightingInfo_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BakedLightingInfoOffset);
+            instance.DangerousSetHandle(_Handle + _BakedLightingInfoOffset.Value);
             return instance;
         }
     }
-    private static nint _CompileTimestampOffset = -1;
+    private static readonly LazySchema _CompileTimestampOffset = new(0x37270ACB1CAADE3A);
 
     public ref ulong CompileTimestamp
     {
         get
         {
-            if (_CompileTimestampOffset == -1) _CompileTimestampOffset = Schema.GetOffset(0x37270ACB1CAADE3A);
-            return ref _Handle.AsRef<ulong>(_CompileTimestampOffset);
+            return ref _Handle.AsRef<ulong>(_CompileTimestampOffset.Value);
         }
     }
-    private static nint _CompileFingerprintOffset = -1;
+    private static readonly LazySchema _CompileFingerprintOffset = new(0x37270ACB98F6F58A);
 
     public ref ulong CompileFingerprint
     {
         get
         {
-            if (_CompileFingerprintOffset == -1) _CompileFingerprintOffset = Schema.GetOffset(0x37270ACB98F6F58A);
-            return ref _Handle.AsRef<ulong>(_CompileFingerprintOffset);
+            return ref _Handle.AsRef<ulong>(_CompileFingerprintOffset.Value);
         }
     }
 

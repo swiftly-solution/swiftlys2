@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_NormalOffsetImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetMinOffset = -1;
+    private static readonly LazySchema _OffsetMinOffset = new(0x79E80AD67E1ECBDE);
 
     public ref Vector OffsetMin
     {
         get
         {
-            if (_OffsetMinOffset == -1) _OffsetMinOffset = Schema.GetOffset(0x79E80AD67E1ECBDE);
-            return ref _Handle.AsRef<Vector>(_OffsetMinOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static nint _OffsetMaxOffset = -1;
+    private static readonly LazySchema _OffsetMaxOffset = new(0x79E80AD69009CD7C);
 
     public ref Vector OffsetMax
     {
         get
         {
-            if (_OffsetMaxOffset == -1) _OffsetMaxOffset = Schema.GetOffset(0x79E80AD69009CD7C);
-            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x79E80AD63F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x79E80AD63F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _LocalCoordsOffset = -1;
+    private static readonly LazySchema _LocalCoordsOffset = new(0x79E80AD630E716DE);
 
     public ref bool LocalCoords
     {
         get
         {
-            if (_LocalCoordsOffset == -1) _LocalCoordsOffset = Schema.GetOffset(0x79E80AD630E716DE);
-            return ref _Handle.AsRef<bool>(_LocalCoordsOffset);
+            return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static nint _NormalizeOffset = -1;
+    private static readonly LazySchema _NormalizeOffset = new(0x79E80AD648BC424C);
 
     public ref bool Normalize
     {
         get
         {
-            if (_NormalizeOffset == -1) _NormalizeOffset = Schema.GetOffset(0x79E80AD648BC424C);
-            return ref _Handle.AsRef<bool>(_NormalizeOffset);
+            return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
 

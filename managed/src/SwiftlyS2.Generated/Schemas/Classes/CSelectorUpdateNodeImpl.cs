@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,113 +17,103 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
 {
     public CSelectorUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildrenOffset = -1;
+    private static readonly LazySchema _ChildrenOffset = new(0x23CD95F27415FA72);
 
     public ref CUtlVector<CAnimUpdateNodeRef> Children
     {
         get
         {
-            if (_ChildrenOffset == -1) _ChildrenOffset = Schema.GetOffset(0x23CD95F27415FA72);
-            return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset.Value);
         }
     }
-    private static nint _TagsOffset = -1;
+    private static readonly LazySchema _TagsOffset = new(0x23CD95F2B46C8540);
 
     public ref CUtlVector<byte> Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0x23CD95F2B46C8540);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_TagsOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_TagsOffset.Value);
         }
     }
-    private static nint _BlendCurveOffset = -1;
+    private static readonly LazySchema _BlendCurveOffset = new(0x23CD95F291978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
     {
         get
         {
-            if (_BlendCurveOffset == -1) _BlendCurveOffset = Schema.GetOffset(0x23CD95F291978183);
             var instance = _BlendCurveInstance ??= new CBlendCurveImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendCurveOffset);
+            instance.DangerousSetHandle(_Handle + _BlendCurveOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendTimeOffset = -1;
+    private static readonly LazySchema _BlendTimeOffset = new(0x23CD95F2A6206E9F);
     private SchemaUntypedField? _BlendTimeInstance;
 
     public SchemaUntypedField BlendTime
     {
         get
         {
-            if (_BlendTimeOffset == -1) _BlendTimeOffset = Schema.GetOffset(0x23CD95F2A6206E9F);
             var instance = _BlendTimeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _BlendTimeOffset);
+            instance.DangerousSetHandle(_Handle + _BlendTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterOffset = -1;
+    private static readonly LazySchema _ParameterOffset = new(0x23CD95F20C7008F6);
     private CAnimParamHandleImpl? _ParameterInstance;
 
     public CAnimParamHandle Parameter
     {
         get
         {
-            if (_ParameterOffset == -1) _ParameterOffset = Schema.GetOffset(0x23CD95F20C7008F6);
             var instance = _ParameterInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParameterOffset);
+            instance.DangerousSetHandle(_Handle + _ParameterOffset.Value);
             return instance;
         }
     }
-    private static nint _TagIndexOffset = -1;
+    private static readonly LazySchema _TagIndexOffset = new(0x23CD95F2C2026AAD);
 
     public ref int TagIndex
     {
         get
         {
-            if (_TagIndexOffset == -1) _TagIndexOffset = Schema.GetOffset(0x23CD95F2C2026AAD);
-            return ref _Handle.AsRef<int>(_TagIndexOffset);
+            return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static nint _TagBehaviorOffset = -1;
+    private static readonly LazySchema _TagBehaviorOffset = new(0x23CD95F2698EF70A);
 
     public ref SelectorTagBehavior_t TagBehavior
     {
         get
         {
-            if (_TagBehaviorOffset == -1) _TagBehaviorOffset = Schema.GetOffset(0x23CD95F2698EF70A);
-            return ref _Handle.AsRef<SelectorTagBehavior_t>(_TagBehaviorOffset);
+            return ref _Handle.AsRef<SelectorTagBehavior_t>(_TagBehaviorOffset.Value);
         }
     }
-    private static nint _ResetOnChangeOffset = -1;
+    private static readonly LazySchema _ResetOnChangeOffset = new(0x23CD95F2E8AD58E9);
 
     public ref bool ResetOnChange
     {
         get
         {
-            if (_ResetOnChangeOffset == -1) _ResetOnChangeOffset = Schema.GetOffset(0x23CD95F2E8AD58E9);
-            return ref _Handle.AsRef<bool>(_ResetOnChangeOffset);
+            return ref _Handle.AsRef<bool>(_ResetOnChangeOffset.Value);
         }
     }
-    private static nint _LockWhenWaningOffset = -1;
+    private static readonly LazySchema _LockWhenWaningOffset = new(0x23CD95F2EED48004);
 
     public ref bool LockWhenWaning
     {
         get
         {
-            if (_LockWhenWaningOffset == -1) _LockWhenWaningOffset = Schema.GetOffset(0x23CD95F2EED48004);
-            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static nint _SyncCyclesOnChangeOffset = -1;
+    private static readonly LazySchema _SyncCyclesOnChangeOffset = new(0x23CD95F25DD67E78);
 
     public ref bool SyncCyclesOnChange
     {
         get
         {
-            if (_SyncCyclesOnChangeOffset == -1) _SyncCyclesOnChangeOffset = Schema.GetOffset(0x23CD95F25DD67E78);
-            return ref _Handle.AsRef<bool>(_SyncCyclesOnChangeOffset);
+            return ref _Handle.AsRef<bool>(_SyncCyclesOnChangeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class CNmTransitionEventConditionNode__CDefinitionImpl : CNmBoo
 {
     public CNmTransitionEventConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _RequireRuleIDOffset = -1;
+    private static readonly LazySchema _RequireRuleIDOffset = new(0x874AC07F75BFD237);
 
     public ref CGlobalSymbol RequireRuleID
     {
         get
         {
-            if (_RequireRuleIDOffset == -1) _RequireRuleIDOffset = Schema.GetOffset(0x874AC07F75BFD237);
-            return ref _Handle.AsRef<CGlobalSymbol>(_RequireRuleIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_RequireRuleIDOffset.Value);
         }
     }
-    private static nint _EventConditionRulesOffset = -1;
+    private static readonly LazySchema _EventConditionRulesOffset = new(0x874AC07FA904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
     {
         get
         {
-            if (_EventConditionRulesOffset == -1) _EventConditionRulesOffset = Schema.GetOffset(0x874AC07FA904315F);
             var instance = _EventConditionRulesInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset);
+            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset.Value);
             return instance;
         }
     }
-    private static nint _SourceStateNodeIdxOffset = -1;
+    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x874AC07F63F0228C);
 
     public ref short SourceStateNodeIdx
     {
         get
         {
-            if (_SourceStateNodeIdxOffset == -1) _SourceStateNodeIdxOffset = Schema.GetOffset(0x874AC07F63F0228C);
-            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static nint _RuleConditionOffset = -1;
+    private static readonly LazySchema _RuleConditionOffset = new(0x874AC07FE5B98074);
 
     public ref NmTransitionRuleCondition_t RuleCondition
     {
         get
         {
-            if (_RuleConditionOffset == -1) _RuleConditionOffset = Schema.GetOffset(0x874AC07FE5B98074);
-            return ref _Handle.AsRef<NmTransitionRuleCondition_t>(_RuleConditionOffset);
+            return ref _Handle.AsRef<NmTransitionRuleCondition_t>(_RuleConditionOffset.Value);
         }
     }
 

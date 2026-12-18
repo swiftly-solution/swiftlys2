@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,153 +17,138 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
 {
     public CSoundPatchImpl(nint handle) : base(handle) { }
 
-    private static nint _PitchOffset = -1;
+    private static readonly LazySchema _PitchOffset = new(0xBE66ED3D12AC36D1);
     private CSoundEnvelopeImpl? _PitchInstance;
 
     public CSoundEnvelope Pitch
     {
         get
         {
-            if (_PitchOffset == -1) _PitchOffset = Schema.GetOffset(0xBE66ED3D12AC36D1);
             var instance = _PitchInstance ??= new CSoundEnvelopeImpl(0);
-            instance.DangerousSetHandle(_Handle + _PitchOffset);
+            instance.DangerousSetHandle(_Handle + _PitchOffset.Value);
             return instance;
         }
     }
-    private static nint _VolumeOffset = -1;
+    private static readonly LazySchema _VolumeOffset = new(0xBE66ED3DE3962F2F);
     private CSoundEnvelopeImpl? _VolumeInstance;
 
     public CSoundEnvelope Volume
     {
         get
         {
-            if (_VolumeOffset == -1) _VolumeOffset = Schema.GetOffset(0xBE66ED3DE3962F2F);
             var instance = _VolumeInstance ??= new CSoundEnvelopeImpl(0);
-            instance.DangerousSetHandle(_Handle + _VolumeOffset);
+            instance.DangerousSetHandle(_Handle + _VolumeOffset.Value);
             return instance;
         }
     }
-    private static nint _ShutdownTimeOffset = -1;
+    private static readonly LazySchema _ShutdownTimeOffset = new(0xBE66ED3DFA135362);
 
     public ref float ShutdownTime
     {
         get
         {
-            if (_ShutdownTimeOffset == -1) _ShutdownTimeOffset = Schema.GetOffset(0xBE66ED3DFA135362);
-            return ref _Handle.AsRef<float>(_ShutdownTimeOffset);
+            return ref _Handle.AsRef<float>(_ShutdownTimeOffset.Value);
         }
     }
-    private static nint _LastTimeOffset = -1;
+    private static readonly LazySchema _LastTimeOffset = new(0xBE66ED3D2E79549E);
 
     public ref float LastTime
     {
         get
         {
-            if (_LastTimeOffset == -1) _LastTimeOffset = Schema.GetOffset(0xBE66ED3D2E79549E);
-            return ref _Handle.AsRef<float>(_LastTimeOffset);
+            return ref _Handle.AsRef<float>(_LastTimeOffset.Value);
         }
     }
-    private static nint _SoundScriptNameOffset = -1;
+    private static readonly LazySchema _SoundScriptNameOffset = new(0xBE66ED3D6486B844);
 
     public string SoundScriptName
     {
         get
         {
-            if (_SoundScriptNameOffset == -1) _SoundScriptNameOffset = Schema.GetOffset(0xBE66ED3D6486B844);
-            return Schema.GetString(_Handle.Read<nint>(_SoundScriptNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SoundScriptNameOffset.Value));
         }
         set
         {
-            if (_SoundScriptNameOffset == -1) _SoundScriptNameOffset = Schema.GetOffset(0xBE66ED3D6486B844);
-            Schema.SetString(_Handle, _SoundScriptNameOffset, value);
+            Schema.SetString(_Handle, _SoundScriptNameOffset.Value, value);
         }
     }
-    private static nint _EntOffset = -1;
+    private static readonly LazySchema _EntOffset = new(0xBE66ED3D8BBDB334);
 
     public ref CHandle<C_BaseEntity> Ent
     {
         get
         {
-            if (_EntOffset == -1) _EntOffset = Schema.GetOffset(0xBE66ED3D8BBDB334);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntOffset.Value);
         }
     }
-    private static nint _SoundEntityIndexOffset = -1;
+    private static readonly LazySchema _SoundEntityIndexOffset = new(0xBE66ED3DEC098195);
 
     public ref uint SoundEntityIndex
     {
         get
         {
-            if (_SoundEntityIndexOffset == -1) _SoundEntityIndexOffset = Schema.GetOffset(0xBE66ED3DEC098195);
-            return ref _Handle.AsRef<uint>(_SoundEntityIndexOffset);
+            return ref _Handle.AsRef<uint>(_SoundEntityIndexOffset.Value);
         }
     }
-    private static nint _SoundOriginOffset = -1;
+    private static readonly LazySchema _SoundOriginOffset = new(0xBE66ED3D384D083E);
 
     public ref Vector SoundOrigin
     {
         get
         {
-            if (_SoundOriginOffset == -1) _SoundOriginOffset = Schema.GetOffset(0xBE66ED3D384D083E);
-            return ref _Handle.AsRef<Vector>(_SoundOriginOffset);
+            return ref _Handle.AsRef<Vector>(_SoundOriginOffset.Value);
         }
     }
-    private static nint _IsPlayingOffset = -1;
+    private static readonly LazySchema _IsPlayingOffset = new(0xBE66ED3D71CADDE5);
 
     public ref int IsPlaying
     {
         get
         {
-            if (_IsPlayingOffset == -1) _IsPlayingOffset = Schema.GetOffset(0xBE66ED3D71CADDE5);
-            return ref _Handle.AsRef<int>(_IsPlayingOffset);
+            return ref _Handle.AsRef<int>(_IsPlayingOffset.Value);
         }
     }
-    private static nint _FilterOffset = -1;
+    private static readonly LazySchema _FilterOffset = new(0xBE66ED3D368220F7);
     private CCopyRecipientFilterImpl? _FilterInstance;
 
     public CCopyRecipientFilter Filter
     {
         get
         {
-            if (_FilterOffset == -1) _FilterOffset = Schema.GetOffset(0xBE66ED3D368220F7);
             var instance = _FilterInstance ??= new CCopyRecipientFilterImpl(0);
-            instance.DangerousSetHandle(_Handle + _FilterOffset);
+            instance.DangerousSetHandle(_Handle + _FilterOffset.Value);
             return instance;
         }
     }
-    private static nint _CloseCaptionDurationOffset = -1;
+    private static readonly LazySchema _CloseCaptionDurationOffset = new(0xBE66ED3D71B7507D);
 
     public ref float CloseCaptionDuration
     {
         get
         {
-            if (_CloseCaptionDurationOffset == -1) _CloseCaptionDurationOffset = Schema.GetOffset(0xBE66ED3D71B7507D);
-            return ref _Handle.AsRef<float>(_CloseCaptionDurationOffset);
+            return ref _Handle.AsRef<float>(_CloseCaptionDurationOffset.Value);
         }
     }
-    private static nint _UpdatedSoundOriginOffset = -1;
+    private static readonly LazySchema _UpdatedSoundOriginOffset = new(0xBE66ED3DACCF22F1);
 
     public ref bool UpdatedSoundOrigin
     {
         get
         {
-            if (_UpdatedSoundOriginOffset == -1) _UpdatedSoundOriginOffset = Schema.GetOffset(0xBE66ED3DACCF22F1);
-            return ref _Handle.AsRef<bool>(_UpdatedSoundOriginOffset);
+            return ref _Handle.AsRef<bool>(_UpdatedSoundOriginOffset.Value);
         }
     }
-    private static nint _ClassNameOffset = -1;
+    private static readonly LazySchema _ClassNameOffset = new(0xBE66ED3D71BB2314);
 
     public string ClassName
     {
         get
         {
-            if (_ClassNameOffset == -1) _ClassNameOffset = Schema.GetOffset(0xBE66ED3D71BB2314);
-            return Schema.GetString(_Handle.Read<nint>(_ClassNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ClassNameOffset.Value));
         }
         set
         {
-            if (_ClassNameOffset == -1) _ClassNameOffset = Schema.GetOffset(0xBE66ED3D71BB2314);
-            Schema.SetString(_Handle, _ClassNameOffset, value);
+            Schema.SetString(_Handle, _ClassNameOffset.Value, value);
         }
     }
 

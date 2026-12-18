@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CNmGraphDocBlend2DNodeImpl : CNmGraphDocFlowNodeImpl, CNm
 {
     public CNmGraphDocBlend2DNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _BlendSpaceOffset = -1;
+    private static readonly LazySchema _BlendSpaceOffset = new(0xC98099B69DCBC41E);
     private CNmBlendSpace2DImpl? _BlendSpaceInstance;
 
     public CNmBlendSpace2D BlendSpace
     {
         get
         {
-            if (_BlendSpaceOffset == -1) _BlendSpaceOffset = Schema.GetOffset(0xC98099B69DCBC41E);
             var instance = _BlendSpaceInstance ??= new CNmBlendSpace2DImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendSpaceOffset);
+            instance.DangerousSetHandle(_Handle + _BlendSpaceOffset.Value);
             return instance;
         }
     }
-    private static nint _AllowLoopingOffset = -1;
+    private static readonly LazySchema _AllowLoopingOffset = new(0xC98099B6FEB26D98);
 
     public ref bool AllowLooping
     {
         get
         {
-            if (_AllowLoopingOffset == -1) _AllowLoopingOffset = Schema.GetOffset(0xC98099B6FEB26D98);
-            return ref _Handle.AsRef<bool>(_AllowLoopingOffset);
+            return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
 

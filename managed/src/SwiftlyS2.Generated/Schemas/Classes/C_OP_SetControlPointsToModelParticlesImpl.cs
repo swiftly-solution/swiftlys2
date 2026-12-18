@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,75 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
 {
     public C_OP_SetControlPointsToModelParticlesImpl(nint handle) : base(handle) { }
 
-    private static nint _HitboxSetNameOffset = -1;
+    private static readonly LazySchema _HitboxSetNameOffset = new(0x8850EF6A6A21BB0E);
 
     public string HitboxSetName
     {
         get
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x8850EF6A6A21BB0E);
-            return Schema.GetString(_Handle + _HitboxSetNameOffset);
+            return Schema.GetString(_Handle + _HitboxSetNameOffset.Value);
         }
         set
         {
-            if (_HitboxSetNameOffset == -1) _HitboxSetNameOffset = Schema.GetOffset(0x8850EF6A6A21BB0E);
-            Schema.SetFixedString(_Handle, _HitboxSetNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    private static readonly LazySchema _AttachmentNameOffset = new(0x8850EF6A9CFCA76B);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x8850EF6A9CFCA76B);
-            return Schema.GetString(_Handle + _AttachmentNameOffset);
+            return Schema.GetString(_Handle + _AttachmentNameOffset.Value);
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x8850EF6A9CFCA76B);
-            Schema.SetFixedString(_Handle, _AttachmentNameOffset, value, 128);
+            Schema.SetFixedString(_Handle, _AttachmentNameOffset.Value, value, 128);
         }
     }
-    private static nint _FirstControlPointOffset = -1;
+    private static readonly LazySchema _FirstControlPointOffset = new(0x8850EF6A72117650);
 
     public ref int FirstControlPoint
     {
         get
         {
-            if (_FirstControlPointOffset == -1) _FirstControlPointOffset = Schema.GetOffset(0x8850EF6A72117650);
-            return ref _Handle.AsRef<int>(_FirstControlPointOffset);
+            return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static nint _NumControlPointsOffset = -1;
+    private static readonly LazySchema _NumControlPointsOffset = new(0x8850EF6A551EBC4F);
 
     public ref int NumControlPoints
     {
         get
         {
-            if (_NumControlPointsOffset == -1) _NumControlPointsOffset = Schema.GetOffset(0x8850EF6A551EBC4F);
-            return ref _Handle.AsRef<int>(_NumControlPointsOffset);
+            return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static nint _FirstSourcePointOffset = -1;
+    private static readonly LazySchema _FirstSourcePointOffset = new(0x8850EF6A9D7DC18E);
 
     public ref int FirstSourcePoint
     {
         get
         {
-            if (_FirstSourcePointOffset == -1) _FirstSourcePointOffset = Schema.GetOffset(0x8850EF6A9D7DC18E);
-            return ref _Handle.AsRef<int>(_FirstSourcePointOffset);
+            return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static nint _SkinOffset = -1;
+    private static readonly LazySchema _SkinOffset = new(0x8850EF6A1BE32F18);
 
     public ref bool Skin
     {
         get
         {
-            if (_SkinOffset == -1) _SkinOffset = Schema.GetOffset(0x8850EF6A1BE32F18);
-            return ref _Handle.AsRef<bool>(_SkinOffset);
+            return ref _Handle.AsRef<bool>(_SkinOffset.Value);
         }
     }
-    private static nint _AttachmentOffset = -1;
+    private static readonly LazySchema _AttachmentOffset = new(0x8850EF6A4D2F6EC8);
 
     public ref bool Attachment
     {
         get
         {
-            if (_AttachmentOffset == -1) _AttachmentOffset = Schema.GetOffset(0x8850EF6A4D2F6EC8);
-            return ref _Handle.AsRef<bool>(_AttachmentOffset);
+            return ref _Handle.AsRef<bool>(_AttachmentOffset.Value);
         }
     }
 

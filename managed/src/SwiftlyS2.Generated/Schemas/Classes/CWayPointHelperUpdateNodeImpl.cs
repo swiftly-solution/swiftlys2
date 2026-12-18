@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
 {
     public CWayPointHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _StartCycleOffset = -1;
+    private static readonly LazySchema _StartCycleOffset = new(0x109BD628ABB46051);
 
     public ref float StartCycle
     {
         get
         {
-            if (_StartCycleOffset == -1) _StartCycleOffset = Schema.GetOffset(0x109BD628ABB46051);
-            return ref _Handle.AsRef<float>(_StartCycleOffset);
+            return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static nint _EndCycleOffset = -1;
+    private static readonly LazySchema _EndCycleOffset = new(0x109BD628176E8F62);
 
     public ref float EndCycle
     {
         get
         {
-            if (_EndCycleOffset == -1) _EndCycleOffset = Schema.GetOffset(0x109BD628176E8F62);
-            return ref _Handle.AsRef<float>(_EndCycleOffset);
+            return ref _Handle.AsRef<float>(_EndCycleOffset.Value);
         }
     }
-    private static nint _OnlyGoalsOffset = -1;
+    private static readonly LazySchema _OnlyGoalsOffset = new(0x109BD6283526BA11);
 
     public ref bool OnlyGoals
     {
         get
         {
-            if (_OnlyGoalsOffset == -1) _OnlyGoalsOffset = Schema.GetOffset(0x109BD6283526BA11);
-            return ref _Handle.AsRef<bool>(_OnlyGoalsOffset);
+            return ref _Handle.AsRef<bool>(_OnlyGoalsOffset.Value);
         }
     }
-    private static nint _PreventOvershootOffset = -1;
+    private static readonly LazySchema _PreventOvershootOffset = new(0x109BD628B161EADA);
 
     public ref bool PreventOvershoot
     {
         get
         {
-            if (_PreventOvershootOffset == -1) _PreventOvershootOffset = Schema.GetOffset(0x109BD628B161EADA);
-            return ref _Handle.AsRef<bool>(_PreventOvershootOffset);
+            return ref _Handle.AsRef<bool>(_PreventOvershootOffset.Value);
         }
     }
-    private static nint _PreventUndershootOffset = -1;
+    private static readonly LazySchema _PreventUndershootOffset = new(0x109BD628C22276F8);
 
     public ref bool PreventUndershoot
     {
         get
         {
-            if (_PreventUndershootOffset == -1) _PreventUndershootOffset = Schema.GetOffset(0x109BD628C22276F8);
-            return ref _Handle.AsRef<bool>(_PreventUndershootOffset);
+            return ref _Handle.AsRef<bool>(_PreventUndershootOffset.Value);
         }
     }
 

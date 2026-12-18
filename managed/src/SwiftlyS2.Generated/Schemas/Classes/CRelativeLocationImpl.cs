@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CRelativeLocationImpl : SchemaClass, CRelativeLocation
 {
     public CRelativeLocationImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xA25CE2418ED6D5CD);
 
     public ref RelativeLocationType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xA25CE2418ED6D5CD);
-            return ref _Handle.AsRef<RelativeLocationType_t>(_TypeOffset);
+            return ref _Handle.AsRef<RelativeLocationType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _RelativeOffsetOffset = -1;
+    private static readonly LazySchema _RelativeOffsetOffset = new(0xA25CE241B6F2D296);
 
     public ref Vector RelativeOffset
     {
         get
         {
-            if (_RelativeOffsetOffset == -1) _RelativeOffsetOffset = Schema.GetOffset(0xA25CE241B6F2D296);
-            return ref _Handle.AsRef<Vector>(_RelativeOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_RelativeOffsetOffset.Value);
         }
     }
-    private static nint _WorldSpacePosOffset = -1;
+    private static readonly LazySchema _WorldSpacePosOffset = new(0xA25CE2410A43E96B);
 
     public ref Vector WorldSpacePos
     {
         get
         {
-            if (_WorldSpacePosOffset == -1) _WorldSpacePosOffset = Schema.GetOffset(0xA25CE2410A43E96B);
-            return ref _Handle.AsRef<Vector>(_WorldSpacePosOffset);
+            return ref _Handle.AsRef<Vector>(_WorldSpacePosOffset.Value);
         }
     }
-    private static nint _EntityOffset = -1;
+    private static readonly LazySchema _EntityOffset = new(0xA25CE2416EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xA25CE2416EBADCB0);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
 

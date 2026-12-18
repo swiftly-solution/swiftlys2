@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CNmGraphDocBodyGroupNode__CDataImpl : CNmGraphDocVariatio
 {
     public CNmGraphDocBodyGroupNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupNameOffset = -1;
+    private static readonly LazySchema _GroupNameOffset = new(0xF16CF1A9025FB2C7);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xF16CF1A9025FB2C7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0xF16CF1A9025FB2C7);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static nint _ChoiceNameOffset = -1;
+    private static readonly LazySchema _ChoiceNameOffset = new(0xF16CF1A906409935);
 
     public string ChoiceName
     {
         get
         {
-            if (_ChoiceNameOffset == -1) _ChoiceNameOffset = Schema.GetOffset(0xF16CF1A906409935);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ChoiceNameOffset.Value));
         }
         set
         {
-            if (_ChoiceNameOffset == -1) _ChoiceNameOffset = Schema.GetOffset(0xF16CF1A906409935);
-            Schema.SetCUtlString(_Handle, _ChoiceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ChoiceNameOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class AggregateInstanceStreamOnDiskData_tImpl : SchemaClass, Ag
 {
     public AggregateInstanceStreamOnDiskData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DecodedSizeOffset = -1;
+    private static readonly LazySchema _DecodedSizeOffset = new(0x8EDB1298803205A0);
 
     public ref uint DecodedSize
     {
         get
         {
-            if (_DecodedSizeOffset == -1) _DecodedSizeOffset = Schema.GetOffset(0x8EDB1298803205A0);
-            return ref _Handle.AsRef<uint>(_DecodedSizeOffset);
+            return ref _Handle.AsRef<uint>(_DecodedSizeOffset.Value);
         }
     }
-    private static nint _BufferDataOffset = -1;
+    private static readonly LazySchema _BufferDataOffset = new(0x8EDB1298ED884C43);
 
     public ref CUtlBinaryBlock BufferData
     {
         get
         {
-            if (_BufferDataOffset == -1) _BufferDataOffset = Schema.GetOffset(0x8EDB1298ED884C43);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_BufferDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_BufferDataOffset.Value);
         }
     }
 

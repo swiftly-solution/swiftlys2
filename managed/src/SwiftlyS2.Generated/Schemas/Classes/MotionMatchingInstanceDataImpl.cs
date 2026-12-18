@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class MotionMatchingInstanceDataImpl : SchemaClass, MotionMatch
 {
     public MotionMatchingInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _CurrentSelectionOffset = -1;
+    private static readonly LazySchema _CurrentSelectionOffset = new(0xC5ACB19BBD40401C);
     private MotionSelectionImpl? _CurrentSelectionInstance;
 
     public MotionSelection CurrentSelection
     {
         get
         {
-            if (_CurrentSelectionOffset == -1) _CurrentSelectionOffset = Schema.GetOffset(0xC5ACB19BBD40401C);
             var instance = _CurrentSelectionInstance ??= new MotionSelectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _CurrentSelectionOffset);
+            instance.DangerousSetHandle(_Handle + _CurrentSelectionOffset.Value);
             return instance;
         }
     }
-    private static nint _PreviousSelectionOffset = -1;
+    private static readonly LazySchema _PreviousSelectionOffset = new(0xC5ACB19B363DEA86);
     private MotionSelectionImpl? _PreviousSelectionInstance;
 
     public MotionSelection PreviousSelection
     {
         get
         {
-            if (_PreviousSelectionOffset == -1) _PreviousSelectionOffset = Schema.GetOffset(0xC5ACB19B363DEA86);
             var instance = _PreviousSelectionInstance ??= new MotionSelectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _PreviousSelectionOffset);
+            instance.DangerousSetHandle(_Handle + _PreviousSelectionOffset.Value);
             return instance;
         }
     }

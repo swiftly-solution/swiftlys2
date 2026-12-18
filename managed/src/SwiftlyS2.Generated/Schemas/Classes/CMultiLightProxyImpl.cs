@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,84 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
 {
     public CMultiLightProxyImpl(nint handle) : base(handle) { }
 
-    private static nint _LightNameFilterOffset = -1;
+    private static readonly LazySchema _LightNameFilterOffset = new(0xF2B647B3071F3A26);
 
     public string LightNameFilter
     {
         get
         {
-            if (_LightNameFilterOffset == -1) _LightNameFilterOffset = Schema.GetOffset(0xF2B647B3071F3A26);
-            return Schema.GetString(_Handle.Read<nint>(_LightNameFilterOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LightNameFilterOffset.Value));
         }
         set
         {
-            if (_LightNameFilterOffset == -1) _LightNameFilterOffset = Schema.GetOffset(0xF2B647B3071F3A26);
-            Schema.SetString(_Handle, _LightNameFilterOffset, value);
+            Schema.SetString(_Handle, _LightNameFilterOffset.Value, value);
         }
     }
-    private static nint _LightClassFilterOffset = -1;
+    private static readonly LazySchema _LightClassFilterOffset = new(0xF2B647B32B566D5B);
 
     public string LightClassFilter
     {
         get
         {
-            if (_LightClassFilterOffset == -1) _LightClassFilterOffset = Schema.GetOffset(0xF2B647B32B566D5B);
-            return Schema.GetString(_Handle.Read<nint>(_LightClassFilterOffset));
+            return Schema.GetString(_Handle.Read<nint>(_LightClassFilterOffset.Value));
         }
         set
         {
-            if (_LightClassFilterOffset == -1) _LightClassFilterOffset = Schema.GetOffset(0xF2B647B32B566D5B);
-            Schema.SetString(_Handle, _LightClassFilterOffset, value);
+            Schema.SetString(_Handle, _LightClassFilterOffset.Value, value);
         }
     }
-    private static nint _LightRadiusFilterOffset = -1;
+    private static readonly LazySchema _LightRadiusFilterOffset = new(0xF2B647B3DBC59891);
 
     public ref float LightRadiusFilter
     {
         get
         {
-            if (_LightRadiusFilterOffset == -1) _LightRadiusFilterOffset = Schema.GetOffset(0xF2B647B3DBC59891);
-            return ref _Handle.AsRef<float>(_LightRadiusFilterOffset);
+            return ref _Handle.AsRef<float>(_LightRadiusFilterOffset.Value);
         }
     }
-    private static nint _BrightnessDeltaOffset = -1;
+    private static readonly LazySchema _BrightnessDeltaOffset = new(0xF2B647B3E60D5182);
 
     public ref float BrightnessDelta
     {
         get
         {
-            if (_BrightnessDeltaOffset == -1) _BrightnessDeltaOffset = Schema.GetOffset(0xF2B647B3E60D5182);
-            return ref _Handle.AsRef<float>(_BrightnessDeltaOffset);
+            return ref _Handle.AsRef<float>(_BrightnessDeltaOffset.Value);
         }
     }
-    private static nint _PerformScreenFadeOffset = -1;
+    private static readonly LazySchema _PerformScreenFadeOffset = new(0xF2B647B3F3DAE928);
 
     public ref bool PerformScreenFade
     {
         get
         {
-            if (_PerformScreenFadeOffset == -1) _PerformScreenFadeOffset = Schema.GetOffset(0xF2B647B3F3DAE928);
-            return ref _Handle.AsRef<bool>(_PerformScreenFadeOffset);
+            return ref _Handle.AsRef<bool>(_PerformScreenFadeOffset.Value);
         }
     }
-    private static nint _TargetBrightnessMultiplierOffset = -1;
+    private static readonly LazySchema _TargetBrightnessMultiplierOffset = new(0xF2B647B3B84CF4BA);
 
     public ref float TargetBrightnessMultiplier
     {
         get
         {
-            if (_TargetBrightnessMultiplierOffset == -1) _TargetBrightnessMultiplierOffset = Schema.GetOffset(0xF2B647B3B84CF4BA);
-            return ref _Handle.AsRef<float>(_TargetBrightnessMultiplierOffset);
+            return ref _Handle.AsRef<float>(_TargetBrightnessMultiplierOffset.Value);
         }
     }
-    private static nint _CurrentBrightnessMultiplierOffset = -1;
+    private static readonly LazySchema _CurrentBrightnessMultiplierOffset = new(0xF2B647B3C03C5EEC);
 
     public ref float CurrentBrightnessMultiplier
     {
         get
         {
-            if (_CurrentBrightnessMultiplierOffset == -1) _CurrentBrightnessMultiplierOffset = Schema.GetOffset(0xF2B647B3C03C5EEC);
-            return ref _Handle.AsRef<float>(_CurrentBrightnessMultiplierOffset);
+            return ref _Handle.AsRef<float>(_CurrentBrightnessMultiplierOffset.Value);
         }
     }
-    private static nint _LightsOffset = -1;
+    private static readonly LazySchema _LightsOffset = new(0xF2B647B3A5ECA534);
 
     public ref CUtlVector<CHandle<CLightEntity>> Lights
     {
         get
         {
-            if (_LightsOffset == -1) _LightsOffset = Schema.GetOffset(0xF2B647B3A5ECA534);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CLightEntity>>>(_LightsOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CLightEntity>>>(_LightsOffset.Value);
         }
     }
 

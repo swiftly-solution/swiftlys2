@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_SpotlightEndImpl : C_BaseModelEntityImpl, C_SpotlightEn
 {
     public C_SpotlightEndImpl(nint handle) : base(handle) { }
 
-    private static nint _LightScaleOffset = -1;
+    private static readonly LazySchema _LightScaleOffset = new(0x9F9DA9CEE5A1295D);
 
     public ref float LightScale
     {
         get
         {
-            if (_LightScaleOffset == -1) _LightScaleOffset = Schema.GetOffset(0x9F9DA9CEE5A1295D);
-            return ref _Handle.AsRef<float>(_LightScaleOffset);
+            return ref _Handle.AsRef<float>(_LightScaleOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x9F9DA9CE7C5B0533);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x9F9DA9CE7C5B0533);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
 

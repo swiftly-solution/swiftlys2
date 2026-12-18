@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CVectorQuantizerImpl : SchemaClass, CVectorQuantizer
 {
     public CVectorQuantizerImpl(nint handle) : base(handle) { }
 
-    private static nint _CentroidVectorsOffset = -1;
+    private static readonly LazySchema _CentroidVectorsOffset = new(0x9E79F13089538103);
 
     public ref CUtlVector<float> CentroidVectors
     {
         get
         {
-            if (_CentroidVectorsOffset == -1) _CentroidVectorsOffset = Schema.GetOffset(0x9E79F13089538103);
-            return ref _Handle.AsRef<CUtlVector<float>>(_CentroidVectorsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_CentroidVectorsOffset.Value);
         }
     }
-    private static nint _CentroidsOffset = -1;
+    private static readonly LazySchema _CentroidsOffset = new(0x9E79F13064667B2E);
 
     public ref int Centroids
     {
         get
         {
-            if (_CentroidsOffset == -1) _CentroidsOffset = Schema.GetOffset(0x9E79F13064667B2E);
-            return ref _Handle.AsRef<int>(_CentroidsOffset);
+            return ref _Handle.AsRef<int>(_CentroidsOffset.Value);
         }
     }
-    private static nint _DimensionsOffset = -1;
+    private static readonly LazySchema _DimensionsOffset = new(0x9E79F1302D8795AC);
 
     public ref int Dimensions
     {
         get
         {
-            if (_DimensionsOffset == -1) _DimensionsOffset = Schema.GetOffset(0x9E79F1302D8795AC);
-            return ref _Handle.AsRef<int>(_DimensionsOffset);
+            return ref _Handle.AsRef<int>(_DimensionsOffset.Value);
         }
     }
 

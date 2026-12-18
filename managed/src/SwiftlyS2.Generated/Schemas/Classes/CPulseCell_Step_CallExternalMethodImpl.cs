@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,57 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
 {
     public CPulseCell_Step_CallExternalMethodImpl(nint handle) : base(handle) { }
 
-    private static nint _MethodNameOffset = -1;
+    private static readonly LazySchema _MethodNameOffset = new(0x6A5B3EF57D863B13);
     private SchemaUntypedField? _MethodNameInstance;
 
     public SchemaUntypedField MethodName
     {
         get
         {
-            if (_MethodNameOffset == -1) _MethodNameOffset = Schema.GetOffset(0x6A5B3EF57D863B13);
             var instance = _MethodNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MethodNameOffset);
+            instance.DangerousSetHandle(_Handle + _MethodNameOffset.Value);
             return instance;
         }
     }
-    private static nint _BlackboardIndexOffset = -1;
+    private static readonly LazySchema _BlackboardIndexOffset = new(0x6A5B3EF5C76B0A2C);
     private PulseRuntimeBlackboardReferenceIndex_tImpl? _BlackboardIndexInstance;
 
     public PulseRuntimeBlackboardReferenceIndex_t BlackboardIndex
     {
         get
         {
-            if (_BlackboardIndexOffset == -1) _BlackboardIndexOffset = Schema.GetOffset(0x6A5B3EF5C76B0A2C);
             var instance = _BlackboardIndexInstance ??= new PulseRuntimeBlackboardReferenceIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlackboardIndexOffset);
+            instance.DangerousSetHandle(_Handle + _BlackboardIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _ExpectedArgsOffset = -1;
+    private static readonly LazySchema _ExpectedArgsOffset = new(0x6A5B3EF594EB10E8);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> ExpectedArgs
     {
         get
         {
-            if (_ExpectedArgsOffset == -1) _ExpectedArgsOffset = Schema.GetOffset(0x6A5B3EF594EB10E8);
-            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ExpectedArgsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ExpectedArgsOffset.Value);
         }
     }
-    private static nint _AsyncCallModeOffset = -1;
+    private static readonly LazySchema _AsyncCallModeOffset = new(0x6A5B3EF535F27204);
 
     public ref PulseMethodCallMode_t AsyncCallMode
     {
         get
         {
-            if (_AsyncCallModeOffset == -1) _AsyncCallModeOffset = Schema.GetOffset(0x6A5B3EF535F27204);
-            return ref _Handle.AsRef<PulseMethodCallMode_t>(_AsyncCallModeOffset);
+            return ref _Handle.AsRef<PulseMethodCallMode_t>(_AsyncCallModeOffset.Value);
         }
     }
-    private static nint _OnFinishedOffset = -1;
+    private static readonly LazySchema _OnFinishedOffset = new(0x6A5B3EF58D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished
     {
         get
         {
-            if (_OnFinishedOffset == -1) _OnFinishedOffset = Schema.GetOffset(0x6A5B3EF58D903E5E);
             var instance = _OnFinishedInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnFinishedOffset);
+            instance.DangerousSetHandle(_Handle + _OnFinishedOffset.Value);
             return instance;
         }
     }

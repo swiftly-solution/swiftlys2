@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,139 +17,124 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
 {
     public CNmSkeletonDocumentImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceFilenameOffset = -1;
+    private static readonly LazySchema _SourceFilenameOffset = new(0x470887F5840BDD4D);
 
     public string SourceFilename
     {
         get
         {
-            if (_SourceFilenameOffset == -1) _SourceFilenameOffset = Schema.GetOffset(0x470887F5840BDD4D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SourceFilenameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SourceFilenameOffset.Value));
         }
         set
         {
-            if (_SourceFilenameOffset == -1) _SourceFilenameOffset = Schema.GetOffset(0x470887F5840BDD4D);
-            Schema.SetCUtlString(_Handle, _SourceFilenameOffset, value);
+            Schema.SetCUtlString(_Handle, _SourceFilenameOffset.Value, value);
         }
     }
-    private static nint _RootBoneNameOffset = -1;
+    private static readonly LazySchema _RootBoneNameOffset = new(0x470887F555E6A4AC);
 
     public string RootBoneName
     {
         get
         {
-            if (_RootBoneNameOffset == -1) _RootBoneNameOffset = Schema.GetOffset(0x470887F555E6A4AC);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RootBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RootBoneNameOffset.Value));
         }
         set
         {
-            if (_RootBoneNameOffset == -1) _RootBoneNameOffset = Schema.GetOffset(0x470887F555E6A4AC);
-            Schema.SetCUtlString(_Handle, _RootBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _RootBoneNameOffset.Value, value);
         }
     }
-    private static nint _GlobalScaleOffset = -1;
+    private static readonly LazySchema _GlobalScaleOffset = new(0x470887F5EF627C6E);
 
     public ref float GlobalScale
     {
         get
         {
-            if (_GlobalScaleOffset == -1) _GlobalScaleOffset = Schema.GetOffset(0x470887F5EF627C6E);
-            return ref _Handle.AsRef<float>(_GlobalScaleOffset);
+            return ref _Handle.AsRef<float>(_GlobalScaleOffset.Value);
         }
     }
-    private static nint _IsAttachablePropOffset = -1;
+    private static readonly LazySchema _IsAttachablePropOffset = new(0x470887F55D50C7B5);
 
     public ref bool IsAttachableProp
     {
         get
         {
-            if (_IsAttachablePropOffset == -1) _IsAttachablePropOffset = Schema.GetOffset(0x470887F55D50C7B5);
-            return ref _Handle.AsRef<bool>(_IsAttachablePropOffset);
+            return ref _Handle.AsRef<bool>(_IsAttachablePropOffset.Value);
         }
     }
-    private static nint _IsCS_HACKOffset = -1;
+    private static readonly LazySchema _IsCS_HACKOffset = new(0x470887F515FFAAFD);
 
     public ref bool IsCS_HACK
     {
         get
         {
-            if (_IsCS_HACKOffset == -1) _IsCS_HACKOffset = Schema.GetOffset(0x470887F515FFAAFD);
-            return ref _Handle.AsRef<bool>(_IsCS_HACKOffset);
+            return ref _Handle.AsRef<bool>(_IsCS_HACKOffset.Value);
         }
     }
-    private static nint _ContactConfigsOffset = -1;
+    private static readonly LazySchema _ContactConfigsOffset = new(0x470887F527B5F356);
 
     public ref CUtlVector<CNmSkeletonDocument__ContactConfig_t> ContactConfigs
     {
         get
         {
-            if (_ContactConfigsOffset == -1) _ContactConfigsOffset = Schema.GetOffset(0x470887F527B5F356);
-            return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__ContactConfig_t>>(_ContactConfigsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__ContactConfig_t>>(_ContactConfigsOffset.Value);
         }
     }
-    private static nint _SecondarySkeletonsOffset = -1;
+    private static readonly LazySchema _SecondarySkeletonsOffset = new(0x470887F5782F396B);
 
     public ref CUtlVector<CNmSkeletonDocument__SecondarySkeleton_t> SecondarySkeletons
     {
         get
         {
-            if (_SecondarySkeletonsOffset == -1) _SecondarySkeletonsOffset = Schema.GetOffset(0x470887F5782F396B);
-            return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__SecondarySkeleton_t>>(_SecondarySkeletonsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__SecondarySkeleton_t>>(_SecondarySkeletonsOffset.Value);
         }
     }
-    private static nint _GameplayRelevantBonesOffset = -1;
+    private static readonly LazySchema _GameplayRelevantBonesOffset = new(0x470887F5FCB95FAF);
 
     public ref CUtlVector<CGlobalSymbol> GameplayRelevantBones
     {
         get
         {
-            if (_GameplayRelevantBonesOffset == -1) _GameplayRelevantBonesOffset = Schema.GetOffset(0x470887F5FCB95FAF);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GameplayRelevantBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GameplayRelevantBonesOffset.Value);
         }
     }
-    private static nint _HighLODBonesOffset = -1;
+    private static readonly LazySchema _HighLODBonesOffset = new(0x470887F5F7E60EA7);
 
     public ref CUtlVector<CGlobalSymbol> HighLODBones
     {
         get
         {
-            if (_HighLODBonesOffset == -1) _HighLODBonesOffset = Schema.GetOffset(0x470887F5F7E60EA7);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_HighLODBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_HighLODBonesOffset.Value);
         }
     }
-    private static nint _BoneMaskSetDefinitionsOffset = -1;
+    private static readonly LazySchema _BoneMaskSetDefinitionsOffset = new(0x470887F5AFBD1C5D);
 
     public ref CUtlVector<NmBoneMaskSetDefinition_t> BoneMaskSetDefinitions
     {
         get
         {
-            if (_BoneMaskSetDefinitionsOffset == -1) _BoneMaskSetDefinitionsOffset = Schema.GetOffset(0x470887F5AFBD1C5D);
-            return ref _Handle.AsRef<CUtlVector<NmBoneMaskSetDefinition_t>>(_BoneMaskSetDefinitionsOffset);
+            return ref _Handle.AsRef<CUtlVector<NmBoneMaskSetDefinition_t>>(_BoneMaskSetDefinitionsOffset.Value);
         }
     }
-    private static nint _FloatChannelSetsOffset = -1;
+    private static readonly LazySchema _FloatChannelSetsOffset = new(0x470887F5FE339B8D);
 
     public ref CUtlVector<CNmFloatChannelSet_t> FloatChannelSets
     {
         get
         {
-            if (_FloatChannelSetsOffset == -1) _FloatChannelSetsOffset = Schema.GetOffset(0x470887F5FE339B8D);
-            return ref _Handle.AsRef<CUtlVector<CNmFloatChannelSet_t>>(_FloatChannelSetsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmFloatChannelSet_t>>(_FloatChannelSetsOffset.Value);
         }
     }
-    private static nint _PreviewModelNameOffset = -1;
+    private static readonly LazySchema _PreviewModelNameOffset = new(0x470887F5FA4DFF2F);
 
     public string PreviewModelName
     {
         get
         {
-            if (_PreviewModelNameOffset == -1) _PreviewModelNameOffset = Schema.GetOffset(0x470887F5FA4DFF2F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewModelNameOffset.Value));
         }
         set
         {
-            if (_PreviewModelNameOffset == -1) _PreviewModelNameOffset = Schema.GetOffset(0x470887F5FA4DFF2F);
-            Schema.SetCUtlString(_Handle, _PreviewModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PreviewModelNameOffset.Value, value);
         }
     }
 

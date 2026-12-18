@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class COrnamentPropImpl : CDynamicPropImpl, COrnamentProp
 {
     public COrnamentPropImpl(nint handle) : base(handle) { }
 
-    private static nint _InitialOwnerOffset = -1;
+    private static readonly LazySchema _InitialOwnerOffset = new(0x1B8675B7BAA055D6);
 
     public string InitialOwner
     {
         get
         {
-            if (_InitialOwnerOffset == -1) _InitialOwnerOffset = Schema.GetOffset(0x1B8675B7BAA055D6);
-            return Schema.GetString(_Handle.Read<nint>(_InitialOwnerOffset));
+            return Schema.GetString(_Handle.Read<nint>(_InitialOwnerOffset.Value));
         }
         set
         {
-            if (_InitialOwnerOffset == -1) _InitialOwnerOffset = Schema.GetOffset(0x1B8675B7BAA055D6);
-            Schema.SetString(_Handle, _InitialOwnerOffset, value);
+            Schema.SetString(_Handle, _InitialOwnerOffset.Value, value);
         }
     }
 

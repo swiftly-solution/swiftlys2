@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class FeCtrlOsOffset_tImpl : SchemaClass, FeCtrlOsOffset_t
 {
     public FeCtrlOsOffset_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CtrlParentOffset = -1;
+    private static readonly LazySchema _CtrlParentOffset = new(0xA9B7D3DF55049230);
 
     public ref ushort CtrlParent
     {
         get
         {
-            if (_CtrlParentOffset == -1) _CtrlParentOffset = Schema.GetOffset(0xA9B7D3DF55049230);
-            return ref _Handle.AsRef<ushort>(_CtrlParentOffset);
+            return ref _Handle.AsRef<ushort>(_CtrlParentOffset.Value);
         }
     }
-    private static nint _CtrlChildOffset = -1;
+    private static readonly LazySchema _CtrlChildOffset = new(0xA9B7D3DF5BE48066);
 
     public ref ushort CtrlChild
     {
         get
         {
-            if (_CtrlChildOffset == -1) _CtrlChildOffset = Schema.GetOffset(0xA9B7D3DF5BE48066);
-            return ref _Handle.AsRef<ushort>(_CtrlChildOffset);
+            return ref _Handle.AsRef<ushort>(_CtrlChildOffset.Value);
         }
     }
 

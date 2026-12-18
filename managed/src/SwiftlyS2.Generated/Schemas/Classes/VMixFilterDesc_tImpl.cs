@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class VMixFilterDesc_tImpl : SchemaClass, VMixFilterDesc_t
 {
     public VMixFilterDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _FldbGainOffset = -1;
+    private static readonly LazySchema _FldbGainOffset = new(0x39A87B6931BF2DF2);
 
     public ref float FldbGain
     {
         get
         {
-            if (_FldbGainOffset == -1) _FldbGainOffset = Schema.GetOffset(0x39A87B6931BF2DF2);
-            return ref _Handle.AsRef<float>(_FldbGainOffset);
+            return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static nint _CutoffFreqOffset = -1;
+    private static readonly LazySchema _CutoffFreqOffset = new(0x39A87B691E8CBE8C);
 
     public ref float CutoffFreq
     {
         get
         {
-            if (_CutoffFreqOffset == -1) _CutoffFreqOffset = Schema.GetOffset(0x39A87B691E8CBE8C);
-            return ref _Handle.AsRef<float>(_CutoffFreqOffset);
+            return ref _Handle.AsRef<float>(_CutoffFreqOffset.Value);
         }
     }
-    private static nint _QOffset = -1;
+    private static readonly LazySchema _QOffset = new(0x39A87B6996122E3A);
 
     public ref float Q
     {
         get
         {
-            if (_QOffset == -1) _QOffset = Schema.GetOffset(0x39A87B6996122E3A);
-            return ref _Handle.AsRef<float>(_QOffset);
+            return ref _Handle.AsRef<float>(_QOffset.Value);
         }
     }
-    private static nint _FilterTypeOffset = -1;
+    private static readonly LazySchema _FilterTypeOffset = new(0x39A87B6971861EDB);
 
     public ref VMixFilterType_t FilterType
     {
         get
         {
-            if (_FilterTypeOffset == -1) _FilterTypeOffset = Schema.GetOffset(0x39A87B6971861EDB);
-            return ref _Handle.AsRef<VMixFilterType_t>(_FilterTypeOffset);
+            return ref _Handle.AsRef<VMixFilterType_t>(_FilterTypeOffset.Value);
         }
     }
-    private static nint _FilterSlopeOffset = -1;
+    private static readonly LazySchema _FilterSlopeOffset = new(0x39A87B696387D992);
 
     public ref VMixFilterSlope_t FilterSlope
     {
         get
         {
-            if (_FilterSlopeOffset == -1) _FilterSlopeOffset = Schema.GetOffset(0x39A87B696387D992);
-            return ref _Handle.AsRef<VMixFilterSlope_t>(_FilterSlopeOffset);
+            return ref _Handle.AsRef<VMixFilterSlope_t>(_FilterSlopeOffset.Value);
         }
     }
-    private static nint _EnabledOffset = -1;
+    private static readonly LazySchema _EnabledOffset = new(0x39A87B696154EB7E);
 
     public ref bool Enabled
     {
         get
         {
-            if (_EnabledOffset == -1) _EnabledOffset = Schema.GetOffset(0x39A87B696154EB7E);
-            return ref _Handle.AsRef<bool>(_EnabledOffset);
+            return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
 

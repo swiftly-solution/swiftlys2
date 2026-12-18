@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CMarkupVolumeTagged_NavImpl : CMarkupVolumeTaggedImpl, CM
 {
     public CMarkupVolumeTagged_NavImpl(nint handle) : base(handle) { }
 
-    private static nint _ScopesOffset = -1;
+    private static readonly LazySchema _ScopesOffset = new(0x3E97D28E9E6C8A44);
 
     public ref NavScopeFlags_t Scopes
     {
         get
         {
-            if (_ScopesOffset == -1) _ScopesOffset = Schema.GetOffset(0x3E97D28E9E6C8A44);
-            return ref _Handle.AsRef<NavScopeFlags_t>(_ScopesOffset);
+            return ref _Handle.AsRef<NavScopeFlags_t>(_ScopesOffset.Value);
         }
     }
 

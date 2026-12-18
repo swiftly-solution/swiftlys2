@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
 {
     public CMixPitchShiftImpl(nint handle) : base(handle) { }
 
-    private static nint _ChannelsOffset = -1;
+    private static readonly LazySchema _ChannelsOffset = new(0xAE56A40A5A815AD1);
 
     public ref int Channels
     {
         get
         {
-            if (_ChannelsOffset == -1) _ChannelsOffset = Schema.GetOffset(0xAE56A40A5A815AD1);
-            return ref _Handle.AsRef<int>(_ChannelsOffset);
+            return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static nint _PitchScaleOffset = -1;
+    private static readonly LazySchema _PitchScaleOffset = new(0xAE56A40ABBEE57F3);
 
     public ref float PitchScale
     {
         get
         {
-            if (_PitchScaleOffset == -1) _PitchScaleOffset = Schema.GetOffset(0xAE56A40ABBEE57F3);
-            return ref _Handle.AsRef<float>(_PitchScaleOffset);
+            return ref _Handle.AsRef<float>(_PitchScaleOffset.Value);
         }
     }
-    private static nint _GrainMsOffset = -1;
+    private static readonly LazySchema _GrainMsOffset = new(0xAE56A40A1D641186);
 
     public ref float GrainMs
     {
         get
         {
-            if (_GrainMsOffset == -1) _GrainMsOffset = Schema.GetOffset(0xAE56A40A1D641186);
-            return ref _Handle.AsRef<float>(_GrainMsOffset);
+            return ref _Handle.AsRef<float>(_GrainMsOffset.Value);
         }
     }
-    private static nint _ProcTypeOffset = -1;
+    private static readonly LazySchema _ProcTypeOffset = new(0xAE56A40AB256235D);
 
     public ref int ProcType
     {
         get
         {
-            if (_ProcTypeOffset == -1) _ProcTypeOffset = Schema.GetOffset(0xAE56A40AB256235D);
-            return ref _Handle.AsRef<int>(_ProcTypeOffset);
+            return ref _Handle.AsRef<int>(_ProcTypeOffset.Value);
         }
     }
-    private static nint _QualityOffset = -1;
+    private static readonly LazySchema _QualityOffset = new(0xAE56A40A60857B42);
 
     public ref int Quality
     {
         get
         {
-            if (_QualityOffset == -1) _QualityOffset = Schema.GetOffset(0xAE56A40A60857B42);
-            return ref _Handle.AsRef<int>(_QualityOffset);
+            return ref _Handle.AsRef<int>(_QualityOffset.Value);
         }
     }
 

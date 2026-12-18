@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class CLightEntityImpl : CBaseModelEntityImpl, CLightEntity
 {
     public CLightEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _CLightComponentOffset = -1;
+    private static readonly LazySchema _CLightComponentOffset = new(0xA3C95F05104F0185);
     private CLightComponentImpl? _CLightComponentInstance;
 
     public CLightComponent? CLightComponent
     {
         get
         {
-            if (_CLightComponentOffset == -1) _CLightComponentOffset = Schema.GetOffset(0xA3C95F05104F0185);
-            var ptr = _Handle.Read<nint>(_CLightComponentOffset);
+            var ptr = _Handle.Read<nint>(_CLightComponentOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _CLightComponentInstance ??= new CLightComponentImpl(0);
             instance.DangerousSetHandle(ptr);

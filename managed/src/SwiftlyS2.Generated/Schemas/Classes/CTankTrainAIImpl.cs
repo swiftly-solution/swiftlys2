@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,83 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
 {
     public CTankTrainAIImpl(nint handle) : base(handle) { }
 
-    private static nint _TrainOffset = -1;
+    private static readonly LazySchema _TrainOffset = new(0x25820826D58EE22F);
 
     public ref CHandle<CFuncTrackTrain> Train
     {
         get
         {
-            if (_TrainOffset == -1) _TrainOffset = Schema.GetOffset(0x25820826D58EE22F);
-            return ref _Handle.AsRef<CHandle<CFuncTrackTrain>>(_TrainOffset);
+            return ref _Handle.AsRef<CHandle<CFuncTrackTrain>>(_TrainOffset.Value);
         }
     }
-    private static nint _TargetEntityOffset = -1;
+    private static readonly LazySchema _TargetEntityOffset = new(0x2582082625D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
         get
         {
-            if (_TargetEntityOffset == -1) _TargetEntityOffset = Schema.GetOffset(0x2582082625D042A9);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static nint _SoundPlayingOffset = -1;
+    private static readonly LazySchema _SoundPlayingOffset = new(0x2582082658CF60D2);
 
     public ref int SoundPlaying
     {
         get
         {
-            if (_SoundPlayingOffset == -1) _SoundPlayingOffset = Schema.GetOffset(0x2582082658CF60D2);
-            return ref _Handle.AsRef<int>(_SoundPlayingOffset);
+            return ref _Handle.AsRef<int>(_SoundPlayingOffset.Value);
         }
     }
-    private static nint _StartSoundNameOffset = -1;
+    private static readonly LazySchema _StartSoundNameOffset = new(0x258208263F1AB605);
 
     public string StartSoundName
     {
         get
         {
-            if (_StartSoundNameOffset == -1) _StartSoundNameOffset = Schema.GetOffset(0x258208263F1AB605);
-            return Schema.GetString(_Handle.Read<nint>(_StartSoundNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StartSoundNameOffset.Value));
         }
         set
         {
-            if (_StartSoundNameOffset == -1) _StartSoundNameOffset = Schema.GetOffset(0x258208263F1AB605);
-            Schema.SetString(_Handle, _StartSoundNameOffset, value);
+            Schema.SetString(_Handle, _StartSoundNameOffset.Value, value);
         }
     }
-    private static nint _EngineSoundNameOffset = -1;
+    private static readonly LazySchema _EngineSoundNameOffset = new(0x2582082627E36CD1);
 
     public string EngineSoundName
     {
         get
         {
-            if (_EngineSoundNameOffset == -1) _EngineSoundNameOffset = Schema.GetOffset(0x2582082627E36CD1);
-            return Schema.GetString(_Handle.Read<nint>(_EngineSoundNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EngineSoundNameOffset.Value));
         }
         set
         {
-            if (_EngineSoundNameOffset == -1) _EngineSoundNameOffset = Schema.GetOffset(0x2582082627E36CD1);
-            Schema.SetString(_Handle, _EngineSoundNameOffset, value);
+            Schema.SetString(_Handle, _EngineSoundNameOffset.Value, value);
         }
     }
-    private static nint _MovementSoundNameOffset = -1;
+    private static readonly LazySchema _MovementSoundNameOffset = new(0x25820826F2195774);
 
     public string MovementSoundName
     {
         get
         {
-            if (_MovementSoundNameOffset == -1) _MovementSoundNameOffset = Schema.GetOffset(0x25820826F2195774);
-            return Schema.GetString(_Handle.Read<nint>(_MovementSoundNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MovementSoundNameOffset.Value));
         }
         set
         {
-            if (_MovementSoundNameOffset == -1) _MovementSoundNameOffset = Schema.GetOffset(0x25820826F2195774);
-            Schema.SetString(_Handle, _MovementSoundNameOffset, value);
+            Schema.SetString(_Handle, _MovementSoundNameOffset.Value, value);
         }
     }
-    private static nint _TargetEntityNameOffset = -1;
+    private static readonly LazySchema _TargetEntityNameOffset = new(0x25820826F88EC878);
 
     public string TargetEntityName
     {
         get
         {
-            if (_TargetEntityNameOffset == -1) _TargetEntityNameOffset = Schema.GetOffset(0x25820826F88EC878);
-            return Schema.GetString(_Handle.Read<nint>(_TargetEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TargetEntityNameOffset.Value));
         }
         set
         {
-            if (_TargetEntityNameOffset == -1) _TargetEntityNameOffset = Schema.GetOffset(0x25820826F88EC878);
-            Schema.SetString(_Handle, _TargetEntityNameOffset, value);
+            Schema.SetString(_Handle, _TargetEntityNameOffset.Value, value);
         }
     }
 

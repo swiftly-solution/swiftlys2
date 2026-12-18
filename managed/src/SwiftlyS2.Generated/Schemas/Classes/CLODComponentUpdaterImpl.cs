@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CLODComponentUpdaterImpl : CAnimComponentUpdaterImpl, CLO
 {
     public CLODComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _ServerLODOffset = -1;
+    private static readonly LazySchema _ServerLODOffset = new(0xDE1020D244E2C75);
 
     public ref int ServerLOD
     {
         get
         {
-            if (_ServerLODOffset == -1) _ServerLODOffset = Schema.GetOffset(0xDE1020D244E2C75);
-            return ref _Handle.AsRef<int>(_ServerLODOffset);
+            return ref _Handle.AsRef<int>(_ServerLODOffset.Value);
         }
     }
 

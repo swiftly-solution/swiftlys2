@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,72 +17,66 @@ internal partial class C_INIT_CreateSequentialPathV2Impl : CParticleFunctionInit
 {
     public C_INIT_CreateSequentialPathV2Impl(nint handle) : base(handle) { }
 
-    private static nint _MaxDistanceOffset = -1;
+    private static readonly LazySchema _MaxDistanceOffset = new(0xEC06632A844E396A);
     private CPerParticleFloatInputImpl? _MaxDistanceInstance;
 
     public CPerParticleFloatInput MaxDistance
     {
         get
         {
-            if (_MaxDistanceOffset == -1) _MaxDistanceOffset = Schema.GetOffset(0xEC06632A844E396A);
             var instance = _MaxDistanceInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaxDistanceOffset);
+            instance.DangerousSetHandle(_Handle + _MaxDistanceOffset.Value);
             return instance;
         }
     }
-    private static nint _NumToAssignOffset = -1;
+    private static readonly LazySchema _NumToAssignOffset = new(0xEC06632AF73366BD);
     private CParticleCollectionFloatInputImpl? _NumToAssignInstance;
 
     public CParticleCollectionFloatInput NumToAssign
     {
         get
         {
-            if (_NumToAssignOffset == -1) _NumToAssignOffset = Schema.GetOffset(0xEC06632AF73366BD);
             var instance = _NumToAssignInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _NumToAssignOffset);
+            instance.DangerousSetHandle(_Handle + _NumToAssignOffset.Value);
             return instance;
         }
     }
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0xEC06632AC668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0xEC06632AC668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static nint _CPPairsOffset = -1;
+    private static readonly LazySchema _CPPairsOffset = new(0xEC06632AA5D36D0F);
 
     public ref bool CPPairs
     {
         get
         {
-            if (_CPPairsOffset == -1) _CPPairsOffset = Schema.GetOffset(0xEC06632AA5D36D0F);
-            return ref _Handle.AsRef<bool>(_CPPairsOffset);
+            return ref _Handle.AsRef<bool>(_CPPairsOffset.Value);
         }
     }
-    private static nint _SaveOffsetOffset = -1;
+    private static readonly LazySchema _SaveOffsetOffset = new(0xEC06632A43F64E5B);
 
     public ref bool SaveOffset
     {
         get
         {
-            if (_SaveOffsetOffset == -1) _SaveOffsetOffset = Schema.GetOffset(0xEC06632A43F64E5B);
-            return ref _Handle.AsRef<bool>(_SaveOffsetOffset);
+            return ref _Handle.AsRef<bool>(_SaveOffsetOffset.Value);
         }
     }
-    private static nint _PathParamsOffset = -1;
+    private static readonly LazySchema _PathParamsOffset = new(0xEC06632A3C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams
     {
         get
         {
-            if (_PathParamsOffset == -1) _PathParamsOffset = Schema.GetOffset(0xEC06632A3C10092C);
             var instance = _PathParamsInstance ??= new CPathParametersImpl(0);
-            instance.DangerousSetHandle(_Handle + _PathParamsOffset);
+            instance.DangerousSetHandle(_Handle + _PathParamsOffset.Value);
             return instance;
         }
     }

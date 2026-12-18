@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPreviewListImpl : SchemaClass, CPreviewList
 {
     public CPreviewListImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundsOffset = -1;
+    private static readonly LazySchema _SoundsOffset = new(0x3CA457FABD919645);
 
     public ref CUtlVector<CPreviewEntry> Sounds
     {
         get
         {
-            if (_SoundsOffset == -1) _SoundsOffset = Schema.GetOffset(0x3CA457FABD919645);
-            return ref _Handle.AsRef<CUtlVector<CPreviewEntry>>(_SoundsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPreviewEntry>>(_SoundsOffset.Value);
         }
     }
-    private static nint _PreviewInGameOffset = -1;
+    private static readonly LazySchema _PreviewInGameOffset = new(0x3CA457FAB664CB16);
 
     public ref bool PreviewInGame
     {
         get
         {
-            if (_PreviewInGameOffset == -1) _PreviewInGameOffset = Schema.GetOffset(0x3CA457FAB664CB16);
-            return ref _Handle.AsRef<bool>(_PreviewInGameOffset);
+            return ref _Handle.AsRef<bool>(_PreviewInGameOffset.Value);
         }
     }
 

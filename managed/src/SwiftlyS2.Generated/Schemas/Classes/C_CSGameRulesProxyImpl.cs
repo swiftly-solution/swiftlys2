@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,15 +17,14 @@ internal partial class C_CSGameRulesProxyImpl : C_GameRulesProxyImpl, C_CSGameRu
 {
     public C_CSGameRulesProxyImpl(nint handle) : base(handle) { }
 
-    private static nint _GameRulesOffset = -1;
+    private static readonly LazySchema _GameRulesOffset = new(0x75BF5742925C1F40);
     private C_CSGameRulesImpl? _GameRulesInstance;
 
     public C_CSGameRules? GameRules
     {
         get
         {
-            if (_GameRulesOffset == -1) _GameRulesOffset = Schema.GetOffset(0x75BF5742925C1F40);
-            var ptr = _Handle.Read<nint>(_GameRulesOffset);
+            var ptr = _Handle.Read<nint>(_GameRulesOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _GameRulesInstance ??= new C_CSGameRulesImpl(0);
             instance.DangerousSetHandle(ptr);

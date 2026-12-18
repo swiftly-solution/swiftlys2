@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,86 +17,79 @@ internal partial class C_OP_SetControlPointFieldFromVectorExpressionImpl : CPart
 {
     public C_OP_SetControlPointFieldFromVectorExpressionImpl(nint handle) : base(handle) { }
 
-    private static nint _ExpressionOffset = -1;
+    private static readonly LazySchema _ExpressionOffset = new(0x1A9FFD07160B2427);
 
     public ref VectorFloatExpressionType_t Expression
     {
         get
         {
-            if (_ExpressionOffset == -1) _ExpressionOffset = Schema.GetOffset(0x1A9FFD07160B2427);
-            return ref _Handle.AsRef<VectorFloatExpressionType_t>(_ExpressionOffset);
+            return ref _Handle.AsRef<VectorFloatExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static nint _Input1Offset = -1;
+    private static readonly LazySchema _Input1Offset = new(0x1A9FFD07A155BDDE);
     private CParticleCollectionVecInputImpl? _Input1Instance;
 
     public CParticleCollectionVecInput Input1
     {
         get
         {
-            if (_Input1Offset == -1) _Input1Offset = Schema.GetOffset(0x1A9FFD07A155BDDE);
             var instance = _Input1Instance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Input1Offset);
+            instance.DangerousSetHandle(_Handle + _Input1Offset.Value);
             return instance;
         }
     }
-    private static nint _Input2Offset = -1;
+    private static readonly LazySchema _Input2Offset = new(0x1A9FFD07A055BC4B);
     private CParticleCollectionVecInputImpl? _Input2Instance;
 
     public CParticleCollectionVecInput Input2
     {
         get
         {
-            if (_Input2Offset == -1) _Input2Offset = Schema.GetOffset(0x1A9FFD07A055BC4B);
             var instance = _Input2Instance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _Input2Offset);
+            instance.DangerousSetHandle(_Handle + _Input2Offset.Value);
             return instance;
         }
     }
-    private static nint _LerpOffset = -1;
+    private static readonly LazySchema _LerpOffset = new(0x1A9FFD07622FAB06);
     private CPerParticleFloatInputImpl? _LerpInstance;
 
     public CPerParticleFloatInput Lerp
     {
         get
         {
-            if (_LerpOffset == -1) _LerpOffset = Schema.GetOffset(0x1A9FFD07622FAB06);
             var instance = _LerpInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _LerpOffset);
+            instance.DangerousSetHandle(_Handle + _LerpOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputRemapOffset = -1;
+    private static readonly LazySchema _OutputRemapOffset = new(0x1A9FFD071239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
     {
         get
         {
-            if (_OutputRemapOffset == -1) _OutputRemapOffset = Schema.GetOffset(0x1A9FFD071239396F);
             var instance = _OutputRemapInstance ??= new CParticleRemapFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputRemapOffset);
+            instance.DangerousSetHandle(_Handle + _OutputRemapOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputCPOffset = -1;
+    private static readonly LazySchema _OutputCPOffset = new(0x1A9FFD0750DF5703);
 
     public ref int OutputCP
     {
         get
         {
-            if (_OutputCPOffset == -1) _OutputCPOffset = Schema.GetOffset(0x1A9FFD0750DF5703);
-            return ref _Handle.AsRef<int>(_OutputCPOffset);
+            return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static nint _OutVectorFieldOffset = -1;
+    private static readonly LazySchema _OutVectorFieldOffset = new(0x1A9FFD07F9041E74);
 
     public ref int OutVectorField
     {
         get
         {
-            if (_OutVectorFieldOffset == -1) _OutVectorFieldOffset = Schema.GetOffset(0x1A9FFD07F9041E74);
-            return ref _Handle.AsRef<int>(_OutVectorFieldOffset);
+            return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
 

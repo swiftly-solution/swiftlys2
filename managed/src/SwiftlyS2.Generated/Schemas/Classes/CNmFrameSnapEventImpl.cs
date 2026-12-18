@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmFrameSnapEventImpl : CNmEventImpl, CNmFrameSnapEvent
 {
     public CNmFrameSnapEventImpl(nint handle) : base(handle) { }
 
-    private static nint _FrameSnapModeOffset = -1;
+    private static readonly LazySchema _FrameSnapModeOffset = new(0x948CA66C6C68AC59);
 
     public ref NmFrameSnapEventMode_t FrameSnapMode
     {
         get
         {
-            if (_FrameSnapModeOffset == -1) _FrameSnapModeOffset = Schema.GetOffset(0x948CA66C6C68AC59);
-            return ref _Handle.AsRef<NmFrameSnapEventMode_t>(_FrameSnapModeOffset);
+            return ref _Handle.AsRef<NmFrameSnapEventMode_t>(_FrameSnapModeOffset.Value);
         }
     }
 

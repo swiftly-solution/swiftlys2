@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class VMixPannerDesc_tImpl : SchemaClass, VMixPannerDesc_t
 {
     public VMixPannerDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x13827FF70F04B4ED);
 
     public ref VMixPannerType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x13827FF70F04B4ED);
-            return ref _Handle.AsRef<VMixPannerType_t>(_TypeOffset);
+            return ref _Handle.AsRef<VMixPannerType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _StrengthOffset = -1;
+    private static readonly LazySchema _StrengthOffset = new(0x13827FF78F67AF1A);
 
     public ref float Strength
     {
         get
         {
-            if (_StrengthOffset == -1) _StrengthOffset = Schema.GetOffset(0x13827FF78F67AF1A);
-            return ref _Handle.AsRef<float>(_StrengthOffset);
+            return ref _Handle.AsRef<float>(_StrengthOffset.Value);
         }
     }
 

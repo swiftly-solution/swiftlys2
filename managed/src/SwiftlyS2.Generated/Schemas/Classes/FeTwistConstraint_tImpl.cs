@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class FeTwistConstraint_tImpl : SchemaClass, FeTwistConstraint_
 {
     public FeTwistConstraint_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeOrientOffset = -1;
+    private static readonly LazySchema _NodeOrientOffset = new(0x4BD7707B59026ED8);
 
     public ref ushort NodeOrient
     {
         get
         {
-            if (_NodeOrientOffset == -1) _NodeOrientOffset = Schema.GetOffset(0x4BD7707B59026ED8);
-            return ref _Handle.AsRef<ushort>(_NodeOrientOffset);
+            return ref _Handle.AsRef<ushort>(_NodeOrientOffset.Value);
         }
     }
-    private static nint _NodeEndOffset = -1;
+    private static readonly LazySchema _NodeEndOffset = new(0x4BD7707B8A00317E);
 
     public ref ushort NodeEnd
     {
         get
         {
-            if (_NodeEndOffset == -1) _NodeEndOffset = Schema.GetOffset(0x4BD7707B8A00317E);
-            return ref _Handle.AsRef<ushort>(_NodeEndOffset);
+            return ref _Handle.AsRef<ushort>(_NodeEndOffset.Value);
         }
     }
-    private static nint _TwistRelaxOffset = -1;
+    private static readonly LazySchema _TwistRelaxOffset = new(0x4BD7707B9E4510FC);
 
     public ref float TwistRelax
     {
         get
         {
-            if (_TwistRelaxOffset == -1) _TwistRelaxOffset = Schema.GetOffset(0x4BD7707B9E4510FC);
-            return ref _Handle.AsRef<float>(_TwistRelaxOffset);
+            return ref _Handle.AsRef<float>(_TwistRelaxOffset.Value);
         }
     }
-    private static nint _SwingRelaxOffset = -1;
+    private static readonly LazySchema _SwingRelaxOffset = new(0x4BD7707BE4722697);
 
     public ref float SwingRelax
     {
         get
         {
-            if (_SwingRelaxOffset == -1) _SwingRelaxOffset = Schema.GetOffset(0x4BD7707BE4722697);
-            return ref _Handle.AsRef<float>(_SwingRelaxOffset);
+            return ref _Handle.AsRef<float>(_SwingRelaxOffset.Value);
         }
     }
 

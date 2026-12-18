@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class C_CSGO_PreviewModelImpl : CBaseAnimGraphImpl, C_CSGO_Prev
 {
     public C_CSGO_PreviewModelImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultAnimOffset = -1;
+    private static readonly LazySchema _DefaultAnimOffset = new(0x5EC3E36D133A38E7);
 
     public string DefaultAnim
     {
         get
         {
-            if (_DefaultAnimOffset == -1) _DefaultAnimOffset = Schema.GetOffset(0x5EC3E36D133A38E7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultAnimOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DefaultAnimOffset.Value));
         }
         set
         {
-            if (_DefaultAnimOffset == -1) _DefaultAnimOffset = Schema.GetOffset(0x5EC3E36D133A38E7);
-            Schema.SetCUtlString(_Handle, _DefaultAnimOffset, value);
+            Schema.SetCUtlString(_Handle, _DefaultAnimOffset.Value, value);
         }
     }
-    private static nint _DefaultAnimLoopModeOffset = -1;
+    private static readonly LazySchema _DefaultAnimLoopModeOffset = new(0x5EC3E36DA8B8D256);
 
     public ref AnimLoopMode_t DefaultAnimLoopMode
     {
         get
         {
-            if (_DefaultAnimLoopModeOffset == -1) _DefaultAnimLoopModeOffset = Schema.GetOffset(0x5EC3E36DA8B8D256);
-            return ref _Handle.AsRef<AnimLoopMode_t>(_DefaultAnimLoopModeOffset);
+            return ref _Handle.AsRef<AnimLoopMode_t>(_DefaultAnimLoopModeOffset.Value);
         }
     }
-    private static nint _InitialModelScaleOffset = -1;
+    private static readonly LazySchema _InitialModelScaleOffset = new(0x5EC3E36D29183C78);
 
     public ref float InitialModelScale
     {
         get
         {
-            if (_InitialModelScaleOffset == -1) _InitialModelScaleOffset = Schema.GetOffset(0x5EC3E36D29183C78);
-            return ref _Handle.AsRef<float>(_InitialModelScaleOffset);
+            return ref _Handle.AsRef<float>(_InitialModelScaleOffset.Value);
         }
     }
-    private static nint _InitialWeaponStateOffset = -1;
+    private static readonly LazySchema _InitialWeaponStateOffset = new(0x5EC3E36DCE375EC3);
 
     public string InitialWeaponState
     {
         get
         {
-            if (_InitialWeaponStateOffset == -1) _InitialWeaponStateOffset = Schema.GetOffset(0x5EC3E36DCE375EC3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_InitialWeaponStateOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_InitialWeaponStateOffset.Value));
         }
         set
         {
-            if (_InitialWeaponStateOffset == -1) _InitialWeaponStateOffset = Schema.GetOffset(0x5EC3E36DCE375EC3);
-            Schema.SetCUtlString(_Handle, _InitialWeaponStateOffset, value);
+            Schema.SetCUtlString(_Handle, _InitialWeaponStateOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,48 @@ internal partial class CAI_ChangeHintGroupImpl : CBaseEntityImpl, CAI_ChangeHint
 {
     public CAI_ChangeHintGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _SearchTypeOffset = -1;
+    private static readonly LazySchema _SearchTypeOffset = new(0xE2F9617B09088830);
 
     public ref int SearchType
     {
         get
         {
-            if (_SearchTypeOffset == -1) _SearchTypeOffset = Schema.GetOffset(0xE2F9617B09088830);
-            return ref _Handle.AsRef<int>(_SearchTypeOffset);
+            return ref _Handle.AsRef<int>(_SearchTypeOffset.Value);
         }
     }
-    private static nint _StrSearchNameOffset = -1;
+    private static readonly LazySchema _StrSearchNameOffset = new(0xE2F9617B8A77B967);
 
     public string StrSearchName
     {
         get
         {
-            if (_StrSearchNameOffset == -1) _StrSearchNameOffset = Schema.GetOffset(0xE2F9617B8A77B967);
-            return Schema.GetString(_Handle.Read<nint>(_StrSearchNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrSearchNameOffset.Value));
         }
         set
         {
-            if (_StrSearchNameOffset == -1) _StrSearchNameOffset = Schema.GetOffset(0xE2F9617B8A77B967);
-            Schema.SetString(_Handle, _StrSearchNameOffset, value);
+            Schema.SetString(_Handle, _StrSearchNameOffset.Value, value);
         }
     }
-    private static nint _StrNewHintGroupOffset = -1;
+    private static readonly LazySchema _StrNewHintGroupOffset = new(0xE2F9617BD4585F62);
 
     public string StrNewHintGroup
     {
         get
         {
-            if (_StrNewHintGroupOffset == -1) _StrNewHintGroupOffset = Schema.GetOffset(0xE2F9617BD4585F62);
-            return Schema.GetString(_Handle.Read<nint>(_StrNewHintGroupOffset));
+            return Schema.GetString(_Handle.Read<nint>(_StrNewHintGroupOffset.Value));
         }
         set
         {
-            if (_StrNewHintGroupOffset == -1) _StrNewHintGroupOffset = Schema.GetOffset(0xE2F9617BD4585F62);
-            Schema.SetString(_Handle, _StrNewHintGroupOffset, value);
+            Schema.SetString(_Handle, _StrNewHintGroupOffset.Value, value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xE2F9617B5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xE2F9617B5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
 

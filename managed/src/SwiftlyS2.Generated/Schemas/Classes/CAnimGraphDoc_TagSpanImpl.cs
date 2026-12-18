@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CAnimGraphDoc_TagSpanImpl : SchemaClass, CAnimGraphDoc_Ta
 {
     public CAnimGraphDoc_TagSpanImpl(nint handle) : base(handle) { }
 
-    private static nint _IdOffset = -1;
+    private static readonly LazySchema _IdOffset = new(0x96F8D342B4B6E980);
     private AnimTagIDImpl? _IdInstance;
 
     public AnimTagID Id
     {
         get
         {
-            if (_IdOffset == -1) _IdOffset = Schema.GetOffset(0x96F8D342B4B6E980);
             var instance = _IdInstance ??= new AnimTagIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _IdOffset);
+            instance.DangerousSetHandle(_Handle + _IdOffset.Value);
             return instance;
         }
     }
-    private static nint _StartCycleOffset = -1;
+    private static readonly LazySchema _StartCycleOffset = new(0x96F8D34267649293);
 
     public ref float StartCycle
     {
         get
         {
-            if (_StartCycleOffset == -1) _StartCycleOffset = Schema.GetOffset(0x96F8D34267649293);
-            return ref _Handle.AsRef<float>(_StartCycleOffset);
+            return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static nint _DurationOffset = -1;
+    private static readonly LazySchema _DurationOffset = new(0x96F8D342A1702439);
 
     public ref float Duration
     {
         get
         {
-            if (_DurationOffset == -1) _DurationOffset = Schema.GetOffset(0x96F8D342A1702439);
-            return ref _Handle.AsRef<float>(_DurationOffset);
+            return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
 

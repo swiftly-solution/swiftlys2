@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CLogicGameEventImpl : CLogicalEntityImpl, CLogicGameEvent
 {
     public CLogicGameEventImpl(nint handle) : base(handle) { }
 
-    private static nint _EventNameOffset = -1;
+    private static readonly LazySchema _EventNameOffset = new(0xBED9751E78114A54);
 
     public string EventName
     {
         get
         {
-            if (_EventNameOffset == -1) _EventNameOffset = Schema.GetOffset(0xBED9751E78114A54);
-            return Schema.GetString(_Handle.Read<nint>(_EventNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EventNameOffset.Value));
         }
         set
         {
-            if (_EventNameOffset == -1) _EventNameOffset = Schema.GetOffset(0xBED9751E78114A54);
-            Schema.SetString(_Handle, _EventNameOffset, value);
+            Schema.SetString(_Handle, _EventNameOffset.Value, value);
         }
     }
 

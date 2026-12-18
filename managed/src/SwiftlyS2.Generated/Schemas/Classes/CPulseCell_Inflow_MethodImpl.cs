@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,56 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
 {
     public CPulseCell_Inflow_MethodImpl(nint handle) : base(handle) { }
 
-    private static nint _MethodNameOffset = -1;
+    private static readonly LazySchema _MethodNameOffset = new(0xFB5926557D863B13);
     private SchemaUntypedField? _MethodNameInstance;
 
     public SchemaUntypedField MethodName
     {
         get
         {
-            if (_MethodNameOffset == -1) _MethodNameOffset = Schema.GetOffset(0xFB5926557D863B13);
             var instance = _MethodNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MethodNameOffset);
+            instance.DangerousSetHandle(_Handle + _MethodNameOffset.Value);
             return instance;
         }
     }
-    private static nint _DescriptionOffset = -1;
+    private static readonly LazySchema _DescriptionOffset = new(0xFB592655678744E9);
 
     public string Description
     {
         get
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xFB592655678744E9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DescriptionOffset.Value));
         }
         set
         {
-            if (_DescriptionOffset == -1) _DescriptionOffset = Schema.GetOffset(0xFB592655678744E9);
-            Schema.SetCUtlString(_Handle, _DescriptionOffset, value);
+            Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static nint _IsPublicOffset = -1;
+    private static readonly LazySchema _IsPublicOffset = new(0xFB592655BAE30B50);
 
     public ref bool IsPublic
     {
         get
         {
-            if (_IsPublicOffset == -1) _IsPublicOffset = Schema.GetOffset(0xFB592655BAE30B50);
-            return ref _Handle.AsRef<bool>(_IsPublicOffset);
+            return ref _Handle.AsRef<bool>(_IsPublicOffset.Value);
         }
     }
-    private static nint _ArgsOffset = -1;
+    private static readonly LazySchema _ArgsOffset = new(0xFB592655DAB98BBC);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> Args
     {
         get
         {
-            if (_ArgsOffset == -1) _ArgsOffset = Schema.GetOffset(0xFB592655DAB98BBC);
-            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ArgsOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ArgsOffset.Value);
         }
     }
-    private static nint _ReturnValuesOffset = -1;
+    private static readonly LazySchema _ReturnValuesOffset = new(0xFB592655EE828165);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> ReturnValues
     {
         get
         {
-            if (_ReturnValuesOffset == -1) _ReturnValuesOffset = Schema.GetOffset(0xFB592655EE828165);
-            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ReturnValuesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ReturnValuesOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,76 +17,68 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
 {
     public CAnimGraphDoc_CycleConditionImpl(nint handle) : base(handle) { }
 
-    private static nint _ComparisonOpOffset = -1;
+    private static readonly LazySchema _ComparisonOpOffset = new(0x87696121BC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
         get
         {
-            if (_ComparisonOpOffset == -1) _ComparisonOpOffset = Schema.GetOffset(0x87696121BC2AB253);
-            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset);
+            return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
-    private static nint _ComparisonStringOffset = -1;
+    private static readonly LazySchema _ComparisonStringOffset = new(0x876961210AAA1B85);
 
     public string ComparisonString
     {
         get
         {
-            if (_ComparisonStringOffset == -1) _ComparisonStringOffset = Schema.GetOffset(0x876961210AAA1B85);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonStringOffset.Value));
         }
         set
         {
-            if (_ComparisonStringOffset == -1) _ComparisonStringOffset = Schema.GetOffset(0x876961210AAA1B85);
-            Schema.SetCUtlString(_Handle, _ComparisonStringOffset, value);
+            Schema.SetCUtlString(_Handle, _ComparisonStringOffset.Value, value);
         }
     }
-    private static nint _ComparisonValueOffset = -1;
+    private static readonly LazySchema _ComparisonValueOffset = new(0x87696121E8EEEB1D);
 
     public ref float ComparisonValue
     {
         get
         {
-            if (_ComparisonValueOffset == -1) _ComparisonValueOffset = Schema.GetOffset(0x87696121E8EEEB1D);
-            return ref _Handle.AsRef<float>(_ComparisonValueOffset);
+            return ref _Handle.AsRef<float>(_ComparisonValueOffset.Value);
         }
     }
-    private static nint _ComparisonValueTypeOffset = -1;
+    private static readonly LazySchema _ComparisonValueTypeOffset = new(0x876961216AA52395);
 
     public ref ComparisonValueType ComparisonValueType
     {
         get
         {
-            if (_ComparisonValueTypeOffset == -1) _ComparisonValueTypeOffset = Schema.GetOffset(0x876961216AA52395);
-            return ref _Handle.AsRef<ComparisonValueType>(_ComparisonValueTypeOffset);
+            return ref _Handle.AsRef<ComparisonValueType>(_ComparisonValueTypeOffset.Value);
         }
     }
-    private static nint _ComparisonParamNameOffset = -1;
+    private static readonly LazySchema _ComparisonParamNameOffset = new(0x876961218C840EE6);
 
     public string ComparisonParamName
     {
         get
         {
-            if (_ComparisonParamNameOffset == -1) _ComparisonParamNameOffset = Schema.GetOffset(0x876961218C840EE6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonParamNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ComparisonParamNameOffset.Value));
         }
         set
         {
-            if (_ComparisonParamNameOffset == -1) _ComparisonParamNameOffset = Schema.GetOffset(0x876961218C840EE6);
-            Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset.Value, value);
         }
     }
-    private static nint _ComparisonParamIDOffset = -1;
+    private static readonly LazySchema _ComparisonParamIDOffset = new(0x87696121727BE180);
     private AnimParamIDImpl? _ComparisonParamIDInstance;
 
     public AnimParamID ComparisonParamID
     {
         get
         {
-            if (_ComparisonParamIDOffset == -1) _ComparisonParamIDOffset = Schema.GetOffset(0x87696121727BE180);
             var instance = _ComparisonParamIDInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _ComparisonParamIDOffset);
+            instance.DangerousSetHandle(_Handle + _ComparisonParamIDOffset.Value);
             return instance;
         }
     }

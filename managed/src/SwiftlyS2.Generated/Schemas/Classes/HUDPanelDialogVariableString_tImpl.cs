@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class HUDPanelDialogVariableString_tImpl : SchemaClass, HUDPane
 {
     public HUDPanelDialogVariableString_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PanelIdIndexOffset = -1;
+    private static readonly LazySchema _PanelIdIndexOffset = new(0x163C31960205D770);
 
     public ref ushort PanelIdIndex
     {
         get
         {
-            if (_PanelIdIndexOffset == -1) _PanelIdIndexOffset = Schema.GetOffset(0x163C31960205D770);
-            return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset);
+            return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset.Value);
         }
     }
-    private static nint _DialogVariableIndexOffset = -1;
+    private static readonly LazySchema _DialogVariableIndexOffset = new(0x163C3196E2BF745B);
 
     public ref ushort DialogVariableIndex
     {
         get
         {
-            if (_DialogVariableIndexOffset == -1) _DialogVariableIndexOffset = Schema.GetOffset(0x163C3196E2BF745B);
-            return ref _Handle.AsRef<ushort>(_DialogVariableIndexOffset);
+            return ref _Handle.AsRef<ushort>(_DialogVariableIndexOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0x163C3196EA9CA74B);
 
     public string Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x163C3196EA9CA74B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ValueOffset.Value));
         }
         set
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x163C3196EA9CA74B);
-            Schema.SetCUtlString(_Handle, _ValueOffset, value);
+            Schema.SetCUtlString(_Handle, _ValueOffset.Value, value);
         }
     }
-    private static nint _IsSetOffset = -1;
+    private static readonly LazySchema _IsSetOffset = new(0x163C31964307E3B3);
 
     public ref bool IsSet
     {
         get
         {
-            if (_IsSetOffset == -1) _IsSetOffset = Schema.GetOffset(0x163C31964307E3B3);
-            return ref _Handle.AsRef<bool>(_IsSetOffset);
+            return ref _Handle.AsRef<bool>(_IsSetOffset.Value);
         }
     }
 

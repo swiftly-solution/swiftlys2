@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocIDSwitchNodeImpl : CNmGraphDocFlowNodeImpl, CN
 {
     public CNmGraphDocIDSwitchNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _FalseValueOffset = -1;
+    private static readonly LazySchema _FalseValueOffset = new(0x6A8D173CD3506AE9);
 
     public ref CGlobalSymbol FalseValue
     {
         get
         {
-            if (_FalseValueOffset == -1) _FalseValueOffset = Schema.GetOffset(0x6A8D173CD3506AE9);
-            return ref _Handle.AsRef<CGlobalSymbol>(_FalseValueOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_FalseValueOffset.Value);
         }
     }
-    private static nint _TrueValueOffset = -1;
+    private static readonly LazySchema _TrueValueOffset = new(0x6A8D173CF134112A);
 
     public ref CGlobalSymbol TrueValue
     {
         get
         {
-            if (_TrueValueOffset == -1) _TrueValueOffset = Schema.GetOffset(0x6A8D173CF134112A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_TrueValueOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_TrueValueOffset.Value);
         }
     }
 

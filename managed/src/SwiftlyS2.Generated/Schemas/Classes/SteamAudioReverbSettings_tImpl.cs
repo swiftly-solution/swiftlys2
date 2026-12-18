@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
 {
     public SteamAudioReverbSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NumRaysOffset = -1;
+    private static readonly LazySchema _NumRaysOffset = new(0xD2E73E09DE17FAF6);
 
     public ref int NumRays
     {
         get
         {
-            if (_NumRaysOffset == -1) _NumRaysOffset = Schema.GetOffset(0xD2E73E09DE17FAF6);
-            return ref _Handle.AsRef<int>(_NumRaysOffset);
+            return ref _Handle.AsRef<int>(_NumRaysOffset.Value);
         }
     }
-    private static nint _NumBouncesOffset = -1;
+    private static readonly LazySchema _NumBouncesOffset = new(0xD2E73E09C867C4AC);
 
     public ref int NumBounces
     {
         get
         {
-            if (_NumBouncesOffset == -1) _NumBouncesOffset = Schema.GetOffset(0xD2E73E09C867C4AC);
-            return ref _Handle.AsRef<int>(_NumBouncesOffset);
+            return ref _Handle.AsRef<int>(_NumBouncesOffset.Value);
         }
     }
-    private static nint _IRDurationOffset = -1;
+    private static readonly LazySchema _IRDurationOffset = new(0xD2E73E0939FE45A0);
 
     public ref float IRDuration
     {
         get
         {
-            if (_IRDurationOffset == -1) _IRDurationOffset = Schema.GetOffset(0xD2E73E0939FE45A0);
-            return ref _Handle.AsRef<float>(_IRDurationOffset);
+            return ref _Handle.AsRef<float>(_IRDurationOffset.Value);
         }
     }
-    private static nint _AmbisonicsOrderOffset = -1;
+    private static readonly LazySchema _AmbisonicsOrderOffset = new(0xD2E73E09F24DBAC5);
 
     public ref int AmbisonicsOrder
     {
         get
         {
-            if (_AmbisonicsOrderOffset == -1) _AmbisonicsOrderOffset = Schema.GetOffset(0xD2E73E09F24DBAC5);
-            return ref _Handle.AsRef<int>(_AmbisonicsOrderOffset);
+            return ref _Handle.AsRef<int>(_AmbisonicsOrderOffset.Value);
         }
     }
-    private static nint _ExportSceneOffset = -1;
+    private static readonly LazySchema _ExportSceneOffset = new(0xD2E73E092D125811);
 
     public ref bool ExportScene
     {
         get
         {
-            if (_ExportSceneOffset == -1) _ExportSceneOffset = Schema.GetOffset(0xD2E73E092D125811);
-            return ref _Handle.AsRef<bool>(_ExportSceneOffset);
+            return ref _Handle.AsRef<bool>(_ExportSceneOffset.Value);
         }
     }
 

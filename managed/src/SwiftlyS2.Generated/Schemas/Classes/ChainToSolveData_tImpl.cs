@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
 {
     public ChainToSolveData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ChainIndexOffset = -1;
+    private static readonly LazySchema _ChainIndexOffset = new(0x87A241BDA34589B6);
 
     public ref int ChainIndex
     {
         get
         {
-            if (_ChainIndexOffset == -1) _ChainIndexOffset = Schema.GetOffset(0x87A241BDA34589B6);
-            return ref _Handle.AsRef<int>(_ChainIndexOffset);
+            return ref _Handle.AsRef<int>(_ChainIndexOffset.Value);
         }
     }
-    private static nint _SolverSettingsOffset = -1;
+    private static readonly LazySchema _SolverSettingsOffset = new(0x87A241BDE19D8233);
     private IKSolverSettings_tImpl? _SolverSettingsInstance;
 
     public IKSolverSettings_t SolverSettings
     {
         get
         {
-            if (_SolverSettingsOffset == -1) _SolverSettingsOffset = Schema.GetOffset(0x87A241BDE19D8233);
             var instance = _SolverSettingsInstance ??= new IKSolverSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _SolverSettingsOffset);
+            instance.DangerousSetHandle(_Handle + _SolverSettingsOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetSettingsOffset = -1;
+    private static readonly LazySchema _TargetSettingsOffset = new(0x87A241BDD6828E35);
     private IKTargetSettings_tImpl? _TargetSettingsInstance;
 
     public IKTargetSettings_t TargetSettings
     {
         get
         {
-            if (_TargetSettingsOffset == -1) _TargetSettingsOffset = Schema.GetOffset(0x87A241BDD6828E35);
             var instance = _TargetSettingsInstance ??= new IKTargetSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TargetSettingsOffset);
+            instance.DangerousSetHandle(_Handle + _TargetSettingsOffset.Value);
             return instance;
         }
     }
-    private static nint _DebugSettingOffset = -1;
+    private static readonly LazySchema _DebugSettingOffset = new(0x87A241BD624CC0B4);
 
     public ref SolveIKChainAnimNodeDebugSetting DebugSetting
     {
         get
         {
-            if (_DebugSettingOffset == -1) _DebugSettingOffset = Schema.GetOffset(0x87A241BD624CC0B4);
-            return ref _Handle.AsRef<SolveIKChainAnimNodeDebugSetting>(_DebugSettingOffset);
+            return ref _Handle.AsRef<SolveIKChainAnimNodeDebugSetting>(_DebugSettingOffset.Value);
         }
     }
-    private static nint _DebugNormalizedValueOffset = -1;
+    private static readonly LazySchema _DebugNormalizedValueOffset = new(0x87A241BD0F331460);
 
     public ref float DebugNormalizedValue
     {
         get
         {
-            if (_DebugNormalizedValueOffset == -1) _DebugNormalizedValueOffset = Schema.GetOffset(0x87A241BD0F331460);
-            return ref _Handle.AsRef<float>(_DebugNormalizedValueOffset);
+            return ref _Handle.AsRef<float>(_DebugNormalizedValueOffset.Value);
         }
     }
-    private static nint _DebugOffsetOffset = -1;
+    private static readonly LazySchema _DebugOffsetOffset = new(0x87A241BD2FF28BBF);
 
     public ref Vector DebugOffset
     {
         get
         {
-            if (_DebugOffsetOffset == -1) _DebugOffsetOffset = Schema.GetOffset(0x87A241BD2FF28BBF);
-            return ref _Handle.AsRef<Vector>(_DebugOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_DebugOffsetOffset.Value);
         }
     }
 

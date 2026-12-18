@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class MaterialParamString_tImpl : MaterialParam_tImpl, Material
 {
     public MaterialParamString_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0xDB5EB0676B99AEEA);
 
     public string Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xDB5EB0676B99AEEA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ValueOffset.Value));
         }
         set
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xDB5EB0676B99AEEA);
-            Schema.SetCUtlString(_Handle, _ValueOffset, value);
+            Schema.SetCUtlString(_Handle, _ValueOffset.Value, value);
         }
     }
 

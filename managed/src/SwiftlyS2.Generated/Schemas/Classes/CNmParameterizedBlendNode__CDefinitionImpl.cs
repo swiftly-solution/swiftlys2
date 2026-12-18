@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CNmParameterizedBlendNode__CDefinitionImpl : CNmPoseNode_
 {
     public CNmParameterizedBlendNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceNodeIndicesOffset = -1;
+    private static readonly LazySchema _SourceNodeIndicesOffset = new(0x83A56F31E90F1FE1);
     private SchemaUntypedField? _SourceNodeIndicesInstance;
 
     public SchemaUntypedField SourceNodeIndices
     {
         get
         {
-            if (_SourceNodeIndicesOffset == -1) _SourceNodeIndicesOffset = Schema.GetOffset(0x83A56F31E90F1FE1);
             var instance = _SourceNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SourceNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _SourceNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _InputParameterValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputParameterValueNodeIdxOffset = new(0x83A56F31AEA94516);
 
     public ref short InputParameterValueNodeIdx
     {
         get
         {
-            if (_InputParameterValueNodeIdxOffset == -1) _InputParameterValueNodeIdxOffset = Schema.GetOffset(0x83A56F31AEA94516);
-            return ref _Handle.AsRef<short>(_InputParameterValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputParameterValueNodeIdxOffset.Value);
         }
     }
-    private static nint _AllowLoopingOffset = -1;
+    private static readonly LazySchema _AllowLoopingOffset = new(0x83A56F31FEB26D98);
 
     public ref bool AllowLooping
     {
         get
         {
-            if (_AllowLoopingOffset == -1) _AllowLoopingOffset = Schema.GetOffset(0x83A56F31FEB26D98);
-            return ref _Handle.AsRef<bool>(_AllowLoopingOffset);
+            return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
 

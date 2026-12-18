@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class FuncRotatorRotationSummary_tImpl : SchemaClass, FuncRotat
 {
     public FuncRotatorRotationSummary_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TickOffset = -1;
+    private static readonly LazySchema _TickOffset = new(0x226C9EC9E0BD7428);
     private GameTick_tImpl? _TickInstance;
 
     public GameTick_t Tick
     {
         get
         {
-            if (_TickOffset == -1) _TickOffset = Schema.GetOffset(0x226C9EC9E0BD7428);
             var instance = _TickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _TickOffset);
+            instance.DangerousSetHandle(_Handle + _TickOffset.Value);
             return instance;
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x226C9EC9B8D52E48);
 
     public ref FuncRotatorRotationSummaryFlags_t Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x226C9EC9B8D52E48);
-            return ref _Handle.AsRef<FuncRotatorRotationSummaryFlags_t>(_FlagsOffset);
+            return ref _Handle.AsRef<FuncRotatorRotationSummaryFlags_t>(_FlagsOffset.Value);
         }
     }
 

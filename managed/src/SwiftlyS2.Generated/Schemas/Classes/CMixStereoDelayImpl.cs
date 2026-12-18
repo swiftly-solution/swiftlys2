@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CMixStereoDelayImpl : CMixPropertyBaseImpl, CMixStereoDel
 {
     public CMixStereoDelayImpl(nint handle) : base(handle) { }
 
-    private static nint _DelayLeftOffset = -1;
+    private static readonly LazySchema _DelayLeftOffset = new(0xC5DDEB0775AB261B);
 
     public ref float DelayLeft
     {
         get
         {
-            if (_DelayLeftOffset == -1) _DelayLeftOffset = Schema.GetOffset(0xC5DDEB0775AB261B);
-            return ref _Handle.AsRef<float>(_DelayLeftOffset);
+            return ref _Handle.AsRef<float>(_DelayLeftOffset.Value);
         }
     }
-    private static nint _DelayRightOffset = -1;
+    private static readonly LazySchema _DelayRightOffset = new(0xC5DDEB07289A7864);
 
     public ref float DelayRight
     {
         get
         {
-            if (_DelayRightOffset == -1) _DelayRightOffset = Schema.GetOffset(0xC5DDEB07289A7864);
-            return ref _Handle.AsRef<float>(_DelayRightOffset);
+            return ref _Handle.AsRef<float>(_DelayRightOffset.Value);
         }
     }
 

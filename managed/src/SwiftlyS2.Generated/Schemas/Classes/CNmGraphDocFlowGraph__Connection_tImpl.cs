@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,68 +17,63 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocFlowGraph__Connection_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    private static readonly LazySchema _IDOffset = new(0xD0AA0FB095066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0xD0AA0FB095066900);
             var instance = _IDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IDOffset);
+            instance.DangerousSetHandle(_Handle + _IDOffset.Value);
             return instance;
         }
     }
-    private static nint _FromNodeIDOffset = -1;
+    private static readonly LazySchema _FromNodeIDOffset = new(0xD0AA0FB02405D988);
     private SchemaUntypedField? _FromNodeIDInstance;
 
     public SchemaUntypedField FromNodeID
     {
         get
         {
-            if (_FromNodeIDOffset == -1) _FromNodeIDOffset = Schema.GetOffset(0xD0AA0FB02405D988);
             var instance = _FromNodeIDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _FromNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _FromNodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputPinIDOffset = -1;
+    private static readonly LazySchema _OutputPinIDOffset = new(0xD0AA0FB0ED9B729E);
     private SchemaUntypedField? _OutputPinIDInstance;
 
     public SchemaUntypedField OutputPinID
     {
         get
         {
-            if (_OutputPinIDOffset == -1) _OutputPinIDOffset = Schema.GetOffset(0xD0AA0FB0ED9B729E);
             var instance = _OutputPinIDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _OutputPinIDOffset);
+            instance.DangerousSetHandle(_Handle + _OutputPinIDOffset.Value);
             return instance;
         }
     }
-    private static nint _ToNodeIDOffset = -1;
+    private static readonly LazySchema _ToNodeIDOffset = new(0xD0AA0FB0794D3FBD);
     private SchemaUntypedField? _ToNodeIDInstance;
 
     public SchemaUntypedField ToNodeID
     {
         get
         {
-            if (_ToNodeIDOffset == -1) _ToNodeIDOffset = Schema.GetOffset(0xD0AA0FB0794D3FBD);
             var instance = _ToNodeIDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ToNodeIDOffset);
+            instance.DangerousSetHandle(_Handle + _ToNodeIDOffset.Value);
             return instance;
         }
     }
-    private static nint _InputPinIDOffset = -1;
+    private static readonly LazySchema _InputPinIDOffset = new(0xD0AA0FB06E153BBF);
     private SchemaUntypedField? _InputPinIDInstance;
 
     public SchemaUntypedField InputPinID
     {
         get
         {
-            if (_InputPinIDOffset == -1) _InputPinIDOffset = Schema.GetOffset(0xD0AA0FB06E153BBF);
             var instance = _InputPinIDInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _InputPinIDOffset);
+            instance.DangerousSetHandle(_Handle + _InputPinIDOffset.Value);
             return instance;
         }
     }

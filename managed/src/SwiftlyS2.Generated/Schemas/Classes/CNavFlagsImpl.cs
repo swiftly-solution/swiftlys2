@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNavFlagsImpl : SchemaClass, CNavFlags
 {
     public CNavFlagsImpl(nint handle) : base(handle) { }
 
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0xB01A6A7236B92FAC);
 
     public ref ulong Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xB01A6A7236B92FAC);
-            return ref _Handle.AsRef<ulong>(_FlagsOffset);
+            return ref _Handle.AsRef<ulong>(_FlagsOffset.Value);
         }
     }
 

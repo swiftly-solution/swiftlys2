@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,93 +17,85 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
 {
     public CBaseTrailRendererImpl(nint handle) : base(handle) { }
 
-    private static nint _OrientationTypeOffset = -1;
+    private static readonly LazySchema _OrientationTypeOffset = new(0x2FCF7FA6931FA045);
 
     public ref ParticleOrientationChoiceList_t OrientationType
     {
         get
         {
-            if (_OrientationTypeOffset == -1) _OrientationTypeOffset = Schema.GetOffset(0x2FCF7FA6931FA045);
-            return ref _Handle.AsRef<ParticleOrientationChoiceList_t>(_OrientationTypeOffset);
+            return ref _Handle.AsRef<ParticleOrientationChoiceList_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static nint _OrientationControlPointOffset = -1;
+    private static readonly LazySchema _OrientationControlPointOffset = new(0x2FCF7FA655B5B328);
 
     public ref int OrientationControlPoint
     {
         get
         {
-            if (_OrientationControlPointOffset == -1) _OrientationControlPointOffset = Schema.GetOffset(0x2FCF7FA655B5B328);
-            return ref _Handle.AsRef<int>(_OrientationControlPointOffset);
+            return ref _Handle.AsRef<int>(_OrientationControlPointOffset.Value);
         }
     }
-    private static nint _MinSizeOffset = -1;
+    private static readonly LazySchema _MinSizeOffset = new(0x2FCF7FA6BDC3B198);
 
     public ref float MinSize
     {
         get
         {
-            if (_MinSizeOffset == -1) _MinSizeOffset = Schema.GetOffset(0x2FCF7FA6BDC3B198);
-            return ref _Handle.AsRef<float>(_MinSizeOffset);
+            return ref _Handle.AsRef<float>(_MinSizeOffset.Value);
         }
     }
-    private static nint _MaxSizeOffset = -1;
+    private static readonly LazySchema _MaxSizeOffset = new(0x2FCF7FA68CA4E6BE);
 
     public ref float MaxSize
     {
         get
         {
-            if (_MaxSizeOffset == -1) _MaxSizeOffset = Schema.GetOffset(0x2FCF7FA68CA4E6BE);
-            return ref _Handle.AsRef<float>(_MaxSizeOffset);
+            return ref _Handle.AsRef<float>(_MaxSizeOffset.Value);
         }
     }
-    private static nint _StartFadeSizeOffset = -1;
+    private static readonly LazySchema _StartFadeSizeOffset = new(0x2FCF7FA6BA251D92);
     private CParticleCollectionRendererFloatInputImpl? _StartFadeSizeInstance;
 
     public CParticleCollectionRendererFloatInput StartFadeSize
     {
         get
         {
-            if (_StartFadeSizeOffset == -1) _StartFadeSizeOffset = Schema.GetOffset(0x2FCF7FA6BA251D92);
             var instance = _StartFadeSizeInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartFadeSizeOffset);
+            instance.DangerousSetHandle(_Handle + _StartFadeSizeOffset.Value);
             return instance;
         }
     }
-    private static nint _EndFadeSizeOffset = -1;
+    private static readonly LazySchema _EndFadeSizeOffset = new(0x2FCF7FA62D3FD423);
     private CParticleCollectionRendererFloatInputImpl? _EndFadeSizeInstance;
 
     public CParticleCollectionRendererFloatInput EndFadeSize
     {
         get
         {
-            if (_EndFadeSizeOffset == -1) _EndFadeSizeOffset = Schema.GetOffset(0x2FCF7FA62D3FD423);
             var instance = _EndFadeSizeInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _EndFadeSizeOffset);
+            instance.DangerousSetHandle(_Handle + _EndFadeSizeOffset.Value);
             return instance;
         }
     }
-    private static nint _SubPixelAAScaleOffset = -1;
+    private static readonly LazySchema _SubPixelAAScaleOffset = new(0x2FCF7FA63801ACCB);
     private CParticleCollectionRendererFloatInputImpl? _SubPixelAAScaleInstance;
 
     public CParticleCollectionRendererFloatInput SubPixelAAScale
     {
         get
         {
-            if (_SubPixelAAScaleOffset == -1) _SubPixelAAScaleOffset = Schema.GetOffset(0x2FCF7FA63801ACCB);
             var instance = _SubPixelAAScaleInstance ??= new CParticleCollectionRendererFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _SubPixelAAScaleOffset);
+            instance.DangerousSetHandle(_Handle + _SubPixelAAScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ClampVOffset = -1;
+    private static readonly LazySchema _ClampVOffset = new(0x2FCF7FA6D02C13FE);
 
     public ref bool ClampV
     {
         get
         {
-            if (_ClampVOffset == -1) _ClampVOffset = Schema.GetOffset(0x2FCF7FA6D02C13FE);
-            return ref _Handle.AsRef<bool>(_ClampVOffset);
+            return ref _Handle.AsRef<bool>(_ClampVOffset.Value);
         }
     }
 

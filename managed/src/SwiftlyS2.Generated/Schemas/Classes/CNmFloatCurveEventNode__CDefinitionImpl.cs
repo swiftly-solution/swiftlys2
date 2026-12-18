@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class CNmFloatCurveEventNode__CDefinitionImpl : CNmFloatValueNo
 {
     public CNmFloatCurveEventNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _EventIDOffset = -1;
+    private static readonly LazySchema _EventIDOffset = new(0x4512F5A69D798A72);
 
     public ref CGlobalSymbol EventID
     {
         get
         {
-            if (_EventIDOffset == -1) _EventIDOffset = Schema.GetOffset(0x4512F5A69D798A72);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset.Value);
         }
     }
-    private static nint _DefaultNodeIdxOffset = -1;
+    private static readonly LazySchema _DefaultNodeIdxOffset = new(0x4512F5A6C14C9521);
 
     public ref short DefaultNodeIdx
     {
         get
         {
-            if (_DefaultNodeIdxOffset == -1) _DefaultNodeIdxOffset = Schema.GetOffset(0x4512F5A6C14C9521);
-            return ref _Handle.AsRef<short>(_DefaultNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_DefaultNodeIdxOffset.Value);
         }
     }
-    private static nint _DefaultValueOffset = -1;
+    private static readonly LazySchema _DefaultValueOffset = new(0x4512F5A6700AB429);
 
     public ref float DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0x4512F5A6700AB429);
-            return ref _Handle.AsRef<float>(_DefaultValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static nint _EventConditionRulesOffset = -1;
+    private static readonly LazySchema _EventConditionRulesOffset = new(0x4512F5A6A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
     {
         get
         {
-            if (_EventConditionRulesOffset == -1) _EventConditionRulesOffset = Schema.GetOffset(0x4512F5A6A904315F);
             var instance = _EventConditionRulesInstance ??= new CNmBitFlagsImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset);
+            instance.DangerousSetHandle(_Handle + _EventConditionRulesOffset.Value);
             return instance;
         }
     }

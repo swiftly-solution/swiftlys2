@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,62 +17,57 @@ internal partial class CTestEffectImpl : CBaseEntityImpl, CTestEffect
 {
     public CTestEffectImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0xF4103FBFFFB6D07A);
 
     public ref int Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0xF4103FBFFFB6D07A);
-            return ref _Handle.AsRef<int>(_LoopOffset);
+            return ref _Handle.AsRef<int>(_LoopOffset.Value);
         }
     }
-    private static nint _BeamOffset = -1;
+    private static readonly LazySchema _BeamOffset = new(0xF4103FBF54034EE3);
 
     public ref int Beam
     {
         get
         {
-            if (_BeamOffset == -1) _BeamOffset = Schema.GetOffset(0xF4103FBF54034EE3);
-            return ref _Handle.AsRef<int>(_BeamOffset);
+            return ref _Handle.AsRef<int>(_BeamOffset.Value);
         }
     }
-    private static nint _Beam1Offset = -1;
+    private static readonly LazySchema _Beam1Offset = new(0xF4103FBFC4017428);
     private SchemaFixedArray<CHandle<CBeam>>? _Beam1Instance;
 
     public ISchemaFixedArray<CHandle<CBeam>> Beam1
     {
         get
         {
-            if (_Beam1Offset == -1) _Beam1Offset = Schema.GetOffset(0xF4103FBFC4017428);
             var instance = _Beam1Instance ??= new SchemaFixedArray<CHandle<CBeam>>(0, 0xF4103FBFC4017428, 24, 4, 4);
-            instance.DangerousSetHandle(_Handle + _Beam1Offset);
+            instance.DangerousSetHandle(_Handle + _Beam1Offset.Value);
             return instance;
         }
     }
-    private static nint _BeamTimeOffset = -1;
+    private static readonly LazySchema _BeamTimeOffset = new(0xF4103FBF60293F01);
     private SchemaClassFixedArray<GameTime_t>? _BeamTimeInstance;
 
     public ISchemaClassFixedArray<GameTime_t> BeamTime
     {
         get
         {
-            if (_BeamTimeOffset == -1) _BeamTimeOffset = Schema.GetOffset(0xF4103FBF60293F01);
             var instance = _BeamTimeInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0xF4103FBF60293F01, 24, 4, 4);
-            instance.DangerousSetHandle(_Handle + _BeamTimeOffset);
+            instance.DangerousSetHandle(_Handle + _BeamTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _StartTimeOffset = -1;
+    private static readonly LazySchema _StartTimeOffset = new(0xF4103FBF67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xF4103FBF67FE9DC4);
             var instance = _StartTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }

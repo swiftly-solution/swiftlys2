@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,38 @@ internal partial class C_FuncElectrifiedVolumeImpl : C_FuncBrushImpl, C_FuncElec
 {
     public C_FuncElectrifiedVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _AmbientEffectOffset = -1;
+    private static readonly LazySchema _AmbientEffectOffset = new(0x97217C675DA335FA);
     private ParticleIndex_tImpl? _AmbientEffectInstance;
 
     public ParticleIndex_t AmbientEffect
     {
         get
         {
-            if (_AmbientEffectOffset == -1) _AmbientEffectOffset = Schema.GetOffset(0x97217C675DA335FA);
             var instance = _AmbientEffectInstance ??= new ParticleIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AmbientEffectOffset);
+            instance.DangerousSetHandle(_Handle + _AmbientEffectOffset.Value);
             return instance;
         }
     }
-    private static nint _EffectNameOffset = -1;
+    private static readonly LazySchema _EffectNameOffset = new(0x97217C6766CD81EF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x97217C6766CD81EF);
-            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0x97217C6766CD81EF);
-            Schema.SetString(_Handle, _EffectNameOffset, value);
+            Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static nint _StateOffset = -1;
+    private static readonly LazySchema _StateOffset = new(0x97217C670CC206D6);
 
     public ref bool State
     {
         get
         {
-            if (_StateOffset == -1) _StateOffset = Schema.GetOffset(0x97217C670CC206D6);
-            return ref _Handle.AsRef<bool>(_StateOffset);
+            return ref _Handle.AsRef<bool>(_StateOffset.Value);
         }
     }
 

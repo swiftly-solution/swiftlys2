@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,51 +17,46 @@ internal partial class CFeNamedJiggleBoneImpl : SchemaClass, CFeNamedJiggleBone
 {
     public CFeNamedJiggleBoneImpl(nint handle) : base(handle) { }
 
-    private static nint _StrParentBoneOffset = -1;
+    private static readonly LazySchema _StrParentBoneOffset = new(0x51055B3A22DD827E);
 
     public string StrParentBone
     {
         get
         {
-            if (_StrParentBoneOffset == -1) _StrParentBoneOffset = Schema.GetOffset(0x51055B3A22DD827E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrParentBoneOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrParentBoneOffset.Value));
         }
         set
         {
-            if (_StrParentBoneOffset == -1) _StrParentBoneOffset = Schema.GetOffset(0x51055B3A22DD827E);
-            Schema.SetCUtlString(_Handle, _StrParentBoneOffset, value);
+            Schema.SetCUtlString(_Handle, _StrParentBoneOffset.Value, value);
         }
     }
-    private static nint _TransformOffset = -1;
+    private static readonly LazySchema _TransformOffset = new(0x51055B3A3A9A393B);
 
     public ref CTransform Transform
     {
         get
         {
-            if (_TransformOffset == -1) _TransformOffset = Schema.GetOffset(0x51055B3A3A9A393B);
-            return ref _Handle.AsRef<CTransform>(_TransformOffset);
+            return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static nint _JiggleParentOffset = -1;
+    private static readonly LazySchema _JiggleParentOffset = new(0x51055B3A8AABF3B9);
 
     public ref uint JiggleParent
     {
         get
         {
-            if (_JiggleParentOffset == -1) _JiggleParentOffset = Schema.GetOffset(0x51055B3A8AABF3B9);
-            return ref _Handle.AsRef<uint>(_JiggleParentOffset);
+            return ref _Handle.AsRef<uint>(_JiggleParentOffset.Value);
         }
     }
-    private static nint _JiggleBoneOffset = -1;
+    private static readonly LazySchema _JiggleBoneOffset = new(0x51055B3A6038C557);
     private CFeJiggleBoneImpl? _JiggleBoneInstance;
 
     public CFeJiggleBone JiggleBone
     {
         get
         {
-            if (_JiggleBoneOffset == -1) _JiggleBoneOffset = Schema.GetOffset(0x51055B3A6038C557);
             var instance = _JiggleBoneInstance ??= new CFeJiggleBoneImpl(0);
-            instance.DangerousSetHandle(_Handle + _JiggleBoneOffset);
+            instance.DangerousSetHandle(_Handle + _JiggleBoneOffset.Value);
             return instance;
         }
     }

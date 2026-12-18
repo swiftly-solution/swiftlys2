@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_EconEntity__AttachedModelData_tImpl : SchemaClass, C_Ec
 {
     public C_EconEntity__AttachedModelData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelDisplayFlagsOffset = -1;
+    private static readonly LazySchema _ModelDisplayFlagsOffset = new(0x95212825980C3760);
 
     public ref int ModelDisplayFlags
     {
         get
         {
-            if (_ModelDisplayFlagsOffset == -1) _ModelDisplayFlagsOffset = Schema.GetOffset(0x95212825980C3760);
-            return ref _Handle.AsRef<int>(_ModelDisplayFlagsOffset);
+            return ref _Handle.AsRef<int>(_ModelDisplayFlagsOffset.Value);
         }
     }
 

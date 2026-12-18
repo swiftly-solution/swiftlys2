@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
 {
     public CNmGraphDocTransitionNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _DurationSecondsOffset = -1;
+    private static readonly LazySchema _DurationSecondsOffset = new(0x4A9B4C52917797C0);
 
     public ref float DurationSeconds
     {
         get
         {
-            if (_DurationSecondsOffset == -1) _DurationSecondsOffset = Schema.GetOffset(0x4A9B4C52917797C0);
-            return ref _Handle.AsRef<float>(_DurationSecondsOffset);
+            return ref _Handle.AsRef<float>(_DurationSecondsOffset.Value);
         }
     }
-    private static nint _ClampDurationToSourceOffset = -1;
+    private static readonly LazySchema _ClampDurationToSourceOffset = new(0x4A9B4C52BF5EDDA0);
 
     public ref bool ClampDurationToSource
     {
         get
         {
-            if (_ClampDurationToSourceOffset == -1) _ClampDurationToSourceOffset = Schema.GetOffset(0x4A9B4C52BF5EDDA0);
-            return ref _Handle.AsRef<bool>(_ClampDurationToSourceOffset);
+            return ref _Handle.AsRef<bool>(_ClampDurationToSourceOffset.Value);
         }
     }
-    private static nint _RootMotionBlendOffset = -1;
+    private static readonly LazySchema _RootMotionBlendOffset = new(0x4A9B4C528DADB2AE);
 
     public ref NmRootMotionBlendMode_t RootMotionBlend
     {
         get
         {
-            if (_RootMotionBlendOffset == -1) _RootMotionBlendOffset = Schema.GetOffset(0x4A9B4C528DADB2AE);
-            return ref _Handle.AsRef<NmRootMotionBlendMode_t>(_RootMotionBlendOffset);
+            return ref _Handle.AsRef<NmRootMotionBlendMode_t>(_RootMotionBlendOffset.Value);
         }
     }
-    private static nint _BlendWeightEasingOffset = -1;
+    private static readonly LazySchema _BlendWeightEasingOffset = new(0x4A9B4C52E7454DC5);
 
     public ref NmEasingOperation_t BlendWeightEasing
     {
         get
         {
-            if (_BlendWeightEasingOffset == -1) _BlendWeightEasingOffset = Schema.GetOffset(0x4A9B4C52E7454DC5);
-            return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset);
+            return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset.Value);
         }
     }
-    private static nint _BoneMaskBlendInTimePercentageOffset = -1;
+    private static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x4A9B4C521F75ED42);
 
     public ref float BoneMaskBlendInTimePercentage
     {
         get
         {
-            if (_BoneMaskBlendInTimePercentageOffset == -1) _BoneMaskBlendInTimePercentageOffset = Schema.GetOffset(0x4A9B4C521F75ED42);
-            return ref _Handle.AsRef<float>(_BoneMaskBlendInTimePercentageOffset);
+            return ref _Handle.AsRef<float>(_BoneMaskBlendInTimePercentageOffset.Value);
         }
     }
-    private static nint _TimeMatchModeOffset = -1;
+    private static readonly LazySchema _TimeMatchModeOffset = new(0x4A9B4C52C601AAEA);
 
     public ref CNmGraphDocTransitionNode__TimeMatchMode_t TimeMatchMode
     {
         get
         {
-            if (_TimeMatchModeOffset == -1) _TimeMatchModeOffset = Schema.GetOffset(0x4A9B4C52C601AAEA);
-            return ref _Handle.AsRef<CNmGraphDocTransitionNode__TimeMatchMode_t>(_TimeMatchModeOffset);
+            return ref _Handle.AsRef<CNmGraphDocTransitionNode__TimeMatchMode_t>(_TimeMatchModeOffset.Value);
         }
     }
-    private static nint _TimeOffsetOffset = -1;
+    private static readonly LazySchema _TimeOffsetOffset = new(0x4A9B4C526F4EE629);
 
     public ref float TimeOffset
     {
         get
         {
-            if (_TimeOffsetOffset == -1) _TimeOffsetOffset = Schema.GetOffset(0x4A9B4C526F4EE629);
-            return ref _Handle.AsRef<float>(_TimeOffsetOffset);
+            return ref _Handle.AsRef<float>(_TimeOffsetOffset.Value);
         }
     }
-    private static nint _CanBeForcedOffset = -1;
+    private static readonly LazySchema _CanBeForcedOffset = new(0x4A9B4C52B6EB0555);
 
     public ref bool CanBeForced
     {
         get
         {
-            if (_CanBeForcedOffset == -1) _CanBeForcedOffset = Schema.GetOffset(0x4A9B4C52B6EB0555);
-            return ref _Handle.AsRef<bool>(_CanBeForcedOffset);
+            return ref _Handle.AsRef<bool>(_CanBeForcedOffset.Value);
         }
     }
 

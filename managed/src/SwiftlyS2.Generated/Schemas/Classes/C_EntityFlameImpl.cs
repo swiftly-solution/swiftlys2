@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_EntityFlameImpl : C_BaseEntityImpl, C_EntityFlame
 {
     public C_EntityFlameImpl(nint handle) : base(handle) { }
 
-    private static nint _EntAttachedOffset = -1;
+    private static readonly LazySchema _EntAttachedOffset = new(0x1A59DEA309F89DF0);
 
     public ref CHandle<C_BaseEntity> EntAttached
     {
         get
         {
-            if (_EntAttachedOffset == -1) _EntAttachedOffset = Schema.GetOffset(0x1A59DEA309F89DF0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntAttachedOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntAttachedOffset.Value);
         }
     }
-    private static nint _OldAttachedOffset = -1;
+    private static readonly LazySchema _OldAttachedOffset = new(0x1A59DEA39948EDC4);
 
     public ref CHandle<C_BaseEntity> OldAttached
     {
         get
         {
-            if (_OldAttachedOffset == -1) _OldAttachedOffset = Schema.GetOffset(0x1A59DEA39948EDC4);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_OldAttachedOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_OldAttachedOffset.Value);
         }
     }
-    private static nint _CheapEffectOffset = -1;
+    private static readonly LazySchema _CheapEffectOffset = new(0x1A59DEA3DF421B51);
 
     public ref bool CheapEffect
     {
         get
         {
-            if (_CheapEffectOffset == -1) _CheapEffectOffset = Schema.GetOffset(0x1A59DEA3DF421B51);
-            return ref _Handle.AsRef<bool>(_CheapEffectOffset);
+            return ref _Handle.AsRef<bool>(_CheapEffectOffset.Value);
         }
     }
 

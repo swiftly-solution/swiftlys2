@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class VelocityZone_tImpl : SchemaClass, VelocityZone_t
 {
     public VelocityZone_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxVelOffset = -1;
+    private static readonly LazySchema _MaxVelOffset = new(0xEA1490275CA763E8);
 
     public ref byte MaxVel
     {
         get
         {
-            if (_MaxVelOffset == -1) _MaxVelOffset = Schema.GetOffset(0xEA1490275CA763E8);
-            return ref _Handle.AsRef<byte>(_MaxVelOffset);
+            return ref _Handle.AsRef<byte>(_MaxVelOffset.Value);
         }
     }
-    private static nint _NextSelectionOffset = -1;
+    private static readonly LazySchema _NextSelectionOffset = new(0xEA149027333B01B2);
 
     public ref byte NextSelection
     {
         get
         {
-            if (_NextSelectionOffset == -1) _NextSelectionOffset = Schema.GetOffset(0xEA149027333B01B2);
-            return ref _Handle.AsRef<byte>(_NextSelectionOffset);
+            return ref _Handle.AsRef<byte>(_NextSelectionOffset.Value);
         }
     }
-    private static nint _NumSamplesOffset = -1;
+    private static readonly LazySchema _NumSamplesOffset = new(0xEA149027D602013A);
 
     public ref byte NumSamples
     {
         get
         {
-            if (_NumSamplesOffset == -1) _NumSamplesOffset = Schema.GetOffset(0xEA149027D602013A);
-            return ref _Handle.AsRef<byte>(_NumSamplesOffset);
+            return ref _Handle.AsRef<byte>(_NumSamplesOffset.Value);
         }
     }
-    private static nint _SamplesOffset = -1;
+    private static readonly LazySchema _SamplesOffset = new(0xEA149027730A51EA);
     private SchemaFixedArray<uint>? _SamplesInstance;
 
     public ISchemaFixedArray<uint> Samples
     {
         get
         {
-            if (_SamplesOffset == -1) _SamplesOffset = Schema.GetOffset(0xEA149027730A51EA);
             var instance = _SamplesInstance ??= new SchemaFixedArray<uint>(0, 0xEA149027730A51EA, 4, 4, 4);
-            instance.DangerousSetHandle(_Handle + _SamplesOffset);
+            instance.DangerousSetHandle(_Handle + _SamplesOffset.Value);
             return instance;
         }
     }

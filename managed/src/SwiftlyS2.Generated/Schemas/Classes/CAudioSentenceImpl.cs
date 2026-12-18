@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,46 +17,42 @@ internal partial class CAudioSentenceImpl : SchemaClass, CAudioSentence
 {
     public CAudioSentenceImpl(nint handle) : base(handle) { }
 
-    private static nint _ShouldVoiceDuckOffset = -1;
+    private static readonly LazySchema _ShouldVoiceDuckOffset = new(0x25F8D719C546CD15);
 
     public ref bool ShouldVoiceDuck
     {
         get
         {
-            if (_ShouldVoiceDuckOffset == -1) _ShouldVoiceDuckOffset = Schema.GetOffset(0x25F8D719C546CD15);
-            return ref _Handle.AsRef<bool>(_ShouldVoiceDuckOffset);
+            return ref _Handle.AsRef<bool>(_ShouldVoiceDuckOffset.Value);
         }
     }
-    private static nint _RunTimePhonemesOffset = -1;
+    private static readonly LazySchema _RunTimePhonemesOffset = new(0x25F8D719C0434838);
 
     public ref CUtlVector<CAudioPhonemeTag> RunTimePhonemes
     {
         get
         {
-            if (_RunTimePhonemesOffset == -1) _RunTimePhonemesOffset = Schema.GetOffset(0x25F8D719C0434838);
-            return ref _Handle.AsRef<CUtlVector<CAudioPhonemeTag>>(_RunTimePhonemesOffset);
+            return ref _Handle.AsRef<CUtlVector<CAudioPhonemeTag>>(_RunTimePhonemesOffset.Value);
         }
     }
-    private static nint _EmphasisSamplesOffset = -1;
+    private static readonly LazySchema _EmphasisSamplesOffset = new(0x25F8D7194EBE8F82);
 
     public ref CUtlVector<CAudioEmphasisSample> EmphasisSamples
     {
         get
         {
-            if (_EmphasisSamplesOffset == -1) _EmphasisSamplesOffset = Schema.GetOffset(0x25F8D7194EBE8F82);
-            return ref _Handle.AsRef<CUtlVector<CAudioEmphasisSample>>(_EmphasisSamplesOffset);
+            return ref _Handle.AsRef<CUtlVector<CAudioEmphasisSample>>(_EmphasisSamplesOffset.Value);
         }
     }
-    private static nint _MorphDataOffset = -1;
+    private static readonly LazySchema _MorphDataOffset = new(0x25F8D719A8207F65);
     private CAudioMorphDataImpl? _MorphDataInstance;
 
     public CAudioMorphData MorphData
     {
         get
         {
-            if (_MorphDataOffset == -1) _MorphDataOffset = Schema.GetOffset(0x25F8D719A8207F65);
             var instance = _MorphDataInstance ??= new CAudioMorphDataImpl(0);
-            instance.DangerousSetHandle(_Handle + _MorphDataOffset);
+            instance.DangerousSetHandle(_Handle + _MorphDataOffset.Value);
             return instance;
         }
     }

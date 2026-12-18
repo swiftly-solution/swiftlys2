@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CBloodImpl : CPointEntityImpl, CBlood
 {
     public CBloodImpl(nint handle) : base(handle) { }
 
-    private static nint _SprayAnglesOffset = -1;
+    private static readonly LazySchema _SprayAnglesOffset = new(0x68CF460A2BDF444E);
 
     public ref QAngle SprayAngles
     {
         get
         {
-            if (_SprayAnglesOffset == -1) _SprayAnglesOffset = Schema.GetOffset(0x68CF460A2BDF444E);
-            return ref _Handle.AsRef<QAngle>(_SprayAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_SprayAnglesOffset.Value);
         }
     }
-    private static nint _SprayDirOffset = -1;
+    private static readonly LazySchema _SprayDirOffset = new(0x68CF460A0A8A2531);
 
     public ref Vector SprayDir
     {
         get
         {
-            if (_SprayDirOffset == -1) _SprayDirOffset = Schema.GetOffset(0x68CF460A0A8A2531);
-            return ref _Handle.AsRef<Vector>(_SprayDirOffset);
+            return ref _Handle.AsRef<Vector>(_SprayDirOffset.Value);
         }
     }
-    private static nint _AmountOffset = -1;
+    private static readonly LazySchema _AmountOffset = new(0x68CF460A187D1B1B);
 
     public ref float Amount
     {
         get
         {
-            if (_AmountOffset == -1) _AmountOffset = Schema.GetOffset(0x68CF460A187D1B1B);
-            return ref _Handle.AsRef<float>(_AmountOffset);
+            return ref _Handle.AsRef<float>(_AmountOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x68CF460AD7D017D8);
 
     public ref BloodType Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x68CF460AD7D017D8);
-            return ref _Handle.AsRef<BloodType>(_ColorOffset);
+            return ref _Handle.AsRef<BloodType>(_ColorOffset.Value);
         }
     }
 

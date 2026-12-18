@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,30 @@ internal partial class CPulseCell_Step_FollowEntityImpl : CPulseCell_BaseFlowImp
 {
     public CPulseCell_Step_FollowEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamBoneOrAttachNameOffset = -1;
+    private static readonly LazySchema _ParamBoneOrAttachNameOffset = new(0x75FAF4A9B89867BB);
 
     public string ParamBoneOrAttachName
     {
         get
         {
-            if (_ParamBoneOrAttachNameOffset == -1) _ParamBoneOrAttachNameOffset = Schema.GetOffset(0x75FAF4A9B89867BB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamBoneOrAttachNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamBoneOrAttachNameOffset.Value));
         }
         set
         {
-            if (_ParamBoneOrAttachNameOffset == -1) _ParamBoneOrAttachNameOffset = Schema.GetOffset(0x75FAF4A9B89867BB);
-            Schema.SetCUtlString(_Handle, _ParamBoneOrAttachNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamBoneOrAttachNameOffset.Value, value);
         }
     }
-    private static nint _ParamBoneOrAttachNameChildOffset = -1;
+    private static readonly LazySchema _ParamBoneOrAttachNameChildOffset = new(0x75FAF4A902011093);
 
     public string ParamBoneOrAttachNameChild
     {
         get
         {
-            if (_ParamBoneOrAttachNameChildOffset == -1) _ParamBoneOrAttachNameChildOffset = Schema.GetOffset(0x75FAF4A902011093);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamBoneOrAttachNameChildOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParamBoneOrAttachNameChildOffset.Value));
         }
         set
         {
-            if (_ParamBoneOrAttachNameChildOffset == -1) _ParamBoneOrAttachNameChildOffset = Schema.GetOffset(0x75FAF4A902011093);
-            Schema.SetCUtlString(_Handle, _ParamBoneOrAttachNameChildOffset, value);
+            Schema.SetCUtlString(_Handle, _ParamBoneOrAttachNameChildOffset.Value, value);
         }
     }
 

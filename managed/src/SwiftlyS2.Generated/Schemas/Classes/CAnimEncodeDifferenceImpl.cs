@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CAnimEncodeDifferenceImpl : SchemaClass, CAnimEncodeDiffe
 {
     public CAnimEncodeDifferenceImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneArrayOffset = -1;
+    private static readonly LazySchema _BoneArrayOffset = new(0x65474B2E80273F0C);
 
     public ref CUtlVector<CAnimBoneDifference> BoneArray
     {
         get
         {
-            if (_BoneArrayOffset == -1) _BoneArrayOffset = Schema.GetOffset(0x65474B2E80273F0C);
-            return ref _Handle.AsRef<CUtlVector<CAnimBoneDifference>>(_BoneArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimBoneDifference>>(_BoneArrayOffset.Value);
         }
     }
-    private static nint _MorphArrayOffset = -1;
+    private static readonly LazySchema _MorphArrayOffset = new(0x65474B2E8C6827E6);
 
     public ref CUtlVector<CAnimMorphDifference> MorphArray
     {
         get
         {
-            if (_MorphArrayOffset == -1) _MorphArrayOffset = Schema.GetOffset(0x65474B2E8C6827E6);
-            return ref _Handle.AsRef<CUtlVector<CAnimMorphDifference>>(_MorphArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimMorphDifference>>(_MorphArrayOffset.Value);
         }
     }
-    private static nint _UserArrayOffset = -1;
+    private static readonly LazySchema _UserArrayOffset = new(0x65474B2EFBDB0C13);
 
     public ref CUtlVector<CAnimUserDifference> UserArray
     {
         get
         {
-            if (_UserArrayOffset == -1) _UserArrayOffset = Schema.GetOffset(0x65474B2EFBDB0C13);
-            return ref _Handle.AsRef<CUtlVector<CAnimUserDifference>>(_UserArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimUserDifference>>(_UserArrayOffset.Value);
         }
     }
-    private static nint _HasRotationBitArrayOffset = -1;
+    private static readonly LazySchema _HasRotationBitArrayOffset = new(0x65474B2E6AD7DEA5);
 
     public ref CUtlVector<byte> HasRotationBitArray
     {
         get
         {
-            if (_HasRotationBitArrayOffset == -1) _HasRotationBitArrayOffset = Schema.GetOffset(0x65474B2E6AD7DEA5);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_HasRotationBitArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_HasRotationBitArrayOffset.Value);
         }
     }
-    private static nint _HasMovementBitArrayOffset = -1;
+    private static readonly LazySchema _HasMovementBitArrayOffset = new(0x65474B2EAD247FA6);
 
     public ref CUtlVector<byte> HasMovementBitArray
     {
         get
         {
-            if (_HasMovementBitArrayOffset == -1) _HasMovementBitArrayOffset = Schema.GetOffset(0x65474B2EAD247FA6);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_HasMovementBitArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_HasMovementBitArrayOffset.Value);
         }
     }
-    private static nint _HasMorphBitArrayOffset = -1;
+    private static readonly LazySchema _HasMorphBitArrayOffset = new(0x65474B2E5F84C5D3);
 
     public ref CUtlVector<byte> HasMorphBitArray
     {
         get
         {
-            if (_HasMorphBitArrayOffset == -1) _HasMorphBitArrayOffset = Schema.GetOffset(0x65474B2E5F84C5D3);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_HasMorphBitArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_HasMorphBitArrayOffset.Value);
         }
     }
-    private static nint _HasUserBitArrayOffset = -1;
+    private static readonly LazySchema _HasUserBitArrayOffset = new(0x65474B2EB41ED7E0);
 
     public ref CUtlVector<byte> HasUserBitArray
     {
         get
         {
-            if (_HasUserBitArrayOffset == -1) _HasUserBitArrayOffset = Schema.GetOffset(0x65474B2EB41ED7E0);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_HasUserBitArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_HasUserBitArrayOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,73 +17,67 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
 {
     public CLookAtUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OpFixedSettingsOffset = -1;
+    private static readonly LazySchema _OpFixedSettingsOffset = new(0xC17476D5E533AB09);
     private LookAtOpFixedSettings_tImpl? _OpFixedSettingsInstance;
 
     public LookAtOpFixedSettings_t OpFixedSettings
     {
         get
         {
-            if (_OpFixedSettingsOffset == -1) _OpFixedSettingsOffset = Schema.GetOffset(0xC17476D5E533AB09);
             var instance = _OpFixedSettingsInstance ??= new LookAtOpFixedSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OpFixedSettingsOffset);
+            instance.DangerousSetHandle(_Handle + _OpFixedSettingsOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetOffset = -1;
+    private static readonly LazySchema _TargetOffset = new(0xC17476D5FA08A9E8);
 
     public ref AnimVectorSource Target
     {
         get
         {
-            if (_TargetOffset == -1) _TargetOffset = Schema.GetOffset(0xC17476D5FA08A9E8);
-            return ref _Handle.AsRef<AnimVectorSource>(_TargetOffset);
+            return ref _Handle.AsRef<AnimVectorSource>(_TargetOffset.Value);
         }
     }
-    private static nint _ParamIndexOffset = -1;
+    private static readonly LazySchema _ParamIndexOffset = new(0xC17476D561990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
     {
         get
         {
-            if (_ParamIndexOffset == -1) _ParamIndexOffset = Schema.GetOffset(0xC17476D561990A86);
             var instance = _ParamIndexInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamIndexOffset);
+            instance.DangerousSetHandle(_Handle + _ParamIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _WeightParamIndexOffset = -1;
+    private static readonly LazySchema _WeightParamIndexOffset = new(0xC17476D50F2AED7A);
     private CAnimParamHandleImpl? _WeightParamIndexInstance;
 
     public CAnimParamHandle WeightParamIndex
     {
         get
         {
-            if (_WeightParamIndexOffset == -1) _WeightParamIndexOffset = Schema.GetOffset(0xC17476D50F2AED7A);
             var instance = _WeightParamIndexInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _WeightParamIndexOffset);
+            instance.DangerousSetHandle(_Handle + _WeightParamIndexOffset.Value);
             return instance;
         }
     }
-    private static nint _ResetChildOffset = -1;
+    private static readonly LazySchema _ResetChildOffset = new(0xC17476D565CC88B6);
 
     public ref bool ResetChild
     {
         get
         {
-            if (_ResetChildOffset == -1) _ResetChildOffset = Schema.GetOffset(0xC17476D565CC88B6);
-            return ref _Handle.AsRef<bool>(_ResetChildOffset);
+            return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static nint _LockWhenWaningOffset = -1;
+    private static readonly LazySchema _LockWhenWaningOffset = new(0xC17476D5EED48004);
 
     public ref bool LockWhenWaning
     {
         get
         {
-            if (_LockWhenWaningOffset == -1) _LockWhenWaningOffset = Schema.GetOffset(0xC17476D5EED48004);
-            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
 

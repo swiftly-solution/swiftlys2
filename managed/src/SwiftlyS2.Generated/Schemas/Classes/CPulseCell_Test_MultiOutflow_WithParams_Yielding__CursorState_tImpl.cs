@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_Yielding__CursorS
 {
     public CPulseCell_Test_MultiOutflow_WithParams_Yielding__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TestStepOffset = -1;
+    private static readonly LazySchema _TestStepOffset = new(0xE579E02F4D61CC93);
 
     public ref int TestStep
     {
         get
         {
-            if (_TestStepOffset == -1) _TestStepOffset = Schema.GetOffset(0xE579E02F4D61CC93);
-            return ref _Handle.AsRef<int>(_TestStepOffset);
+            return ref _Handle.AsRef<int>(_TestStepOffset.Value);
         }
     }
 

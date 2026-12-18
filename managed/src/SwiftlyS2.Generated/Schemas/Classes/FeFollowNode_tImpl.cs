@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class FeFollowNode_tImpl : SchemaClass, FeFollowNode_t
 {
     public FeFollowNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ParentNodeOffset = -1;
+    private static readonly LazySchema _ParentNodeOffset = new(0x8BE908126CBBA7F9);
 
     public ref ushort ParentNode
     {
         get
         {
-            if (_ParentNodeOffset == -1) _ParentNodeOffset = Schema.GetOffset(0x8BE908126CBBA7F9);
-            return ref _Handle.AsRef<ushort>(_ParentNodeOffset);
+            return ref _Handle.AsRef<ushort>(_ParentNodeOffset.Value);
         }
     }
-    private static nint _ChildNodeOffset = -1;
+    private static readonly LazySchema _ChildNodeOffset = new(0x8BE9081292A8E0E9);
 
     public ref ushort ChildNode
     {
         get
         {
-            if (_ChildNodeOffset == -1) _ChildNodeOffset = Schema.GetOffset(0x8BE9081292A8E0E9);
-            return ref _Handle.AsRef<ushort>(_ChildNodeOffset);
+            return ref _Handle.AsRef<ushort>(_ChildNodeOffset.Value);
         }
     }
-    private static nint _WeightOffset = -1;
+    private static readonly LazySchema _WeightOffset = new(0x8BE90812CFFC66CB);
 
     public ref float Weight
     {
         get
         {
-            if (_WeightOffset == -1) _WeightOffset = Schema.GetOffset(0x8BE90812CFFC66CB);
-            return ref _Handle.AsRef<float>(_WeightOffset);
+            return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
 

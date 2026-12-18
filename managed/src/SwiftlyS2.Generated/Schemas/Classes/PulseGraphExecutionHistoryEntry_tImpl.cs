@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,88 +17,81 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
 {
     public PulseGraphExecutionHistoryEntry_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CursorIDOffset = -1;
+    private static readonly LazySchema _CursorIDOffset = new(0x9346B0AB0B44CBF6);
     private PulseCursorID_tImpl? _CursorIDInstance;
 
     public PulseCursorID_t CursorID
     {
         get
         {
-            if (_CursorIDOffset == -1) _CursorIDOffset = Schema.GetOffset(0x9346B0AB0B44CBF6);
             var instance = _CursorIDInstance ??= new PulseCursorID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _CursorIDOffset);
+            instance.DangerousSetHandle(_Handle + _CursorIDOffset.Value);
             return instance;
         }
     }
-    private static nint _EditorIDOffset = -1;
+    private static readonly LazySchema _EditorIDOffset = new(0x9346B0AB74188E69);
     private PulseDocNodeID_tImpl? _EditorIDInstance;
 
     public PulseDocNodeID_t EditorID
     {
         get
         {
-            if (_EditorIDOffset == -1) _EditorIDOffset = Schema.GetOffset(0x9346B0AB74188E69);
             var instance = _EditorIDInstance ??= new PulseDocNodeID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EditorIDOffset);
+            instance.DangerousSetHandle(_Handle + _EditorIDOffset.Value);
             return instance;
         }
     }
-    private static nint _SeqPointOffset = -1;
+    private static readonly LazySchema _SeqPointOffset = new(0x9346B0AB87450C52);
     private SchemaUntypedField? _SeqPointInstance;
 
     public SchemaUntypedField SeqPoint
     {
         get
         {
-            if (_SeqPointOffset == -1) _SeqPointOffset = Schema.GetOffset(0x9346B0AB87450C52);
             var instance = _SeqPointInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SeqPointOffset);
+            instance.DangerousSetHandle(_Handle + _SeqPointOffset.Value);
             return instance;
         }
     }
-    private static nint _ExecTimeOffset = -1;
+    private static readonly LazySchema _ExecTimeOffset = new(0x9346B0ABFAE08483);
 
     public ref float ExecTime
     {
         get
         {
-            if (_ExecTimeOffset == -1) _ExecTimeOffset = Schema.GetOffset(0x9346B0ABFAE08483);
-            return ref _Handle.AsRef<float>(_ExecTimeOffset);
+            return ref _Handle.AsRef<float>(_ExecTimeOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x9346B0AB5E9538F5);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x9346B0AB5E9538F5);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _TagNameOffset = -1;
+    private static readonly LazySchema _TagNameOffset = new(0x9346B0ABBD7B50F8);
     private SchemaUntypedField? _TagNameInstance;
 
     public SchemaUntypedField TagName
     {
         get
         {
-            if (_TagNameOffset == -1) _TagNameOffset = Schema.GetOffset(0x9346B0ABBD7B50F8);
             var instance = _TagNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TagNameOffset);
+            instance.DangerousSetHandle(_Handle + _TagNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ChildIDOffset = -1;
+    private static readonly LazySchema _ChildIDOffset = new(0x9346B0AB721E4528);
     private PulseCursorID_tImpl? _ChildIDInstance;
 
     public PulseCursorID_t ChildID
     {
         get
         {
-            if (_ChildIDOffset == -1) _ChildIDOffset = Schema.GetOffset(0x9346B0AB721E4528);
             var instance = _ChildIDInstance ??= new PulseCursorID_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ChildIDOffset);
+            instance.DangerousSetHandle(_Handle + _ChildIDOffset.Value);
             return instance;
         }
     }

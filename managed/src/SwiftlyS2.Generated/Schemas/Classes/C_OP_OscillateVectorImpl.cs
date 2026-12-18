@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,165 +17,150 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_OscillateVectorImpl(nint handle) : base(handle) { }
 
-    private static nint _RateMinOffset = -1;
+    private static readonly LazySchema _RateMinOffset = new(0xEECAE90A645AF561);
 
     public ref Vector RateMin
     {
         get
         {
-            if (_RateMinOffset == -1) _RateMinOffset = Schema.GetOffset(0xEECAE90A645AF561);
-            return ref _Handle.AsRef<Vector>(_RateMinOffset);
+            return ref _Handle.AsRef<Vector>(_RateMinOffset.Value);
         }
     }
-    private static nint _RateMaxOffset = -1;
+    private static readonly LazySchema _RateMaxOffset = new(0xEECAE90A566E670F);
 
     public ref Vector RateMax
     {
         get
         {
-            if (_RateMaxOffset == -1) _RateMaxOffset = Schema.GetOffset(0xEECAE90A566E670F);
-            return ref _Handle.AsRef<Vector>(_RateMaxOffset);
+            return ref _Handle.AsRef<Vector>(_RateMaxOffset.Value);
         }
     }
-    private static nint _FrequencyMinOffset = -1;
+    private static readonly LazySchema _FrequencyMinOffset = new(0xEECAE90A31C7331B);
 
     public ref Vector FrequencyMin
     {
         get
         {
-            if (_FrequencyMinOffset == -1) _FrequencyMinOffset = Schema.GetOffset(0xEECAE90A31C7331B);
-            return ref _Handle.AsRef<Vector>(_FrequencyMinOffset);
+            return ref _Handle.AsRef<Vector>(_FrequencyMinOffset.Value);
         }
     }
-    private static nint _FrequencyMaxOffset = -1;
+    private static readonly LazySchema _FrequencyMaxOffset = new(0xEECAE90A27B39BA5);
 
     public ref Vector FrequencyMax
     {
         get
         {
-            if (_FrequencyMaxOffset == -1) _FrequencyMaxOffset = Schema.GetOffset(0xEECAE90A27B39BA5);
-            return ref _Handle.AsRef<Vector>(_FrequencyMaxOffset);
+            return ref _Handle.AsRef<Vector>(_FrequencyMaxOffset.Value);
         }
     }
-    private static nint _FieldOffset = -1;
+    private static readonly LazySchema _FieldOffset = new(0xEECAE90AC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
     {
         get
         {
-            if (_FieldOffset == -1) _FieldOffset = Schema.GetOffset(0xEECAE90AC257B93B);
             var instance = _FieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOffset.Value);
             return instance;
         }
     }
-    private static nint _ProportionalOffset = -1;
+    private static readonly LazySchema _ProportionalOffset = new(0xEECAE90A891F328A);
 
     public ref bool Proportional
     {
         get
         {
-            if (_ProportionalOffset == -1) _ProportionalOffset = Schema.GetOffset(0xEECAE90A891F328A);
-            return ref _Handle.AsRef<bool>(_ProportionalOffset);
+            return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static nint _ProportionalOpOffset = -1;
+    private static readonly LazySchema _ProportionalOpOffset = new(0xEECAE90A0F8832BD);
 
     public ref bool ProportionalOp
     {
         get
         {
-            if (_ProportionalOpOffset == -1) _ProportionalOpOffset = Schema.GetOffset(0xEECAE90A0F8832BD);
-            return ref _Handle.AsRef<bool>(_ProportionalOpOffset);
+            return ref _Handle.AsRef<bool>(_ProportionalOpOffset.Value);
         }
     }
-    private static nint _OffsetOffset = -1;
+    private static readonly LazySchema _OffsetOffset = new(0xEECAE90A17412B2A);
 
     public ref bool Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xEECAE90A17412B2A);
-            return ref _Handle.AsRef<bool>(_OffsetOffset);
+            return ref _Handle.AsRef<bool>(_OffsetOffset.Value);
         }
     }
-    private static nint _StartTime_minOffset = -1;
+    private static readonly LazySchema _StartTime_minOffset = new(0xEECAE90A5AC75BFB);
 
     public ref float StartTime_min
     {
         get
         {
-            if (_StartTime_minOffset == -1) _StartTime_minOffset = Schema.GetOffset(0xEECAE90A5AC75BFB);
-            return ref _Handle.AsRef<float>(_StartTime_minOffset);
+            return ref _Handle.AsRef<float>(_StartTime_minOffset.Value);
         }
     }
-    private static nint _StartTime_maxOffset = -1;
+    private static readonly LazySchema _StartTime_maxOffset = new(0xEECAE90A50B23185);
 
     public ref float StartTime_max
     {
         get
         {
-            if (_StartTime_maxOffset == -1) _StartTime_maxOffset = Schema.GetOffset(0xEECAE90A50B23185);
-            return ref _Handle.AsRef<float>(_StartTime_maxOffset);
+            return ref _Handle.AsRef<float>(_StartTime_maxOffset.Value);
         }
     }
-    private static nint _EndTime_minOffset = -1;
+    private static readonly LazySchema _EndTime_minOffset = new(0xEECAE90A7B891932);
 
     public ref float EndTime_min
     {
         get
         {
-            if (_EndTime_minOffset == -1) _EndTime_minOffset = Schema.GetOffset(0xEECAE90A7B891932);
-            return ref _Handle.AsRef<float>(_EndTime_minOffset);
+            return ref _Handle.AsRef<float>(_EndTime_minOffset.Value);
         }
     }
-    private static nint _EndTime_maxOffset = -1;
+    private static readonly LazySchema _EndTime_maxOffset = new(0xEECAE90A8575A138);
 
     public ref float EndTime_max
     {
         get
         {
-            if (_EndTime_maxOffset == -1) _EndTime_maxOffset = Schema.GetOffset(0xEECAE90A8575A138);
-            return ref _Handle.AsRef<float>(_EndTime_maxOffset);
+            return ref _Handle.AsRef<float>(_EndTime_maxOffset.Value);
         }
     }
-    private static nint _OscMultOffset = -1;
+    private static readonly LazySchema _OscMultOffset = new(0xEECAE90A16278E94);
     private CPerParticleFloatInputImpl? _OscMultInstance;
 
     public CPerParticleFloatInput OscMult
     {
         get
         {
-            if (_OscMultOffset == -1) _OscMultOffset = Schema.GetOffset(0xEECAE90A16278E94);
             var instance = _OscMultInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OscMultOffset);
+            instance.DangerousSetHandle(_Handle + _OscMultOffset.Value);
             return instance;
         }
     }
-    private static nint _OscAddOffset = -1;
+    private static readonly LazySchema _OscAddOffset = new(0xEECAE90A7B38A63D);
     private CPerParticleFloatInputImpl? _OscAddInstance;
 
     public CPerParticleFloatInput OscAdd
     {
         get
         {
-            if (_OscAddOffset == -1) _OscAddOffset = Schema.GetOffset(0xEECAE90A7B38A63D);
             var instance = _OscAddInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _OscAddOffset);
+            instance.DangerousSetHandle(_Handle + _OscAddOffset.Value);
             return instance;
         }
     }
-    private static nint _RateScaleOffset = -1;
+    private static readonly LazySchema _RateScaleOffset = new(0xEECAE90A58CBF9C1);
     private CPerParticleFloatInputImpl? _RateScaleInstance;
 
     public CPerParticleFloatInput RateScale
     {
         get
         {
-            if (_RateScaleOffset == -1) _RateScaleOffset = Schema.GetOffset(0xEECAE90A58CBF9C1);
             var instance = _RateScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RateScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RateScaleOffset.Value);
             return instance;
         }
     }

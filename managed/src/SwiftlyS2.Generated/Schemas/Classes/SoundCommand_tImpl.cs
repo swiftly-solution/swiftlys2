@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class SoundCommand_tImpl : SchemaClass, SoundCommand_t
 {
     public SoundCommand_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeOffset = -1;
+    private static readonly LazySchema _TimeOffset = new(0xD141C5B61D93C884);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0xD141C5B61D93C884);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static nint _DeltaTimeOffset = -1;
+    private static readonly LazySchema _DeltaTimeOffset = new(0xD141C5B6198A8E98);
 
     public ref float DeltaTime
     {
         get
         {
-            if (_DeltaTimeOffset == -1) _DeltaTimeOffset = Schema.GetOffset(0xD141C5B6198A8E98);
-            return ref _Handle.AsRef<float>(_DeltaTimeOffset);
+            return ref _Handle.AsRef<float>(_DeltaTimeOffset.Value);
         }
     }
-    private static nint _CommandOffset = -1;
+    private static readonly LazySchema _CommandOffset = new(0xD141C5B66D7F00D2);
 
     public ref soundcommands_t Command
     {
         get
         {
-            if (_CommandOffset == -1) _CommandOffset = Schema.GetOffset(0xD141C5B66D7F00D2);
-            return ref _Handle.AsRef<soundcommands_t>(_CommandOffset);
+            return ref _Handle.AsRef<soundcommands_t>(_CommandOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0xD141C5B66B99AEEA);
 
     public ref float Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0xD141C5B66B99AEEA);
-            return ref _Handle.AsRef<float>(_ValueOffset);
+            return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
 

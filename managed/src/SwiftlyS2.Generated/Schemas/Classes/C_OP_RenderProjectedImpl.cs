@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,202 +17,184 @@ internal partial class C_OP_RenderProjectedImpl : CParticleFunctionRendererImpl,
 {
     public C_OP_RenderProjectedImpl(nint handle) : base(handle) { }
 
-    private static nint _ProjectCharacterOffset = -1;
+    private static readonly LazySchema _ProjectCharacterOffset = new(0xA370F307B21A6149);
 
     public ref bool ProjectCharacter
     {
         get
         {
-            if (_ProjectCharacterOffset == -1) _ProjectCharacterOffset = Schema.GetOffset(0xA370F307B21A6149);
-            return ref _Handle.AsRef<bool>(_ProjectCharacterOffset);
+            return ref _Handle.AsRef<bool>(_ProjectCharacterOffset.Value);
         }
     }
-    private static nint _ProjectWorldOffset = -1;
+    private static readonly LazySchema _ProjectWorldOffset = new(0xA370F307078C32D2);
 
     public ref bool ProjectWorld
     {
         get
         {
-            if (_ProjectWorldOffset == -1) _ProjectWorldOffset = Schema.GetOffset(0xA370F307078C32D2);
-            return ref _Handle.AsRef<bool>(_ProjectWorldOffset);
+            return ref _Handle.AsRef<bool>(_ProjectWorldOffset.Value);
         }
     }
-    private static nint _ProjectWaterOffset = -1;
+    private static readonly LazySchema _ProjectWaterOffset = new(0xA370F3077E2B6E09);
 
     public ref bool ProjectWater
     {
         get
         {
-            if (_ProjectWaterOffset == -1) _ProjectWaterOffset = Schema.GetOffset(0xA370F3077E2B6E09);
-            return ref _Handle.AsRef<bool>(_ProjectWaterOffset);
+            return ref _Handle.AsRef<bool>(_ProjectWaterOffset.Value);
         }
     }
-    private static nint _FlipHorizontalOffset = -1;
+    private static readonly LazySchema _FlipHorizontalOffset = new(0xA370F307B0A49AFA);
 
     public ref bool FlipHorizontal
     {
         get
         {
-            if (_FlipHorizontalOffset == -1) _FlipHorizontalOffset = Schema.GetOffset(0xA370F307B0A49AFA);
-            return ref _Handle.AsRef<bool>(_FlipHorizontalOffset);
+            return ref _Handle.AsRef<bool>(_FlipHorizontalOffset.Value);
         }
     }
-    private static nint _EnableProjectedDepthControlsOffset = -1;
+    private static readonly LazySchema _EnableProjectedDepthControlsOffset = new(0xA370F307B614A221);
 
     public ref bool EnableProjectedDepthControls
     {
         get
         {
-            if (_EnableProjectedDepthControlsOffset == -1) _EnableProjectedDepthControlsOffset = Schema.GetOffset(0xA370F307B614A221);
-            return ref _Handle.AsRef<bool>(_EnableProjectedDepthControlsOffset);
+            return ref _Handle.AsRef<bool>(_EnableProjectedDepthControlsOffset.Value);
         }
     }
-    private static nint _MinProjectionDepthOffset = -1;
+    private static readonly LazySchema _MinProjectionDepthOffset = new(0xA370F3076A7B1FB1);
 
     public ref float MinProjectionDepth
     {
         get
         {
-            if (_MinProjectionDepthOffset == -1) _MinProjectionDepthOffset = Schema.GetOffset(0xA370F3076A7B1FB1);
-            return ref _Handle.AsRef<float>(_MinProjectionDepthOffset);
+            return ref _Handle.AsRef<float>(_MinProjectionDepthOffset.Value);
         }
     }
-    private static nint _MaxProjectionDepthOffset = -1;
+    private static readonly LazySchema _MaxProjectionDepthOffset = new(0xA370F3078C7219DB);
 
     public ref float MaxProjectionDepth
     {
         get
         {
-            if (_MaxProjectionDepthOffset == -1) _MaxProjectionDepthOffset = Schema.GetOffset(0xA370F3078C7219DB);
-            return ref _Handle.AsRef<float>(_MaxProjectionDepthOffset);
+            return ref _Handle.AsRef<float>(_MaxProjectionDepthOffset.Value);
         }
     }
-    private static nint _ProjectedMaterialsOffset = -1;
+    private static readonly LazySchema _ProjectedMaterialsOffset = new(0xA370F30718968FAF);
 
     public ref CUtlVector<RenderProjectedMaterial_t> ProjectedMaterials
     {
         get
         {
-            if (_ProjectedMaterialsOffset == -1) _ProjectedMaterialsOffset = Schema.GetOffset(0xA370F30718968FAF);
-            return ref _Handle.AsRef<CUtlVector<RenderProjectedMaterial_t>>(_ProjectedMaterialsOffset);
+            return ref _Handle.AsRef<CUtlVector<RenderProjectedMaterial_t>>(_ProjectedMaterialsOffset.Value);
         }
     }
-    private static nint _MaterialSelectionOffset = -1;
+    private static readonly LazySchema _MaterialSelectionOffset = new(0xA370F3075A88A590);
     private CPerParticleFloatInputImpl? _MaterialSelectionInstance;
 
     public CPerParticleFloatInput MaterialSelection
     {
         get
         {
-            if (_MaterialSelectionOffset == -1) _MaterialSelectionOffset = Schema.GetOffset(0xA370F3075A88A590);
             var instance = _MaterialSelectionInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaterialSelectionOffset);
+            instance.DangerousSetHandle(_Handle + _MaterialSelectionOffset.Value);
             return instance;
         }
     }
-    private static nint _AnimationTimeScaleOffset = -1;
+    private static readonly LazySchema _AnimationTimeScaleOffset = new(0xA370F3071CD3BFF4);
 
     public ref float AnimationTimeScale
     {
         get
         {
-            if (_AnimationTimeScaleOffset == -1) _AnimationTimeScaleOffset = Schema.GetOffset(0xA370F3071CD3BFF4);
-            return ref _Handle.AsRef<float>(_AnimationTimeScaleOffset);
+            return ref _Handle.AsRef<float>(_AnimationTimeScaleOffset.Value);
         }
     }
-    private static nint _OrientToNormalOffset = -1;
+    private static readonly LazySchema _OrientToNormalOffset = new(0xA370F307FAC0D30A);
 
     public ref bool OrientToNormal
     {
         get
         {
-            if (_OrientToNormalOffset == -1) _OrientToNormalOffset = Schema.GetOffset(0xA370F307FAC0D30A);
-            return ref _Handle.AsRef<bool>(_OrientToNormalOffset);
+            return ref _Handle.AsRef<bool>(_OrientToNormalOffset.Value);
         }
     }
-    private static nint _MaterialVarsOffset = -1;
+    private static readonly LazySchema _MaterialVarsOffset = new(0xA370F307FA861D66);
 
     public ref CUtlVector<MaterialVariable_t> MaterialVars
     {
         get
         {
-            if (_MaterialVarsOffset == -1) _MaterialVarsOffset = Schema.GetOffset(0xA370F307FA861D66);
-            return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    private static readonly LazySchema _RadiusScaleOffset = new(0xA370F307A7A20159);
     private CParticleCollectionFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0xA370F307A7A20159);
             var instance = _RadiusScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _AlphaScaleOffset = -1;
+    private static readonly LazySchema _AlphaScaleOffset = new(0xA370F307EC6D3C25);
     private CParticleCollectionFloatInputImpl? _AlphaScaleInstance;
 
     public CParticleCollectionFloatInput AlphaScale
     {
         get
         {
-            if (_AlphaScaleOffset == -1) _AlphaScaleOffset = Schema.GetOffset(0xA370F307EC6D3C25);
             var instance = _AlphaScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _AlphaScaleOffset);
+            instance.DangerousSetHandle(_Handle + _AlphaScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _RollScaleOffset = -1;
+    private static readonly LazySchema _RollScaleOffset = new(0xA370F307F2113F72);
     private CParticleCollectionFloatInputImpl? _RollScaleInstance;
 
     public CParticleCollectionFloatInput RollScale
     {
         get
         {
-            if (_RollScaleOffset == -1) _RollScaleOffset = Schema.GetOffset(0xA370F307F2113F72);
             var instance = _RollScaleInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RollScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RollScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _Alpha2FieldOffset = -1;
+    private static readonly LazySchema _Alpha2FieldOffset = new(0xA370F307F60EADC1);
     private ParticleAttributeIndex_tImpl? _Alpha2FieldInstance;
 
     public ParticleAttributeIndex_t Alpha2Field
     {
         get
         {
-            if (_Alpha2FieldOffset == -1) _Alpha2FieldOffset = Schema.GetOffset(0xA370F307F60EADC1);
             var instance = _Alpha2FieldInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _Alpha2FieldOffset);
+            instance.DangerousSetHandle(_Handle + _Alpha2FieldOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorScaleOffset = -1;
+    private static readonly LazySchema _ColorScaleOffset = new(0xA370F3079F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
     {
         get
         {
-            if (_ColorScaleOffset == -1) _ColorScaleOffset = Schema.GetOffset(0xA370F3079F9BB8BA);
             var instance = _ColorScaleInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ColorScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ColorScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ColorBlendTypeOffset = -1;
+    private static readonly LazySchema _ColorBlendTypeOffset = new(0xA370F307DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
         get
         {
-            if (_ColorBlendTypeOffset == -1) _ColorBlendTypeOffset = Schema.GetOffset(0xA370F307DBC6EFCF);
-            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset);
+            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
 

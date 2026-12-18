@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,31 +17,28 @@ internal partial class CAnimGraphModelBindingImpl : SchemaClass, CAnimGraphModel
 {
     public CAnimGraphModelBindingImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelNameOffset = -1;
+    private static readonly LazySchema _ModelNameOffset = new(0xC0F296335D35B6E1);
 
     public string ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xC0F296335D35B6E1);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset.Value));
         }
         set
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xC0F296335D35B6E1);
-            Schema.SetCUtlString(_Handle, _ModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static nint _SharedDataOffset = -1;
+    private static readonly LazySchema _SharedDataOffset = new(0xC0F29633D0085FE6);
     private SchemaUntypedField? _SharedDataInstance;
 
     public SchemaUntypedField SharedData
     {
         get
         {
-            if (_SharedDataOffset == -1) _SharedDataOffset = Schema.GetOffset(0xC0F29633D0085FE6);
             var instance = _SharedDataInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SharedDataOffset);
+            instance.DangerousSetHandle(_Handle + _SharedDataOffset.Value);
             return instance;
         }
     }

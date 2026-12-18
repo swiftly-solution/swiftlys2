@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,52 @@ internal partial class CNmPreviewArchetypeImpl : SchemaClass, CNmPreviewArchetyp
 {
     public CNmPreviewArchetypeImpl(nint handle) : base(handle) { }
 
-    private static nint _PrimarySkeletonOffset = -1;
+    private static readonly LazySchema _PrimarySkeletonOffset = new(0xE2080984BA712062);
 
     public string PrimarySkeleton
     {
         get
         {
-            if (_PrimarySkeletonOffset == -1) _PrimarySkeletonOffset = Schema.GetOffset(0xE2080984BA712062);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PrimarySkeletonOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PrimarySkeletonOffset.Value));
         }
         set
         {
-            if (_PrimarySkeletonOffset == -1) _PrimarySkeletonOffset = Schema.GetOffset(0xE2080984BA712062);
-            Schema.SetCUtlString(_Handle, _PrimarySkeletonOffset, value);
+            Schema.SetCUtlString(_Handle, _PrimarySkeletonOffset.Value, value);
         }
     }
-    private static nint _PreviewModelOffset = -1;
+    private static readonly LazySchema _PreviewModelOffset = new(0xE2080984BC4FDC14);
 
     public string PreviewModel
     {
         get
         {
-            if (_PreviewModelOffset == -1) _PreviewModelOffset = Schema.GetOffset(0xE2080984BC4FDC14);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewModelOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewModelOffset.Value));
         }
         set
         {
-            if (_PreviewModelOffset == -1) _PreviewModelOffset = Schema.GetOffset(0xE2080984BC4FDC14);
-            Schema.SetCUtlString(_Handle, _PreviewModelOffset, value);
+            Schema.SetCUtlString(_Handle, _PreviewModelOffset.Value, value);
         }
     }
-    private static nint _BodyPartChoiceNameOffset = -1;
+    private static readonly LazySchema _BodyPartChoiceNameOffset = new(0xE2080984E3E16E6C);
 
     public string BodyPartChoiceName
     {
         get
         {
-            if (_BodyPartChoiceNameOffset == -1) _BodyPartChoiceNameOffset = Schema.GetOffset(0xE2080984E3E16E6C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyPartChoiceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_BodyPartChoiceNameOffset.Value));
         }
         set
         {
-            if (_BodyPartChoiceNameOffset == -1) _BodyPartChoiceNameOffset = Schema.GetOffset(0xE2080984E3E16E6C);
-            Schema.SetCUtlString(_Handle, _BodyPartChoiceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _BodyPartChoiceNameOffset.Value, value);
         }
     }
-    private static nint _SecondarySkeletonSettingsOffset = -1;
+    private static readonly LazySchema _SecondarySkeletonSettingsOffset = new(0xE2080984B424AE1F);
 
     public ref CUtlVector<CNmPreviewArchetype__SecondarySkeleton_t> SecondarySkeletonSettings
     {
         get
         {
-            if (_SecondarySkeletonSettingsOffset == -1) _SecondarySkeletonSettingsOffset = Schema.GetOffset(0xE2080984B424AE1F);
-            return ref _Handle.AsRef<CUtlVector<CNmPreviewArchetype__SecondarySkeleton_t>>(_SecondarySkeletonSettingsOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmPreviewArchetype__SecondarySkeleton_t>>(_SecondarySkeletonSettingsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class SndBeatEventKeyedMidiNotes_tImpl : SndBeatEventKeys_tImpl
 {
     public SndBeatEventKeyedMidiNotes_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StatusOffset = -1;
+    private static readonly LazySchema _StatusOffset = new(0x31F224C351E75613);
 
     public ref byte Status
     {
         get
         {
-            if (_StatusOffset == -1) _StatusOffset = Schema.GetOffset(0x31F224C351E75613);
-            return ref _Handle.AsRef<byte>(_StatusOffset);
+            return ref _Handle.AsRef<byte>(_StatusOffset.Value);
         }
     }
-    private static nint _NoteOffset = -1;
+    private static readonly LazySchema _NoteOffset = new(0x31F224C31722DCE9);
 
     public ref byte Note
     {
         get
         {
-            if (_NoteOffset == -1) _NoteOffset = Schema.GetOffset(0x31F224C31722DCE9);
-            return ref _Handle.AsRef<byte>(_NoteOffset);
+            return ref _Handle.AsRef<byte>(_NoteOffset.Value);
         }
     }
-    private static nint _VelocityOffset = -1;
+    private static readonly LazySchema _VelocityOffset = new(0x31F224C39921E566);
 
     public ref byte Velocity
     {
         get
         {
-            if (_VelocityOffset == -1) _VelocityOffset = Schema.GetOffset(0x31F224C39921E566);
-            return ref _Handle.AsRef<byte>(_VelocityOffset);
+            return ref _Handle.AsRef<byte>(_VelocityOffset.Value);
         }
     }
 

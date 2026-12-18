@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,107 +17,97 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
 {
     public vphysics_save_ragdoll_control_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinSpringFrequencyOffset = -1;
+    private static readonly LazySchema _MinSpringFrequencyOffset = new(0x72246FEF73308A8E);
 
     public ref float MinSpringFrequency
     {
         get
         {
-            if (_MinSpringFrequencyOffset == -1) _MinSpringFrequencyOffset = Schema.GetOffset(0x72246FEF73308A8E);
-            return ref _Handle.AsRef<float>(_MinSpringFrequencyOffset);
+            return ref _Handle.AsRef<float>(_MinSpringFrequencyOffset.Value);
         }
     }
-    private static nint _MaxSpringFrequencyOffset = -1;
+    private static readonly LazySchema _MaxSpringFrequencyOffset = new(0x72246FEF5CDA1790);
 
     public ref float MaxSpringFrequency
     {
         get
         {
-            if (_MaxSpringFrequencyOffset == -1) _MaxSpringFrequencyOffset = Schema.GetOffset(0x72246FEF5CDA1790);
-            return ref _Handle.AsRef<float>(_MaxSpringFrequencyOffset);
+            return ref _Handle.AsRef<float>(_MaxSpringFrequencyOffset.Value);
         }
     }
-    private static nint _MaxStretchOffset = -1;
+    private static readonly LazySchema _MaxStretchOffset = new(0x72246FEFBCF894C4);
 
     public ref float MaxStretch
     {
         get
         {
-            if (_MaxStretchOffset == -1) _MaxStretchOffset = Schema.GetOffset(0x72246FEFBCF894C4);
-            return ref _Handle.AsRef<float>(_MaxStretchOffset);
+            return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static nint _SolidCollisionAtZeroWeightOffset = -1;
+    private static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0x72246FEF83AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {
         get
         {
-            if (_SolidCollisionAtZeroWeightOffset == -1) _SolidCollisionAtZeroWeightOffset = Schema.GetOffset(0x72246FEF83AB44C3);
-            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset);
+            return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset.Value);
         }
     }
-    private static nint _RequiresDynamicBodiesOffset = -1;
+    private static readonly LazySchema _RequiresDynamicBodiesOffset = new(0x72246FEF14A2DE42);
 
     public ref bool RequiresDynamicBodies
     {
         get
         {
-            if (_RequiresDynamicBodiesOffset == -1) _RequiresDynamicBodiesOffset = Schema.GetOffset(0x72246FEF14A2DE42);
-            return ref _Handle.AsRef<bool>(_RequiresDynamicBodiesOffset);
+            return ref _Handle.AsRef<bool>(_RequiresDynamicBodiesOffset.Value);
         }
     }
-    private static nint _IgnoreTeleportOffset = -1;
+    private static readonly LazySchema _IgnoreTeleportOffset = new(0x72246FEFA5B55A3C);
 
     public ref bool IgnoreTeleport
     {
         get
         {
-            if (_IgnoreTeleportOffset == -1) _IgnoreTeleportOffset = Schema.GetOffset(0x72246FEFA5B55A3C);
-            return ref _Handle.AsRef<bool>(_IgnoreTeleportOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreTeleportOffset.Value);
         }
     }
-    private static nint _LinearVelocityAccumulatorOffset = -1;
+    private static readonly LazySchema _LinearVelocityAccumulatorOffset = new(0x72246FEF234C2417);
 
     public ref Vector LinearVelocityAccumulator
     {
         get
         {
-            if (_LinearVelocityAccumulatorOffset == -1) _LinearVelocityAccumulatorOffset = Schema.GetOffset(0x72246FEF234C2417);
-            return ref _Handle.AsRef<Vector>(_LinearVelocityAccumulatorOffset);
+            return ref _Handle.AsRef<Vector>(_LinearVelocityAccumulatorOffset.Value);
         }
     }
-    private static nint _AngularVelocityAccumulatorOffset = -1;
+    private static readonly LazySchema _AngularVelocityAccumulatorOffset = new(0x72246FEF6A0C2134);
     private SchemaUntypedField? _AngularVelocityAccumulatorInstance;
 
     public SchemaUntypedField AngularVelocityAccumulator
     {
         get
         {
-            if (_AngularVelocityAccumulatorOffset == -1) _AngularVelocityAccumulatorOffset = Schema.GetOffset(0x72246FEF6A0C2134);
             var instance = _AngularVelocityAccumulatorInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AngularVelocityAccumulatorOffset);
+            instance.DangerousSetHandle(_Handle + _AngularVelocityAccumulatorOffset.Value);
             return instance;
         }
     }
-    private static nint _ForceAccumulatorOffset = -1;
+    private static readonly LazySchema _ForceAccumulatorOffset = new(0x72246FEF51B18C06);
 
     public ref Vector ForceAccumulator
     {
         get
         {
-            if (_ForceAccumulatorOffset == -1) _ForceAccumulatorOffset = Schema.GetOffset(0x72246FEF51B18C06);
-            return ref _Handle.AsRef<Vector>(_ForceAccumulatorOffset);
+            return ref _Handle.AsRef<Vector>(_ForceAccumulatorOffset.Value);
         }
     }
-    private static nint _BodyCountOffset = -1;
+    private static readonly LazySchema _BodyCountOffset = new(0x72246FEF918D0BD8);
 
     public ref int BodyCount
     {
         get
         {
-            if (_BodyCountOffset == -1) _BodyCountOffset = Schema.GetOffset(0x72246FEF918D0BD8);
-            return ref _Handle.AsRef<int>(_BodyCountOffset);
+            return ref _Handle.AsRef<int>(_BodyCountOffset.Value);
         }
     }
 

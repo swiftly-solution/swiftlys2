@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class TimedEventImpl : SchemaClass, TimedEvent
 {
     public TimedEventImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeBetweenEventsOffset = -1;
+    private static readonly LazySchema _TimeBetweenEventsOffset = new(0x29B8A40865CE9715);
 
     public ref float TimeBetweenEvents
     {
         get
         {
-            if (_TimeBetweenEventsOffset == -1) _TimeBetweenEventsOffset = Schema.GetOffset(0x29B8A40865CE9715);
-            return ref _Handle.AsRef<float>(_TimeBetweenEventsOffset);
+            return ref _Handle.AsRef<float>(_TimeBetweenEventsOffset.Value);
         }
     }
-    private static nint _NextEventOffset = -1;
+    private static readonly LazySchema _NextEventOffset = new(0x29B8A40883C1623C);
 
     public ref float NextEvent
     {
         get
         {
-            if (_NextEventOffset == -1) _NextEventOffset = Schema.GetOffset(0x29B8A40883C1623C);
-            return ref _Handle.AsRef<float>(_NextEventOffset);
+            return ref _Handle.AsRef<float>(_NextEventOffset.Value);
         }
     }
 

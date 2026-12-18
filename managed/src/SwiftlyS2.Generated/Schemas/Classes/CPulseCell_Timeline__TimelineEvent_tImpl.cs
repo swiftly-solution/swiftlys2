@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,26 +17,24 @@ internal partial class CPulseCell_Timeline__TimelineEvent_tImpl : SchemaClass, C
 {
     public CPulseCell_Timeline__TimelineEvent_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeFromPreviousOffset = -1;
+    private static readonly LazySchema _TimeFromPreviousOffset = new(0x1CEAA89BD23FC4AF);
 
     public ref float TimeFromPrevious
     {
         get
         {
-            if (_TimeFromPreviousOffset == -1) _TimeFromPreviousOffset = Schema.GetOffset(0x1CEAA89BD23FC4AF);
-            return ref _Handle.AsRef<float>(_TimeFromPreviousOffset);
+            return ref _Handle.AsRef<float>(_TimeFromPreviousOffset.Value);
         }
     }
-    private static nint _EventOutflowOffset = -1;
+    private static readonly LazySchema _EventOutflowOffset = new(0x1CEAA89BC72D3231);
     private CPulse_OutflowConnectionImpl? _EventOutflowInstance;
 
     public CPulse_OutflowConnection EventOutflow
     {
         get
         {
-            if (_EventOutflowOffset == -1) _EventOutflowOffset = Schema.GetOffset(0x1CEAA89BC72D3231);
             var instance = _EventOutflowInstance ??= new CPulse_OutflowConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _EventOutflowOffset);
+            instance.DangerousSetHandle(_Handle + _EventOutflowOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CCSPlayerController_InventoryServices__NetworkedLoadoutSl
 {
     public CCSPlayerController_InventoryServices__NetworkedLoadoutSlot_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemOffset = -1;
+    private static readonly LazySchema _ItemOffset = new(0x16C4EAAC5C1539E8);
     private CEconItemViewImpl? _ItemInstance;
 
     public CEconItemView? Item
     {
         get
         {
-            if (_ItemOffset == -1) _ItemOffset = Schema.GetOffset(0x16C4EAAC5C1539E8);
-            var ptr = _Handle.Read<nint>(_ItemOffset);
+            var ptr = _Handle.Read<nint>(_ItemOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _ItemInstance ??= new CEconItemViewImpl(0);
             instance.DangerousSetHandle(ptr);
             return instance;
         }
     }
-    private static nint _TeamOffset = -1;
+    private static readonly LazySchema _TeamOffset = new(0x16C4EAACA2FD7D0C);
 
     public ref ushort Team
     {
         get
         {
-            if (_TeamOffset == -1) _TeamOffset = Schema.GetOffset(0x16C4EAACA2FD7D0C);
-            return ref _Handle.AsRef<ushort>(_TeamOffset);
+            return ref _Handle.AsRef<ushort>(_TeamOffset.Value);
         }
     }
-    private static nint _SlotOffset = -1;
+    private static readonly LazySchema _SlotOffset = new(0x16C4EAAC70954771);
 
     public ref ushort Slot
     {
         get
         {
-            if (_SlotOffset == -1) _SlotOffset = Schema.GetOffset(0x16C4EAAC70954771);
-            return ref _Handle.AsRef<ushort>(_SlotOffset);
+            return ref _Handle.AsRef<ushort>(_SlotOffset.Value);
         }
     }
 

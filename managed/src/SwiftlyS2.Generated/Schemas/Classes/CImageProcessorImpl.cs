@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CImageProcessorImpl : SchemaClass, CImageProcessor
 {
     public CImageProcessorImpl(nint handle) : base(handle) { }
 
-    private static nint _AlgorithmOffset = -1;
+    private static readonly LazySchema _AlgorithmOffset = new(0xE8F19659265CAE8A);
 
     public string Algorithm
     {
         get
         {
-            if (_AlgorithmOffset == -1) _AlgorithmOffset = Schema.GetOffset(0xE8F19659265CAE8A);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AlgorithmOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AlgorithmOffset.Value));
         }
         set
         {
-            if (_AlgorithmOffset == -1) _AlgorithmOffset = Schema.GetOffset(0xE8F19659265CAE8A);
-            Schema.SetCUtlString(_Handle, _AlgorithmOffset, value);
+            Schema.SetCUtlString(_Handle, _AlgorithmOffset.Value, value);
         }
     }
-    private static nint _StringArgOffset = -1;
+    private static readonly LazySchema _StringArgOffset = new(0xE8F19659FCB5D804);
 
     public string StringArg
     {
         get
         {
-            if (_StringArgOffset == -1) _StringArgOffset = Schema.GetOffset(0xE8F19659FCB5D804);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StringArgOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StringArgOffset.Value));
         }
         set
         {
-            if (_StringArgOffset == -1) _StringArgOffset = Schema.GetOffset(0xE8F19659FCB5D804);
-            Schema.SetCUtlString(_Handle, _StringArgOffset, value);
+            Schema.SetCUtlString(_Handle, _StringArgOffset.Value, value);
         }
     }
-    private static nint _Float4ArgOffset = -1;
+    private static readonly LazySchema _Float4ArgOffset = new(0xE8F19659A8CDE8CD);
 
     public ref Vector4D Float4Arg
     {
         get
         {
-            if (_Float4ArgOffset == -1) _Float4ArgOffset = Schema.GetOffset(0xE8F19659A8CDE8CD);
-            return ref _Handle.AsRef<Vector4D>(_Float4ArgOffset);
+            return ref _Handle.AsRef<Vector4D>(_Float4ArgOffset.Value);
         }
     }
 

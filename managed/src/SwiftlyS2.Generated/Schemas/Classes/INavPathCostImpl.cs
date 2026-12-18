@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class INavPathCostImpl : SchemaClass, INavPathCost
 {
     public INavPathCostImpl(nint handle) : base(handle) { }
 
-    private static nint _NavHullOffset = -1;
+    private static readonly LazySchema _NavHullOffset = new(0xBB03608BCDC085E1);
     private NavHull_tImpl? _NavHullInstance;
 
     public NavHull_t NavHull
     {
         get
         {
-            if (_NavHullOffset == -1) _NavHullOffset = Schema.GetOffset(0xBB03608BCDC085E1);
             var instance = _NavHullInstance ??= new NavHull_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NavHullOffset);
+            instance.DangerousSetHandle(_Handle + _NavHullOffset.Value);
             return instance;
         }
     }

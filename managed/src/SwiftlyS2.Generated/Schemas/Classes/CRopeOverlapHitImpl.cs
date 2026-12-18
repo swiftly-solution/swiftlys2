@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CRopeOverlapHitImpl : SchemaClass, CRopeOverlapHit
 {
     public CRopeOverlapHitImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    private static readonly LazySchema _EntityOffset = new(0x9262EE3E6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0x9262EE3E6EBADCB0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _OverlappingLinksOffset = -1;
+    private static readonly LazySchema _OverlappingLinksOffset = new(0x9262EE3E44D0B359);
 
     public ref CUtlVector<int> OverlappingLinks
     {
         get
         {
-            if (_OverlappingLinksOffset == -1) _OverlappingLinksOffset = Schema.GetOffset(0x9262EE3E44D0B359);
-            return ref _Handle.AsRef<CUtlVector<int>>(_OverlappingLinksOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_OverlappingLinksOffset.Value);
         }
     }
 

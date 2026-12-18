@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,63 +17,58 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
 {
     public IKTargetSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetSourceOffset = -1;
+    private static readonly LazySchema _TargetSourceOffset = new(0xE4055546D23809BD);
 
     public ref IKTargetSource TargetSource
     {
         get
         {
-            if (_TargetSourceOffset == -1) _TargetSourceOffset = Schema.GetOffset(0xE4055546D23809BD);
-            return ref _Handle.AsRef<IKTargetSource>(_TargetSourceOffset);
+            return ref _Handle.AsRef<IKTargetSource>(_TargetSourceOffset.Value);
         }
     }
-    private static nint _BoneOffset = -1;
+    private static readonly LazySchema _BoneOffset = new(0xE4055546193FC60F);
     private IKBoneNameAndIndex_tImpl? _BoneInstance;
 
     public IKBoneNameAndIndex_t Bone
     {
         get
         {
-            if (_BoneOffset == -1) _BoneOffset = Schema.GetOffset(0xE4055546193FC60F);
             var instance = _BoneInstance ??= new IKBoneNameAndIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BoneOffset);
+            instance.DangerousSetHandle(_Handle + _BoneOffset.Value);
             return instance;
         }
     }
-    private static nint _AnimgraphParameterNamePositionOffset = -1;
+    private static readonly LazySchema _AnimgraphParameterNamePositionOffset = new(0xE4055546D9047CE3);
     private AnimParamIDImpl? _AnimgraphParameterNamePositionInstance;
 
     public AnimParamID AnimgraphParameterNamePosition
     {
         get
         {
-            if (_AnimgraphParameterNamePositionOffset == -1) _AnimgraphParameterNamePositionOffset = Schema.GetOffset(0xE4055546D9047CE3);
             var instance = _AnimgraphParameterNamePositionInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnimgraphParameterNamePositionOffset);
+            instance.DangerousSetHandle(_Handle + _AnimgraphParameterNamePositionOffset.Value);
             return instance;
         }
     }
-    private static nint _AnimgraphParameterNameOrientationOffset = -1;
+    private static readonly LazySchema _AnimgraphParameterNameOrientationOffset = new(0xE4055546C162E1CA);
     private AnimParamIDImpl? _AnimgraphParameterNameOrientationInstance;
 
     public AnimParamID AnimgraphParameterNameOrientation
     {
         get
         {
-            if (_AnimgraphParameterNameOrientationOffset == -1) _AnimgraphParameterNameOrientationOffset = Schema.GetOffset(0xE4055546C162E1CA);
             var instance = _AnimgraphParameterNameOrientationInstance ??= new AnimParamIDImpl(0);
-            instance.DangerousSetHandle(_Handle + _AnimgraphParameterNameOrientationOffset);
+            instance.DangerousSetHandle(_Handle + _AnimgraphParameterNameOrientationOffset.Value);
             return instance;
         }
     }
-    private static nint _TargetCoordSystemOffset = -1;
+    private static readonly LazySchema _TargetCoordSystemOffset = new(0xE40555469BF14938);
 
     public ref IKTargetCoordinateSystem TargetCoordSystem
     {
         get
         {
-            if (_TargetCoordSystemOffset == -1) _TargetCoordSystemOffset = Schema.GetOffset(0xE40555469BF14938);
-            return ref _Handle.AsRef<IKTargetCoordinateSystem>(_TargetCoordSystemOffset);
+            return ref _Handle.AsRef<IKTargetCoordinateSystem>(_TargetCoordSystemOffset.Value);
         }
     }
 

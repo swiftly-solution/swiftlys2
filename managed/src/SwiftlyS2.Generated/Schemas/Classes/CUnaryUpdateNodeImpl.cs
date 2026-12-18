@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CUnaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CUnaryUpd
 {
     public CUnaryUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ChildNodeOffset = -1;
+    private static readonly LazySchema _ChildNodeOffset = new(0x7A35EAF8C0359CFF);
     private CAnimUpdateNodeRefImpl? _ChildNodeInstance;
 
     public CAnimUpdateNodeRef ChildNode
     {
         get
         {
-            if (_ChildNodeOffset == -1) _ChildNodeOffset = Schema.GetOffset(0x7A35EAF8C0359CFF);
             var instance = _ChildNodeInstance ??= new CAnimUpdateNodeRefImpl(0);
-            instance.DangerousSetHandle(_Handle + _ChildNodeOffset);
+            instance.DangerousSetHandle(_Handle + _ChildNodeOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CRegionSVMImpl : SchemaClass, CRegionSVM
 {
     public CRegionSVMImpl(nint handle) : base(handle) { }
 
-    private static nint _PlanesOffset = -1;
+    private static readonly LazySchema _PlanesOffset = new(0xFC5717CAF831F452);
 
     public ref CUtlVector<RnPlane_t> Planes
     {
         get
         {
-            if (_PlanesOffset == -1) _PlanesOffset = Schema.GetOffset(0xFC5717CAF831F452);
-            return ref _Handle.AsRef<CUtlVector<RnPlane_t>>(_PlanesOffset);
+            return ref _Handle.AsRef<CUtlVector<RnPlane_t>>(_PlanesOffset.Value);
         }
     }
-    private static nint _NodesOffset = -1;
+    private static readonly LazySchema _NodesOffset = new(0xFC5717CAEBA045DA);
 
     public ref CUtlVector<uint> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0xFC5717CAEBA045DA);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_NodesOffset.Value);
         }
     }
 

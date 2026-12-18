@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,121 +17,111 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
 {
     public CToolSceneLightRigImpl(nint handle) : base(handle) { }
 
-    private static nint _RigTypeOffset = -1;
+    private static readonly LazySchema _RigTypeOffset = new(0x31E755F63879943D);
 
     public ref LightRigType_t RigType
     {
         get
         {
-            if (_RigTypeOffset == -1) _RigTypeOffset = Schema.GetOffset(0x31E755F63879943D);
-            return ref _Handle.AsRef<LightRigType_t>(_RigTypeOffset);
+            return ref _Handle.AsRef<LightRigType_t>(_RigTypeOffset.Value);
         }
     }
-    private static nint _SunsOffset = -1;
+    private static readonly LazySchema _SunsOffset = new(0x31E755F66ADC2DD6);
 
     public ref CUtlVector<CLightRigSunLight> Suns
     {
         get
         {
-            if (_SunsOffset == -1) _SunsOffset = Schema.GetOffset(0x31E755F66ADC2DD6);
-            return ref _Handle.AsRef<CUtlVector<CLightRigSunLight>>(_SunsOffset);
+            return ref _Handle.AsRef<CUtlVector<CLightRigSunLight>>(_SunsOffset.Value);
         }
     }
-    private static nint _PointLightsOffset = -1;
+    private static readonly LazySchema _PointLightsOffset = new(0x31E755F68406F3F8);
 
     public ref CUtlVector<CLightRigPointLight> PointLights
     {
         get
         {
-            if (_PointLightsOffset == -1) _PointLightsOffset = Schema.GetOffset(0x31E755F68406F3F8);
-            return ref _Handle.AsRef<CUtlVector<CLightRigPointLight>>(_PointLightsOffset);
+            return ref _Handle.AsRef<CUtlVector<CLightRigPointLight>>(_PointLightsOffset.Value);
         }
     }
-    private static nint _SpotLightsOffset = -1;
+    private static readonly LazySchema _SpotLightsOffset = new(0x31E755F65A8C751C);
 
     public ref CUtlVector<CLightRigSpotLight> SpotLights
     {
         get
         {
-            if (_SpotLightsOffset == -1) _SpotLightsOffset = Schema.GetOffset(0x31E755F65A8C751C);
-            return ref _Handle.AsRef<CUtlVector<CLightRigSpotLight>>(_SpotLightsOffset);
+            return ref _Handle.AsRef<CUtlVector<CLightRigSpotLight>>(_SpotLightsOffset.Value);
         }
     }
-    private static nint _BackgroundOffset = -1;
+    private static readonly LazySchema _BackgroundOffset = new(0x31E755F6E7BF991D);
     private CLightRigBackgroundImpl? _BackgroundInstance;
 
     public CLightRigBackground Background
     {
         get
         {
-            if (_BackgroundOffset == -1) _BackgroundOffset = Schema.GetOffset(0x31E755F6E7BF991D);
             var instance = _BackgroundInstance ??= new CLightRigBackgroundImpl(0);
-            instance.DangerousSetHandle(_Handle + _BackgroundOffset);
+            instance.DangerousSetHandle(_Handle + _BackgroundOffset.Value);
             return instance;
         }
     }
-    private static nint _GridOffset = -1;
+    private static readonly LazySchema _GridOffset = new(0x31E755F6ED35FF11);
     private CLightRigGridImpl? _GridInstance;
 
     public CLightRigGrid Grid
     {
         get
         {
-            if (_GridOffset == -1) _GridOffset = Schema.GetOffset(0x31E755F6ED35FF11);
             var instance = _GridInstance ??= new CLightRigGridImpl(0);
-            instance.DangerousSetHandle(_Handle + _GridOffset);
+            instance.DangerousSetHandle(_Handle + _GridOffset.Value);
             return instance;
         }
     }
-    private static nint _ExposureOffset = -1;
+    private static readonly LazySchema _ExposureOffset = new(0x31E755F669ED0A00);
     private CLightRigExposureImpl? _ExposureInstance;
 
     public CLightRigExposure Exposure
     {
         get
         {
-            if (_ExposureOffset == -1) _ExposureOffset = Schema.GetOffset(0x31E755F669ED0A00);
             var instance = _ExposureInstance ??= new CLightRigExposureImpl(0);
-            instance.DangerousSetHandle(_Handle + _ExposureOffset);
+            instance.DangerousSetHandle(_Handle + _ExposureOffset.Value);
             return instance;
         }
     }
-    private static nint _PostProcessingOffset = -1;
+    private static readonly LazySchema _PostProcessingOffset = new(0x31E755F6053326C4);
     private CLightRigPostProcessingImpl? _PostProcessingInstance;
 
     public CLightRigPostProcessing PostProcessing
     {
         get
         {
-            if (_PostProcessingOffset == -1) _PostProcessingOffset = Schema.GetOffset(0x31E755F6053326C4);
             var instance = _PostProcessingInstance ??= new CLightRigPostProcessingImpl(0);
-            instance.DangerousSetHandle(_Handle + _PostProcessingOffset);
+            instance.DangerousSetHandle(_Handle + _PostProcessingOffset.Value);
             return instance;
         }
     }
-    private static nint _SkyOffset = -1;
+    private static readonly LazySchema _SkyOffset = new(0x31E755F658C1E8B6);
     private CLightRigSkyImpl? _SkyInstance;
 
     public CLightRigSky Sky
     {
         get
         {
-            if (_SkyOffset == -1) _SkyOffset = Schema.GetOffset(0x31E755F658C1E8B6);
             var instance = _SkyInstance ??= new CLightRigSkyImpl(0);
-            instance.DangerousSetHandle(_Handle + _SkyOffset);
+            instance.DangerousSetHandle(_Handle + _SkyOffset.Value);
             return instance;
         }
     }
-    private static nint _BackgroundMapOffset = -1;
+    private static readonly LazySchema _BackgroundMapOffset = new(0x31E755F6D0495449);
     private CLightRigVMapImpl? _BackgroundMapInstance;
 
     public CLightRigVMap BackgroundMap
     {
         get
         {
-            if (_BackgroundMapOffset == -1) _BackgroundMapOffset = Schema.GetOffset(0x31E755F6D0495449);
             var instance = _BackgroundMapInstance ??= new CLightRigVMapImpl(0);
-            instance.DangerousSetHandle(_Handle + _BackgroundMapOffset);
+            instance.DangerousSetHandle(_Handle + _BackgroundMapOffset.Value);
             return instance;
         }
     }

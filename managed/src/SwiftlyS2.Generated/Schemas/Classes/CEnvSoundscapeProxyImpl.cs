@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CEnvSoundscapeProxyImpl : CEnvSoundscapeImpl, CEnvSoundsc
 {
     public CEnvSoundscapeProxyImpl(nint handle) : base(handle) { }
 
-    private static nint _MainSoundscapeNameOffset = -1;
+    private static readonly LazySchema _MainSoundscapeNameOffset = new(0x58127BA672404420);
 
     public string MainSoundscapeName
     {
         get
         {
-            if (_MainSoundscapeNameOffset == -1) _MainSoundscapeNameOffset = Schema.GetOffset(0x58127BA672404420);
-            return Schema.GetString(_Handle.Read<nint>(_MainSoundscapeNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MainSoundscapeNameOffset.Value));
         }
         set
         {
-            if (_MainSoundscapeNameOffset == -1) _MainSoundscapeNameOffset = Schema.GetOffset(0x58127BA672404420);
-            Schema.SetString(_Handle, _MainSoundscapeNameOffset, value);
+            Schema.SetString(_Handle, _MainSoundscapeNameOffset.Value, value);
         }
     }
 

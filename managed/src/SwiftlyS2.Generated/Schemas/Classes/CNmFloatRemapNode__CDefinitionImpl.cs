@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CNmFloatRemapNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmFloatRemapNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x5169293495E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x5169293495E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _InputRangeOffset = -1;
+    private static readonly LazySchema _InputRangeOffset = new(0x51692934096AEBF0);
     private CNmFloatRemapNode__RemapRange_tImpl? _InputRangeInstance;
 
     public CNmFloatRemapNode__RemapRange_t InputRange
     {
         get
         {
-            if (_InputRangeOffset == -1) _InputRangeOffset = Schema.GetOffset(0x51692934096AEBF0);
             var instance = _InputRangeInstance ??= new CNmFloatRemapNode__RemapRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputRangeOffset);
+            instance.DangerousSetHandle(_Handle + _InputRangeOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputRangeOffset = -1;
+    private static readonly LazySchema _OutputRangeOffset = new(0x5169293437E0CA29);
     private CNmFloatRemapNode__RemapRange_tImpl? _OutputRangeInstance;
 
     public CNmFloatRemapNode__RemapRange_t OutputRange
     {
         get
         {
-            if (_OutputRangeOffset == -1) _OutputRangeOffset = Schema.GetOffset(0x5169293437E0CA29);
             var instance = _OutputRangeInstance ??= new CNmFloatRemapNode__RemapRange_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutputRangeOffset);
+            instance.DangerousSetHandle(_Handle + _OutputRangeOffset.Value);
             return instance;
         }
     }

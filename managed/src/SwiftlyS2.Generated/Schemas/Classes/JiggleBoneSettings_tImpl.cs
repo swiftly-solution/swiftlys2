@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
 {
     public JiggleBoneSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneIndexOffset = -1;
+    private static readonly LazySchema _BoneIndexOffset = new(0xBEFF05219F407B79);
 
     public ref int BoneIndex
     {
         get
         {
-            if (_BoneIndexOffset == -1) _BoneIndexOffset = Schema.GetOffset(0xBEFF05219F407B79);
-            return ref _Handle.AsRef<int>(_BoneIndexOffset);
+            return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static nint _SpringStrengthOffset = -1;
+    private static readonly LazySchema _SpringStrengthOffset = new(0xBEFF0521595D254F);
 
     public ref float SpringStrength
     {
         get
         {
-            if (_SpringStrengthOffset == -1) _SpringStrengthOffset = Schema.GetOffset(0xBEFF0521595D254F);
-            return ref _Handle.AsRef<float>(_SpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static nint _MaxTimeStepOffset = -1;
+    private static readonly LazySchema _MaxTimeStepOffset = new(0xBEFF052177D1E0C4);
 
     public ref float MaxTimeStep
     {
         get
         {
-            if (_MaxTimeStepOffset == -1) _MaxTimeStepOffset = Schema.GetOffset(0xBEFF052177D1E0C4);
-            return ref _Handle.AsRef<float>(_MaxTimeStepOffset);
+            return ref _Handle.AsRef<float>(_MaxTimeStepOffset.Value);
         }
     }
-    private static nint _DampingOffset = -1;
+    private static readonly LazySchema _DampingOffset = new(0xBEFF0521AAC624EB);
 
     public ref float Damping
     {
         get
         {
-            if (_DampingOffset == -1) _DampingOffset = Schema.GetOffset(0xBEFF0521AAC624EB);
-            return ref _Handle.AsRef<float>(_DampingOffset);
+            return ref _Handle.AsRef<float>(_DampingOffset.Value);
         }
     }
-    private static nint _BoundsMaxLSOffset = -1;
+    private static readonly LazySchema _BoundsMaxLSOffset = new(0xBEFF0521ABADA913);
 
     public ref Vector BoundsMaxLS
     {
         get
         {
-            if (_BoundsMaxLSOffset == -1) _BoundsMaxLSOffset = Schema.GetOffset(0xBEFF0521ABADA913);
-            return ref _Handle.AsRef<Vector>(_BoundsMaxLSOffset);
+            return ref _Handle.AsRef<Vector>(_BoundsMaxLSOffset.Value);
         }
     }
-    private static nint _BoundsMinLSOffset = -1;
+    private static readonly LazySchema _BoundsMinLSOffset = new(0xBEFF0521FF607855);
 
     public ref Vector BoundsMinLS
     {
         get
         {
-            if (_BoundsMinLSOffset == -1) _BoundsMinLSOffset = Schema.GetOffset(0xBEFF0521FF607855);
-            return ref _Handle.AsRef<Vector>(_BoundsMinLSOffset);
+            return ref _Handle.AsRef<Vector>(_BoundsMinLSOffset.Value);
         }
     }
-    private static nint _SimSpaceOffset = -1;
+    private static readonly LazySchema _SimSpaceOffset = new(0xBEFF052186872533);
 
     public ref JiggleBoneSimSpace SimSpace
     {
         get
         {
-            if (_SimSpaceOffset == -1) _SimSpaceOffset = Schema.GetOffset(0xBEFF052186872533);
-            return ref _Handle.AsRef<JiggleBoneSimSpace>(_SimSpaceOffset);
+            return ref _Handle.AsRef<JiggleBoneSimSpace>(_SimSpaceOffset.Value);
         }
     }
 

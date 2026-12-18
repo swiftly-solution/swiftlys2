@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CMarkupSearch_PathCostAreaFilterImpl : INavPathCostAreaFi
 {
     public CMarkupSearch_PathCostAreaFilterImpl(nint handle) : base(handle) { }
 
-    private static nint _SearchHelperOffset = -1;
+    private static readonly LazySchema _SearchHelperOffset = new(0x522539E26758A799);
     private CMarkupSearchHelperImpl? _SearchHelperInstance;
 
     public CMarkupSearchHelper SearchHelper
     {
         get
         {
-            if (_SearchHelperOffset == -1) _SearchHelperOffset = Schema.GetOffset(0x522539E26758A799);
             var instance = _SearchHelperInstance ??= new CMarkupSearchHelperImpl(0);
-            instance.DangerousSetHandle(_Handle + _SearchHelperOffset);
+            instance.DangerousSetHandle(_Handle + _SearchHelperOffset.Value);
             return instance;
         }
     }

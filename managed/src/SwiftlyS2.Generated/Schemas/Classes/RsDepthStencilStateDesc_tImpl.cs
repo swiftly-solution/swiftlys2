@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,55 +17,51 @@ internal partial class RsDepthStencilStateDesc_tImpl : SchemaClass, RsDepthStenc
 {
     public RsDepthStencilStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _DepthTestEnableOffset = -1;
+    private static readonly LazySchema _DepthTestEnableOffset = new(0x9026AFA806421799);
     private SchemaUntypedField? _DepthTestEnableInstance;
 
     public SchemaUntypedField DepthTestEnable
     {
         get
         {
-            if (_DepthTestEnableOffset == -1) _DepthTestEnableOffset = Schema.GetOffset(0x9026AFA806421799);
             var instance = _DepthTestEnableInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DepthTestEnableOffset);
+            instance.DangerousSetHandle(_Handle + _DepthTestEnableOffset.Value);
             return instance;
         }
     }
-    private static nint _DepthWriteEnableOffset = -1;
+    private static readonly LazySchema _DepthWriteEnableOffset = new(0x9026AFA88D8085FE);
     private SchemaUntypedField? _DepthWriteEnableInstance;
 
     public SchemaUntypedField DepthWriteEnable
     {
         get
         {
-            if (_DepthWriteEnableOffset == -1) _DepthWriteEnableOffset = Schema.GetOffset(0x9026AFA88D8085FE);
             var instance = _DepthWriteEnableInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DepthWriteEnableOffset);
+            instance.DangerousSetHandle(_Handle + _DepthWriteEnableOffset.Value);
             return instance;
         }
     }
-    private static nint _DepthFuncOffset = -1;
+    private static readonly LazySchema _DepthFuncOffset = new(0x9026AFA8B47FC61C);
     private SchemaUntypedField? _DepthFuncInstance;
 
     public SchemaUntypedField DepthFunc
     {
         get
         {
-            if (_DepthFuncOffset == -1) _DepthFuncOffset = Schema.GetOffset(0x9026AFA8B47FC61C);
             var instance = _DepthFuncInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DepthFuncOffset);
+            instance.DangerousSetHandle(_Handle + _DepthFuncOffset.Value);
             return instance;
         }
     }
-    private static nint _StencilStateOffset = -1;
+    private static readonly LazySchema _StencilStateOffset = new(0x9026AFA828EA33C4);
     private RsStencilStateDesc_tImpl? _StencilStateInstance;
 
     public RsStencilStateDesc_t StencilState
     {
         get
         {
-            if (_StencilStateOffset == -1) _StencilStateOffset = Schema.GetOffset(0x9026AFA828EA33C4);
             var instance = _StencilStateInstance ??= new RsStencilStateDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StencilStateOffset);
+            instance.DangerousSetHandle(_Handle + _StencilStateOffset.Value);
             return instance;
         }
     }

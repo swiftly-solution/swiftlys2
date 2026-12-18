@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmScaleNode__CDefinitionImpl : CNmPassthroughNode__CDefi
 {
     public CNmScaleNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _MaskNodeIdxOffset = -1;
+    private static readonly LazySchema _MaskNodeIdxOffset = new(0x5902F6B1216FA578);
 
     public ref short MaskNodeIdx
     {
         get
         {
-            if (_MaskNodeIdxOffset == -1) _MaskNodeIdxOffset = Schema.GetOffset(0x5902F6B1216FA578);
-            return ref _Handle.AsRef<short>(_MaskNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_MaskNodeIdxOffset.Value);
         }
     }
-    private static nint _EnableNodeIdxOffset = -1;
+    private static readonly LazySchema _EnableNodeIdxOffset = new(0x5902F6B10C9DD729);
 
     public ref short EnableNodeIdx
     {
         get
         {
-            if (_EnableNodeIdxOffset == -1) _EnableNodeIdxOffset = Schema.GetOffset(0x5902F6B10C9DD729);
-            return ref _Handle.AsRef<short>(_EnableNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnableNodeIdxOffset.Value);
         }
     }
 

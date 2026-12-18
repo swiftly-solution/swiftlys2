@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,51 +17,46 @@ internal partial class FeEffectDesc_tImpl : SchemaClass, FeEffectDesc_t
 {
     public FeEffectDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x3462F54326980769);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x3462F54326980769);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x3462F54326980769);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NameHashOffset = -1;
+    private static readonly LazySchema _NameHashOffset = new(0x3462F543BA4B2BDE);
 
     public ref uint NameHash
     {
         get
         {
-            if (_NameHashOffset == -1) _NameHashOffset = Schema.GetOffset(0x3462F543BA4B2BDE);
-            return ref _Handle.AsRef<uint>(_NameHashOffset);
+            return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x3462F543EEF036F9);
 
     public ref int Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x3462F543EEF036F9);
-            return ref _Handle.AsRef<int>(_TypeOffset);
+            return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static nint _ParamsOffset = -1;
+    private static readonly LazySchema _ParamsOffset = new(0x3462F543900020D3);
     private SchemaUntypedField? _ParamsInstance;
 
     public SchemaUntypedField Params
     {
         get
         {
-            if (_ParamsOffset == -1) _ParamsOffset = Schema.GetOffset(0x3462F543900020D3);
             var instance = _ParamsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParamsOffset);
+            instance.DangerousSetHandle(_Handle + _ParamsOffset.Value);
             return instance;
         }
     }

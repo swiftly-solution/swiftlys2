@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
 {
     public CLogicBranchListImpl(nint handle) : base(handle) { }
 
-    private static nint _LogicBranchNamesOffset = -1;
+    private static readonly LazySchema _LogicBranchNamesOffset = new(0xB21E12B82C1677D7);
     private SchemaStringFixedArray? _LogicBranchNamesInstance;
 
     public ISchemaStringFixedArray LogicBranchNames
     {
         get
         {
-            if (_LogicBranchNamesOffset == -1) _LogicBranchNamesOffset = Schema.GetOffset(0xB21E12B82C1677D7);
             var instance = _LogicBranchNamesInstance ??= new SchemaStringFixedArray(0, 0xB21E12B82C1677D7, 16, 8, 8);
-            instance.DangerousSetHandle(_Handle + _LogicBranchNamesOffset);
+            instance.DangerousSetHandle(_Handle + _LogicBranchNamesOffset.Value);
             return instance;
         }
     }
-    private static nint _LogicBranchListOffset = -1;
+    private static readonly LazySchema _LogicBranchListOffset = new(0xB21E12B8E4DEC285);
 
     public ref CUtlVector<CHandle<CBaseEntity>> LogicBranchList
     {
         get
         {
-            if (_LogicBranchListOffset == -1) _LogicBranchListOffset = Schema.GetOffset(0xB21E12B8E4DEC285);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_LogicBranchListOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_LogicBranchListOffset.Value);
         }
     }
-    private static nint _LastStateOffset = -1;
+    private static readonly LazySchema _LastStateOffset = new(0xB21E12B89A391AC5);
 
     public ref CLogicBranchList__LogicBranchListenerLastState_t LastState
     {
         get
         {
-            if (_LastStateOffset == -1) _LastStateOffset = Schema.GetOffset(0xB21E12B89A391AC5);
-            return ref _Handle.AsRef<CLogicBranchList__LogicBranchListenerLastState_t>(_LastStateOffset);
+            return ref _Handle.AsRef<CLogicBranchList__LogicBranchListenerLastState_t>(_LastStateOffset.Value);
         }
     }
-    private static nint _OnAllTrueOffset = -1;
+    private static readonly LazySchema _OnAllTrueOffset = new(0xB21E12B8419FFFAF);
 
     public ref CEntityIOOutput OnAllTrue
     {
         get
         {
-            if (_OnAllTrueOffset == -1) _OnAllTrueOffset = Schema.GetOffset(0xB21E12B8419FFFAF);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnAllTrueOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnAllTrueOffset.Value);
         }
     }
-    private static nint _OnAllFalseOffset = -1;
+    private static readonly LazySchema _OnAllFalseOffset = new(0xB21E12B86EFCD332);
 
     public ref CEntityIOOutput OnAllFalse
     {
         get
         {
-            if (_OnAllFalseOffset == -1) _OnAllFalseOffset = Schema.GetOffset(0xB21E12B86EFCD332);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnAllFalseOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnAllFalseOffset.Value);
         }
     }
-    private static nint _OnMixedOffset = -1;
+    private static readonly LazySchema _OnMixedOffset = new(0xB21E12B8EBC72437);
 
     public ref CEntityIOOutput OnMixed
     {
         get
         {
-            if (_OnMixedOffset == -1) _OnMixedOffset = Schema.GetOffset(0xB21E12B8EBC72437);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnMixedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnMixedOffset.Value);
         }
     }
 

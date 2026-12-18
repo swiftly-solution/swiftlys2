@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_SequenceNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _TagSpansOffset = -1;
+    private static readonly LazySchema _TagSpansOffset = new(0x3AA3D983A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
         get
         {
-            if (_TagSpansOffset == -1) _TagSpansOffset = Schema.GetOffset(0x3AA3D983A56106AC);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static nint _ParamSpansOffset = -1;
+    private static readonly LazySchema _ParamSpansOffset = new(0x3AA3D983DAC91553);
 
     public ref CUtlVector<SchemaUntypedField> ParamSpans
     {
         get
         {
-            if (_ParamSpansOffset == -1) _ParamSpansOffset = Schema.GetOffset(0x3AA3D983DAC91553);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset.Value);
         }
     }
-    private static nint _SequenceNameOffset = -1;
+    private static readonly LazySchema _SequenceNameOffset = new(0x3AA3D9832B4A24CB);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x3AA3D9832B4A24CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x3AA3D9832B4A24CB);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static nint _PlaybackSpeedOffset = -1;
+    private static readonly LazySchema _PlaybackSpeedOffset = new(0x3AA3D9831AFA7387);
 
     public ref float PlaybackSpeed
     {
         get
         {
-            if (_PlaybackSpeedOffset == -1) _PlaybackSpeedOffset = Schema.GetOffset(0x3AA3D9831AFA7387);
-            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset);
+            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0x3AA3D983C668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0x3AA3D983C668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
 

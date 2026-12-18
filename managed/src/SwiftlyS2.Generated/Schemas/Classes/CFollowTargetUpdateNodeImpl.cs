@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,42 +17,39 @@ internal partial class CFollowTargetUpdateNodeImpl : CUnaryUpdateNodeImpl, CFoll
 {
     public CFollowTargetUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OpFixedDataOffset = -1;
+    private static readonly LazySchema _OpFixedDataOffset = new(0x2A45E9CB6960AF8C);
     private FollowTargetOpFixedSettings_tImpl? _OpFixedDataInstance;
 
     public FollowTargetOpFixedSettings_t OpFixedData
     {
         get
         {
-            if (_OpFixedDataOffset == -1) _OpFixedDataOffset = Schema.GetOffset(0x2A45E9CB6960AF8C);
             var instance = _OpFixedDataInstance ??= new FollowTargetOpFixedSettings_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OpFixedDataOffset);
+            instance.DangerousSetHandle(_Handle + _OpFixedDataOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterPositionOffset = -1;
+    private static readonly LazySchema _ParameterPositionOffset = new(0x2A45E9CBDA71CD41);
     private CAnimParamHandleImpl? _ParameterPositionInstance;
 
     public CAnimParamHandle ParameterPosition
     {
         get
         {
-            if (_ParameterPositionOffset == -1) _ParameterPositionOffset = Schema.GetOffset(0x2A45E9CBDA71CD41);
             var instance = _ParameterPositionInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParameterPositionOffset);
+            instance.DangerousSetHandle(_Handle + _ParameterPositionOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterOrientationOffset = -1;
+    private static readonly LazySchema _ParameterOrientationOffset = new(0x2A45E9CB1320E9C8);
     private CAnimParamHandleImpl? _ParameterOrientationInstance;
 
     public CAnimParamHandle ParameterOrientation
     {
         get
         {
-            if (_ParameterOrientationOffset == -1) _ParameterOrientationOffset = Schema.GetOffset(0x2A45E9CB1320E9C8);
             var instance = _ParameterOrientationInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParameterOrientationOffset);
+            instance.DangerousSetHandle(_Handle + _ParameterOrientationOffset.Value);
             return instance;
         }
     }

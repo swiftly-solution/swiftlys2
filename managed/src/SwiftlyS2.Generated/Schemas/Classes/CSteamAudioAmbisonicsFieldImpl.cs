@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSteamAudioAmbisonicsFieldImpl : SchemaClass, CSteamAudio
 {
     public CSteamAudioAmbisonicsFieldImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOffset = -1;
+    private static readonly LazySchema _FieldOffset = new(0x920A99EAA09F287);
 
     public ref CUtlVector<float> Field
     {
         get
         {
-            if (_FieldOffset == -1) _FieldOffset = Schema.GetOffset(0x920A99EAA09F287);
-            return ref _Handle.AsRef<CUtlVector<float>>(_FieldOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_FieldOffset.Value);
         }
     }
 

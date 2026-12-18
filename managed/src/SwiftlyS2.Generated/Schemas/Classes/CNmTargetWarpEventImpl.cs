@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmTargetWarpEventImpl : CNmEventImpl, CNmTargetWarpEvent
 {
     public CNmTargetWarpEventImpl(nint handle) : base(handle) { }
 
-    private static nint _RuleOffset = -1;
+    private static readonly LazySchema _RuleOffset = new(0x573F0894BA097173);
 
     public ref NmTargetWarpRule_t Rule
     {
         get
         {
-            if (_RuleOffset == -1) _RuleOffset = Schema.GetOffset(0x573F0894BA097173);
-            return ref _Handle.AsRef<NmTargetWarpRule_t>(_RuleOffset);
+            return ref _Handle.AsRef<NmTargetWarpRule_t>(_RuleOffset.Value);
         }
     }
-    private static nint _AlgorithmOffset = -1;
+    private static readonly LazySchema _AlgorithmOffset = new(0x573F0894265CAE8A);
 
     public ref NmTargetWarpAlgorithm_t Algorithm
     {
         get
         {
-            if (_AlgorithmOffset == -1) _AlgorithmOffset = Schema.GetOffset(0x573F0894265CAE8A);
-            return ref _Handle.AsRef<NmTargetWarpAlgorithm_t>(_AlgorithmOffset);
+            return ref _Handle.AsRef<NmTargetWarpAlgorithm_t>(_AlgorithmOffset.Value);
         }
     }
 

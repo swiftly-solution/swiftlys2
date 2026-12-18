@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CAnimNodePathImpl : SchemaClass, CAnimNodePath
 {
     public CAnimNodePathImpl(nint handle) : base(handle) { }
 
-    private static nint _PathOffset = -1;
+    private static readonly LazySchema _PathOffset = new(0xE070E30C2915C8D6);
     private SchemaClassFixedArray<AnimNodeID>? _PathInstance;
 
     public ISchemaClassFixedArray<AnimNodeID> Path
     {
         get
         {
-            if (_PathOffset == -1) _PathOffset = Schema.GetOffset(0xE070E30C2915C8D6);
             var instance = _PathInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 0xE070E30C2915C8D6, 11, 4, 4);
-            instance.DangerousSetHandle(_Handle + _PathOffset);
+            instance.DangerousSetHandle(_Handle + _PathOffset.Value);
             return instance;
         }
     }
-    private static nint _CountOffset = -1;
+    private static readonly LazySchema _CountOffset = new(0xE070E30C7D31AC08);
 
     public ref int Count
     {
         get
         {
-            if (_CountOffset == -1) _CountOffset = Schema.GetOffset(0xE070E30C7D31AC08);
-            return ref _Handle.AsRef<int>(_CountOffset);
+            return ref _Handle.AsRef<int>(_CountOffset.Value);
         }
     }
 

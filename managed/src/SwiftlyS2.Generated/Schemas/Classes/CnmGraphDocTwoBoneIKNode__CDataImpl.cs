@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CnmGraphDocTwoBoneIKNode__CDataImpl : CNmGraphDocVariatio
 {
     public CnmGraphDocTwoBoneIKNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _EffectorBoneNameOffset = -1;
+    private static readonly LazySchema _EffectorBoneNameOffset = new(0xBC56ECC0507D3A80);
 
     public string EffectorBoneName
     {
         get
         {
-            if (_EffectorBoneNameOffset == -1) _EffectorBoneNameOffset = Schema.GetOffset(0xBC56ECC0507D3A80);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectorBoneNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectorBoneNameOffset.Value));
         }
         set
         {
-            if (_EffectorBoneNameOffset == -1) _EffectorBoneNameOffset = Schema.GetOffset(0xBC56ECC0507D3A80);
-            Schema.SetCUtlString(_Handle, _EffectorBoneNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EffectorBoneNameOffset.Value, value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xBC56ECC06D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xBC56ECC06D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
 

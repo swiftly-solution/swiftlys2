@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
 {
     public FeRigidColliderIndices_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TaperedCapsuleRigidIndexOffset = -1;
+    private static readonly LazySchema _TaperedCapsuleRigidIndexOffset = new(0x3411B17B4168EBCE);
 
     public ref ushort TaperedCapsuleRigidIndex
     {
         get
         {
-            if (_TaperedCapsuleRigidIndexOffset == -1) _TaperedCapsuleRigidIndexOffset = Schema.GetOffset(0x3411B17B4168EBCE);
-            return ref _Handle.AsRef<ushort>(_TaperedCapsuleRigidIndexOffset);
+            return ref _Handle.AsRef<ushort>(_TaperedCapsuleRigidIndexOffset.Value);
         }
     }
-    private static nint _SphereRigidIndexOffset = -1;
+    private static readonly LazySchema _SphereRigidIndexOffset = new(0x3411B17B3AA961B5);
 
     public ref ushort SphereRigidIndex
     {
         get
         {
-            if (_SphereRigidIndexOffset == -1) _SphereRigidIndexOffset = Schema.GetOffset(0x3411B17B3AA961B5);
-            return ref _Handle.AsRef<ushort>(_SphereRigidIndexOffset);
+            return ref _Handle.AsRef<ushort>(_SphereRigidIndexOffset.Value);
         }
     }
-    private static nint _BoxRigidIndexOffset = -1;
+    private static readonly LazySchema _BoxRigidIndexOffset = new(0x3411B17B46589173);
 
     public ref ushort BoxRigidIndex
     {
         get
         {
-            if (_BoxRigidIndexOffset == -1) _BoxRigidIndexOffset = Schema.GetOffset(0x3411B17B46589173);
-            return ref _Handle.AsRef<ushort>(_BoxRigidIndexOffset);
+            return ref _Handle.AsRef<ushort>(_BoxRigidIndexOffset.Value);
         }
     }
-    private static nint _SDFRigidIndexOffset = -1;
+    private static readonly LazySchema _SDFRigidIndexOffset = new(0x3411B17BCE5B5E19);
 
     public ref ushort SDFRigidIndex
     {
         get
         {
-            if (_SDFRigidIndexOffset == -1) _SDFRigidIndexOffset = Schema.GetOffset(0x3411B17BCE5B5E19);
-            return ref _Handle.AsRef<ushort>(_SDFRigidIndexOffset);
+            return ref _Handle.AsRef<ushort>(_SDFRigidIndexOffset.Value);
         }
     }
-    private static nint _CollisionPlaneIndexOffset = -1;
+    private static readonly LazySchema _CollisionPlaneIndexOffset = new(0x3411B17B7638A2B9);
 
     public ref ushort CollisionPlaneIndex
     {
         get
         {
-            if (_CollisionPlaneIndexOffset == -1) _CollisionPlaneIndexOffset = Schema.GetOffset(0x3411B17B7638A2B9);
-            return ref _Handle.AsRef<ushort>(_CollisionPlaneIndexOffset);
+            return ref _Handle.AsRef<ushort>(_CollisionPlaneIndexOffset.Value);
         }
     }
 

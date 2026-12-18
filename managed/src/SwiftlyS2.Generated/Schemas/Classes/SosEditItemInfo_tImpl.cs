@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,61 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
 {
     public SosEditItemInfo_tImpl(nint handle) : base(handle) { }
 
-    private static nint _ItemTypeOffset = -1;
+    private static readonly LazySchema _ItemTypeOffset = new(0x8E29E1C0C91C9136);
 
     public ref SosEditItemType_t ItemType
     {
         get
         {
-            if (_ItemTypeOffset == -1) _ItemTypeOffset = Schema.GetOffset(0x8E29E1C0C91C9136);
-            return ref _Handle.AsRef<SosEditItemType_t>(_ItemTypeOffset);
+            return ref _Handle.AsRef<SosEditItemType_t>(_ItemTypeOffset.Value);
         }
     }
-    private static nint _ItemNameOffset = -1;
+    private static readonly LazySchema _ItemNameOffset = new(0x8E29E1C0575A2B25);
 
     public string ItemName
     {
         get
         {
-            if (_ItemNameOffset == -1) _ItemNameOffset = Schema.GetOffset(0x8E29E1C0575A2B25);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemNameOffset.Value));
         }
         set
         {
-            if (_ItemNameOffset == -1) _ItemNameOffset = Schema.GetOffset(0x8E29E1C0575A2B25);
-            Schema.SetCUtlString(_Handle, _ItemNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ItemNameOffset.Value, value);
         }
     }
-    private static nint _ItemTypeNameOffset = -1;
+    private static readonly LazySchema _ItemTypeNameOffset = new(0x8E29E1C0B2F8CB75);
 
     public string ItemTypeName
     {
         get
         {
-            if (_ItemTypeNameOffset == -1) _ItemTypeNameOffset = Schema.GetOffset(0x8E29E1C0B2F8CB75);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemTypeNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemTypeNameOffset.Value));
         }
         set
         {
-            if (_ItemTypeNameOffset == -1) _ItemTypeNameOffset = Schema.GetOffset(0x8E29E1C0B2F8CB75);
-            Schema.SetCUtlString(_Handle, _ItemTypeNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ItemTypeNameOffset.Value, value);
         }
     }
-    private static nint _ItemKVStringOffset = -1;
+    private static readonly LazySchema _ItemKVStringOffset = new(0x8E29E1C0A0151DD6);
 
     public string ItemKVString
     {
         get
         {
-            if (_ItemKVStringOffset == -1) _ItemKVStringOffset = Schema.GetOffset(0x8E29E1C0A0151DD6);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemKVStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ItemKVStringOffset.Value));
         }
         set
         {
-            if (_ItemKVStringOffset == -1) _ItemKVStringOffset = Schema.GetOffset(0x8E29E1C0A0151DD6);
-            Schema.SetCUtlString(_Handle, _ItemKVStringOffset, value);
+            Schema.SetCUtlString(_Handle, _ItemKVStringOffset.Value, value);
         }
     }
-    private static nint _ItemPosOffset = -1;
+    private static readonly LazySchema _ItemPosOffset = new(0x8E29E1C0AB2D0B6C);
 
     public ref Vector2D ItemPos
     {
         get
         {
-            if (_ItemPosOffset == -1) _ItemPosOffset = Schema.GetOffset(0x8E29E1C0AB2D0B6C);
-            return ref _Handle.AsRef<Vector2D>(_ItemPosOffset);
+            return ref _Handle.AsRef<Vector2D>(_ItemPosOffset.Value);
         }
     }
 

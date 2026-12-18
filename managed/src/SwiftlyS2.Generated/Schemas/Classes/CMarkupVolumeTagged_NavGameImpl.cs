@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CMarkupVolumeTagged_NavGameImpl : CMarkupVolumeWithRefImp
 {
     public CMarkupVolumeTagged_NavGameImpl(nint handle) : base(handle) { }
 
-    private static nint _ScopesOffset = -1;
+    private static readonly LazySchema _ScopesOffset = new(0xFB4AC8A49E6C8A44);
 
     public ref NavScopeFlags_t Scopes
     {
         get
         {
-            if (_ScopesOffset == -1) _ScopesOffset = Schema.GetOffset(0xFB4AC8A49E6C8A44);
-            return ref _Handle.AsRef<NavScopeFlags_t>(_ScopesOffset);
+            return ref _Handle.AsRef<NavScopeFlags_t>(_ScopesOffset.Value);
         }
     }
-    private static nint _FloodFillAttributeOffset = -1;
+    private static readonly LazySchema _FloodFillAttributeOffset = new(0xFB4AC8A4ECF24446);
 
     public ref bool FloodFillAttribute
     {
         get
         {
-            if (_FloodFillAttributeOffset == -1) _FloodFillAttributeOffset = Schema.GetOffset(0xFB4AC8A4ECF24446);
-            return ref _Handle.AsRef<bool>(_FloodFillAttributeOffset);
+            return ref _Handle.AsRef<bool>(_FloodFillAttributeOffset.Value);
         }
     }
-    private static nint _SplitNavSpaceOffset = -1;
+    private static readonly LazySchema _SplitNavSpaceOffset = new(0xFB4AC8A438B16FC2);
 
     public ref bool SplitNavSpace
     {
         get
         {
-            if (_SplitNavSpaceOffset == -1) _SplitNavSpaceOffset = Schema.GetOffset(0xFB4AC8A438B16FC2);
-            return ref _Handle.AsRef<bool>(_SplitNavSpaceOffset);
+            return ref _Handle.AsRef<bool>(_SplitNavSpaceOffset.Value);
         }
     }
 

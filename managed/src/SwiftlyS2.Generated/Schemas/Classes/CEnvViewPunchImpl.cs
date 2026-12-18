@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CEnvViewPunchImpl : CPointEntityImpl, CEnvViewPunch
 {
     public CEnvViewPunchImpl(nint handle) : base(handle) { }
 
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xB707E1B05ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xB707E1B05ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ViewPunchOffset = -1;
+    private static readonly LazySchema _ViewPunchOffset = new(0xB707E1B0061B7CBA);
 
     public ref QAngle ViewPunch
     {
         get
         {
-            if (_ViewPunchOffset == -1) _ViewPunchOffset = Schema.GetOffset(0xB707E1B0061B7CBA);
-            return ref _Handle.AsRef<QAngle>(_ViewPunchOffset);
+            return ref _Handle.AsRef<QAngle>(_ViewPunchOffset.Value);
         }
     }
 

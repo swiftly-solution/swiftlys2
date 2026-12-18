@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CFootFallAnimTagImpl : CAnimTagBaseImpl, CFootFallAnimTag
 {
     public CFootFallAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _FootOffset = -1;
+    private static readonly LazySchema _FootOffset = new(0xC142B61EEB2B8B39);
 
     public ref FootFallTagFoot_t Foot
     {
         get
         {
-            if (_FootOffset == -1) _FootOffset = Schema.GetOffset(0xC142B61EEB2B8B39);
-            return ref _Handle.AsRef<FootFallTagFoot_t>(_FootOffset);
+            return ref _Handle.AsRef<FootFallTagFoot_t>(_FootOffset.Value);
         }
     }
 

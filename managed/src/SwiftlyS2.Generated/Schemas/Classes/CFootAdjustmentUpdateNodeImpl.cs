@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,100 +17,91 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
 {
     public CFootAdjustmentUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipsOffset = -1;
+    private static readonly LazySchema _ClipsOffset = new(0x667ADE248CB21A38);
 
     public ref CUtlVector<HSequence> Clips
     {
         get
         {
-            if (_ClipsOffset == -1) _ClipsOffset = Schema.GetOffset(0x667ADE248CB21A38);
-            return ref _Handle.AsRef<CUtlVector<HSequence>>(_ClipsOffset);
+            return ref _Handle.AsRef<CUtlVector<HSequence>>(_ClipsOffset.Value);
         }
     }
-    private static nint _BasePoseCacheHandleOffset = -1;
+    private static readonly LazySchema _BasePoseCacheHandleOffset = new(0x667ADE240690C505);
     private CPoseHandleImpl? _BasePoseCacheHandleInstance;
 
     public CPoseHandle BasePoseCacheHandle
     {
         get
         {
-            if (_BasePoseCacheHandleOffset == -1) _BasePoseCacheHandleOffset = Schema.GetOffset(0x667ADE240690C505);
             var instance = _BasePoseCacheHandleInstance ??= new CPoseHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _BasePoseCacheHandleOffset);
+            instance.DangerousSetHandle(_Handle + _BasePoseCacheHandleOffset.Value);
             return instance;
         }
     }
-    private static nint _FacingTargetOffset = -1;
+    private static readonly LazySchema _FacingTargetOffset = new(0x667ADE24ED73C452);
     private CAnimParamHandleImpl? _FacingTargetInstance;
 
     public CAnimParamHandle FacingTarget
     {
         get
         {
-            if (_FacingTargetOffset == -1) _FacingTargetOffset = Schema.GetOffset(0x667ADE24ED73C452);
             var instance = _FacingTargetInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _FacingTargetOffset);
+            instance.DangerousSetHandle(_Handle + _FacingTargetOffset.Value);
             return instance;
         }
     }
-    private static nint _TurnTimeMinOffset = -1;
+    private static readonly LazySchema _TurnTimeMinOffset = new(0x667ADE247BF2813F);
 
     public ref float TurnTimeMin
     {
         get
         {
-            if (_TurnTimeMinOffset == -1) _TurnTimeMinOffset = Schema.GetOffset(0x667ADE247BF2813F);
-            return ref _Handle.AsRef<float>(_TurnTimeMinOffset);
+            return ref _Handle.AsRef<float>(_TurnTimeMinOffset.Value);
         }
     }
-    private static nint _TurnTimeMaxOffset = -1;
+    private static readonly LazySchema _TurnTimeMaxOffset = new(0x667ADE2489DF0F91);
 
     public ref float TurnTimeMax
     {
         get
         {
-            if (_TurnTimeMaxOffset == -1) _TurnTimeMaxOffset = Schema.GetOffset(0x667ADE2489DF0F91);
-            return ref _Handle.AsRef<float>(_TurnTimeMaxOffset);
+            return ref _Handle.AsRef<float>(_TurnTimeMaxOffset.Value);
         }
     }
-    private static nint _StepHeightMaxOffset = -1;
+    private static readonly LazySchema _StepHeightMaxOffset = new(0x667ADE24C48F8DDC);
 
     public ref float StepHeightMax
     {
         get
         {
-            if (_StepHeightMaxOffset == -1) _StepHeightMaxOffset = Schema.GetOffset(0x667ADE24C48F8DDC);
-            return ref _Handle.AsRef<float>(_StepHeightMaxOffset);
+            return ref _Handle.AsRef<float>(_StepHeightMaxOffset.Value);
         }
     }
-    private static nint _StepHeightMaxAngleOffset = -1;
+    private static readonly LazySchema _StepHeightMaxAngleOffset = new(0x667ADE24E36AE247);
 
     public ref float StepHeightMaxAngle
     {
         get
         {
-            if (_StepHeightMaxAngleOffset == -1) _StepHeightMaxAngleOffset = Schema.GetOffset(0x667ADE24E36AE247);
-            return ref _Handle.AsRef<float>(_StepHeightMaxAngleOffset);
+            return ref _Handle.AsRef<float>(_StepHeightMaxAngleOffset.Value);
         }
     }
-    private static nint _ResetChildOffset = -1;
+    private static readonly LazySchema _ResetChildOffset = new(0x667ADE2465CC88B6);
 
     public ref bool ResetChild
     {
         get
         {
-            if (_ResetChildOffset == -1) _ResetChildOffset = Schema.GetOffset(0x667ADE2465CC88B6);
-            return ref _Handle.AsRef<bool>(_ResetChildOffset);
+            return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static nint _AnimationDrivenOffset = -1;
+    private static readonly LazySchema _AnimationDrivenOffset = new(0x667ADE24B5FFC0F3);
 
     public ref bool AnimationDriven
     {
         get
         {
-            if (_AnimationDrivenOffset == -1) _AnimationDrivenOffset = Schema.GetOffset(0x667ADE24B5FFC0F3);
-            return ref _Handle.AsRef<bool>(_AnimationDrivenOffset);
+            return ref _Handle.AsRef<bool>(_AnimationDrivenOffset.Value);
         }
     }
 

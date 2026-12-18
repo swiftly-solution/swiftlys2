@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSimTimerImpl : CSimpleSimTimerImpl, CSimTimer
 {
     public CSimTimerImpl(nint handle) : base(handle) { }
 
-    private static nint _IntervalOffset = -1;
+    private static readonly LazySchema _IntervalOffset = new(0xB9B19F86320F7B8E);
 
     public ref float Interval
     {
         get
         {
-            if (_IntervalOffset == -1) _IntervalOffset = Schema.GetOffset(0xB9B19F86320F7B8E);
-            return ref _Handle.AsRef<float>(_IntervalOffset);
+            return ref _Handle.AsRef<float>(_IntervalOffset.Value);
         }
     }
 

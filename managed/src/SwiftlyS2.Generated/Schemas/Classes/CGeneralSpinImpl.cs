@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CGeneralSpinImpl : CParticleFunctionOperatorImpl, CGenera
 {
     public CGeneralSpinImpl(nint handle) : base(handle) { }
 
-    private static nint _SpinRateDegreesOffset = -1;
+    private static readonly LazySchema _SpinRateDegreesOffset = new(0xFC0422E2BF9AC820);
 
     public ref int SpinRateDegrees
     {
         get
         {
-            if (_SpinRateDegreesOffset == -1) _SpinRateDegreesOffset = Schema.GetOffset(0xFC0422E2BF9AC820);
-            return ref _Handle.AsRef<int>(_SpinRateDegreesOffset);
+            return ref _Handle.AsRef<int>(_SpinRateDegreesOffset.Value);
         }
     }
-    private static nint _SpinRateMinDegreesOffset = -1;
+    private static readonly LazySchema _SpinRateMinDegreesOffset = new(0xFC0422E2F3639852);
 
     public ref int SpinRateMinDegrees
     {
         get
         {
-            if (_SpinRateMinDegreesOffset == -1) _SpinRateMinDegreesOffset = Schema.GetOffset(0xFC0422E2F3639852);
-            return ref _Handle.AsRef<int>(_SpinRateMinDegreesOffset);
+            return ref _Handle.AsRef<int>(_SpinRateMinDegreesOffset.Value);
         }
     }
-    private static nint _SpinRateStopTimeOffset = -1;
+    private static readonly LazySchema _SpinRateStopTimeOffset = new(0xFC0422E28365AFDE);
 
     public ref float SpinRateStopTime
     {
         get
         {
-            if (_SpinRateStopTimeOffset == -1) _SpinRateStopTimeOffset = Schema.GetOffset(0xFC0422E28365AFDE);
-            return ref _Handle.AsRef<float>(_SpinRateStopTimeOffset);
+            return ref _Handle.AsRef<float>(_SpinRateStopTimeOffset.Value);
         }
     }
 

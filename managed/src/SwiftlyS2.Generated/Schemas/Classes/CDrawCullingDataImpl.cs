@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CDrawCullingDataImpl : SchemaClass, CDrawCullingData
 {
     public CDrawCullingDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ConeAxisOffset = -1;
+    private static readonly LazySchema _ConeAxisOffset = new(0x80665970C59E234F);
     private SchemaFixedArray<byte>? _ConeAxisInstance;
 
     public ISchemaFixedArray<byte> ConeAxis
     {
         get
         {
-            if (_ConeAxisOffset == -1) _ConeAxisOffset = Schema.GetOffset(0x80665970C59E234F);
             var instance = _ConeAxisInstance ??= new SchemaFixedArray<byte>(0, 0x80665970C59E234F, 3, 1, 1);
-            instance.DangerousSetHandle(_Handle + _ConeAxisOffset);
+            instance.DangerousSetHandle(_Handle + _ConeAxisOffset.Value);
             return instance;
         }
     }
-    private static nint _ConeCutoffOffset = -1;
+    private static readonly LazySchema _ConeCutoffOffset = new(0x80665970CAE61D67);
 
     public ref byte ConeCutoff
     {
         get
         {
-            if (_ConeCutoffOffset == -1) _ConeCutoffOffset = Schema.GetOffset(0x80665970CAE61D67);
-            return ref _Handle.AsRef<byte>(_ConeCutoffOffset);
+            return ref _Handle.AsRef<byte>(_ConeCutoffOffset.Value);
         }
     }
 

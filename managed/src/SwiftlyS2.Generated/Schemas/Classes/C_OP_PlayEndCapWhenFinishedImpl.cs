@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_OP_PlayEndCapWhenFinishedImpl : CParticleFunctionPreEmi
 {
     public C_OP_PlayEndCapWhenFinishedImpl(nint handle) : base(handle) { }
 
-    private static nint _FireOnEmissionEndOffset = -1;
+    private static readonly LazySchema _FireOnEmissionEndOffset = new(0xFC89982E01C357B0);
 
     public ref bool FireOnEmissionEnd
     {
         get
         {
-            if (_FireOnEmissionEndOffset == -1) _FireOnEmissionEndOffset = Schema.GetOffset(0xFC89982E01C357B0);
-            return ref _Handle.AsRef<bool>(_FireOnEmissionEndOffset);
+            return ref _Handle.AsRef<bool>(_FireOnEmissionEndOffset.Value);
         }
     }
-    private static nint _IncludeChildrenOffset = -1;
+    private static readonly LazySchema _IncludeChildrenOffset = new(0xFC89982EA7706C80);
 
     public ref bool IncludeChildren
     {
         get
         {
-            if (_IncludeChildrenOffset == -1) _IncludeChildrenOffset = Schema.GetOffset(0xFC89982EA7706C80);
-            return ref _Handle.AsRef<bool>(_IncludeChildrenOffset);
+            return ref _Handle.AsRef<bool>(_IncludeChildrenOffset.Value);
         }
     }
 

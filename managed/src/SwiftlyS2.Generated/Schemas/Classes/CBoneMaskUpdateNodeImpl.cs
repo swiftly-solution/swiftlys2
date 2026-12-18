@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,76 +17,69 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
 {
     public CBoneMaskUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _WeightListIndexOffset = -1;
+    private static readonly LazySchema _WeightListIndexOffset = new(0x213CBA4D30288377);
 
     public ref int WeightListIndex
     {
         get
         {
-            if (_WeightListIndexOffset == -1) _WeightListIndexOffset = Schema.GetOffset(0x213CBA4D30288377);
-            return ref _Handle.AsRef<int>(_WeightListIndexOffset);
+            return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static nint _RootMotionBlendOffset = -1;
+    private static readonly LazySchema _RootMotionBlendOffset = new(0x213CBA4DAF24631C);
 
     public ref float RootMotionBlend
     {
         get
         {
-            if (_RootMotionBlendOffset == -1) _RootMotionBlendOffset = Schema.GetOffset(0x213CBA4DAF24631C);
-            return ref _Handle.AsRef<float>(_RootMotionBlendOffset);
+            return ref _Handle.AsRef<float>(_RootMotionBlendOffset.Value);
         }
     }
-    private static nint _BlendSpaceOffset = -1;
+    private static readonly LazySchema _BlendSpaceOffset = new(0x213CBA4D9DCBC41E);
 
     public ref BoneMaskBlendSpace BlendSpace
     {
         get
         {
-            if (_BlendSpaceOffset == -1) _BlendSpaceOffset = Schema.GetOffset(0x213CBA4D9DCBC41E);
-            return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset);
+            return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset.Value);
         }
     }
-    private static nint _FootMotionTimingOffset = -1;
+    private static readonly LazySchema _FootMotionTimingOffset = new(0x213CBA4DBB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
         get
         {
-            if (_FootMotionTimingOffset == -1) _FootMotionTimingOffset = Schema.GetOffset(0x213CBA4DBB17F13D);
-            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset);
+            return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static nint _UseBlendScaleOffset = -1;
+    private static readonly LazySchema _UseBlendScaleOffset = new(0x213CBA4DF5B40057);
 
     public ref bool UseBlendScale
     {
         get
         {
-            if (_UseBlendScaleOffset == -1) _UseBlendScaleOffset = Schema.GetOffset(0x213CBA4DF5B40057);
-            return ref _Handle.AsRef<bool>(_UseBlendScaleOffset);
+            return ref _Handle.AsRef<bool>(_UseBlendScaleOffset.Value);
         }
     }
-    private static nint _BlendValueSourceOffset = -1;
+    private static readonly LazySchema _BlendValueSourceOffset = new(0x213CBA4D7AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
         get
         {
-            if (_BlendValueSourceOffset == -1) _BlendValueSourceOffset = Schema.GetOffset(0x213CBA4D7AB7C374);
-            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset);
+            return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static nint _BlendParameterOffset = -1;
+    private static readonly LazySchema _BlendParameterOffset = new(0x213CBA4D40990659);
     private CAnimParamHandleImpl? _BlendParameterInstance;
 
     public CAnimParamHandle BlendParameter
     {
         get
         {
-            if (_BlendParameterOffset == -1) _BlendParameterOffset = Schema.GetOffset(0x213CBA4D40990659);
             var instance = _BlendParameterInstance ??= new CAnimParamHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _BlendParameterOffset);
+            instance.DangerousSetHandle(_Handle + _BlendParameterOffset.Value);
             return instance;
         }
     }

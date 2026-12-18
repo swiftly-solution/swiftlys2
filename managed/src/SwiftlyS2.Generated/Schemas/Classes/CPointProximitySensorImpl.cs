@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CPointProximitySensorImpl : CPointEntityImpl, CPointProxi
 {
     public CPointProximitySensorImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x769A8B133A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x769A8B133A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _TargetEntityOffset = -1;
+    private static readonly LazySchema _TargetEntityOffset = new(0x769A8B1325D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
         get
         {
-            if (_TargetEntityOffset == -1) _TargetEntityOffset = Schema.GetOffset(0x769A8B1325D042A9);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    private static readonly LazySchema _DistanceOffset = new(0x769A8B13978BC0E2);
     private SchemaUntypedField? _DistanceInstance;
 
     public SchemaUntypedField Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x769A8B13978BC0E2);
             var instance = _DistanceInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DistanceOffset);
+            instance.DangerousSetHandle(_Handle + _DistanceOffset.Value);
             return instance;
         }
     }

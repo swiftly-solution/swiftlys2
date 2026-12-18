@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,93 +17,85 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
 {
     public C_OP_RenderAsModelsImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelListOffset = -1;
+    private static readonly LazySchema _ModelListOffset = new(0x634E6CCB05FC11B6);
 
     public ref CUtlVector<ModelReference_t> ModelList
     {
         get
         {
-            if (_ModelListOffset == -1) _ModelListOffset = Schema.GetOffset(0x634E6CCB05FC11B6);
-            return ref _Handle.AsRef<CUtlVector<ModelReference_t>>(_ModelListOffset);
+            return ref _Handle.AsRef<CUtlVector<ModelReference_t>>(_ModelListOffset.Value);
         }
     }
-    private static nint _ModelScaleOffset = -1;
+    private static readonly LazySchema _ModelScaleOffset = new(0x634E6CCBD28B2146);
 
     public ref float ModelScale
     {
         get
         {
-            if (_ModelScaleOffset == -1) _ModelScaleOffset = Schema.GetOffset(0x634E6CCBD28B2146);
-            return ref _Handle.AsRef<float>(_ModelScaleOffset);
+            return ref _Handle.AsRef<float>(_ModelScaleOffset.Value);
         }
     }
-    private static nint _FitToModelSizeOffset = -1;
+    private static readonly LazySchema _FitToModelSizeOffset = new(0x634E6CCBF444BB23);
 
     public ref bool FitToModelSize
     {
         get
         {
-            if (_FitToModelSizeOffset == -1) _FitToModelSizeOffset = Schema.GetOffset(0x634E6CCBF444BB23);
-            return ref _Handle.AsRef<bool>(_FitToModelSizeOffset);
+            return ref _Handle.AsRef<bool>(_FitToModelSizeOffset.Value);
         }
     }
-    private static nint _NonUniformScalingOffset = -1;
+    private static readonly LazySchema _NonUniformScalingOffset = new(0x634E6CCBC2ADF0D9);
 
     public ref bool NonUniformScaling
     {
         get
         {
-            if (_NonUniformScalingOffset == -1) _NonUniformScalingOffset = Schema.GetOffset(0x634E6CCBC2ADF0D9);
-            return ref _Handle.AsRef<bool>(_NonUniformScalingOffset);
+            return ref _Handle.AsRef<bool>(_NonUniformScalingOffset.Value);
         }
     }
-    private static nint _XAxisScalingAttributeOffset = -1;
+    private static readonly LazySchema _XAxisScalingAttributeOffset = new(0x634E6CCB0E363ADD);
     private ParticleAttributeIndex_tImpl? _XAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t XAxisScalingAttribute
     {
         get
         {
-            if (_XAxisScalingAttributeOffset == -1) _XAxisScalingAttributeOffset = Schema.GetOffset(0x634E6CCB0E363ADD);
             var instance = _XAxisScalingAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _XAxisScalingAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _XAxisScalingAttributeOffset.Value);
             return instance;
         }
     }
-    private static nint _YAxisScalingAttributeOffset = -1;
+    private static readonly LazySchema _YAxisScalingAttributeOffset = new(0x634E6CCBC293ED92);
     private ParticleAttributeIndex_tImpl? _YAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t YAxisScalingAttribute
     {
         get
         {
-            if (_YAxisScalingAttributeOffset == -1) _YAxisScalingAttributeOffset = Schema.GetOffset(0x634E6CCBC293ED92);
             var instance = _YAxisScalingAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _YAxisScalingAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _YAxisScalingAttributeOffset.Value);
             return instance;
         }
     }
-    private static nint _ZAxisScalingAttributeOffset = -1;
+    private static readonly LazySchema _ZAxisScalingAttributeOffset = new(0x634E6CCBC34C4EDF);
     private ParticleAttributeIndex_tImpl? _ZAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t ZAxisScalingAttribute
     {
         get
         {
-            if (_ZAxisScalingAttributeOffset == -1) _ZAxisScalingAttributeOffset = Schema.GetOffset(0x634E6CCBC34C4EDF);
             var instance = _ZAxisScalingAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ZAxisScalingAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _ZAxisScalingAttributeOffset.Value);
             return instance;
         }
     }
-    private static nint _SizeCullBloatOffset = -1;
+    private static readonly LazySchema _SizeCullBloatOffset = new(0x634E6CCB5EB61122);
 
     public ref int SizeCullBloat
     {
         get
         {
-            if (_SizeCullBloatOffset == -1) _SizeCullBloatOffset = Schema.GetOffset(0x634E6CCB5EB61122);
-            return ref _Handle.AsRef<int>(_SizeCullBloatOffset);
+            return ref _Handle.AsRef<int>(_SizeCullBloatOffset.Value);
         }
     }
 

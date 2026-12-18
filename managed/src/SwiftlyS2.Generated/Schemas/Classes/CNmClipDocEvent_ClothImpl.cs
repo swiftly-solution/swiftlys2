@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,75 @@ internal partial class CNmClipDocEvent_ClothImpl : CNmClipDocEventImpl, CNmClipD
 {
     public CNmClipDocEvent_ClothImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0xFAB215640F04B4ED);
 
     public ref CNmClothEvent__Type_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0xFAB215640F04B4ED);
-            return ref _Handle.AsRef<CNmClothEvent__Type_t>(_TypeOffset);
+            return ref _Handle.AsRef<CNmClothEvent__Type_t>(_TypeOffset.Value);
         }
     }
-    private static nint _StiffnessOffset = -1;
+    private static readonly LazySchema _StiffnessOffset = new(0xFAB215644344C684);
 
     public ref float Stiffness
     {
         get
         {
-            if (_StiffnessOffset == -1) _StiffnessOffset = Schema.GetOffset(0xFAB215644344C684);
-            return ref _Handle.AsRef<float>(_StiffnessOffset);
+            return ref _Handle.AsRef<float>(_StiffnessOffset.Value);
         }
     }
-    private static nint _SpeedInOffset = -1;
+    private static readonly LazySchema _SpeedInOffset = new(0xFAB21564FB2E93D5);
 
     public ref float SpeedIn
     {
         get
         {
-            if (_SpeedInOffset == -1) _SpeedInOffset = Schema.GetOffset(0xFAB21564FB2E93D5);
-            return ref _Handle.AsRef<float>(_SpeedInOffset);
+            return ref _Handle.AsRef<float>(_SpeedInOffset.Value);
         }
     }
-    private static nint _SpeedOutOffset = -1;
+    private static readonly LazySchema _SpeedOutOffset = new(0xFAB21564F651B83E);
 
     public ref float SpeedOut
     {
         get
         {
-            if (_SpeedOutOffset == -1) _SpeedOutOffset = Schema.GetOffset(0xFAB21564F651B83E);
-            return ref _Handle.AsRef<float>(_SpeedOutOffset);
+            return ref _Handle.AsRef<float>(_SpeedOutOffset.Value);
         }
     }
-    private static nint _LengthSecondsOffset = -1;
+    private static readonly LazySchema _LengthSecondsOffset = new(0xFAB21564831D393C);
 
     public ref float LengthSeconds
     {
         get
         {
-            if (_LengthSecondsOffset == -1) _LengthSecondsOffset = Schema.GetOffset(0xFAB21564831D393C);
-            return ref _Handle.AsRef<float>(_LengthSecondsOffset);
+            return ref _Handle.AsRef<float>(_LengthSecondsOffset.Value);
         }
     }
-    private static nint _VertexSetNameOffset = -1;
+    private static readonly LazySchema _VertexSetNameOffset = new(0xFAB21564955B08DE);
 
     public string VertexSetName
     {
         get
         {
-            if (_VertexSetNameOffset == -1) _VertexSetNameOffset = Schema.GetOffset(0xFAB21564955B08DE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VertexSetNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VertexSetNameOffset.Value));
         }
         set
         {
-            if (_VertexSetNameOffset == -1) _VertexSetNameOffset = Schema.GetOffset(0xFAB21564955B08DE);
-            Schema.SetCUtlString(_Handle, _VertexSetNameOffset, value);
+            Schema.SetCUtlString(_Handle, _VertexSetNameOffset.Value, value);
         }
     }
-    private static nint _EffectNameOffset = -1;
+    private static readonly LazySchema _EffectNameOffset = new(0xFAB215644DF4F5CF);
 
     public string EffectName
     {
         get
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0xFAB215644DF4F5CF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EffectNameOffset.Value));
         }
         set
         {
-            if (_EffectNameOffset == -1) _EffectNameOffset = Schema.GetOffset(0xFAB215644DF4F5CF);
-            Schema.SetCUtlString(_Handle, _EffectNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
 

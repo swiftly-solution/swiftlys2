@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_UnknownImpl : CPulseCell_BaseImpl, CPulseCell_
 {
     public CPulseCell_UnknownImpl(nint handle) : base(handle) { }
 
-    private static nint _UnknownKeysOffset = -1;
+    private static readonly LazySchema _UnknownKeysOffset = new(0xEA868E8A1EC86FF9);
     private SchemaUntypedField? _UnknownKeysInstance;
 
     public SchemaUntypedField UnknownKeys
     {
         get
         {
-            if (_UnknownKeysOffset == -1) _UnknownKeysOffset = Schema.GetOffset(0xEA868E8A1EC86FF9);
             var instance = _UnknownKeysInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _UnknownKeysOffset);
+            instance.DangerousSetHandle(_Handle + _UnknownKeysOffset.Value);
             return instance;
         }
     }

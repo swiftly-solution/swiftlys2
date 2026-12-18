@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CSkillDamageImpl : SchemaClass, CSkillDamage
 {
     public CSkillDamageImpl(nint handle) : base(handle) { }
 
-    private static nint _DamageOffset = -1;
+    private static readonly LazySchema _DamageOffset = new(0x6A323D82DC60E53E);
     private CSkillFloatImpl? _DamageInstance;
 
     public CSkillFloat Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0x6A323D82DC60E53E);
             var instance = _DamageInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _DamageOffset);
+            instance.DangerousSetHandle(_Handle + _DamageOffset.Value);
             return instance;
         }
     }
-    private static nint _NPCDamageScalarVsNPCOffset = -1;
+    private static readonly LazySchema _NPCDamageScalarVsNPCOffset = new(0x6A323D82FD135437);
 
     public ref float NPCDamageScalarVsNPC
     {
         get
         {
-            if (_NPCDamageScalarVsNPCOffset == -1) _NPCDamageScalarVsNPCOffset = Schema.GetOffset(0x6A323D82FD135437);
-            return ref _Handle.AsRef<float>(_NPCDamageScalarVsNPCOffset);
+            return ref _Handle.AsRef<float>(_NPCDamageScalarVsNPCOffset.Value);
         }
     }
-    private static nint _PhysicsForceDamageOffset = -1;
+    private static readonly LazySchema _PhysicsForceDamageOffset = new(0x6A323D8219E7630E);
 
     public ref float PhysicsForceDamage
     {
         get
         {
-            if (_PhysicsForceDamageOffset == -1) _PhysicsForceDamageOffset = Schema.GetOffset(0x6A323D8219E7630E);
-            return ref _Handle.AsRef<float>(_PhysicsForceDamageOffset);
+            return ref _Handle.AsRef<float>(_PhysicsForceDamageOffset.Value);
         }
     }
 

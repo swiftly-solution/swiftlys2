@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,27 +17,25 @@ internal partial class CAnimGraphDoc_SolveIKChainNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_SolveIKChainNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    private static readonly LazySchema _InputConnectionOffset = new(0x5574A11A1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x5574A11A1F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _IkChainsOffset = -1;
+    private static readonly LazySchema _IkChainsOffset = new(0x5574A11AB3093787);
 
     public ref CUtlVector<CSolveIKChainAnimNodeChainData> IkChains
     {
         get
         {
-            if (_IkChainsOffset == -1) _IkChainsOffset = Schema.GetOffset(0x5574A11AB3093787);
-            return ref _Handle.AsRef<CUtlVector<CSolveIKChainAnimNodeChainData>>(_IkChainsOffset);
+            return ref _Handle.AsRef<CUtlVector<CSolveIKChainAnimNodeChainData>>(_IkChainsOffset.Value);
         }
     }
 

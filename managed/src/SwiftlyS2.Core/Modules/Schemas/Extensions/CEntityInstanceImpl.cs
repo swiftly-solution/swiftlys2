@@ -34,13 +34,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
     internal static nint ReadIdentityPtr( nint instancePtr )
     {
         if (instancePtr == 0) return 0;
-        var offset = _EntityOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xB6DD442EA8A45978);
-            _EntityOffset = offset;
-        }
-        var ptr = instancePtr.Read<nint>(offset);
+        var ptr = instancePtr.Read<nint>(_EntityOffset.Value);
         return ptr.IsValidPtr() ? ptr : 0;
     }
 

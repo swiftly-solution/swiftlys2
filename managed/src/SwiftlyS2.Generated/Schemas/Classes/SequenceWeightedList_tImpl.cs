@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class SequenceWeightedList_tImpl : SchemaClass, SequenceWeighte
 {
     public SequenceWeightedList_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceOffset = -1;
+    private static readonly LazySchema _SequenceOffset = new(0x9BB15AFE3775D33C);
 
     public ref int Sequence
     {
         get
         {
-            if (_SequenceOffset == -1) _SequenceOffset = Schema.GetOffset(0x9BB15AFE3775D33C);
-            return ref _Handle.AsRef<int>(_SequenceOffset);
+            return ref _Handle.AsRef<int>(_SequenceOffset.Value);
         }
     }
-    private static nint _RelativeWeightOffset = -1;
+    private static readonly LazySchema _RelativeWeightOffset = new(0x9BB15AFE1BC599BB);
 
     public ref float RelativeWeight
     {
         get
         {
-            if (_RelativeWeightOffset == -1) _RelativeWeightOffset = Schema.GetOffset(0x9BB15AFE1BC599BB);
-            return ref _Handle.AsRef<float>(_RelativeWeightOffset);
+            return ref _Handle.AsRef<float>(_RelativeWeightOffset.Value);
         }
     }
 

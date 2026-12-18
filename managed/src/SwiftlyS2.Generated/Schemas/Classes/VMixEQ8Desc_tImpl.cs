@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class VMixEQ8Desc_tImpl : SchemaClass, VMixEQ8Desc_t
 {
     public VMixEQ8Desc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StagesOffset = -1;
+    private static readonly LazySchema _StagesOffset = new(0xBF8A6F07B955349A);
     private SchemaClassFixedArray<VMixEQFilterDesc_t>? _StagesInstance;
 
     public ISchemaClassFixedArray<VMixEQFilterDesc_t> Stages
     {
         get
         {
-            if (_StagesOffset == -1) _StagesOffset = Schema.GetOffset(0xBF8A6F07B955349A);
             var instance = _StagesInstance ??= new SchemaClassFixedArray<VMixEQFilterDesc_t>(0, 0xBF8A6F07B955349A, 8, 20, 4);
-            instance.DangerousSetHandle(_Handle + _StagesOffset);
+            instance.DangerousSetHandle(_Handle + _StagesOffset.Value);
             return instance;
         }
     }

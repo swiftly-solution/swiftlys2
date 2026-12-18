@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CTriggerVolumeImpl : CBaseModelEntityImpl, CTriggerVolume
 {
     public CTriggerVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _FilterNameOffset = -1;
+    private static readonly LazySchema _FilterNameOffset = new(0x8A35845409C86445);
 
     public string FilterName
     {
         get
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0x8A35845409C86445);
-            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FilterNameOffset.Value));
         }
         set
         {
-            if (_FilterNameOffset == -1) _FilterNameOffset = Schema.GetOffset(0x8A35845409C86445);
-            Schema.SetString(_Handle, _FilterNameOffset, value);
+            Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static nint _FilterOffset = -1;
+    private static readonly LazySchema _FilterOffset = new(0x8A35845445D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {
         get
         {
-            if (_FilterOffset == -1) _FilterOffset = Schema.GetOffset(0x8A35845445D9E0B1);
-            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset);
+            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset.Value);
         }
     }
 

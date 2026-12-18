@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimationGraphInstanceImpl : SchemaClass, CAnimationGrap
 {
     public CAnimationGraphInstanceImpl(nint handle) : base(handle) { }
 
-    private static nint _TagDispatchDirtyOffset = -1;
+    private static readonly LazySchema _TagDispatchDirtyOffset = new(0xA355E9FFD2F48627);
 
     public ref bool TagDispatchDirty
     {
         get
         {
-            if (_TagDispatchDirtyOffset == -1) _TagDispatchDirtyOffset = Schema.GetOffset(0xA355E9FFD2F48627);
-            return ref _Handle.AsRef<bool>(_TagDispatchDirtyOffset);
+            return ref _Handle.AsRef<bool>(_TagDispatchDirtyOffset.Value);
         }
     }
 

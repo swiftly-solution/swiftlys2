@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CPulseCell_WaitForObservableImpl : CPulseCell_BaseYieldin
 {
     public CPulseCell_WaitForObservableImpl(nint handle) : base(handle) { }
 
-    private static nint _ConditionOffset = -1;
+    private static readonly LazySchema _ConditionOffset = new(0xE6EB02CD5F2A883E);
     private SchemaUntypedField? _ConditionInstance;
 
     public SchemaUntypedField Condition
     {
         get
         {
-            if (_ConditionOffset == -1) _ConditionOffset = Schema.GetOffset(0xE6EB02CD5F2A883E);
             var instance = _ConditionInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ConditionOffset);
+            instance.DangerousSetHandle(_Handle + _ConditionOffset.Value);
             return instance;
         }
     }
-    private static nint _OnTrueOffset = -1;
+    private static readonly LazySchema _OnTrueOffset = new(0xE6EB02CD6EAE5D88);
     private CPulse_ResumePointImpl? _OnTrueInstance;
 
     public CPulse_ResumePoint OnTrue
     {
         get
         {
-            if (_OnTrueOffset == -1) _OnTrueOffset = Schema.GetOffset(0xE6EB02CD6EAE5D88);
             var instance = _OnTrueInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnTrueOffset);
+            instance.DangerousSetHandle(_Handle + _OnTrueOffset.Value);
             return instance;
         }
     }

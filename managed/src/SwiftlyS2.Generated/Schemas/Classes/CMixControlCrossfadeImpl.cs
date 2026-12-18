@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CMixControlCrossfadeImpl : CMixPropertyBaseImpl, CMixCont
 {
     public CMixControlCrossfadeImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeStartOffset = -1;
+    private static readonly LazySchema _FadeStartOffset = new(0xD92360C9E1A81343);
 
     public ref float FadeStart
     {
         get
         {
-            if (_FadeStartOffset == -1) _FadeStartOffset = Schema.GetOffset(0xD92360C9E1A81343);
-            return ref _Handle.AsRef<float>(_FadeStartOffset);
+            return ref _Handle.AsRef<float>(_FadeStartOffset.Value);
         }
     }
-    private static nint _FadeEndOffset = -1;
+    private static readonly LazySchema _FadeEndOffset = new(0xD92360C9BE7F4636);
 
     public ref float FadeEnd
     {
         get
         {
-            if (_FadeEndOffset == -1) _FadeEndOffset = Schema.GetOffset(0xD92360C9BE7F4636);
-            return ref _Handle.AsRef<float>(_FadeEndOffset);
+            return ref _Handle.AsRef<float>(_FadeEndOffset.Value);
         }
     }
 

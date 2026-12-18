@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSkyboxReferenceImpl : CBaseEntityImpl, CSkyboxReference
 {
     public CSkyboxReferenceImpl(nint handle) : base(handle) { }
 
-    private static nint _WorldGroupIdOffset = -1;
+    private static readonly LazySchema _WorldGroupIdOffset = new(0x98809790BECFAC7);
 
     public ref uint WorldGroupId
     {
         get
         {
-            if (_WorldGroupIdOffset == -1) _WorldGroupIdOffset = Schema.GetOffset(0x98809790BECFAC7);
-            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset);
+            return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
-    private static nint _SkyCameraOffset = -1;
+    private static readonly LazySchema _SkyCameraOffset = new(0x988097906BB5B33);
 
     public ref CHandle<CSkyCamera> SkyCamera
     {
         get
         {
-            if (_SkyCameraOffset == -1) _SkyCameraOffset = Schema.GetOffset(0x988097906BB5B33);
-            return ref _Handle.AsRef<CHandle<CSkyCamera>>(_SkyCameraOffset);
+            return ref _Handle.AsRef<CHandle<CSkyCamera>>(_SkyCameraOffset.Value);
         }
     }
 

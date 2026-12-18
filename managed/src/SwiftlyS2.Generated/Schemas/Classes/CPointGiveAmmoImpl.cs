@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPointGiveAmmoImpl : CPointEntityImpl, CPointGiveAmmo
 {
     public CPointGiveAmmoImpl(nint handle) : base(handle) { }
 
-    private static nint _ActivatorOffset = -1;
+    private static readonly LazySchema _ActivatorOffset = new(0x2A4FB25F9C480B5A);
 
     public ref CHandle<CBaseEntity> Activator
     {
         get
         {
-            if (_ActivatorOffset == -1) _ActivatorOffset = Schema.GetOffset(0x2A4FB25F9C480B5A);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
 

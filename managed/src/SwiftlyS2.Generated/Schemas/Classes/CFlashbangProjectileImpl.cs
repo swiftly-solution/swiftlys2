@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CFlashbangProjectileImpl : CBaseCSGrenadeProjectileImpl, 
 {
     public CFlashbangProjectileImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeToDetonateOffset = -1;
+    private static readonly LazySchema _TimeToDetonateOffset = new(0x9F4F2EA190E2E597);
 
     public ref float TimeToDetonate
     {
         get
         {
-            if (_TimeToDetonateOffset == -1) _TimeToDetonateOffset = Schema.GetOffset(0x9F4F2EA190E2E597);
-            return ref _Handle.AsRef<float>(_TimeToDetonateOffset);
+            return ref _Handle.AsRef<float>(_TimeToDetonateOffset.Value);
         }
     }
-    private static nint _NumOpponentsHitOffset = -1;
+    private static readonly LazySchema _NumOpponentsHitOffset = new(0x9F4F2EA1CA7913A4);
 
     public ref byte NumOpponentsHit
     {
         get
         {
-            if (_NumOpponentsHitOffset == -1) _NumOpponentsHitOffset = Schema.GetOffset(0x9F4F2EA1CA7913A4);
-            return ref _Handle.AsRef<byte>(_NumOpponentsHitOffset);
+            return ref _Handle.AsRef<byte>(_NumOpponentsHitOffset.Value);
         }
     }
-    private static nint _NumTeammatesHitOffset = -1;
+    private static readonly LazySchema _NumTeammatesHitOffset = new(0x9F4F2EA1BC5B8F41);
 
     public ref byte NumTeammatesHit
     {
         get
         {
-            if (_NumTeammatesHitOffset == -1) _NumTeammatesHitOffset = Schema.GetOffset(0x9F4F2EA1BC5B8F41);
-            return ref _Handle.AsRef<byte>(_NumTeammatesHitOffset);
+            return ref _Handle.AsRef<byte>(_NumTeammatesHitOffset.Value);
         }
     }
 

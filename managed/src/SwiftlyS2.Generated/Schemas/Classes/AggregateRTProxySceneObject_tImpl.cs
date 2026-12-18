@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
 {
     public AggregateRTProxySceneObject_tImpl(nint handle) : base(handle) { }
 
-    private static nint _LayerOffset = -1;
+    private static readonly LazySchema _LayerOffset = new(0x5CA2907A477C7B2A);
 
     public ref short Layer
     {
         get
         {
-            if (_LayerOffset == -1) _LayerOffset = Schema.GetOffset(0x5CA2907A477C7B2A);
-            return ref _Handle.AsRef<short>(_LayerOffset);
+            return ref _Handle.AsRef<short>(_LayerOffset.Value);
         }
     }
-    private static nint _BLASesOffset = -1;
+    private static readonly LazySchema _BLASesOffset = new(0x5CA2907A3159901F);
 
     public ref CUtlVector<RTProxyBLAS_t> BLASes
     {
         get
         {
-            if (_BLASesOffset == -1) _BLASesOffset = Schema.GetOffset(0x5CA2907A3159901F);
-            return ref _Handle.AsRef<CUtlVector<RTProxyBLAS_t>>(_BLASesOffset);
+            return ref _Handle.AsRef<CUtlVector<RTProxyBLAS_t>>(_BLASesOffset.Value);
         }
     }
-    private static nint _InstancesOffset = -1;
+    private static readonly LazySchema _InstancesOffset = new(0x5CA2907A93608AB3);
 
     public ref CUtlVector<RTProxyInstanceInfo_t> Instances
     {
         get
         {
-            if (_InstancesOffset == -1) _InstancesOffset = Schema.GetOffset(0x5CA2907A93608AB3);
-            return ref _Handle.AsRef<CUtlVector<RTProxyInstanceInfo_t>>(_InstancesOffset);
+            return ref _Handle.AsRef<CUtlVector<RTProxyInstanceInfo_t>>(_InstancesOffset.Value);
         }
     }
-    private static nint _VBDataOffset = -1;
+    private static readonly LazySchema _VBDataOffset = new(0x5CA2907AFA477801);
 
     public ref CUtlBinaryBlock VBData
     {
         get
         {
-            if (_VBDataOffset == -1) _VBDataOffset = Schema.GetOffset(0x5CA2907AFA477801);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_VBDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_VBDataOffset.Value);
         }
     }
-    private static nint _IBDataOffset = -1;
+    private static readonly LazySchema _IBDataOffset = new(0x5CA2907A8ECD9102);
 
     public ref CUtlBinaryBlock IBData
     {
         get
         {
-            if (_IBDataOffset == -1) _IBDataOffset = Schema.GetOffset(0x5CA2907A8ECD9102);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_IBDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_IBDataOffset.Value);
         }
     }
-    private static nint _InstanceAlbedoDataOffset = -1;
+    private static readonly LazySchema _InstanceAlbedoDataOffset = new(0x5CA2907AEDCBD633);
 
     public ref CUtlBinaryBlock InstanceAlbedoData
     {
         get
         {
-            if (_InstanceAlbedoDataOffset == -1) _InstanceAlbedoDataOffset = Schema.GetOffset(0x5CA2907AEDCBD633);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceAlbedoDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceAlbedoDataOffset.Value);
         }
     }
-    private static nint _InstanceEmissiveDataOffset = -1;
+    private static readonly LazySchema _InstanceEmissiveDataOffset = new(0x5CA2907AEF293B85);
 
     public ref CUtlBinaryBlock InstanceEmissiveData
     {
         get
         {
-            if (_InstanceEmissiveDataOffset == -1) _InstanceEmissiveDataOffset = Schema.GetOffset(0x5CA2907AEF293B85);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceEmissiveDataOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceEmissiveDataOffset.Value);
         }
     }
 

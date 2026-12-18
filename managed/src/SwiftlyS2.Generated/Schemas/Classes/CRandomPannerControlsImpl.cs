@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,61 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
 {
     public CRandomPannerControlsImpl(nint handle) : base(handle) { }
 
-    private static nint _PanningControlInputNameOffset = -1;
+    private static readonly LazySchema _PanningControlInputNameOffset = new(0x9CE2386363A5643E);
 
     public string PanningControlInputName
     {
         get
         {
-            if (_PanningControlInputNameOffset == -1) _PanningControlInputNameOffset = Schema.GetOffset(0x9CE2386363A5643E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PanningControlInputNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PanningControlInputNameOffset.Value));
         }
         set
         {
-            if (_PanningControlInputNameOffset == -1) _PanningControlInputNameOffset = Schema.GetOffset(0x9CE2386363A5643E);
-            Schema.SetCUtlString(_Handle, _PanningControlInputNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PanningControlInputNameOffset.Value, value);
         }
     }
-    private static nint _VolumeControlInputNameOffset = -1;
+    private static readonly LazySchema _VolumeControlInputNameOffset = new(0x9CE2386358460F3F);
 
     public string VolumeControlInputName
     {
         get
         {
-            if (_VolumeControlInputNameOffset == -1) _VolumeControlInputNameOffset = Schema.GetOffset(0x9CE2386358460F3F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VolumeControlInputNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VolumeControlInputNameOffset.Value));
         }
         set
         {
-            if (_VolumeControlInputNameOffset == -1) _VolumeControlInputNameOffset = Schema.GetOffset(0x9CE2386358460F3F);
-            Schema.SetCUtlString(_Handle, _VolumeControlInputNameOffset, value);
+            Schema.SetCUtlString(_Handle, _VolumeControlInputNameOffset.Value, value);
         }
     }
-    private static nint _MinVolumeOffset = -1;
+    private static readonly LazySchema _MinVolumeOffset = new(0x9CE238632CA4E2A3);
 
     public ref float MinVolume
     {
         get
         {
-            if (_MinVolumeOffset == -1) _MinVolumeOffset = Schema.GetOffset(0x9CE238632CA4E2A3);
-            return ref _Handle.AsRef<float>(_MinVolumeOffset);
+            return ref _Handle.AsRef<float>(_MinVolumeOffset.Value);
         }
     }
-    private static nint _MaxVolumeOffset = -1;
+    private static readonly LazySchema _MaxVolumeOffset = new(0x9CE2386325691B11);
 
     public ref float MaxVolume
     {
         get
         {
-            if (_MaxVolumeOffset == -1) _MaxVolumeOffset = Schema.GetOffset(0x9CE2386325691B11);
-            return ref _Handle.AsRef<float>(_MaxVolumeOffset);
+            return ref _Handle.AsRef<float>(_MaxVolumeOffset.Value);
         }
     }
-    private static nint _StrVectorStackParamOffset = -1;
+    private static readonly LazySchema _StrVectorStackParamOffset = new(0x9CE23863361A226E);
 
     public string StrVectorStackParam
     {
         get
         {
-            if (_StrVectorStackParamOffset == -1) _StrVectorStackParamOffset = Schema.GetOffset(0x9CE23863361A226E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrVectorStackParamOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrVectorStackParamOffset.Value));
         }
         set
         {
-            if (_StrVectorStackParamOffset == -1) _StrVectorStackParamOffset = Schema.GetOffset(0x9CE23863361A226E);
-            Schema.SetCUtlString(_Handle, _StrVectorStackParamOffset, value);
+            Schema.SetCUtlString(_Handle, _StrVectorStackParamOffset.Value, value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class C_TextureBasedAnimatableImpl : C_BaseModelEntityImpl, C_T
 {
     public C_TextureBasedAnimatableImpl(nint handle) : base(handle) { }
 
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0xC5A6C2EDC668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0xC5A6C2EDC668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static nint _FPSOffset = -1;
+    private static readonly LazySchema _FPSOffset = new(0xC5A6C2ED38CAA4F6);
 
     public ref float FPS
     {
         get
         {
-            if (_FPSOffset == -1) _FPSOffset = Schema.GetOffset(0xC5A6C2ED38CAA4F6);
-            return ref _Handle.AsRef<float>(_FPSOffset);
+            return ref _Handle.AsRef<float>(_FPSOffset.Value);
         }
     }
-    private static nint _PositionKeysOffset = -1;
+    private static readonly LazySchema _PositionKeysOffset = new(0xC5A6C2EDE6515850);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> PositionKeys
     {
         get
         {
-            if (_PositionKeysOffset == -1) _PositionKeysOffset = Schema.GetOffset(0xC5A6C2EDE6515850);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_PositionKeysOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_PositionKeysOffset.Value);
         }
     }
-    private static nint _RotationKeysOffset = -1;
+    private static readonly LazySchema _RotationKeysOffset = new(0xC5A6C2EDDAC30C39);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> RotationKeys
     {
         get
         {
-            if (_RotationKeysOffset == -1) _RotationKeysOffset = Schema.GetOffset(0xC5A6C2EDDAC30C39);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_RotationKeysOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_RotationKeysOffset.Value);
         }
     }
-    private static nint _AnimationBoundsMinOffset = -1;
+    private static readonly LazySchema _AnimationBoundsMinOffset = new(0xC5A6C2ED8BDB4B58);
 
     public ref Vector AnimationBoundsMin
     {
         get
         {
-            if (_AnimationBoundsMinOffset == -1) _AnimationBoundsMinOffset = Schema.GetOffset(0xC5A6C2ED8BDB4B58);
-            return ref _Handle.AsRef<Vector>(_AnimationBoundsMinOffset);
+            return ref _Handle.AsRef<Vector>(_AnimationBoundsMinOffset.Value);
         }
     }
-    private static nint _AnimationBoundsMaxOffset = -1;
+    private static readonly LazySchema _AnimationBoundsMaxOffset = new(0xC5A6C2EDA1EEF5B2);
 
     public ref Vector AnimationBoundsMax
     {
         get
         {
-            if (_AnimationBoundsMaxOffset == -1) _AnimationBoundsMaxOffset = Schema.GetOffset(0xC5A6C2EDA1EEF5B2);
-            return ref _Handle.AsRef<Vector>(_AnimationBoundsMaxOffset);
+            return ref _Handle.AsRef<Vector>(_AnimationBoundsMaxOffset.Value);
         }
     }
-    private static nint _StartTimeOffset = -1;
+    private static readonly LazySchema _StartTimeOffset = new(0xC5A6C2ED67FE9DC4);
 
     public ref float StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xC5A6C2ED67FE9DC4);
-            return ref _Handle.AsRef<float>(_StartTimeOffset);
+            return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static nint _StartFrameOffset = -1;
+    private static readonly LazySchema _StartFrameOffset = new(0xC5A6C2EDB534B906);
 
     public ref float StartFrame
     {
         get
         {
-            if (_StartFrameOffset == -1) _StartFrameOffset = Schema.GetOffset(0xC5A6C2EDB534B906);
-            return ref _Handle.AsRef<float>(_StartFrameOffset);
+            return ref _Handle.AsRef<float>(_StartFrameOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
 {
     public CLightRigLightImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionOffset = -1;
+    private static readonly LazySchema _PositionOffset = new(0x56B6297CBD6A6C9E);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x56B6297CBD6A6C9E);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static nint _DirectionOffset = -1;
+    private static readonly LazySchema _DirectionOffset = new(0x56B6297CDAE41DEE);
 
     public ref Vector Direction
     {
         get
         {
-            if (_DirectionOffset == -1) _DirectionOffset = Schema.GetOffset(0x56B6297CDAE41DEE);
-            return ref _Handle.AsRef<Vector>(_DirectionOffset);
+            return ref _Handle.AsRef<Vector>(_DirectionOffset.Value);
         }
     }
-    private static nint _LookAtOffset = -1;
+    private static readonly LazySchema _LookAtOffset = new(0x56B6297CC504CE27);
 
     public ref Vector LookAt
     {
         get
         {
-            if (_LookAtOffset == -1) _LookAtOffset = Schema.GetOffset(0x56B6297CC504CE27);
-            return ref _Handle.AsRef<Vector>(_LookAtOffset);
+            return ref _Handle.AsRef<Vector>(_LookAtOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x56B6297CD7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x56B6297CD7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _AxisScaleOffset = -1;
+    private static readonly LazySchema _AxisScaleOffset = new(0x56B6297C057C02F0);
 
     public ref float AxisScale
     {
         get
         {
-            if (_AxisScaleOffset == -1) _AxisScaleOffset = Schema.GetOffset(0x56B6297C057C02F0);
-            return ref _Handle.AsRef<float>(_AxisScaleOffset);
+            return ref _Handle.AsRef<float>(_AxisScaleOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x56B6297C5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x56B6297C5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _BrightnessOffset = -1;
+    private static readonly LazySchema _BrightnessOffset = new(0x56B6297C9132D314);
 
     public ref float Brightness
     {
         get
         {
-            if (_BrightnessOffset == -1) _BrightnessOffset = Schema.GetOffset(0x56B6297C9132D314);
-            return ref _Handle.AsRef<float>(_BrightnessOffset);
+            return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static nint _LightSourceRadiusOffset = -1;
+    private static readonly LazySchema _LightSourceRadiusOffset = new(0x56B6297CBFFD5D4A);
 
     public ref float LightSourceRadius
     {
         get
         {
-            if (_LightSourceRadiusOffset == -1) _LightSourceRadiusOffset = Schema.GetOffset(0x56B6297CBFFD5D4A);
-            return ref _Handle.AsRef<float>(_LightSourceRadiusOffset);
+            return ref _Handle.AsRef<float>(_LightSourceRadiusOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    private static readonly LazySchema _DistanceOffset = new(0x56B6297C00DC4A68);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x56B6297C00DC4A68);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _RelativePositioningOffset = -1;
+    private static readonly LazySchema _RelativePositioningOffset = new(0x56B6297CEF7E968E);
 
     public ref bool RelativePositioning
     {
         get
         {
-            if (_RelativePositioningOffset == -1) _RelativePositioningOffset = Schema.GetOffset(0x56B6297CEF7E968E);
-            return ref _Handle.AsRef<bool>(_RelativePositioningOffset);
+            return ref _Handle.AsRef<bool>(_RelativePositioningOffset.Value);
         }
     }
-    private static nint _ParentToCameraOffset = -1;
+    private static readonly LazySchema _ParentToCameraOffset = new(0x56B6297C25F2491B);
 
     public ref bool ParentToCamera
     {
         get
         {
-            if (_ParentToCameraOffset == -1) _ParentToCameraOffset = Schema.GetOffset(0x56B6297C25F2491B);
-            return ref _Handle.AsRef<bool>(_ParentToCameraOffset);
+            return ref _Handle.AsRef<bool>(_ParentToCameraOffset.Value);
         }
     }
 

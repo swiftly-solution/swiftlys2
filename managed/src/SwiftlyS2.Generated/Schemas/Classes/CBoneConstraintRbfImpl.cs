@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CBoneConstraintRbfImpl : CBoneConstraintBaseImpl, CBoneCo
 {
     public CBoneConstraintRbfImpl(nint handle) : base(handle) { }
 
-    private static nint _InputBonesOffset = -1;
+    private static readonly LazySchema _InputBonesOffset = new(0x45CB33BF83336B6E);
 
     public ref CUtlVector<SchemaUntypedField> InputBones
     {
         get
         {
-            if (_InputBonesOffset == -1) _InputBonesOffset = Schema.GetOffset(0x45CB33BF83336B6E);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_InputBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_InputBonesOffset.Value);
         }
     }
-    private static nint _OutputBonesOffset = -1;
+    private static readonly LazySchema _OutputBonesOffset = new(0x45CB33BF84D3A41B);
 
     public ref CUtlVector<SchemaUntypedField> OutputBones
     {
         get
         {
-            if (_OutputBonesOffset == -1) _OutputBonesOffset = Schema.GetOffset(0x45CB33BF84D3A41B);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_OutputBonesOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_OutputBonesOffset.Value);
         }
     }
 

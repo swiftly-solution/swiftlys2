@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class IKSolverSettings_tImpl : SchemaClass, IKSolverSettings_t
 {
     public IKSolverSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SolverTypeOffset = -1;
+    private static readonly LazySchema _SolverTypeOffset = new(0x368DC59819CA61B6);
 
     public ref IKSolverType SolverType
     {
         get
         {
-            if (_SolverTypeOffset == -1) _SolverTypeOffset = Schema.GetOffset(0x368DC59819CA61B6);
-            return ref _Handle.AsRef<IKSolverType>(_SolverTypeOffset);
+            return ref _Handle.AsRef<IKSolverType>(_SolverTypeOffset.Value);
         }
     }
-    private static nint _NumIterationsOffset = -1;
+    private static readonly LazySchema _NumIterationsOffset = new(0x368DC59878BB0057);
 
     public ref int NumIterations
     {
         get
         {
-            if (_NumIterationsOffset == -1) _NumIterationsOffset = Schema.GetOffset(0x368DC59878BB0057);
-            return ref _Handle.AsRef<int>(_NumIterationsOffset);
+            return ref _Handle.AsRef<int>(_NumIterationsOffset.Value);
         }
     }
-    private static nint _EndEffectorRotationFixUpModeOffset = -1;
+    private static readonly LazySchema _EndEffectorRotationFixUpModeOffset = new(0x368DC5980B45E281);
 
     public ref EIKEndEffectorRotationFixUpMode EndEffectorRotationFixUpMode
     {
         get
         {
-            if (_EndEffectorRotationFixUpModeOffset == -1) _EndEffectorRotationFixUpModeOffset = Schema.GetOffset(0x368DC5980B45E281);
-            return ref _Handle.AsRef<EIKEndEffectorRotationFixUpMode>(_EndEffectorRotationFixUpModeOffset);
+            return ref _Handle.AsRef<EIKEndEffectorRotationFixUpMode>(_EndEffectorRotationFixUpModeOffset.Value);
         }
     }
 

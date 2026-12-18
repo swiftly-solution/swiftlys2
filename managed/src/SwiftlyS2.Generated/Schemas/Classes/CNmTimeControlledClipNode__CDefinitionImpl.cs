@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,56 +17,51 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
 {
     public CNmTimeControlledClipNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _PlayInReverseValueNodeIdxOffset = -1;
+    private static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0xE851372A1BE16D82);
 
     public ref short PlayInReverseValueNodeIdx
     {
         get
         {
-            if (_PlayInReverseValueNodeIdxOffset == -1) _PlayInReverseValueNodeIdxOffset = Schema.GetOffset(0xE851372A1BE16D82);
-            return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset.Value);
         }
     }
-    private static nint _SampleRootMotionOffset = -1;
+    private static readonly LazySchema _SampleRootMotionOffset = new(0xE851372A9443A5E9);
 
     public ref bool SampleRootMotion
     {
         get
         {
-            if (_SampleRootMotionOffset == -1) _SampleRootMotionOffset = Schema.GetOffset(0xE851372A9443A5E9);
-            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset);
+            return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static nint _DataSlotIdxOffset = -1;
+    private static readonly LazySchema _DataSlotIdxOffset = new(0xE851372AB1C15B68);
 
     public ref short DataSlotIdx
     {
         get
         {
-            if (_DataSlotIdxOffset == -1) _DataSlotIdxOffset = Schema.GetOffset(0xE851372AB1C15B68);
-            return ref _Handle.AsRef<short>(_DataSlotIdxOffset);
+            return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static nint _TimeValueNodeIdxOffset = -1;
+    private static readonly LazySchema _TimeValueNodeIdxOffset = new(0xE851372A097166A4);
 
     public ref short TimeValueNodeIdx
     {
         get
         {
-            if (_TimeValueNodeIdxOffset == -1) _TimeValueNodeIdxOffset = Schema.GetOffset(0xE851372A097166A4);
-            return ref _Handle.AsRef<short>(_TimeValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TimeValueNodeIdxOffset.Value);
         }
     }
-    private static nint _GraphEventsOffset = -1;
+    private static readonly LazySchema _GraphEventsOffset = new(0xE851372A14A73162);
     private SchemaUntypedField? _GraphEventsInstance;
 
     public SchemaUntypedField GraphEvents
     {
         get
         {
-            if (_GraphEventsOffset == -1) _GraphEventsOffset = Schema.GetOffset(0xE851372A14A73162);
             var instance = _GraphEventsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _GraphEventsOffset);
+            instance.DangerousSetHandle(_Handle + _GraphEventsOffset.Value);
             return instance;
         }
     }

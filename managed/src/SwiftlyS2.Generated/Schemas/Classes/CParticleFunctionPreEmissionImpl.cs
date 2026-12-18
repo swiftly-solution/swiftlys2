@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CParticleFunctionPreEmissionImpl : CParticleFunctionOpera
 {
     public CParticleFunctionPreEmissionImpl(nint handle) : base(handle) { }
 
-    private static nint _RunOnceOffset = -1;
+    private static readonly LazySchema _RunOnceOffset = new(0x60FF68618CD905F);
 
     public ref bool RunOnce
     {
         get
         {
-            if (_RunOnceOffset == -1) _RunOnceOffset = Schema.GetOffset(0x60FF68618CD905F);
-            return ref _Handle.AsRef<bool>(_RunOnceOffset);
+            return ref _Handle.AsRef<bool>(_RunOnceOffset.Value);
         }
     }
 

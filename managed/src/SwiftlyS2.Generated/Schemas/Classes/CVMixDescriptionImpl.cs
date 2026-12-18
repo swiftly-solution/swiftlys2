@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CVMixDescriptionImpl : CVMixBaseGraphDescriptionImpl, CVM
 {
     public CVMixDescriptionImpl(nint handle) : base(handle) { }
 
-    private static nint _SubmixListOffset = -1;
+    private static readonly LazySchema _SubmixListOffset = new(0xCA17AD94B500E19D);
 
     public ref CUtlLeanVector<CSubmix, int> SubmixList
     {
         get
         {
-            if (_SubmixListOffset == -1) _SubmixListOffset = Schema.GetOffset(0xCA17AD94B500E19D);
-            return ref _Handle.AsRef<CUtlLeanVector<CSubmix, int>>(_SubmixListOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<CSubmix, int>>(_SubmixListOffset.Value);
         }
     }
-    private static nint _SourcesOffset = -1;
+    private static readonly LazySchema _SourcesOffset = new(0xCA17AD9449C9E551);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> Sources
     {
         get
         {
-            if (_SourcesOffset == -1) _SourcesOffset = Schema.GetOffset(0xCA17AD9449C9E551);
-            return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_SourcesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_SourcesOffset.Value);
         }
     }
-    private static nint _ImpulseResponseValuesOffset = -1;
+    private static readonly LazySchema _ImpulseResponseValuesOffset = new(0xCA17AD94C2088359);
 
     public ref CUtlLeanVector<ulong, int> ImpulseResponseValues
     {
         get
         {
-            if (_ImpulseResponseValuesOffset == -1) _ImpulseResponseValuesOffset = Schema.GetOffset(0xCA17AD94C2088359);
-            return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_ImpulseResponseValuesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_ImpulseResponseValuesOffset.Value);
         }
     }
-    private static nint _NameHashCodeOffset = -1;
+    private static readonly LazySchema _NameHashCodeOffset = new(0xCA17AD9448744CA3);
 
     public ref uint NameHashCode
     {
         get
         {
-            if (_NameHashCodeOffset == -1) _NameHashCodeOffset = Schema.GetOffset(0xCA17AD9448744CA3);
-            return ref _Handle.AsRef<uint>(_NameHashCodeOffset);
+            return ref _Handle.AsRef<uint>(_NameHashCodeOffset.Value);
         }
     }
 

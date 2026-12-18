@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
 {
     public C_EnvShakeVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _BoxMinsOffset = -1;
+    private static readonly LazySchema _BoxMinsOffset = new(0xD1DAED06D8201373);
 
     public ref Vector BoxMins
     {
         get
         {
-            if (_BoxMinsOffset == -1) _BoxMinsOffset = Schema.GetOffset(0xD1DAED06D8201373);
-            return ref _Handle.AsRef<Vector>(_BoxMinsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static nint _BoxMaxsOffset = -1;
+    private static readonly LazySchema _BoxMaxsOffset = new(0xD1DAED06817A3B31);
 
     public ref Vector BoxMaxs
     {
         get
         {
-            if (_BoxMaxsOffset == -1) _BoxMaxsOffset = Schema.GetOffset(0xD1DAED06817A3B31);
-            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset);
+            return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static nint _AmplitudeOffset = -1;
+    private static readonly LazySchema _AmplitudeOffset = new(0xD1DAED06B44B0E18);
 
     public ref float Amplitude
     {
         get
         {
-            if (_AmplitudeOffset == -1) _AmplitudeOffset = Schema.GetOffset(0xD1DAED06B44B0E18);
-            return ref _Handle.AsRef<float>(_AmplitudeOffset);
+            return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static nint _FrequencyOffset = -1;
+    private static readonly LazySchema _FrequencyOffset = new(0xD1DAED06D2C16DD7);
 
     public ref float Frequency
     {
         get
         {
-            if (_FrequencyOffset == -1) _FrequencyOffset = Schema.GetOffset(0xD1DAED06D2C16DD7);
-            return ref _Handle.AsRef<float>(_FrequencyOffset);
+            return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static nint _FalloffDistanceOffset = -1;
+    private static readonly LazySchema _FalloffDistanceOffset = new(0xD1DAED06CDEA07E4);
 
     public ref float FalloffDistance
     {
         get
         {
-            if (_FalloffDistanceOffset == -1) _FalloffDistanceOffset = Schema.GetOffset(0xD1DAED06CDEA07E4);
-            return ref _Handle.AsRef<float>(_FalloffDistanceOffset);
+            return ref _Handle.AsRef<float>(_FalloffDistanceOffset.Value);
         }
     }
-    private static nint _RollScaleOffset = -1;
+    private static readonly LazySchema _RollScaleOffset = new(0xD1DAED06F2113F72);
 
     public ref float RollScale
     {
         get
         {
-            if (_RollScaleOffset == -1) _RollScaleOffset = Schema.GetOffset(0xD1DAED06F2113F72);
-            return ref _Handle.AsRef<float>(_RollScaleOffset);
+            return ref _Handle.AsRef<float>(_RollScaleOffset.Value);
         }
     }
 

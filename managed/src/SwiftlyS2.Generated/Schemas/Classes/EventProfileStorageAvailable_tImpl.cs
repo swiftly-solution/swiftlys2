@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventProfileStorageAvailable_tImpl : SchemaClass, EventPr
 {
     public EventProfileStorageAvailable_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SplitScreenSlotOffset = -1;
+    private static readonly LazySchema _SplitScreenSlotOffset = new(0x871602F7DB96ED47);
 
     public ref uint SplitScreenSlot
     {
         get
         {
-            if (_SplitScreenSlotOffset == -1) _SplitScreenSlotOffset = Schema.GetOffset(0x871602F7DB96ED47);
-            return ref _Handle.AsRef<uint>(_SplitScreenSlotOffset);
+            return ref _Handle.AsRef<uint>(_SplitScreenSlotOffset.Value);
         }
     }
 

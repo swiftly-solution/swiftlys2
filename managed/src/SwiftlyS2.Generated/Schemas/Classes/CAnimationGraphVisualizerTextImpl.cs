@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CAnimationGraphVisualizerTextImpl : CAnimationGraphVisual
 {
     public CAnimationGraphVisualizerTextImpl(nint handle) : base(handle) { }
 
-    private static nint _WsPositionOffset = -1;
+    private static readonly LazySchema _WsPositionOffset = new(0x123E08CFCA77AB88);
 
     public ref Vector WsPosition
     {
         get
         {
-            if (_WsPositionOffset == -1) _WsPositionOffset = Schema.GetOffset(0x123E08CFCA77AB88);
-            return ref _Handle.AsRef<Vector>(_WsPositionOffset);
+            return ref _Handle.AsRef<Vector>(_WsPositionOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x123E08CFD7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x123E08CFD7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static nint _TextOffset = -1;
+    private static readonly LazySchema _TextOffset = new(0x123E08CFFB9532BE);
 
     public string Text
     {
         get
         {
-            if (_TextOffset == -1) _TextOffset = Schema.GetOffset(0x123E08CFFB9532BE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TextOffset.Value));
         }
         set
         {
-            if (_TextOffset == -1) _TextOffset = Schema.GetOffset(0x123E08CFFB9532BE);
-            Schema.SetCUtlString(_Handle, _TextOffset, value);
+            Schema.SetCUtlString(_Handle, _TextOffset.Value, value);
         }
     }
 

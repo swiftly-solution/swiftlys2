@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,57 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
 {
     public SPAWNGROUP_HEADERImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupNameOffset = -1;
+    private static readonly LazySchema _GroupNameOffset = new(0x2E01B7B958F7B716);
 
     public string GroupName
     {
         get
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0x2E01B7B958F7B716);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupNameOffset.Value));
         }
         set
         {
-            if (_GroupNameOffset == -1) _GroupNameOffset = Schema.GetOffset(0x2E01B7B958F7B716);
-            Schema.SetCUtlString(_Handle, _GroupNameOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static nint _EntityLumpNameOffset = -1;
+    private static readonly LazySchema _EntityLumpNameOffset = new(0x2E01B7B9DE736A98);
 
     public string EntityLumpName
     {
         get
         {
-            if (_EntityLumpNameOffset == -1) _EntityLumpNameOffset = Schema.GetOffset(0x2E01B7B9DE736A98);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_EntityLumpNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_EntityLumpNameOffset.Value));
         }
         set
         {
-            if (_EntityLumpNameOffset == -1) _EntityLumpNameOffset = Schema.GetOffset(0x2E01B7B9DE736A98);
-            Schema.SetCUtlString(_Handle, _EntityLumpNameOffset, value);
+            Schema.SetCUtlString(_Handle, _EntityLumpNameOffset.Value, value);
         }
     }
-    private static nint _WorldOffsetOffset = -1;
+    private static readonly LazySchema _WorldOffsetOffset = new(0x2E01B7B983450700);
 
     public ref matrix3x4_t WorldOffset
     {
         get
         {
-            if (_WorldOffsetOffset == -1) _WorldOffsetOffset = Schema.GetOffset(0x2E01B7B983450700);
-            return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset);
+            return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset.Value);
         }
     }
-    private static nint _ClientSpawnGroupOffset = -1;
+    private static readonly LazySchema _ClientSpawnGroupOffset = new(0x2E01B7B9E83030E4);
 
     public ref bool ClientSpawnGroup
     {
         get
         {
-            if (_ClientSpawnGroupOffset == -1) _ClientSpawnGroupOffset = Schema.GetOffset(0x2E01B7B9E83030E4);
-            return ref _Handle.AsRef<bool>(_ClientSpawnGroupOffset);
+            return ref _Handle.AsRef<bool>(_ClientSpawnGroupOffset.Value);
         }
     }
-    private static nint _SuppressAllEntitiesOffset = -1;
+    private static readonly LazySchema _SuppressAllEntitiesOffset = new(0x2E01B7B93755331A);
 
     public ref bool SuppressAllEntities
     {
         get
         {
-            if (_SuppressAllEntitiesOffset == -1) _SuppressAllEntitiesOffset = Schema.GetOffset(0x2E01B7B93755331A);
-            return ref _Handle.AsRef<bool>(_SuppressAllEntitiesOffset);
+            return ref _Handle.AsRef<bool>(_SuppressAllEntitiesOffset.Value);
         }
     }
 

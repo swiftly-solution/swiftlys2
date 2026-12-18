@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CFootTrajectoryImpl : SchemaClass, CFootTrajectory
 {
     public CFootTrajectoryImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    private static readonly LazySchema _OffsetOffset = new(0x193297AFFE159136);
 
     public ref Vector Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0x193297AFFE159136);
-            return ref _Handle.AsRef<Vector>(_OffsetOffset);
+            return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static nint _RotationOffsetOffset = -1;
+    private static readonly LazySchema _RotationOffsetOffset = new(0x193297AFF811C66E);
 
     public ref float RotationOffset
     {
         get
         {
-            if (_RotationOffsetOffset == -1) _RotationOffsetOffset = Schema.GetOffset(0x193297AFF811C66E);
-            return ref _Handle.AsRef<float>(_RotationOffsetOffset);
+            return ref _Handle.AsRef<float>(_RotationOffsetOffset.Value);
         }
     }
-    private static nint _ProgressionOffset = -1;
+    private static readonly LazySchema _ProgressionOffset = new(0x193297AF4C9E1656);
 
     public ref float Progression
     {
         get
         {
-            if (_ProgressionOffset == -1) _ProgressionOffset = Schema.GetOffset(0x193297AF4C9E1656);
-            return ref _Handle.AsRef<float>(_ProgressionOffset);
+            return ref _Handle.AsRef<float>(_ProgressionOffset.Value);
         }
     }
 

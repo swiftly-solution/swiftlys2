@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
 {
     public CLogicRelayImpl(nint handle) : base(handle) { }
 
-    private static nint _OnSpawnOffset = -1;
+    private static readonly LazySchema _OnSpawnOffset = new(0x15CFD4B964D99ADF);
 
     public ref CEntityIOOutput OnSpawn
     {
         get
         {
-            if (_OnSpawnOffset == -1) _OnSpawnOffset = Schema.GetOffset(0x15CFD4B964D99ADF);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnOffset.Value);
         }
     }
-    private static nint _OnTriggerOffset = -1;
+    private static readonly LazySchema _OnTriggerOffset = new(0x15CFD4B981E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {
         get
         {
-            if (_OnTriggerOffset == -1) _OnTriggerOffset = Schema.GetOffset(0x15CFD4B981E0BFEC);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset.Value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x15CFD4B93A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x15CFD4B93A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _WaitForRefireOffset = -1;
+    private static readonly LazySchema _WaitForRefireOffset = new(0x15CFD4B9AB85983A);
 
     public ref bool WaitForRefire
     {
         get
         {
-            if (_WaitForRefireOffset == -1) _WaitForRefireOffset = Schema.GetOffset(0x15CFD4B9AB85983A);
-            return ref _Handle.AsRef<bool>(_WaitForRefireOffset);
+            return ref _Handle.AsRef<bool>(_WaitForRefireOffset.Value);
         }
     }
-    private static nint _TriggerOnceOffset = -1;
+    private static readonly LazySchema _TriggerOnceOffset = new(0x15CFD4B981D75586);
 
     public ref bool TriggerOnce
     {
         get
         {
-            if (_TriggerOnceOffset == -1) _TriggerOnceOffset = Schema.GetOffset(0x15CFD4B981D75586);
-            return ref _Handle.AsRef<bool>(_TriggerOnceOffset);
+            return ref _Handle.AsRef<bool>(_TriggerOnceOffset.Value);
         }
     }
-    private static nint _FastRetriggerOffset = -1;
+    private static readonly LazySchema _FastRetriggerOffset = new(0x15CFD4B91AD2302E);
 
     public ref bool FastRetrigger
     {
         get
         {
-            if (_FastRetriggerOffset == -1) _FastRetriggerOffset = Schema.GetOffset(0x15CFD4B91AD2302E);
-            return ref _Handle.AsRef<bool>(_FastRetriggerOffset);
+            return ref _Handle.AsRef<bool>(_FastRetriggerOffset.Value);
         }
     }
-    private static nint _PassthoughCallerOffset = -1;
+    private static readonly LazySchema _PassthoughCallerOffset = new(0x15CFD4B969DA94C8);
 
     public ref bool PassthoughCaller
     {
         get
         {
-            if (_PassthoughCallerOffset == -1) _PassthoughCallerOffset = Schema.GetOffset(0x15CFD4B969DA94C8);
-            return ref _Handle.AsRef<bool>(_PassthoughCallerOffset);
+            return ref _Handle.AsRef<bool>(_PassthoughCallerOffset.Value);
         }
     }
 

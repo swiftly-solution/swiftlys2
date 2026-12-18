@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CLeanMatrixInstanceDataImpl : SchemaClass, CLeanMatrixIns
 {
     public CLeanMatrixInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ValueYOffset = -1;
+    private static readonly LazySchema _ValueYOffset = new(0x4D3827A061D896E7);
 
     public ref float ValueY
     {
         get
         {
-            if (_ValueYOffset == -1) _ValueYOffset = Schema.GetOffset(0x4D3827A061D896E7);
-            return ref _Handle.AsRef<float>(_ValueYOffset);
+            return ref _Handle.AsRef<float>(_ValueYOffset.Value);
         }
     }
-    private static nint _ValueXOffset = -1;
+    private static readonly LazySchema _ValueXOffset = new(0x4D3827A060D89554);
 
     public ref float ValueX
     {
         get
         {
-            if (_ValueXOffset == -1) _ValueXOffset = Schema.GetOffset(0x4D3827A060D89554);
-            return ref _Handle.AsRef<float>(_ValueXOffset);
+            return ref _Handle.AsRef<float>(_ValueXOffset.Value);
         }
     }
 

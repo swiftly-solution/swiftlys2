@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,41 +17,37 @@ internal partial class ParticleControlPointConfiguration_tImpl : SchemaClass, Pa
 {
     public ParticleControlPointConfiguration_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xC54E49C74D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xC54E49C74D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xC54E49C74D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _DriversOffset = -1;
+    private static readonly LazySchema _DriversOffset = new(0xC54E49C7C63563E4);
 
     public ref CUtlVector<ParticleControlPointDriver_t> Drivers
     {
         get
         {
-            if (_DriversOffset == -1) _DriversOffset = Schema.GetOffset(0xC54E49C7C63563E4);
-            return ref _Handle.AsRef<CUtlVector<ParticleControlPointDriver_t>>(_DriversOffset);
+            return ref _Handle.AsRef<CUtlVector<ParticleControlPointDriver_t>>(_DriversOffset.Value);
         }
     }
-    private static nint _PreviewStateOffset = -1;
+    private static readonly LazySchema _PreviewStateOffset = new(0xC54E49C79E440558);
     private ParticlePreviewState_tImpl? _PreviewStateInstance;
 
     public ParticlePreviewState_t PreviewState
     {
         get
         {
-            if (_PreviewStateOffset == -1) _PreviewStateOffset = Schema.GetOffset(0xC54E49C79E440558);
             var instance = _PreviewStateInstance ??= new ParticlePreviewState_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PreviewStateOffset);
+            instance.DangerousSetHandle(_Handle + _PreviewStateOffset.Value);
             return instance;
         }
     }

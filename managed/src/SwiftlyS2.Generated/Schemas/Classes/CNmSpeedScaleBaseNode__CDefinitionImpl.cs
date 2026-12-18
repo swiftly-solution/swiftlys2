@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmSpeedScaleBaseNode__CDefinitionImpl : CNmPassthroughNo
 {
     public CNmSpeedScaleBaseNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x69CF028795E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x69CF028795E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _DefaultInputValueOffset = -1;
+    private static readonly LazySchema _DefaultInputValueOffset = new(0x69CF02875DFEC365);
 
     public ref float DefaultInputValue
     {
         get
         {
-            if (_DefaultInputValueOffset == -1) _DefaultInputValueOffset = Schema.GetOffset(0x69CF02875DFEC365);
-            return ref _Handle.AsRef<float>(_DefaultInputValueOffset);
+            return ref _Handle.AsRef<float>(_DefaultInputValueOffset.Value);
         }
     }
 

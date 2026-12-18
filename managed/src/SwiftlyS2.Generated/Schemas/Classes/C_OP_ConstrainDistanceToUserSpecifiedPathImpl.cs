@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
 {
     public C_OP_ConstrainDistanceToUserSpecifiedPathImpl(nint handle) : base(handle) { }
 
-    private static nint _MinDistanceOffset = -1;
+    private static readonly LazySchema _MinDistanceOffset = new(0x42F2CE28F016B7AC);
 
     public ref float MinDistance
     {
         get
         {
-            if (_MinDistanceOffset == -1) _MinDistanceOffset = Schema.GetOffset(0x42F2CE28F016B7AC);
-            return ref _Handle.AsRef<float>(_MinDistanceOffset);
+            return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static nint _MaxDistanceOffset = -1;
+    private static readonly LazySchema _MaxDistanceOffset = new(0x42F2CE2898893360);
 
     public ref float MaxDistance
     {
         get
         {
-            if (_MaxDistanceOffset == -1) _MaxDistanceOffset = Schema.GetOffset(0x42F2CE2898893360);
-            return ref _Handle.AsRef<float>(_MaxDistanceOffset);
+            return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static nint _TimeScaleOffset = -1;
+    private static readonly LazySchema _TimeScaleOffset = new(0x42F2CE28B49D735C);
 
     public ref float TimeScale
     {
         get
         {
-            if (_TimeScaleOffset == -1) _TimeScaleOffset = Schema.GetOffset(0x42F2CE28B49D735C);
-            return ref _Handle.AsRef<float>(_TimeScaleOffset);
+            return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static nint _LoopedPathOffset = -1;
+    private static readonly LazySchema _LoopedPathOffset = new(0x42F2CE284D64C459);
 
     public ref bool LoopedPath
     {
         get
         {
-            if (_LoopedPathOffset == -1) _LoopedPathOffset = Schema.GetOffset(0x42F2CE284D64C459);
-            return ref _Handle.AsRef<bool>(_LoopedPathOffset);
+            return ref _Handle.AsRef<bool>(_LoopedPathOffset.Value);
         }
     }
-    private static nint _PointListOffset = -1;
+    private static readonly LazySchema _PointListOffset = new(0x42F2CE28976AB4FD);
 
     public ref CUtlVector<PointDefinitionWithTimeValues_t> PointList
     {
         get
         {
-            if (_PointListOffset == -1) _PointListOffset = Schema.GetOffset(0x42F2CE28976AB4FD);
-            return ref _Handle.AsRef<CUtlVector<PointDefinitionWithTimeValues_t>>(_PointListOffset);
+            return ref _Handle.AsRef<CUtlVector<PointDefinitionWithTimeValues_t>>(_PointListOffset.Value);
         }
     }
 

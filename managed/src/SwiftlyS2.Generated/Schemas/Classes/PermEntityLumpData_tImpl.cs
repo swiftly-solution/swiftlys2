@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class PermEntityLumpData_tImpl : SchemaClass, PermEntityLumpDat
 {
     public PermEntityLumpData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x47DA25F14D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x47DA25F14D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x47DA25F14D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _ChildLumpsOffset = -1;
+    private static readonly LazySchema _ChildLumpsOffset = new(0x47DA25F1AFDAF56C);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>> ChildLumps
     {
         get
         {
-            if (_ChildLumpsOffset == -1) _ChildLumpsOffset = Schema.GetOffset(0x47DA25F1AFDAF56C);
-            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>>>(_ChildLumpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>>>(_ChildLumpsOffset.Value);
         }
     }
-    private static nint _EntityKeyValuesOffset = -1;
+    private static readonly LazySchema _EntityKeyValuesOffset = new(0x47DA25F1DBD62937);
 
     public ref CUtlLeanVector<EntityKeyValueData_t, int> EntityKeyValues
     {
         get
         {
-            if (_EntityKeyValuesOffset == -1) _EntityKeyValuesOffset = Schema.GetOffset(0x47DA25F1DBD62937);
-            return ref _Handle.AsRef<CUtlLeanVector<EntityKeyValueData_t, int>>(_EntityKeyValuesOffset);
+            return ref _Handle.AsRef<CUtlLeanVector<EntityKeyValueData_t, int>>(_EntityKeyValuesOffset.Value);
         }
     }
 

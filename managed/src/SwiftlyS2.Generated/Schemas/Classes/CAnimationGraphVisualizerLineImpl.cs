@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAnimationGraphVisualizerLineImpl : CAnimationGraphVisual
 {
     public CAnimationGraphVisualizerLineImpl(nint handle) : base(handle) { }
 
-    private static nint _WsPositionStartOffset = -1;
+    private static readonly LazySchema _WsPositionStartOffset = new(0x688831B2D941E214);
 
     public ref Vector WsPositionStart
     {
         get
         {
-            if (_WsPositionStartOffset == -1) _WsPositionStartOffset = Schema.GetOffset(0x688831B2D941E214);
-            return ref _Handle.AsRef<Vector>(_WsPositionStartOffset);
+            return ref _Handle.AsRef<Vector>(_WsPositionStartOffset.Value);
         }
     }
-    private static nint _WsPositionEndOffset = -1;
+    private static readonly LazySchema _WsPositionEndOffset = new(0x688831B26EB28B6D);
 
     public ref Vector WsPositionEnd
     {
         get
         {
-            if (_WsPositionEndOffset == -1) _WsPositionEndOffset = Schema.GetOffset(0x688831B26EB28B6D);
-            return ref _Handle.AsRef<Vector>(_WsPositionEndOffset);
+            return ref _Handle.AsRef<Vector>(_WsPositionEndOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0x688831B2D7D017D8);
 
     public ref Color Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0x688831B2D7D017D8);
-            return ref _Handle.AsRef<Color>(_ColorOffset);
+            return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class globalentity_tImpl : SchemaClass, globalentity_t
 {
     public globalentity_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x8C8300068D39BDE6);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x8C8300068D39BDE6);
             var instance = _NameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _NameOffset);
+            instance.DangerousSetHandle(_Handle + _NameOffset.Value);
             return instance;
         }
     }
-    private static nint _LevelNameOffset = -1;
+    private static readonly LazySchema _LevelNameOffset = new(0x8C83000606F640FE);
     private SchemaUntypedField? _LevelNameInstance;
 
     public SchemaUntypedField LevelName
     {
         get
         {
-            if (_LevelNameOffset == -1) _LevelNameOffset = Schema.GetOffset(0x8C83000606F640FE);
             var instance = _LevelNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LevelNameOffset);
+            instance.DangerousSetHandle(_Handle + _LevelNameOffset.Value);
             return instance;
         }
     }
-    private static nint _StateOffset = -1;
+    private static readonly LazySchema _StateOffset = new(0x8C830006783132F6);
 
     public ref GLOBALESTATE State
     {
         get
         {
-            if (_StateOffset == -1) _StateOffset = Schema.GetOffset(0x8C830006783132F6);
-            return ref _Handle.AsRef<GLOBALESTATE>(_StateOffset);
+            return ref _Handle.AsRef<GLOBALESTATE>(_StateOffset.Value);
         }
     }
-    private static nint _CounterOffset = -1;
+    private static readonly LazySchema _CounterOffset = new(0x8C8300069CACDE23);
 
     public ref int Counter
     {
         get
         {
-            if (_CounterOffset == -1) _CounterOffset = Schema.GetOffset(0x8C8300069CACDE23);
-            return ref _Handle.AsRef<int>(_CounterOffset);
+            return ref _Handle.AsRef<int>(_CounterOffset.Value);
         }
     }
 

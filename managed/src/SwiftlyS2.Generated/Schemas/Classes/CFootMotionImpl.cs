@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CFootMotionImpl : SchemaClass, CFootMotion
 {
     public CFootMotionImpl(nint handle) : base(handle) { }
 
-    private static nint _StridesOffset = -1;
+    private static readonly LazySchema _StridesOffset = new(0xA4A598B8AE9C97F1);
 
     public ref CUtlVector<CFootStride> Strides
     {
         get
         {
-            if (_StridesOffset == -1) _StridesOffset = Schema.GetOffset(0xA4A598B8AE9C97F1);
-            return ref _Handle.AsRef<CUtlVector<CFootStride>>(_StridesOffset);
+            return ref _Handle.AsRef<CUtlVector<CFootStride>>(_StridesOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xA4A598B84D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xA4A598B84D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xA4A598B84D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _AdditiveOffset = -1;
+    private static readonly LazySchema _AdditiveOffset = new(0xA4A598B80FA86105);
 
     public ref bool Additive
     {
         get
         {
-            if (_AdditiveOffset == -1) _AdditiveOffset = Schema.GetOffset(0xA4A598B80FA86105);
-            return ref _Handle.AsRef<bool>(_AdditiveOffset);
+            return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
 

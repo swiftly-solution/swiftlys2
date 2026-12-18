@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,204 +17,184 @@ internal partial class C_INIT_StatusEffectTfImpl : CParticleFunctionInitializerI
 {
     public C_INIT_StatusEffectTfImpl(nint handle) : base(handle) { }
 
-    private static nint _SFXColorWarpAmountOffset = -1;
+    private static readonly LazySchema _SFXColorWarpAmountOffset = new(0xAE97F2677AE5DF43);
 
     public ref float SFXColorWarpAmount
     {
         get
         {
-            if (_SFXColorWarpAmountOffset == -1) _SFXColorWarpAmountOffset = Schema.GetOffset(0xAE97F2677AE5DF43);
-            return ref _Handle.AsRef<float>(_SFXColorWarpAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXColorWarpAmountOffset.Value);
         }
     }
-    private static nint _SFXNormalAmountOffset = -1;
+    private static readonly LazySchema _SFXNormalAmountOffset = new(0xAE97F267ACB8EED5);
 
     public ref float SFXNormalAmount
     {
         get
         {
-            if (_SFXNormalAmountOffset == -1) _SFXNormalAmountOffset = Schema.GetOffset(0xAE97F267ACB8EED5);
-            return ref _Handle.AsRef<float>(_SFXNormalAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXNormalAmountOffset.Value);
         }
     }
-    private static nint _SFXMetalnessAmountOffset = -1;
+    private static readonly LazySchema _SFXMetalnessAmountOffset = new(0xAE97F26702A1BB5A);
 
     public ref float SFXMetalnessAmount
     {
         get
         {
-            if (_SFXMetalnessAmountOffset == -1) _SFXMetalnessAmountOffset = Schema.GetOffset(0xAE97F26702A1BB5A);
-            return ref _Handle.AsRef<float>(_SFXMetalnessAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXMetalnessAmountOffset.Value);
         }
     }
-    private static nint _SFXRoughnessAmountOffset = -1;
+    private static readonly LazySchema _SFXRoughnessAmountOffset = new(0xAE97F267C6E86EA4);
 
     public ref float SFXRoughnessAmount
     {
         get
         {
-            if (_SFXRoughnessAmountOffset == -1) _SFXRoughnessAmountOffset = Schema.GetOffset(0xAE97F267C6E86EA4);
-            return ref _Handle.AsRef<float>(_SFXRoughnessAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXRoughnessAmountOffset.Value);
         }
     }
-    private static nint _SFXSelfIllumAmountOffset = -1;
+    private static readonly LazySchema _SFXSelfIllumAmountOffset = new(0xAE97F2677BD60AE5);
 
     public ref float SFXSelfIllumAmount
     {
         get
         {
-            if (_SFXSelfIllumAmountOffset == -1) _SFXSelfIllumAmountOffset = Schema.GetOffset(0xAE97F2677BD60AE5);
-            return ref _Handle.AsRef<float>(_SFXSelfIllumAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXSelfIllumAmountOffset.Value);
         }
     }
-    private static nint _SFXSScaleOffset = -1;
+    private static readonly LazySchema _SFXSScaleOffset = new(0xAE97F267CA52F1F3);
 
     public ref float SFXSScale
     {
         get
         {
-            if (_SFXSScaleOffset == -1) _SFXSScaleOffset = Schema.GetOffset(0xAE97F267CA52F1F3);
-            return ref _Handle.AsRef<float>(_SFXSScaleOffset);
+            return ref _Handle.AsRef<float>(_SFXSScaleOffset.Value);
         }
     }
-    private static nint _SFXSScrollXOffset = -1;
+    private static readonly LazySchema _SFXSScrollXOffset = new(0xAE97F267F8557E0E);
 
     public ref float SFXSScrollX
     {
         get
         {
-            if (_SFXSScrollXOffset == -1) _SFXSScrollXOffset = Schema.GetOffset(0xAE97F267F8557E0E);
-            return ref _Handle.AsRef<float>(_SFXSScrollXOffset);
+            return ref _Handle.AsRef<float>(_SFXSScrollXOffset.Value);
         }
     }
-    private static nint _SFXSScrollYOffset = -1;
+    private static readonly LazySchema _SFXSScrollYOffset = new(0xAE97F267F9557FA1);
 
     public ref float SFXSScrollY
     {
         get
         {
-            if (_SFXSScrollYOffset == -1) _SFXSScrollYOffset = Schema.GetOffset(0xAE97F267F9557FA1);
-            return ref _Handle.AsRef<float>(_SFXSScrollYOffset);
+            return ref _Handle.AsRef<float>(_SFXSScrollYOffset.Value);
         }
     }
-    private static nint _SFXSScrollZOffset = -1;
+    private static readonly LazySchema _SFXSScrollZOffset = new(0xAE97F267F6557AE8);
 
     public ref float SFXSScrollZ
     {
         get
         {
-            if (_SFXSScrollZOffset == -1) _SFXSScrollZOffset = Schema.GetOffset(0xAE97F267F6557AE8);
-            return ref _Handle.AsRef<float>(_SFXSScrollZOffset);
+            return ref _Handle.AsRef<float>(_SFXSScrollZOffset.Value);
         }
     }
-    private static nint _SFXSOffsetXOffset = -1;
+    private static readonly LazySchema _SFXSOffsetXOffset = new(0xAE97F267FA92D3C0);
 
     public ref float SFXSOffsetX
     {
         get
         {
-            if (_SFXSOffsetXOffset == -1) _SFXSOffsetXOffset = Schema.GetOffset(0xAE97F267FA92D3C0);
-            return ref _Handle.AsRef<float>(_SFXSOffsetXOffset);
+            return ref _Handle.AsRef<float>(_SFXSOffsetXOffset.Value);
         }
     }
-    private static nint _SFXSOffsetYOffset = -1;
+    private static readonly LazySchema _SFXSOffsetYOffset = new(0xAE97F267FB92D553);
 
     public ref float SFXSOffsetY
     {
         get
         {
-            if (_SFXSOffsetYOffset == -1) _SFXSOffsetYOffset = Schema.GetOffset(0xAE97F267FB92D553);
-            return ref _Handle.AsRef<float>(_SFXSOffsetYOffset);
+            return ref _Handle.AsRef<float>(_SFXSOffsetYOffset.Value);
         }
     }
-    private static nint _SFXSOffsetZOffset = -1;
+    private static readonly LazySchema _SFXSOffsetZOffset = new(0xAE97F267FC92D6E6);
 
     public ref float SFXSOffsetZ
     {
         get
         {
-            if (_SFXSOffsetZOffset == -1) _SFXSOffsetZOffset = Schema.GetOffset(0xAE97F267FC92D6E6);
-            return ref _Handle.AsRef<float>(_SFXSOffsetZOffset);
+            return ref _Handle.AsRef<float>(_SFXSOffsetZOffset.Value);
         }
     }
-    private static nint _DetailComboOffset = -1;
+    private static readonly LazySchema _DetailComboOffset = new(0xAE97F267928C6606);
 
     public ref DetailCombo_t DetailCombo
     {
         get
         {
-            if (_DetailComboOffset == -1) _DetailComboOffset = Schema.GetOffset(0xAE97F267928C6606);
-            return ref _Handle.AsRef<DetailCombo_t>(_DetailComboOffset);
+            return ref _Handle.AsRef<DetailCombo_t>(_DetailComboOffset.Value);
         }
     }
-    private static nint _SFXSDetailAmountOffset = -1;
+    private static readonly LazySchema _SFXSDetailAmountOffset = new(0xAE97F2675B8C7946);
 
     public ref float SFXSDetailAmount
     {
         get
         {
-            if (_SFXSDetailAmountOffset == -1) _SFXSDetailAmountOffset = Schema.GetOffset(0xAE97F2675B8C7946);
-            return ref _Handle.AsRef<float>(_SFXSDetailAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXSDetailAmountOffset.Value);
         }
     }
-    private static nint _SFXSDetailScaleOffset = -1;
+    private static readonly LazySchema _SFXSDetailScaleOffset = new(0xAE97F267CC4A4840);
 
     public ref float SFXSDetailScale
     {
         get
         {
-            if (_SFXSDetailScaleOffset == -1) _SFXSDetailScaleOffset = Schema.GetOffset(0xAE97F267CC4A4840);
-            return ref _Handle.AsRef<float>(_SFXSDetailScaleOffset);
+            return ref _Handle.AsRef<float>(_SFXSDetailScaleOffset.Value);
         }
     }
-    private static nint _SFXSDetailScrollXOffset = -1;
+    private static readonly LazySchema _SFXSDetailScrollXOffset = new(0xAE97F267F45EED31);
 
     public ref float SFXSDetailScrollX
     {
         get
         {
-            if (_SFXSDetailScrollXOffset == -1) _SFXSDetailScrollXOffset = Schema.GetOffset(0xAE97F267F45EED31);
-            return ref _Handle.AsRef<float>(_SFXSDetailScrollXOffset);
+            return ref _Handle.AsRef<float>(_SFXSDetailScrollXOffset.Value);
         }
     }
-    private static nint _SFXSDetailScrollYOffset = -1;
+    private static readonly LazySchema _SFXSDetailScrollYOffset = new(0xAE97F267F35EEB9E);
 
     public ref float SFXSDetailScrollY
     {
         get
         {
-            if (_SFXSDetailScrollYOffset == -1) _SFXSDetailScrollYOffset = Schema.GetOffset(0xAE97F267F35EEB9E);
-            return ref _Handle.AsRef<float>(_SFXSDetailScrollYOffset);
+            return ref _Handle.AsRef<float>(_SFXSDetailScrollYOffset.Value);
         }
     }
-    private static nint _SFXSDetailScrollZOffset = -1;
+    private static readonly LazySchema _SFXSDetailScrollZOffset = new(0xAE97F267F25EEA0B);
 
     public ref float SFXSDetailScrollZ
     {
         get
         {
-            if (_SFXSDetailScrollZOffset == -1) _SFXSDetailScrollZOffset = Schema.GetOffset(0xAE97F267F25EEA0B);
-            return ref _Handle.AsRef<float>(_SFXSDetailScrollZOffset);
+            return ref _Handle.AsRef<float>(_SFXSDetailScrollZOffset.Value);
         }
     }
-    private static nint _SFXSUseModelUVsOffset = -1;
+    private static readonly LazySchema _SFXSUseModelUVsOffset = new(0xAE97F2678F106179);
 
     public ref float SFXSUseModelUVs
     {
         get
         {
-            if (_SFXSUseModelUVsOffset == -1) _SFXSUseModelUVsOffset = Schema.GetOffset(0xAE97F2678F106179);
-            return ref _Handle.AsRef<float>(_SFXSUseModelUVsOffset);
+            return ref _Handle.AsRef<float>(_SFXSUseModelUVsOffset.Value);
         }
     }
-    private static nint _SFXEnvMapAmountOffset = -1;
+    private static readonly LazySchema _SFXEnvMapAmountOffset = new(0xAE97F267BEB362F5);
 
     public ref float SFXEnvMapAmount
     {
         get
         {
-            if (_SFXEnvMapAmountOffset == -1) _SFXEnvMapAmountOffset = Schema.GetOffset(0xAE97F267BEB362F5);
-            return ref _Handle.AsRef<float>(_SFXEnvMapAmountOffset);
+            return ref _Handle.AsRef<float>(_SFXEnvMapAmountOffset.Value);
         }
     }
 

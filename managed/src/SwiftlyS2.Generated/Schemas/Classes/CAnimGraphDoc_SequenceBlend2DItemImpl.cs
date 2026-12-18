@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CAnimGraphDoc_SequenceBlend2DItemImpl : CAnimGraphDoc_Ble
 {
     public CAnimGraphDoc_SequenceBlend2DItemImpl(nint handle) : base(handle) { }
 
-    private static nint _TagSpansOffset = -1;
+    private static readonly LazySchema _TagSpansOffset = new(0x7235A713A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
         get
         {
-            if (_TagSpansOffset == -1) _TagSpansOffset = Schema.GetOffset(0x7235A713A56106AC);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static nint _SequenceNameOffset = -1;
+    private static readonly LazySchema _SequenceNameOffset = new(0x7235A7132B4A24CB);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x7235A7132B4A24CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0x7235A7132B4A24CB);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
 

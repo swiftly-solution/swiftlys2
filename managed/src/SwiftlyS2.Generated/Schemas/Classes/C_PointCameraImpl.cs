@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,265 +17,239 @@ internal partial class C_PointCameraImpl : C_BaseEntityImpl, C_PointCamera
 {
     public C_PointCameraImpl(nint handle) : base(handle) { }
 
-    private static nint _FOVOffset = -1;
+    private static readonly LazySchema _FOVOffset = new(0xF2B5EC605C3A63DC);
 
     public ref float FOV
     {
         get
         {
-            if (_FOVOffset == -1) _FOVOffset = Schema.GetOffset(0xF2B5EC605C3A63DC);
-            return ref _Handle.AsRef<float>(_FOVOffset);
+            return ref _Handle.AsRef<float>(_FOVOffset.Value);
         }
     }
-    private static nint _ResolutionOffset = -1;
+    private static readonly LazySchema _ResolutionOffset = new(0xF2B5EC60B9351D0F);
 
     public ref float Resolution
     {
         get
         {
-            if (_ResolutionOffset == -1) _ResolutionOffset = Schema.GetOffset(0xF2B5EC60B9351D0F);
-            return ref _Handle.AsRef<float>(_ResolutionOffset);
+            return ref _Handle.AsRef<float>(_ResolutionOffset.Value);
         }
     }
-    private static nint _FogEnableOffset = -1;
+    private static readonly LazySchema _FogEnableOffset = new(0xF2B5EC607ED6A448);
 
     public ref bool FogEnable
     {
         get
         {
-            if (_FogEnableOffset == -1) _FogEnableOffset = Schema.GetOffset(0xF2B5EC607ED6A448);
-            return ref _Handle.AsRef<bool>(_FogEnableOffset);
+            return ref _Handle.AsRef<bool>(_FogEnableOffset.Value);
         }
     }
-    private static nint _FogColorOffset = -1;
+    private static readonly LazySchema _FogColorOffset = new(0xF2B5EC60C5585AAE);
 
     public ref Color FogColor
     {
         get
         {
-            if (_FogColorOffset == -1) _FogColorOffset = Schema.GetOffset(0xF2B5EC60C5585AAE);
-            return ref _Handle.AsRef<Color>(_FogColorOffset);
+            return ref _Handle.AsRef<Color>(_FogColorOffset.Value);
         }
     }
-    private static nint _FogStartOffset = -1;
+    private static readonly LazySchema _FogStartOffset = new(0xF2B5EC602A8DE023);
 
     public ref float FogStart
     {
         get
         {
-            if (_FogStartOffset == -1) _FogStartOffset = Schema.GetOffset(0xF2B5EC602A8DE023);
-            return ref _Handle.AsRef<float>(_FogStartOffset);
+            return ref _Handle.AsRef<float>(_FogStartOffset.Value);
         }
     }
-    private static nint _FogEndOffset = -1;
+    private static readonly LazySchema _FogEndOffset = new(0xF2B5EC6034D4BC16);
 
     public ref float FogEnd
     {
         get
         {
-            if (_FogEndOffset == -1) _FogEndOffset = Schema.GetOffset(0xF2B5EC6034D4BC16);
-            return ref _Handle.AsRef<float>(_FogEndOffset);
+            return ref _Handle.AsRef<float>(_FogEndOffset.Value);
         }
     }
-    private static nint _FogMaxDensityOffset = -1;
+    private static readonly LazySchema _FogMaxDensityOffset = new(0xF2B5EC6043CD4C8B);
 
     public ref float FogMaxDensity
     {
         get
         {
-            if (_FogMaxDensityOffset == -1) _FogMaxDensityOffset = Schema.GetOffset(0xF2B5EC6043CD4C8B);
-            return ref _Handle.AsRef<float>(_FogMaxDensityOffset);
+            return ref _Handle.AsRef<float>(_FogMaxDensityOffset.Value);
         }
     }
-    private static nint _ActiveOffset = -1;
+    private static readonly LazySchema _ActiveOffset = new(0xF2B5EC608334208F);
 
     public ref bool Active
     {
         get
         {
-            if (_ActiveOffset == -1) _ActiveOffset = Schema.GetOffset(0xF2B5EC608334208F);
-            return ref _Handle.AsRef<bool>(_ActiveOffset);
+            return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static nint _UseScreenAspectRatioOffset = -1;
+    private static readonly LazySchema _UseScreenAspectRatioOffset = new(0xF2B5EC6053101AA3);
 
     public ref bool UseScreenAspectRatio
     {
         get
         {
-            if (_UseScreenAspectRatioOffset == -1) _UseScreenAspectRatioOffset = Schema.GetOffset(0xF2B5EC6053101AA3);
-            return ref _Handle.AsRef<bool>(_UseScreenAspectRatioOffset);
+            return ref _Handle.AsRef<bool>(_UseScreenAspectRatioOffset.Value);
         }
     }
-    private static nint _AspectRatioOffset = -1;
+    private static readonly LazySchema _AspectRatioOffset = new(0xF2B5EC6081C7922E);
 
     public ref float AspectRatio
     {
         get
         {
-            if (_AspectRatioOffset == -1) _AspectRatioOffset = Schema.GetOffset(0xF2B5EC6081C7922E);
-            return ref _Handle.AsRef<float>(_AspectRatioOffset);
+            return ref _Handle.AsRef<float>(_AspectRatioOffset.Value);
         }
     }
-    private static nint _NoSkyOffset = -1;
+    private static readonly LazySchema _NoSkyOffset = new(0xF2B5EC60760FF03B);
 
     public ref bool NoSky
     {
         get
         {
-            if (_NoSkyOffset == -1) _NoSkyOffset = Schema.GetOffset(0xF2B5EC60760FF03B);
-            return ref _Handle.AsRef<bool>(_NoSkyOffset);
+            return ref _Handle.AsRef<bool>(_NoSkyOffset.Value);
         }
     }
-    private static nint _BrightnessOffset = -1;
+    private static readonly LazySchema _BrightnessOffset = new(0xF2B5EC602E2B25BE);
 
     public ref float Brightness
     {
         get
         {
-            if (_BrightnessOffset == -1) _BrightnessOffset = Schema.GetOffset(0xF2B5EC602E2B25BE);
-            return ref _Handle.AsRef<float>(_BrightnessOffset);
+            return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static nint _ZFarOffset = -1;
+    private static readonly LazySchema _ZFarOffset = new(0xF2B5EC60578834A4);
 
     public ref float ZFar
     {
         get
         {
-            if (_ZFarOffset == -1) _ZFarOffset = Schema.GetOffset(0xF2B5EC60578834A4);
-            return ref _Handle.AsRef<float>(_ZFarOffset);
+            return ref _Handle.AsRef<float>(_ZFarOffset.Value);
         }
     }
-    private static nint _ZNearOffset = -1;
+    private static readonly LazySchema _ZNearOffset = new(0xF2B5EC60C81DED31);
 
     public ref float ZNear
     {
         get
         {
-            if (_ZNearOffset == -1) _ZNearOffset = Schema.GetOffset(0xF2B5EC60C81DED31);
-            return ref _Handle.AsRef<float>(_ZNearOffset);
+            return ref _Handle.AsRef<float>(_ZNearOffset.Value);
         }
     }
-    private static nint _CanHLTVUseOffset = -1;
+    private static readonly LazySchema _CanHLTVUseOffset = new(0xF2B5EC60EF15745A);
 
     public ref bool CanHLTVUse
     {
         get
         {
-            if (_CanHLTVUseOffset == -1) _CanHLTVUseOffset = Schema.GetOffset(0xF2B5EC60EF15745A);
-            return ref _Handle.AsRef<bool>(_CanHLTVUseOffset);
+            return ref _Handle.AsRef<bool>(_CanHLTVUseOffset.Value);
         }
     }
-    private static nint _AlignWithParentOffset = -1;
+    private static readonly LazySchema _AlignWithParentOffset = new(0xF2B5EC6071E0F322);
 
     public ref bool AlignWithParent
     {
         get
         {
-            if (_AlignWithParentOffset == -1) _AlignWithParentOffset = Schema.GetOffset(0xF2B5EC6071E0F322);
-            return ref _Handle.AsRef<bool>(_AlignWithParentOffset);
+            return ref _Handle.AsRef<bool>(_AlignWithParentOffset.Value);
         }
     }
-    private static nint _DofEnabledOffset = -1;
+    private static readonly LazySchema _DofEnabledOffset = new(0xF2B5EC60EDC8F923);
 
     public ref bool DofEnabled
     {
         get
         {
-            if (_DofEnabledOffset == -1) _DofEnabledOffset = Schema.GetOffset(0xF2B5EC60EDC8F923);
-            return ref _Handle.AsRef<bool>(_DofEnabledOffset);
+            return ref _Handle.AsRef<bool>(_DofEnabledOffset.Value);
         }
     }
-    private static nint _DofNearBlurryOffset = -1;
+    private static readonly LazySchema _DofNearBlurryOffset = new(0xF2B5EC607C69D002);
 
     public ref float DofNearBlurry
     {
         get
         {
-            if (_DofNearBlurryOffset == -1) _DofNearBlurryOffset = Schema.GetOffset(0xF2B5EC607C69D002);
-            return ref _Handle.AsRef<float>(_DofNearBlurryOffset);
+            return ref _Handle.AsRef<float>(_DofNearBlurryOffset.Value);
         }
     }
-    private static nint _DofNearCrispOffset = -1;
+    private static readonly LazySchema _DofNearCrispOffset = new(0xF2B5EC60B0E97BC1);
 
     public ref float DofNearCrisp
     {
         get
         {
-            if (_DofNearCrispOffset == -1) _DofNearCrispOffset = Schema.GetOffset(0xF2B5EC60B0E97BC1);
-            return ref _Handle.AsRef<float>(_DofNearCrispOffset);
+            return ref _Handle.AsRef<float>(_DofNearCrispOffset.Value);
         }
     }
-    private static nint _DofFarCrispOffset = -1;
+    private static readonly LazySchema _DofFarCrispOffset = new(0xF2B5EC602EC98B88);
 
     public ref float DofFarCrisp
     {
         get
         {
-            if (_DofFarCrispOffset == -1) _DofFarCrispOffset = Schema.GetOffset(0xF2B5EC602EC98B88);
-            return ref _Handle.AsRef<float>(_DofFarCrispOffset);
+            return ref _Handle.AsRef<float>(_DofFarCrispOffset.Value);
         }
     }
-    private static nint _DofFarBlurryOffset = -1;
+    private static readonly LazySchema _DofFarBlurryOffset = new(0xF2B5EC60312C6605);
 
     public ref float DofFarBlurry
     {
         get
         {
-            if (_DofFarBlurryOffset == -1) _DofFarBlurryOffset = Schema.GetOffset(0xF2B5EC60312C6605);
-            return ref _Handle.AsRef<float>(_DofFarBlurryOffset);
+            return ref _Handle.AsRef<float>(_DofFarBlurryOffset.Value);
         }
     }
-    private static nint _DofTiltToGroundOffset = -1;
+    private static readonly LazySchema _DofTiltToGroundOffset = new(0xF2B5EC603DF50E81);
 
     public ref float DofTiltToGround
     {
         get
         {
-            if (_DofTiltToGroundOffset == -1) _DofTiltToGroundOffset = Schema.GetOffset(0xF2B5EC603DF50E81);
-            return ref _Handle.AsRef<float>(_DofTiltToGroundOffset);
+            return ref _Handle.AsRef<float>(_DofTiltToGroundOffset.Value);
         }
     }
-    private static nint _TargetFOVOffset = -1;
+    private static readonly LazySchema _TargetFOVOffset = new(0xF2B5EC605BA7ABEB);
 
     public ref float TargetFOV
     {
         get
         {
-            if (_TargetFOVOffset == -1) _TargetFOVOffset = Schema.GetOffset(0xF2B5EC605BA7ABEB);
-            return ref _Handle.AsRef<float>(_TargetFOVOffset);
+            return ref _Handle.AsRef<float>(_TargetFOVOffset.Value);
         }
     }
-    private static nint _DegreesPerSecondOffset = -1;
+    private static readonly LazySchema _DegreesPerSecondOffset = new(0xF2B5EC60469C1605);
 
     public ref float DegreesPerSecond
     {
         get
         {
-            if (_DegreesPerSecondOffset == -1) _DegreesPerSecondOffset = Schema.GetOffset(0xF2B5EC60469C1605);
-            return ref _Handle.AsRef<float>(_DegreesPerSecondOffset);
+            return ref _Handle.AsRef<float>(_DegreesPerSecondOffset.Value);
         }
     }
-    private static nint _IsOnOffset = -1;
+    private static readonly LazySchema _IsOnOffset = new(0xF2B5EC606387DB60);
 
     public ref bool IsOn
     {
         get
         {
-            if (_IsOnOffset == -1) _IsOnOffset = Schema.GetOffset(0xF2B5EC606387DB60);
-            return ref _Handle.AsRef<bool>(_IsOnOffset);
+            return ref _Handle.AsRef<bool>(_IsOnOffset.Value);
         }
     }
-    private static nint _NextOffset = -1;
+    private static readonly LazySchema _NextOffset = new(0xF2B5EC6032B11E0E);
     private C_PointCameraImpl? _NextInstance;
 
     public C_PointCamera? Next
     {
         get
         {
-            if (_NextOffset == -1) _NextOffset = Schema.GetOffset(0xF2B5EC6032B11E0E);
-            var ptr = _Handle.Read<nint>(_NextOffset);
+            var ptr = _Handle.Read<nint>(_NextOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _NextInstance ??= new C_PointCameraImpl(0);
             instance.DangerousSetHandle(ptr);

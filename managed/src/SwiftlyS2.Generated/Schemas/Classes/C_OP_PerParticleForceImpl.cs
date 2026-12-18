@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,40 +17,37 @@ internal partial class C_OP_PerParticleForceImpl : CParticleFunctionForceImpl, C
 {
     public C_OP_PerParticleForceImpl(nint handle) : base(handle) { }
 
-    private static nint _ForceScaleOffset = -1;
+    private static readonly LazySchema _ForceScaleOffset = new(0x70EFAEAD4817F390);
     private CPerParticleFloatInputImpl? _ForceScaleInstance;
 
     public CPerParticleFloatInput ForceScale
     {
         get
         {
-            if (_ForceScaleOffset == -1) _ForceScaleOffset = Schema.GetOffset(0x70EFAEAD4817F390);
             var instance = _ForceScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ForceScaleOffset);
+            instance.DangerousSetHandle(_Handle + _ForceScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _ForceOffset = -1;
+    private static readonly LazySchema _ForceOffset = new(0x70EFAEADE530B0A8);
     private CPerParticleVecInputImpl? _ForceInstance;
 
     public CPerParticleVecInput Force
     {
         get
         {
-            if (_ForceOffset == -1) _ForceOffset = Schema.GetOffset(0x70EFAEADE530B0A8);
             var instance = _ForceInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _ForceOffset);
+            instance.DangerousSetHandle(_Handle + _ForceOffset.Value);
             return instance;
         }
     }
-    private static nint _CPOffset = -1;
+    private static readonly LazySchema _CPOffset = new(0x70EFAEADEB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x70EFAEADEB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
 

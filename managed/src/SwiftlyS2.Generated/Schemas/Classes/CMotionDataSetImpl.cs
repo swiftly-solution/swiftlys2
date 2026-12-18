@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CMotionDataSetImpl : SchemaClass, CMotionDataSet
 {
     public CMotionDataSetImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupsOffset = -1;
+    private static readonly LazySchema _GroupsOffset = new(0x8AC1A050641FFE0D);
 
     public ref CUtlVector<CMotionGraphGroup> Groups
     {
         get
         {
-            if (_GroupsOffset == -1) _GroupsOffset = Schema.GetOffset(0x8AC1A050641FFE0D);
-            return ref _Handle.AsRef<CUtlVector<CMotionGraphGroup>>(_GroupsOffset);
+            return ref _Handle.AsRef<CUtlVector<CMotionGraphGroup>>(_GroupsOffset.Value);
         }
     }
-    private static nint _DimensionCountOffset = -1;
+    private static readonly LazySchema _DimensionCountOffset = new(0x8AC1A05036656C8E);
 
     public ref int DimensionCount
     {
         get
         {
-            if (_DimensionCountOffset == -1) _DimensionCountOffset = Schema.GetOffset(0x8AC1A05036656C8E);
-            return ref _Handle.AsRef<int>(_DimensionCountOffset);
+            return ref _Handle.AsRef<int>(_DimensionCountOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,99 +17,89 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
 {
     public CBombTargetImpl(nint handle) : base(handle) { }
 
-    private static nint _OnBombExplodeOffset = -1;
+    private static readonly LazySchema _OnBombExplodeOffset = new(0x1FEE3C3748E87715);
 
     public ref CEntityIOOutput OnBombExplode
     {
         get
         {
-            if (_OnBombExplodeOffset == -1) _OnBombExplodeOffset = Schema.GetOffset(0x1FEE3C3748E87715);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombExplodeOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombExplodeOffset.Value);
         }
     }
-    private static nint _OnBombPlantedOffset = -1;
+    private static readonly LazySchema _OnBombPlantedOffset = new(0x1FEE3C37B3C2496C);
 
     public ref CEntityIOOutput OnBombPlanted
     {
         get
         {
-            if (_OnBombPlantedOffset == -1) _OnBombPlantedOffset = Schema.GetOffset(0x1FEE3C37B3C2496C);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombPlantedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombPlantedOffset.Value);
         }
     }
-    private static nint _OnBombDefusedOffset = -1;
+    private static readonly LazySchema _OnBombDefusedOffset = new(0x1FEE3C37BCDAD16E);
 
     public ref CEntityIOOutput OnBombDefused
     {
         get
         {
-            if (_OnBombDefusedOffset == -1) _OnBombDefusedOffset = Schema.GetOffset(0x1FEE3C37BCDAD16E);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombDefusedOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnBombDefusedOffset.Value);
         }
     }
-    private static nint _IsBombSiteBOffset = -1;
+    private static readonly LazySchema _IsBombSiteBOffset = new(0x1FEE3C37A00C3E68);
 
     public ref bool IsBombSiteB
     {
         get
         {
-            if (_IsBombSiteBOffset == -1) _IsBombSiteBOffset = Schema.GetOffset(0x1FEE3C37A00C3E68);
-            return ref _Handle.AsRef<bool>(_IsBombSiteBOffset);
+            return ref _Handle.AsRef<bool>(_IsBombSiteBOffset.Value);
         }
     }
-    private static nint _IsHeistBombTargetOffset = -1;
+    private static readonly LazySchema _IsHeistBombTargetOffset = new(0x1FEE3C374F83FD3F);
 
     public ref bool IsHeistBombTarget
     {
         get
         {
-            if (_IsHeistBombTargetOffset == -1) _IsHeistBombTargetOffset = Schema.GetOffset(0x1FEE3C374F83FD3F);
-            return ref _Handle.AsRef<bool>(_IsHeistBombTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsHeistBombTargetOffset.Value);
         }
     }
-    private static nint _BombPlantedHereOffset = -1;
+    private static readonly LazySchema _BombPlantedHereOffset = new(0x1FEE3C37E2D52CF9);
 
     public ref bool BombPlantedHere
     {
         get
         {
-            if (_BombPlantedHereOffset == -1) _BombPlantedHereOffset = Schema.GetOffset(0x1FEE3C37E2D52CF9);
-            return ref _Handle.AsRef<bool>(_BombPlantedHereOffset);
+            return ref _Handle.AsRef<bool>(_BombPlantedHereOffset.Value);
         }
     }
-    private static nint _MountTargetOffset = -1;
+    private static readonly LazySchema _MountTargetOffset = new(0x1FEE3C375F784258);
 
     public string MountTarget
     {
         get
         {
-            if (_MountTargetOffset == -1) _MountTargetOffset = Schema.GetOffset(0x1FEE3C375F784258);
-            return Schema.GetString(_Handle.Read<nint>(_MountTargetOffset));
+            return Schema.GetString(_Handle.Read<nint>(_MountTargetOffset.Value));
         }
         set
         {
-            if (_MountTargetOffset == -1) _MountTargetOffset = Schema.GetOffset(0x1FEE3C375F784258);
-            Schema.SetString(_Handle, _MountTargetOffset, value);
+            Schema.SetString(_Handle, _MountTargetOffset.Value, value);
         }
     }
-    private static nint _InstructorHintOffset = -1;
+    private static readonly LazySchema _InstructorHintOffset = new(0x1FEE3C37D6C2F245);
 
     public ref CHandle<CBaseEntity> InstructorHint
     {
         get
         {
-            if (_InstructorHintOffset == -1) _InstructorHintOffset = Schema.GetOffset(0x1FEE3C37D6C2F245);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InstructorHintOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InstructorHintOffset.Value);
         }
     }
-    private static nint _BombSiteDesignationOffset = -1;
+    private static readonly LazySchema _BombSiteDesignationOffset = new(0x1FEE3C376B71EF25);
 
     public ref int BombSiteDesignation
     {
         get
         {
-            if (_BombSiteDesignationOffset == -1) _BombSiteDesignationOffset = Schema.GetOffset(0x1FEE3C376B71EF25);
-            return ref _Handle.AsRef<int>(_BombSiteDesignationOffset);
+            return ref _Handle.AsRef<int>(_BombSiteDesignationOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CModelConfigImpl : SchemaClass, CModelConfig
 {
     public CModelConfigImpl(nint handle) : base(handle) { }
 
-    private static nint _ConfigNameOffset = -1;
+    private static readonly LazySchema _ConfigNameOffset = new(0xF6401D5DA7B74064);
 
     public string ConfigName
     {
         get
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0xF6401D5DA7B74064);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset.Value));
         }
         set
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0xF6401D5DA7B74064);
-            Schema.SetCUtlString(_Handle, _ConfigNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static nint _ElementsOffset = -1;
+    private static readonly LazySchema _ElementsOffset = new(0xF6401D5DC36D5D4C);
 
     public ref CUtlVector<PointerTo<CModelConfigElement>> Elements
     {
         get
         {
-            if (_ElementsOffset == -1) _ElementsOffset = Schema.GetOffset(0xF6401D5DC36D5D4C);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfigElement>>>(_ElementsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfigElement>>>(_ElementsOffset.Value);
         }
     }
-    private static nint _TopLevelOffset = -1;
+    private static readonly LazySchema _TopLevelOffset = new(0xF6401D5D0EC64BE2);
 
     public ref bool TopLevel
     {
         get
         {
-            if (_TopLevelOffset == -1) _TopLevelOffset = Schema.GetOffset(0xF6401D5D0EC64BE2);
-            return ref _Handle.AsRef<bool>(_TopLevelOffset);
+            return ref _Handle.AsRef<bool>(_TopLevelOffset.Value);
         }
     }
-    private static nint _ActiveInEditorByDefaultOffset = -1;
+    private static readonly LazySchema _ActiveInEditorByDefaultOffset = new(0xF6401D5D6E287741);
 
     public ref bool ActiveInEditorByDefault
     {
         get
         {
-            if (_ActiveInEditorByDefaultOffset == -1) _ActiveInEditorByDefaultOffset = Schema.GetOffset(0xF6401D5D6E287741);
-            return ref _Handle.AsRef<bool>(_ActiveInEditorByDefaultOffset);
+            return ref _Handle.AsRef<bool>(_ActiveInEditorByDefaultOffset.Value);
         }
     }
 

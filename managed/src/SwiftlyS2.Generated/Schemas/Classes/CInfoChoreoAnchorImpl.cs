@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CInfoChoreoAnchorImpl : CPointEntityImpl, CInfoChoreoAnch
 {
     public CInfoChoreoAnchorImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetEntriesOffset = -1;
+    private static readonly LazySchema _TargetEntriesOffset = new(0x603945D10AC6A8B8);
 
     public ref CUtlVector<CInfoChoreoAnchorPosition> TargetEntries
     {
         get
         {
-            if (_TargetEntriesOffset == -1) _TargetEntriesOffset = Schema.GetOffset(0x603945D10AC6A8B8);
-            return ref _Handle.AsRef<CUtlVector<CInfoChoreoAnchorPosition>>(_TargetEntriesOffset);
+            return ref _Handle.AsRef<CUtlVector<CInfoChoreoAnchorPosition>>(_TargetEntriesOffset.Value);
         }
     }
-    private static nint _TargetWarpsOffset = -1;
+    private static readonly LazySchema _TargetWarpsOffset = new(0x603945D185A293FF);
 
     public ref CUtlVector<CInfoChoreoAnchorPosition> TargetWarps
     {
         get
         {
-            if (_TargetWarpsOffset == -1) _TargetWarpsOffset = Schema.GetOffset(0x603945D185A293FF);
-            return ref _Handle.AsRef<CUtlVector<CInfoChoreoAnchorPosition>>(_TargetWarpsOffset);
+            return ref _Handle.AsRef<CUtlVector<CInfoChoreoAnchorPosition>>(_TargetWarpsOffset.Value);
         }
     }
 

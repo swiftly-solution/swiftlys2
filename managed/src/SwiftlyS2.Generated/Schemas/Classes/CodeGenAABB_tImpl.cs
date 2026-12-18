@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CodeGenAABB_tImpl : SchemaClass, CodeGenAABB_t
 {
     public CodeGenAABB_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinBoundsOffset = -1;
+    private static readonly LazySchema _MinBoundsOffset = new(0xB0F2ACCB114799FE);
 
     public ref Vector MinBounds
     {
         get
         {
-            if (_MinBoundsOffset == -1) _MinBoundsOffset = Schema.GetOffset(0xB0F2ACCB114799FE);
-            return ref _Handle.AsRef<Vector>(_MinBoundsOffset);
+            return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static nint _MaxBoundsOffset = -1;
+    private static readonly LazySchema _MaxBoundsOffset = new(0xB0F2ACCBC0B4CE60);
 
     public ref Vector MaxBounds
     {
         get
         {
-            if (_MaxBoundsOffset == -1) _MaxBoundsOffset = Schema.GetOffset(0xB0F2ACCBC0B4CE60);
-            return ref _Handle.AsRef<Vector>(_MaxBoundsOffset);
+            return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
 

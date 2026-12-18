@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
 {
     public C_OP_NoiseImpl(nint handle) : base(handle) { }
 
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x1F035961E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x1F035961E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0x1F0359615F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x1F0359615F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0x1F03596151A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x1F03596151A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _Fl4NoiseScaleOffset = -1;
+    private static readonly LazySchema _Fl4NoiseScaleOffset = new(0x1F035961F340DAD9);
 
     public ref float Fl4NoiseScale
     {
         get
         {
-            if (_Fl4NoiseScaleOffset == -1) _Fl4NoiseScaleOffset = Schema.GetOffset(0x1F035961F340DAD9);
-            return ref _Handle.AsRef<float>(_Fl4NoiseScaleOffset);
+            return ref _Handle.AsRef<float>(_Fl4NoiseScaleOffset.Value);
         }
     }
-    private static nint _AdditiveOffset = -1;
+    private static readonly LazySchema _AdditiveOffset = new(0x1F0359610FA86105);
 
     public ref bool Additive
     {
         get
         {
-            if (_AdditiveOffset == -1) _AdditiveOffset = Schema.GetOffset(0x1F0359610FA86105);
-            return ref _Handle.AsRef<bool>(_AdditiveOffset);
+            return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
-    private static nint _NoiseAnimationTimeScaleOffset = -1;
+    private static readonly LazySchema _NoiseAnimationTimeScaleOffset = new(0x1F035961504CBE30);
 
     public ref float NoiseAnimationTimeScale
     {
         get
         {
-            if (_NoiseAnimationTimeScaleOffset == -1) _NoiseAnimationTimeScaleOffset = Schema.GetOffset(0x1F035961504CBE30);
-            return ref _Handle.AsRef<float>(_NoiseAnimationTimeScaleOffset);
+            return ref _Handle.AsRef<float>(_NoiseAnimationTimeScaleOffset.Value);
         }
     }
 

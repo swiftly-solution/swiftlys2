@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocVelocityBlendNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocVelocityBlendNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _AllowLoopingOffset = -1;
+    private static readonly LazySchema _AllowLoopingOffset = new(0xC4FCA08DFEB26D98);
 
     public ref bool AllowLooping
     {
         get
         {
-            if (_AllowLoopingOffset == -1) _AllowLoopingOffset = Schema.GetOffset(0xC4FCA08DFEB26D98);
-            return ref _Handle.AsRef<bool>(_AllowLoopingOffset);
+            return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
 

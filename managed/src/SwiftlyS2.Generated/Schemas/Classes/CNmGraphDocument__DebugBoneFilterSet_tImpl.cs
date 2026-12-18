@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmGraphDocument__DebugBoneFilterSet_tImpl : SchemaClass,
 {
     public CNmGraphDocument__DebugBoneFilterSet_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IDOffset = -1;
+    private static readonly LazySchema _IDOffset = new(0x27DD422295066900);
 
     public ref CGlobalSymbol ID
     {
         get
         {
-            if (_IDOffset == -1) _IDOffset = Schema.GetOffset(0x27DD422295066900);
-            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static nint _BoneIDsOffset = -1;
+    private static readonly LazySchema _BoneIDsOffset = new(0x27DD42220909C443);
 
     public ref CUtlVector<CGlobalSymbol> BoneIDs
     {
         get
         {
-            if (_BoneIDsOffset == -1) _BoneIDsOffset = Schema.GetOffset(0x27DD42220909C443);
-            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_BoneIDsOffset);
+            return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_BoneIDsOffset.Value);
         }
     }
 

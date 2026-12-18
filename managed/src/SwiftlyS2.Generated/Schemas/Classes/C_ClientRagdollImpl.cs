@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,161 +17,147 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
 {
     public C_ClientRagdollImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeOutOffset = -1;
+    private static readonly LazySchema _FadeOutOffset = new(0x5DD183D384392CA5);
 
     public ref bool FadeOut
     {
         get
         {
-            if (_FadeOutOffset == -1) _FadeOutOffset = Schema.GetOffset(0x5DD183D384392CA5);
-            return ref _Handle.AsRef<bool>(_FadeOutOffset);
+            return ref _Handle.AsRef<bool>(_FadeOutOffset.Value);
         }
     }
-    private static nint _ImportantOffset = -1;
+    private static readonly LazySchema _ImportantOffset = new(0x5DD183D31D12F605);
 
     public ref bool Important
     {
         get
         {
-            if (_ImportantOffset == -1) _ImportantOffset = Schema.GetOffset(0x5DD183D31D12F605);
-            return ref _Handle.AsRef<bool>(_ImportantOffset);
+            return ref _Handle.AsRef<bool>(_ImportantOffset.Value);
         }
     }
-    private static nint _EffectTimeOffset = -1;
+    private static readonly LazySchema _EffectTimeOffset = new(0x5DD183D3C4A6D0EB);
     private GameTime_tImpl? _EffectTimeInstance;
 
     public GameTime_t EffectTime
     {
         get
         {
-            if (_EffectTimeOffset == -1) _EffectTimeOffset = Schema.GetOffset(0x5DD183D3C4A6D0EB);
             var instance = _EffectTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EffectTimeOffset);
+            instance.DangerousSetHandle(_Handle + _EffectTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _GibDespawnTimeOffset = -1;
+    private static readonly LazySchema _GibDespawnTimeOffset = new(0x5DD183D3C5E3FD68);
     private GameTime_tImpl? _GibDespawnTimeInstance;
 
     public GameTime_t GibDespawnTime
     {
         get
         {
-            if (_GibDespawnTimeOffset == -1) _GibDespawnTimeOffset = Schema.GetOffset(0x5DD183D3C5E3FD68);
             var instance = _GibDespawnTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _GibDespawnTimeOffset);
+            instance.DangerousSetHandle(_Handle + _GibDespawnTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _CurrentFrictionOffset = -1;
+    private static readonly LazySchema _CurrentFrictionOffset = new(0x5DD183D3B0BDB767);
 
     public ref int CurrentFriction
     {
         get
         {
-            if (_CurrentFrictionOffset == -1) _CurrentFrictionOffset = Schema.GetOffset(0x5DD183D3B0BDB767);
-            return ref _Handle.AsRef<int>(_CurrentFrictionOffset);
+            return ref _Handle.AsRef<int>(_CurrentFrictionOffset.Value);
         }
     }
-    private static nint _MinFrictionOffset = -1;
+    private static readonly LazySchema _MinFrictionOffset = new(0x5DD183D3F5CE358A);
 
     public ref int MinFriction
     {
         get
         {
-            if (_MinFrictionOffset == -1) _MinFrictionOffset = Schema.GetOffset(0x5DD183D3F5CE358A);
-            return ref _Handle.AsRef<int>(_MinFrictionOffset);
+            return ref _Handle.AsRef<int>(_MinFrictionOffset.Value);
         }
     }
-    private static nint _MaxFrictionOffset = -1;
+    private static readonly LazySchema _MaxFrictionOffset = new(0x5DD183D3E65F0BF0);
 
     public ref int MaxFriction
     {
         get
         {
-            if (_MaxFrictionOffset == -1) _MaxFrictionOffset = Schema.GetOffset(0x5DD183D3E65F0BF0);
-            return ref _Handle.AsRef<int>(_MaxFrictionOffset);
+            return ref _Handle.AsRef<int>(_MaxFrictionOffset.Value);
         }
     }
-    private static nint _FrictionAnimStateOffset = -1;
+    private static readonly LazySchema _FrictionAnimStateOffset = new(0x5DD183D37188C9A0);
 
     public ref int FrictionAnimState
     {
         get
         {
-            if (_FrictionAnimStateOffset == -1) _FrictionAnimStateOffset = Schema.GetOffset(0x5DD183D37188C9A0);
-            return ref _Handle.AsRef<int>(_FrictionAnimStateOffset);
+            return ref _Handle.AsRef<int>(_FrictionAnimStateOffset.Value);
         }
     }
-    private static nint _ReleaseRagdollOffset = -1;
+    private static readonly LazySchema _ReleaseRagdollOffset = new(0x5DD183D367AFABB1);
 
     public ref bool ReleaseRagdoll
     {
         get
         {
-            if (_ReleaseRagdollOffset == -1) _ReleaseRagdollOffset = Schema.GetOffset(0x5DD183D367AFABB1);
-            return ref _Handle.AsRef<bool>(_ReleaseRagdollOffset);
+            return ref _Handle.AsRef<bool>(_ReleaseRagdollOffset.Value);
         }
     }
-    private static nint _EyeAttachmentOffset = -1;
+    private static readonly LazySchema _EyeAttachmentOffset = new(0x5DD183D3CDE31574);
     private AttachmentHandle_tImpl? _EyeAttachmentInstance;
 
     public AttachmentHandle_t EyeAttachment
     {
         get
         {
-            if (_EyeAttachmentOffset == -1) _EyeAttachmentOffset = Schema.GetOffset(0x5DD183D3CDE31574);
             var instance = _EyeAttachmentInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _EyeAttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _EyeAttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _FadingOutOffset = -1;
+    private static readonly LazySchema _FadingOutOffset = new(0x5DD183D32002BDB8);
 
     public ref bool FadingOut
     {
         get
         {
-            if (_FadingOutOffset == -1) _FadingOutOffset = Schema.GetOffset(0x5DD183D32002BDB8);
-            return ref _Handle.AsRef<bool>(_FadingOutOffset);
+            return ref _Handle.AsRef<bool>(_FadingOutOffset.Value);
         }
     }
-    private static nint _ScaleEndOffset = -1;
+    private static readonly LazySchema _ScaleEndOffset = new(0x5DD183D3544BE79C);
     private SchemaFixedArray<float>? _ScaleEndInstance;
 
     public ISchemaFixedArray<float> ScaleEnd
     {
         get
         {
-            if (_ScaleEndOffset == -1) _ScaleEndOffset = Schema.GetOffset(0x5DD183D3544BE79C);
             var instance = _ScaleEndInstance ??= new SchemaFixedArray<float>(0, 0x5DD183D3544BE79C, 10, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ScaleEndOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleEndOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleTimeStartOffset = -1;
+    private static readonly LazySchema _ScaleTimeStartOffset = new(0x5DD183D303EA4A2E);
     private SchemaClassFixedArray<GameTime_t>? _ScaleTimeStartInstance;
 
     public ISchemaClassFixedArray<GameTime_t> ScaleTimeStart
     {
         get
         {
-            if (_ScaleTimeStartOffset == -1) _ScaleTimeStartOffset = Schema.GetOffset(0x5DD183D303EA4A2E);
             var instance = _ScaleTimeStartInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0x5DD183D303EA4A2E, 10, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ScaleTimeStartOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleTimeStartOffset.Value);
             return instance;
         }
     }
-    private static nint _ScaleTimeEndOffset = -1;
+    private static readonly LazySchema _ScaleTimeEndOffset = new(0x5DD183D3E1CF0D3B);
     private SchemaClassFixedArray<GameTime_t>? _ScaleTimeEndInstance;
 
     public ISchemaClassFixedArray<GameTime_t> ScaleTimeEnd
     {
         get
         {
-            if (_ScaleTimeEndOffset == -1) _ScaleTimeEndOffset = Schema.GetOffset(0x5DD183D3E1CF0D3B);
             var instance = _ScaleTimeEndInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0x5DD183D3E1CF0D3B, 10, 4, 4);
-            instance.DangerousSetHandle(_Handle + _ScaleTimeEndOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleTimeEndOffset.Value);
             return instance;
         }
     }

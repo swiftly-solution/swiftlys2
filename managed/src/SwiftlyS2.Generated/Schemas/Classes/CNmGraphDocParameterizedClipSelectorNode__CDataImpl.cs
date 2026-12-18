@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocParameterizedClipSelectorNode__CDataImpl : CNm
 {
     public CNmGraphDocParameterizedClipSelectorNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _OptionWeightsOffset = -1;
+    private static readonly LazySchema _OptionWeightsOffset = new(0xEAE658CA31D94DB5);
 
     public ref CUtlVector<byte> OptionWeights
     {
         get
         {
-            if (_OptionWeightsOffset == -1) _OptionWeightsOffset = Schema.GetOffset(0xEAE658CA31D94DB5);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_OptionWeightsOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_OptionWeightsOffset.Value);
         }
     }
 

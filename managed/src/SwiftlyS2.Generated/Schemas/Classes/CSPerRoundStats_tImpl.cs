@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,121 @@ internal partial class CSPerRoundStats_tImpl : SchemaClass, CSPerRoundStats_t
 {
     public CSPerRoundStats_tImpl(nint handle) : base(handle) { }
 
-    private static nint _KillsOffset = -1;
+    private static readonly LazySchema _KillsOffset = new(0xA16B85EA0E456FE5);
 
     public ref int Kills
     {
         get
         {
-            if (_KillsOffset == -1) _KillsOffset = Schema.GetOffset(0xA16B85EA0E456FE5);
-            return ref _Handle.AsRef<int>(_KillsOffset);
+            return ref _Handle.AsRef<int>(_KillsOffset.Value);
         }
     }
-    private static nint _DeathsOffset = -1;
+    private static readonly LazySchema _DeathsOffset = new(0xA16B85EAAF18870F);
 
     public ref int Deaths
     {
         get
         {
-            if (_DeathsOffset == -1) _DeathsOffset = Schema.GetOffset(0xA16B85EAAF18870F);
-            return ref _Handle.AsRef<int>(_DeathsOffset);
+            return ref _Handle.AsRef<int>(_DeathsOffset.Value);
         }
     }
-    private static nint _AssistsOffset = -1;
+    private static readonly LazySchema _AssistsOffset = new(0xA16B85EAB792DB50);
 
     public ref int Assists
     {
         get
         {
-            if (_AssistsOffset == -1) _AssistsOffset = Schema.GetOffset(0xA16B85EAB792DB50);
-            return ref _Handle.AsRef<int>(_AssistsOffset);
+            return ref _Handle.AsRef<int>(_AssistsOffset.Value);
         }
     }
-    private static nint _DamageOffset = -1;
+    private static readonly LazySchema _DamageOffset = new(0xA16B85EA0DEE4DB5);
 
     public ref int Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0xA16B85EA0DEE4DB5);
-            return ref _Handle.AsRef<int>(_DamageOffset);
+            return ref _Handle.AsRef<int>(_DamageOffset.Value);
         }
     }
-    private static nint _EquipmentValueOffset = -1;
+    private static readonly LazySchema _EquipmentValueOffset = new(0xA16B85EA1B2CADDD);
 
     public ref int EquipmentValue
     {
         get
         {
-            if (_EquipmentValueOffset == -1) _EquipmentValueOffset = Schema.GetOffset(0xA16B85EA1B2CADDD);
-            return ref _Handle.AsRef<int>(_EquipmentValueOffset);
+            return ref _Handle.AsRef<int>(_EquipmentValueOffset.Value);
         }
     }
-    private static nint _MoneySavedOffset = -1;
+    private static readonly LazySchema _MoneySavedOffset = new(0xA16B85EAC85DB77B);
 
     public ref int MoneySaved
     {
         get
         {
-            if (_MoneySavedOffset == -1) _MoneySavedOffset = Schema.GetOffset(0xA16B85EAC85DB77B);
-            return ref _Handle.AsRef<int>(_MoneySavedOffset);
+            return ref _Handle.AsRef<int>(_MoneySavedOffset.Value);
         }
     }
-    private static nint _KillRewardOffset = -1;
+    private static readonly LazySchema _KillRewardOffset = new(0xA16B85EA9C813A23);
 
     public ref int KillReward
     {
         get
         {
-            if (_KillRewardOffset == -1) _KillRewardOffset = Schema.GetOffset(0xA16B85EA9C813A23);
-            return ref _Handle.AsRef<int>(_KillRewardOffset);
+            return ref _Handle.AsRef<int>(_KillRewardOffset.Value);
         }
     }
-    private static nint _LiveTimeOffset = -1;
+    private static readonly LazySchema _LiveTimeOffset = new(0xA16B85EAD956D2F7);
 
     public ref int LiveTime
     {
         get
         {
-            if (_LiveTimeOffset == -1) _LiveTimeOffset = Schema.GetOffset(0xA16B85EAD956D2F7);
-            return ref _Handle.AsRef<int>(_LiveTimeOffset);
+            return ref _Handle.AsRef<int>(_LiveTimeOffset.Value);
         }
     }
-    private static nint _HeadShotKillsOffset = -1;
+    private static readonly LazySchema _HeadShotKillsOffset = new(0xA16B85EA2C61AFF3);
 
     public ref int HeadShotKills
     {
         get
         {
-            if (_HeadShotKillsOffset == -1) _HeadShotKillsOffset = Schema.GetOffset(0xA16B85EA2C61AFF3);
-            return ref _Handle.AsRef<int>(_HeadShotKillsOffset);
+            return ref _Handle.AsRef<int>(_HeadShotKillsOffset.Value);
         }
     }
-    private static nint _ObjectiveOffset = -1;
+    private static readonly LazySchema _ObjectiveOffset = new(0xA16B85EA14FC52D7);
 
     public ref int Objective
     {
         get
         {
-            if (_ObjectiveOffset == -1) _ObjectiveOffset = Schema.GetOffset(0xA16B85EA14FC52D7);
-            return ref _Handle.AsRef<int>(_ObjectiveOffset);
+            return ref _Handle.AsRef<int>(_ObjectiveOffset.Value);
         }
     }
-    private static nint _CashEarnedOffset = -1;
+    private static readonly LazySchema _CashEarnedOffset = new(0xA16B85EA8BEB3100);
 
     public ref int CashEarned
     {
         get
         {
-            if (_CashEarnedOffset == -1) _CashEarnedOffset = Schema.GetOffset(0xA16B85EA8BEB3100);
-            return ref _Handle.AsRef<int>(_CashEarnedOffset);
+            return ref _Handle.AsRef<int>(_CashEarnedOffset.Value);
         }
     }
-    private static nint _UtilityDamageOffset = -1;
+    private static readonly LazySchema _UtilityDamageOffset = new(0xA16B85EAC91A82E5);
 
     public ref int UtilityDamage
     {
         get
         {
-            if (_UtilityDamageOffset == -1) _UtilityDamageOffset = Schema.GetOffset(0xA16B85EAC91A82E5);
-            return ref _Handle.AsRef<int>(_UtilityDamageOffset);
+            return ref _Handle.AsRef<int>(_UtilityDamageOffset.Value);
         }
     }
-    private static nint _EnemiesFlashedOffset = -1;
+    private static readonly LazySchema _EnemiesFlashedOffset = new(0xA16B85EA460AB70F);
 
     public ref int EnemiesFlashed
     {
         get
         {
-            if (_EnemiesFlashedOffset == -1) _EnemiesFlashedOffset = Schema.GetOffset(0xA16B85EA460AB70F);
-            return ref _Handle.AsRef<int>(_EnemiesFlashedOffset);
+            return ref _Handle.AsRef<int>(_EnemiesFlashedOffset.Value);
         }
     }
 

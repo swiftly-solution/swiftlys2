@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
 {
     public CAudioMorphDataImpl(nint handle) : base(handle) { }
 
-    private static nint _TimesOffset = -1;
+    private static readonly LazySchema _TimesOffset = new(0xA13726EA86A55CD5);
 
     public ref CUtlVector<float> Times
     {
         get
         {
-            if (_TimesOffset == -1) _TimesOffset = Schema.GetOffset(0xA13726EA86A55CD5);
-            return ref _Handle.AsRef<CUtlVector<float>>(_TimesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_TimesOffset.Value);
         }
     }
-    private static nint _NameHashCodesOffset = -1;
+    private static readonly LazySchema _NameHashCodesOffset = new(0xA13726EAC13918BC);
 
     public ref CUtlVector<uint> NameHashCodes
     {
         get
         {
-            if (_NameHashCodesOffset == -1) _NameHashCodesOffset = Schema.GetOffset(0xA13726EAC13918BC);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_NameHashCodesOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_NameHashCodesOffset.Value);
         }
     }
-    private static nint _NameStringsOffset = -1;
+    private static readonly LazySchema _NameStringsOffset = new(0xA13726EA23776A0C);
 
     public ref CUtlVector<CUtlString> NameStrings
     {
         get
         {
-            if (_NameStringsOffset == -1) _NameStringsOffset = Schema.GetOffset(0xA13726EA23776A0C);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NameStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NameStringsOffset.Value);
         }
     }
-    private static nint _SamplesOffset = -1;
+    private static readonly LazySchema _SamplesOffset = new(0xA13726EA364CA9DC);
 
     public ref CUtlVector<CUtlVector<float>> Samples
     {
         get
         {
-            if (_SamplesOffset == -1) _SamplesOffset = Schema.GetOffset(0xA13726EA364CA9DC);
-            return ref _Handle.AsRef<CUtlVector<CUtlVector<float>>>(_SamplesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlVector<float>>>(_SamplesOffset.Value);
         }
     }
-    private static nint _EaseInOffset = -1;
+    private static readonly LazySchema _EaseInOffset = new(0xA13726EA4514C026);
 
     public ref float EaseIn
     {
         get
         {
-            if (_EaseInOffset == -1) _EaseInOffset = Schema.GetOffset(0xA13726EA4514C026);
-            return ref _Handle.AsRef<float>(_EaseInOffset);
+            return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static nint _EaseOutOffset = -1;
+    private static readonly LazySchema _EaseOutOffset = new(0xA13726EA46B49C07);
 
     public ref float EaseOut
     {
         get
         {
-            if (_EaseOutOffset == -1) _EaseOutOffset = Schema.GetOffset(0xA13726EA46B49C07);
-            return ref _Handle.AsRef<float>(_EaseOutOffset);
+            return ref _Handle.AsRef<float>(_EaseOutOffset.Value);
         }
     }
 

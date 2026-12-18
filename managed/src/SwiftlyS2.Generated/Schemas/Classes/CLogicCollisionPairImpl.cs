@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,75 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
 {
     public CLogicCollisionPairImpl(nint handle) : base(handle) { }
 
-    private static nint _NameAttach1Offset = -1;
+    private static readonly LazySchema _NameAttach1Offset = new(0x9E0FC6AC6776530A);
 
     public string NameAttach1
     {
         get
         {
-            if (_NameAttach1Offset == -1) _NameAttach1Offset = Schema.GetOffset(0x9E0FC6AC6776530A);
-            return Schema.GetString(_Handle.Read<nint>(_NameAttach1Offset));
+            return Schema.GetString(_Handle.Read<nint>(_NameAttach1Offset.Value));
         }
         set
         {
-            if (_NameAttach1Offset == -1) _NameAttach1Offset = Schema.GetOffset(0x9E0FC6AC6776530A);
-            Schema.SetString(_Handle, _NameAttach1Offset, value);
+            Schema.SetString(_Handle, _NameAttach1Offset.Value, value);
         }
     }
-    private static nint _NameAttach2Offset = -1;
+    private static readonly LazySchema _NameAttach2Offset = new(0x9E0FC6AC66765177);
 
     public string NameAttach2
     {
         get
         {
-            if (_NameAttach2Offset == -1) _NameAttach2Offset = Schema.GetOffset(0x9E0FC6AC66765177);
-            return Schema.GetString(_Handle.Read<nint>(_NameAttach2Offset));
+            return Schema.GetString(_Handle.Read<nint>(_NameAttach2Offset.Value));
         }
         set
         {
-            if (_NameAttach2Offset == -1) _NameAttach2Offset = Schema.GetOffset(0x9E0FC6AC66765177);
-            Schema.SetString(_Handle, _NameAttach2Offset, value);
+            Schema.SetString(_Handle, _NameAttach2Offset.Value, value);
         }
     }
-    private static nint _IncludeHierarchyOffset = -1;
+    private static readonly LazySchema _IncludeHierarchyOffset = new(0x9E0FC6ACC064916A);
 
     public ref bool IncludeHierarchy
     {
         get
         {
-            if (_IncludeHierarchyOffset == -1) _IncludeHierarchyOffset = Schema.GetOffset(0x9E0FC6ACC064916A);
-            return ref _Handle.AsRef<bool>(_IncludeHierarchyOffset);
+            return ref _Handle.AsRef<bool>(_IncludeHierarchyOffset.Value);
         }
     }
-    private static nint _SupportMultipleEntitiesWithSameNameOffset = -1;
+    private static readonly LazySchema _SupportMultipleEntitiesWithSameNameOffset = new(0x9E0FC6ACD009870A);
 
     public ref bool SupportMultipleEntitiesWithSameName
     {
         get
         {
-            if (_SupportMultipleEntitiesWithSameNameOffset == -1) _SupportMultipleEntitiesWithSameNameOffset = Schema.GetOffset(0x9E0FC6ACD009870A);
-            return ref _Handle.AsRef<bool>(_SupportMultipleEntitiesWithSameNameOffset);
+            return ref _Handle.AsRef<bool>(_SupportMultipleEntitiesWithSameNameOffset.Value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x9E0FC6AC28A745A5);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x9E0FC6AC28A745A5);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _SucceededOffset = -1;
+    private static readonly LazySchema _SucceededOffset = new(0x9E0FC6AC48FBF712);
 
     public ref bool Succeeded
     {
         get
         {
-            if (_SucceededOffset == -1) _SucceededOffset = Schema.GetOffset(0x9E0FC6AC48FBF712);
-            return ref _Handle.AsRef<bool>(_SucceededOffset);
+            return ref _Handle.AsRef<bool>(_SucceededOffset.Value);
         }
     }
-    private static nint _AllowMissingOffset = -1;
+    private static readonly LazySchema _AllowMissingOffset = new(0x9E0FC6ACC16B74A6);
 
     public ref bool AllowMissing
     {
         get
         {
-            if (_AllowMissingOffset == -1) _AllowMissingOffset = Schema.GetOffset(0x9E0FC6ACC16B74A6);
-            return ref _Handle.AsRef<bool>(_AllowMissingOffset);
+            return ref _Handle.AsRef<bool>(_AllowMissingOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CPhysImpactImpl : CPointEntityImpl, CPhysImpact
 {
     public CPhysImpactImpl(nint handle) : base(handle) { }
 
-    private static nint _DamageOffset = -1;
+    private static readonly LazySchema _DamageOffset = new(0x2C5E7E549C988CE0);
 
     public ref float Damage
     {
         get
         {
-            if (_DamageOffset == -1) _DamageOffset = Schema.GetOffset(0x2C5E7E549C988CE0);
-            return ref _Handle.AsRef<float>(_DamageOffset);
+            return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static nint _DistanceOffset = -1;
+    private static readonly LazySchema _DistanceOffset = new(0x2C5E7E543CB20D02);
 
     public ref float Distance
     {
         get
         {
-            if (_DistanceOffset == -1) _DistanceOffset = Schema.GetOffset(0x2C5E7E543CB20D02);
-            return ref _Handle.AsRef<float>(_DistanceOffset);
+            return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static nint _DirectionEntityNameOffset = -1;
+    private static readonly LazySchema _DirectionEntityNameOffset = new(0x2C5E7E54329C8132);
 
     public string DirectionEntityName
     {
         get
         {
-            if (_DirectionEntityNameOffset == -1) _DirectionEntityNameOffset = Schema.GetOffset(0x2C5E7E54329C8132);
-            return Schema.GetString(_Handle.Read<nint>(_DirectionEntityNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_DirectionEntityNameOffset.Value));
         }
         set
         {
-            if (_DirectionEntityNameOffset == -1) _DirectionEntityNameOffset = Schema.GetOffset(0x2C5E7E54329C8132);
-            Schema.SetString(_Handle, _DirectionEntityNameOffset, value);
+            Schema.SetString(_Handle, _DirectionEntityNameOffset.Value, value);
         }
     }
 

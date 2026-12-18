@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,134 +17,119 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
 {
     public CParticleAnimTagImpl(nint handle) : base(handle) { }
 
-    private static nint _ParticleSystemOffset = -1;
+    private static readonly LazySchema _ParticleSystemOffset = new(0x80C76F77C9C33AF8);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ParticleSystem
     {
         get
         {
-            if (_ParticleSystemOffset == -1) _ParticleSystemOffset = Schema.GetOffset(0x80C76F77C9C33AF8);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ParticleSystemOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ParticleSystemOffset.Value);
         }
     }
-    private static nint _ParticleSystemNameOffset = -1;
+    private static readonly LazySchema _ParticleSystemNameOffset = new(0x80C76F775B35985D);
 
     public string ParticleSystemName
     {
         get
         {
-            if (_ParticleSystemNameOffset == -1) _ParticleSystemNameOffset = Schema.GetOffset(0x80C76F775B35985D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ParticleSystemNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ParticleSystemNameOffset.Value));
         }
         set
         {
-            if (_ParticleSystemNameOffset == -1) _ParticleSystemNameOffset = Schema.GetOffset(0x80C76F775B35985D);
-            Schema.SetCUtlString(_Handle, _ParticleSystemNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ParticleSystemNameOffset.Value, value);
         }
     }
-    private static nint _ConfigNameOffset = -1;
+    private static readonly LazySchema _ConfigNameOffset = new(0x80C76F7791DC0E44);
 
     public string ConfigName
     {
         get
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0x80C76F7791DC0E44);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ConfigNameOffset.Value));
         }
         set
         {
-            if (_ConfigNameOffset == -1) _ConfigNameOffset = Schema.GetOffset(0x80C76F7791DC0E44);
-            Schema.SetCUtlString(_Handle, _ConfigNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static nint _DetachFromOwnerOffset = -1;
+    private static readonly LazySchema _DetachFromOwnerOffset = new(0x80C76F77357F7C69);
 
     public ref bool DetachFromOwner
     {
         get
         {
-            if (_DetachFromOwnerOffset == -1) _DetachFromOwnerOffset = Schema.GetOffset(0x80C76F77357F7C69);
-            return ref _Handle.AsRef<bool>(_DetachFromOwnerOffset);
+            return ref _Handle.AsRef<bool>(_DetachFromOwnerOffset.Value);
         }
     }
-    private static nint _AggregateOffset = -1;
+    private static readonly LazySchema _AggregateOffset = new(0x80C76F77721C6688);
 
     public ref bool Aggregate
     {
         get
         {
-            if (_AggregateOffset == -1) _AggregateOffset = Schema.GetOffset(0x80C76F77721C6688);
-            return ref _Handle.AsRef<bool>(_AggregateOffset);
+            return ref _Handle.AsRef<bool>(_AggregateOffset.Value);
         }
     }
-    private static nint _StopWhenTagEndsOffset = -1;
+    private static readonly LazySchema _StopWhenTagEndsOffset = new(0x80C76F77878BB46D);
 
     public ref bool StopWhenTagEnds
     {
         get
         {
-            if (_StopWhenTagEndsOffset == -1) _StopWhenTagEndsOffset = Schema.GetOffset(0x80C76F77878BB46D);
-            return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset);
+            return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset.Value);
         }
     }
-    private static nint _TagEndStopIsInstantOffset = -1;
+    private static readonly LazySchema _TagEndStopIsInstantOffset = new(0x80C76F7749C6A809);
 
     public ref bool TagEndStopIsInstant
     {
         get
         {
-            if (_TagEndStopIsInstantOffset == -1) _TagEndStopIsInstantOffset = Schema.GetOffset(0x80C76F7749C6A809);
-            return ref _Handle.AsRef<bool>(_TagEndStopIsInstantOffset);
+            return ref _Handle.AsRef<bool>(_TagEndStopIsInstantOffset.Value);
         }
     }
-    private static nint _AttachmentNameOffset = -1;
+    private static readonly LazySchema _AttachmentNameOffset = new(0x80C76F77295DA9CB);
 
     public string AttachmentName
     {
         get
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x80C76F77295DA9CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentNameOffset.Value));
         }
         set
         {
-            if (_AttachmentNameOffset == -1) _AttachmentNameOffset = Schema.GetOffset(0x80C76F77295DA9CB);
-            Schema.SetCUtlString(_Handle, _AttachmentNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static nint _AttachmentTypeOffset = -1;
+    private static readonly LazySchema _AttachmentTypeOffset = new(0x80C76F77778D9A00);
 
     public ref ParticleAttachment_t AttachmentType
     {
         get
         {
-            if (_AttachmentTypeOffset == -1) _AttachmentTypeOffset = Schema.GetOffset(0x80C76F77778D9A00);
-            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentTypeOffset);
+            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentTypeOffset.Value);
         }
     }
-    private static nint _AttachmentCP1NameOffset = -1;
+    private static readonly LazySchema _AttachmentCP1NameOffset = new(0x80C76F77420E59C5);
 
     public string AttachmentCP1Name
     {
         get
         {
-            if (_AttachmentCP1NameOffset == -1) _AttachmentCP1NameOffset = Schema.GetOffset(0x80C76F77420E59C5);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentCP1NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AttachmentCP1NameOffset.Value));
         }
         set
         {
-            if (_AttachmentCP1NameOffset == -1) _AttachmentCP1NameOffset = Schema.GetOffset(0x80C76F77420E59C5);
-            Schema.SetCUtlString(_Handle, _AttachmentCP1NameOffset, value);
+            Schema.SetCUtlString(_Handle, _AttachmentCP1NameOffset.Value, value);
         }
     }
-    private static nint _AttachmentCP1TypeOffset = -1;
+    private static readonly LazySchema _AttachmentCP1TypeOffset = new(0x80C76F77CD1D74D6);
 
     public ref ParticleAttachment_t AttachmentCP1Type
     {
         get
         {
-            if (_AttachmentCP1TypeOffset == -1) _AttachmentCP1TypeOffset = Schema.GetOffset(0x80C76F77CD1D74D6);
-            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentCP1TypeOffset);
+            return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentCP1TypeOffset.Value);
         }
     }
 

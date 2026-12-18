@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class AnimationSnapshot_tImpl : AnimationSnapshotBase_tImpl, An
 {
     public AnimationSnapshot_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntIndexOffset = -1;
+    private static readonly LazySchema _EntIndexOffset = new(0xAC640D3E5558C54A);
 
     public ref int EntIndex
     {
         get
         {
-            if (_EntIndexOffset == -1) _EntIndexOffset = Schema.GetOffset(0xAC640D3E5558C54A);
-            return ref _Handle.AsRef<int>(_EntIndexOffset);
+            return ref _Handle.AsRef<int>(_EntIndexOffset.Value);
         }
     }
-    private static nint _ModelNameOffset = -1;
+    private static readonly LazySchema _ModelNameOffset = new(0xAC640D3E5D35B6E1);
 
     public string ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xAC640D3E5D35B6E1);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset.Value));
         }
         set
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0xAC640D3E5D35B6E1);
-            Schema.SetCUtlString(_Handle, _ModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
 

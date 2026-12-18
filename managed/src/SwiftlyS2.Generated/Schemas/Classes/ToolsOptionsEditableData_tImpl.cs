@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
 {
     public ToolsOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TranslateToolAlignToSurfaceOffset = -1;
+    private static readonly LazySchema _TranslateToolAlignToSurfaceOffset = new(0x128DCC39FA3B35EC);
 
     public ref bool TranslateToolAlignToSurface
     {
         get
         {
-            if (_TranslateToolAlignToSurfaceOffset == -1) _TranslateToolAlignToSurfaceOffset = Schema.GetOffset(0x128DCC39FA3B35EC);
-            return ref _Handle.AsRef<bool>(_TranslateToolAlignToSurfaceOffset);
+            return ref _Handle.AsRef<bool>(_TranslateToolAlignToSurfaceOffset.Value);
         }
     }
-    private static nint _RotateToolUseRelativeModeOffset = -1;
+    private static readonly LazySchema _RotateToolUseRelativeModeOffset = new(0x128DCC39B02B8638);
 
     public ref bool RotateToolUseRelativeMode
     {
         get
         {
-            if (_RotateToolUseRelativeModeOffset == -1) _RotateToolUseRelativeModeOffset = Schema.GetOffset(0x128DCC39B02B8638);
-            return ref _Handle.AsRef<bool>(_RotateToolUseRelativeModeOffset);
+            return ref _Handle.AsRef<bool>(_RotateToolUseRelativeModeOffset.Value);
         }
     }
-    private static nint _PivotToolSnapToBBoxOffset = -1;
+    private static readonly LazySchema _PivotToolSnapToBBoxOffset = new(0x128DCC39175762F3);
 
     public ref bool PivotToolSnapToBBox
     {
         get
         {
-            if (_PivotToolSnapToBBoxOffset == -1) _PivotToolSnapToBBoxOffset = Schema.GetOffset(0x128DCC39175762F3);
-            return ref _Handle.AsRef<bool>(_PivotToolSnapToBBoxOffset);
+            return ref _Handle.AsRef<bool>(_PivotToolSnapToBBoxOffset.Value);
         }
     }
-    private static nint _EdgeSelectionPreviewEdgeLengthOffset = -1;
+    private static readonly LazySchema _EdgeSelectionPreviewEdgeLengthOffset = new(0x128DCC39576F3407);
 
     public ref bool EdgeSelectionPreviewEdgeLength
     {
         get
         {
-            if (_EdgeSelectionPreviewEdgeLengthOffset == -1) _EdgeSelectionPreviewEdgeLengthOffset = Schema.GetOffset(0x128DCC39576F3407);
-            return ref _Handle.AsRef<bool>(_EdgeSelectionPreviewEdgeLengthOffset);
+            return ref _Handle.AsRef<bool>(_EdgeSelectionPreviewEdgeLengthOffset.Value);
         }
     }
-    private static nint _ShowSelectionBoundsOffset = -1;
+    private static readonly LazySchema _ShowSelectionBoundsOffset = new(0x128DCC394A561823);
 
     public ref bool ShowSelectionBounds
     {
         get
         {
-            if (_ShowSelectionBoundsOffset == -1) _ShowSelectionBoundsOffset = Schema.GetOffset(0x128DCC394A561823);
-            return ref _Handle.AsRef<bool>(_ShowSelectionBoundsOffset);
+            return ref _Handle.AsRef<bool>(_ShowSelectionBoundsOffset.Value);
         }
     }
-    private static nint _ShowSelectionDimensionsOffset = -1;
+    private static readonly LazySchema _ShowSelectionDimensionsOffset = new(0x128DCC393B0E052B);
 
     public ref bool ShowSelectionDimensions
     {
         get
         {
-            if (_ShowSelectionDimensionsOffset == -1) _ShowSelectionDimensionsOffset = Schema.GetOffset(0x128DCC393B0E052B);
-            return ref _Handle.AsRef<bool>(_ShowSelectionDimensionsOffset);
+            return ref _Handle.AsRef<bool>(_ShowSelectionDimensionsOffset.Value);
         }
     }
-    private static nint _ShowSelectedEdgeAnglesOffset = -1;
+    private static readonly LazySchema _ShowSelectedEdgeAnglesOffset = new(0x128DCC3973158B2C);
 
     public ref bool ShowSelectedEdgeAngles
     {
         get
         {
-            if (_ShowSelectedEdgeAnglesOffset == -1) _ShowSelectedEdgeAnglesOffset = Schema.GetOffset(0x128DCC3973158B2C);
-            return ref _Handle.AsRef<bool>(_ShowSelectedEdgeAnglesOffset);
+            return ref _Handle.AsRef<bool>(_ShowSelectedEdgeAnglesOffset.Value);
         }
     }
-    private static nint _ShowTranslationDistanceOffset = -1;
+    private static readonly LazySchema _ShowTranslationDistanceOffset = new(0x128DCC39DBFBD380);
 
     public ref bool ShowTranslationDistance
     {
         get
         {
-            if (_ShowTranslationDistanceOffset == -1) _ShowTranslationDistanceOffset = Schema.GetOffset(0x128DCC39DBFBD380);
-            return ref _Handle.AsRef<bool>(_ShowTranslationDistanceOffset);
+            return ref _Handle.AsRef<bool>(_ShowTranslationDistanceOffset.Value);
         }
     }
-    private static nint _ConvertMeshHardEdgesFromUVBoundariesOffset = -1;
+    private static readonly LazySchema _ConvertMeshHardEdgesFromUVBoundariesOffset = new(0x128DCC39E35CACC3);
 
     public ref bool ConvertMeshHardEdgesFromUVBoundaries
     {
         get
         {
-            if (_ConvertMeshHardEdgesFromUVBoundariesOffset == -1) _ConvertMeshHardEdgesFromUVBoundariesOffset = Schema.GetOffset(0x128DCC39E35CACC3);
-            return ref _Handle.AsRef<bool>(_ConvertMeshHardEdgesFromUVBoundariesOffset);
+            return ref _Handle.AsRef<bool>(_ConvertMeshHardEdgesFromUVBoundariesOffset.Value);
         }
     }
 

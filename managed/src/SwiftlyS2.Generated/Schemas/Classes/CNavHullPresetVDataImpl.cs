@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNavHullPresetVDataImpl : SchemaClass, CNavHullPresetVDat
 {
     public CNavHullPresetVDataImpl(nint handle) : base(handle) { }
 
-    private static nint _NavHullsOffset = -1;
+    private static readonly LazySchema _NavHullsOffset = new(0x9963D667366CCF96);
 
     public ref CUtlVector<CUtlString> NavHulls
     {
         get
         {
-            if (_NavHullsOffset == -1) _NavHullsOffset = Schema.GetOffset(0x9963D667366CCF96);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NavHullsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NavHullsOffset.Value);
         }
     }
 

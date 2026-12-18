@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_ShapeMatchingConstraintImpl : CParticleFunctionConst
 {
     public C_OP_ShapeMatchingConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _ShapeRestorationTimeOffset = -1;
+    private static readonly LazySchema _ShapeRestorationTimeOffset = new(0x4FF42FB6A86E05A9);
 
     public ref float ShapeRestorationTime
     {
         get
         {
-            if (_ShapeRestorationTimeOffset == -1) _ShapeRestorationTimeOffset = Schema.GetOffset(0x4FF42FB6A86E05A9);
-            return ref _Handle.AsRef<float>(_ShapeRestorationTimeOffset);
+            return ref _Handle.AsRef<float>(_ShapeRestorationTimeOffset.Value);
         }
     }
 

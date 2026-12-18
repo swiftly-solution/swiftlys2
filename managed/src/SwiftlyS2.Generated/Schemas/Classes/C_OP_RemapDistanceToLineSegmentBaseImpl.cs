@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
 {
     public C_OP_RemapDistanceToLineSegmentBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _CP0Offset = -1;
+    private static readonly LazySchema _CP0Offset = new(0xD8219F7AD3B1E3E6);
 
     public ref int CP0
     {
         get
         {
-            if (_CP0Offset == -1) _CP0Offset = Schema.GetOffset(0xD8219F7AD3B1E3E6);
-            return ref _Handle.AsRef<int>(_CP0Offset);
+            return ref _Handle.AsRef<int>(_CP0Offset.Value);
         }
     }
-    private static nint _CP1Offset = -1;
+    private static readonly LazySchema _CP1Offset = new(0xD8219F7AD4B1E579);
 
     public ref int CP1
     {
         get
         {
-            if (_CP1Offset == -1) _CP1Offset = Schema.GetOffset(0xD8219F7AD4B1E579);
-            return ref _Handle.AsRef<int>(_CP1Offset);
+            return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static nint _MinInputValueOffset = -1;
+    private static readonly LazySchema _MinInputValueOffset = new(0xD8219F7ABDB4BC64);
 
     public ref float MinInputValue
     {
         get
         {
-            if (_MinInputValueOffset == -1) _MinInputValueOffset = Schema.GetOffset(0xD8219F7ABDB4BC64);
-            return ref _Handle.AsRef<float>(_MinInputValueOffset);
+            return ref _Handle.AsRef<float>(_MinInputValueOffset.Value);
         }
     }
-    private static nint _MaxInputValueOffset = -1;
+    private static readonly LazySchema _MaxInputValueOffset = new(0xD8219F7A3EF75C2A);
 
     public ref float MaxInputValue
     {
         get
         {
-            if (_MaxInputValueOffset == -1) _MaxInputValueOffset = Schema.GetOffset(0xD8219F7A3EF75C2A);
-            return ref _Handle.AsRef<float>(_MaxInputValueOffset);
+            return ref _Handle.AsRef<float>(_MaxInputValueOffset.Value);
         }
     }
-    private static nint _InfiniteLineOffset = -1;
+    private static readonly LazySchema _InfiniteLineOffset = new(0xD8219F7A9C5BC47F);
 
     public ref bool InfiniteLine
     {
         get
         {
-            if (_InfiniteLineOffset == -1) _InfiniteLineOffset = Schema.GetOffset(0xD8219F7A9C5BC47F);
-            return ref _Handle.AsRef<bool>(_InfiniteLineOffset);
+            return ref _Handle.AsRef<bool>(_InfiniteLineOffset.Value);
         }
     }
 

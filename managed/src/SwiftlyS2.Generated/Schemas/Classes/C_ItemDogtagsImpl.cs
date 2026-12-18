@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_ItemDogtagsImpl : C_ItemImpl, C_ItemDogtags
 {
     public C_ItemDogtagsImpl(nint handle) : base(handle) { }
 
-    private static nint _OwningPlayerOffset = -1;
+    private static readonly LazySchema _OwningPlayerOffset = new(0x567409B3258F5D24);
 
     public ref CHandle<C_CSPlayerPawn> OwningPlayer
     {
         get
         {
-            if (_OwningPlayerOffset == -1) _OwningPlayerOffset = Schema.GetOffset(0x567409B3258F5D24);
-            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_OwningPlayerOffset);
+            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_OwningPlayerOffset.Value);
         }
     }
-    private static nint _KillingPlayerOffset = -1;
+    private static readonly LazySchema _KillingPlayerOffset = new(0x567409B34617E6C6);
 
     public ref CHandle<C_CSPlayerPawn> KillingPlayer
     {
         get
         {
-            if (_KillingPlayerOffset == -1) _KillingPlayerOffset = Schema.GetOffset(0x567409B34617E6C6);
-            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_KillingPlayerOffset);
+            return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_KillingPlayerOffset.Value);
         }
     }
 

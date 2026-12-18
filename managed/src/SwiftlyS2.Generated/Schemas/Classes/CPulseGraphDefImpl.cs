@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,166 +17,151 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
 {
     public CPulseGraphDefImpl(nint handle) : base(handle) { }
 
-    private static nint _DomainIdentifierOffset = -1;
+    private static readonly LazySchema _DomainIdentifierOffset = new(0x2A792CD89A57EDFA);
     private SchemaUntypedField? _DomainIdentifierInstance;
 
     public SchemaUntypedField DomainIdentifier
     {
         get
         {
-            if (_DomainIdentifierOffset == -1) _DomainIdentifierOffset = Schema.GetOffset(0x2A792CD89A57EDFA);
             var instance = _DomainIdentifierInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DomainIdentifierOffset);
+            instance.DangerousSetHandle(_Handle + _DomainIdentifierOffset.Value);
             return instance;
         }
     }
-    private static nint _DomainSubTypeOffset = -1;
+    private static readonly LazySchema _DomainSubTypeOffset = new(0x2A792CD83A580FB9);
     private SchemaUntypedField? _DomainSubTypeInstance;
 
     public SchemaUntypedField DomainSubType
     {
         get
         {
-            if (_DomainSubTypeOffset == -1) _DomainSubTypeOffset = Schema.GetOffset(0x2A792CD83A580FB9);
             var instance = _DomainSubTypeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DomainSubTypeOffset);
+            instance.DangerousSetHandle(_Handle + _DomainSubTypeOffset.Value);
             return instance;
         }
     }
-    private static nint _ParentMapNameOffset = -1;
+    private static readonly LazySchema _ParentMapNameOffset = new(0x2A792CD8A9A81AA2);
     private SchemaUntypedField? _ParentMapNameInstance;
 
     public SchemaUntypedField ParentMapName
     {
         get
         {
-            if (_ParentMapNameOffset == -1) _ParentMapNameOffset = Schema.GetOffset(0x2A792CD8A9A81AA2);
             var instance = _ParentMapNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParentMapNameOffset);
+            instance.DangerousSetHandle(_Handle + _ParentMapNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ParentXmlNameOffset = -1;
+    private static readonly LazySchema _ParentXmlNameOffset = new(0x2A792CD80689878D);
     private SchemaUntypedField? _ParentXmlNameInstance;
 
     public SchemaUntypedField ParentXmlName
     {
         get
         {
-            if (_ParentXmlNameOffset == -1) _ParentXmlNameOffset = Schema.GetOffset(0x2A792CD80689878D);
             var instance = _ParentXmlNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParentXmlNameOffset);
+            instance.DangerousSetHandle(_Handle + _ParentXmlNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ChunksOffset = -1;
+    private static readonly LazySchema _ChunksOffset = new(0x2A792CD8CCAED623);
 
     public ref CUtlVector<PointerTo<CPulse_Chunk>> Chunks
     {
         get
         {
-            if (_ChunksOffset == -1) _ChunksOffset = Schema.GetOffset(0x2A792CD8CCAED623);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_Chunk>>>(_ChunksOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_Chunk>>>(_ChunksOffset.Value);
         }
     }
-    private static nint _CellsOffset = -1;
+    private static readonly LazySchema _CellsOffset = new(0x2A792CD8739C8132);
 
     public ref CUtlVector<PointerTo<CPulseCell_Base>> Cells
     {
         get
         {
-            if (_CellsOffset == -1) _CellsOffset = Schema.GetOffset(0x2A792CD8739C8132);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulseCell_Base>>>(_CellsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulseCell_Base>>>(_CellsOffset.Value);
         }
     }
-    private static nint _VarsOffset = -1;
+    private static readonly LazySchema _VarsOffset = new(0x2A792CD8845ACC37);
 
     public ref CUtlVector<CPulse_Variable> Vars
     {
         get
         {
-            if (_VarsOffset == -1) _VarsOffset = Schema.GetOffset(0x2A792CD8845ACC37);
-            return ref _Handle.AsRef<CUtlVector<CPulse_Variable>>(_VarsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_Variable>>(_VarsOffset.Value);
         }
     }
-    private static nint _TempVarBanksOffset = -1;
+    private static readonly LazySchema _TempVarBanksOffset = new(0x2A792CD8D2759DC3);
 
     public ref CUtlVector<PointerTo<CPulse_TempVarBankDefinition>> TempVarBanks
     {
         get
         {
-            if (_TempVarBanksOffset == -1) _TempVarBanksOffset = Schema.GetOffset(0x2A792CD8D2759DC3);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_TempVarBankDefinition>>>(_TempVarBanksOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_TempVarBankDefinition>>>(_TempVarBanksOffset.Value);
         }
     }
-    private static nint _PublicOutputsOffset = -1;
+    private static readonly LazySchema _PublicOutputsOffset = new(0x2A792CD8F0A9E7DA);
 
     public ref CUtlVector<CPulse_PublicOutput> PublicOutputs
     {
         get
         {
-            if (_PublicOutputsOffset == -1) _PublicOutputsOffset = Schema.GetOffset(0x2A792CD8F0A9E7DA);
-            return ref _Handle.AsRef<CUtlVector<CPulse_PublicOutput>>(_PublicOutputsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_PublicOutput>>(_PublicOutputsOffset.Value);
         }
     }
-    private static nint _InvokeBindingsOffset = -1;
+    private static readonly LazySchema _InvokeBindingsOffset = new(0x2A792CD8828E222B);
 
     public ref CUtlVector<PointerTo<CPulse_InvokeBinding>> InvokeBindings
     {
         get
         {
-            if (_InvokeBindingsOffset == -1) _InvokeBindingsOffset = Schema.GetOffset(0x2A792CD8828E222B);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_InvokeBinding>>>(_InvokeBindingsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_InvokeBinding>>>(_InvokeBindingsOffset.Value);
         }
     }
-    private static nint _CallInfosOffset = -1;
+    private static readonly LazySchema _CallInfosOffset = new(0x2A792CD8EBB65CE6);
 
     public ref CUtlVector<PointerTo<CPulse_CallInfo>> CallInfos
     {
         get
         {
-            if (_CallInfosOffset == -1) _CallInfosOffset = Schema.GetOffset(0x2A792CD8EBB65CE6);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_CallInfo>>>(_CallInfosOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_CallInfo>>>(_CallInfosOffset.Value);
         }
     }
-    private static nint _ConstantsOffset = -1;
+    private static readonly LazySchema _ConstantsOffset = new(0x2A792CD83ACB72E2);
 
     public ref CUtlVector<CPulse_Constant> Constants
     {
         get
         {
-            if (_ConstantsOffset == -1) _ConstantsOffset = Schema.GetOffset(0x2A792CD83ACB72E2);
-            return ref _Handle.AsRef<CUtlVector<CPulse_Constant>>(_ConstantsOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_Constant>>(_ConstantsOffset.Value);
         }
     }
-    private static nint _DomainValuesOffset = -1;
+    private static readonly LazySchema _DomainValuesOffset = new(0x2A792CD8AA783E57);
 
     public ref CUtlVector<CPulse_DomainValue> DomainValues
     {
         get
         {
-            if (_DomainValuesOffset == -1) _DomainValuesOffset = Schema.GetOffset(0x2A792CD8AA783E57);
-            return ref _Handle.AsRef<CUtlVector<CPulse_DomainValue>>(_DomainValuesOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_DomainValue>>(_DomainValuesOffset.Value);
         }
     }
-    private static nint _BlackboardReferencesOffset = -1;
+    private static readonly LazySchema _BlackboardReferencesOffset = new(0x2A792CD8AC9DF456);
 
     public ref CUtlVector<CPulse_BlackboardReference> BlackboardReferences
     {
         get
         {
-            if (_BlackboardReferencesOffset == -1) _BlackboardReferencesOffset = Schema.GetOffset(0x2A792CD8AC9DF456);
-            return ref _Handle.AsRef<CUtlVector<CPulse_BlackboardReference>>(_BlackboardReferencesOffset);
+            return ref _Handle.AsRef<CUtlVector<CPulse_BlackboardReference>>(_BlackboardReferencesOffset.Value);
         }
     }
-    private static nint _OutputConnectionsOffset = -1;
+    private static readonly LazySchema _OutputConnectionsOffset = new(0x2A792CD843CD6C85);
 
     public ref CUtlVector<PointerTo<CPulse_OutputConnection>> OutputConnections
     {
         get
         {
-            if (_OutputConnectionsOffset == -1) _OutputConnectionsOffset = Schema.GetOffset(0x2A792CD843CD6C85);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_OutputConnection>>>(_OutputConnectionsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_OutputConnection>>>(_OutputConnectionsOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class C_ItemImpl : C_EconEntityImpl, C_Item
 {
     public C_ItemImpl(nint handle) : base(handle) { }
 
-    private static nint _ReticleHintTextNameOffset = -1;
+    private static readonly LazySchema _ReticleHintTextNameOffset = new(0xFC218C3092CED5CC);
 
     public string ReticleHintTextName
     {
         get
         {
-            if (_ReticleHintTextNameOffset == -1) _ReticleHintTextNameOffset = Schema.GetOffset(0xFC218C3092CED5CC);
-            return Schema.GetString(_Handle + _ReticleHintTextNameOffset);
+            return Schema.GetString(_Handle + _ReticleHintTextNameOffset.Value);
         }
         set
         {
-            if (_ReticleHintTextNameOffset == -1) _ReticleHintTextNameOffset = Schema.GetOffset(0xFC218C3092CED5CC);
-            Schema.SetFixedString(_Handle, _ReticleHintTextNameOffset, value, 256);
+            Schema.SetFixedString(_Handle, _ReticleHintTextNameOffset.Value, value, 256);
         }
     }
 

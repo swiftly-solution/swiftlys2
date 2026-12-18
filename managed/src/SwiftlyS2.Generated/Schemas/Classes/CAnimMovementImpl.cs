@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
 {
     public CAnimMovementImpl(nint handle) : base(handle) { }
 
-    private static nint _EndframeOffset = -1;
+    private static readonly LazySchema _EndframeOffset = new(0xF78C2AA2BD8E2D9B);
 
     public ref int Endframe
     {
         get
         {
-            if (_EndframeOffset == -1) _EndframeOffset = Schema.GetOffset(0xF78C2AA2BD8E2D9B);
-            return ref _Handle.AsRef<int>(_EndframeOffset);
+            return ref _Handle.AsRef<int>(_EndframeOffset.Value);
         }
     }
-    private static nint _MotionflagsOffset = -1;
+    private static readonly LazySchema _MotionflagsOffset = new(0xF78C2AA22261973E);
 
     public ref int Motionflags
     {
         get
         {
-            if (_MotionflagsOffset == -1) _MotionflagsOffset = Schema.GetOffset(0xF78C2AA22261973E);
-            return ref _Handle.AsRef<int>(_MotionflagsOffset);
+            return ref _Handle.AsRef<int>(_MotionflagsOffset.Value);
         }
     }
-    private static nint _V0Offset = -1;
+    private static readonly LazySchema _V0Offset = new(0xF78C2AA2954A47FB);
 
     public ref float V0
     {
         get
         {
-            if (_V0Offset == -1) _V0Offset = Schema.GetOffset(0xF78C2AA2954A47FB);
-            return ref _Handle.AsRef<float>(_V0Offset);
+            return ref _Handle.AsRef<float>(_V0Offset.Value);
         }
     }
-    private static nint _V1Offset = -1;
+    private static readonly LazySchema _V1Offset = new(0xF78C2AA2944A4668);
 
     public ref float V1
     {
         get
         {
-            if (_V1Offset == -1) _V1Offset = Schema.GetOffset(0xF78C2AA2944A4668);
-            return ref _Handle.AsRef<float>(_V1Offset);
+            return ref _Handle.AsRef<float>(_V1Offset.Value);
         }
     }
-    private static nint _AngleOffset = -1;
+    private static readonly LazySchema _AngleOffset = new(0xF78C2AA2AD544418);
 
     public ref float Angle
     {
         get
         {
-            if (_AngleOffset == -1) _AngleOffset = Schema.GetOffset(0xF78C2AA2AD544418);
-            return ref _Handle.AsRef<float>(_AngleOffset);
+            return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static nint _VectorOffset = -1;
+    private static readonly LazySchema _VectorOffset = new(0xF78C2AA28F89E802);
 
     public ref Vector Vector
     {
         get
         {
-            if (_VectorOffset == -1) _VectorOffset = Schema.GetOffset(0xF78C2AA28F89E802);
-            return ref _Handle.AsRef<Vector>(_VectorOffset);
+            return ref _Handle.AsRef<Vector>(_VectorOffset.Value);
         }
     }
-    private static nint _PositionOffset = -1;
+    private static readonly LazySchema _PositionOffset = new(0xF78C2AA2934F4E0A);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0xF78C2AA2934F4E0A);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
 

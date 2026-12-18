@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPulseCell_PlaySequenceImpl : CPulseCell_BaseYieldingInfl
 {
     public CPulseCell_PlaySequenceImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceNameOffset = -1;
+    private static readonly LazySchema _SequenceNameOffset = new(0xE313765BA270F66B);
 
     public string SequenceName
     {
         get
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0xE313765BA270F66B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SequenceNameOffset.Value));
         }
         set
         {
-            if (_SequenceNameOffset == -1) _SequenceNameOffset = Schema.GetOffset(0xE313765BA270F66B);
-            Schema.SetCUtlString(_Handle, _SequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static nint _PulseAnimEventsOffset = -1;
+    private static readonly LazySchema _PulseAnimEventsOffset = new(0xE313765B10F0A082);
     private PulseNodeDynamicOutflows_tImpl? _PulseAnimEventsInstance;
 
     public PulseNodeDynamicOutflows_t PulseAnimEvents
     {
         get
         {
-            if (_PulseAnimEventsOffset == -1) _PulseAnimEventsOffset = Schema.GetOffset(0xE313765B10F0A082);
             var instance = _PulseAnimEventsInstance ??= new PulseNodeDynamicOutflows_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PulseAnimEventsOffset);
+            instance.DangerousSetHandle(_Handle + _PulseAnimEventsOffset.Value);
             return instance;
         }
     }
-    private static nint _OnFinishedOffset = -1;
+    private static readonly LazySchema _OnFinishedOffset = new(0xE313765B8D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished
     {
         get
         {
-            if (_OnFinishedOffset == -1) _OnFinishedOffset = Schema.GetOffset(0xE313765B8D903E5E);
             var instance = _OnFinishedInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _OnFinishedOffset);
+            instance.DangerousSetHandle(_Handle + _OnFinishedOffset.Value);
             return instance;
         }
     }

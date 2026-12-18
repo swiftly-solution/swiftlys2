@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
 {
     public CNmFloatSwitchNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _SwitchValueNodeIdxOffset = -1;
+    private static readonly LazySchema _SwitchValueNodeIdxOffset = new(0x6D97CCCD7FBD7561);
 
     public ref short SwitchValueNodeIdx
     {
         get
         {
-            if (_SwitchValueNodeIdxOffset == -1) _SwitchValueNodeIdxOffset = Schema.GetOffset(0x6D97CCCD7FBD7561);
-            return ref _Handle.AsRef<short>(_SwitchValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_SwitchValueNodeIdxOffset.Value);
         }
     }
-    private static nint _TrueValueNodeIdxOffset = -1;
+    private static readonly LazySchema _TrueValueNodeIdxOffset = new(0x6D97CCCDFDE74365);
 
     public ref short TrueValueNodeIdx
     {
         get
         {
-            if (_TrueValueNodeIdxOffset == -1) _TrueValueNodeIdxOffset = Schema.GetOffset(0x6D97CCCDFDE74365);
-            return ref _Handle.AsRef<short>(_TrueValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TrueValueNodeIdxOffset.Value);
         }
     }
-    private static nint _FalseValueNodeIdxOffset = -1;
+    private static readonly LazySchema _FalseValueNodeIdxOffset = new(0x6D97CCCD8DBA2C78);
 
     public ref short FalseValueNodeIdx
     {
         get
         {
-            if (_FalseValueNodeIdxOffset == -1) _FalseValueNodeIdxOffset = Schema.GetOffset(0x6D97CCCD8DBA2C78);
-            return ref _Handle.AsRef<short>(_FalseValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_FalseValueNodeIdxOffset.Value);
         }
     }
-    private static nint _FalseValueOffset = -1;
+    private static readonly LazySchema _FalseValueOffset = new(0x6D97CCCD5C87DE2F);
 
     public ref float FalseValue
     {
         get
         {
-            if (_FalseValueOffset == -1) _FalseValueOffset = Schema.GetOffset(0x6D97CCCD5C87DE2F);
-            return ref _Handle.AsRef<float>(_FalseValueOffset);
+            return ref _Handle.AsRef<float>(_FalseValueOffset.Value);
         }
     }
-    private static nint _TrueValueOffset = -1;
+    private static readonly LazySchema _TrueValueOffset = new(0x6D97CCCD28CBA8A0);
 
     public ref float TrueValue
     {
         get
         {
-            if (_TrueValueOffset == -1) _TrueValueOffset = Schema.GetOffset(0x6D97CCCD28CBA8A0);
-            return ref _Handle.AsRef<float>(_TrueValueOffset);
+            return ref _Handle.AsRef<float>(_TrueValueOffset.Value);
         }
     }
 

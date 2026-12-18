@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CPulseServerCursorImpl : CPulseExecCursorImpl, CPulseServ
 {
     public CPulseServerCursorImpl(nint handle) : base(handle) { }
 
-    private static nint _ActivatorOffset = -1;
+    private static readonly LazySchema _ActivatorOffset = new(0x4FFA7BD2AB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
         get
         {
-            if (_ActivatorOffset == -1) _ActivatorOffset = Schema.GetOffset(0x4FFA7BD2AB093BB2);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static nint _CallerOffset = -1;
+    private static readonly LazySchema _CallerOffset = new(0x4FFA7BD23F9735FC);
 
     public ref CHandle<CBaseEntity> Caller
     {
         get
         {
-            if (_CallerOffset == -1) _CallerOffset = Schema.GetOffset(0x4FFA7BD23F9735FC);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CallerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CallerOffset.Value);
         }
     }
 

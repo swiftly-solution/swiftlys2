@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,80 +17,73 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
 {
     public CMotionGraphImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamSpansOffset = -1;
+    private static readonly LazySchema _ParamSpansOffset = new(0xA24822FCDAC91553);
     private CParamSpanUpdaterImpl? _ParamSpansInstance;
 
     public CParamSpanUpdater ParamSpans
     {
         get
         {
-            if (_ParamSpansOffset == -1) _ParamSpansOffset = Schema.GetOffset(0xA24822FCDAC91553);
             var instance = _ParamSpansInstance ??= new CParamSpanUpdaterImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamSpansOffset);
+            instance.DangerousSetHandle(_Handle + _ParamSpansOffset.Value);
             return instance;
         }
     }
-    private static nint _TagsOffset = -1;
+    private static readonly LazySchema _TagsOffset = new(0xA24822FCB46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
         get
         {
-            if (_TagsOffset == -1) _TagsOffset = Schema.GetOffset(0xA24822FCB46C8540);
-            return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset);
+            return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
-    private static nint _RootNodeOffset = -1;
+    private static readonly LazySchema _RootNodeOffset = new(0xA24822FC8BB07023);
     private SchemaUntypedField? _RootNodeInstance;
 
     public SchemaUntypedField RootNode
     {
         get
         {
-            if (_RootNodeOffset == -1) _RootNodeOffset = Schema.GetOffset(0xA24822FC8BB07023);
             var instance = _RootNodeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RootNodeOffset);
+            instance.DangerousSetHandle(_Handle + _RootNodeOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterCountOffset = -1;
+    private static readonly LazySchema _ParameterCountOffset = new(0xA24822FC3B0EE24B);
 
     public ref int ParameterCount
     {
         get
         {
-            if (_ParameterCountOffset == -1) _ParameterCountOffset = Schema.GetOffset(0xA24822FC3B0EE24B);
-            return ref _Handle.AsRef<int>(_ParameterCountOffset);
+            return ref _Handle.AsRef<int>(_ParameterCountOffset.Value);
         }
     }
-    private static nint _ConfigStartIndexOffset = -1;
+    private static readonly LazySchema _ConfigStartIndexOffset = new(0xA24822FCEB4B0D77);
 
     public ref int ConfigStartIndex
     {
         get
         {
-            if (_ConfigStartIndexOffset == -1) _ConfigStartIndexOffset = Schema.GetOffset(0xA24822FCEB4B0D77);
-            return ref _Handle.AsRef<int>(_ConfigStartIndexOffset);
+            return ref _Handle.AsRef<int>(_ConfigStartIndexOffset.Value);
         }
     }
-    private static nint _ConfigCountOffset = -1;
+    private static readonly LazySchema _ConfigCountOffset = new(0xA24822FC16549AD2);
 
     public ref int ConfigCount
     {
         get
         {
-            if (_ConfigCountOffset == -1) _ConfigCountOffset = Schema.GetOffset(0xA24822FC16549AD2);
-            return ref _Handle.AsRef<int>(_ConfigCountOffset);
+            return ref _Handle.AsRef<int>(_ConfigCountOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0xA24822FCC668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0xA24822FCC668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
 

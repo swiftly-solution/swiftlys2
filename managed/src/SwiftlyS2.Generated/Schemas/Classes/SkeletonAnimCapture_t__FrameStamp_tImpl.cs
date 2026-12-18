@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
 {
     public SkeletonAnimCapture_t__FrameStamp_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TimeOffset = -1;
+    private static readonly LazySchema _TimeOffset = new(0x4ECAEB4FC957229E);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0x4ECAEB4FC957229E);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static nint _EntitySimTimeOffset = -1;
+    private static readonly LazySchema _EntitySimTimeOffset = new(0x4ECAEB4FAE2BAB2E);
 
     public ref float EntitySimTime
     {
         get
         {
-            if (_EntitySimTimeOffset == -1) _EntitySimTimeOffset = Schema.GetOffset(0x4ECAEB4FAE2BAB2E);
-            return ref _Handle.AsRef<float>(_EntitySimTimeOffset);
+            return ref _Handle.AsRef<float>(_EntitySimTimeOffset.Value);
         }
     }
-    private static nint _TeleportTickOffset = -1;
+    private static readonly LazySchema _TeleportTickOffset = new(0x4ECAEB4F7068242B);
 
     public ref bool TeleportTick
     {
         get
         {
-            if (_TeleportTickOffset == -1) _TeleportTickOffset = Schema.GetOffset(0x4ECAEB4F7068242B);
-            return ref _Handle.AsRef<bool>(_TeleportTickOffset);
+            return ref _Handle.AsRef<bool>(_TeleportTickOffset.Value);
         }
     }
-    private static nint _PredictedOffset = -1;
+    private static readonly LazySchema _PredictedOffset = new(0x4ECAEB4F419B6D9B);
 
     public ref bool Predicted
     {
         get
         {
-            if (_PredictedOffset == -1) _PredictedOffset = Schema.GetOffset(0x4ECAEB4F419B6D9B);
-            return ref _Handle.AsRef<bool>(_PredictedOffset);
+            return ref _Handle.AsRef<bool>(_PredictedOffset.Value);
         }
     }
-    private static nint _CurTimeOffset = -1;
+    private static readonly LazySchema _CurTimeOffset = new(0x4ECAEB4F08036F9A);
 
     public ref float CurTime
     {
         get
         {
-            if (_CurTimeOffset == -1) _CurTimeOffset = Schema.GetOffset(0x4ECAEB4F08036F9A);
-            return ref _Handle.AsRef<float>(_CurTimeOffset);
+            return ref _Handle.AsRef<float>(_CurTimeOffset.Value);
         }
     }
-    private static nint _RealTimeOffset = -1;
+    private static readonly LazySchema _RealTimeOffset = new(0x4ECAEB4F1168EC02);
 
     public ref float RealTime
     {
         get
         {
-            if (_RealTimeOffset == -1) _RealTimeOffset = Schema.GetOffset(0x4ECAEB4F1168EC02);
-            return ref _Handle.AsRef<float>(_RealTimeOffset);
+            return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static nint _FrameCountOffset = -1;
+    private static readonly LazySchema _FrameCountOffset = new(0x4ECAEB4F1DBCD049);
 
     public ref int FrameCount
     {
         get
         {
-            if (_FrameCountOffset == -1) _FrameCountOffset = Schema.GetOffset(0x4ECAEB4F1DBCD049);
-            return ref _Handle.AsRef<int>(_FrameCountOffset);
+            return ref _Handle.AsRef<int>(_FrameCountOffset.Value);
         }
     }
-    private static nint _TickCountOffset = -1;
+    private static readonly LazySchema _TickCountOffset = new(0x4ECAEB4FE25E6B27);
 
     public ref int TickCount
     {
         get
         {
-            if (_TickCountOffset == -1) _TickCountOffset = Schema.GetOffset(0x4ECAEB4FE25E6B27);
-            return ref _Handle.AsRef<int>(_TickCountOffset);
+            return ref _Handle.AsRef<int>(_TickCountOffset.Value);
         }
     }
 

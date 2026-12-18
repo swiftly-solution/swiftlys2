@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CCycleBaseImpl : SchemaClass, CCycleBase
 {
     public CCycleBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _CycleOffset = -1;
+    private static readonly LazySchema _CycleOffset = new(0x8FBE16990C77829F);
 
     public ref float Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x8FBE16990C77829F);
-            return ref _Handle.AsRef<float>(_CycleOffset);
+            return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
 

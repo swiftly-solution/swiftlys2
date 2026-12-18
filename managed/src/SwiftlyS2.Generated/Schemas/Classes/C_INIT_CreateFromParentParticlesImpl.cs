@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
 {
     public C_INIT_CreateFromParentParticlesImpl(nint handle) : base(handle) { }
 
-    private static nint _VelocityScaleOffset = -1;
+    private static readonly LazySchema _VelocityScaleOffset = new(0x4AEA47CDE161DDAA);
 
     public ref float VelocityScale
     {
         get
         {
-            if (_VelocityScaleOffset == -1) _VelocityScaleOffset = Schema.GetOffset(0x4AEA47CDE161DDAA);
-            return ref _Handle.AsRef<float>(_VelocityScaleOffset);
+            return ref _Handle.AsRef<float>(_VelocityScaleOffset.Value);
         }
     }
-    private static nint _IncrementOffset = -1;
+    private static readonly LazySchema _IncrementOffset = new(0x4AEA47CDB3721674);
 
     public ref float Increment
     {
         get
         {
-            if (_IncrementOffset == -1) _IncrementOffset = Schema.GetOffset(0x4AEA47CDB3721674);
-            return ref _Handle.AsRef<float>(_IncrementOffset);
+            return ref _Handle.AsRef<float>(_IncrementOffset.Value);
         }
     }
-    private static nint _RandomDistributionOffset = -1;
+    private static readonly LazySchema _RandomDistributionOffset = new(0x4AEA47CD830F6B38);
 
     public ref bool RandomDistribution
     {
         get
         {
-            if (_RandomDistributionOffset == -1) _RandomDistributionOffset = Schema.GetOffset(0x4AEA47CD830F6B38);
-            return ref _Handle.AsRef<bool>(_RandomDistributionOffset);
+            return ref _Handle.AsRef<bool>(_RandomDistributionOffset.Value);
         }
     }
-    private static nint _RandomSeedOffset = -1;
+    private static readonly LazySchema _RandomSeedOffset = new(0x4AEA47CD6388F067);
 
     public ref int RandomSeed
     {
         get
         {
-            if (_RandomSeedOffset == -1) _RandomSeedOffset = Schema.GetOffset(0x4AEA47CD6388F067);
-            return ref _Handle.AsRef<int>(_RandomSeedOffset);
+            return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static nint _SubFrameOffset = -1;
+    private static readonly LazySchema _SubFrameOffset = new(0x4AEA47CD1BAEEAF6);
 
     public ref bool SubFrame
     {
         get
         {
-            if (_SubFrameOffset == -1) _SubFrameOffset = Schema.GetOffset(0x4AEA47CD1BAEEAF6);
-            return ref _Handle.AsRef<bool>(_SubFrameOffset);
+            return ref _Handle.AsRef<bool>(_SubFrameOffset.Value);
         }
     }
-    private static nint _SetRopeSegmentIDOffset = -1;
+    private static readonly LazySchema _SetRopeSegmentIDOffset = new(0x4AEA47CDAEFC2399);
 
     public ref bool SetRopeSegmentID
     {
         get
         {
-            if (_SetRopeSegmentIDOffset == -1) _SetRopeSegmentIDOffset = Schema.GetOffset(0x4AEA47CDAEFC2399);
-            return ref _Handle.AsRef<bool>(_SetRopeSegmentIDOffset);
+            return ref _Handle.AsRef<bool>(_SetRopeSegmentIDOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,63 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
 {
     public C_OP_MovementMoveAlongSkinnedCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0xBF34A6C93F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0xBF34A6C93F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _SnapshotControlPointNumberOffset = -1;
+    private static readonly LazySchema _SnapshotControlPointNumberOffset = new(0xBF34A6C929D3EEDD);
 
     public ref int SnapshotControlPointNumber
     {
         get
         {
-            if (_SnapshotControlPointNumberOffset == -1) _SnapshotControlPointNumberOffset = Schema.GetOffset(0xBF34A6C929D3EEDD);
-            return ref _Handle.AsRef<int>(_SnapshotControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_SnapshotControlPointNumberOffset.Value);
         }
     }
-    private static nint _SetNormalOffset = -1;
+    private static readonly LazySchema _SetNormalOffset = new(0xBF34A6C9542722AC);
 
     public ref bool SetNormal
     {
         get
         {
-            if (_SetNormalOffset == -1) _SetNormalOffset = Schema.GetOffset(0xBF34A6C9542722AC);
-            return ref _Handle.AsRef<bool>(_SetNormalOffset);
+            return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static nint _SetRadiusOffset = -1;
+    private static readonly LazySchema _SetRadiusOffset = new(0xBF34A6C9918808D1);
 
     public ref bool SetRadius
     {
         get
         {
-            if (_SetRadiusOffset == -1) _SetRadiusOffset = Schema.GetOffset(0xBF34A6C9918808D1);
-            return ref _Handle.AsRef<bool>(_SetRadiusOffset);
+            return ref _Handle.AsRef<bool>(_SetRadiusOffset.Value);
         }
     }
-    private static nint _InterpolationOffset = -1;
+    private static readonly LazySchema _InterpolationOffset = new(0xBF34A6C9CF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
     {
         get
         {
-            if (_InterpolationOffset == -1) _InterpolationOffset = Schema.GetOffset(0xBF34A6C9CF55B987);
             var instance = _InterpolationInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InterpolationOffset);
+            instance.DangerousSetHandle(_Handle + _InterpolationOffset.Value);
             return instance;
         }
     }
-    private static nint _TValueOffset = -1;
+    private static readonly LazySchema _TValueOffset = new(0xBF34A6C9B4CE908E);
     private CPerParticleFloatInputImpl? _TValueInstance;
 
     public CPerParticleFloatInput TValue
     {
         get
         {
-            if (_TValueOffset == -1) _TValueOffset = Schema.GetOffset(0xBF34A6C9B4CE908E);
             var instance = _TValueInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TValueOffset);
+            instance.DangerousSetHandle(_Handle + _TValueOffset.Value);
             return instance;
         }
     }

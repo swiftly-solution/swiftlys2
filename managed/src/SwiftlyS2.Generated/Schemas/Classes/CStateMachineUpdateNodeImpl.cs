@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class CStateMachineUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CS
 {
     public CStateMachineUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _StateMachineOffset = -1;
+    private static readonly LazySchema _StateMachineOffset = new(0xE2E7B91DBB7EEF2F);
     private CAnimStateMachineUpdaterImpl? _StateMachineInstance;
 
     public CAnimStateMachineUpdater StateMachine
     {
         get
         {
-            if (_StateMachineOffset == -1) _StateMachineOffset = Schema.GetOffset(0xE2E7B91DBB7EEF2F);
             var instance = _StateMachineInstance ??= new CAnimStateMachineUpdaterImpl(0);
-            instance.DangerousSetHandle(_Handle + _StateMachineOffset);
+            instance.DangerousSetHandle(_Handle + _StateMachineOffset.Value);
             return instance;
         }
     }
-    private static nint _StateDataOffset = -1;
+    private static readonly LazySchema _StateDataOffset = new(0xE2E7B91D765EA6D6);
 
     public ref CUtlVector<CStateNodeStateData> StateData
     {
         get
         {
-            if (_StateDataOffset == -1) _StateDataOffset = Schema.GetOffset(0xE2E7B91D765EA6D6);
-            return ref _Handle.AsRef<CUtlVector<CStateNodeStateData>>(_StateDataOffset);
+            return ref _Handle.AsRef<CUtlVector<CStateNodeStateData>>(_StateDataOffset.Value);
         }
     }
-    private static nint _TransitionDataOffset = -1;
+    private static readonly LazySchema _TransitionDataOffset = new(0xE2E7B91D730EEA72);
 
     public ref CUtlVector<CStateNodeTransitionData> TransitionData
     {
         get
         {
-            if (_TransitionDataOffset == -1) _TransitionDataOffset = Schema.GetOffset(0xE2E7B91D730EEA72);
-            return ref _Handle.AsRef<CUtlVector<CStateNodeTransitionData>>(_TransitionDataOffset);
+            return ref _Handle.AsRef<CUtlVector<CStateNodeTransitionData>>(_TransitionDataOffset.Value);
         }
     }
-    private static nint _BlockWaningTagsOffset = -1;
+    private static readonly LazySchema _BlockWaningTagsOffset = new(0xE2E7B91DB6999F75);
 
     public ref bool BlockWaningTags
     {
         get
         {
-            if (_BlockWaningTagsOffset == -1) _BlockWaningTagsOffset = Schema.GetOffset(0xE2E7B91DB6999F75);
-            return ref _Handle.AsRef<bool>(_BlockWaningTagsOffset);
+            return ref _Handle.AsRef<bool>(_BlockWaningTagsOffset.Value);
         }
     }
-    private static nint _LockStateWhenWaningOffset = -1;
+    private static readonly LazySchema _LockStateWhenWaningOffset = new(0xE2E7B91D105A8C95);
 
     public ref bool LockStateWhenWaning
     {
         get
         {
-            if (_LockStateWhenWaningOffset == -1) _LockStateWhenWaningOffset = Schema.GetOffset(0xE2E7B91D105A8C95);
-            return ref _Handle.AsRef<bool>(_LockStateWhenWaningOffset);
+            return ref _Handle.AsRef<bool>(_LockStateWhenWaningOffset.Value);
         }
     }
-    private static nint _ResetWhenActivatedOffset = -1;
+    private static readonly LazySchema _ResetWhenActivatedOffset = new(0xE2E7B91DE7055CF7);
 
     public ref bool ResetWhenActivated
     {
         get
         {
-            if (_ResetWhenActivatedOffset == -1) _ResetWhenActivatedOffset = Schema.GetOffset(0xE2E7B91DE7055CF7);
-            return ref _Handle.AsRef<bool>(_ResetWhenActivatedOffset);
+            return ref _Handle.AsRef<bool>(_ResetWhenActivatedOffset.Value);
         }
     }
 

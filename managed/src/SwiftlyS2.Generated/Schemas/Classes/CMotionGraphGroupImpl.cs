@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,54 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
 {
     public CMotionGraphGroupImpl(nint handle) : base(handle) { }
 
-    private static nint _SearchDBOffset = -1;
+    private static readonly LazySchema _SearchDBOffset = new(0x34D64AAF5662226F);
     private CMotionSearchDBImpl? _SearchDBInstance;
 
     public CMotionSearchDB SearchDB
     {
         get
         {
-            if (_SearchDBOffset == -1) _SearchDBOffset = Schema.GetOffset(0x34D64AAF5662226F);
             var instance = _SearchDBInstance ??= new CMotionSearchDBImpl(0);
-            instance.DangerousSetHandle(_Handle + _SearchDBOffset);
+            instance.DangerousSetHandle(_Handle + _SearchDBOffset.Value);
             return instance;
         }
     }
-    private static nint _MotionGraphsOffset = -1;
+    private static readonly LazySchema _MotionGraphsOffset = new(0x34D64AAFE9CB46D2);
 
     public ref CUtlVector<SchemaUntypedField> MotionGraphs
     {
         get
         {
-            if (_MotionGraphsOffset == -1) _MotionGraphsOffset = Schema.GetOffset(0x34D64AAFE9CB46D2);
-            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionGraphsOffset);
+            return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionGraphsOffset.Value);
         }
     }
-    private static nint _MotionGraphConfigsOffset = -1;
+    private static readonly LazySchema _MotionGraphConfigsOffset = new(0x34D64AAF8D9A544C);
 
     public ref CUtlVector<CMotionGraphConfig> MotionGraphConfigs
     {
         get
         {
-            if (_MotionGraphConfigsOffset == -1) _MotionGraphConfigsOffset = Schema.GetOffset(0x34D64AAF8D9A544C);
-            return ref _Handle.AsRef<CUtlVector<CMotionGraphConfig>>(_MotionGraphConfigsOffset);
+            return ref _Handle.AsRef<CUtlVector<CMotionGraphConfig>>(_MotionGraphConfigsOffset.Value);
         }
     }
-    private static nint _SampleToConfigOffset = -1;
+    private static readonly LazySchema _SampleToConfigOffset = new(0x34D64AAF85EC9B7C);
 
     public ref CUtlVector<int> SampleToConfig
     {
         get
         {
-            if (_SampleToConfigOffset == -1) _SampleToConfigOffset = Schema.GetOffset(0x34D64AAF85EC9B7C);
-            return ref _Handle.AsRef<CUtlVector<int>>(_SampleToConfigOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_SampleToConfigOffset.Value);
         }
     }
-    private static nint _IsActiveScriptOffset = -1;
+    private static readonly LazySchema _IsActiveScriptOffset = new(0x34D64AAFF2DBEC2A);
     private AnimScriptHandleImpl? _IsActiveScriptInstance;
 
     public AnimScriptHandle IsActiveScript
     {
         get
         {
-            if (_IsActiveScriptOffset == -1) _IsActiveScriptOffset = Schema.GetOffset(0x34D64AAFF2DBEC2A);
             var instance = _IsActiveScriptInstance ??= new AnimScriptHandleImpl(0);
-            instance.DangerousSetHandle(_Handle + _IsActiveScriptOffset);
+            instance.DangerousSetHandle(_Handle + _IsActiveScriptOffset.Value);
             return instance;
         }
     }

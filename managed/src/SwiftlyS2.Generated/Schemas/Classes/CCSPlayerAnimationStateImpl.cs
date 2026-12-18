@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,173 +17,157 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
 {
     public CCSPlayerAnimationStateImpl(nint handle) : base(handle) { }
 
-    private static nint _CurrentMoveTypeOffset = -1;
+    private static readonly LazySchema _CurrentMoveTypeOffset = new(0x61E9023E76DDFB0F);
 
     public ref CCSPlayerAnimationState__MoveType_t CurrentMoveType
     {
         get
         {
-            if (_CurrentMoveTypeOffset == -1) _CurrentMoveTypeOffset = Schema.GetOffset(0x61E9023E76DDFB0F);
-            return ref _Handle.AsRef<CCSPlayerAnimationState__MoveType_t>(_CurrentMoveTypeOffset);
+            return ref _Handle.AsRef<CCSPlayerAnimationState__MoveType_t>(_CurrentMoveTypeOffset.Value);
         }
     }
-    private static nint _GroundMoveStateOffset = -1;
+    private static readonly LazySchema _GroundMoveStateOffset = new(0x61E9023EB6FF548C);
 
     public ref CCSPlayerAnimationState__GroundMoveState_t GroundMoveState
     {
         get
         {
-            if (_GroundMoveStateOffset == -1) _GroundMoveStateOffset = Schema.GetOffset(0x61E9023EB6FF548C);
-            return ref _Handle.AsRef<CCSPlayerAnimationState__GroundMoveState_t>(_GroundMoveStateOffset);
+            return ref _Handle.AsRef<CCSPlayerAnimationState__GroundMoveState_t>(_GroundMoveStateOffset.Value);
         }
     }
-    private static nint _GroundActionDirectionOffset = -1;
+    private static readonly LazySchema _GroundActionDirectionOffset = new(0x61E9023E3B647D35);
 
     public ref CCSPlayerAnimationState__Direction_t GroundActionDirection
     {
         get
         {
-            if (_GroundActionDirectionOffset == -1) _GroundActionDirectionOffset = Schema.GetOffset(0x61E9023E3B647D35);
-            return ref _Handle.AsRef<CCSPlayerAnimationState__Direction_t>(_GroundActionDirectionOffset);
+            return ref _Handle.AsRef<CCSPlayerAnimationState__Direction_t>(_GroundActionDirectionOffset.Value);
         }
     }
-    private static nint _AirActionOffset = -1;
+    private static readonly LazySchema _AirActionOffset = new(0x61E9023EF817B6CD);
 
     public ref CCSPlayerAnimationState__AirAction_t AirAction
     {
         get
         {
-            if (_AirActionOffset == -1) _AirActionOffset = Schema.GetOffset(0x61E9023EF817B6CD);
-            return ref _Handle.AsRef<CCSPlayerAnimationState__AirAction_t>(_AirActionOffset);
+            return ref _Handle.AsRef<CCSPlayerAnimationState__AirAction_t>(_AirActionOffset.Value);
         }
     }
-    private static nint _WasOnGroundLastUpdateOffset = -1;
+    private static readonly LazySchema _WasOnGroundLastUpdateOffset = new(0x61E9023E39366DD5);
 
     public ref bool WasOnGroundLastUpdate
     {
         get
         {
-            if (_WasOnGroundLastUpdateOffset == -1) _WasOnGroundLastUpdateOffset = Schema.GetOffset(0x61E9023E39366DD5);
-            return ref _Handle.AsRef<bool>(_WasOnGroundLastUpdateOffset);
+            return ref _Handle.AsRef<bool>(_WasOnGroundLastUpdateOffset.Value);
         }
     }
-    private static nint _WasStationaryLastUpdateOffset = -1;
+    private static readonly LazySchema _WasStationaryLastUpdateOffset = new(0x61E9023E201635BD);
 
     public ref bool WasStationaryLastUpdate
     {
         get
         {
-            if (_WasStationaryLastUpdateOffset == -1) _WasStationaryLastUpdateOffset = Schema.GetOffset(0x61E9023E201635BD);
-            return ref _Handle.AsRef<bool>(_WasStationaryLastUpdateOffset);
+            return ref _Handle.AsRef<bool>(_WasStationaryLastUpdateOffset.Value);
         }
     }
-    private static nint _ActionStartTickOffset = -1;
+    private static readonly LazySchema _ActionStartTickOffset = new(0x61E9023E5731D994);
     private GameTick_tImpl? _ActionStartTickInstance;
 
     public GameTick_t ActionStartTick
     {
         get
         {
-            if (_ActionStartTickOffset == -1) _ActionStartTickOffset = Schema.GetOffset(0x61E9023E5731D994);
             var instance = _ActionStartTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ActionStartTickOffset);
+            instance.DangerousSetHandle(_Handle + _ActionStartTickOffset.Value);
             return instance;
         }
     }
-    private static nint _StaticAimTimerStartTickOffset = -1;
+    private static readonly LazySchema _StaticAimTimerStartTickOffset = new(0x61E9023EE8A0C512);
     private GameTick_tImpl? _StaticAimTimerStartTickInstance;
 
     public GameTick_t StaticAimTimerStartTick
     {
         get
         {
-            if (_StaticAimTimerStartTickOffset == -1) _StaticAimTimerStartTickOffset = Schema.GetOffset(0x61E9023EE8A0C512);
             var instance = _StaticAimTimerStartTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StaticAimTimerStartTickOffset);
+            instance.DangerousSetHandle(_Handle + _StaticAimTimerStartTickOffset.Value);
             return instance;
         }
     }
-    private static nint _PlantAndTurnStartTickOffset = -1;
+    private static readonly LazySchema _PlantAndTurnStartTickOffset = new(0x61E9023E9CE2D259);
     private GameTick_tImpl? _PlantAndTurnStartTickInstance;
 
     public GameTick_t PlantAndTurnStartTick
     {
         get
         {
-            if (_PlantAndTurnStartTickOffset == -1) _PlantAndTurnStartTickOffset = Schema.GetOffset(0x61E9023E9CE2D259);
             var instance = _PlantAndTurnStartTickInstance ??= new GameTick_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _PlantAndTurnStartTickOffset);
+            instance.DangerousSetHandle(_Handle + _PlantAndTurnStartTickOffset.Value);
             return instance;
         }
     }
-    private static nint _TurnOnSpotAngleOffset = -1;
+    private static readonly LazySchema _TurnOnSpotAngleOffset = new(0x61E9023E0D6A5870);
 
     public ref float TurnOnSpotAngle
     {
         get
         {
-            if (_TurnOnSpotAngleOffset == -1) _TurnOnSpotAngleOffset = Schema.GetOffset(0x61E9023E0D6A5870);
-            return ref _Handle.AsRef<float>(_TurnOnSpotAngleOffset);
+            return ref _Handle.AsRef<float>(_TurnOnSpotAngleOffset.Value);
         }
     }
-    private static nint _PreviousAimYawOffset = -1;
+    private static readonly LazySchema _PreviousAimYawOffset = new(0x61E9023E39949B92);
 
     public ref float PreviousAimYaw
     {
         get
         {
-            if (_PreviousAimYawOffset == -1) _PreviousAimYawOffset = Schema.GetOffset(0x61E9023E39949B92);
-            return ref _Handle.AsRef<float>(_PreviousAimYawOffset);
+            return ref _Handle.AsRef<float>(_PreviousAimYawOffset.Value);
         }
     }
-    private static nint _PreviousHorizontalSpeedOffset = -1;
+    private static readonly LazySchema _PreviousHorizontalSpeedOffset = new(0x61E9023E325DC7A1);
 
     public ref float PreviousHorizontalSpeed
     {
         get
         {
-            if (_PreviousHorizontalSpeedOffset == -1) _PreviousHorizontalSpeedOffset = Schema.GetOffset(0x61E9023E325DC7A1);
-            return ref _Handle.AsRef<float>(_PreviousHorizontalSpeedOffset);
+            return ref _Handle.AsRef<float>(_PreviousHorizontalSpeedOffset.Value);
         }
     }
-    private static nint _FootIKOffsetLeftOffset = -1;
+    private static readonly LazySchema _FootIKOffsetLeftOffset = new(0x61E9023E2DA99E11);
 
     public ref float FootIKOffsetLeft
     {
         get
         {
-            if (_FootIKOffsetLeftOffset == -1) _FootIKOffsetLeftOffset = Schema.GetOffset(0x61E9023E2DA99E11);
-            return ref _Handle.AsRef<float>(_FootIKOffsetLeftOffset);
+            return ref _Handle.AsRef<float>(_FootIKOffsetLeftOffset.Value);
         }
     }
-    private static nint _FootIKOffsetRightOffset = -1;
+    private static readonly LazySchema _FootIKOffsetRightOffset = new(0x61E9023E0491FB32);
 
     public ref float FootIKOffsetRight
     {
         get
         {
-            if (_FootIKOffsetRightOffset == -1) _FootIKOffsetRightOffset = Schema.GetOffset(0x61E9023E0491FB32);
-            return ref _Handle.AsRef<float>(_FootIKOffsetRightOffset);
+            return ref _Handle.AsRef<float>(_FootIKOffsetRightOffset.Value);
         }
     }
-    private static nint _WeaponDropPercentageDueToMovementOffset = -1;
+    private static readonly LazySchema _WeaponDropPercentageDueToMovementOffset = new(0x61E9023EBA897F70);
 
     public ref float WeaponDropPercentageDueToMovement
     {
         get
         {
-            if (_WeaponDropPercentageDueToMovementOffset == -1) _WeaponDropPercentageDueToMovementOffset = Schema.GetOffset(0x61E9023EBA897F70);
-            return ref _Handle.AsRef<float>(_WeaponDropPercentageDueToMovementOffset);
+            return ref _Handle.AsRef<float>(_WeaponDropPercentageDueToMovementOffset.Value);
         }
     }
-    private static nint _WeaponDropSmoothDampVelocityOffset = -1;
+    private static readonly LazySchema _WeaponDropSmoothDampVelocityOffset = new(0x61E9023E0C495F91);
 
     public ref float WeaponDropSmoothDampVelocity
     {
         get
         {
-            if (_WeaponDropSmoothDampVelocityOffset == -1) _WeaponDropSmoothDampVelocityOffset = Schema.GetOffset(0x61E9023E0C495F91);
-            return ref _Handle.AsRef<float>(_WeaponDropSmoothDampVelocityOffset);
+            return ref _Handle.AsRef<float>(_WeaponDropSmoothDampVelocityOffset.Value);
         }
     }
 

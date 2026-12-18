@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPathWithDynamicNodesImpl : CPathSimpleImpl, CPathWithDyn
 {
     public CPathWithDynamicNodesImpl(nint handle) : base(handle) { }
 
-    private static nint _PathNodesOffset = -1;
+    private static readonly LazySchema _PathNodesOffset = new(0x53A12A6BFD746CE3);
 
     public ref CUtlVector<CHandle<CPathNode>> PathNodes
     {
         get
         {
-            if (_PathNodesOffset == -1) _PathNodesOffset = Schema.GetOffset(0x53A12A6BFD746CE3);
-            return ref _Handle.AsRef<CUtlVector<CHandle<CPathNode>>>(_PathNodesOffset);
+            return ref _Handle.AsRef<CUtlVector<CHandle<CPathNode>>>(_PathNodesOffset.Value);
         }
     }
-    private static nint _XInitialPathWorldToLocalOffset = -1;
+    private static readonly LazySchema _XInitialPathWorldToLocalOffset = new(0x53A12A6BFE5D385E);
 
     public ref CTransform XInitialPathWorldToLocal
     {
         get
         {
-            if (_XInitialPathWorldToLocalOffset == -1) _XInitialPathWorldToLocalOffset = Schema.GetOffset(0x53A12A6BFE5D385E);
-            return ref _Handle.AsRef<CTransform>(_XInitialPathWorldToLocalOffset);
+            return ref _Handle.AsRef<CTransform>(_XInitialPathWorldToLocalOffset.Value);
         }
     }
-    private static nint _DesiredDirectionOffset = -1;
+    private static readonly LazySchema _DesiredDirectionOffset = new(0x53A12A6BBBB84547);
 
     public ref DirectionAlongSimplePath_t DesiredDirection
     {
         get
         {
-            if (_DesiredDirectionOffset == -1) _DesiredDirectionOffset = Schema.GetOffset(0x53A12A6BBBB84547);
-            return ref _Handle.AsRef<DirectionAlongSimplePath_t>(_DesiredDirectionOffset);
+            return ref _Handle.AsRef<DirectionAlongSimplePath_t>(_DesiredDirectionOffset.Value);
         }
     }
-    private static nint _IgnoreParentRotationOffset = -1;
+    private static readonly LazySchema _IgnoreParentRotationOffset = new(0x53A12A6B49795B65);
 
     public ref bool IgnoreParentRotation
     {
         get
         {
-            if (_IgnoreParentRotationOffset == -1) _IgnoreParentRotationOffset = Schema.GetOffset(0x53A12A6B49795B65);
-            return ref _Handle.AsRef<bool>(_IgnoreParentRotationOffset);
+            return ref _Handle.AsRef<bool>(_IgnoreParentRotationOffset.Value);
         }
     }
 

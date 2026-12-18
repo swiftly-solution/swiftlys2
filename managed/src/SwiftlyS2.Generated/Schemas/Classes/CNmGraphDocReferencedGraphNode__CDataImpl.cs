@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,19 +17,17 @@ internal partial class CNmGraphDocReferencedGraphNode__CDataImpl : CNmGraphDocVa
 {
     public CNmGraphDocReferencedGraphNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _VariationOffset = -1;
+    private static readonly LazySchema _VariationOffset = new(0x5BE87FC7ECE4085E);
 
     public string Variation
     {
         get
         {
-            if (_VariationOffset == -1) _VariationOffset = Schema.GetOffset(0x5BE87FC7ECE4085E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_VariationOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_VariationOffset.Value));
         }
         set
         {
-            if (_VariationOffset == -1) _VariationOffset = Schema.GetOffset(0x5BE87FC7ECE4085E);
-            Schema.SetCUtlString(_Handle, _VariationOffset, value);
+            Schema.SetCUtlString(_Handle, _VariationOffset.Value, value);
         }
     }
 

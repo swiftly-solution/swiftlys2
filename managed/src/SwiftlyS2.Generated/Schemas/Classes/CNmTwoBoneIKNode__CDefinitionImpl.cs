@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
 {
     public CNmTwoBoneIKNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _EffectorBoneIDOffset = -1;
+    private static readonly LazySchema _EffectorBoneIDOffset = new(0x4D36C61F7F221CB6);
 
     public ref CGlobalSymbol EffectorBoneID
     {
         get
         {
-            if (_EffectorBoneIDOffset == -1) _EffectorBoneIDOffset = Schema.GetOffset(0x4D36C61F7F221CB6);
-            return ref _Handle.AsRef<CGlobalSymbol>(_EffectorBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_EffectorBoneIDOffset.Value);
         }
     }
-    private static nint _EffectorTargetNodeIdxOffset = -1;
+    private static readonly LazySchema _EffectorTargetNodeIdxOffset = new(0x4D36C61FD6B9B943);
 
     public ref short EffectorTargetNodeIdx
     {
         get
         {
-            if (_EffectorTargetNodeIdxOffset == -1) _EffectorTargetNodeIdxOffset = Schema.GetOffset(0x4D36C61FD6B9B943);
-            return ref _Handle.AsRef<short>(_EffectorTargetNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EffectorTargetNodeIdxOffset.Value);
         }
     }
-    private static nint _EnabledNodeIdxOffset = -1;
+    private static readonly LazySchema _EnabledNodeIdxOffset = new(0x4D36C61FF7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
         get
         {
-            if (_EnabledNodeIdxOffset == -1) _EnabledNodeIdxOffset = Schema.GetOffset(0x4D36C61FF7CDF5E9);
-            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _BlendTimeSecondsOffset = new(0x4D36C61F6D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0x4D36C61F6D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static nint _BlendModeOffset = -1;
+    private static readonly LazySchema _BlendModeOffset = new(0x4D36C61F8D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
         get
         {
-            if (_BlendModeOffset == -1) _BlendModeOffset = Schema.GetOffset(0x4D36C61F8D5006AB);
-            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset);
+            return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static nint _IsTargetInWorldSpaceOffset = -1;
+    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x4D36C61F5F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
         get
         {
-            if (_IsTargetInWorldSpaceOffset == -1) _IsTargetInWorldSpaceOffset = Schema.GetOffset(0x4D36C61F5F56E0C5);
-            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset);
+            return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static nint _ChainRotationWeightOffset = -1;
+    private static readonly LazySchema _ChainRotationWeightOffset = new(0x4D36C61F2BCFB44A);
 
     public ref float ChainRotationWeight
     {
         get
         {
-            if (_ChainRotationWeightOffset == -1) _ChainRotationWeightOffset = Schema.GetOffset(0x4D36C61F2BCFB44A);
-            return ref _Handle.AsRef<float>(_ChainRotationWeightOffset);
+            return ref _Handle.AsRef<float>(_ChainRotationWeightOffset.Value);
         }
     }
 

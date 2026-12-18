@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CMixSplitterBlendImpl : CMixPropertyBaseImpl, CMixSplitte
 {
     public CMixSplitterBlendImpl(nint handle) : base(handle) { }
 
-    private static nint _LockAmountOffset = -1;
+    private static readonly LazySchema _LockAmountOffset = new(0x9B8D35AE2127E334);
 
     public ref float LockAmount
     {
         get
         {
-            if (_LockAmountOffset == -1) _LockAmountOffset = Schema.GetOffset(0x9B8D35AE2127E334);
-            return ref _Handle.AsRef<float>(_LockAmountOffset);
+            return ref _Handle.AsRef<float>(_LockAmountOffset.Value);
         }
     }
 

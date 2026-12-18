@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
 {
     public CNmTargetImpl(nint handle) : base(handle) { }
 
-    private static nint _TransformOffset = -1;
+    private static readonly LazySchema _TransformOffset = new(0xA3F5A45E3A9A393B);
 
     public ref CTransform Transform
     {
         get
         {
-            if (_TransformOffset == -1) _TransformOffset = Schema.GetOffset(0xA3F5A45E3A9A393B);
-            return ref _Handle.AsRef<CTransform>(_TransformOffset);
+            return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static nint _BoneIDOffset = -1;
+    private static readonly LazySchema _BoneIDOffset = new(0xA3F5A45E88DFA0E2);
 
     public ref CGlobalSymbol BoneID
     {
         get
         {
-            if (_BoneIDOffset == -1) _BoneIDOffset = Schema.GetOffset(0xA3F5A45E88DFA0E2);
-            return ref _Handle.AsRef<CGlobalSymbol>(_BoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_BoneIDOffset.Value);
         }
     }
-    private static nint _IsBoneTargetOffset = -1;
+    private static readonly LazySchema _IsBoneTargetOffset = new(0xA3F5A45E3C414BA2);
 
     public ref bool IsBoneTarget
     {
         get
         {
-            if (_IsBoneTargetOffset == -1) _IsBoneTargetOffset = Schema.GetOffset(0xA3F5A45E3C414BA2);
-            return ref _Handle.AsRef<bool>(_IsBoneTargetOffset);
+            return ref _Handle.AsRef<bool>(_IsBoneTargetOffset.Value);
         }
     }
-    private static nint _IsUsingBoneSpaceOffsetsOffset = -1;
+    private static readonly LazySchema _IsUsingBoneSpaceOffsetsOffset = new(0xA3F5A45EA6050C83);
 
     public ref bool IsUsingBoneSpaceOffsets
     {
         get
         {
-            if (_IsUsingBoneSpaceOffsetsOffset == -1) _IsUsingBoneSpaceOffsetsOffset = Schema.GetOffset(0xA3F5A45EA6050C83);
-            return ref _Handle.AsRef<bool>(_IsUsingBoneSpaceOffsetsOffset);
+            return ref _Handle.AsRef<bool>(_IsUsingBoneSpaceOffsetsOffset.Value);
         }
     }
-    private static nint _HasOffsetsOffset = -1;
+    private static readonly LazySchema _HasOffsetsOffset = new(0xA3F5A45ED8AA05D9);
 
     public ref bool HasOffsets
     {
         get
         {
-            if (_HasOffsetsOffset == -1) _HasOffsetsOffset = Schema.GetOffset(0xA3F5A45ED8AA05D9);
-            return ref _Handle.AsRef<bool>(_HasOffsetsOffset);
+            return ref _Handle.AsRef<bool>(_HasOffsetsOffset.Value);
         }
     }
-    private static nint _IsSetOffset = -1;
+    private static readonly LazySchema _IsSetOffset = new(0xA3F5A45E4307E3B3);
 
     public ref bool IsSet
     {
         get
         {
-            if (_IsSetOffset == -1) _IsSetOffset = Schema.GetOffset(0xA3F5A45E4307E3B3);
-            return ref _Handle.AsRef<bool>(_IsSetOffset);
+            return ref _Handle.AsRef<bool>(_IsSetOffset.Value);
         }
     }
 

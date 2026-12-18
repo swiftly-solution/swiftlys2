@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,123 +17,112 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
 {
     public RsBlendStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SrcBlendBitsOffset = -1;
+    private static readonly LazySchema _SrcBlendBitsOffset = new(0x5A78EC788B3147C4);
 
     public ref uint SrcBlendBits
     {
         get
         {
-            if (_SrcBlendBitsOffset == -1) _SrcBlendBitsOffset = Schema.GetOffset(0x5A78EC788B3147C4);
-            return ref _Handle.AsRef<uint>(_SrcBlendBitsOffset);
+            return ref _Handle.AsRef<uint>(_SrcBlendBitsOffset.Value);
         }
     }
-    private static nint _DestBlendBitsOffset = -1;
+    private static readonly LazySchema _DestBlendBitsOffset = new(0x5A78EC78E23CD0E0);
 
     public ref uint DestBlendBits
     {
         get
         {
-            if (_DestBlendBitsOffset == -1) _DestBlendBitsOffset = Schema.GetOffset(0x5A78EC78E23CD0E0);
-            return ref _Handle.AsRef<uint>(_DestBlendBitsOffset);
+            return ref _Handle.AsRef<uint>(_DestBlendBitsOffset.Value);
         }
     }
-    private static nint _SrcBlendAlphaBitsOffset = -1;
+    private static readonly LazySchema _SrcBlendAlphaBitsOffset = new(0x5A78EC78E2820E60);
 
     public ref uint SrcBlendAlphaBits
     {
         get
         {
-            if (_SrcBlendAlphaBitsOffset == -1) _SrcBlendAlphaBitsOffset = Schema.GetOffset(0x5A78EC78E2820E60);
-            return ref _Handle.AsRef<uint>(_SrcBlendAlphaBitsOffset);
+            return ref _Handle.AsRef<uint>(_SrcBlendAlphaBitsOffset.Value);
         }
     }
-    private static nint _DestBlendAlphaBitsOffset = -1;
+    private static readonly LazySchema _DestBlendAlphaBitsOffset = new(0x5A78EC784217BA4C);
 
     public ref uint DestBlendAlphaBits
     {
         get
         {
-            if (_DestBlendAlphaBitsOffset == -1) _DestBlendAlphaBitsOffset = Schema.GetOffset(0x5A78EC784217BA4C);
-            return ref _Handle.AsRef<uint>(_DestBlendAlphaBitsOffset);
+            return ref _Handle.AsRef<uint>(_DestBlendAlphaBitsOffset.Value);
         }
     }
-    private static nint _RenderTargetWriteMaskBitsOffset = -1;
+    private static readonly LazySchema _RenderTargetWriteMaskBitsOffset = new(0x5A78EC78CB45C38F);
 
     public ref uint RenderTargetWriteMaskBits
     {
         get
         {
-            if (_RenderTargetWriteMaskBitsOffset == -1) _RenderTargetWriteMaskBitsOffset = Schema.GetOffset(0x5A78EC78CB45C38F);
-            return ref _Handle.AsRef<uint>(_RenderTargetWriteMaskBitsOffset);
+            return ref _Handle.AsRef<uint>(_RenderTargetWriteMaskBitsOffset.Value);
         }
     }
-    private static nint _BlendOpBitsOffset = -1;
+    private static readonly LazySchema _BlendOpBitsOffset = new(0x5A78EC7824A9742B);
     private SchemaUntypedField? _BlendOpBitsInstance;
 
     public SchemaUntypedField BlendOpBits
     {
         get
         {
-            if (_BlendOpBitsOffset == -1) _BlendOpBitsOffset = Schema.GetOffset(0x5A78EC7824A9742B);
             var instance = _BlendOpBitsInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _BlendOpBitsOffset);
+            instance.DangerousSetHandle(_Handle + _BlendOpBitsOffset.Value);
             return instance;
         }
     }
-    private static nint _AlphaToCoverageEnableOffset = -1;
+    private static readonly LazySchema _AlphaToCoverageEnableOffset = new(0x5A78EC7860C58F3B);
     private SchemaUntypedField? _AlphaToCoverageEnableInstance;
 
     public SchemaUntypedField AlphaToCoverageEnable
     {
         get
         {
-            if (_AlphaToCoverageEnableOffset == -1) _AlphaToCoverageEnableOffset = Schema.GetOffset(0x5A78EC7860C58F3B);
             var instance = _AlphaToCoverageEnableInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _AlphaToCoverageEnableOffset);
+            instance.DangerousSetHandle(_Handle + _AlphaToCoverageEnableOffset.Value);
             return instance;
         }
     }
-    private static nint _IndependentBlendEnableOffset = -1;
+    private static readonly LazySchema _IndependentBlendEnableOffset = new(0x5A78EC78E42575C7);
     private SchemaUntypedField? _IndependentBlendEnableInstance;
 
     public SchemaUntypedField IndependentBlendEnable
     {
         get
         {
-            if (_IndependentBlendEnableOffset == -1) _IndependentBlendEnableOffset = Schema.GetOffset(0x5A78EC78E42575C7);
             var instance = _IndependentBlendEnableInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IndependentBlendEnableOffset);
+            instance.DangerousSetHandle(_Handle + _IndependentBlendEnableOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendOpAlphaBitsOffset = -1;
+    private static readonly LazySchema _BlendOpAlphaBitsOffset = new(0x5A78EC788F0DF1ED);
 
     public ref uint BlendOpAlphaBits
     {
         get
         {
-            if (_BlendOpAlphaBitsOffset == -1) _BlendOpAlphaBitsOffset = Schema.GetOffset(0x5A78EC788F0DF1ED);
-            return ref _Handle.AsRef<uint>(_BlendOpAlphaBitsOffset);
+            return ref _Handle.AsRef<uint>(_BlendOpAlphaBitsOffset.Value);
         }
     }
-    private static nint _BlendEnableBitsOffset = -1;
+    private static readonly LazySchema _BlendEnableBitsOffset = new(0x5A78EC780FE207F3);
 
     public ref byte BlendEnableBits
     {
         get
         {
-            if (_BlendEnableBitsOffset == -1) _BlendEnableBitsOffset = Schema.GetOffset(0x5A78EC780FE207F3);
-            return ref _Handle.AsRef<byte>(_BlendEnableBitsOffset);
+            return ref _Handle.AsRef<byte>(_BlendEnableBitsOffset.Value);
         }
     }
-    private static nint _SrgbWriteEnableBitsOffset = -1;
+    private static readonly LazySchema _SrgbWriteEnableBitsOffset = new(0x5A78EC783E54A99F);
 
     public ref byte SrgbWriteEnableBits
     {
         get
         {
-            if (_SrgbWriteEnableBitsOffset == -1) _SrgbWriteEnableBitsOffset = Schema.GetOffset(0x5A78EC783E54A99F);
-            return ref _Handle.AsRef<byte>(_SrgbWriteEnableBitsOffset);
+            return ref _Handle.AsRef<byte>(_SrgbWriteEnableBitsOffset.Value);
         }
     }
 

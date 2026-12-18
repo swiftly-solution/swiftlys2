@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CSteamAudioProbeLineSegmentImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioProbeLineSegmentImpl(nint handle) : base(handle) { }
 
-    private static nint _StartOffset = -1;
+    private static readonly LazySchema _StartOffset = new(0x1722F425C222DFCB);
 
     public ref Vector Start
     {
         get
         {
-            if (_StartOffset == -1) _StartOffset = Schema.GetOffset(0x1722F425C222DFCB);
-            return ref _Handle.AsRef<Vector>(_StartOffset);
+            return ref _Handle.AsRef<Vector>(_StartOffset.Value);
         }
     }
-    private static nint _EndOffset = -1;
+    private static readonly LazySchema _EndOffset = new(0x1722F4256367F18E);
 
     public ref Vector End
     {
         get
         {
-            if (_EndOffset == -1) _EndOffset = Schema.GetOffset(0x1722F4256367F18E);
-            return ref _Handle.AsRef<Vector>(_EndOffset);
+            return ref _Handle.AsRef<Vector>(_EndOffset.Value);
         }
     }
-    private static nint _IntervalsOffset = -1;
+    private static readonly LazySchema _IntervalsOffset = new(0x1722F42549264531);
 
     public ref CUtlVector<float> Intervals
     {
         get
         {
-            if (_IntervalsOffset == -1) _IntervalsOffset = Schema.GetOffset(0x1722F42549264531);
-            return ref _Handle.AsRef<CUtlVector<float>>(_IntervalsOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_IntervalsOffset.Value);
         }
     }
-    private static nint _ProbeIndicesOffset = -1;
+    private static readonly LazySchema _ProbeIndicesOffset = new(0x1722F425C1FEF88E);
 
     public ref CUtlVector<int> ProbeIndices
     {
         get
         {
-            if (_ProbeIndicesOffset == -1) _ProbeIndicesOffset = Schema.GetOffset(0x1722F425C1FEF88E);
-            return ref _Handle.AsRef<CUtlVector<int>>(_ProbeIndicesOffset);
+            return ref _Handle.AsRef<CUtlVector<int>>(_ProbeIndicesOffset.Value);
         }
     }
 

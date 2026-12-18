@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,50 +17,46 @@ internal partial class C_INIT_VelocityFromCPImpl : CParticleFunctionInitializerI
 {
     public C_INIT_VelocityFromCPImpl(nint handle) : base(handle) { }
 
-    private static nint _VelocityInputOffset = -1;
+    private static readonly LazySchema _VelocityInputOffset = new(0x1788D69A30C18956);
     private CParticleCollectionVecInputImpl? _VelocityInputInstance;
 
     public CParticleCollectionVecInput VelocityInput
     {
         get
         {
-            if (_VelocityInputOffset == -1) _VelocityInputOffset = Schema.GetOffset(0x1788D69A30C18956);
             var instance = _VelocityInputInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _VelocityInputOffset);
+            instance.DangerousSetHandle(_Handle + _VelocityInputOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformInputOffset = -1;
+    private static readonly LazySchema _TransformInputOffset = new(0x1788D69A3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x1788D69A3A9ED669);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _VelocityScaleOffset = -1;
+    private static readonly LazySchema _VelocityScaleOffset = new(0x1788D69AE161DDAA);
 
     public ref float VelocityScale
     {
         get
         {
-            if (_VelocityScaleOffset == -1) _VelocityScaleOffset = Schema.GetOffset(0x1788D69AE161DDAA);
-            return ref _Handle.AsRef<float>(_VelocityScaleOffset);
+            return ref _Handle.AsRef<float>(_VelocityScaleOffset.Value);
         }
     }
-    private static nint _DirectionOnlyOffset = -1;
+    private static readonly LazySchema _DirectionOnlyOffset = new(0x1788D69A7F403B2C);
 
     public ref bool DirectionOnly
     {
         get
         {
-            if (_DirectionOnlyOffset == -1) _DirectionOnlyOffset = Schema.GetOffset(0x1788D69A7F403B2C);
-            return ref _Handle.AsRef<bool>(_DirectionOnlyOffset);
+            return ref _Handle.AsRef<bool>(_DirectionOnlyOffset.Value);
         }
     }
 

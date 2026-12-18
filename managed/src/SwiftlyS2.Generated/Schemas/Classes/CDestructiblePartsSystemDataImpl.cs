@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CDestructiblePartsSystemDataImpl : SchemaClass, CDestruct
 {
     public CDestructiblePartsSystemDataImpl(nint handle) : base(handle) { }
 
-    private static nint _PartsDataByHitGroupOffset = -1;
+    private static readonly LazySchema _PartsDataByHitGroupOffset = new(0xABDCB98361E96220);
     private SchemaUntypedField? _PartsDataByHitGroupInstance;
 
     public SchemaUntypedField PartsDataByHitGroup
     {
         get
         {
-            if (_PartsDataByHitGroupOffset == -1) _PartsDataByHitGroupOffset = Schema.GetOffset(0xABDCB98361E96220);
             var instance = _PartsDataByHitGroupInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PartsDataByHitGroupOffset);
+            instance.DangerousSetHandle(_Handle + _PartsDataByHitGroupOffset.Value);
             return instance;
         }
     }
-    private static nint _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset = -1;
+    private static readonly LazySchema _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset = new(0xABDCB9834CA810D8);
     private CRangeIntImpl? _MinMaxNumberHitGroupsToDestroyWhenGibbingInstance;
 
     public CRangeInt MinMaxNumberHitGroupsToDestroyWhenGibbing
     {
         get
         {
-            if (_MinMaxNumberHitGroupsToDestroyWhenGibbingOffset == -1) _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset = Schema.GetOffset(0xABDCB9834CA810D8);
             var instance = _MinMaxNumberHitGroupsToDestroyWhenGibbingInstance ??= new CRangeIntImpl(0);
-            instance.DangerousSetHandle(_Handle + _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset);
+            instance.DangerousSetHandle(_Handle + _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset.Value);
             return instance;
         }
     }

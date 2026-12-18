@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CSymbolAnimParameterImpl : CConcreteAnimParameterImpl, CS
 {
     public CSymbolAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultValueOffset = -1;
+    private static readonly LazySchema _DefaultValueOffset = new(0xA3486AA2BBE0341F);
 
     public ref CGlobalSymbol DefaultValue
     {
         get
         {
-            if (_DefaultValueOffset == -1) _DefaultValueOffset = Schema.GetOffset(0xA3486AA2BBE0341F);
-            return ref _Handle.AsRef<CGlobalSymbol>(_DefaultValueOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_DefaultValueOffset.Value);
         }
     }
 

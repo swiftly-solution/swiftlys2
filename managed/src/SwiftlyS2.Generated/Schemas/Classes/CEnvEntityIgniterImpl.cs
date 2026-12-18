@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CEnvEntityIgniterImpl : CBaseEntityImpl, CEnvEntityIgnite
 {
     public CEnvEntityIgniterImpl(nint handle) : base(handle) { }
 
-    private static nint _LifetimeOffset = -1;
+    private static readonly LazySchema _LifetimeOffset = new(0xF8FFE95A39B35564);
 
     public ref float Lifetime
     {
         get
         {
-            if (_LifetimeOffset == -1) _LifetimeOffset = Schema.GetOffset(0xF8FFE95A39B35564);
-            return ref _Handle.AsRef<float>(_LifetimeOffset);
+            return ref _Handle.AsRef<float>(_LifetimeOffset.Value);
         }
     }
 

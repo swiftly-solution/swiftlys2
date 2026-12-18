@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class CPointTeleportImpl : CServerOnlyPointEntityImpl, CPointTe
 {
     public CPointTeleportImpl(nint handle) : base(handle) { }
 
-    private static nint _SaveOriginOffset = -1;
+    private static readonly LazySchema _SaveOriginOffset = new(0x9AE1393FD9277FA6);
 
     public ref Vector SaveOrigin
     {
         get
         {
-            if (_SaveOriginOffset == -1) _SaveOriginOffset = Schema.GetOffset(0x9AE1393FD9277FA6);
-            return ref _Handle.AsRef<Vector>(_SaveOriginOffset);
+            return ref _Handle.AsRef<Vector>(_SaveOriginOffset.Value);
         }
     }
-    private static nint _SaveAnglesOffset = -1;
+    private static readonly LazySchema _SaveAnglesOffset = new(0x9AE1393FD68F48DC);
 
     public ref QAngle SaveAngles
     {
         get
         {
-            if (_SaveAnglesOffset == -1) _SaveAnglesOffset = Schema.GetOffset(0x9AE1393FD68F48DC);
-            return ref _Handle.AsRef<QAngle>(_SaveAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_SaveAnglesOffset.Value);
         }
     }
-    private static nint _TeleportParentedEntitiesOffset = -1;
+    private static readonly LazySchema _TeleportParentedEntitiesOffset = new(0x9AE1393F20FFB18C);
 
     public ref bool TeleportParentedEntities
     {
         get
         {
-            if (_TeleportParentedEntitiesOffset == -1) _TeleportParentedEntitiesOffset = Schema.GetOffset(0x9AE1393F20FFB18C);
-            return ref _Handle.AsRef<bool>(_TeleportParentedEntitiesOffset);
+            return ref _Handle.AsRef<bool>(_TeleportParentedEntitiesOffset.Value);
         }
     }
-    private static nint _TeleportUseCurrentAngleOffset = -1;
+    private static readonly LazySchema _TeleportUseCurrentAngleOffset = new(0x9AE1393F528952CD);
 
     public ref bool TeleportUseCurrentAngle
     {
         get
         {
-            if (_TeleportUseCurrentAngleOffset == -1) _TeleportUseCurrentAngleOffset = Schema.GetOffset(0x9AE1393F528952CD);
-            return ref _Handle.AsRef<bool>(_TeleportUseCurrentAngleOffset);
+            return ref _Handle.AsRef<bool>(_TeleportUseCurrentAngleOffset.Value);
         }
     }
 

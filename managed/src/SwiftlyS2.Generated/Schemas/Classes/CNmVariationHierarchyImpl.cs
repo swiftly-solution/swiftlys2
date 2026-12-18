@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmVariationHierarchyImpl : SchemaClass, CNmVariationHier
 {
     public CNmVariationHierarchyImpl(nint handle) : base(handle) { }
 
-    private static nint _VariationsOffset = -1;
+    private static readonly LazySchema _VariationsOffset = new(0xDAC57FF317F8DED7);
 
     public ref CUtlVector<NmVariation_t> Variations
     {
         get
         {
-            if (_VariationsOffset == -1) _VariationsOffset = Schema.GetOffset(0xDAC57FF317F8DED7);
-            return ref _Handle.AsRef<CUtlVector<NmVariation_t>>(_VariationsOffset);
+            return ref _Handle.AsRef<CUtlVector<NmVariation_t>>(_VariationsOffset.Value);
         }
     }
 

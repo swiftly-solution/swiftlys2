@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,102 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
 {
     public SkeletonAnimCapture_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntIndexOffset = -1;
+    private static readonly LazySchema _EntIndexOffset = new(0x79FB6D7C5558C54A);
 
     public ref uint EntIndex
     {
         get
         {
-            if (_EntIndexOffset == -1) _EntIndexOffset = Schema.GetOffset(0x79FB6D7C5558C54A);
-            return ref _Handle.AsRef<uint>(_EntIndexOffset);
+            return ref _Handle.AsRef<uint>(_EntIndexOffset.Value);
         }
     }
-    private static nint _EntParentOffset = -1;
+    private static readonly LazySchema _EntParentOffset = new(0x79FB6D7C7D9203A6);
 
     public ref uint EntParent
     {
         get
         {
-            if (_EntParentOffset == -1) _EntParentOffset = Schema.GetOffset(0x79FB6D7C7D9203A6);
-            return ref _Handle.AsRef<uint>(_EntParentOffset);
+            return ref _Handle.AsRef<uint>(_EntParentOffset.Value);
         }
     }
-    private static nint _ImportedCollisionOffset = -1;
+    private static readonly LazySchema _ImportedCollisionOffset = new(0x79FB6D7C5A900B2F);
 
     public ref CUtlVector<uint> ImportedCollision
     {
         get
         {
-            if (_ImportedCollisionOffset == -1) _ImportedCollisionOffset = Schema.GetOffset(0x79FB6D7C5A900B2F);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_ImportedCollisionOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_ImportedCollisionOffset.Value);
         }
     }
-    private static nint _ModelNameOffset = -1;
+    private static readonly LazySchema _ModelNameOffset = new(0x79FB6D7CD7A1D881);
 
     public string ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x79FB6D7CD7A1D881);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ModelNameOffset.Value));
         }
         set
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x79FB6D7CD7A1D881);
-            Schema.SetCUtlString(_Handle, _ModelNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static nint _CaptureNameOffset = -1;
+    private static readonly LazySchema _CaptureNameOffset = new(0x79FB6D7CB508C2DA);
 
     public string CaptureName
     {
         get
         {
-            if (_CaptureNameOffset == -1) _CaptureNameOffset = Schema.GetOffset(0x79FB6D7CB508C2DA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CaptureNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CaptureNameOffset.Value));
         }
         set
         {
-            if (_CaptureNameOffset == -1) _CaptureNameOffset = Schema.GetOffset(0x79FB6D7CB508C2DA);
-            Schema.SetCUtlString(_Handle, _CaptureNameOffset, value);
+            Schema.SetCUtlString(_Handle, _CaptureNameOffset.Value, value);
         }
     }
-    private static nint _ModelBindPoseOffset = -1;
+    private static readonly LazySchema _ModelBindPoseOffset = new(0x79FB6D7C9960EBF8);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Bone_t> ModelBindPose
     {
         get
         {
-            if (_ModelBindPoseOffset == -1) _ModelBindPoseOffset = Schema.GetOffset(0x79FB6D7C9960EBF8);
-            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_ModelBindPoseOffset);
+            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_ModelBindPoseOffset.Value);
         }
     }
-    private static nint _FeModelInitPoseOffset = -1;
+    private static readonly LazySchema _FeModelInitPoseOffset = new(0x79FB6D7C0F3CC12E);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Bone_t> FeModelInitPose
     {
         get
         {
-            if (_FeModelInitPoseOffset == -1) _FeModelInitPoseOffset = Schema.GetOffset(0x79FB6D7C0F3CC12E);
-            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_FeModelInitPoseOffset);
+            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_FeModelInitPoseOffset.Value);
         }
     }
-    private static nint _FlexControllersOffset = -1;
+    private static readonly LazySchema _FlexControllersOffset = new(0x79FB6D7C024CF17F);
 
     public ref int FlexControllers
     {
         get
         {
-            if (_FlexControllersOffset == -1) _FlexControllersOffset = Schema.GetOffset(0x79FB6D7C024CF17F);
-            return ref _Handle.AsRef<int>(_FlexControllersOffset);
+            return ref _Handle.AsRef<int>(_FlexControllersOffset.Value);
         }
     }
-    private static nint _PredictedOffset = -1;
+    private static readonly LazySchema _PredictedOffset = new(0x79FB6D7C419B6D9B);
 
     public ref bool Predicted
     {
         get
         {
-            if (_PredictedOffset == -1) _PredictedOffset = Schema.GetOffset(0x79FB6D7C419B6D9B);
-            return ref _Handle.AsRef<bool>(_PredictedOffset);
+            return ref _Handle.AsRef<bool>(_PredictedOffset.Value);
         }
     }
-    private static nint _FramesOffset = -1;
+    private static readonly LazySchema _FramesOffset = new(0x79FB6D7CEA11EACF);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Frame_t> Frames
     {
         get
         {
-            if (_FramesOffset == -1) _FramesOffset = Schema.GetOffset(0x79FB6D7CEA11EACF);
-            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Frame_t>>(_FramesOffset);
+            return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Frame_t>>(_FramesOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,74 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
 {
     public CManifestInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xE7F68F87CAE8A266);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE7F68F87CAE8A266);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xE7F68F87CAE8A266);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _GroupOffset = -1;
+    private static readonly LazySchema _GroupOffset = new(0xE7F68F87FA0AD40C);
 
     public string Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0xE7F68F87FA0AD40C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_GroupOffset.Value));
         }
         set
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0xE7F68F87FA0AD40C);
-            Schema.SetCUtlString(_Handle, _GroupOffset, value);
+            Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static nint _ModOffset = -1;
+    private static readonly LazySchema _ModOffset = new(0xE7F68F876B34CC03);
 
     public string Mod
     {
         get
         {
-            if (_ModOffset == -1) _ModOffset = Schema.GetOffset(0xE7F68F876B34CC03);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ModOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ModOffset.Value));
         }
         set
         {
-            if (_ModOffset == -1) _ModOffset = Schema.GetOffset(0xE7F68F876B34CC03);
-            Schema.SetCUtlString(_Handle, _ModOffset, value);
+            Schema.SetCUtlString(_Handle, _ModOffset.Value, value);
         }
     }
-    private static nint _SourceFileOffset = -1;
+    private static readonly LazySchema _SourceFileOffset = new(0xE7F68F879F08DB0E);
 
     public string SourceFile
     {
         get
         {
-            if (_SourceFileOffset == -1) _SourceFileOffset = Schema.GetOffset(0xE7F68F879F08DB0E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SourceFileOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SourceFileOffset.Value));
         }
         set
         {
-            if (_SourceFileOffset == -1) _SourceFileOffset = Schema.GetOffset(0xE7F68F879F08DB0E);
-            Schema.SetCUtlString(_Handle, _SourceFileOffset, value);
+            Schema.SetCUtlString(_Handle, _SourceFileOffset.Value, value);
         }
     }
-    private static nint _SourceLineOffset = -1;
+    private static readonly LazySchema _SourceLineOffset = new(0xE7F68F87CA21D4AE);
 
     public ref int SourceLine
     {
         get
         {
-            if (_SourceLineOffset == -1) _SourceLineOffset = Schema.GetOffset(0xE7F68F87CA21D4AE);
-            return ref _Handle.AsRef<int>(_SourceLineOffset);
+            return ref _Handle.AsRef<int>(_SourceLineOffset.Value);
         }
     }
-    private static nint _ResourcesOffset = -1;
+    private static readonly LazySchema _ResourcesOffset = new(0xE7F68F87FDED4D72);
 
     public ref CUtlVector<CUtlString> Resources
     {
         get
         {
-            if (_ResourcesOffset == -1) _ResourcesOffset = Schema.GetOffset(0xE7F68F87FDED4D72);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ResourcesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ResourcesOffset.Value);
         }
     }
 

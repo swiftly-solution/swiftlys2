@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmReferencedGraphNode__CDefinitionImpl : CNmPoseNode__CD
 {
     public CNmReferencedGraphNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ReferencedGraphIdxOffset = -1;
+    private static readonly LazySchema _ReferencedGraphIdxOffset = new(0x44045ED427B00199);
 
     public ref short ReferencedGraphIdx
     {
         get
         {
-            if (_ReferencedGraphIdxOffset == -1) _ReferencedGraphIdxOffset = Schema.GetOffset(0x44045ED427B00199);
-            return ref _Handle.AsRef<short>(_ReferencedGraphIdxOffset);
+            return ref _Handle.AsRef<short>(_ReferencedGraphIdxOffset.Value);
         }
     }
-    private static nint _FallbackNodeIdxOffset = -1;
+    private static readonly LazySchema _FallbackNodeIdxOffset = new(0x44045ED4AFA8F89E);
 
     public ref short FallbackNodeIdx
     {
         get
         {
-            if (_FallbackNodeIdxOffset == -1) _FallbackNodeIdxOffset = Schema.GetOffset(0x44045ED4AFA8F89E);
-            return ref _Handle.AsRef<short>(_FallbackNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_FallbackNodeIdxOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,109 +17,97 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
 {
     public C_OP_DriveCPFromGlobalSoundFloatImpl(nint handle) : base(handle) { }
 
-    private static nint _OutputControlPointOffset = -1;
+    private static readonly LazySchema _OutputControlPointOffset = new(0x1E3FE630266B0FD9);
 
     public ref int OutputControlPoint
     {
         get
         {
-            if (_OutputControlPointOffset == -1) _OutputControlPointOffset = Schema.GetOffset(0x1E3FE630266B0FD9);
-            return ref _Handle.AsRef<int>(_OutputControlPointOffset);
+            return ref _Handle.AsRef<int>(_OutputControlPointOffset.Value);
         }
     }
-    private static nint _OutputFieldOffset = -1;
+    private static readonly LazySchema _OutputFieldOffset = new(0x1E3FE630324F6F74);
 
     public ref int OutputField
     {
         get
         {
-            if (_OutputFieldOffset == -1) _OutputFieldOffset = Schema.GetOffset(0x1E3FE630324F6F74);
-            return ref _Handle.AsRef<int>(_OutputFieldOffset);
+            return ref _Handle.AsRef<int>(_OutputFieldOffset.Value);
         }
     }
-    private static nint _InputMinOffset = -1;
+    private static readonly LazySchema _InputMinOffset = new(0x1E3FE630E88A0D0F);
 
     public ref float InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0x1E3FE630E88A0D0F);
-            return ref _Handle.AsRef<float>(_InputMinOffset);
+            return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    private static readonly LazySchema _InputMaxOffset = new(0x1E3FE630D6766901);
 
     public ref float InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0x1E3FE630D6766901);
-            return ref _Handle.AsRef<float>(_InputMaxOffset);
+            return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0x1E3FE6305F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x1E3FE6305F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0x1E3FE63051A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x1E3FE63051A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _StackNameOffset = -1;
+    private static readonly LazySchema _StackNameOffset = new(0x1E3FE6308C81C05C);
 
     public string StackName
     {
         get
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0x1E3FE6308C81C05C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StackNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StackNameOffset.Value));
         }
         set
         {
-            if (_StackNameOffset == -1) _StackNameOffset = Schema.GetOffset(0x1E3FE6308C81C05C);
-            Schema.SetCUtlString(_Handle, _StackNameOffset, value);
+            Schema.SetCUtlString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static nint _OperatorNameOffset = -1;
+    private static readonly LazySchema _OperatorNameOffset = new(0x1E3FE63091CAF75E);
 
     public string OperatorName
     {
         get
         {
-            if (_OperatorNameOffset == -1) _OperatorNameOffset = Schema.GetOffset(0x1E3FE63091CAF75E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_OperatorNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_OperatorNameOffset.Value));
         }
         set
         {
-            if (_OperatorNameOffset == -1) _OperatorNameOffset = Schema.GetOffset(0x1E3FE63091CAF75E);
-            Schema.SetCUtlString(_Handle, _OperatorNameOffset, value);
+            Schema.SetCUtlString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static nint _FieldNameOffset = -1;
+    private static readonly LazySchema _FieldNameOffset = new(0x1E3FE6300A25F4C4);
 
     public string FieldName
     {
         get
         {
-            if (_FieldNameOffset == -1) _FieldNameOffset = Schema.GetOffset(0x1E3FE6300A25F4C4);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FieldNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FieldNameOffset.Value));
         }
         set
         {
-            if (_FieldNameOffset == -1) _FieldNameOffset = Schema.GetOffset(0x1E3FE6300A25F4C4);
-            Schema.SetCUtlString(_Handle, _FieldNameOffset, value);
+            Schema.SetCUtlString(_Handle, _FieldNameOffset.Value, value);
         }
     }
 

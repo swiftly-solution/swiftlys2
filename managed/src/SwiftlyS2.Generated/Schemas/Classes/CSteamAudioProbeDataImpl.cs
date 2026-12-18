@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CSteamAudioProbeDataImpl : SchemaClass, CSteamAudioProbeD
 {
     public CSteamAudioProbeDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ProbeBatchOffset = -1;
+    private static readonly LazySchema _ProbeBatchOffset = new(0xFF7D377618576D1D);
     private SchemaUntypedField? _ProbeBatchInstance;
 
     public SchemaUntypedField ProbeBatch
     {
         get
         {
-            if (_ProbeBatchOffset == -1) _ProbeBatchOffset = Schema.GetOffset(0xFF7D377618576D1D);
             var instance = _ProbeBatchInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ProbeBatchOffset);
+            instance.DangerousSetHandle(_Handle + _ProbeBatchOffset.Value);
             return instance;
         }
     }

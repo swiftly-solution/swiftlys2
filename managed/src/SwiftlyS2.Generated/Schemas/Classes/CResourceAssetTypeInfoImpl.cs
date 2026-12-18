@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,84 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
 {
     public CResourceAssetTypeInfoImpl(nint handle) : base(handle) { }
 
-    private static nint _CompilerIdentifierOffset = -1;
+    private static readonly LazySchema _CompilerIdentifierOffset = new(0x52E684CE62A92E77);
 
     public string CompilerIdentifier
     {
         get
         {
-            if (_CompilerIdentifierOffset == -1) _CompilerIdentifierOffset = Schema.GetOffset(0x52E684CE62A92E77);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CompilerIdentifierOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CompilerIdentifierOffset.Value));
         }
         set
         {
-            if (_CompilerIdentifierOffset == -1) _CompilerIdentifierOffset = Schema.GetOffset(0x52E684CE62A92E77);
-            Schema.SetCUtlString(_Handle, _CompilerIdentifierOffset, value);
+            Schema.SetCUtlString(_Handle, _CompilerIdentifierOffset.Value, value);
         }
     }
-    private static nint _CompileDependsOnResourceTypesOffset = -1;
+    private static readonly LazySchema _CompileDependsOnResourceTypesOffset = new(0x52E684CEE92763E9);
 
     public ref CUtlVector<CUtlString> CompileDependsOnResourceTypes
     {
         get
         {
-            if (_CompileDependsOnResourceTypesOffset == -1) _CompileDependsOnResourceTypesOffset = Schema.GetOffset(0x52E684CEE92763E9);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_CompileDependsOnResourceTypesOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_CompileDependsOnResourceTypesOffset.Value);
         }
     }
-    private static nint _BlocksOffset = -1;
+    private static readonly LazySchema _BlocksOffset = new(0x52E684CE84AE5A43);
 
     public ref CUtlVector<ResourceBlockTypeInfo_t> Blocks
     {
         get
         {
-            if (_BlocksOffset == -1) _BlocksOffset = Schema.GetOffset(0x52E684CE84AE5A43);
-            return ref _Handle.AsRef<CUtlVector<ResourceBlockTypeInfo_t>>(_BlocksOffset);
+            return ref _Handle.AsRef<CUtlVector<ResourceBlockTypeInfo_t>>(_BlocksOffset.Value);
         }
     }
-    private static nint _RequiredSpecialDependencyOffset = -1;
+    private static readonly LazySchema _RequiredSpecialDependencyOffset = new(0x52E684CE626234AE);
 
     public string RequiredSpecialDependency
     {
         get
         {
-            if (_RequiredSpecialDependencyOffset == -1) _RequiredSpecialDependencyOffset = Schema.GetOffset(0x52E684CE626234AE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RequiredSpecialDependencyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RequiredSpecialDependencyOffset.Value));
         }
         set
         {
-            if (_RequiredSpecialDependencyOffset == -1) _RequiredSpecialDependencyOffset = Schema.GetOffset(0x52E684CE626234AE);
-            Schema.SetCUtlString(_Handle, _RequiredSpecialDependencyOffset, value);
+            Schema.SetCUtlString(_Handle, _RequiredSpecialDependencyOffset.Value, value);
         }
     }
-    private static nint _PreventDirectCompileOffset = -1;
+    private static readonly LazySchema _PreventDirectCompileOffset = new(0x52E684CE546CB159);
 
     public ref bool PreventDirectCompile
     {
         get
         {
-            if (_PreventDirectCompileOffset == -1) _PreventDirectCompileOffset = Schema.GetOffset(0x52E684CE546CB159);
-            return ref _Handle.AsRef<bool>(_PreventDirectCompileOffset);
+            return ref _Handle.AsRef<bool>(_PreventDirectCompileOffset.Value);
         }
     }
-    private static nint _CannotBeAMultiParentChildCompileOffset = -1;
+    private static readonly LazySchema _CannotBeAMultiParentChildCompileOffset = new(0x52E684CE9FFE30B0);
 
     public ref bool CannotBeAMultiParentChildCompile
     {
         get
         {
-            if (_CannotBeAMultiParentChildCompileOffset == -1) _CannotBeAMultiParentChildCompileOffset = Schema.GetOffset(0x52E684CE9FFE30B0);
-            return ref _Handle.AsRef<bool>(_CannotBeAMultiParentChildCompileOffset);
+            return ref _Handle.AsRef<bool>(_CannotBeAMultiParentChildCompileOffset.Value);
         }
     }
-    private static nint _PrefersIconForThumbnailOffset = -1;
+    private static readonly LazySchema _PrefersIconForThumbnailOffset = new(0x52E684CE36ACCD44);
 
     public ref bool PrefersIconForThumbnail
     {
         get
         {
-            if (_PrefersIconForThumbnailOffset == -1) _PrefersIconForThumbnailOffset = Schema.GetOffset(0x52E684CE36ACCD44);
-            return ref _Handle.AsRef<bool>(_PrefersIconForThumbnailOffset);
+            return ref _Handle.AsRef<bool>(_PrefersIconForThumbnailOffset.Value);
         }
     }
-    private static nint _AllowedToCompileInTestModeOffset = -1;
+    private static readonly LazySchema _AllowedToCompileInTestModeOffset = new(0x52E684CE8C4711C3);
 
     public ref bool AllowedToCompileInTestMode
     {
         get
         {
-            if (_AllowedToCompileInTestModeOffset == -1) _AllowedToCompileInTestModeOffset = Schema.GetOffset(0x52E684CE8C4711C3);
-            return ref _Handle.AsRef<bool>(_AllowedToCompileInTestModeOffset);
+            return ref _Handle.AsRef<bool>(_AllowedToCompileInTestModeOffset.Value);
         }
     }
 

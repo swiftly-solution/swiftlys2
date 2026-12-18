@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CStateMachineComponentUpdaterImpl : CAnimComponentUpdater
 {
     public CStateMachineComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static nint _StateMachineOffset = -1;
+    private static readonly LazySchema _StateMachineOffset = new(0x25255200BB7EEF2F);
     private CAnimStateMachineUpdaterImpl? _StateMachineInstance;
 
     public CAnimStateMachineUpdater StateMachine
     {
         get
         {
-            if (_StateMachineOffset == -1) _StateMachineOffset = Schema.GetOffset(0x25255200BB7EEF2F);
             var instance = _StateMachineInstance ??= new CAnimStateMachineUpdaterImpl(0);
-            instance.DangerousSetHandle(_Handle + _StateMachineOffset);
+            instance.DangerousSetHandle(_Handle + _StateMachineOffset.Value);
             return instance;
         }
     }

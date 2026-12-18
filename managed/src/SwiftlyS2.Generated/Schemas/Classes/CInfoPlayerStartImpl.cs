@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CInfoPlayerStartImpl : CPointEntityImpl, CInfoPlayerStart
 {
     public CInfoPlayerStartImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0xE0799D713A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xE0799D713A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _IsMasterOffset = -1;
+    private static readonly LazySchema _IsMasterOffset = new(0xE0799D71DE5719A3);
 
     public ref bool IsMaster
     {
         get
         {
-            if (_IsMasterOffset == -1) _IsMasterOffset = Schema.GetOffset(0xE0799D71DE5719A3);
-            return ref _Handle.AsRef<bool>(_IsMasterOffset);
+            return ref _Handle.AsRef<bool>(_IsMasterOffset.Value);
         }
     }
-    private static nint _PawnSubclassOffset = -1;
+    private static readonly LazySchema _PawnSubclassOffset = new(0xE0799D7190AFB5EF);
 
     public ref CGlobalSymbol PawnSubclass
     {
         get
         {
-            if (_PawnSubclassOffset == -1) _PawnSubclassOffset = Schema.GetOffset(0xE0799D7190AFB5EF);
-            return ref _Handle.AsRef<CGlobalSymbol>(_PawnSubclassOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_PawnSubclassOffset.Value);
         }
     }
 

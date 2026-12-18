@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class RnSphereDesc_tImpl : RnShapeDesc_tImpl, RnSphereDesc_t
 {
     public RnSphereDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _SphereOffset = -1;
+    private static readonly LazySchema _SphereOffset = new(0x6187F5E1E7A3D98);
 
     public ref RnSphere_t Sphere
     {
         get
         {
-            if (_SphereOffset == -1) _SphereOffset = Schema.GetOffset(0x6187F5E1E7A3D98);
-            return ref _Handle.AsRef<RnSphere_t>(_SphereOffset);
+            return ref _Handle.AsRef<RnSphere_t>(_SphereOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,72 +17,64 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
 {
     public CSSDSMsg_LayerBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _ViewIdOffset = -1;
+    private static readonly LazySchema _ViewIdOffset = new(0x9F18C5E5E976CB25);
     private SceneViewId_tImpl? _ViewIdInstance;
 
     public SceneViewId_t ViewId
     {
         get
         {
-            if (_ViewIdOffset == -1) _ViewIdOffset = Schema.GetOffset(0x9F18C5E5E976CB25);
             var instance = _ViewIdInstance ??= new SceneViewId_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ViewIdOffset);
+            instance.DangerousSetHandle(_Handle + _ViewIdOffset.Value);
             return instance;
         }
     }
-    private static nint _ViewNameOffset = -1;
+    private static readonly LazySchema _ViewNameOffset = new(0x9F18C5E5BA5BBDBB);
 
     public string ViewName
     {
         get
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0x9F18C5E5BA5BBDBB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ViewNameOffset.Value));
         }
         set
         {
-            if (_ViewNameOffset == -1) _ViewNameOffset = Schema.GetOffset(0x9F18C5E5BA5BBDBB);
-            Schema.SetCUtlString(_Handle, _ViewNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ViewNameOffset.Value, value);
         }
     }
-    private static nint _LayerIdOffset = -1;
+    private static readonly LazySchema _LayerIdOffset = new(0x9F18C5E531A19D87);
 
     public ref ulong LayerId
     {
         get
         {
-            if (_LayerIdOffset == -1) _LayerIdOffset = Schema.GetOffset(0x9F18C5E531A19D87);
-            return ref _Handle.AsRef<ulong>(_LayerIdOffset);
+            return ref _Handle.AsRef<ulong>(_LayerIdOffset.Value);
         }
     }
-    private static nint _LayerNameOffset = -1;
+    private static readonly LazySchema _LayerNameOffset = new(0x9F18C5E55A7163B5);
 
     public string LayerName
     {
         get
         {
-            if (_LayerNameOffset == -1) _LayerNameOffset = Schema.GetOffset(0x9F18C5E55A7163B5);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_LayerNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_LayerNameOffset.Value));
         }
         set
         {
-            if (_LayerNameOffset == -1) _LayerNameOffset = Schema.GetOffset(0x9F18C5E55A7163B5);
-            Schema.SetCUtlString(_Handle, _LayerNameOffset, value);
+            Schema.SetCUtlString(_Handle, _LayerNameOffset.Value, value);
         }
     }
-    private static nint _DisplayTextOffset = -1;
+    private static readonly LazySchema _DisplayTextOffset = new(0x9F18C5E5F59D71EE);
 
     public string DisplayText
     {
         get
         {
-            if (_DisplayTextOffset == -1) _DisplayTextOffset = Schema.GetOffset(0x9F18C5E5F59D71EE);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_DisplayTextOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_DisplayTextOffset.Value));
         }
         set
         {
-            if (_DisplayTextOffset == -1) _DisplayTextOffset = Schema.GetOffset(0x9F18C5E5F59D71EE);
-            Schema.SetCUtlString(_Handle, _DisplayTextOffset, value);
+            Schema.SetCUtlString(_Handle, _DisplayTextOffset.Value, value);
         }
     }
 

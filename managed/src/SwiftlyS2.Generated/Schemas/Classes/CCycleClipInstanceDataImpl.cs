@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CCycleClipInstanceDataImpl : SchemaClass, CCycleClipInsta
 {
     public CCycleClipInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static nint _CycleOffset = -1;
+    private static readonly LazySchema _CycleOffset = new(0x2AACBED50C77829F);
     private SchemaUntypedField? _CycleInstance;
 
     public SchemaUntypedField Cycle
     {
         get
         {
-            if (_CycleOffset == -1) _CycleOffset = Schema.GetOffset(0x2AACBED50C77829F);
             var instance = _CycleInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CycleOffset);
+            instance.DangerousSetHandle(_Handle + _CycleOffset.Value);
             return instance;
         }
     }
-    private static nint _PrevCycleOffset = -1;
+    private static readonly LazySchema _PrevCycleOffset = new(0x2AACBED5AA0F5CF4);
     private SchemaUntypedField? _PrevCycleInstance;
 
     public SchemaUntypedField PrevCycle
     {
         get
         {
-            if (_PrevCycleOffset == -1) _PrevCycleOffset = Schema.GetOffset(0x2AACBED5AA0F5CF4);
             var instance = _PrevCycleInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _PrevCycleOffset);
+            instance.DangerousSetHandle(_Handle + _PrevCycleOffset.Value);
             return instance;
         }
     }

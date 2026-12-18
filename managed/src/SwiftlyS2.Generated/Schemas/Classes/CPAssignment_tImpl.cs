@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CPAssignment_tImpl : SchemaClass, CPAssignment_t
 {
     public CPAssignment_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CPNumberOffset = -1;
+    private static readonly LazySchema _CPNumberOffset = new(0xEB6A63F032CCA91F);
 
     public ref int CPNumber
     {
         get
         {
-            if (_CPNumberOffset == -1) _CPNumberOffset = Schema.GetOffset(0xEB6A63F032CCA91F);
-            return ref _Handle.AsRef<int>(_CPNumberOffset);
+            return ref _Handle.AsRef<int>(_CPNumberOffset.Value);
         }
     }
-    private static nint _PosOffset = -1;
+    private static readonly LazySchema _PosOffset = new(0xEB6A63F0DFC9BE09);
     private CPerParticleVecInputImpl? _PosInstance;
 
     public CPerParticleVecInput Pos
     {
         get
         {
-            if (_PosOffset == -1) _PosOffset = Schema.GetOffset(0xEB6A63F0DFC9BE09);
             var instance = _PosInstance ??= new CPerParticleVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PosOffset);
+            instance.DangerousSetHandle(_Handle + _PosOffset.Value);
             return instance;
         }
     }
-    private static nint _OrientationModeOffset = -1;
+    private static readonly LazySchema _OrientationModeOffset = new(0xEB6A63F0272947BA);
 
     public ref ParticleOrientationSetMode_t OrientationMode
     {
         get
         {
-            if (_OrientationModeOffset == -1) _OrientationModeOffset = Schema.GetOffset(0xEB6A63F0272947BA);
-            return ref _Handle.AsRef<ParticleOrientationSetMode_t>(_OrientationModeOffset);
+            return ref _Handle.AsRef<ParticleOrientationSetMode_t>(_OrientationModeOffset.Value);
         }
     }
 

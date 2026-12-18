@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class inv_image_map_tImpl : SchemaClass, inv_image_map_t
 {
     public inv_image_map_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Map_nameOffset = -1;
+    private static readonly LazySchema _Map_nameOffset = new(0x3733F21C2BC80471);
 
     public string Map_name
     {
         get
         {
-            if (_Map_nameOffset == -1) _Map_nameOffset = Schema.GetOffset(0x3733F21C2BC80471);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_Map_nameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_Map_nameOffset.Value));
         }
         set
         {
-            if (_Map_nameOffset == -1) _Map_nameOffset = Schema.GetOffset(0x3733F21C2BC80471);
-            Schema.SetCUtlString(_Handle, _Map_nameOffset, value);
+            Schema.SetCUtlString(_Handle, _Map_nameOffset.Value, value);
         }
     }
-    private static nint _Map_rotationOffset = -1;
+    private static readonly LazySchema _Map_rotationOffset = new(0x3733F21CBEE35778);
 
     public ref float Map_rotation
     {
         get
         {
-            if (_Map_rotationOffset == -1) _Map_rotationOffset = Schema.GetOffset(0x3733F21CBEE35778);
-            return ref _Handle.AsRef<float>(_Map_rotationOffset);
+            return ref _Handle.AsRef<float>(_Map_rotationOffset.Value);
         }
     }
 

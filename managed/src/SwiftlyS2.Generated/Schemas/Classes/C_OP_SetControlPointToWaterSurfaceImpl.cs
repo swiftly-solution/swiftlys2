@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,77 +17,70 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
 {
     public C_OP_SetControlPointToWaterSurfaceImpl(nint handle) : base(handle) { }
 
-    private static nint _SourceCPOffset = -1;
+    private static readonly LazySchema _SourceCPOffset = new(0x5BA6BFAD4C01E3B7);
 
     public ref int SourceCP
     {
         get
         {
-            if (_SourceCPOffset == -1) _SourceCPOffset = Schema.GetOffset(0x5BA6BFAD4C01E3B7);
-            return ref _Handle.AsRef<int>(_SourceCPOffset);
+            return ref _Handle.AsRef<int>(_SourceCPOffset.Value);
         }
     }
-    private static nint _DestCPOffset = -1;
+    private static readonly LazySchema _DestCPOffset = new(0x5BA6BFADE27355DA);
 
     public ref int DestCP
     {
         get
         {
-            if (_DestCPOffset == -1) _DestCPOffset = Schema.GetOffset(0x5BA6BFADE27355DA);
-            return ref _Handle.AsRef<int>(_DestCPOffset);
+            return ref _Handle.AsRef<int>(_DestCPOffset.Value);
         }
     }
-    private static nint _FlowCPOffset = -1;
+    private static readonly LazySchema _FlowCPOffset = new(0x5BA6BFADF3D93292);
 
     public ref int FlowCP
     {
         get
         {
-            if (_FlowCPOffset == -1) _FlowCPOffset = Schema.GetOffset(0x5BA6BFADF3D93292);
-            return ref _Handle.AsRef<int>(_FlowCPOffset);
+            return ref _Handle.AsRef<int>(_FlowCPOffset.Value);
         }
     }
-    private static nint _ActiveCPOffset = -1;
+    private static readonly LazySchema _ActiveCPOffset = new(0x5BA6BFADA12F97B0);
 
     public ref int ActiveCP
     {
         get
         {
-            if (_ActiveCPOffset == -1) _ActiveCPOffset = Schema.GetOffset(0x5BA6BFADA12F97B0);
-            return ref _Handle.AsRef<int>(_ActiveCPOffset);
+            return ref _Handle.AsRef<int>(_ActiveCPOffset.Value);
         }
     }
-    private static nint _ActiveCPFieldOffset = -1;
+    private static readonly LazySchema _ActiveCPFieldOffset = new(0x5BA6BFAD61A1D27C);
 
     public ref int ActiveCPField
     {
         get
         {
-            if (_ActiveCPFieldOffset == -1) _ActiveCPFieldOffset = Schema.GetOffset(0x5BA6BFAD61A1D27C);
-            return ref _Handle.AsRef<int>(_ActiveCPFieldOffset);
+            return ref _Handle.AsRef<int>(_ActiveCPFieldOffset.Value);
         }
     }
-    private static nint _RetestRateOffset = -1;
+    private static readonly LazySchema _RetestRateOffset = new(0x5BA6BFAD38DA66AC);
     private CParticleCollectionFloatInputImpl? _RetestRateInstance;
 
     public CParticleCollectionFloatInput RetestRate
     {
         get
         {
-            if (_RetestRateOffset == -1) _RetestRateOffset = Schema.GetOffset(0x5BA6BFAD38DA66AC);
             var instance = _RetestRateInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RetestRateOffset);
+            instance.DangerousSetHandle(_Handle + _RetestRateOffset.Value);
             return instance;
         }
     }
-    private static nint _AdaptiveThresholdOffset = -1;
+    private static readonly LazySchema _AdaptiveThresholdOffset = new(0x5BA6BFADE64212D6);
 
     public ref bool AdaptiveThreshold
     {
         get
         {
-            if (_AdaptiveThresholdOffset == -1) _AdaptiveThresholdOffset = Schema.GetOffset(0x5BA6BFADE64212D6);
-            return ref _Handle.AsRef<bool>(_AdaptiveThresholdOffset);
+            return ref _Handle.AsRef<bool>(_AdaptiveThresholdOffset.Value);
         }
     }
 

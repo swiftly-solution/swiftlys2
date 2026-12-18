@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_RampCPLinearRandomImpl : CParticleFunctionPreEmissio
 {
     public C_OP_RampCPLinearRandomImpl(nint handle) : base(handle) { }
 
-    private static nint _OutControlPointNumberOffset = -1;
+    private static readonly LazySchema _OutControlPointNumberOffset = new(0xF3F4631CD021D73F);
 
     public ref int OutControlPointNumber
     {
         get
         {
-            if (_OutControlPointNumberOffset == -1) _OutControlPointNumberOffset = Schema.GetOffset(0xF3F4631CD021D73F);
-            return ref _Handle.AsRef<int>(_OutControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static nint _RateMinOffset = -1;
+    private static readonly LazySchema _RateMinOffset = new(0xF3F4631CB1C06501);
 
     public ref Vector RateMin
     {
         get
         {
-            if (_RateMinOffset == -1) _RateMinOffset = Schema.GetOffset(0xF3F4631CB1C06501);
-            return ref _Handle.AsRef<Vector>(_RateMinOffset);
+            return ref _Handle.AsRef<Vector>(_RateMinOffset.Value);
         }
     }
-    private static nint _RateMaxOffset = -1;
+    private static readonly LazySchema _RateMaxOffset = new(0xF3F4631CA3D569AF);
 
     public ref Vector RateMax
     {
         get
         {
-            if (_RateMaxOffset == -1) _RateMaxOffset = Schema.GetOffset(0xF3F4631CA3D569AF);
-            return ref _Handle.AsRef<Vector>(_RateMaxOffset);
+            return ref _Handle.AsRef<Vector>(_RateMaxOffset.Value);
         }
     }
 

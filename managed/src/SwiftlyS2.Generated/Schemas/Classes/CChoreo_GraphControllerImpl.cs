@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class CChoreo_GraphControllerImpl : CAnimGraphControllerBaseImp
 {
     public CChoreo_GraphControllerImpl(nint handle) : base(handle) { }
 
-    private static nint _ChoreoStateOffset = -1;
+    private static readonly LazySchema _ChoreoStateOffset = new(0x49D3EABB02972E63);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ChoreoState
     {
         get
         {
-            if (_ChoreoStateOffset == -1) _ChoreoStateOffset = Schema.GetOffset(0x49D3EABB02972E63);
-            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ChoreoStateOffset);
+            return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ChoreoStateOffset.Value);
         }
     }
-    private static nint _TChoreoTargetWarpOffset = -1;
+    private static readonly LazySchema _TChoreoTargetWarpOffset = new(0x49D3EABB02B3B9AE);
     private SchemaUntypedField? _TChoreoTargetWarpInstance;
 
     public SchemaUntypedField TChoreoTargetWarp
     {
         get
         {
-            if (_TChoreoTargetWarpOffset == -1) _TChoreoTargetWarpOffset = Schema.GetOffset(0x49D3EABB02B3B9AE);
             var instance = _TChoreoTargetWarpInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TChoreoTargetWarpOffset);
+            instance.DangerousSetHandle(_Handle + _TChoreoTargetWarpOffset.Value);
             return instance;
         }
     }
-    private static nint _TChoreoExitWarpOffset = -1;
+    private static readonly LazySchema _TChoreoExitWarpOffset = new(0x49D3EABBA4952AE7);
     private SchemaUntypedField? _TChoreoExitWarpInstance;
 
     public SchemaUntypedField TChoreoExitWarp
     {
         get
         {
-            if (_TChoreoExitWarpOffset == -1) _TChoreoExitWarpOffset = Schema.GetOffset(0x49D3EABBA4952AE7);
             var instance = _TChoreoExitWarpInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _TChoreoExitWarpOffset);
+            instance.DangerousSetHandle(_Handle + _TChoreoExitWarpOffset.Value);
             return instance;
         }
     }

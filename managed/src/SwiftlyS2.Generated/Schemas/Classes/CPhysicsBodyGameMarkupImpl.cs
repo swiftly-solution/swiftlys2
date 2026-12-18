@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CPhysicsBodyGameMarkupImpl : SchemaClass, CPhysicsBodyGam
 {
     public CPhysicsBodyGameMarkupImpl(nint handle) : base(handle) { }
 
-    private static nint _TargetBodyOffset = -1;
+    private static readonly LazySchema _TargetBodyOffset = new(0xA5257571F2C6B554);
 
     public string TargetBody
     {
         get
         {
-            if (_TargetBodyOffset == -1) _TargetBodyOffset = Schema.GetOffset(0xA5257571F2C6B554);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetBodyOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TargetBodyOffset.Value));
         }
         set
         {
-            if (_TargetBodyOffset == -1) _TargetBodyOffset = Schema.GetOffset(0xA5257571F2C6B554);
-            Schema.SetCUtlString(_Handle, _TargetBodyOffset, value);
+            Schema.SetCUtlString(_Handle, _TargetBodyOffset.Value, value);
         }
     }
-    private static nint _TagOffset = -1;
+    private static readonly LazySchema _TagOffset = new(0xA5257571218D8313);
 
     public ref CGlobalSymbol Tag
     {
         get
         {
-            if (_TagOffset == -1) _TagOffset = Schema.GetOffset(0xA5257571218D8313);
-            return ref _Handle.AsRef<CGlobalSymbol>(_TagOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_TagOffset.Value);
         }
     }
 

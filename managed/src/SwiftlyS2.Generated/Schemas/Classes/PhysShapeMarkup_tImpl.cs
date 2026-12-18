@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class PhysShapeMarkup_tImpl : SchemaClass, PhysShapeMarkup_t
 {
     public PhysShapeMarkup_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BodyInAggregateOffset = -1;
+    private static readonly LazySchema _BodyInAggregateOffset = new(0x87CE340954AFE651);
 
     public ref int BodyInAggregate
     {
         get
         {
-            if (_BodyInAggregateOffset == -1) _BodyInAggregateOffset = Schema.GetOffset(0x87CE340954AFE651);
-            return ref _Handle.AsRef<int>(_BodyInAggregateOffset);
+            return ref _Handle.AsRef<int>(_BodyInAggregateOffset.Value);
         }
     }
-    private static nint _ShapeInBodyOffset = -1;
+    private static readonly LazySchema _ShapeInBodyOffset = new(0x87CE3409C45F6FDD);
 
     public ref int ShapeInBody
     {
         get
         {
-            if (_ShapeInBodyOffset == -1) _ShapeInBodyOffset = Schema.GetOffset(0x87CE3409C45F6FDD);
-            return ref _Handle.AsRef<int>(_ShapeInBodyOffset);
+            return ref _Handle.AsRef<int>(_ShapeInBodyOffset.Value);
         }
     }
-    private static nint _HitGroupOffset = -1;
+    private static readonly LazySchema _HitGroupOffset = new(0x87CE3409A13CBDEA);
 
     public ref CGlobalSymbol HitGroup
     {
         get
         {
-            if (_HitGroupOffset == -1) _HitGroupOffset = Schema.GetOffset(0x87CE3409A13CBDEA);
-            return ref _Handle.AsRef<CGlobalSymbol>(_HitGroupOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_HitGroupOffset.Value);
         }
     }
 

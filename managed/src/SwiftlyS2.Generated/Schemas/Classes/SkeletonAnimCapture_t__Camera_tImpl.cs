@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class SkeletonAnimCapture_t__Camera_tImpl : SchemaClass, Skelet
 {
     public SkeletonAnimCapture_t__Camera_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TmCameraOffset = -1;
+    private static readonly LazySchema _TmCameraOffset = new(0xEBD053249D7ED559);
 
     public ref CTransform TmCamera
     {
         get
         {
-            if (_TmCameraOffset == -1) _TmCameraOffset = Schema.GetOffset(0xEBD053249D7ED559);
-            return ref _Handle.AsRef<CTransform>(_TmCameraOffset);
+            return ref _Handle.AsRef<CTransform>(_TmCameraOffset.Value);
         }
     }
-    private static nint _TimeOffset = -1;
+    private static readonly LazySchema _TimeOffset = new(0xEBD05324C957229E);
 
     public ref float Time
     {
         get
         {
-            if (_TimeOffset == -1) _TimeOffset = Schema.GetOffset(0xEBD05324C957229E);
-            return ref _Handle.AsRef<float>(_TimeOffset);
+            return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,47 +17,43 @@ internal partial class C_OP_RemapControlPointOrientationToRotationImpl : CPartic
 {
     public C_OP_RemapControlPointOrientationToRotationImpl(nint handle) : base(handle) { }
 
-    private static nint _CPOffset = -1;
+    private static readonly LazySchema _CPOffset = new(0x2CE44E90EB661472);
 
     public ref int CP
     {
         get
         {
-            if (_CPOffset == -1) _CPOffset = Schema.GetOffset(0x2CE44E90EB661472);
-            return ref _Handle.AsRef<int>(_CPOffset);
+            return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x2CE44E90E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x2CE44E90E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _OffsetRotOffset = -1;
+    private static readonly LazySchema _OffsetRotOffset = new(0x2CE44E90B414F849);
 
     public ref float OffsetRot
     {
         get
         {
-            if (_OffsetRotOffset == -1) _OffsetRotOffset = Schema.GetOffset(0x2CE44E90B414F849);
-            return ref _Handle.AsRef<float>(_OffsetRotOffset);
+            return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static nint _ComponentOffset = -1;
+    private static readonly LazySchema _ComponentOffset = new(0x2CE44E90BFD0952C);
 
     public ref int Component
     {
         get
         {
-            if (_ComponentOffset == -1) _ComponentOffset = Schema.GetOffset(0x2CE44E90BFD0952C);
-            return ref _Handle.AsRef<int>(_ComponentOffset);
+            return ref _Handle.AsRef<int>(_ComponentOffset.Value);
         }
     }
 

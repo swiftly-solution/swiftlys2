@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventAppShutdown_tImpl : SchemaClass, EventAppShutdown_t
 {
     public EventAppShutdown_tImpl(nint handle) : base(handle) { }
 
-    private static nint _Dummy0Offset = -1;
+    private static readonly LazySchema _Dummy0Offset = new(0x815B1527A26B2B9D);
 
     public ref int Dummy0
     {
         get
         {
-            if (_Dummy0Offset == -1) _Dummy0Offset = Schema.GetOffset(0x815B1527A26B2B9D);
-            return ref _Handle.AsRef<int>(_Dummy0Offset);
+            return ref _Handle.AsRef<int>(_Dummy0Offset.Value);
         }
     }
 

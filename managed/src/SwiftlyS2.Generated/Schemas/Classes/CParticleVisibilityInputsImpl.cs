@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,194 +17,175 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
 {
     public CParticleVisibilityInputsImpl(nint handle) : base(handle) { }
 
-    private static nint _CameraBiasOffset = -1;
+    private static readonly LazySchema _CameraBiasOffset = new(0xF3FC60F57CAF2EE5);
 
     public ref float CameraBias
     {
         get
         {
-            if (_CameraBiasOffset == -1) _CameraBiasOffset = Schema.GetOffset(0xF3FC60F57CAF2EE5);
-            return ref _Handle.AsRef<float>(_CameraBiasOffset);
+            return ref _Handle.AsRef<float>(_CameraBiasOffset.Value);
         }
     }
-    private static nint _CPinOffset = -1;
+    private static readonly LazySchema _CPinOffset = new(0xF3FC60F5CAA9CA3D);
 
     public ref int CPin
     {
         get
         {
-            if (_CPinOffset == -1) _CPinOffset = Schema.GetOffset(0xF3FC60F5CAA9CA3D);
-            return ref _Handle.AsRef<int>(_CPinOffset);
+            return ref _Handle.AsRef<int>(_CPinOffset.Value);
         }
     }
-    private static nint _ProxyRadiusOffset = -1;
+    private static readonly LazySchema _ProxyRadiusOffset = new(0xF3FC60F55BDAD4C7);
 
     public ref float ProxyRadius
     {
         get
         {
-            if (_ProxyRadiusOffset == -1) _ProxyRadiusOffset = Schema.GetOffset(0xF3FC60F55BDAD4C7);
-            return ref _Handle.AsRef<float>(_ProxyRadiusOffset);
+            return ref _Handle.AsRef<float>(_ProxyRadiusOffset.Value);
         }
     }
-    private static nint _InputMinOffset = -1;
+    private static readonly LazySchema _InputMinOffset = new(0xF3FC60F5E88A0D0F);
 
     public ref float InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0xF3FC60F5E88A0D0F);
-            return ref _Handle.AsRef<float>(_InputMinOffset);
+            return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    private static readonly LazySchema _InputMaxOffset = new(0xF3FC60F5D6766901);
 
     public ref float InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0xF3FC60F5D6766901);
-            return ref _Handle.AsRef<float>(_InputMaxOffset);
+            return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static nint _InputPixelVisFadeOffset = -1;
+    private static readonly LazySchema _InputPixelVisFadeOffset = new(0xF3FC60F521E711C1);
 
     public ref float InputPixelVisFade
     {
         get
         {
-            if (_InputPixelVisFadeOffset == -1) _InputPixelVisFadeOffset = Schema.GetOffset(0xF3FC60F521E711C1);
-            return ref _Handle.AsRef<float>(_InputPixelVisFadeOffset);
+            return ref _Handle.AsRef<float>(_InputPixelVisFadeOffset.Value);
         }
     }
-    private static nint _NoPixelVisibilityFallbackOffset = -1;
+    private static readonly LazySchema _NoPixelVisibilityFallbackOffset = new(0xF3FC60F586460B8E);
 
     public ref float NoPixelVisibilityFallback
     {
         get
         {
-            if (_NoPixelVisibilityFallbackOffset == -1) _NoPixelVisibilityFallbackOffset = Schema.GetOffset(0xF3FC60F586460B8E);
-            return ref _Handle.AsRef<float>(_NoPixelVisibilityFallbackOffset);
+            return ref _Handle.AsRef<float>(_NoPixelVisibilityFallbackOffset.Value);
         }
     }
-    private static nint _DistanceInputMinOffset = -1;
+    private static readonly LazySchema _DistanceInputMinOffset = new(0xF3FC60F5D734ED90);
 
     public ref float DistanceInputMin
     {
         get
         {
-            if (_DistanceInputMinOffset == -1) _DistanceInputMinOffset = Schema.GetOffset(0xF3FC60F5D734ED90);
-            return ref _Handle.AsRef<float>(_DistanceInputMinOffset);
+            return ref _Handle.AsRef<float>(_DistanceInputMinOffset.Value);
         }
     }
-    private static nint _DistanceInputMaxOffset = -1;
+    private static readonly LazySchema _DistanceInputMaxOffset = new(0xF3FC60F5CD21561A);
 
     public ref float DistanceInputMax
     {
         get
         {
-            if (_DistanceInputMaxOffset == -1) _DistanceInputMaxOffset = Schema.GetOffset(0xF3FC60F5CD21561A);
-            return ref _Handle.AsRef<float>(_DistanceInputMaxOffset);
+            return ref _Handle.AsRef<float>(_DistanceInputMaxOffset.Value);
         }
     }
-    private static nint _DotInputMinOffset = -1;
+    private static readonly LazySchema _DotInputMinOffset = new(0xF3FC60F5AD21DD8A);
 
     public ref float DotInputMin
     {
         get
         {
-            if (_DotInputMinOffset == -1) _DotInputMinOffset = Schema.GetOffset(0xF3FC60F5AD21DD8A);
-            return ref _Handle.AsRef<float>(_DotInputMinOffset);
+            return ref _Handle.AsRef<float>(_DotInputMinOffset.Value);
         }
     }
-    private static nint _DotInputMaxOffset = -1;
+    private static readonly LazySchema _DotInputMaxOffset = new(0xF3FC60F5B7357500);
 
     public ref float DotInputMax
     {
         get
         {
-            if (_DotInputMaxOffset == -1) _DotInputMaxOffset = Schema.GetOffset(0xF3FC60F5B7357500);
-            return ref _Handle.AsRef<float>(_DotInputMaxOffset);
+            return ref _Handle.AsRef<float>(_DotInputMaxOffset.Value);
         }
     }
-    private static nint _DotCPAnglesOffset = -1;
+    private static readonly LazySchema _DotCPAnglesOffset = new(0xF3FC60F50D0315CB);
 
     public ref bool DotCPAngles
     {
         get
         {
-            if (_DotCPAnglesOffset == -1) _DotCPAnglesOffset = Schema.GetOffset(0xF3FC60F50D0315CB);
-            return ref _Handle.AsRef<bool>(_DotCPAnglesOffset);
+            return ref _Handle.AsRef<bool>(_DotCPAnglesOffset.Value);
         }
     }
-    private static nint _DotCameraAnglesOffset = -1;
+    private static readonly LazySchema _DotCameraAnglesOffset = new(0xF3FC60F5A84A80CF);
 
     public ref bool DotCameraAngles
     {
         get
         {
-            if (_DotCameraAnglesOffset == -1) _DotCameraAnglesOffset = Schema.GetOffset(0xF3FC60F5A84A80CF);
-            return ref _Handle.AsRef<bool>(_DotCameraAnglesOffset);
+            return ref _Handle.AsRef<bool>(_DotCameraAnglesOffset.Value);
         }
     }
-    private static nint _AlphaScaleMinOffset = -1;
+    private static readonly LazySchema _AlphaScaleMinOffset = new(0xF3FC60F53AEC0597);
 
     public ref float AlphaScaleMin
     {
         get
         {
-            if (_AlphaScaleMinOffset == -1) _AlphaScaleMinOffset = Schema.GetOffset(0xF3FC60F53AEC0597);
-            return ref _Handle.AsRef<float>(_AlphaScaleMinOffset);
+            return ref _Handle.AsRef<float>(_AlphaScaleMinOffset.Value);
         }
     }
-    private static nint _AlphaScaleMaxOffset = -1;
+    private static readonly LazySchema _AlphaScaleMaxOffset = new(0xF3FC60F548FFA359);
 
     public ref float AlphaScaleMax
     {
         get
         {
-            if (_AlphaScaleMaxOffset == -1) _AlphaScaleMaxOffset = Schema.GetOffset(0xF3FC60F548FFA359);
-            return ref _Handle.AsRef<float>(_AlphaScaleMaxOffset);
+            return ref _Handle.AsRef<float>(_AlphaScaleMaxOffset.Value);
         }
     }
-    private static nint _RadiusScaleMinOffset = -1;
+    private static readonly LazySchema _RadiusScaleMinOffset = new(0xF3FC60F53A308DB3);
 
     public ref float RadiusScaleMin
     {
         get
         {
-            if (_RadiusScaleMinOffset == -1) _RadiusScaleMinOffset = Schema.GetOffset(0xF3FC60F53A308DB3);
-            return ref _Handle.AsRef<float>(_RadiusScaleMinOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleMinOffset.Value);
         }
     }
-    private static nint _RadiusScaleMaxOffset = -1;
+    private static readonly LazySchema _RadiusScaleMaxOffset = new(0xF3FC60F55044380D);
 
     public ref float RadiusScaleMax
     {
         get
         {
-            if (_RadiusScaleMaxOffset == -1) _RadiusScaleMaxOffset = Schema.GetOffset(0xF3FC60F55044380D);
-            return ref _Handle.AsRef<float>(_RadiusScaleMaxOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleMaxOffset.Value);
         }
     }
-    private static nint _RadiusScaleFOVBaseOffset = -1;
+    private static readonly LazySchema _RadiusScaleFOVBaseOffset = new(0xF3FC60F521D6B3D5);
 
     public ref float RadiusScaleFOVBase
     {
         get
         {
-            if (_RadiusScaleFOVBaseOffset == -1) _RadiusScaleFOVBaseOffset = Schema.GetOffset(0xF3FC60F521D6B3D5);
-            return ref _Handle.AsRef<float>(_RadiusScaleFOVBaseOffset);
+            return ref _Handle.AsRef<float>(_RadiusScaleFOVBaseOffset.Value);
         }
     }
-    private static nint _RightEyeOffset = -1;
+    private static readonly LazySchema _RightEyeOffset = new(0xF3FC60F5D4BB0DBA);
 
     public ref bool RightEye
     {
         get
         {
-            if (_RightEyeOffset == -1) _RightEyeOffset = Schema.GetOffset(0xF3FC60F5D4BB0DBA);
-            return ref _Handle.AsRef<bool>(_RightEyeOffset);
+            return ref _Handle.AsRef<bool>(_RightEyeOffset.Value);
         }
     }
 

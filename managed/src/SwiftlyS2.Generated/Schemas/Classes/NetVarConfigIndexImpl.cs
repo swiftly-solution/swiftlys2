@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class NetVarConfigIndexImpl : SchemaClass, NetVarConfigIndex
 {
     public NetVarConfigIndexImpl(nint handle) : base(handle) { }
 
-    private static nint _IndexOffset = -1;
+    private static readonly LazySchema _IndexOffset = new(0x51249341491963CB);
     private SchemaUntypedField? _IndexInstance;
 
     public SchemaUntypedField Index
     {
         get
         {
-            if (_IndexOffset == -1) _IndexOffset = Schema.GetOffset(0x51249341491963CB);
             var instance = _IndexInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _IndexOffset);
+            instance.DangerousSetHandle(_Handle + _IndexOffset.Value);
             return instance;
         }
     }

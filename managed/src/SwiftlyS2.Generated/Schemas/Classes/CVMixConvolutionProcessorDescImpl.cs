@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CVMixConvolutionProcessorDescImpl : CVMixBaseProcessorDes
 {
     public CVMixConvolutionProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _DescOffset = -1;
+    private static readonly LazySchema _DescOffset = new(0xF552D8C127917BC0);
     private VMixConvolutionDesc_tImpl? _DescInstance;
 
     public VMixConvolutionDesc_t Desc
     {
         get
         {
-            if (_DescOffset == -1) _DescOffset = Schema.GetOffset(0xF552D8C127917BC0);
             var instance = _DescInstance ??= new VMixConvolutionDesc_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DescOffset);
+            instance.DangerousSetHandle(_Handle + _DescOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamImpulseResponseOffset = -1;
+    private static readonly LazySchema _ParamImpulseResponseOffset = new(0xF552D8C105F2F07E);
     private CVMixDataOffsetImpl? _ParamImpulseResponseInstance;
 
     public CVMixDataOffset ParamImpulseResponse
     {
         get
         {
-            if (_ParamImpulseResponseOffset == -1) _ParamImpulseResponseOffset = Schema.GetOffset(0xF552D8C105F2F07E);
             var instance = _ParamImpulseResponseInstance ??= new CVMixDataOffsetImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamImpulseResponseOffset);
+            instance.DangerousSetHandle(_Handle + _ParamImpulseResponseOffset.Value);
             return instance;
         }
     }

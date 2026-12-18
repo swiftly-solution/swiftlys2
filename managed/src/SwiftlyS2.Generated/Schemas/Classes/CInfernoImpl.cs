@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,274 +17,250 @@ internal partial class CInfernoImpl : CBaseModelEntityImpl, CInferno
 {
     public CInfernoImpl(nint handle) : base(handle) { }
 
-    private static nint _FirePositionsOffset = -1;
+    private static readonly LazySchema _FirePositionsOffset = new(0xABE104C91E992007);
     private SchemaFixedArray<Vector>? _FirePositionsInstance;
 
     public ISchemaFixedArray<Vector> FirePositions
     {
         get
         {
-            if (_FirePositionsOffset == -1) _FirePositionsOffset = Schema.GetOffset(0xABE104C91E992007);
             var instance = _FirePositionsInstance ??= new SchemaFixedArray<Vector>(0, 0xABE104C91E992007, 64, 12, 4);
-            instance.DangerousSetHandle(_Handle + _FirePositionsOffset);
+            instance.DangerousSetHandle(_Handle + _FirePositionsOffset.Value);
             return instance;
         }
     }
-    private static nint _FireParentPositionsOffset = -1;
+    private static readonly LazySchema _FireParentPositionsOffset = new(0xABE104C9A58B35D7);
     private SchemaFixedArray<Vector>? _FireParentPositionsInstance;
 
     public ISchemaFixedArray<Vector> FireParentPositions
     {
         get
         {
-            if (_FireParentPositionsOffset == -1) _FireParentPositionsOffset = Schema.GetOffset(0xABE104C9A58B35D7);
             var instance = _FireParentPositionsInstance ??= new SchemaFixedArray<Vector>(0, 0xABE104C9A58B35D7, 64, 12, 4);
-            instance.DangerousSetHandle(_Handle + _FireParentPositionsOffset);
+            instance.DangerousSetHandle(_Handle + _FireParentPositionsOffset.Value);
             return instance;
         }
     }
-    private static nint _FireIsBurningOffset = -1;
+    private static readonly LazySchema _FireIsBurningOffset = new(0xABE104C9E5CD906C);
     private SchemaFixedArray<bool>? _FireIsBurningInstance;
 
     public ISchemaFixedArray<bool> FireIsBurning
     {
         get
         {
-            if (_FireIsBurningOffset == -1) _FireIsBurningOffset = Schema.GetOffset(0xABE104C9E5CD906C);
             var instance = _FireIsBurningInstance ??= new SchemaFixedArray<bool>(0, 0xABE104C9E5CD906C, 64, 1, 1);
-            instance.DangerousSetHandle(_Handle + _FireIsBurningOffset);
+            instance.DangerousSetHandle(_Handle + _FireIsBurningOffset.Value);
             return instance;
         }
     }
-    private static nint _BurnNormalOffset = -1;
+    private static readonly LazySchema _BurnNormalOffset = new(0xABE104C9382663DB);
     private SchemaFixedArray<Vector>? _BurnNormalInstance;
 
     public ISchemaFixedArray<Vector> BurnNormal
     {
         get
         {
-            if (_BurnNormalOffset == -1) _BurnNormalOffset = Schema.GetOffset(0xABE104C9382663DB);
             var instance = _BurnNormalInstance ??= new SchemaFixedArray<Vector>(0, 0xABE104C9382663DB, 64, 12, 4);
-            instance.DangerousSetHandle(_Handle + _BurnNormalOffset);
+            instance.DangerousSetHandle(_Handle + _BurnNormalOffset.Value);
             return instance;
         }
     }
-    private static nint _FireCountOffset = -1;
+    private static readonly LazySchema _FireCountOffset = new(0xABE104C9820942A0);
 
     public ref int FireCount
     {
         get
         {
-            if (_FireCountOffset == -1) _FireCountOffset = Schema.GetOffset(0xABE104C9820942A0);
-            return ref _Handle.AsRef<int>(_FireCountOffset);
+            return ref _Handle.AsRef<int>(_FireCountOffset.Value);
         }
     }
-    private static nint _InfernoTypeOffset = -1;
+    private static readonly LazySchema _InfernoTypeOffset = new(0xABE104C903C628B8);
 
     public ref int InfernoType
     {
         get
         {
-            if (_InfernoTypeOffset == -1) _InfernoTypeOffset = Schema.GetOffset(0xABE104C903C628B8);
-            return ref _Handle.AsRef<int>(_InfernoTypeOffset);
+            return ref _Handle.AsRef<int>(_InfernoTypeOffset.Value);
         }
     }
-    private static nint _FireEffectTickBeginOffset = -1;
+    private static readonly LazySchema _FireEffectTickBeginOffset = new(0xABE104C989EB57F2);
 
     public ref int FireEffectTickBegin
     {
         get
         {
-            if (_FireEffectTickBeginOffset == -1) _FireEffectTickBeginOffset = Schema.GetOffset(0xABE104C989EB57F2);
-            return ref _Handle.AsRef<int>(_FireEffectTickBeginOffset);
+            return ref _Handle.AsRef<int>(_FireEffectTickBeginOffset.Value);
         }
     }
-    private static nint _FireLifetimeOffset = -1;
+    private static readonly LazySchema _FireLifetimeOffset = new(0xABE104C9B2E34E7E);
 
     public ref float FireLifetime
     {
         get
         {
-            if (_FireLifetimeOffset == -1) _FireLifetimeOffset = Schema.GetOffset(0xABE104C9B2E34E7E);
-            return ref _Handle.AsRef<float>(_FireLifetimeOffset);
+            return ref _Handle.AsRef<float>(_FireLifetimeOffset.Value);
         }
     }
-    private static nint _InPostEffectTimeOffset = -1;
+    private static readonly LazySchema _InPostEffectTimeOffset = new(0xABE104C963E4F6B8);
 
     public ref bool InPostEffectTime
     {
         get
         {
-            if (_InPostEffectTimeOffset == -1) _InPostEffectTimeOffset = Schema.GetOffset(0xABE104C963E4F6B8);
-            return ref _Handle.AsRef<bool>(_InPostEffectTimeOffset);
+            return ref _Handle.AsRef<bool>(_InPostEffectTimeOffset.Value);
         }
     }
-    private static nint _WasCreatedInSmokeOffset = -1;
+    private static readonly LazySchema _WasCreatedInSmokeOffset = new(0xABE104C95CC1EF2A);
 
     public ref bool WasCreatedInSmoke
     {
         get
         {
-            if (_WasCreatedInSmokeOffset == -1) _WasCreatedInSmokeOffset = Schema.GetOffset(0xABE104C95CC1EF2A);
-            return ref _Handle.AsRef<bool>(_WasCreatedInSmokeOffset);
+            return ref _Handle.AsRef<bool>(_WasCreatedInSmokeOffset.Value);
         }
     }
-    private static nint _ExtentOffset = -1;
+    private static readonly LazySchema _ExtentOffset = new(0xABE104C9DD2CA0B9);
     private ExtentImpl? _ExtentInstance;
 
     public Extent Extent
     {
         get
         {
-            if (_ExtentOffset == -1) _ExtentOffset = Schema.GetOffset(0xABE104C9DD2CA0B9);
             var instance = _ExtentInstance ??= new ExtentImpl(0);
-            instance.DangerousSetHandle(_Handle + _ExtentOffset);
+            instance.DangerousSetHandle(_Handle + _ExtentOffset.Value);
             return instance;
         }
     }
-    private static nint _DamageTimerOffset = -1;
+    private static readonly LazySchema _DamageTimerOffset = new(0xABE104C979F45751);
     private CountdownTimerImpl? _DamageTimerInstance;
 
     public CountdownTimer DamageTimer
     {
         get
         {
-            if (_DamageTimerOffset == -1) _DamageTimerOffset = Schema.GetOffset(0xABE104C979F45751);
             var instance = _DamageTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _DamageTimerOffset);
+            instance.DangerousSetHandle(_Handle + _DamageTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _DamageRampTimerOffset = -1;
+    private static readonly LazySchema _DamageRampTimerOffset = new(0xABE104C9400054C9);
     private CountdownTimerImpl? _DamageRampTimerInstance;
 
     public CountdownTimer DamageRampTimer
     {
         get
         {
-            if (_DamageRampTimerOffset == -1) _DamageRampTimerOffset = Schema.GetOffset(0xABE104C9400054C9);
             var instance = _DamageRampTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _DamageRampTimerOffset);
+            instance.DangerousSetHandle(_Handle + _DamageRampTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _SplashVelocityOffset = -1;
+    private static readonly LazySchema _SplashVelocityOffset = new(0xABE104C963461F75);
 
     public ref Vector SplashVelocity
     {
         get
         {
-            if (_SplashVelocityOffset == -1) _SplashVelocityOffset = Schema.GetOffset(0xABE104C963461F75);
-            return ref _Handle.AsRef<Vector>(_SplashVelocityOffset);
+            return ref _Handle.AsRef<Vector>(_SplashVelocityOffset.Value);
         }
     }
-    private static nint _InitialSplashVelocityOffset = -1;
+    private static readonly LazySchema _InitialSplashVelocityOffset = new(0xABE104C9757A42BF);
 
     public ref Vector InitialSplashVelocity
     {
         get
         {
-            if (_InitialSplashVelocityOffset == -1) _InitialSplashVelocityOffset = Schema.GetOffset(0xABE104C9757A42BF);
-            return ref _Handle.AsRef<Vector>(_InitialSplashVelocityOffset);
+            return ref _Handle.AsRef<Vector>(_InitialSplashVelocityOffset.Value);
         }
     }
-    private static nint _StartPosOffset = -1;
+    private static readonly LazySchema _StartPosOffset = new(0xABE104C9676FC33F);
 
     public ref Vector StartPos
     {
         get
         {
-            if (_StartPosOffset == -1) _StartPosOffset = Schema.GetOffset(0xABE104C9676FC33F);
-            return ref _Handle.AsRef<Vector>(_StartPosOffset);
+            return ref _Handle.AsRef<Vector>(_StartPosOffset.Value);
         }
     }
-    private static nint _OriginalSpawnLocationOffset = -1;
+    private static readonly LazySchema _OriginalSpawnLocationOffset = new(0xABE104C95E59F382);
 
     public ref Vector OriginalSpawnLocation
     {
         get
         {
-            if (_OriginalSpawnLocationOffset == -1) _OriginalSpawnLocationOffset = Schema.GetOffset(0xABE104C95E59F382);
-            return ref _Handle.AsRef<Vector>(_OriginalSpawnLocationOffset);
+            return ref _Handle.AsRef<Vector>(_OriginalSpawnLocationOffset.Value);
         }
     }
-    private static nint _ActiveTimerOffset = -1;
+    private static readonly LazySchema _ActiveTimerOffset = new(0xABE104C946FF8D04);
     private IntervalTimerImpl? _ActiveTimerInstance;
 
     public IntervalTimer ActiveTimer
     {
         get
         {
-            if (_ActiveTimerOffset == -1) _ActiveTimerOffset = Schema.GetOffset(0xABE104C946FF8D04);
             var instance = _ActiveTimerInstance ??= new IntervalTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _ActiveTimerOffset);
+            instance.DangerousSetHandle(_Handle + _ActiveTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _FireSpawnOffsetOffset = -1;
+    private static readonly LazySchema _FireSpawnOffsetOffset = new(0xABE104C90C7D268F);
 
     public ref int FireSpawnOffset
     {
         get
         {
-            if (_FireSpawnOffsetOffset == -1) _FireSpawnOffsetOffset = Schema.GetOffset(0xABE104C90C7D268F);
-            return ref _Handle.AsRef<int>(_FireSpawnOffsetOffset);
+            return ref _Handle.AsRef<int>(_FireSpawnOffsetOffset.Value);
         }
     }
-    private static nint _MaxFlamesOffset = -1;
+    private static readonly LazySchema _MaxFlamesOffset = new(0xABE104C972805F39);
 
     public ref int MaxFlames
     {
         get
         {
-            if (_MaxFlamesOffset == -1) _MaxFlamesOffset = Schema.GetOffset(0xABE104C972805F39);
-            return ref _Handle.AsRef<int>(_MaxFlamesOffset);
+            return ref _Handle.AsRef<int>(_MaxFlamesOffset.Value);
         }
     }
-    private static nint _SpreadCountOffset = -1;
+    private static readonly LazySchema _SpreadCountOffset = new(0xABE104C9F27833E1);
 
     public ref int SpreadCount
     {
         get
         {
-            if (_SpreadCountOffset == -1) _SpreadCountOffset = Schema.GetOffset(0xABE104C9F27833E1);
-            return ref _Handle.AsRef<int>(_SpreadCountOffset);
+            return ref _Handle.AsRef<int>(_SpreadCountOffset.Value);
         }
     }
-    private static nint _BookkeepingTimerOffset = -1;
+    private static readonly LazySchema _BookkeepingTimerOffset = new(0xABE104C975065DCC);
     private CountdownTimerImpl? _BookkeepingTimerInstance;
 
     public CountdownTimer BookkeepingTimer
     {
         get
         {
-            if (_BookkeepingTimerOffset == -1) _BookkeepingTimerOffset = Schema.GetOffset(0xABE104C975065DCC);
             var instance = _BookkeepingTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _BookkeepingTimerOffset);
+            instance.DangerousSetHandle(_Handle + _BookkeepingTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _NextSpreadTimerOffset = -1;
+    private static readonly LazySchema _NextSpreadTimerOffset = new(0xABE104C93045281C);
     private CountdownTimerImpl? _NextSpreadTimerInstance;
 
     public CountdownTimer NextSpreadTimer
     {
         get
         {
-            if (_NextSpreadTimerOffset == -1) _NextSpreadTimerOffset = Schema.GetOffset(0xABE104C93045281C);
             var instance = _NextSpreadTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _NextSpreadTimerOffset);
+            instance.DangerousSetHandle(_Handle + _NextSpreadTimerOffset.Value);
             return instance;
         }
     }
-    private static nint _SourceItemDefIndexOffset = -1;
+    private static readonly LazySchema _SourceItemDefIndexOffset = new(0xABE104C905A4D2E6);
 
     public ref ushort SourceItemDefIndex
     {
         get
         {
-            if (_SourceItemDefIndexOffset == -1) _SourceItemDefIndexOffset = Schema.GetOffset(0xABE104C905A4D2E6);
-            return ref _Handle.AsRef<ushort>(_SourceItemDefIndexOffset);
+            return ref _Handle.AsRef<ushort>(_SourceItemDefIndexOffset.Value);
         }
     }
 

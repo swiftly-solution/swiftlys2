@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,259 +17,235 @@ internal partial class CSpriteImpl : CBaseModelEntityImpl, CSprite
 {
     public CSpriteImpl(nint handle) : base(handle) { }
 
-    private static nint _SpriteMaterialOffset = -1;
+    private static readonly LazySchema _SpriteMaterialOffset = new(0xAAF88CE378793443);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SpriteMaterial
     {
         get
         {
-            if (_SpriteMaterialOffset == -1) _SpriteMaterialOffset = Schema.GetOffset(0xAAF88CE378793443);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SpriteMaterialOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SpriteMaterialOffset.Value);
         }
     }
-    private static nint _AttachedToEntityOffset = -1;
+    private static readonly LazySchema _AttachedToEntityOffset = new(0xAAF88CE3FDEAA64D);
 
     public ref CHandle<CBaseEntity> AttachedToEntity
     {
         get
         {
-            if (_AttachedToEntityOffset == -1) _AttachedToEntityOffset = Schema.GetOffset(0xAAF88CE3FDEAA64D);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedToEntityOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedToEntityOffset.Value);
         }
     }
-    private static nint _AttachmentOffset = -1;
+    private static readonly LazySchema _AttachmentOffset = new(0xAAF88CE3E3BF4024);
     private AttachmentHandle_tImpl? _AttachmentInstance;
 
     public AttachmentHandle_t Attachment
     {
         get
         {
-            if (_AttachmentOffset == -1) _AttachmentOffset = Schema.GetOffset(0xAAF88CE3E3BF4024);
             var instance = _AttachmentInstance ??= new AttachmentHandle_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _AttachmentOffset);
+            instance.DangerousSetHandle(_Handle + _AttachmentOffset.Value);
             return instance;
         }
     }
-    private static nint _SpriteFramerateOffset = -1;
+    private static readonly LazySchema _SpriteFramerateOffset = new(0xAAF88CE3E156249D);
 
     public ref float SpriteFramerate
     {
         get
         {
-            if (_SpriteFramerateOffset == -1) _SpriteFramerateOffset = Schema.GetOffset(0xAAF88CE3E156249D);
-            return ref _Handle.AsRef<float>(_SpriteFramerateOffset);
+            return ref _Handle.AsRef<float>(_SpriteFramerateOffset.Value);
         }
     }
-    private static nint _FrameOffset = -1;
+    private static readonly LazySchema _FrameOffset = new(0xAAF88CE3F836C9F4);
 
     public ref float Frame
     {
         get
         {
-            if (_FrameOffset == -1) _FrameOffset = Schema.GetOffset(0xAAF88CE3F836C9F4);
-            return ref _Handle.AsRef<float>(_FrameOffset);
+            return ref _Handle.AsRef<float>(_FrameOffset.Value);
         }
     }
-    private static nint _DieTimeOffset = -1;
+    private static readonly LazySchema _DieTimeOffset = new(0xAAF88CE361B33206);
     private GameTime_tImpl? _DieTimeInstance;
 
     public GameTime_t DieTime
     {
         get
         {
-            if (_DieTimeOffset == -1) _DieTimeOffset = Schema.GetOffset(0xAAF88CE361B33206);
             var instance = _DieTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _DieTimeOffset);
+            instance.DangerousSetHandle(_Handle + _DieTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _BrightnessOffset = -1;
+    private static readonly LazySchema _BrightnessOffset = new(0xAAF88CE3A4C26AE6);
 
     public ref uint Brightness
     {
         get
         {
-            if (_BrightnessOffset == -1) _BrightnessOffset = Schema.GetOffset(0xAAF88CE3A4C26AE6);
-            return ref _Handle.AsRef<uint>(_BrightnessOffset);
+            return ref _Handle.AsRef<uint>(_BrightnessOffset.Value);
         }
     }
-    private static nint _BrightnessDurationOffset = -1;
+    private static readonly LazySchema _BrightnessDurationOffset = new(0xAAF88CE36700BD7C);
 
     public ref float BrightnessDuration
     {
         get
         {
-            if (_BrightnessDurationOffset == -1) _BrightnessDurationOffset = Schema.GetOffset(0xAAF88CE36700BD7C);
-            return ref _Handle.AsRef<float>(_BrightnessDurationOffset);
+            return ref _Handle.AsRef<float>(_BrightnessDurationOffset.Value);
         }
     }
-    private static nint _SpriteScaleOffset = -1;
+    private static readonly LazySchema _SpriteScaleOffset = new(0xAAF88CE3E39D2B84);
 
     public ref float SpriteScale
     {
         get
         {
-            if (_SpriteScaleOffset == -1) _SpriteScaleOffset = Schema.GetOffset(0xAAF88CE3E39D2B84);
-            return ref _Handle.AsRef<float>(_SpriteScaleOffset);
+            return ref _Handle.AsRef<float>(_SpriteScaleOffset.Value);
         }
     }
-    private static nint _ScaleDurationOffset = -1;
+    private static readonly LazySchema _ScaleDurationOffset = new(0xAAF88CE35F21994B);
 
     public ref float ScaleDuration
     {
         get
         {
-            if (_ScaleDurationOffset == -1) _ScaleDurationOffset = Schema.GetOffset(0xAAF88CE35F21994B);
-            return ref _Handle.AsRef<float>(_ScaleDurationOffset);
+            return ref _Handle.AsRef<float>(_ScaleDurationOffset.Value);
         }
     }
-    private static nint _WorldSpaceScaleOffset = -1;
+    private static readonly LazySchema _WorldSpaceScaleOffset = new(0xAAF88CE37E045A3F);
 
     public ref bool WorldSpaceScale
     {
         get
         {
-            if (_WorldSpaceScaleOffset == -1) _WorldSpaceScaleOffset = Schema.GetOffset(0xAAF88CE37E045A3F);
-            return ref _Handle.AsRef<bool>(_WorldSpaceScaleOffset);
+            return ref _Handle.AsRef<bool>(_WorldSpaceScaleOffset.Value);
         }
     }
-    private static nint _GlowProxySizeOffset = -1;
+    private static readonly LazySchema _GlowProxySizeOffset = new(0xAAF88CE3C4210897);
 
     public ref float GlowProxySize
     {
         get
         {
-            if (_GlowProxySizeOffset == -1) _GlowProxySizeOffset = Schema.GetOffset(0xAAF88CE3C4210897);
-            return ref _Handle.AsRef<float>(_GlowProxySizeOffset);
+            return ref _Handle.AsRef<float>(_GlowProxySizeOffset.Value);
         }
     }
-    private static nint _HDRColorScaleOffset = -1;
+    private static readonly LazySchema _HDRColorScaleOffset = new(0xAAF88CE3C930B3E8);
 
     public ref float HDRColorScale
     {
         get
         {
-            if (_HDRColorScaleOffset == -1) _HDRColorScaleOffset = Schema.GetOffset(0xAAF88CE3C930B3E8);
-            return ref _Handle.AsRef<float>(_HDRColorScaleOffset);
+            return ref _Handle.AsRef<float>(_HDRColorScaleOffset.Value);
         }
     }
-    private static nint _LastTimeOffset = -1;
+    private static readonly LazySchema _LastTimeOffset = new(0xAAF88CE32E79549E);
     private GameTime_tImpl? _LastTimeInstance;
 
     public GameTime_t LastTime
     {
         get
         {
-            if (_LastTimeOffset == -1) _LastTimeOffset = Schema.GetOffset(0xAAF88CE32E79549E);
             var instance = _LastTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastTimeOffset);
+            instance.DangerousSetHandle(_Handle + _LastTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _MaxFrameOffset = -1;
+    private static readonly LazySchema _MaxFrameOffset = new(0xAAF88CE397F185CC);
 
     public ref float MaxFrame
     {
         get
         {
-            if (_MaxFrameOffset == -1) _MaxFrameOffset = Schema.GetOffset(0xAAF88CE397F185CC);
-            return ref _Handle.AsRef<float>(_MaxFrameOffset);
+            return ref _Handle.AsRef<float>(_MaxFrameOffset.Value);
         }
     }
-    private static nint _StartScaleOffset = -1;
+    private static readonly LazySchema _StartScaleOffset = new(0xAAF88CE3634567D1);
 
     public ref float StartScale
     {
         get
         {
-            if (_StartScaleOffset == -1) _StartScaleOffset = Schema.GetOffset(0xAAF88CE3634567D1);
-            return ref _Handle.AsRef<float>(_StartScaleOffset);
+            return ref _Handle.AsRef<float>(_StartScaleOffset.Value);
         }
     }
-    private static nint _DestScaleOffset = -1;
+    private static readonly LazySchema _DestScaleOffset = new(0xAAF88CE341A20F83);
 
     public ref float DestScale
     {
         get
         {
-            if (_DestScaleOffset == -1) _DestScaleOffset = Schema.GetOffset(0xAAF88CE341A20F83);
-            return ref _Handle.AsRef<float>(_DestScaleOffset);
+            return ref _Handle.AsRef<float>(_DestScaleOffset.Value);
         }
     }
-    private static nint _ScaleTimeStartOffset = -1;
+    private static readonly LazySchema _ScaleTimeStartOffset = new(0xAAF88CE303EA4A2E);
     private GameTime_tImpl? _ScaleTimeStartInstance;
 
     public GameTime_t ScaleTimeStart
     {
         get
         {
-            if (_ScaleTimeStartOffset == -1) _ScaleTimeStartOffset = Schema.GetOffset(0xAAF88CE303EA4A2E);
             var instance = _ScaleTimeStartInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ScaleTimeStartOffset);
+            instance.DangerousSetHandle(_Handle + _ScaleTimeStartOffset.Value);
             return instance;
         }
     }
-    private static nint _StartBrightnessOffset = -1;
+    private static readonly LazySchema _StartBrightnessOffset = new(0xAAF88CE3A9C01268);
 
     public ref int StartBrightness
     {
         get
         {
-            if (_StartBrightnessOffset == -1) _StartBrightnessOffset = Schema.GetOffset(0xAAF88CE3A9C01268);
-            return ref _Handle.AsRef<int>(_StartBrightnessOffset);
+            return ref _Handle.AsRef<int>(_StartBrightnessOffset.Value);
         }
     }
-    private static nint _DestBrightnessOffset = -1;
+    private static readonly LazySchema _DestBrightnessOffset = new(0xAAF88CE38627AE5E);
 
     public ref int DestBrightness
     {
         get
         {
-            if (_DestBrightnessOffset == -1) _DestBrightnessOffset = Schema.GetOffset(0xAAF88CE38627AE5E);
-            return ref _Handle.AsRef<int>(_DestBrightnessOffset);
+            return ref _Handle.AsRef<int>(_DestBrightnessOffset.Value);
         }
     }
-    private static nint _BrightnessTimeStartOffset = -1;
+    private static readonly LazySchema _BrightnessTimeStartOffset = new(0xAAF88CE3478AFDAF);
     private GameTime_tImpl? _BrightnessTimeStartInstance;
 
     public GameTime_t BrightnessTimeStart
     {
         get
         {
-            if (_BrightnessTimeStartOffset == -1) _BrightnessTimeStartOffset = Schema.GetOffset(0xAAF88CE3478AFDAF);
             var instance = _BrightnessTimeStartInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _BrightnessTimeStartOffset);
+            instance.DangerousSetHandle(_Handle + _BrightnessTimeStartOffset.Value);
             return instance;
         }
     }
-    private static nint _SpriteWidthOffset = -1;
+    private static readonly LazySchema _SpriteWidthOffset = new(0xAAF88CE3F10EC104);
 
     public ref int SpriteWidth
     {
         get
         {
-            if (_SpriteWidthOffset == -1) _SpriteWidthOffset = Schema.GetOffset(0xAAF88CE3F10EC104);
-            return ref _Handle.AsRef<int>(_SpriteWidthOffset);
+            return ref _Handle.AsRef<int>(_SpriteWidthOffset.Value);
         }
     }
-    private static nint _SpriteHeightOffset = -1;
+    private static readonly LazySchema _SpriteHeightOffset = new(0xAAF88CE36BAED033);
 
     public ref int SpriteHeight
     {
         get
         {
-            if (_SpriteHeightOffset == -1) _SpriteHeightOffset = Schema.GetOffset(0xAAF88CE36BAED033);
-            return ref _Handle.AsRef<int>(_SpriteHeightOffset);
+            return ref _Handle.AsRef<int>(_SpriteHeightOffset.Value);
         }
     }
-    private static nint _SpeedOffset = -1;
+    private static readonly LazySchema _SpeedOffset = new(0xAAF88CE3C631B7EA);
 
     public ref float Speed
     {
         get
         {
-            if (_SpeedOffset == -1) _SpeedOffset = Schema.GetOffset(0xAAF88CE3C631B7EA);
-            return ref _Handle.AsRef<float>(_SpeedOffset);
+            return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
 

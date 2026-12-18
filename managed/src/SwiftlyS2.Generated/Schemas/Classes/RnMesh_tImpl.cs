@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,127 +17,115 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
 {
     public RnMesh_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0x5F23FA63F4B0AA63);
 
     public ref Vector Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x5F23FA63F4B0AA63);
-            return ref _Handle.AsRef<Vector>(_MinOffset);
+            return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0x5F23FA63EAC4225D);
 
     public ref Vector Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x5F23FA63EAC4225D);
-            return ref _Handle.AsRef<Vector>(_MaxOffset);
+            return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static nint _NodesOffset = -1;
+    private static readonly LazySchema _NodesOffset = new(0x5F23FA63EBA045DA);
 
     public ref CUtlVector<RnNode_t> Nodes
     {
         get
         {
-            if (_NodesOffset == -1) _NodesOffset = Schema.GetOffset(0x5F23FA63EBA045DA);
-            return ref _Handle.AsRef<CUtlVector<RnNode_t>>(_NodesOffset);
+            return ref _Handle.AsRef<CUtlVector<RnNode_t>>(_NodesOffset.Value);
         }
     }
-    private static nint _VerticesOffset = -1;
+    private static readonly LazySchema _VerticesOffset = new(0x5F23FA63E4F9760E);
     private SchemaUntypedField? _VerticesInstance;
 
     public SchemaUntypedField Vertices
     {
         get
         {
-            if (_VerticesOffset == -1) _VerticesOffset = Schema.GetOffset(0x5F23FA63E4F9760E);
             var instance = _VerticesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _VerticesOffset);
+            instance.DangerousSetHandle(_Handle + _VerticesOffset.Value);
             return instance;
         }
     }
-    private static nint _TrianglesOffset = -1;
+    private static readonly LazySchema _TrianglesOffset = new(0x5F23FA6365BD00C2);
 
     public ref CUtlVector<RnTriangle_t> Triangles
     {
         get
         {
-            if (_TrianglesOffset == -1) _TrianglesOffset = Schema.GetOffset(0x5F23FA6365BD00C2);
-            return ref _Handle.AsRef<CUtlVector<RnTriangle_t>>(_TrianglesOffset);
+            return ref _Handle.AsRef<CUtlVector<RnTriangle_t>>(_TrianglesOffset.Value);
         }
     }
-    private static nint _WingsOffset = -1;
+    private static readonly LazySchema _WingsOffset = new(0x5F23FA63B34C1A4B);
 
     public ref CUtlVector<RnWing_t> Wings
     {
         get
         {
-            if (_WingsOffset == -1) _WingsOffset = Schema.GetOffset(0x5F23FA63B34C1A4B);
-            return ref _Handle.AsRef<CUtlVector<RnWing_t>>(_WingsOffset);
+            return ref _Handle.AsRef<CUtlVector<RnWing_t>>(_WingsOffset.Value);
         }
     }
-    private static nint _TriangleEdgeFlagsOffset = -1;
+    private static readonly LazySchema _TriangleEdgeFlagsOffset = new(0x5F23FA6379FF46EF);
 
     public ref CUtlVector<byte> TriangleEdgeFlags
     {
         get
         {
-            if (_TriangleEdgeFlagsOffset == -1) _TriangleEdgeFlagsOffset = Schema.GetOffset(0x5F23FA6379FF46EF);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_TriangleEdgeFlagsOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_TriangleEdgeFlagsOffset.Value);
         }
     }
-    private static nint _MaterialsOffset = -1;
+    private static readonly LazySchema _MaterialsOffset = new(0x5F23FA639E4B1B69);
 
     public ref CUtlVector<byte> Materials
     {
         get
         {
-            if (_MaterialsOffset == -1) _MaterialsOffset = Schema.GetOffset(0x5F23FA639E4B1B69);
-            return ref _Handle.AsRef<CUtlVector<byte>>(_MaterialsOffset);
+            return ref _Handle.AsRef<CUtlVector<byte>>(_MaterialsOffset.Value);
         }
     }
-    private static nint _OrthographicAreasOffset = -1;
+    private static readonly LazySchema _OrthographicAreasOffset = new(0x5F23FA63B74855D3);
 
     public ref Vector OrthographicAreas
     {
         get
         {
-            if (_OrthographicAreasOffset == -1) _OrthographicAreasOffset = Schema.GetOffset(0x5F23FA63B74855D3);
-            return ref _Handle.AsRef<Vector>(_OrthographicAreasOffset);
+            return ref _Handle.AsRef<Vector>(_OrthographicAreasOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x5F23FA63CE6E9C28);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x5F23FA63CE6E9C28);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _DebugFlagsOffset = -1;
+    private static readonly LazySchema _DebugFlagsOffset = new(0x5F23FA6321AEBFEF);
 
     public ref uint DebugFlags
     {
         get
         {
-            if (_DebugFlagsOffset == -1) _DebugFlagsOffset = Schema.GetOffset(0x5F23FA6321AEBFEF);
-            return ref _Handle.AsRef<uint>(_DebugFlagsOffset);
+            return ref _Handle.AsRef<uint>(_DebugFlagsOffset.Value);
         }
     }
-    private static nint _SurfaceAreaOffset = -1;
+    private static readonly LazySchema _SurfaceAreaOffset = new(0x5F23FA63E4AE7C2F);
 
     public ref float SurfaceArea
     {
         get
         {
-            if (_SurfaceAreaOffset == -1) _SurfaceAreaOffset = Schema.GetOffset(0x5F23FA63E4AE7C2F);
-            return ref _Handle.AsRef<float>(_SurfaceAreaOffset);
+            return ref _Handle.AsRef<float>(_SurfaceAreaOffset.Value);
         }
     }
 

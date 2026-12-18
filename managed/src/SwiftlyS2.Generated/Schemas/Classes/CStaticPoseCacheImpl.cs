@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CStaticPoseCacheImpl : SchemaClass, CStaticPoseCache
 {
     public CStaticPoseCacheImpl(nint handle) : base(handle) { }
 
-    private static nint _PosesOffset = -1;
+    private static readonly LazySchema _PosesOffset = new(0x2223EF1DB851C9F5);
 
     public ref CUtlVector<CCachedPose> Poses
     {
         get
         {
-            if (_PosesOffset == -1) _PosesOffset = Schema.GetOffset(0x2223EF1DB851C9F5);
-            return ref _Handle.AsRef<CUtlVector<CCachedPose>>(_PosesOffset);
+            return ref _Handle.AsRef<CUtlVector<CCachedPose>>(_PosesOffset.Value);
         }
     }
-    private static nint _BoneCountOffset = -1;
+    private static readonly LazySchema _BoneCountOffset = new(0x2223EF1D71FE39A2);
 
     public ref int BoneCount
     {
         get
         {
-            if (_BoneCountOffset == -1) _BoneCountOffset = Schema.GetOffset(0x2223EF1D71FE39A2);
-            return ref _Handle.AsRef<int>(_BoneCountOffset);
+            return ref _Handle.AsRef<int>(_BoneCountOffset.Value);
         }
     }
-    private static nint _MorphCountOffset = -1;
+    private static readonly LazySchema _MorphCountOffset = new(0x2223EF1D32C62DD0);
 
     public ref int MorphCount
     {
         get
         {
-            if (_MorphCountOffset == -1) _MorphCountOffset = Schema.GetOffset(0x2223EF1D32C62DD0);
-            return ref _Handle.AsRef<int>(_MorphCountOffset);
+            return ref _Handle.AsRef<int>(_MorphCountOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
 {
     public CPathQueryUtilImpl(nint handle) : base(handle) { }
 
-    private static nint _PathToEntityTransformOffset = -1;
+    private static readonly LazySchema _PathToEntityTransformOffset = new(0x52D1B6431A6FA220);
 
     public ref CTransform PathToEntityTransform
     {
         get
         {
-            if (_PathToEntityTransformOffset == -1) _PathToEntityTransformOffset = Schema.GetOffset(0x52D1B6431A6FA220);
-            return ref _Handle.AsRef<CTransform>(_PathToEntityTransformOffset);
+            return ref _Handle.AsRef<CTransform>(_PathToEntityTransformOffset.Value);
         }
     }
-    private static nint _PathSamplePositionsOffset = -1;
+    private static readonly LazySchema _PathSamplePositionsOffset = new(0x52D1B643099F5ECC);
 
     public ref CUtlVector<Vector> PathSamplePositions
     {
         get
         {
-            if (_PathSamplePositionsOffset == -1) _PathSamplePositionsOffset = Schema.GetOffset(0x52D1B643099F5ECC);
-            return ref _Handle.AsRef<CUtlVector<Vector>>(_PathSamplePositionsOffset);
+            return ref _Handle.AsRef<CUtlVector<Vector>>(_PathSamplePositionsOffset.Value);
         }
     }
-    private static nint _PathSampleParametersOffset = -1;
+    private static readonly LazySchema _PathSampleParametersOffset = new(0x52D1B6431D6E0D08);
 
     public ref CUtlVector<float> PathSampleParameters
     {
         get
         {
-            if (_PathSampleParametersOffset == -1) _PathSampleParametersOffset = Schema.GetOffset(0x52D1B6431D6E0D08);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleParametersOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleParametersOffset.Value);
         }
     }
-    private static nint _PathSampleDistancesOffset = -1;
+    private static readonly LazySchema _PathSampleDistancesOffset = new(0x52D1B6435680B274);
 
     public ref CUtlVector<float> PathSampleDistances
     {
         get
         {
-            if (_PathSampleDistancesOffset == -1) _PathSampleDistancesOffset = Schema.GetOffset(0x52D1B6435680B274);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleDistancesOffset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleDistancesOffset.Value);
         }
     }
-    private static nint _IsClosedLoopOffset = -1;
+    private static readonly LazySchema _IsClosedLoopOffset = new(0x52D1B6430806319B);
 
     public ref bool IsClosedLoop
     {
         get
         {
-            if (_IsClosedLoopOffset == -1) _IsClosedLoopOffset = Schema.GetOffset(0x52D1B6430806319B);
-            return ref _Handle.AsRef<bool>(_IsClosedLoopOffset);
+            return ref _Handle.AsRef<bool>(_IsClosedLoopOffset.Value);
         }
     }
 

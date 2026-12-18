@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,70 +17,64 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
 {
     public CNmBoneMaskSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _DefaultMaskNodeIdxOffset = -1;
+    private static readonly LazySchema _DefaultMaskNodeIdxOffset = new(0xA90158701E92549D);
 
     public ref short DefaultMaskNodeIdx
     {
         get
         {
-            if (_DefaultMaskNodeIdxOffset == -1) _DefaultMaskNodeIdxOffset = Schema.GetOffset(0xA90158701E92549D);
-            return ref _Handle.AsRef<short>(_DefaultMaskNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_DefaultMaskNodeIdxOffset.Value);
         }
     }
-    private static nint _ParameterValueNodeIdxOffset = -1;
+    private static readonly LazySchema _ParameterValueNodeIdxOffset = new(0xA90158702696FA7C);
 
     public ref short ParameterValueNodeIdx
     {
         get
         {
-            if (_ParameterValueNodeIdxOffset == -1) _ParameterValueNodeIdxOffset = Schema.GetOffset(0xA90158702696FA7C);
-            return ref _Handle.AsRef<short>(_ParameterValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ParameterValueNodeIdxOffset.Value);
         }
     }
-    private static nint _SwitchDynamicallyOffset = -1;
+    private static readonly LazySchema _SwitchDynamicallyOffset = new(0xA901587046047CB8);
 
     public ref bool SwitchDynamically
     {
         get
         {
-            if (_SwitchDynamicallyOffset == -1) _SwitchDynamicallyOffset = Schema.GetOffset(0xA901587046047CB8);
-            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset);
+            return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset.Value);
         }
     }
-    private static nint _MaskNodeIndicesOffset = -1;
+    private static readonly LazySchema _MaskNodeIndicesOffset = new(0xA90158703326692E);
     private SchemaUntypedField? _MaskNodeIndicesInstance;
 
     public SchemaUntypedField MaskNodeIndices
     {
         get
         {
-            if (_MaskNodeIndicesOffset == -1) _MaskNodeIndicesOffset = Schema.GetOffset(0xA90158703326692E);
             var instance = _MaskNodeIndicesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _MaskNodeIndicesOffset);
+            instance.DangerousSetHandle(_Handle + _MaskNodeIndicesOffset.Value);
             return instance;
         }
     }
-    private static nint _ParameterValuesOffset = -1;
+    private static readonly LazySchema _ParameterValuesOffset = new(0xA90158709D777E36);
     private SchemaUntypedField? _ParameterValuesInstance;
 
     public SchemaUntypedField ParameterValues
     {
         get
         {
-            if (_ParameterValuesOffset == -1) _ParameterValuesOffset = Schema.GetOffset(0xA90158709D777E36);
             var instance = _ParameterValuesInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParameterValuesOffset);
+            instance.DangerousSetHandle(_Handle + _ParameterValuesOffset.Value);
             return instance;
         }
     }
-    private static nint _BlendTimeSecondsOffset = -1;
+    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xA90158706D3A08FC);
 
     public ref float BlendTimeSeconds
     {
         get
         {
-            if (_BlendTimeSecondsOffset == -1) _BlendTimeSecondsOffset = Schema.GetOffset(0xA90158706D3A08FC);
-            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
 

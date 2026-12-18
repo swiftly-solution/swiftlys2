@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,80 +17,73 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
 {
     public ParticleNode_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EntityOffset = -1;
+    private static readonly LazySchema _EntityOffset = new(0xBECF421C6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
         get
         {
-            if (_EntityOffset == -1) _EntityOffset = Schema.GetOffset(0xBECF421C6EBADCB0);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static nint _IndexOffset = -1;
+    private static readonly LazySchema _IndexOffset = new(0xBECF421C8F270140);
     private ParticleIndex_tImpl? _IndexInstance;
 
     public ParticleIndex_t Index
     {
         get
         {
-            if (_IndexOffset == -1) _IndexOffset = Schema.GetOffset(0xBECF421C8F270140);
             var instance = _IndexInstance ??= new ParticleIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _IndexOffset);
+            instance.DangerousSetHandle(_Handle + _IndexOffset.Value);
             return instance;
         }
     }
-    private static nint _StartTimeOffset = -1;
+    private static readonly LazySchema _StartTimeOffset = new(0xBECF421C67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0xBECF421C67FE9DC4);
             var instance = _StartTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _GrowthDurationOffset = -1;
+    private static readonly LazySchema _GrowthDurationOffset = new(0xBECF421CF0D91F70);
 
     public ref float GrowthDuration
     {
         get
         {
-            if (_GrowthDurationOffset == -1) _GrowthDurationOffset = Schema.GetOffset(0xBECF421CF0D91F70);
-            return ref _Handle.AsRef<float>(_GrowthDurationOffset);
+            return ref _Handle.AsRef<float>(_GrowthDurationOffset.Value);
         }
     }
-    private static nint _GrowthOriginOffset = -1;
+    private static readonly LazySchema _GrowthOriginOffset = new(0xBECF421C4A651090);
 
     public ref Vector GrowthOrigin
     {
         get
         {
-            if (_GrowthOriginOffset == -1) _GrowthOriginOffset = Schema.GetOffset(0xBECF421C4A651090);
-            return ref _Handle.AsRef<Vector>(_GrowthOriginOffset);
+            return ref _Handle.AsRef<Vector>(_GrowthOriginOffset.Value);
         }
     }
-    private static nint _EndcapTimeOffset = -1;
+    private static readonly LazySchema _EndcapTimeOffset = new(0xBECF421CCF1342BD);
 
     public ref float EndcapTime
     {
         get
         {
-            if (_EndcapTimeOffset == -1) _EndcapTimeOffset = Schema.GetOffset(0xBECF421CCF1342BD);
-            return ref _Handle.AsRef<float>(_EndcapTimeOffset);
+            return ref _Handle.AsRef<float>(_EndcapTimeOffset.Value);
         }
     }
-    private static nint _MarkedForDeleteOffset = -1;
+    private static readonly LazySchema _MarkedForDeleteOffset = new(0xBECF421C6C9EC48F);
 
     public ref bool MarkedForDelete
     {
         get
         {
-            if (_MarkedForDeleteOffset == -1) _MarkedForDeleteOffset = Schema.GetOffset(0xBECF421C6C9EC48F);
-            return ref _Handle.AsRef<bool>(_MarkedForDeleteOffset);
+            return ref _Handle.AsRef<bool>(_MarkedForDeleteOffset.Value);
         }
     }
 

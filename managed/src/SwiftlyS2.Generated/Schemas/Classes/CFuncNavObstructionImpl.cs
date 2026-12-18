@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CFuncNavObstructionImpl : CBaseModelEntityImpl, CFuncNavO
 {
     public CFuncNavObstructionImpl(nint handle) : base(handle) { }
 
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0xCF9A1E413A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xCF9A1E413A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _UseAsyncObstacleUpdateOffset = -1;
+    private static readonly LazySchema _UseAsyncObstacleUpdateOffset = new(0xCF9A1E41094FA698);
 
     public ref bool UseAsyncObstacleUpdate
     {
         get
         {
-            if (_UseAsyncObstacleUpdateOffset == -1) _UseAsyncObstacleUpdateOffset = Schema.GetOffset(0xCF9A1E41094FA698);
-            return ref _Handle.AsRef<bool>(_UseAsyncObstacleUpdateOffset);
+            return ref _Handle.AsRef<bool>(_UseAsyncObstacleUpdateOffset.Value);
         }
     }
 

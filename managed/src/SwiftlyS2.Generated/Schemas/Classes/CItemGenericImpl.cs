@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,372 +17,331 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
 {
     public CItemGenericImpl(nint handle) : base(handle) { }
 
-    private static nint _HasTriggerRadiusOffset = -1;
+    private static readonly LazySchema _HasTriggerRadiusOffset = new(0xE5C051B6D8BAB96B);
 
     public ref bool HasTriggerRadius
     {
         get
         {
-            if (_HasTriggerRadiusOffset == -1) _HasTriggerRadiusOffset = Schema.GetOffset(0xE5C051B6D8BAB96B);
-            return ref _Handle.AsRef<bool>(_HasTriggerRadiusOffset);
+            return ref _Handle.AsRef<bool>(_HasTriggerRadiusOffset.Value);
         }
     }
-    private static nint _HasPickupRadiusOffset = -1;
+    private static readonly LazySchema _HasPickupRadiusOffset = new(0xE5C051B6665CA089);
 
     public ref bool HasPickupRadius
     {
         get
         {
-            if (_HasPickupRadiusOffset == -1) _HasPickupRadiusOffset = Schema.GetOffset(0xE5C051B6665CA089);
-            return ref _Handle.AsRef<bool>(_HasPickupRadiusOffset);
+            return ref _Handle.AsRef<bool>(_HasPickupRadiusOffset.Value);
         }
     }
-    private static nint _PickupRadiusSqrOffset = -1;
+    private static readonly LazySchema _PickupRadiusSqrOffset = new(0xE5C051B6B3C8BD69);
 
     public ref float PickupRadiusSqr
     {
         get
         {
-            if (_PickupRadiusSqrOffset == -1) _PickupRadiusSqrOffset = Schema.GetOffset(0xE5C051B6B3C8BD69);
-            return ref _Handle.AsRef<float>(_PickupRadiusSqrOffset);
+            return ref _Handle.AsRef<float>(_PickupRadiusSqrOffset.Value);
         }
     }
-    private static nint _TriggerRadiusSqrOffset = -1;
+    private static readonly LazySchema _TriggerRadiusSqrOffset = new(0xE5C051B64E7B40B7);
 
     public ref float TriggerRadiusSqr
     {
         get
         {
-            if (_TriggerRadiusSqrOffset == -1) _TriggerRadiusSqrOffset = Schema.GetOffset(0xE5C051B64E7B40B7);
-            return ref _Handle.AsRef<float>(_TriggerRadiusSqrOffset);
+            return ref _Handle.AsRef<float>(_TriggerRadiusSqrOffset.Value);
         }
     }
-    private static nint _LastPickupCheckOffset = -1;
+    private static readonly LazySchema _LastPickupCheckOffset = new(0xE5C051B6CE974DB1);
     private GameTime_tImpl? _LastPickupCheckInstance;
 
     public GameTime_t LastPickupCheck
     {
         get
         {
-            if (_LastPickupCheckOffset == -1) _LastPickupCheckOffset = Schema.GetOffset(0xE5C051B6CE974DB1);
             var instance = _LastPickupCheckInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _LastPickupCheckOffset);
+            instance.DangerousSetHandle(_Handle + _LastPickupCheckOffset.Value);
             return instance;
         }
     }
-    private static nint _PlayerCounterListenerAddedOffset = -1;
+    private static readonly LazySchema _PlayerCounterListenerAddedOffset = new(0xE5C051B6198E288E);
 
     public ref bool PlayerCounterListenerAdded
     {
         get
         {
-            if (_PlayerCounterListenerAddedOffset == -1) _PlayerCounterListenerAddedOffset = Schema.GetOffset(0xE5C051B6198E288E);
-            return ref _Handle.AsRef<bool>(_PlayerCounterListenerAddedOffset);
+            return ref _Handle.AsRef<bool>(_PlayerCounterListenerAddedOffset.Value);
         }
     }
-    private static nint _PlayerInTriggerRadiusOffset = -1;
+    private static readonly LazySchema _PlayerInTriggerRadiusOffset = new(0xE5C051B66DC39F9F);
 
     public ref bool PlayerInTriggerRadius
     {
         get
         {
-            if (_PlayerInTriggerRadiusOffset == -1) _PlayerInTriggerRadiusOffset = Schema.GetOffset(0xE5C051B66DC39F9F);
-            return ref _Handle.AsRef<bool>(_PlayerInTriggerRadiusOffset);
+            return ref _Handle.AsRef<bool>(_PlayerInTriggerRadiusOffset.Value);
         }
     }
-    private static nint _SpawnParticleEffectOffset = -1;
+    private static readonly LazySchema _SpawnParticleEffectOffset = new(0xE5C051B6576146D5);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> SpawnParticleEffect
     {
         get
         {
-            if (_SpawnParticleEffectOffset == -1) _SpawnParticleEffectOffset = Schema.GetOffset(0xE5C051B6576146D5);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_SpawnParticleEffectOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_SpawnParticleEffectOffset.Value);
         }
     }
-    private static nint _AmbientSoundEffectOffset = -1;
+    private static readonly LazySchema _AmbientSoundEffectOffset = new(0xE5C051B65DD78861);
 
     public string AmbientSoundEffect
     {
         get
         {
-            if (_AmbientSoundEffectOffset == -1) _AmbientSoundEffectOffset = Schema.GetOffset(0xE5C051B65DD78861);
-            return Schema.GetString(_Handle.Read<nint>(_AmbientSoundEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AmbientSoundEffectOffset.Value));
         }
         set
         {
-            if (_AmbientSoundEffectOffset == -1) _AmbientSoundEffectOffset = Schema.GetOffset(0xE5C051B65DD78861);
-            Schema.SetString(_Handle, _AmbientSoundEffectOffset, value);
+            Schema.SetString(_Handle, _AmbientSoundEffectOffset.Value, value);
         }
     }
-    private static nint _AutoStartAmbientSoundOffset = -1;
+    private static readonly LazySchema _AutoStartAmbientSoundOffset = new(0xE5C051B678660D41);
 
     public ref bool AutoStartAmbientSound
     {
         get
         {
-            if (_AutoStartAmbientSoundOffset == -1) _AutoStartAmbientSoundOffset = Schema.GetOffset(0xE5C051B678660D41);
-            return ref _Handle.AsRef<bool>(_AutoStartAmbientSoundOffset);
+            return ref _Handle.AsRef<bool>(_AutoStartAmbientSoundOffset.Value);
         }
     }
-    private static nint _SpawnScriptFunctionOffset = -1;
+    private static readonly LazySchema _SpawnScriptFunctionOffset = new(0xE5C051B6BC2C9805);
 
     public string SpawnScriptFunction
     {
         get
         {
-            if (_SpawnScriptFunctionOffset == -1) _SpawnScriptFunctionOffset = Schema.GetOffset(0xE5C051B6BC2C9805);
-            return Schema.GetString(_Handle.Read<nint>(_SpawnScriptFunctionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_SpawnScriptFunctionOffset.Value));
         }
         set
         {
-            if (_SpawnScriptFunctionOffset == -1) _SpawnScriptFunctionOffset = Schema.GetOffset(0xE5C051B6BC2C9805);
-            Schema.SetString(_Handle, _SpawnScriptFunctionOffset, value);
+            Schema.SetString(_Handle, _SpawnScriptFunctionOffset.Value, value);
         }
     }
-    private static nint _PickupParticleEffectOffset = -1;
+    private static readonly LazySchema _PickupParticleEffectOffset = new(0xE5C051B6A61E7280);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> PickupParticleEffect
     {
         get
         {
-            if (_PickupParticleEffectOffset == -1) _PickupParticleEffectOffset = Schema.GetOffset(0xE5C051B6A61E7280);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_PickupParticleEffectOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_PickupParticleEffectOffset.Value);
         }
     }
-    private static nint _PickupSoundEffectOffset = -1;
+    private static readonly LazySchema _PickupSoundEffectOffset = new(0xE5C051B6ECB75E7B);
 
     public string PickupSoundEffect
     {
         get
         {
-            if (_PickupSoundEffectOffset == -1) _PickupSoundEffectOffset = Schema.GetOffset(0xE5C051B6ECB75E7B);
-            return Schema.GetString(_Handle.Read<nint>(_PickupSoundEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PickupSoundEffectOffset.Value));
         }
         set
         {
-            if (_PickupSoundEffectOffset == -1) _PickupSoundEffectOffset = Schema.GetOffset(0xE5C051B6ECB75E7B);
-            Schema.SetString(_Handle, _PickupSoundEffectOffset, value);
+            Schema.SetString(_Handle, _PickupSoundEffectOffset.Value, value);
         }
     }
-    private static nint _PickupScriptFunctionOffset = -1;
+    private static readonly LazySchema _PickupScriptFunctionOffset = new(0xE5C051B64242F490);
 
     public string PickupScriptFunction
     {
         get
         {
-            if (_PickupScriptFunctionOffset == -1) _PickupScriptFunctionOffset = Schema.GetOffset(0xE5C051B64242F490);
-            return Schema.GetString(_Handle.Read<nint>(_PickupScriptFunctionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PickupScriptFunctionOffset.Value));
         }
         set
         {
-            if (_PickupScriptFunctionOffset == -1) _PickupScriptFunctionOffset = Schema.GetOffset(0xE5C051B64242F490);
-            Schema.SetString(_Handle, _PickupScriptFunctionOffset, value);
+            Schema.SetString(_Handle, _PickupScriptFunctionOffset.Value, value);
         }
     }
-    private static nint _TimeoutParticleEffectOffset = -1;
+    private static readonly LazySchema _TimeoutParticleEffectOffset = new(0xE5C051B6FE95C38D);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> TimeoutParticleEffect
     {
         get
         {
-            if (_TimeoutParticleEffectOffset == -1) _TimeoutParticleEffectOffset = Schema.GetOffset(0xE5C051B6FE95C38D);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_TimeoutParticleEffectOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_TimeoutParticleEffectOffset.Value);
         }
     }
-    private static nint _TimeoutSoundEffectOffset = -1;
+    private static readonly LazySchema _TimeoutSoundEffectOffset = new(0xE5C051B6F5AD0260);
 
     public string TimeoutSoundEffect
     {
         get
         {
-            if (_TimeoutSoundEffectOffset == -1) _TimeoutSoundEffectOffset = Schema.GetOffset(0xE5C051B6F5AD0260);
-            return Schema.GetString(_Handle.Read<nint>(_TimeoutSoundEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TimeoutSoundEffectOffset.Value));
         }
         set
         {
-            if (_TimeoutSoundEffectOffset == -1) _TimeoutSoundEffectOffset = Schema.GetOffset(0xE5C051B6F5AD0260);
-            Schema.SetString(_Handle, _TimeoutSoundEffectOffset, value);
+            Schema.SetString(_Handle, _TimeoutSoundEffectOffset.Value, value);
         }
     }
-    private static nint _TimeoutScriptFunctionOffset = -1;
+    private static readonly LazySchema _TimeoutScriptFunctionOffset = new(0xE5C051B6E8BF2F2D);
 
     public string TimeoutScriptFunction
     {
         get
         {
-            if (_TimeoutScriptFunctionOffset == -1) _TimeoutScriptFunctionOffset = Schema.GetOffset(0xE5C051B6E8BF2F2D);
-            return Schema.GetString(_Handle.Read<nint>(_TimeoutScriptFunctionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TimeoutScriptFunctionOffset.Value));
         }
         set
         {
-            if (_TimeoutScriptFunctionOffset == -1) _TimeoutScriptFunctionOffset = Schema.GetOffset(0xE5C051B6E8BF2F2D);
-            Schema.SetString(_Handle, _TimeoutScriptFunctionOffset, value);
+            Schema.SetString(_Handle, _TimeoutScriptFunctionOffset.Value, value);
         }
     }
-    private static nint _PickupFilterNameOffset = -1;
+    private static readonly LazySchema _PickupFilterNameOffset = new(0xE5C051B613C0B032);
 
     public string PickupFilterName
     {
         get
         {
-            if (_PickupFilterNameOffset == -1) _PickupFilterNameOffset = Schema.GetOffset(0xE5C051B613C0B032);
-            return Schema.GetString(_Handle.Read<nint>(_PickupFilterNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PickupFilterNameOffset.Value));
         }
         set
         {
-            if (_PickupFilterNameOffset == -1) _PickupFilterNameOffset = Schema.GetOffset(0xE5C051B613C0B032);
-            Schema.SetString(_Handle, _PickupFilterNameOffset, value);
+            Schema.SetString(_Handle, _PickupFilterNameOffset.Value, value);
         }
     }
-    private static nint _PickupFilterOffset = -1;
+    private static readonly LazySchema _PickupFilterOffset = new(0xE5C051B605240E41);
 
     public ref CHandle<CBaseFilter> PickupFilter
     {
         get
         {
-            if (_PickupFilterOffset == -1) _PickupFilterOffset = Schema.GetOffset(0xE5C051B605240E41);
-            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_PickupFilterOffset);
+            return ref _Handle.AsRef<CHandle<CBaseFilter>>(_PickupFilterOffset.Value);
         }
     }
-    private static nint _OnPickupOffset = -1;
+    private static readonly LazySchema _OnPickupOffset = new(0xE5C051B628BC1F6C);
 
     public ref CEntityIOOutput OnPickup
     {
         get
         {
-            if (_OnPickupOffset == -1) _OnPickupOffset = Schema.GetOffset(0xE5C051B628BC1F6C);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnPickupOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnPickupOffset.Value);
         }
     }
-    private static nint _OnTimeoutOffset = -1;
+    private static readonly LazySchema _OnTimeoutOffset = new(0xE5C051B6C5301603);
 
     public ref CEntityIOOutput OnTimeout
     {
         get
         {
-            if (_OnTimeoutOffset == -1) _OnTimeoutOffset = Schema.GetOffset(0xE5C051B6C5301603);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTimeoutOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTimeoutOffset.Value);
         }
     }
-    private static nint _OnTriggerStartTouchOffset = -1;
+    private static readonly LazySchema _OnTriggerStartTouchOffset = new(0xE5C051B66E537987);
 
     public ref CEntityIOOutput OnTriggerStartTouch
     {
         get
         {
-            if (_OnTriggerStartTouchOffset == -1) _OnTriggerStartTouchOffset = Schema.GetOffset(0xE5C051B66E537987);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerStartTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerStartTouchOffset.Value);
         }
     }
-    private static nint _OnTriggerTouchOffset = -1;
+    private static readonly LazySchema _OnTriggerTouchOffset = new(0xE5C051B63BCAE033);
 
     public ref CEntityIOOutput OnTriggerTouch
     {
         get
         {
-            if (_OnTriggerTouchOffset == -1) _OnTriggerTouchOffset = Schema.GetOffset(0xE5C051B63BCAE033);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerTouchOffset.Value);
         }
     }
-    private static nint _OnTriggerEndTouchOffset = -1;
+    private static readonly LazySchema _OnTriggerEndTouchOffset = new(0xE5C051B63DA3CB84);
 
     public ref CEntityIOOutput OnTriggerEndTouch
     {
         get
         {
-            if (_OnTriggerEndTouchOffset == -1) _OnTriggerEndTouchOffset = Schema.GetOffset(0xE5C051B63DA3CB84);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerEndTouchOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerEndTouchOffset.Value);
         }
     }
-    private static nint _AllowPickupScriptFunctionOffset = -1;
+    private static readonly LazySchema _AllowPickupScriptFunctionOffset = new(0xE5C051B6DC2DF75F);
 
     public string AllowPickupScriptFunction
     {
         get
         {
-            if (_AllowPickupScriptFunctionOffset == -1) _AllowPickupScriptFunctionOffset = Schema.GetOffset(0xE5C051B6DC2DF75F);
-            return Schema.GetString(_Handle.Read<nint>(_AllowPickupScriptFunctionOffset));
+            return Schema.GetString(_Handle.Read<nint>(_AllowPickupScriptFunctionOffset.Value));
         }
         set
         {
-            if (_AllowPickupScriptFunctionOffset == -1) _AllowPickupScriptFunctionOffset = Schema.GetOffset(0xE5C051B6DC2DF75F);
-            Schema.SetString(_Handle, _AllowPickupScriptFunctionOffset, value);
+            Schema.SetString(_Handle, _AllowPickupScriptFunctionOffset.Value, value);
         }
     }
-    private static nint _PickupRadiusOffset = -1;
+    private static readonly LazySchema _PickupRadiusOffset = new(0xE5C051B64EED9A9D);
 
     public ref float PickupRadius
     {
         get
         {
-            if (_PickupRadiusOffset == -1) _PickupRadiusOffset = Schema.GetOffset(0xE5C051B64EED9A9D);
-            return ref _Handle.AsRef<float>(_PickupRadiusOffset);
+            return ref _Handle.AsRef<float>(_PickupRadiusOffset.Value);
         }
     }
-    private static nint _TriggerRadiusOffset = -1;
+    private static readonly LazySchema _TriggerRadiusOffset = new(0xE5C051B6051F7F0F);
 
     public ref float TriggerRadius
     {
         get
         {
-            if (_TriggerRadiusOffset == -1) _TriggerRadiusOffset = Schema.GetOffset(0xE5C051B6051F7F0F);
-            return ref _Handle.AsRef<float>(_TriggerRadiusOffset);
+            return ref _Handle.AsRef<float>(_TriggerRadiusOffset.Value);
         }
     }
-    private static nint _TriggerSoundEffectOffset = -1;
+    private static readonly LazySchema _TriggerSoundEffectOffset = new(0xE5C051B67E4EA459);
 
     public string TriggerSoundEffect
     {
         get
         {
-            if (_TriggerSoundEffectOffset == -1) _TriggerSoundEffectOffset = Schema.GetOffset(0xE5C051B67E4EA459);
-            return Schema.GetString(_Handle.Read<nint>(_TriggerSoundEffectOffset));
+            return Schema.GetString(_Handle.Read<nint>(_TriggerSoundEffectOffset.Value));
         }
         set
         {
-            if (_TriggerSoundEffectOffset == -1) _TriggerSoundEffectOffset = Schema.GetOffset(0xE5C051B67E4EA459);
-            Schema.SetString(_Handle, _TriggerSoundEffectOffset, value);
+            Schema.SetString(_Handle, _TriggerSoundEffectOffset.Value, value);
         }
     }
-    private static nint _GlowWhenInTriggerOffset = -1;
+    private static readonly LazySchema _GlowWhenInTriggerOffset = new(0xE5C051B6FCAD755D);
 
     public ref bool GlowWhenInTrigger
     {
         get
         {
-            if (_GlowWhenInTriggerOffset == -1) _GlowWhenInTriggerOffset = Schema.GetOffset(0xE5C051B6FCAD755D);
-            return ref _Handle.AsRef<bool>(_GlowWhenInTriggerOffset);
+            return ref _Handle.AsRef<bool>(_GlowWhenInTriggerOffset.Value);
         }
     }
-    private static nint _GlowColorOffset = -1;
+    private static readonly LazySchema _GlowColorOffset = new(0xE5C051B674A5EE03);
 
     public ref Color GlowColor
     {
         get
         {
-            if (_GlowColorOffset == -1) _GlowColorOffset = Schema.GetOffset(0xE5C051B674A5EE03);
-            return ref _Handle.AsRef<Color>(_GlowColorOffset);
+            return ref _Handle.AsRef<Color>(_GlowColorOffset.Value);
         }
     }
-    private static nint _UseableOffset = -1;
+    private static readonly LazySchema _UseableOffset = new(0xE5C051B6E4DBE46C);
 
     public ref bool Useable
     {
         get
         {
-            if (_UseableOffset == -1) _UseableOffset = Schema.GetOffset(0xE5C051B6E4DBE46C);
-            return ref _Handle.AsRef<bool>(_UseableOffset);
+            return ref _Handle.AsRef<bool>(_UseableOffset.Value);
         }
     }
-    private static nint _TriggerHelperOffset = -1;
+    private static readonly LazySchema _TriggerHelperOffset = new(0xE5C051B62DCBD7A9);
 
     public ref CHandle<CItemGenericTriggerHelper> TriggerHelper
     {
         get
         {
-            if (_TriggerHelperOffset == -1) _TriggerHelperOffset = Schema.GetOffset(0xE5C051B62DCBD7A9);
-            return ref _Handle.AsRef<CHandle<CItemGenericTriggerHelper>>(_TriggerHelperOffset);
+            return ref _Handle.AsRef<CHandle<CItemGenericTriggerHelper>>(_TriggerHelperOffset.Value);
         }
     }
 

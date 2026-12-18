@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,60 +17,55 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
 {
     public CExplosionTypeDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundNameOffset = -1;
+    private static readonly LazySchema _SoundNameOffset = new(0x53BD97FD87A55E2F);
     private SchemaUntypedField? _SoundNameInstance;
 
     public SchemaUntypedField SoundName
     {
         get
         {
-            if (_SoundNameOffset == -1) _SoundNameOffset = Schema.GetOffset(0x53BD97FD87A55E2F);
             var instance = _SoundNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _SoundNameOffset);
+            instance.DangerousSetHandle(_Handle + _SoundNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ParticleEffectOffset = -1;
+    private static readonly LazySchema _ParticleEffectOffset = new(0x53BD97FDB4EA2DBA);
     private SchemaUntypedField? _ParticleEffectInstance;
 
     public SchemaUntypedField ParticleEffect
     {
         get
         {
-            if (_ParticleEffectOffset == -1) _ParticleEffectOffset = Schema.GetOffset(0x53BD97FDB4EA2DBA);
             var instance = _ParticleEffectInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ParticleEffectOffset);
+            instance.DangerousSetHandle(_Handle + _ParticleEffectOffset.Value);
             return instance;
         }
     }
-    private static nint _IsIncindiaryOffset = -1;
+    private static readonly LazySchema _IsIncindiaryOffset = new(0x53BD97FDB9614A8F);
 
     public ref bool IsIncindiary
     {
         get
         {
-            if (_IsIncindiaryOffset == -1) _IsIncindiaryOffset = Schema.GetOffset(0x53BD97FDB9614A8F);
-            return ref _Handle.AsRef<bool>(_IsIncindiaryOffset);
+            return ref _Handle.AsRef<bool>(_IsIncindiaryOffset.Value);
         }
     }
-    private static nint _HasForcesOffset = -1;
+    private static readonly LazySchema _HasForcesOffset = new(0x53BD97FD35E7AC67);
 
     public ref bool HasForces
     {
         get
         {
-            if (_HasForcesOffset == -1) _HasForcesOffset = Schema.GetOffset(0x53BD97FD35E7AC67);
-            return ref _Handle.AsRef<bool>(_HasForcesOffset);
+            return ref _Handle.AsRef<bool>(_HasForcesOffset.Value);
         }
     }
-    private static nint _DecalTypeOffset = -1;
+    private static readonly LazySchema _DecalTypeOffset = new(0x53BD97FD0E753AAE);
 
     public ref CGlobalSymbol DecalType
     {
         get
         {
-            if (_DecalTypeOffset == -1) _DecalTypeOffset = Schema.GetOffset(0x53BD97FD0E753AAE);
-            return ref _Handle.AsRef<CGlobalSymbol>(_DecalTypeOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_DecalTypeOffset.Value);
         }
     }
 

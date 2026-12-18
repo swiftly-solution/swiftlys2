@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class C_OP_SetControlPointToHMDImpl : CParticleFunctionPreEmiss
 {
     public C_OP_SetControlPointToHMDImpl(nint handle) : base(handle) { }
 
-    private static nint _CP1Offset = -1;
+    private static readonly LazySchema _CP1Offset = new(0x58898D54D4B1E579);
 
     public ref int CP1
     {
         get
         {
-            if (_CP1Offset == -1) _CP1Offset = Schema.GetOffset(0x58898D54D4B1E579);
-            return ref _Handle.AsRef<int>(_CP1Offset);
+            return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static nint _CP1PosOffset = -1;
+    private static readonly LazySchema _CP1PosOffset = new(0x58898D54408288D9);
 
     public ref Vector CP1Pos
     {
         get
         {
-            if (_CP1PosOffset == -1) _CP1PosOffset = Schema.GetOffset(0x58898D54408288D9);
-            return ref _Handle.AsRef<Vector>(_CP1PosOffset);
+            return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static nint _OrientToHMDOffset = -1;
+    private static readonly LazySchema _OrientToHMDOffset = new(0x58898D54F3E0D0A6);
 
     public ref bool OrientToHMD
     {
         get
         {
-            if (_OrientToHMDOffset == -1) _OrientToHMDOffset = Schema.GetOffset(0x58898D54F3E0D0A6);
-            return ref _Handle.AsRef<bool>(_OrientToHMDOffset);
+            return ref _Handle.AsRef<bool>(_OrientToHMDOffset.Value);
         }
     }
 

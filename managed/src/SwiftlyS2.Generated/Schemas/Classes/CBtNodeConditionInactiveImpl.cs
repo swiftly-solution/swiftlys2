@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CBtNodeConditionInactiveImpl : CBtNodeConditionImpl, CBtN
 {
     public CBtNodeConditionInactiveImpl(nint handle) : base(handle) { }
 
-    private static nint _RoundStartThresholdSecondsOffset = -1;
+    private static readonly LazySchema _RoundStartThresholdSecondsOffset = new(0x1AB44FB08A52CC47);
 
     public ref float RoundStartThresholdSeconds
     {
         get
         {
-            if (_RoundStartThresholdSecondsOffset == -1) _RoundStartThresholdSecondsOffset = Schema.GetOffset(0x1AB44FB08A52CC47);
-            return ref _Handle.AsRef<float>(_RoundStartThresholdSecondsOffset);
+            return ref _Handle.AsRef<float>(_RoundStartThresholdSecondsOffset.Value);
         }
     }
-    private static nint _SensorInactivityThresholdSecondsOffset = -1;
+    private static readonly LazySchema _SensorInactivityThresholdSecondsOffset = new(0x1AB44FB07E66A29F);
 
     public ref float SensorInactivityThresholdSeconds
     {
         get
         {
-            if (_SensorInactivityThresholdSecondsOffset == -1) _SensorInactivityThresholdSecondsOffset = Schema.GetOffset(0x1AB44FB07E66A29F);
-            return ref _Handle.AsRef<float>(_SensorInactivityThresholdSecondsOffset);
+            return ref _Handle.AsRef<float>(_SensorInactivityThresholdSecondsOffset.Value);
         }
     }
-    private static nint _SensorInactivityTimerOffset = -1;
+    private static readonly LazySchema _SensorInactivityTimerOffset = new(0x1AB44FB0D921DF72);
     private CountdownTimerImpl? _SensorInactivityTimerInstance;
 
     public CountdownTimer SensorInactivityTimer
     {
         get
         {
-            if (_SensorInactivityTimerOffset == -1) _SensorInactivityTimerOffset = Schema.GetOffset(0x1AB44FB0D921DF72);
             var instance = _SensorInactivityTimerInstance ??= new CountdownTimerImpl(0);
-            instance.DangerousSetHandle(_Handle + _SensorInactivityTimerOffset);
+            instance.DangerousSetHandle(_Handle + _SensorInactivityTimerOffset.Value);
             return instance;
         }
     }

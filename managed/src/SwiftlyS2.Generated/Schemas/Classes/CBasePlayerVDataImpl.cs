@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,175 +17,160 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
 {
     public CBasePlayerVDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelNameOffset = -1;
+    private static readonly LazySchema _ModelNameOffset = new(0x89A654F0002A227C);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
     {
         get
         {
-            if (_ModelNameOffset == -1) _ModelNameOffset = Schema.GetOffset(0x89A654F0002A227C);
             var instance = _ModelNameInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ModelNameOffset);
+            instance.DangerousSetHandle(_Handle + _ModelNameOffset.Value);
             return instance;
         }
     }
-    private static nint _ModelNameAg2OverrideOffset = -1;
+    private static readonly LazySchema _ModelNameAg2OverrideOffset = new(0x89A654F0A1FED936);
     private SchemaUntypedField? _ModelNameAg2OverrideInstance;
 
     public SchemaUntypedField ModelNameAg2Override
     {
         get
         {
-            if (_ModelNameAg2OverrideOffset == -1) _ModelNameAg2OverrideOffset = Schema.GetOffset(0x89A654F0A1FED936);
             var instance = _ModelNameAg2OverrideInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _ModelNameAg2OverrideOffset);
+            instance.DangerousSetHandle(_Handle + _ModelNameAg2OverrideOffset.Value);
             return instance;
         }
     }
-    private static nint _HeadDamageMultiplierOffset = -1;
+    private static readonly LazySchema _HeadDamageMultiplierOffset = new(0x89A654F0306CEA07);
     private CSkillFloatImpl? _HeadDamageMultiplierInstance;
 
     public CSkillFloat HeadDamageMultiplier
     {
         get
         {
-            if (_HeadDamageMultiplierOffset == -1) _HeadDamageMultiplierOffset = Schema.GetOffset(0x89A654F0306CEA07);
             var instance = _HeadDamageMultiplierInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _HeadDamageMultiplierOffset);
+            instance.DangerousSetHandle(_Handle + _HeadDamageMultiplierOffset.Value);
             return instance;
         }
     }
-    private static nint _ChestDamageMultiplierOffset = -1;
+    private static readonly LazySchema _ChestDamageMultiplierOffset = new(0x89A654F0C82E808E);
     private CSkillFloatImpl? _ChestDamageMultiplierInstance;
 
     public CSkillFloat ChestDamageMultiplier
     {
         get
         {
-            if (_ChestDamageMultiplierOffset == -1) _ChestDamageMultiplierOffset = Schema.GetOffset(0x89A654F0C82E808E);
             var instance = _ChestDamageMultiplierInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ChestDamageMultiplierOffset);
+            instance.DangerousSetHandle(_Handle + _ChestDamageMultiplierOffset.Value);
             return instance;
         }
     }
-    private static nint _StomachDamageMultiplierOffset = -1;
+    private static readonly LazySchema _StomachDamageMultiplierOffset = new(0x89A654F0F84BFAFA);
     private CSkillFloatImpl? _StomachDamageMultiplierInstance;
 
     public CSkillFloat StomachDamageMultiplier
     {
         get
         {
-            if (_StomachDamageMultiplierOffset == -1) _StomachDamageMultiplierOffset = Schema.GetOffset(0x89A654F0F84BFAFA);
             var instance = _StomachDamageMultiplierInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _StomachDamageMultiplierOffset);
+            instance.DangerousSetHandle(_Handle + _StomachDamageMultiplierOffset.Value);
             return instance;
         }
     }
-    private static nint _ArmDamageMultiplierOffset = -1;
+    private static readonly LazySchema _ArmDamageMultiplierOffset = new(0x89A654F071454291);
     private CSkillFloatImpl? _ArmDamageMultiplierInstance;
 
     public CSkillFloat ArmDamageMultiplier
     {
         get
         {
-            if (_ArmDamageMultiplierOffset == -1) _ArmDamageMultiplierOffset = Schema.GetOffset(0x89A654F071454291);
             var instance = _ArmDamageMultiplierInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ArmDamageMultiplierOffset);
+            instance.DangerousSetHandle(_Handle + _ArmDamageMultiplierOffset.Value);
             return instance;
         }
     }
-    private static nint _LegDamageMultiplierOffset = -1;
+    private static readonly LazySchema _LegDamageMultiplierOffset = new(0x89A654F0F2F8B1BB);
     private CSkillFloatImpl? _LegDamageMultiplierInstance;
 
     public CSkillFloat LegDamageMultiplier
     {
         get
         {
-            if (_LegDamageMultiplierOffset == -1) _LegDamageMultiplierOffset = Schema.GetOffset(0x89A654F0F2F8B1BB);
             var instance = _LegDamageMultiplierInstance ??= new CSkillFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _LegDamageMultiplierOffset);
+            instance.DangerousSetHandle(_Handle + _LegDamageMultiplierOffset.Value);
             return instance;
         }
     }
-    private static nint _HoldBreathTimeOffset = -1;
+    private static readonly LazySchema _HoldBreathTimeOffset = new(0x89A654F093F22051);
 
     public ref float HoldBreathTime
     {
         get
         {
-            if (_HoldBreathTimeOffset == -1) _HoldBreathTimeOffset = Schema.GetOffset(0x89A654F093F22051);
-            return ref _Handle.AsRef<float>(_HoldBreathTimeOffset);
+            return ref _Handle.AsRef<float>(_HoldBreathTimeOffset.Value);
         }
     }
-    private static nint _DrowningDamageIntervalOffset = -1;
+    private static readonly LazySchema _DrowningDamageIntervalOffset = new(0x89A654F05ECD13F9);
 
     public ref float DrowningDamageInterval
     {
         get
         {
-            if (_DrowningDamageIntervalOffset == -1) _DrowningDamageIntervalOffset = Schema.GetOffset(0x89A654F05ECD13F9);
-            return ref _Handle.AsRef<float>(_DrowningDamageIntervalOffset);
+            return ref _Handle.AsRef<float>(_DrowningDamageIntervalOffset.Value);
         }
     }
-    private static nint _DrowningDamageInitialOffset = -1;
+    private static readonly LazySchema _DrowningDamageInitialOffset = new(0x89A654F0155618A2);
 
     public ref int DrowningDamageInitial
     {
         get
         {
-            if (_DrowningDamageInitialOffset == -1) _DrowningDamageInitialOffset = Schema.GetOffset(0x89A654F0155618A2);
-            return ref _Handle.AsRef<int>(_DrowningDamageInitialOffset);
+            return ref _Handle.AsRef<int>(_DrowningDamageInitialOffset.Value);
         }
     }
-    private static nint _DrowningDamageMaxOffset = -1;
+    private static readonly LazySchema _DrowningDamageMaxOffset = new(0x89A654F0E3FA4428);
 
     public ref int DrowningDamageMax
     {
         get
         {
-            if (_DrowningDamageMaxOffset == -1) _DrowningDamageMaxOffset = Schema.GetOffset(0x89A654F0E3FA4428);
-            return ref _Handle.AsRef<int>(_DrowningDamageMaxOffset);
+            return ref _Handle.AsRef<int>(_DrowningDamageMaxOffset.Value);
         }
     }
-    private static nint _WaterSpeedOffset = -1;
+    private static readonly LazySchema _WaterSpeedOffset = new(0x89A654F0CED804D7);
 
     public ref int WaterSpeed
     {
         get
         {
-            if (_WaterSpeedOffset == -1) _WaterSpeedOffset = Schema.GetOffset(0x89A654F0CED804D7);
-            return ref _Handle.AsRef<int>(_WaterSpeedOffset);
+            return ref _Handle.AsRef<int>(_WaterSpeedOffset.Value);
         }
     }
-    private static nint _UseRangeOffset = -1;
+    private static readonly LazySchema _UseRangeOffset = new(0x89A654F03B375BF3);
 
     public ref float UseRange
     {
         get
         {
-            if (_UseRangeOffset == -1) _UseRangeOffset = Schema.GetOffset(0x89A654F03B375BF3);
-            return ref _Handle.AsRef<float>(_UseRangeOffset);
+            return ref _Handle.AsRef<float>(_UseRangeOffset.Value);
         }
     }
-    private static nint _UseAngleToleranceOffset = -1;
+    private static readonly LazySchema _UseAngleToleranceOffset = new(0x89A654F01A464300);
 
     public ref float UseAngleTolerance
     {
         get
         {
-            if (_UseAngleToleranceOffset == -1) _UseAngleToleranceOffset = Schema.GetOffset(0x89A654F01A464300);
-            return ref _Handle.AsRef<float>(_UseAngleToleranceOffset);
+            return ref _Handle.AsRef<float>(_UseAngleToleranceOffset.Value);
         }
     }
-    private static nint _CrouchTimeOffset = -1;
+    private static readonly LazySchema _CrouchTimeOffset = new(0x89A654F01E805FB4);
 
     public ref float CrouchTime
     {
         get
         {
-            if (_CrouchTimeOffset == -1) _CrouchTimeOffset = Schema.GetOffset(0x89A654F01E805FB4);
-            return ref _Handle.AsRef<float>(_CrouchTimeOffset);
+            return ref _Handle.AsRef<float>(_CrouchTimeOffset.Value);
         }
     }
 

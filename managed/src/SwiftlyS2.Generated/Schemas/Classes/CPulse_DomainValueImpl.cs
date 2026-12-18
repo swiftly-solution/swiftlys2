@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,36 +17,33 @@ internal partial class CPulse_DomainValueImpl : SchemaClass, CPulse_DomainValue
 {
     public CPulse_DomainValueImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x8F29D60118853D59);
 
     public ref PulseDomainValueType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x8F29D60118853D59);
-            return ref _Handle.AsRef<PulseDomainValueType_t>(_TypeOffset);
+            return ref _Handle.AsRef<PulseDomainValueType_t>(_TypeOffset.Value);
         }
     }
-    private static nint _ValueOffset = -1;
+    private static readonly LazySchema _ValueOffset = new(0x8F29D601DCB0894A);
 
     public ref CGlobalSymbol Value
     {
         get
         {
-            if (_ValueOffset == -1) _ValueOffset = Schema.GetOffset(0x8F29D601DCB0894A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_ValueOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_ValueOffset.Value);
         }
     }
-    private static nint _RequiredRuntimeTypeOffset = -1;
+    private static readonly LazySchema _RequiredRuntimeTypeOffset = new(0x8F29D6013355393C);
     private SchemaUntypedField? _RequiredRuntimeTypeInstance;
 
     public SchemaUntypedField RequiredRuntimeType
     {
         get
         {
-            if (_RequiredRuntimeTypeOffset == -1) _RequiredRuntimeTypeOffset = Schema.GetOffset(0x8F29D6013355393C);
             var instance = _RequiredRuntimeTypeInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _RequiredRuntimeTypeOffset);
+            instance.DangerousSetHandle(_Handle + _RequiredRuntimeTypeOffset.Value);
             return instance;
         }
     }

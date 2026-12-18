@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CAnimGraphControllerManagerImpl : SchemaClass, CAnimGraph
 {
     public CAnimGraphControllerManagerImpl(nint handle) : base(handle) { }
 
-    private static nint _ControllersOffset = -1;
+    private static readonly LazySchema _ControllersOffset = new(0x991B1F440CF2DE16);
 
     public ref CUtlVector<PointerTo<CAnimGraphControllerBase>> Controllers
     {
         get
         {
-            if (_ControllersOffset == -1) _ControllersOffset = Schema.GetOffset(0x991B1F440CF2DE16);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CAnimGraphControllerBase>>>(_ControllersOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CAnimGraphControllerBase>>>(_ControllersOffset.Value);
         }
     }
-    private static nint _GraphBindingsCreatedOffset = -1;
+    private static readonly LazySchema _GraphBindingsCreatedOffset = new(0x991B1F443C33156F);
 
     public ref bool GraphBindingsCreated
     {
         get
         {
-            if (_GraphBindingsCreatedOffset == -1) _GraphBindingsCreatedOffset = Schema.GetOffset(0x991B1F443C33156F);
-            return ref _Handle.AsRef<bool>(_GraphBindingsCreatedOffset);
+            return ref _Handle.AsRef<bool>(_GraphBindingsCreatedOffset.Value);
         }
     }
 

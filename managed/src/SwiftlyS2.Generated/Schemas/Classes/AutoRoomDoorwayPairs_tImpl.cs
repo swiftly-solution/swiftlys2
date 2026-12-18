@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class AutoRoomDoorwayPairs_tImpl : SchemaClass, AutoRoomDoorway
 {
     public AutoRoomDoorwayPairs_tImpl(nint handle) : base(handle) { }
 
-    private static nint _P1Offset = -1;
+    private static readonly LazySchema _P1Offset = new(0x735A94BECD01805E);
 
     public ref Vector P1
     {
         get
         {
-            if (_P1Offset == -1) _P1Offset = Schema.GetOffset(0x735A94BECD01805E);
-            return ref _Handle.AsRef<Vector>(_P1Offset);
+            return ref _Handle.AsRef<Vector>(_P1Offset.Value);
         }
     }
-    private static nint _P2Offset = -1;
+    private static readonly LazySchema _P2Offset = new(0x735A94BECC017ECB);
 
     public ref Vector P2
     {
         get
         {
-            if (_P2Offset == -1) _P2Offset = Schema.GetOffset(0x735A94BECC017ECB);
-            return ref _Handle.AsRef<Vector>(_P2Offset);
+            return ref _Handle.AsRef<Vector>(_P2Offset.Value);
         }
     }
 

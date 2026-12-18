@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class LookDataImpl : SchemaClass, LookData
 {
     public LookDataImpl(nint handle) : base(handle) { }
 
-    private static nint _LookTargetOffset = -1;
+    private static readonly LazySchema _LookTargetOffset = new(0xED005936027CDD73);
     private SchemaUntypedField? _LookTargetInstance;
 
     public SchemaUntypedField LookTarget
     {
         get
         {
-            if (_LookTargetOffset == -1) _LookTargetOffset = Schema.GetOffset(0xED005936027CDD73);
             var instance = _LookTargetInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LookTargetOffset);
+            instance.DangerousSetHandle(_Handle + _LookTargetOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class EventServerBeginAsyncPostTickWork_tImpl : SchemaClass, Ev
 {
     public EventServerBeginAsyncPostTickWork_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IsOncePerFrameAsyncWorkPhaseOffset = -1;
+    private static readonly LazySchema _IsOncePerFrameAsyncWorkPhaseOffset = new(0x2113CA2A1908E5C4);
 
     public ref bool IsOncePerFrameAsyncWorkPhase
     {
         get
         {
-            if (_IsOncePerFrameAsyncWorkPhaseOffset == -1) _IsOncePerFrameAsyncWorkPhaseOffset = Schema.GetOffset(0x2113CA2A1908E5C4);
-            return ref _Handle.AsRef<bool>(_IsOncePerFrameAsyncWorkPhaseOffset);
+            return ref _Handle.AsRef<bool>(_IsOncePerFrameAsyncWorkPhaseOffset.Value);
         }
     }
 

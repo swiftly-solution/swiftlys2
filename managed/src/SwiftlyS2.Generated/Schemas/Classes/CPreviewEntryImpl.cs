@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,39 @@ internal partial class CPreviewEntryImpl : SchemaClass, CPreviewEntry
 {
     public CPreviewEntryImpl(nint handle) : base(handle) { }
 
-    private static nint _SoundNameOffset = -1;
+    private static readonly LazySchema _SoundNameOffset = new(0x55F6D97653204B8F);
 
     public string SoundName
     {
         get
         {
-            if (_SoundNameOffset == -1) _SoundNameOffset = Schema.GetOffset(0x55F6D97653204B8F);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_SoundNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_SoundNameOffset.Value));
         }
         set
         {
-            if (_SoundNameOffset == -1) _SoundNameOffset = Schema.GetOffset(0x55F6D97653204B8F);
-            Schema.SetCUtlString(_Handle, _SoundNameOffset, value);
+            Schema.SetCUtlString(_Handle, _SoundNameOffset.Value, value);
         }
     }
-    private static nint _TrackNameOffset = -1;
+    private static readonly LazySchema _TrackNameOffset = new(0x55F6D9766B424377);
 
     public string TrackName
     {
         get
         {
-            if (_TrackNameOffset == -1) _TrackNameOffset = Schema.GetOffset(0x55F6D9766B424377);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_TrackNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_TrackNameOffset.Value));
         }
         set
         {
-            if (_TrackNameOffset == -1) _TrackNameOffset = Schema.GetOffset(0x55F6D9766B424377);
-            Schema.SetCUtlString(_Handle, _TrackNameOffset, value);
+            Schema.SetCUtlString(_Handle, _TrackNameOffset.Value, value);
         }
     }
-    private static nint _IsSoundEventOffset = -1;
+    private static readonly LazySchema _IsSoundEventOffset = new(0x55F6D976490F281C);
 
     public ref bool IsSoundEvent
     {
         get
         {
-            if (_IsSoundEventOffset == -1) _IsSoundEventOffset = Schema.GetOffset(0x55F6D976490F281C);
-            return ref _Handle.AsRef<bool>(_IsSoundEventOffset);
+            return ref _Handle.AsRef<bool>(_IsSoundEventOffset.Value);
         }
     }
 

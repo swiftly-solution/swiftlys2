@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,52 +17,47 @@ internal partial class CAnimConflictBaseImpl : SchemaClass, CAnimConflictBase
 {
     public CAnimConflictBaseImpl(nint handle) : base(handle) { }
 
-    private static nint _ConflictDescOffset = -1;
+    private static readonly LazySchema _ConflictDescOffset = new(0x29013DC31507801);
 
     public string ConflictDesc
     {
         get
         {
-            if (_ConflictDescOffset == -1) _ConflictDescOffset = Schema.GetOffset(0x29013DC31507801);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ConflictDescOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ConflictDescOffset.Value));
         }
         set
         {
-            if (_ConflictDescOffset == -1) _ConflictDescOffset = Schema.GetOffset(0x29013DC31507801);
-            Schema.SetCUtlString(_Handle, _ConflictDescOffset, value);
+            Schema.SetCUtlString(_Handle, _ConflictDescOffset.Value, value);
         }
     }
-    private static nint _ResolveIdxOffset = -1;
+    private static readonly LazySchema _ResolveIdxOffset = new(0x29013DC4E58CCBE);
 
     public ref int ResolveIdx
     {
         get
         {
-            if (_ResolveIdxOffset == -1) _ResolveIdxOffset = Schema.GetOffset(0x29013DC4E58CCBE);
-            return ref _Handle.AsRef<int>(_ResolveIdxOffset);
+            return ref _Handle.AsRef<int>(_ResolveIdxOffset.Value);
         }
     }
-    private static nint _ConflictDataOffset = -1;
+    private static readonly LazySchema _ConflictDataOffset = new(0x29013DC8B7AD5D7);
     private SchemaClassFixedArray<CAnimConflictInfo_t>? _ConflictDataInstance;
 
     public ISchemaClassFixedArray<CAnimConflictInfo_t> ConflictData
     {
         get
         {
-            if (_ConflictDataOffset == -1) _ConflictDataOffset = Schema.GetOffset(0x29013DC8B7AD5D7);
             var instance = _ConflictDataInstance ??= new SchemaClassFixedArray<CAnimConflictInfo_t>(0, 0x29013DC8B7AD5D7, 2, 32, 8);
-            instance.DangerousSetHandle(_Handle + _ConflictDataOffset);
+            instance.DangerousSetHandle(_Handle + _ConflictDataOffset.Value);
             return instance;
         }
     }
-    private static nint _ConflictTypeOffset = -1;
+    private static readonly LazySchema _ConflictTypeOffset = new(0x29013DCCC569E92);
 
     public ref AnimConflictType_t ConflictType
     {
         get
         {
-            if (_ConflictTypeOffset == -1) _ConflictTypeOffset = Schema.GetOffset(0x29013DCCC569E92);
-            return ref _Handle.AsRef<AnimConflictType_t>(_ConflictTypeOffset);
+            return ref _Handle.AsRef<AnimConflictType_t>(_ConflictTypeOffset.Value);
         }
     }
 

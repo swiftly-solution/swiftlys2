@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CVMixDataOffsetImpl : SchemaClass, CVMixDataOffset
 {
     public CVMixDataOffsetImpl(nint handle) : base(handle) { }
 
-    private static nint _OffsetOffset = -1;
+    private static readonly LazySchema _OffsetOffset = new(0xB9FE4DF527734C8E);
 
     public ref uint Offset
     {
         get
         {
-            if (_OffsetOffset == -1) _OffsetOffset = Schema.GetOffset(0xB9FE4DF527734C8E);
-            return ref _Handle.AsRef<uint>(_OffsetOffset);
+            return ref _Handle.AsRef<uint>(_OffsetOffset.Value);
         }
     }
 

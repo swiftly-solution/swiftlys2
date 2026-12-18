@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,35 @@ internal partial class CNmGraphDocClipNode__CDataImpl : CNmGraphDocVariationData
 {
     public CNmGraphDocClipNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipOffset = -1;
+    private static readonly LazySchema _ClipOffset = new(0xF8ADC0C10ECBF9B);
 
     public string Clip
     {
         get
         {
-            if (_ClipOffset == -1) _ClipOffset = Schema.GetOffset(0xF8ADC0C10ECBF9B);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ClipOffset.Value));
         }
         set
         {
-            if (_ClipOffset == -1) _ClipOffset = Schema.GetOffset(0xF8ADC0C10ECBF9B);
-            Schema.SetCUtlString(_Handle, _ClipOffset, value);
+            Schema.SetCUtlString(_Handle, _ClipOffset.Value, value);
         }
     }
-    private static nint _SpeedMultiplierOffset = -1;
+    private static readonly LazySchema _SpeedMultiplierOffset = new(0xF8ADC0C5D5B304D);
 
     public ref float SpeedMultiplier
     {
         get
         {
-            if (_SpeedMultiplierOffset == -1) _SpeedMultiplierOffset = Schema.GetOffset(0xF8ADC0C5D5B304D);
-            return ref _Handle.AsRef<float>(_SpeedMultiplierOffset);
+            return ref _Handle.AsRef<float>(_SpeedMultiplierOffset.Value);
         }
     }
-    private static nint _StartSyncEventOffsetOffset = -1;
+    private static readonly LazySchema _StartSyncEventOffsetOffset = new(0xF8ADC0C8A6F2A97);
 
     public ref int StartSyncEventOffset
     {
         get
         {
-            if (_StartSyncEventOffsetOffset == -1) _StartSyncEventOffsetOffset = Schema.GetOffset(0xF8ADC0C8A6F2A97);
-            return ref _Handle.AsRef<int>(_StartSyncEventOffsetOffset);
+            return ref _Handle.AsRef<int>(_StartSyncEventOffsetOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,94 +17,85 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
 {
     public CSprayedDataPresetImpl(nint handle) : base(handle) { }
 
-    private static nint _CounterMinOffset = -1;
+    private static readonly LazySchema _CounterMinOffset = new(0xDE33C3715B40FDD9);
 
     public ref int CounterMin
     {
         get
         {
-            if (_CounterMinOffset == -1) _CounterMinOffset = Schema.GetOffset(0xDE33C3715B40FDD9);
-            return ref _Handle.AsRef<int>(_CounterMinOffset);
+            return ref _Handle.AsRef<int>(_CounterMinOffset.Value);
         }
     }
-    private static nint _CounterMaxOffset = -1;
+    private static readonly LazySchema _CounterMaxOffset = new(0xDE33C3716D2BFF77);
 
     public ref int CounterMax
     {
         get
         {
-            if (_CounterMaxOffset == -1) _CounterMaxOffset = Schema.GetOffset(0xDE33C3716D2BFF77);
-            return ref _Handle.AsRef<int>(_CounterMaxOffset);
+            return ref _Handle.AsRef<int>(_CounterMaxOffset.Value);
         }
     }
-    private static nint _SpacingOffset = -1;
+    private static readonly LazySchema _SpacingOffset = new(0xDE33C3712B86F1BC);
 
     public ref float Spacing
     {
         get
         {
-            if (_SpacingOffset == -1) _SpacingOffset = Schema.GetOffset(0xDE33C3712B86F1BC);
-            return ref _Handle.AsRef<float>(_SpacingOffset);
+            return ref _Handle.AsRef<float>(_SpacingOffset.Value);
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0xDE33C3715ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0xDE33C3715ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _EraseAmountOffset = -1;
+    private static readonly LazySchema _EraseAmountOffset = new(0xDE33C3711106ED57);
 
     public ref float EraseAmount
     {
         get
         {
-            if (_EraseAmountOffset == -1) _EraseAmountOffset = Schema.GetOffset(0xDE33C3711106ED57);
-            return ref _Handle.AsRef<float>(_EraseAmountOffset);
+            return ref _Handle.AsRef<float>(_EraseAmountOffset.Value);
         }
     }
-    private static nint _ConstantDensityOffset = -1;
+    private static readonly LazySchema _ConstantDensityOffset = new(0xDE33C371F35E5CFB);
 
     public ref bool ConstantDensity
     {
         get
         {
-            if (_ConstantDensityOffset == -1) _ConstantDensityOffset = Schema.GetOffset(0xDE33C371F35E5CFB);
-            return ref _Handle.AsRef<bool>(_ConstantDensityOffset);
+            return ref _Handle.AsRef<bool>(_ConstantDensityOffset.Value);
         }
     }
-    private static nint _OnlyHitMeshesOffset = -1;
+    private static readonly LazySchema _OnlyHitMeshesOffset = new(0xDE33C37106993061);
 
     public ref bool OnlyHitMeshes
     {
         get
         {
-            if (_OnlyHitMeshesOffset == -1) _OnlyHitMeshesOffset = Schema.GetOffset(0xDE33C37106993061);
-            return ref _Handle.AsRef<bool>(_OnlyHitMeshesOffset);
+            return ref _Handle.AsRef<bool>(_OnlyHitMeshesOffset.Value);
         }
     }
-    private static nint _RadialFalloffOffset = -1;
+    private static readonly LazySchema _RadialFalloffOffset = new(0xDE33C3714F915238);
 
     public ref bool RadialFalloff
     {
         get
         {
-            if (_RadialFalloffOffset == -1) _RadialFalloffOffset = Schema.GetOffset(0xDE33C3714F915238);
-            return ref _Handle.AsRef<bool>(_RadialFalloffOffset);
+            return ref _Handle.AsRef<bool>(_RadialFalloffOffset.Value);
         }
     }
-    private static nint _ElementsOffset = -1;
+    private static readonly LazySchema _ElementsOffset = new(0xDE33C3716B0FA56C);
 
     public ref CUtlVector<CSprayedDataPresetElement> Elements
     {
         get
         {
-            if (_ElementsOffset == -1) _ElementsOffset = Schema.GetOffset(0xDE33C3716B0FA56C);
-            return ref _Handle.AsRef<CUtlVector<CSprayedDataPresetElement>>(_ElementsOffset);
+            return ref _Handle.AsRef<CUtlVector<CSprayedDataPresetElement>>(_ElementsOffset.Value);
         }
     }
 

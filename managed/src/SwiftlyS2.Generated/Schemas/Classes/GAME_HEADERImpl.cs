@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,52 @@ internal partial class GAME_HEADERImpl : SchemaClass, GAME_HEADER
 {
     public GAME_HEADERImpl(nint handle) : base(handle) { }
 
-    private static nint _CommentOffset = -1;
+    private static readonly LazySchema _CommentOffset = new(0xA43EA28D88A0B4DF);
 
     public string Comment
     {
         get
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xA43EA28D88A0B4DF);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CommentOffset.Value));
         }
         set
         {
-            if (_CommentOffset == -1) _CommentOffset = Schema.GetOffset(0xA43EA28D88A0B4DF);
-            Schema.SetCUtlString(_Handle, _CommentOffset, value);
+            Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static nint _SpawnGroupCountOffset = -1;
+    private static readonly LazySchema _SpawnGroupCountOffset = new(0xA43EA28D0187B706);
 
     public ref int SpawnGroupCount
     {
         get
         {
-            if (_SpawnGroupCountOffset == -1) _SpawnGroupCountOffset = Schema.GetOffset(0xA43EA28D0187B706);
-            return ref _Handle.AsRef<int>(_SpawnGroupCountOffset);
+            return ref _Handle.AsRef<int>(_SpawnGroupCountOffset.Value);
         }
     }
-    private static nint _LandmarkOffset = -1;
+    private static readonly LazySchema _LandmarkOffset = new(0xA43EA28D6B06E99E);
 
     public string Landmark
     {
         get
         {
-            if (_LandmarkOffset == -1) _LandmarkOffset = Schema.GetOffset(0xA43EA28D6B06E99E);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_LandmarkOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_LandmarkOffset.Value));
         }
         set
         {
-            if (_LandmarkOffset == -1) _LandmarkOffset = Schema.GetOffset(0xA43EA28D6B06E99E);
-            Schema.SetCUtlString(_Handle, _LandmarkOffset, value);
+            Schema.SetCUtlString(_Handle, _LandmarkOffset.Value, value);
         }
     }
-    private static nint _RequiredAddonsOffset = -1;
+    private static readonly LazySchema _RequiredAddonsOffset = new(0xA43EA28D4178A27C);
 
     public string RequiredAddons
     {
         get
         {
-            if (_RequiredAddonsOffset == -1) _RequiredAddonsOffset = Schema.GetOffset(0xA43EA28D4178A27C);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_RequiredAddonsOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_RequiredAddonsOffset.Value));
         }
         set
         {
-            if (_RequiredAddonsOffset == -1) _RequiredAddonsOffset = Schema.GetOffset(0xA43EA28D4178A27C);
-            Schema.SetCUtlString(_Handle, _RequiredAddonsOffset, value);
+            Schema.SetCUtlString(_Handle, _RequiredAddonsOffset.Value, value);
         }
     }
 

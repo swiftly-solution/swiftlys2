@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class C_CsmFovOverrideImpl : C_BaseEntityImpl, C_CsmFovOverride
 {
     public C_CsmFovOverrideImpl(nint handle) : base(handle) { }
 
-    private static nint _CameraNameOffset = -1;
+    private static readonly LazySchema _CameraNameOffset = new(0x3E65115B6461442D);
 
     public string CameraName
     {
         get
         {
-            if (_CameraNameOffset == -1) _CameraNameOffset = Schema.GetOffset(0x3E65115B6461442D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CameraNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CameraNameOffset.Value));
         }
         set
         {
-            if (_CameraNameOffset == -1) _CameraNameOffset = Schema.GetOffset(0x3E65115B6461442D);
-            Schema.SetCUtlString(_Handle, _CameraNameOffset, value);
+            Schema.SetCUtlString(_Handle, _CameraNameOffset.Value, value);
         }
     }
-    private static nint _CsmFovOverrideValueOffset = -1;
+    private static readonly LazySchema _CsmFovOverrideValueOffset = new(0x3E65115BE5932D70);
 
     public ref float CsmFovOverrideValue
     {
         get
         {
-            if (_CsmFovOverrideValueOffset == -1) _CsmFovOverrideValueOffset = Schema.GetOffset(0x3E65115BE5932D70);
-            return ref _Handle.AsRef<float>(_CsmFovOverrideValueOffset);
+            return ref _Handle.AsRef<float>(_CsmFovOverrideValueOffset.Value);
         }
     }
 

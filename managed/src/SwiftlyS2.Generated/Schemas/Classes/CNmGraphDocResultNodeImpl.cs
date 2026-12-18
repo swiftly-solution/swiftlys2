@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CNmGraphDocResultNodeImpl : CNmGraphDocFlowNodeImpl, CNmG
 {
     public CNmGraphDocResultNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _ResultTypeOffset = -1;
+    private static readonly LazySchema _ResultTypeOffset = new(0x34CD998C4BA37EEC);
 
     public ref NmGraphValueType_t ResultType
     {
         get
         {
-            if (_ResultTypeOffset == -1) _ResultTypeOffset = Schema.GetOffset(0x34CD998C4BA37EEC);
-            return ref _Handle.AsRef<NmGraphValueType_t>(_ResultTypeOffset);
+            return ref _Handle.AsRef<NmGraphValueType_t>(_ResultTypeOffset.Value);
         }
     }
 

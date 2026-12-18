@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class C_OP_EndCapTimedDecayImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_EndCapTimedDecayImpl(nint handle) : base(handle) { }
 
-    private static nint _DecayTimeOffset = -1;
+    private static readonly LazySchema _DecayTimeOffset = new(0x2866C865E94A0656);
     private CParticleCollectionFloatInputImpl? _DecayTimeInstance;
 
     public CParticleCollectionFloatInput DecayTime
     {
         get
         {
-            if (_DecayTimeOffset == -1) _DecayTimeOffset = Schema.GetOffset(0x2866C865E94A0656);
             var instance = _DecayTimeInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DecayTimeOffset);
+            instance.DangerousSetHandle(_Handle + _DecayTimeOffset.Value);
             return instance;
         }
     }

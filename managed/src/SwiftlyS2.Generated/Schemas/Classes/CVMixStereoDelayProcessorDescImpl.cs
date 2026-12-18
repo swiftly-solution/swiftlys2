@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,27 @@ internal partial class CVMixStereoDelayProcessorDescImpl : CVMixBaseProcessorDes
 {
     public CVMixStereoDelayProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static nint _ParamDelayLeftOffset = -1;
+    private static readonly LazySchema _ParamDelayLeftOffset = new(0x3CD586E23068EDF0);
     private CVMixParameterFloatImpl? _ParamDelayLeftInstance;
 
     public CVMixParameterFloat ParamDelayLeft
     {
         get
         {
-            if (_ParamDelayLeftOffset == -1) _ParamDelayLeftOffset = Schema.GetOffset(0x3CD586E23068EDF0);
             var instance = _ParamDelayLeftInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamDelayLeftOffset);
+            instance.DangerousSetHandle(_Handle + _ParamDelayLeftOffset.Value);
             return instance;
         }
     }
-    private static nint _ParamDelayRightOffset = -1;
+    private static readonly LazySchema _ParamDelayRightOffset = new(0x3CD586E2621F8A65);
     private CVMixParameterFloatImpl? _ParamDelayRightInstance;
 
     public CVMixParameterFloat ParamDelayRight
     {
         get
         {
-            if (_ParamDelayRightOffset == -1) _ParamDelayRightOffset = Schema.GetOffset(0x3CD586E2621F8A65);
             var instance = _ParamDelayRightInstance ??= new CVMixParameterFloatImpl(0);
-            instance.DangerousSetHandle(_Handle + _ParamDelayRightOffset);
+            instance.DangerousSetHandle(_Handle + _ParamDelayRightOffset.Value);
             return instance;
         }
     }

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
 {
     public CPulseCell_TestYieldWithObservablesImpl(nint handle) : base(handle) { }
 
-    private static nint _WatchForFloatValueOffset = -1;
+    private static readonly LazySchema _WatchForFloatValueOffset = new(0x918E5C15B27DB1D2);
 
     public ref float WatchForFloatValue
     {
         get
         {
-            if (_WatchForFloatValueOffset == -1) _WatchForFloatValueOffset = Schema.GetOffset(0x918E5C15B27DB1D2);
-            return ref _Handle.AsRef<float>(_WatchForFloatValueOffset);
+            return ref _Handle.AsRef<float>(_WatchForFloatValueOffset.Value);
         }
     }
-    private static nint _LiveFloatValueOffset = -1;
+    private static readonly LazySchema _LiveFloatValueOffset = new(0x918E5C15AE6334B8);
     private SchemaUntypedField? _LiveFloatValueInstance;
 
     public SchemaUntypedField LiveFloatValue
     {
         get
         {
-            if (_LiveFloatValueOffset == -1) _LiveFloatValueOffset = Schema.GetOffset(0x918E5C15AE6334B8);
             var instance = _LiveFloatValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LiveFloatValueOffset);
+            instance.DangerousSetHandle(_Handle + _LiveFloatValueOffset.Value);
             return instance;
         }
     }
-    private static nint _WatchForStringValueOffset = -1;
+    private static readonly LazySchema _WatchForStringValueOffset = new(0x918E5C154ABCECCB);
 
     public string WatchForStringValue
     {
         get
         {
-            if (_WatchForStringValueOffset == -1) _WatchForStringValueOffset = Schema.GetOffset(0x918E5C154ABCECCB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_WatchForStringValueOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_WatchForStringValueOffset.Value));
         }
         set
         {
-            if (_WatchForStringValueOffset == -1) _WatchForStringValueOffset = Schema.GetOffset(0x918E5C154ABCECCB);
-            Schema.SetCUtlString(_Handle, _WatchForStringValueOffset, value);
+            Schema.SetCUtlString(_Handle, _WatchForStringValueOffset.Value, value);
         }
     }
-    private static nint _LiveStringValueOffset = -1;
+    private static readonly LazySchema _LiveStringValueOffset = new(0x918E5C1560EA3A03);
     private SchemaUntypedField? _LiveStringValueInstance;
 
     public SchemaUntypedField LiveStringValue
     {
         get
         {
-            if (_LiveStringValueOffset == -1) _LiveStringValueOffset = Schema.GetOffset(0x918E5C1560EA3A03);
             var instance = _LiveStringValueInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _LiveStringValueOffset);
+            instance.DangerousSetHandle(_Handle + _LiveStringValueOffset.Value);
             return instance;
         }
     }
-    private static nint _WakeResumeOffset = -1;
+    private static readonly LazySchema _WakeResumeOffset = new(0x918E5C1531F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume
     {
         get
         {
-            if (_WakeResumeOffset == -1) _WakeResumeOffset = Schema.GetOffset(0x918E5C1531F86DC2);
             var instance = _WakeResumeInstance ??= new CPulse_ResumePointImpl(0);
-            instance.DangerousSetHandle(_Handle + _WakeResumeOffset);
+            instance.DangerousSetHandle(_Handle + _WakeResumeOffset.Value);
             return instance;
         }
     }

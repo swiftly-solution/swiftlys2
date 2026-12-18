@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,51 +17,46 @@ internal partial class CSprayedDataPresetElementImpl : SchemaClass, CSprayedData
 {
     public CSprayedDataPresetElementImpl(nint handle) : base(handle) { }
 
-    private static nint _AssetNameOffset = -1;
+    private static readonly LazySchema _AssetNameOffset = new(0xF8BEBF1321E6ED00);
 
     public string AssetName
     {
         get
         {
-            if (_AssetNameOffset == -1) _AssetNameOffset = Schema.GetOffset(0xF8BEBF1321E6ED00);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_AssetNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_AssetNameOffset.Value));
         }
         set
         {
-            if (_AssetNameOffset == -1) _AssetNameOffset = Schema.GetOffset(0xF8BEBF1321E6ED00);
-            Schema.SetCUtlString(_Handle, _AssetNameOffset, value);
+            Schema.SetCUtlString(_Handle, _AssetNameOffset.Value, value);
         }
     }
-    private static nint _BoundsMinOffset = -1;
+    private static readonly LazySchema _BoundsMinOffset = new(0xF8BEBF1375C1DA80);
 
     public ref Vector BoundsMin
     {
         get
         {
-            if (_BoundsMinOffset == -1) _BoundsMinOffset = Schema.GetOffset(0xF8BEBF1375C1DA80);
-            return ref _Handle.AsRef<Vector>(_BoundsMinOffset);
+            return ref _Handle.AsRef<Vector>(_BoundsMinOffset.Value);
         }
     }
-    private static nint _BoundsMaxOffset = -1;
+    private static readonly LazySchema _BoundsMaxOffset = new(0xF8BEBF138BAE756A);
 
     public ref Vector BoundsMax
     {
         get
         {
-            if (_BoundsMaxOffset == -1) _BoundsMaxOffset = Schema.GetOffset(0xF8BEBF138BAE756A);
-            return ref _Handle.AsRef<Vector>(_BoundsMaxOffset);
+            return ref _Handle.AsRef<Vector>(_BoundsMaxOffset.Value);
         }
     }
-    private static nint _SettingsOffset = -1;
+    private static readonly LazySchema _SettingsOffset = new(0xF8BEBF13B3DE33A8);
     private CSprayedDataSettingsBlockImpl? _SettingsInstance;
 
     public CSprayedDataSettingsBlock Settings
     {
         get
         {
-            if (_SettingsOffset == -1) _SettingsOffset = Schema.GetOffset(0xF8BEBF13B3DE33A8);
             var instance = _SettingsInstance ??= new CSprayedDataSettingsBlockImpl(0);
-            instance.DangerousSetHandle(_Handle + _SettingsOffset);
+            instance.DangerousSetHandle(_Handle + _SettingsOffset.Value);
             return instance;
         }
     }

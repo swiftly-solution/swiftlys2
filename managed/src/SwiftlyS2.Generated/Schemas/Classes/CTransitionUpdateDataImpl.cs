@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,45 @@ internal partial class CTransitionUpdateDataImpl : SchemaClass, CTransitionUpdat
 {
     public CTransitionUpdateDataImpl(nint handle) : base(handle) { }
 
-    private static nint _SrcStateIndexOffset = -1;
+    private static readonly LazySchema _SrcStateIndexOffset = new(0xF3F18D08D2AF559E);
 
     public ref byte SrcStateIndex
     {
         get
         {
-            if (_SrcStateIndexOffset == -1) _SrcStateIndexOffset = Schema.GetOffset(0xF3F18D08D2AF559E);
-            return ref _Handle.AsRef<byte>(_SrcStateIndexOffset);
+            return ref _Handle.AsRef<byte>(_SrcStateIndexOffset.Value);
         }
     }
-    private static nint _DestStateIndexOffset = -1;
+    private static readonly LazySchema _DestStateIndexOffset = new(0xF3F18D0876246C8A);
 
     public ref byte DestStateIndex
     {
         get
         {
-            if (_DestStateIndexOffset == -1) _DestStateIndexOffset = Schema.GetOffset(0xF3F18D0876246C8A);
-            return ref _Handle.AsRef<byte>(_DestStateIndexOffset);
+            return ref _Handle.AsRef<byte>(_DestStateIndexOffset.Value);
         }
     }
-    private static nint _HandshakeMaskToDisableFirstOffset = -1;
+    private static readonly LazySchema _HandshakeMaskToDisableFirstOffset = new(0xF3F18D08E58422C5);
     private SchemaUntypedField? _HandshakeMaskToDisableFirstInstance;
 
     public SchemaUntypedField HandshakeMaskToDisableFirst
     {
         get
         {
-            if (_HandshakeMaskToDisableFirstOffset == -1) _HandshakeMaskToDisableFirstOffset = Schema.GetOffset(0xF3F18D08E58422C5);
             var instance = _HandshakeMaskToDisableFirstInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _HandshakeMaskToDisableFirstOffset);
+            instance.DangerousSetHandle(_Handle + _HandshakeMaskToDisableFirstOffset.Value);
             return instance;
         }
     }
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0xF3F18D083A7C5965);
     private SchemaUntypedField? _DisabledInstance;
 
     public SchemaUntypedField Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0xF3F18D083A7C5965);
             var instance = _DisabledInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _DisabledOffset);
+            instance.DangerousSetHandle(_Handle + _DisabledOffset.Value);
             return instance;
         }
     }

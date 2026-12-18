@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,144 +17,130 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
 {
     public C_INIT_CreatePhyllotaxisImpl(nint handle) : base(handle) { }
 
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x81F1ABBB3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x81F1ABBB3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _ScaleCPOffset = -1;
+    private static readonly LazySchema _ScaleCPOffset = new(0x81F1ABBBDE3CC5E6);
 
     public ref int ScaleCP
     {
         get
         {
-            if (_ScaleCPOffset == -1) _ScaleCPOffset = Schema.GetOffset(0x81F1ABBBDE3CC5E6);
-            return ref _Handle.AsRef<int>(_ScaleCPOffset);
+            return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static nint _ComponentOffset = -1;
+    private static readonly LazySchema _ComponentOffset = new(0x81F1ABBBBFD0952C);
 
     public ref int Component
     {
         get
         {
-            if (_ComponentOffset == -1) _ComponentOffset = Schema.GetOffset(0x81F1ABBBBFD0952C);
-            return ref _Handle.AsRef<int>(_ComponentOffset);
+            return ref _Handle.AsRef<int>(_ComponentOffset.Value);
         }
     }
-    private static nint _RadCentCoreOffset = -1;
+    private static readonly LazySchema _RadCentCoreOffset = new(0x81F1ABBBFED9B635);
 
     public ref float RadCentCore
     {
         get
         {
-            if (_RadCentCoreOffset == -1) _RadCentCoreOffset = Schema.GetOffset(0x81F1ABBBFED9B635);
-            return ref _Handle.AsRef<float>(_RadCentCoreOffset);
+            return ref _Handle.AsRef<float>(_RadCentCoreOffset.Value);
         }
     }
-    private static nint _RadPerPointOffset = -1;
+    private static readonly LazySchema _RadPerPointOffset = new(0x81F1ABBBEA5B2E9B);
 
     public ref float RadPerPoint
     {
         get
         {
-            if (_RadPerPointOffset == -1) _RadPerPointOffset = Schema.GetOffset(0x81F1ABBBEA5B2E9B);
-            return ref _Handle.AsRef<float>(_RadPerPointOffset);
+            return ref _Handle.AsRef<float>(_RadPerPointOffset.Value);
         }
     }
-    private static nint _RadPerPointToOffset = -1;
+    private static readonly LazySchema _RadPerPointToOffset = new(0x81F1ABBB80529536);
 
     public ref float RadPerPointTo
     {
         get
         {
-            if (_RadPerPointToOffset == -1) _RadPerPointToOffset = Schema.GetOffset(0x81F1ABBB80529536);
-            return ref _Handle.AsRef<float>(_RadPerPointToOffset);
+            return ref _Handle.AsRef<float>(_RadPerPointToOffset.Value);
         }
     }
-    private static nint _FpointAngleOffset = -1;
+    private static readonly LazySchema _FpointAngleOffset = new(0x81F1ABBB762CD2A8);
 
     public ref float FpointAngle
     {
         get
         {
-            if (_FpointAngleOffset == -1) _FpointAngleOffset = Schema.GetOffset(0x81F1ABBB762CD2A8);
-            return ref _Handle.AsRef<float>(_FpointAngleOffset);
+            return ref _Handle.AsRef<float>(_FpointAngleOffset.Value);
         }
     }
-    private static nint _FsizeOverallOffset = -1;
+    private static readonly LazySchema _FsizeOverallOffset = new(0x81F1ABBB0AF1CD99);
 
     public ref float FsizeOverall
     {
         get
         {
-            if (_FsizeOverallOffset == -1) _FsizeOverallOffset = Schema.GetOffset(0x81F1ABBB0AF1CD99);
-            return ref _Handle.AsRef<float>(_FsizeOverallOffset);
+            return ref _Handle.AsRef<float>(_FsizeOverallOffset.Value);
         }
     }
-    private static nint _RadBiasOffset = -1;
+    private static readonly LazySchema _RadBiasOffset = new(0x81F1ABBB402F6151);
 
     public ref float RadBias
     {
         get
         {
-            if (_RadBiasOffset == -1) _RadBiasOffset = Schema.GetOffset(0x81F1ABBB402F6151);
-            return ref _Handle.AsRef<float>(_RadBiasOffset);
+            return ref _Handle.AsRef<float>(_RadBiasOffset.Value);
         }
     }
-    private static nint _MinRadOffset = -1;
+    private static readonly LazySchema _MinRadOffset = new(0x81F1ABBB5B44DED6);
 
     public ref float MinRad
     {
         get
         {
-            if (_MinRadOffset == -1) _MinRadOffset = Schema.GetOffset(0x81F1ABBB5B44DED6);
-            return ref _Handle.AsRef<float>(_MinRadOffset);
+            return ref _Handle.AsRef<float>(_MinRadOffset.Value);
         }
     }
-    private static nint _DistBiasOffset = -1;
+    private static readonly LazySchema _DistBiasOffset = new(0x81F1ABBB66C2666C);
 
     public ref float DistBias
     {
         get
         {
-            if (_DistBiasOffset == -1) _DistBiasOffset = Schema.GetOffset(0x81F1ABBB66C2666C);
-            return ref _Handle.AsRef<float>(_DistBiasOffset);
+            return ref _Handle.AsRef<float>(_DistBiasOffset.Value);
         }
     }
-    private static nint _UseLocalCoordsOffset = -1;
+    private static readonly LazySchema _UseLocalCoordsOffset = new(0x81F1ABBB8AB11575);
 
     public ref bool UseLocalCoords
     {
         get
         {
-            if (_UseLocalCoordsOffset == -1) _UseLocalCoordsOffset = Schema.GetOffset(0x81F1ABBB8AB11575);
-            return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset);
+            return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset.Value);
         }
     }
-    private static nint _UseWithContEmitOffset = -1;
+    private static readonly LazySchema _UseWithContEmitOffset = new(0x81F1ABBB0A3190F7);
 
     public ref bool UseWithContEmit
     {
         get
         {
-            if (_UseWithContEmitOffset == -1) _UseWithContEmitOffset = Schema.GetOffset(0x81F1ABBB0A3190F7);
-            return ref _Handle.AsRef<bool>(_UseWithContEmitOffset);
+            return ref _Handle.AsRef<bool>(_UseWithContEmitOffset.Value);
         }
     }
-    private static nint _UseOrigRadiusOffset = -1;
+    private static readonly LazySchema _UseOrigRadiusOffset = new(0x81F1ABBB3FB513D3);
 
     public ref bool UseOrigRadius
     {
         get
         {
-            if (_UseOrigRadiusOffset == -1) _UseOrigRadiusOffset = Schema.GetOffset(0x81F1ABBB3FB513D3);
-            return ref _Handle.AsRef<bool>(_UseOrigRadiusOffset);
+            return ref _Handle.AsRef<bool>(_UseOrigRadiusOffset.Value);
         }
     }
 

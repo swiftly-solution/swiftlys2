@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
 {
     public CAnimKeyDataImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x790610E24D8F5786);
 
     public ref CBufferString Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x790610E24D8F5786);
-            return ref _Handle.AsRef<CBufferString>(_NameOffset);
+            return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static nint _BoneArrayOffset = -1;
+    private static readonly LazySchema _BoneArrayOffset = new(0x790610E280273F0C);
 
     public ref CUtlVector<CAnimBone> BoneArray
     {
         get
         {
-            if (_BoneArrayOffset == -1) _BoneArrayOffset = Schema.GetOffset(0x790610E280273F0C);
-            return ref _Handle.AsRef<CUtlVector<CAnimBone>>(_BoneArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimBone>>(_BoneArrayOffset.Value);
         }
     }
-    private static nint _UserArrayOffset = -1;
+    private static readonly LazySchema _UserArrayOffset = new(0x790610E2FBDB0C13);
 
     public ref CUtlVector<CAnimUser> UserArray
     {
         get
         {
-            if (_UserArrayOffset == -1) _UserArrayOffset = Schema.GetOffset(0x790610E2FBDB0C13);
-            return ref _Handle.AsRef<CUtlVector<CAnimUser>>(_UserArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimUser>>(_UserArrayOffset.Value);
         }
     }
-    private static nint _MorphArrayOffset = -1;
+    private static readonly LazySchema _MorphArrayOffset = new(0x790610E28C6827E6);
 
     public ref CUtlVector<CBufferString> MorphArray
     {
         get
         {
-            if (_MorphArrayOffset == -1) _MorphArrayOffset = Schema.GetOffset(0x790610E28C6827E6);
-            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_MorphArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CBufferString>>(_MorphArrayOffset.Value);
         }
     }
-    private static nint _ChannelElementsOffset = -1;
+    private static readonly LazySchema _ChannelElementsOffset = new(0x790610E20D1DA989);
 
     public ref int ChannelElements
     {
         get
         {
-            if (_ChannelElementsOffset == -1) _ChannelElementsOffset = Schema.GetOffset(0x790610E20D1DA989);
-            return ref _Handle.AsRef<int>(_ChannelElementsOffset);
+            return ref _Handle.AsRef<int>(_ChannelElementsOffset.Value);
         }
     }
-    private static nint _DataChannelArrayOffset = -1;
+    private static readonly LazySchema _DataChannelArrayOffset = new(0x790610E2D1641EB9);
 
     public ref CUtlVector<CAnimDataChannelDesc> DataChannelArray
     {
         get
         {
-            if (_DataChannelArrayOffset == -1) _DataChannelArrayOffset = Schema.GetOffset(0x790610E2D1641EB9);
-            return ref _Handle.AsRef<CUtlVector<CAnimDataChannelDesc>>(_DataChannelArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<CAnimDataChannelDesc>>(_DataChannelArrayOffset.Value);
         }
     }
 

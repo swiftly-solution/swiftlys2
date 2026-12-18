@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,16 +17,15 @@ internal partial class CPulseCell_ExampleSelectorImpl : CPulseCell_BaseFlowImpl,
 {
     public CPulseCell_ExampleSelectorImpl(nint handle) : base(handle) { }
 
-    private static nint _OutflowListOffset = -1;
+    private static readonly LazySchema _OutflowListOffset = new(0x97417F8B1461E743);
     private PulseSelectorOutflowList_tImpl? _OutflowListInstance;
 
     public PulseSelectorOutflowList_t OutflowList
     {
         get
         {
-            if (_OutflowListOffset == -1) _OutflowListOffset = Schema.GetOffset(0x97417F8B1461E743);
             var instance = _OutflowListInstance ??= new PulseSelectorOutflowList_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _OutflowListOffset);
+            instance.DangerousSetHandle(_Handle + _OutflowListOffset.Value);
             return instance;
         }
     }

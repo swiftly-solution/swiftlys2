@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,49 +17,44 @@ internal partial class CAnimGraphDoc_PairedSequenceNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_PairedSequenceNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _PairedRoleOffset = -1;
+    private static readonly LazySchema _PairedRoleOffset = new(0x52598BC60E4E5107);
 
     public ref CGlobalSymbol PairedRole
     {
         get
         {
-            if (_PairedRoleOffset == -1) _PairedRoleOffset = Schema.GetOffset(0x52598BC60E4E5107);
-            return ref _Handle.AsRef<CGlobalSymbol>(_PairedRoleOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_PairedRoleOffset.Value);
         }
     }
-    private static nint _PreviewSequenceNameOffset = -1;
+    private static readonly LazySchema _PreviewSequenceNameOffset = new(0x52598BC6CBB2B10D);
 
     public string PreviewSequenceName
     {
         get
         {
-            if (_PreviewSequenceNameOffset == -1) _PreviewSequenceNameOffset = Schema.GetOffset(0x52598BC6CBB2B10D);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewSequenceNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_PreviewSequenceNameOffset.Value));
         }
         set
         {
-            if (_PreviewSequenceNameOffset == -1) _PreviewSequenceNameOffset = Schema.GetOffset(0x52598BC6CBB2B10D);
-            Schema.SetCUtlString(_Handle, _PreviewSequenceNameOffset, value);
+            Schema.SetCUtlString(_Handle, _PreviewSequenceNameOffset.Value, value);
         }
     }
-    private static nint _PlaybackSpeedOffset = -1;
+    private static readonly LazySchema _PlaybackSpeedOffset = new(0x52598BC6FA2B402D);
 
     public ref float PlaybackSpeed
     {
         get
         {
-            if (_PlaybackSpeedOffset == -1) _PlaybackSpeedOffset = Schema.GetOffset(0x52598BC6FA2B402D);
-            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset);
+            return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static nint _LoopOffset = -1;
+    private static readonly LazySchema _LoopOffset = new(0x52598BC6C668A4CB);
 
     public ref bool Loop
     {
         get
         {
-            if (_LoopOffset == -1) _LoopOffset = Schema.GetOffset(0x52598BC6C668A4CB);
-            return ref _Handle.AsRef<bool>(_LoopOffset);
+            return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
 

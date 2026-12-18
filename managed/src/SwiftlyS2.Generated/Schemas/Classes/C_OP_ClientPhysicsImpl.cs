@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,170 +17,154 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
 {
     public C_OP_ClientPhysicsImpl(nint handle) : base(handle) { }
 
-    private static nint _StrPhysicsTypeOffset = -1;
+    private static readonly LazySchema _StrPhysicsTypeOffset = new(0xD58F5C47820348D9);
 
     public string StrPhysicsType
     {
         get
         {
-            if (_StrPhysicsTypeOffset == -1) _StrPhysicsTypeOffset = Schema.GetOffset(0xD58F5C47820348D9);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPhysicsTypeOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_StrPhysicsTypeOffset.Value));
         }
         set
         {
-            if (_StrPhysicsTypeOffset == -1) _StrPhysicsTypeOffset = Schema.GetOffset(0xD58F5C47820348D9);
-            Schema.SetCUtlString(_Handle, _StrPhysicsTypeOffset, value);
+            Schema.SetCUtlString(_Handle, _StrPhysicsTypeOffset.Value, value);
         }
     }
-    private static nint _StartAsleepOffset = -1;
+    private static readonly LazySchema _StartAsleepOffset = new(0xD58F5C4789BA22DD);
 
     public ref bool StartAsleep
     {
         get
         {
-            if (_StartAsleepOffset == -1) _StartAsleepOffset = Schema.GetOffset(0xD58F5C4789BA22DD);
-            return ref _Handle.AsRef<bool>(_StartAsleepOffset);
+            return ref _Handle.AsRef<bool>(_StartAsleepOffset.Value);
         }
     }
-    private static nint _PlayerWakeRadiusOffset = -1;
+    private static readonly LazySchema _PlayerWakeRadiusOffset = new(0xD58F5C47E624F15C);
     private CParticleCollectionFloatInputImpl? _PlayerWakeRadiusInstance;
 
     public CParticleCollectionFloatInput PlayerWakeRadius
     {
         get
         {
-            if (_PlayerWakeRadiusOffset == -1) _PlayerWakeRadiusOffset = Schema.GetOffset(0xD58F5C47E624F15C);
             var instance = _PlayerWakeRadiusInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PlayerWakeRadiusOffset);
+            instance.DangerousSetHandle(_Handle + _PlayerWakeRadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _VehicleWakeRadiusOffset = -1;
+    private static readonly LazySchema _VehicleWakeRadiusOffset = new(0xD58F5C4733A7C27B);
     private CParticleCollectionFloatInputImpl? _VehicleWakeRadiusInstance;
 
     public CParticleCollectionFloatInput VehicleWakeRadius
     {
         get
         {
-            if (_VehicleWakeRadiusOffset == -1) _VehicleWakeRadiusOffset = Schema.GetOffset(0xD58F5C4733A7C27B);
             var instance = _VehicleWakeRadiusInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _VehicleWakeRadiusOffset);
+            instance.DangerousSetHandle(_Handle + _VehicleWakeRadiusOffset.Value);
             return instance;
         }
     }
-    private static nint _UseHighQualitySimulationOffset = -1;
+    private static readonly LazySchema _UseHighQualitySimulationOffset = new(0xD58F5C47B0E917EA);
 
     public ref bool UseHighQualitySimulation
     {
         get
         {
-            if (_UseHighQualitySimulationOffset == -1) _UseHighQualitySimulationOffset = Schema.GetOffset(0xD58F5C47B0E917EA);
-            return ref _Handle.AsRef<bool>(_UseHighQualitySimulationOffset);
+            return ref _Handle.AsRef<bool>(_UseHighQualitySimulationOffset.Value);
         }
     }
-    private static nint _MaxParticleCountOffset = -1;
+    private static readonly LazySchema _MaxParticleCountOffset = new(0xD58F5C47FD3F82B6);
 
     public ref int MaxParticleCount
     {
         get
         {
-            if (_MaxParticleCountOffset == -1) _MaxParticleCountOffset = Schema.GetOffset(0xD58F5C47FD3F82B6);
-            return ref _Handle.AsRef<int>(_MaxParticleCountOffset);
+            return ref _Handle.AsRef<int>(_MaxParticleCountOffset.Value);
         }
     }
-    private static nint _RespectExclusionVolumesOffset = -1;
+    private static readonly LazySchema _RespectExclusionVolumesOffset = new(0xD58F5C47BF981E2A);
 
     public ref bool RespectExclusionVolumes
     {
         get
         {
-            if (_RespectExclusionVolumesOffset == -1) _RespectExclusionVolumesOffset = Schema.GetOffset(0xD58F5C47BF981E2A);
-            return ref _Handle.AsRef<bool>(_RespectExclusionVolumesOffset);
+            return ref _Handle.AsRef<bool>(_RespectExclusionVolumesOffset.Value);
         }
     }
-    private static nint _KillParticlesOffset = -1;
+    private static readonly LazySchema _KillParticlesOffset = new(0xD58F5C47D2FD5948);
 
     public ref bool KillParticles
     {
         get
         {
-            if (_KillParticlesOffset == -1) _KillParticlesOffset = Schema.GetOffset(0xD58F5C47D2FD5948);
-            return ref _Handle.AsRef<bool>(_KillParticlesOffset);
+            return ref _Handle.AsRef<bool>(_KillParticlesOffset.Value);
         }
     }
-    private static nint _DeleteSimOffset = -1;
+    private static readonly LazySchema _DeleteSimOffset = new(0xD58F5C478F438761);
 
     public ref bool DeleteSim
     {
         get
         {
-            if (_DeleteSimOffset == -1) _DeleteSimOffset = Schema.GetOffset(0xD58F5C478F438761);
-            return ref _Handle.AsRef<bool>(_DeleteSimOffset);
+            return ref _Handle.AsRef<bool>(_DeleteSimOffset.Value);
         }
     }
-    private static nint _ControlPointOffset = -1;
+    private static readonly LazySchema _ControlPointOffset = new(0xD58F5C470D0DDF8C);
 
     public ref int ControlPoint
     {
         get
         {
-            if (_ControlPointOffset == -1) _ControlPointOffset = Schema.GetOffset(0xD58F5C470D0DDF8C);
-            return ref _Handle.AsRef<int>(_ControlPointOffset);
+            return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static nint _ForcedSimIdOffset = -1;
+    private static readonly LazySchema _ForcedSimIdOffset = new(0xD58F5C47998B388E);
 
     public ref int ForcedSimId
     {
         get
         {
-            if (_ForcedSimIdOffset == -1) _ForcedSimIdOffset = Schema.GetOffset(0xD58F5C47998B388E);
-            return ref _Handle.AsRef<int>(_ForcedSimIdOffset);
+            return ref _Handle.AsRef<int>(_ForcedSimIdOffset.Value);
         }
     }
-    private static nint _ColorBlendTypeOffset = -1;
+    private static readonly LazySchema _ColorBlendTypeOffset = new(0xD58F5C47DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
         get
         {
-            if (_ColorBlendTypeOffset == -1) _ColorBlendTypeOffset = Schema.GetOffset(0xD58F5C47DBC6EFCF);
-            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset);
+            return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static nint _ForcedStatusEffectsOffset = -1;
+    private static readonly LazySchema _ForcedStatusEffectsOffset = new(0xD58F5C4712A659B8);
 
     public ref ParticleAttrBoxFlags_t ForcedStatusEffects
     {
         get
         {
-            if (_ForcedStatusEffectsOffset == -1) _ForcedStatusEffectsOffset = Schema.GetOffset(0xD58F5C4712A659B8);
-            return ref _Handle.AsRef<ParticleAttrBoxFlags_t>(_ForcedStatusEffectsOffset);
+            return ref _Handle.AsRef<ParticleAttrBoxFlags_t>(_ForcedStatusEffectsOffset.Value);
         }
     }
-    private static nint _NoCollisionAttributeOffset = -1;
+    private static readonly LazySchema _NoCollisionAttributeOffset = new(0xD58F5C47EB328EB2);
     private ParticleAttributeIndex_tImpl? _NoCollisionAttributeInstance;
 
     public ParticleAttributeIndex_t NoCollisionAttribute
     {
         get
         {
-            if (_NoCollisionAttributeOffset == -1) _NoCollisionAttributeOffset = Schema.GetOffset(0xD58F5C47EB328EB2);
             var instance = _NoCollisionAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _NoCollisionAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _NoCollisionAttributeOffset.Value);
             return instance;
         }
     }
-    private static nint _ZeroGravityAttributeOffset = -1;
+    private static readonly LazySchema _ZeroGravityAttributeOffset = new(0xD58F5C478415ACED);
     private ParticleAttributeIndex_tImpl? _ZeroGravityAttributeInstance;
 
     public ParticleAttributeIndex_t ZeroGravityAttribute
     {
         get
         {
-            if (_ZeroGravityAttributeOffset == -1) _ZeroGravityAttributeOffset = Schema.GetOffset(0xD58F5C478415ACED);
             var instance = _ZeroGravityAttributeInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _ZeroGravityAttributeOffset);
+            instance.DangerousSetHandle(_Handle + _ZeroGravityAttributeOffset.Value);
             return instance;
         }
     }

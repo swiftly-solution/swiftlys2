@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
 {
     public CSndSeqInstMidiSamplerImpl(nint handle) : base(handle) { }
 
-    private static nint _IsSoundEventOffset = -1;
+    private static readonly LazySchema _IsSoundEventOffset = new(0xF24DD653490F281C);
 
     public ref bool IsSoundEvent
     {
         get
         {
-            if (_IsSoundEventOffset == -1) _IsSoundEventOffset = Schema.GetOffset(0xF24DD653490F281C);
-            return ref _Handle.AsRef<bool>(_IsSoundEventOffset);
+            return ref _Handle.AsRef<bool>(_IsSoundEventOffset.Value);
         }
     }
-    private static nint _StopPreviousOffset = -1;
+    private static readonly LazySchema _StopPreviousOffset = new(0xF24DD653B4A594C8);
 
     public ref bool StopPrevious
     {
         get
         {
-            if (_StopPreviousOffset == -1) _StopPreviousOffset = Schema.GetOffset(0xF24DD653B4A594C8);
-            return ref _Handle.AsRef<bool>(_StopPreviousOffset);
+            return ref _Handle.AsRef<bool>(_StopPreviousOffset.Value);
         }
     }
-    private static nint _MinNoteOffset = -1;
+    private static readonly LazySchema _MinNoteOffset = new(0xF24DD653E43EC4EB);
 
     public ref byte MinNote
     {
         get
         {
-            if (_MinNoteOffset == -1) _MinNoteOffset = Schema.GetOffset(0xF24DD653E43EC4EB);
-            return ref _Handle.AsRef<byte>(_MinNoteOffset);
+            return ref _Handle.AsRef<byte>(_MinNoteOffset.Value);
         }
     }
-    private static nint _MaxNoteOffset = -1;
+    private static readonly LazySchema _MaxNoteOffset = new(0xF24DD6533D015E2D);
 
     public ref byte MaxNote
     {
         get
         {
-            if (_MaxNoteOffset == -1) _MaxNoteOffset = Schema.GetOffset(0xF24DD6533D015E2D);
-            return ref _Handle.AsRef<byte>(_MaxNoteOffset);
+            return ref _Handle.AsRef<byte>(_MaxNoteOffset.Value);
         }
     }
-    private static nint _MinVelocityAttenOffset = -1;
+    private static readonly LazySchema _MinVelocityAttenOffset = new(0xF24DD65350D5C2B2);
 
     public ref float MinVelocityAtten
     {
         get
         {
-            if (_MinVelocityAttenOffset == -1) _MinVelocityAttenOffset = Schema.GetOffset(0xF24DD65350D5C2B2);
-            return ref _Handle.AsRef<float>(_MinVelocityAttenOffset);
+            return ref _Handle.AsRef<float>(_MinVelocityAttenOffset.Value);
         }
     }
-    private static nint _MaxVelocityAttenOffset = -1;
+    private static readonly LazySchema _MaxVelocityAttenOffset = new(0xF24DD6536156C9B4);
 
     public ref float MaxVelocityAtten
     {
         get
         {
-            if (_MaxVelocityAttenOffset == -1) _MaxVelocityAttenOffset = Schema.GetOffset(0xF24DD6536156C9B4);
-            return ref _Handle.AsRef<float>(_MaxVelocityAttenOffset);
+            return ref _Handle.AsRef<float>(_MaxVelocityAttenOffset.Value);
         }
     }
-    private static nint _AttackOffset = -1;
+    private static readonly LazySchema _AttackOffset = new(0xF24DD6530A6A5BE7);
 
     public ref float Attack
     {
         get
         {
-            if (_AttackOffset == -1) _AttackOffset = Schema.GetOffset(0xF24DD6530A6A5BE7);
-            return ref _Handle.AsRef<float>(_AttackOffset);
+            return ref _Handle.AsRef<float>(_AttackOffset.Value);
         }
     }
-    private static nint _ReleaseOffset = -1;
+    private static readonly LazySchema _ReleaseOffset = new(0xF24DD65325AF90E4);
 
     public ref float Release
     {
         get
         {
-            if (_ReleaseOffset == -1) _ReleaseOffset = Schema.GetOffset(0xF24DD65325AF90E4);
-            return ref _Handle.AsRef<float>(_ReleaseOffset);
+            return ref _Handle.AsRef<float>(_ReleaseOffset.Value);
         }
     }
-    private static nint _BeatEnvelopesOffset = -1;
+    private static readonly LazySchema _BeatEnvelopesOffset = new(0xF24DD653A721F512);
 
     public ref bool BeatEnvelopes
     {
         get
         {
-            if (_BeatEnvelopesOffset == -1) _BeatEnvelopesOffset = Schema.GetOffset(0xF24DD653A721F512);
-            return ref _Handle.AsRef<bool>(_BeatEnvelopesOffset);
+            return ref _Handle.AsRef<bool>(_BeatEnvelopesOffset.Value);
         }
     }
-    private static nint _NextVoiceSlotOffset = -1;
+    private static readonly LazySchema _NextVoiceSlotOffset = new(0xF24DD6535AEAA202);
 
     public ref byte NextVoiceSlot
     {
         get
         {
-            if (_NextVoiceSlotOffset == -1) _NextVoiceSlotOffset = Schema.GetOffset(0xF24DD6535AEAA202);
-            return ref _Handle.AsRef<byte>(_NextVoiceSlotOffset);
+            return ref _Handle.AsRef<byte>(_NextVoiceSlotOffset.Value);
         }
     }
-    private static nint _SoundEventHashOffset = -1;
+    private static readonly LazySchema _SoundEventHashOffset = new(0xF24DD6537DC8F8CE);
 
     public ref uint SoundEventHash
     {
         get
         {
-            if (_SoundEventHashOffset == -1) _SoundEventHashOffset = Schema.GetOffset(0xF24DD6537DC8F8CE);
-            return ref _Handle.AsRef<uint>(_SoundEventHashOffset);
+            return ref _Handle.AsRef<uint>(_SoundEventHashOffset.Value);
         }
     }
 

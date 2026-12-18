@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,74 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
 {
     public CPulseGraphInstance_ServerEntityImpl(nint handle) : base(handle) { }
 
-    private static nint _OwnerOffset = -1;
+    private static readonly LazySchema _OwnerOffset = new(0x6DFF458BF6D89572);
 
     public ref CHandle<CBaseEntity> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0x6DFF458BF6D89572);
-            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset.Value);
         }
     }
-    private static nint _ActivatedOffset = -1;
+    private static readonly LazySchema _ActivatedOffset = new(0x6DFF458BF8E37A5C);
 
     public ref bool Activated
     {
         get
         {
-            if (_ActivatedOffset == -1) _ActivatedOffset = Schema.GetOffset(0x6DFF458BF8E37A5C);
-            return ref _Handle.AsRef<bool>(_ActivatedOffset);
+            return ref _Handle.AsRef<bool>(_ActivatedOffset.Value);
         }
     }
-    private static nint _NameFixupStaticPrefixOffset = -1;
+    private static readonly LazySchema _NameFixupStaticPrefixOffset = new(0x6DFF458BFFD2D6AB);
 
     public string NameFixupStaticPrefix
     {
         get
         {
-            if (_NameFixupStaticPrefixOffset == -1) _NameFixupStaticPrefixOffset = Schema.GetOffset(0x6DFF458BFFD2D6AB);
-            return Schema.GetString(_Handle.Read<nint>(_NameFixupStaticPrefixOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NameFixupStaticPrefixOffset.Value));
         }
         set
         {
-            if (_NameFixupStaticPrefixOffset == -1) _NameFixupStaticPrefixOffset = Schema.GetOffset(0x6DFF458BFFD2D6AB);
-            Schema.SetString(_Handle, _NameFixupStaticPrefixOffset, value);
+            Schema.SetString(_Handle, _NameFixupStaticPrefixOffset.Value, value);
         }
     }
-    private static nint _NameFixupParentOffset = -1;
+    private static readonly LazySchema _NameFixupParentOffset = new(0x6DFF458B7B08ECF1);
 
     public string NameFixupParent
     {
         get
         {
-            if (_NameFixupParentOffset == -1) _NameFixupParentOffset = Schema.GetOffset(0x6DFF458B7B08ECF1);
-            return Schema.GetString(_Handle.Read<nint>(_NameFixupParentOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NameFixupParentOffset.Value));
         }
         set
         {
-            if (_NameFixupParentOffset == -1) _NameFixupParentOffset = Schema.GetOffset(0x6DFF458B7B08ECF1);
-            Schema.SetString(_Handle, _NameFixupParentOffset, value);
+            Schema.SetString(_Handle, _NameFixupParentOffset.Value, value);
         }
     }
-    private static nint _NameFixupLocalOffset = -1;
+    private static readonly LazySchema _NameFixupLocalOffset = new(0x6DFF458B508F29A4);
 
     public string NameFixupLocal
     {
         get
         {
-            if (_NameFixupLocalOffset == -1) _NameFixupLocalOffset = Schema.GetOffset(0x6DFF458B508F29A4);
-            return Schema.GetString(_Handle.Read<nint>(_NameFixupLocalOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NameFixupLocalOffset.Value));
         }
         set
         {
-            if (_NameFixupLocalOffset == -1) _NameFixupLocalOffset = Schema.GetOffset(0x6DFF458B508F29A4);
-            Schema.SetString(_Handle, _NameFixupLocalOffset, value);
+            Schema.SetString(_Handle, _NameFixupLocalOffset.Value, value);
         }
     }
-    private static nint _ProceduralWorldNameForRelaysOffset = -1;
+    private static readonly LazySchema _ProceduralWorldNameForRelaysOffset = new(0x6DFF458B05373F31);
 
     public string ProceduralWorldNameForRelays
     {
         get
         {
-            if (_ProceduralWorldNameForRelaysOffset == -1) _ProceduralWorldNameForRelaysOffset = Schema.GetOffset(0x6DFF458B05373F31);
-            return Schema.GetString(_Handle.Read<nint>(_ProceduralWorldNameForRelaysOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ProceduralWorldNameForRelaysOffset.Value));
         }
         set
         {
-            if (_ProceduralWorldNameForRelaysOffset == -1) _ProceduralWorldNameForRelaysOffset = Schema.GetOffset(0x6DFF458B05373F31);
-            Schema.SetString(_Handle, _ProceduralWorldNameForRelaysOffset, value);
+            Schema.SetString(_Handle, _ProceduralWorldNameForRelaysOffset.Value, value);
         }
     }
 

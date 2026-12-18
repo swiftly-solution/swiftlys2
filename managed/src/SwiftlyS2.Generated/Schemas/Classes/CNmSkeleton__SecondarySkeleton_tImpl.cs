@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmSkeleton__SecondarySkeleton_tImpl : SchemaClass, CNmSk
 {
     public CNmSkeleton__SecondarySkeleton_tImpl(nint handle) : base(handle) { }
 
-    private static nint _AttachToBoneIDOffset = -1;
+    private static readonly LazySchema _AttachToBoneIDOffset = new(0x50F456DAB2F06B3A);
 
     public ref CGlobalSymbol AttachToBoneID
     {
         get
         {
-            if (_AttachToBoneIDOffset == -1) _AttachToBoneIDOffset = Schema.GetOffset(0x50F456DAB2F06B3A);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AttachToBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AttachToBoneIDOffset.Value);
         }
     }
-    private static nint _SkeletonOffset = -1;
+    private static readonly LazySchema _SkeletonOffset = new(0x50F456DAE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
         get
         {
-            if (_SkeletonOffset == -1) _SkeletonOffset = Schema.GetOffset(0x50F456DAE77F030E);
-            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset);
+            return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
 

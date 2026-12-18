@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CGameSceneNodeHandleImpl : SchemaClass, CGameSceneNodeHan
 {
     public CGameSceneNodeHandleImpl(nint handle) : base(handle) { }
 
-    private static nint _OwnerOffset = -1;
+    private static readonly LazySchema _OwnerOffset = new(0x9A961FAF6D89572);
 
     public ref CHandle<CEntityInstance> Owner
     {
         get
         {
-            if (_OwnerOffset == -1) _OwnerOffset = Schema.GetOffset(0x9A961FAF6D89572);
-            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_OwnerOffset);
+            return ref _Handle.AsRef<CHandle<CEntityInstance>>(_OwnerOffset.Value);
         }
     }
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x9A961FA4D8F5786);
 
     public ref CUtlStringToken Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x9A961FA4D8F5786);
-            return ref _Handle.AsRef<CUtlStringToken>(_NameOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_NameOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,53 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
 {
     public ModelBoneFlexDriverControl_tImpl(nint handle) : base(handle) { }
 
-    private static nint _BoneComponentOffset = -1;
+    private static readonly LazySchema _BoneComponentOffset = new(0x7DDCB3413C2E9E9E);
 
     public ref ModelBoneFlexComponent_t BoneComponent
     {
         get
         {
-            if (_BoneComponentOffset == -1) _BoneComponentOffset = Schema.GetOffset(0x7DDCB3413C2E9E9E);
-            return ref _Handle.AsRef<ModelBoneFlexComponent_t>(_BoneComponentOffset);
+            return ref _Handle.AsRef<ModelBoneFlexComponent_t>(_BoneComponentOffset.Value);
         }
     }
-    private static nint _FlexControllerOffset = -1;
+    private static readonly LazySchema _FlexControllerOffset = new(0x7DDCB341EDF88AAA);
 
     public string FlexController
     {
         get
         {
-            if (_FlexControllerOffset == -1) _FlexControllerOffset = Schema.GetOffset(0x7DDCB341EDF88AAA);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_FlexControllerOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_FlexControllerOffset.Value));
         }
         set
         {
-            if (_FlexControllerOffset == -1) _FlexControllerOffset = Schema.GetOffset(0x7DDCB341EDF88AAA);
-            Schema.SetCUtlString(_Handle, _FlexControllerOffset, value);
+            Schema.SetCUtlString(_Handle, _FlexControllerOffset.Value, value);
         }
     }
-    private static nint _FlexControllerTokenOffset = -1;
+    private static readonly LazySchema _FlexControllerTokenOffset = new(0x7DDCB341996814FF);
 
     public ref uint FlexControllerToken
     {
         get
         {
-            if (_FlexControllerTokenOffset == -1) _FlexControllerTokenOffset = Schema.GetOffset(0x7DDCB341996814FF);
-            return ref _Handle.AsRef<uint>(_FlexControllerTokenOffset);
+            return ref _Handle.AsRef<uint>(_FlexControllerTokenOffset.Value);
         }
     }
-    private static nint _MinOffset = -1;
+    private static readonly LazySchema _MinOffset = new(0x7DDCB3413B1A5649);
 
     public ref float Min
     {
         get
         {
-            if (_MinOffset == -1) _MinOffset = Schema.GetOffset(0x7DDCB3413B1A5649);
-            return ref _Handle.AsRef<float>(_MinOffset);
+            return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static nint _MaxOffset = -1;
+    private static readonly LazySchema _MaxOffset = new(0x7DDCB3412D06B887);
 
     public ref float Max
     {
         get
         {
-            if (_MaxOffset == -1) _MaxOffset = Schema.GetOffset(0x7DDCB3412D06B887);
-            return ref _Handle.AsRef<float>(_MaxOffset);
+            return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
 

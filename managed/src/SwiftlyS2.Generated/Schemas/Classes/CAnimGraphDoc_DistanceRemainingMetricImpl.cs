@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,74 +17,67 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
 {
     public CAnimGraphDoc_DistanceRemainingMetricImpl(nint handle) : base(handle) { }
 
-    private static nint _MaxDistanceOffset = -1;
+    private static readonly LazySchema _MaxDistanceOffset = new(0xA29B22398893360);
 
     public ref float MaxDistance
     {
         get
         {
-            if (_MaxDistanceOffset == -1) _MaxDistanceOffset = Schema.GetOffset(0xA29B22398893360);
-            return ref _Handle.AsRef<float>(_MaxDistanceOffset);
+            return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static nint _FilterFixedMinDistanceOffset = -1;
+    private static readonly LazySchema _FilterFixedMinDistanceOffset = new(0xA29B2235AD937B2);
 
     public ref bool FilterFixedMinDistance
     {
         get
         {
-            if (_FilterFixedMinDistanceOffset == -1) _FilterFixedMinDistanceOffset = Schema.GetOffset(0xA29B2235AD937B2);
-            return ref _Handle.AsRef<bool>(_FilterFixedMinDistanceOffset);
+            return ref _Handle.AsRef<bool>(_FilterFixedMinDistanceOffset.Value);
         }
     }
-    private static nint _MinDistanceOffset = -1;
+    private static readonly LazySchema _MinDistanceOffset = new(0xA29B22392BCAD06);
 
     public ref float MinDistance
     {
         get
         {
-            if (_MinDistanceOffset == -1) _MinDistanceOffset = Schema.GetOffset(0xA29B22392BCAD06);
-            return ref _Handle.AsRef<float>(_MinDistanceOffset);
+            return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static nint _FilterGoalDistanceOffset = -1;
+    private static readonly LazySchema _FilterGoalDistanceOffset = new(0xA29B223A9641DB3);
 
     public ref bool FilterGoalDistance
     {
         get
         {
-            if (_FilterGoalDistanceOffset == -1) _FilterGoalDistanceOffset = Schema.GetOffset(0xA29B223A9641DB3);
-            return ref _Handle.AsRef<bool>(_FilterGoalDistanceOffset);
+            return ref _Handle.AsRef<bool>(_FilterGoalDistanceOffset.Value);
         }
     }
-    private static nint _StartGoalFilterDistanceOffset = -1;
+    private static readonly LazySchema _StartGoalFilterDistanceOffset = new(0xA29B223531B6E2B);
 
     public ref float StartGoalFilterDistance
     {
         get
         {
-            if (_StartGoalFilterDistanceOffset == -1) _StartGoalFilterDistanceOffset = Schema.GetOffset(0xA29B223531B6E2B);
-            return ref _Handle.AsRef<float>(_StartGoalFilterDistanceOffset);
+            return ref _Handle.AsRef<float>(_StartGoalFilterDistanceOffset.Value);
         }
     }
-    private static nint _FilterGoalOvershootOffset = -1;
+    private static readonly LazySchema _FilterGoalOvershootOffset = new(0xA29B2239A875DD1);
 
     public ref bool FilterGoalOvershoot
     {
         get
         {
-            if (_FilterGoalOvershootOffset == -1) _FilterGoalOvershootOffset = Schema.GetOffset(0xA29B2239A875DD1);
-            return ref _Handle.AsRef<bool>(_FilterGoalOvershootOffset);
+            return ref _Handle.AsRef<bool>(_FilterGoalOvershootOffset.Value);
         }
     }
-    private static nint _MaxGoalOvershootScaleOffset = -1;
+    private static readonly LazySchema _MaxGoalOvershootScaleOffset = new(0xA29B223D2E0A335);
 
     public ref float MaxGoalOvershootScale
     {
         get
         {
-            if (_MaxGoalOvershootScaleOffset == -1) _MaxGoalOvershootScaleOffset = Schema.GetOffset(0xA29B223D2E0A335);
-            return ref _Handle.AsRef<float>(_MaxGoalOvershootScaleOffset);
+            return ref _Handle.AsRef<float>(_MaxGoalOvershootScaleOffset.Value);
         }
     }
 

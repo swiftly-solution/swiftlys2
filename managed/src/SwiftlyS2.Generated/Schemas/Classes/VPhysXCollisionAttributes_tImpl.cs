@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,119 +17,107 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
 {
     public VPhysXCollisionAttributes_tImpl(nint handle) : base(handle) { }
 
-    private static nint _IncludeDetailLayerCountOffset = -1;
+    private static readonly LazySchema _IncludeDetailLayerCountOffset = new(0xBD3263AF3D5E4EA6);
 
     public ref int IncludeDetailLayerCount
     {
         get
         {
-            if (_IncludeDetailLayerCountOffset == -1) _IncludeDetailLayerCountOffset = Schema.GetOffset(0xBD3263AF3D5E4EA6);
-            return ref _Handle.AsRef<int>(_IncludeDetailLayerCountOffset);
+            return ref _Handle.AsRef<int>(_IncludeDetailLayerCountOffset.Value);
         }
     }
-    private static nint _CollisionGroupOffset = -1;
+    private static readonly LazySchema _CollisionGroupOffset = new(0xBD3263AF91BF7016);
 
     public ref uint CollisionGroup
     {
         get
         {
-            if (_CollisionGroupOffset == -1) _CollisionGroupOffset = Schema.GetOffset(0xBD3263AF91BF7016);
-            return ref _Handle.AsRef<uint>(_CollisionGroupOffset);
+            return ref _Handle.AsRef<uint>(_CollisionGroupOffset.Value);
         }
     }
-    private static nint _InteractAsOffset = -1;
+    private static readonly LazySchema _InteractAsOffset = new(0xBD3263AF4FBB627B);
 
     public ref CUtlVector<uint> InteractAs
     {
         get
         {
-            if (_InteractAsOffset == -1) _InteractAsOffset = Schema.GetOffset(0xBD3263AF4FBB627B);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractAsOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractAsOffset.Value);
         }
     }
-    private static nint _InteractWithOffset = -1;
+    private static readonly LazySchema _InteractWithOffset = new(0xBD3263AFAD426A97);
 
     public ref CUtlVector<uint> InteractWith
     {
         get
         {
-            if (_InteractWithOffset == -1) _InteractWithOffset = Schema.GetOffset(0xBD3263AFAD426A97);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractWithOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractWithOffset.Value);
         }
     }
-    private static nint _InteractExcludeOffset = -1;
+    private static readonly LazySchema _InteractExcludeOffset = new(0xBD3263AFC5ECE843);
 
     public ref CUtlVector<uint> InteractExclude
     {
         get
         {
-            if (_InteractExcludeOffset == -1) _InteractExcludeOffset = Schema.GetOffset(0xBD3263AFC5ECE843);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractExcludeOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_InteractExcludeOffset.Value);
         }
     }
-    private static nint _DetailLayersOffset = -1;
+    private static readonly LazySchema _DetailLayersOffset = new(0xBD3263AF91DFEF36);
 
     public ref CUtlVector<uint> DetailLayers
     {
         get
         {
-            if (_DetailLayersOffset == -1) _DetailLayersOffset = Schema.GetOffset(0xBD3263AF91DFEF36);
-            return ref _Handle.AsRef<CUtlVector<uint>>(_DetailLayersOffset);
+            return ref _Handle.AsRef<CUtlVector<uint>>(_DetailLayersOffset.Value);
         }
     }
-    private static nint _CollisionGroupStringOffset = -1;
+    private static readonly LazySchema _CollisionGroupStringOffset = new(0xBD3263AFCF0517E7);
 
     public string CollisionGroupString
     {
         get
         {
-            if (_CollisionGroupStringOffset == -1) _CollisionGroupStringOffset = Schema.GetOffset(0xBD3263AFCF0517E7);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_CollisionGroupStringOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_CollisionGroupStringOffset.Value));
         }
         set
         {
-            if (_CollisionGroupStringOffset == -1) _CollisionGroupStringOffset = Schema.GetOffset(0xBD3263AFCF0517E7);
-            Schema.SetCUtlString(_Handle, _CollisionGroupStringOffset, value);
+            Schema.SetCUtlString(_Handle, _CollisionGroupStringOffset.Value, value);
         }
     }
-    private static nint _InteractAsStringsOffset = -1;
+    private static readonly LazySchema _InteractAsStringsOffset = new(0xBD3263AF7A4D07B7);
 
     public ref CUtlVector<CUtlString> InteractAsStrings
     {
         get
         {
-            if (_InteractAsStringsOffset == -1) _InteractAsStringsOffset = Schema.GetOffset(0xBD3263AF7A4D07B7);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractAsStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractAsStringsOffset.Value);
         }
     }
-    private static nint _InteractWithStringsOffset = -1;
+    private static readonly LazySchema _InteractWithStringsOffset = new(0xBD3263AF691AB483);
 
     public ref CUtlVector<CUtlString> InteractWithStrings
     {
         get
         {
-            if (_InteractWithStringsOffset == -1) _InteractWithStringsOffset = Schema.GetOffset(0xBD3263AF691AB483);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractWithStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractWithStringsOffset.Value);
         }
     }
-    private static nint _InteractExcludeStringsOffset = -1;
+    private static readonly LazySchema _InteractExcludeStringsOffset = new(0xBD3263AF97DC23CF);
 
     public ref CUtlVector<CUtlString> InteractExcludeStrings
     {
         get
         {
-            if (_InteractExcludeStringsOffset == -1) _InteractExcludeStringsOffset = Schema.GetOffset(0xBD3263AF97DC23CF);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractExcludeStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractExcludeStringsOffset.Value);
         }
     }
-    private static nint _DetailLayerStringsOffset = -1;
+    private static readonly LazySchema _DetailLayerStringsOffset = new(0xBD3263AF9B970BFD);
 
     public ref CUtlVector<CUtlString> DetailLayerStrings
     {
         get
         {
-            if (_DetailLayerStringsOffset == -1) _DetailLayerStringsOffset = Schema.GetOffset(0xBD3263AF9B970BFD);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DetailLayerStringsOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DetailLayerStringsOffset.Value);
         }
     }
 

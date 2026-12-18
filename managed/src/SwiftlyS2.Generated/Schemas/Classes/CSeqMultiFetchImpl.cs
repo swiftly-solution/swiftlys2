@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,115 +17,105 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
 {
     public CSeqMultiFetchImpl(nint handle) : base(handle) { }
 
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0x3846FD62DC74A14C);
     private CSeqMultiFetchFlagImpl? _FlagsInstance;
 
     public CSeqMultiFetchFlag Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0x3846FD62DC74A14C);
             var instance = _FlagsInstance ??= new CSeqMultiFetchFlagImpl(0);
-            instance.DangerousSetHandle(_Handle + _FlagsOffset);
+            instance.DangerousSetHandle(_Handle + _FlagsOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalReferenceArrayOffset = -1;
+    private static readonly LazySchema _LocalReferenceArrayOffset = new(0x3846FD6290C98686);
 
     public ref CUtlVector<short> LocalReferenceArray
     {
         get
         {
-            if (_LocalReferenceArrayOffset == -1) _LocalReferenceArrayOffset = Schema.GetOffset(0x3846FD6290C98686);
-            return ref _Handle.AsRef<CUtlVector<short>>(_LocalReferenceArrayOffset);
+            return ref _Handle.AsRef<CUtlVector<short>>(_LocalReferenceArrayOffset.Value);
         }
     }
-    private static nint _GroupSizeOffset = -1;
+    private static readonly LazySchema _GroupSizeOffset = new(0x3846FD6258533CF9);
     private SchemaFixedArray<int>? _GroupSizeInstance;
 
     public ISchemaFixedArray<int> GroupSize
     {
         get
         {
-            if (_GroupSizeOffset == -1) _GroupSizeOffset = Schema.GetOffset(0x3846FD6258533CF9);
             var instance = _GroupSizeInstance ??= new SchemaFixedArray<int>(0, 0x3846FD6258533CF9, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _GroupSizeOffset);
+            instance.DangerousSetHandle(_Handle + _GroupSizeOffset.Value);
             return instance;
         }
     }
-    private static nint _LocalPoseOffset = -1;
+    private static readonly LazySchema _LocalPoseOffset = new(0x3846FD6270BF8111);
     private SchemaFixedArray<int>? _LocalPoseInstance;
 
     public ISchemaFixedArray<int> LocalPose
     {
         get
         {
-            if (_LocalPoseOffset == -1) _LocalPoseOffset = Schema.GetOffset(0x3846FD6270BF8111);
             var instance = _LocalPoseInstance ??= new SchemaFixedArray<int>(0, 0x3846FD6270BF8111, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _LocalPoseOffset);
+            instance.DangerousSetHandle(_Handle + _LocalPoseOffset.Value);
             return instance;
         }
     }
-    private static nint _PoseKeyArray0Offset = -1;
+    private static readonly LazySchema _PoseKeyArray0Offset = new(0x3846FD62E139B398);
 
     public ref CUtlVector<float> PoseKeyArray0
     {
         get
         {
-            if (_PoseKeyArray0Offset == -1) _PoseKeyArray0Offset = Schema.GetOffset(0x3846FD62E139B398);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray0Offset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray0Offset.Value);
         }
     }
-    private static nint _PoseKeyArray1Offset = -1;
+    private static readonly LazySchema _PoseKeyArray1Offset = new(0x3846FD62E239B52B);
 
     public ref CUtlVector<float> PoseKeyArray1
     {
         get
         {
-            if (_PoseKeyArray1Offset == -1) _PoseKeyArray1Offset = Schema.GetOffset(0x3846FD62E239B52B);
-            return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray1Offset);
+            return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray1Offset.Value);
         }
     }
-    private static nint _LocalCyclePoseParameterOffset = -1;
+    private static readonly LazySchema _LocalCyclePoseParameterOffset = new(0x3846FD62722CCD8E);
 
     public ref int LocalCyclePoseParameter
     {
         get
         {
-            if (_LocalCyclePoseParameterOffset == -1) _LocalCyclePoseParameterOffset = Schema.GetOffset(0x3846FD62722CCD8E);
-            return ref _Handle.AsRef<int>(_LocalCyclePoseParameterOffset);
+            return ref _Handle.AsRef<int>(_LocalCyclePoseParameterOffset.Value);
         }
     }
-    private static nint _CalculatePoseParametersOffset = -1;
+    private static readonly LazySchema _CalculatePoseParametersOffset = new(0x3846FD6259BED3FE);
 
     public ref bool CalculatePoseParameters
     {
         get
         {
-            if (_CalculatePoseParametersOffset == -1) _CalculatePoseParametersOffset = Schema.GetOffset(0x3846FD6259BED3FE);
-            return ref _Handle.AsRef<bool>(_CalculatePoseParametersOffset);
+            return ref _Handle.AsRef<bool>(_CalculatePoseParametersOffset.Value);
         }
     }
-    private static nint _FixedBlendWeightOffset = -1;
+    private static readonly LazySchema _FixedBlendWeightOffset = new(0x3846FD626C68A6B4);
 
     public ref bool FixedBlendWeight
     {
         get
         {
-            if (_FixedBlendWeightOffset == -1) _FixedBlendWeightOffset = Schema.GetOffset(0x3846FD626C68A6B4);
-            return ref _Handle.AsRef<bool>(_FixedBlendWeightOffset);
+            return ref _Handle.AsRef<bool>(_FixedBlendWeightOffset.Value);
         }
     }
-    private static nint _FixedBlendWeightValsOffset = -1;
+    private static readonly LazySchema _FixedBlendWeightValsOffset = new(0x3846FD6221B3BB76);
     private SchemaFixedArray<float>? _FixedBlendWeightValsInstance;
 
     public ISchemaFixedArray<float> FixedBlendWeightVals
     {
         get
         {
-            if (_FixedBlendWeightValsOffset == -1) _FixedBlendWeightValsOffset = Schema.GetOffset(0x3846FD6221B3BB76);
             var instance = _FixedBlendWeightValsInstance ??= new SchemaFixedArray<float>(0, 0x3846FD6221B3BB76, 2, 4, 4);
-            instance.DangerousSetHandle(_Handle + _FixedBlendWeightValsOffset);
+            instance.DangerousSetHandle(_Handle + _FixedBlendWeightValsOffset.Value);
             return instance;
         }
     }

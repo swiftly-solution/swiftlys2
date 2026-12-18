@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class AnimGraph2SerializedPoseRecipeSlot_tImpl : SchemaClass, A
 {
     public AnimGraph2SerializedPoseRecipeSlot_tImpl(nint handle) : base(handle) { }
 
-    private static nint _TopologyOffset = -1;
+    private static readonly LazySchema _TopologyOffset = new(0x53900E1C0A5A1224);
 
     public ref CUtlBinaryBlock Topology
     {
         get
         {
-            if (_TopologyOffset == -1) _TopologyOffset = Schema.GetOffset(0x53900E1C0A5A1224);
-            return ref _Handle.AsRef<CUtlBinaryBlock>(_TopologyOffset);
+            return ref _Handle.AsRef<CUtlBinaryBlock>(_TopologyOffset.Value);
         }
     }
 

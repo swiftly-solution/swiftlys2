@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CTankTargetChangeImpl : CPointEntityImpl, CTankTargetChan
 {
     public CTankTargetChangeImpl(nint handle) : base(handle) { }
 
-    private static nint _NewTargetOffset = -1;
+    private static readonly LazySchema _NewTargetOffset = new(0xC9633A4FC35D87C4);
 
     public ref CVariant<CVariantDefaultAllocator> NewTarget
     {
         get
         {
-            if (_NewTargetOffset == -1) _NewTargetOffset = Schema.GetOffset(0xC9633A4FC35D87C4);
-            return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_NewTargetOffset);
+            return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_NewTargetOffset.Value);
         }
     }
-    private static nint _NewTargetNameOffset = -1;
+    private static readonly LazySchema _NewTargetNameOffset = new(0xC9633A4FFCD3FD1F);
 
     public string NewTargetName
     {
         get
         {
-            if (_NewTargetNameOffset == -1) _NewTargetNameOffset = Schema.GetOffset(0xC9633A4FFCD3FD1F);
-            return Schema.GetString(_Handle.Read<nint>(_NewTargetNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_NewTargetNameOffset.Value));
         }
         set
         {
-            if (_NewTargetNameOffset == -1) _NewTargetNameOffset = Schema.GetOffset(0xC9633A4FFCD3FD1F);
-            Schema.SetString(_Handle, _NewTargetNameOffset, value);
+            Schema.SetString(_Handle, _NewTargetNameOffset.Value, value);
         }
     }
 

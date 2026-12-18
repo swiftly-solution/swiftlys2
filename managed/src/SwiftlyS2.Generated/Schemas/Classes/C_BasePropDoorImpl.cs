@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,84 +17,76 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
 {
     public C_BasePropDoorImpl(nint handle) : base(handle) { }
 
-    private static nint _DoorStateOffset = -1;
+    private static readonly LazySchema _DoorStateOffset = new(0x661C59355D06645);
 
     public ref DoorState_t DoorState
     {
         get
         {
-            if (_DoorStateOffset == -1) _DoorStateOffset = Schema.GetOffset(0x661C59355D06645);
-            return ref _Handle.AsRef<DoorState_t>(_DoorStateOffset);
+            return ref _Handle.AsRef<DoorState_t>(_DoorStateOffset.Value);
         }
     }
-    private static nint _ModelChangedOffset = -1;
+    private static readonly LazySchema _ModelChangedOffset = new(0x661C59361DE9ABE);
 
     public ref bool ModelChanged
     {
         get
         {
-            if (_ModelChangedOffset == -1) _ModelChangedOffset = Schema.GetOffset(0x661C59361DE9ABE);
-            return ref _Handle.AsRef<bool>(_ModelChangedOffset);
+            return ref _Handle.AsRef<bool>(_ModelChangedOffset.Value);
         }
     }
-    private static nint _LockedOffset = -1;
+    private static readonly LazySchema _LockedOffset = new(0x661C593D08E97F3);
 
     public ref bool Locked
     {
         get
         {
-            if (_LockedOffset == -1) _LockedOffset = Schema.GetOffset(0x661C593D08E97F3);
-            return ref _Handle.AsRef<bool>(_LockedOffset);
+            return ref _Handle.AsRef<bool>(_LockedOffset.Value);
         }
     }
-    private static nint _NoNPCsOffset = -1;
+    private static readonly LazySchema _NoNPCsOffset = new(0x661C593237405C2);
 
     public ref bool NoNPCs
     {
         get
         {
-            if (_NoNPCsOffset == -1) _NoNPCsOffset = Schema.GetOffset(0x661C593237405C2);
-            return ref _Handle.AsRef<bool>(_NoNPCsOffset);
+            return ref _Handle.AsRef<bool>(_NoNPCsOffset.Value);
         }
     }
-    private static nint _ClosedPositionOffset = -1;
+    private static readonly LazySchema _ClosedPositionOffset = new(0x661C593C93C638A);
 
     public ref Vector ClosedPosition
     {
         get
         {
-            if (_ClosedPositionOffset == -1) _ClosedPositionOffset = Schema.GetOffset(0x661C593C93C638A);
-            return ref _Handle.AsRef<Vector>(_ClosedPositionOffset);
+            return ref _Handle.AsRef<Vector>(_ClosedPositionOffset.Value);
         }
     }
-    private static nint _ClosedAnglesOffset = -1;
+    private static readonly LazySchema _ClosedAnglesOffset = new(0x661C59353D26DF1);
 
     public ref QAngle ClosedAngles
     {
         get
         {
-            if (_ClosedAnglesOffset == -1) _ClosedAnglesOffset = Schema.GetOffset(0x661C59353D26DF1);
-            return ref _Handle.AsRef<QAngle>(_ClosedAnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_ClosedAnglesOffset.Value);
         }
     }
-    private static nint _MasterOffset = -1;
+    private static readonly LazySchema _MasterOffset = new(0x661C593B8DA1B0D);
 
     public ref CHandle<C_BasePropDoor> Master
     {
         get
         {
-            if (_MasterOffset == -1) _MasterOffset = Schema.GetOffset(0x661C593B8DA1B0D);
-            return ref _Handle.AsRef<CHandle<C_BasePropDoor>>(_MasterOffset);
+            return ref _Handle.AsRef<CHandle<C_BasePropDoor>>(_MasterOffset.Value);
         }
     }
-    private static nint _WhereToSetLightingOriginOffset = -1;
+    private static readonly LazySchema _WhereToSetLightingOriginOffset = new(0x661C5938A4C309D);
 
     public ref Vector WhereToSetLightingOrigin
     {
         get
         {
-            if (_WhereToSetLightingOriginOffset == -1) _WhereToSetLightingOriginOffset = Schema.GetOffset(0x661C5938A4C309D);
-            return ref _Handle.AsRef<Vector>(_WhereToSetLightingOriginOffset);
+            return ref _Handle.AsRef<Vector>(_WhereToSetLightingOriginOffset.Value);
         }
     }
 

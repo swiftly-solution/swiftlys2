@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class ConfigIndexImpl : SchemaClass, ConfigIndex
 {
     public ConfigIndexImpl(nint handle) : base(handle) { }
 
-    private static nint _GroupOffset = -1;
+    private static readonly LazySchema _GroupOffset = new(0x193FE40D0CD16308);
 
     public ref ushort Group
     {
         get
         {
-            if (_GroupOffset == -1) _GroupOffset = Schema.GetOffset(0x193FE40D0CD16308);
-            return ref _Handle.AsRef<ushort>(_GroupOffset);
+            return ref _Handle.AsRef<ushort>(_GroupOffset.Value);
         }
     }
-    private static nint _ConfigOffset = -1;
+    private static readonly LazySchema _ConfigOffset = new(0x193FE40D8BD1DF73);
 
     public ref ushort Config
     {
         get
         {
-            if (_ConfigOffset == -1) _ConfigOffset = Schema.GetOffset(0x193FE40D8BD1DF73);
-            return ref _Handle.AsRef<ushort>(_ConfigOffset);
+            return ref _Handle.AsRef<ushort>(_ConfigOffset.Value);
         }
     }
 

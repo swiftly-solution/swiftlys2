@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,75 +17,67 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
 {
     public CBaseIssueImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeStringOffset = -1;
+    private static readonly LazySchema _TypeStringOffset = new(0xE0727D1E2E3EE7A9);
 
     public string TypeString
     {
         get
         {
-            if (_TypeStringOffset == -1) _TypeStringOffset = Schema.GetOffset(0xE0727D1E2E3EE7A9);
-            return Schema.GetString(_Handle + _TypeStringOffset);
+            return Schema.GetString(_Handle + _TypeStringOffset.Value);
         }
         set
         {
-            if (_TypeStringOffset == -1) _TypeStringOffset = Schema.GetOffset(0xE0727D1E2E3EE7A9);
-            Schema.SetFixedString(_Handle, _TypeStringOffset, value, 64);
+            Schema.SetFixedString(_Handle, _TypeStringOffset.Value, value, 64);
         }
     }
-    private static nint _DetailsStringOffset = -1;
+    private static readonly LazySchema _DetailsStringOffset = new(0xE0727D1ECCE4C9BF);
 
     public string DetailsString
     {
         get
         {
-            if (_DetailsStringOffset == -1) _DetailsStringOffset = Schema.GetOffset(0xE0727D1ECCE4C9BF);
-            return Schema.GetString(_Handle + _DetailsStringOffset);
+            return Schema.GetString(_Handle + _DetailsStringOffset.Value);
         }
         set
         {
-            if (_DetailsStringOffset == -1) _DetailsStringOffset = Schema.GetOffset(0xE0727D1ECCE4C9BF);
-            Schema.SetFixedString(_Handle, _DetailsStringOffset, value, 260);
+            Schema.SetFixedString(_Handle, _DetailsStringOffset.Value, value, 260);
         }
     }
-    private static nint _NumYesVotesOffset = -1;
+    private static readonly LazySchema _NumYesVotesOffset = new(0xE0727D1E7ED4202C);
 
     public ref int NumYesVotes
     {
         get
         {
-            if (_NumYesVotesOffset == -1) _NumYesVotesOffset = Schema.GetOffset(0xE0727D1E7ED4202C);
-            return ref _Handle.AsRef<int>(_NumYesVotesOffset);
+            return ref _Handle.AsRef<int>(_NumYesVotesOffset.Value);
         }
     }
-    private static nint _NumNoVotesOffset = -1;
+    private static readonly LazySchema _NumNoVotesOffset = new(0xE0727D1E54F18188);
 
     public ref int NumNoVotes
     {
         get
         {
-            if (_NumNoVotesOffset == -1) _NumNoVotesOffset = Schema.GetOffset(0xE0727D1E54F18188);
-            return ref _Handle.AsRef<int>(_NumNoVotesOffset);
+            return ref _Handle.AsRef<int>(_NumNoVotesOffset.Value);
         }
     }
-    private static nint _NumPotentialVotesOffset = -1;
+    private static readonly LazySchema _NumPotentialVotesOffset = new(0xE0727D1E61EC9307);
 
     public ref int NumPotentialVotes
     {
         get
         {
-            if (_NumPotentialVotesOffset == -1) _NumPotentialVotesOffset = Schema.GetOffset(0xE0727D1E61EC9307);
-            return ref _Handle.AsRef<int>(_NumPotentialVotesOffset);
+            return ref _Handle.AsRef<int>(_NumPotentialVotesOffset.Value);
         }
     }
-    private static nint _VoteControllerOffset = -1;
+    private static readonly LazySchema _VoteControllerOffset = new(0xE0727D1ECB818C7B);
     private CVoteControllerImpl? _VoteControllerInstance;
 
     public CVoteController? VoteController
     {
         get
         {
-            if (_VoteControllerOffset == -1) _VoteControllerOffset = Schema.GetOffset(0xE0727D1ECB818C7B);
-            var ptr = _Handle.Read<nint>(_VoteControllerOffset);
+            var ptr = _Handle.Read<nint>(_VoteControllerOffset.Value);
             if (!ptr.IsValidPtr()) return null;
             var instance = _VoteControllerInstance ??= new CVoteControllerImpl(0);
             instance.DangerousSetHandle(ptr);

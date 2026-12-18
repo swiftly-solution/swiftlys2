@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,69 +17,61 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
 {
     public CFogVolumeImpl(nint handle) : base(handle) { }
 
-    private static nint _FogNameOffset = -1;
+    private static readonly LazySchema _FogNameOffset = new(0x670FE9BC72E45F7C);
 
     public string FogName
     {
         get
         {
-            if (_FogNameOffset == -1) _FogNameOffset = Schema.GetOffset(0x670FE9BC72E45F7C);
-            return Schema.GetString(_Handle.Read<nint>(_FogNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_FogNameOffset.Value));
         }
         set
         {
-            if (_FogNameOffset == -1) _FogNameOffset = Schema.GetOffset(0x670FE9BC72E45F7C);
-            Schema.SetString(_Handle, _FogNameOffset, value);
+            Schema.SetString(_Handle, _FogNameOffset.Value, value);
         }
     }
-    private static nint _PostProcessNameOffset = -1;
+    private static readonly LazySchema _PostProcessNameOffset = new(0x670FE9BCAA94630F);
 
     public string PostProcessName
     {
         get
         {
-            if (_PostProcessNameOffset == -1) _PostProcessNameOffset = Schema.GetOffset(0x670FE9BCAA94630F);
-            return Schema.GetString(_Handle.Read<nint>(_PostProcessNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_PostProcessNameOffset.Value));
         }
         set
         {
-            if (_PostProcessNameOffset == -1) _PostProcessNameOffset = Schema.GetOffset(0x670FE9BCAA94630F);
-            Schema.SetString(_Handle, _PostProcessNameOffset, value);
+            Schema.SetString(_Handle, _PostProcessNameOffset.Value, value);
         }
     }
-    private static nint _ColorCorrectionNameOffset = -1;
+    private static readonly LazySchema _ColorCorrectionNameOffset = new(0x670FE9BC0E26708B);
 
     public string ColorCorrectionName
     {
         get
         {
-            if (_ColorCorrectionNameOffset == -1) _ColorCorrectionNameOffset = Schema.GetOffset(0x670FE9BC0E26708B);
-            return Schema.GetString(_Handle.Read<nint>(_ColorCorrectionNameOffset));
+            return Schema.GetString(_Handle.Read<nint>(_ColorCorrectionNameOffset.Value));
         }
         set
         {
-            if (_ColorCorrectionNameOffset == -1) _ColorCorrectionNameOffset = Schema.GetOffset(0x670FE9BC0E26708B);
-            Schema.SetString(_Handle, _ColorCorrectionNameOffset, value);
+            Schema.SetString(_Handle, _ColorCorrectionNameOffset.Value, value);
         }
     }
-    private static nint _DisabledOffset = -1;
+    private static readonly LazySchema _DisabledOffset = new(0x670FE9BC3A7C5965);
 
     public ref bool Disabled
     {
         get
         {
-            if (_DisabledOffset == -1) _DisabledOffset = Schema.GetOffset(0x670FE9BC3A7C5965);
-            return ref _Handle.AsRef<bool>(_DisabledOffset);
+            return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static nint _InFogVolumesListOffset = -1;
+    private static readonly LazySchema _InFogVolumesListOffset = new(0x670FE9BC8D7209DD);
 
     public ref bool InFogVolumesList
     {
         get
         {
-            if (_InFogVolumesListOffset == -1) _InFogVolumesListOffset = Schema.GetOffset(0x670FE9BC8D7209DD);
-            return ref _Handle.AsRef<bool>(_InFogVolumesListOffset);
+            return ref _Handle.AsRef<bool>(_InFogVolumesListOffset.Value);
         }
     }
 

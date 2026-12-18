@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CAssetTypeConfigImpl : SchemaClass, CAssetTypeConfig
 {
     public CAssetTypeConfigImpl(nint handle) : base(handle) { }
 
-    private static nint _AssetTypesOffset = -1;
+    private static readonly LazySchema _AssetTypesOffset = new(0xECFDE2E06C2AC4F0);
 
     public ref CUtlVector<PointerTo<CSimpleAssetTypeInfo>> AssetTypes
     {
         get
         {
-            if (_AssetTypesOffset == -1) _AssetTypesOffset = Schema.GetOffset(0xECFDE2E06C2AC4F0);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CSimpleAssetTypeInfo>>>(_AssetTypesOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CSimpleAssetTypeInfo>>>(_AssetTypesOffset.Value);
         }
     }
-    private static nint _SubassetTypesOffset = -1;
+    private static readonly LazySchema _SubassetTypesOffset = new(0xECFDE2E023C6C220);
 
     public ref CUtlVector<PointerTo<CSubassetTypeInfo>> SubassetTypes
     {
         get
         {
-            if (_SubassetTypesOffset == -1) _SubassetTypesOffset = Schema.GetOffset(0xECFDE2E023C6C220);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CSubassetTypeInfo>>>(_SubassetTypesOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CSubassetTypeInfo>>>(_SubassetTypesOffset.Value);
         }
     }
-    private static nint _AssetWarningsOffset = -1;
+    private static readonly LazySchema _AssetWarningsOffset = new(0xECFDE2E07F1FD1EA);
 
     public ref CUtlVector<PointerTo<CAssetWarning>> AssetWarnings
     {
         get
         {
-            if (_AssetWarningsOffset == -1) _AssetWarningsOffset = Schema.GetOffset(0xECFDE2E07F1FD1EA);
-            return ref _Handle.AsRef<CUtlVector<PointerTo<CAssetWarning>>>(_AssetWarningsOffset);
+            return ref _Handle.AsRef<CUtlVector<PointerTo<CAssetWarning>>>(_AssetWarningsOffset.Value);
         }
     }
 

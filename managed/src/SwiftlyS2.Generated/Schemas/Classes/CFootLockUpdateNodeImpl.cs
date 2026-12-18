@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,213 +17,193 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
 {
     public CFootLockUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _OpFixedSettingsOffset = -1;
+    private static readonly LazySchema _OpFixedSettingsOffset = new(0xA8F37E8E533AB09);
     private FootLockPoseOpFixedSettingsImpl? _OpFixedSettingsInstance;
 
     public FootLockPoseOpFixedSettings OpFixedSettings
     {
         get
         {
-            if (_OpFixedSettingsOffset == -1) _OpFixedSettingsOffset = Schema.GetOffset(0xA8F37E8E533AB09);
             var instance = _OpFixedSettingsInstance ??= new FootLockPoseOpFixedSettingsImpl(0);
-            instance.DangerousSetHandle(_Handle + _OpFixedSettingsOffset);
+            instance.DangerousSetHandle(_Handle + _OpFixedSettingsOffset.Value);
             return instance;
         }
     }
-    private static nint _FootSettingsOffset = -1;
+    private static readonly LazySchema _FootSettingsOffset = new(0xA8F37E8A7F2ADE4);
 
     public ref CUtlVector<FootFixedSettings> FootSettings
     {
         get
         {
-            if (_FootSettingsOffset == -1) _FootSettingsOffset = Schema.GetOffset(0xA8F37E8A7F2ADE4);
-            return ref _Handle.AsRef<CUtlVector<FootFixedSettings>>(_FootSettingsOffset);
+            return ref _Handle.AsRef<CUtlVector<FootFixedSettings>>(_FootSettingsOffset.Value);
         }
     }
-    private static nint _HipShiftDampingOffset = -1;
+    private static readonly LazySchema _HipShiftDampingOffset = new(0xA8F37E80EA57628);
     private CAnimInputDampingImpl? _HipShiftDampingInstance;
 
     public CAnimInputDamping HipShiftDamping
     {
         get
         {
-            if (_HipShiftDampingOffset == -1) _HipShiftDampingOffset = Schema.GetOffset(0xA8F37E80EA57628);
             var instance = _HipShiftDampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _HipShiftDampingOffset);
+            instance.DangerousSetHandle(_Handle + _HipShiftDampingOffset.Value);
             return instance;
         }
     }
-    private static nint _RootHeightDampingOffset = -1;
+    private static readonly LazySchema _RootHeightDampingOffset = new(0xA8F37E84DE10164);
     private CAnimInputDampingImpl? _RootHeightDampingInstance;
 
     public CAnimInputDamping RootHeightDamping
     {
         get
         {
-            if (_RootHeightDampingOffset == -1) _RootHeightDampingOffset = Schema.GetOffset(0xA8F37E84DE10164);
             var instance = _RootHeightDampingInstance ??= new CAnimInputDampingImpl(0);
-            instance.DangerousSetHandle(_Handle + _RootHeightDampingOffset);
+            instance.DangerousSetHandle(_Handle + _RootHeightDampingOffset.Value);
             return instance;
         }
     }
-    private static nint _StrideCurveScaleOffset = -1;
+    private static readonly LazySchema _StrideCurveScaleOffset = new(0xA8F37E824E250E9);
 
     public ref float StrideCurveScale
     {
         get
         {
-            if (_StrideCurveScaleOffset == -1) _StrideCurveScaleOffset = Schema.GetOffset(0xA8F37E824E250E9);
-            return ref _Handle.AsRef<float>(_StrideCurveScaleOffset);
+            return ref _Handle.AsRef<float>(_StrideCurveScaleOffset.Value);
         }
     }
-    private static nint _StrideCurveLimitScaleOffset = -1;
+    private static readonly LazySchema _StrideCurveLimitScaleOffset = new(0xA8F37E8BE5E55F6);
 
     public ref float StrideCurveLimitScale
     {
         get
         {
-            if (_StrideCurveLimitScaleOffset == -1) _StrideCurveLimitScaleOffset = Schema.GetOffset(0xA8F37E8BE5E55F6);
-            return ref _Handle.AsRef<float>(_StrideCurveLimitScaleOffset);
+            return ref _Handle.AsRef<float>(_StrideCurveLimitScaleOffset.Value);
         }
     }
-    private static nint _StepHeightIncreaseScaleOffset = -1;
+    private static readonly LazySchema _StepHeightIncreaseScaleOffset = new(0xA8F37E8AEFDE950);
 
     public ref float StepHeightIncreaseScale
     {
         get
         {
-            if (_StepHeightIncreaseScaleOffset == -1) _StepHeightIncreaseScaleOffset = Schema.GetOffset(0xA8F37E8AEFDE950);
-            return ref _Handle.AsRef<float>(_StepHeightIncreaseScaleOffset);
+            return ref _Handle.AsRef<float>(_StepHeightIncreaseScaleOffset.Value);
         }
     }
-    private static nint _StepHeightDecreaseScaleOffset = -1;
+    private static readonly LazySchema _StepHeightDecreaseScaleOffset = new(0xA8F37E882893258);
 
     public ref float StepHeightDecreaseScale
     {
         get
         {
-            if (_StepHeightDecreaseScaleOffset == -1) _StepHeightDecreaseScaleOffset = Schema.GetOffset(0xA8F37E882893258);
-            return ref _Handle.AsRef<float>(_StepHeightDecreaseScaleOffset);
+            return ref _Handle.AsRef<float>(_StepHeightDecreaseScaleOffset.Value);
         }
     }
-    private static nint _HipShiftScaleOffset = -1;
+    private static readonly LazySchema _HipShiftScaleOffset = new(0xA8F37E847C1BE5A);
 
     public ref float HipShiftScale
     {
         get
         {
-            if (_HipShiftScaleOffset == -1) _HipShiftScaleOffset = Schema.GetOffset(0xA8F37E847C1BE5A);
-            return ref _Handle.AsRef<float>(_HipShiftScaleOffset);
+            return ref _Handle.AsRef<float>(_HipShiftScaleOffset.Value);
         }
     }
-    private static nint _BlendTimeOffset = -1;
+    private static readonly LazySchema _BlendTimeOffset = new(0xA8F37E8A6206E9F);
 
     public ref float BlendTime
     {
         get
         {
-            if (_BlendTimeOffset == -1) _BlendTimeOffset = Schema.GetOffset(0xA8F37E8A6206E9F);
-            return ref _Handle.AsRef<float>(_BlendTimeOffset);
+            return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static nint _MaxRootHeightOffsetOffset = -1;
+    private static readonly LazySchema _MaxRootHeightOffsetOffset = new(0xA8F37E8C33AC7DF);
 
     public ref float MaxRootHeightOffset
     {
         get
         {
-            if (_MaxRootHeightOffsetOffset == -1) _MaxRootHeightOffsetOffset = Schema.GetOffset(0xA8F37E8C33AC7DF);
-            return ref _Handle.AsRef<float>(_MaxRootHeightOffsetOffset);
+            return ref _Handle.AsRef<float>(_MaxRootHeightOffsetOffset.Value);
         }
     }
-    private static nint _MinRootHeightOffsetOffset = -1;
+    private static readonly LazySchema _MinRootHeightOffsetOffset = new(0xA8F37E8D9B970B1);
 
     public ref float MinRootHeightOffset
     {
         get
         {
-            if (_MinRootHeightOffsetOffset == -1) _MinRootHeightOffsetOffset = Schema.GetOffset(0xA8F37E8D9B970B1);
-            return ref _Handle.AsRef<float>(_MinRootHeightOffsetOffset);
+            return ref _Handle.AsRef<float>(_MinRootHeightOffsetOffset.Value);
         }
     }
-    private static nint _TiltPlanePitchSpringStrengthOffset = -1;
+    private static readonly LazySchema _TiltPlanePitchSpringStrengthOffset = new(0xA8F37E864893350);
 
     public ref float TiltPlanePitchSpringStrength
     {
         get
         {
-            if (_TiltPlanePitchSpringStrengthOffset == -1) _TiltPlanePitchSpringStrengthOffset = Schema.GetOffset(0xA8F37E864893350);
-            return ref _Handle.AsRef<float>(_TiltPlanePitchSpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_TiltPlanePitchSpringStrengthOffset.Value);
         }
     }
-    private static nint _TiltPlaneRollSpringStrengthOffset = -1;
+    private static readonly LazySchema _TiltPlaneRollSpringStrengthOffset = new(0xA8F37E8AD412E55);
 
     public ref float TiltPlaneRollSpringStrength
     {
         get
         {
-            if (_TiltPlaneRollSpringStrengthOffset == -1) _TiltPlaneRollSpringStrengthOffset = Schema.GetOffset(0xA8F37E8AD412E55);
-            return ref _Handle.AsRef<float>(_TiltPlaneRollSpringStrengthOffset);
+            return ref _Handle.AsRef<float>(_TiltPlaneRollSpringStrengthOffset.Value);
         }
     }
-    private static nint _ApplyFootRotationLimitsOffset = -1;
+    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xA8F37E87C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
         get
         {
-            if (_ApplyFootRotationLimitsOffset == -1) _ApplyFootRotationLimitsOffset = Schema.GetOffset(0xA8F37E87C3F5AED);
-            return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset);
+            return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
-    private static nint _ApplyHipShiftOffset = -1;
+    private static readonly LazySchema _ApplyHipShiftOffset = new(0xA8F37E8DE90F994);
 
     public ref bool ApplyHipShift
     {
         get
         {
-            if (_ApplyHipShiftOffset == -1) _ApplyHipShiftOffset = Schema.GetOffset(0xA8F37E8DE90F994);
-            return ref _Handle.AsRef<bool>(_ApplyHipShiftOffset);
+            return ref _Handle.AsRef<bool>(_ApplyHipShiftOffset.Value);
         }
     }
-    private static nint _ModulateStepHeightOffset = -1;
+    private static readonly LazySchema _ModulateStepHeightOffset = new(0xA8F37E82412FFBF);
 
     public ref bool ModulateStepHeight
     {
         get
         {
-            if (_ModulateStepHeightOffset == -1) _ModulateStepHeightOffset = Schema.GetOffset(0xA8F37E82412FFBF);
-            return ref _Handle.AsRef<bool>(_ModulateStepHeightOffset);
+            return ref _Handle.AsRef<bool>(_ModulateStepHeightOffset.Value);
         }
     }
-    private static nint _ResetChildOffset = -1;
+    private static readonly LazySchema _ResetChildOffset = new(0xA8F37E865CC88B6);
 
     public ref bool ResetChild
     {
         get
         {
-            if (_ResetChildOffset == -1) _ResetChildOffset = Schema.GetOffset(0xA8F37E865CC88B6);
-            return ref _Handle.AsRef<bool>(_ResetChildOffset);
+            return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static nint _EnableVerticalCurvedPathsOffset = -1;
+    private static readonly LazySchema _EnableVerticalCurvedPathsOffset = new(0xA8F37E80A18A0EB);
 
     public ref bool EnableVerticalCurvedPaths
     {
         get
         {
-            if (_EnableVerticalCurvedPathsOffset == -1) _EnableVerticalCurvedPathsOffset = Schema.GetOffset(0xA8F37E80A18A0EB);
-            return ref _Handle.AsRef<bool>(_EnableVerticalCurvedPathsOffset);
+            return ref _Handle.AsRef<bool>(_EnableVerticalCurvedPathsOffset.Value);
         }
     }
-    private static nint _EnableRootHeightDampingOffset = -1;
+    private static readonly LazySchema _EnableRootHeightDampingOffset = new(0xA8F37E802F42911);
 
     public ref bool EnableRootHeightDamping
     {
         get
         {
-            if (_EnableRootHeightDampingOffset == -1) _EnableRootHeightDampingOffset = Schema.GetOffset(0xA8F37E802F42911);
-            return ref _Handle.AsRef<bool>(_EnableRootHeightDampingOffset);
+            return ref _Handle.AsRef<bool>(_EnableRootHeightDampingOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CNmCachedIDNode__CDefinitionImpl : CNmIDValueNode__CDefin
 {
     public CNmCachedIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _InputValueNodeIdxOffset = -1;
+    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x9527FDE895E89F27);
 
     public ref short InputValueNodeIdx
     {
         get
         {
-            if (_InputValueNodeIdxOffset == -1) _InputValueNodeIdxOffset = Schema.GetOffset(0x9527FDE895E89F27);
-            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static nint _ModeOffset = -1;
+    private static readonly LazySchema _ModeOffset = new(0x9527FDE890FD5BB2);
 
     public ref NmCachedValueMode_t Mode
     {
         get
         {
-            if (_ModeOffset == -1) _ModeOffset = Schema.GetOffset(0x9527FDE890FD5BB2);
-            return ref _Handle.AsRef<NmCachedValueMode_t>(_ModeOffset);
+            return ref _Handle.AsRef<NmCachedValueMode_t>(_ModeOffset.Value);
         }
     }
 

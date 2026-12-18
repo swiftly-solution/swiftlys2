@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CAnimUpdateNodeRefImpl : SchemaClass, CAnimUpdateNodeRef
 {
     public CAnimUpdateNodeRefImpl(nint handle) : base(handle) { }
 
-    private static nint _NodeIndexOffset = -1;
+    private static readonly LazySchema _NodeIndexOffset = new(0x71F7CF87E37313D3);
 
     public ref int NodeIndex
     {
         get
         {
-            if (_NodeIndexOffset == -1) _NodeIndexOffset = Schema.GetOffset(0x71F7CF87E37313D3);
-            return ref _Handle.AsRef<int>(_NodeIndexOffset);
+            return ref _Handle.AsRef<int>(_NodeIndexOffset.Value);
         }
     }
 

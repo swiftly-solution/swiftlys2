@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class VertexPositionNormal_tImpl : SchemaClass, VertexPositionN
 {
     public VertexPositionNormal_tImpl(nint handle) : base(handle) { }
 
-    private static nint _PositionOffset = -1;
+    private static readonly LazySchema _PositionOffset = new(0x47BDE764BD6A6C9E);
 
     public ref Vector Position
     {
         get
         {
-            if (_PositionOffset == -1) _PositionOffset = Schema.GetOffset(0x47BDE764BD6A6C9E);
-            return ref _Handle.AsRef<Vector>(_PositionOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static nint _NormalOffset = -1;
+    private static readonly LazySchema _NormalOffset = new(0x47BDE764AFB36E96);
 
     public ref Vector Normal
     {
         get
         {
-            if (_NormalOffset == -1) _NormalOffset = Schema.GetOffset(0x47BDE764AFB36E96);
-            return ref _Handle.AsRef<Vector>(_NormalOffset);
+            return ref _Handle.AsRef<Vector>(_NormalOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CPulseCell_SoundEventStartImpl : CPulseCell_BaseFlowImpl,
 {
     public CPulseCell_SoundEventStartImpl(nint handle) : base(handle) { }
 
-    private static nint _TypeOffset = -1;
+    private static readonly LazySchema _TypeOffset = new(0x9CC546478ED6D5CD);
 
     public ref SoundEventStartType_t Type
     {
         get
         {
-            if (_TypeOffset == -1) _TypeOffset = Schema.GetOffset(0x9CC546478ED6D5CD);
-            return ref _Handle.AsRef<SoundEventStartType_t>(_TypeOffset);
+            return ref _Handle.AsRef<SoundEventStartType_t>(_TypeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,64 +17,58 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
 {
     public CPhysBallSocketImpl(nint handle) : base(handle) { }
 
-    private static nint _JointFrictionOffset = -1;
+    private static readonly LazySchema _JointFrictionOffset = new(0xDE2408965CA9FD47);
 
     public ref float JointFriction
     {
         get
         {
-            if (_JointFrictionOffset == -1) _JointFrictionOffset = Schema.GetOffset(0xDE2408965CA9FD47);
-            return ref _Handle.AsRef<float>(_JointFrictionOffset);
+            return ref _Handle.AsRef<float>(_JointFrictionOffset.Value);
         }
     }
-    private static nint _EnableSwingLimitOffset = -1;
+    private static readonly LazySchema _EnableSwingLimitOffset = new(0xDE240896DADAC14B);
 
     public ref bool EnableSwingLimit
     {
         get
         {
-            if (_EnableSwingLimitOffset == -1) _EnableSwingLimitOffset = Schema.GetOffset(0xDE240896DADAC14B);
-            return ref _Handle.AsRef<bool>(_EnableSwingLimitOffset);
+            return ref _Handle.AsRef<bool>(_EnableSwingLimitOffset.Value);
         }
     }
-    private static nint _SwingLimitOffset = -1;
+    private static readonly LazySchema _SwingLimitOffset = new(0xDE240896279A44C2);
 
     public ref float SwingLimit
     {
         get
         {
-            if (_SwingLimitOffset == -1) _SwingLimitOffset = Schema.GetOffset(0xDE240896279A44C2);
-            return ref _Handle.AsRef<float>(_SwingLimitOffset);
+            return ref _Handle.AsRef<float>(_SwingLimitOffset.Value);
         }
     }
-    private static nint _EnableTwistLimitOffset = -1;
+    private static readonly LazySchema _EnableTwistLimitOffset = new(0xDE2408967DBEA570);
 
     public ref bool EnableTwistLimit
     {
         get
         {
-            if (_EnableTwistLimitOffset == -1) _EnableTwistLimitOffset = Schema.GetOffset(0xDE2408967DBEA570);
-            return ref _Handle.AsRef<bool>(_EnableTwistLimitOffset);
+            return ref _Handle.AsRef<bool>(_EnableTwistLimitOffset.Value);
         }
     }
-    private static nint _MinTwistAngleOffset = -1;
+    private static readonly LazySchema _MinTwistAngleOffset = new(0xDE240896B6E6BB7F);
 
     public ref float MinTwistAngle
     {
         get
         {
-            if (_MinTwistAngleOffset == -1) _MinTwistAngleOffset = Schema.GetOffset(0xDE240896B6E6BB7F);
-            return ref _Handle.AsRef<float>(_MinTwistAngleOffset);
+            return ref _Handle.AsRef<float>(_MinTwistAngleOffset.Value);
         }
     }
-    private static nint _MaxTwistAngleOffset = -1;
+    private static readonly LazySchema _MaxTwistAngleOffset = new(0xDE24089690C63AD5);
 
     public ref float MaxTwistAngle
     {
         get
         {
-            if (_MaxTwistAngleOffset == -1) _MaxTwistAngleOffset = Schema.GetOffset(0xDE24089690C63AD5);
-            return ref _Handle.AsRef<float>(_MaxTwistAngleOffset);
+            return ref _Handle.AsRef<float>(_MaxTwistAngleOffset.Value);
         }
     }
 

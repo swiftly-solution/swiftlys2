@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class CSeqTransitionImpl : SchemaClass, CSeqTransition
 {
     public CSeqTransitionImpl(nint handle) : base(handle) { }
 
-    private static nint _FadeInTimeOffset = -1;
+    private static readonly LazySchema _FadeInTimeOffset = new(0xF641804E1F0255B3);
 
     public ref float FadeInTime
     {
         get
         {
-            if (_FadeInTimeOffset == -1) _FadeInTimeOffset = Schema.GetOffset(0xF641804E1F0255B3);
-            return ref _Handle.AsRef<float>(_FadeInTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeInTimeOffset.Value);
         }
     }
-    private static nint _FadeOutTimeOffset = -1;
+    private static readonly LazySchema _FadeOutTimeOffset = new(0xF641804EE86D2FC2);
 
     public ref float FadeOutTime
     {
         get
         {
-            if (_FadeOutTimeOffset == -1) _FadeOutTimeOffset = Schema.GetOffset(0xF641804EE86D2FC2);
-            return ref _Handle.AsRef<float>(_FadeOutTimeOffset);
+            return ref _Handle.AsRef<float>(_FadeOutTimeOffset.Value);
         }
     }
 

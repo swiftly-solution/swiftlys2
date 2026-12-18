@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class PathCostImpl : CNavPathCostImpl, PathCost
 {
     public PathCostImpl(nint handle) : base(handle) { }
 
-    private static nint _DangerFactorOffset = -1;
+    private static readonly LazySchema _DangerFactorOffset = new(0x650FBFE7D27E8989);
 
     public ref float DangerFactor
     {
         get
         {
-            if (_DangerFactorOffset == -1) _DangerFactorOffset = Schema.GetOffset(0x650FBFE7D27E8989);
-            return ref _Handle.AsRef<float>(_DangerFactorOffset);
+            return ref _Handle.AsRef<float>(_DangerFactorOffset.Value);
         }
     }
-    private static nint _DamagingAreasPenaltyCostOffset = -1;
+    private static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0x650FBFE70A1F5F4D);
 
     public ref float DamagingAreasPenaltyCost
     {
         get
         {
-            if (_DamagingAreasPenaltyCostOffset == -1) _DamagingAreasPenaltyCostOffset = Schema.GetOffset(0x650FBFE70A1F5F4D);
-            return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset);
+            return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset.Value);
         }
     }
-    private static nint _AgentMaxClimbOffset = -1;
+    private static readonly LazySchema _AgentMaxClimbOffset = new(0x650FBFE7F9ADF8A3);
 
     public ref float AgentMaxClimb
     {
         get
         {
-            if (_AgentMaxClimbOffset == -1) _AgentMaxClimbOffset = Schema.GetOffset(0x650FBFE7F9ADF8A3);
-            return ref _Handle.AsRef<float>(_AgentMaxClimbOffset);
+            return ref _Handle.AsRef<float>(_AgentMaxClimbOffset.Value);
         }
     }
 

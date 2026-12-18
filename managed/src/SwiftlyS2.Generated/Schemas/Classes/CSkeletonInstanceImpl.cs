@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,87 +17,79 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
 {
     public CSkeletonInstanceImpl(nint handle) : base(handle) { }
 
-    private static nint _ModelStateOffset = -1;
+    private static readonly LazySchema _ModelStateOffset = new(0xD6C6252E52AC8C4F);
     private CModelStateImpl? _ModelStateInstance;
 
     public CModelState ModelState
     {
         get
         {
-            if (_ModelStateOffset == -1) _ModelStateOffset = Schema.GetOffset(0xD6C6252E52AC8C4F);
             var instance = _ModelStateInstance ??= new CModelStateImpl(0);
-            instance.DangerousSetHandle(_Handle + _ModelStateOffset);
+            instance.DangerousSetHandle(_Handle + _ModelStateOffset.Value);
             return instance;
         }
     }
-    private static nint _UseParentRenderBoundsOffset = -1;
+    private static readonly LazySchema _UseParentRenderBoundsOffset = new(0xD6C6252E15B8267D);
 
     public ref bool UseParentRenderBounds
     {
         get
         {
-            if (_UseParentRenderBoundsOffset == -1) _UseParentRenderBoundsOffset = Schema.GetOffset(0xD6C6252E15B8267D);
-            return ref _Handle.AsRef<bool>(_UseParentRenderBoundsOffset);
+            return ref _Handle.AsRef<bool>(_UseParentRenderBoundsOffset.Value);
         }
     }
-    private static nint _DisableSolidCollisionsForHierarchyOffset = -1;
+    private static readonly LazySchema _DisableSolidCollisionsForHierarchyOffset = new(0xD6C6252E50FCF465);
 
     public ref bool DisableSolidCollisionsForHierarchy
     {
         get
         {
-            if (_DisableSolidCollisionsForHierarchyOffset == -1) _DisableSolidCollisionsForHierarchyOffset = Schema.GetOffset(0xD6C6252E50FCF465);
-            return ref _Handle.AsRef<bool>(_DisableSolidCollisionsForHierarchyOffset);
+            return ref _Handle.AsRef<bool>(_DisableSolidCollisionsForHierarchyOffset.Value);
         }
     }
-    private static nint _DirtyMotionTypeOffset = -1;
+    private static readonly LazySchema _DirtyMotionTypeOffset = new(0xD6C6252E6EB99391);
 
     public ref bool DirtyMotionType
     {
         get
         {
-            if (_DirtyMotionTypeOffset == -1) _DirtyMotionTypeOffset = Schema.GetOffset(0xD6C6252E6EB99391);
-            return ref _Handle.AsRef<bool>(_DirtyMotionTypeOffset);
+            return ref _Handle.AsRef<bool>(_DirtyMotionTypeOffset.Value);
         }
     }
-    private static nint _IsGeneratingLatchedParentSpaceStateOffset = -1;
+    private static readonly LazySchema _IsGeneratingLatchedParentSpaceStateOffset = new(0xD6C6252ED0EFEAB7);
 
     public ref bool IsGeneratingLatchedParentSpaceState
     {
         get
         {
-            if (_IsGeneratingLatchedParentSpaceStateOffset == -1) _IsGeneratingLatchedParentSpaceStateOffset = Schema.GetOffset(0xD6C6252ED0EFEAB7);
-            return ref _Handle.AsRef<bool>(_IsGeneratingLatchedParentSpaceStateOffset);
+            return ref _Handle.AsRef<bool>(_IsGeneratingLatchedParentSpaceStateOffset.Value);
         }
     }
-    private static nint _MaterialGroupOffset = -1;
+    private static readonly LazySchema _MaterialGroupOffset = new(0xD6C6252E2B778F03);
 
     public ref CUtlStringToken MaterialGroup
     {
         get
         {
-            if (_MaterialGroupOffset == -1) _MaterialGroupOffset = Schema.GetOffset(0xD6C6252E2B778F03);
-            return ref _Handle.AsRef<CUtlStringToken>(_MaterialGroupOffset);
+            return ref _Handle.AsRef<CUtlStringToken>(_MaterialGroupOffset.Value);
         }
     }
-    private static nint _HitboxSetOffset = -1;
+    private static readonly LazySchema _HitboxSetOffset = new(0xD6C6252E80C42271);
 
     public ref byte HitboxSet
     {
         get
         {
-            if (_HitboxSetOffset == -1) _HitboxSetOffset = Schema.GetOffset(0xD6C6252E80C42271);
-            return ref _Handle.AsRef<byte>(_HitboxSetOffset);
+            return ref _Handle.AsRef<byte>(_HitboxSetOffset.Value);
         }
     }
-    private static nint _ForceServerConstraintsEnabledOffset = -1;
+    private static readonly LazySchema _ForceServerConstraintsEnabledOffset = new(0xD6C6252E44ADABC6);
 
     public ref bool ForceServerConstraintsEnabled
     {
         get
         {
-            if (_ForceServerConstraintsEnabledOffset == -1) _ForceServerConstraintsEnabledOffset = Schema.GetOffset(0xD6C6252E44ADABC6);
-            return ref _Handle.AsRef<bool>(_ForceServerConstraintsEnabledOffset);
+            return ref _Handle.AsRef<bool>(_ForceServerConstraintsEnabledOffset.Value);
         }
     }
 

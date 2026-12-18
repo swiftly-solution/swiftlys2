@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class SteamAudioCustomDataOcclusionSettings_tImpl : SchemaClass
 {
     public SteamAudioCustomDataOcclusionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _EnablePathingOffset = -1;
+    private static readonly LazySchema _EnablePathingOffset = new(0xE59CA82B50A2B85B);
 
     public ref bool EnablePathing
     {
         get
         {
-            if (_EnablePathingOffset == -1) _EnablePathingOffset = Schema.GetOffset(0xE59CA82B50A2B85B);
-            return ref _Handle.AsRef<bool>(_EnablePathingOffset);
+            return ref _Handle.AsRef<bool>(_EnablePathingOffset.Value);
         }
     }
-    private static nint _EnableReflectionsOffset = -1;
+    private static readonly LazySchema _EnableReflectionsOffset = new(0xE59CA82B017A026C);
 
     public ref bool EnableReflections
     {
         get
         {
-            if (_EnableReflectionsOffset == -1) _EnableReflectionsOffset = Schema.GetOffset(0xE59CA82B017A026C);
-            return ref _Handle.AsRef<bool>(_EnableReflectionsOffset);
+            return ref _Handle.AsRef<bool>(_EnableReflectionsOffset.Value);
         }
     }
-    private static nint _ReflectionRaysOffset = -1;
+    private static readonly LazySchema _ReflectionRaysOffset = new(0xE59CA82B7F30AD8D);
 
     public ref int ReflectionRays
     {
         get
         {
-            if (_ReflectionRaysOffset == -1) _ReflectionRaysOffset = Schema.GetOffset(0xE59CA82B7F30AD8D);
-            return ref _Handle.AsRef<int>(_ReflectionRaysOffset);
+            return ref _Handle.AsRef<int>(_ReflectionRaysOffset.Value);
         }
     }
-    private static nint _ReflectionBouncesOffset = -1;
+    private static readonly LazySchema _ReflectionBouncesOffset = new(0xE59CA82BC9012049);
 
     public ref int ReflectionBounces
     {
         get
         {
-            if (_ReflectionBouncesOffset == -1) _ReflectionBouncesOffset = Schema.GetOffset(0xE59CA82BC9012049);
-            return ref _Handle.AsRef<int>(_ReflectionBouncesOffset);
+            return ref _Handle.AsRef<int>(_ReflectionBouncesOffset.Value);
         }
     }
 

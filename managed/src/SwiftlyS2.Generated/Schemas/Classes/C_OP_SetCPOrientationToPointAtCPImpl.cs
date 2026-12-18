@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,67 +17,61 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
 {
     public C_OP_SetCPOrientationToPointAtCPImpl(nint handle) : base(handle) { }
 
-    private static nint _InputCPOffset = -1;
+    private static readonly LazySchema _InputCPOffset = new(0xEB886769F39A3C14);
 
     public ref int InputCP
     {
         get
         {
-            if (_InputCPOffset == -1) _InputCPOffset = Schema.GetOffset(0xEB886769F39A3C14);
-            return ref _Handle.AsRef<int>(_InputCPOffset);
+            return ref _Handle.AsRef<int>(_InputCPOffset.Value);
         }
     }
-    private static nint _OutputCPOffset = -1;
+    private static readonly LazySchema _OutputCPOffset = new(0xEB88676950DF5703);
 
     public ref int OutputCP
     {
         get
         {
-            if (_OutputCPOffset == -1) _OutputCPOffset = Schema.GetOffset(0xEB88676950DF5703);
-            return ref _Handle.AsRef<int>(_OutputCPOffset);
+            return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static nint _InterpolationOffset = -1;
+    private static readonly LazySchema _InterpolationOffset = new(0xEB886769CF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation
     {
         get
         {
-            if (_InterpolationOffset == -1) _InterpolationOffset = Schema.GetOffset(0xEB886769CF55B987);
             var instance = _InterpolationInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InterpolationOffset);
+            instance.DangerousSetHandle(_Handle + _InterpolationOffset.Value);
             return instance;
         }
     }
-    private static nint _B2DOrientationOffset = -1;
+    private static readonly LazySchema _B2DOrientationOffset = new(0xEB886769D5B7C017);
 
     public ref bool B2DOrientation
     {
         get
         {
-            if (_B2DOrientationOffset == -1) _B2DOrientationOffset = Schema.GetOffset(0xEB886769D5B7C017);
-            return ref _Handle.AsRef<bool>(_B2DOrientationOffset);
+            return ref _Handle.AsRef<bool>(_B2DOrientationOffset.Value);
         }
     }
-    private static nint _AvoidSingularityOffset = -1;
+    private static readonly LazySchema _AvoidSingularityOffset = new(0xEB8867694B0F0B45);
 
     public ref bool AvoidSingularity
     {
         get
         {
-            if (_AvoidSingularityOffset == -1) _AvoidSingularityOffset = Schema.GetOffset(0xEB8867694B0F0B45);
-            return ref _Handle.AsRef<bool>(_AvoidSingularityOffset);
+            return ref _Handle.AsRef<bool>(_AvoidSingularityOffset.Value);
         }
     }
-    private static nint _PointAwayOffset = -1;
+    private static readonly LazySchema _PointAwayOffset = new(0xEB88676987355BAF);
 
     public ref bool PointAway
     {
         get
         {
-            if (_PointAwayOffset == -1) _PointAwayOffset = Schema.GetOffset(0xEB88676987355BAF);
-            return ref _Handle.AsRef<bool>(_PointAwayOffset);
+            return ref _Handle.AsRef<bool>(_PointAwayOffset.Value);
         }
     }
 

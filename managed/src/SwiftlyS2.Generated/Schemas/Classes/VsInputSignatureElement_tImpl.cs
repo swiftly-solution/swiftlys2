@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,59 +17,52 @@ internal partial class VsInputSignatureElement_tImpl : SchemaClass, VsInputSigna
 {
     public VsInputSignatureElement_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xFD3BBE5B5B47C92C);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xFD3BBE5B5B47C92C);
-            return Schema.GetString(_Handle + _NameOffset);
+            return Schema.GetString(_Handle + _NameOffset.Value);
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xFD3BBE5B5B47C92C);
-            Schema.SetFixedString(_Handle, _NameOffset, value, 64);
+            Schema.SetFixedString(_Handle, _NameOffset.Value, value, 64);
         }
     }
-    private static nint _SemanticOffset = -1;
+    private static readonly LazySchema _SemanticOffset = new(0xFD3BBE5B14684E6F);
 
     public string Semantic
     {
         get
         {
-            if (_SemanticOffset == -1) _SemanticOffset = Schema.GetOffset(0xFD3BBE5B14684E6F);
-            return Schema.GetString(_Handle + _SemanticOffset);
+            return Schema.GetString(_Handle + _SemanticOffset.Value);
         }
         set
         {
-            if (_SemanticOffset == -1) _SemanticOffset = Schema.GetOffset(0xFD3BBE5B14684E6F);
-            Schema.SetFixedString(_Handle, _SemanticOffset, value, 64);
+            Schema.SetFixedString(_Handle, _SemanticOffset.Value, value, 64);
         }
     }
-    private static nint _D3DSemanticNameOffset = -1;
+    private static readonly LazySchema _D3DSemanticNameOffset = new(0xFD3BBE5B66524995);
 
     public string D3DSemanticName
     {
         get
         {
-            if (_D3DSemanticNameOffset == -1) _D3DSemanticNameOffset = Schema.GetOffset(0xFD3BBE5B66524995);
-            return Schema.GetString(_Handle + _D3DSemanticNameOffset);
+            return Schema.GetString(_Handle + _D3DSemanticNameOffset.Value);
         }
         set
         {
-            if (_D3DSemanticNameOffset == -1) _D3DSemanticNameOffset = Schema.GetOffset(0xFD3BBE5B66524995);
-            Schema.SetFixedString(_Handle, _D3DSemanticNameOffset, value, 64);
+            Schema.SetFixedString(_Handle, _D3DSemanticNameOffset.Value, value, 64);
         }
     }
-    private static nint _D3DSemanticIndexOffset = -1;
+    private static readonly LazySchema _D3DSemanticIndexOffset = new(0xFD3BBE5B67F2BA80);
 
     public ref int D3DSemanticIndex
     {
         get
         {
-            if (_D3DSemanticIndexOffset == -1) _D3DSemanticIndexOffset = Schema.GetOffset(0xFD3BBE5B67F2BA80);
-            return ref _Handle.AsRef<int>(_D3DSemanticIndexOffset);
+            return ref _Handle.AsRef<int>(_D3DSemanticIndexOffset.Value);
         }
     }
 

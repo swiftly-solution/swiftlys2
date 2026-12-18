@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CAnimGraphDoc_DirectPlaybackNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_DirectPlaybackNodeImpl(nint handle) : base(handle) { }
 
-    private static nint _InputConnectionOffset = -1;
+    private static readonly LazySchema _InputConnectionOffset = new(0x34956BFA1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
     {
         get
         {
-            if (_InputConnectionOffset == -1) _InputConnectionOffset = Schema.GetOffset(0x34956BFA1F7849CB);
             var instance = _InputConnectionInstance ??= new CAnimGraphDoc_NodeConnectionImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputConnectionOffset);
+            instance.DangerousSetHandle(_Handle + _InputConnectionOffset.Value);
             return instance;
         }
     }
-    private static nint _FinishEarlyOffset = -1;
+    private static readonly LazySchema _FinishEarlyOffset = new(0x34956BFAC2E75991);
 
     public ref bool FinishEarly
     {
         get
         {
-            if (_FinishEarlyOffset == -1) _FinishEarlyOffset = Schema.GetOffset(0x34956BFAC2E75991);
-            return ref _Handle.AsRef<bool>(_FinishEarlyOffset);
+            return ref _Handle.AsRef<bool>(_FinishEarlyOffset.Value);
         }
     }
-    private static nint _ResetOnFinishOffset = -1;
+    private static readonly LazySchema _ResetOnFinishOffset = new(0x34956BFAD5293C96);
 
     public ref bool ResetOnFinish
     {
         get
         {
-            if (_ResetOnFinishOffset == -1) _ResetOnFinishOffset = Schema.GetOffset(0x34956BFAD5293C96);
-            return ref _Handle.AsRef<bool>(_ResetOnFinishOffset);
+            return ref _Handle.AsRef<bool>(_ResetOnFinishOffset.Value);
         }
     }
 

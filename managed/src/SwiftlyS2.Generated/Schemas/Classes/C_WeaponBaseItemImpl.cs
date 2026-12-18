@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,24 +17,22 @@ internal partial class C_WeaponBaseItemImpl : C_CSWeaponBaseImpl, C_WeaponBaseIt
 {
     public C_WeaponBaseItemImpl(nint handle) : base(handle) { }
 
-    private static nint _SequenceInProgressOffset = -1;
+    private static readonly LazySchema _SequenceInProgressOffset = new(0x4CCED8516DDA8858);
 
     public ref bool SequenceInProgress
     {
         get
         {
-            if (_SequenceInProgressOffset == -1) _SequenceInProgressOffset = Schema.GetOffset(0x4CCED8516DDA8858);
-            return ref _Handle.AsRef<bool>(_SequenceInProgressOffset);
+            return ref _Handle.AsRef<bool>(_SequenceInProgressOffset.Value);
         }
     }
-    private static nint _RedrawOffset = -1;
+    private static readonly LazySchema _RedrawOffset = new(0x4CCED851612F4EB2);
 
     public ref bool Redraw
     {
         get
         {
-            if (_RedrawOffset == -1) _RedrawOffset = Schema.GetOffset(0x4CCED851612F4EB2);
-            return ref _Handle.AsRef<bool>(_RedrawOffset);
+            return ref _Handle.AsRef<bool>(_RedrawOffset.Value);
         }
     }
 

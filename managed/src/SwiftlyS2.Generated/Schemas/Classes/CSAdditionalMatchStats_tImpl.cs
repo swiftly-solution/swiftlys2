@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,124 +17,112 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
 {
     public CSAdditionalMatchStats_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NumRoundsSurvivedStreakOffset = -1;
+    private static readonly LazySchema _NumRoundsSurvivedStreakOffset = new(0x22CBC11586C59622);
 
     public ref int NumRoundsSurvivedStreak
     {
         get
         {
-            if (_NumRoundsSurvivedStreakOffset == -1) _NumRoundsSurvivedStreakOffset = Schema.GetOffset(0x22CBC11586C59622);
-            return ref _Handle.AsRef<int>(_NumRoundsSurvivedStreakOffset);
+            return ref _Handle.AsRef<int>(_NumRoundsSurvivedStreakOffset.Value);
         }
     }
-    private static nint _MaxNumRoundsSurvivedStreakOffset = -1;
+    private static readonly LazySchema _MaxNumRoundsSurvivedStreakOffset = new(0x22CBC1153C4DCEFE);
 
     public ref int MaxNumRoundsSurvivedStreak
     {
         get
         {
-            if (_MaxNumRoundsSurvivedStreakOffset == -1) _MaxNumRoundsSurvivedStreakOffset = Schema.GetOffset(0x22CBC1153C4DCEFE);
-            return ref _Handle.AsRef<int>(_MaxNumRoundsSurvivedStreakOffset);
+            return ref _Handle.AsRef<int>(_MaxNumRoundsSurvivedStreakOffset.Value);
         }
     }
-    private static nint _NumRoundsSurvivedTotalOffset = -1;
+    private static readonly LazySchema _NumRoundsSurvivedTotalOffset = new(0x22CBC1154AB60BAA);
 
     public ref int NumRoundsSurvivedTotal
     {
         get
         {
-            if (_NumRoundsSurvivedTotalOffset == -1) _NumRoundsSurvivedTotalOffset = Schema.GetOffset(0x22CBC1154AB60BAA);
-            return ref _Handle.AsRef<int>(_NumRoundsSurvivedTotalOffset);
+            return ref _Handle.AsRef<int>(_NumRoundsSurvivedTotalOffset.Value);
         }
     }
-    private static nint _RoundsWonWithoutPurchaseOffset = -1;
+    private static readonly LazySchema _RoundsWonWithoutPurchaseOffset = new(0x22CBC115AC7FF6C6);
 
     public ref int RoundsWonWithoutPurchase
     {
         get
         {
-            if (_RoundsWonWithoutPurchaseOffset == -1) _RoundsWonWithoutPurchaseOffset = Schema.GetOffset(0x22CBC115AC7FF6C6);
-            return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseOffset);
+            return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseOffset.Value);
         }
     }
-    private static nint _RoundsWonWithoutPurchaseTotalOffset = -1;
+    private static readonly LazySchema _RoundsWonWithoutPurchaseTotalOffset = new(0x22CBC1153AC9D3C8);
 
     public ref int RoundsWonWithoutPurchaseTotal
     {
         get
         {
-            if (_RoundsWonWithoutPurchaseTotalOffset == -1) _RoundsWonWithoutPurchaseTotalOffset = Schema.GetOffset(0x22CBC1153AC9D3C8);
-            return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseTotalOffset);
+            return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseTotalOffset.Value);
         }
     }
-    private static nint _NumFirstKillsOffset = -1;
+    private static readonly LazySchema _NumFirstKillsOffset = new(0x22CBC115500366CC);
 
     public ref int NumFirstKills
     {
         get
         {
-            if (_NumFirstKillsOffset == -1) _NumFirstKillsOffset = Schema.GetOffset(0x22CBC115500366CC);
-            return ref _Handle.AsRef<int>(_NumFirstKillsOffset);
+            return ref _Handle.AsRef<int>(_NumFirstKillsOffset.Value);
         }
     }
-    private static nint _NumClutchKillsOffset = -1;
+    private static readonly LazySchema _NumClutchKillsOffset = new(0x22CBC115875D8493);
 
     public ref int NumClutchKills
     {
         get
         {
-            if (_NumClutchKillsOffset == -1) _NumClutchKillsOffset = Schema.GetOffset(0x22CBC115875D8493);
-            return ref _Handle.AsRef<int>(_NumClutchKillsOffset);
+            return ref _Handle.AsRef<int>(_NumClutchKillsOffset.Value);
         }
     }
-    private static nint _NumPistolKillsOffset = -1;
+    private static readonly LazySchema _NumPistolKillsOffset = new(0x22CBC115079C10BD);
 
     public ref int NumPistolKills
     {
         get
         {
-            if (_NumPistolKillsOffset == -1) _NumPistolKillsOffset = Schema.GetOffset(0x22CBC115079C10BD);
-            return ref _Handle.AsRef<int>(_NumPistolKillsOffset);
+            return ref _Handle.AsRef<int>(_NumPistolKillsOffset.Value);
         }
     }
-    private static nint _NumSniperKillsOffset = -1;
+    private static readonly LazySchema _NumSniperKillsOffset = new(0x22CBC115FAE64E21);
 
     public ref int NumSniperKills
     {
         get
         {
-            if (_NumSniperKillsOffset == -1) _NumSniperKillsOffset = Schema.GetOffset(0x22CBC115FAE64E21);
-            return ref _Handle.AsRef<int>(_NumSniperKillsOffset);
+            return ref _Handle.AsRef<int>(_NumSniperKillsOffset.Value);
         }
     }
-    private static nint _NumSuicidesOffset = -1;
+    private static readonly LazySchema _NumSuicidesOffset = new(0x22CBC11545F754B9);
 
     public ref int NumSuicides
     {
         get
         {
-            if (_NumSuicidesOffset == -1) _NumSuicidesOffset = Schema.GetOffset(0x22CBC11545F754B9);
-            return ref _Handle.AsRef<int>(_NumSuicidesOffset);
+            return ref _Handle.AsRef<int>(_NumSuicidesOffset.Value);
         }
     }
-    private static nint _NumTeamKillsOffset = -1;
+    private static readonly LazySchema _NumTeamKillsOffset = new(0x22CBC115033A4DAE);
 
     public ref int NumTeamKills
     {
         get
         {
-            if (_NumTeamKillsOffset == -1) _NumTeamKillsOffset = Schema.GetOffset(0x22CBC115033A4DAE);
-            return ref _Handle.AsRef<int>(_NumTeamKillsOffset);
+            return ref _Handle.AsRef<int>(_NumTeamKillsOffset.Value);
         }
     }
-    private static nint _TeamDamageOffset = -1;
+    private static readonly LazySchema _TeamDamageOffset = new(0x22CBC11530150C1B);
 
     public ref float TeamDamage
     {
         get
         {
-            if (_TeamDamageOffset == -1) _TeamDamageOffset = Schema.GetOffset(0x22CBC11530150C1B);
-            return ref _Handle.AsRef<float>(_TeamDamageOffset);
+            return ref _Handle.AsRef<float>(_TeamDamageOffset.Value);
         }
     }
 

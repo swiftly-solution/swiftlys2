@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,154 +17,138 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
 {
     public MaterialResourceData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _MaterialNameOffset = -1;
+    private static readonly LazySchema _MaterialNameOffset = new(0xA8F70097AF8795A3);
 
     public string MaterialName
     {
         get
         {
-            if (_MaterialNameOffset == -1) _MaterialNameOffset = Schema.GetOffset(0xA8F70097AF8795A3);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_MaterialNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_MaterialNameOffset.Value));
         }
         set
         {
-            if (_MaterialNameOffset == -1) _MaterialNameOffset = Schema.GetOffset(0xA8F70097AF8795A3);
-            Schema.SetCUtlString(_Handle, _MaterialNameOffset, value);
+            Schema.SetCUtlString(_Handle, _MaterialNameOffset.Value, value);
         }
     }
-    private static nint _ShaderNameOffset = -1;
+    private static readonly LazySchema _ShaderNameOffset = new(0xA8F70097F8B3D7CB);
 
     public string ShaderName
     {
         get
         {
-            if (_ShaderNameOffset == -1) _ShaderNameOffset = Schema.GetOffset(0xA8F70097F8B3D7CB);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_ShaderNameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_ShaderNameOffset.Value));
         }
         set
         {
-            if (_ShaderNameOffset == -1) _ShaderNameOffset = Schema.GetOffset(0xA8F70097F8B3D7CB);
-            Schema.SetCUtlString(_Handle, _ShaderNameOffset, value);
+            Schema.SetCUtlString(_Handle, _ShaderNameOffset.Value, value);
         }
     }
-    private static nint _IntParamsOffset = -1;
+    private static readonly LazySchema _IntParamsOffset = new(0xA8F7009783517144);
 
     public ref CUtlVector<MaterialParamInt_t> IntParams
     {
         get
         {
-            if (_IntParamsOffset == -1) _IntParamsOffset = Schema.GetOffset(0xA8F7009783517144);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntParamsOffset.Value);
         }
     }
-    private static nint _FloatParamsOffset = -1;
+    private static readonly LazySchema _FloatParamsOffset = new(0xA8F70097E6B01113);
 
     public ref CUtlVector<MaterialParamFloat_t> FloatParams
     {
         get
         {
-            if (_FloatParamsOffset == -1) _FloatParamsOffset = Schema.GetOffset(0xA8F70097E6B01113);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatParamsOffset.Value);
         }
     }
-    private static nint _VectorParamsOffset = -1;
+    private static readonly LazySchema _VectorParamsOffset = new(0xA8F70097FA0211E0);
 
     public ref CUtlVector<MaterialParamVector_t> VectorParams
     {
         get
         {
-            if (_VectorParamsOffset == -1) _VectorParamsOffset = Schema.GetOffset(0xA8F70097FA0211E0);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorParamsOffset.Value);
         }
     }
-    private static nint _TextureParamsOffset = -1;
+    private static readonly LazySchema _TextureParamsOffset = new(0xA8F70097E53114F2);
 
     public ref CUtlVector<MaterialParamTexture_t> TextureParams
     {
         get
         {
-            if (_TextureParamsOffset == -1) _TextureParamsOffset = Schema.GetOffset(0xA8F70097E53114F2);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureParamsOffset.Value);
         }
     }
-    private static nint _DynamicParamsOffset = -1;
+    private static readonly LazySchema _DynamicParamsOffset = new(0xA8F70097CC06B734);
 
     public ref CUtlVector<MaterialParamBuffer_t> DynamicParams
     {
         get
         {
-            if (_DynamicParamsOffset == -1) _DynamicParamsOffset = Schema.GetOffset(0xA8F70097CC06B734);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicParamsOffset.Value);
         }
     }
-    private static nint _DynamicTextureParamsOffset = -1;
+    private static readonly LazySchema _DynamicTextureParamsOffset = new(0xA8F70097A1DB64A7);
 
     public ref CUtlVector<MaterialParamBuffer_t> DynamicTextureParams
     {
         get
         {
-            if (_DynamicTextureParamsOffset == -1) _DynamicTextureParamsOffset = Schema.GetOffset(0xA8F70097A1DB64A7);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicTextureParamsOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicTextureParamsOffset.Value);
         }
     }
-    private static nint _IntAttributesOffset = -1;
+    private static readonly LazySchema _IntAttributesOffset = new(0xA8F700974510A3FB);
 
     public ref CUtlVector<MaterialParamInt_t> IntAttributes
     {
         get
         {
-            if (_IntAttributesOffset == -1) _IntAttributesOffset = Schema.GetOffset(0xA8F700974510A3FB);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntAttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntAttributesOffset.Value);
         }
     }
-    private static nint _FloatAttributesOffset = -1;
+    private static readonly LazySchema _FloatAttributesOffset = new(0xA8F70097D7D0F554);
 
     public ref CUtlVector<MaterialParamFloat_t> FloatAttributes
     {
         get
         {
-            if (_FloatAttributesOffset == -1) _FloatAttributesOffset = Schema.GetOffset(0xA8F70097D7D0F554);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatAttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatAttributesOffset.Value);
         }
     }
-    private static nint _VectorAttributesOffset = -1;
+    private static readonly LazySchema _VectorAttributesOffset = new(0xA8F70097FDB43687);
 
     public ref CUtlVector<MaterialParamVector_t> VectorAttributes
     {
         get
         {
-            if (_VectorAttributesOffset == -1) _VectorAttributesOffset = Schema.GetOffset(0xA8F70097FDB43687);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorAttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorAttributesOffset.Value);
         }
     }
-    private static nint _TextureAttributesOffset = -1;
+    private static readonly LazySchema _TextureAttributesOffset = new(0xA8F70097417A5705);
 
     public ref CUtlVector<MaterialParamTexture_t> TextureAttributes
     {
         get
         {
-            if (_TextureAttributesOffset == -1) _TextureAttributesOffset = Schema.GetOffset(0xA8F70097417A5705);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureAttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureAttributesOffset.Value);
         }
     }
-    private static nint _StringAttributesOffset = -1;
+    private static readonly LazySchema _StringAttributesOffset = new(0xA8F700973452D511);
 
     public ref CUtlVector<MaterialParamString_t> StringAttributes
     {
         get
         {
-            if (_StringAttributesOffset == -1) _StringAttributesOffset = Schema.GetOffset(0xA8F700973452D511);
-            return ref _Handle.AsRef<CUtlVector<MaterialParamString_t>>(_StringAttributesOffset);
+            return ref _Handle.AsRef<CUtlVector<MaterialParamString_t>>(_StringAttributesOffset.Value);
         }
     }
-    private static nint _RenderAttributesUsedOffset = -1;
+    private static readonly LazySchema _RenderAttributesUsedOffset = new(0xA8F700979CB01DD9);
 
     public ref CUtlVector<CUtlString> RenderAttributesUsed
     {
         get
         {
-            if (_RenderAttributesUsedOffset == -1) _RenderAttributesUsedOffset = Schema.GetOffset(0xA8F700979CB01DD9);
-            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_RenderAttributesUsedOffset);
+            return ref _Handle.AsRef<CUtlVector<CUtlString>>(_RenderAttributesUsedOffset.Value);
         }
     }
 

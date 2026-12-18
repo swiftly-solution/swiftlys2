@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,129 +17,116 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
 {
     public FeVertexMapDesc_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0xD8EDB44626980769);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xD8EDB44626980769);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0xD8EDB44626980769);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _NameHashOffset = -1;
+    private static readonly LazySchema _NameHashOffset = new(0xD8EDB446BA4B2BDE);
 
     public ref uint NameHash
     {
         get
         {
-            if (_NameHashOffset == -1) _NameHashOffset = Schema.GetOffset(0xD8EDB446BA4B2BDE);
-            return ref _Handle.AsRef<uint>(_NameHashOffset);
+            return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static nint _ColorOffset = -1;
+    private static readonly LazySchema _ColorOffset = new(0xD8EDB44643AC69B4);
 
     public ref uint Color
     {
         get
         {
-            if (_ColorOffset == -1) _ColorOffset = Schema.GetOffset(0xD8EDB44643AC69B4);
-            return ref _Handle.AsRef<uint>(_ColorOffset);
+            return ref _Handle.AsRef<uint>(_ColorOffset.Value);
         }
     }
-    private static nint _FlagsOffset = -1;
+    private static readonly LazySchema _FlagsOffset = new(0xD8EDB446B8D52E48);
 
     public ref uint Flags
     {
         get
         {
-            if (_FlagsOffset == -1) _FlagsOffset = Schema.GetOffset(0xD8EDB446B8D52E48);
-            return ref _Handle.AsRef<uint>(_FlagsOffset);
+            return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static nint _VertexBaseOffset = -1;
+    private static readonly LazySchema _VertexBaseOffset = new(0xD8EDB4462D00367E);
 
     public ref ushort VertexBase
     {
         get
         {
-            if (_VertexBaseOffset == -1) _VertexBaseOffset = Schema.GetOffset(0xD8EDB4462D00367E);
-            return ref _Handle.AsRef<ushort>(_VertexBaseOffset);
+            return ref _Handle.AsRef<ushort>(_VertexBaseOffset.Value);
         }
     }
-    private static nint _VertexCountOffset = -1;
+    private static readonly LazySchema _VertexCountOffset = new(0xD8EDB44625B0F972);
 
     public ref ushort VertexCount
     {
         get
         {
-            if (_VertexCountOffset == -1) _VertexCountOffset = Schema.GetOffset(0xD8EDB44625B0F972);
-            return ref _Handle.AsRef<ushort>(_VertexCountOffset);
+            return ref _Handle.AsRef<ushort>(_VertexCountOffset.Value);
         }
     }
-    private static nint _MapOffsetOffset = -1;
+    private static readonly LazySchema _MapOffsetOffset = new(0xD8EDB4463B93E882);
 
     public ref uint MapOffset
     {
         get
         {
-            if (_MapOffsetOffset == -1) _MapOffsetOffset = Schema.GetOffset(0xD8EDB4463B93E882);
-            return ref _Handle.AsRef<uint>(_MapOffsetOffset);
+            return ref _Handle.AsRef<uint>(_MapOffsetOffset.Value);
         }
     }
-    private static nint _NodeListOffsetOffset = -1;
+    private static readonly LazySchema _NodeListOffsetOffset = new(0xD8EDB44655CAC7CA);
 
     public ref uint NodeListOffset
     {
         get
         {
-            if (_NodeListOffsetOffset == -1) _NodeListOffsetOffset = Schema.GetOffset(0xD8EDB44655CAC7CA);
-            return ref _Handle.AsRef<uint>(_NodeListOffsetOffset);
+            return ref _Handle.AsRef<uint>(_NodeListOffsetOffset.Value);
         }
     }
-    private static nint _CenterOfMassOffset = -1;
+    private static readonly LazySchema _CenterOfMassOffset = new(0xD8EDB4467DD919BD);
 
     public ref Vector CenterOfMass
     {
         get
         {
-            if (_CenterOfMassOffset == -1) _CenterOfMassOffset = Schema.GetOffset(0xD8EDB4467DD919BD);
-            return ref _Handle.AsRef<Vector>(_CenterOfMassOffset);
+            return ref _Handle.AsRef<Vector>(_CenterOfMassOffset.Value);
         }
     }
-    private static nint _VolumetricSolveStrengthOffset = -1;
+    private static readonly LazySchema _VolumetricSolveStrengthOffset = new(0xD8EDB446F787BED7);
 
     public ref float VolumetricSolveStrength
     {
         get
         {
-            if (_VolumetricSolveStrengthOffset == -1) _VolumetricSolveStrengthOffset = Schema.GetOffset(0xD8EDB446F787BED7);
-            return ref _Handle.AsRef<float>(_VolumetricSolveStrengthOffset);
+            return ref _Handle.AsRef<float>(_VolumetricSolveStrengthOffset.Value);
         }
     }
-    private static nint _ScaleSourceNodeOffset = -1;
+    private static readonly LazySchema _ScaleSourceNodeOffset = new(0xD8EDB446052CD004);
 
     public ref short ScaleSourceNode
     {
         get
         {
-            if (_ScaleSourceNodeOffset == -1) _ScaleSourceNodeOffset = Schema.GetOffset(0xD8EDB446052CD004);
-            return ref _Handle.AsRef<short>(_ScaleSourceNodeOffset);
+            return ref _Handle.AsRef<short>(_ScaleSourceNodeOffset.Value);
         }
     }
-    private static nint _NodeListCountOffset = -1;
+    private static readonly LazySchema _NodeListCountOffset = new(0xD8EDB446CAB099F4);
 
     public ref ushort NodeListCount
     {
         get
         {
-            if (_NodeListCountOffset == -1) _NodeListCountOffset = Schema.GetOffset(0xD8EDB446CAB099F4);
-            return ref _Handle.AsRef<ushort>(_NodeListCountOffset);
+            return ref _Handle.AsRef<ushort>(_NodeListCountOffset.Value);
         }
     }
 

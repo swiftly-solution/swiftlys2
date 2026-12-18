@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,90 +17,82 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
 {
     public C_OP_PlanarConstraintImpl(nint handle) : base(handle) { }
 
-    private static nint _PointOnPlaneOffset = -1;
+    private static readonly LazySchema _PointOnPlaneOffset = new(0x1440B2AE4A5806BE);
 
     public ref Vector PointOnPlane
     {
         get
         {
-            if (_PointOnPlaneOffset == -1) _PointOnPlaneOffset = Schema.GetOffset(0x1440B2AE4A5806BE);
-            return ref _Handle.AsRef<Vector>(_PointOnPlaneOffset);
+            return ref _Handle.AsRef<Vector>(_PointOnPlaneOffset.Value);
         }
     }
-    private static nint _PlaneNormalOffset = -1;
+    private static readonly LazySchema _PlaneNormalOffset = new(0x1440B2AEEAA80062);
 
     public ref Vector PlaneNormal
     {
         get
         {
-            if (_PlaneNormalOffset == -1) _PlaneNormalOffset = Schema.GetOffset(0x1440B2AEEAA80062);
-            return ref _Handle.AsRef<Vector>(_PlaneNormalOffset);
+            return ref _Handle.AsRef<Vector>(_PlaneNormalOffset.Value);
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x1440B2AE3F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x1440B2AE3F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static nint _GlobalOriginOffset = -1;
+    private static readonly LazySchema _GlobalOriginOffset = new(0x1440B2AEDF871518);
 
     public ref bool GlobalOrigin
     {
         get
         {
-            if (_GlobalOriginOffset == -1) _GlobalOriginOffset = Schema.GetOffset(0x1440B2AEDF871518);
-            return ref _Handle.AsRef<bool>(_GlobalOriginOffset);
+            return ref _Handle.AsRef<bool>(_GlobalOriginOffset.Value);
         }
     }
-    private static nint _GlobalNormalOffset = -1;
+    private static readonly LazySchema _GlobalNormalOffset = new(0x1440B2AE266C15DD);
 
     public ref bool GlobalNormal
     {
         get
         {
-            if (_GlobalNormalOffset == -1) _GlobalNormalOffset = Schema.GetOffset(0x1440B2AE266C15DD);
-            return ref _Handle.AsRef<bool>(_GlobalNormalOffset);
+            return ref _Handle.AsRef<bool>(_GlobalNormalOffset.Value);
         }
     }
-    private static nint _RadiusScaleOffset = -1;
+    private static readonly LazySchema _RadiusScaleOffset = new(0x1440B2AEA7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale
     {
         get
         {
-            if (_RadiusScaleOffset == -1) _RadiusScaleOffset = Schema.GetOffset(0x1440B2AEA7A20159);
             var instance = _RadiusScaleInstance ??= new CPerParticleFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset);
+            instance.DangerousSetHandle(_Handle + _RadiusScaleOffset.Value);
             return instance;
         }
     }
-    private static nint _MaximumDistanceToCPOffset = -1;
+    private static readonly LazySchema _MaximumDistanceToCPOffset = new(0x1440B2AE91B48FEA);
     private CParticleCollectionFloatInputImpl? _MaximumDistanceToCPInstance;
 
     public CParticleCollectionFloatInput MaximumDistanceToCP
     {
         get
         {
-            if (_MaximumDistanceToCPOffset == -1) _MaximumDistanceToCPOffset = Schema.GetOffset(0x1440B2AE91B48FEA);
             var instance = _MaximumDistanceToCPInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _MaximumDistanceToCPOffset);
+            instance.DangerousSetHandle(_Handle + _MaximumDistanceToCPOffset.Value);
             return instance;
         }
     }
-    private static nint _UseOldCodeOffset = -1;
+    private static readonly LazySchema _UseOldCodeOffset = new(0x1440B2AEB7886300);
 
     public ref bool UseOldCode
     {
         get
         {
-            if (_UseOldCodeOffset == -1) _UseOldCodeOffset = Schema.GetOffset(0x1440B2AEB7886300);
-            return ref _Handle.AsRef<bool>(_UseOldCodeOffset);
+            return ref _Handle.AsRef<bool>(_UseOldCodeOffset.Value);
         }
     }
 

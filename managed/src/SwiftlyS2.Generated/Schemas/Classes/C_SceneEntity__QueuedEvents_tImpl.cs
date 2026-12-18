@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_SceneEntity__QueuedEvents_tImpl : SchemaClass, C_SceneE
 {
     public C_SceneEntity__QueuedEvents_tImpl(nint handle) : base(handle) { }
 
-    private static nint _StarttimeOffset = -1;
+    private static readonly LazySchema _StarttimeOffset = new(0xA0CC44B98A708DEE);
 
     public ref float Starttime
     {
         get
         {
-            if (_StarttimeOffset == -1) _StarttimeOffset = Schema.GetOffset(0xA0CC44B98A708DEE);
-            return ref _Handle.AsRef<float>(_StarttimeOffset);
+            return ref _Handle.AsRef<float>(_StarttimeOffset.Value);
         }
     }
 

@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,54 +17,49 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
 {
     public CColorTintColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static nint _TintColorROffset = -1;
+    private static readonly LazySchema _TintColorROffset = new(0x27F517C436ED864F);
 
     public ref int TintColorR
     {
         get
         {
-            if (_TintColorROffset == -1) _TintColorROffset = Schema.GetOffset(0x27F517C436ED864F);
-            return ref _Handle.AsRef<int>(_TintColorROffset);
+            return ref _Handle.AsRef<int>(_TintColorROffset.Value);
         }
     }
-    private static nint _TintColorGOffset = -1;
+    private static readonly LazySchema _TintColorGOffset = new(0x27F517C421ED6540);
 
     public ref int TintColorG
     {
         get
         {
-            if (_TintColorGOffset == -1) _TintColorGOffset = Schema.GetOffset(0x27F517C421ED6540);
-            return ref _Handle.AsRef<int>(_TintColorGOffset);
+            return ref _Handle.AsRef<int>(_TintColorGOffset.Value);
         }
     }
-    private static nint _TintColorBOffset = -1;
+    private static readonly LazySchema _TintColorBOffset = new(0x27F517C426ED6D1F);
 
     public ref int TintColorB
     {
         get
         {
-            if (_TintColorBOffset == -1) _TintColorBOffset = Schema.GetOffset(0x27F517C426ED6D1F);
-            return ref _Handle.AsRef<int>(_TintColorBOffset);
+            return ref _Handle.AsRef<int>(_TintColorBOffset.Value);
         }
     }
-    private static nint _StrengthOffset = -1;
+    private static readonly LazySchema _StrengthOffset = new(0x27F517C4AA98CF34);
 
     public ref int Strength
     {
         get
         {
-            if (_StrengthOffset == -1) _StrengthOffset = Schema.GetOffset(0x27F517C4AA98CF34);
-            return ref _Handle.AsRef<int>(_StrengthOffset);
+            return ref _Handle.AsRef<int>(_StrengthOffset.Value);
         }
     }
-    private static nint _PreserveLuminosityOffset = -1;
+    private static readonly LazySchema _PreserveLuminosityOffset = new(0x27F517C4D25D30C0);
 
     public ref bool PreserveLuminosity
     {
         get
         {
-            if (_PreserveLuminosityOffset == -1) _PreserveLuminosityOffset = Schema.GetOffset(0x27F517C4D25D30C0);
-            return ref _Handle.AsRef<bool>(_PreserveLuminosityOffset);
+            return ref _Handle.AsRef<bool>(_PreserveLuminosityOffset.Value);
         }
     }
 

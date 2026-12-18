@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,29 +17,26 @@ internal partial class CNmGraphDocDataDictionary__ParameterSet_tImpl : SchemaCla
 {
     public CNmGraphDocDataDictionary__ParameterSet_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NameOffset = -1;
+    private static readonly LazySchema _NameOffset = new(0x607E5B074D8F5786);
 
     public string Name
     {
         get
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x607E5B074D8F5786);
-            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset));
+            return Schema.GetCUtlString(_Handle.Read<nint>(_NameOffset.Value));
         }
         set
         {
-            if (_NameOffset == -1) _NameOffset = Schema.GetOffset(0x607E5B074D8F5786);
-            Schema.SetCUtlString(_Handle, _NameOffset, value);
+            Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static nint _ParametersOffset = -1;
+    private static readonly LazySchema _ParametersOffset = new(0x607E5B0799935479);
 
     public ref CUtlVector<CNmGraphDocDataDictionary__Parameter_t> Parameters
     {
         get
         {
-            if (_ParametersOffset == -1) _ParametersOffset = Schema.GetOffset(0x607E5B0799935479);
-            return ref _Handle.AsRef<CUtlVector<CNmGraphDocDataDictionary__Parameter_t>>(_ParametersOffset);
+            return ref _Handle.AsRef<CUtlVector<CNmGraphDocDataDictionary__Parameter_t>>(_ParametersOffset.Value);
         }
     }
 

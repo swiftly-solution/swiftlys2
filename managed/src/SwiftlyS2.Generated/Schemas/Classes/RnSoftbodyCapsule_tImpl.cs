@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,39 +17,36 @@ internal partial class RnSoftbodyCapsule_tImpl : SchemaClass, RnSoftbodyCapsule_
 {
     public RnSoftbodyCapsule_tImpl(nint handle) : base(handle) { }
 
-    private static nint _CenterOffset = -1;
+    private static readonly LazySchema _CenterOffset = new(0x896978BC82A5908);
     private SchemaFixedArray<Vector>? _CenterInstance;
 
     public ISchemaFixedArray<Vector> Center
     {
         get
         {
-            if (_CenterOffset == -1) _CenterOffset = Schema.GetOffset(0x896978BC82A5908);
             var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 0x896978BC82A5908, 2, 12, 4);
-            instance.DangerousSetHandle(_Handle + _CenterOffset);
+            instance.DangerousSetHandle(_Handle + _CenterOffset.Value);
             return instance;
         }
     }
-    private static nint _RadiusOffset = -1;
+    private static readonly LazySchema _RadiusOffset = new(0x896978B5ACFC08D);
 
     public ref float Radius
     {
         get
         {
-            if (_RadiusOffset == -1) _RadiusOffset = Schema.GetOffset(0x896978B5ACFC08D);
-            return ref _Handle.AsRef<float>(_RadiusOffset);
+            return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static nint _ParticleOffset = -1;
+    private static readonly LazySchema _ParticleOffset = new(0x896978B863A8E83);
     private SchemaFixedArray<ushort>? _ParticleInstance;
 
     public ISchemaFixedArray<ushort> Particle
     {
         get
         {
-            if (_ParticleOffset == -1) _ParticleOffset = Schema.GetOffset(0x896978B863A8E83);
             var instance = _ParticleInstance ??= new SchemaFixedArray<ushort>(0, 0x896978B863A8E83, 2, 2, 2);
-            instance.DangerousSetHandle(_Handle + _ParticleOffset);
+            instance.DangerousSetHandle(_Handle + _ParticleOffset.Value);
             return instance;
         }
     }

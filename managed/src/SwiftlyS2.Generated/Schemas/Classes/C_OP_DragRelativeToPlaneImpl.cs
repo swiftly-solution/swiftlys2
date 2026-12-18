@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,63 +17,58 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
 {
     public C_OP_DragRelativeToPlaneImpl(nint handle) : base(handle) { }
 
-    private static nint _DragAtPlaneOffset = -1;
+    private static readonly LazySchema _DragAtPlaneOffset = new(0x9D049848176259A2);
     private CParticleCollectionFloatInputImpl? _DragAtPlaneInstance;
 
     public CParticleCollectionFloatInput DragAtPlane
     {
         get
         {
-            if (_DragAtPlaneOffset == -1) _DragAtPlaneOffset = Schema.GetOffset(0x9D049848176259A2);
             var instance = _DragAtPlaneInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _DragAtPlaneOffset);
+            instance.DangerousSetHandle(_Handle + _DragAtPlaneOffset.Value);
             return instance;
         }
     }
-    private static nint _FalloffOffset = -1;
+    private static readonly LazySchema _FalloffOffset = new(0x9D049848FA143DCB);
     private CParticleCollectionFloatInputImpl? _FalloffInstance;
 
     public CParticleCollectionFloatInput Falloff
     {
         get
         {
-            if (_FalloffOffset == -1) _FalloffOffset = Schema.GetOffset(0x9D049848FA143DCB);
             var instance = _FalloffInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FalloffOffset);
+            instance.DangerousSetHandle(_Handle + _FalloffOffset.Value);
             return instance;
         }
     }
-    private static nint _DirectionalOffset = -1;
+    private static readonly LazySchema _DirectionalOffset = new(0x9D0498484C2A43E7);
 
     public ref bool Directional
     {
         get
         {
-            if (_DirectionalOffset == -1) _DirectionalOffset = Schema.GetOffset(0x9D0498484C2A43E7);
-            return ref _Handle.AsRef<bool>(_DirectionalOffset);
+            return ref _Handle.AsRef<bool>(_DirectionalOffset.Value);
         }
     }
-    private static nint _PlaneNormalOffset = -1;
+    private static readonly LazySchema _PlaneNormalOffset = new(0x9D04984821103682);
     private CParticleCollectionVecInputImpl? _PlaneNormalInstance;
 
     public CParticleCollectionVecInput PlaneNormal
     {
         get
         {
-            if (_PlaneNormalOffset == -1) _PlaneNormalOffset = Schema.GetOffset(0x9D04984821103682);
             var instance = _PlaneNormalInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _PlaneNormalOffset);
+            instance.DangerousSetHandle(_Handle + _PlaneNormalOffset.Value);
             return instance;
         }
     }
-    private static nint _ControlPointNumberOffset = -1;
+    private static readonly LazySchema _ControlPointNumberOffset = new(0x9D0498483F31A6BD);
 
     public ref int ControlPointNumber
     {
         get
         {
-            if (_ControlPointNumberOffset == -1) _ControlPointNumberOffset = Schema.GetOffset(0x9D0498483F31A6BD);
-            return ref _Handle.AsRef<int>(_ControlPointNumberOffset);
+            return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
 

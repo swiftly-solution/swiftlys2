@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,37 +17,34 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CToneImpl : SchemaCla
 {
     public CVoiceContainerStaticAdditiveSynth__CToneImpl(nint handle) : base(handle) { }
 
-    private static nint _HarmonicsOffset = -1;
+    private static readonly LazySchema _HarmonicsOffset = new(0x1501082A3A08CDBF);
 
     public ref CUtlVector<CVoiceContainerStaticAdditiveSynth__CHarmonic> Harmonics
     {
         get
         {
-            if (_HarmonicsOffset == -1) _HarmonicsOffset = Schema.GetOffset(0x1501082A3A08CDBF);
-            return ref _Handle.AsRef<CUtlVector<CVoiceContainerStaticAdditiveSynth__CHarmonic>>(_HarmonicsOffset);
+            return ref _Handle.AsRef<CUtlVector<CVoiceContainerStaticAdditiveSynth__CHarmonic>>(_HarmonicsOffset.Value);
         }
     }
-    private static nint _CurveOffset = -1;
+    private static readonly LazySchema _CurveOffset = new(0x1501082ABFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve
     {
         get
         {
-            if (_CurveOffset == -1) _CurveOffset = Schema.GetOffset(0x1501082ABFFA0B34);
             var instance = _CurveInstance ??= new SchemaUntypedField(0);
-            instance.DangerousSetHandle(_Handle + _CurveOffset);
+            instance.DangerousSetHandle(_Handle + _CurveOffset.Value);
             return instance;
         }
     }
-    private static nint _SyncInstancesOffset = -1;
+    private static readonly LazySchema _SyncInstancesOffset = new(0x1501082A21EE9902);
 
     public ref bool SyncInstances
     {
         get
         {
-            if (_SyncInstancesOffset == -1) _SyncInstancesOffset = Schema.GetOffset(0x1501082A21EE9902);
-            return ref _Handle.AsRef<bool>(_SyncInstancesOffset);
+            return ref _Handle.AsRef<bool>(_SyncInstancesOffset.Value);
         }
     }
 

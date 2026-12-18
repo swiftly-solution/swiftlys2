@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class CVoiceContainerRealtimeFMSineWaveImpl : CVoiceContainerGe
 {
     public CVoiceContainerRealtimeFMSineWaveImpl(nint handle) : base(handle) { }
 
-    private static nint _CarrierFrequencyOffset = -1;
+    private static readonly LazySchema _CarrierFrequencyOffset = new(0x3AB0D193041DC311);
 
     public ref float CarrierFrequency
     {
         get
         {
-            if (_CarrierFrequencyOffset == -1) _CarrierFrequencyOffset = Schema.GetOffset(0x3AB0D193041DC311);
-            return ref _Handle.AsRef<float>(_CarrierFrequencyOffset);
+            return ref _Handle.AsRef<float>(_CarrierFrequencyOffset.Value);
         }
     }
-    private static nint _ModulatorFrequencyOffset = -1;
+    private static readonly LazySchema _ModulatorFrequencyOffset = new(0x3AB0D193656A8FFE);
 
     public ref float ModulatorFrequency
     {
         get
         {
-            if (_ModulatorFrequencyOffset == -1) _ModulatorFrequencyOffset = Schema.GetOffset(0x3AB0D193656A8FFE);
-            return ref _Handle.AsRef<float>(_ModulatorFrequencyOffset);
+            return ref _Handle.AsRef<float>(_ModulatorFrequencyOffset.Value);
         }
     }
-    private static nint _ModulatorAmountOffset = -1;
+    private static readonly LazySchema _ModulatorAmountOffset = new(0x3AB0D1939B320E5C);
 
     public ref float ModulatorAmount
     {
         get
         {
-            if (_ModulatorAmountOffset == -1) _ModulatorAmountOffset = Schema.GetOffset(0x3AB0D1939B320E5C);
-            return ref _Handle.AsRef<float>(_ModulatorAmountOffset);
+            return ref _Handle.AsRef<float>(_ModulatorAmountOffset.Value);
         }
     }
 

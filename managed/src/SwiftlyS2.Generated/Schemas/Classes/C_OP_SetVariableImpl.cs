@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,75 +17,69 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
 {
     public C_OP_SetVariableImpl(nint handle) : base(handle) { }
 
-    private static nint _VariableReferenceOffset = -1;
+    private static readonly LazySchema _VariableReferenceOffset = new(0x9BAC801F3731E65A);
     private CParticleVariableRefImpl? _VariableReferenceInstance;
 
     public CParticleVariableRef VariableReference
     {
         get
         {
-            if (_VariableReferenceOffset == -1) _VariableReferenceOffset = Schema.GetOffset(0x9BAC801F3731E65A);
             var instance = _VariableReferenceInstance ??= new CParticleVariableRefImpl(0);
-            instance.DangerousSetHandle(_Handle + _VariableReferenceOffset);
+            instance.DangerousSetHandle(_Handle + _VariableReferenceOffset.Value);
             return instance;
         }
     }
-    private static nint _TransformInputOffset = -1;
+    private static readonly LazySchema _TransformInputOffset = new(0x9BAC801F3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
     {
         get
         {
-            if (_TransformInputOffset == -1) _TransformInputOffset = Schema.GetOffset(0x9BAC801F3A9ED669);
             var instance = _TransformInputInstance ??= new CParticleTransformInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _TransformInputOffset);
+            instance.DangerousSetHandle(_Handle + _TransformInputOffset.Value);
             return instance;
         }
     }
-    private static nint _PositionOffsetOffset = -1;
+    private static readonly LazySchema _PositionOffsetOffset = new(0x9BAC801FC9C9DB1D);
 
     public ref Vector PositionOffset
     {
         get
         {
-            if (_PositionOffsetOffset == -1) _PositionOffsetOffset = Schema.GetOffset(0x9BAC801FC9C9DB1D);
-            return ref _Handle.AsRef<Vector>(_PositionOffsetOffset);
+            return ref _Handle.AsRef<Vector>(_PositionOffsetOffset.Value);
         }
     }
-    private static nint _RotationOffsetOffset = -1;
+    private static readonly LazySchema _RotationOffsetOffset = new(0x9BAC801FD70314A4);
 
     public ref QAngle RotationOffset
     {
         get
         {
-            if (_RotationOffsetOffset == -1) _RotationOffsetOffset = Schema.GetOffset(0x9BAC801FD70314A4);
-            return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset);
+            return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset.Value);
         }
     }
-    private static nint _InputOffset = -1;
+    private static readonly LazySchema _InputOffset = new(0x9BAC801F1EA0ED5B);
     private CParticleCollectionVecInputImpl? _InputInstance;
 
     public CParticleCollectionVecInput Input
     {
         get
         {
-            if (_InputOffset == -1) _InputOffset = Schema.GetOffset(0x9BAC801F1EA0ED5B);
             var instance = _InputInstance ??= new CParticleCollectionVecInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _InputOffset);
+            instance.DangerousSetHandle(_Handle + _InputOffset.Value);
             return instance;
         }
     }
-    private static nint _FloatInputOffset = -1;
+    private static readonly LazySchema _FloatInputOffset = new(0x9BAC801F7107333B);
     private CParticleCollectionFloatInputImpl? _FloatInputInstance;
 
     public CParticleCollectionFloatInput FloatInput
     {
         get
         {
-            if (_FloatInputOffset == -1) _FloatInputOffset = Schema.GetOffset(0x9BAC801F7107333B);
             var instance = _FloatInputInstance ??= new CParticleCollectionFloatInputImpl(0);
-            instance.DangerousSetHandle(_Handle + _FloatInputOffset);
+            instance.DangerousSetHandle(_Handle + _FloatInputOffset.Value);
             return instance;
         }
     }

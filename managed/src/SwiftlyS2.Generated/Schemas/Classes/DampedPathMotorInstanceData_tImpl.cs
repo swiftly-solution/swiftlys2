@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,34 +17,31 @@ internal partial class DampedPathMotorInstanceData_tImpl : SchemaClass, DampedPa
 {
     public DampedPathMotorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static nint _VelocityOffset = -1;
+    private static readonly LazySchema _VelocityOffset = new(0x29D3A01A4344653E);
 
     public ref Vector Velocity
     {
         get
         {
-            if (_VelocityOffset == -1) _VelocityOffset = Schema.GetOffset(0x29D3A01A4344653E);
-            return ref _Handle.AsRef<Vector>(_VelocityOffset);
+            return ref _Handle.AsRef<Vector>(_VelocityOffset.Value);
         }
     }
-    private static nint _AccelerationOffset = -1;
+    private static readonly LazySchema _AccelerationOffset = new(0x29D3A01A18AF3A91);
 
     public ref Vector Acceleration
     {
         get
         {
-            if (_AccelerationOffset == -1) _AccelerationOffset = Schema.GetOffset(0x29D3A01A18AF3A91);
-            return ref _Handle.AsRef<Vector>(_AccelerationOffset);
+            return ref _Handle.AsRef<Vector>(_AccelerationOffset.Value);
         }
     }
-    private static nint _StoppingOffset = -1;
+    private static readonly LazySchema _StoppingOffset = new(0x29D3A01AE082F209);
 
     public ref bool Stopping
     {
         get
         {
-            if (_StoppingOffset == -1) _StoppingOffset = Schema.GetOffset(0x29D3A01AE082F209);
-            return ref _Handle.AsRef<bool>(_StoppingOffset);
+            return ref _Handle.AsRef<bool>(_StoppingOffset.Value);
         }
     }
 

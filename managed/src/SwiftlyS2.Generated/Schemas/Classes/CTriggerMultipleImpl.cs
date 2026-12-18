@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class CTriggerMultipleImpl : CBaseTriggerImpl, CTriggerMultiple
 {
     public CTriggerMultipleImpl(nint handle) : base(handle) { }
 
-    private static nint _OnTriggerOffset = -1;
+    private static readonly LazySchema _OnTriggerOffset = new(0x327F607E81E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {
         get
         {
-            if (_OnTriggerOffset == -1) _OnTriggerOffset = Schema.GetOffset(0x327F607E81E0BFEC);
-            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset);
+            return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset.Value);
         }
     }
 

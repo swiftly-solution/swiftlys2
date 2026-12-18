@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class PointCameraSettings_tImpl : SchemaClass, PointCameraSetti
 {
     public PointCameraSettings_tImpl(nint handle) : base(handle) { }
 
-    private static nint _NearBlurryDistanceOffset = -1;
+    private static readonly LazySchema _NearBlurryDistanceOffset = new(0x4BE8175CEB0CA47E);
 
     public ref float NearBlurryDistance
     {
         get
         {
-            if (_NearBlurryDistanceOffset == -1) _NearBlurryDistanceOffset = Schema.GetOffset(0x4BE8175CEB0CA47E);
-            return ref _Handle.AsRef<float>(_NearBlurryDistanceOffset);
+            return ref _Handle.AsRef<float>(_NearBlurryDistanceOffset.Value);
         }
     }
-    private static nint _NearCrispDistanceOffset = -1;
+    private static readonly LazySchema _NearCrispDistanceOffset = new(0x4BE8175CF0C9A8C7);
 
     public ref float NearCrispDistance
     {
         get
         {
-            if (_NearCrispDistanceOffset == -1) _NearCrispDistanceOffset = Schema.GetOffset(0x4BE8175CF0C9A8C7);
-            return ref _Handle.AsRef<float>(_NearCrispDistanceOffset);
+            return ref _Handle.AsRef<float>(_NearCrispDistanceOffset.Value);
         }
     }
-    private static nint _FarCrispDistanceOffset = -1;
+    private static readonly LazySchema _FarCrispDistanceOffset = new(0x4BE8175CE95AEE28);
 
     public ref float FarCrispDistance
     {
         get
         {
-            if (_FarCrispDistanceOffset == -1) _FarCrispDistanceOffset = Schema.GetOffset(0x4BE8175CE95AEE28);
-            return ref _Handle.AsRef<float>(_FarCrispDistanceOffset);
+            return ref _Handle.AsRef<float>(_FarCrispDistanceOffset.Value);
         }
     }
-    private static nint _FarBlurryDistanceOffset = -1;
+    private static readonly LazySchema _FarBlurryDistanceOffset = new(0x4BE8175CF8892257);
 
     public ref float FarBlurryDistance
     {
         get
         {
-            if (_FarBlurryDistanceOffset == -1) _FarBlurryDistanceOffset = Schema.GetOffset(0x4BE8175CF8892257);
-            return ref _Handle.AsRef<float>(_FarBlurryDistanceOffset);
+            return ref _Handle.AsRef<float>(_FarBlurryDistanceOffset.Value);
         }
     }
 

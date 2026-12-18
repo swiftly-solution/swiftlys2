@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,44 +17,40 @@ internal partial class SoundeventBoxHelperNetworked_tImpl : SchemaClass, Soundev
 {
     public SoundeventBoxHelperNetworked_tImpl(nint handle) : base(handle) { }
 
-    private static nint _OriginOffset = -1;
+    private static readonly LazySchema _OriginOffset = new(0xF721D61FD32910BB);
 
     public ref Vector Origin
     {
         get
         {
-            if (_OriginOffset == -1) _OriginOffset = Schema.GetOffset(0xF721D61FD32910BB);
-            return ref _Handle.AsRef<Vector>(_OriginOffset);
+            return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static nint _AnglesOffset = -1;
+    private static readonly LazySchema _AnglesOffset = new(0xF721D61FA635285C);
 
     public ref QAngle Angles
     {
         get
         {
-            if (_AnglesOffset == -1) _AnglesOffset = Schema.GetOffset(0xF721D61FA635285C);
-            return ref _Handle.AsRef<QAngle>(_AnglesOffset);
+            return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static nint _MinsOffset = -1;
+    private static readonly LazySchema _MinsOffset = new(0xF721D61F0268BB50);
 
     public ref Vector Mins
     {
         get
         {
-            if (_MinsOffset == -1) _MinsOffset = Schema.GetOffset(0xF721D61F0268BB50);
-            return ref _Handle.AsRef<Vector>(_MinsOffset);
+            return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static nint _MaxsOffset = -1;
+    private static readonly LazySchema _MaxsOffset = new(0xF721D61F810D3F8A);
 
     public ref Vector Maxs
     {
         get
         {
-            if (_MaxsOffset == -1) _MaxsOffset = Schema.GetOffset(0xF721D61F810D3F8A);
-            return ref _Handle.AsRef<Vector>(_MaxsOffset);
+            return ref _Handle.AsRef<Vector>(_MaxsOffset.Value);
         }
     }
 

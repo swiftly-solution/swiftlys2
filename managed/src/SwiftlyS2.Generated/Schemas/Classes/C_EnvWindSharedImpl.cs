@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,157 +17,142 @@ internal partial class C_EnvWindSharedImpl : SchemaClass, C_EnvWindShared
 {
     public C_EnvWindSharedImpl(nint handle) : base(handle) { }
 
-    private static nint _StartTimeOffset = -1;
+    private static readonly LazySchema _StartTimeOffset = new(0x64E6E75567FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
     {
         get
         {
-            if (_StartTimeOffset == -1) _StartTimeOffset = Schema.GetOffset(0x64E6E75567FE9DC4);
             var instance = _StartTimeInstance ??= new GameTime_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _StartTimeOffset);
+            instance.DangerousSetHandle(_Handle + _StartTimeOffset.Value);
             return instance;
         }
     }
-    private static nint _WindSeedOffset = -1;
+    private static readonly LazySchema _WindSeedOffset = new(0x64E6E7552F7E304B);
 
     public ref uint WindSeed
     {
         get
         {
-            if (_WindSeedOffset == -1) _WindSeedOffset = Schema.GetOffset(0x64E6E7552F7E304B);
-            return ref _Handle.AsRef<uint>(_WindSeedOffset);
+            return ref _Handle.AsRef<uint>(_WindSeedOffset.Value);
         }
     }
-    private static nint _MinWindOffset = -1;
+    private static readonly LazySchema _MinWindOffset = new(0x64E6E75519B7F0B6);
 
     public ref ushort MinWind
     {
         get
         {
-            if (_MinWindOffset == -1) _MinWindOffset = Schema.GetOffset(0x64E6E75519B7F0B6);
-            return ref _Handle.AsRef<ushort>(_MinWindOffset);
+            return ref _Handle.AsRef<ushort>(_MinWindOffset.Value);
         }
     }
-    private static nint _MaxWindOffset = -1;
+    private static readonly LazySchema _MaxWindOffset = new(0x64E6E755427465A0);
 
     public ref ushort MaxWind
     {
         get
         {
-            if (_MaxWindOffset == -1) _MaxWindOffset = Schema.GetOffset(0x64E6E755427465A0);
-            return ref _Handle.AsRef<ushort>(_MaxWindOffset);
+            return ref _Handle.AsRef<ushort>(_MaxWindOffset.Value);
         }
     }
-    private static nint _WindRadiusOffset = -1;
+    private static readonly LazySchema _WindRadiusOffset = new(0x64E6E755D57577F5);
 
     public ref int WindRadius
     {
         get
         {
-            if (_WindRadiusOffset == -1) _WindRadiusOffset = Schema.GetOffset(0x64E6E755D57577F5);
-            return ref _Handle.AsRef<int>(_WindRadiusOffset);
+            return ref _Handle.AsRef<int>(_WindRadiusOffset.Value);
         }
     }
-    private static nint _MinGustOffset = -1;
+    private static readonly LazySchema _MinGustOffset = new(0x64E6E755A1FFC04F);
 
     public ref ushort MinGust
     {
         get
         {
-            if (_MinGustOffset == -1) _MinGustOffset = Schema.GetOffset(0x64E6E755A1FFC04F);
-            return ref _Handle.AsRef<ushort>(_MinGustOffset);
+            return ref _Handle.AsRef<ushort>(_MinGustOffset.Value);
         }
     }
-    private static nint _MaxGustOffset = -1;
+    private static readonly LazySchema _MaxGustOffset = new(0x64E6E755F0A3B1C9);
 
     public ref ushort MaxGust
     {
         get
         {
-            if (_MaxGustOffset == -1) _MaxGustOffset = Schema.GetOffset(0x64E6E755F0A3B1C9);
-            return ref _Handle.AsRef<ushort>(_MaxGustOffset);
+            return ref _Handle.AsRef<ushort>(_MaxGustOffset.Value);
         }
     }
-    private static nint _MinGustDelayOffset = -1;
+    private static readonly LazySchema _MinGustDelayOffset = new(0x64E6E7552A8BCB2D);
 
     public ref float MinGustDelay
     {
         get
         {
-            if (_MinGustDelayOffset == -1) _MinGustDelayOffset = Schema.GetOffset(0x64E6E7552A8BCB2D);
-            return ref _Handle.AsRef<float>(_MinGustDelayOffset);
+            return ref _Handle.AsRef<float>(_MinGustDelayOffset.Value);
         }
     }
-    private static nint _MaxGustDelayOffset = -1;
+    private static readonly LazySchema _MaxGustDelayOffset = new(0x64E6E75553D781CF);
 
     public ref float MaxGustDelay
     {
         get
         {
-            if (_MaxGustDelayOffset == -1) _MaxGustDelayOffset = Schema.GetOffset(0x64E6E75553D781CF);
-            return ref _Handle.AsRef<float>(_MaxGustDelayOffset);
+            return ref _Handle.AsRef<float>(_MaxGustDelayOffset.Value);
         }
     }
-    private static nint _GustDurationOffset = -1;
+    private static readonly LazySchema _GustDurationOffset = new(0x64E6E7551FD88D18);
 
     public ref float GustDuration
     {
         get
         {
-            if (_GustDurationOffset == -1) _GustDurationOffset = Schema.GetOffset(0x64E6E7551FD88D18);
-            return ref _Handle.AsRef<float>(_GustDurationOffset);
+            return ref _Handle.AsRef<float>(_GustDurationOffset.Value);
         }
     }
-    private static nint _GustDirChangeOffset = -1;
+    private static readonly LazySchema _GustDirChangeOffset = new(0x64E6E755945BF5C6);
 
     public ref ushort GustDirChange
     {
         get
         {
-            if (_GustDirChangeOffset == -1) _GustDirChangeOffset = Schema.GetOffset(0x64E6E755945BF5C6);
-            return ref _Handle.AsRef<ushort>(_GustDirChangeOffset);
+            return ref _Handle.AsRef<ushort>(_GustDirChangeOffset.Value);
         }
     }
-    private static nint _InitialWindDirOffset = -1;
+    private static readonly LazySchema _InitialWindDirOffset = new(0x64E6E75584BFDBBD);
 
     public ref ushort InitialWindDir
     {
         get
         {
-            if (_InitialWindDirOffset == -1) _InitialWindDirOffset = Schema.GetOffset(0x64E6E75584BFDBBD);
-            return ref _Handle.AsRef<ushort>(_InitialWindDirOffset);
+            return ref _Handle.AsRef<ushort>(_InitialWindDirOffset.Value);
         }
     }
-    private static nint _InitialWindSpeedOffset = -1;
+    private static readonly LazySchema _InitialWindSpeedOffset = new(0x64E6E7551670F5CA);
 
     public ref float InitialWindSpeed
     {
         get
         {
-            if (_InitialWindSpeedOffset == -1) _InitialWindSpeedOffset = Schema.GetOffset(0x64E6E7551670F5CA);
-            return ref _Handle.AsRef<float>(_InitialWindSpeedOffset);
+            return ref _Handle.AsRef<float>(_InitialWindSpeedOffset.Value);
         }
     }
-    private static nint _LocationOffset = -1;
+    private static readonly LazySchema _LocationOffset = new(0x64E6E755C4993A46);
 
     public ref Vector Location
     {
         get
         {
-            if (_LocationOffset == -1) _LocationOffset = Schema.GetOffset(0x64E6E755C4993A46);
-            return ref _Handle.AsRef<Vector>(_LocationOffset);
+            return ref _Handle.AsRef<Vector>(_LocationOffset.Value);
         }
     }
-    private static nint _EntOwnerOffset = -1;
+    private static readonly LazySchema _EntOwnerOffset = new(0x64E6E755D837CB33);
 
     public ref CHandle<C_BaseEntity> EntOwner
     {
         get
         {
-            if (_EntOwnerOffset == -1) _EntOwnerOffset = Schema.GetOffset(0x64E6E755D837CB33);
-            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntOwnerOffset);
+            return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntOwnerOffset.Value);
         }
     }
 

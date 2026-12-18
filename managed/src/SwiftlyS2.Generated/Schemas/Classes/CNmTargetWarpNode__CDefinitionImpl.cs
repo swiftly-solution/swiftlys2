@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,114 +17,103 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
 {
     public CNmTargetWarpNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static nint _ClipReferenceNodeIdxOffset = -1;
+    private static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0xEA16BCF061EC8947);
 
     public ref short ClipReferenceNodeIdx
     {
         get
         {
-            if (_ClipReferenceNodeIdxOffset == -1) _ClipReferenceNodeIdxOffset = Schema.GetOffset(0xEA16BCF061EC8947);
-            return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset.Value);
         }
     }
-    private static nint _TargetValueNodeIdxOffset = -1;
+    private static readonly LazySchema _TargetValueNodeIdxOffset = new(0xEA16BCF0A040C7E8);
 
     public ref short TargetValueNodeIdx
     {
         get
         {
-            if (_TargetValueNodeIdxOffset == -1) _TargetValueNodeIdxOffset = Schema.GetOffset(0xEA16BCF0A040C7E8);
-            return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset);
+            return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset.Value);
         }
     }
-    private static nint _SamplingModeOffset = -1;
+    private static readonly LazySchema _SamplingModeOffset = new(0xEA16BCF0DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {
         get
         {
-            if (_SamplingModeOffset == -1) _SamplingModeOffset = Schema.GetOffset(0xEA16BCF0DDB31BE3);
-            return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset);
+            return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset.Value);
         }
     }
-    private static nint _TargetUpdateRuleOffset = -1;
+    private static readonly LazySchema _TargetUpdateRuleOffset = new(0xEA16BCF03E2C706F);
 
     public ref CNmTargetWarpNode__TargetUpdateRule_t TargetUpdateRule
     {
         get
         {
-            if (_TargetUpdateRuleOffset == -1) _TargetUpdateRuleOffset = Schema.GetOffset(0xEA16BCF03E2C706F);
-            return ref _Handle.AsRef<CNmTargetWarpNode__TargetUpdateRule_t>(_TargetUpdateRuleOffset);
+            return ref _Handle.AsRef<CNmTargetWarpNode__TargetUpdateRule_t>(_TargetUpdateRuleOffset.Value);
         }
     }
-    private static nint _AlignWithTargetAtLastWarpEventOffset = -1;
+    private static readonly LazySchema _AlignWithTargetAtLastWarpEventOffset = new(0xEA16BCF06D2BBBD0);
 
     public ref bool AlignWithTargetAtLastWarpEvent
     {
         get
         {
-            if (_AlignWithTargetAtLastWarpEventOffset == -1) _AlignWithTargetAtLastWarpEventOffset = Schema.GetOffset(0xEA16BCF06D2BBBD0);
-            return ref _Handle.AsRef<bool>(_AlignWithTargetAtLastWarpEventOffset);
+            return ref _Handle.AsRef<bool>(_AlignWithTargetAtLastWarpEventOffset.Value);
         }
     }
-    private static nint _SamplingPositionErrorThresholdSqOffset = -1;
+    private static readonly LazySchema _SamplingPositionErrorThresholdSqOffset = new(0xEA16BCF0C538C7A0);
 
     public ref float SamplingPositionErrorThresholdSq
     {
         get
         {
-            if (_SamplingPositionErrorThresholdSqOffset == -1) _SamplingPositionErrorThresholdSqOffset = Schema.GetOffset(0xEA16BCF0C538C7A0);
-            return ref _Handle.AsRef<float>(_SamplingPositionErrorThresholdSqOffset);
+            return ref _Handle.AsRef<float>(_SamplingPositionErrorThresholdSqOffset.Value);
         }
     }
-    private static nint _MaxTangentLengthOffset = -1;
+    private static readonly LazySchema _MaxTangentLengthOffset = new(0xEA16BCF046EAA410);
 
     public ref float MaxTangentLength
     {
         get
         {
-            if (_MaxTangentLengthOffset == -1) _MaxTangentLengthOffset = Schema.GetOffset(0xEA16BCF046EAA410);
-            return ref _Handle.AsRef<float>(_MaxTangentLengthOffset);
+            return ref _Handle.AsRef<float>(_MaxTangentLengthOffset.Value);
         }
     }
-    private static nint _LerpFallbackDistanceThresholdOffset = -1;
+    private static readonly LazySchema _LerpFallbackDistanceThresholdOffset = new(0xEA16BCF0BBC41F32);
 
     public ref float LerpFallbackDistanceThreshold
     {
         get
         {
-            if (_LerpFallbackDistanceThresholdOffset == -1) _LerpFallbackDistanceThresholdOffset = Schema.GetOffset(0xEA16BCF0BBC41F32);
-            return ref _Handle.AsRef<float>(_LerpFallbackDistanceThresholdOffset);
+            return ref _Handle.AsRef<float>(_LerpFallbackDistanceThresholdOffset.Value);
         }
     }
-    private static nint _TargetUpdateDistanceThresholdOffset = -1;
+    private static readonly LazySchema _TargetUpdateDistanceThresholdOffset = new(0xEA16BCF074F10F17);
 
     public ref float TargetUpdateDistanceThreshold
     {
         get
         {
-            if (_TargetUpdateDistanceThresholdOffset == -1) _TargetUpdateDistanceThresholdOffset = Schema.GetOffset(0xEA16BCF074F10F17);
-            return ref _Handle.AsRef<float>(_TargetUpdateDistanceThresholdOffset);
+            return ref _Handle.AsRef<float>(_TargetUpdateDistanceThresholdOffset.Value);
         }
     }
-    private static nint _TargetUpdateAngleThresholdRadiansOffset = -1;
+    private static readonly LazySchema _TargetUpdateAngleThresholdRadiansOffset = new(0xEA16BCF09A1C1D31);
 
     public ref float TargetUpdateAngleThresholdRadians
     {
         get
         {
-            if (_TargetUpdateAngleThresholdRadiansOffset == -1) _TargetUpdateAngleThresholdRadiansOffset = Schema.GetOffset(0xEA16BCF09A1C1D31);
-            return ref _Handle.AsRef<float>(_TargetUpdateAngleThresholdRadiansOffset);
+            return ref _Handle.AsRef<float>(_TargetUpdateAngleThresholdRadiansOffset.Value);
         }
     }
-    private static nint _AlignmentBoneIDOffset = -1;
+    private static readonly LazySchema _AlignmentBoneIDOffset = new(0xEA16BCF0491318B5);
 
     public ref CGlobalSymbol AlignmentBoneID
     {
         get
         {
-            if (_AlignmentBoneIDOffset == -1) _AlignmentBoneIDOffset = Schema.GetOffset(0xEA16BCF0491318B5);
-            return ref _Handle.AsRef<CGlobalSymbol>(_AlignmentBoneIDOffset);
+            return ref _Handle.AsRef<CGlobalSymbol>(_AlignmentBoneIDOffset.Value);
         }
     }
 

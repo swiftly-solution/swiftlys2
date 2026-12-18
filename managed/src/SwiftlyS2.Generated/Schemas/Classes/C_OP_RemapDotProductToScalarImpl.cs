@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,117 +17,106 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
 {
     public C_OP_RemapDotProductToScalarImpl(nint handle) : base(handle) { }
 
-    private static nint _InputCP1Offset = -1;
+    private static readonly LazySchema _InputCP1Offset = new(0x56A85935A0CCAE3F);
 
     public ref int InputCP1
     {
         get
         {
-            if (_InputCP1Offset == -1) _InputCP1Offset = Schema.GetOffset(0x56A85935A0CCAE3F);
-            return ref _Handle.AsRef<int>(_InputCP1Offset);
+            return ref _Handle.AsRef<int>(_InputCP1Offset.Value);
         }
     }
-    private static nint _InputCP2Offset = -1;
+    private static readonly LazySchema _InputCP2Offset = new(0x56A85935A1CCAFD2);
 
     public ref int InputCP2
     {
         get
         {
-            if (_InputCP2Offset == -1) _InputCP2Offset = Schema.GetOffset(0x56A85935A1CCAFD2);
-            return ref _Handle.AsRef<int>(_InputCP2Offset);
+            return ref _Handle.AsRef<int>(_InputCP2Offset.Value);
         }
     }
-    private static nint _FieldOutputOffset = -1;
+    private static readonly LazySchema _FieldOutputOffset = new(0x56A85935E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
     {
         get
         {
-            if (_FieldOutputOffset == -1) _FieldOutputOffset = Schema.GetOffset(0x56A85935E5729606);
             var instance = _FieldOutputInstance ??= new ParticleAttributeIndex_tImpl(0);
-            instance.DangerousSetHandle(_Handle + _FieldOutputOffset);
+            instance.DangerousSetHandle(_Handle + _FieldOutputOffset.Value);
             return instance;
         }
     }
-    private static nint _InputMinOffset = -1;
+    private static readonly LazySchema _InputMinOffset = new(0x56A85935E88A0D0F);
 
     public ref float InputMin
     {
         get
         {
-            if (_InputMinOffset == -1) _InputMinOffset = Schema.GetOffset(0x56A85935E88A0D0F);
-            return ref _Handle.AsRef<float>(_InputMinOffset);
+            return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static nint _InputMaxOffset = -1;
+    private static readonly LazySchema _InputMaxOffset = new(0x56A85935D6766901);
 
     public ref float InputMax
     {
         get
         {
-            if (_InputMaxOffset == -1) _InputMaxOffset = Schema.GetOffset(0x56A85935D6766901);
-            return ref _Handle.AsRef<float>(_InputMaxOffset);
+            return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static nint _OutputMinOffset = -1;
+    private static readonly LazySchema _OutputMinOffset = new(0x56A859355F8D7716);
 
     public ref float OutputMin
     {
         get
         {
-            if (_OutputMinOffset == -1) _OutputMinOffset = Schema.GetOffset(0x56A859355F8D7716);
-            return ref _Handle.AsRef<float>(_OutputMinOffset);
+            return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static nint _OutputMaxOffset = -1;
+    private static readonly LazySchema _OutputMaxOffset = new(0x56A8593551A0E8C4);
 
     public ref float OutputMax
     {
         get
         {
-            if (_OutputMaxOffset == -1) _OutputMaxOffset = Schema.GetOffset(0x56A8593551A0E8C4);
-            return ref _Handle.AsRef<float>(_OutputMaxOffset);
+            return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static nint _UseParticleVelocityOffset = -1;
+    private static readonly LazySchema _UseParticleVelocityOffset = new(0x56A85935412A8335);
 
     public ref bool UseParticleVelocity
     {
         get
         {
-            if (_UseParticleVelocityOffset == -1) _UseParticleVelocityOffset = Schema.GetOffset(0x56A85935412A8335);
-            return ref _Handle.AsRef<bool>(_UseParticleVelocityOffset);
+            return ref _Handle.AsRef<bool>(_UseParticleVelocityOffset.Value);
         }
     }
-    private static nint _SetMethodOffset = -1;
+    private static readonly LazySchema _SetMethodOffset = new(0x56A85935FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
         get
         {
-            if (_SetMethodOffset == -1) _SetMethodOffset = Schema.GetOffset(0x56A85935FB53C31E);
-            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset);
+            return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static nint _ActiveRangeOffset = -1;
+    private static readonly LazySchema _ActiveRangeOffset = new(0x56A859353FA53B84);
 
     public ref bool ActiveRange
     {
         get
         {
-            if (_ActiveRangeOffset == -1) _ActiveRangeOffset = Schema.GetOffset(0x56A859353FA53B84);
-            return ref _Handle.AsRef<bool>(_ActiveRangeOffset);
+            return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static nint _UseParticleNormalOffset = -1;
+    private static readonly LazySchema _UseParticleNormalOffset = new(0x56A859353FBCD9B5);
 
     public ref bool UseParticleNormal
     {
         get
         {
-            if (_UseParticleNormalOffset == -1) _UseParticleNormalOffset = Schema.GetOffset(0x56A859353FBCD9B5);
-            return ref _Handle.AsRef<bool>(_UseParticleNormalOffset);
+            return ref _Handle.AsRef<bool>(_UseParticleNormalOffset.Value);
         }
     }
 

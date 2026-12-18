@@ -5,6 +5,7 @@
 using System;
 using System.Threading;
 using SwiftlyS2.Core.Schemas;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Schemas;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Core.Extensions;
@@ -16,14 +17,13 @@ internal partial class C_OP_AlphaDecayImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_AlphaDecayImpl(nint handle) : base(handle) { }
 
-    private static nint _MinAlphaOffset = -1;
+    private static readonly LazySchema _MinAlphaOffset = new(0x26EE2FFBEC24C4FF);
 
     public ref float MinAlpha
     {
         get
         {
-            if (_MinAlphaOffset == -1) _MinAlphaOffset = Schema.GetOffset(0x26EE2FFBEC24C4FF);
-            return ref _Handle.AsRef<float>(_MinAlphaOffset);
+            return ref _Handle.AsRef<float>(_MinAlphaOffset.Value);
         }
     }
 
