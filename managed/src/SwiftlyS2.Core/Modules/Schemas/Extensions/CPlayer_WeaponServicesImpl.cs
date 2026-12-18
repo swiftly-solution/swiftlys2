@@ -257,7 +257,7 @@ internal partial class CPlayer_WeaponServicesImpl
 
     public Task DropWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponByClass<T>());
+        return SchedulerManager.QueueOrNow(DropWeaponByClass<T>);
     }
 
     public Task DropWeaponByClassAsync<T>( Vector momentum ) where T : class, ISchemaClass<T>
@@ -267,12 +267,12 @@ internal partial class CPlayer_WeaponServicesImpl
 
     public Task RemoveWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => RemoveWeaponByClass<T>());
+        return SchedulerManager.QueueOrNow(RemoveWeaponByClass<T>);
     }
 
     public Task SelectWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => SelectWeaponByClass<T>());
+        return SchedulerManager.QueueOrNow(SelectWeaponByClass<T>);
     }
 
     public IEnumerable<CBasePlayerWeapon> MyValidWeapons => MyWeapons.ToList()

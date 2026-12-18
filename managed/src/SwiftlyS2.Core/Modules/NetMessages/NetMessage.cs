@@ -67,11 +67,7 @@ internal class NetMessage<T> : TypedProtobuf<T>, INativeHandle, IDisposable
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void ScheduleSend()
     {
-        _ = SchedulerManager.QueueOrNow(() =>
-        {
-            CheckIsManuallyAllocated();
-            NativeNetMessages.SendMessageToPlayers(_allocatedHandle!.Address, T.MessageId, _filter.ToMask());
-        });
+        _ = SchedulerManager.QueueOrNow(Send);
     }
 
     public void SendToAllPlayers()

@@ -120,14 +120,14 @@ public interface IConVar<T> : IConVar
 
     /// <summary>
     /// The max value of the convar.
-    /// 
+    ///
     /// <exception cref="InvalidOperationException">Thrown when the convar is not a min/max type or doesn't have a max value.</exception>
     /// </summary>
     public T MaxValue { get; set; }
 
     /// <summary>
     /// The min value of the convar.
-    /// 
+    ///
     /// <exception cref="InvalidOperationException">Thrown when the convar is not a min/max type or doesn't have a min value.</exception>
     /// </summary>
     public T MinValue { get; set; }
@@ -140,22 +140,22 @@ public interface IConVar<T> : IConVar
     /// <summary>
     /// Whether the convar has a default value.
     /// </summary>
-    public bool HasDefaultValue { get; }
+    public new bool HasDefaultValue { get; }
 
     /// <summary>
     /// Whether the convar has a min value.
     /// </summary>
-    public bool HasMinValue { get; }
+    public new bool HasMinValue { get; }
 
     /// <summary>
     /// Whether the convar has a max value.
     /// </summary>
-    public bool HasMaxValue { get; }
+    public new bool HasMaxValue { get; }
 
     /// <summary>
     /// The flags of the convar.
     /// </summary>
-    public ConvarFlags Flags { get; set; }
+    public new ConvarFlags Flags { get; set; }
 
     /// <summary>
     /// Internally set the value of the convar.
@@ -169,7 +169,7 @@ public interface IConVar<T> : IConVar
     /// </summary>
     /// <param name="clientId"></param>
     /// <param name="callback">The action to execute with the value.</param>
-    public void QueryClient( int clientId, Action<string> callback );
+    public new void QueryClient( int clientId, Action<string> callback );
 
     /// <summary>
     /// Replicate the value of the convar to specified client.

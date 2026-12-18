@@ -1,3 +1,4 @@
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.Natives;
@@ -17,7 +18,7 @@ internal static partial class GameHooksPublisher
         if (ptr == 0)
             throw new InvalidOperationException("Failed to find signature for CCSPlayer_MovementServices::GroundAccelerate.");
 
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var unmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<CCSPlayerMovementServicesGroundAccelerateWindows>(ptr);
             return unmanagedFunction.AddHook(next =>
@@ -123,7 +124,7 @@ internal static partial class GameHooksPublisher
             if (ptr == 0)
                 throw new InvalidOperationException("Failed to find signature for CCSPlayer_MovementServices::GroundAccelerate.");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 var unmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<CCSPlayerMovementServicesGroundAccelerateWindows>(ptr);
                 unmanagedFunction.RemoveHook(hookId);

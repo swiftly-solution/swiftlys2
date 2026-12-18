@@ -1,5 +1,6 @@
 using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -19,7 +20,7 @@ internal static partial class GameHooksPublisher
         if (dropWeaponPtr == 0)
             throw new InvalidOperationException("Failed to find signature for CCSPlayer_WeaponServices::DropWeapon.");
 
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var dropWeaponUmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<DropWeaponWindows>(dropWeaponPtr);
             return dropWeaponUmanagedFunction.AddHook(next =>
@@ -127,7 +128,7 @@ internal static partial class GameHooksPublisher
             if (dropWeaponPtr == 0)
                 throw new InvalidOperationException("Failed to find signature for CCSPlayer_WeaponServices::DropWeapon.");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 var dropWeaponUmanagedFunction = _core.Memory.GetUnmanagedFunctionByAddress<DropWeaponWindows>(dropWeaponPtr);
                 dropWeaponUmanagedFunction.RemoveHook(hookId);

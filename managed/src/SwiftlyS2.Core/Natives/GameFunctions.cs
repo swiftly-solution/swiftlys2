@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
-using Spectre.Console;
 using SwiftlyS2.Core.Memory;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.SchemaDefinitions;
@@ -11,7 +11,6 @@ internal static class GameFunctions
 {
     private static nint entitySystemPtr = 0;
     private static nint soundSystemPtr = 0;
-    private static readonly bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
 
     public static unsafe delegate* unmanaged< CTakeDamageInfo*, nint, nint, nint, Vector*, Vector*, float, int, int, void*, void > pCTakeDamageInfo_Constructor;
     public static unsafe delegate* unmanaged< nint, CTakeDamageInfo*, CTakeDamageResult*, void > pTakeDamage;
@@ -121,7 +120,7 @@ internal static class GameFunctions
             pCCSCustomHudLayoutSetHasClass = (delegate* unmanaged< nint, nint*, nint*, uint, void >)NativeSignatures.Fetch("CCSCustomHudLayout::SetHasClass");
             pCCSCustomHudLayoutSetInputCaptureEnabled = (delegate* unmanaged< nint, int, byte, void >)NativeSignatures.Fetch("CCSCustomHudLayout::SetInputCaptureEnabled");
 
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 pTerminateRoundWindows = (delegate* unmanaged< nint, float, uint, nint, void >)NativeSignatures.Fetch("CGameRules::TerminateRound");
             }
@@ -186,7 +185,7 @@ internal static class GameFunctions
         CheckPtr(gameRules, nameof(gameRules));
         unsafe
         {
-            if (IsWindows)
+            if (RuntimeInfo.IsWindows)
             {
                 pTerminateRoundWindows(gameRules, delay, reason, teamId > 0 ? (nint)(&teamId) : 0);
             }
@@ -302,7 +301,7 @@ internal static class GameFunctions
         {
             CheckPtr(pTrace, nameof(pTrace));
             // FUCK YOU WINDOWS
-            if (IsWindows || Is16Aligned(pTrace))
+            if (RuntimeInfo.IsWindows || Is16Aligned(pTrace))
             {
                 pTraceShape(0, ray, &vecStart, &vecEnd, pFilter, pTrace);
             }
@@ -688,7 +687,7 @@ internal static class GameFunctions
         CheckPtr(soundSystemPtr, nameof(soundSystemPtr));
 
         uint guid;
-        if (IsWindows)
+        if (RuntimeInfo.IsWindows)
         {
             var pTakeGuid = (delegate* unmanaged< nint, uint*, void >)GetVirtualFunction(soundSystemPtr, TakeGuidOffset);
             pTakeGuid(soundSystemPtr, &guid);

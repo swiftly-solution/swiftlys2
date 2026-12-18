@@ -1,4 +1,5 @@
 using SwiftlyS2.Core.Events;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Core.Players;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
@@ -9,7 +10,7 @@ namespace SwiftlyS2.Core.GameHooks;
 internal static partial class GameHooksPublisher
 {
     private delegate nint CCSPlayerControllerProcessUsercmds( nint controller, nint userCmds, int numCmds, byte paused, float margin );
-    private static readonly int CUserCmdPlatformPadding = IsWindows ? 0x8 : 0x0;
+    private static readonly int CUserCmdPlatformPadding = RuntimeInfo.IsWindows ? 0x8 : 0x0;
 
     internal static Guid HookProcessUsercmds()
     {

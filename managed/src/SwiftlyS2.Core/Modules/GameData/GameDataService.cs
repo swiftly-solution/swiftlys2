@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Core.Memory;
 using SwiftlyS2.Core.Natives;
+using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.Services;
 
 namespace SwiftlyS2.Core.Services;
@@ -30,8 +31,6 @@ internal class GameDataService : IGameDataService
     private static readonly ConcurrentDictionary<string, AppliedPatch> _AppliedPatches = [];
     private static readonly object _AppliedPatchesLock = new();
 
-    private static readonly OSPlatform _Platform = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? OSPlatform.Windows : OSPlatform.Linux;
-
     public GameDataService( CoreContext context, MemoryService memoryService, ILogger<GameDataService> logger )
     {
         _Context = context;
@@ -47,15 +46,14 @@ internal class GameDataService : IGameDataService
 
         try
         {
-
             if (File.Exists(signaturePath))
             {
                 var signatures = JsonSerializer.Deserialize<Dictionary<string, Signature>>(File.ReadAllText(signaturePath), options)!;
                 foreach (var signature in signatures)
                 {
-                    var sig = _Platform == OSPlatform.Windows ? signature.Value.windows : signature.Value.linux;
-                    if(sig.Trim() == "") continue;
-                    
+                    var sig = RuntimeInfo.IsWindows ? signature.Value.windows : signature.Value.linux;
+                    if (sig.Trim() == "") continue;
+
                     var value = memoryService.GetAddressBySignature(signature.Value.lib, sig);
                     if (value == null)
                     {
@@ -71,7 +69,7 @@ internal class GameDataService : IGameDataService
                 var offsets = JsonSerializer.Deserialize<Dictionary<string, Offset>>(File.ReadAllText(offsetPath), options)!;
                 foreach (var offset in offsets)
                 {
-                    _ = _Offsets.TryAdd(offset.Key, _Platform == OSPlatform.Windows ? offset.Value.windows : offset.Value.linux);
+                    _ = _Offsets.TryAdd(offset.Key, RuntimeInfo.IsWindows ? offset.Value.windows : offset.Value.linux);
                 }
             }
 
@@ -147,7 +145,7 @@ internal class GameDataService : IGameDataService
                 throw new Exception($"Failed to apply patch {patchName}, cannot find signature {patch.signature}.");
             }
 
-            var bytes = (_Platform == OSPlatform.Windows ? patch.windows : patch.linux)
+            var bytes = (RuntimeInfo.IsWindows ? patch.windows : patch.linux)
                   .Split(' ', StringSplitOptions.RemoveEmptyEntries)
                   .Select(x => byte.Parse(x, NumberStyles.HexNumber, CultureInfo.InvariantCulture))
                   .ToArray();
