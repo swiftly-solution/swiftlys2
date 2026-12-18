@@ -17,7 +17,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
 {
     public C_INIT_InitialSequenceFromModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xBA160A183F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xBA160A183F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xBA160A18E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xBA160A18E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputAnimOffset = new(0xBA160A1837BE767F);
+    internal static readonly LazySchema _FieldOutputAnimOffset = new(0xBA160A1837BE767F);
     private ParticleAttributeIndex_tImpl? _FieldOutputAnimInstance;
 
     public ParticleAttributeIndex_t FieldOutputAnim
@@ -50,7 +50,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xBA160A18E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xBA160A18E88A0D0F);
 
     public ref float InputMin
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xBA160A18D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xBA160A18D6766901);
 
     public ref float InputMax
     {
@@ -68,7 +68,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xBA160A185F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xBA160A185F8D7716);
 
     public ref float OutputMin
     {
@@ -77,7 +77,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xBA160A1851A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xBA160A1851A0E8C4);
 
     public ref float OutputMax
     {
@@ -86,7 +86,7 @@ internal partial class C_INIT_InitialSequenceFromModelImpl : CParticleFunctionIn
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0xBA160A18FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0xBA160A18FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

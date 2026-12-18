@@ -17,7 +17,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
 {
     public CParticleVecInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0xD598DA0A18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xD598DA0A18853D59);
 
     public ref ParticleVecType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<ParticleVecType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _LiteralValueOffset = new(0xD598DA0A80638A21);
+    internal static readonly LazySchema _LiteralValueOffset = new(0xD598DA0A80638A21);
 
     public ref Vector LiteralValue
     {
@@ -35,7 +35,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_LiteralValueOffset.Value);
         }
     }
-    private static readonly LazySchema _LiteralColorOffset = new(0xD598DA0A75AE86AB);
+    internal static readonly LazySchema _LiteralColorOffset = new(0xD598DA0A75AE86AB);
 
     public ref Color LiteralColor
     {
@@ -44,7 +44,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Color>(_LiteralColorOffset.Value);
         }
     }
-    private static readonly LazySchema _NamedValueOffset = new(0xD598DA0AE0618727);
+    internal static readonly LazySchema _NamedValueOffset = new(0xD598DA0AE0618727);
     private SchemaUntypedField? _NamedValueInstance;
 
     public SchemaUntypedField NamedValue
@@ -56,7 +56,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _FollowNamedValueOffset = new(0xD598DA0A0F6CBBBA);
+    internal static readonly LazySchema _FollowNamedValueOffset = new(0xD598DA0A0F6CBBBA);
 
     public ref bool FollowNamedValue
     {
@@ -65,7 +65,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<bool>(_FollowNamedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorAttributeOffset = new(0xD598DA0A2B36D79A);
+    internal static readonly LazySchema _VectorAttributeOffset = new(0xD598DA0A2B36D79A);
     private ParticleAttributeIndex_tImpl? _VectorAttributeInstance;
 
     public ParticleAttributeIndex_t VectorAttribute
@@ -77,7 +77,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _VectorAttributeScaleOffset = new(0xD598DA0A69912478);
+    internal static readonly LazySchema _VectorAttributeScaleOffset = new(0xD598DA0A69912478);
 
     public ref Vector VectorAttributeScale
     {
@@ -86,7 +86,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_VectorAttributeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointOffset = new(0xD598DA0A0D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0xD598DA0A0D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -95,7 +95,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _DeltaControlPointOffset = new(0xD598DA0AC74F7C50);
+    internal static readonly LazySchema _DeltaControlPointOffset = new(0xD598DA0AC74F7C50);
 
     public ref int DeltaControlPoint
     {
@@ -104,7 +104,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<int>(_DeltaControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _CPValueScaleOffset = new(0xD598DA0A9A43168B);
+    internal static readonly LazySchema _CPValueScaleOffset = new(0xD598DA0A9A43168B);
 
     public ref Vector CPValueScale
     {
@@ -113,7 +113,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_CPValueScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CPRelativePositionOffset = new(0xD598DA0A1964C465);
+    internal static readonly LazySchema _CPRelativePositionOffset = new(0xD598DA0A1964C465);
 
     public ref Vector CPRelativePosition
     {
@@ -122,7 +122,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_CPRelativePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _CPRelativeDirOffset = new(0xD598DA0A23334FC1);
+    internal static readonly LazySchema _CPRelativeDirOffset = new(0xD598DA0A23334FC1);
 
     public ref Vector CPRelativeDir
     {
@@ -131,7 +131,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_CPRelativeDirOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatComponentXOffset = new(0xD598DA0A8D4D4148);
+    internal static readonly LazySchema _FloatComponentXOffset = new(0xD598DA0A8D4D4148);
     private CParticleFloatInputImpl? _FloatComponentXInstance;
 
     public CParticleFloatInput FloatComponentX
@@ -143,7 +143,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _FloatComponentYOffset = new(0xD598DA0A8E4D42DB);
+    internal static readonly LazySchema _FloatComponentYOffset = new(0xD598DA0A8E4D42DB);
     private CParticleFloatInputImpl? _FloatComponentYInstance;
 
     public CParticleFloatInput FloatComponentY
@@ -155,7 +155,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _FloatComponentZOffset = new(0xD598DA0A8F4D446E);
+    internal static readonly LazySchema _FloatComponentZOffset = new(0xD598DA0A8F4D446E);
     private CParticleFloatInputImpl? _FloatComponentZInstance;
 
     public CParticleFloatInput FloatComponentZ
@@ -167,7 +167,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _FloatInterpOffset = new(0xD598DA0AF81AB0BB);
+    internal static readonly LazySchema _FloatInterpOffset = new(0xD598DA0AF81AB0BB);
     private CParticleFloatInputImpl? _FloatInterpInstance;
 
     public CParticleFloatInput FloatInterp
@@ -179,7 +179,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _InterpInput0Offset = new(0xD598DA0A55806CD1);
+    internal static readonly LazySchema _InterpInput0Offset = new(0xD598DA0A55806CD1);
 
     public ref float InterpInput0
     {
@@ -188,7 +188,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<float>(_InterpInput0Offset.Value);
         }
     }
-    private static readonly LazySchema _InterpInput1Offset = new(0xD598DA0A54806B3E);
+    internal static readonly LazySchema _InterpInput1Offset = new(0xD598DA0A54806B3E);
 
     public ref float InterpInput1
     {
@@ -197,7 +197,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<float>(_InterpInput1Offset.Value);
         }
     }
-    private static readonly LazySchema _InterpOutput0Offset = new(0xD598DA0AD54AF42E);
+    internal static readonly LazySchema _InterpOutput0Offset = new(0xD598DA0AD54AF42E);
 
     public ref Vector InterpOutput0
     {
@@ -206,7 +206,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_InterpOutput0Offset.Value);
         }
     }
-    private static readonly LazySchema _InterpOutput1Offset = new(0xD598DA0AD64AF5C1);
+    internal static readonly LazySchema _InterpOutput1Offset = new(0xD598DA0AD64AF5C1);
 
     public ref Vector InterpOutput1
     {
@@ -215,7 +215,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_InterpOutput1Offset.Value);
         }
     }
-    private static readonly LazySchema _GradientOffset = new(0xD598DA0A05C95F25);
+    internal static readonly LazySchema _GradientOffset = new(0xD598DA0A05C95F25);
     private SchemaUntypedField? _GradientInstance;
 
     public SchemaUntypedField Gradient
@@ -227,7 +227,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return instance;
         }
     }
-    private static readonly LazySchema _RandomMinOffset = new(0xD598DA0AC6B45DA2);
+    internal static readonly LazySchema _RandomMinOffset = new(0xD598DA0AC6B45DA2);
 
     public ref Vector RandomMin
     {
@@ -236,7 +236,7 @@ internal partial class CParticleVecInputImpl : CParticleInputImpl, CParticleVecI
             return ref _Handle.AsRef<Vector>(_RandomMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomMaxOffset = new(0xD598DA0AB0A0B348);
+    internal static readonly LazySchema _RandomMaxOffset = new(0xD598DA0AB0A0B348);
 
     public ref Vector RandomMax
     {

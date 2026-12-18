@@ -17,7 +17,7 @@ internal partial class CAnimScriptComponentImpl : CAnimGraphDoc_ComponentImpl, C
 {
     public CAnimScriptComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8C9545BB63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x8C9545BB63D22D49);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimScriptComponentImpl : CAnimGraphDoc_ComponentImpl, C
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ScriptFilenameOffset = new(0x8C9545BB5AE0F3A7);
+    internal static readonly LazySchema _ScriptFilenameOffset = new(0x8C9545BB5AE0F3A7);
 
     public string ScriptFilename
     {

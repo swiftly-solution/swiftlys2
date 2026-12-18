@@ -17,7 +17,7 @@ internal partial class VoxelVisBlockOffset_tImpl : SchemaClass, VoxelVisBlockOff
 {
     public VoxelVisBlockOffset_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x17D2B49827734C8E);
+    internal static readonly LazySchema _OffsetOffset = new(0x17D2B49827734C8E);
 
     public ref uint Offset
     {
@@ -26,7 +26,7 @@ internal partial class VoxelVisBlockOffset_tImpl : SchemaClass, VoxelVisBlockOff
             return ref _Handle.AsRef<uint>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementCountOffset = new(0x17D2B49851A2EF12);
+    internal static readonly LazySchema _ElementCountOffset = new(0x17D2B49851A2EF12);
 
     public ref uint ElementCount
     {

@@ -17,7 +17,7 @@ internal partial class CPulseGameBlackboardImpl : CBaseEntityImpl, CPulseGameBla
 {
     public CPulseGameBlackboardImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrGraphNameOffset = new(0xF9A17A20C99E48AF);
+    internal static readonly LazySchema _StrGraphNameOffset = new(0xF9A17A20C99E48AF);
 
     public string StrGraphName
     {
@@ -30,7 +30,7 @@ internal partial class CPulseGameBlackboardImpl : CBaseEntityImpl, CPulseGameBla
             Schema.SetCUtlString(_Handle, _StrGraphNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrStateBlobOffset = new(0xF9A17A2046708C2A);
+    internal static readonly LazySchema _StrStateBlobOffset = new(0xF9A17A2046708C2A);
 
     public string StrStateBlob
     {

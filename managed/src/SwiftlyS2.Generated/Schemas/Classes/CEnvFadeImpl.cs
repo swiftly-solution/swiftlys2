@@ -17,7 +17,7 @@ internal partial class CEnvFadeImpl : CLogicalEntityImpl, CEnvFade
 {
     public CEnvFadeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeColorOffset = new(0xEFBFC063C1517BF2);
+    internal static readonly LazySchema _FadeColorOffset = new(0xEFBFC063C1517BF2);
 
     public ref Color FadeColor
     {
@@ -26,7 +26,7 @@ internal partial class CEnvFadeImpl : CLogicalEntityImpl, CEnvFade
             return ref _Handle.AsRef<Color>(_FadeColorOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xEFBFC0639879A98D);
+    internal static readonly LazySchema _DurationOffset = new(0xEFBFC0639879A98D);
 
     public ref float Duration
     {
@@ -35,7 +35,7 @@ internal partial class CEnvFadeImpl : CLogicalEntityImpl, CEnvFade
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _HoldDurationOffset = new(0xEFBFC0631D577A68);
+    internal static readonly LazySchema _HoldDurationOffset = new(0xEFBFC0631D577A68);
 
     public ref float HoldDuration
     {
@@ -44,7 +44,7 @@ internal partial class CEnvFadeImpl : CLogicalEntityImpl, CEnvFade
             return ref _Handle.AsRef<float>(_HoldDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBeginFadeOffset = new(0xEFBFC0633308BA63);
+    internal static readonly LazySchema _OnBeginFadeOffset = new(0xEFBFC0633308BA63);
 
     public ref CEntityIOOutput OnBeginFade
     {

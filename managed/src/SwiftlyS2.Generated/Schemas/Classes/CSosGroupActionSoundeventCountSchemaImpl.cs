@@ -17,7 +17,7 @@ internal partial class CSosGroupActionSoundeventCountSchemaImpl : CSosGroupActio
 {
     public CSosGroupActionSoundeventCountSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0x6A0D82691BDF6FB6);
+    internal static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0x6A0D82691BDF6FB6);
 
     public ref bool ExcludeStoppedSounds
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionSoundeventCountSchemaImpl : CSosGroupActio
             return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _StrCountKeyNameOffset = new(0x6A0D8269463A7AA5);
+    internal static readonly LazySchema _StrCountKeyNameOffset = new(0x6A0D8269463A7AA5);
 
     public string StrCountKeyName
     {

@@ -17,7 +17,7 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
 {
     public CInterpolatedValueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xF00CC97467FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xF00CC97467FE9DC4);
 
     public ref float StartTime
     {
@@ -26,7 +26,7 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xF00CC9742041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0xF00CC9742041DF9D);
 
     public ref float EndTime
     {
@@ -35,7 +35,7 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
             return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartValueOffset = new(0xF00CC97451C82C2A);
+    internal static readonly LazySchema _StartValueOffset = new(0xF00CC97451C82C2A);
 
     public ref float StartValue
     {
@@ -44,7 +44,7 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
             return ref _Handle.AsRef<float>(_StartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EndValueOffset = new(0xF00CC9746EDBBCD5);
+    internal static readonly LazySchema _EndValueOffset = new(0xF00CC9746EDBBCD5);
 
     public ref float EndValue
     {
@@ -53,7 +53,7 @@ internal partial class CInterpolatedValueImpl : SchemaClass, CInterpolatedValue
             return ref _Handle.AsRef<float>(_EndValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpTypeOffset = new(0xF00CC974EAD5EAD7);
+    internal static readonly LazySchema _InterpTypeOffset = new(0xF00CC974EAD5EAD7);
 
     public ref int InterpType
     {

@@ -17,7 +17,7 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
 {
     public CLogicGameEventListenerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnEventFiredOffset = new(0xB18EF22E84EA158);
+    internal static readonly LazySchema _OnEventFiredOffset = new(0xB18EF22E84EA158);
 
     public ref CEntityIOOutput OnEventFired
     {
@@ -26,7 +26,7 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEventFiredOffset.Value);
         }
     }
-    private static readonly LazySchema _GameEventNameOffset = new(0xB18EF22C6581BAE);
+    internal static readonly LazySchema _GameEventNameOffset = new(0xB18EF22C6581BAE);
 
     public string GameEventName
     {
@@ -39,7 +39,7 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
             Schema.SetString(_Handle, _GameEventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GameEventItemOffset = new(0xB18EF22ACB669EE);
+    internal static readonly LazySchema _GameEventItemOffset = new(0xB18EF22ACB669EE);
 
     public string GameEventItem
     {
@@ -52,7 +52,7 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
             Schema.SetString(_Handle, _GameEventItemOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xB18EF226154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xB18EF226154EB7E);
 
     public ref bool Enabled
     {
@@ -61,7 +61,7 @@ internal partial class CLogicGameEventListenerImpl : CLogicalEntityImpl, CLogicG
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0xB18EF2261ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0xB18EF2261ED0C4F);
 
     public ref bool StartDisabled
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
 {
     public C_INIT_SetHitboxToClosestImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x10F3322C3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x10F3322C3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredHitboxOffset = new(0x10F3322CFD09531B);
+    internal static readonly LazySchema _DesiredHitboxOffset = new(0x10F3322CFD09531B);
 
     public ref int DesiredHitbox
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_DesiredHitboxOffset.Value);
         }
     }
-    private static readonly LazySchema _HitBoxScaleOffset = new(0x10F3322C58EE3FB7);
+    internal static readonly LazySchema _HitBoxScaleOffset = new(0x10F3322C58EE3FB7);
     private CParticleCollectionVecInputImpl? _HitBoxScaleInstance;
 
     public CParticleCollectionVecInput HitBoxScale
@@ -47,7 +47,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x10F3322C6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x10F3322C6A21BB0E);
 
     public string HitboxSetName
     {
@@ -60,7 +60,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0x10F3322C10D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0x10F3322C10D1938B);
 
     public ref bool UseBones
     {
@@ -69,7 +69,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _UseClosestPointOnHitboxOffset = new(0x10F3322CA983A934);
+    internal static readonly LazySchema _UseClosestPointOnHitboxOffset = new(0x10F3322CA983A934);
 
     public ref bool UseClosestPointOnHitbox
     {
@@ -78,7 +78,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<bool>(_UseClosestPointOnHitboxOffset.Value);
         }
     }
-    private static readonly LazySchema _TestTypeOffset = new(0x10F3322CEB021501);
+    internal static readonly LazySchema _TestTypeOffset = new(0x10F3322CEB021501);
 
     public ref ClosestPointTestType_t TestType
     {
@@ -87,7 +87,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<ClosestPointTestType_t>(_TestTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _HybridRatioOffset = new(0x10F3322CC2A9455C);
+    internal static readonly LazySchema _HybridRatioOffset = new(0x10F3322CC2A9455C);
     private CParticleCollectionFloatInputImpl? _HybridRatioInstance;
 
     public CParticleCollectionFloatInput HybridRatio
@@ -99,7 +99,7 @@ internal partial class C_INIT_SetHitboxToClosestImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _UpdatePositionOffset = new(0x10F3322C65B36E87);
+    internal static readonly LazySchema _UpdatePositionOffset = new(0x10F3322C65B36E87);
 
     public ref bool UpdatePosition
     {

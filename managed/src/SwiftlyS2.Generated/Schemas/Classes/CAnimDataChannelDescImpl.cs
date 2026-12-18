@@ -17,7 +17,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
 {
     public CAnimDataChannelDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelClassOffset = new(0x2D253CFB8F5E9AD5);
+    internal static readonly LazySchema _ChannelClassOffset = new(0x2D253CFB8F5E9AD5);
 
     public ref CBufferString ChannelClass
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CBufferString>(_ChannelClassOffset.Value);
         }
     }
-    private static readonly LazySchema _VariableNameOffset = new(0x2D253CFB369599AB);
+    internal static readonly LazySchema _VariableNameOffset = new(0x2D253CFB369599AB);
 
     public ref CBufferString VariableName
     {
@@ -35,7 +35,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CBufferString>(_VariableNameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x2D253CFBCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x2D253CFBCE6E9C28);
 
     public ref int Flags
     {
@@ -44,7 +44,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x2D253CFB18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x2D253CFB18853D59);
 
     public ref int Type
     {
@@ -53,7 +53,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupingOffset = new(0x2D253CFB4308F10D);
+    internal static readonly LazySchema _GroupingOffset = new(0x2D253CFB4308F10D);
 
     public ref CBufferString Grouping
     {
@@ -62,7 +62,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CBufferString>(_GroupingOffset.Value);
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0x2D253CFB5BF47182);
+    internal static readonly LazySchema _DescriptionOffset = new(0x2D253CFB5BF47182);
 
     public ref CBufferString Description
     {
@@ -71,7 +71,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CBufferString>(_DescriptionOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementNameArrayOffset = new(0x2D253CFBE31652C8);
+    internal static readonly LazySchema _ElementNameArrayOffset = new(0x2D253CFBE31652C8);
 
     public ref CUtlVector<CBufferString> ElementNameArray
     {
@@ -80,7 +80,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CUtlVector<CBufferString>>(_ElementNameArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementIndexArrayOffset = new(0x2D253CFB3FABC2B2);
+    internal static readonly LazySchema _ElementIndexArrayOffset = new(0x2D253CFB3FABC2B2);
 
     public ref CUtlVector<int> ElementIndexArray
     {
@@ -89,7 +89,7 @@ internal partial class CAnimDataChannelDescImpl : SchemaClass, CAnimDataChannelD
             return ref _Handle.AsRef<CUtlVector<int>>(_ElementIndexArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementMaskArrayOffset = new(0x2D253CFB5927F764);
+    internal static readonly LazySchema _ElementMaskArrayOffset = new(0x2D253CFB5927F764);
 
     public ref CUtlVector<uint> ElementMaskArray
     {

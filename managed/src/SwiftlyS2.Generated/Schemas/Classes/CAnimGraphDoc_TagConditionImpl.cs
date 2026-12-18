@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TagConditionImpl : CAnimGraphDoc_ConditionI
 {
     public CAnimGraphDoc_TagConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagIDOffset = new(0xF09654471F65DDFE);
+    internal static readonly LazySchema _TagIDOffset = new(0xF09654471F65DDFE);
     private AnimTagIDImpl? _TagIDInstance;
 
     public AnimTagID TagID
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_TagConditionImpl : CAnimGraphDoc_ConditionI
             return instance;
         }
     }
-    private static readonly LazySchema _ComparisonValueOffset = new(0xF0965447E8EEEB1D);
+    internal static readonly LazySchema _ComparisonValueOffset = new(0xF0965447E8EEEB1D);
 
     public ref bool ComparisonValue
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_TagConditionImpl : CAnimGraphDoc_ConditionI
             return ref _Handle.AsRef<bool>(_ComparisonValueOffset.Value);
         }
     }
-    private static readonly LazySchema _LatestValueOffset = new(0xF0965447DDBCD9E7);
+    internal static readonly LazySchema _LatestValueOffset = new(0xF0965447DDBCD9E7);
 
     public ref bool LatestValue
     {

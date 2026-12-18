@@ -17,7 +17,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
 {
     public CLookComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NetworkLookTargetOffset = new(0x3C5E394C39F2F527);
+    internal static readonly LazySchema _NetworkLookTargetOffset = new(0x3C5E394C39F2F527);
 
     public ref bool NetworkLookTarget
     {
@@ -26,7 +26,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return ref _Handle.AsRef<bool>(_NetworkLookTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _LookHeadingIDOffset = new(0x3C5E394CB3BC2EF5);
+    internal static readonly LazySchema _LookHeadingIDOffset = new(0x3C5E394CB3BC2EF5);
     private AnimParamIDImpl? _LookHeadingIDInstance;
 
     public AnimParamID LookHeadingID
@@ -38,7 +38,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookHeadingNormalizedIDOffset = new(0x3C5E394C741D8260);
+    internal static readonly LazySchema _LookHeadingNormalizedIDOffset = new(0x3C5E394C741D8260);
     private AnimParamIDImpl? _LookHeadingNormalizedIDInstance;
 
     public AnimParamID LookHeadingNormalizedID
@@ -50,7 +50,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookHeadingVelocityIDOffset = new(0x3C5E394C99910336);
+    internal static readonly LazySchema _LookHeadingVelocityIDOffset = new(0x3C5E394C99910336);
     private AnimParamIDImpl? _LookHeadingVelocityIDInstance;
 
     public AnimParamID LookHeadingVelocityID
@@ -62,7 +62,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookPitchIDOffset = new(0x3C5E394CDFE17EC9);
+    internal static readonly LazySchema _LookPitchIDOffset = new(0x3C5E394CDFE17EC9);
     private AnimParamIDImpl? _LookPitchIDInstance;
 
     public AnimParamID LookPitchID
@@ -74,7 +74,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookDistanceIDOffset = new(0x3C5E394C68237308);
+    internal static readonly LazySchema _LookDistanceIDOffset = new(0x3C5E394C68237308);
     private AnimParamIDImpl? _LookDistanceIDInstance;
 
     public AnimParamID LookDistanceID
@@ -86,7 +86,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookDirectionIDOffset = new(0x3C5E394C82962086);
+    internal static readonly LazySchema _LookDirectionIDOffset = new(0x3C5E394C82962086);
     private AnimParamIDImpl? _LookDirectionIDInstance;
 
     public AnimParamID LookDirectionID
@@ -98,7 +98,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookTargetIDOffset = new(0x3C5E394C0AB3FC4A);
+    internal static readonly LazySchema _LookTargetIDOffset = new(0x3C5E394C0AB3FC4A);
     private AnimParamIDImpl? _LookTargetIDInstance;
 
     public AnimParamID LookTargetID
@@ -110,7 +110,7 @@ internal partial class CLookComponentImpl : CAnimGraphDoc_ComponentImpl, CLookCo
             return instance;
         }
     }
-    private static readonly LazySchema _LookTargetWorldSpaceIDOffset = new(0x3C5E394CDF91A630);
+    internal static readonly LazySchema _LookTargetWorldSpaceIDOffset = new(0x3C5E394CDF91A630);
     private AnimParamIDImpl? _LookTargetWorldSpaceIDInstance;
 
     public AnimParamID LookTargetWorldSpaceID

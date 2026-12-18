@@ -17,7 +17,7 @@ internal partial class CPlayer_ObserverServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CPlayer_ObserverServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ObserverModeOffset = new(0x1611315ADAB57B35);
+    internal static readonly LazySchema _ObserverModeOffset = new(0x1611315ADAB57B35);
 
     public ref byte ObserverMode
     {
@@ -26,7 +26,7 @@ internal partial class CPlayer_ObserverServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<byte>(_ObserverModeOffset.Value);
         }
     }
-    private static readonly LazySchema _ObserverTargetOffset = new(0x1611315A24779C4C);
+    internal static readonly LazySchema _ObserverTargetOffset = new(0x1611315A24779C4C);
 
     public ref CHandle<CBaseEntity> ObserverTarget
     {
@@ -35,7 +35,7 @@ internal partial class CPlayer_ObserverServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObserverTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ObserverLastModeOffset = new(0x1611315A555EDA49);
+    internal static readonly LazySchema _ObserverLastModeOffset = new(0x1611315A555EDA49);
 
     public ref ObserverMode_t ObserverLastMode
     {
@@ -44,7 +44,7 @@ internal partial class CPlayer_ObserverServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<ObserverMode_t>(_ObserverLastModeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcedObserverModeOffset = new(0x1611315A276632E1);
+    internal static readonly LazySchema _ForcedObserverModeOffset = new(0x1611315A276632E1);
 
     public ref bool ForcedObserverMode
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_InitFloatCollectionImpl : CParticleFunctionInitial
 {
     public C_INIT_InitFloatCollectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x70773EFA34445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x70773EFA34445438);
     private CParticleCollectionFloatInputImpl? _InputValueInstance;
 
     public CParticleCollectionFloatInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_INIT_InitFloatCollectionImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x70773EFA324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x70773EFA324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField

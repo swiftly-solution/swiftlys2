@@ -17,7 +17,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
 {
     public CLightRigLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x56B6297CBD6A6C9E);
+    internal static readonly LazySchema _PositionOffset = new(0x56B6297CBD6A6C9E);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOffset = new(0x56B6297CDAE41DEE);
+    internal static readonly LazySchema _DirectionOffset = new(0x56B6297CDAE41DEE);
 
     public ref Vector Direction
     {
@@ -35,7 +35,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<Vector>(_DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtOffset = new(0x56B6297CC504CE27);
+    internal static readonly LazySchema _LookAtOffset = new(0x56B6297CC504CE27);
 
     public ref Vector LookAt
     {
@@ -44,7 +44,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<Vector>(_LookAtOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x56B6297CD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x56B6297CD7D017D8);
 
     public ref Color Color
     {
@@ -53,7 +53,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisScaleOffset = new(0x56B6297C057C02F0);
+    internal static readonly LazySchema _AxisScaleOffset = new(0x56B6297C057C02F0);
 
     public ref float AxisScale
     {
@@ -62,7 +62,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<float>(_AxisScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x56B6297C5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x56B6297C5ACFC08D);
 
     public ref float Radius
     {
@@ -71,7 +71,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0x56B6297C9132D314);
+    internal static readonly LazySchema _BrightnessOffset = new(0x56B6297C9132D314);
 
     public ref float Brightness
     {
@@ -80,7 +80,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _LightSourceRadiusOffset = new(0x56B6297CBFFD5D4A);
+    internal static readonly LazySchema _LightSourceRadiusOffset = new(0x56B6297CBFFD5D4A);
 
     public ref float LightSourceRadius
     {
@@ -89,7 +89,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<float>(_LightSourceRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x56B6297C00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x56B6297C00DC4A68);
 
     public ref float Distance
     {
@@ -98,7 +98,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _RelativePositioningOffset = new(0x56B6297CEF7E968E);
+    internal static readonly LazySchema _RelativePositioningOffset = new(0x56B6297CEF7E968E);
 
     public ref bool RelativePositioning
     {
@@ -107,7 +107,7 @@ internal partial class CLightRigLightImpl : SchemaClass, CLightRigLight
             return ref _Handle.AsRef<bool>(_RelativePositioningOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentToCameraOffset = new(0x56B6297C25F2491B);
+    internal static readonly LazySchema _ParentToCameraOffset = new(0x56B6297C25F2491B);
 
     public ref bool ParentToCamera
     {

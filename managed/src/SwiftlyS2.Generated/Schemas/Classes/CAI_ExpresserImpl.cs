@@ -17,7 +17,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
 {
     public CAI_ExpresserImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConceptCooldownsOffset = new(0xFB9DA1AC3E92F68F);
+    internal static readonly LazySchema _ConceptCooldownsOffset = new(0xFB9DA1AC3E92F68F);
     private SchemaUntypedField? _ConceptCooldownsInstance;
 
     public SchemaUntypedField ConceptCooldowns
@@ -29,7 +29,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _RuleCooldownsOffset = new(0xFB9DA1AC67C524CF);
+    internal static readonly LazySchema _RuleCooldownsOffset = new(0xFB9DA1AC67C524CF);
     private SchemaUntypedField? _RuleCooldownsInstance;
 
     public SchemaUntypedField RuleCooldowns
@@ -41,7 +41,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _StopTalkTimeOffset = new(0xFB9DA1AC36131EC4);
+    internal static readonly LazySchema _StopTalkTimeOffset = new(0xFB9DA1AC36131EC4);
     private GameTime_tImpl? _StopTalkTimeInstance;
 
     public GameTime_t StopTalkTime
@@ -53,7 +53,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _StopTalkTimeWithoutDelayOffset = new(0xFB9DA1ACB3CAE32F);
+    internal static readonly LazySchema _StopTalkTimeWithoutDelayOffset = new(0xFB9DA1ACB3CAE32F);
     private GameTime_tImpl? _StopTalkTimeWithoutDelayInstance;
 
     public GameTime_t StopTalkTimeWithoutDelay
@@ -65,7 +65,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _QueuedSpeechTimeOffset = new(0xFB9DA1AC93DE376D);
+    internal static readonly LazySchema _QueuedSpeechTimeOffset = new(0xFB9DA1AC93DE376D);
     private GameTime_tImpl? _QueuedSpeechTimeInstance;
 
     public GameTime_t QueuedSpeechTime
@@ -77,7 +77,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _BlockedTalkTimeOffset = new(0xFB9DA1AC2A2AC272);
+    internal static readonly LazySchema _BlockedTalkTimeOffset = new(0xFB9DA1AC2A2AC272);
     private GameTime_tImpl? _BlockedTalkTimeInstance;
 
     public GameTime_t BlockedTalkTime
@@ -89,7 +89,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _VoicePitchOffset = new(0xFB9DA1ACAB038A45);
+    internal static readonly LazySchema _VoicePitchOffset = new(0xFB9DA1ACAB038A45);
 
     public ref int VoicePitch
     {
@@ -98,7 +98,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return ref _Handle.AsRef<int>(_VoicePitchOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTimeAcceptedSpeakOffset = new(0xFB9DA1AC8D9FF64F);
+    internal static readonly LazySchema _LastTimeAcceptedSpeakOffset = new(0xFB9DA1AC8D9FF64F);
     private GameTime_tImpl? _LastTimeAcceptedSpeakInstance;
 
     public GameTime_t LastTimeAcceptedSpeak
@@ -110,7 +110,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return instance;
         }
     }
-    private static readonly LazySchema _AllowSpeakingInterruptsOffset = new(0xFB9DA1ACC77E4694);
+    internal static readonly LazySchema _AllowSpeakingInterruptsOffset = new(0xFB9DA1ACC77E4694);
 
     public ref bool AllowSpeakingInterrupts
     {
@@ -119,7 +119,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return ref _Handle.AsRef<bool>(_AllowSpeakingInterruptsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConsiderSceneInvolvementAsSpeechOffset = new(0xFB9DA1ACB1C249B1);
+    internal static readonly LazySchema _ConsiderSceneInvolvementAsSpeechOffset = new(0xFB9DA1ACB1C249B1);
 
     public ref bool ConsiderSceneInvolvementAsSpeech
     {
@@ -128,7 +128,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return ref _Handle.AsRef<bool>(_ConsiderSceneInvolvementAsSpeechOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneEntityDisabledOffset = new(0xFB9DA1AC6AC7EEF4);
+    internal static readonly LazySchema _SceneEntityDisabledOffset = new(0xFB9DA1AC6AC7EEF4);
 
     public ref bool SceneEntityDisabled
     {
@@ -137,7 +137,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return ref _Handle.AsRef<bool>(_SceneEntityDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _LastSpokenPriorityOffset = new(0xFB9DA1AC9722D67B);
+    internal static readonly LazySchema _LastSpokenPriorityOffset = new(0xFB9DA1AC9722D67B);
 
     public ref int LastSpokenPriority
     {
@@ -146,7 +146,7 @@ internal partial class CAI_ExpresserImpl : SchemaClass, CAI_Expresser
             return ref _Handle.AsRef<int>(_LastSpokenPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterOffset = new(0xFB9DA1AC7359CF3A);
+    internal static readonly LazySchema _OuterOffset = new(0xFB9DA1AC7359CF3A);
     private CBaseModelEntityImpl? _OuterInstance;
 
     public CBaseModelEntity? Outer

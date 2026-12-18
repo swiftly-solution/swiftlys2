@@ -17,7 +17,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
 {
     public CSceneObjectData__RTProxyDrawDescriptor_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialGroupTokenOffset = new(0x2393DBED97DE61E0);
+    internal static readonly LazySchema _MaterialGroupTokenOffset = new(0x2393DBED97DE61E0);
 
     public ref uint MaterialGroupToken
     {
@@ -26,7 +26,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<uint>(_MaterialGroupTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcDrawIndexOffset = new(0x2393DBEDD5B73BD1);
+    internal static readonly LazySchema _SrcDrawIndexOffset = new(0x2393DBEDD5B73BD1);
 
     public ref int SrcDrawIndex
     {
@@ -35,7 +35,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<int>(_SrcDrawIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawDescOffset = new(0x2393DBEDD28090CE);
+    internal static readonly LazySchema _DrawDescOffset = new(0x2393DBEDD28090CE);
     private CMaterialDrawDescriptorImpl? _DrawDescInstance;
 
     public CMaterialDrawDescriptor DrawDesc
@@ -47,7 +47,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return instance;
         }
     }
-    private static readonly LazySchema _MWorldFromLocalOffset = new(0x2393DBED296A78BF);
+    internal static readonly LazySchema _MWorldFromLocalOffset = new(0x2393DBED296A78BF);
 
     public ref matrix3x4_t MWorldFromLocal
     {
@@ -56,7 +56,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<matrix3x4_t>(_MWorldFromLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoFormatOffset = new(0x2393DBED8124359D);
+    internal static readonly LazySchema _VertexAlbedoFormatOffset = new(0x2393DBED8124359D);
 
     public ref VertexAlbedoFormat_t VertexAlbedoFormat
     {
@@ -65,7 +65,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<VertexAlbedoFormat_t>(_VertexAlbedoFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoVBOffset = new(0x2393DBED169D6C3E);
+    internal static readonly LazySchema _VertexAlbedoVBOffset = new(0x2393DBED169D6C3E);
 
     public ref byte VertexAlbedoVB
     {
@@ -74,7 +74,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<byte>(_VertexAlbedoVBOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoOffsetOffset = new(0x2393DBED3F021019);
+    internal static readonly LazySchema _VertexAlbedoOffsetOffset = new(0x2393DBED3F021019);
 
     public ref ushort VertexAlbedoOffset
     {
@@ -83,7 +83,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<ushort>(_VertexAlbedoOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoStrideOffset = new(0x2393DBED9FEA6463);
+    internal static readonly LazySchema _VertexAlbedoStrideOffset = new(0x2393DBED9FEA6463);
 
     public ref ushort VertexAlbedoStride
     {
@@ -92,7 +92,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<ushort>(_VertexAlbedoStrideOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveFormatOffset = new(0x2393DBEDC37583AB);
+    internal static readonly LazySchema _VertexEmissiveFormatOffset = new(0x2393DBEDC37583AB);
 
     public ref VertexAlbedoFormat_t VertexEmissiveFormat
     {
@@ -101,7 +101,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<VertexAlbedoFormat_t>(_VertexEmissiveFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveVBOffset = new(0x2393DBED8F978608);
+    internal static readonly LazySchema _VertexEmissiveVBOffset = new(0x2393DBED8F978608);
 
     public ref byte VertexEmissiveVB
     {
@@ -110,7 +110,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<byte>(_VertexEmissiveVBOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveOffsetOffset = new(0x2393DBED5C499A1B);
+    internal static readonly LazySchema _VertexEmissiveOffsetOffset = new(0x2393DBED5C499A1B);
 
     public ref ushort VertexEmissiveOffset
     {
@@ -119,7 +119,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<ushort>(_VertexEmissiveOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveStrideOffset = new(0x2393DBED5BD57FBD);
+    internal static readonly LazySchema _VertexEmissiveStrideOffset = new(0x2393DBED5BD57FBD);
 
     public ref ushort VertexEmissiveStride
     {
@@ -128,7 +128,7 @@ internal partial class CSceneObjectData__RTProxyDrawDescriptor_tImpl : SchemaCla
             return ref _Handle.AsRef<ushort>(_VertexEmissiveStrideOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissiveFactorOffset = new(0x2393DBED39C67965);
+    internal static readonly LazySchema _EmissiveFactorOffset = new(0x2393DBED39C67965);
 
     public ref float EmissiveFactor
     {

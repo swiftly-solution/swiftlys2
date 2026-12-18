@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionMetricImpl : SchemaClass, CAnimGraphD
 {
     public CAnimGraphDoc_MotionMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightOffset = new(0xD658F1347B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0xD658F1347B81E7AB);
 
     public ref float Weight
     {

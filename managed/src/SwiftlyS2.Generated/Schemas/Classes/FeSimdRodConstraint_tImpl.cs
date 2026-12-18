@@ -17,7 +17,7 @@ internal partial class FeSimdRodConstraint_tImpl : SchemaClass, FeSimdRodConstra
 {
     public FeSimdRodConstraint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x596F7846CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x596F7846CD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
@@ -29,7 +29,7 @@ internal partial class FeSimdRodConstraint_tImpl : SchemaClass, FeSimdRodConstra
             return instance;
         }
     }
-    private static readonly LazySchema _F4MaxDistOffset = new(0x596F7846287D425F);
+    internal static readonly LazySchema _F4MaxDistOffset = new(0x596F7846287D425F);
 
     public ref fltx4 F4MaxDist
     {
@@ -38,7 +38,7 @@ internal partial class FeSimdRodConstraint_tImpl : SchemaClass, FeSimdRodConstra
             return ref _Handle.AsRef<fltx4>(_F4MaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _F4MinDistOffset = new(0x596F7846C67A2525);
+    internal static readonly LazySchema _F4MinDistOffset = new(0x596F7846C67A2525);
 
     public ref fltx4 F4MinDist
     {
@@ -47,7 +47,7 @@ internal partial class FeSimdRodConstraint_tImpl : SchemaClass, FeSimdRodConstra
             return ref _Handle.AsRef<fltx4>(_F4MinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _F4Weight0Offset = new(0x596F78461FFC3579);
+    internal static readonly LazySchema _F4Weight0Offset = new(0x596F78461FFC3579);
 
     public ref fltx4 F4Weight0
     {
@@ -56,7 +56,7 @@ internal partial class FeSimdRodConstraint_tImpl : SchemaClass, FeSimdRodConstra
             return ref _Handle.AsRef<fltx4>(_F4Weight0Offset.Value);
         }
     }
-    private static readonly LazySchema _F4RelaxationFactorOffset = new(0x596F7846DF311F87);
+    internal static readonly LazySchema _F4RelaxationFactorOffset = new(0x596F7846DF311F87);
 
     public ref fltx4 F4RelaxationFactor
     {

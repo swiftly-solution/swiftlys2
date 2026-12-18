@@ -17,7 +17,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
 {
     public CPointWorldTextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MessageTextOffset = new(0x5BF88697BA6E5D73);
+    internal static readonly LazySchema _MessageTextOffset = new(0x5BF88697BA6E5D73);
 
     public string MessageText
     {
@@ -30,7 +30,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             Schema.SetFixedString(_Handle, _MessageTextOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _FontNameOffset = new(0x5BF88697C241C2B3);
+    internal static readonly LazySchema _FontNameOffset = new(0x5BF88697C241C2B3);
 
     public string FontName
     {
@@ -43,7 +43,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             Schema.SetFixedString(_Handle, _FontNameOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _BackgroundMaterialNameOffset = new(0x5BF88697ECF8A7AB);
+    internal static readonly LazySchema _BackgroundMaterialNameOffset = new(0x5BF88697ECF8A7AB);
 
     public string BackgroundMaterialName
     {
@@ -56,7 +56,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             Schema.SetFixedString(_Handle, _BackgroundMaterialNameOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x5BF886976154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x5BF886976154EB7E);
 
     public ref bool Enabled
     {
@@ -65,7 +65,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FullbrightOffset = new(0x5BF8869765A288E8);
+    internal static readonly LazySchema _FullbrightOffset = new(0x5BF8869765A288E8);
 
     public ref bool Fullbright
     {
@@ -74,7 +74,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<bool>(_FullbrightOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldUnitsPerPxOffset = new(0x5BF886971DA8EAAB);
+    internal static readonly LazySchema _WorldUnitsPerPxOffset = new(0x5BF886971DA8EAAB);
 
     public ref float WorldUnitsPerPx
     {
@@ -83,7 +83,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_WorldUnitsPerPxOffset.Value);
         }
     }
-    private static readonly LazySchema _FontSizeOffset = new(0x5BF88697D5E19F97);
+    internal static readonly LazySchema _FontSizeOffset = new(0x5BF88697D5E19F97);
 
     public ref float FontSize
     {
@@ -92,7 +92,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_FontSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffsetOffset = new(0x5BF8869767D1DB9B);
+    internal static readonly LazySchema _DepthOffsetOffset = new(0x5BF8869767D1DB9B);
 
     public ref float DepthOffset
     {
@@ -101,7 +101,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_DepthOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawBackgroundOffset = new(0x5BF886978259FA8F);
+    internal static readonly LazySchema _DrawBackgroundOffset = new(0x5BF886978259FA8F);
 
     public ref bool DrawBackground
     {
@@ -110,7 +110,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<bool>(_DrawBackgroundOffset.Value);
         }
     }
-    private static readonly LazySchema _BackgroundBorderWidthOffset = new(0x5BF886972A7C9A4F);
+    internal static readonly LazySchema _BackgroundBorderWidthOffset = new(0x5BF886972A7C9A4F);
 
     public ref float BackgroundBorderWidth
     {
@@ -119,7 +119,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_BackgroundBorderWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _BackgroundBorderHeightOffset = new(0x5BF8869794198B72);
+    internal static readonly LazySchema _BackgroundBorderHeightOffset = new(0x5BF8869794198B72);
 
     public ref float BackgroundBorderHeight
     {
@@ -128,7 +128,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_BackgroundBorderHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _BackgroundWorldToUVOffset = new(0x5BF88697ECA00D93);
+    internal static readonly LazySchema _BackgroundWorldToUVOffset = new(0x5BF88697ECA00D93);
 
     public ref float BackgroundWorldToUV
     {
@@ -137,7 +137,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<float>(_BackgroundWorldToUVOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x5BF88697D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x5BF88697D7D017D8);
 
     public ref Color Color
     {
@@ -146,7 +146,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _JustifyHorizontalOffset = new(0x5BF8869730435253);
+    internal static readonly LazySchema _JustifyHorizontalOffset = new(0x5BF8869730435253);
 
     public ref PointWorldTextJustifyHorizontal_t JustifyHorizontal
     {
@@ -155,7 +155,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<PointWorldTextJustifyHorizontal_t>(_JustifyHorizontalOffset.Value);
         }
     }
-    private static readonly LazySchema _JustifyVerticalOffset = new(0x5BF88697CA04D41D);
+    internal static readonly LazySchema _JustifyVerticalOffset = new(0x5BF88697CA04D41D);
 
     public ref PointWorldTextJustifyVertical_t JustifyVertical
     {
@@ -164,7 +164,7 @@ internal partial class CPointWorldTextImpl : CModelPointEntityImpl, CPointWorldT
             return ref _Handle.AsRef<PointWorldTextJustifyVertical_t>(_JustifyVerticalOffset.Value);
         }
     }
-    private static readonly LazySchema _ReorientModeOffset = new(0x5BF88697222D2502);
+    internal static readonly LazySchema _ReorientModeOffset = new(0x5BF88697222D2502);
 
     public ref PointWorldTextReorientMode_t ReorientMode
     {

@@ -17,7 +17,7 @@ internal partial class CEmitTagActionUpdaterImpl : CAnimActionUpdaterImpl, CEmit
 {
     public CEmitTagActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagIndexOffset = new(0x13C6F616C2026AAD);
+    internal static readonly LazySchema _TagIndexOffset = new(0x13C6F616C2026AAD);
 
     public ref int TagIndex
     {
@@ -26,7 +26,7 @@ internal partial class CEmitTagActionUpdaterImpl : CAnimActionUpdaterImpl, CEmit
             return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IsZeroDurationOffset = new(0x13C6F61604008747);
+    internal static readonly LazySchema _IsZeroDurationOffset = new(0x13C6F61604008747);
 
     public ref bool IsZeroDuration
     {

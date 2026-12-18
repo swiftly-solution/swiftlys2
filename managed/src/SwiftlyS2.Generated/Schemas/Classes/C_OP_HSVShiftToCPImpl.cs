@@ -17,7 +17,7 @@ internal partial class C_OP_HSVShiftToCPImpl : CParticleFunctionPreEmissionImpl,
 {
     public C_OP_HSVShiftToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorCPOffset = new(0xA6FD1F901D3D233F);
+    internal static readonly LazySchema _ColorCPOffset = new(0xA6FD1F901D3D233F);
 
     public ref int ColorCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_HSVShiftToCPImpl : CParticleFunctionPreEmissionImpl,
             return ref _Handle.AsRef<int>(_ColorCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorGemEnableCPOffset = new(0xA6FD1F907B5C2B7F);
+    internal static readonly LazySchema _ColorGemEnableCPOffset = new(0xA6FD1F907B5C2B7F);
 
     public ref int ColorGemEnableCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_HSVShiftToCPImpl : CParticleFunctionPreEmissionImpl,
             return ref _Handle.AsRef<int>(_ColorGemEnableCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0xA6FD1F9050DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0xA6FD1F9050DF5703);
 
     public ref int OutputCP
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_HSVShiftToCPImpl : CParticleFunctionPreEmissionImpl,
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultHSVColorOffset = new(0xA6FD1F90A7EFB0DE);
+    internal static readonly LazySchema _DefaultHSVColorOffset = new(0xA6FD1F90A7EFB0DE);
 
     public ref Color DefaultHSVColor
     {

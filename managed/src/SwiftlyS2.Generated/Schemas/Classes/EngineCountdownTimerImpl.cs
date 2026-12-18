@@ -17,7 +17,7 @@ internal partial class EngineCountdownTimerImpl : SchemaClass, EngineCountdownTi
 {
     public EngineCountdownTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationOffset = new(0x3F0C5A433D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0x3F0C5A433D9FF5AD);
 
     public ref float Duration
     {
@@ -26,7 +26,7 @@ internal partial class EngineCountdownTimerImpl : SchemaClass, EngineCountdownTi
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TimestampOffset = new(0x3F0C5A43B6C56F43);
+    internal static readonly LazySchema _TimestampOffset = new(0x3F0C5A43B6C56F43);
 
     public ref float Timestamp
     {
@@ -35,7 +35,7 @@ internal partial class EngineCountdownTimerImpl : SchemaClass, EngineCountdownTi
             return ref _Handle.AsRef<float>(_TimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _TimescaleOffset = new(0x3F0C5A438A240BBE);
+    internal static readonly LazySchema _TimescaleOffset = new(0x3F0C5A438A240BBE);
 
     public ref float Timescale
     {

@@ -17,7 +17,7 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
 {
     public CRagdollComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListsOffset = new(0xB34E4860F50C4582);
+    internal static readonly LazySchema _WeightListsOffset = new(0xB34E4860F50C4582);
 
     public ref CUtlVector<CAnimGraphDoc_RigidBodyWeightList> WeightLists
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
             return ref _Handle.AsRef<CUtlVector<CAnimGraphDoc_RigidBodyWeightList>>(_WeightListsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringFrequencyMinOffset = new(0xB34E486037C769A4);
+    internal static readonly LazySchema _SpringFrequencyMinOffset = new(0xB34E486037C769A4);
 
     public ref float SpringFrequencyMin
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
             return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringFrequencyMaxOffset = new(0xB34E486045DB0766);
+    internal static readonly LazySchema _SpringFrequencyMaxOffset = new(0xB34E486045DB0766);
 
     public ref float SpringFrequencyMax
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
             return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxStretchOffset = new(0xB34E4860BCF894C4);
+    internal static readonly LazySchema _MaxStretchOffset = new(0xB34E4860BCF894C4);
 
     public ref float MaxStretch
     {
@@ -53,7 +53,7 @@ internal partial class CRagdollComponentImpl : CAnimGraphDoc_ComponentImpl, CRag
             return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xB34E486083AB44C3);
+    internal static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xB34E486083AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {

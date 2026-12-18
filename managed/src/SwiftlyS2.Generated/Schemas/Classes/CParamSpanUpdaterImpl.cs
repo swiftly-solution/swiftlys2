@@ -17,7 +17,7 @@ internal partial class CParamSpanUpdaterImpl : SchemaClass, CParamSpanUpdater
 {
     public CParamSpanUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpansOffset = new(0xA35886AC66213056);
+    internal static readonly LazySchema _SpansOffset = new(0xA35886AC66213056);
 
     public ref CUtlVector<ParamSpan_t> Spans
     {

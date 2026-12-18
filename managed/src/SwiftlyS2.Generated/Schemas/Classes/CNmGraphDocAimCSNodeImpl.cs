@@ -17,7 +17,7 @@ internal partial class CNmGraphDocAimCSNodeImpl : CNmGraphDocFlowNodeImpl, CNmGr
 {
     public CNmGraphDocAimCSNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0x84A1EFACE3226BAE);
+    internal static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0x84A1EFACE3226BAE);
 
     public ref float ActionBlendTimeSeconds
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocAimCSNodeImpl : CNmGraphDocFlowNodeImpl, CNmGr
             return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0x84A1EFACCB9B86F0);
+    internal static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0x84A1EFACCB9B86F0);
 
     public ref float HandIKBlendInTimeSeconds
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocAimCSNodeImpl : CNmGraphDocFlowNodeImpl, CNmGr
             return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0x84A1EFAC7FD19463);
+    internal static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0x84A1EFAC7FD19463);
 
     public ref float PlantingBlendTimeSeconds
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocAimCSNodeImpl : CNmGraphDocFlowNodeImpl, CNmGr
             return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0x84A1EFACC42BD597);
+    internal static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0x84A1EFACC42BD597);
 
     public ref float TransitionBlendTimeSeconds
     {

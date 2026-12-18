@@ -17,7 +17,7 @@ internal partial class CPlayer_WeaponServicesImpl : CPlayerPawnComponentImpl, CP
 {
     public CPlayer_WeaponServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MyWeaponsOffset = new(0x634D22804C8A13A6);
+    internal static readonly LazySchema _MyWeaponsOffset = new(0x634D22804C8A13A6);
 
     public ref CUtlVector<CHandle<CBasePlayerWeapon>> MyWeapons
     {
@@ -26,7 +26,7 @@ internal partial class CPlayer_WeaponServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerWeapon>>>(_MyWeaponsOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveWeaponOffset = new(0x634D2280940131C5);
+    internal static readonly LazySchema _ActiveWeaponOffset = new(0x634D2280940131C5);
 
     public ref CHandle<CBasePlayerWeapon> ActiveWeapon
     {
@@ -35,7 +35,7 @@ internal partial class CPlayer_WeaponServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_ActiveWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _LastWeaponOffset = new(0x634D2280EA5C9547);
+    internal static readonly LazySchema _LastWeaponOffset = new(0x634D2280EA5C9547);
 
     public ref CHandle<CBasePlayerWeapon> LastWeapon
     {
@@ -44,19 +44,19 @@ internal partial class CPlayer_WeaponServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_LastWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _AmmoOffset = new(0x634D22800D59E6CA);
+    internal static readonly LazySchema _AmmoOffset = new(0x634D22800D59E6CA);
     private SchemaFixedArray<ushort>? _AmmoInstance;
 
     public ISchemaFixedArray<ushort> Ammo
     {
         get
         {
-            var instance = _AmmoInstance ??= new SchemaFixedArray<ushort>(0, 0x634D22800D59E6CA, 32, 2, 2);
+            var instance = _AmmoInstance ??= new SchemaFixedArray<ushort>(0, 32, 2, 2);
             instance.DangerousSetHandle(_Handle + _AmmoOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PreventWeaponPickupOffset = new(0x634D228093894029);
+    internal static readonly LazySchema _PreventWeaponPickupOffset = new(0x634D228093894029);
 
     public ref bool PreventWeaponPickup
     {

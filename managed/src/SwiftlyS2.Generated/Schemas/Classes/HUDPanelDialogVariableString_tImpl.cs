@@ -17,7 +17,7 @@ internal partial class HUDPanelDialogVariableString_tImpl : SchemaClass, HUDPane
 {
     public HUDPanelDialogVariableString_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PanelIdIndexOffset = new(0x163C31960205D770);
+    internal static readonly LazySchema _PanelIdIndexOffset = new(0x163C31960205D770);
 
     public ref ushort PanelIdIndex
     {
@@ -26,7 +26,7 @@ internal partial class HUDPanelDialogVariableString_tImpl : SchemaClass, HUDPane
             return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DialogVariableIndexOffset = new(0x163C3196E2BF745B);
+    internal static readonly LazySchema _DialogVariableIndexOffset = new(0x163C3196E2BF745B);
 
     public ref ushort DialogVariableIndex
     {
@@ -35,7 +35,7 @@ internal partial class HUDPanelDialogVariableString_tImpl : SchemaClass, HUDPane
             return ref _Handle.AsRef<ushort>(_DialogVariableIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x163C3196EA9CA74B);
+    internal static readonly LazySchema _ValueOffset = new(0x163C3196EA9CA74B);
 
     public string Value
     {
@@ -48,7 +48,7 @@ internal partial class HUDPanelDialogVariableString_tImpl : SchemaClass, HUDPane
             Schema.SetCUtlString(_Handle, _ValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsSetOffset = new(0x163C31964307E3B3);
+    internal static readonly LazySchema _IsSetOffset = new(0x163C31964307E3B3);
 
     public ref bool IsSet
     {

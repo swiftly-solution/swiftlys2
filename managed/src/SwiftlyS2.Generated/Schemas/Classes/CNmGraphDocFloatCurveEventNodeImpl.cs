@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
 {
     public CNmGraphDocFloatCurveEventNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatchIDOffset = new(0xE680723C6242D38B);
+    internal static readonly LazySchema _MatchIDOffset = new(0xE680723C6242D38B);
 
     public ref CGlobalSymbol MatchID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<CGlobalSymbol>(_MatchIDOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0xE680723C700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xE680723C700AB429);
 
     public ref float DefaultValue
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityRuleOffset = new(0xE680723C16C8898F);
+    internal static readonly LazySchema _PriorityRuleOffset = new(0xE680723C16C8898F);
 
     public ref NmEventPriorityRule_t PriorityRule
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0xE680723C15D4BD01);
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0xE680723C15D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocFloatCurveEventNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0xE680723C40B77877);
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0xE680723C40B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {

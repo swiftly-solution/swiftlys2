@@ -17,7 +17,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
 {
     public CBaseAnimGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimationAlgorithmOffset = new(0xFA1FB81E9E954FFE);
+    internal static readonly LazySchema _AnimationAlgorithmOffset = new(0xFA1FB81E9E954FFE);
 
     public ref AnimationAlgorithm_t AnimationAlgorithm
     {
@@ -26,7 +26,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<AnimationAlgorithm_t>(_AnimationAlgorithmOffset.Value);
         }
     }
-    private static readonly LazySchema _NextExternalGraphHandleOffset = new(0xFA1FB81E8F65A277);
+    internal static readonly LazySchema _NextExternalGraphHandleOffset = new(0xFA1FB81E8F65A277);
     private ExternalAnimGraphHandle_tImpl? _NextExternalGraphHandleInstance;
 
     public ExternalAnimGraphHandle_t NextExternalGraphHandle
@@ -38,7 +38,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _SecondarySkeletonSlotIDsOffset = new(0xFA1FB81E62810C10);
+    internal static readonly LazySchema _SecondarySkeletonSlotIDsOffset = new(0xFA1FB81E62810C10);
 
     public ref CUtlVector<CGlobalSymbol> SecondarySkeletonSlotIDs
     {
@@ -47,7 +47,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_SecondarySkeletonSlotIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondarySkeletonsOffset = new(0xFA1FB81E1648EB2B);
+    internal static readonly LazySchema _SecondarySkeletonsOffset = new(0xFA1FB81E1648EB2B);
 
     public ref CUtlVector<CHandle<CBaseAnimGraph>> SecondarySkeletons
     {
@@ -56,7 +56,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseAnimGraph>>>(_SecondarySkeletonsOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondarySkeletonMasterCountOffset = new(0xFA1FB81E33016DEB);
+    internal static readonly LazySchema _SecondarySkeletonMasterCountOffset = new(0xFA1FB81E33016DEB);
 
     public ref int SecondarySkeletonMasterCount
     {
@@ -65,7 +65,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<int>(_SecondarySkeletonMasterCountOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundSyncTimeOffset = new(0xFA1FB81EE52B5EB4);
+    internal static readonly LazySchema _SoundSyncTimeOffset = new(0xFA1FB81EE52B5EB4);
 
     public ref float SoundSyncTime
     {
@@ -74,7 +74,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<float>(_SoundSyncTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveIKChainMaskOffset = new(0xFA1FB81E070EB774);
+    internal static readonly LazySchema _ActiveIKChainMaskOffset = new(0xFA1FB81E070EB774);
 
     public ref uint ActiveIKChainMask
     {
@@ -83,7 +83,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<uint>(_ActiveIKChainMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0xFA1FB81EE0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0xFA1FB81EE0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -95,7 +95,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _SeqStartTimeOffset = new(0xFA1FB81E9120356F);
+    internal static readonly LazySchema _SeqStartTimeOffset = new(0xFA1FB81E9120356F);
     private GameTime_tImpl? _SeqStartTimeInstance;
 
     public GameTime_t SeqStartTime
@@ -107,7 +107,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _SeqFixedCycleOffset = new(0xFA1FB81E77103EAE);
+    internal static readonly LazySchema _SeqFixedCycleOffset = new(0xFA1FB81E77103EAE);
 
     public ref float SeqFixedCycle
     {
@@ -116,7 +116,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<float>(_SeqFixedCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimLoopModeOffset = new(0xFA1FB81E9C9688D9);
+    internal static readonly LazySchema _AnimLoopModeOffset = new(0xFA1FB81E9C9688D9);
 
     public ref AnimLoopMode_t AnimLoopMode
     {
@@ -125,7 +125,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<AnimLoopMode_t>(_AnimLoopModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackRateOffset = new(0xFA1FB81EC396F9D8);
+    internal static readonly LazySchema _PlaybackRateOffset = new(0xFA1FB81EC396F9D8);
 
     public ref CNetworkedQuantizedFloat PlaybackRate
     {
@@ -134,7 +134,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_PlaybackRateOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyStateOffset = new(0xFA1FB81EEEDBFC3D);
+    internal static readonly LazySchema _NotifyStateOffset = new(0xFA1FB81EEEDBFC3D);
 
     public ref SequenceFinishNotifyState_t NotifyState
     {
@@ -143,7 +143,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<SequenceFinishNotifyState_t>(_NotifyStateOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkedAnimationInputsChangedOffset = new(0xFA1FB81E97092075);
+    internal static readonly LazySchema _NetworkedAnimationInputsChangedOffset = new(0xFA1FB81E97092075);
 
     public ref bool NetworkedAnimationInputsChanged
     {
@@ -152,7 +152,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<bool>(_NetworkedAnimationInputsChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkedSequenceChangedOffset = new(0xFA1FB81E9A05208F);
+    internal static readonly LazySchema _NetworkedSequenceChangedOffset = new(0xFA1FB81E9A05208F);
 
     public ref bool NetworkedSequenceChanged
     {
@@ -161,7 +161,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<bool>(_NetworkedSequenceChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _LastUpdateSkippedOffset = new(0xFA1FB81E53472D94);
+    internal static readonly LazySchema _LastUpdateSkippedOffset = new(0xFA1FB81E53472D94);
 
     public ref bool LastUpdateSkipped
     {
@@ -170,7 +170,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<bool>(_LastUpdateSkippedOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceFinishedOffset = new(0xFA1FB81E5DB8EB16);
+    internal static readonly LazySchema _SequenceFinishedOffset = new(0xFA1FB81E5DB8EB16);
 
     public ref bool SequenceFinished
     {
@@ -179,7 +179,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<bool>(_SequenceFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevAnimUpdateTickOffset = new(0xFA1FB81EF7E0158D);
+    internal static readonly LazySchema _PrevAnimUpdateTickOffset = new(0xFA1FB81EF7E0158D);
     private GameTick_tImpl? _PrevAnimUpdateTickInstance;
 
     public GameTick_t PrevAnimUpdateTick
@@ -191,7 +191,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _GraphDefinitionAG2Offset = new(0xFA1FB81EBE14922A);
+    internal static readonly LazySchema _GraphDefinitionAG2Offset = new(0xFA1FB81EBE14922A);
 
     public ref CStrongHandle<InfoForResourceTypeCNmGraphDefinition> GraphDefinitionAG2
     {
@@ -200,7 +200,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmGraphDefinition>>(_GraphDefinitionAG2Offset.Value);
         }
     }
-    private static readonly LazySchema _SerializePoseRecipeAG2SlotsOffset = new(0xFA1FB81ED2D78F11);
+    internal static readonly LazySchema _SerializePoseRecipeAG2SlotsOffset = new(0xFA1FB81ED2D78F11);
 
     public ref CUtlVector<AnimGraph2SerializedPoseRecipeSlot_t> SerializePoseRecipeAG2Slots
     {
@@ -209,7 +209,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<AnimGraph2SerializedPoseRecipeSlot_t>>(_SerializePoseRecipeAG2SlotsOffset.Value);
         }
     }
-    private static readonly LazySchema _SerializePoseRecipeAG2DynamicOffset = new(0xFA1FB81ECBD8C5E5);
+    internal static readonly LazySchema _SerializePoseRecipeAG2DynamicOffset = new(0xFA1FB81ECBD8C5E5);
 
     public ref CUtlVector<byte> SerializePoseRecipeAG2Dynamic
     {
@@ -218,7 +218,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<byte>>(_SerializePoseRecipeAG2DynamicOffset.Value);
         }
     }
-    private static readonly LazySchema _SerializePoseRecipeAG2ActiveSlotOffset = new(0xFA1FB81E4788E56E);
+    internal static readonly LazySchema _SerializePoseRecipeAG2ActiveSlotOffset = new(0xFA1FB81E4788E56E);
 
     public ref uint SerializePoseRecipeAG2ActiveSlot
     {
@@ -227,7 +227,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<uint>(_SerializePoseRecipeAG2ActiveSlotOffset.Value);
         }
     }
-    private static readonly LazySchema _SerializePoseRecipeVersionAG2Offset = new(0xFA1FB81EC099725C);
+    internal static readonly LazySchema _SerializePoseRecipeVersionAG2Offset = new(0xFA1FB81EC099725C);
 
     public ref int SerializePoseRecipeVersionAG2
     {
@@ -236,7 +236,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<int>(_SerializePoseRecipeVersionAG2Offset.Value);
         }
     }
-    private static readonly LazySchema _ServerGraphInstanceIterationOffset = new(0xFA1FB81E86F9DE00);
+    internal static readonly LazySchema _ServerGraphInstanceIterationOffset = new(0xFA1FB81E86F9DE00);
 
     public ref int ServerGraphInstanceIteration
     {
@@ -245,7 +245,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<int>(_ServerGraphInstanceIterationOffset.Value);
         }
     }
-    private static readonly LazySchema _ServerSerializationContextIterationOffset = new(0xFA1FB81ED9F8A6D4);
+    internal static readonly LazySchema _ServerSerializationContextIterationOffset = new(0xFA1FB81ED9F8A6D4);
 
     public ref int ServerSerializationContextIteration
     {
@@ -254,7 +254,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<int>(_ServerSerializationContextIterationOffset.Value);
         }
     }
-    private static readonly LazySchema _PrimaryGraphIdOffset = new(0xFA1FB81E1B851336);
+    internal static readonly LazySchema _PrimaryGraphIdOffset = new(0xFA1FB81E1B851336);
     private ResourceId_tImpl? _PrimaryGraphIdInstance;
 
     public ResourceId_t PrimaryGraphId
@@ -266,7 +266,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _ExternalGraphIdsOffset = new(0xFA1FB81E7C340F74);
+    internal static readonly LazySchema _ExternalGraphIdsOffset = new(0xFA1FB81E7C340F74);
 
     public ref CUtlVector<ResourceId_t> ExternalGraphIds
     {
@@ -275,7 +275,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalGraphIdsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExternalClipIdsOffset = new(0xFA1FB81E8916FFC6);
+    internal static readonly LazySchema _ExternalClipIdsOffset = new(0xFA1FB81E8916FFC6);
 
     public ref CUtlVector<ResourceId_t> ExternalClipIds
     {
@@ -284,7 +284,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CUtlVector<ResourceId_t>>(_ExternalClipIdsOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimGraph2IdentifierOffset = new(0xFA1FB81E5B44850A);
+    internal static readonly LazySchema _AnimGraph2IdentifierOffset = new(0xFA1FB81E5B44850A);
 
     public ref CGlobalSymbol AnimGraph2Identifier
     {
@@ -293,7 +293,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return ref _Handle.AsRef<CGlobalSymbol>(_AnimGraph2IdentifierOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphInstanceAG2Offset = new(0xFA1FB81E1D1203E0);
+    internal static readonly LazySchema _GraphInstanceAG2Offset = new(0xFA1FB81E1D1203E0);
     private CAnimGraph2InstancePtrImpl? _GraphInstanceAG2Instance;
 
     public CAnimGraph2InstancePtr GraphInstanceAG2
@@ -305,7 +305,7 @@ internal partial class CBaseAnimGraphControllerImpl : CSkeletonAnimationControll
             return instance;
         }
     }
-    private static readonly LazySchema _ExternalGraphsOffset = new(0xFA1FB81E932F0BC3);
+    internal static readonly LazySchema _ExternalGraphsOffset = new(0xFA1FB81E932F0BC3);
     private CExternalAnimGraphListImpl? _ExternalGraphsInstance;
 
     public CExternalAnimGraphList ExternalGraphs

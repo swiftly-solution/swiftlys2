@@ -17,7 +17,7 @@ internal partial class CSolveIKTargetHandle_tImpl : SchemaClass, CSolveIKTargetH
 {
     public CSolveIKTargetHandle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionHandleOffset = new(0xC2940485B066E3D4);
+    internal static readonly LazySchema _PositionHandleOffset = new(0xC2940485B066E3D4);
     private CAnimParamHandleImpl? _PositionHandleInstance;
 
     public CAnimParamHandle PositionHandle
@@ -29,7 +29,7 @@ internal partial class CSolveIKTargetHandle_tImpl : SchemaClass, CSolveIKTargetH
             return instance;
         }
     }
-    private static readonly LazySchema _OrientationHandleOffset = new(0xC294048597E9518F);
+    internal static readonly LazySchema _OrientationHandleOffset = new(0xC294048597E9518F);
     private CAnimParamHandleImpl? _OrientationHandleInstance;
 
     public CAnimParamHandle OrientationHandle

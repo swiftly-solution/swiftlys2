@@ -17,7 +17,7 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
 {
     public CWayPointHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartCycleOffset = new(0x109BD628ABB46051);
+    internal static readonly LazySchema _StartCycleOffset = new(0x109BD628ABB46051);
 
     public ref float StartCycle
     {
@@ -26,7 +26,7 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCycleOffset = new(0x109BD628176E8F62);
+    internal static readonly LazySchema _EndCycleOffset = new(0x109BD628176E8F62);
 
     public ref float EndCycle
     {
@@ -35,7 +35,7 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
             return ref _Handle.AsRef<float>(_EndCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyGoalsOffset = new(0x109BD6283526BA11);
+    internal static readonly LazySchema _OnlyGoalsOffset = new(0x109BD6283526BA11);
 
     public ref bool OnlyGoals
     {
@@ -44,7 +44,7 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
             return ref _Handle.AsRef<bool>(_OnlyGoalsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventOvershootOffset = new(0x109BD628B161EADA);
+    internal static readonly LazySchema _PreventOvershootOffset = new(0x109BD628B161EADA);
 
     public ref bool PreventOvershoot
     {
@@ -53,7 +53,7 @@ internal partial class CWayPointHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CWa
             return ref _Handle.AsRef<bool>(_PreventOvershootOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventUndershootOffset = new(0x109BD628C22276F8);
+    internal static readonly LazySchema _PreventUndershootOffset = new(0x109BD628C22276F8);
 
     public ref bool PreventUndershoot
     {

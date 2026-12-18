@@ -17,7 +17,7 @@ internal partial class CMixSplitterBlendImpl : CMixPropertyBaseImpl, CMixSplitte
 {
     public CMixSplitterBlendImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LockAmountOffset = new(0x9B8D35AE2127E334);
+    internal static readonly LazySchema _LockAmountOffset = new(0x9B8D35AE2127E334);
 
     public ref float LockAmount
     {

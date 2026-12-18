@@ -17,7 +17,7 @@ internal partial class CFilterTeamImpl : CBaseFilterImpl, CFilterTeam
 {
     public CFilterTeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterTeamOffset = new(0x46DA651D4D36160F);
+    internal static readonly LazySchema _FilterTeamOffset = new(0x46DA651D4D36160F);
 
     public ref int FilterTeam
     {

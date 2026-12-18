@@ -17,7 +17,7 @@ internal partial class C_OP_LerpToOtherAttributeImpl : CParticleFunctionOperator
 {
     public C_OP_LerpToOtherAttributeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InterpolationOffset = new(0x1F92A80BCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x1F92A80BCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -29,7 +29,7 @@ internal partial class C_OP_LerpToOtherAttributeImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _FieldInputFromOffset = new(0x1F92A80BB0E75581);
+    internal static readonly LazySchema _FieldInputFromOffset = new(0x1F92A80BB0E75581);
     private ParticleAttributeIndex_tImpl? _FieldInputFromInstance;
 
     public ParticleAttributeIndex_t FieldInputFrom
@@ -41,7 +41,7 @@ internal partial class C_OP_LerpToOtherAttributeImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0x1F92A80BAE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x1F92A80BAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -53,7 +53,7 @@ internal partial class C_OP_LerpToOtherAttributeImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x1F92A80BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x1F92A80BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

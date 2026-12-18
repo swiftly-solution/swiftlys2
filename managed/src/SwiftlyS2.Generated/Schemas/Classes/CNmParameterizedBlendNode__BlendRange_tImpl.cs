@@ -17,7 +17,7 @@ internal partial class CNmParameterizedBlendNode__BlendRange_tImpl : SchemaClass
 {
     public CNmParameterizedBlendNode__BlendRange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputIdx0Offset = new(0x17812ECC5A8983D2);
+    internal static readonly LazySchema _InputIdx0Offset = new(0x17812ECC5A8983D2);
 
     public ref short InputIdx0
     {
@@ -26,7 +26,7 @@ internal partial class CNmParameterizedBlendNode__BlendRange_tImpl : SchemaClass
             return ref _Handle.AsRef<short>(_InputIdx0Offset.Value);
         }
     }
-    private static readonly LazySchema _InputIdx1Offset = new(0x17812ECC5B898565);
+    internal static readonly LazySchema _InputIdx1Offset = new(0x17812ECC5B898565);
 
     public ref short InputIdx1
     {
@@ -35,7 +35,7 @@ internal partial class CNmParameterizedBlendNode__BlendRange_tImpl : SchemaClass
             return ref _Handle.AsRef<short>(_InputIdx1Offset.Value);
         }
     }
-    private static readonly LazySchema _ParameterValueRangeOffset = new(0x17812ECC64AF37AE);
+    internal static readonly LazySchema _ParameterValueRangeOffset = new(0x17812ECC64AF37AE);
     private SchemaUntypedField? _ParameterValueRangeInstance;
 
     public SchemaUntypedField ParameterValueRange

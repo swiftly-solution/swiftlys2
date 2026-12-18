@@ -17,7 +17,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
 {
     public CLevelsColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputBlackPointRGBOffset = new(0xCF94B741184E8043);
+    internal static readonly LazySchema _InputBlackPointRGBOffset = new(0xCF94B741184E8043);
 
     public ref int InputBlackPointRGB
     {
@@ -26,7 +26,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputBlackPointRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _InputBlackPointROffset = new(0xCF94B741D7E1C786);
+    internal static readonly LazySchema _InputBlackPointROffset = new(0xCF94B741D7E1C786);
 
     public ref int InputBlackPointR
     {
@@ -35,7 +35,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputBlackPointROffset.Value);
         }
     }
-    private static readonly LazySchema _InputBlackPointGOffset = new(0xCF94B741ECE1E895);
+    internal static readonly LazySchema _InputBlackPointGOffset = new(0xCF94B741ECE1E895);
 
     public ref int InputBlackPointG
     {
@@ -44,7 +44,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputBlackPointGOffset.Value);
         }
     }
-    private static readonly LazySchema _InputBlackPointBOffset = new(0xCF94B741E7E1E0B6);
+    internal static readonly LazySchema _InputBlackPointBOffset = new(0xCF94B741E7E1E0B6);
 
     public ref int InputBlackPointB
     {
@@ -53,7 +53,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputBlackPointBOffset.Value);
         }
     }
-    private static readonly LazySchema _InputWhitePointRGBOffset = new(0xCF94B741AD9BD2C9);
+    internal static readonly LazySchema _InputWhitePointRGBOffset = new(0xCF94B741AD9BD2C9);
 
     public ref int InputWhitePointRGB
     {
@@ -62,7 +62,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputWhitePointRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _InputWhitePointROffset = new(0xCF94B741C41066AC);
+    internal static readonly LazySchema _InputWhitePointROffset = new(0xCF94B741C41066AC);
 
     public ref int InputWhitePointR
     {
@@ -71,7 +71,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputWhitePointROffset.Value);
         }
     }
-    private static readonly LazySchema _InputWhitePointGOffset = new(0xCF94B741D1107B23);
+    internal static readonly LazySchema _InputWhitePointGOffset = new(0xCF94B741D1107B23);
 
     public ref int InputWhitePointG
     {
@@ -80,7 +80,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputWhitePointGOffset.Value);
         }
     }
-    private static readonly LazySchema _InputWhitePointBOffset = new(0xCF94B741D4107FDC);
+    internal static readonly LazySchema _InputWhitePointBOffset = new(0xCF94B741D4107FDC);
 
     public ref int InputWhitePointB
     {
@@ -89,7 +89,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_InputWhitePointBOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBlackPointRGBOffset = new(0xCF94B74141047A2A);
+    internal static readonly LazySchema _OutputBlackPointRGBOffset = new(0xCF94B74141047A2A);
 
     public ref int OutputBlackPointRGB
     {
@@ -98,7 +98,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputBlackPointRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBlackPointROffset = new(0xCF94B74107058FE3);
+    internal static readonly LazySchema _OutputBlackPointROffset = new(0xCF94B74107058FE3);
 
     public ref int OutputBlackPointR
     {
@@ -107,7 +107,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputBlackPointROffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBlackPointGOffset = new(0xCF94B741FA057B6C);
+    internal static readonly LazySchema _OutputBlackPointGOffset = new(0xCF94B741FA057B6C);
 
     public ref int OutputBlackPointG
     {
@@ -116,7 +116,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputBlackPointGOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBlackPointBOffset = new(0xCF94B741F70576B3);
+    internal static readonly LazySchema _OutputBlackPointBOffset = new(0xCF94B741F70576B3);
 
     public ref int OutputBlackPointB
     {
@@ -125,7 +125,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputBlackPointBOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputWhitePointRGBOffset = new(0xCF94B741A6D73438);
+    internal static readonly LazySchema _OutputWhitePointRGBOffset = new(0xCF94B741A6D73438);
 
     public ref int OutputWhitePointRGB
     {
@@ -134,7 +134,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputWhitePointRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputWhitePointROffset = new(0xCF94B74108AE3DA9);
+    internal static readonly LazySchema _OutputWhitePointROffset = new(0xCF94B74108AE3DA9);
 
     public ref int OutputWhitePointR
     {
@@ -143,7 +143,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputWhitePointROffset.Value);
         }
     }
-    private static readonly LazySchema _OutputWhitePointGOffset = new(0xCF94B741FBAE2932);
+    internal static readonly LazySchema _OutputWhitePointGOffset = new(0xCF94B741FBAE2932);
 
     public ref int OutputWhitePointG
     {
@@ -152,7 +152,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputWhitePointGOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputWhitePointBOffset = new(0xCF94B741F8AE2479);
+    internal static readonly LazySchema _OutputWhitePointBOffset = new(0xCF94B741F8AE2479);
 
     public ref int OutputWhitePointB
     {
@@ -161,7 +161,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<int>(_OutputWhitePointBOffset.Value);
         }
     }
-    private static readonly LazySchema _GammaRGBOffset = new(0xCF94B741289375B7);
+    internal static readonly LazySchema _GammaRGBOffset = new(0xCF94B741289375B7);
 
     public ref float GammaRGB
     {
@@ -170,7 +170,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<float>(_GammaRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _GammaROffset = new(0xCF94B741AD468DD2);
+    internal static readonly LazySchema _GammaROffset = new(0xCF94B741AD468DD2);
 
     public ref float GammaR
     {
@@ -179,7 +179,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<float>(_GammaROffset.Value);
         }
     }
-    private static readonly LazySchema _GammaGOffset = new(0xCF94B741BA46A249);
+    internal static readonly LazySchema _GammaGOffset = new(0xCF94B741BA46A249);
 
     public ref float GammaG
     {
@@ -188,7 +188,7 @@ internal partial class CLevelsColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<float>(_GammaGOffset.Value);
         }
     }
-    private static readonly LazySchema _GammaBOffset = new(0xCF94B741BD46A702);
+    internal static readonly LazySchema _GammaBOffset = new(0xCF94B741BD46A702);
 
     public ref float GammaB
     {

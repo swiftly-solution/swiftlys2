@@ -17,7 +17,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
 {
     public ChainToSolveData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChainIndexOffset = new(0x87A241BDA34589B6);
+    internal static readonly LazySchema _ChainIndexOffset = new(0x87A241BDA34589B6);
 
     public ref int ChainIndex
     {
@@ -26,7 +26,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
             return ref _Handle.AsRef<int>(_ChainIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SolverSettingsOffset = new(0x87A241BDE19D8233);
+    internal static readonly LazySchema _SolverSettingsOffset = new(0x87A241BDE19D8233);
     private IKSolverSettings_tImpl? _SolverSettingsInstance;
 
     public IKSolverSettings_t SolverSettings
@@ -38,7 +38,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
             return instance;
         }
     }
-    private static readonly LazySchema _TargetSettingsOffset = new(0x87A241BDD6828E35);
+    internal static readonly LazySchema _TargetSettingsOffset = new(0x87A241BDD6828E35);
     private IKTargetSettings_tImpl? _TargetSettingsInstance;
 
     public IKTargetSettings_t TargetSettings
@@ -50,7 +50,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
             return instance;
         }
     }
-    private static readonly LazySchema _DebugSettingOffset = new(0x87A241BD624CC0B4);
+    internal static readonly LazySchema _DebugSettingOffset = new(0x87A241BD624CC0B4);
 
     public ref SolveIKChainAnimNodeDebugSetting DebugSetting
     {
@@ -59,7 +59,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
             return ref _Handle.AsRef<SolveIKChainAnimNodeDebugSetting>(_DebugSettingOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugNormalizedValueOffset = new(0x87A241BD0F331460);
+    internal static readonly LazySchema _DebugNormalizedValueOffset = new(0x87A241BD0F331460);
 
     public ref float DebugNormalizedValue
     {
@@ -68,7 +68,7 @@ internal partial class ChainToSolveData_tImpl : SchemaClass, ChainToSolveData_t
             return ref _Handle.AsRef<float>(_DebugNormalizedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugOffsetOffset = new(0x87A241BD2FF28BBF);
+    internal static readonly LazySchema _DebugOffsetOffset = new(0x87A241BD2FF28BBF);
 
     public ref Vector DebugOffset
     {

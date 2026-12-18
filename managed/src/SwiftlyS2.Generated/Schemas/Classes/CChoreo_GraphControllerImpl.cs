@@ -17,7 +17,7 @@ internal partial class CChoreo_GraphControllerImpl : CAnimGraphControllerBaseImp
 {
     public CChoreo_GraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChoreoStateOffset = new(0x49D3EABB02972E63);
+    internal static readonly LazySchema _ChoreoStateOffset = new(0x49D3EABB02972E63);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ChoreoState
     {
@@ -26,7 +26,7 @@ internal partial class CChoreo_GraphControllerImpl : CAnimGraphControllerBaseImp
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ChoreoStateOffset.Value);
         }
     }
-    private static readonly LazySchema _TChoreoTargetWarpOffset = new(0x49D3EABB02B3B9AE);
+    internal static readonly LazySchema _TChoreoTargetWarpOffset = new(0x49D3EABB02B3B9AE);
     private SchemaUntypedField? _TChoreoTargetWarpInstance;
 
     public SchemaUntypedField TChoreoTargetWarp
@@ -38,7 +38,7 @@ internal partial class CChoreo_GraphControllerImpl : CAnimGraphControllerBaseImp
             return instance;
         }
     }
-    private static readonly LazySchema _TChoreoExitWarpOffset = new(0x49D3EABBA4952AE7);
+    internal static readonly LazySchema _TChoreoExitWarpOffset = new(0x49D3EABBA4952AE7);
     private SchemaUntypedField? _TChoreoExitWarpInstance;
 
     public SchemaUntypedField TChoreoExitWarp

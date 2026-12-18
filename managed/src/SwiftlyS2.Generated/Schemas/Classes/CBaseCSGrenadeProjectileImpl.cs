@@ -17,7 +17,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
 {
     public CBaseCSGrenadeProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InitialPositionOffset = new(0xC09C67027E9CA9C4);
+    internal static readonly LazySchema _InitialPositionOffset = new(0xC09C67027E9CA9C4);
 
     public ref Vector InitialPosition
     {
@@ -26,7 +26,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<Vector>(_InitialPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialVelocityOffset = new(0xC09C67027C20BD90);
+    internal static readonly LazySchema _InitialVelocityOffset = new(0xC09C67027C20BD90);
 
     public ref Vector InitialVelocity
     {
@@ -35,7 +35,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<Vector>(_InitialVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _BouncesOffset = new(0xC09C67026B81EBCE);
+    internal static readonly LazySchema _BouncesOffset = new(0xC09C67026B81EBCE);
 
     public ref int Bounces
     {
@@ -44,7 +44,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<int>(_BouncesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeEffectIndexOffset = new(0xC09C6702178B5975);
+    internal static readonly LazySchema _ExplodeEffectIndexOffset = new(0xC09C6702178B5975);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ExplodeEffectIndex
     {
@@ -53,7 +53,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ExplodeEffectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeEffectTickBeginOffset = new(0xC09C67022F04F603);
+    internal static readonly LazySchema _ExplodeEffectTickBeginOffset = new(0xC09C67022F04F603);
 
     public ref int ExplodeEffectTickBegin
     {
@@ -62,7 +62,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<int>(_ExplodeEffectTickBeginOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeEffectOriginOffset = new(0xC09C6702AA7B4525);
+    internal static readonly LazySchema _ExplodeEffectOriginOffset = new(0xC09C6702AA7B4525);
 
     public ref Vector ExplodeEffectOrigin
     {
@@ -71,7 +71,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<Vector>(_ExplodeEffectOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnTimeOffset = new(0xC09C67029596A16B);
+    internal static readonly LazySchema _SpawnTimeOffset = new(0xC09C67029596A16B);
     private GameTime_tImpl? _SpawnTimeInstance;
 
     public GameTime_t SpawnTime
@@ -83,7 +83,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return instance;
         }
     }
-    private static readonly LazySchema _OGSExtraFlagsOffset = new(0xC09C670221F95684);
+    internal static readonly LazySchema _OGSExtraFlagsOffset = new(0xC09C670221F95684);
 
     public ref byte OGSExtraFlags
     {
@@ -92,7 +92,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<byte>(_OGSExtraFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DetonationRecordedOffset = new(0xC09C67024164A13C);
+    internal static readonly LazySchema _DetonationRecordedOffset = new(0xC09C67024164A13C);
 
     public ref bool DetonationRecorded
     {
@@ -101,7 +101,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<bool>(_DetonationRecordedOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIndexOffset = new(0xC09C67025D8A6E7E);
+    internal static readonly LazySchema _ItemIndexOffset = new(0xC09C67025D8A6E7E);
 
     public ref ushort ItemIndex
     {
@@ -110,7 +110,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<ushort>(_ItemIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalSpawnLocationOffset = new(0xC09C67025E59F382);
+    internal static readonly LazySchema _OriginalSpawnLocationOffset = new(0xC09C67025E59F382);
 
     public ref Vector OriginalSpawnLocation
     {
@@ -119,7 +119,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<Vector>(_OriginalSpawnLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _LastBounceSoundTimeOffset = new(0xC09C670206AF4AB7);
+    internal static readonly LazySchema _LastBounceSoundTimeOffset = new(0xC09C670206AF4AB7);
     private GameTime_tImpl? _LastBounceSoundTimeInstance;
 
     public GameTime_t LastBounceSoundTime
@@ -131,7 +131,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return instance;
         }
     }
-    private static readonly LazySchema _GrenadeSpinOffset = new(0xC09C67025A836591);
+    internal static readonly LazySchema _GrenadeSpinOffset = new(0xC09C67025A836591);
     private SchemaUntypedField? _GrenadeSpinInstance;
 
     public SchemaUntypedField GrenadeSpin
@@ -143,7 +143,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return instance;
         }
     }
-    private static readonly LazySchema _LastHitSurfaceNormalOffset = new(0xC09C6702FAEF57FA);
+    internal static readonly LazySchema _LastHitSurfaceNormalOffset = new(0xC09C6702FAEF57FA);
 
     public ref Vector LastHitSurfaceNormal
     {
@@ -152,7 +152,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<Vector>(_LastHitSurfaceNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _TicksAtZeroVelocityOffset = new(0xC09C6702A4946C6D);
+    internal static readonly LazySchema _TicksAtZeroVelocityOffset = new(0xC09C6702A4946C6D);
 
     public ref int TicksAtZeroVelocity
     {
@@ -161,7 +161,7 @@ internal partial class CBaseCSGrenadeProjectileImpl : CBaseGrenadeImpl, CBaseCSG
             return ref _Handle.AsRef<int>(_TicksAtZeroVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _HasEverHitEnemyOffset = new(0xC09C670259285A50);
+    internal static readonly LazySchema _HasEverHitEnemyOffset = new(0xC09C670259285A50);
 
     public ref bool HasEverHitEnemy
     {

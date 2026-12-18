@@ -17,7 +17,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
 {
     public CPointCameraImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FOVOffset = new(0x3E5CC0835C3A63DC);
+    internal static readonly LazySchema _FOVOffset = new(0x3E5CC0835C3A63DC);
 
     public ref float FOV
     {
@@ -26,7 +26,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_FOVOffset.Value);
         }
     }
-    private static readonly LazySchema _ResolutionOffset = new(0x3E5CC083B9351D0F);
+    internal static readonly LazySchema _ResolutionOffset = new(0x3E5CC083B9351D0F);
 
     public ref float Resolution
     {
@@ -35,7 +35,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_ResolutionOffset.Value);
         }
     }
-    private static readonly LazySchema _FogEnableOffset = new(0x3E5CC0837ED6A448);
+    internal static readonly LazySchema _FogEnableOffset = new(0x3E5CC0837ED6A448);
 
     public ref bool FogEnable
     {
@@ -44,7 +44,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_FogEnableOffset.Value);
         }
     }
-    private static readonly LazySchema _FogColorOffset = new(0x3E5CC083C5585AAE);
+    internal static readonly LazySchema _FogColorOffset = new(0x3E5CC083C5585AAE);
 
     public ref Color FogColor
     {
@@ -53,7 +53,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<Color>(_FogColorOffset.Value);
         }
     }
-    private static readonly LazySchema _FogStartOffset = new(0x3E5CC0832A8DE023);
+    internal static readonly LazySchema _FogStartOffset = new(0x3E5CC0832A8DE023);
 
     public ref float FogStart
     {
@@ -62,7 +62,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_FogStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FogEndOffset = new(0x3E5CC08334D4BC16);
+    internal static readonly LazySchema _FogEndOffset = new(0x3E5CC08334D4BC16);
 
     public ref float FogEnd
     {
@@ -71,7 +71,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_FogEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxDensityOffset = new(0x3E5CC08343CD4C8B);
+    internal static readonly LazySchema _FogMaxDensityOffset = new(0x3E5CC08343CD4C8B);
 
     public ref float FogMaxDensity
     {
@@ -80,7 +80,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_FogMaxDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x3E5CC0838334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x3E5CC0838334208F);
 
     public ref bool Active
     {
@@ -89,7 +89,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _UseScreenAspectRatioOffset = new(0x3E5CC08353101AA3);
+    internal static readonly LazySchema _UseScreenAspectRatioOffset = new(0x3E5CC08353101AA3);
 
     public ref bool UseScreenAspectRatio
     {
@@ -98,7 +98,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_UseScreenAspectRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _AspectRatioOffset = new(0x3E5CC08381C7922E);
+    internal static readonly LazySchema _AspectRatioOffset = new(0x3E5CC08381C7922E);
 
     public ref float AspectRatio
     {
@@ -107,7 +107,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_AspectRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _NoSkyOffset = new(0x3E5CC083760FF03B);
+    internal static readonly LazySchema _NoSkyOffset = new(0x3E5CC083760FF03B);
 
     public ref bool NoSky
     {
@@ -116,7 +116,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_NoSkyOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0x3E5CC0832E2B25BE);
+    internal static readonly LazySchema _BrightnessOffset = new(0x3E5CC0832E2B25BE);
 
     public ref float Brightness
     {
@@ -125,7 +125,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _ZFarOffset = new(0x3E5CC083578834A4);
+    internal static readonly LazySchema _ZFarOffset = new(0x3E5CC083578834A4);
 
     public ref float ZFar
     {
@@ -134,7 +134,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_ZFarOffset.Value);
         }
     }
-    private static readonly LazySchema _ZNearOffset = new(0x3E5CC083C81DED31);
+    internal static readonly LazySchema _ZNearOffset = new(0x3E5CC083C81DED31);
 
     public ref float ZNear
     {
@@ -143,7 +143,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_ZNearOffset.Value);
         }
     }
-    private static readonly LazySchema _CanHLTVUseOffset = new(0x3E5CC083EF15745A);
+    internal static readonly LazySchema _CanHLTVUseOffset = new(0x3E5CC083EF15745A);
 
     public ref bool CanHLTVUse
     {
@@ -152,7 +152,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_CanHLTVUseOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignWithParentOffset = new(0x3E5CC08371E0F322);
+    internal static readonly LazySchema _AlignWithParentOffset = new(0x3E5CC08371E0F322);
 
     public ref bool AlignWithParent
     {
@@ -161,7 +161,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_AlignWithParentOffset.Value);
         }
     }
-    private static readonly LazySchema _DofEnabledOffset = new(0x3E5CC083EDC8F923);
+    internal static readonly LazySchema _DofEnabledOffset = new(0x3E5CC083EDC8F923);
 
     public ref bool DofEnabled
     {
@@ -170,7 +170,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_DofEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DofNearBlurryOffset = new(0x3E5CC0837C69D002);
+    internal static readonly LazySchema _DofNearBlurryOffset = new(0x3E5CC0837C69D002);
 
     public ref float DofNearBlurry
     {
@@ -179,7 +179,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DofNearBlurryOffset.Value);
         }
     }
-    private static readonly LazySchema _DofNearCrispOffset = new(0x3E5CC083B0E97BC1);
+    internal static readonly LazySchema _DofNearCrispOffset = new(0x3E5CC083B0E97BC1);
 
     public ref float DofNearCrisp
     {
@@ -188,7 +188,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DofNearCrispOffset.Value);
         }
     }
-    private static readonly LazySchema _DofFarCrispOffset = new(0x3E5CC0832EC98B88);
+    internal static readonly LazySchema _DofFarCrispOffset = new(0x3E5CC0832EC98B88);
 
     public ref float DofFarCrisp
     {
@@ -197,7 +197,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DofFarCrispOffset.Value);
         }
     }
-    private static readonly LazySchema _DofFarBlurryOffset = new(0x3E5CC083312C6605);
+    internal static readonly LazySchema _DofFarBlurryOffset = new(0x3E5CC083312C6605);
 
     public ref float DofFarBlurry
     {
@@ -206,7 +206,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DofFarBlurryOffset.Value);
         }
     }
-    private static readonly LazySchema _DofTiltToGroundOffset = new(0x3E5CC0833DF50E81);
+    internal static readonly LazySchema _DofTiltToGroundOffset = new(0x3E5CC0833DF50E81);
 
     public ref float DofTiltToGround
     {
@@ -215,7 +215,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DofTiltToGroundOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetFOVOffset = new(0x3E5CC0835BA7ABEB);
+    internal static readonly LazySchema _TargetFOVOffset = new(0x3E5CC0835BA7ABEB);
 
     public ref float TargetFOV
     {
@@ -224,7 +224,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_TargetFOVOffset.Value);
         }
     }
-    private static readonly LazySchema _DegreesPerSecondOffset = new(0x3E5CC083469C1605);
+    internal static readonly LazySchema _DegreesPerSecondOffset = new(0x3E5CC083469C1605);
 
     public ref float DegreesPerSecond
     {
@@ -233,7 +233,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<float>(_DegreesPerSecondOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOnOffset = new(0x3E5CC0836387DB60);
+    internal static readonly LazySchema _IsOnOffset = new(0x3E5CC0836387DB60);
 
     public ref bool IsOn
     {
@@ -242,7 +242,7 @@ internal partial class CPointCameraImpl : CBaseEntityImpl, CPointCamera
             return ref _Handle.AsRef<bool>(_IsOnOffset.Value);
         }
     }
-    private static readonly LazySchema _NextOffset = new(0x3E5CC08332B11E0E);
+    internal static readonly LazySchema _NextOffset = new(0x3E5CC08332B11E0E);
     private CPointCameraImpl? _NextInstance;
 
     public CPointCamera? Next

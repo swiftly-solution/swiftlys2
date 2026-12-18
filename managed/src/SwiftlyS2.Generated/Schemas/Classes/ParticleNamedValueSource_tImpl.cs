@@ -17,7 +17,7 @@ internal partial class ParticleNamedValueSource_tImpl : SchemaClass, ParticleNam
 {
     public ParticleNamedValueSource_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x740B6BEFCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x740B6BEFCAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ParticleNamedValueSource_tImpl : SchemaClass, ParticleNam
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsPublicOffset = new(0x740B6BEFD2D88EB0);
+    internal static readonly LazySchema _IsPublicOffset = new(0x740B6BEFD2D88EB0);
 
     public ref bool IsPublic
     {
@@ -39,7 +39,7 @@ internal partial class ParticleNamedValueSource_tImpl : SchemaClass, ParticleNam
             return ref _Handle.AsRef<bool>(_IsPublicOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueTypeOffset = new(0x740B6BEFC2A673CA);
+    internal static readonly LazySchema _ValueTypeOffset = new(0x740B6BEFC2A673CA);
     private SchemaUntypedField? _ValueTypeInstance;
 
     public SchemaUntypedField ValueType
@@ -51,7 +51,7 @@ internal partial class ParticleNamedValueSource_tImpl : SchemaClass, ParticleNam
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultConfigOffset = new(0x740B6BEF05A58128);
+    internal static readonly LazySchema _DefaultConfigOffset = new(0x740B6BEF05A58128);
     private ParticleNamedValueConfiguration_tImpl? _DefaultConfigInstance;
 
     public ParticleNamedValueConfiguration_t DefaultConfig

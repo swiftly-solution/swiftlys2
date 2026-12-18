@@ -17,7 +17,7 @@ internal partial class CMixEQ8Impl : CMixPropertyBaseImpl, CMixEQ8
 {
     public CMixEQ8Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0xCA761F325A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0xCA761F325A815AD1);
 
     public ref int Channels
     {
@@ -26,14 +26,14 @@ internal partial class CMixEQ8Impl : CMixPropertyBaseImpl, CMixEQ8
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _StagesOffset = new(0xCA761F32B955349A);
+    internal static readonly LazySchema _StagesOffset = new(0xCA761F32B955349A);
     private SchemaClassFixedArray<CFilterStage>? _StagesInstance;
 
     public ISchemaClassFixedArray<CFilterStage> Stages
     {
         get
         {
-            var instance = _StagesInstance ??= new SchemaClassFixedArray<CFilterStage>(0, 0xCA761F32B955349A, 8, 24, 8);
+            var instance = _StagesInstance ??= new SchemaClassFixedArray<CFilterStage>(0, 8, 24, 8);
             instance.DangerousSetHandle(_Handle + _StagesOffset.Value);
             return instance;
         }

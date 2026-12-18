@@ -17,7 +17,7 @@ internal partial class CRuleEntityImpl : CBaseModelEntityImpl, CRuleEntity
 {
     public CRuleEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MasterOffset = new(0x5C9BFE2FAC57FE5B);
+    internal static readonly LazySchema _MasterOffset = new(0x5C9BFE2FAC57FE5B);
 
     public string Master
     {

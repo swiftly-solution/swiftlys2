@@ -17,7 +17,7 @@ internal partial class CSSDSMsg_ViewTargetListImpl : SchemaClass, CSSDSMsg_ViewT
 {
     public CSSDSMsg_ViewTargetListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewIdOffset = new(0xD53B3083E976CB25);
+    internal static readonly LazySchema _ViewIdOffset = new(0xD53B3083E976CB25);
     private SceneViewId_tImpl? _ViewIdInstance;
 
     public SceneViewId_t ViewId
@@ -29,7 +29,7 @@ internal partial class CSSDSMsg_ViewTargetListImpl : SchemaClass, CSSDSMsg_ViewT
             return instance;
         }
     }
-    private static readonly LazySchema _ViewNameOffset = new(0xD53B3083BA5BBDBB);
+    internal static readonly LazySchema _ViewNameOffset = new(0xD53B3083BA5BBDBB);
 
     public string ViewName
     {
@@ -42,7 +42,7 @@ internal partial class CSSDSMsg_ViewTargetListImpl : SchemaClass, CSSDSMsg_ViewT
             Schema.SetCUtlString(_Handle, _ViewNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetsOffset = new(0xD53B30832FF8E661);
+    internal static readonly LazySchema _TargetsOffset = new(0xD53B30832FF8E661);
 
     public ref CUtlVector<CSSDSMsg_ViewTarget> Targets
     {

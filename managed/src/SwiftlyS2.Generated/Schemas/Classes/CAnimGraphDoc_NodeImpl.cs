@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_NodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7692535663D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x7692535663D22D49);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0x76925356E092EE6A);
+    internal static readonly LazySchema _PositionOffset = new(0x76925356E092EE6A);
 
     public ref Vector2D Position
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
             return ref _Handle.AsRef<Vector2D>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeIDOffset = new(0x769253560FD6755C);
+    internal static readonly LazySchema _NodeIDOffset = new(0x769253560FD6755C);
     private AnimNodeIDImpl? _NodeIDInstance;
 
     public AnimNodeID NodeID
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _DebugThisNodeOffset = new(0x769253565F169688);
+    internal static readonly LazySchema _DebugThisNodeOffset = new(0x769253565F169688);
 
     public ref bool DebugThisNode
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_NodeImpl : SchemaClass, CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_DebugThisNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkModeOffset = new(0x76925356E3307112);
+    internal static readonly LazySchema _NetworkModeOffset = new(0x76925356E3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {

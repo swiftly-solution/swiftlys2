@@ -17,7 +17,7 @@ internal partial class CNmStateMachineNode__CDefinitionImpl : CNmPoseNode__CDefi
 {
     public CNmStateMachineNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateDefinitionsOffset = new(0xA73F392775230B54);
+    internal static readonly LazySchema _StateDefinitionsOffset = new(0xA73F392775230B54);
     private SchemaUntypedField? _StateDefinitionsInstance;
 
     public SchemaUntypedField StateDefinitions
@@ -29,7 +29,7 @@ internal partial class CNmStateMachineNode__CDefinitionImpl : CNmPoseNode__CDefi
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultStateIndexOffset = new(0xA73F39276C1EC5ED);
+    internal static readonly LazySchema _DefaultStateIndexOffset = new(0xA73F39276C1EC5ED);
 
     public ref short DefaultStateIndex
     {

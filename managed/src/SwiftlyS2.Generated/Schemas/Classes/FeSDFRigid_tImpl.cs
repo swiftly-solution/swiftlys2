@@ -17,7 +17,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
 {
     public FeSDFRigid_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalMinOffset = new(0xAA90A717B4EB2F0);
+    internal static readonly LazySchema _LocalMinOffset = new(0xAA90A717B4EB2F0);
 
     public ref Vector LocalMin
     {
@@ -26,7 +26,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<Vector>(_LocalMinOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalMaxOffset = new(0xAA90A71713B1B7A);
+    internal static readonly LazySchema _LocalMaxOffset = new(0xAA90A71713B1B7A);
 
     public ref Vector LocalMax
     {
@@ -35,7 +35,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<Vector>(_LocalMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BouncinessOffset = new(0xAA90A7157FAD924);
+    internal static readonly LazySchema _BouncinessOffset = new(0xAA90A7157FAD924);
 
     public ref float Bounciness
     {
@@ -44,7 +44,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<float>(_BouncinessOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0xAA90A71CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xAA90A71CD6694B9);
 
     public ref ushort Node
     {
@@ -53,7 +53,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0xAA90A710ED3454F);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0xAA90A710ED3454F);
 
     public ref ushort CollisionMask
     {
@@ -62,7 +62,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapIndexOffset = new(0xAA90A717B332E39);
+    internal static readonly LazySchema _VertexMapIndexOffset = new(0xAA90A717B332E39);
 
     public ref ushort VertexMapIndex
     {
@@ -71,7 +71,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<ushort>(_VertexMapIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xAA90A71B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0xAA90A71B8D52E48);
 
     public ref ushort Flags
     {
@@ -80,7 +80,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<ushort>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistancesOffset = new(0xAA90A7122002443);
+    internal static readonly LazySchema _DistancesOffset = new(0xAA90A7122002443);
 
     public ref CUtlVector<float> Distances
     {
@@ -89,7 +89,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<CUtlVector<float>>(_DistancesOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0xAA90A71119108BB);
+    internal static readonly LazySchema _WidthOffset = new(0xAA90A71119108BB);
 
     public ref int Width
     {
@@ -98,7 +98,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<int>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0xAA90A71CAB61C56);
+    internal static readonly LazySchema _HeightOffset = new(0xAA90A71CAB61C56);
 
     public ref int Height
     {
@@ -107,7 +107,7 @@ internal partial class FeSDFRigid_tImpl : SchemaClass, FeSDFRigid_t
             return ref _Handle.AsRef<int>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0xAA90A71B725DB96);
+    internal static readonly LazySchema _DepthOffset = new(0xAA90A71B725DB96);
 
     public ref int Depth
     {

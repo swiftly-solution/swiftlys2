@@ -17,7 +17,7 @@ internal partial class CFilterEnemyImpl : CBaseFilterImpl, CFilterEnemy
 {
     public CFilterEnemyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnemyNameOffset = new(0x23F92540C9E922A8);
+    internal static readonly LazySchema _EnemyNameOffset = new(0x23F92540C9E922A8);
 
     public string EnemyName
     {
@@ -30,7 +30,7 @@ internal partial class CFilterEnemyImpl : CBaseFilterImpl, CFilterEnemy
             Schema.SetString(_Handle, _EnemyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x23F925405ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x23F925405ACFC08D);
 
     public ref float Radius
     {
@@ -39,7 +39,7 @@ internal partial class CFilterEnemyImpl : CBaseFilterImpl, CFilterEnemy
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterRadiusOffset = new(0x23F925407B66A818);
+    internal static readonly LazySchema _OuterRadiusOffset = new(0x23F925407B66A818);
 
     public ref float OuterRadius
     {
@@ -48,7 +48,7 @@ internal partial class CFilterEnemyImpl : CBaseFilterImpl, CFilterEnemy
             return ref _Handle.AsRef<float>(_OuterRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSquadmatesPerEnemyOffset = new(0x23F925407AA226A0);
+    internal static readonly LazySchema _MaxSquadmatesPerEnemyOffset = new(0x23F925407AA226A0);
 
     public ref int MaxSquadmatesPerEnemy
     {
@@ -57,7 +57,7 @@ internal partial class CFilterEnemyImpl : CBaseFilterImpl, CFilterEnemy
             return ref _Handle.AsRef<int>(_MaxSquadmatesPerEnemyOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerNameOffset = new(0x23F92540DE61DD3B);
+    internal static readonly LazySchema _PlayerNameOffset = new(0x23F92540DE61DD3B);
 
     public string PlayerName
     {

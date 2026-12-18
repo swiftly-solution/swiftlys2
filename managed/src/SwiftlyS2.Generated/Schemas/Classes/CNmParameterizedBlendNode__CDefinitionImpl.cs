@@ -17,7 +17,7 @@ internal partial class CNmParameterizedBlendNode__CDefinitionImpl : CNmPoseNode_
 {
     public CNmParameterizedBlendNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceNodeIndicesOffset = new(0x83A56F31E90F1FE1);
+    internal static readonly LazySchema _SourceNodeIndicesOffset = new(0x83A56F31E90F1FE1);
     private SchemaUntypedField? _SourceNodeIndicesInstance;
 
     public SchemaUntypedField SourceNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmParameterizedBlendNode__CDefinitionImpl : CNmPoseNode_
             return instance;
         }
     }
-    private static readonly LazySchema _InputParameterValueNodeIdxOffset = new(0x83A56F31AEA94516);
+    internal static readonly LazySchema _InputParameterValueNodeIdxOffset = new(0x83A56F31AEA94516);
 
     public ref short InputParameterValueNodeIdx
     {
@@ -38,7 +38,7 @@ internal partial class CNmParameterizedBlendNode__CDefinitionImpl : CNmPoseNode_
             return ref _Handle.AsRef<short>(_InputParameterValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowLoopingOffset = new(0x83A56F31FEB26D98);
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x83A56F31FEB26D98);
 
     public ref bool AllowLooping
     {

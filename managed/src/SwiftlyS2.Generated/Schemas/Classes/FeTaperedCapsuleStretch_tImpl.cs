@@ -17,19 +17,19 @@ internal partial class FeTaperedCapsuleStretch_tImpl : SchemaClass, FeTaperedCap
 {
     public FeTaperedCapsuleStretch_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x627474D0CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x627474D0CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x627474D0CD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0x627474D00ED3454F);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0x627474D00ED3454F);
 
     public ref ushort CollisionMask
     {
@@ -38,7 +38,7 @@ internal partial class FeTaperedCapsuleStretch_tImpl : SchemaClass, FeTaperedCap
             return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _DummyOffset = new(0x627474D0CD8BAE5F);
+    internal static readonly LazySchema _DummyOffset = new(0x627474D0CD8BAE5F);
 
     public ref ushort Dummy
     {
@@ -47,14 +47,14 @@ internal partial class FeTaperedCapsuleStretch_tImpl : SchemaClass, FeTaperedCap
             return ref _Handle.AsRef<ushort>(_DummyOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x627474D095FBF7AD);
+    internal static readonly LazySchema _RadiusOffset = new(0x627474D095FBF7AD);
     private SchemaFixedArray<float>? _RadiusInstance;
 
     public ISchemaFixedArray<float> Radius
     {
         get
         {
-            var instance = _RadiusInstance ??= new SchemaFixedArray<float>(0, 0x627474D095FBF7AD, 2, 4, 4);
+            var instance = _RadiusInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _RadiusOffset.Value);
             return instance;
         }

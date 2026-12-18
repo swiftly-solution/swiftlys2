@@ -17,7 +17,7 @@ internal partial class CVMixFlangerProcessorDescImpl : CVMixBaseProcessorDescImp
 {
     public CVMixFlangerProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x3FA67F8427917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x3FA67F8427917BC0);
     private VMixFlangerDesc_tImpl? _DescInstance;
 
     public VMixFlangerDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixFlangerProcessorDescImpl : CVMixBaseProcessorDescImp
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDelayOffset = new(0x3FA67F84CA358765);
+    internal static readonly LazySchema _ParamDelayOffset = new(0x3FA67F84CA358765);
     private CVMixParameterFloatImpl? _ParamDelayInstance;
 
     public CVMixParameterFloat ParamDelay
@@ -41,7 +41,7 @@ internal partial class CVMixFlangerProcessorDescImpl : CVMixBaseProcessorDescImp
             return instance;
         }
     }
-    private static readonly LazySchema _ParamModRateOffset = new(0x3FA67F84082299A4);
+    internal static readonly LazySchema _ParamModRateOffset = new(0x3FA67F84082299A4);
     private CVMixParameterFloatImpl? _ParamModRateInstance;
 
     public CVMixParameterFloat ParamModRate
@@ -53,7 +53,7 @@ internal partial class CVMixFlangerProcessorDescImpl : CVMixBaseProcessorDescImp
             return instance;
         }
     }
-    private static readonly LazySchema _ParamModDepthOffset = new(0x3FA67F84D9B8C77F);
+    internal static readonly LazySchema _ParamModDepthOffset = new(0x3FA67F84D9B8C77F);
     private CVMixParameterFloatImpl? _ParamModDepthInstance;
 
     public CVMixParameterFloat ParamModDepth

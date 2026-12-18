@@ -17,7 +17,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
 {
     public C_OP_MovementRigidAttachToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x3D3A79B83F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x3D3A79B83F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointOffset = new(0x3D3A79B8B0577A70);
+    internal static readonly LazySchema _ScaleControlPointOffset = new(0x3D3A79B8B0577A70);
 
     public ref int ScaleControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_ScaleControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCPFieldOffset = new(0x3D3A79B8B4A19A82);
+    internal static readonly LazySchema _ScaleCPFieldOffset = new(0x3D3A79B8B4A19A82);
 
     public ref int ScaleCPField
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_ScaleCPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0x3D3A79B8AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x3D3A79B8AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -56,7 +56,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x3D3A79B8E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x3D3A79B8E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -68,7 +68,7 @@ internal partial class C_OP_MovementRigidAttachToCPImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetLocalOffset = new(0x3D3A79B8F07D31C1);
+    internal static readonly LazySchema _OffsetLocalOffset = new(0x3D3A79B8F07D31C1);
 
     public ref bool OffsetLocal
     {

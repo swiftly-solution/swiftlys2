@@ -17,7 +17,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
 {
     public CPointClientUIWorldPanelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IgnoreInputOffset = new(0xA4834E6F946EC6E1);
+    internal static readonly LazySchema _IgnoreInputOffset = new(0xA4834E6F946EC6E1);
 
     public ref bool IgnoreInput
     {
@@ -26,7 +26,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_IgnoreInputOffset.Value);
         }
     }
-    private static readonly LazySchema _LitOffset = new(0xA4834E6F68D14396);
+    internal static readonly LazySchema _LitOffset = new(0xA4834E6F68D14396);
 
     public ref bool Lit
     {
@@ -35,7 +35,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_LitOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowPlayerAcrossTeleportOffset = new(0xA4834E6F8C71E81F);
+    internal static readonly LazySchema _FollowPlayerAcrossTeleportOffset = new(0xA4834E6F8C71E81F);
 
     public ref bool FollowPlayerAcrossTeleport
     {
@@ -44,7 +44,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_FollowPlayerAcrossTeleportOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0xA4834E6FB91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0xA4834E6FB91935E1);
 
     public ref float Width
     {
@@ -53,7 +53,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0xA4834E6FEADD7FB0);
+    internal static readonly LazySchema _HeightOffset = new(0xA4834E6FEADD7FB0);
 
     public ref float Height
     {
@@ -62,7 +62,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DPIOffset = new(0xA4834E6FEB0B7A2E);
+    internal static readonly LazySchema _DPIOffset = new(0xA4834E6FEB0B7A2E);
 
     public ref float DPI
     {
@@ -71,7 +71,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_DPIOffset.Value);
         }
     }
-    private static readonly LazySchema _WindowUIScaleOffset = new(0xA4834E6FF34FBDF1);
+    internal static readonly LazySchema _WindowUIScaleOffset = new(0xA4834E6FF34FBDF1);
 
     public ref float WindowUIScale
     {
@@ -80,7 +80,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_WindowUIScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractDistanceOffset = new(0xA4834E6F47FBB4C2);
+    internal static readonly LazySchema _InteractDistanceOffset = new(0xA4834E6F47FBB4C2);
 
     public ref float InteractDistance
     {
@@ -89,7 +89,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_InteractDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffsetOffset = new(0xA4834E6F67D1DB9B);
+    internal static readonly LazySchema _DepthOffsetOffset = new(0xA4834E6F67D1DB9B);
 
     public ref float DepthOffset
     {
@@ -98,7 +98,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<float>(_DepthOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerContextOffset = new(0xA4834E6FB5F5A8BC);
+    internal static readonly LazySchema _OwnerContextOffset = new(0xA4834E6FB5F5A8BC);
 
     public ref uint OwnerContext
     {
@@ -107,7 +107,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<uint>(_OwnerContextOffset.Value);
         }
     }
-    private static readonly LazySchema _HorizontalAlignOffset = new(0xA4834E6FF2F27A57);
+    internal static readonly LazySchema _HorizontalAlignOffset = new(0xA4834E6FF2F27A57);
 
     public ref uint HorizontalAlign
     {
@@ -116,7 +116,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<uint>(_HorizontalAlignOffset.Value);
         }
     }
-    private static readonly LazySchema _VerticalAlignOffset = new(0xA4834E6FC263FE8D);
+    internal static readonly LazySchema _VerticalAlignOffset = new(0xA4834E6FC263FE8D);
 
     public ref uint VerticalAlign
     {
@@ -125,7 +125,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<uint>(_VerticalAlignOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationOffset = new(0xA4834E6FB9A99B4C);
+    internal static readonly LazySchema _OrientationOffset = new(0xA4834E6FB9A99B4C);
 
     public ref uint Orientation
     {
@@ -134,7 +134,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<uint>(_OrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowInteractionFromAllSceneWorldsOffset = new(0xA4834E6FB50077AE);
+    internal static readonly LazySchema _AllowInteractionFromAllSceneWorldsOffset = new(0xA4834E6FB50077AE);
 
     public ref bool AllowInteractionFromAllSceneWorlds
     {
@@ -143,7 +143,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_AllowInteractionFromAllSceneWorldsOffset.Value);
         }
     }
-    private static readonly LazySchema _CSSClassesOffset = new(0xA4834E6FCB74D1DC);
+    internal static readonly LazySchema _CSSClassesOffset = new(0xA4834E6FCB74D1DC);
 
     public ref CUtlVector<SchemaUntypedField> CSSClasses
     {
@@ -152,7 +152,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_CSSClassesOffset.Value);
         }
     }
-    private static readonly LazySchema _OpaqueOffset = new(0xA4834E6F718DB77E);
+    internal static readonly LazySchema _OpaqueOffset = new(0xA4834E6F718DB77E);
 
     public ref bool Opaque
     {
@@ -161,7 +161,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_OpaqueOffset.Value);
         }
     }
-    private static readonly LazySchema _NoDepthOffset = new(0xA4834E6F930402F3);
+    internal static readonly LazySchema _NoDepthOffset = new(0xA4834E6F930402F3);
 
     public ref bool NoDepth
     {
@@ -170,7 +170,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_NoDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _VisibleWhenParentNoDrawOffset = new(0xA4834E6F894EBD44);
+    internal static readonly LazySchema _VisibleWhenParentNoDrawOffset = new(0xA4834E6F894EBD44);
 
     public ref bool VisibleWhenParentNoDraw
     {
@@ -179,7 +179,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_VisibleWhenParentNoDrawOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderBackfaceOffset = new(0xA4834E6F9150ED73);
+    internal static readonly LazySchema _RenderBackfaceOffset = new(0xA4834E6F9150ED73);
 
     public ref bool RenderBackface
     {
@@ -188,7 +188,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_RenderBackfaceOffset.Value);
         }
     }
-    private static readonly LazySchema _UseOffScreenIndicatorOffset = new(0xA4834E6F83728A46);
+    internal static readonly LazySchema _UseOffScreenIndicatorOffset = new(0xA4834E6F83728A46);
 
     public ref bool UseOffScreenIndicator
     {
@@ -197,7 +197,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_UseOffScreenIndicatorOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeFromSaveGamesOffset = new(0xA4834E6FFC6043F7);
+    internal static readonly LazySchema _ExcludeFromSaveGamesOffset = new(0xA4834E6FFC6043F7);
 
     public ref bool ExcludeFromSaveGames
     {
@@ -206,7 +206,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_ExcludeFromSaveGamesOffset.Value);
         }
     }
-    private static readonly LazySchema _GrabbableOffset = new(0xA4834E6FFE2A8983);
+    internal static readonly LazySchema _GrabbableOffset = new(0xA4834E6FFE2A8983);
 
     public ref bool Grabbable
     {
@@ -215,7 +215,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_GrabbableOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyRenderToTextureOffset = new(0xA4834E6F52B95FF9);
+    internal static readonly LazySchema _OnlyRenderToTextureOffset = new(0xA4834E6F52B95FF9);
 
     public ref bool OnlyRenderToTexture
     {
@@ -224,7 +224,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_OnlyRenderToTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableMipGenOffset = new(0xA4834E6F0CB84487);
+    internal static readonly LazySchema _DisableMipGenOffset = new(0xA4834E6F0CB84487);
 
     public ref bool DisableMipGen
     {
@@ -233,7 +233,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<bool>(_DisableMipGenOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplicitImageLayoutOffset = new(0xA4834E6FAFAD513C);
+    internal static readonly LazySchema _ExplicitImageLayoutOffset = new(0xA4834E6FAFAD513C);
 
     public ref int ExplicitImageLayout
     {
@@ -242,7 +242,7 @@ internal partial class CPointClientUIWorldPanelImpl : CBaseClientUIEntityImpl, C
             return ref _Handle.AsRef<int>(_ExplicitImageLayoutOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreParentOrientationOffset = new(0xA4834E6F4B9CFB0F);
+    internal static readonly LazySchema _IgnoreParentOrientationOffset = new(0xA4834E6F4B9CFB0F);
 
     public ref bool IgnoreParentOrientation
     {

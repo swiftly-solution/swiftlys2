@@ -17,7 +17,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
 {
     public FeVertexMapBuild_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VertexMapNameOffset = new(0x35530D470AA2D2C4);
+    internal static readonly LazySchema _VertexMapNameOffset = new(0x35530D470AA2D2C4);
 
     public string VertexMapName
     {
@@ -30,7 +30,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
             Schema.SetCUtlString(_Handle, _VertexMapNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0x35530D47DE15EEFE);
+    internal static readonly LazySchema _NameHashOffset = new(0x35530D47DE15EEFE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x35530D47D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x35530D47D7D017D8);
 
     public ref Color Color
     {
@@ -48,7 +48,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumetricSolveStrengthOffset = new(0x35530D47F490B9B7);
+    internal static readonly LazySchema _VolumetricSolveStrengthOffset = new(0x35530D47F490B9B7);
 
     public ref float VolumetricSolveStrength
     {
@@ -57,7 +57,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
             return ref _Handle.AsRef<float>(_VolumetricSolveStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleSourceNodeOffset = new(0x35530D477C35F5E4);
+    internal static readonly LazySchema _ScaleSourceNodeOffset = new(0x35530D477C35F5E4);
 
     public ref int ScaleSourceNode
     {
@@ -66,7 +66,7 @@ internal partial class FeVertexMapBuild_tImpl : SchemaClass, FeVertexMapBuild_t
             return ref _Handle.AsRef<int>(_ScaleSourceNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x35530D475DDC697E);
+    internal static readonly LazySchema _WeightsOffset = new(0x35530D475DDC697E);
 
     public ref CUtlVector<float> Weights
     {

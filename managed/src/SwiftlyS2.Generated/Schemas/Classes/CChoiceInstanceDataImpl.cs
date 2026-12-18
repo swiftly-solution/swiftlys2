@@ -17,7 +17,7 @@ internal partial class CChoiceInstanceDataImpl : SchemaClass, CChoiceInstanceDat
 {
     public CChoiceInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentChoiceOffset = new(0x5F93659E47121CD9);
+    internal static readonly LazySchema _CurrentChoiceOffset = new(0x5F93659E47121CD9);
     private SchemaUntypedField? _CurrentChoiceInstance;
 
     public SchemaUntypedField CurrentChoice
@@ -29,7 +29,7 @@ internal partial class CChoiceInstanceDataImpl : SchemaClass, CChoiceInstanceDat
             return instance;
         }
     }
-    private static readonly LazySchema _PreviousChoiceOffset = new(0x5F93659E819F1073);
+    internal static readonly LazySchema _PreviousChoiceOffset = new(0x5F93659E819F1073);
 
     public ref int PreviousChoice
     {
@@ -38,7 +38,7 @@ internal partial class CChoiceInstanceDataImpl : SchemaClass, CChoiceInstanceDat
             return ref _Handle.AsRef<int>(_PreviousChoiceOffset.Value);
         }
     }
-    private static readonly LazySchema _ClipStartTimeOffset = new(0x5F93659E5BAB4702);
+    internal static readonly LazySchema _ClipStartTimeOffset = new(0x5F93659E5BAB4702);
     private SchemaUntypedField? _ClipStartTimeInstance;
 
     public SchemaUntypedField ClipStartTime
@@ -50,7 +50,7 @@ internal partial class CChoiceInstanceDataImpl : SchemaClass, CChoiceInstanceDat
             return instance;
         }
     }
-    private static readonly LazySchema _ChoicePreviousCycleOffset = new(0x5F93659E46D3DF23);
+    internal static readonly LazySchema _ChoicePreviousCycleOffset = new(0x5F93659E46D3DF23);
 
     public ref float ChoicePreviousCycle
     {

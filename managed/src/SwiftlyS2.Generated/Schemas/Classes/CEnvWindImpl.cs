@@ -17,7 +17,7 @@ internal partial class CEnvWindImpl : CBaseEntityImpl, CEnvWind
 {
     public CEnvWindImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnvWindSharedOffset = new(0x39465FB775DDCB0F);
+    internal static readonly LazySchema _EnvWindSharedOffset = new(0x39465FB775DDCB0F);
     private CEnvWindSharedImpl? _EnvWindSharedInstance;
 
     public CEnvWindShared EnvWindShared

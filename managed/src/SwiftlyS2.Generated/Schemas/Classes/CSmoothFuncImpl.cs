@@ -17,7 +17,7 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
 {
     public CSmoothFuncImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SmoothAmplitudeOffset = new(0x4C3907DAAB831D3A);
+    internal static readonly LazySchema _SmoothAmplitudeOffset = new(0x4C3907DAAB831D3A);
 
     public ref float SmoothAmplitude
     {
@@ -26,7 +26,7 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
             return ref _Handle.AsRef<float>(_SmoothAmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothBiasOffset = new(0x4C3907DA8DF7120C);
+    internal static readonly LazySchema _SmoothBiasOffset = new(0x4C3907DA8DF7120C);
 
     public ref float SmoothBias
     {
@@ -35,7 +35,7 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
             return ref _Handle.AsRef<float>(_SmoothBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothDurationOffset = new(0x4C3907DA62F4C0D5);
+    internal static readonly LazySchema _SmoothDurationOffset = new(0x4C3907DA62F4C0D5);
 
     public ref float SmoothDuration
     {
@@ -44,7 +44,7 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
             return ref _Handle.AsRef<float>(_SmoothDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothRemainingTimeOffset = new(0x4C3907DAB4D54372);
+    internal static readonly LazySchema _SmoothRemainingTimeOffset = new(0x4C3907DAB4D54372);
 
     public ref float SmoothRemainingTime
     {
@@ -53,7 +53,7 @@ internal partial class CSmoothFuncImpl : SchemaClass, CSmoothFunc
             return ref _Handle.AsRef<float>(_SmoothRemainingTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothDirOffset = new(0x4C3907DAB90556AA);
+    internal static readonly LazySchema _SmoothDirOffset = new(0x4C3907DAB90556AA);
 
     public ref int SmoothDir
     {

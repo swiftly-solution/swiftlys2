@@ -17,7 +17,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
 {
     public CTextureSheetDoc_SequenceDecalParamsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x18C78BF5B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x18C78BF5B731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0x18C78BF5D3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0x18C78BF5D3AD54E8);
 
     public ref float Depth
     {
@@ -35,7 +35,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleVariationOffset = new(0x18C78BF5D1D56AEC);
+    internal static readonly LazySchema _ScaleVariationOffset = new(0x18C78BF5D1D56AEC);
 
     public ref float ScaleVariation
     {
@@ -44,7 +44,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_ScaleVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeTimeOffset = new(0x18C78BF5064D5CCA);
+    internal static readonly LazySchema _StartFadeTimeOffset = new(0x18C78BF5064D5CCA);
 
     public ref float StartFadeTime
     {
@@ -53,7 +53,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_StartFadeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeDurationOffset = new(0x18C78BF5C4E6DEE1);
+    internal static readonly LazySchema _FadeDurationOffset = new(0x18C78BF5C4E6DEE1);
 
     public ref float FadeDuration
     {
@@ -62,7 +62,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationScaleOffset = new(0x18C78BF5E03B2F87);
+    internal static readonly LazySchema _AnimationScaleOffset = new(0x18C78BF5E03B2F87);
 
     public ref float AnimationScale
     {
@@ -71,7 +71,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_AnimationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationStartTimeOffset = new(0x18C78BF5DC58A88C);
+    internal static readonly LazySchema _AnimationStartTimeOffset = new(0x18C78BF5DC58A88C);
 
     public ref float AnimationStartTime
     {
@@ -80,7 +80,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_AnimationStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignWithGravityFactorOffset = new(0x18C78BF5AAC514AD);
+    internal static readonly LazySchema _AlignWithGravityFactorOffset = new(0x18C78BF5AAC514AD);
 
     public ref float AlignWithGravityFactor
     {
@@ -89,7 +89,7 @@ internal partial class CTextureSheetDoc_SequenceDecalParamsImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_AlignWithGravityFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _DecalRtEncodingOffset = new(0x18C78BF5192CDE51);
+    internal static readonly LazySchema _DecalRtEncodingOffset = new(0x18C78BF5192CDE51);
 
     public ref DecalRtEncoding_t DecalRtEncoding
     {

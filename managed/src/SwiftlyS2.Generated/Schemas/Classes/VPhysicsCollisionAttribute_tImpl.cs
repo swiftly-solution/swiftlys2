@@ -17,7 +17,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
 {
     public VPhysicsCollisionAttribute_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InteractsAsOffset = new(0x7E9FC931062B2708);
+    internal static readonly LazySchema _InteractsAsOffset = new(0x7E9FC931062B2708);
 
     public ref ulong InteractsAs
     {
@@ -26,7 +26,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<ulong>(_InteractsAsOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractsWithOffset = new(0x7E9FC93139179720);
+    internal static readonly LazySchema _InteractsWithOffset = new(0x7E9FC93139179720);
 
     public ref ulong InteractsWith
     {
@@ -35,7 +35,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<ulong>(_InteractsWithOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractsExcludeOffset = new(0x7E9FC9314D765732);
+    internal static readonly LazySchema _InteractsExcludeOffset = new(0x7E9FC9314D765732);
 
     public ref ulong InteractsExclude
     {
@@ -44,7 +44,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<ulong>(_InteractsExcludeOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityIdOffset = new(0x7E9FC9312E71588B);
+    internal static readonly LazySchema _EntityIdOffset = new(0x7E9FC9312E71588B);
 
     public ref uint EntityId
     {
@@ -53,7 +53,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<uint>(_EntityIdOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerIdOffset = new(0x7E9FC931DD9F9E45);
+    internal static readonly LazySchema _OwnerIdOffset = new(0x7E9FC931DD9F9E45);
 
     public ref uint OwnerId
     {
@@ -62,7 +62,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<uint>(_OwnerIdOffset.Value);
         }
     }
-    private static readonly LazySchema _HierarchyIdOffset = new(0x7E9FC931E2479899);
+    internal static readonly LazySchema _HierarchyIdOffset = new(0x7E9FC931E2479899);
 
     public ref ushort HierarchyId
     {
@@ -71,7 +71,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<ushort>(_HierarchyIdOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailLayerMaskOffset = new(0x7E9FC931BB814B49);
+    internal static readonly LazySchema _DetailLayerMaskOffset = new(0x7E9FC931BB814B49);
 
     public ref ushort DetailLayerMask
     {
@@ -80,7 +80,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<ushort>(_DetailLayerMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailLayerMaskTypeOffset = new(0x7E9FC9313D8944C1);
+    internal static readonly LazySchema _DetailLayerMaskTypeOffset = new(0x7E9FC9313D8944C1);
 
     public ref byte DetailLayerMaskType
     {
@@ -89,7 +89,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<byte>(_DetailLayerMaskTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetDetailLayerOffset = new(0x7E9FC9312E46F786);
+    internal static readonly LazySchema _TargetDetailLayerOffset = new(0x7E9FC9312E46F786);
 
     public ref byte TargetDetailLayer
     {
@@ -98,7 +98,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<byte>(_TargetDetailLayerOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupOffset = new(0x7E9FC9310AC0C752);
+    internal static readonly LazySchema _CollisionGroupOffset = new(0x7E9FC9310AC0C752);
 
     public ref byte CollisionGroup
     {
@@ -107,7 +107,7 @@ internal partial class VPhysicsCollisionAttribute_tImpl : SchemaClass, VPhysicsC
             return ref _Handle.AsRef<byte>(_CollisionGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionFunctionMaskOffset = new(0x7E9FC931FC7E6DAF);
+    internal static readonly LazySchema _CollisionFunctionMaskOffset = new(0x7E9FC931FC7E6DAF);
 
     public ref byte CollisionFunctionMask
     {

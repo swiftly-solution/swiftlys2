@@ -17,7 +17,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
 {
     public CPhysForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllerOffset = new(0x29E850D58F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0x29E850D58F2DD553);
     private IPhysicsMotionControllerImpl? _ControllerInstance;
 
     public IPhysicsMotionController? Controller
@@ -31,7 +31,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             return instance;
         }
     }
-    private static readonly LazySchema _NameAttachOffset = new(0x29E850D5BECAEF3F);
+    internal static readonly LazySchema _NameAttachOffset = new(0x29E850D5BECAEF3F);
 
     public string NameAttach
     {
@@ -44,7 +44,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             Schema.SetString(_Handle, _NameAttachOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ForceOffset = new(0x29E850D5B9B6AFA4);
+    internal static readonly LazySchema _ForceOffset = new(0x29E850D5B9B6AFA4);
 
     public ref float Force
     {
@@ -53,7 +53,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             return ref _Handle.AsRef<float>(_ForceOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceTimeOffset = new(0x29E850D58835FD05);
+    internal static readonly LazySchema _ForceTimeOffset = new(0x29E850D58835FD05);
 
     public ref float ForceTime
     {
@@ -62,7 +62,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             return ref _Handle.AsRef<float>(_ForceTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedObjectOffset = new(0x29E850D51AE8F30A);
+    internal static readonly LazySchema _AttachedObjectOffset = new(0x29E850D51AE8F30A);
 
     public ref CHandle<CBaseEntity> AttachedObject
     {
@@ -71,7 +71,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _WasRestoredOffset = new(0x29E850D500C1E774);
+    internal static readonly LazySchema _WasRestoredOffset = new(0x29E850D500C1E774);
 
     public ref bool WasRestored
     {
@@ -80,7 +80,7 @@ internal partial class CPhysForceImpl : CPointEntityImpl, CPhysForce
             return ref _Handle.AsRef<bool>(_WasRestoredOffset.Value);
         }
     }
-    private static readonly LazySchema _IntegratorOffset = new(0x29E850D5BC2E3924);
+    internal static readonly LazySchema _IntegratorOffset = new(0x29E850D5BC2E3924);
     private CConstantForceControllerImpl? _IntegratorInstance;
 
     public CConstantForceController Integrator

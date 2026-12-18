@@ -17,7 +17,7 @@ internal partial class PointDefinition_tImpl : SchemaClass, PointDefinition_t
 {
     public PointDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0x731F83DF0D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0x731F83DF0D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class PointDefinition_tImpl : SchemaClass, PointDefinition_t
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0x731F83DF30E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x731F83DF30E716DE);
 
     public ref bool LocalCoords
     {
@@ -35,7 +35,7 @@ internal partial class PointDefinition_tImpl : SchemaClass, PointDefinition_t
             return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x731F83DFFE159136);
+    internal static readonly LazySchema _OffsetOffset = new(0x731F83DFFE159136);
 
     public ref Vector Offset
     {

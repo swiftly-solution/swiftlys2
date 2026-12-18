@@ -17,7 +17,7 @@ internal partial class ResponseFollowupImpl : SchemaClass, ResponseFollowup
 {
     public ResponseFollowupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Followup_conceptOffset = new(0x6C93EDBE24539C9E);
+    internal static readonly LazySchema _Followup_conceptOffset = new(0x6C93EDBE24539C9E);
 
     public string Followup_concept
     {
@@ -30,7 +30,7 @@ internal partial class ResponseFollowupImpl : SchemaClass, ResponseFollowup
             Schema.SetString(_Handle, _Followup_conceptOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Followup_contextsOffset = new(0x6C93EDBE5C4196A6);
+    internal static readonly LazySchema _Followup_contextsOffset = new(0x6C93EDBE5C4196A6);
 
     public string Followup_contexts
     {
@@ -43,7 +43,7 @@ internal partial class ResponseFollowupImpl : SchemaClass, ResponseFollowup
             Schema.SetString(_Handle, _Followup_contextsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Followup_delayOffset = new(0x6C93EDBEC5E3BE49);
+    internal static readonly LazySchema _Followup_delayOffset = new(0x6C93EDBEC5E3BE49);
 
     public ref float Followup_delay
     {
@@ -52,7 +52,7 @@ internal partial class ResponseFollowupImpl : SchemaClass, ResponseFollowup
             return ref _Handle.AsRef<float>(_Followup_delayOffset.Value);
         }
     }
-    private static readonly LazySchema _Followup_targetOffset = new(0x6C93EDBEAD89F8D7);
+    internal static readonly LazySchema _Followup_targetOffset = new(0x6C93EDBEAD89F8D7);
 
     public string Followup_target
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_CreationNoiseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x89BD0037E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x89BD0037E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return instance;
         }
     }
-    private static readonly LazySchema _AbsValOffset = new(0x89BD0037AD2CCF0A);
+    internal static readonly LazySchema _AbsValOffset = new(0x89BD0037AD2CCF0A);
 
     public ref bool AbsVal
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<bool>(_AbsValOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsValInvOffset = new(0x89BD0037024BCB79);
+    internal static readonly LazySchema _AbsValInvOffset = new(0x89BD0037024BCB79);
 
     public ref bool AbsValInv
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<bool>(_AbsValInvOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x89BD00377F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x89BD00377F14BA34);
 
     public ref float Offset
     {
@@ -56,7 +56,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x89BD00375F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x89BD00375F8D7716);
 
     public ref float OutputMin
     {
@@ -65,7 +65,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x89BD003751A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x89BD003751A0E8C4);
 
     public ref float OutputMax
     {
@@ -74,7 +74,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0x89BD003732FE2EF3);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x89BD003732FE2EF3);
 
     public ref float NoiseScale
     {
@@ -83,7 +83,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<float>(_NoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleLocOffset = new(0x89BD0037A9F4B0DF);
+    internal static readonly LazySchema _NoiseScaleLocOffset = new(0x89BD0037A9F4B0DF);
 
     public ref float NoiseScaleLoc
     {
@@ -92,7 +92,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<float>(_NoiseScaleLocOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetLocOffset = new(0x89BD0037EFAB26AC);
+    internal static readonly LazySchema _OffsetLocOffset = new(0x89BD0037EFAB26AC);
 
     public ref Vector OffsetLoc
     {
@@ -101,7 +101,7 @@ internal partial class C_INIT_CreationNoiseImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<Vector>(_OffsetLocOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldTimeScaleOffset = new(0x89BD0037314F4986);
+    internal static readonly LazySchema _WorldTimeScaleOffset = new(0x89BD0037314F4986);
 
     public ref float WorldTimeScale
     {

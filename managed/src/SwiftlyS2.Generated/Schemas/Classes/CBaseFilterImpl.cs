@@ -17,7 +17,7 @@ internal partial class CBaseFilterImpl : CLogicalEntityImpl, CBaseFilter
 {
     public CBaseFilterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NegatedOffset = new(0x2D59B2893803BF0D);
+    internal static readonly LazySchema _NegatedOffset = new(0x2D59B2893803BF0D);
 
     public ref bool Negated
     {
@@ -26,7 +26,7 @@ internal partial class CBaseFilterImpl : CLogicalEntityImpl, CBaseFilter
             return ref _Handle.AsRef<bool>(_NegatedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPassOffset = new(0x2D59B2899B527249);
+    internal static readonly LazySchema _OnPassOffset = new(0x2D59B2899B527249);
 
     public ref CEntityIOOutput OnPass
     {
@@ -35,7 +35,7 @@ internal partial class CBaseFilterImpl : CLogicalEntityImpl, CBaseFilter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPassOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFailOffset = new(0x2D59B289794EF854);
+    internal static readonly LazySchema _OnFailOffset = new(0x2D59B289794EF854);
 
     public ref CEntityIOOutput OnFail
     {

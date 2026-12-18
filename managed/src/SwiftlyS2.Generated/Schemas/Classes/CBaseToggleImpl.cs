@@ -17,7 +17,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
 {
     public CBaseToggleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Toggle_stateOffset = new(0xC466ACE3FAACDE93);
+    internal static readonly LazySchema _Toggle_stateOffset = new(0xC466ACE3FAACDE93);
 
     public ref TOGGLE_STATE Toggle_state
     {
@@ -26,7 +26,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<TOGGLE_STATE>(_Toggle_stateOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveDistanceOffset = new(0xC466ACE3C39E6D6D);
+    internal static readonly LazySchema _MoveDistanceOffset = new(0xC466ACE3C39E6D6D);
 
     public ref float MoveDistance
     {
@@ -35,7 +35,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<float>(_MoveDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitOffset = new(0xC466ACE399A062B6);
+    internal static readonly LazySchema _WaitOffset = new(0xC466ACE399A062B6);
 
     public ref float Wait
     {
@@ -44,7 +44,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<float>(_WaitOffset.Value);
         }
     }
-    private static readonly LazySchema _LipOffset = new(0xC466ACE387D40000);
+    internal static readonly LazySchema _LipOffset = new(0xC466ACE387D40000);
 
     public ref float Lip
     {
@@ -53,7 +53,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<float>(_LipOffset.Value);
         }
     }
-    private static readonly LazySchema _AlwaysFireBlockedOutputsOffset = new(0xC466ACE3785EA7AA);
+    internal static readonly LazySchema _AlwaysFireBlockedOutputsOffset = new(0xC466ACE3785EA7AA);
 
     public ref bool AlwaysFireBlockedOutputs
     {
@@ -62,7 +62,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<bool>(_AlwaysFireBlockedOutputsOffset.Value);
         }
     }
-    private static readonly LazySchema _Position1Offset = new(0xC466ACE3E24D3941);
+    internal static readonly LazySchema _Position1Offset = new(0xC466ACE3E24D3941);
 
     public ref Vector Position1
     {
@@ -71,7 +71,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<Vector>(_Position1Offset.Value);
         }
     }
-    private static readonly LazySchema _Position2Offset = new(0xC466ACE3DF4D3488);
+    internal static readonly LazySchema _Position2Offset = new(0xC466ACE3DF4D3488);
 
     public ref Vector Position2
     {
@@ -80,7 +80,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<Vector>(_Position2Offset.Value);
         }
     }
-    private static readonly LazySchema _MoveAngOffset = new(0xC466ACE3BC6F7E1C);
+    internal static readonly LazySchema _MoveAngOffset = new(0xC466ACE3BC6F7E1C);
 
     public ref QAngle MoveAng
     {
@@ -89,7 +89,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<QAngle>(_MoveAngOffset.Value);
         }
     }
-    private static readonly LazySchema _Angle1Offset = new(0xC466ACE3D44B3E6B);
+    internal static readonly LazySchema _Angle1Offset = new(0xC466ACE3D44B3E6B);
 
     public ref QAngle Angle1
     {
@@ -98,7 +98,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<QAngle>(_Angle1Offset.Value);
         }
     }
-    private static readonly LazySchema _Angle2Offset = new(0xC466ACE3D54B3FFE);
+    internal static readonly LazySchema _Angle2Offset = new(0xC466ACE3D54B3FFE);
 
     public ref QAngle Angle2
     {
@@ -107,7 +107,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<QAngle>(_Angle2Offset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0xC466ACE3EADD7FB0);
+    internal static readonly LazySchema _HeightOffset = new(0xC466ACE3EADD7FB0);
 
     public ref float Height
     {
@@ -116,7 +116,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivatorOffset = new(0xC466ACE3AB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0xC466ACE3AB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
@@ -125,7 +125,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _FinalDestOffset = new(0xC466ACE35F250E93);
+    internal static readonly LazySchema _FinalDestOffset = new(0xC466ACE35F250E93);
 
     public ref Vector FinalDest
     {
@@ -134,7 +134,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<Vector>(_FinalDestOffset.Value);
         }
     }
-    private static readonly LazySchema _FinalAngleOffset = new(0xC466ACE32866F31E);
+    internal static readonly LazySchema _FinalAngleOffset = new(0xC466ACE32866F31E);
 
     public ref QAngle FinalAngle
     {
@@ -143,7 +143,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<QAngle>(_FinalAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MovementTypeOffset = new(0xC466ACE37CE1B710);
+    internal static readonly LazySchema _MovementTypeOffset = new(0xC466ACE37CE1B710);
 
     public ref int MovementType
     {
@@ -152,7 +152,7 @@ internal partial class CBaseToggleImpl : CBaseModelEntityImpl, CBaseToggle
             return ref _Handle.AsRef<int>(_MovementTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0xC466ACE389DC0AE0);
+    internal static readonly LazySchema _MasterOffset = new(0xC466ACE389DC0AE0);
 
     public string Master
     {

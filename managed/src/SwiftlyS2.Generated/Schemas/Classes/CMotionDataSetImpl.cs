@@ -17,7 +17,7 @@ internal partial class CMotionDataSetImpl : SchemaClass, CMotionDataSet
 {
     public CMotionDataSetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupsOffset = new(0x8AC1A050641FFE0D);
+    internal static readonly LazySchema _GroupsOffset = new(0x8AC1A050641FFE0D);
 
     public ref CUtlVector<CMotionGraphGroup> Groups
     {
@@ -26,7 +26,7 @@ internal partial class CMotionDataSetImpl : SchemaClass, CMotionDataSet
             return ref _Handle.AsRef<CUtlVector<CMotionGraphGroup>>(_GroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _DimensionCountOffset = new(0x8AC1A05036656C8E);
+    internal static readonly LazySchema _DimensionCountOffset = new(0x8AC1A05036656C8E);
 
     public ref int DimensionCount
     {

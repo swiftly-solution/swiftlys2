@@ -17,7 +17,7 @@ internal partial class CToolsConfigImpl : SchemaClass, CToolsConfig
 {
     public CToolsConfigImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EngineToolsOffset = new(0xF03B672FC9DC7B32);
+    internal static readonly LazySchema _EngineToolsOffset = new(0xF03B672FC9DC7B32);
 
     public ref CUtlVector<CEngineToolInfo> EngineTools
     {
@@ -26,7 +26,7 @@ internal partial class CToolsConfigImpl : SchemaClass, CToolsConfig
             return ref _Handle.AsRef<CUtlVector<CEngineToolInfo>>(_EngineToolsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExternalToolsOffset = new(0xF03B672F8905AFF5);
+    internal static readonly LazySchema _ExternalToolsOffset = new(0xF03B672F8905AFF5);
 
     public ref CUtlVector<CExternalToolInfo> ExternalTools
     {
@@ -35,7 +35,7 @@ internal partial class CToolsConfigImpl : SchemaClass, CToolsConfig
             return ref _Handle.AsRef<CUtlVector<CExternalToolInfo>>(_ExternalToolsOffset.Value);
         }
     }
-    private static readonly LazySchema _EngineModulesThatReferenceAssetsOffset = new(0xF03B672F329F14A7);
+    internal static readonly LazySchema _EngineModulesThatReferenceAssetsOffset = new(0xF03B672F329F14A7);
 
     public ref CUtlVector<CUtlString> EngineModulesThatReferenceAssets
     {

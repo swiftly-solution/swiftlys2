@@ -17,7 +17,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
 {
     public CBuoyancyHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllerOffset = new(0x7A9E77008F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0x7A9E77008F2DD553);
     private IPhysicsMotionControllerImpl? _ControllerInstance;
 
     public IPhysicsMotionController? Controller
@@ -31,7 +31,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return instance;
         }
     }
-    private static readonly LazySchema _FluidTypeOffset = new(0x7A9E77003D45CF5F);
+    internal static readonly LazySchema _FluidTypeOffset = new(0x7A9E77003D45CF5F);
 
     public ref CUtlStringToken FluidType
     {
@@ -40,7 +40,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<CUtlStringToken>(_FluidTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FluidDensityOffset = new(0x7A9E7700DABBC5A3);
+    internal static readonly LazySchema _FluidDensityOffset = new(0x7A9E7700DABBC5A3);
 
     public ref float FluidDensity
     {
@@ -49,7 +49,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<float>(_FluidDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _NeutrallyBuoyantGravityOffset = new(0x7A9E77007EFB6975);
+    internal static readonly LazySchema _NeutrallyBuoyantGravityOffset = new(0x7A9E77007EFB6975);
 
     public ref float NeutrallyBuoyantGravity
     {
@@ -58,7 +58,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<float>(_NeutrallyBuoyantGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _NeutrallyBuoyantLinearDampingOffset = new(0x7A9E7700F2B7E456);
+    internal static readonly LazySchema _NeutrallyBuoyantLinearDampingOffset = new(0x7A9E7700F2B7E456);
 
     public ref float NeutrallyBuoyantLinearDamping
     {
@@ -67,7 +67,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<float>(_NeutrallyBuoyantLinearDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _NeutrallyBuoyantAngularDampingOffset = new(0x7A9E770013DF82F1);
+    internal static readonly LazySchema _NeutrallyBuoyantAngularDampingOffset = new(0x7A9E770013DF82F1);
 
     public ref float NeutrallyBuoyantAngularDamping
     {
@@ -76,7 +76,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<float>(_NeutrallyBuoyantAngularDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _NeutrallyBuoyantOffset = new(0x7A9E7700D0DF6ADF);
+    internal static readonly LazySchema _NeutrallyBuoyantOffset = new(0x7A9E7700D0DF6ADF);
 
     public ref bool NeutrallyBuoyant
     {
@@ -85,7 +85,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<bool>(_NeutrallyBuoyantOffset.Value);
         }
     }
-    private static readonly LazySchema _FractionOfWheelSubmergedForWheelFrictionOffset = new(0x7A9E77009D5C3295);
+    internal static readonly LazySchema _FractionOfWheelSubmergedForWheelFrictionOffset = new(0x7A9E77009D5C3295);
 
     public ref CUtlVector<float> FractionOfWheelSubmergedForWheelFriction
     {
@@ -94,7 +94,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<CUtlVector<float>>(_FractionOfWheelSubmergedForWheelFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _WheelFrictionScalesOffset = new(0x7A9E77005D5150ED);
+    internal static readonly LazySchema _WheelFrictionScalesOffset = new(0x7A9E77005D5150ED);
 
     public ref CUtlVector<float> WheelFrictionScales
     {
@@ -103,7 +103,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<CUtlVector<float>>(_WheelFrictionScalesOffset.Value);
         }
     }
-    private static readonly LazySchema _FractionOfWheelSubmergedForWheelDragOffset = new(0x7A9E7700E1C2C831);
+    internal static readonly LazySchema _FractionOfWheelSubmergedForWheelDragOffset = new(0x7A9E7700E1C2C831);
 
     public ref CUtlVector<float> FractionOfWheelSubmergedForWheelDrag
     {
@@ -112,7 +112,7 @@ internal partial class CBuoyancyHelperImpl : SchemaClass, CBuoyancyHelper
             return ref _Handle.AsRef<CUtlVector<float>>(_FractionOfWheelSubmergedForWheelDragOffset.Value);
         }
     }
-    private static readonly LazySchema _WheelDragOffset = new(0x7A9E7700E95C5D6E);
+    internal static readonly LazySchema _WheelDragOffset = new(0x7A9E7700E95C5D6E);
 
     public ref CUtlVector<float> WheelDrag
     {

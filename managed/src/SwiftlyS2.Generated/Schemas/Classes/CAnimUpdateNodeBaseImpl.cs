@@ -17,7 +17,7 @@ internal partial class CAnimUpdateNodeBaseImpl : SchemaClass, CAnimUpdateNodeBas
 {
     public CAnimUpdateNodeBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodePathOffset = new(0xA16B836B69EE5E4E);
+    internal static readonly LazySchema _NodePathOffset = new(0xA16B836B69EE5E4E);
     private CAnimNodePathImpl? _NodePathInstance;
 
     public CAnimNodePath NodePath
@@ -29,7 +29,7 @@ internal partial class CAnimUpdateNodeBaseImpl : SchemaClass, CAnimUpdateNodeBas
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkModeOffset = new(0xA16B836BE3307112);
+    internal static readonly LazySchema _NetworkModeOffset = new(0xA16B836BE3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {
@@ -38,7 +38,7 @@ internal partial class CAnimUpdateNodeBaseImpl : SchemaClass, CAnimUpdateNodeBas
             return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xA16B836B4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xA16B836B4D8F5786);
 
     public string Name
     {

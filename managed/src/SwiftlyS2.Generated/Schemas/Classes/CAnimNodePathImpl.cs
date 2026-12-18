@@ -17,19 +17,19 @@ internal partial class CAnimNodePathImpl : SchemaClass, CAnimNodePath
 {
     public CAnimNodePathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathOffset = new(0xE070E30C2915C8D6);
+    internal static readonly LazySchema _PathOffset = new(0xE070E30C2915C8D6);
     private SchemaClassFixedArray<AnimNodeID>? _PathInstance;
 
     public ISchemaClassFixedArray<AnimNodeID> Path
     {
         get
         {
-            var instance = _PathInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 0xE070E30C2915C8D6, 11, 4, 4);
+            var instance = _PathInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 11, 4, 4);
             instance.DangerousSetHandle(_Handle + _PathOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CountOffset = new(0xE070E30C7D31AC08);
+    internal static readonly LazySchema _CountOffset = new(0xE070E30C7D31AC08);
 
     public ref int Count
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_FadeInImpl : CParticleFunctionOperatorImpl, C_OP_Fad
 {
     public C_OP_FadeInImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeInTimeMinOffset = new(0xA8B59B1091A2EFE5);
+    internal static readonly LazySchema _FadeInTimeMinOffset = new(0xA8B59B1091A2EFE5);
 
     public ref float FadeInTimeMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_FadeInImpl : CParticleFunctionOperatorImpl, C_OP_Fad
             return ref _Handle.AsRef<float>(_FadeInTimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInTimeMaxOffset = new(0xA8B59B109BB6875B);
+    internal static readonly LazySchema _FadeInTimeMaxOffset = new(0xA8B59B109BB6875B);
 
     public ref float FadeInTimeMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_FadeInImpl : CParticleFunctionOperatorImpl, C_OP_Fad
             return ref _Handle.AsRef<float>(_FadeInTimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInTimeExpOffset = new(0xA8B59B1046BA449A);
+    internal static readonly LazySchema _FadeInTimeExpOffset = new(0xA8B59B1046BA449A);
 
     public ref float FadeInTimeExp
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_FadeInImpl : CParticleFunctionOperatorImpl, C_OP_Fad
             return ref _Handle.AsRef<float>(_FadeInTimeExpOffset.Value);
         }
     }
-    private static readonly LazySchema _ProportionalOffset = new(0xA8B59B10891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0xA8B59B10891F328A);
 
     public ref bool Proportional
     {

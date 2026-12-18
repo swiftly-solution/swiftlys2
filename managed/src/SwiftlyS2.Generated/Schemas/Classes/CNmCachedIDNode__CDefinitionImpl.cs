@@ -17,7 +17,7 @@ internal partial class CNmCachedIDNode__CDefinitionImpl : CNmIDValueNode__CDefin
 {
     public CNmCachedIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x9527FDE895E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x9527FDE895E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmCachedIDNode__CDefinitionImpl : CNmIDValueNode__CDefin
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x9527FDE890FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0x9527FDE890FD5BB2);
 
     public ref NmCachedValueMode_t Mode
     {

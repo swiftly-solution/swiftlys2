@@ -17,7 +17,7 @@ internal partial class CMarkupVolumeImpl : CBaseModelEntityImpl, CMarkupVolume
 {
     public CMarkupVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x41A873203A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x41A873203A7C5965);
 
     public ref bool Disabled
     {

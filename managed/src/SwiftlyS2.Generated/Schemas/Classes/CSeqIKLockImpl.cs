@@ -17,7 +17,7 @@ internal partial class CSeqIKLockImpl : SchemaClass, CSeqIKLock
 {
     public CSeqIKLockImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PosWeightOffset = new(0x9813F59E9CC6C04B);
+    internal static readonly LazySchema _PosWeightOffset = new(0x9813F59E9CC6C04B);
 
     public ref float PosWeight
     {
@@ -26,7 +26,7 @@ internal partial class CSeqIKLockImpl : SchemaClass, CSeqIKLock
             return ref _Handle.AsRef<float>(_PosWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleWeightOffset = new(0x9813F59E51DFB6EE);
+    internal static readonly LazySchema _AngleWeightOffset = new(0x9813F59E51DFB6EE);
 
     public ref float AngleWeight
     {
@@ -35,7 +35,7 @@ internal partial class CSeqIKLockImpl : SchemaClass, CSeqIKLock
             return ref _Handle.AsRef<float>(_AngleWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBoneOffset = new(0x9813F59EC2F7B8CA);
+    internal static readonly LazySchema _LocalBoneOffset = new(0x9813F59EC2F7B8CA);
 
     public ref short LocalBone
     {
@@ -44,7 +44,7 @@ internal partial class CSeqIKLockImpl : SchemaClass, CSeqIKLock
             return ref _Handle.AsRef<short>(_LocalBoneOffset.Value);
         }
     }
-    private static readonly LazySchema _BonesOrientedAlongPositiveXOffset = new(0x9813F59ED3FDAB3A);
+    internal static readonly LazySchema _BonesOrientedAlongPositiveXOffset = new(0x9813F59ED3FDAB3A);
 
     public ref bool BonesOrientedAlongPositiveX
     {

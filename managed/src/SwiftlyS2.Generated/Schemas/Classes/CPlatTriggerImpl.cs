@@ -17,7 +17,7 @@ internal partial class CPlatTriggerImpl : CBaseModelEntityImpl, CPlatTrigger
 {
     public CPlatTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlatformOffset = new(0xE5D76A656D16AFF0);
+    internal static readonly LazySchema _PlatformOffset = new(0xE5D76A656D16AFF0);
 
     public ref CHandle<CFuncPlat> Platform
     {

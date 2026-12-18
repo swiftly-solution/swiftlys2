@@ -17,7 +17,7 @@ internal partial class CNmTimeConditionNode__CDefinitionImpl : CNmBoolValueNode_
 {
     public CNmTimeConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x421E2145D1DB8128);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x421E2145D1DB8128);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTimeConditionNode__CDefinitionImpl : CNmBoolValueNode_
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x421E214595E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x421E214595E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmTimeConditionNode__CDefinitionImpl : CNmBoolValueNode_
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparandOffset = new(0x421E21450CF10B48);
+    internal static readonly LazySchema _ComparandOffset = new(0x421E21450CF10B48);
 
     public ref float Comparand
     {
@@ -44,7 +44,7 @@ internal partial class CNmTimeConditionNode__CDefinitionImpl : CNmBoolValueNode_
             return ref _Handle.AsRef<float>(_ComparandOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x421E21450F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x421E21450F04B4ED);
 
     public ref CNmTimeConditionNode__ComparisonType_t Type
     {
@@ -53,7 +53,7 @@ internal partial class CNmTimeConditionNode__CDefinitionImpl : CNmBoolValueNode_
             return ref _Handle.AsRef<CNmTimeConditionNode__ComparisonType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OperatorOffset = new(0x421E21458ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0x421E21458ABE049D);
 
     public ref CNmTimeConditionNode__Operator_t Operator
     {

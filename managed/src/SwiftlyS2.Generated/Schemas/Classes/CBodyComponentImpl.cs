@@ -17,7 +17,7 @@ internal partial class CBodyComponentImpl : CEntityComponentImpl, CBodyComponent
 {
     public CBodyComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneNodeOffset = new(0x4EF2C865D7D13495);
+    internal static readonly LazySchema _SceneNodeOffset = new(0x4EF2C865D7D13495);
     private CGameSceneNodeImpl? _SceneNodeInstance;
 
     public CGameSceneNode? SceneNode
@@ -31,7 +31,7 @@ internal partial class CBodyComponentImpl : CEntityComponentImpl, CBodyComponent
             return instance;
         }
     }
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x4EF2C865F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x4EF2C865F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {

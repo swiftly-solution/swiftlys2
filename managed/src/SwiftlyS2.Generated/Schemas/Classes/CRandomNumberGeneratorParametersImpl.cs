@@ -17,7 +17,7 @@ internal partial class CRandomNumberGeneratorParametersImpl : SchemaClass, CRand
 {
     public CRandomNumberGeneratorParametersImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistributeEvenlyOffset = new(0x60FDB8F9BED90721);
+    internal static readonly LazySchema _DistributeEvenlyOffset = new(0x60FDB8F9BED90721);
 
     public ref bool DistributeEvenly
     {
@@ -26,7 +26,7 @@ internal partial class CRandomNumberGeneratorParametersImpl : SchemaClass, CRand
             return ref _Handle.AsRef<bool>(_DistributeEvenlyOffset.Value);
         }
     }
-    private static readonly LazySchema _SeedOffset = new(0x60FDB8F99A113550);
+    internal static readonly LazySchema _SeedOffset = new(0x60FDB8F99A113550);
 
     public ref int Seed
     {

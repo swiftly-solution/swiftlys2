@@ -17,7 +17,7 @@ internal partial class C_FuncElectrifiedVolumeImpl : C_FuncBrushImpl, C_FuncElec
 {
     public C_FuncElectrifiedVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AmbientEffectOffset = new(0x97217C675DA335FA);
+    internal static readonly LazySchema _AmbientEffectOffset = new(0x97217C675DA335FA);
     private ParticleIndex_tImpl? _AmbientEffectInstance;
 
     public ParticleIndex_t AmbientEffect
@@ -29,7 +29,7 @@ internal partial class C_FuncElectrifiedVolumeImpl : C_FuncBrushImpl, C_FuncElec
             return instance;
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x97217C6766CD81EF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x97217C6766CD81EF);
 
     public string EffectName
     {
@@ -42,7 +42,7 @@ internal partial class C_FuncElectrifiedVolumeImpl : C_FuncBrushImpl, C_FuncElec
             Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StateOffset = new(0x97217C670CC206D6);
+    internal static readonly LazySchema _StateOffset = new(0x97217C670CC206D6);
 
     public ref bool State
     {

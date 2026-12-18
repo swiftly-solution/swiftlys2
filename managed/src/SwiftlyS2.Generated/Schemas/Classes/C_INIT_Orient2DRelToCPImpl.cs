@@ -17,7 +17,7 @@ internal partial class C_INIT_Orient2DRelToCPImpl : CParticleFunctionInitializer
 {
     public C_INIT_Orient2DRelToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0x4B55AD02EB661472);
+    internal static readonly LazySchema _CPOffset = new(0x4B55AD02EB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_Orient2DRelToCPImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x4B55AD02E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4B55AD02E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_INIT_Orient2DRelToCPImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _RotOffsetOffset = new(0x4B55AD02D1EA9CDF);
+    internal static readonly LazySchema _RotOffsetOffset = new(0x4B55AD02D1EA9CDF);
 
     public ref float RotOffset
     {

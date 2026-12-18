@@ -17,7 +17,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
 {
     public FootFixedData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ToeOffsetOffset = new(0x20A34186E7F8869C);
+    internal static readonly LazySchema _ToeOffsetOffset = new(0x20A34186E7F8869C);
 
     public ref Vector ToeOffset
     {
@@ -26,7 +26,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<Vector>(_ToeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _HeelOffsetOffset = new(0x20A34186306AE608);
+    internal static readonly LazySchema _HeelOffsetOffset = new(0x20A34186306AE608);
 
     public ref Vector HeelOffset
     {
@@ -35,7 +35,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<Vector>(_HeelOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetBoneIndexOffset = new(0x20A341862EDA7BBE);
+    internal static readonly LazySchema _TargetBoneIndexOffset = new(0x20A341862EDA7BBE);
 
     public ref int TargetBoneIndex
     {
@@ -44,7 +44,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_TargetBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AnkleBoneIndexOffset = new(0x20A34186A0D156BA);
+    internal static readonly LazySchema _AnkleBoneIndexOffset = new(0x20A34186A0D156BA);
 
     public ref int AnkleBoneIndex
     {
@@ -53,7 +53,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_AnkleBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IKAnchorBoneIndexOffset = new(0x20A341867F68400A);
+    internal static readonly LazySchema _IKAnchorBoneIndexOffset = new(0x20A341867F68400A);
 
     public ref int IKAnchorBoneIndex
     {
@@ -62,7 +62,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_IKAnchorBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IkChainIndexOffset = new(0x20A3418605785BF2);
+    internal static readonly LazySchema _IkChainIndexOffset = new(0x20A3418605785BF2);
 
     public ref int IkChainIndex
     {
@@ -71,7 +71,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_IkChainIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxIKLengthOffset = new(0x20A341863E04849B);
+    internal static readonly LazySchema _MaxIKLengthOffset = new(0x20A341863E04849B);
 
     public ref float MaxIKLength
     {
@@ -80,7 +80,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<float>(_MaxIKLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FootIndexOffset = new(0x20A3418667D56BAB);
+    internal static readonly LazySchema _FootIndexOffset = new(0x20A3418667D56BAB);
 
     public ref int FootIndex
     {
@@ -89,7 +89,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_FootIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TagIndexOffset = new(0x20A34186C2026AAD);
+    internal static readonly LazySchema _TagIndexOffset = new(0x20A34186C2026AAD);
 
     public ref int TagIndex
     {
@@ -98,7 +98,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationLeftOffset = new(0x20A34186FA1CDF44);
+    internal static readonly LazySchema _MaxRotationLeftOffset = new(0x20A34186FA1CDF44);
 
     public ref float MaxRotationLeft
     {
@@ -107,7 +107,7 @@ internal partial class FootFixedData_tImpl : SchemaClass, FootFixedData_t
             return ref _Handle.AsRef<float>(_MaxRotationLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationRightOffset = new(0x20A341868C95FA31);
+    internal static readonly LazySchema _MaxRotationRightOffset = new(0x20A341868C95FA31);
 
     public ref float MaxRotationRight
     {

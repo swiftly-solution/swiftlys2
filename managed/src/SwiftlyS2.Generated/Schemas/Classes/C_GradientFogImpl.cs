@@ -17,7 +17,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
 {
     public C_GradientFogImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GradientFogTextureOffset = new(0xE82608AD547F825C);
+    internal static readonly LazySchema _GradientFogTextureOffset = new(0xE82608AD547F825C);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> GradientFogTexture
     {
@@ -26,7 +26,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_GradientFogTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _FogStartDistanceOffset = new(0xE82608AD4B5A1DBC);
+    internal static readonly LazySchema _FogStartDistanceOffset = new(0xE82608AD4B5A1DBC);
 
     public ref float FogStartDistance
     {
@@ -35,7 +35,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogStartDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FogEndDistanceOffset = new(0xE82608AD27F71D5D);
+    internal static readonly LazySchema _FogEndDistanceOffset = new(0xE82608AD27F71D5D);
 
     public ref float FogEndDistance
     {
@@ -44,7 +44,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogEndDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightFogEnabledOffset = new(0xE82608ADFB7ED9F7);
+    internal static readonly LazySchema _HeightFogEnabledOffset = new(0xE82608ADFB7ED9F7);
 
     public ref bool HeightFogEnabled
     {
@@ -53,7 +53,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FogStartHeightOffset = new(0xE82608AD34EA384C);
+    internal static readonly LazySchema _FogStartHeightOffset = new(0xE82608AD34EA384C);
 
     public ref float FogStartHeight
     {
@@ -62,7 +62,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogStartHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FogEndHeightOffset = new(0xE82608AD6644141D);
+    internal static readonly LazySchema _FogEndHeightOffset = new(0xE82608AD6644141D);
 
     public ref float FogEndHeight
     {
@@ -71,7 +71,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogEndHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FarZOffset = new(0xE82608AD38F5E41A);
+    internal static readonly LazySchema _FarZOffset = new(0xE82608AD38F5E41A);
 
     public ref float FarZ
     {
@@ -80,7 +80,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FarZOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxOpacityOffset = new(0xE82608AD7BF7FD56);
+    internal static readonly LazySchema _FogMaxOpacityOffset = new(0xE82608AD7BF7FD56);
 
     public ref float FogMaxOpacity
     {
@@ -89,7 +89,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogMaxOpacityOffset.Value);
         }
     }
-    private static readonly LazySchema _FogFalloffExponentOffset = new(0xE82608AD2068A39A);
+    internal static readonly LazySchema _FogFalloffExponentOffset = new(0xE82608AD2068A39A);
 
     public ref float FogFalloffExponent
     {
@@ -98,7 +98,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogFalloffExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _FogVerticalExponentOffset = new(0xE82608ADBBE3E0C4);
+    internal static readonly LazySchema _FogVerticalExponentOffset = new(0xE82608ADBBE3E0C4);
 
     public ref float FogVerticalExponent
     {
@@ -107,7 +107,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogVerticalExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _FogColorOffset = new(0xE82608AD200EEE0E);
+    internal static readonly LazySchema _FogColorOffset = new(0xE82608AD200EEE0E);
 
     public ref Color FogColor
     {
@@ -116,7 +116,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<Color>(_FogColorOffset.Value);
         }
     }
-    private static readonly LazySchema _FogStrengthOffset = new(0xE82608AD2DCA8F14);
+    internal static readonly LazySchema _FogStrengthOffset = new(0xE82608AD2DCA8F14);
 
     public ref float FogStrength
     {
@@ -125,7 +125,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FogStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeTimeOffset = new(0xE82608AD00BEDB08);
+    internal static readonly LazySchema _FadeTimeOffset = new(0xE82608AD00BEDB08);
 
     public ref float FadeTime
     {
@@ -134,7 +134,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0xE82608AD61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0xE82608AD61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -143,7 +143,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEnabledOffset = new(0xE82608AD5360D70E);
+    internal static readonly LazySchema _IsEnabledOffset = new(0xE82608AD5360D70E);
 
     public ref bool IsEnabled
     {
@@ -152,7 +152,7 @@ internal partial class C_GradientFogImpl : C_BaseEntityImpl, C_GradientFog
             return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _GradientFogNeedsTexturesOffset = new(0xE82608AD55F47008);
+    internal static readonly LazySchema _GradientFogNeedsTexturesOffset = new(0xE82608AD55F47008);
 
     public ref bool GradientFogNeedsTextures
     {

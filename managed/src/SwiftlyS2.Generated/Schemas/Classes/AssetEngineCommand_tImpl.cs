@@ -17,7 +17,7 @@ internal partial class AssetEngineCommand_tImpl : SchemaClass, AssetEngineComman
 {
     public AssetEngineCommand_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommandOffset = new(0x4E71BF593A5BBC32);
+    internal static readonly LazySchema _CommandOffset = new(0x4E71BF593A5BBC32);
 
     public ref CBufferString Command
     {
@@ -26,7 +26,7 @@ internal partial class AssetEngineCommand_tImpl : SchemaClass, AssetEngineComman
             return ref _Handle.AsRef<CBufferString>(_CommandOffset.Value);
         }
     }
-    private static readonly LazySchema _IconOffset = new(0x4E71BF5923EEFA70);
+    internal static readonly LazySchema _IconOffset = new(0x4E71BF5923EEFA70);
 
     public ref CBufferString Icon
     {
@@ -35,7 +35,7 @@ internal partial class AssetEngineCommand_tImpl : SchemaClass, AssetEngineComman
             return ref _Handle.AsRef<CBufferString>(_IconOffset.Value);
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0x4E71BF59678744E9);
+    internal static readonly LazySchema _DescriptionOffset = new(0x4E71BF59678744E9);
 
     public ref CBufferString Description
     {
@@ -44,7 +44,7 @@ internal partial class AssetEngineCommand_tImpl : SchemaClass, AssetEngineComman
             return ref _Handle.AsRef<CBufferString>(_DescriptionOffset.Value);
         }
     }
-    private static readonly LazySchema _BringEngineToFrontOffset = new(0x4E71BF59A79759F3);
+    internal static readonly LazySchema _BringEngineToFrontOffset = new(0x4E71BF59A79759F3);
 
     public ref bool BringEngineToFront
     {

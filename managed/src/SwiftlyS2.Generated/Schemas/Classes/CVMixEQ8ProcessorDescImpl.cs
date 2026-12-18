@@ -17,7 +17,7 @@ internal partial class CVMixEQ8ProcessorDescImpl : CVMixBaseProcessorDescImpl, C
 {
     public CVMixEQ8ProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x21FCDAF927917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x21FCDAF927917BC0);
     private VMixEQ8Desc_tImpl? _DescInstance;
 
     public VMixEQ8Desc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixEQ8ProcessorDescImpl : CVMixBaseProcessorDescImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParamEQScaleOffset = new(0x21FCDAF97C2FE726);
+    internal static readonly LazySchema _ParamEQScaleOffset = new(0x21FCDAF97C2FE726);
     private CVMixParameterFloatImpl? _ParamEQScaleInstance;
 
     public CVMixParameterFloat ParamEQScale

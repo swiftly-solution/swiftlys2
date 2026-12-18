@@ -17,7 +17,7 @@ internal partial class C_INIT_SequenceLifeTimeImpl : CParticleFunctionInitialize
 {
     public C_INIT_SequenceLifeTimeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FramerateOffset = new(0xC4BD3FF8F4EAA666);
+    internal static readonly LazySchema _FramerateOffset = new(0xC4BD3FF8F4EAA666);
 
     public ref float Framerate
     {

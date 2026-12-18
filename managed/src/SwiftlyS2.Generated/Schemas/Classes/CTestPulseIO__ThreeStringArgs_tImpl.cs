@@ -17,7 +17,7 @@ internal partial class CTestPulseIO__ThreeStringArgs_tImpl : SchemaClass, CTestP
 {
     public CTestPulseIO__ThreeStringArgs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrArg1Offset = new(0xA5870B1A0CCD4847);
+    internal static readonly LazySchema _StrArg1Offset = new(0xA5870B1A0CCD4847);
 
     public string StrArg1
     {
@@ -30,7 +30,7 @@ internal partial class CTestPulseIO__ThreeStringArgs_tImpl : SchemaClass, CTestP
             Schema.SetCUtlString(_Handle, _StrArg1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _StrArg2Offset = new(0xA5870B1A0DCD49DA);
+    internal static readonly LazySchema _StrArg2Offset = new(0xA5870B1A0DCD49DA);
 
     public string StrArg2
     {
@@ -43,7 +43,7 @@ internal partial class CTestPulseIO__ThreeStringArgs_tImpl : SchemaClass, CTestP
             Schema.SetCUtlString(_Handle, _StrArg2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _StrArg3Offset = new(0xA5870B1A0ECD4B6D);
+    internal static readonly LazySchema _StrArg3Offset = new(0xA5870B1A0ECD4B6D);
 
     public string StrArg3
     {

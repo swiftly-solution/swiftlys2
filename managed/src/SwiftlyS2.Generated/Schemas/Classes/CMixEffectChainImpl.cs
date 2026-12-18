@@ -17,7 +17,7 @@ internal partial class CMixEffectChainImpl : CMixPropertyBaseImpl, CMixEffectCha
 {
     public CMixEffectChainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x69D309D65A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x69D309D65A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixEffectChainImpl : CMixPropertyBaseImpl, CMixEffectCha
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x69D309D64DF4F5CF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x69D309D64DF4F5CF);
 
     public string EffectName
     {
@@ -39,7 +39,7 @@ internal partial class CMixEffectChainImpl : CMixPropertyBaseImpl, CMixEffectCha
             Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _XFadeOffset = new(0x69D309D68BA73023);
+    internal static readonly LazySchema _XFadeOffset = new(0x69D309D68BA73023);
 
     public ref float XFade
     {

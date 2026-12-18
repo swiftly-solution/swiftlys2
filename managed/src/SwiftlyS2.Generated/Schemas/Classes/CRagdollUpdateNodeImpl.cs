@@ -17,7 +17,7 @@ internal partial class CRagdollUpdateNodeImpl : CUnaryUpdateNodeImpl, CRagdollUp
 {
     public CRagdollUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListIndexOffset = new(0xB7502AF030288377);
+    internal static readonly LazySchema _WeightListIndexOffset = new(0xB7502AF030288377);
 
     public ref int WeightListIndex
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollUpdateNodeImpl : CUnaryUpdateNodeImpl, CRagdollUp
             return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PoseControlMethodOffset = new(0xB7502AF088DA12AC);
+    internal static readonly LazySchema _PoseControlMethodOffset = new(0xB7502AF088DA12AC);
 
     public ref RagdollPoseControl PoseControlMethod
     {

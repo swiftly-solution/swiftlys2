@@ -17,7 +17,7 @@ internal partial class SoundeventBoxHelperNetworked_tImpl : SchemaClass, Soundev
 {
     public SoundeventBoxHelperNetworked_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginOffset = new(0xF721D61FD32910BB);
+    internal static readonly LazySchema _OriginOffset = new(0xF721D61FD32910BB);
 
     public ref Vector Origin
     {
@@ -26,7 +26,7 @@ internal partial class SoundeventBoxHelperNetworked_tImpl : SchemaClass, Soundev
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _AnglesOffset = new(0xF721D61FA635285C);
+    internal static readonly LazySchema _AnglesOffset = new(0xF721D61FA635285C);
 
     public ref QAngle Angles
     {
@@ -35,7 +35,7 @@ internal partial class SoundeventBoxHelperNetworked_tImpl : SchemaClass, Soundev
             return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _MinsOffset = new(0xF721D61F0268BB50);
+    internal static readonly LazySchema _MinsOffset = new(0xF721D61F0268BB50);
 
     public ref Vector Mins
     {
@@ -44,7 +44,7 @@ internal partial class SoundeventBoxHelperNetworked_tImpl : SchemaClass, Soundev
             return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxsOffset = new(0xF721D61F810D3F8A);
+    internal static readonly LazySchema _MaxsOffset = new(0xF721D61F810D3F8A);
 
     public ref Vector Maxs
     {

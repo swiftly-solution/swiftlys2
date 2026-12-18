@@ -17,7 +17,7 @@ internal partial class CBtActionParachutePositioningImpl : CBtNodeImpl, CBtActio
 {
     public CBtActionParachutePositioningImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionTimerOffset = new(0x132D0F5E8777F414);
+    internal static readonly LazySchema _ActionTimerOffset = new(0x132D0F5E8777F414);
     private CountdownTimerImpl? _ActionTimerInstance;
 
     public CountdownTimer ActionTimer

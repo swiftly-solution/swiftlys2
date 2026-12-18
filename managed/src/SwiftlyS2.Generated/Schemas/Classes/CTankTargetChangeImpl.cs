@@ -17,7 +17,7 @@ internal partial class CTankTargetChangeImpl : CPointEntityImpl, CTankTargetChan
 {
     public CTankTargetChangeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NewTargetOffset = new(0xC9633A4FC35D87C4);
+    internal static readonly LazySchema _NewTargetOffset = new(0xC9633A4FC35D87C4);
 
     public ref CVariant<CVariantDefaultAllocator> NewTarget
     {
@@ -26,7 +26,7 @@ internal partial class CTankTargetChangeImpl : CPointEntityImpl, CTankTargetChan
             return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_NewTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _NewTargetNameOffset = new(0xC9633A4FFCD3FD1F);
+    internal static readonly LazySchema _NewTargetNameOffset = new(0xC9633A4FFCD3FD1F);
 
     public string NewTargetName
     {

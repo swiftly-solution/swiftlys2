@@ -17,7 +17,7 @@ internal partial class C_OP_GlobalLightImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_GlobalLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0xC02700C2B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xC02700C2B731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_GlobalLightImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampLowerRangeOffset = new(0xC02700C20F690326);
+    internal static readonly LazySchema _ClampLowerRangeOffset = new(0xC02700C20F690326);
 
     public ref bool ClampLowerRange
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_GlobalLightImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<bool>(_ClampLowerRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampUpperRangeOffset = new(0xC02700C2815873B5);
+    internal static readonly LazySchema _ClampUpperRangeOffset = new(0xC02700C2815873B5);
 
     public ref bool ClampUpperRange
     {

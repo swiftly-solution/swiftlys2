@@ -17,7 +17,7 @@ internal partial class CVoiceContainerBaseImpl : SchemaClass, CVoiceContainerBas
 {
     public CVoiceContainerBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RegisteredVMixOffset = new(0x9D65DC36B4239C51);
+    internal static readonly LazySchema _RegisteredVMixOffset = new(0x9D65DC36B4239C51);
 
     public ref bool RegisteredVMix
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerBaseImpl : SchemaClass, CVoiceContainerBas
             return ref _Handle.AsRef<bool>(_RegisteredVMixOffset.Value);
         }
     }
-    private static readonly LazySchema _ResourceNameOffset = new(0x9D65DC360EA6374A);
+    internal static readonly LazySchema _ResourceNameOffset = new(0x9D65DC360EA6374A);
 
     public ref CUtlStringToken ResourceName
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerBaseImpl : SchemaClass, CVoiceContainerBas
             return ref _Handle.AsRef<CUtlStringToken>(_ResourceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOffset = new(0x9D65DC3663C1A950);
+    internal static readonly LazySchema _SoundOffset = new(0x9D65DC3663C1A950);
     private CVSoundImpl? _SoundInstance;
 
     public CVSound Sound
@@ -47,7 +47,7 @@ internal partial class CVoiceContainerBaseImpl : SchemaClass, CVoiceContainerBas
             return instance;
         }
     }
-    private static readonly LazySchema _EnvelopeAnalyzerOffset = new(0x9D65DC362102947D);
+    internal static readonly LazySchema _EnvelopeAnalyzerOffset = new(0x9D65DC362102947D);
     private CVoiceContainerAnalysisBaseImpl? _EnvelopeAnalyzerInstance;
 
     public CVoiceContainerAnalysisBase? EnvelopeAnalyzer

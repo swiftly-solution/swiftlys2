@@ -17,7 +17,7 @@ internal partial class CDirectPlaybackTagDataImpl : SchemaClass, CDirectPlayback
 {
     public CDirectPlaybackTagDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0xAADCE162B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0xAADCE162B4A24CB);
 
     public string SequenceName
     {
@@ -30,7 +30,7 @@ internal partial class CDirectPlaybackTagDataImpl : SchemaClass, CDirectPlayback
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0xAADCE16B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xAADCE16B46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {

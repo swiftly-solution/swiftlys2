@@ -17,7 +17,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
 {
     public C_INIT_DistanceToCPInitImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x59C1B9D5E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x59C1B9D5E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x59C1B9D5E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x59C1B9D5E88A0D0F);
     private CPerParticleFloatInputImpl? _InputMinInstance;
 
     public CPerParticleFloatInput InputMin
@@ -41,7 +41,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x59C1B9D5D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x59C1B9D5D6766901);
     private CPerParticleFloatInputImpl? _InputMaxInstance;
 
     public CPerParticleFloatInput InputMax
@@ -53,7 +53,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x59C1B9D55F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x59C1B9D55F8D7716);
     private CPerParticleFloatInputImpl? _OutputMinInstance;
 
     public CPerParticleFloatInput OutputMin
@@ -65,7 +65,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x59C1B9D551A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x59C1B9D551A0E8C4);
     private CPerParticleFloatInputImpl? _OutputMaxInstance;
 
     public CPerParticleFloatInput OutputMax
@@ -77,7 +77,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _StartCPOffset = new(0x59C1B9D52C2FF970);
+    internal static readonly LazySchema _StartCPOffset = new(0x59C1B9D52C2FF970);
 
     public ref int StartCP
     {
@@ -86,7 +86,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<int>(_StartCPOffset.Value);
         }
     }
-    private static readonly LazySchema _LOSOffset = new(0x59C1B9D59C25C2ED);
+    internal static readonly LazySchema _LOSOffset = new(0x59C1B9D59C25C2ED);
 
     public ref bool LOS
     {
@@ -95,7 +95,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_LOSOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x59C1B9D5D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x59C1B9D5D58A3195);
 
     public string CollisionGroupName
     {
@@ -108,7 +108,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x59C1B9D5BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x59C1B9D5BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -117,7 +117,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x59C1B9D5543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x59C1B9D5543C3798);
     private CPerParticleFloatInputImpl? _MaxTraceLengthInstance;
 
     public CPerParticleFloatInput MaxTraceLength
@@ -129,7 +129,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _LOSScaleOffset = new(0x59C1B9D5259F6F3B);
+    internal static readonly LazySchema _LOSScaleOffset = new(0x59C1B9D5259F6F3B);
 
     public ref float LOSScale
     {
@@ -138,7 +138,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_LOSScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x59C1B9D5FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x59C1B9D5FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -147,7 +147,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x59C1B9D53FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x59C1B9D53FA53B84);
 
     public ref bool ActiveRange
     {
@@ -156,7 +156,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScaleOffset = new(0x59C1B9D5834BD798);
+    internal static readonly LazySchema _DistanceScaleOffset = new(0x59C1B9D5834BD798);
 
     public ref Vector DistanceScale
     {
@@ -165,7 +165,7 @@ internal partial class C_INIT_DistanceToCPInitImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<Vector>(_DistanceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapBiasOffset = new(0x59C1B9D5490D7325);
+    internal static readonly LazySchema _RemapBiasOffset = new(0x59C1B9D5490D7325);
 
     public ref float RemapBias
     {

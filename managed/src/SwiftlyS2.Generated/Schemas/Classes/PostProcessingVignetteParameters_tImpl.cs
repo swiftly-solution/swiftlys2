@@ -17,7 +17,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
 {
     public PostProcessingVignetteParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VignetteStrengthOffset = new(0xC31FEB45110C062C);
+    internal static readonly LazySchema _VignetteStrengthOffset = new(0xC31FEB45110C062C);
 
     public ref float VignetteStrength
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
             return ref _Handle.AsRef<float>(_VignetteStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _CenterOffset = new(0xC31FEB45C82A5908);
+    internal static readonly LazySchema _CenterOffset = new(0xC31FEB45C82A5908);
 
     public ref Vector2D Center
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
             return ref _Handle.AsRef<Vector2D>(_CenterOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xC31FEB455ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xC31FEB455ACFC08D);
 
     public ref float Radius
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _RoundnessOffset = new(0xC31FEB453987DB42);
+    internal static readonly LazySchema _RoundnessOffset = new(0xC31FEB453987DB42);
 
     public ref float Roundness
     {
@@ -53,7 +53,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
             return ref _Handle.AsRef<float>(_RoundnessOffset.Value);
         }
     }
-    private static readonly LazySchema _FeatherOffset = new(0xC31FEB455070E146);
+    internal static readonly LazySchema _FeatherOffset = new(0xC31FEB455070E146);
 
     public ref float Feather
     {
@@ -62,7 +62,7 @@ internal partial class PostProcessingVignetteParameters_tImpl : SchemaClass, Pos
             return ref _Handle.AsRef<float>(_FeatherOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTintOffset = new(0xC31FEB45569A6EA9);
+    internal static readonly LazySchema _ColorTintOffset = new(0xC31FEB45569A6EA9);
 
     public ref Vector ColorTint
     {

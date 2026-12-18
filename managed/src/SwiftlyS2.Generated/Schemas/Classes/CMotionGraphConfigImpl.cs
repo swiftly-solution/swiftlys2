@@ -17,19 +17,19 @@ internal partial class CMotionGraphConfigImpl : SchemaClass, CMotionGraphConfig
 {
     public CMotionGraphConfigImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamValuesOffset = new(0x851F6EEA365BD3F8);
+    internal static readonly LazySchema _ParamValuesOffset = new(0x851F6EEA365BD3F8);
     private SchemaFixedArray<float>? _ParamValuesInstance;
 
     public ISchemaFixedArray<float> ParamValues
     {
         get
         {
-            var instance = _ParamValuesInstance ??= new SchemaFixedArray<float>(0, 0x851F6EEA365BD3F8, 4, 4, 4);
+            var instance = _ParamValuesInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _ParamValuesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x851F6EEABC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x851F6EEABC5E3BAB);
 
     public ref float Duration
     {
@@ -38,7 +38,7 @@ internal partial class CMotionGraphConfigImpl : SchemaClass, CMotionGraphConfig
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionIndexOffset = new(0x851F6EEABF50B8E1);
+    internal static readonly LazySchema _MotionIndexOffset = new(0x851F6EEABF50B8E1);
     private MotionIndexImpl? _MotionIndexInstance;
 
     public MotionIndex MotionIndex
@@ -50,7 +50,7 @@ internal partial class CMotionGraphConfigImpl : SchemaClass, CMotionGraphConfig
             return instance;
         }
     }
-    private static readonly LazySchema _SampleStartOffset = new(0x851F6EEA43384B19);
+    internal static readonly LazySchema _SampleStartOffset = new(0x851F6EEA43384B19);
 
     public ref int SampleStart
     {
@@ -59,7 +59,7 @@ internal partial class CMotionGraphConfigImpl : SchemaClass, CMotionGraphConfig
             return ref _Handle.AsRef<int>(_SampleStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleCountOffset = new(0x851F6EEA2DEF676A);
+    internal static readonly LazySchema _SampleCountOffset = new(0x851F6EEA2DEF676A);
 
     public ref int SampleCount
     {

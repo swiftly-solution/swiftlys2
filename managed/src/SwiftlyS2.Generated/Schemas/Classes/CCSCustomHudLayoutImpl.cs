@@ -17,7 +17,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
 {
     public CCSCustomHudLayoutImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrLayoutOffset = new(0x8D6B5DA6F7FB9036);
+    internal static readonly LazySchema _StrLayoutOffset = new(0x8D6B5DA6F7FB9036);
 
     public string StrLayout
     {
@@ -30,7 +30,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             Schema.SetString(_Handle, _StrLayoutOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ObservableOffset = new(0x8D6B5DA6B19746C8);
+    internal static readonly LazySchema _ObservableOffset = new(0x8D6B5DA6B19746C8);
 
     public ref bool Observable
     {
@@ -39,7 +39,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             return ref _Handle.AsRef<bool>(_ObservableOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerLayoutStatesOffset = new(0x8D6B5DA6A9304E98);
+    internal static readonly LazySchema _PlayerLayoutStatesOffset = new(0x8D6B5DA6A9304E98);
 
     public ref CUtlVector<CCSCustomHudLayoutState> PlayerLayoutStates
     {
@@ -48,7 +48,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             return ref _Handle.AsRef<CUtlVector<CCSCustomHudLayoutState>>(_PlayerLayoutStatesOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalLayoutStateOffset = new(0x8D6B5DA66973065D);
+    internal static readonly LazySchema _GlobalLayoutStateOffset = new(0x8D6B5DA66973065D);
     private CCSCustomHudLayoutStateImpl? _GlobalLayoutStateInstance;
 
     public CCSCustomHudLayoutState GlobalLayoutState
@@ -60,7 +60,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             return instance;
         }
     }
-    private static readonly LazySchema _PanelIdsOffset = new(0x8D6B5DA6E1F230A9);
+    internal static readonly LazySchema _PanelIdsOffset = new(0x8D6B5DA6E1F230A9);
 
     public ref CUtlVector<CUtlString> PanelIds
     {
@@ -69,7 +69,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PanelIdsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassNamesOffset = new(0x8D6B5DA6E822781D);
+    internal static readonly LazySchema _ClassNamesOffset = new(0x8D6B5DA6E822781D);
 
     public ref CUtlVector<CUtlString> ClassNames
     {
@@ -78,7 +78,7 @@ internal partial class CCSCustomHudLayoutImpl : CBaseEntityImpl, CCSCustomHudLay
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ClassNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _DialogVariableNamesOffset = new(0x8D6B5DA6671A338B);
+    internal static readonly LazySchema _DialogVariableNamesOffset = new(0x8D6B5DA6671A338B);
 
     public ref CUtlVector<CUtlString> DialogVariableNames
     {

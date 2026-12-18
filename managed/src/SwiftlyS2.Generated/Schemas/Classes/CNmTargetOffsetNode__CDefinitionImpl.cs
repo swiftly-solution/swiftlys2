@@ -17,7 +17,7 @@ internal partial class CNmTargetOffsetNode__CDefinitionImpl : CNmTargetValueNode
 {
     public CNmTargetOffsetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x33F484EF95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x33F484EF95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetOffsetNode__CDefinitionImpl : CNmTargetValueNode
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBoneSpaceOffsetOffset = new(0x33F484EF7B33F588);
+    internal static readonly LazySchema _IsBoneSpaceOffsetOffset = new(0x33F484EF7B33F588);
 
     public ref bool IsBoneSpaceOffset
     {
@@ -35,7 +35,7 @@ internal partial class CNmTargetOffsetNode__CDefinitionImpl : CNmTargetValueNode
             return ref _Handle.AsRef<bool>(_IsBoneSpaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffsetOffset = new(0x33F484EFD70314A4);
+    internal static readonly LazySchema _RotationOffsetOffset = new(0x33F484EFD70314A4);
 
     public ref Quaternion RotationOffset
     {
@@ -44,7 +44,7 @@ internal partial class CNmTargetOffsetNode__CDefinitionImpl : CNmTargetValueNode
             return ref _Handle.AsRef<Quaternion>(_RotationOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslationOffsetOffset = new(0x33F484EF1ABA9777);
+    internal static readonly LazySchema _TranslationOffsetOffset = new(0x33F484EF1ABA9777);
 
     public ref Vector TranslationOffset
     {

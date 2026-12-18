@@ -17,7 +17,7 @@ internal partial class CBuyZoneImpl : CBaseTriggerImpl, CBuyZone
 {
     public CBuyZoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LegacyTeamNumOffset = new(0xB8D4DAC44C92565);
+    internal static readonly LazySchema _LegacyTeamNumOffset = new(0xB8D4DAC44C92565);
 
     public ref int LegacyTeamNum
     {

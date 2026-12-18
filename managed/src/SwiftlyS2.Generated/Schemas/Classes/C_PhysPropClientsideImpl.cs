@@ -17,7 +17,7 @@ internal partial class C_PhysPropClientsideImpl : C_BreakablePropImpl, C_PhysPro
 {
     public C_PhysPropClientsideImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TouchDeltaOffset = new(0xAD38FEDEED938720);
+    internal static readonly LazySchema _TouchDeltaOffset = new(0xAD38FEDEED938720);
     private GameTime_tImpl? _TouchDeltaInstance;
 
     public GameTime_t TouchDelta
@@ -29,7 +29,7 @@ internal partial class C_PhysPropClientsideImpl : C_BreakablePropImpl, C_PhysPro
             return instance;
         }
     }
-    private static readonly LazySchema _DeathTimeOffset = new(0xAD38FEDE2A7F0968);
+    internal static readonly LazySchema _DeathTimeOffset = new(0xAD38FEDE2A7F0968);
     private GameTime_tImpl? _DeathTimeInstance;
 
     public GameTime_t DeathTime
@@ -41,7 +41,7 @@ internal partial class C_PhysPropClientsideImpl : C_BreakablePropImpl, C_PhysPro
             return instance;
         }
     }
-    private static readonly LazySchema _DamagePositionOffset = new(0xAD38FEDEAC86A503);
+    internal static readonly LazySchema _DamagePositionOffset = new(0xAD38FEDEAC86A503);
 
     public ref Vector DamagePosition
     {
@@ -50,7 +50,7 @@ internal partial class C_PhysPropClientsideImpl : C_BreakablePropImpl, C_PhysPro
             return ref _Handle.AsRef<Vector>(_DamagePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageDirectionOffset = new(0xAD38FEDE19986F61);
+    internal static readonly LazySchema _DamageDirectionOffset = new(0xAD38FEDE19986F61);
 
     public ref Vector DamageDirection
     {
@@ -59,7 +59,7 @@ internal partial class C_PhysPropClientsideImpl : C_BreakablePropImpl, C_PhysPro
             return ref _Handle.AsRef<Vector>(_DamageDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageTypeOffset = new(0xAD38FEDEA9599F54);
+    internal static readonly LazySchema _DamageTypeOffset = new(0xAD38FEDEA9599F54);
 
     public ref DamageTypes_t DamageType
     {

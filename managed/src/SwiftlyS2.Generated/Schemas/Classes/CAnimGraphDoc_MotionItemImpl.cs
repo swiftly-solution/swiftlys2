@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
 {
     public CAnimGraphDoc_MotionItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamManagerOffset = new(0x8D5A8D3FF50B25C9);
+    internal static readonly LazySchema _ParamManagerOffset = new(0x8D5A8D3FF50B25C9);
     private CAnimGraphDoc_MotionParameterManagerImpl? _ParamManagerInstance;
 
     public CAnimGraphDoc_MotionParameterManager ParamManager
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
             return instance;
         }
     }
-    private static readonly LazySchema _BlockSpansOffset = new(0x8D5A8D3F44892E43);
+    internal static readonly LazySchema _BlockSpansOffset = new(0x8D5A8D3F44892E43);
 
     public ref CUtlVector<SchemaUntypedField> BlockSpans
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_BlockSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _TagSpansOffset = new(0x8D5A8D3FA56106AC);
+    internal static readonly LazySchema _TagSpansOffset = new(0x8D5A8D3FA56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamSpansOffset = new(0x8D5A8D3FDAC91553);
+    internal static readonly LazySchema _ParamSpansOffset = new(0x8D5A8D3FDAC91553);
 
     public ref CUtlVector<SchemaUntypedField> ParamSpans
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_MotionItemImpl : SchemaClass, CAnimGraphDoc
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x8D5A8D3FC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x8D5A8D3FC668A4CB);
 
     public ref bool Loop
     {

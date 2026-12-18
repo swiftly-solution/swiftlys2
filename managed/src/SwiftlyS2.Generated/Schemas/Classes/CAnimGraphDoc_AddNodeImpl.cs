@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
 {
     public CAnimGraphDoc_AddNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseInputOffset = new(0xDD05C896A7BF36C);
+    internal static readonly LazySchema _BaseInputOffset = new(0xDD05C896A7BF36C);
     private CAnimGraphDoc_NodeConnectionImpl? _BaseInputInstance;
 
     public CAnimGraphDoc_NodeConnection BaseInput
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return instance;
         }
     }
-    private static readonly LazySchema _AdditiveInputOffset = new(0xDD05C895988A09B);
+    internal static readonly LazySchema _AdditiveInputOffset = new(0xDD05C895988A09B);
     private CAnimGraphDoc_NodeConnectionImpl? _AdditiveInputInstance;
 
     public CAnimGraphDoc_NodeConnection AdditiveInput
@@ -41,7 +41,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return instance;
         }
     }
-    private static readonly LazySchema _TimingBehaviorOffset = new(0xDD05C89F9A9BA01);
+    internal static readonly LazySchema _TimingBehaviorOffset = new(0xDD05C89F9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
@@ -50,7 +50,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _TimingBlendOffset = new(0xDD05C89884E1874);
+    internal static readonly LazySchema _TimingBlendOffset = new(0xDD05C89884E1874);
 
     public ref float TimingBlend
     {
@@ -59,7 +59,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _FootMotionTimingOffset = new(0xDD05C89BB17F13D);
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0xDD05C89BB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
@@ -68,7 +68,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyToFootMotionOffset = new(0xDD05C893D831E94);
+    internal static readonly LazySchema _ApplyToFootMotionOffset = new(0xDD05C893D831E94);
 
     public ref bool ApplyToFootMotion
     {
@@ -77,7 +77,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetBaseOffset = new(0xDD05C89E5DBA4C5);
+    internal static readonly LazySchema _ResetBaseOffset = new(0xDD05C89E5DBA4C5);
 
     public ref bool ResetBase
     {
@@ -86,7 +86,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<bool>(_ResetBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetAdditiveOffset = new(0xDD05C89682230F4);
+    internal static readonly LazySchema _ResetAdditiveOffset = new(0xDD05C89682230F4);
 
     public ref bool ResetAdditive
     {
@@ -95,7 +95,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<bool>(_ResetAdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0xDD05C89FF2DBB45);
+    internal static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0xDD05C89FF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
@@ -104,7 +104,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static readonly LazySchema _UseModelSpaceOffset = new(0xDD05C8948863521);
+    internal static readonly LazySchema _UseModelSpaceOffset = new(0xDD05C8948863521);
 
     public ref bool UseModelSpace
     {
@@ -113,7 +113,7 @@ internal partial class CAnimGraphDoc_AddNodeImpl : CAnimGraphDoc_NodeImpl, CAnim
             return ref _Handle.AsRef<bool>(_UseModelSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyScaleOffset = new(0xDD05C8969D11233);
+    internal static readonly LazySchema _ApplyScaleOffset = new(0xDD05C8969D11233);
 
     public ref bool ApplyScale
     {

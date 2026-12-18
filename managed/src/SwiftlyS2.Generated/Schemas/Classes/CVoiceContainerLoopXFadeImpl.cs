@@ -17,7 +17,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
 {
     public CVoiceContainerLoopXFadeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundOffset = new(0x5815536D4E1C4FB4);
+    internal static readonly LazySchema _SoundOffset = new(0x5815536D4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _LoopEndOffset = new(0x5815536DF25EF00A);
+    internal static readonly LazySchema _LoopEndOffset = new(0x5815536DF25EF00A);
 
     public ref float LoopEnd
     {
@@ -38,7 +38,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<float>(_LoopEndOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopStartOffset = new(0x5815536D2157C63F);
+    internal static readonly LazySchema _LoopStartOffset = new(0x5815536D2157C63F);
 
     public ref float LoopStart
     {
@@ -47,7 +47,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<float>(_LoopStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutOffset = new(0x5815536DFEBCE80B);
+    internal static readonly LazySchema _FadeOutOffset = new(0x5815536DFEBCE80B);
 
     public ref float FadeOut
     {
@@ -56,7 +56,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<float>(_FadeOutOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInOffset = new(0x5815536DFCA835D2);
+    internal static readonly LazySchema _FadeInOffset = new(0x5815536DFCA835D2);
 
     public ref float FadeIn
     {
@@ -65,7 +65,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<float>(_FadeInOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayHeadOffset = new(0x5815536D2F1158D9);
+    internal static readonly LazySchema _PlayHeadOffset = new(0x5815536D2F1158D9);
 
     public ref bool PlayHead
     {
@@ -74,7 +74,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<bool>(_PlayHeadOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayTailOffset = new(0x5815536D77C04419);
+    internal static readonly LazySchema _PlayTailOffset = new(0x5815536D77C04419);
 
     public ref bool PlayTail
     {
@@ -83,7 +83,7 @@ internal partial class CVoiceContainerLoopXFadeImpl : CVoiceContainerBaseImpl, C
             return ref _Handle.AsRef<bool>(_PlayTailOffset.Value);
         }
     }
-    private static readonly LazySchema _EqualPowOffset = new(0x5815536DCA06F463);
+    internal static readonly LazySchema _EqualPowOffset = new(0x5815536DCA06F463);
 
     public ref bool EqualPow
     {

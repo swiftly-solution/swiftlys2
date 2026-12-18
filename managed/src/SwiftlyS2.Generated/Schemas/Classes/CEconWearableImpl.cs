@@ -17,7 +17,7 @@ internal partial class CEconWearableImpl : CEconEntityImpl, CEconWearable
 {
     public CEconWearableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceSkinOffset = new(0x491C03F4E5817B39);
+    internal static readonly LazySchema _ForceSkinOffset = new(0x491C03F4E5817B39);
 
     public ref int ForceSkin
     {
@@ -26,7 +26,7 @@ internal partial class CEconWearableImpl : CEconEntityImpl, CEconWearable
             return ref _Handle.AsRef<int>(_ForceSkinOffset.Value);
         }
     }
-    private static readonly LazySchema _AlwaysAllowOffset = new(0x491C03F4AD06B805);
+    internal static readonly LazySchema _AlwaysAllowOffset = new(0x491C03F4AD06B805);
 
     public ref bool AlwaysAllow
     {

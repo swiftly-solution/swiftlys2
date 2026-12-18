@@ -17,7 +17,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
 {
     public CLookAtUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedSettingsOffset = new(0xC17476D5E533AB09);
+    internal static readonly LazySchema _OpFixedSettingsOffset = new(0xC17476D5E533AB09);
     private LookAtOpFixedSettings_tImpl? _OpFixedSettingsInstance;
 
     public LookAtOpFixedSettings_t OpFixedSettings
@@ -29,7 +29,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xC17476D5FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0xC17476D5FA08A9E8);
 
     public ref AnimVectorSource Target
     {
@@ -38,7 +38,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
             return ref _Handle.AsRef<AnimVectorSource>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xC17476D561990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xC17476D561990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -50,7 +50,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
             return instance;
         }
     }
-    private static readonly LazySchema _WeightParamIndexOffset = new(0xC17476D50F2AED7A);
+    internal static readonly LazySchema _WeightParamIndexOffset = new(0xC17476D50F2AED7A);
     private CAnimParamHandleImpl? _WeightParamIndexInstance;
 
     public CAnimParamHandle WeightParamIndex
@@ -62,7 +62,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
             return instance;
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0xC17476D565CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0xC17476D565CC88B6);
 
     public ref bool ResetChild
     {
@@ -71,7 +71,7 @@ internal partial class CLookAtUpdateNodeImpl : CUnaryUpdateNodeImpl, CLookAtUpda
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0xC17476D5EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xC17476D5EED48004);
 
     public ref bool LockWhenWaning
     {

@@ -17,7 +17,7 @@ internal partial class CVMixBoxverbProcessorDescImpl : CVMixBaseProcessorDescImp
 {
     public CVMixBoxverbProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x33AD489327917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x33AD489327917BC0);
     private VMixBoxverbDesc_tImpl? _DescInstance;
 
     public VMixBoxverbDesc_t Desc

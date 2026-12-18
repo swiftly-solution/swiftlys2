@@ -17,7 +17,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
 {
     public C_OP_AttractToControlPointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentScaleOffset = new(0xBD30C24AB17954E2);
+    internal static readonly LazySchema _ComponentScaleOffset = new(0xBD30C24AB17954E2);
 
     public ref Vector ComponentScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return ref _Handle.AsRef<Vector>(_ComponentScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceAmountOffset = new(0xBD30C24A70831A84);
+    internal static readonly LazySchema _ForceAmountOffset = new(0xBD30C24A70831A84);
     private CPerParticleFloatInputImpl? _ForceAmountInstance;
 
     public CPerParticleFloatInput ForceAmount
@@ -38,7 +38,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return instance;
         }
     }
-    private static readonly LazySchema _MinimumDistanceOffset = new(0xBD30C24A9AC4C964);
+    internal static readonly LazySchema _MinimumDistanceOffset = new(0xBD30C24A9AC4C964);
     private CPerParticleFloatInputImpl? _MinimumDistanceInstance;
 
     public CPerParticleFloatInput MinimumDistance
@@ -50,7 +50,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return instance;
         }
     }
-    private static readonly LazySchema _FalloffPowerOffset = new(0xBD30C24AE3163382);
+    internal static readonly LazySchema _FalloffPowerOffset = new(0xBD30C24AE3163382);
 
     public ref float FalloffPower
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return ref _Handle.AsRef<float>(_FalloffPowerOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0xBD30C24AB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xBD30C24AB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -71,7 +71,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return instance;
         }
     }
-    private static readonly LazySchema _ForceAmountMinOffset = new(0xBD30C24AEBB56458);
+    internal static readonly LazySchema _ForceAmountMinOffset = new(0xBD30C24AEBB56458);
     private CPerParticleFloatInputImpl? _ForceAmountMinInstance;
 
     public CPerParticleFloatInput ForceAmountMin
@@ -83,7 +83,7 @@ internal partial class C_OP_AttractToControlPointImpl : CParticleFunctionForceIm
             return instance;
         }
     }
-    private static readonly LazySchema _ApplyMinForceOffset = new(0xBD30C24AF72AC3CC);
+    internal static readonly LazySchema _ApplyMinForceOffset = new(0xBD30C24AF72AC3CC);
 
     public ref bool ApplyMinForce
     {

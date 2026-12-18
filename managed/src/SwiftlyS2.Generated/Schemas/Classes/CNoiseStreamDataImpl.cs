@@ -17,7 +17,7 @@ internal partial class CNoiseStreamDataImpl : SchemaClass, CNoiseStreamData
 {
     public CNoiseStreamDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StreamOffset = new(0x2E16C92CCE1025E5);
+    internal static readonly LazySchema _StreamOffset = new(0x2E16C92CCE1025E5);
     private NoiseStreamDef_tImpl? _StreamInstance;
 
     public NoiseStreamDef_t Stream

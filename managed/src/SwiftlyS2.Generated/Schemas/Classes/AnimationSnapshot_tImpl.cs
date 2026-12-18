@@ -17,7 +17,7 @@ internal partial class AnimationSnapshot_tImpl : AnimationSnapshotBase_tImpl, An
 {
     public AnimationSnapshot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntIndexOffset = new(0xAC640D3E5558C54A);
+    internal static readonly LazySchema _EntIndexOffset = new(0xAC640D3E5558C54A);
 
     public ref int EntIndex
     {
@@ -26,7 +26,7 @@ internal partial class AnimationSnapshot_tImpl : AnimationSnapshotBase_tImpl, An
             return ref _Handle.AsRef<int>(_EntIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0xAC640D3E5D35B6E1);
+    internal static readonly LazySchema _ModelNameOffset = new(0xAC640D3E5D35B6E1);
 
     public string ModelName
     {

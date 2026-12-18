@@ -17,7 +17,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
 {
     public CDestructiblePart_DamageLevelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF69D69CB63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0xF69D69CB63D22D49);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BreakablePieceNameOffset = new(0xF69D69CB88329BEA);
+    internal static readonly LazySchema _BreakablePieceNameOffset = new(0xF69D69CB88329BEA);
 
     public ref CGlobalSymbol BreakablePieceName
     {
@@ -39,7 +39,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<CGlobalSymbol>(_BreakablePieceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupValueOffset = new(0xF69D69CB90FF4BE9);
+    internal static readonly LazySchema _BodyGroupValueOffset = new(0xF69D69CB90FF4BE9);
 
     public ref int BodyGroupValue
     {
@@ -48,7 +48,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<int>(_BodyGroupValueOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthOffset = new(0xF69D69CB6E9C4CC3);
+    internal static readonly LazySchema _HealthOffset = new(0xF69D69CB6E9C4CC3);
     private CSkillIntImpl? _HealthInstance;
 
     public CSkillInt Health
@@ -60,7 +60,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return instance;
         }
     }
-    private static readonly LazySchema _CriticalDamagePercentOffset = new(0xF69D69CB4488F688);
+    internal static readonly LazySchema _CriticalDamagePercentOffset = new(0xF69D69CB4488F688);
 
     public ref float CriticalDamagePercent
     {
@@ -69,7 +69,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<float>(_CriticalDamagePercentOffset.Value);
         }
     }
-    private static readonly LazySchema _DamagePassthroughTypeOffset = new(0xF69D69CB3D01100A);
+    internal static readonly LazySchema _DamagePassthroughTypeOffset = new(0xF69D69CB3D01100A);
 
     public ref EDestructiblePartDamagePassThroughType DamagePassthroughType
     {
@@ -78,7 +78,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<EDestructiblePartDamagePassThroughType>(_DamagePassthroughTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructionDeathBehaviorOffset = new(0xF69D69CB41778385);
+    internal static readonly LazySchema _DestructionDeathBehaviorOffset = new(0xF69D69CB41778385);
 
     public ref DestructiblePartDestructionDeathBehavior_t DestructionDeathBehavior
     {
@@ -87,7 +87,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<DestructiblePartDestructionDeathBehavior_t>(_DestructionDeathBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomDeathHandshakeOffset = new(0xF69D69CBF17A0D42);
+    internal static readonly LazySchema _CustomDeathHandshakeOffset = new(0xF69D69CBF17A0D42);
 
     public ref CGlobalSymbol CustomDeathHandshake
     {
@@ -96,7 +96,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<CGlobalSymbol>(_CustomDeathHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDestroyOnDeathOffset = new(0xF69D69CBC63DDDD5);
+    internal static readonly LazySchema _ShouldDestroyOnDeathOffset = new(0xF69D69CBC63DDDD5);
 
     public ref bool ShouldDestroyOnDeath
     {
@@ -105,7 +105,7 @@ internal partial class CDestructiblePart_DamageLevelImpl : SchemaClass, CDestruc
             return ref _Handle.AsRef<bool>(_ShouldDestroyOnDeathOffset.Value);
         }
     }
-    private static readonly LazySchema _DeathDestroyTimeOffset = new(0xF69D69CB29D83EA2);
+    internal static readonly LazySchema _DeathDestroyTimeOffset = new(0xF69D69CB29D83EA2);
     private CRangeFloatImpl? _DeathDestroyTimeInstance;
 
     public CRangeFloat DeathDestroyTime

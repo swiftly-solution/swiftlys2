@@ -17,7 +17,7 @@ internal partial class C_ShatterGlassShardPhysicsImpl : C_BaseModelEntityImpl, C
 {
     public C_ShatterGlassShardPhysicsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShardDescOffset = new(0xD88BCB992CBF17C6);
+    internal static readonly LazySchema _ShardDescOffset = new(0xD88BCB992CBF17C6);
     private shard_model_desc_tImpl? _ShardDescInstance;
 
     public shard_model_desc_t ShardDesc

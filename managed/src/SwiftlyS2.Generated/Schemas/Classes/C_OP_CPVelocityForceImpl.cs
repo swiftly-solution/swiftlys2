@@ -17,7 +17,7 @@ internal partial class C_OP_CPVelocityForceImpl : CParticleFunctionForceImpl, C_
 {
     public C_OP_CPVelocityForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x4C04FC843F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x4C04FC843F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CPVelocityForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x4C04FC84B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x4C04FC84B731A42F);
     private CPerParticleFloatInputImpl? _ScaleInstance;
 
     public CPerParticleFloatInput Scale

@@ -17,7 +17,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
 {
     public CLogicDistanceAutosaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetEntityOffset = new(0x8E908EDD8951B0FB);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x8E908EDD8951B0FB);
 
     public string TargetEntity
     {
@@ -30,7 +30,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
             Schema.SetString(_Handle, _TargetEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DistanceToPlayerOffset = new(0x8E908EDDF04AFE0C);
+    internal static readonly LazySchema _DistanceToPlayerOffset = new(0x8E908EDDF04AFE0C);
 
     public ref float DistanceToPlayer
     {
@@ -39,7 +39,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
             return ref _Handle.AsRef<float>(_DistanceToPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNewLevelUnitOffset = new(0x8E908EDD1473BFDE);
+    internal static readonly LazySchema _ForceNewLevelUnitOffset = new(0x8E908EDD1473BFDE);
 
     public ref bool ForceNewLevelUnit
     {
@@ -48,7 +48,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
             return ref _Handle.AsRef<bool>(_ForceNewLevelUnitOffset.Value);
         }
     }
-    private static readonly LazySchema _CheckCoughOffset = new(0x8E908EDD25C565C3);
+    internal static readonly LazySchema _CheckCoughOffset = new(0x8E908EDD25C565C3);
 
     public ref bool CheckCough
     {
@@ -57,7 +57,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
             return ref _Handle.AsRef<bool>(_CheckCoughOffset.Value);
         }
     }
-    private static readonly LazySchema _ThinkDangerousOffset = new(0x8E908EDDE079F1C9);
+    internal static readonly LazySchema _ThinkDangerousOffset = new(0x8E908EDDE079F1C9);
 
     public ref bool ThinkDangerous
     {
@@ -66,7 +66,7 @@ internal partial class CLogicDistanceAutosaveImpl : CLogicalEntityImpl, CLogicDi
             return ref _Handle.AsRef<bool>(_ThinkDangerousOffset.Value);
         }
     }
-    private static readonly LazySchema _DangerousTimeOffset = new(0x8E908EDD19BC5644);
+    internal static readonly LazySchema _DangerousTimeOffset = new(0x8E908EDD19BC5644);
 
     public ref float DangerousTime
     {

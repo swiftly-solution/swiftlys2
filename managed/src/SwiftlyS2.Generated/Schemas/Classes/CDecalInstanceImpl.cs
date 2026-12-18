@@ -17,7 +17,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
 {
     public CDecalInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecalGroupOffset = new(0x88CA447CCEBD4836);
+    internal static readonly LazySchema _DecalGroupOffset = new(0x88CA447CCEBD4836);
 
     public ref CGlobalSymbol DecalGroup
     {
@@ -26,7 +26,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<CGlobalSymbol>(_DecalGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0x88CA447C888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x88CA447C888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
@@ -35,7 +35,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x88CA447C7462AF30);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x88CA447C7462AF30);
 
     public ref CUtlStringToken SequenceName
     {
@@ -44,7 +44,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<CUtlStringToken>(_SequenceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0x88CA447C6EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x88CA447C6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -53,7 +53,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0x88CA447C9F407B79);
+    internal static readonly LazySchema _BoneIndexOffset = new(0x88CA447C9F407B79);
 
     public ref int BoneIndex
     {
@@ -62,7 +62,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TriangleIndexOffset = new(0x88CA447C4465462F);
+    internal static readonly LazySchema _TriangleIndexOffset = new(0x88CA447C4465462F);
 
     public ref int TriangleIndex
     {
@@ -71,7 +71,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<int>(_TriangleIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionLSOffset = new(0x88CA447C9D27001F);
+    internal static readonly LazySchema _PositionLSOffset = new(0x88CA447C9D27001F);
 
     public ref Vector PositionLS
     {
@@ -80,7 +80,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Vector>(_PositionLSOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOSOffset = new(0x88CA447C9524B4F0);
+    internal static readonly LazySchema _PositionOSOffset = new(0x88CA447C9524B4F0);
 
     public ref Vector PositionOS
     {
@@ -89,7 +89,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Vector>(_PositionOSOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalLSOffset = new(0x88CA447C1C20D7C7);
+    internal static readonly LazySchema _NormalLSOffset = new(0x88CA447C1C20D7C7);
 
     public ref Vector NormalLS
     {
@@ -98,7 +98,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Vector>(_NormalLSOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOSOffset = new(0x88CA447CD41E27D8);
+    internal static readonly LazySchema _NormalOSOffset = new(0x88CA447CD41E27D8);
 
     public ref Vector NormalOS
     {
@@ -107,7 +107,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Vector>(_NormalOSOffset.Value);
         }
     }
-    private static readonly LazySchema _SAxisLSOffset = new(0x88CA447C95DE878A);
+    internal static readonly LazySchema _SAxisLSOffset = new(0x88CA447C95DE878A);
 
     public ref Vector SAxisLS
     {
@@ -116,7 +116,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Vector>(_SAxisLSOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x88CA447CCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x88CA447CCE6E9C28);
 
     public ref DecalFlags_t Flags
     {
@@ -125,7 +125,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<DecalFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x88CA447CD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x88CA447CD7D017D8);
 
     public ref Color Color
     {
@@ -134,7 +134,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x88CA447CB91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0x88CA447CB91935E1);
 
     public ref float Width
     {
@@ -143,7 +143,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0x88CA447CEADD7FB0);
+    internal static readonly LazySchema _HeightOffset = new(0x88CA447CEADD7FB0);
 
     public ref float Height
     {
@@ -152,7 +152,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0x88CA447CD3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0x88CA447CD3AD54E8);
 
     public ref float Depth
     {
@@ -161,7 +161,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _MTransformOffset = new(0x88CA447CE110DF04);
+    internal static readonly LazySchema _MTransformOffset = new(0x88CA447CE110DF04);
 
     public ref matrix3x4_t MTransform
     {
@@ -170,7 +170,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<matrix3x4_t>(_MTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _MLocalToTriangleOffset = new(0x88CA447C259179BE);
+    internal static readonly LazySchema _MLocalToTriangleOffset = new(0x88CA447C259179BE);
 
     public ref matrix3x4_t MLocalToTriangle
     {
@@ -179,7 +179,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<matrix3x4_t>(_MLocalToTriangleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationScaleOffset = new(0x88CA447CE03B2F87);
+    internal static readonly LazySchema _AnimationScaleOffset = new(0x88CA447CE03B2F87);
 
     public ref float AnimationScale
     {
@@ -188,7 +188,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_AnimationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationStartTimeOffset = new(0x88CA447CDC58A88C);
+    internal static readonly LazySchema _AnimationStartTimeOffset = new(0x88CA447CDC58A88C);
 
     public ref float AnimationStartTime
     {
@@ -197,7 +197,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_AnimationStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaceTimeOffset = new(0x88CA447C1103AE77);
+    internal static readonly LazySchema _PlaceTimeOffset = new(0x88CA447C1103AE77);
     private GameTime_tImpl? _PlaceTimeInstance;
 
     public GameTime_t PlaceTime
@@ -209,7 +209,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return instance;
         }
     }
-    private static readonly LazySchema _FadeStartTimeOffset = new(0x88CA447C86B28BFA);
+    internal static readonly LazySchema _FadeStartTimeOffset = new(0x88CA447C86B28BFA);
 
     public ref float FadeStartTime
     {
@@ -218,7 +218,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_FadeStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeDurationOffset = new(0x88CA447CC4E6DEE1);
+    internal static readonly LazySchema _FadeDurationOffset = new(0x88CA447CC4E6DEE1);
 
     public ref float FadeDuration
     {
@@ -227,7 +227,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _LightingOriginOffsetOffset = new(0x88CA447CBB88AF36);
+    internal static readonly LazySchema _LightingOriginOffsetOffset = new(0x88CA447CBB88AF36);
 
     public ref float LightingOriginOffset
     {
@@ -236,7 +236,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_LightingOriginOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundingRadiusSqrOffset = new(0x88CA447CEA90D145);
+    internal static readonly LazySchema _BoundingRadiusSqrOffset = new(0x88CA447CEA90D145);
 
     public ref float BoundingRadiusSqr
     {
@@ -245,7 +245,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<float>(_BoundingRadiusSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceIndexOffset = new(0x88CA447CF87A9C78);
+    internal static readonly LazySchema _SequenceIndexOffset = new(0x88CA447CF87A9C78);
 
     public ref short SequenceIndex
     {
@@ -254,7 +254,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<short>(_SequenceIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAdjacentOffset = new(0x88CA447C87EAB10F);
+    internal static readonly LazySchema _IsAdjacentOffset = new(0x88CA447C87EAB10F);
 
     public ref bool IsAdjacent
     {
@@ -263,7 +263,7 @@ internal partial class CDecalInstanceImpl : SchemaClass, CDecalInstance
             return ref _Handle.AsRef<bool>(_IsAdjacentOffset.Value);
         }
     }
-    private static readonly LazySchema _DoDecalLightmappingOffset = new(0x88CA447C8A2CC817);
+    internal static readonly LazySchema _DoDecalLightmappingOffset = new(0x88CA447C8A2CC817);
 
     public ref bool DoDecalLightmapping
     {

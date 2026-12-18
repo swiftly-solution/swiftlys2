@@ -17,7 +17,7 @@ internal partial class CVMixAutoFilterProcessorDescImpl : CVMixBaseProcessorDesc
 {
     public CVMixAutoFilterProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xB83D09DC27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xB83D09DC27917BC0);
     private VMixAutoFilterDesc_tImpl? _DescInstance;
 
     public VMixAutoFilterDesc_t Desc

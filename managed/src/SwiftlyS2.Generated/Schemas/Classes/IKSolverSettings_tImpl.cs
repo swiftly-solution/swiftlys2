@@ -17,7 +17,7 @@ internal partial class IKSolverSettings_tImpl : SchemaClass, IKSolverSettings_t
 {
     public IKSolverSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SolverTypeOffset = new(0x368DC59819CA61B6);
+    internal static readonly LazySchema _SolverTypeOffset = new(0x368DC59819CA61B6);
 
     public ref IKSolverType SolverType
     {
@@ -26,7 +26,7 @@ internal partial class IKSolverSettings_tImpl : SchemaClass, IKSolverSettings_t
             return ref _Handle.AsRef<IKSolverType>(_SolverTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NumIterationsOffset = new(0x368DC59878BB0057);
+    internal static readonly LazySchema _NumIterationsOffset = new(0x368DC59878BB0057);
 
     public ref int NumIterations
     {
@@ -35,7 +35,7 @@ internal partial class IKSolverSettings_tImpl : SchemaClass, IKSolverSettings_t
             return ref _Handle.AsRef<int>(_NumIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorRotationFixUpModeOffset = new(0x368DC5980B45E281);
+    internal static readonly LazySchema _EndEffectorRotationFixUpModeOffset = new(0x368DC5980B45E281);
 
     public ref EIKEndEffectorRotationFixUpMode EndEffectorRotationFixUpMode
     {

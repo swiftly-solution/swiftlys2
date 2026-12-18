@@ -17,7 +17,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
 {
     public CNmBlend2DNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceNodeIndicesOffset = new(0x965A04D8E90F1FE1);
+    internal static readonly LazySchema _SourceNodeIndicesOffset = new(0x965A04D8E90F1FE1);
     private SchemaUntypedField? _SourceNodeIndicesInstance;
 
     public SchemaUntypedField SourceNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return instance;
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0x965A04D8FBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0x965A04D8FBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
@@ -41,7 +41,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return instance;
         }
     }
-    private static readonly LazySchema _IndicesOffset = new(0x965A04D8CF5DEE92);
+    internal static readonly LazySchema _IndicesOffset = new(0x965A04D8CF5DEE92);
     private SchemaUntypedField? _IndicesInstance;
 
     public SchemaUntypedField Indices
@@ -53,7 +53,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return instance;
         }
     }
-    private static readonly LazySchema _HullIndicesOffset = new(0x965A04D8A014D83B);
+    internal static readonly LazySchema _HullIndicesOffset = new(0x965A04D8A014D83B);
     private SchemaUntypedField? _HullIndicesInstance;
 
     public SchemaUntypedField HullIndices
@@ -65,7 +65,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return instance;
         }
     }
-    private static readonly LazySchema _InputParameterNodeIdx0Offset = new(0x965A04D85A96A1AF);
+    internal static readonly LazySchema _InputParameterNodeIdx0Offset = new(0x965A04D85A96A1AF);
 
     public ref short InputParameterNodeIdx0
     {
@@ -74,7 +74,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return ref _Handle.AsRef<short>(_InputParameterNodeIdx0Offset.Value);
         }
     }
-    private static readonly LazySchema _InputParameterNodeIdx1Offset = new(0x965A04D85996A01C);
+    internal static readonly LazySchema _InputParameterNodeIdx1Offset = new(0x965A04D85996A01C);
 
     public ref short InputParameterNodeIdx1
     {
@@ -83,7 +83,7 @@ internal partial class CNmBlend2DNode__CDefinitionImpl : CNmPoseNode__CDefinitio
             return ref _Handle.AsRef<short>(_InputParameterNodeIdx1Offset.Value);
         }
     }
-    private static readonly LazySchema _AllowLoopingOffset = new(0x965A04D8FEB26D98);
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x965A04D8FEB26D98);
 
     public ref bool AllowLooping
     {

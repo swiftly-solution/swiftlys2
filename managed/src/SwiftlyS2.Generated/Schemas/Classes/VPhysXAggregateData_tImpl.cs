@@ -17,7 +17,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
 {
     public VPhysXAggregateData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0xB689D5A1CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xB689D5A1CE6E9C28);
 
     public ref ushort Flags
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<ushort>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _RefCounterOffset = new(0xB689D5A17E36A3B6);
+    internal static readonly LazySchema _RefCounterOffset = new(0xB689D5A17E36A3B6);
 
     public ref ushort RefCounter
     {
@@ -35,7 +35,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<ushort>(_RefCounterOffset.Value);
         }
     }
-    private static readonly LazySchema _CompoundsPackedOffset = new(0xB689D5A1CD6B0729);
+    internal static readonly LazySchema _CompoundsPackedOffset = new(0xB689D5A1CD6B0729);
 
     public ref bool CompoundsPacked
     {
@@ -44,7 +44,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<bool>(_CompoundsPackedOffset.Value);
         }
     }
-    private static readonly LazySchema _BonesHashOffset = new(0xB689D5A191F01C74);
+    internal static readonly LazySchema _BonesHashOffset = new(0xB689D5A191F01C74);
 
     public ref CUtlVector<uint> BonesHash
     {
@@ -53,7 +53,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<uint>>(_BonesHashOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneNamesOffset = new(0xB689D5A13CC0D1ED);
+    internal static readonly LazySchema _BoneNamesOffset = new(0xB689D5A13CC0D1ED);
 
     public ref CUtlVector<CUtlString> BoneNames
     {
@@ -62,7 +62,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexNamesOffset = new(0xB689D5A15B7383D9);
+    internal static readonly LazySchema _IndexNamesOffset = new(0xB689D5A15B7383D9);
 
     public ref CUtlVector<ushort> IndexNames
     {
@@ -71,7 +71,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<ushort>>(_IndexNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexHashOffset = new(0xB689D5A1FDBDCAEB);
+    internal static readonly LazySchema _IndexHashOffset = new(0xB689D5A1FDBDCAEB);
 
     public ref CUtlVector<ushort> IndexHash
     {
@@ -80,7 +80,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<ushort>>(_IndexHashOffset.Value);
         }
     }
-    private static readonly LazySchema _BindPoseOffset = new(0xB689D5A1751196C3);
+    internal static readonly LazySchema _BindPoseOffset = new(0xB689D5A1751196C3);
 
     public ref CUtlVector<matrix3x4_t> BindPose
     {
@@ -89,7 +89,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<matrix3x4_t>>(_BindPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _PartsOffset = new(0xB689D5A1C7044545);
+    internal static readonly LazySchema _PartsOffset = new(0xB689D5A1C7044545);
 
     public ref CUtlVector<VPhysXBodyPart_t> Parts
     {
@@ -98,7 +98,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<VPhysXBodyPart_t>>(_PartsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeMarkupsOffset = new(0xB689D5A109755123);
+    internal static readonly LazySchema _ShapeMarkupsOffset = new(0xB689D5A109755123);
 
     public ref CUtlVector<PhysShapeMarkup_t> ShapeMarkups
     {
@@ -107,7 +107,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<PhysShapeMarkup_t>>(_ShapeMarkupsOffset.Value);
         }
     }
-    private static readonly LazySchema _Constraints2Offset = new(0xB689D5A10539BEDB);
+    internal static readonly LazySchema _Constraints2Offset = new(0xB689D5A10539BEDB);
 
     public ref CUtlVector<VPhysXConstraint2_t> Constraints2
     {
@@ -116,7 +116,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<VPhysXConstraint2_t>>(_Constraints2Offset.Value);
         }
     }
-    private static readonly LazySchema _JointsOffset = new(0xB689D5A15E6E8FEC);
+    internal static readonly LazySchema _JointsOffset = new(0xB689D5A15E6E8FEC);
 
     public ref CUtlVector<VPhysXJoint_t> Joints
     {
@@ -125,7 +125,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<VPhysXJoint_t>>(_JointsOffset.Value);
         }
     }
-    private static readonly LazySchema _FeModelOffset = new(0xB689D5A1299418A7);
+    internal static readonly LazySchema _FeModelOffset = new(0xB689D5A1299418A7);
     private PhysFeModelDesc_tImpl? _FeModelInstance;
 
     public PhysFeModelDesc_t? FeModel
@@ -139,7 +139,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return instance;
         }
     }
-    private static readonly LazySchema _BoneParentsOffset = new(0xB689D5A171828F04);
+    internal static readonly LazySchema _BoneParentsOffset = new(0xB689D5A171828F04);
 
     public ref CUtlVector<ushort> BoneParents
     {
@@ -148,7 +148,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<ushort>>(_BoneParentsOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropertyHashesOffset = new(0xB689D5A16C35E0E5);
+    internal static readonly LazySchema _SurfacePropertyHashesOffset = new(0xB689D5A16C35E0E5);
 
     public ref CUtlVector<uint> SurfacePropertyHashes
     {
@@ -157,7 +157,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<uint>>(_SurfacePropertyHashesOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionAttributesOffset = new(0xB689D5A1FA66F6C2);
+    internal static readonly LazySchema _CollisionAttributesOffset = new(0xB689D5A1FA66F6C2);
 
     public ref CUtlVector<VPhysXCollisionAttributes_t> CollisionAttributes
     {
@@ -166,7 +166,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<VPhysXCollisionAttributes_t>>(_CollisionAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugPartNamesOffset = new(0xB689D5A174B4FFC7);
+    internal static readonly LazySchema _DebugPartNamesOffset = new(0xB689D5A174B4FFC7);
 
     public ref CUtlVector<CUtlString> DebugPartNames
     {
@@ -175,7 +175,7 @@ internal partial class VPhysXAggregateData_tImpl : SchemaClass, VPhysXAggregateD
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DebugPartNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _EmbeddedKeyvaluesOffset = new(0xB689D5A1C004AF5C);
+    internal static readonly LazySchema _EmbeddedKeyvaluesOffset = new(0xB689D5A1C004AF5C);
 
     public string EmbeddedKeyvalues
     {

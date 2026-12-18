@@ -17,7 +17,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
 {
     public C_OP_ExternalWindForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SamplePositionOffset = new(0xFE6646FBC3F6C534);
+    internal static readonly LazySchema _SamplePositionOffset = new(0xFE6646FBC3F6C534);
     private CPerParticleVecInputImpl? _SamplePositionInstance;
 
     public CPerParticleVecInput SamplePosition
@@ -29,7 +29,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xFE6646FB5F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0xFE6646FB5F596B51);
     private CPerParticleVecInputImpl? _ScaleInstance;
 
     public CPerParticleVecInput Scale
@@ -41,7 +41,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _SampleWindOffset = new(0xFE6646FB3C2A72D1);
+    internal static readonly LazySchema _SampleWindOffset = new(0xFE6646FB3C2A72D1);
 
     public ref bool SampleWind
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return ref _Handle.AsRef<bool>(_SampleWindOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleWaterOffset = new(0xFE6646FB97B80806);
+    internal static readonly LazySchema _SampleWaterOffset = new(0xFE6646FB97B80806);
 
     public ref bool SampleWater
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return ref _Handle.AsRef<bool>(_SampleWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _DampenNearWaterPlaneOffset = new(0xFE6646FB974DA031);
+    internal static readonly LazySchema _DampenNearWaterPlaneOffset = new(0xFE6646FB974DA031);
 
     public ref bool DampenNearWaterPlane
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return ref _Handle.AsRef<bool>(_DampenNearWaterPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleGravityOffset = new(0xFE6646FB805373EF);
+    internal static readonly LazySchema _SampleGravityOffset = new(0xFE6646FB805373EF);
 
     public ref bool SampleGravity
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return ref _Handle.AsRef<bool>(_SampleGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityForceOffset = new(0xFE6646FB2E2EF2C4);
+    internal static readonly LazySchema _GravityForceOffset = new(0xFE6646FB2E2EF2C4);
     private CPerParticleVecInputImpl? _GravityForceInstance;
 
     public CPerParticleVecInput GravityForce
@@ -89,7 +89,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _UseBasicMovementGravityOffset = new(0xFE6646FBC84E3D7B);
+    internal static readonly LazySchema _UseBasicMovementGravityOffset = new(0xFE6646FBC84E3D7B);
 
     public ref bool UseBasicMovementGravity
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return ref _Handle.AsRef<bool>(_UseBasicMovementGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalGravityScaleOffset = new(0xFE6646FBD7EB148E);
+    internal static readonly LazySchema _LocalGravityScaleOffset = new(0xFE6646FBD7EB148E);
     private CPerParticleFloatInputImpl? _LocalGravityScaleInstance;
 
     public CPerParticleFloatInput LocalGravityScale
@@ -110,7 +110,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _LocalBuoyancyScaleOffset = new(0xFE6646FBC6A6171E);
+    internal static readonly LazySchema _LocalBuoyancyScaleOffset = new(0xFE6646FBC6A6171E);
     private CPerParticleFloatInputImpl? _LocalBuoyancyScaleInstance;
 
     public CPerParticleFloatInput LocalBuoyancyScale
@@ -122,7 +122,7 @@ internal partial class C_OP_ExternalWindForceImpl : CParticleFunctionForceImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _BuoyancyForceOffset = new(0xFE6646FBCA7F361E);
+    internal static readonly LazySchema _BuoyancyForceOffset = new(0xFE6646FBCA7F361E);
     private CPerParticleVecInputImpl? _BuoyancyForceInstance;
 
     public CPerParticleVecInput BuoyancyForce

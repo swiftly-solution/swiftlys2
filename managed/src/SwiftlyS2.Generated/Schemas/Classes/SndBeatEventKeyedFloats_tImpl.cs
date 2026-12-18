@@ -17,7 +17,7 @@ internal partial class SndBeatEventKeyedFloats_tImpl : SndBeatEventKeys_tImpl, S
 {
     public SndBeatEventKeyedFloats_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FloatOffset = new(0x6E607A0AEC464F5B);
+    internal static readonly LazySchema _FloatOffset = new(0x6E607A0AEC464F5B);
 
     public ref float Float
     {

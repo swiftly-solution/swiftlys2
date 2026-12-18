@@ -17,7 +17,7 @@ internal partial class CFootAdjustmentInstanceDataImpl : SchemaClass, CFootAdjus
 {
     public CFootAdjustmentInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xB15F962667FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xB15F962667FE9DC4);
     private SchemaUntypedField? _StartTimeInstance;
 
     public SchemaUntypedField StartTime
@@ -29,7 +29,7 @@ internal partial class CFootAdjustmentInstanceDataImpl : SchemaClass, CFootAdjus
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xB15F9626BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0xB15F9626BC5E3BAB);
     private SchemaUntypedField? _DurationInstance;
 
     public SchemaUntypedField Duration
@@ -41,7 +41,7 @@ internal partial class CFootAdjustmentInstanceDataImpl : SchemaClass, CFootAdjus
             return instance;
         }
     }
-    private static readonly LazySchema _StartHeadingWSOffset = new(0xB15F9626B3AA4A4F);
+    internal static readonly LazySchema _StartHeadingWSOffset = new(0xB15F9626B3AA4A4F);
 
     public ref float StartHeadingWS
     {

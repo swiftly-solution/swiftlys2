@@ -17,7 +17,7 @@ internal partial class CFutureVelocityMetricEvaluatorImpl : CMotionMetricEvaluat
 {
     public CFutureVelocityMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0xF0A3A8300DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0xF0A3A8300DC4A68);
 
     public ref float Distance
     {
@@ -26,7 +26,7 @@ internal partial class CFutureVelocityMetricEvaluatorImpl : CMotionMetricEvaluat
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppingDistanceOffset = new(0xF0A3A8324979434);
+    internal static readonly LazySchema _StoppingDistanceOffset = new(0xF0A3A8324979434);
 
     public ref float StoppingDistance
     {
@@ -35,7 +35,7 @@ internal partial class CFutureVelocityMetricEvaluatorImpl : CMotionMetricEvaluat
             return ref _Handle.AsRef<float>(_StoppingDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpeedOffset = new(0xF0A3A839C627845);
+    internal static readonly LazySchema _TargetSpeedOffset = new(0xF0A3A839C627845);
 
     public ref float TargetSpeed
     {
@@ -44,7 +44,7 @@ internal partial class CFutureVelocityMetricEvaluatorImpl : CMotionMetricEvaluat
             return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0xF0A3A831050A633);
+    internal static readonly LazySchema _ModeOffset = new(0xF0A3A831050A633);
 
     public ref VelocityMetricMode Mode
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
 {
     public C_OP_DecayMaintainCountImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticlesToMaintainOffset = new(0x168E27F3537AE378);
+    internal static readonly LazySchema _ParticlesToMaintainOffset = new(0x168E27F3537AE378);
 
     public ref int ParticlesToMaintain
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             return ref _Handle.AsRef<int>(_ParticlesToMaintainOffset.Value);
         }
     }
-    private static readonly LazySchema _DecayDelayOffset = new(0x168E27F38D6DD836);
+    internal static readonly LazySchema _DecayDelayOffset = new(0x168E27F38D6DD836);
 
     public ref float DecayDelay
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             return ref _Handle.AsRef<float>(_DecayDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotControlPointOffset = new(0x168E27F3192638EC);
+    internal static readonly LazySchema _SnapshotControlPointOffset = new(0x168E27F3192638EC);
 
     public ref int SnapshotControlPoint
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             return ref _Handle.AsRef<int>(_SnapshotControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StrSnapshotSubsetOffset = new(0x168E27F3BD8A8E5E);
+    internal static readonly LazySchema _StrSnapshotSubsetOffset = new(0x168E27F3BD8A8E5E);
 
     public string StrSnapshotSubset
     {
@@ -57,7 +57,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LifespanDecayOffset = new(0x168E27F39642CC6B);
+    internal static readonly LazySchema _LifespanDecayOffset = new(0x168E27F39642CC6B);
 
     public ref bool LifespanDecay
     {
@@ -66,7 +66,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             return ref _Handle.AsRef<bool>(_LifespanDecayOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x168E27F3B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x168E27F3B731A42F);
     private CParticleCollectionFloatInputImpl? _ScaleInstance;
 
     public CParticleCollectionFloatInput Scale
@@ -78,7 +78,7 @@ internal partial class C_OP_DecayMaintainCountImpl : CParticleFunctionOperatorIm
             return instance;
         }
     }
-    private static readonly LazySchema _KillNewestOffset = new(0x168E27F3B8EA2EC7);
+    internal static readonly LazySchema _KillNewestOffset = new(0x168E27F3B8EA2EC7);
 
     public ref bool KillNewest
     {

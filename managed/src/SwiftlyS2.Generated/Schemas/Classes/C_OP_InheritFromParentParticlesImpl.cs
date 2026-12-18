@@ -17,7 +17,7 @@ internal partial class C_OP_InheritFromParentParticlesImpl : CParticleFunctionOp
 {
     public C_OP_InheritFromParentParticlesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x4310722BB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x4310722BB731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_InheritFromParentParticlesImpl : CParticleFunctionOp
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x4310722BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4310722BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_OP_InheritFromParentParticlesImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0x4310722B2359F182);
+    internal static readonly LazySchema _IncrementOffset = new(0x4310722B2359F182);
 
     public ref int Increment
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_InheritFromParentParticlesImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomDistributionOffset = new(0x4310722B830F6B38);
+    internal static readonly LazySchema _RandomDistributionOffset = new(0x4310722B830F6B38);
 
     public ref bool RandomDistribution
     {

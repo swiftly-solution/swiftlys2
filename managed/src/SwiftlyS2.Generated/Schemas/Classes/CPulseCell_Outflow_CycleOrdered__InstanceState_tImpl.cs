@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_CycleOrdered__InstanceState_tImpl : Sc
 {
     public CPulseCell_Outflow_CycleOrdered__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextIndexOffset = new(0xB3EBE505EFEC0D98);
+    internal static readonly LazySchema _NextIndexOffset = new(0xB3EBE505EFEC0D98);
 
     public ref int NextIndex
     {

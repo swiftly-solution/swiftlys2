@@ -17,7 +17,7 @@ internal partial class CLightRigSpotLightImpl : CLightRigLightImpl, CLightRigSpo
 {
     public CLightRigSpotLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OuterConeAngleOffset = new(0xED61EB6490EF9464);
+    internal static readonly LazySchema _OuterConeAngleOffset = new(0xED61EB6490EF9464);
 
     public ref float OuterConeAngle
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigSpotLightImpl : CLightRigLightImpl, CLightRigSpo
             return ref _Handle.AsRef<float>(_OuterConeAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerConeAngleOffset = new(0xED61EB6416875B1D);
+    internal static readonly LazySchema _InnerConeAngleOffset = new(0xED61EB6416875B1D);
 
     public ref float InnerConeAngle
     {
@@ -35,7 +35,7 @@ internal partial class CLightRigSpotLightImpl : CLightRigLightImpl, CLightRigSpo
             return ref _Handle.AsRef<float>(_InnerConeAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _CastShadowsOffset = new(0xED61EB6436113167);
+    internal static readonly LazySchema _CastShadowsOffset = new(0xED61EB6436113167);
 
     public ref bool CastShadows
     {

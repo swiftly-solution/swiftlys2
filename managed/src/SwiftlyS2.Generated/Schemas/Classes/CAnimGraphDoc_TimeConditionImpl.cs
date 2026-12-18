@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TimeConditionImpl : CAnimGraphDoc_Condition
 {
     public CAnimGraphDoc_TimeConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparisonOpOffset = new(0x9885C02CBC2AB253);
+    internal static readonly LazySchema _ComparisonOpOffset = new(0x9885C02CBC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_TimeConditionImpl : CAnimGraphDoc_Condition
             return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonStringOffset = new(0x9885C02C0AAA1B85);
+    internal static readonly LazySchema _ComparisonStringOffset = new(0x9885C02C0AAA1B85);
 
     public string ComparisonString
     {

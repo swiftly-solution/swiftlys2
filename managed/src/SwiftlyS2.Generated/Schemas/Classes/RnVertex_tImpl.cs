@@ -17,7 +17,7 @@ internal partial class RnVertex_tImpl : SchemaClass, RnVertex_t
 {
     public RnVertex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EdgeOffset = new(0xA2F56A80E2949FC8);
+    internal static readonly LazySchema _EdgeOffset = new(0xA2F56A80E2949FC8);
 
     public ref byte Edge
     {

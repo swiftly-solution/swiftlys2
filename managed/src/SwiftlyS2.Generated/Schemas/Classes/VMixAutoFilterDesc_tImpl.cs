@@ -17,7 +17,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
 {
     public VMixAutoFilterDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnvelopeAmountOffset = new(0xCE0A02A0EB3F257);
+    internal static readonly LazySchema _EnvelopeAmountOffset = new(0xCE0A02A0EB3F257);
 
     public ref float EnvelopeAmount
     {
@@ -26,7 +26,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_EnvelopeAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTimeMSOffset = new(0xCE0A02AD4A28216);
+    internal static readonly LazySchema _AttackTimeMSOffset = new(0xCE0A02AD4A28216);
 
     public ref float AttackTimeMS
     {
@@ -35,7 +35,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_AttackTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeMSOffset = new(0xCE0A02AEBB62791);
+    internal static readonly LazySchema _ReleaseTimeMSOffset = new(0xCE0A02AEBB62791);
 
     public ref float ReleaseTimeMS
     {
@@ -44,7 +44,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_ReleaseTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0xCE0A02A634A7917);
+    internal static readonly LazySchema _FilterOffset = new(0xCE0A02A634A7917);
     private VMixFilterDesc_tImpl? _FilterInstance;
 
     public VMixFilterDesc_t Filter
@@ -56,7 +56,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return instance;
         }
     }
-    private static readonly LazySchema _LFOAmountOffset = new(0xCE0A02ACA44783A);
+    internal static readonly LazySchema _LFOAmountOffset = new(0xCE0A02ACA44783A);
 
     public ref float LFOAmount
     {
@@ -65,7 +65,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_LFOAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _LFORateOffset = new(0xCE0A02A6E717CE4);
+    internal static readonly LazySchema _LFORateOffset = new(0xCE0A02A6E717CE4);
 
     public ref float LFORate
     {
@@ -74,7 +74,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_LFORateOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseOffset = new(0xCE0A02A3C22A9CA);
+    internal static readonly LazySchema _PhaseOffset = new(0xCE0A02A3C22A9CA);
 
     public ref float Phase
     {
@@ -83,7 +83,7 @@ internal partial class VMixAutoFilterDesc_tImpl : SchemaClass, VMixAutoFilterDes
             return ref _Handle.AsRef<float>(_PhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _LFOShapeOffset = new(0xCE0A02AD7FB3149);
+    internal static readonly LazySchema _LFOShapeOffset = new(0xCE0A02AD7FB3149);
 
     public ref VMixLFOShape_t LFOShape
     {

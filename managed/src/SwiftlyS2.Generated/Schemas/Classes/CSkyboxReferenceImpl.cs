@@ -17,7 +17,7 @@ internal partial class CSkyboxReferenceImpl : CBaseEntityImpl, CSkyboxReference
 {
     public CSkyboxReferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldGroupIdOffset = new(0x98809790BECFAC7);
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x98809790BECFAC7);
 
     public ref uint WorldGroupId
     {
@@ -26,7 +26,7 @@ internal partial class CSkyboxReferenceImpl : CBaseEntityImpl, CSkyboxReference
             return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyCameraOffset = new(0x988097906BB5B33);
+    internal static readonly LazySchema _SkyCameraOffset = new(0x988097906BB5B33);
 
     public ref CHandle<CSkyCamera> SkyCamera
     {

@@ -17,7 +17,7 @@ internal partial class CTestPulseIO__EntityHandleIntArgs_tImpl : SchemaClass, CT
 {
     public CTestPulseIO__EntityHandleIntArgs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HandleAOffset = new(0x662939E5C52D76D6);
+    internal static readonly LazySchema _HandleAOffset = new(0x662939E5C52D76D6);
 
     public ref CHandle<CEntityInstance> HandleA
     {
@@ -26,7 +26,7 @@ internal partial class CTestPulseIO__EntityHandleIntArgs_tImpl : SchemaClass, CT
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_HandleAOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueBOffset = new(0x662939E50346FF18);
+    internal static readonly LazySchema _ValueBOffset = new(0x662939E50346FF18);
 
     public ref int ValueB
     {

@@ -17,7 +17,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
 {
     public CSeqAutoLayerFlagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PostOffset = new(0x9E41A1515698A5A7);
+    internal static readonly LazySchema _PostOffset = new(0x9E41A1515698A5A7);
 
     public ref bool Post
     {
@@ -26,7 +26,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_PostOffset.Value);
         }
     }
-    private static readonly LazySchema _SplineOffset = new(0x9E41A1512F9204DC);
+    internal static readonly LazySchema _SplineOffset = new(0x9E41A1512F9204DC);
 
     public ref bool Spline
     {
@@ -35,7 +35,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_SplineOffset.Value);
         }
     }
-    private static readonly LazySchema _XFadeOffset = new(0x9E41A1511DEAA5A9);
+    internal static readonly LazySchema _XFadeOffset = new(0x9E41A1511DEAA5A9);
 
     public ref bool XFade
     {
@@ -44,7 +44,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_XFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoBlendOffset = new(0x9E41A15180E307E1);
+    internal static readonly LazySchema _NoBlendOffset = new(0x9E41A15180E307E1);
 
     public ref bool NoBlend
     {
@@ -53,7 +53,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_NoBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalOffset = new(0x9E41A15130D5CDE8);
+    internal static readonly LazySchema _LocalOffset = new(0x9E41A15130D5CDE8);
 
     public ref bool Local
     {
@@ -62,7 +62,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_LocalOffset.Value);
         }
     }
-    private static readonly LazySchema _PoseOffset = new(0x9E41A15145988AE4);
+    internal static readonly LazySchema _PoseOffset = new(0x9E41A15145988AE4);
 
     public ref bool Pose
     {
@@ -71,7 +71,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_PoseOffset.Value);
         }
     }
-    private static readonly LazySchema _FetchFrameOffset = new(0x9E41A15118941788);
+    internal static readonly LazySchema _FetchFrameOffset = new(0x9E41A15118941788);
 
     public ref bool FetchFrame
     {
@@ -80,7 +80,7 @@ internal partial class CSeqAutoLayerFlagImpl : SchemaClass, CSeqAutoLayerFlag
             return ref _Handle.AsRef<bool>(_FetchFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _SubtractOffset = new(0x9E41A1514F203AC1);
+    internal static readonly LazySchema _SubtractOffset = new(0x9E41A1514F203AC1);
 
     public ref bool Subtract
     {

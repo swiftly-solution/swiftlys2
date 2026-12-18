@@ -17,7 +17,7 @@ internal partial class RnCompoundDesc_tImpl : RnShapeDesc_tImpl, RnCompoundDesc_
 {
     public RnCompoundDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CompoundOffset = new(0x406628122A63725C);
+    internal static readonly LazySchema _CompoundOffset = new(0x406628122A63725C);
     private RnCompound_tImpl? _CompoundInstance;
 
     public RnCompound_t Compound

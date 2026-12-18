@@ -17,7 +17,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
 {
     public EventClientPreOutput_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0xB79CB11BF928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0xB79CB11BF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
             return instance;
         }
     }
-    private static readonly LazySchema _RenderTimeOffset = new(0xB79CB11B3C2AE65A);
+    internal static readonly LazySchema _RenderTimeOffset = new(0xB79CB11B3C2AE65A);
 
     public ref double RenderTime
     {
@@ -38,7 +38,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
             return ref _Handle.AsRef<double>(_RenderTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeOffset = new(0xB79CB11BF2FB2D81);
+    internal static readonly LazySchema _RenderFrameTimeOffset = new(0xB79CB11BF2FB2D81);
 
     public ref double RenderFrameTime
     {
@@ -47,7 +47,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
             return ref _Handle.AsRef<double>(_RenderFrameTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0xB79CB11B735692FF);
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0xB79CB11B735692FF);
 
     public ref double RenderFrameTimeUnbounded
     {
@@ -56,7 +56,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
             return ref _Handle.AsRef<double>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0xB79CB11B1168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0xB79CB11B1168EC02);
 
     public ref float RealTime
     {
@@ -65,7 +65,7 @@ internal partial class EventClientPreOutput_tImpl : SchemaClass, EventClientPreO
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderOnlyOffset = new(0xB79CB11BE274559F);
+    internal static readonly LazySchema _RenderOnlyOffset = new(0xB79CB11BE274559F);
 
     public ref bool RenderOnly
     {

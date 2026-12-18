@@ -17,7 +17,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
 {
     public CColorCorrectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeInDurationOffset = new(0x86645E1101B5EB8E);
+    internal static readonly LazySchema _FadeInDurationOffset = new(0x86645E1101B5EB8E);
 
     public ref float FadeInDuration
     {
@@ -26,7 +26,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_FadeInDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutDurationOffset = new(0x86645E11543512CF);
+    internal static readonly LazySchema _FadeOutDurationOffset = new(0x86645E11543512CF);
 
     public ref float FadeOutDuration
     {
@@ -35,7 +35,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_FadeOutDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeInWeightOffset = new(0x86645E11E12AF000);
+    internal static readonly LazySchema _StartFadeInWeightOffset = new(0x86645E11E12AF000);
 
     public ref float StartFadeInWeight
     {
@@ -44,7 +44,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_StartFadeInWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeOutWeightOffset = new(0x86645E118757D4F9);
+    internal static readonly LazySchema _StartFadeOutWeightOffset = new(0x86645E118757D4F9);
 
     public ref float StartFadeOutWeight
     {
@@ -53,7 +53,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_StartFadeOutWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeStartFadeInOffset = new(0x86645E1175A6B4B7);
+    internal static readonly LazySchema _TimeStartFadeInOffset = new(0x86645E1175A6B4B7);
     private GameTime_tImpl? _TimeStartFadeInInstance;
 
     public GameTime_t TimeStartFadeIn
@@ -65,7 +65,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return instance;
         }
     }
-    private static readonly LazySchema _TimeStartFadeOutOffset = new(0x86645E118028C93C);
+    internal static readonly LazySchema _TimeStartFadeOutOffset = new(0x86645E118028C93C);
     private GameTime_tImpl? _TimeStartFadeOutInstance;
 
     public GameTime_t TimeStartFadeOut
@@ -77,7 +77,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return instance;
         }
     }
-    private static readonly LazySchema _MaxWeightOffset = new(0x86645E1155F00F23);
+    internal static readonly LazySchema _MaxWeightOffset = new(0x86645E1155F00F23);
 
     public ref float MaxWeight
     {
@@ -86,7 +86,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_MaxWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x86645E1161ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x86645E1161ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -95,7 +95,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x86645E116154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x86645E116154EB7E);
 
     public ref bool Enabled
     {
@@ -104,7 +104,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0x86645E115AFF9193);
+    internal static readonly LazySchema _MasterOffset = new(0x86645E115AFF9193);
 
     public ref bool Master
     {
@@ -113,7 +113,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<bool>(_MasterOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientSideOffset = new(0x86645E116B28362D);
+    internal static readonly LazySchema _ClientSideOffset = new(0x86645E116B28362D);
 
     public ref bool ClientSide
     {
@@ -122,7 +122,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<bool>(_ClientSideOffset.Value);
         }
     }
-    private static readonly LazySchema _ExclusiveOffset = new(0x86645E11D84BE6BB);
+    internal static readonly LazySchema _ExclusiveOffset = new(0x86645E11D84BE6BB);
 
     public ref bool Exclusive
     {
@@ -131,7 +131,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<bool>(_ExclusiveOffset.Value);
         }
     }
-    private static readonly LazySchema _MinFalloffOffset = new(0x86645E116628F1F3);
+    internal static readonly LazySchema _MinFalloffOffset = new(0x86645E116628F1F3);
 
     public ref float MinFalloff
     {
@@ -140,7 +140,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_MinFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFalloffOffset = new(0x86645E118837D7E1);
+    internal static readonly LazySchema _MaxFalloffOffset = new(0x86645E118837D7E1);
 
     public ref float MaxFalloff
     {
@@ -149,7 +149,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_MaxFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _CurWeightOffset = new(0x86645E112EA7ED7F);
+    internal static readonly LazySchema _CurWeightOffset = new(0x86645E112EA7ED7F);
 
     public ref float CurWeight
     {
@@ -158,7 +158,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             return ref _Handle.AsRef<float>(_CurWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _NetlookupFilenameOffset = new(0x86645E11543AB1EB);
+    internal static readonly LazySchema _NetlookupFilenameOffset = new(0x86645E11543AB1EB);
 
     public string NetlookupFilename
     {
@@ -171,7 +171,7 @@ internal partial class CColorCorrectionImpl : CBaseEntityImpl, CColorCorrection
             Schema.SetFixedString(_Handle, _NetlookupFilenameOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _LookupFilenameOffset = new(0x86645E112611A2C6);
+    internal static readonly LazySchema _LookupFilenameOffset = new(0x86645E112611A2C6);
 
     public string LookupFilename
     {

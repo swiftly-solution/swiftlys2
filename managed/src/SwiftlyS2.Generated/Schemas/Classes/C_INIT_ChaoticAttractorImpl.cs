@@ -17,7 +17,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
 {
     public C_INIT_ChaoticAttractorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AParmOffset = new(0x31993BA100370330);
+    internal static readonly LazySchema _AParmOffset = new(0x31993BA100370330);
 
     public ref float AParm
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_AParmOffset.Value);
         }
     }
-    private static readonly LazySchema _BParmOffset = new(0x31993BA13711CFD5);
+    internal static readonly LazySchema _BParmOffset = new(0x31993BA13711CFD5);
 
     public ref float BParm
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_BParmOffset.Value);
         }
     }
-    private static readonly LazySchema _CParmOffset = new(0x31993BA14C9F79E6);
+    internal static readonly LazySchema _CParmOffset = new(0x31993BA14C9F79E6);
 
     public ref float CParm
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_CParmOffset.Value);
         }
     }
-    private static readonly LazySchema _DParmOffset = new(0x31993BA175D11173);
+    internal static readonly LazySchema _DParmOffset = new(0x31993BA175D11173);
 
     public ref float DParm
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_DParmOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x31993BA1B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x31993BA1B731A42F);
 
     public ref float Scale
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedMinOffset = new(0x31993BA1B52776BE);
+    internal static readonly LazySchema _SpeedMinOffset = new(0x31993BA1B52776BE);
 
     public ref float SpeedMin
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_SpeedMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedMaxOffset = new(0x31993BA1C7140B5C);
+    internal static readonly LazySchema _SpeedMaxOffset = new(0x31993BA1C7140B5C);
 
     public ref float SpeedMax
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<float>(_SpeedMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseCPOffset = new(0x31993BA1959440C7);
+    internal static readonly LazySchema _BaseCPOffset = new(0x31993BA1959440C7);
 
     public ref int BaseCP
     {
@@ -89,7 +89,7 @@ internal partial class C_INIT_ChaoticAttractorImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<int>(_BaseCPOffset.Value);
         }
     }
-    private static readonly LazySchema _UniformSpeedOffset = new(0x31993BA117685F4E);
+    internal static readonly LazySchema _UniformSpeedOffset = new(0x31993BA117685F4E);
 
     public ref bool UniformSpeed
     {

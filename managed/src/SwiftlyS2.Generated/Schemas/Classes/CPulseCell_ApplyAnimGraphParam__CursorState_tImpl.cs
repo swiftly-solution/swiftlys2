@@ -17,7 +17,7 @@ internal partial class CPulseCell_ApplyAnimGraphParam__CursorState_tImpl : Schem
 {
     public CPulseCell_ApplyAnimGraphParam__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x4872527825B27FD0);
+    internal static readonly LazySchema _EntityOffset = new(0x4872527825B27FD0);
 
     public ref CHandle<CBaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_ApplyAnimGraphParam__CursorState_tImpl : Schem
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x487252782F4AD498);
+    internal static readonly LazySchema _ParamNameOffset = new(0x487252782F4AD498);
 
     public string ParamName
     {
@@ -39,7 +39,7 @@ internal partial class CPulseCell_ApplyAnimGraphParam__CursorState_tImpl : Schem
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ApplyToExternalGraphsOffset = new(0x48725278311DECEC);
+    internal static readonly LazySchema _ApplyToExternalGraphsOffset = new(0x48725278311DECEC);
 
     public ref bool ApplyToExternalGraphs
     {

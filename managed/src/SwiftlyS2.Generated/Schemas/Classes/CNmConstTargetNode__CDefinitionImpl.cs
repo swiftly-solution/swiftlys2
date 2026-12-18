@@ -17,7 +17,7 @@ internal partial class CNmConstTargetNode__CDefinitionImpl : CNmTargetValueNode_
 {
     public CNmConstTargetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xC54E1DF56B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xC54E1DF56B99AEEA);
     private CNmTargetImpl? _ValueInstance;
 
     public CNmTarget Value

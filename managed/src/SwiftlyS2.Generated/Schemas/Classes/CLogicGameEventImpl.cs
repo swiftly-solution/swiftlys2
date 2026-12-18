@@ -17,7 +17,7 @@ internal partial class CLogicGameEventImpl : CLogicalEntityImpl, CLogicGameEvent
 {
     public CLogicGameEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventNameOffset = new(0xBED9751E78114A54);
+    internal static readonly LazySchema _EventNameOffset = new(0xBED9751E78114A54);
 
     public string EventName
     {

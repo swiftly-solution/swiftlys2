@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestEnumsImpl : CPulseCell_BaseValueImpl, CPul
 {
     public CPulseCell_TestEnumsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReferenceColorOffset = new(0x71C13026A67948D1);
+    internal static readonly LazySchema _ReferenceColorOffset = new(0x71C13026A67948D1);
 
     public ref PulseTestEnumColor_t ReferenceColor
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_TestEnumsImpl : CPulseCell_BaseValueImpl, CPul
             return ref _Handle.AsRef<PulseTestEnumColor_t>(_ReferenceColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferenceFlagsOffset = new(0x71C130266FC8A7E9);
+    internal static readonly LazySchema _ReferenceFlagsOffset = new(0x71C130266FC8A7E9);
 
     public ref PulseTestEnumFlags_t ReferenceFlags
     {

@@ -17,7 +17,7 @@ internal partial class CMixControlInputImpl : CMixPropertyBaseImpl, CMixControlI
 {
     public CMixControlInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x3FB297F7700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x3FB297F7700AB429);
 
     public ref float DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CMixControlInputImpl : CMixPropertyBaseImpl, CMixControlI
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRangeOffset = new(0x3FB297F77B259A36);
+    internal static readonly LazySchema _MinRangeOffset = new(0x3FB297F77B259A36);
 
     public ref float MinRange
     {
@@ -35,7 +35,7 @@ internal partial class CMixControlInputImpl : CMixPropertyBaseImpl, CMixControlI
             return ref _Handle.AsRef<float>(_MinRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRangeOffset = new(0x3FB297F7D163BBBC);
+    internal static readonly LazySchema _MaxRangeOffset = new(0x3FB297F7D163BBBC);
 
     public ref float MaxRange
     {
@@ -44,7 +44,7 @@ internal partial class CMixControlInputImpl : CMixPropertyBaseImpl, CMixControlI
             return ref _Handle.AsRef<float>(_MaxRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseDecibelsOffset = new(0x3FB297F7C00AFAFF);
+    internal static readonly LazySchema _UseDecibelsOffset = new(0x3FB297F7C00AFAFF);
 
     public ref bool UseDecibels
     {

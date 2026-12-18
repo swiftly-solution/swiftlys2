@@ -17,7 +17,7 @@ internal partial class CVectorQuantizerImpl : SchemaClass, CVectorQuantizer
 {
     public CVectorQuantizerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CentroidVectorsOffset = new(0x9E79F13089538103);
+    internal static readonly LazySchema _CentroidVectorsOffset = new(0x9E79F13089538103);
 
     public ref CUtlVector<float> CentroidVectors
     {
@@ -26,7 +26,7 @@ internal partial class CVectorQuantizerImpl : SchemaClass, CVectorQuantizer
             return ref _Handle.AsRef<CUtlVector<float>>(_CentroidVectorsOffset.Value);
         }
     }
-    private static readonly LazySchema _CentroidsOffset = new(0x9E79F13064667B2E);
+    internal static readonly LazySchema _CentroidsOffset = new(0x9E79F13064667B2E);
 
     public ref int Centroids
     {
@@ -35,7 +35,7 @@ internal partial class CVectorQuantizerImpl : SchemaClass, CVectorQuantizer
             return ref _Handle.AsRef<int>(_CentroidsOffset.Value);
         }
     }
-    private static readonly LazySchema _DimensionsOffset = new(0x9E79F1302D8795AC);
+    internal static readonly LazySchema _DimensionsOffset = new(0x9E79F1302D8795AC);
 
     public ref int Dimensions
     {

@@ -17,7 +17,7 @@ internal partial class CAnimationGraphVisualizerAxisImpl : CAnimationGraphVisual
 {
     public CAnimationGraphVisualizerAxisImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XWsTransformOffset = new(0xB0A274E9AE1478FF);
+    internal static readonly LazySchema _XWsTransformOffset = new(0xB0A274E9AE1478FF);
 
     public ref CTransform XWsTransform
     {
@@ -26,7 +26,7 @@ internal partial class CAnimationGraphVisualizerAxisImpl : CAnimationGraphVisual
             return ref _Handle.AsRef<CTransform>(_XWsTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisSizeOffset = new(0xB0A274E9224B2A23);
+    internal static readonly LazySchema _AxisSizeOffset = new(0xB0A274E9224B2A23);
 
     public ref float AxisSize
     {

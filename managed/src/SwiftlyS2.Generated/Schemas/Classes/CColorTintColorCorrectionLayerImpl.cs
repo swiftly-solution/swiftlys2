@@ -17,7 +17,7 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
 {
     public CColorTintColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TintColorROffset = new(0x27F517C436ED864F);
+    internal static readonly LazySchema _TintColorROffset = new(0x27F517C436ED864F);
 
     public ref int TintColorR
     {
@@ -26,7 +26,7 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
             return ref _Handle.AsRef<int>(_TintColorROffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorGOffset = new(0x27F517C421ED6540);
+    internal static readonly LazySchema _TintColorGOffset = new(0x27F517C421ED6540);
 
     public ref int TintColorG
     {
@@ -35,7 +35,7 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
             return ref _Handle.AsRef<int>(_TintColorGOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorBOffset = new(0x27F517C426ED6D1F);
+    internal static readonly LazySchema _TintColorBOffset = new(0x27F517C426ED6D1F);
 
     public ref int TintColorB
     {
@@ -44,7 +44,7 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
             return ref _Handle.AsRef<int>(_TintColorBOffset.Value);
         }
     }
-    private static readonly LazySchema _StrengthOffset = new(0x27F517C4AA98CF34);
+    internal static readonly LazySchema _StrengthOffset = new(0x27F517C4AA98CF34);
 
     public ref int Strength
     {
@@ -53,7 +53,7 @@ internal partial class CColorTintColorCorrectionLayerImpl : CColorCorrectionLaye
             return ref _Handle.AsRef<int>(_StrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _PreserveLuminosityOffset = new(0x27F517C4D25D30C0);
+    internal static readonly LazySchema _PreserveLuminosityOffset = new(0x27F517C4D25D30C0);
 
     public ref bool PreserveLuminosity
     {

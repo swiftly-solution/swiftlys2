@@ -17,7 +17,7 @@ internal partial class CSlowDownOnSlopesUpdateNodeImpl : CUnaryUpdateNodeImpl, C
 {
     public CSlowDownOnSlopesUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SlowDownStrengthOffset = new(0x196FB4938D85E247);
+    internal static readonly LazySchema _SlowDownStrengthOffset = new(0x196FB4938D85E247);
 
     public ref float SlowDownStrength
     {

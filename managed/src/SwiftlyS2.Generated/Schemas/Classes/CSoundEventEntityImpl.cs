@@ -17,7 +17,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
 {
     public CSoundEventEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartOnSpawnOffset = new(0x85BC270CDB2E6401);
+    internal static readonly LazySchema _StartOnSpawnOffset = new(0x85BC270CDB2E6401);
 
     public ref bool StartOnSpawn
     {
@@ -26,7 +26,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<bool>(_StartOnSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _ToLocalPlayerOffset = new(0x85BC270CE46A0E6E);
+    internal static readonly LazySchema _ToLocalPlayerOffset = new(0x85BC270CE46A0E6E);
 
     public ref bool ToLocalPlayer
     {
@@ -35,7 +35,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<bool>(_ToLocalPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _StopOnNewOffset = new(0x85BC270C87CBD5EE);
+    internal static readonly LazySchema _StopOnNewOffset = new(0x85BC270C87CBD5EE);
 
     public ref bool StopOnNew
     {
@@ -44,7 +44,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<bool>(_StopOnNewOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveRestoreOffset = new(0x85BC270C329D644A);
+    internal static readonly LazySchema _SaveRestoreOffset = new(0x85BC270C329D644A);
 
     public ref bool SaveRestore
     {
@@ -53,7 +53,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<bool>(_SaveRestoreOffset.Value);
         }
     }
-    private static readonly LazySchema _SavedIsPlayingOffset = new(0x85BC270CE283DF5A);
+    internal static readonly LazySchema _SavedIsPlayingOffset = new(0x85BC270CE283DF5A);
 
     public ref bool SavedIsPlaying
     {
@@ -62,7 +62,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<bool>(_SavedIsPlayingOffset.Value);
         }
     }
-    private static readonly LazySchema _SavedElapsedTimeOffset = new(0x85BC270C581DEF93);
+    internal static readonly LazySchema _SavedElapsedTimeOffset = new(0x85BC270C581DEF93);
 
     public ref float SavedElapsedTime
     {
@@ -71,7 +71,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<float>(_SavedElapsedTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceEntityNameOffset = new(0x85BC270C6C1387C0);
+    internal static readonly LazySchema _SourceEntityNameOffset = new(0x85BC270C6C1387C0);
 
     public string SourceEntityName
     {
@@ -84,7 +84,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             Schema.SetString(_Handle, _SourceEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x85BC270C667A37F3);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x85BC270C667A37F3);
 
     public string AttachmentName
     {
@@ -97,7 +97,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             Schema.SetString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnGUIDChangedOffset = new(0x85BC270C2173B7A3);
+    internal static readonly LazySchema _OnGUIDChangedOffset = new(0x85BC270C2173B7A3);
     private SchemaUntypedField? _OnGUIDChangedInstance;
 
     public SchemaUntypedField OnGUIDChanged
@@ -109,7 +109,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return instance;
         }
     }
-    private static readonly LazySchema _OnSoundFinishedOffset = new(0x85BC270C35E97239);
+    internal static readonly LazySchema _OnSoundFinishedOffset = new(0x85BC270C35E97239);
 
     public ref CEntityIOOutput OnSoundFinished
     {
@@ -118,7 +118,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSoundFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientCullRadiusOffset = new(0x85BC270CEC099542);
+    internal static readonly LazySchema _ClientCullRadiusOffset = new(0x85BC270CEC099542);
 
     public ref float ClientCullRadius
     {
@@ -127,7 +127,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<float>(_ClientCullRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundNameOffset = new(0x85BC270CB17EB157);
+    internal static readonly LazySchema _SoundNameOffset = new(0x85BC270CB17EB157);
 
     public string SoundName
     {
@@ -140,7 +140,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             Schema.SetString(_Handle, _SoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SourceOffset = new(0x85BC270C33D3CD82);
+    internal static readonly LazySchema _SourceOffset = new(0x85BC270C33D3CD82);
 
     public ref CHandle<CEntityInstance> Source
     {
@@ -149,7 +149,7 @@ internal partial class CSoundEventEntityImpl : CBaseEntityImpl, CSoundEventEntit
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_SourceOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityIndexSelectionOffset = new(0x85BC270CD23B423C);
+    internal static readonly LazySchema _EntityIndexSelectionOffset = new(0x85BC270CD23B423C);
 
     public ref int EntityIndexSelection
     {

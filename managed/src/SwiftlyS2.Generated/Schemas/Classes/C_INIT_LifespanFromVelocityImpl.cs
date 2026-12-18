@@ -17,7 +17,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
 {
     public C_INIT_LifespanFromVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentScaleOffset = new(0x50DB3853B17954E2);
+    internal static readonly LazySchema _ComponentScaleOffset = new(0x50DB3853B17954E2);
 
     public ref Vector ComponentScale
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_ComponentScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceOffsetOffset = new(0x50DB38537EF6C397);
+    internal static readonly LazySchema _TraceOffsetOffset = new(0x50DB38537EF6C397);
 
     public ref float TraceOffset
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<float>(_TraceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x50DB3853543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x50DB3853543C3798);
 
     public ref float MaxTraceLength
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceToleranceOffset = new(0x50DB38538AA4F663);
+    internal static readonly LazySchema _TraceToleranceOffset = new(0x50DB38538AA4F663);
 
     public ref float TraceTolerance
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<float>(_TraceToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxPlanesOffset = new(0x50DB3853ADB06362);
+    internal static readonly LazySchema _MaxPlanesOffset = new(0x50DB3853ADB06362);
 
     public ref int MaxPlanes
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<int>(_MaxPlanesOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x50DB3853D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x50DB3853D58A3195);
 
     public string CollisionGroupName
     {
@@ -75,7 +75,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x50DB3853BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x50DB3853BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -84,7 +84,7 @@ internal partial class C_INIT_LifespanFromVelocityImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0x50DB3853EB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0x50DB3853EB8D4646);
 
     public ref bool IncludeWater
     {

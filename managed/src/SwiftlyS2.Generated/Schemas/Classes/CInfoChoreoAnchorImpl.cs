@@ -17,7 +17,7 @@ internal partial class CInfoChoreoAnchorImpl : CPointEntityImpl, CInfoChoreoAnch
 {
     public CInfoChoreoAnchorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetEntriesOffset = new(0x603945D10AC6A8B8);
+    internal static readonly LazySchema _TargetEntriesOffset = new(0x603945D10AC6A8B8);
 
     public ref CUtlVector<CInfoChoreoAnchorPosition> TargetEntries
     {
@@ -26,7 +26,7 @@ internal partial class CInfoChoreoAnchorImpl : CPointEntityImpl, CInfoChoreoAnch
             return ref _Handle.AsRef<CUtlVector<CInfoChoreoAnchorPosition>>(_TargetEntriesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetWarpsOffset = new(0x603945D185A293FF);
+    internal static readonly LazySchema _TargetWarpsOffset = new(0x603945D185A293FF);
 
     public ref CUtlVector<CInfoChoreoAnchorPosition> TargetWarps
     {

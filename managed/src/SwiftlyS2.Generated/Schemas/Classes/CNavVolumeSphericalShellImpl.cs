@@ -17,7 +17,7 @@ internal partial class CNavVolumeSphericalShellImpl : CNavVolumeSphereImpl, CNav
 {
     public CNavVolumeSphericalShellImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusInnerOffset = new(0x8AC7FC7A5D85234F);
+    internal static readonly LazySchema _RadiusInnerOffset = new(0x8AC7FC7A5D85234F);
 
     public ref float RadiusInner
     {

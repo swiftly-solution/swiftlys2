@@ -17,7 +17,7 @@ internal partial class CGeneralSpinImpl : CParticleFunctionOperatorImpl, CGenera
 {
     public CGeneralSpinImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpinRateDegreesOffset = new(0xFC0422E2BF9AC820);
+    internal static readonly LazySchema _SpinRateDegreesOffset = new(0xFC0422E2BF9AC820);
 
     public ref int SpinRateDegrees
     {
@@ -26,7 +26,7 @@ internal partial class CGeneralSpinImpl : CParticleFunctionOperatorImpl, CGenera
             return ref _Handle.AsRef<int>(_SpinRateDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinRateMinDegreesOffset = new(0xFC0422E2F3639852);
+    internal static readonly LazySchema _SpinRateMinDegreesOffset = new(0xFC0422E2F3639852);
 
     public ref int SpinRateMinDegrees
     {
@@ -35,7 +35,7 @@ internal partial class CGeneralSpinImpl : CParticleFunctionOperatorImpl, CGenera
             return ref _Handle.AsRef<int>(_SpinRateMinDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinRateStopTimeOffset = new(0xFC0422E28365AFDE);
+    internal static readonly LazySchema _SpinRateStopTimeOffset = new(0xFC0422E28365AFDE);
 
     public ref float SpinRateStopTime
     {

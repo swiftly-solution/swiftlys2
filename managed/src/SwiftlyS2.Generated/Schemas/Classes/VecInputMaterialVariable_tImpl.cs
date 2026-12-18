@@ -17,7 +17,7 @@ internal partial class VecInputMaterialVariable_tImpl : SchemaClass, VecInputMat
 {
     public VecInputMaterialVariable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrVariableOffset = new(0x3A84C75DA52C3390);
+    internal static readonly LazySchema _StrVariableOffset = new(0x3A84C75DA52C3390);
 
     public string StrVariable
     {
@@ -30,7 +30,7 @@ internal partial class VecInputMaterialVariable_tImpl : SchemaClass, VecInputMat
             Schema.SetCUtlString(_Handle, _StrVariableOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputOffset = new(0x3A84C75D1EA0ED5B);
+    internal static readonly LazySchema _InputOffset = new(0x3A84C75D1EA0ED5B);
     private CParticleCollectionVecInputImpl? _InputInstance;
 
     public CParticleCollectionVecInput Input

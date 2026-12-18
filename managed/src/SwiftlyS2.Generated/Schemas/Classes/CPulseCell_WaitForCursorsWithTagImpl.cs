@@ -17,7 +17,7 @@ internal partial class CPulseCell_WaitForCursorsWithTagImpl : CPulseCell_WaitFor
 {
     public CPulseCell_WaitForCursorsWithTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagSelfWhenCompleteOffset = new(0x550BA6FDA17E8F0E);
+    internal static readonly LazySchema _TagSelfWhenCompleteOffset = new(0x550BA6FDA17E8F0E);
 
     public ref bool TagSelfWhenComplete
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_WaitForCursorsWithTagImpl : CPulseCell_WaitFor
             return ref _Handle.AsRef<bool>(_TagSelfWhenCompleteOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredKillPriorityOffset = new(0x550BA6FD341BA991);
+    internal static readonly LazySchema _DesiredKillPriorityOffset = new(0x550BA6FD341BA991);
 
     public ref PulseCursorCancelPriority_t DesiredKillPriority
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
 {
     public C_OP_SetControlPointFieldToScalarExpressionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionOffset = new(0x6A8A3411160B2427);
+    internal static readonly LazySchema _ExpressionOffset = new(0x6A8A3411160B2427);
 
     public ref ScalarExpressionType_t Expression
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return ref _Handle.AsRef<ScalarExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static readonly LazySchema _Input1Offset = new(0x6A8A3411E9DA2E24);
+    internal static readonly LazySchema _Input1Offset = new(0x6A8A3411E9DA2E24);
     private CParticleCollectionFloatInputImpl? _Input1Instance;
 
     public CParticleCollectionFloatInput Input1
@@ -38,7 +38,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _Input2Offset = new(0x6A8A3411ECDA32DD);
+    internal static readonly LazySchema _Input2Offset = new(0x6A8A3411ECDA32DD);
     private CParticleCollectionFloatInputImpl? _Input2Instance;
 
     public CParticleCollectionFloatInput Input2
@@ -50,7 +50,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0x6A8A34111239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0x6A8A34111239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0x6A8A341150DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0x6A8A341150DF5703);
 
     public ref int OutputCP
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutVectorFieldOffset = new(0x6A8A3411F9041E74);
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0x6A8A3411F9041E74);
 
     public ref int OutVectorField
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_SetControlPointFieldToScalarExpressionImpl : CPartic
             return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x6A8A3411CF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x6A8A3411CF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation

@@ -17,7 +17,7 @@ internal partial class FourVectors2DImpl : SchemaClass, FourVectors2D
 {
     public FourVectors2DImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XOffset = new(0x7A817FA5FD0C5087);
+    internal static readonly LazySchema _XOffset = new(0x7A817FA5FD0C5087);
 
     public ref fltx4 X
     {
@@ -26,7 +26,7 @@ internal partial class FourVectors2DImpl : SchemaClass, FourVectors2D
             return ref _Handle.AsRef<fltx4>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x7A817FA5FC0C4EF4);
+    internal static readonly LazySchema _YOffset = new(0x7A817FA5FC0C4EF4);
 
     public ref fltx4 Y
     {

@@ -17,7 +17,7 @@ internal partial class CVMixParameterEffectNameImpl : SchemaClass, CVMixParamete
 {
     public CVMixParameterEffectNameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0xC767EE5FF836806A);
+    internal static readonly LazySchema _OffsetOffset = new(0xC767EE5FF836806A);
     private CVMixDataOffsetImpl? _OffsetInstance;
 
     public CVMixDataOffset Offset

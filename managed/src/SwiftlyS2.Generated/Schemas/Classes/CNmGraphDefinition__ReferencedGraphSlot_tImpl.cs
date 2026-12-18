@@ -17,7 +17,7 @@ internal partial class CNmGraphDefinition__ReferencedGraphSlot_tImpl : SchemaCla
 {
     public CNmGraphDefinition__ReferencedGraphSlot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIdxOffset = new(0x33C2E12E124AB5CC);
+    internal static readonly LazySchema _NodeIdxOffset = new(0x33C2E12E124AB5CC);
 
     public ref short NodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDefinition__ReferencedGraphSlot_tImpl : SchemaCla
             return ref _Handle.AsRef<short>(_NodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DataSlotIdxOffset = new(0x33C2E12E7115A3B4);
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0x33C2E12E7115A3B4);
 
     public ref short DataSlotIdx
     {

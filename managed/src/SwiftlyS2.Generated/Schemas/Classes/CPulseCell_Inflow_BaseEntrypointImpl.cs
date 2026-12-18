@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_BaseEntrypointImpl : CPulseCell_BaseFlo
 {
     public CPulseCell_Inflow_BaseEntrypointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntryChunkOffset = new(0x1747DEDF279F0A60);
+    internal static readonly LazySchema _EntryChunkOffset = new(0x1747DEDF279F0A60);
     private PulseRuntimeChunkIndex_tImpl? _EntryChunkInstance;
 
     public PulseRuntimeChunkIndex_t EntryChunk
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Inflow_BaseEntrypointImpl : CPulseCell_BaseFlo
             return instance;
         }
     }
-    private static readonly LazySchema _RegisterMapOffset = new(0x1747DEDF7BD4CE96);
+    internal static readonly LazySchema _RegisterMapOffset = new(0x1747DEDF7BD4CE96);
     private PulseRegisterMap_tImpl? _RegisterMapInstance;
 
     public PulseRegisterMap_t RegisterMap

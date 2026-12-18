@@ -17,7 +17,7 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
 {
     public CEnvGlobalImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutCounterOffset = new(0xC5E41E3E69415251);
+    internal static readonly LazySchema _OutCounterOffset = new(0xC5E41E3E69415251);
     private SchemaUntypedField? _OutCounterInstance;
 
     public SchemaUntypedField OutCounter
@@ -29,7 +29,7 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
             return instance;
         }
     }
-    private static readonly LazySchema _GlobalstateOffset = new(0xC5E41E3E77A86653);
+    internal static readonly LazySchema _GlobalstateOffset = new(0xC5E41E3E77A86653);
 
     public string Globalstate
     {
@@ -42,7 +42,7 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
             Schema.SetString(_Handle, _GlobalstateOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TriggermodeOffset = new(0xC5E41E3E845DF22C);
+    internal static readonly LazySchema _TriggermodeOffset = new(0xC5E41E3E845DF22C);
 
     public ref int Triggermode
     {
@@ -51,7 +51,7 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
             return ref _Handle.AsRef<int>(_TriggermodeOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialstateOffset = new(0xC5E41E3E1E997294);
+    internal static readonly LazySchema _InitialstateOffset = new(0xC5E41E3E1E997294);
 
     public ref int Initialstate
     {
@@ -60,7 +60,7 @@ internal partial class CEnvGlobalImpl : CLogicalEntityImpl, CEnvGlobal
             return ref _Handle.AsRef<int>(_InitialstateOffset.Value);
         }
     }
-    private static readonly LazySchema _CounterOffset = new(0xC5E41E3EA311A543);
+    internal static readonly LazySchema _CounterOffset = new(0xC5E41E3EA311A543);
 
     public ref int Counter
     {

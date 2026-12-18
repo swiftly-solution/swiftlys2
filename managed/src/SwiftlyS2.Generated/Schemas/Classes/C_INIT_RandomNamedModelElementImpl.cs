@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
 {
     public C_INIT_RandomNamedModelElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0xA3E776D5E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0xA3E776D5E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _NamesOffset = new(0xA3E776D50DA776AF);
+    internal static readonly LazySchema _NamesOffset = new(0xA3E776D50DA776AF);
 
     public ref CUtlVector<CUtlString> Names
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NamesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShuffleOffset = new(0xA3E776D528BD2B2E);
+    internal static readonly LazySchema _ShuffleOffset = new(0xA3E776D528BD2B2E);
 
     public ref bool Shuffle
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
             return ref _Handle.AsRef<bool>(_ShuffleOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearOffset = new(0xA3E776D5B9313720);
+    internal static readonly LazySchema _LinearOffset = new(0xA3E776D5B9313720);
 
     public ref bool Linear
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
             return ref _Handle.AsRef<bool>(_LinearOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelFromRendererOffset = new(0xA3E776D5AEBA1F25);
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0xA3E776D5AEBA1F25);
 
     public ref bool ModelFromRenderer
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_RandomNamedModelElementImpl : CParticleFunctionIni
             return ref _Handle.AsRef<bool>(_ModelFromRendererOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xA3E776D5E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xA3E776D5E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

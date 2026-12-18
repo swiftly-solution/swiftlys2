@@ -17,7 +17,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
 {
     public shard_model_desc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelIDOffset = new(0x89B25B20B2007E9B);
+    internal static readonly LazySchema _ModelIDOffset = new(0x89B25B20B2007E9B);
 
     public ref int ModelID
     {
@@ -26,7 +26,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<int>(_ModelIDOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialBaseOffset = new(0x89B25B201F6E1593);
+    internal static readonly LazySchema _MaterialBaseOffset = new(0x89B25B201F6E1593);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> MaterialBase
     {
@@ -35,7 +35,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialDamageOverlayOffset = new(0x89B25B200B167839);
+    internal static readonly LazySchema _MaterialDamageOverlayOffset = new(0x89B25B200B167839);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> MaterialDamageOverlay
     {
@@ -44,7 +44,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialDamageOverlayOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidOffset = new(0x89B25B20F14DA214);
+    internal static readonly LazySchema _SolidOffset = new(0x89B25B20F14DA214);
 
     public ref ShardSolid_t Solid
     {
@@ -53,7 +53,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<ShardSolid_t>(_SolidOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelSizeOffset = new(0x89B25B20E61D2D9C);
+    internal static readonly LazySchema _PanelSizeOffset = new(0x89B25B20E61D2D9C);
 
     public ref Vector2D PanelSize
     {
@@ -62,7 +62,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<Vector2D>(_PanelSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _StressPositionAOffset = new(0x89B25B20107A2271);
+    internal static readonly LazySchema _StressPositionAOffset = new(0x89B25B20107A2271);
 
     public ref Vector2D StressPositionA
     {
@@ -71,7 +71,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<Vector2D>(_StressPositionAOffset.Value);
         }
     }
-    private static readonly LazySchema _StressPositionBOffset = new(0x89B25B200D7A1DB8);
+    internal static readonly LazySchema _StressPositionBOffset = new(0x89B25B200D7A1DB8);
 
     public ref Vector2D StressPositionB
     {
@@ -80,7 +80,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<Vector2D>(_StressPositionBOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelVerticesOffset = new(0x89B25B2049BB3ECE);
+    internal static readonly LazySchema _PanelVerticesOffset = new(0x89B25B2049BB3ECE);
 
     public ref CUtlVector<Vector2D> PanelVertices
     {
@@ -89,7 +89,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialPanelVerticesOffset = new(0x89B25B2039117F58);
+    internal static readonly LazySchema _InitialPanelVerticesOffset = new(0x89B25B2039117F58);
 
     public ref CUtlVector<Vector4D> InitialPanelVertices
     {
@@ -98,7 +98,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<CUtlVector<Vector4D>>(_InitialPanelVerticesOffset.Value);
         }
     }
-    private static readonly LazySchema _GlassHalfThicknessOffset = new(0x89B25B20359D8B9E);
+    internal static readonly LazySchema _GlassHalfThicknessOffset = new(0x89B25B20359D8B9E);
 
     public ref float GlassHalfThickness
     {
@@ -107,7 +107,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<float>(_GlassHalfThicknessOffset.Value);
         }
     }
-    private static readonly LazySchema _HasParentOffset = new(0x89B25B20A613E04B);
+    internal static readonly LazySchema _HasParentOffset = new(0x89B25B20A613E04B);
 
     public ref bool HasParent
     {
@@ -116,7 +116,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<bool>(_HasParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentFrozenOffset = new(0x89B25B206FE526AB);
+    internal static readonly LazySchema _ParentFrozenOffset = new(0x89B25B206FE526AB);
 
     public ref bool ParentFrozen
     {
@@ -125,7 +125,7 @@ internal partial class shard_model_desc_tImpl : SchemaClass, shard_model_desc_t
             return ref _Handle.AsRef<bool>(_ParentFrozenOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropStringTokenOffset = new(0x89B25B2055336E6D);
+    internal static readonly LazySchema _SurfacePropStringTokenOffset = new(0x89B25B2055336E6D);
 
     public ref CUtlStringToken SurfacePropStringToken
     {

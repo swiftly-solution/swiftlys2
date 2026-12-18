@@ -17,7 +17,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
 {
     public CNmLayerBlendNode__LayerDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputNodeIdxOffset = new(0xB5F2C492B0A177F6);
+    internal static readonly LazySchema _InputNodeIdxOffset = new(0xB5F2C492B0A177F6);
 
     public ref short InputNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<short>(_InputNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightValueNodeIdxOffset = new(0xB5F2C4924E4CD159);
+    internal static readonly LazySchema _WeightValueNodeIdxOffset = new(0xB5F2C4924E4CD159);
 
     public ref short WeightValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<short>(_WeightValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMaskValueNodeIdxOffset = new(0xB5F2C49284E70B17);
+    internal static readonly LazySchema _BoneMaskValueNodeIdxOffset = new(0xB5F2C49284E70B17);
 
     public ref short BoneMaskValueNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<short>(_BoneMaskValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionWeightValueNodeIdxOffset = new(0xB5F2C492C355D4CF);
+    internal static readonly LazySchema _RootMotionWeightValueNodeIdxOffset = new(0xB5F2C492C355D4CF);
 
     public ref short RootMotionWeightValueNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<short>(_RootMotionWeightValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSynchronizedOffset = new(0xB5F2C492DCF1E06B);
+    internal static readonly LazySchema _IsSynchronizedOffset = new(0xB5F2C492DCF1E06B);
 
     public ref bool IsSynchronized
     {
@@ -62,7 +62,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<bool>(_IsSynchronizedOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreEventsOffset = new(0xB5F2C4920E574CA6);
+    internal static readonly LazySchema _IgnoreEventsOffset = new(0xB5F2C4920E574CA6);
 
     public ref bool IgnoreEvents
     {
@@ -71,7 +71,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<bool>(_IgnoreEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStateMachineLayerOffset = new(0xB5F2C492EE48C9D0);
+    internal static readonly LazySchema _IsStateMachineLayerOffset = new(0xB5F2C492EE48C9D0);
 
     public ref bool IsStateMachineLayer
     {
@@ -80,7 +80,7 @@ internal partial class CNmLayerBlendNode__LayerDefinition_tImpl : SchemaClass, C
             return ref _Handle.AsRef<bool>(_IsStateMachineLayerOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0xB5F2C4928D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0xB5F2C4928D5006AB);
 
     public ref NmPoseBlendMode_t BlendMode
     {

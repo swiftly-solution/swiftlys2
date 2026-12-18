@@ -17,7 +17,7 @@ internal partial class EventClientProcessInput_tImpl : SchemaClass, EventClientP
 {
     public EventClientProcessInput_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x406EC290F928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x406EC290F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientProcessInput_tImpl : SchemaClass, EventClientP
             return instance;
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x406EC2901168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x406EC2901168EC02);
 
     public ref float RealTime
     {
@@ -38,7 +38,7 @@ internal partial class EventClientProcessInput_tImpl : SchemaClass, EventClientP
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TickIntervalOffset = new(0x406EC290D279D07B);
+    internal static readonly LazySchema _TickIntervalOffset = new(0x406EC290D279D07B);
 
     public ref float TickInterval
     {
@@ -47,7 +47,7 @@ internal partial class EventClientProcessInput_tImpl : SchemaClass, EventClientP
             return ref _Handle.AsRef<float>(_TickIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _TickStartTimeOffset = new(0x406EC29068A38BE7);
+    internal static readonly LazySchema _TickStartTimeOffset = new(0x406EC29068A38BE7);
 
     public ref double TickStartTime
     {

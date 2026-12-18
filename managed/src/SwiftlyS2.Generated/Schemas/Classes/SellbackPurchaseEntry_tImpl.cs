@@ -17,7 +17,7 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
 {
     public SellbackPurchaseEntry_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefIdxOffset = new(0xAC9E0914F02DD274);
+    internal static readonly LazySchema _DefIdxOffset = new(0xAC9E0914F02DD274);
 
     public ref ushort DefIdx
     {
@@ -26,7 +26,7 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
             return ref _Handle.AsRef<ushort>(_DefIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _CostOffset = new(0xAC9E0914919660C4);
+    internal static readonly LazySchema _CostOffset = new(0xAC9E0914919660C4);
 
     public ref int Cost
     {
@@ -35,7 +35,7 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
             return ref _Handle.AsRef<int>(_CostOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevArmorOffset = new(0xAC9E09143A18A19B);
+    internal static readonly LazySchema _PrevArmorOffset = new(0xAC9E09143A18A19B);
 
     public ref int PrevArmor
     {
@@ -44,7 +44,7 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
             return ref _Handle.AsRef<int>(_PrevArmorOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevHelmetOffset = new(0xAC9E0914DA638D65);
+    internal static readonly LazySchema _PrevHelmetOffset = new(0xAC9E0914DA638D65);
 
     public ref bool PrevHelmet
     {
@@ -53,7 +53,7 @@ internal partial class SellbackPurchaseEntry_tImpl : SchemaClass, SellbackPurcha
             return ref _Handle.AsRef<bool>(_PrevHelmetOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemOffset = new(0xAC9E091452FF0710);
+    internal static readonly LazySchema _ItemOffset = new(0xAC9E091452FF0710);
 
     public ref CHandle<CEntityInstance> Item
     {

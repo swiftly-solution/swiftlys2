@@ -17,7 +17,7 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
 {
     public CSosGroupActionSetSoundeventParameterSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxCountOffset = new(0x40D29D8964BED864);
+    internal static readonly LazySchema _MaxCountOffset = new(0x40D29D8964BED864);
 
     public ref int MaxCount
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
             return ref _Handle.AsRef<int>(_MaxCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MinValueOffset = new(0x40D29D897C31AC56);
+    internal static readonly LazySchema _MinValueOffset = new(0x40D29D897C31AC56);
 
     public ref float MinValue
     {
@@ -35,7 +35,7 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
             return ref _Handle.AsRef<float>(_MinValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxValueOffset = new(0x40D29D89D0A5C87C);
+    internal static readonly LazySchema _MaxValueOffset = new(0x40D29D89D0A5C87C);
 
     public ref float MaxValue
     {
@@ -44,7 +44,7 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
             return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarNameOffset = new(0x40D29D894ECBF7E4);
+    internal static readonly LazySchema _OpvarNameOffset = new(0x40D29D894ECBF7E4);
 
     public string OpvarName
     {
@@ -57,7 +57,7 @@ internal partial class CSosGroupActionSetSoundeventParameterSchemaImpl : CSosGro
             Schema.SetCUtlString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SortTypeOffset = new(0x40D29D892E0E44B5);
+    internal static readonly LazySchema _SortTypeOffset = new(0x40D29D892E0E44B5);
 
     public ref SosActionSetParamSortType_t SortType
     {

@@ -17,7 +17,7 @@ internal partial class CMotionGraphUpdateNodeImpl : CLeafUpdateNodeImpl, CMotion
 {
     public CMotionGraphUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MotionGraphOffset = new(0x69396A054F70C737);
+    internal static readonly LazySchema _MotionGraphOffset = new(0x69396A054F70C737);
     private SchemaUntypedField? _MotionGraphInstance;
 
     public SchemaUntypedField MotionGraph

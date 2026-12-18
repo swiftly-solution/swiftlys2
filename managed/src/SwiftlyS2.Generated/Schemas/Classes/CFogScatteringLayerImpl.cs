@@ -17,7 +17,7 @@ internal partial class CFogScatteringLayerImpl : CColorCorrectionLayerImpl, CFog
 {
     public CFogScatteringLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0xABA6D715640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0xABA6D715640EA8F3);
     private PostProcessingFogScatteringParameters_tImpl? _ParamsInstance;
 
     public PostProcessingFogScatteringParameters_t Params

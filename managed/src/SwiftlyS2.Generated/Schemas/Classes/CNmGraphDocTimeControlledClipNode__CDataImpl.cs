@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTimeControlledClipNode__CDataImpl : CNmGraphDo
 {
     public CNmGraphDocTimeControlledClipNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipOffset = new(0xB32EB3D10ECBF9B);
+    internal static readonly LazySchema _ClipOffset = new(0xB32EB3D10ECBF9B);
 
     public string Clip
     {

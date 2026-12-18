@@ -17,7 +17,7 @@ internal partial class CRigidBodyWeightImpl : SchemaClass, CRigidBodyWeight
 {
     public CRigidBodyWeightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xEA937F0D4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xEA937F0D4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CRigidBodyWeightImpl : SchemaClass, CRigidBodyWeight
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xEA937F0D7B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0xEA937F0D7B81E7AB);
 
     public ref float Weight
     {

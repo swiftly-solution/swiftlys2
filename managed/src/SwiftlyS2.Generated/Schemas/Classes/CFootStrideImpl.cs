@@ -17,7 +17,7 @@ internal partial class CFootStrideImpl : SchemaClass, CFootStride
 {
     public CFootStrideImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefinitionOffset = new(0x6093B6FA95E6F40);
+    internal static readonly LazySchema _DefinitionOffset = new(0x6093B6FA95E6F40);
     private CFootCycleDefinitionImpl? _DefinitionInstance;
 
     public CFootCycleDefinition Definition
@@ -29,7 +29,7 @@ internal partial class CFootStrideImpl : SchemaClass, CFootStride
             return instance;
         }
     }
-    private static readonly LazySchema _TrajectoriesOffset = new(0x6093B6F7964C78C);
+    internal static readonly LazySchema _TrajectoriesOffset = new(0x6093B6F7964C78C);
     private CFootTrajectoriesImpl? _TrajectoriesInstance;
 
     public CFootTrajectories Trajectories

@@ -17,7 +17,7 @@ internal partial class ExtentImpl : SchemaClass, Extent
 {
     public ExtentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoOffset = new(0x6E8BE8394231C06C);
+    internal static readonly LazySchema _LoOffset = new(0x6E8BE8394231C06C);
 
     public ref Vector Lo
     {
@@ -26,7 +26,7 @@ internal partial class ExtentImpl : SchemaClass, Extent
             return ref _Handle.AsRef<Vector>(_LoOffset.Value);
         }
     }
-    private static readonly LazySchema _HiOffset = new(0x6E8BE839683AF69A);
+    internal static readonly LazySchema _HiOffset = new(0x6E8BE839683AF69A);
 
     public ref Vector Hi
     {

@@ -17,7 +17,7 @@ internal partial class CHintMessageQueueImpl : SchemaClass, CHintMessageQueue
 {
     public CHintMessageQueueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TmMessageEndOffset = new(0xBE13489745AC0F6);
+    internal static readonly LazySchema _TmMessageEndOffset = new(0xBE13489745AC0F6);
 
     public ref float TmMessageEnd
     {
@@ -26,7 +26,7 @@ internal partial class CHintMessageQueueImpl : SchemaClass, CHintMessageQueue
             return ref _Handle.AsRef<float>(_TmMessageEndOffset.Value);
         }
     }
-    private static readonly LazySchema _MessagesOffset = new(0xBE134896139CC55);
+    internal static readonly LazySchema _MessagesOffset = new(0xBE134896139CC55);
 
     public ref CUtlVector<PointerTo<CHintMessage>> Messages
     {
@@ -35,7 +35,7 @@ internal partial class CHintMessageQueueImpl : SchemaClass, CHintMessageQueue
             return ref _Handle.AsRef<CUtlVector<PointerTo<CHintMessage>>>(_MessagesOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerControllerOffset = new(0xBE13489DCE6762E);
+    internal static readonly LazySchema _PlayerControllerOffset = new(0xBE13489DCE6762E);
     private CBasePlayerControllerImpl? _PlayerControllerInstance;
 
     public CBasePlayerController? PlayerController

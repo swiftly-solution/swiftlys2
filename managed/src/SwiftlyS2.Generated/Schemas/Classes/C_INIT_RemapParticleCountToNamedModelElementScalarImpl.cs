@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapParticleCountToNamedModelElementScalarImpl : 
 {
     public C_INIT_RemapParticleCountToNamedModelElementScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0xB011C761E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0xB011C761E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RemapParticleCountToNamedModelElementScalarImpl : 
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinNameOffset = new(0xB011C761CF5C20FB);
+    internal static readonly LazySchema _OutputMinNameOffset = new(0xB011C761CF5C20FB);
 
     public string OutputMinName
     {
@@ -39,7 +39,7 @@ internal partial class C_INIT_RemapParticleCountToNamedModelElementScalarImpl : 
             Schema.SetCUtlString(_Handle, _OutputMinNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputMaxNameOffset = new(0xB011C761553184F9);
+    internal static readonly LazySchema _OutputMaxNameOffset = new(0xB011C761553184F9);
 
     public string OutputMaxName
     {
@@ -52,7 +52,7 @@ internal partial class C_INIT_RemapParticleCountToNamedModelElementScalarImpl : 
             Schema.SetCUtlString(_Handle, _OutputMaxNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModelFromRendererOffset = new(0xB011C761AEBA1F25);
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0xB011C761AEBA1F25);
 
     public ref bool ModelFromRenderer
     {

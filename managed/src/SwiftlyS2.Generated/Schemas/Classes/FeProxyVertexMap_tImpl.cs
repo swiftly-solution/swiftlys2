@@ -17,7 +17,7 @@ internal partial class FeProxyVertexMap_tImpl : SchemaClass, FeProxyVertexMap_t
 {
     public FeProxyVertexMap_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xBBEA9D17CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xBBEA9D17CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FeProxyVertexMap_tImpl : SchemaClass, FeProxyVertexMap_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xBBEA9D177B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0xBBEA9D177B81E7AB);
 
     public ref float Weight
     {

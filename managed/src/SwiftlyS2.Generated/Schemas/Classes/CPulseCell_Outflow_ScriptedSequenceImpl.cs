@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
 {
     public CPulseCell_Outflow_ScriptedSequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SyncGroupOffset = new(0x462EA7DEF9E8183A);
+    internal static readonly LazySchema _SyncGroupOffset = new(0x462EA7DEF9E8183A);
 
     public string SyncGroup
     {
@@ -30,7 +30,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             Schema.SetCUtlString(_Handle, _SyncGroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExpectedNumSequencesInSyncGroupOffset = new(0x462EA7DE0C6AAD7A);
+    internal static readonly LazySchema _ExpectedNumSequencesInSyncGroupOffset = new(0x462EA7DE0C6AAD7A);
 
     public ref int ExpectedNumSequencesInSyncGroup
     {
@@ -39,7 +39,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return ref _Handle.AsRef<int>(_ExpectedNumSequencesInSyncGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _EnsureOnNavmeshOnFinishOffset = new(0x462EA7DE802BA0B0);
+    internal static readonly LazySchema _EnsureOnNavmeshOnFinishOffset = new(0x462EA7DE802BA0B0);
 
     public ref bool EnsureOnNavmeshOnFinish
     {
@@ -48,7 +48,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return ref _Handle.AsRef<bool>(_EnsureOnNavmeshOnFinishOffset.Value);
         }
     }
-    private static readonly LazySchema _DontTeleportAtEndOffset = new(0x462EA7DE59E02641);
+    internal static readonly LazySchema _DontTeleportAtEndOffset = new(0x462EA7DE59E02641);
 
     public ref bool DontTeleportAtEnd
     {
@@ -57,7 +57,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return ref _Handle.AsRef<bool>(_DontTeleportAtEndOffset.Value);
         }
     }
-    private static readonly LazySchema _DisallowInterruptsOffset = new(0x462EA7DE939D3840);
+    internal static readonly LazySchema _DisallowInterruptsOffset = new(0x462EA7DE939D3840);
 
     public ref bool DisallowInterrupts
     {
@@ -66,7 +66,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return ref _Handle.AsRef<bool>(_DisallowInterruptsOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptedSequenceDataMainOffset = new(0x462EA7DE03F2FF03);
+    internal static readonly LazySchema _ScriptedSequenceDataMainOffset = new(0x462EA7DE03F2FF03);
     private PulseScriptedSequenceData_tImpl? _ScriptedSequenceDataMainInstance;
 
     public PulseScriptedSequenceData_t ScriptedSequenceDataMain
@@ -78,7 +78,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return instance;
         }
     }
-    private static readonly LazySchema _AdditionalActorsOffset = new(0x462EA7DE8E5DB532);
+    internal static readonly LazySchema _AdditionalActorsOffset = new(0x462EA7DE8E5DB532);
 
     public ref CUtlVector<PulseScriptedSequenceData_t> AdditionalActors
     {
@@ -87,7 +87,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return ref _Handle.AsRef<CUtlVector<PulseScriptedSequenceData_t>>(_AdditionalActorsOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFinishedOffset = new(0x462EA7DE8D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0x462EA7DE8D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished
@@ -99,7 +99,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequenceImpl : CPulseCell_Base
             return instance;
         }
     }
-    private static readonly LazySchema _TriggersOffset = new(0x462EA7DE6E7B12D0);
+    internal static readonly LazySchema _TriggersOffset = new(0x462EA7DE6E7B12D0);
 
     public ref CUtlVector<CPulse_OutflowConnection> Triggers
     {

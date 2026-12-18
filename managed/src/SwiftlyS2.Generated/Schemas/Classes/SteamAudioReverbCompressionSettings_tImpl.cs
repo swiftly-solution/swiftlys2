@@ -17,7 +17,7 @@ internal partial class SteamAudioReverbCompressionSettings_tImpl : SchemaClass, 
 {
     public SteamAudioReverbCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnableCompressionOffset = new(0x2C7647D9492EE138);
+    internal static readonly LazySchema _EnableCompressionOffset = new(0x2C7647D9492EE138);
 
     public ref bool EnableCompression
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioReverbCompressionSettings_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_EnableCompressionOffset.Value);
         }
     }
-    private static readonly LazySchema _QualityOffset = new(0x2C7647D993F12034);
+    internal static readonly LazySchema _QualityOffset = new(0x2C7647D993F12034);
 
     public ref float Quality
     {

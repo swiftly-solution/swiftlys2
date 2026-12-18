@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_StanceOverrideNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xCC30BC721F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xCC30BC721F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _StanceSourceConnectionOffset = new(0xCC30BC728F1A8810);
+    internal static readonly LazySchema _StanceSourceConnectionOffset = new(0xCC30BC728F1A8810);
     private CAnimGraphDoc_NodeConnectionImpl? _StanceSourceConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection StanceSourceConnection
@@ -41,7 +41,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _BlendParamNameOffset = new(0xCC30BC72F3F3C142);
+    internal static readonly LazySchema _BlendParamNameOffset = new(0xCC30BC72F3F3C142);
 
     public string BlendParamName
     {
@@ -54,7 +54,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _BlendParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendParamIDOffset = new(0xCC30BC7217D6700C);
+    internal static readonly LazySchema _BlendParamIDOffset = new(0xCC30BC7217D6700C);
     private AnimParamIDImpl? _BlendParamIDInstance;
 
     public AnimParamID BlendParamID
@@ -66,7 +66,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0xCC30BC721050A633);
+    internal static readonly LazySchema _ModeOffset = new(0xCC30BC721050A633);
 
     public ref StanceOverrideMode Mode
     {
@@ -75,7 +75,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<StanceOverrideMode>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0xCC30BC722B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0xCC30BC722B4A24CB);
 
     public string SequenceName
     {
@@ -88,7 +88,7 @@ internal partial class CAnimGraphDoc_StanceOverrideNodeImpl : CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrameIndexOffset = new(0xCC30BC72A816E9B6);
+    internal static readonly LazySchema _FrameIndexOffset = new(0xCC30BC72A816E9B6);
 
     public ref int FrameIndex
     {

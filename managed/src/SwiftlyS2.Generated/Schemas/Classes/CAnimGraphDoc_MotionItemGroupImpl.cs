@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionItemGroupImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_MotionItemGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MotionsOffset = new(0x4F96AA46C12C855C);
+    internal static readonly LazySchema _MotionsOffset = new(0x4F96AA46C12C855C);
 
     public ref CUtlVector<SchemaUntypedField> Motions
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_MotionItemGroupImpl : SchemaClass, CAnimGra
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionsOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x4F96AA464D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x4F96AA464D8F5786);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_MotionItemGroupImpl : SchemaClass, CAnimGra
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConditionsOffset = new(0x4F96AA46EDDF6757);
+    internal static readonly LazySchema _ConditionsOffset = new(0x4F96AA46EDDF6757);
     private CAnimGraphDoc_ConditionContainerImpl? _ConditionsInstance;
 
     public CAnimGraphDoc_ConditionContainer Conditions

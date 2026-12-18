@@ -17,7 +17,7 @@ internal partial class CNetworkTransmitComponentImpl : SchemaClass, CNetworkTran
 {
     public CNetworkTransmitComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransmitStateOwnedCounterOffset = new(0x2D6BD23F6BC30751);
+    internal static readonly LazySchema _TransmitStateOwnedCounterOffset = new(0x2D6BD23F6BC30751);
 
     public ref byte TransmitStateOwnedCounter
     {

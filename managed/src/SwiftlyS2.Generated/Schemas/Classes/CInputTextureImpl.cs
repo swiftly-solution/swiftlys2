@@ -17,7 +17,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
 {
     public CInputTextureImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x958E51194D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x958E51194D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FileNameOffset = new(0x958E5119C8D68508);
+    internal static readonly LazySchema _FileNameOffset = new(0x958E5119C8D68508);
 
     public string FileName
     {
@@ -43,7 +43,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             Schema.SetCUtlString(_Handle, _FileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColorSpaceOffset = new(0x958E51194311D09E);
+    internal static readonly LazySchema _ColorSpaceOffset = new(0x958E51194311D09E);
 
     public string ColorSpace
     {
@@ -56,7 +56,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             Schema.SetCUtlString(_Handle, _ColorSpaceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FileExtOffset = new(0x958E51196AB837DE);
+    internal static readonly LazySchema _FileExtOffset = new(0x958E51196AB837DE);
 
     public string FileExt
     {
@@ -69,7 +69,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             Schema.SetCUtlString(_Handle, _FileExtOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MinBitsPerChannelOffset = new(0x958E5119083A5839);
+    internal static readonly LazySchema _MinBitsPerChannelOffset = new(0x958E5119083A5839);
 
     public ref int MinBitsPerChannel
     {
@@ -78,7 +78,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             return ref _Handle.AsRef<int>(_MinBitsPerChannelOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeStringOffset = new(0x958E51197B7FC800);
+    internal static readonly LazySchema _TypeStringOffset = new(0x958E51197B7FC800);
 
     public string TypeString
     {
@@ -91,7 +91,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             Schema.SetCUtlString(_Handle, _TypeStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PassThroughToCompiledVtexOffset = new(0x958E511930AEA62C);
+    internal static readonly LazySchema _PassThroughToCompiledVtexOffset = new(0x958E511930AEA62C);
 
     public ref bool PassThroughToCompiledVtex
     {
@@ -100,7 +100,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             return ref _Handle.AsRef<bool>(_PassThroughToCompiledVtexOffset.Value);
         }
     }
-    private static readonly LazySchema _N3DSliceCountOffset = new(0x958E511939876D1B);
+    internal static readonly LazySchema _N3DSliceCountOffset = new(0x958E511939876D1B);
 
     public ref int N3DSliceCount
     {
@@ -109,7 +109,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             return ref _Handle.AsRef<int>(_N3DSliceCountOffset.Value);
         }
     }
-    private static readonly LazySchema _N3DSliceWidthOffset = new(0x958E51196D4E3380);
+    internal static readonly LazySchema _N3DSliceWidthOffset = new(0x958E51196D4E3380);
 
     public ref int N3DSliceWidth
     {
@@ -118,7 +118,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             return ref _Handle.AsRef<int>(_N3DSliceWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _N3DSliceHeightOffset = new(0x958E511971331B37);
+    internal static readonly LazySchema _N3DSliceHeightOffset = new(0x958E511971331B37);
 
     public ref int N3DSliceHeight
     {
@@ -127,7 +127,7 @@ internal partial class CInputTextureImpl : SchemaClass, CInputTexture
             return ref _Handle.AsRef<int>(_N3DSliceHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ImageProcessorArrayOffset = new(0x958E5119CAB705C7);
+    internal static readonly LazySchema _ImageProcessorArrayOffset = new(0x958E5119CAB705C7);
 
     public ref CUtlVector<CImageProcessor> ImageProcessorArray
     {

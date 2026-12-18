@@ -17,7 +17,7 @@ internal partial class CNmPreviewArchetype__SecondarySkeleton_tImpl : SchemaClas
 {
     public CNmPreviewArchetype__SecondarySkeleton_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonOffset = new(0x192C96CAE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0x192C96CAE77F030E);
 
     public string Skeleton
     {
@@ -30,7 +30,7 @@ internal partial class CNmPreviewArchetype__SecondarySkeleton_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _SkeletonOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PreviewModelOffset = new(0x192C96CABC4FDC14);
+    internal static readonly LazySchema _PreviewModelOffset = new(0x192C96CABC4FDC14);
 
     public string PreviewModel
     {
@@ -43,7 +43,7 @@ internal partial class CNmPreviewArchetype__SecondarySkeleton_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _PreviewModelOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BodyPartChoiceNameOffset = new(0x192C96CAE3E16E6C);
+    internal static readonly LazySchema _BodyPartChoiceNameOffset = new(0x192C96CAE3E16E6C);
 
     public string BodyPartChoiceName
     {
@@ -56,7 +56,7 @@ internal partial class CNmPreviewArchetype__SecondarySkeleton_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _BodyPartChoiceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachToBoneNameOffset = new(0x192C96CA01EB86D4);
+    internal static readonly LazySchema _AttachToBoneNameOffset = new(0x192C96CA01EB86D4);
 
     public string AttachToBoneName
     {

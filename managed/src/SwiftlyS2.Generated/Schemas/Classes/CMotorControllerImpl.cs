@@ -17,7 +17,7 @@ internal partial class CMotorControllerImpl : SchemaClass, CMotorController
 {
     public CMotorControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedOffset = new(0x1A8B9067A4BD35A0);
+    internal static readonly LazySchema _SpeedOffset = new(0x1A8B9067A4BD35A0);
 
     public ref float Speed
     {
@@ -26,7 +26,7 @@ internal partial class CMotorControllerImpl : SchemaClass, CMotorController
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTorqueOffset = new(0x1A8B90677880BF37);
+    internal static readonly LazySchema _MaxTorqueOffset = new(0x1A8B90677880BF37);
 
     public ref float MaxTorque
     {
@@ -35,7 +35,7 @@ internal partial class CMotorControllerImpl : SchemaClass, CMotorController
             return ref _Handle.AsRef<float>(_MaxTorqueOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisOffset = new(0x1A8B90672B06DE94);
+    internal static readonly LazySchema _AxisOffset = new(0x1A8B90672B06DE94);
 
     public ref Vector Axis
     {
@@ -44,7 +44,7 @@ internal partial class CMotorControllerImpl : SchemaClass, CMotorController
             return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static readonly LazySchema _InertiaFactorOffset = new(0x1A8B9067B824C94A);
+    internal static readonly LazySchema _InertiaFactorOffset = new(0x1A8B9067B824C94A);
 
     public ref float InertiaFactor
     {

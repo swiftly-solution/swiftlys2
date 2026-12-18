@@ -17,7 +17,7 @@ internal partial class C_KeychainModuleImpl : C_CS2WeaponModuleBaseImpl, C_Keych
 {
     public C_KeychainModuleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KeychainDefIDOffset = new(0xF3D135D74987A005);
+    internal static readonly LazySchema _KeychainDefIDOffset = new(0xF3D135D74987A005);
 
     public ref uint KeychainDefID
     {
@@ -26,7 +26,7 @@ internal partial class C_KeychainModuleImpl : C_CS2WeaponModuleBaseImpl, C_Keych
             return ref _Handle.AsRef<uint>(_KeychainDefIDOffset.Value);
         }
     }
-    private static readonly LazySchema _KeychainSeedOffset = new(0xF3D135D760CEBB40);
+    internal static readonly LazySchema _KeychainSeedOffset = new(0xF3D135D760CEBB40);
 
     public ref uint KeychainSeed
     {

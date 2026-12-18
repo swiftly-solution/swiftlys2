@@ -17,7 +17,7 @@ internal partial class vphysics_save_cphysicsbody_tImpl : RnBodyDesc_tImpl, vphy
 {
     public vphysics_save_cphysicsbody_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OldPointerOffset = new(0xC6818B0AA60623F3);
+    internal static readonly LazySchema _OldPointerOffset = new(0xC6818B0AA60623F3);
 
     public ref ulong OldPointer
     {

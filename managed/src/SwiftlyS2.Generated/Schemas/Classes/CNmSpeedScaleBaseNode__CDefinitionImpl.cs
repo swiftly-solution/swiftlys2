@@ -17,7 +17,7 @@ internal partial class CNmSpeedScaleBaseNode__CDefinitionImpl : CNmPassthroughNo
 {
     public CNmSpeedScaleBaseNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x69CF028795E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x69CF028795E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmSpeedScaleBaseNode__CDefinitionImpl : CNmPassthroughNo
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultInputValueOffset = new(0x69CF02875DFEC365);
+    internal static readonly LazySchema _DefaultInputValueOffset = new(0x69CF02875DFEC365);
 
     public ref float DefaultInputValue
     {

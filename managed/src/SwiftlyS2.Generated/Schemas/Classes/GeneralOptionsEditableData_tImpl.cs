@@ -17,7 +17,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
 {
     public GeneralOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UndoLevelsOffset = new(0x3DCC33540138B4A9);
+    internal static readonly LazySchema _UndoLevelsOffset = new(0x3DCC33540138B4A9);
 
     public ref int UndoLevels
     {
@@ -26,7 +26,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<int>(_UndoLevelsOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveChangesOnBuildMapOffset = new(0x3DCC33547B1CB36A);
+    internal static readonly LazySchema _SaveChangesOnBuildMapOffset = new(0x3DCC33547B1CB36A);
 
     public ref bool SaveChangesOnBuildMap
     {
@@ -35,7 +35,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_SaveChangesOnBuildMapOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFullyUnlitAsFullbrightOffset = new(0x3DCC3354FF23142C);
+    internal static readonly LazySchema _RenderFullyUnlitAsFullbrightOffset = new(0x3DCC3354FF23142C);
 
     public ref bool RenderFullyUnlitAsFullbright
     {
@@ -44,7 +44,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_RenderFullyUnlitAsFullbrightOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowSelectionModeChangeNotificationIconsOffset = new(0x3DCC335414EBCF44);
+    internal static readonly LazySchema _ShowSelectionModeChangeNotificationIconsOffset = new(0x3DCC335414EBCF44);
 
     public ref bool ShowSelectionModeChangeNotificationIcons
     {
@@ -53,7 +53,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_ShowSelectionModeChangeNotificationIconsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowToolChangeNotificationIconsOffset = new(0x3DCC335476816E7D);
+    internal static readonly LazySchema _ShowToolChangeNotificationIconsOffset = new(0x3DCC335476816E7D);
 
     public ref bool ShowToolChangeNotificationIcons
     {
@@ -62,7 +62,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_ShowToolChangeNotificationIconsOffset.Value);
         }
     }
-    private static readonly LazySchema _PauseGameOnActivateOffset = new(0x3DCC3354AD297D9B);
+    internal static readonly LazySchema _PauseGameOnActivateOffset = new(0x3DCC3354AD297D9B);
 
     public ref bool PauseGameOnActivate
     {
@@ -71,7 +71,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_PauseGameOnActivateOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidEntityOffset = new(0x3DCC3354272F588F);
+    internal static readonly LazySchema _SolidEntityOffset = new(0x3DCC3354272F588F);
 
     public string SolidEntity
     {
@@ -84,7 +84,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             Schema.SetCUtlString(_Handle, _SolidEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PointEntityOffset = new(0x3DCC33541875D776);
+    internal static readonly LazySchema _PointEntityOffset = new(0x3DCC33541875D776);
 
     public string PointEntity
     {
@@ -97,7 +97,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             Schema.SetCUtlString(_Handle, _PointEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathEntityOffset = new(0x3DCC3354E4FAFA85);
+    internal static readonly LazySchema _PathEntityOffset = new(0x3DCC3354E4FAFA85);
 
     public string PathEntity
     {
@@ -110,7 +110,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             Schema.SetCUtlString(_Handle, _PathEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ReportMapCompileCrashesOffset = new(0x3DCC33541260F8FB);
+    internal static readonly LazySchema _ReportMapCompileCrashesOffset = new(0x3DCC33541260F8FB);
 
     public ref bool ReportMapCompileCrashes
     {
@@ -119,7 +119,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_ReportMapCompileCrashesOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewFocusStealingOffset = new(0x3DCC3354D362181D);
+    internal static readonly LazySchema _ViewFocusStealingOffset = new(0x3DCC3354D362181D);
 
     public ref bool ViewFocusStealing
     {
@@ -128,7 +128,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_ViewFocusStealingOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveSelectedEnabledOffset = new(0x3DCC33547ADAE326);
+    internal static readonly LazySchema _MoveSelectedEnabledOffset = new(0x3DCC33547ADAE326);
 
     public ref bool MoveSelectedEnabled
     {
@@ -137,7 +137,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_MoveSelectedEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewMotionExtractionOffset = new(0x3DCC335499F92508);
+    internal static readonly LazySchema _PreviewMotionExtractionOffset = new(0x3DCC335499F92508);
 
     public ref bool PreviewMotionExtraction
     {
@@ -146,7 +146,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<bool>(_PreviewMotionExtractionOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewportFontSizeOffset = new(0x3DCC3354F8FFAFAF);
+    internal static readonly LazySchema _ViewportFontSizeOffset = new(0x3DCC3354F8FFAFAF);
 
     public ref int ViewportFontSize
     {
@@ -155,7 +155,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<int>(_ViewportFontSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexSnapRadiusOffset = new(0x3DCC33548DE94A2F);
+    internal static readonly LazySchema _VertexSnapRadiusOffset = new(0x3DCC33548DE94A2F);
 
     public ref float VertexSnapRadius
     {
@@ -164,7 +164,7 @@ internal partial class GeneralOptionsEditableData_tImpl : SchemaClass, GeneralOp
             return ref _Handle.AsRef<float>(_VertexSnapRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceStaticPropsForModelDragsOffset = new(0x3DCC3354D99E7B57);
+    internal static readonly LazySchema _ForceStaticPropsForModelDragsOffset = new(0x3DCC3354D99E7B57);
 
     public ref bool ForceStaticPropsForModelDrags
     {

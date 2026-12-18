@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_Blend2DItemImpl : SchemaClass, CAnimGraphDo
 {
     public CAnimGraphDoc_Blend2DItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendValueOffset = new(0x30FB42F0EB055369);
+    internal static readonly LazySchema _BlendValueOffset = new(0x30FB42F0EB055369);
 
     public ref Vector2D BlendValue
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_Blend2DItemImpl : SchemaClass, CAnimGraphDo
             return ref _Handle.AsRef<Vector2D>(_BlendValueOffset.Value);
         }
     }
-    private static readonly LazySchema _UseCustomDurationOffset = new(0x30FB42F0F9BF05AB);
+    internal static readonly LazySchema _UseCustomDurationOffset = new(0x30FB42F0F9BF05AB);
 
     public ref bool UseCustomDuration
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_Blend2DItemImpl : SchemaClass, CAnimGraphDo
             return ref _Handle.AsRef<bool>(_UseCustomDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomDurationOffset = new(0x30FB42F07493C5D4);
+    internal static readonly LazySchema _CustomDurationOffset = new(0x30FB42F07493C5D4);
 
     public ref float CustomDuration
     {

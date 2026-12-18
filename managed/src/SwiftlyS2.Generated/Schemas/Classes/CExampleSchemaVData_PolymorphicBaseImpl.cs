@@ -17,7 +17,7 @@ internal partial class CExampleSchemaVData_PolymorphicBaseImpl : SchemaClass, CE
 {
     public CExampleSchemaVData_PolymorphicBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseOffset = new(0x2CEB124160282B7C);
+    internal static readonly LazySchema _BaseOffset = new(0x2CEB124160282B7C);
 
     public ref int Base
     {

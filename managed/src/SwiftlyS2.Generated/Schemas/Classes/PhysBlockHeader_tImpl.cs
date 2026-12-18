@@ -17,7 +17,7 @@ internal partial class PhysBlockHeader_tImpl : SchemaClass, PhysBlockHeader_t
 {
     public PhysBlockHeader_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SavedOffset = new(0x92435DA85698EE00);
+    internal static readonly LazySchema _SavedOffset = new(0x92435DA85698EE00);
 
     public ref int Saved
     {
@@ -26,7 +26,7 @@ internal partial class PhysBlockHeader_tImpl : SchemaClass, PhysBlockHeader_t
             return ref _Handle.AsRef<int>(_SavedOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldObjectOffset = new(0x92435DA8DFF44742);
+    internal static readonly LazySchema _WorldObjectOffset = new(0x92435DA8DFF44742);
 
     public ref ulong WorldObject
     {

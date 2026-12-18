@@ -17,7 +17,7 @@ internal partial class TestComponent_tImpl : SchemaClass, TestComponent_t
 {
     public TestComponent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentDataOffset = new(0xF9BE36BBF07BDB48);
+    internal static readonly LazySchema _ComponentDataOffset = new(0xF9BE36BBF07BDB48);
 
     public string ComponentData
     {

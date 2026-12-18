@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_FootImpl : CNmClipDocEventImpl, CNmClipDo
 {
     public CNmClipDocEvent_FootImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhaseOffset = new(0x44C1A74C4846D318);
+    internal static readonly LazySchema _PhaseOffset = new(0x44C1A74C4846D318);
 
     public ref NmFootPhase_t Phase
     {

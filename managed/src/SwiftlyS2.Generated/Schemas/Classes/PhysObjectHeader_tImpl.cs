@@ -17,7 +17,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
 {
     public PhysObjectHeader_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0xBB54A9005127F14D);
+    internal static readonly LazySchema _TypeOffset = new(0xBB54A9005127F14D);
 
     public ref PhysInterfaceId_t Type
     {
@@ -26,7 +26,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             return ref _Handle.AsRef<PhysInterfaceId_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0xBB54A90025B27FD0);
+    internal static readonly LazySchema _EntityOffset = new(0xBB54A90025B27FD0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -35,7 +35,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldNameOffset = new(0xBB54A9007D0E6744);
+    internal static readonly LazySchema _FieldNameOffset = new(0xBB54A9007D0E6744);
 
     public string FieldName
     {
@@ -48,7 +48,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             Schema.SetString(_Handle, _FieldNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SaveObjectOffset = new(0xBB54A9008FCC8DFF);
+    internal static readonly LazySchema _SaveObjectOffset = new(0xBB54A9008FCC8DFF);
 
     public ref bool SaveObject
     {
@@ -57,7 +57,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             return ref _Handle.AsRef<bool>(_SaveObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0xBB54A9004A8A4B01);
+    internal static readonly LazySchema _ModelNameOffset = new(0xBB54A9004A8A4B01);
 
     public string ModelName
     {
@@ -70,7 +70,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             Schema.SetString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BboxOffset = new(0xBB54A90094AAAED2);
+    internal static readonly LazySchema _BboxOffset = new(0xBB54A90094AAAED2);
     private AABB_tImpl? _BboxInstance;
 
     public AABB_t Bbox
@@ -82,7 +82,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             return instance;
         }
     }
-    private static readonly LazySchema _SphereOffset = new(0xBB54A900AFD98518);
+    internal static readonly LazySchema _SphereOffset = new(0xBB54A900AFD98518);
     private physics_save_sphere_tImpl? _SphereInstance;
 
     public physics_save_sphere_t Sphere
@@ -94,7 +94,7 @@ internal partial class PhysObjectHeader_tImpl : SchemaClass, PhysObjectHeader_t
             return instance;
         }
     }
-    private static readonly LazySchema _CollideOffset = new(0xBB54A900239916A2);
+    internal static readonly LazySchema _CollideOffset = new(0xBB54A900239916A2);
 
     public ref int Collide
     {

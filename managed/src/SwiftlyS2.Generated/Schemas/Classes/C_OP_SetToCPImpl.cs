@@ -17,7 +17,7 @@ internal partial class C_OP_SetToCPImpl : CParticleFunctionOperatorImpl, C_OP_Se
 {
     public C_OP_SetToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xF80ACA353F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xF80ACA353F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetToCPImpl : CParticleFunctionOperatorImpl, C_OP_Se
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xF80ACA35BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xF80ACA35BD25CC2A);
 
     public ref Vector Offset
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetToCPImpl : CParticleFunctionOperatorImpl, C_OP_Se
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetLocalOffset = new(0xF80ACA35F07D31C1);
+    internal static readonly LazySchema _OffsetLocalOffset = new(0xF80ACA35F07D31C1);
 
     public ref bool OffsetLocal
     {

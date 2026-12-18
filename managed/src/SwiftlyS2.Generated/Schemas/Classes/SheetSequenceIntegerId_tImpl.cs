@@ -17,7 +17,7 @@ internal partial class SheetSequenceIntegerId_tImpl : SchemaClass, SheetSequence
 {
     public SheetSequenceIntegerId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x7578626BDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x7578626BDCB0894A);
 
     public ref uint Value
     {

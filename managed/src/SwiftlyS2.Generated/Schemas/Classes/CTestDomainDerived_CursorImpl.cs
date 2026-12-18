@@ -17,7 +17,7 @@ internal partial class CTestDomainDerived_CursorImpl : CPulseExecCursorImpl, CTe
 {
     public CTestDomainDerived_CursorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CursorValueAOffset = new(0x7D1D938EF43E6EDB);
+    internal static readonly LazySchema _CursorValueAOffset = new(0x7D1D938EF43E6EDB);
 
     public ref int CursorValueA
     {
@@ -26,7 +26,7 @@ internal partial class CTestDomainDerived_CursorImpl : CPulseExecCursorImpl, CTe
             return ref _Handle.AsRef<int>(_CursorValueAOffset.Value);
         }
     }
-    private static readonly LazySchema _CursorValueBOffset = new(0x7D1D938EF53E706E);
+    internal static readonly LazySchema _CursorValueBOffset = new(0x7D1D938EF53E706E);
 
     public ref int CursorValueB
     {

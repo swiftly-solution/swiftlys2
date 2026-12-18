@@ -17,7 +17,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
 {
     public C_OP_RenderCablesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0x16498877A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x16498877A7A20159);
     private CParticleCollectionFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionFloatInput RadiusScale
@@ -29,7 +29,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaScaleOffset = new(0x16498877EC6D3C25);
+    internal static readonly LazySchema _AlphaScaleOffset = new(0x16498877EC6D3C25);
     private CParticleCollectionFloatInputImpl? _AlphaScaleInstance;
 
     public CParticleCollectionFloatInput AlphaScale
@@ -41,7 +41,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _ColorScaleOffset = new(0x164988779F9BB8BA);
+    internal static readonly LazySchema _ColorScaleOffset = new(0x164988779F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _ColorBlendTypeOffset = new(0x16498877DBC6EFCF);
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0x16498877DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0x16498877888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x16498877888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureRepetitionModeOffset = new(0x164988777CB37DBC);
+    internal static readonly LazySchema _TextureRepetitionModeOffset = new(0x164988777CB37DBC);
 
     public ref TextureRepetitionMode_t TextureRepetitionMode
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<TextureRepetitionMode_t>(_TextureRepetitionModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureRepeatsPerSegmentOffset = new(0x164988774C265576);
+    internal static readonly LazySchema _TextureRepeatsPerSegmentOffset = new(0x164988774C265576);
     private CParticleCollectionFloatInputImpl? _TextureRepeatsPerSegmentInstance;
 
     public CParticleCollectionFloatInput TextureRepeatsPerSegment
@@ -92,7 +92,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _TextureRepeatsCircumferenceOffset = new(0x1649887730DF1DF3);
+    internal static readonly LazySchema _TextureRepeatsCircumferenceOffset = new(0x1649887730DF1DF3);
     private CParticleCollectionFloatInputImpl? _TextureRepeatsCircumferenceInstance;
 
     public CParticleCollectionFloatInput TextureRepeatsCircumference
@@ -104,7 +104,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _ColorMapOffsetVOffset = new(0x164988773012E667);
+    internal static readonly LazySchema _ColorMapOffsetVOffset = new(0x164988773012E667);
     private CParticleCollectionFloatInputImpl? _ColorMapOffsetVInstance;
 
     public CParticleCollectionFloatInput ColorMapOffsetV
@@ -116,7 +116,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _ColorMapOffsetUOffset = new(0x164988773112E7FA);
+    internal static readonly LazySchema _ColorMapOffsetUOffset = new(0x164988773112E7FA);
     private CParticleCollectionFloatInputImpl? _ColorMapOffsetUInstance;
 
     public CParticleCollectionFloatInput ColorMapOffsetU
@@ -128,7 +128,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _NormalMapOffsetVOffset = new(0x164988775228495D);
+    internal static readonly LazySchema _NormalMapOffsetVOffset = new(0x164988775228495D);
     private CParticleCollectionFloatInputImpl? _NormalMapOffsetVInstance;
 
     public CParticleCollectionFloatInput NormalMapOffsetV
@@ -140,7 +140,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _NormalMapOffsetUOffset = new(0x164988774F2844A4);
+    internal static readonly LazySchema _NormalMapOffsetUOffset = new(0x164988774F2844A4);
     private CParticleCollectionFloatInputImpl? _NormalMapOffsetUInstance;
 
     public CParticleCollectionFloatInput NormalMapOffsetU
@@ -152,7 +152,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _DrawCableCapsOffset = new(0x164988773CBBA5F9);
+    internal static readonly LazySchema _DrawCableCapsOffset = new(0x164988773CBBA5F9);
 
     public ref bool DrawCableCaps
     {
@@ -161,7 +161,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<bool>(_DrawCableCapsOffset.Value);
         }
     }
-    private static readonly LazySchema _CapRoundnessOffset = new(0x164988775B126564);
+    internal static readonly LazySchema _CapRoundnessOffset = new(0x164988775B126564);
 
     public ref float CapRoundness
     {
@@ -170,7 +170,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<float>(_CapRoundnessOffset.Value);
         }
     }
-    private static readonly LazySchema _CapOffsetAmountOffset = new(0x1649887729E8FA5E);
+    internal static readonly LazySchema _CapOffsetAmountOffset = new(0x1649887729E8FA5E);
 
     public ref float CapOffsetAmount
     {
@@ -179,7 +179,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<float>(_CapOffsetAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _TessScaleOffset = new(0x16498877EE9C9570);
+    internal static readonly LazySchema _TessScaleOffset = new(0x16498877EE9C9570);
 
     public ref float TessScale
     {
@@ -188,7 +188,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<float>(_TessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTesselationOffset = new(0x16498877ECCEE8B4);
+    internal static readonly LazySchema _MinTesselationOffset = new(0x16498877ECCEE8B4);
 
     public ref int MinTesselation
     {
@@ -197,7 +197,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<int>(_MinTesselationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTesselationOffset = new(0x16498877B609C442);
+    internal static readonly LazySchema _MaxTesselationOffset = new(0x16498877B609C442);
 
     public ref int MaxTesselation
     {
@@ -206,7 +206,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<int>(_MaxTesselationOffset.Value);
         }
     }
-    private static readonly LazySchema _RoundnessOffset = new(0x1649887761078EC0);
+    internal static readonly LazySchema _RoundnessOffset = new(0x1649887761078EC0);
 
     public ref int Roundness
     {
@@ -215,7 +215,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<int>(_RoundnessOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceRoundnessFixedOffset = new(0x16498877D74D29BF);
+    internal static readonly LazySchema _ForceRoundnessFixedOffset = new(0x16498877D74D29BF);
 
     public ref bool ForceRoundnessFixed
     {
@@ -224,7 +224,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<bool>(_ForceRoundnessFixedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyRenderInEffectsBloomPassOffset = new(0x16498877D6FA0FBC);
+    internal static readonly LazySchema _OnlyRenderInEffectsBloomPassOffset = new(0x16498877D6FA0FBC);
 
     public ref bool OnlyRenderInEffectsBloomPass
     {
@@ -233,7 +233,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<bool>(_OnlyRenderInEffectsBloomPassOffset.Value);
         }
     }
-    private static readonly LazySchema _LightingTransformOffset = new(0x164988776557F58F);
+    internal static readonly LazySchema _LightingTransformOffset = new(0x164988776557F58F);
     private CParticleTransformInputImpl? _LightingTransformInstance;
 
     public CParticleTransformInput LightingTransform
@@ -245,7 +245,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialFloatVarsOffset = new(0x164988777A7B4D6C);
+    internal static readonly LazySchema _MaterialFloatVarsOffset = new(0x164988777A7B4D6C);
 
     public ref CUtlLeanVector<FloatInputMaterialVariable_t, int> MaterialFloatVars
     {
@@ -254,7 +254,7 @@ internal partial class C_OP_RenderCablesImpl : CParticleFunctionRendererImpl, C_
             return ref _Handle.AsRef<CUtlLeanVector<FloatInputMaterialVariable_t, int>>(_MaterialFloatVarsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialVecVarsOffset = new(0x16498877E670B944);
+    internal static readonly LazySchema _MaterialVecVarsOffset = new(0x16498877E670B944);
 
     public ref CUtlLeanVector<VecInputMaterialVariable_t, int> MaterialVecVars
     {

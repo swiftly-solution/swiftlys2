@@ -17,7 +17,7 @@ internal partial class BakedLightingInfo_t__BakedShadowAssignment_tImpl : Schema
 {
     public BakedLightingInfo_t__BakedShadowAssignment_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightHashOffset = new(0x1A17A94C74E0509B);
+    internal static readonly LazySchema _LightHashOffset = new(0x1A17A94C74E0509B);
 
     public ref uint LightHash
     {
@@ -26,7 +26,7 @@ internal partial class BakedLightingInfo_t__BakedShadowAssignment_tImpl : Schema
             return ref _Handle.AsRef<uint>(_LightHashOffset.Value);
         }
     }
-    private static readonly LazySchema _MapHashOffset = new(0x1A17A94CD5C02B59);
+    internal static readonly LazySchema _MapHashOffset = new(0x1A17A94CD5C02B59);
 
     public ref uint MapHash
     {
@@ -35,7 +35,7 @@ internal partial class BakedLightingInfo_t__BakedShadowAssignment_tImpl : Schema
             return ref _Handle.AsRef<uint>(_MapHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowChannelOffset = new(0x1A17A94C10A02654);
+    internal static readonly LazySchema _ShadowChannelOffset = new(0x1A17A94C10A02654);
 
     public ref byte ShadowChannel
     {

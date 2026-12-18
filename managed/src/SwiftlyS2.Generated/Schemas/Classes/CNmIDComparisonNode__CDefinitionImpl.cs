@@ -17,7 +17,7 @@ internal partial class CNmIDComparisonNode__CDefinitionImpl : CNmBoolValueNode__
 {
     public CNmIDComparisonNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0xE0D928B595E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0xE0D928B595E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDComparisonNode__CDefinitionImpl : CNmBoolValueNode__
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonOffset = new(0xE0D928B5897F8DE4);
+    internal static readonly LazySchema _ComparisonOffset = new(0xE0D928B5897F8DE4);
 
     public ref CNmIDComparisonNode__Comparison_t Comparison
     {
@@ -35,7 +35,7 @@ internal partial class CNmIDComparisonNode__CDefinitionImpl : CNmBoolValueNode__
             return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisionIDsOffset = new(0xE0D928B5E68D53FD);
+    internal static readonly LazySchema _ComparisionIDsOffset = new(0xE0D928B5E68D53FD);
     private SchemaUntypedField? _ComparisionIDsInstance;
 
     public SchemaUntypedField ComparisionIDs

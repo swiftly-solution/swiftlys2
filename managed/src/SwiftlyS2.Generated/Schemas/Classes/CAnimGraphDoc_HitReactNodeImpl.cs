@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_HitReactNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x8F7DD8F21F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x8F7DD8F21F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _MinDelayBetweenHitsOffset = new(0x8F7DD8F262EED38E);
+    internal static readonly LazySchema _MinDelayBetweenHitsOffset = new(0x8F7DD8F262EED38E);
 
     public ref float MinDelayBetweenHits
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MinDelayBetweenHitsOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerParamNameOffset = new(0x8F7DD8F2D3C9EDC3);
+    internal static readonly LazySchema _TriggerParamNameOffset = new(0x8F7DD8F2D3C9EDC3);
 
     public string TriggerParamName
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _TriggerParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HitBoneParamNameOffset = new(0x8F7DD8F2A291226E);
+    internal static readonly LazySchema _HitBoneParamNameOffset = new(0x8F7DD8F2A291226E);
 
     public string HitBoneParamName
     {
@@ -64,7 +64,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HitBoneParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HitOffsetParamNameOffset = new(0x8F7DD8F2C01E1B31);
+    internal static readonly LazySchema _HitOffsetParamNameOffset = new(0x8F7DD8F2C01E1B31);
 
     public string HitOffsetParamName
     {
@@ -77,7 +77,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HitOffsetParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HitDirectionParamNameOffset = new(0x8F7DD8F2AFCBF6F7);
+    internal static readonly LazySchema _HitDirectionParamNameOffset = new(0x8F7DD8F2AFCBF6F7);
 
     public string HitDirectionParamName
     {
@@ -90,7 +90,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HitDirectionParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HitStrengthParamNameOffset = new(0x8F7DD8F2C1318ACB);
+    internal static readonly LazySchema _HitStrengthParamNameOffset = new(0x8F7DD8F2C1318ACB);
 
     public string HitStrengthParamName
     {
@@ -103,7 +103,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HitStrengthParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TriggerParamOffset = new(0x8F7DD8F2AA3B4860);
+    internal static readonly LazySchema _TriggerParamOffset = new(0x8F7DD8F2AA3B4860);
     private AnimParamIDImpl? _TriggerParamInstance;
 
     public AnimParamID TriggerParam
@@ -115,7 +115,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _HitBoneParamOffset = new(0x8F7DD8F20CD5764D);
+    internal static readonly LazySchema _HitBoneParamOffset = new(0x8F7DD8F20CD5764D);
     private AnimParamIDImpl? _HitBoneParamInstance;
 
     public AnimParamID HitBoneParam
@@ -127,7 +127,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _HitOffsetParamOffset = new(0x8F7DD8F2F1CA4A4A);
+    internal static readonly LazySchema _HitOffsetParamOffset = new(0x8F7DD8F2F1CA4A4A);
     private AnimParamIDImpl? _HitOffsetParamInstance;
 
     public AnimParamID HitOffsetParam
@@ -139,7 +139,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _HitDirectionParamOffset = new(0x8F7DD8F26F980EDC);
+    internal static readonly LazySchema _HitDirectionParamOffset = new(0x8F7DD8F26F980EDC);
     private AnimParamIDImpl? _HitDirectionParamInstance;
 
     public AnimParamID HitDirectionParam
@@ -151,7 +151,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _HitStrengthParamOffset = new(0x8F7DD8F2BD447408);
+    internal static readonly LazySchema _HitStrengthParamOffset = new(0x8F7DD8F2BD447408);
     private AnimParamIDImpl? _HitStrengthParamInstance;
 
     public AnimParamID HitStrengthParam
@@ -163,7 +163,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _WeightListNameOffset = new(0x8F7DD8F2C4E07306);
+    internal static readonly LazySchema _WeightListNameOffset = new(0x8F7DD8F2C4E07306);
 
     public string WeightListName
     {
@@ -176,7 +176,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _WeightListNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HipBoneNameOffset = new(0x8F7DD8F22F56F84B);
+    internal static readonly LazySchema _HipBoneNameOffset = new(0x8F7DD8F22F56F84B);
 
     public string HipBoneName
     {
@@ -189,7 +189,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HipBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HipBoneTranslationScaleOffset = new(0x8F7DD8F2604F4D39);
+    internal static readonly LazySchema _HipBoneTranslationScaleOffset = new(0x8F7DD8F2604F4D39);
 
     public ref float HipBoneTranslationScale
     {
@@ -198,7 +198,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_HipBoneTranslationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectedBoneCountOffset = new(0x8F7DD8F25D78F32A);
+    internal static readonly LazySchema _EffectedBoneCountOffset = new(0x8F7DD8F25D78F32A);
 
     public ref int EffectedBoneCount
     {
@@ -207,7 +207,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<int>(_EffectedBoneCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxImpactForceOffset = new(0x8F7DD8F230F6F9AC);
+    internal static readonly LazySchema _MaxImpactForceOffset = new(0x8F7DD8F230F6F9AC);
 
     public ref float MaxImpactForce
     {
@@ -216,7 +216,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MaxImpactForceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinImpactForceOffset = new(0x8F7DD8F20A67F596);
+    internal static readonly LazySchema _MinImpactForceOffset = new(0x8F7DD8F20A67F596);
 
     public ref float MinImpactForce
     {
@@ -225,7 +225,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MinImpactForceOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipImpactScaleOffset = new(0x8F7DD8F2BE9EBA7B);
+    internal static readonly LazySchema _WhipImpactScaleOffset = new(0x8F7DD8F2BE9EBA7B);
 
     public ref float WhipImpactScale
     {
@@ -234,7 +234,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_WhipImpactScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CounterRotationScaleOffset = new(0x8F7DD8F28F00801B);
+    internal static readonly LazySchema _CounterRotationScaleOffset = new(0x8F7DD8F28F00801B);
 
     public ref float CounterRotationScale
     {
@@ -243,7 +243,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_CounterRotationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceFadeScaleOffset = new(0x8F7DD8F2CE3774BC);
+    internal static readonly LazySchema _DistanceFadeScaleOffset = new(0x8F7DD8F2CE3774BC);
 
     public ref float DistanceFadeScale
     {
@@ -252,7 +252,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_DistanceFadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PropagationScaleOffset = new(0x8F7DD8F25C590343);
+    internal static readonly LazySchema _PropagationScaleOffset = new(0x8F7DD8F25C590343);
 
     public ref float PropagationScale
     {
@@ -261,7 +261,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_PropagationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipDelayOffset = new(0x8F7DD8F27E59F654);
+    internal static readonly LazySchema _WhipDelayOffset = new(0x8F7DD8F27E59F654);
 
     public ref float WhipDelay
     {
@@ -270,7 +270,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_WhipDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringStrengthOffset = new(0x8F7DD8F2595D254F);
+    internal static readonly LazySchema _SpringStrengthOffset = new(0x8F7DD8F2595D254F);
 
     public ref float SpringStrength
     {
@@ -279,7 +279,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipSpringStrengthOffset = new(0x8F7DD8F2149D5369);
+    internal static readonly LazySchema _WhipSpringStrengthOffset = new(0x8F7DD8F2149D5369);
 
     public ref float WhipSpringStrength
     {
@@ -288,7 +288,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_WhipSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipSpringStrengthOffset = new(0x8F7DD8F21C148301);
+    internal static readonly LazySchema _HipDipSpringStrengthOffset = new(0x8F7DD8F21C148301);
 
     public ref float HipDipSpringStrength
     {
@@ -297,7 +297,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_HipDipSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipImpactScaleOffset = new(0x8F7DD8F29856E173);
+    internal static readonly LazySchema _HipDipImpactScaleOffset = new(0x8F7DD8F29856E173);
 
     public ref float HipDipImpactScale
     {
@@ -306,7 +306,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_HipDipImpactScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipDelayOffset = new(0x8F7DD8F28A45177C);
+    internal static readonly LazySchema _HipDipDelayOffset = new(0x8F7DD8F28A45177C);
 
     public ref float HipDipDelay
     {
@@ -315,7 +315,7 @@ internal partial class CAnimGraphDoc_HitReactNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_HipDipDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetBaseOffset = new(0x8F7DD8F2E5DBA4C5);
+    internal static readonly LazySchema _ResetBaseOffset = new(0x8F7DD8F2E5DBA4C5);
 
     public ref bool ResetBase
     {

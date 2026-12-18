@@ -17,7 +17,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
 {
     public CGameSceneNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeToWorldOffset = new(0xD9451D94E9EB4068);
+    internal static readonly LazySchema _NodeToWorldOffset = new(0xD9451D94E9EB4068);
 
     public ref CTransform NodeToWorld
     {
@@ -26,7 +26,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<CTransform>(_NodeToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0xD9451D9406B325DA);
+    internal static readonly LazySchema _OwnerOffset = new(0xD9451D9406B325DA);
     private CEntityInstanceImpl? _OwnerInstance;
 
     public CEntityInstance? Owner
@@ -40,7 +40,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0xD9451D94B89C7C3F);
+    internal static readonly LazySchema _ParentOffset = new(0xD9451D94B89C7C3F);
     private CGameSceneNodeImpl? _ParentInstance;
 
     public CGameSceneNode? Parent
@@ -54,7 +54,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _ChildOffset = new(0xD9451D944A0B773F);
+    internal static readonly LazySchema _ChildOffset = new(0xD9451D944A0B773F);
     private CGameSceneNodeImpl? _ChildInstance;
 
     public CGameSceneNode? Child
@@ -68,7 +68,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _NextSiblingOffset = new(0xD9451D9440E828FC);
+    internal static readonly LazySchema _NextSiblingOffset = new(0xD9451D9440E828FC);
     private CGameSceneNodeImpl? _NextSiblingInstance;
 
     public CGameSceneNode? NextSibling
@@ -82,7 +82,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _Parent1Offset = new(0xD9451D949FD3A1B7);
+    internal static readonly LazySchema _Parent1Offset = new(0xD9451D949FD3A1B7);
     private CGameSceneNodeHandleImpl? _Parent1Instance;
 
     public CGameSceneNodeHandle Parent1
@@ -94,7 +94,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _OriginOffset = new(0xD9451D94559D81AF);
+    internal static readonly LazySchema _OriginOffset = new(0xD9451D94559D81AF);
     private CNetworkOriginCellCoordQuantizedVectorImpl? _OriginInstance;
 
     public CNetworkOriginCellCoordQuantizedVector Origin
@@ -106,7 +106,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0xD9451D945E8229ED);
+    internal static readonly LazySchema _RotationOffset = new(0xD9451D945E8229ED);
 
     public ref QAngle Rotation
     {
@@ -115,7 +115,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xD9451D94B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xD9451D94B731A42F);
 
     public ref float Scale
     {
@@ -124,7 +124,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsOriginOffset = new(0xD9451D94E8B4EAE5);
+    internal static readonly LazySchema _AbsOriginOffset = new(0xD9451D94E8B4EAE5);
 
     public ref Vector AbsOrigin
     {
@@ -133,7 +133,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<Vector>(_AbsOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsRotationOffset = new(0xD9451D94AE099497);
+    internal static readonly LazySchema _AbsRotationOffset = new(0xD9451D94AE099497);
 
     public ref QAngle AbsRotation
     {
@@ -142,7 +142,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<QAngle>(_AbsRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsScaleOffset = new(0xD9451D9480BD51E5);
+    internal static readonly LazySchema _AbsScaleOffset = new(0xD9451D9480BD51E5);
 
     public ref float AbsScale
     {
@@ -151,7 +151,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<float>(_AbsScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentAttachmentOrBoneOffset = new(0xD9451D943A5CD26B);
+    internal static readonly LazySchema _ParentAttachmentOrBoneOffset = new(0xD9451D943A5CD26B);
 
     public ref short ParentAttachmentOrBone
     {
@@ -160,7 +160,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<short>(_ParentAttachmentOrBoneOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugAbsOriginChangesOffset = new(0xD9451D94EE4CADE7);
+    internal static readonly LazySchema _DebugAbsOriginChangesOffset = new(0xD9451D94EE4CADE7);
 
     public ref bool DebugAbsOriginChanges
     {
@@ -169,7 +169,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<bool>(_DebugAbsOriginChangesOffset.Value);
         }
     }
-    private static readonly LazySchema _DormantOffset = new(0xD9451D94F9373B5E);
+    internal static readonly LazySchema _DormantOffset = new(0xD9451D94F9373B5E);
 
     public ref bool Dormant
     {
@@ -178,7 +178,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<bool>(_DormantOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceParentToBeNetworkedOffset = new(0xD9451D945A4F37E7);
+    internal static readonly LazySchema _ForceParentToBeNetworkedOffset = new(0xD9451D945A4F37E7);
 
     public ref bool ForceParentToBeNetworked
     {
@@ -187,7 +187,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<bool>(_ForceParentToBeNetworkedOffset.Value);
         }
     }
-    private static readonly LazySchema _DirtyHierarchyOffset = new(0xD9451D947012AE3E);
+    internal static readonly LazySchema _DirtyHierarchyOffset = new(0xD9451D947012AE3E);
     private SchemaUntypedField? _DirtyHierarchyInstance;
 
     public SchemaUntypedField DirtyHierarchy
@@ -199,7 +199,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _DirtyBoneMergeInfoOffset = new(0xD9451D94C0CDCFD7);
+    internal static readonly LazySchema _DirtyBoneMergeInfoOffset = new(0xD9451D94C0CDCFD7);
     private SchemaUntypedField? _DirtyBoneMergeInfoInstance;
 
     public SchemaUntypedField DirtyBoneMergeInfo
@@ -211,7 +211,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkedPositionChangedOffset = new(0xD9451D94CE9CD1FD);
+    internal static readonly LazySchema _NetworkedPositionChangedOffset = new(0xD9451D94CE9CD1FD);
     private SchemaUntypedField? _NetworkedPositionChangedInstance;
 
     public SchemaUntypedField NetworkedPositionChanged
@@ -223,7 +223,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkedAnglesChangedOffset = new(0xD9451D944D31E168);
+    internal static readonly LazySchema _NetworkedAnglesChangedOffset = new(0xD9451D944D31E168);
     private SchemaUntypedField? _NetworkedAnglesChangedInstance;
 
     public SchemaUntypedField NetworkedAnglesChanged
@@ -235,7 +235,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkedScaleChangedOffset = new(0xD9451D94FBE9F8E2);
+    internal static readonly LazySchema _NetworkedScaleChangedOffset = new(0xD9451D94FBE9F8E2);
     private SchemaUntypedField? _NetworkedScaleChangedInstance;
 
     public SchemaUntypedField NetworkedScaleChanged
@@ -247,7 +247,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _WillBeCallingPostDataUpdateOffset = new(0xD9451D94352742F3);
+    internal static readonly LazySchema _WillBeCallingPostDataUpdateOffset = new(0xD9451D94352742F3);
     private SchemaUntypedField? _WillBeCallingPostDataUpdateInstance;
 
     public SchemaUntypedField WillBeCallingPostDataUpdate
@@ -259,7 +259,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _BoneMergeFlexOffset = new(0xD9451D948B6BC852);
+    internal static readonly LazySchema _BoneMergeFlexOffset = new(0xD9451D948B6BC852);
     private SchemaUntypedField? _BoneMergeFlexInstance;
 
     public SchemaUntypedField BoneMergeFlex
@@ -271,7 +271,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _LatchAbsOriginOffset = new(0xD9451D94BB41CC11);
+    internal static readonly LazySchema _LatchAbsOriginOffset = new(0xD9451D94BB41CC11);
     private SchemaUntypedField? _LatchAbsOriginInstance;
 
     public SchemaUntypedField LatchAbsOrigin
@@ -283,7 +283,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _DirtyBoneMergeBoneToRootOffset = new(0xD9451D9472001FC8);
+    internal static readonly LazySchema _DirtyBoneMergeBoneToRootOffset = new(0xD9451D9472001FC8);
     private SchemaUntypedField? _DirtyBoneMergeBoneToRootInstance;
 
     public SchemaUntypedField DirtyBoneMergeBoneToRoot
@@ -295,7 +295,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return instance;
         }
     }
-    private static readonly LazySchema _HierarchicalDepthOffset = new(0xD9451D94B7064305);
+    internal static readonly LazySchema _HierarchicalDepthOffset = new(0xD9451D94B7064305);
 
     public ref byte HierarchicalDepth
     {
@@ -304,7 +304,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<byte>(_HierarchicalDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _HierarchyTypeOffset = new(0xD9451D941DDA2C7C);
+    internal static readonly LazySchema _HierarchyTypeOffset = new(0xD9451D941DDA2C7C);
 
     public ref byte HierarchyType
     {
@@ -313,7 +313,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<byte>(_HierarchyTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DoNotSetAnimTimeInInvalidatePhysicsCountOffset = new(0xD9451D94B7293951);
+    internal static readonly LazySchema _DoNotSetAnimTimeInInvalidatePhysicsCountOffset = new(0xD9451D94B7293951);
 
     public ref byte DoNotSetAnimTimeInInvalidatePhysicsCount
     {
@@ -322,7 +322,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<byte>(_DoNotSetAnimTimeInInvalidatePhysicsCountOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xD9451D944D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xD9451D944D8F5786);
 
     public ref CUtlStringToken Name
     {
@@ -331,7 +331,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<CUtlStringToken>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _HierarchyAttachNameOffset = new(0xD9451D9463D5B4EE);
+    internal static readonly LazySchema _HierarchyAttachNameOffset = new(0xD9451D9463D5B4EE);
 
     public ref CUtlStringToken HierarchyAttachName
     {
@@ -340,7 +340,7 @@ internal partial class CGameSceneNodeImpl : SchemaClass, CGameSceneNode
             return ref _Handle.AsRef<CUtlStringToken>(_HierarchyAttachNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientLocalScaleOffset = new(0xD9451D94957885D3);
+    internal static readonly LazySchema _ClientLocalScaleOffset = new(0xD9451D94957885D3);
 
     public ref float ClientLocalScale
     {

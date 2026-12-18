@@ -17,7 +17,7 @@ internal partial class CPointClientUIWorldTextPanelImpl : CPointClientUIWorldPan
 {
     public CPointClientUIWorldTextPanelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MessageTextOffset = new(0x9F10465EBA6E5D73);
+    internal static readonly LazySchema _MessageTextOffset = new(0x9F10465EBA6E5D73);
 
     public string MessageText
     {

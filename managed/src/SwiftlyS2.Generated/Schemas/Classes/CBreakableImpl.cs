@@ -17,7 +17,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
 {
     public CBreakableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPropDataComponentOffset = new(0xC5CDE329ACBC1DDE);
+    internal static readonly LazySchema _CPropDataComponentOffset = new(0xC5CDE329ACBC1DDE);
     private CPropDataComponentImpl? _CPropDataComponentInstance;
 
     public CPropDataComponent CPropDataComponent
@@ -29,7 +29,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0xC5CDE3293BBD7CE0);
+    internal static readonly LazySchema _MaterialOffset = new(0xC5CDE3293BBD7CE0);
 
     public ref Materials Material
     {
@@ -38,7 +38,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<Materials>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakerOffset = new(0xC5CDE329161604FD);
+    internal static readonly LazySchema _BreakerOffset = new(0xC5CDE329161604FD);
 
     public ref CHandle<CBaseEntity> Breaker
     {
@@ -47,7 +47,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_BreakerOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplosionOffset = new(0xC5CDE3298FD2AD60);
+    internal static readonly LazySchema _ExplosionOffset = new(0xC5CDE3298FD2AD60);
 
     public ref Explosions Explosion
     {
@@ -56,7 +56,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<Explosions>(_ExplosionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnObjectOffset = new(0xC5CDE329D32D7547);
+    internal static readonly LazySchema _SpawnObjectOffset = new(0xC5CDE329D32D7547);
 
     public string SpawnObject
     {
@@ -69,7 +69,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             Schema.SetString(_Handle, _SpawnObjectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PressureDelayOffset = new(0xC5CDE3294852270B);
+    internal static readonly LazySchema _PressureDelayOffset = new(0xC5CDE3294852270B);
 
     public ref float PressureDelay
     {
@@ -78,7 +78,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<float>(_PressureDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHealthDmgOffset = new(0xC5CDE32991F14A4A);
+    internal static readonly LazySchema _MinHealthDmgOffset = new(0xC5CDE32991F14A4A);
 
     public ref int MinHealthDmg
     {
@@ -87,7 +87,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<int>(_MinHealthDmgOffset.Value);
         }
     }
-    private static readonly LazySchema _PropDataOffset = new(0xC5CDE32958671088);
+    internal static readonly LazySchema _PropDataOffset = new(0xC5CDE32958671088);
 
     public string PropData
     {
@@ -100,7 +100,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             Schema.SetString(_Handle, _PropDataOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ImpactEnergyScaleOffset = new(0xC5CDE329C66BAC1B);
+    internal static readonly LazySchema _ImpactEnergyScaleOffset = new(0xC5CDE329C66BAC1B);
 
     public ref float ImpactEnergyScale
     {
@@ -109,7 +109,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<float>(_ImpactEnergyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideBlockLOSOffset = new(0xC5CDE329E9152440);
+    internal static readonly LazySchema _OverrideBlockLOSOffset = new(0xC5CDE329E9152440);
 
     public ref EOverrideBlockLOS_t OverrideBlockLOS
     {
@@ -118,7 +118,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<EOverrideBlockLOS_t>(_OverrideBlockLOSOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartDeathOffset = new(0xC5CDE329F3ED4C8E);
+    internal static readonly LazySchema _OnStartDeathOffset = new(0xC5CDE329F3ED4C8E);
 
     public ref CEntityIOOutput OnStartDeath
     {
@@ -127,7 +127,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartDeathOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBreakOffset = new(0xC5CDE32946BFEC4F);
+    internal static readonly LazySchema _OnBreakOffset = new(0xC5CDE32946BFEC4F);
 
     public ref CEntityIOOutput OnBreak
     {
@@ -136,7 +136,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBreakOffset.Value);
         }
     }
-    private static readonly LazySchema _OnHealthChangedOffset = new(0xC5CDE329EAC125B2);
+    internal static readonly LazySchema _OnHealthChangedOffset = new(0xC5CDE329EAC125B2);
     private SchemaUntypedField? _OnHealthChangedInstance;
 
     public SchemaUntypedField OnHealthChanged
@@ -148,7 +148,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return instance;
         }
     }
-    private static readonly LazySchema _PerformanceModeOffset = new(0xC5CDE329C12B4C52);
+    internal static readonly LazySchema _PerformanceModeOffset = new(0xC5CDE329C12B4C52);
 
     public ref PerformanceMode_t PerformanceMode
     {
@@ -157,7 +157,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<PerformanceMode_t>(_PerformanceModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsAttackerOffset = new(0xC5CDE3297A5EB877);
+    internal static readonly LazySchema _PhysicsAttackerOffset = new(0xC5CDE3297A5EB877);
 
     public ref CHandle<CBasePlayerPawn> PhysicsAttacker
     {
@@ -166,7 +166,7 @@ internal partial class CBreakableImpl : CBaseModelEntityImpl, CBreakable
             return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_PhysicsAttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0xC5CDE3295B5C0E32);
+    internal static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0xC5CDE3295B5C0E32);
     private GameTime_tImpl? _LastPhysicsInfluenceTimeInstance;
 
     public GameTime_t LastPhysicsInfluenceTime

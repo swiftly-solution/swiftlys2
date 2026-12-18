@@ -17,7 +17,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
 {
     public CAnimDesc_FlagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopingOffset = new(0xF86D993525449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0xF86D993525449B0D);
 
     public ref bool Looping
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _AllZerosOffset = new(0xF86D99350524016F);
+    internal static readonly LazySchema _AllZerosOffset = new(0xF86D99350524016F);
 
     public ref bool AllZeros
     {
@@ -35,7 +35,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_AllZerosOffset.Value);
         }
     }
-    private static readonly LazySchema _HiddenOffset = new(0xF86D993557D2DC99);
+    internal static readonly LazySchema _HiddenOffset = new(0xF86D993557D2DC99);
 
     public ref bool Hidden
     {
@@ -44,7 +44,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static readonly LazySchema _DeltaOffset = new(0xF86D99352E4BCA01);
+    internal static readonly LazySchema _DeltaOffset = new(0xF86D99352E4BCA01);
 
     public ref bool Delta
     {
@@ -53,7 +53,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_DeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyWorldspaceOffset = new(0xF86D9935E598BF5C);
+    internal static readonly LazySchema _LegacyWorldspaceOffset = new(0xF86D9935E598BF5C);
 
     public ref bool LegacyWorldspace
     {
@@ -62,7 +62,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelDocOffset = new(0xF86D9935815FEAE4);
+    internal static readonly LazySchema _ModelDocOffset = new(0xF86D9935815FEAE4);
 
     public ref bool ModelDoc
     {
@@ -71,7 +71,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_ModelDocOffset.Value);
         }
     }
-    private static readonly LazySchema _ImplicitSeqIgnoreDeltaOffset = new(0xF86D9935C902252B);
+    internal static readonly LazySchema _ImplicitSeqIgnoreDeltaOffset = new(0xF86D9935C902252B);
 
     public ref bool ImplicitSeqIgnoreDelta
     {
@@ -80,7 +80,7 @@ internal partial class CAnimDesc_FlagImpl : SchemaClass, CAnimDesc_Flag
             return ref _Handle.AsRef<bool>(_ImplicitSeqIgnoreDeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimGraphAdditiveOffset = new(0xF86D9935704DBB70);
+    internal static readonly LazySchema _AnimGraphAdditiveOffset = new(0xF86D9935704DBB70);
 
     public ref bool AnimGraphAdditive
     {

@@ -17,7 +17,7 @@ internal partial class CFilterAttributeIntImpl : CBaseFilterImpl, CFilterAttribu
 {
     public CFilterAttributeIntImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeNameOffset = new(0x7CC26955E63BC84D);
+    internal static readonly LazySchema _AttributeNameOffset = new(0x7CC26955E63BC84D);
 
     public string AttributeName
     {

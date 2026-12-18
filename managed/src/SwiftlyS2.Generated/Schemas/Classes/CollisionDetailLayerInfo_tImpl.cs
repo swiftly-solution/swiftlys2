@@ -17,7 +17,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
 {
     public CollisionDetailLayerInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescriptionOffset = new(0xC9EEAD04872D5AD4);
+    internal static readonly LazySchema _DescriptionOffset = new(0xC9EEAD04872D5AD4);
 
     public string Description
     {
@@ -30,7 +30,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FriendlyNameOffset = new(0xC9EEAD045AD3ACAE);
+    internal static readonly LazySchema _FriendlyNameOffset = new(0xC9EEAD045AD3ACAE);
 
     public string FriendlyName
     {
@@ -43,7 +43,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
             Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsQueryOnlyOffset = new(0xC9EEAD049B80786D);
+    internal static readonly LazySchema _IsQueryOnlyOffset = new(0xC9EEAD049B80786D);
 
     public ref bool IsQueryOnly
     {
@@ -52,7 +52,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
             return ref _Handle.AsRef<bool>(_IsQueryOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentDetailLayerOffset = new(0xC9EEAD045EA332C4);
+    internal static readonly LazySchema _ParentDetailLayerOffset = new(0xC9EEAD045EA332C4);
 
     public string ParentDetailLayer
     {
@@ -65,7 +65,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
             Schema.SetCUtlString(_Handle, _ParentDetailLayerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SubtreeDetailLayersOffset = new(0xC9EEAD04BF8E6F56);
+    internal static readonly LazySchema _SubtreeDetailLayersOffset = new(0xC9EEAD04BF8E6F56);
 
     public ref CUtlVector<CollisionDetailLayerInfo_t__Name_t> SubtreeDetailLayers
     {
@@ -74,7 +74,7 @@ internal partial class CollisionDetailLayerInfo_tImpl : SchemaClass, CollisionDe
             return ref _Handle.AsRef<CUtlVector<CollisionDetailLayerInfo_t__Name_t>>(_SubtreeDetailLayersOffset.Value);
         }
     }
-    private static readonly LazySchema _NotPickableOffset = new(0xC9EEAD04BFCD5A27);
+    internal static readonly LazySchema _NotPickableOffset = new(0xC9EEAD04BFCD5A27);
 
     public ref bool NotPickable
     {

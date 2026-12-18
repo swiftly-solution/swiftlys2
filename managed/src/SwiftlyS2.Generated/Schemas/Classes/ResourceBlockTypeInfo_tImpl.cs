@@ -17,7 +17,7 @@ internal partial class ResourceBlockTypeInfo_tImpl : SchemaClass, ResourceBlockT
 {
     public ResourceBlockTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EncodingOffset = new(0x6282D1B127D47E70);
+    internal static readonly LazySchema _EncodingOffset = new(0x6282D1B127D47E70);
 
     public ref ResourceDataEncodingType_t Encoding
     {
@@ -26,7 +26,7 @@ internal partial class ResourceBlockTypeInfo_tImpl : SchemaClass, ResourceBlockT
             return ref _Handle.AsRef<ResourceDataEncodingType_t>(_EncodingOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockIDOffset = new(0x6282D1B141B8F12F);
+    internal static readonly LazySchema _BlockIDOffset = new(0x6282D1B141B8F12F);
 
     public string BlockID
     {
@@ -39,7 +39,7 @@ internal partial class ResourceBlockTypeInfo_tImpl : SchemaClass, ResourceBlockT
             Schema.SetCUtlString(_Handle, _BlockIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IntrospectedRootStructOffset = new(0x6282D1B19186D3DE);
+    internal static readonly LazySchema _IntrospectedRootStructOffset = new(0x6282D1B19186D3DE);
 
     public string IntrospectedRootStruct
     {
@@ -52,7 +52,7 @@ internal partial class ResourceBlockTypeInfo_tImpl : SchemaClass, ResourceBlockT
             Schema.SetCUtlString(_Handle, _IntrospectedRootStructOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResourceVersionOffset = new(0x6282D1B1E4B0EF27);
+    internal static readonly LazySchema _ResourceVersionOffset = new(0x6282D1B1E4B0EF27);
 
     public ref int ResourceVersion
     {

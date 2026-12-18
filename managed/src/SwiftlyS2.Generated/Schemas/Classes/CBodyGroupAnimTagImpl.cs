@@ -17,7 +17,7 @@ internal partial class CBodyGroupAnimTagImpl : CAnimTagBaseImpl, CBodyGroupAnimT
 {
     public CBodyGroupAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PriorityOffset = new(0x4FBB343CE7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x4FBB343CE7EFB335);
 
     public ref int Priority
     {
@@ -26,7 +26,7 @@ internal partial class CBodyGroupAnimTagImpl : CAnimTagBaseImpl, CBodyGroupAnimT
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupSettingsOffset = new(0x4FBB343C3BE7BAE1);
+    internal static readonly LazySchema _BodyGroupSettingsOffset = new(0x4FBB343C3BE7BAE1);
 
     public ref CUtlVector<CBodyGroupSetting> BodyGroupSettings
     {

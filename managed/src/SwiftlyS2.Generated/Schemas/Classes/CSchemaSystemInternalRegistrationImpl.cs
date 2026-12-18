@@ -17,7 +17,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
 {
     public CSchemaSystemInternalRegistrationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Vector2DOffset = new(0xDDD6CA303570333C);
+    internal static readonly LazySchema _Vector2DOffset = new(0xDDD6CA303570333C);
 
     public ref Vector2D Vector2D
     {
@@ -26,7 +26,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Vector2D>(_Vector2DOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorOffset = new(0xDDD6CA30FE2AA082);
+    internal static readonly LazySchema _VectorOffset = new(0xDDD6CA30FE2AA082);
 
     public ref Vector Vector
     {
@@ -35,7 +35,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Vector>(_VectorOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorWSOffset = new(0xDDD6CA303CCB2914);
+    internal static readonly LazySchema _VectorWSOffset = new(0xDDD6CA303CCB2914);
 
     public ref Vector VectorWS
     {
@@ -44,7 +44,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Vector>(_VectorWSOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorAlignedOffset = new(0xDDD6CA3076A2F792);
+    internal static readonly LazySchema _VectorAlignedOffset = new(0xDDD6CA3076A2F792);
 
     public ref Vector VectorAligned
     {
@@ -53,7 +53,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Vector>(_VectorAlignedOffset.Value);
         }
     }
-    private static readonly LazySchema _QuaternionOffset = new(0xDDD6CA308FFA070D);
+    internal static readonly LazySchema _QuaternionOffset = new(0xDDD6CA308FFA070D);
 
     public ref Quaternion Quaternion
     {
@@ -62,7 +62,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Quaternion>(_QuaternionOffset.Value);
         }
     }
-    private static readonly LazySchema _QAngleOffset = new(0xDDD6CA30D3989847);
+    internal static readonly LazySchema _QAngleOffset = new(0xDDD6CA30D3989847);
 
     public ref QAngle QAngle
     {
@@ -71,7 +71,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<QAngle>(_QAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationVectorOffset = new(0xDDD6CA30D5A2443C);
+    internal static readonly LazySchema _RotationVectorOffset = new(0xDDD6CA30D5A2443C);
     private SchemaUntypedField? _RotationVectorInstance;
 
     public SchemaUntypedField RotationVector
@@ -83,7 +83,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _RadianEulerOffset = new(0xDDD6CA30E6A91A09);
+    internal static readonly LazySchema _RadianEulerOffset = new(0xDDD6CA30E6A91A09);
 
     public ref RadianEuler RadianEuler
     {
@@ -92,7 +92,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<RadianEuler>(_RadianEulerOffset.Value);
         }
     }
-    private static readonly LazySchema _DegreeEulerOffset = new(0xDDD6CA30FCD6D92E);
+    internal static readonly LazySchema _DegreeEulerOffset = new(0xDDD6CA30FCD6D92E);
     private SchemaUntypedField? _DegreeEulerInstance;
 
     public SchemaUntypedField DegreeEuler
@@ -104,7 +104,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _QuaternionStorageOffset = new(0xDDD6CA303C6C2D0E);
+    internal static readonly LazySchema _QuaternionStorageOffset = new(0xDDD6CA303C6C2D0E);
 
     public ref QuaternionStorage QuaternionStorage
     {
@@ -113,7 +113,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<QuaternionStorage>(_QuaternionStorageOffset.Value);
         }
     }
-    private static readonly LazySchema _Matrix3x4_tOffset = new(0xDDD6CA30EC15D3EA);
+    internal static readonly LazySchema _Matrix3x4_tOffset = new(0xDDD6CA30EC15D3EA);
 
     public ref matrix3x4_t Matrix3x4_t
     {
@@ -122,7 +122,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4_tOffset.Value);
         }
     }
-    private static readonly LazySchema _Matrix3x4a_tOffset = new(0xDDD6CA30E298503B);
+    internal static readonly LazySchema _Matrix3x4a_tOffset = new(0xDDD6CA30E298503B);
 
     public ref matrix3x4_t Matrix3x4a_t
     {
@@ -131,7 +131,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<matrix3x4_t>(_Matrix3x4a_tOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0xDDD6CA30D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0xDDD6CA30D7D017D8);
 
     public ref Color Color
     {
@@ -140,7 +140,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _Vector4DOffset = new(0xDDD6CA30197F11B2);
+    internal static readonly LazySchema _Vector4DOffset = new(0xDDD6CA30197F11B2);
 
     public ref Vector4D Vector4D
     {
@@ -149,7 +149,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<Vector4D>(_Vector4DOffset.Value);
         }
     }
-    private static readonly LazySchema _CTransformOffset = new(0xDDD6CA3045C7677A);
+    internal static readonly LazySchema _CTransformOffset = new(0xDDD6CA3045C7677A);
 
     public ref CTransform CTransform
     {
@@ -158,7 +158,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<CTransform>(_CTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _KeyValuesOffset = new(0xDDD6CA3011F5FBEC);
+    internal static readonly LazySchema _KeyValuesOffset = new(0xDDD6CA3011F5FBEC);
     private SchemaUntypedField? _KeyValuesInstance;
 
     public SchemaUntypedField? KeyValues
@@ -172,7 +172,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _CUtlBinaryBlockOffset = new(0xDDD6CA307F63D33D);
+    internal static readonly LazySchema _CUtlBinaryBlockOffset = new(0xDDD6CA307F63D33D);
 
     public ref CUtlBinaryBlock CUtlBinaryBlock
     {
@@ -181,7 +181,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<CUtlBinaryBlock>(_CUtlBinaryBlockOffset.Value);
         }
     }
-    private static readonly LazySchema _CUtlStringOffset = new(0xDDD6CA3041577950);
+    internal static readonly LazySchema _CUtlStringOffset = new(0xDDD6CA3041577950);
 
     public string CUtlString
     {
@@ -194,7 +194,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             Schema.SetCUtlString(_Handle, _CUtlStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CUtlSymbolOffset = new(0xDDD6CA30EA008FA9);
+    internal static readonly LazySchema _CUtlSymbolOffset = new(0xDDD6CA30EA008FA9);
     private SchemaUntypedField? _CUtlSymbolInstance;
 
     public SchemaUntypedField CUtlSymbol
@@ -206,7 +206,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _StringTokenOffset = new(0xDDD6CA3049D8C20D);
+    internal static readonly LazySchema _StringTokenOffset = new(0xDDD6CA3049D8C20D);
 
     public ref CUtlStringToken StringToken
     {
@@ -215,7 +215,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return ref _Handle.AsRef<CUtlStringToken>(_StringTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _StringTokenWithStorageOffset = new(0xDDD6CA30A8DD475A);
+    internal static readonly LazySchema _StringTokenWithStorageOffset = new(0xDDD6CA30A8DD475A);
     private SchemaUntypedField? _StringTokenWithStorageInstance;
 
     public SchemaUntypedField StringTokenWithStorage
@@ -227,7 +227,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _ResourceTypesOffset = new(0xDDD6CA30410F830A);
+    internal static readonly LazySchema _ResourceTypesOffset = new(0xDDD6CA30410F830A);
     private SchemaUntypedField? _ResourceTypesInstance;
 
     public SchemaUntypedField ResourceTypes
@@ -239,7 +239,7 @@ internal partial class CSchemaSystemInternalRegistrationImpl : SchemaClass, CSch
             return instance;
         }
     }
-    private static readonly LazySchema _KV3Offset = new(0xDDD6CA302E1AEFC5);
+    internal static readonly LazySchema _KV3Offset = new(0xDDD6CA302E1AEFC5);
     private SchemaUntypedField? _KV3Instance;
 
     public SchemaUntypedField KV3

@@ -17,7 +17,7 @@ internal partial class CTestPulseIO__EntityNameStringArgs_tImpl : SchemaClass, C
 {
     public CTestPulseIO__EntityNameStringArgs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameAOffset = new(0xD922F2E0F8E58DE5);
+    internal static readonly LazySchema _NameAOffset = new(0xD922F2E0F8E58DE5);
     private SchemaUntypedField? _NameAInstance;
 
     public SchemaUntypedField NameA
@@ -29,7 +29,7 @@ internal partial class CTestPulseIO__EntityNameStringArgs_tImpl : SchemaClass, C
             return instance;
         }
     }
-    private static readonly LazySchema _StrValueBOffset = new(0xD922F2E08F89A299);
+    internal static readonly LazySchema _StrValueBOffset = new(0xD922F2E08F89A299);
 
     public string StrValueB
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_DensityForceImpl : CParticleFunctionForceImpl, C_OP_
 {
     public C_OP_DensityForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0x7846D656A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x7846D656A7A20159);
 
     public ref float RadiusScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DensityForceImpl : CParticleFunctionForceImpl, C_OP_
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceScaleOffset = new(0x7846D6564817F390);
+    internal static readonly LazySchema _ForceScaleOffset = new(0x7846D6564817F390);
 
     public ref float ForceScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DensityForceImpl : CParticleFunctionForceImpl, C_OP_
             return ref _Handle.AsRef<float>(_ForceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetDensityOffset = new(0x7846D656157E0796);
+    internal static readonly LazySchema _TargetDensityOffset = new(0x7846D656157E0796);
 
     public ref float TargetDensity
     {

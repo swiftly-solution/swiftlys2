@@ -17,7 +17,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
 {
     public C_FuncConveyorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoveDirEntitySpaceOffset = new(0xF9A974BC8181512A);
+    internal static readonly LazySchema _MoveDirEntitySpaceOffset = new(0xF9A974BC8181512A);
 
     public ref Vector MoveDirEntitySpace
     {
@@ -26,7 +26,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<Vector>(_MoveDirEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpeedOffset = new(0xF9A974BC9C627845);
+    internal static readonly LazySchema _TargetSpeedOffset = new(0xF9A974BC9C627845);
 
     public ref float TargetSpeed
     {
@@ -35,7 +35,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionStartTickOffset = new(0xF9A974BCFB464AF3);
+    internal static readonly LazySchema _TransitionStartTickOffset = new(0xF9A974BCFB464AF3);
     private GameTick_tImpl? _TransitionStartTickInstance;
 
     public GameTick_t TransitionStartTick
@@ -47,7 +47,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionDurationTicksOffset = new(0xF9A974BCB99437D4);
+    internal static readonly LazySchema _TransitionDurationTicksOffset = new(0xF9A974BCB99437D4);
 
     public ref int TransitionDurationTicks
     {
@@ -56,7 +56,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<int>(_TransitionDurationTicksOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionStartSpeedOffset = new(0xF9A974BC7456F6D7);
+    internal static readonly LazySchema _TransitionStartSpeedOffset = new(0xF9A974BC7456F6D7);
 
     public ref float TransitionStartSpeed
     {
@@ -65,7 +65,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<float>(_TransitionStartSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionScaleOffset = new(0xF9A974BCCB7D1875);
+    internal static readonly LazySchema _FrictionScaleOffset = new(0xF9A974BCCB7D1875);
 
     public ref float FrictionScale
     {
@@ -74,7 +74,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<float>(_FrictionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ConveyorModelsOffset = new(0xF9A974BCBAB755A8);
+    internal static readonly LazySchema _ConveyorModelsOffset = new(0xF9A974BCBAB755A8);
     private SchemaUntypedField? _ConveyorModelsInstance;
 
     public SchemaUntypedField ConveyorModels
@@ -86,7 +86,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentConveyorOffsetOffset = new(0xF9A974BC704ED362);
+    internal static readonly LazySchema _CurrentConveyorOffsetOffset = new(0xF9A974BC704ED362);
 
     public ref float CurrentConveyorOffset
     {
@@ -95,7 +95,7 @@ internal partial class C_FuncConveyorImpl : C_BaseModelEntityImpl, C_FuncConveyo
             return ref _Handle.AsRef<float>(_CurrentConveyorOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentConveyorSpeedOffset = new(0xF9A974BCA4CF0018);
+    internal static readonly LazySchema _CurrentConveyorSpeedOffset = new(0xF9A974BCA4CF0018);
 
     public ref float CurrentConveyorSpeed
     {

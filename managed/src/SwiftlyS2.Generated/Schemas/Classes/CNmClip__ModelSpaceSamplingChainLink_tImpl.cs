@@ -17,7 +17,7 @@ internal partial class CNmClip__ModelSpaceSamplingChainLink_tImpl : SchemaClass,
 {
     public CNmClip__ModelSpaceSamplingChainLink_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIdxOffset = new(0xAFAB55410E26A9C2);
+    internal static readonly LazySchema _BoneIdxOffset = new(0xAFAB55410E26A9C2);
 
     public ref int BoneIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmClip__ModelSpaceSamplingChainLink_tImpl : SchemaClass,
             return ref _Handle.AsRef<int>(_BoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentBoneIdxOffset = new(0xAFAB554185076542);
+    internal static readonly LazySchema _ParentBoneIdxOffset = new(0xAFAB554185076542);
 
     public ref int ParentBoneIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmClip__ModelSpaceSamplingChainLink_tImpl : SchemaClass,
             return ref _Handle.AsRef<int>(_ParentBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentChainLinkIdxOffset = new(0xAFAB5541DB4E7C5D);
+    internal static readonly LazySchema _ParentChainLinkIdxOffset = new(0xAFAB5541DB4E7C5D);
 
     public ref int ParentChainLinkIdx
     {

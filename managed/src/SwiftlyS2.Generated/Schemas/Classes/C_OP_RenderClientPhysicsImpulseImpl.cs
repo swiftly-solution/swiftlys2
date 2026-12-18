@@ -17,7 +17,7 @@ internal partial class C_OP_RenderClientPhysicsImpulseImpl : CParticleFunctionRe
 {
     public C_OP_RenderClientPhysicsImpulseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x618F365ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x618F365ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
@@ -29,7 +29,7 @@ internal partial class C_OP_RenderClientPhysicsImpulseImpl : CParticleFunctionRe
             return instance;
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x618F36ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x618F36ED0A1D8B);
     private CPerParticleFloatInputImpl? _MagnitudeInstance;
 
     public CPerParticleFloatInput Magnitude
@@ -41,7 +41,7 @@ internal partial class C_OP_RenderClientPhysicsImpulseImpl : CParticleFunctionRe
             return instance;
         }
     }
-    private static readonly LazySchema _SimIdFilterOffset = new(0x618F36C5FA023F);
+    internal static readonly LazySchema _SimIdFilterOffset = new(0x618F36C5FA023F);
 
     public ref int SimIdFilter
     {

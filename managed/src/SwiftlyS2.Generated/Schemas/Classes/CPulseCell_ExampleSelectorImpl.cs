@@ -17,7 +17,7 @@ internal partial class CPulseCell_ExampleSelectorImpl : CPulseCell_BaseFlowImpl,
 {
     public CPulseCell_ExampleSelectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutflowListOffset = new(0x97417F8B1461E743);
+    internal static readonly LazySchema _OutflowListOffset = new(0x97417F8B1461E743);
     private PulseSelectorOutflowList_tImpl? _OutflowListInstance;
 
     public PulseSelectorOutflowList_t OutflowList

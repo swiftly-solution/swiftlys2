@@ -17,7 +17,7 @@ internal partial class C_SpotlightEndImpl : C_BaseModelEntityImpl, C_SpotlightEn
 {
     public C_SpotlightEndImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightScaleOffset = new(0x9F9DA9CEE5A1295D);
+    internal static readonly LazySchema _LightScaleOffset = new(0x9F9DA9CEE5A1295D);
 
     public ref float LightScale
     {
@@ -26,7 +26,7 @@ internal partial class C_SpotlightEndImpl : C_BaseModelEntityImpl, C_SpotlightEn
             return ref _Handle.AsRef<float>(_LightScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x9F9DA9CE7C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0x9F9DA9CE7C5B0533);
 
     public ref float Radius
     {

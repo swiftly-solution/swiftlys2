@@ -17,7 +17,7 @@ internal partial class CFootPinningUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootP
 {
     public CFootPinningUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PoseOpFixedDataOffset = new(0x9D0C68166EC45627);
+    internal static readonly LazySchema _PoseOpFixedDataOffset = new(0x9D0C68166EC45627);
     private FootPinningPoseOpFixedData_tImpl? _PoseOpFixedDataInstance;
 
     public FootPinningPoseOpFixedData_t PoseOpFixedData
@@ -29,7 +29,7 @@ internal partial class CFootPinningUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootP
             return instance;
         }
     }
-    private static readonly LazySchema _TimingSourceOffset = new(0x9D0C68164D5A2DD7);
+    internal static readonly LazySchema _TimingSourceOffset = new(0x9D0C68164D5A2DD7);
 
     public ref FootPinningTimingSource TimingSource
     {
@@ -38,7 +38,7 @@ internal partial class CFootPinningUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootP
             return ref _Handle.AsRef<FootPinningTimingSource>(_TimingSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamsOffset = new(0x9D0C6816640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0x9D0C6816640EA8F3);
 
     public ref CUtlVector<CAnimParamHandle> Params
     {
@@ -47,7 +47,7 @@ internal partial class CFootPinningUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootP
             return ref _Handle.AsRef<CUtlVector<CAnimParamHandle>>(_ParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0x9D0C681665CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0x9D0C681665CC88B6);
 
     public ref bool ResetChild
     {

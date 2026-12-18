@@ -17,7 +17,7 @@ internal partial class PackedAABB_tImpl : SchemaClass, PackedAABB_t
 {
     public PackedAABB_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PackedMinOffset = new(0x868E43307AC1AEAF);
+    internal static readonly LazySchema _PackedMinOffset = new(0x868E43307AC1AEAF);
 
     public ref uint PackedMin
     {
@@ -26,7 +26,7 @@ internal partial class PackedAABB_tImpl : SchemaClass, PackedAABB_t
             return ref _Handle.AsRef<uint>(_PackedMinOffset.Value);
         }
     }
-    private static readonly LazySchema _PackedMaxOffset = new(0x868E433068AE0AA1);
+    internal static readonly LazySchema _PackedMaxOffset = new(0x868E433068AE0AA1);
 
     public ref uint PackedMax
     {

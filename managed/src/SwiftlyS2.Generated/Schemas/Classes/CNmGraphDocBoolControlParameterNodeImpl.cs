@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBoolControlParameterNodeImpl : CNmGraphDocCont
 {
     public CNmGraphDocBoolControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewStartValueOffset = new(0xC9079153A841402);
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0xC9079153A841402);
 
     public ref bool PreviewStartValue
     {

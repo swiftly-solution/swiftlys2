@@ -17,7 +17,7 @@ internal partial class ResponseContext_tImpl : SchemaClass, ResponseContext_t
 {
     public ResponseContext_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8F5A90A274FF65FE);
+    internal static readonly LazySchema _NameOffset = new(0x8F5A90A274FF65FE);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ResponseContext_tImpl : SchemaClass, ResponseContext_t
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x8F5A90A28044B702);
+    internal static readonly LazySchema _ValueOffset = new(0x8F5A90A28044B702);
 
     public string Value
     {
@@ -43,7 +43,7 @@ internal partial class ResponseContext_tImpl : SchemaClass, ResponseContext_t
             Schema.SetString(_Handle, _ValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExpirationTimeOffset = new(0x8F5A90A20389142D);
+    internal static readonly LazySchema _ExpirationTimeOffset = new(0x8F5A90A20389142D);
     private GameTime_tImpl? _ExpirationTimeInstance;
 
     public GameTime_t ExpirationTime

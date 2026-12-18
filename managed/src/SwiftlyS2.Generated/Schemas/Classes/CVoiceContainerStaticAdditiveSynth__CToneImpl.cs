@@ -17,7 +17,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CToneImpl : SchemaCla
 {
     public CVoiceContainerStaticAdditiveSynth__CToneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HarmonicsOffset = new(0x1501082A3A08CDBF);
+    internal static readonly LazySchema _HarmonicsOffset = new(0x1501082A3A08CDBF);
 
     public ref CUtlVector<CVoiceContainerStaticAdditiveSynth__CHarmonic> Harmonics
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CToneImpl : SchemaCla
             return ref _Handle.AsRef<CUtlVector<CVoiceContainerStaticAdditiveSynth__CHarmonic>>(_HarmonicsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0x1501082ABFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0x1501082ABFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve
@@ -38,7 +38,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CToneImpl : SchemaCla
             return instance;
         }
     }
-    private static readonly LazySchema _SyncInstancesOffset = new(0x1501082A21EE9902);
+    internal static readonly LazySchema _SyncInstancesOffset = new(0x1501082A21EE9902);
 
     public ref bool SyncInstances
     {

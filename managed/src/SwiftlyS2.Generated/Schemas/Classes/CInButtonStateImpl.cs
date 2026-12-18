@@ -17,14 +17,14 @@ internal partial class CInButtonStateImpl : SchemaClass, CInButtonState
 {
     public CInButtonStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ButtonStatesOffset = new(0x6C8AF06A00121DF9);
+    internal static readonly LazySchema _ButtonStatesOffset = new(0x6C8AF06A00121DF9);
     private SchemaFixedArray<ulong>? _ButtonStatesInstance;
 
     public ISchemaFixedArray<ulong> ButtonStates
     {
         get
         {
-            var instance = _ButtonStatesInstance ??= new SchemaFixedArray<ulong>(0, 0x6C8AF06A00121DF9, 3, 8, 8);
+            var instance = _ButtonStatesInstance ??= new SchemaFixedArray<ulong>(0, 3, 8, 8);
             instance.DangerousSetHandle(_Handle + _ButtonStatesOffset.Value);
             return instance;
         }

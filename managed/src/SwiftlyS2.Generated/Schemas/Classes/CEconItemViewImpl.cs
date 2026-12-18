@@ -17,7 +17,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
 {
     public CEconItemViewImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemDefinitionIndexOffset = new(0xE1A93F25A2CCB41A);
+    internal static readonly LazySchema _ItemDefinitionIndexOffset = new(0xE1A93F25A2CCB41A);
 
     public ref ushort ItemDefinitionIndex
     {
@@ -26,7 +26,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<ushort>(_ItemDefinitionIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityQualityOffset = new(0xE1A93F256A67D4C4);
+    internal static readonly LazySchema _EntityQualityOffset = new(0xE1A93F256A67D4C4);
 
     public ref int EntityQuality
     {
@@ -35,7 +35,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<int>(_EntityQualityOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityLevelOffset = new(0xE1A93F2555EF3B5F);
+    internal static readonly LazySchema _EntityLevelOffset = new(0xE1A93F2555EF3B5F);
 
     public ref uint EntityLevel
     {
@@ -44,7 +44,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<uint>(_EntityLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDOffset = new(0xE1A93F2534B55816);
+    internal static readonly LazySchema _ItemIDOffset = new(0xE1A93F2534B55816);
 
     public ref ulong ItemID
     {
@@ -53,7 +53,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<ulong>(_ItemIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDHighOffset = new(0xE1A93F25373EE446);
+    internal static readonly LazySchema _ItemIDHighOffset = new(0xE1A93F25373EE446);
 
     public ref uint ItemIDHigh
     {
@@ -62,7 +62,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<uint>(_ItemIDHighOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDLowOffset = new(0xE1A93F250DF29C2C);
+    internal static readonly LazySchema _ItemIDLowOffset = new(0xE1A93F250DF29C2C);
 
     public ref uint ItemIDLow
     {
@@ -71,7 +71,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<uint>(_ItemIDLowOffset.Value);
         }
     }
-    private static readonly LazySchema _AccountIDOffset = new(0xE1A93F25C65DE986);
+    internal static readonly LazySchema _AccountIDOffset = new(0xE1A93F25C65DE986);
 
     public ref uint AccountID
     {
@@ -80,7 +80,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<uint>(_AccountIDOffset.Value);
         }
     }
-    private static readonly LazySchema _InventoryPositionOffset = new(0xE1A93F2592F42873);
+    internal static readonly LazySchema _InventoryPositionOffset = new(0xE1A93F2592F42873);
 
     public ref uint InventoryPosition
     {
@@ -89,7 +89,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<uint>(_InventoryPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _InitializedOffset = new(0xE1A93F250710ABDD);
+    internal static readonly LazySchema _InitializedOffset = new(0xE1A93F250710ABDD);
 
     public ref bool Initialized
     {
@@ -98,7 +98,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return ref _Handle.AsRef<bool>(_InitializedOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeListOffset = new(0xE1A93F25EF065D97);
+    internal static readonly LazySchema _AttributeListOffset = new(0xE1A93F25EF065D97);
     private CAttributeListImpl? _AttributeListInstance;
 
     public CAttributeList AttributeList
@@ -110,7 +110,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkedDynamicAttributesOffset = new(0xE1A93F25B576449C);
+    internal static readonly LazySchema _NetworkedDynamicAttributesOffset = new(0xE1A93F25B576449C);
     private CAttributeListImpl? _NetworkedDynamicAttributesInstance;
 
     public CAttributeList NetworkedDynamicAttributes
@@ -122,7 +122,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             return instance;
         }
     }
-    private static readonly LazySchema _CustomNameOffset = new(0xE1A93F25AFD12EE8);
+    internal static readonly LazySchema _CustomNameOffset = new(0xE1A93F25AFD12EE8);
 
     public string CustomName
     {
@@ -135,7 +135,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             Schema.SetFixedString(_Handle, _CustomNameOffset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverrideOffset = new(0xE1A93F25A74A6ED8);
+    internal static readonly LazySchema _CustomNameOverrideOffset = new(0xE1A93F25A74A6ED8);
 
     public string CustomNameOverride
     {
@@ -148,7 +148,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             Schema.SetFixedString(_Handle, _CustomNameOverrideOffset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverride2Offset = new(0xE1A93F25442C9A5E);
+    internal static readonly LazySchema _CustomNameOverride2Offset = new(0xE1A93F25442C9A5E);
 
     public string CustomNameOverride2
     {
@@ -161,7 +161,7 @@ internal partial class CEconItemViewImpl : IEconItemInterfaceImpl, CEconItemView
             Schema.SetFixedString(_Handle, _CustomNameOverride2Offset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverride3Offset = new(0xE1A93F25452C9BF1);
+    internal static readonly LazySchema _CustomNameOverride3Offset = new(0xE1A93F25452C9BF1);
 
     public string CustomNameOverride3
     {

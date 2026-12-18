@@ -17,7 +17,7 @@ internal partial class CRectLightImpl : CBarnLightImpl, CRectLight
 {
     public CRectLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShowLightOffset = new(0xF5C5D1F4D67BC720);
+    internal static readonly LazySchema _ShowLightOffset = new(0xF5C5D1F4D67BC720);
 
     public ref bool ShowLight
     {

@@ -17,7 +17,7 @@ internal partial class C_AttributeContainerImpl : CAttributeManagerImpl, C_Attri
 {
     public C_AttributeContainerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemOffset = new(0xB85CFA30DCE71866);
+    internal static readonly LazySchema _ItemOffset = new(0xB85CFA30DCE71866);
     private C_EconItemViewImpl? _ItemInstance;
 
     public C_EconItemView Item
@@ -29,7 +29,7 @@ internal partial class C_AttributeContainerImpl : CAttributeManagerImpl, C_Attri
             return instance;
         }
     }
-    private static readonly LazySchema _ExternalItemProviderRegisteredTokenOffset = new(0xB85CFA305A75F7FA);
+    internal static readonly LazySchema _ExternalItemProviderRegisteredTokenOffset = new(0xB85CFA305A75F7FA);
 
     public ref int ExternalItemProviderRegisteredToken
     {
@@ -38,7 +38,7 @@ internal partial class C_AttributeContainerImpl : CAttributeManagerImpl, C_Attri
             return ref _Handle.AsRef<int>(_ExternalItemProviderRegisteredTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _UllRegisteredAsItemIDOffset = new(0xB85CFA30D69E23EA);
+    internal static readonly LazySchema _UllRegisteredAsItemIDOffset = new(0xB85CFA30D69E23EA);
 
     public ref ulong UllRegisteredAsItemID
     {

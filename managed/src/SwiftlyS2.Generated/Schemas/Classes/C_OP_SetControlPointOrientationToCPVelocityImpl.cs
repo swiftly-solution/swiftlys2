@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointOrientationToCPVelocityImpl : CPartic
 {
     public C_OP_SetControlPointOrientationToCPVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInputOffset = new(0x8FFC9885FB805736);
+    internal static readonly LazySchema _CPInputOffset = new(0x8FFC9885FB805736);
 
     public ref int CPInput
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointOrientationToCPVelocityImpl : CPartic
             return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputOffset = new(0x8FFC98852077C953);
+    internal static readonly LazySchema _CPOutputOffset = new(0x8FFC98852077C953);
 
     public ref int CPOutput
     {

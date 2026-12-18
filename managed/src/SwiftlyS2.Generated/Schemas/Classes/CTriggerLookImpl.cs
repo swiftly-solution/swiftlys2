@@ -17,7 +17,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
 {
     public CTriggerLookImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LookTargetOffset = new(0x400CA6913361F745);
+    internal static readonly LazySchema _LookTargetOffset = new(0x400CA6913361F745);
 
     public ref CHandle<CBaseEntity> LookTarget
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LookTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOfViewOffset = new(0x400CA69157C8F26D);
+    internal static readonly LazySchema _FieldOfViewOffset = new(0x400CA69157C8F26D);
 
     public ref float FieldOfView
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<float>(_FieldOfViewOffset.Value);
         }
     }
-    private static readonly LazySchema _LookTimeOffset = new(0x400CA69104D9B055);
+    internal static readonly LazySchema _LookTimeOffset = new(0x400CA69104D9B055);
 
     public ref float LookTime
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<float>(_LookTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LookTimeTotalOffset = new(0x400CA6910EF1464D);
+    internal static readonly LazySchema _LookTimeTotalOffset = new(0x400CA6910EF1464D);
 
     public ref float LookTimeTotal
     {
@@ -53,7 +53,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<float>(_LookTimeTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _LookTimeLastOffset = new(0x400CA691C3304509);
+    internal static readonly LazySchema _LookTimeLastOffset = new(0x400CA691C3304509);
     private GameTime_tImpl? _LookTimeLastInstance;
 
     public GameTime_t LookTimeLast
@@ -65,7 +65,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return instance;
         }
     }
-    private static readonly LazySchema _TimeoutDurationOffset = new(0x400CA6919AF6CDFE);
+    internal static readonly LazySchema _TimeoutDurationOffset = new(0x400CA6919AF6CDFE);
 
     public ref float TimeoutDuration
     {
@@ -74,7 +74,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<float>(_TimeoutDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeoutFiredOffset = new(0x400CA69169DF01E8);
+    internal static readonly LazySchema _TimeoutFiredOffset = new(0x400CA69169DF01E8);
 
     public ref bool TimeoutFired
     {
@@ -83,7 +83,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_TimeoutFiredOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLookingOffset = new(0x400CA691983E8E2A);
+    internal static readonly LazySchema _IsLookingOffset = new(0x400CA691983E8E2A);
 
     public ref bool IsLooking
     {
@@ -92,7 +92,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_IsLookingOffset.Value);
         }
     }
-    private static readonly LazySchema _B2DFOVOffset = new(0x400CA6919C4430D2);
+    internal static readonly LazySchema _B2DFOVOffset = new(0x400CA6919C4430D2);
 
     public ref bool B2DFOV
     {
@@ -101,7 +101,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_B2DFOVOffset.Value);
         }
     }
-    private static readonly LazySchema _UseVelocityOffset = new(0x400CA6915E806BAF);
+    internal static readonly LazySchema _UseVelocityOffset = new(0x400CA6915E806BAF);
 
     public ref bool UseVelocity
     {
@@ -110,7 +110,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_UseVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _TestOcclusionOffset = new(0x400CA6912AB3E7C2);
+    internal static readonly LazySchema _TestOcclusionOffset = new(0x400CA6912AB3E7C2);
 
     public ref bool TestOcclusion
     {
@@ -119,7 +119,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_TestOcclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _TestAllVisibleOcclusionOffset = new(0x400CA691FBAABAEB);
+    internal static readonly LazySchema _TestAllVisibleOcclusionOffset = new(0x400CA691FBAABAEB);
 
     public ref bool TestAllVisibleOcclusion
     {
@@ -128,7 +128,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<bool>(_TestAllVisibleOcclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTimeoutOffset = new(0x400CA691C5301603);
+    internal static readonly LazySchema _OnTimeoutOffset = new(0x400CA691C5301603);
 
     public ref CEntityIOOutput OnTimeout
     {
@@ -137,7 +137,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTimeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartLookOffset = new(0x400CA6914E36D787);
+    internal static readonly LazySchema _OnStartLookOffset = new(0x400CA6914E36D787);
 
     public ref CEntityIOOutput OnStartLook
     {
@@ -146,7 +146,7 @@ internal partial class CTriggerLookImpl : CTriggerOnceImpl, CTriggerLook
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartLookOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEndLookOffset = new(0x400CA6914D4626E6);
+    internal static readonly LazySchema _OnEndLookOffset = new(0x400CA6914D4626E6);
 
     public ref CEntityIOOutput OnEndLook
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
 {
     public CAnimGraphDoc_FootPinningNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xEBDC34931F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xEBDC34931F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return instance;
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0xEBDC34937A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xEBDC34937A87EDAF);
 
     public ref CUtlVector<CFootPinningItem> Items
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<CUtlVector<CFootPinningItem>>(_ItemsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimingSourceOffset = new(0xEBDC34934D5A2DD7);
+    internal static readonly LazySchema _TimingSourceOffset = new(0xEBDC34934D5A2DD7);
 
     public ref FootPinningTimingSource TimingSource
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<FootPinningTimingSource>(_TimingSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0xEBDC3493A6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0xEBDC3493A6206E9F);
 
     public ref float BlendTime
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBreakDistanceOffset = new(0xEBDC349371965CA0);
+    internal static readonly LazySchema _LockBreakDistanceOffset = new(0xEBDC349371965CA0);
 
     public ref float LockBreakDistance
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<float>(_LockBreakDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLegStraightAmountOffset = new(0xEBDC3493E06254EF);
+    internal static readonly LazySchema _MaxLegStraightAmountOffset = new(0xEBDC3493E06254EF);
 
     public ref float MaxLegStraightAmount
     {
@@ -74,7 +74,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<float>(_MaxLegStraightAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xEBDC34937C3F5AED);
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xEBDC34937C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
@@ -83,7 +83,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _HipBoneNameOffset = new(0xEBDC34932F56F84B);
+    internal static readonly LazySchema _HipBoneNameOffset = new(0xEBDC34932F56F84B);
 
     public string HipBoneName
     {
@@ -96,7 +96,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             Schema.SetCUtlString(_Handle, _HipBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0xEBDC349395B3EE60);
+    internal static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0xEBDC349395B3EE60);
 
     public ref bool ApplyLegTwistLimits
     {
@@ -105,7 +105,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLegTwistOffset = new(0xEBDC3493B79440DC);
+    internal static readonly LazySchema _MaxLegTwistOffset = new(0xEBDC3493B79440DC);
 
     public ref float MaxLegTwist
     {
@@ -114,7 +114,7 @@ internal partial class CAnimGraphDoc_FootPinningNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<float>(_MaxLegTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0xEBDC349365CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0xEBDC349365CC88B6);
 
     public ref bool ResetChild
     {

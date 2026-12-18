@@ -17,7 +17,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
 {
     public CRagdollComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RagdollNodePathsOffset = new(0xDD5F05A990E04B90);
+    internal static readonly LazySchema _RagdollNodePathsOffset = new(0xDD5F05A990E04B90);
 
     public ref CUtlVector<CAnimNodePath> RagdollNodePaths
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_RagdollNodePathsOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowAttachmentNodePathsOffset = new(0xDD5F05A95F8325EF);
+    internal static readonly LazySchema _FollowAttachmentNodePathsOffset = new(0xDD5F05A95F8325EF);
 
     public ref CUtlVector<CAnimNodePath> FollowAttachmentNodePaths
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<CAnimNodePath>>(_FollowAttachmentNodePathsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndicesOffset = new(0xDD5F05A9E93AB60C);
+    internal static readonly LazySchema _BoneIndicesOffset = new(0xDD5F05A9E93AB60C);
 
     public ref CUtlVector<int> BoneIndices
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneNamesOffset = new(0xDD5F05A93CC0D1ED);
+    internal static readonly LazySchema _BoneNamesOffset = new(0xDD5F05A93CC0D1ED);
 
     public ref CUtlVector<CUtlString> BoneNames
     {
@@ -53,7 +53,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightListsOffset = new(0xDD5F05A9F50C4582);
+    internal static readonly LazySchema _WeightListsOffset = new(0xDD5F05A9F50C4582);
 
     public ref CUtlVector<WeightList> WeightLists
     {
@@ -62,7 +62,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<WeightList>>(_WeightListsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneToWeightIndicesOffset = new(0xDD5F05A9CA322B97);
+    internal static readonly LazySchema _BoneToWeightIndicesOffset = new(0xDD5F05A9CA322B97);
 
     public ref CUtlVector<int> BoneToWeightIndices
     {
@@ -71,7 +71,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<CUtlVector<int>>(_BoneToWeightIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringFrequencyMinOffset = new(0xDD5F05A937C769A4);
+    internal static readonly LazySchema _SpringFrequencyMinOffset = new(0xDD5F05A937C769A4);
 
     public ref float SpringFrequencyMin
     {
@@ -80,7 +80,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<float>(_SpringFrequencyMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringFrequencyMaxOffset = new(0xDD5F05A945DB0766);
+    internal static readonly LazySchema _SpringFrequencyMaxOffset = new(0xDD5F05A945DB0766);
 
     public ref float SpringFrequencyMax
     {
@@ -89,7 +89,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<float>(_SpringFrequencyMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxStretchOffset = new(0xDD5F05A9BCF894C4);
+    internal static readonly LazySchema _MaxStretchOffset = new(0xDD5F05A9BCF894C4);
 
     public ref float MaxStretch
     {
@@ -98,7 +98,7 @@ internal partial class CRagdollComponentUpdaterImpl : CAnimComponentUpdaterImpl,
             return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xDD5F05A983AB44C3);
+    internal static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0xDD5F05A983AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {

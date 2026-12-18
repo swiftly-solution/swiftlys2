@@ -17,7 +17,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
 {
     public CSolveIKChainAnimNodeChainDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IkChainOffset = new(0x44F7608CA2987ACE);
+    internal static readonly LazySchema _IkChainOffset = new(0x44F7608CA2987ACE);
 
     public string IkChain
     {
@@ -30,7 +30,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             Schema.SetCUtlString(_Handle, _IkChainOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SolverSettingSourceOffset = new(0x44F7608CA1467B0F);
+    internal static readonly LazySchema _SolverSettingSourceOffset = new(0x44F7608CA1467B0F);
 
     public ref SolveIKChainAnimNodeSettingSource SolverSettingSource
     {
@@ -39,7 +39,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return ref _Handle.AsRef<SolveIKChainAnimNodeSettingSource>(_SolverSettingSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideSolverSettingsOffset = new(0x44F7608CC8BAF10B);
+    internal static readonly LazySchema _OverrideSolverSettingsOffset = new(0x44F7608CC8BAF10B);
     private IKSolverSettings_tImpl? _OverrideSolverSettingsInstance;
 
     public IKSolverSettings_t OverrideSolverSettings
@@ -51,7 +51,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return instance;
         }
     }
-    private static readonly LazySchema _TargetSettingSourceOffset = new(0x44F7608C376B5F01);
+    internal static readonly LazySchema _TargetSettingSourceOffset = new(0x44F7608C376B5F01);
 
     public ref SolveIKChainAnimNodeSettingSource TargetSettingSource
     {
@@ -60,7 +60,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return ref _Handle.AsRef<SolveIKChainAnimNodeSettingSource>(_TargetSettingSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideTargetSettingsOffset = new(0x44F7608CD383D3CD);
+    internal static readonly LazySchema _OverrideTargetSettingsOffset = new(0x44F7608CD383D3CD);
     private IKTargetSettings_tImpl? _OverrideTargetSettingsInstance;
 
     public IKTargetSettings_t OverrideTargetSettings
@@ -72,7 +72,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return instance;
         }
     }
-    private static readonly LazySchema _DebugSettingOffset = new(0x44F7608C624CC0B4);
+    internal static readonly LazySchema _DebugSettingOffset = new(0x44F7608C624CC0B4);
 
     public ref SolveIKChainAnimNodeDebugSetting DebugSetting
     {
@@ -81,7 +81,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return ref _Handle.AsRef<SolveIKChainAnimNodeDebugSetting>(_DebugSettingOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugNormalizedLengthOffset = new(0x44F7608C7FACD6EB);
+    internal static readonly LazySchema _DebugNormalizedLengthOffset = new(0x44F7608C7FACD6EB);
 
     public ref float DebugNormalizedLength
     {
@@ -90,7 +90,7 @@ internal partial class CSolveIKChainAnimNodeChainDataImpl : SchemaClass, CSolveI
             return ref _Handle.AsRef<float>(_DebugNormalizedLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugOffsetOffset = new(0x44F7608C2FF28BBF);
+    internal static readonly LazySchema _DebugOffsetOffset = new(0x44F7608C2FF28BBF);
 
     public ref Vector DebugOffset
     {

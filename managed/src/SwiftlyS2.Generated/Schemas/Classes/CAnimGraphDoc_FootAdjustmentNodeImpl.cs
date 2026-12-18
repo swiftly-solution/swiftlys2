@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_FootAdjustmentNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x3A089BF91F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x3A089BF91F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _FacingTargetParamOffset = new(0x3A089BF9B8DB2163);
+    internal static readonly LazySchema _FacingTargetParamOffset = new(0x3A089BF9B8DB2163);
 
     public string FacingTargetParam
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _FacingTargetParamOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x3A089BF9ED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x3A089BF9ED73C452);
     private AnimParamIDImpl? _FacingTargetInstance;
 
     public AnimParamID FacingTarget
@@ -54,7 +54,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0x3A089BF965CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0x3A089BF965CC88B6);
 
     public ref bool ResetChild
     {
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationDrivenOffset = new(0x3A089BF9B5FFC0F3);
+    internal static readonly LazySchema _AnimationDrivenOffset = new(0x3A089BF9B5FFC0F3);
 
     public ref bool AnimationDriven
     {
@@ -72,7 +72,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_AnimationDrivenOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseClipNameOffset = new(0x3A089BF932D9733D);
+    internal static readonly LazySchema _BaseClipNameOffset = new(0x3A089BF932D9733D);
 
     public string BaseClipName
     {
@@ -85,7 +85,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _BaseClipNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ClipsOffset = new(0x3A089BF98CB21A38);
+    internal static readonly LazySchema _ClipsOffset = new(0x3A089BF98CB21A38);
 
     public ref CUtlVector<CUtlString> Clips
     {
@@ -94,7 +94,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ClipsOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnTimeMinOffset = new(0x3A089BF97BF2813F);
+    internal static readonly LazySchema _TurnTimeMinOffset = new(0x3A089BF97BF2813F);
 
     public ref float TurnTimeMin
     {
@@ -103,7 +103,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_TurnTimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnTimeMaxOffset = new(0x3A089BF989DF0F91);
+    internal static readonly LazySchema _TurnTimeMaxOffset = new(0x3A089BF989DF0F91);
 
     public ref float TurnTimeMax
     {
@@ -112,7 +112,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_TurnTimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightMaxOffset = new(0x3A089BF9C48F8DDC);
+    internal static readonly LazySchema _StepHeightMaxOffset = new(0x3A089BF9C48F8DDC);
 
     public ref float StepHeightMax
     {
@@ -121,7 +121,7 @@ internal partial class CAnimGraphDoc_FootAdjustmentNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_StepHeightMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightMaxAngleOffset = new(0x3A089BF9E36AE247);
+    internal static readonly LazySchema _StepHeightMaxAngleOffset = new(0x3A089BF9E36AE247);
 
     public ref float StepHeightMaxAngle
     {

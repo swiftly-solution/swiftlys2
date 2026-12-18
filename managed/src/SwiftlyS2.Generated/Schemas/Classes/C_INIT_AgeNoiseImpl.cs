@@ -17,7 +17,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
 {
     public C_INIT_AgeNoiseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AbsValOffset = new(0x7155D6E1AD2CCF0A);
+    internal static readonly LazySchema _AbsValOffset = new(0x7155D6E1AD2CCF0A);
 
     public ref bool AbsVal
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<bool>(_AbsValOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsValInvOffset = new(0x7155D6E1024BCB79);
+    internal static readonly LazySchema _AbsValInvOffset = new(0x7155D6E1024BCB79);
 
     public ref bool AbsValInv
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<bool>(_AbsValInvOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x7155D6E17F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x7155D6E17F14BA34);
 
     public ref float Offset
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AgeMinOffset = new(0x7155D6E11385AB42);
+    internal static readonly LazySchema _AgeMinOffset = new(0x7155D6E11385AB42);
 
     public ref float AgeMin
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<float>(_AgeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AgeMaxOffset = new(0x7155D6E1FD7200E8);
+    internal static readonly LazySchema _AgeMaxOffset = new(0x7155D6E1FD7200E8);
 
     public ref float AgeMax
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<float>(_AgeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0x7155D6E132FE2EF3);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x7155D6E132FE2EF3);
 
     public ref float NoiseScale
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<float>(_NoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleLocOffset = new(0x7155D6E1A9F4B0DF);
+    internal static readonly LazySchema _NoiseScaleLocOffset = new(0x7155D6E1A9F4B0DF);
 
     public ref float NoiseScaleLoc
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_AgeNoiseImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<float>(_NoiseScaleLocOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetLocOffset = new(0x7155D6E1EFAB26AC);
+    internal static readonly LazySchema _OffsetLocOffset = new(0x7155D6E1EFAB26AC);
 
     public ref Vector OffsetLoc
     {

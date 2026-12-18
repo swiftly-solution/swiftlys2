@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SetParameterActionImpl : CAnimGraphDoc_Acti
 {
     public CAnimGraphDoc_SetParameterActionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamNameOffset = new(0xB05978D7E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xB05978D7E87A9639);
 
     public string ParamName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_SetParameterActionImpl : CAnimGraphDoc_Acti
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0xB05978D7BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0xB05978D7BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_SetParameterActionImpl : CAnimGraphDoc_Acti
             return instance;
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xB05978D76B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xB05978D76B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value

@@ -17,7 +17,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
 {
     public CEnvSkyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkyMaterialOffset = new(0x34E51BE6C887319D);
+    internal static readonly LazySchema _SkyMaterialOffset = new(0x34E51BE6C887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {
@@ -26,7 +26,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyMaterialLightingOnlyOffset = new(0x34E51BE6E01C512B);
+    internal static readonly LazySchema _SkyMaterialLightingOnlyOffset = new(0x34E51BE6E01C512B);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterialLightingOnly
     {
@@ -35,7 +35,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialLightingOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x34E51BE661ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x34E51BE661ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -44,7 +44,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0x34E51BE650AFF21F);
+    internal static readonly LazySchema _TintColorOffset = new(0x34E51BE650AFF21F);
 
     public ref Color TintColor
     {
@@ -53,7 +53,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorLightingOnlyOffset = new(0x34E51BE6D8D1D8C9);
+    internal static readonly LazySchema _TintColorLightingOnlyOffset = new(0x34E51BE6D8D1D8C9);
 
     public ref Color TintColorLightingOnly
     {
@@ -62,7 +62,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<Color>(_TintColorLightingOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessScaleOffset = new(0x34E51BE65EFC3AAE);
+    internal static readonly LazySchema _BrightnessScaleOffset = new(0x34E51BE65EFC3AAE);
 
     public ref float BrightnessScale
     {
@@ -71,7 +71,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FogTypeOffset = new(0x34E51BE6381735D3);
+    internal static readonly LazySchema _FogTypeOffset = new(0x34E51BE6381735D3);
 
     public ref int FogType
     {
@@ -80,7 +80,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<int>(_FogTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMinStartOffset = new(0x34E51BE62D8BACA9);
+    internal static readonly LazySchema _FogMinStartOffset = new(0x34E51BE62D8BACA9);
 
     public ref float FogMinStart
     {
@@ -89,7 +89,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<float>(_FogMinStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMinEndOffset = new(0x34E51BE69BF661F8);
+    internal static readonly LazySchema _FogMinEndOffset = new(0x34E51BE69BF661F8);
 
     public ref float FogMinEnd
     {
@@ -98,7 +98,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<float>(_FogMinEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxStartOffset = new(0x34E51BE6DACCD72F);
+    internal static readonly LazySchema _FogMaxStartOffset = new(0x34E51BE6DACCD72F);
 
     public ref float FogMaxStart
     {
@@ -107,7 +107,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<float>(_FogMaxStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxEndOffset = new(0x34E51BE61D0E34BA);
+    internal static readonly LazySchema _FogMaxEndOffset = new(0x34E51BE61D0E34BA);
 
     public ref float FogMaxEnd
     {
@@ -116,7 +116,7 @@ internal partial class CEnvSkyImpl : CBaseModelEntityImpl, CEnvSky
             return ref _Handle.AsRef<float>(_FogMaxEndOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x34E51BE66154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x34E51BE66154EB7E);
 
     public ref bool Enabled
     {

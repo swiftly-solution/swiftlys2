@@ -17,7 +17,7 @@ internal partial class constraint_hingeparams_tImpl : SchemaClass, constraint_hi
 {
     public constraint_hingeparams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldPositionOffset = new(0x790804C3F16C2360);
+    internal static readonly LazySchema _WorldPositionOffset = new(0x790804C3F16C2360);
 
     public ref Vector WorldPosition
     {
@@ -26,7 +26,7 @@ internal partial class constraint_hingeparams_tImpl : SchemaClass, constraint_hi
             return ref _Handle.AsRef<Vector>(_WorldPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldAxisDirectionOffset = new(0x790804C3637CEB43);
+    internal static readonly LazySchema _WorldAxisDirectionOffset = new(0x790804C3637CEB43);
 
     public ref Vector WorldAxisDirection
     {
@@ -35,7 +35,7 @@ internal partial class constraint_hingeparams_tImpl : SchemaClass, constraint_hi
             return ref _Handle.AsRef<Vector>(_WorldAxisDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _HingeAxisOffset = new(0x790804C33BD096FD);
+    internal static readonly LazySchema _HingeAxisOffset = new(0x790804C33BD096FD);
     private constraint_axislimit_tImpl? _HingeAxisInstance;
 
     public constraint_axislimit_t HingeAxis
@@ -47,7 +47,7 @@ internal partial class constraint_hingeparams_tImpl : SchemaClass, constraint_hi
             return instance;
         }
     }
-    private static readonly LazySchema _ConstraintOffset = new(0x790804C3B822E25A);
+    internal static readonly LazySchema _ConstraintOffset = new(0x790804C3B822E25A);
     private constraint_breakableparams_tImpl? _ConstraintInstance;
 
     public constraint_breakableparams_t Constraint

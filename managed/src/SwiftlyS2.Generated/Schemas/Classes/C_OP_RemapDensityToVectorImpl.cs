@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
 {
     public C_OP_RemapDensityToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0x81794CB4A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x81794CB4A7A20159);
 
     public ref float RadiusScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x81794CB4E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x81794CB4E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _DensityMinOffset = new(0x81794CB4B4D8467B);
+    internal static readonly LazySchema _DensityMinOffset = new(0x81794CB4B4D8467B);
 
     public ref float DensityMin
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_DensityMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DensityMaxOffset = new(0x81794CB4AAC31C05);
+    internal static readonly LazySchema _DensityMaxOffset = new(0x81794CB4AAC31C05);
 
     public ref float DensityMax
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_DensityMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x81794CB42EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x81794CB42EFED678);
 
     public ref Vector OutputMin
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x81794CB4451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x81794CB4451280D2);
 
     public ref Vector OutputMax
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseParentDensityOffset = new(0x81794CB40FE31F64);
+    internal static readonly LazySchema _UseParentDensityOffset = new(0x81794CB40FE31F64);
 
     public ref bool UseParentDensity
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_RemapDensityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<bool>(_UseParentDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _VoxelGridResolutionOffset = new(0x81794CB45AA7D7ED);
+    internal static readonly LazySchema _VoxelGridResolutionOffset = new(0x81794CB45AA7D7ED);
 
     public ref int VoxelGridResolution
     {

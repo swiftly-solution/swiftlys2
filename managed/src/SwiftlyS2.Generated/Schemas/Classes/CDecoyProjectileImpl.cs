@@ -17,7 +17,7 @@ internal partial class CDecoyProjectileImpl : CBaseCSGrenadeProjectileImpl, CDec
 {
     public CDecoyProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecoyShotTickOffset = new(0x69629121C4EFED0A);
+    internal static readonly LazySchema _DecoyShotTickOffset = new(0x69629121C4EFED0A);
 
     public ref int DecoyShotTick
     {
@@ -26,7 +26,7 @@ internal partial class CDecoyProjectileImpl : CBaseCSGrenadeProjectileImpl, CDec
             return ref _Handle.AsRef<int>(_DecoyShotTickOffset.Value);
         }
     }
-    private static readonly LazySchema _ShotsRemainingOffset = new(0x6962912188CAE2A2);
+    internal static readonly LazySchema _ShotsRemainingOffset = new(0x6962912188CAE2A2);
 
     public ref int ShotsRemaining
     {
@@ -35,7 +35,7 @@ internal partial class CDecoyProjectileImpl : CBaseCSGrenadeProjectileImpl, CDec
             return ref _Handle.AsRef<int>(_ShotsRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _ExpireTimeOffset = new(0x696291216D61853F);
+    internal static readonly LazySchema _ExpireTimeOffset = new(0x696291216D61853F);
     private GameTime_tImpl? _ExpireTimeInstance;
 
     public GameTime_t ExpireTime
@@ -47,7 +47,7 @@ internal partial class CDecoyProjectileImpl : CBaseCSGrenadeProjectileImpl, CDec
             return instance;
         }
     }
-    private static readonly LazySchema _DecoyWeaponDefIndexOffset = new(0x69629121A9377E6A);
+    internal static readonly LazySchema _DecoyWeaponDefIndexOffset = new(0x69629121A9377E6A);
 
     public ref ushort DecoyWeaponDefIndex
     {

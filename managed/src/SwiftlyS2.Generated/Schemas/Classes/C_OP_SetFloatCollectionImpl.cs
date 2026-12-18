@@ -17,7 +17,7 @@ internal partial class C_OP_SetFloatCollectionImpl : CParticleFunctionOperatorIm
 {
     public C_OP_SetFloatCollectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x72EFBE1734445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x72EFBE1734445438);
     private CParticleCollectionFloatInputImpl? _InputValueInstance;
 
     public CParticleCollectionFloatInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_OP_SetFloatCollectionImpl : CParticleFunctionOperatorIm
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x72EFBE17324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x72EFBE17324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -41,7 +41,7 @@ internal partial class C_OP_SetFloatCollectionImpl : CParticleFunctionOperatorIm
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x72EFBE17FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x72EFBE17FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_SetFloatCollectionImpl : CParticleFunctionOperatorIm
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpOffset = new(0x72EFBE175C17F8E8);
+    internal static readonly LazySchema _LerpOffset = new(0x72EFBE175C17F8E8);
     private CParticleCollectionFloatInputImpl? _LerpInstance;
 
     public CParticleCollectionFloatInput Lerp

@@ -17,7 +17,7 @@ internal partial class C_INIT_PositionOffsetToCPImpl : CParticleFunctionInitiali
 {
     public C_INIT_PositionOffsetToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberStartOffset = new(0x5976F1BC33DBA947);
+    internal static readonly LazySchema _ControlPointNumberStartOffset = new(0x5976F1BC33DBA947);
 
     public ref int ControlPointNumberStart
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_PositionOffsetToCPImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ControlPointNumberStartOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberEndOffset = new(0x5976F1BC6527E5A2);
+    internal static readonly LazySchema _ControlPointNumberEndOffset = new(0x5976F1BC6527E5A2);
 
     public ref int ControlPointNumberEnd
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_PositionOffsetToCPImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ControlPointNumberEndOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0x5976F1BC30E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x5976F1BC30E716DE);
 
     public ref bool LocalCoords
     {

@@ -17,7 +17,7 @@ internal partial class PulseGraphExecutionHistoryNodeDesc_tImpl : SchemaClass, P
 {
     public PulseGraphExecutionHistoryNodeDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrCellDescOffset = new(0x7F4ECA02AD3F01DD);
+    internal static readonly LazySchema _StrCellDescOffset = new(0x7F4ECA02AD3F01DD);
 
     public ref CBufferString StrCellDesc
     {
@@ -26,7 +26,7 @@ internal partial class PulseGraphExecutionHistoryNodeDesc_tImpl : SchemaClass, P
             return ref _Handle.AsRef<CBufferString>(_StrCellDescOffset.Value);
         }
     }
-    private static readonly LazySchema _StrBindingNameOffset = new(0x7F4ECA021A5069AA);
+    internal static readonly LazySchema _StrBindingNameOffset = new(0x7F4ECA021A5069AA);
     private SchemaUntypedField? _StrBindingNameInstance;
 
     public SchemaUntypedField StrBindingName

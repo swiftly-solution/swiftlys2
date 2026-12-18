@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
 {
     public CAnimGraphDoc_PlayerInputMotorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SampleTimesOffset = new(0x314C1356471975DF);
+    internal static readonly LazySchema _SampleTimesOffset = new(0x314C1356471975DF);
 
     public ref CUtlVector<float> SampleTimes
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAccelerationOffset = new(0x314C1356254F8B08);
+    internal static readonly LazySchema _UseAccelerationOffset = new(0x314C1356254F8B08);
 
     public ref bool UseAcceleration
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             return ref _Handle.AsRef<bool>(_UseAccelerationOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringConstantOffset = new(0x314C1356CE2260BE);
+    internal static readonly LazySchema _SpringConstantOffset = new(0x314C1356CE2260BE);
 
     public ref float SpringConstant
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static readonly LazySchema _AnticipationDistanceOffset = new(0x314C135664273401);
+    internal static readonly LazySchema _AnticipationDistanceOffset = new(0x314C135664273401);
 
     public ref float AnticipationDistance
     {
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             return ref _Handle.AsRef<float>(_AnticipationDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AnticipationPosParamNameOffset = new(0x314C1356EBBAA830);
+    internal static readonly LazySchema _AnticipationPosParamNameOffset = new(0x314C1356EBBAA830);
 
     public string AnticipationPosParamName
     {
@@ -66,7 +66,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             Schema.SetCUtlString(_Handle, _AnticipationPosParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AnticipationPosParamOffset = new(0x314C1356C3BF072B);
+    internal static readonly LazySchema _AnticipationPosParamOffset = new(0x314C1356C3BF072B);
     private AnimParamIDImpl? _AnticipationPosParamInstance;
 
     public AnimParamID AnticipationPosParam
@@ -78,7 +78,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             return instance;
         }
     }
-    private static readonly LazySchema _AnticipationHeadingParamNameOffset = new(0x314C13560803781C);
+    internal static readonly LazySchema _AnticipationHeadingParamNameOffset = new(0x314C13560803781C);
 
     public string AnticipationHeadingParamName
     {
@@ -91,7 +91,7 @@ internal partial class CAnimGraphDoc_PlayerInputMotorImpl : CAnimGraphDoc_MotorI
             Schema.SetCUtlString(_Handle, _AnticipationHeadingParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AnticipationHeadingParamOffset = new(0x314C1356D8BD043F);
+    internal static readonly LazySchema _AnticipationHeadingParamOffset = new(0x314C1356D8BD043F);
     private AnimParamIDImpl? _AnticipationHeadingParamInstance;
 
     public AnimParamID AnticipationHeadingParam

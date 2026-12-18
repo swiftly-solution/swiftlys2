@@ -17,7 +17,7 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
 {
     public C_INIT_InitVecImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x60C95B0234445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x60C95B0234445438);
     private CPerParticleVecInputImpl? _InputValueInstance;
 
     public CPerParticleVecInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x60C95B02324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x60C95B02324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -41,7 +41,7 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x60C95B02FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x60C95B02FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizedOutputOffset = new(0x60C95B020AA98C55);
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x60C95B020AA98C55);
 
     public ref bool NormalizedOutput
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_InitVecImpl : CParticleFunctionInitializerImpl, C_
             return ref _Handle.AsRef<bool>(_NormalizedOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _WritePreviousPositionOffset = new(0x60C95B02EA635776);
+    internal static readonly LazySchema _WritePreviousPositionOffset = new(0x60C95B02EA635776);
 
     public ref bool WritePreviousPosition
     {

@@ -17,7 +17,7 @@ internal partial class WaterWheelDrag_tImpl : SchemaClass, WaterWheelDrag_t
 {
     public WaterWheelDrag_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x51DDFA66F2D4C09B);
+    internal static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x51DDFA66F2D4C09B);
 
     public ref float FractionOfWheelSubmerged
     {
@@ -26,7 +26,7 @@ internal partial class WaterWheelDrag_tImpl : SchemaClass, WaterWheelDrag_t
             return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset.Value);
         }
     }
-    private static readonly LazySchema _WheelDragOffset = new(0x51DDFA66B996F340);
+    internal static readonly LazySchema _WheelDragOffset = new(0x51DDFA66B996F340);
 
     public ref float WheelDrag
     {

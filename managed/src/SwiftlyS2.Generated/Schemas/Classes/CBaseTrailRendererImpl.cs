@@ -17,7 +17,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
 {
     public CBaseTrailRendererImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OrientationTypeOffset = new(0x2FCF7FA6931FA045);
+    internal static readonly LazySchema _OrientationTypeOffset = new(0x2FCF7FA6931FA045);
 
     public ref ParticleOrientationChoiceList_t OrientationType
     {
@@ -26,7 +26,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return ref _Handle.AsRef<ParticleOrientationChoiceList_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationControlPointOffset = new(0x2FCF7FA655B5B328);
+    internal static readonly LazySchema _OrientationControlPointOffset = new(0x2FCF7FA655B5B328);
 
     public ref int OrientationControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return ref _Handle.AsRef<int>(_OrientationControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSizeOffset = new(0x2FCF7FA6BDC3B198);
+    internal static readonly LazySchema _MinSizeOffset = new(0x2FCF7FA6BDC3B198);
 
     public ref float MinSize
     {
@@ -44,7 +44,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return ref _Handle.AsRef<float>(_MinSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSizeOffset = new(0x2FCF7FA68CA4E6BE);
+    internal static readonly LazySchema _MaxSizeOffset = new(0x2FCF7FA68CA4E6BE);
 
     public ref float MaxSize
     {
@@ -53,7 +53,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return ref _Handle.AsRef<float>(_MaxSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeSizeOffset = new(0x2FCF7FA6BA251D92);
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x2FCF7FA6BA251D92);
     private CParticleCollectionRendererFloatInputImpl? _StartFadeSizeInstance;
 
     public CParticleCollectionRendererFloatInput StartFadeSize
@@ -65,7 +65,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return instance;
         }
     }
-    private static readonly LazySchema _EndFadeSizeOffset = new(0x2FCF7FA62D3FD423);
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x2FCF7FA62D3FD423);
     private CParticleCollectionRendererFloatInputImpl? _EndFadeSizeInstance;
 
     public CParticleCollectionRendererFloatInput EndFadeSize
@@ -77,7 +77,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return instance;
         }
     }
-    private static readonly LazySchema _SubPixelAAScaleOffset = new(0x2FCF7FA63801ACCB);
+    internal static readonly LazySchema _SubPixelAAScaleOffset = new(0x2FCF7FA63801ACCB);
     private CParticleCollectionRendererFloatInputImpl? _SubPixelAAScaleInstance;
 
     public CParticleCollectionRendererFloatInput SubPixelAAScale
@@ -89,7 +89,7 @@ internal partial class CBaseTrailRendererImpl : CBaseRendererSource2Impl, CBaseT
             return instance;
         }
     }
-    private static readonly LazySchema _ClampVOffset = new(0x2FCF7FA6D02C13FE);
+    internal static readonly LazySchema _ClampVOffset = new(0x2FCF7FA6D02C13FE);
 
     public ref bool ClampV
     {

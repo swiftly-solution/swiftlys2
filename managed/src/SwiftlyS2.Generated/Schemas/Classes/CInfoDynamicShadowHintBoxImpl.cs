@@ -17,7 +17,7 @@ internal partial class CInfoDynamicShadowHintBoxImpl : CInfoDynamicShadowHintImp
 {
     public CInfoDynamicShadowHintBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoxMinsOffset = new(0xFD9FEBD8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0xFD9FEBD8201373);
 
     public ref Vector BoxMins
     {
@@ -26,7 +26,7 @@ internal partial class CInfoDynamicShadowHintBoxImpl : CInfoDynamicShadowHintImp
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0xFD9FEB817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0xFD9FEB817A3B31);
 
     public ref Vector BoxMaxs
     {

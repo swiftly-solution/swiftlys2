@@ -17,7 +17,7 @@ internal partial class GeneratedTextureHandle_tImpl : SchemaClass, GeneratedText
 {
     public GeneratedTextureHandle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrBitmapNameOffset = new(0x271E6160EA9C7EF0);
+    internal static readonly LazySchema _StrBitmapNameOffset = new(0x271E6160EA9C7EF0);
 
     public string StrBitmapName
     {

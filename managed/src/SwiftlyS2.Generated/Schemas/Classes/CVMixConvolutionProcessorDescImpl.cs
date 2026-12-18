@@ -17,7 +17,7 @@ internal partial class CVMixConvolutionProcessorDescImpl : CVMixBaseProcessorDes
 {
     public CVMixConvolutionProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xF552D8C127917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xF552D8C127917BC0);
     private VMixConvolutionDesc_tImpl? _DescInstance;
 
     public VMixConvolutionDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixConvolutionProcessorDescImpl : CVMixBaseProcessorDes
             return instance;
         }
     }
-    private static readonly LazySchema _ParamImpulseResponseOffset = new(0xF552D8C105F2F07E);
+    internal static readonly LazySchema _ParamImpulseResponseOffset = new(0xF552D8C105F2F07E);
     private CVMixDataOffsetImpl? _ParamImpulseResponseInstance;
 
     public CVMixDataOffset ParamImpulseResponse

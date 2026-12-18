@@ -17,7 +17,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
 {
     public C_EconItemViewImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InventoryImageRgbaRequestedOffset = new(0x3753663C5AFD907E);
+    internal static readonly LazySchema _InventoryImageRgbaRequestedOffset = new(0x3753663C5AFD907E);
 
     public ref bool InventoryImageRgbaRequested
     {
@@ -26,7 +26,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_InventoryImageRgbaRequestedOffset.Value);
         }
     }
-    private static readonly LazySchema _InventoryImageTriedCacheOffset = new(0x3753663C20B213BE);
+    internal static readonly LazySchema _InventoryImageTriedCacheOffset = new(0x3753663C20B213BE);
 
     public ref bool InventoryImageTriedCache
     {
@@ -35,7 +35,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_InventoryImageTriedCacheOffset.Value);
         }
     }
-    private static readonly LazySchema _InventoryImageRgbaWidthOffset = new(0x3753663C1E5437DA);
+    internal static readonly LazySchema _InventoryImageRgbaWidthOffset = new(0x3753663C1E5437DA);
 
     public ref int InventoryImageRgbaWidth
     {
@@ -44,7 +44,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_InventoryImageRgbaWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _InventoryImageRgbaHeightOffset = new(0x3753663C2B81DEB5);
+    internal static readonly LazySchema _InventoryImageRgbaHeightOffset = new(0x3753663C2B81DEB5);
 
     public ref int InventoryImageRgbaHeight
     {
@@ -53,7 +53,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_InventoryImageRgbaHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentLoadCachedFileNameOffset = new(0x3753663C23CED1AA);
+    internal static readonly LazySchema _CurrentLoadCachedFileNameOffset = new(0x3753663C23CED1AA);
 
     public string CurrentLoadCachedFileName
     {
@@ -66,7 +66,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             Schema.SetFixedString(_Handle, _CurrentLoadCachedFileNameOffset.Value, value, 260);
         }
     }
-    private static readonly LazySchema _RestoreCustomMaterialAfterPrecacheOffset = new(0x3753663C33E8AE5A);
+    internal static readonly LazySchema _RestoreCustomMaterialAfterPrecacheOffset = new(0x3753663C33E8AE5A);
 
     public ref bool RestoreCustomMaterialAfterPrecache
     {
@@ -75,7 +75,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_RestoreCustomMaterialAfterPrecacheOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemDefinitionIndexOffset = new(0x3753663CA2CCB41A);
+    internal static readonly LazySchema _ItemDefinitionIndexOffset = new(0x3753663CA2CCB41A);
 
     public ref ushort ItemDefinitionIndex
     {
@@ -84,7 +84,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<ushort>(_ItemDefinitionIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityQualityOffset = new(0x3753663C6A67D4C4);
+    internal static readonly LazySchema _EntityQualityOffset = new(0x3753663C6A67D4C4);
 
     public ref int EntityQuality
     {
@@ -93,7 +93,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_EntityQualityOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityLevelOffset = new(0x3753663C55EF3B5F);
+    internal static readonly LazySchema _EntityLevelOffset = new(0x3753663C55EF3B5F);
 
     public ref uint EntityLevel
     {
@@ -102,7 +102,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<uint>(_EntityLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDOffset = new(0x3753663C34B55816);
+    internal static readonly LazySchema _ItemIDOffset = new(0x3753663C34B55816);
 
     public ref ulong ItemID
     {
@@ -111,7 +111,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<ulong>(_ItemIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDHighOffset = new(0x3753663C373EE446);
+    internal static readonly LazySchema _ItemIDHighOffset = new(0x3753663C373EE446);
 
     public ref uint ItemIDHigh
     {
@@ -120,7 +120,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<uint>(_ItemIDHighOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemIDLowOffset = new(0x3753663C0DF29C2C);
+    internal static readonly LazySchema _ItemIDLowOffset = new(0x3753663C0DF29C2C);
 
     public ref uint ItemIDLow
     {
@@ -129,7 +129,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<uint>(_ItemIDLowOffset.Value);
         }
     }
-    private static readonly LazySchema _AccountIDOffset = new(0x3753663CC65DE986);
+    internal static readonly LazySchema _AccountIDOffset = new(0x3753663CC65DE986);
 
     public ref uint AccountID
     {
@@ -138,7 +138,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<uint>(_AccountIDOffset.Value);
         }
     }
-    private static readonly LazySchema _InventoryPositionOffset = new(0x3753663C92F42873);
+    internal static readonly LazySchema _InventoryPositionOffset = new(0x3753663C92F42873);
 
     public ref uint InventoryPosition
     {
@@ -147,7 +147,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<uint>(_InventoryPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _InitializedOffset = new(0x3753663C0710ABDD);
+    internal static readonly LazySchema _InitializedOffset = new(0x3753663C0710ABDD);
 
     public ref bool Initialized
     {
@@ -156,7 +156,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_InitializedOffset.Value);
         }
     }
-    private static readonly LazySchema _DisallowSOCOffset = new(0x3753663C216DB5E3);
+    internal static readonly LazySchema _DisallowSOCOffset = new(0x3753663C216DB5E3);
 
     public ref bool DisallowSOC
     {
@@ -165,7 +165,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_DisallowSOCOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStoreItemOffset = new(0x3753663CC620B69D);
+    internal static readonly LazySchema _IsStoreItemOffset = new(0x3753663CC620B69D);
 
     public ref bool IsStoreItem
     {
@@ -174,7 +174,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_IsStoreItemOffset.Value);
         }
     }
-    private static readonly LazySchema _IsTradeItemOffset = new(0x3753663CF0FD6A22);
+    internal static readonly LazySchema _IsTradeItemOffset = new(0x3753663CF0FD6A22);
 
     public ref bool IsTradeItem
     {
@@ -183,7 +183,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<bool>(_IsTradeItemOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityQuantityOffset = new(0x3753663C0802B73E);
+    internal static readonly LazySchema _EntityQuantityOffset = new(0x3753663C0802B73E);
 
     public ref int EntityQuantity
     {
@@ -192,7 +192,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_EntityQuantityOffset.Value);
         }
     }
-    private static readonly LazySchema _RarityOverrideOffset = new(0x3753663CB77F0387);
+    internal static readonly LazySchema _RarityOverrideOffset = new(0x3753663CB77F0387);
 
     public ref int RarityOverride
     {
@@ -201,7 +201,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_RarityOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _QualityOverrideOffset = new(0x3753663CBD89EC1D);
+    internal static readonly LazySchema _QualityOverrideOffset = new(0x3753663CBD89EC1D);
 
     public ref int QualityOverride
     {
@@ -210,7 +210,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_QualityOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginOverrideOffset = new(0x3753663C5CCD594E);
+    internal static readonly LazySchema _OriginOverrideOffset = new(0x3753663C5CCD594E);
 
     public ref int OriginOverride
     {
@@ -219,7 +219,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<int>(_OriginOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _StyleOverrideOffset = new(0x3753663C0C9DBF63);
+    internal static readonly LazySchema _StyleOverrideOffset = new(0x3753663C0C9DBF63);
 
     public ref byte StyleOverride
     {
@@ -228,7 +228,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<byte>(_StyleOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientFlagsOffset = new(0x3753663C417D6890);
+    internal static readonly LazySchema _ClientFlagsOffset = new(0x3753663C417D6890);
 
     public ref byte ClientFlags
     {
@@ -237,7 +237,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return ref _Handle.AsRef<byte>(_ClientFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeListOffset = new(0x3753663CEF065D97);
+    internal static readonly LazySchema _AttributeListOffset = new(0x3753663CEF065D97);
     private CAttributeListImpl? _AttributeListInstance;
 
     public CAttributeList AttributeList
@@ -249,7 +249,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkedDynamicAttributesOffset = new(0x3753663CB576449C);
+    internal static readonly LazySchema _NetworkedDynamicAttributesOffset = new(0x3753663CB576449C);
     private CAttributeListImpl? _NetworkedDynamicAttributesInstance;
 
     public CAttributeList NetworkedDynamicAttributes
@@ -261,7 +261,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             return instance;
         }
     }
-    private static readonly LazySchema _CustomNameOffset = new(0x3753663CAFD12EE8);
+    internal static readonly LazySchema _CustomNameOffset = new(0x3753663CAFD12EE8);
 
     public string CustomName
     {
@@ -274,7 +274,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             Schema.SetFixedString(_Handle, _CustomNameOffset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverrideOffset = new(0x3753663CA74A6ED8);
+    internal static readonly LazySchema _CustomNameOverrideOffset = new(0x3753663CA74A6ED8);
 
     public string CustomNameOverride
     {
@@ -287,7 +287,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             Schema.SetFixedString(_Handle, _CustomNameOverrideOffset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverride2Offset = new(0x3753663C442C9A5E);
+    internal static readonly LazySchema _CustomNameOverride2Offset = new(0x3753663C442C9A5E);
 
     public string CustomNameOverride2
     {
@@ -300,7 +300,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             Schema.SetFixedString(_Handle, _CustomNameOverride2Offset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _CustomNameOverride3Offset = new(0x3753663C452C9BF1);
+    internal static readonly LazySchema _CustomNameOverride3Offset = new(0x3753663C452C9BF1);
 
     public string CustomNameOverride3
     {
@@ -313,7 +313,7 @@ internal partial class C_EconItemViewImpl : IEconItemInterfaceImpl, C_EconItemVi
             Schema.SetFixedString(_Handle, _CustomNameOverride3Offset.Value, value, 161);
         }
     }
-    private static readonly LazySchema _InitializedTagsOffset = new(0x3753663C49D33578);
+    internal static readonly LazySchema _InitializedTagsOffset = new(0x3753663C49D33578);
 
     public ref bool InitializedTags
     {

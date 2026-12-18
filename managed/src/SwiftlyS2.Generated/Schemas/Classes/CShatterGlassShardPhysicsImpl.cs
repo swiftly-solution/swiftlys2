@@ -17,7 +17,7 @@ internal partial class CShatterGlassShardPhysicsImpl : CBaseModelEntityImpl, CSh
 {
     public CShatterGlassShardPhysicsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentShardOffset = new(0xC24E7798E3717B41);
+    internal static readonly LazySchema _ParentShardOffset = new(0xC24E7798E3717B41);
 
     public ref uint ParentShard
     {
@@ -26,7 +26,7 @@ internal partial class CShatterGlassShardPhysicsImpl : CBaseModelEntityImpl, CSh
             return ref _Handle.AsRef<uint>(_ParentShardOffset.Value);
         }
     }
-    private static readonly LazySchema _ShardDescOffset = new(0xC24E77982CBF17C6);
+    internal static readonly LazySchema _ShardDescOffset = new(0xC24E77982CBF17C6);
     private shard_model_desc_tImpl? _ShardDescInstance;
 
     public shard_model_desc_t ShardDesc
@@ -38,7 +38,7 @@ internal partial class CShatterGlassShardPhysicsImpl : CBaseModelEntityImpl, CSh
             return instance;
         }
     }
-    private static readonly LazySchema _PoolStateOffset = new(0xC24E7798786B16F8);
+    internal static readonly LazySchema _PoolStateOffset = new(0xC24E7798786B16F8);
 
     public ref ShatterGlassEntityPoolState_t PoolState
     {
@@ -47,7 +47,7 @@ internal partial class CShatterGlassShardPhysicsImpl : CBaseModelEntityImpl, CSh
             return ref _Handle.AsRef<ShatterGlassEntityPoolState_t>(_PoolStateOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchedByPlayerOffset = new(0xC24E77983D91E55D);
+    internal static readonly LazySchema _TouchedByPlayerOffset = new(0xC24E77983D91E55D);
 
     public ref bool TouchedByPlayer
     {

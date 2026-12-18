@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_SetBodygroupOnAttachedModelsImpl : CM
 {
     public CModelConfigElement_SetBodygroupOnAttachedModelsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNameOffset = new(0xCC9BDB84E0A55E67);
+    internal static readonly LazySchema _GroupNameOffset = new(0xCC9BDB84E0A55E67);
 
     public string GroupName
     {
@@ -30,7 +30,7 @@ internal partial class CModelConfigElement_SetBodygroupOnAttachedModelsImpl : CM
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChoiceOffset = new(0xCC9BDB847CC11192);
+    internal static readonly LazySchema _ChoiceOffset = new(0xCC9BDB847CC11192);
 
     public ref int Choice
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDControlParameterNodeImpl : CNmGraphDocContro
 {
     public CNmGraphDocIDControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewStartValueOffset = new(0x4BF204383A841402);
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0x4BF204383A841402);
 
     public ref CGlobalSymbol PreviewStartValue
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDControlParameterNodeImpl : CNmGraphDocContro
             return ref _Handle.AsRef<CGlobalSymbol>(_PreviewStartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ExpectedValuesOffset = new(0x4BF204381808890F);
+    internal static readonly LazySchema _ExpectedValuesOffset = new(0x4BF204381808890F);
 
     public ref CUtlVector<CGlobalSymbol> ExpectedValues
     {

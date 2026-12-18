@@ -17,7 +17,7 @@ internal partial class CNmIDEventImpl : CNmEventImpl, CNmIDEvent
 {
     public CNmIDEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x31E463E295066900);
+    internal static readonly LazySchema _IDOffset = new(0x31E463E295066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDEventImpl : CNmEventImpl, CNmIDEvent
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondaryIDOffset = new(0x31E463E29B39DB84);
+    internal static readonly LazySchema _SecondaryIDOffset = new(0x31E463E29B39DB84);
 
     public ref CGlobalSymbol SecondaryID
     {

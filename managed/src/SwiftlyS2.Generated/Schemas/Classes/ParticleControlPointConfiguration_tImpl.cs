@@ -17,7 +17,7 @@ internal partial class ParticleControlPointConfiguration_tImpl : SchemaClass, Pa
 {
     public ParticleControlPointConfiguration_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xC54E49C74D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xC54E49C74D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ParticleControlPointConfiguration_tImpl : SchemaClass, Pa
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DriversOffset = new(0xC54E49C7C63563E4);
+    internal static readonly LazySchema _DriversOffset = new(0xC54E49C7C63563E4);
 
     public ref CUtlVector<ParticleControlPointDriver_t> Drivers
     {
@@ -39,7 +39,7 @@ internal partial class ParticleControlPointConfiguration_tImpl : SchemaClass, Pa
             return ref _Handle.AsRef<CUtlVector<ParticleControlPointDriver_t>>(_DriversOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewStateOffset = new(0xC54E49C79E440558);
+    internal static readonly LazySchema _PreviewStateOffset = new(0xC54E49C79E440558);
     private ParticlePreviewState_tImpl? _PreviewStateInstance;
 
     public ParticlePreviewState_t PreviewState

@@ -17,7 +17,7 @@ internal partial class CPointTeleportImpl : CServerOnlyPointEntityImpl, CPointTe
 {
     public CPointTeleportImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SaveOriginOffset = new(0x9AE1393FD9277FA6);
+    internal static readonly LazySchema _SaveOriginOffset = new(0x9AE1393FD9277FA6);
 
     public ref Vector SaveOrigin
     {
@@ -26,7 +26,7 @@ internal partial class CPointTeleportImpl : CServerOnlyPointEntityImpl, CPointTe
             return ref _Handle.AsRef<Vector>(_SaveOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveAnglesOffset = new(0x9AE1393FD68F48DC);
+    internal static readonly LazySchema _SaveAnglesOffset = new(0x9AE1393FD68F48DC);
 
     public ref QAngle SaveAngles
     {
@@ -35,7 +35,7 @@ internal partial class CPointTeleportImpl : CServerOnlyPointEntityImpl, CPointTe
             return ref _Handle.AsRef<QAngle>(_SaveAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportParentedEntitiesOffset = new(0x9AE1393F20FFB18C);
+    internal static readonly LazySchema _TeleportParentedEntitiesOffset = new(0x9AE1393F20FFB18C);
 
     public ref bool TeleportParentedEntities
     {
@@ -44,7 +44,7 @@ internal partial class CPointTeleportImpl : CServerOnlyPointEntityImpl, CPointTe
             return ref _Handle.AsRef<bool>(_TeleportParentedEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportUseCurrentAngleOffset = new(0x9AE1393F528952CD);
+    internal static readonly LazySchema _TeleportUseCurrentAngleOffset = new(0x9AE1393F528952CD);
 
     public ref bool TeleportUseCurrentAngle
     {

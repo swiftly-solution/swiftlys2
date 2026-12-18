@@ -17,7 +17,7 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
 {
     public CPathQueryUtilImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathToEntityTransformOffset = new(0x52D1B6431A6FA220);
+    internal static readonly LazySchema _PathToEntityTransformOffset = new(0x52D1B6431A6FA220);
 
     public ref CTransform PathToEntityTransform
     {
@@ -26,7 +26,7 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
             return ref _Handle.AsRef<CTransform>(_PathToEntityTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _PathSamplePositionsOffset = new(0x52D1B643099F5ECC);
+    internal static readonly LazySchema _PathSamplePositionsOffset = new(0x52D1B643099F5ECC);
 
     public ref CUtlVector<Vector> PathSamplePositions
     {
@@ -35,7 +35,7 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
             return ref _Handle.AsRef<CUtlVector<Vector>>(_PathSamplePositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _PathSampleParametersOffset = new(0x52D1B6431D6E0D08);
+    internal static readonly LazySchema _PathSampleParametersOffset = new(0x52D1B6431D6E0D08);
 
     public ref CUtlVector<float> PathSampleParameters
     {
@@ -44,7 +44,7 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
             return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleParametersOffset.Value);
         }
     }
-    private static readonly LazySchema _PathSampleDistancesOffset = new(0x52D1B6435680B274);
+    internal static readonly LazySchema _PathSampleDistancesOffset = new(0x52D1B6435680B274);
 
     public ref CUtlVector<float> PathSampleDistances
     {
@@ -53,7 +53,7 @@ internal partial class CPathQueryUtilImpl : SchemaClass, CPathQueryUtil
             return ref _Handle.AsRef<CUtlVector<float>>(_PathSampleDistancesOffset.Value);
         }
     }
-    private static readonly LazySchema _IsClosedLoopOffset = new(0x52D1B6430806319B);
+    internal static readonly LazySchema _IsClosedLoopOffset = new(0x52D1B6430806319B);
 
     public ref bool IsClosedLoop
     {

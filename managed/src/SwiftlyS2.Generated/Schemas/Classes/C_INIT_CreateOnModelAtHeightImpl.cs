@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
 {
     public C_INIT_CreateOnModelAtHeightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseBonesOffset = new(0xBB8B79F610D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0xBB8B79F610D1938B);
 
     public ref bool UseBones
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceZOffset = new(0xBB8B79F6A3DF359A);
+    internal static readonly LazySchema _ForceZOffset = new(0xBB8B79F6A3DF359A);
 
     public ref bool ForceZ
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_ForceZOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xBB8B79F63F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xBB8B79F63F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightCPOffset = new(0xBB8B79F6943E048D);
+    internal static readonly LazySchema _HeightCPOffset = new(0xBB8B79F6943E048D);
 
     public ref int HeightCP
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<int>(_HeightCPOffset.Value);
         }
     }
-    private static readonly LazySchema _UseWaterHeightOffset = new(0xBB8B79F616CA1A0C);
+    internal static readonly LazySchema _UseWaterHeightOffset = new(0xBB8B79F616CA1A0C);
 
     public ref bool UseWaterHeight
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_UseWaterHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredHeightOffset = new(0xBB8B79F6D72286F4);
+    internal static readonly LazySchema _DesiredHeightOffset = new(0xBB8B79F6D72286F4);
     private CParticleCollectionFloatInputImpl? _DesiredHeightInstance;
 
     public CParticleCollectionFloatInput DesiredHeight
@@ -74,7 +74,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _HitBoxScaleOffset = new(0xBB8B79F658EE3FB7);
+    internal static readonly LazySchema _HitBoxScaleOffset = new(0xBB8B79F658EE3FB7);
     private CParticleCollectionVecInputImpl? _HitBoxScaleInstance;
 
     public CParticleCollectionVecInput HitBoxScale
@@ -86,7 +86,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _DirectionBiasOffset = new(0xBB8B79F65A1697CF);
+    internal static readonly LazySchema _DirectionBiasOffset = new(0xBB8B79F65A1697CF);
     private CParticleCollectionVecInputImpl? _DirectionBiasInstance;
 
     public CParticleCollectionVecInput DirectionBias
@@ -98,7 +98,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _BiasTypeOffset = new(0xBB8B79F65FAB0448);
+    internal static readonly LazySchema _BiasTypeOffset = new(0xBB8B79F65FAB0448);
 
     public ref ParticleHitboxBiasType_t BiasType
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<ParticleHitboxBiasType_t>(_BiasTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0xBB8B79F630E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0xBB8B79F630E716DE);
 
     public ref bool LocalCoords
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreferMovingBoxesOffset = new(0xBB8B79F68F1573EE);
+    internal static readonly LazySchema _PreferMovingBoxesOffset = new(0xBB8B79F68F1573EE);
 
     public ref bool PreferMovingBoxes
     {
@@ -125,7 +125,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_PreferMovingBoxesOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0xBB8B79F66A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0xBB8B79F66A21BB0E);
 
     public string HitboxSetName
     {
@@ -138,7 +138,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _HitboxVelocityScaleOffset = new(0xBB8B79F65BE2EDCC);
+    internal static readonly LazySchema _HitboxVelocityScaleOffset = new(0xBB8B79F65BE2EDCC);
     private CParticleCollectionFloatInputImpl? _HitboxVelocityScaleInstance;
 
     public CParticleCollectionFloatInput HitboxVelocityScale
@@ -150,7 +150,7 @@ internal partial class C_INIT_CreateOnModelAtHeightImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _MaxBoneVelocityOffset = new(0xBB8B79F660C6A35A);
+    internal static readonly LazySchema _MaxBoneVelocityOffset = new(0xBB8B79F660C6A35A);
     private CParticleCollectionFloatInputImpl? _MaxBoneVelocityInstance;
 
     public CParticleCollectionFloatInput MaxBoneVelocity

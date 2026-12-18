@@ -17,7 +17,7 @@ internal partial class CAnimScriptComponentUpdaterImpl : CAnimComponentUpdaterIm
 {
     public CAnimScriptComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptOffset = new(0x2BD2101829D70FB0);
+    internal static readonly LazySchema _ScriptOffset = new(0x2BD2101829D70FB0);
     private AnimScriptHandleImpl? _ScriptInstance;
 
     public AnimScriptHandle Script

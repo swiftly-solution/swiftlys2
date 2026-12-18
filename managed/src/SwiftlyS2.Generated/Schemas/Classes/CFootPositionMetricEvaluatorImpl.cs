@@ -17,7 +17,7 @@ internal partial class CFootPositionMetricEvaluatorImpl : CMotionMetricEvaluator
 {
     public CFootPositionMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootIndicesOffset = new(0x67E807C64C840316);
+    internal static readonly LazySchema _FootIndicesOffset = new(0x67E807C64C840316);
 
     public ref CUtlVector<int> FootIndices
     {
@@ -26,7 +26,7 @@ internal partial class CFootPositionMetricEvaluatorImpl : CMotionMetricEvaluator
             return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreSlopeOffset = new(0x67E807C6541E43F2);
+    internal static readonly LazySchema _IgnoreSlopeOffset = new(0x67E807C6541E43F2);
 
     public ref bool IgnoreSlope
     {

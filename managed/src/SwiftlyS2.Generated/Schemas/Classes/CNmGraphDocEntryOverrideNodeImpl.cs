@@ -17,7 +17,7 @@ internal partial class CNmGraphDocEntryOverrideNodeImpl : CNmGraphDocResultNodeI
 {
     public CNmGraphDocEntryOverrideNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateIDOffset = new(0xB8E549EF5362B56B);
+    internal static readonly LazySchema _StateIDOffset = new(0xB8E549EF5362B56B);
     private SchemaUntypedField? _StateIDInstance;
 
     public SchemaUntypedField StateID

@@ -17,7 +17,7 @@ internal partial class CNmBitFlagsImpl : SchemaClass, CNmBitFlags
 {
     public CNmBitFlagsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x2D0B9CC1DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x2D0B9CC1DC74A14C);
 
     public ref uint Flags
     {

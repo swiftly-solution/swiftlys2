@@ -17,7 +17,7 @@ internal partial class CAnimParamHandleImpl : SchemaClass, CAnimParamHandle
 {
     public CAnimParamHandleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x7B9461E0F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x7B9461E0F04B4ED);
 
     public ref AnimParamType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CAnimParamHandleImpl : SchemaClass, CAnimParamHandle
             return ref _Handle.AsRef<AnimParamType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexOffset = new(0x7B9461E491963CB);
+    internal static readonly LazySchema _IndexOffset = new(0x7B9461E491963CB);
 
     public ref byte Index
     {

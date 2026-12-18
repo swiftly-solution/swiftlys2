@@ -17,7 +17,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
 {
     public CNmChainLookatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndEffectorBoneIDOffset = new(0x3D3669027429BFC5);
+    internal static readonly LazySchema _EndEffectorBoneIDOffset = new(0x3D3669027429BFC5);
 
     public ref CGlobalSymbol EndEffectorBoneID
     {
@@ -26,7 +26,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<CGlobalSymbol>(_EndEffectorBoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorForwardAxisOffset = new(0x3D366902FB45FDBE);
+    internal static readonly LazySchema _EndEffectorForwardAxisOffset = new(0x3D366902FB45FDBE);
 
     public ref Vector EndEffectorForwardAxis
     {
@@ -35,7 +35,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorOffsetOffset = new(0x3D3669029CBCDDD9);
+    internal static readonly LazySchema _EndEffectorOffsetOffset = new(0x3D3669029CBCDDD9);
 
     public ref Vector EndEffectorOffset
     {
@@ -44,7 +44,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _LookatTargetNodeIdxOffset = new(0x3D36690221A633B1);
+    internal static readonly LazySchema _LookatTargetNodeIdxOffset = new(0x3D36690221A633B1);
 
     public ref short LookatTargetNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<short>(_LookatTargetNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledNodeIdxOffset = new(0x3D366902F7CDF5E9);
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x3D366902F7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
@@ -62,7 +62,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0x3D3669026D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0x3D3669026D3A08FC);
 
     public ref float BlendTimeSeconds
     {
@@ -71,7 +71,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _ChainWeightsOffset = new(0x3D36690261882157);
+    internal static readonly LazySchema _ChainWeightsOffset = new(0x3D36690261882157);
     private SchemaUntypedField? _ChainWeightsInstance;
 
     public SchemaUntypedField ChainWeights
@@ -83,7 +83,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return instance;
         }
     }
-    private static readonly LazySchema _ChainLengthOffset = new(0x3D366902ACB94336);
+    internal static readonly LazySchema _ChainLengthOffset = new(0x3D366902ACB94336);
 
     public ref byte ChainLength
     {
@@ -92,7 +92,7 @@ internal partial class CNmChainLookatNode__CDefinitionImpl : CNmPassthroughNode_
             return ref _Handle.AsRef<byte>(_ChainLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x3D3669025F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x3D3669025F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {

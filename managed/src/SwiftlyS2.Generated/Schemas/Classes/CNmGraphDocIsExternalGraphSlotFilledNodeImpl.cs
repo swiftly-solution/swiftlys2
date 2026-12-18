@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIsExternalGraphSlotFilledNodeImpl : CNmGraphDo
 {
     public CNmGraphDocIsExternalGraphSlotFilledNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SlotIDOffset = new(0xA3AC4D3AEA2BB724);
+    internal static readonly LazySchema _SlotIDOffset = new(0xA3AC4D3AEA2BB724);
 
     public ref CGlobalSymbol SlotID
     {

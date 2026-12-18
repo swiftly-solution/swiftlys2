@@ -17,7 +17,7 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
 {
     public CMoverPathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnStartFromOrInSegmentOffset = new(0x5847AABC6622BECB);
+    internal static readonly LazySchema _OnStartFromOrInSegmentOffset = new(0x5847AABC6622BECB);
     private SchemaUntypedField? _OnStartFromOrInSegmentInstance;
 
     public SchemaUntypedField OnStartFromOrInSegment
@@ -29,7 +29,7 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
             return instance;
         }
     }
-    private static readonly LazySchema _OnStoppedAtOrInSegmentOffset = new(0x5847AABCBF4204DB);
+    internal static readonly LazySchema _OnStoppedAtOrInSegmentOffset = new(0x5847AABCBF4204DB);
     private SchemaUntypedField? _OnStoppedAtOrInSegmentInstance;
 
     public SchemaUntypedField OnStoppedAtOrInSegment
@@ -41,7 +41,7 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
             return instance;
         }
     }
-    private static readonly LazySchema _OnPassThroughOffset = new(0x5847AABC3A5F20B6);
+    internal static readonly LazySchema _OnPassThroughOffset = new(0x5847AABC3A5F20B6);
     private SchemaUntypedField? _OnPassThroughInstance;
 
     public SchemaUntypedField OnPassThrough
@@ -53,7 +53,7 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
             return instance;
         }
     }
-    private static readonly LazySchema _OnPassThroughForwardOffset = new(0x5847AABCA62F443B);
+    internal static readonly LazySchema _OnPassThroughForwardOffset = new(0x5847AABCA62F443B);
     private SchemaUntypedField? _OnPassThroughForwardInstance;
 
     public SchemaUntypedField OnPassThroughForward
@@ -65,7 +65,7 @@ internal partial class CMoverPathNodeImpl : CPathNodeImpl, CMoverPathNode
             return instance;
         }
     }
-    private static readonly LazySchema _OnPassThroughReverseOffset = new(0x5847AABC37667FA8);
+    internal static readonly LazySchema _OnPassThroughReverseOffset = new(0x5847AABC37667FA8);
     private SchemaUntypedField? _OnPassThroughReverseInstance;
 
     public SchemaUntypedField OnPassThroughReverse

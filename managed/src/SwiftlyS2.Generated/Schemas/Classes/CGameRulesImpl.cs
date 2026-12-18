@@ -17,7 +17,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
 {
     public CGameRulesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x4807DA77F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x4807DA77F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _QuestNameOffset = new(0x4807DA7748F621A1);
+    internal static readonly LazySchema _QuestNameOffset = new(0x4807DA7748F621A1);
 
     public string QuestName
     {
@@ -39,7 +39,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             Schema.SetFixedString(_Handle, _QuestNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _QuestPhaseOffset = new(0x4807DA77335693EC);
+    internal static readonly LazySchema _QuestPhaseOffset = new(0x4807DA77335693EC);
 
     public ref int QuestPhase
     {
@@ -48,7 +48,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<int>(_QuestPhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _LastMatchTimeOffset = new(0x4807DA773C44A9EF);
+    internal static readonly LazySchema _LastMatchTimeOffset = new(0x4807DA773C44A9EF);
 
     public ref uint LastMatchTime
     {
@@ -57,7 +57,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<uint>(_LastMatchTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastMatchTime_MatchID64Offset = new(0x4807DA77A1DCA866);
+    internal static readonly LazySchema _LastMatchTime_MatchID64Offset = new(0x4807DA77A1DCA866);
 
     public ref ulong LastMatchTime_MatchID64
     {
@@ -66,7 +66,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<ulong>(_LastMatchTime_MatchID64Offset.Value);
         }
     }
-    private static readonly LazySchema _TotalPausedTicksOffset = new(0x4807DA7723281397);
+    internal static readonly LazySchema _TotalPausedTicksOffset = new(0x4807DA7723281397);
 
     public ref int TotalPausedTicks
     {
@@ -75,7 +75,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<int>(_TotalPausedTicksOffset.Value);
         }
     }
-    private static readonly LazySchema _PauseStartTickOffset = new(0x4807DA77E64EC54A);
+    internal static readonly LazySchema _PauseStartTickOffset = new(0x4807DA77E64EC54A);
 
     public ref int PauseStartTick
     {
@@ -84,7 +84,7 @@ internal partial class CGameRulesImpl : SchemaClass, CGameRules
             return ref _Handle.AsRef<int>(_PauseStartTickOffset.Value);
         }
     }
-    private static readonly LazySchema _GamePausedOffset = new(0x4807DA77582909A9);
+    internal static readonly LazySchema _GamePausedOffset = new(0x4807DA77582909A9);
 
     public ref bool GamePaused
     {

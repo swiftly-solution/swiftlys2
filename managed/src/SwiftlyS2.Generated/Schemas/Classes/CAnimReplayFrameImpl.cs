@@ -17,7 +17,7 @@ internal partial class CAnimReplayFrameImpl : SchemaClass, CAnimReplayFrame
 {
     public CAnimReplayFrameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputDataBlocksOffset = new(0xBED2F401F7E8195D);
+    internal static readonly LazySchema _InputDataBlocksOffset = new(0xBED2F401F7E8195D);
 
     public ref CUtlVector<CUtlBinaryBlock> InputDataBlocks
     {
@@ -26,7 +26,7 @@ internal partial class CAnimReplayFrameImpl : SchemaClass, CAnimReplayFrame
             return ref _Handle.AsRef<CUtlVector<CUtlBinaryBlock>>(_InputDataBlocksOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceDataOffset = new(0xBED2F401AE26D9C2);
+    internal static readonly LazySchema _InstanceDataOffset = new(0xBED2F401AE26D9C2);
 
     public ref CUtlBinaryBlock InstanceData
     {
@@ -35,7 +35,7 @@ internal partial class CAnimReplayFrameImpl : SchemaClass, CAnimReplayFrame
             return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceDataOffset.Value);
         }
     }
-    private static readonly LazySchema _StartingLocalToWorldTransformOffset = new(0xBED2F40140311BA5);
+    internal static readonly LazySchema _StartingLocalToWorldTransformOffset = new(0xBED2F40140311BA5);
 
     public ref CTransform StartingLocalToWorldTransform
     {
@@ -44,7 +44,7 @@ internal partial class CAnimReplayFrameImpl : SchemaClass, CAnimReplayFrame
             return ref _Handle.AsRef<CTransform>(_StartingLocalToWorldTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalToWorldTransformOffset = new(0xBED2F401AE75F5B9);
+    internal static readonly LazySchema _LocalToWorldTransformOffset = new(0xBED2F401AE75F5B9);
 
     public ref CTransform LocalToWorldTransform
     {
@@ -53,7 +53,7 @@ internal partial class CAnimReplayFrameImpl : SchemaClass, CAnimReplayFrame
             return ref _Handle.AsRef<CTransform>(_LocalToWorldTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeStampOffset = new(0xBED2F4014335BEE3);
+    internal static readonly LazySchema _TimeStampOffset = new(0xBED2F4014335BEE3);
 
     public ref float TimeStamp
     {

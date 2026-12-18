@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ParameterConditionImpl : CAnimGraphDoc_Cond
 {
     public CAnimGraphDoc_ParameterConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamNameOffset = new(0xF57A2AF6E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xF57A2AF6E87A9639);
 
     public string ParamName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_ParameterConditionImpl : CAnimGraphDoc_Cond
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamIDOffset = new(0xF57A2AF6D605831F);
+    internal static readonly LazySchema _ParamIDOffset = new(0xF57A2AF6D605831F);
     private AnimParamIDImpl? _ParamIDInstance;
 
     public AnimParamID ParamID
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_ParameterConditionImpl : CAnimGraphDoc_Cond
             return instance;
         }
     }
-    private static readonly LazySchema _ComparisonOpOffset = new(0xF57A2AF6BC2AB253);
+    internal static readonly LazySchema _ComparisonOpOffset = new(0xF57A2AF6BC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_ParameterConditionImpl : CAnimGraphDoc_Cond
             return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonValueOffset = new(0xF57A2AF6E8EEEB1D);
+    internal static readonly LazySchema _ComparisonValueOffset = new(0xF57A2AF6E8EEEB1D);
     private SchemaUntypedField? _ComparisonValueInstance;
 
     public SchemaUntypedField ComparisonValue
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_ParameterConditionImpl : CAnimGraphDoc_Cond
             return instance;
         }
     }
-    private static readonly LazySchema _ComparisonStringOffset = new(0xF57A2AF60AAA1B85);
+    internal static readonly LazySchema _ComparisonStringOffset = new(0xF57A2AF60AAA1B85);
 
     public string ComparisonString
     {

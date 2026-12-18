@@ -17,7 +17,7 @@ internal partial class CNmGraphDocCurrentSyncEventNodeImpl : CNmGraphDocFlowNode
 {
     public CNmGraphDocCurrentSyncEventNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InfoTypeOffset = new(0x5D7F8867CE6BA20D);
+    internal static readonly LazySchema _InfoTypeOffset = new(0x5D7F8867CE6BA20D);
 
     public ref CNmCurrentSyncEventNode__InfoType_t InfoType
     {

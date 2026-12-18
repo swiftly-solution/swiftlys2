@@ -17,7 +17,7 @@ internal partial class CNmStateNode__TimedEvent_tImpl : SchemaClass, CNmStateNod
 {
     public CNmStateNode__TimedEvent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x256373A95066900);
+    internal static readonly LazySchema _IDOffset = new(0x256373A95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmStateNode__TimedEvent_tImpl : SchemaClass, CNmStateNod
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeValueSecondsOffset = new(0x256373A3B175F1C);
+    internal static readonly LazySchema _TimeValueSecondsOffset = new(0x256373A3B175F1C);
 
     public ref float TimeValueSeconds
     {
@@ -35,7 +35,7 @@ internal partial class CNmStateNode__TimedEvent_tImpl : SchemaClass, CNmStateNod
             return ref _Handle.AsRef<float>(_TimeValueSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisionOperatorOffset = new(0x256373A5C6D84A1);
+    internal static readonly LazySchema _ComparisionOperatorOffset = new(0x256373A5C6D84A1);
 
     public ref CNmStateNode__TimedEvent_t__Comparison_t ComparisionOperator
     {

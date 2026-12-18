@@ -17,7 +17,7 @@ internal partial class C_MolotovProjectileImpl : C_BaseCSGrenadeProjectileImpl, 
 {
     public C_MolotovProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsIncGrenadeOffset = new(0xF6CA69EC9D1C12B7);
+    internal static readonly LazySchema _IsIncGrenadeOffset = new(0xF6CA69EC9D1C12B7);
 
     public ref bool IsIncGrenade
     {

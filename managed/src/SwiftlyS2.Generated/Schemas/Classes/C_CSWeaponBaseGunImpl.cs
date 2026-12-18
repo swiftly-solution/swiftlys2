@@ -17,7 +17,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
 {
     public C_CSWeaponBaseGunImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ZoomLevelOffset = new(0x8686A87E444E63A0);
+    internal static readonly LazySchema _ZoomLevelOffset = new(0x8686A87E444E63A0);
 
     public ref int ZoomLevel
     {
@@ -26,7 +26,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<int>(_ZoomLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _BurstShotsRemainingOffset = new(0x8686A87EF53841A5);
+    internal static readonly LazySchema _BurstShotsRemainingOffset = new(0x8686A87EF53841A5);
 
     public ref int BurstShotsRemaining
     {
@@ -35,7 +35,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<int>(_BurstShotsRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _SilencerBodygroupOffset = new(0x8686A87EC8B5745E);
+    internal static readonly LazySchema _SilencerBodygroupOffset = new(0x8686A87EC8B5745E);
 
     public ref int SilencerBodygroup
     {
@@ -44,7 +44,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<int>(_SilencerBodygroupOffset.Value);
         }
     }
-    private static readonly LazySchema _SilencedModelIndexOffset = new(0x8686A87E78E5CAAB);
+    internal static readonly LazySchema _SilencedModelIndexOffset = new(0x8686A87E78E5CAAB);
 
     public ref int SilencedModelIndex
     {
@@ -53,7 +53,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<int>(_SilencedModelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _InPrecacheOffset = new(0x8686A87E495003CB);
+    internal static readonly LazySchema _InPrecacheOffset = new(0x8686A87E495003CB);
 
     public ref bool InPrecache
     {
@@ -62,7 +62,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<bool>(_InPrecacheOffset.Value);
         }
     }
-    private static readonly LazySchema _NeedsBoltActionOffset = new(0x8686A87E3632E797);
+    internal static readonly LazySchema _NeedsBoltActionOffset = new(0x8686A87E3632E797);
 
     public ref bool NeedsBoltAction
     {
@@ -71,7 +71,7 @@ internal partial class C_CSWeaponBaseGunImpl : C_CSWeaponBaseImpl, C_CSWeaponBas
             return ref _Handle.AsRef<bool>(_NeedsBoltActionOffset.Value);
         }
     }
-    private static readonly LazySchema _RevolverCylinderIdxOffset = new(0x8686A87E19D0E90B);
+    internal static readonly LazySchema _RevolverCylinderIdxOffset = new(0x8686A87E19D0E90B);
 
     public ref int RevolverCylinderIdx
     {

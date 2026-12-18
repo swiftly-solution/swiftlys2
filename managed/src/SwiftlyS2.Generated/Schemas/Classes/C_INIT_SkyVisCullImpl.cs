@@ -17,7 +17,7 @@ internal partial class C_INIT_SkyVisCullImpl : CParticleFunctionInitializerImpl,
 {
     public C_INIT_SkyVisCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TestDirOffset = new(0x73742D57C17166B4);
+    internal static readonly LazySchema _TestDirOffset = new(0x73742D57C17166B4);
     private CParticleCollectionVecInputImpl? _TestDirInstance;
 
     public CParticleCollectionVecInput TestDir
@@ -29,7 +29,7 @@ internal partial class C_INIT_SkyVisCullImpl : CParticleFunctionInitializerImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x73742D57BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x73742D57BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_SkyVisCullImpl : CParticleFunctionInitializerImpl,
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _CullOnSkyOffset = new(0x73742D57369D39FD);
+    internal static readonly LazySchema _CullOnSkyOffset = new(0x73742D57369D39FD);
 
     public ref bool CullOnSky
     {

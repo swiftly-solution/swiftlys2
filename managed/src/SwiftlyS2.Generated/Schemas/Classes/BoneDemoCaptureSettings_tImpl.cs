@@ -17,7 +17,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
 {
     public BoneDemoCaptureSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x17A5730FDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x17A5730FDEE0E0C);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ErrorSplineRotationMaxOffset = new(0x17A5730AB5B6CD2);
+    internal static readonly LazySchema _ErrorSplineRotationMaxOffset = new(0x17A5730AB5B6CD2);
 
     public ref float ErrorSplineRotationMax
     {
@@ -39,7 +39,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             return ref _Handle.AsRef<float>(_ErrorSplineRotationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorSplineTranslationMaxOffset = new(0x17A57306248F645);
+    internal static readonly LazySchema _ErrorSplineTranslationMaxOffset = new(0x17A57306248F645);
 
     public ref float ErrorSplineTranslationMax
     {
@@ -48,7 +48,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             return ref _Handle.AsRef<float>(_ErrorSplineTranslationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorSplineScaleMaxOffset = new(0x17A5730A30B95BA);
+    internal static readonly LazySchema _ErrorSplineScaleMaxOffset = new(0x17A5730A30B95BA);
 
     public ref float ErrorSplineScaleMax
     {
@@ -57,7 +57,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             return ref _Handle.AsRef<float>(_ErrorSplineScaleMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorQuantizationRotationMaxOffset = new(0x17A57303509C8AA);
+    internal static readonly LazySchema _ErrorQuantizationRotationMaxOffset = new(0x17A57303509C8AA);
 
     public ref float ErrorQuantizationRotationMax
     {
@@ -66,7 +66,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             return ref _Handle.AsRef<float>(_ErrorQuantizationRotationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorQuantizationTranslationMaxOffset = new(0x17A5730F1E2893D);
+    internal static readonly LazySchema _ErrorQuantizationTranslationMaxOffset = new(0x17A5730F1E2893D);
 
     public ref float ErrorQuantizationTranslationMax
     {
@@ -75,7 +75,7 @@ internal partial class BoneDemoCaptureSettings_tImpl : SchemaClass, BoneDemoCapt
             return ref _Handle.AsRef<float>(_ErrorQuantizationTranslationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorQuantizationScaleMaxOffset = new(0x17A57302ACF0072);
+    internal static readonly LazySchema _ErrorQuantizationScaleMaxOffset = new(0x17A57302ACF0072);
 
     public ref float ErrorQuantizationScaleMax
     {

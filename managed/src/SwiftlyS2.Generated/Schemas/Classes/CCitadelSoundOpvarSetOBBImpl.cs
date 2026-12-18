@@ -17,7 +17,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
 {
     public CCitadelSoundOpvarSetOBBImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StackNameOffset = new(0xD3F8645E3B3E9CD4);
+    internal static readonly LazySchema _StackNameOffset = new(0xD3F8645E3B3E9CD4);
 
     public string StackName
     {
@@ -30,7 +30,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorNameOffset = new(0xD3F8645EF6140996);
+    internal static readonly LazySchema _OperatorNameOffset = new(0xD3F8645EF6140996);
 
     public string OperatorName
     {
@@ -43,7 +43,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             Schema.SetString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarNameOffset = new(0xD3F8645E2CAEFF3C);
+    internal static readonly LazySchema _OpvarNameOffset = new(0xD3F8645E2CAEFF3C);
 
     public string OpvarName
     {
@@ -56,7 +56,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             Schema.SetString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DistanceInnerMinsOffset = new(0xD3F8645EC7540883);
+    internal static readonly LazySchema _DistanceInnerMinsOffset = new(0xD3F8645EC7540883);
 
     public ref Vector DistanceInnerMins
     {
@@ -65,7 +65,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             return ref _Handle.AsRef<Vector>(_DistanceInnerMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceInnerMaxsOffset = new(0xD3F8645E705E7E61);
+    internal static readonly LazySchema _DistanceInnerMaxsOffset = new(0xD3F8645E705E7E61);
 
     public ref Vector DistanceInnerMaxs
     {
@@ -74,7 +74,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             return ref _Handle.AsRef<Vector>(_DistanceInnerMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOuterMinsOffset = new(0xD3F8645E185EC6F4);
+    internal static readonly LazySchema _DistanceOuterMinsOffset = new(0xD3F8645E185EC6F4);
 
     public ref Vector DistanceOuterMins
     {
@@ -83,7 +83,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOuterMaxsOffset = new(0xD3F8645E99738B36);
+    internal static readonly LazySchema _DistanceOuterMaxsOffset = new(0xD3F8645E99738B36);
 
     public ref Vector DistanceOuterMaxs
     {
@@ -92,7 +92,7 @@ internal partial class CCitadelSoundOpvarSetOBBImpl : CBaseEntityImpl, CCitadelS
             return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _AABBDirectionOffset = new(0xD3F8645EE8CF552C);
+    internal static readonly LazySchema _AABBDirectionOffset = new(0xD3F8645EE8CF552C);
 
     public ref int AABBDirection
     {

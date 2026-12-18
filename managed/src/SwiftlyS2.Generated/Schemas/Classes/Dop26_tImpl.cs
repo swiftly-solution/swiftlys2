@@ -17,14 +17,14 @@ internal partial class Dop26_tImpl : SchemaClass, Dop26_t
 {
     public Dop26_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SupportOffset = new(0xBBAD032FAD766CEA);
+    internal static readonly LazySchema _SupportOffset = new(0xBBAD032FAD766CEA);
     private SchemaFixedArray<float>? _SupportInstance;
 
     public ISchemaFixedArray<float> Support
     {
         get
         {
-            var instance = _SupportInstance ??= new SchemaFixedArray<float>(0, 0xBBAD032FAD766CEA, 26, 4, 4);
+            var instance = _SupportInstance ??= new SchemaFixedArray<float>(0, 26, 4, 4);
             instance.DangerousSetHandle(_Handle + _SupportOffset.Value);
             return instance;
         }

@@ -17,7 +17,7 @@ internal partial class C_DecoyProjectileImpl : C_BaseCSGrenadeProjectileImpl, C_
 {
     public C_DecoyProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecoyShotTickOffset = new(0x40987E9AC4EFED0A);
+    internal static readonly LazySchema _DecoyShotTickOffset = new(0x40987E9AC4EFED0A);
 
     public ref int DecoyShotTick
     {
@@ -26,7 +26,7 @@ internal partial class C_DecoyProjectileImpl : C_BaseCSGrenadeProjectileImpl, C_
             return ref _Handle.AsRef<int>(_DecoyShotTickOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientLastKnownDecoyShotTickOffset = new(0x40987E9A1A1E2076);
+    internal static readonly LazySchema _ClientLastKnownDecoyShotTickOffset = new(0x40987E9A1A1E2076);
 
     public ref int ClientLastKnownDecoyShotTick
     {
@@ -35,7 +35,7 @@ internal partial class C_DecoyProjectileImpl : C_BaseCSGrenadeProjectileImpl, C_
             return ref _Handle.AsRef<int>(_ClientLastKnownDecoyShotTickOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeParticleEffectSpawnOffset = new(0x40987E9A2E545BBC);
+    internal static readonly LazySchema _TimeParticleEffectSpawnOffset = new(0x40987E9A2E545BBC);
     private GameTime_tImpl? _TimeParticleEffectSpawnInstance;
 
     public GameTime_t TimeParticleEffectSpawn

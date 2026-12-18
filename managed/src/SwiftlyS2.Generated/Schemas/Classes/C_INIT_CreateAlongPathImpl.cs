@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
 {
     public C_INIT_CreateAlongPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDistanceOffset = new(0x655F7B0C844E396A);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0x655F7B0C844E396A);
     private CPerParticleFloatInputImpl? _MaxDistanceInstance;
 
     public CPerParticleFloatInput MaxDistance
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _TOffset = new(0x655F7B0CF6A18B17);
+    internal static readonly LazySchema _TOffset = new(0x655F7B0CF6A18B17);
     private CPerParticleFloatInputImpl? _TInstance;
 
     public CPerParticleFloatInput T
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _PathParamsOffset = new(0x655F7B0C3C10092C);
+    internal static readonly LazySchema _PathParamsOffset = new(0x655F7B0C3C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _UseRandomCPsOffset = new(0x655F7B0CA15D9A41);
+    internal static readonly LazySchema _UseRandomCPsOffset = new(0x655F7B0CA15D9A41);
 
     public ref bool UseRandomCPs
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<bool>(_UseRandomCPsOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffsetOffset = new(0x655F7B0C5BBD1959);
+    internal static readonly LazySchema _EndOffsetOffset = new(0x655F7B0C5BBD1959);
 
     public ref Vector EndOffset
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_CreateAlongPathImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<Vector>(_EndOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveOffsetOffset = new(0x655F7B0C43F64E5B);
+    internal static readonly LazySchema _SaveOffsetOffset = new(0x655F7B0C43F64E5B);
 
     public ref bool SaveOffset
     {

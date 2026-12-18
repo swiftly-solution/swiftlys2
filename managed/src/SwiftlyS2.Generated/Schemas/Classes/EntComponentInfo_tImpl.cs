@@ -17,7 +17,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
 {
     public EntComponentInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xDEAD526A5B47C92C);
+    internal static readonly LazySchema _NameOffset = new(0xDEAD526A5B47C92C);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CPPClassnameOffset = new(0xDEAD526A65BE3EC7);
+    internal static readonly LazySchema _CPPClassnameOffset = new(0xDEAD526A65BE3EC7);
 
     public string CPPClassname
     {
@@ -43,7 +43,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             Schema.SetString(_Handle, _CPPClassnameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NetworkDataReferencedDescriptionOffset = new(0xDEAD526AB84E3342);
+    internal static readonly LazySchema _NetworkDataReferencedDescriptionOffset = new(0xDEAD526AB84E3342);
 
     public string NetworkDataReferencedDescription
     {
@@ -56,7 +56,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             Schema.SetString(_Handle, _NetworkDataReferencedDescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NetworkDataReferencedPtrPropDescriptionOffset = new(0xDEAD526AFDC5489F);
+    internal static readonly LazySchema _NetworkDataReferencedPtrPropDescriptionOffset = new(0xDEAD526AFDC5489F);
 
     public string NetworkDataReferencedPtrPropDescription
     {
@@ -69,7 +69,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             Schema.SetString(_Handle, _NetworkDataReferencedPtrPropDescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RuntimeIndexOffset = new(0xDEAD526AB53184BD);
+    internal static readonly LazySchema _RuntimeIndexOffset = new(0xDEAD526AB53184BD);
 
     public ref int RuntimeIndex
     {
@@ -78,7 +78,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             return ref _Handle.AsRef<int>(_RuntimeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xDEAD526ACE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xDEAD526ACE6E9C28);
 
     public ref uint Flags
     {
@@ -87,7 +87,7 @@ internal partial class EntComponentInfo_tImpl : SchemaClass, EntComponentInfo_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseClassComponentHelperOffset = new(0xDEAD526A9799DD51);
+    internal static readonly LazySchema _BaseClassComponentHelperOffset = new(0xDEAD526A9799DD51);
     private CEntityComponentHelperImpl? _BaseClassComponentHelperInstance;
 
     public CEntityComponentHelper? BaseClassComponentHelper

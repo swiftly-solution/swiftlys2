@@ -17,7 +17,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
 {
     public C_OP_InterpolateRadiusImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x1912EFA667FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x1912EFA667FE9DC4);
 
     public ref float StartTime
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0x1912EFA62041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0x1912EFA62041DF9D);
 
     public ref float EndTime
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartScaleOffset = new(0x1912EFA6634567D1);
+    internal static readonly LazySchema _StartScaleOffset = new(0x1912EFA6634567D1);
 
     public ref float StartScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_StartScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndScaleOffset = new(0x1912EFA67F017DB6);
+    internal static readonly LazySchema _EndScaleOffset = new(0x1912EFA67F017DB6);
 
     public ref float EndScale
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_EndScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseInAndOutOffset = new(0x1912EFA6D14612BF);
+    internal static readonly LazySchema _EaseInAndOutOffset = new(0x1912EFA6D14612BF);
 
     public ref bool EaseInAndOut
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_InterpolateRadiusImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_EaseInAndOutOffset.Value);
         }
     }
-    private static readonly LazySchema _BiasOffset = new(0x1912EFA6E7EF43B6);
+    internal static readonly LazySchema _BiasOffset = new(0x1912EFA6E7EF43B6);
 
     public ref float Bias
     {

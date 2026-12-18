@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionParameterManagerImpl : SchemaClass, C
 {
     public CAnimGraphDoc_MotionParameterManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0x52EEC256640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0x52EEC256640EA8F3);
 
     public ref CUtlVector<SchemaUntypedField> Params
     {

@@ -17,7 +17,7 @@ internal partial class CRemapValueComponentUpdaterImpl : CAnimComponentUpdaterIm
 {
     public CRemapValueComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemsOffset = new(0xA80D46C07A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xA80D46C07A87EDAF);
 
     public ref CUtlVector<CRemapValueUpdateItem> Items
     {

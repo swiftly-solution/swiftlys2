@@ -17,7 +17,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
 {
     public CSmokeGrenadeProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SmokeEffectTickBeginOffset = new(0xE31DC1B8F5A25253);
+    internal static readonly LazySchema _SmokeEffectTickBeginOffset = new(0xE31DC1B8F5A25253);
 
     public ref int SmokeEffectTickBegin
     {
@@ -26,7 +26,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<int>(_SmokeEffectTickBeginOffset.Value);
         }
     }
-    private static readonly LazySchema _DidSmokeEffectOffset = new(0xE31DC1B881A8B092);
+    internal static readonly LazySchema _DidSmokeEffectOffset = new(0xE31DC1B881A8B092);
 
     public ref bool DidSmokeEffect
     {
@@ -35,7 +35,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<bool>(_DidSmokeEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0xE31DC1B86388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0xE31DC1B86388F067);
 
     public ref int RandomSeed
     {
@@ -44,7 +44,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SmokeColorOffset = new(0xE31DC1B87808EA9D);
+    internal static readonly LazySchema _SmokeColorOffset = new(0xE31DC1B87808EA9D);
 
     public ref Vector SmokeColor
     {
@@ -53,7 +53,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<Vector>(_SmokeColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SmokeDetonationPosOffset = new(0xE31DC1B8743595D7);
+    internal static readonly LazySchema _SmokeDetonationPosOffset = new(0xE31DC1B8743595D7);
 
     public ref Vector SmokeDetonationPos
     {
@@ -62,7 +62,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<Vector>(_SmokeDetonationPosOffset.Value);
         }
     }
-    private static readonly LazySchema _VoxelFrameDataOffset = new(0xE31DC1B8E854C6C4);
+    internal static readonly LazySchema _VoxelFrameDataOffset = new(0xE31DC1B8E854C6C4);
 
     public ref CUtlVector<byte> VoxelFrameData
     {
@@ -71,7 +71,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<CUtlVector<byte>>(_VoxelFrameDataOffset.Value);
         }
     }
-    private static readonly LazySchema _VoxelFrameDataSizeOffset = new(0xE31DC1B8369FBFD9);
+    internal static readonly LazySchema _VoxelFrameDataSizeOffset = new(0xE31DC1B8369FBFD9);
 
     public ref int VoxelFrameDataSize
     {
@@ -80,7 +80,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<int>(_VoxelFrameDataSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _VoxelUpdateOffset = new(0xE31DC1B8EE30DA3A);
+    internal static readonly LazySchema _VoxelUpdateOffset = new(0xE31DC1B8EE30DA3A);
 
     public ref int VoxelUpdate
     {
@@ -89,7 +89,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<int>(_VoxelUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _SmokeLightProbeRegenOffset = new(0xE31DC1B8A0D17A81);
+    internal static readonly LazySchema _SmokeLightProbeRegenOffset = new(0xE31DC1B8A0D17A81);
 
     public ref byte SmokeLightProbeRegen
     {
@@ -98,7 +98,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<byte>(_SmokeLightProbeRegenOffset.Value);
         }
     }
-    private static readonly LazySchema _LastBounceOffset = new(0xE31DC1B8A4A556A7);
+    internal static readonly LazySchema _LastBounceOffset = new(0xE31DC1B8A4A556A7);
     private GameTime_tImpl? _LastBounceInstance;
 
     public GameTime_t LastBounce
@@ -110,7 +110,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return instance;
         }
     }
-    private static readonly LazySchema _FllastSimulationTimeOffset = new(0xE31DC1B8F56D1EED);
+    internal static readonly LazySchema _FllastSimulationTimeOffset = new(0xE31DC1B8F56D1EED);
     private GameTime_tImpl? _FllastSimulationTimeInstance;
 
     public GameTime_t FllastSimulationTime
@@ -122,7 +122,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return instance;
         }
     }
-    private static readonly LazySchema _ExplodeFromInfernoOffset = new(0xE31DC1B879437D79);
+    internal static readonly LazySchema _ExplodeFromInfernoOffset = new(0xE31DC1B879437D79);
 
     public ref bool ExplodeFromInferno
     {
@@ -131,7 +131,7 @@ internal partial class CSmokeGrenadeProjectileImpl : CBaseCSGrenadeProjectileImp
             return ref _Handle.AsRef<bool>(_ExplodeFromInfernoOffset.Value);
         }
     }
-    private static readonly LazySchema _DidGroundScorchOffset = new(0xE31DC1B80AD64DF5);
+    internal static readonly LazySchema _DidGroundScorchOffset = new(0xE31DC1B80AD64DF5);
 
     public ref bool DidGroundScorch
     {

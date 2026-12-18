@@ -17,7 +17,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
 {
     public CNmTwoBoneIKNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectorBoneIDOffset = new(0x4D36C61F7F221CB6);
+    internal static readonly LazySchema _EffectorBoneIDOffset = new(0x4D36C61F7F221CB6);
 
     public ref CGlobalSymbol EffectorBoneID
     {
@@ -26,7 +26,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<CGlobalSymbol>(_EffectorBoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectorTargetNodeIdxOffset = new(0x4D36C61FD6B9B943);
+    internal static readonly LazySchema _EffectorTargetNodeIdxOffset = new(0x4D36C61FD6B9B943);
 
     public ref short EffectorTargetNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<short>(_EffectorTargetNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledNodeIdxOffset = new(0x4D36C61FF7CDF5E9);
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x4D36C61FF7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0x4D36C61F6D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0x4D36C61F6D3A08FC);
 
     public ref float BlendTimeSeconds
     {
@@ -53,7 +53,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0x4D36C61F8D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0x4D36C61F8D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
@@ -62,7 +62,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x4D36C61F5F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x4D36C61F5F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
@@ -71,7 +71,7 @@ internal partial class CNmTwoBoneIKNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ChainRotationWeightOffset = new(0x4D36C61F2BCFB44A);
+    internal static readonly LazySchema _ChainRotationWeightOffset = new(0x4D36C61F2BCFB44A);
 
     public ref float ChainRotationWeight
     {

@@ -17,7 +17,7 @@ internal partial class CAnimActivityImpl : SchemaClass, CAnimActivity
 {
     public CAnimActivityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xB773FBB24D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xB773FBB24D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimActivityImpl : SchemaClass, CAnimActivity
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityOffset = new(0xB773FBB2E3986930);
+    internal static readonly LazySchema _ActivityOffset = new(0xB773FBB2E3986930);
 
     public ref int Activity
     {
@@ -35,7 +35,7 @@ internal partial class CAnimActivityImpl : SchemaClass, CAnimActivity
             return ref _Handle.AsRef<int>(_ActivityOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xB773FBB2CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xB773FBB2CE6E9C28);
 
     public ref int Flags
     {
@@ -44,7 +44,7 @@ internal partial class CAnimActivityImpl : SchemaClass, CAnimActivity
             return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xB773FBB2C5CC6905);
+    internal static readonly LazySchema _WeightOffset = new(0xB773FBB2C5CC6905);
 
     public ref int Weight
     {

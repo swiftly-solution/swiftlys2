@@ -17,7 +17,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
 {
     public CSosGroupActionSoundeventMinMaxValuesSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrQueryPublicFieldNameOffset = new(0xDC3C5E1C40839714);
+    internal static readonly LazySchema _StrQueryPublicFieldNameOffset = new(0xDC3C5E1C40839714);
 
     public string StrQueryPublicFieldName
     {
@@ -30,7 +30,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             Schema.SetCUtlString(_Handle, _StrQueryPublicFieldNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrDelayPublicFieldNameOffset = new(0xDC3C5E1CC2E1170D);
+    internal static readonly LazySchema _StrDelayPublicFieldNameOffset = new(0xDC3C5E1CC2E1170D);
 
     public string StrDelayPublicFieldName
     {
@@ -43,7 +43,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             Schema.SetCUtlString(_Handle, _StrDelayPublicFieldNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0xDC3C5E1C1BDF6FB6);
+    internal static readonly LazySchema _ExcludeStoppedSoundsOffset = new(0xDC3C5E1C1BDF6FB6);
 
     public ref bool ExcludeStoppedSounds
     {
@@ -52,7 +52,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<bool>(_ExcludeStoppedSoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeDelayedSoundsOffset = new(0xDC3C5E1CA849B37D);
+    internal static readonly LazySchema _ExcludeDelayedSoundsOffset = new(0xDC3C5E1CA849B37D);
 
     public ref bool ExcludeDelayedSounds
     {
@@ -61,7 +61,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<bool>(_ExcludeDelayedSoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeSoundsBelowThresholdOffset = new(0xDC3C5E1CBEF10829);
+    internal static readonly LazySchema _ExcludeSoundsBelowThresholdOffset = new(0xDC3C5E1CBEF10829);
 
     public ref bool ExcludeSoundsBelowThreshold
     {
@@ -70,7 +70,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<bool>(_ExcludeSoundsBelowThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeSoundsMinThresholdValueOffset = new(0xDC3C5E1CBAF64DF9);
+    internal static readonly LazySchema _ExcludeSoundsMinThresholdValueOffset = new(0xDC3C5E1CBAF64DF9);
 
     public ref float ExcludeSoundsMinThresholdValue
     {
@@ -79,7 +79,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<float>(_ExcludeSoundsMinThresholdValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludSoundsAboveThresholdOffset = new(0xDC3C5E1CBD2BDEAE);
+    internal static readonly LazySchema _ExcludSoundsAboveThresholdOffset = new(0xDC3C5E1CBD2BDEAE);
 
     public ref bool ExcludSoundsAboveThreshold
     {
@@ -88,7 +88,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<bool>(_ExcludSoundsAboveThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeSoundsMaxThresholdValueOffset = new(0xDC3C5E1C67D717C7);
+    internal static readonly LazySchema _ExcludeSoundsMaxThresholdValueOffset = new(0xDC3C5E1C67D717C7);
 
     public ref float ExcludeSoundsMaxThresholdValue
     {
@@ -97,7 +97,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             return ref _Handle.AsRef<float>(_ExcludeSoundsMaxThresholdValueOffset.Value);
         }
     }
-    private static readonly LazySchema _StrMinValueNameOffset = new(0xDC3C5E1CCF654B06);
+    internal static readonly LazySchema _StrMinValueNameOffset = new(0xDC3C5E1CCF654B06);
 
     public string StrMinValueName
     {
@@ -110,7 +110,7 @@ internal partial class CSosGroupActionSoundeventMinMaxValuesSchemaImpl : CSosGro
             Schema.SetCUtlString(_Handle, _StrMinValueNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrMaxValueNameOffset = new(0xDC3C5E1CEF3A2D5C);
+    internal static readonly LazySchema _StrMaxValueNameOffset = new(0xDC3C5E1CEF3A2D5C);
 
     public string StrMaxValueName
     {

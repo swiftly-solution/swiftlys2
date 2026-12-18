@@ -17,7 +17,7 @@ internal partial class VMixFreeverbDesc_tImpl : SchemaClass, VMixFreeverbDesc_t
 {
     public VMixFreeverbDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RoomSizeOffset = new(0xF9EB6BF8DEA95199);
+    internal static readonly LazySchema _RoomSizeOffset = new(0xF9EB6BF8DEA95199);
 
     public ref float RoomSize
     {
@@ -26,7 +26,7 @@ internal partial class VMixFreeverbDesc_tImpl : SchemaClass, VMixFreeverbDesc_t
             return ref _Handle.AsRef<float>(_RoomSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _DampOffset = new(0xF9EB6BF851CA5395);
+    internal static readonly LazySchema _DampOffset = new(0xF9EB6BF851CA5395);
 
     public ref float Damp
     {
@@ -35,7 +35,7 @@ internal partial class VMixFreeverbDesc_tImpl : SchemaClass, VMixFreeverbDesc_t
             return ref _Handle.AsRef<float>(_DampOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0xF9EB6BF8B91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0xF9EB6BF8B91935E1);
 
     public ref float Width
     {
@@ -44,7 +44,7 @@ internal partial class VMixFreeverbDesc_tImpl : SchemaClass, VMixFreeverbDesc_t
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _LateReflectionsOffset = new(0xF9EB6BF830A49ADF);
+    internal static readonly LazySchema _LateReflectionsOffset = new(0xF9EB6BF830A49ADF);
 
     public ref float LateReflections
     {

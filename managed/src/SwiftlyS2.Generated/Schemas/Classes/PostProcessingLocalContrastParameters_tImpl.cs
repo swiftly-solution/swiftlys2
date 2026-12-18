@@ -17,7 +17,7 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
 {
     public PostProcessingLocalContrastParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalContrastStrengthOffset = new(0x43910BD66A89DF05);
+    internal static readonly LazySchema _LocalContrastStrengthOffset = new(0x43910BD66A89DF05);
 
     public ref float LocalContrastStrength
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_LocalContrastStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalContrastEdgeStrengthOffset = new(0x43910BD6CC517324);
+    internal static readonly LazySchema _LocalContrastEdgeStrengthOffset = new(0x43910BD6CC517324);
 
     public ref float LocalContrastEdgeStrength
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_LocalContrastEdgeStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalContrastVignetteStartOffset = new(0x43910BD633264BD6);
+    internal static readonly LazySchema _LocalContrastVignetteStartOffset = new(0x43910BD633264BD6);
 
     public ref float LocalContrastVignetteStart
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_LocalContrastVignetteStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalContrastVignetteEndOffset = new(0x43910BD689634873);
+    internal static readonly LazySchema _LocalContrastVignetteEndOffset = new(0x43910BD689634873);
 
     public ref float LocalContrastVignetteEnd
     {
@@ -53,7 +53,7 @@ internal partial class PostProcessingLocalContrastParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_LocalContrastVignetteEndOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalContrastVignetteBlurOffset = new(0x43910BD6D8C40957);
+    internal static readonly LazySchema _LocalContrastVignetteBlurOffset = new(0x43910BD6D8C40957);
 
     public ref float LocalContrastVignetteBlur
     {

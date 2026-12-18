@@ -17,7 +17,7 @@ internal partial class CPulse_BlackboardReferenceImpl : SchemaClass, CPulse_Blac
 {
     public CPulse_BlackboardReferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlackboardResourceOffset = new(0xEF83970A45E704DE);
+    internal static readonly LazySchema _BlackboardResourceOffset = new(0xEF83970A45E704DE);
 
     public ref CStrongHandle<InfoForResourceTypeIPulseGraphDef> BlackboardResource
     {
@@ -26,7 +26,7 @@ internal partial class CPulse_BlackboardReferenceImpl : SchemaClass, CPulse_Blac
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIPulseGraphDef>>(_BlackboardResourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlackboardResource1Offset = new(0xEF83970A83127470);
+    internal static readonly LazySchema _BlackboardResource1Offset = new(0xEF83970A83127470);
     private SchemaUntypedField? _BlackboardResource1Instance;
 
     public SchemaUntypedField BlackboardResource1
@@ -38,7 +38,7 @@ internal partial class CPulse_BlackboardReferenceImpl : SchemaClass, CPulse_Blac
             return instance;
         }
     }
-    private static readonly LazySchema _NodeIDOffset = new(0xEF83970A0FD6755C);
+    internal static readonly LazySchema _NodeIDOffset = new(0xEF83970A0FD6755C);
     private PulseDocNodeID_tImpl? _NodeIDInstance;
 
     public PulseDocNodeID_t NodeID
@@ -50,7 +50,7 @@ internal partial class CPulse_BlackboardReferenceImpl : SchemaClass, CPulse_Blac
             return instance;
         }
     }
-    private static readonly LazySchema _NodeNameOffset = new(0xEF83970A3FB4DAAE);
+    internal static readonly LazySchema _NodeNameOffset = new(0xEF83970A3FB4DAAE);
 
     public ref CGlobalSymbol NodeName
     {

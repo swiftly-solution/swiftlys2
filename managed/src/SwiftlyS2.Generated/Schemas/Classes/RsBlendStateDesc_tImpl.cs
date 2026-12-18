@@ -17,7 +17,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
 {
     public RsBlendStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SrcBlendBitsOffset = new(0x5A78EC788B3147C4);
+    internal static readonly LazySchema _SrcBlendBitsOffset = new(0x5A78EC788B3147C4);
 
     public ref uint SrcBlendBits
     {
@@ -26,7 +26,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_SrcBlendBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _DestBlendBitsOffset = new(0x5A78EC78E23CD0E0);
+    internal static readonly LazySchema _DestBlendBitsOffset = new(0x5A78EC78E23CD0E0);
 
     public ref uint DestBlendBits
     {
@@ -35,7 +35,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_DestBlendBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcBlendAlphaBitsOffset = new(0x5A78EC78E2820E60);
+    internal static readonly LazySchema _SrcBlendAlphaBitsOffset = new(0x5A78EC78E2820E60);
 
     public ref uint SrcBlendAlphaBits
     {
@@ -44,7 +44,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_SrcBlendAlphaBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _DestBlendAlphaBitsOffset = new(0x5A78EC784217BA4C);
+    internal static readonly LazySchema _DestBlendAlphaBitsOffset = new(0x5A78EC784217BA4C);
 
     public ref uint DestBlendAlphaBits
     {
@@ -53,7 +53,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_DestBlendAlphaBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderTargetWriteMaskBitsOffset = new(0x5A78EC78CB45C38F);
+    internal static readonly LazySchema _RenderTargetWriteMaskBitsOffset = new(0x5A78EC78CB45C38F);
 
     public ref uint RenderTargetWriteMaskBits
     {
@@ -62,7 +62,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_RenderTargetWriteMaskBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendOpBitsOffset = new(0x5A78EC7824A9742B);
+    internal static readonly LazySchema _BlendOpBitsOffset = new(0x5A78EC7824A9742B);
     private SchemaUntypedField? _BlendOpBitsInstance;
 
     public SchemaUntypedField BlendOpBits
@@ -74,7 +74,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaToCoverageEnableOffset = new(0x5A78EC7860C58F3B);
+    internal static readonly LazySchema _AlphaToCoverageEnableOffset = new(0x5A78EC7860C58F3B);
     private SchemaUntypedField? _AlphaToCoverageEnableInstance;
 
     public SchemaUntypedField AlphaToCoverageEnable
@@ -86,7 +86,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return instance;
         }
     }
-    private static readonly LazySchema _IndependentBlendEnableOffset = new(0x5A78EC78E42575C7);
+    internal static readonly LazySchema _IndependentBlendEnableOffset = new(0x5A78EC78E42575C7);
     private SchemaUntypedField? _IndependentBlendEnableInstance;
 
     public SchemaUntypedField IndependentBlendEnable
@@ -98,7 +98,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return instance;
         }
     }
-    private static readonly LazySchema _BlendOpAlphaBitsOffset = new(0x5A78EC788F0DF1ED);
+    internal static readonly LazySchema _BlendOpAlphaBitsOffset = new(0x5A78EC788F0DF1ED);
 
     public ref uint BlendOpAlphaBits
     {
@@ -107,7 +107,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<uint>(_BlendOpAlphaBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendEnableBitsOffset = new(0x5A78EC780FE207F3);
+    internal static readonly LazySchema _BlendEnableBitsOffset = new(0x5A78EC780FE207F3);
 
     public ref byte BlendEnableBits
     {
@@ -116,7 +116,7 @@ internal partial class RsBlendStateDesc_tImpl : SchemaClass, RsBlendStateDesc_t
             return ref _Handle.AsRef<byte>(_BlendEnableBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _SrgbWriteEnableBitsOffset = new(0x5A78EC783E54A99F);
+    internal static readonly LazySchema _SrgbWriteEnableBitsOffset = new(0x5A78EC783E54A99F);
 
     public ref byte SrgbWriteEnableBits
     {

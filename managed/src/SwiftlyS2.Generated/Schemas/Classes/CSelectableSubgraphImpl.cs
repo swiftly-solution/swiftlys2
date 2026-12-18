@@ -17,7 +17,7 @@ internal partial class CSelectableSubgraphImpl : SchemaClass, CSelectableSubgrap
 {
     public CSelectableSubgraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FileOffset = new(0x15432DF0AAEA5743);
+    internal static readonly LazySchema _FileOffset = new(0x15432DF0AAEA5743);
 
     public string File
     {
@@ -30,7 +30,7 @@ internal partial class CSelectableSubgraphImpl : SchemaClass, CSelectableSubgrap
             Schema.SetCUtlString(_Handle, _FileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SubgraphNameOffset = new(0x15432DF012802694);
+    internal static readonly LazySchema _SubgraphNameOffset = new(0x15432DF012802694);
 
     public string SubgraphName
     {

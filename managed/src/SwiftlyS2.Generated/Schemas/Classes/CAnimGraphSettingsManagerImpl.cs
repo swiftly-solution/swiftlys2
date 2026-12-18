@@ -17,7 +17,7 @@ internal partial class CAnimGraphSettingsManagerImpl : SchemaClass, CAnimGraphSe
 {
     public CAnimGraphSettingsManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsGroupsOffset = new(0x53B994DB178D6408);
+    internal static readonly LazySchema _SettingsGroupsOffset = new(0x53B994DB178D6408);
 
     public ref CUtlVector<SchemaUntypedField> SettingsGroups
     {

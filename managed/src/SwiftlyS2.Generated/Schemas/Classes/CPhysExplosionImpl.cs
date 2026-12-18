@@ -17,7 +17,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
 {
     public CPhysExplosionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExplodeOnSpawnOffset = new(0xACEBD741D4BEFD5A);
+    internal static readonly LazySchema _ExplodeOnSpawnOffset = new(0xACEBD741D4BEFD5A);
 
     public ref bool ExplodeOnSpawn
     {
@@ -26,7 +26,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<bool>(_ExplodeOnSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0xACEBD741ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0xACEBD741ED0A1D8B);
 
     public ref float Magnitude
     {
@@ -35,7 +35,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<float>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageOffset = new(0xACEBD741DC60E53E);
+    internal static readonly LazySchema _DamageOffset = new(0xACEBD741DC60E53E);
 
     public ref float Damage
     {
@@ -44,7 +44,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xACEBD741A921CA53);
+    internal static readonly LazySchema _RadiusOffset = new(0xACEBD741A921CA53);
 
     public ref float Radius
     {
@@ -53,7 +53,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetEntityNameOffset = new(0xACEBD741F88EC878);
+    internal static readonly LazySchema _TargetEntityNameOffset = new(0xACEBD741F88EC878);
 
     public string TargetEntityName
     {
@@ -66,7 +66,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             Schema.SetString(_Handle, _TargetEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IgnoreEntityNameOffset = new(0xACEBD741573DB417);
+    internal static readonly LazySchema _IgnoreEntityNameOffset = new(0xACEBD741573DB417);
 
     public string IgnoreEntityName
     {
@@ -79,7 +79,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             Schema.SetString(_Handle, _IgnoreEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InnerRadiusOffset = new(0xACEBD74132121407);
+    internal static readonly LazySchema _InnerRadiusOffset = new(0xACEBD74132121407);
 
     public ref float InnerRadius
     {
@@ -88,7 +88,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _PushScaleOffset = new(0xACEBD741BC279223);
+    internal static readonly LazySchema _PushScaleOffset = new(0xACEBD741BC279223);
 
     public ref float PushScale
     {
@@ -97,7 +97,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<float>(_PushScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ConvertToDebrisWhenPossibleOffset = new(0xACEBD7416AD4D155);
+    internal static readonly LazySchema _ConvertToDebrisWhenPossibleOffset = new(0xACEBD7416AD4D155);
 
     public ref bool ConvertToDebrisWhenPossible
     {
@@ -106,7 +106,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<bool>(_ConvertToDebrisWhenPossibleOffset.Value);
         }
     }
-    private static readonly LazySchema _AffectInvulnerableEntsOffset = new(0xACEBD74196CF6FA5);
+    internal static readonly LazySchema _AffectInvulnerableEntsOffset = new(0xACEBD74196CF6FA5);
 
     public ref bool AffectInvulnerableEnts
     {
@@ -115,7 +115,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<bool>(_AffectInvulnerableEntsOffset.Value);
         }
     }
-    private static readonly LazySchema _DisablePushClampOffset = new(0xACEBD741CD77C0CE);
+    internal static readonly LazySchema _DisablePushClampOffset = new(0xACEBD741CD77C0CE);
 
     public ref bool DisablePushClamp
     {
@@ -124,7 +124,7 @@ internal partial class CPhysExplosionImpl : CPointEntityImpl, CPhysExplosion
             return ref _Handle.AsRef<bool>(_DisablePushClampOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPushedPlayerOffset = new(0xACEBD74165C28180);
+    internal static readonly LazySchema _OnPushedPlayerOffset = new(0xACEBD74165C28180);
 
     public ref CEntityIOOutput OnPushedPlayer
     {

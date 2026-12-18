@@ -17,7 +17,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
 {
     public C_OP_PlanarConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PointOnPlaneOffset = new(0x1440B2AE4A5806BE);
+    internal static readonly LazySchema _PointOnPlaneOffset = new(0x1440B2AE4A5806BE);
 
     public ref Vector PointOnPlane
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return ref _Handle.AsRef<Vector>(_PointOnPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneNormalOffset = new(0x1440B2AEEAA80062);
+    internal static readonly LazySchema _PlaneNormalOffset = new(0x1440B2AEEAA80062);
 
     public ref Vector PlaneNormal
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return ref _Handle.AsRef<Vector>(_PlaneNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x1440B2AE3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x1440B2AE3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalOriginOffset = new(0x1440B2AEDF871518);
+    internal static readonly LazySchema _GlobalOriginOffset = new(0x1440B2AEDF871518);
 
     public ref bool GlobalOrigin
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return ref _Handle.AsRef<bool>(_GlobalOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalNormalOffset = new(0x1440B2AE266C15DD);
+    internal static readonly LazySchema _GlobalNormalOffset = new(0x1440B2AE266C15DD);
 
     public ref bool GlobalNormal
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return ref _Handle.AsRef<bool>(_GlobalNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x1440B2AEA7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x1440B2AEA7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale
@@ -74,7 +74,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return instance;
         }
     }
-    private static readonly LazySchema _MaximumDistanceToCPOffset = new(0x1440B2AE91B48FEA);
+    internal static readonly LazySchema _MaximumDistanceToCPOffset = new(0x1440B2AE91B48FEA);
     private CParticleCollectionFloatInputImpl? _MaximumDistanceToCPInstance;
 
     public CParticleCollectionFloatInput MaximumDistanceToCP
@@ -86,7 +86,7 @@ internal partial class C_OP_PlanarConstraintImpl : CParticleFunctionConstraintIm
             return instance;
         }
     }
-    private static readonly LazySchema _UseOldCodeOffset = new(0x1440B2AEB7886300);
+    internal static readonly LazySchema _UseOldCodeOffset = new(0x1440B2AEB7886300);
 
     public ref bool UseOldCode
     {

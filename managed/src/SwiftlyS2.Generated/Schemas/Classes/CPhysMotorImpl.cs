@@ -17,7 +17,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
 {
     public CPhysMotorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameAttachOffset = new(0x88C095BFBECAEF3F);
+    internal static readonly LazySchema _NameAttachOffset = new(0x88C095BFBECAEF3F);
 
     public string NameAttach
     {
@@ -30,7 +30,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             Schema.SetString(_Handle, _NameAttachOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameAnchorOffset = new(0x88C095BFAD43DD27);
+    internal static readonly LazySchema _NameAnchorOffset = new(0x88C095BFAD43DD27);
 
     public string NameAnchor
     {
@@ -43,7 +43,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             Schema.SetString(_Handle, _NameAnchorOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachedObjectOffset = new(0x88C095BF5B0EDB58);
+    internal static readonly LazySchema _AttachedObjectOffset = new(0x88C095BF5B0EDB58);
 
     public ref CHandle<CBaseEntity> AttachedObject
     {
@@ -52,7 +52,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _AnchorObjectOffset = new(0x88C095BFDE8F702D);
+    internal static readonly LazySchema _AnchorObjectOffset = new(0x88C095BFDE8F702D);
 
     public ref CHandle<CBaseEntity> AnchorObject
     {
@@ -61,7 +61,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AnchorObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinUpOffset = new(0x88C095BFB2CBE21C);
+    internal static readonly LazySchema _SpinUpOffset = new(0x88C095BFB2CBE21C);
 
     public ref float SpinUp
     {
@@ -70,7 +70,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_SpinUpOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinDownOffset = new(0x88C095BF5AA77109);
+    internal static readonly LazySchema _SpinDownOffset = new(0x88C095BF5AA77109);
 
     public ref float SpinDown
     {
@@ -79,7 +79,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_SpinDownOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorFrictionOffset = new(0x88C095BF36C3170E);
+    internal static readonly LazySchema _MotorFrictionOffset = new(0x88C095BF36C3170E);
 
     public ref float MotorFriction
     {
@@ -88,7 +88,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_MotorFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalAccelerationOffset = new(0x88C095BF60106F50);
+    internal static readonly LazySchema _AdditionalAccelerationOffset = new(0x88C095BF60106F50);
 
     public ref float AdditionalAcceleration
     {
@@ -97,7 +97,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_AdditionalAccelerationOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularAccelerationOffset = new(0x88C095BFEB676AF1);
+    internal static readonly LazySchema _AngularAccelerationOffset = new(0x88C095BFEB676AF1);
 
     public ref float AngularAcceleration
     {
@@ -106,7 +106,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_AngularAccelerationOffset.Value);
         }
     }
-    private static readonly LazySchema _TorqueScaleOffset = new(0x88C095BF50218E89);
+    internal static readonly LazySchema _TorqueScaleOffset = new(0x88C095BF50218E89);
 
     public ref float TorqueScale
     {
@@ -115,7 +115,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_TorqueScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpeedOffset = new(0x88C095BF9C627845);
+    internal static readonly LazySchema _TargetSpeedOffset = new(0x88C095BF9C627845);
 
     public ref float TargetSpeed
     {
@@ -124,7 +124,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedWhenSpinUpOrSpinDownStartedOffset = new(0x88C095BF86577537);
+    internal static readonly LazySchema _SpeedWhenSpinUpOrSpinDownStartedOffset = new(0x88C095BF86577537);
 
     public ref float SpeedWhenSpinUpOrSpinDownStarted
     {
@@ -133,7 +133,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return ref _Handle.AsRef<float>(_SpeedWhenSpinUpOrSpinDownStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _FixedWorldBodyOffset = new(0x88C095BF146EC531);
+    internal static readonly LazySchema _FixedWorldBodyOffset = new(0x88C095BF146EC531);
     private IPhysicsBodyImpl? _FixedWorldBodyInstance;
 
     public IPhysicsBody? FixedWorldBody
@@ -147,7 +147,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return instance;
         }
     }
-    private static readonly LazySchema _MotorJointOffset = new(0x88C095BFDD87FD18);
+    internal static readonly LazySchema _MotorJointOffset = new(0x88C095BFDD87FD18);
     private IPhysicsJointImpl? _MotorJointInstance;
 
     public IPhysicsJoint? MotorJoint
@@ -161,7 +161,7 @@ internal partial class CPhysMotorImpl : CLogicalEntityImpl, CPhysMotor
             return instance;
         }
     }
-    private static readonly LazySchema _MotorOffset = new(0x88C095BF373E4F92);
+    internal static readonly LazySchema _MotorOffset = new(0x88C095BF373E4F92);
     private CMotorControllerImpl? _MotorInstance;
 
     public CMotorController Motor

@@ -17,7 +17,7 @@ internal partial class CVoiceContainerEnvelopeAnalyzerImpl : CVoiceContainerAnal
 {
     public CVoiceContainerEnvelopeAnalyzerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModeOffset = new(0xC5D0FF1990FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0xC5D0FF1990FD5BB2);
 
     public ref EMode_t Mode
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerEnvelopeAnalyzerImpl : CVoiceContainerAnal
             return ref _Handle.AsRef<EMode_t>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AnalysisWindowMsOffset = new(0xC5D0FF198349BF07);
+    internal static readonly LazySchema _AnalysisWindowMsOffset = new(0xC5D0FF198349BF07);
 
     public ref float AnalysisWindowMs
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerEnvelopeAnalyzerImpl : CVoiceContainerAnal
             return ref _Handle.AsRef<float>(_AnalysisWindowMsOffset.Value);
         }
     }
-    private static readonly LazySchema _ThresholdOffset = new(0xC5D0FF197872FFEA);
+    internal static readonly LazySchema _ThresholdOffset = new(0xC5D0FF197872FFEA);
 
     public ref float Threshold
     {

@@ -17,7 +17,7 @@ internal partial class CTriggerGameEventImpl : CBaseTriggerImpl, CTriggerGameEve
 {
     public CTriggerGameEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrStartTouchEventNameOffset = new(0xF8B194884B1EB67A);
+    internal static readonly LazySchema _StrStartTouchEventNameOffset = new(0xF8B194884B1EB67A);
 
     public string StrStartTouchEventName
     {
@@ -30,7 +30,7 @@ internal partial class CTriggerGameEventImpl : CBaseTriggerImpl, CTriggerGameEve
             Schema.SetCUtlString(_Handle, _StrStartTouchEventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrEndTouchEventNameOffset = new(0xF8B194886EDE6893);
+    internal static readonly LazySchema _StrEndTouchEventNameOffset = new(0xF8B194886EDE6893);
 
     public string StrEndTouchEventName
     {
@@ -43,7 +43,7 @@ internal partial class CTriggerGameEventImpl : CBaseTriggerImpl, CTriggerGameEve
             Schema.SetCUtlString(_Handle, _StrEndTouchEventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrTriggerIDOffset = new(0xF8B19488EA731D41);
+    internal static readonly LazySchema _StrTriggerIDOffset = new(0xF8B19488EA731D41);
 
     public string StrTriggerID
     {

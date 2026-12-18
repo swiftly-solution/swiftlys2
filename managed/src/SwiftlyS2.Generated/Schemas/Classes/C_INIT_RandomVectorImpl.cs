@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomVectorImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_RandomVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x9B672752B0765F37);
+    internal static readonly LazySchema _MinOffset = new(0x9B672752B0765F37);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomVectorImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x9B672752BE89FCF9);
+    internal static readonly LazySchema _MaxOffset = new(0x9B672752BE89FCF9);
 
     public ref Vector Max
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomVectorImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x9B672752E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x9B672752E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -47,7 +47,7 @@ internal partial class C_INIT_RandomVectorImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0x9B6727527EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0x9B6727527EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters

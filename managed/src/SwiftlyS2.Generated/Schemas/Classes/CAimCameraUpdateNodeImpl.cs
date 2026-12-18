@@ -17,7 +17,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
 {
     public CAimCameraUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParameterPositionOffset = new(0xE8DD6D01DA71CD41);
+    internal static readonly LazySchema _ParameterPositionOffset = new(0xE8DD6D01DA71CD41);
     private CAnimParamHandleImpl? _ParameterPositionInstance;
 
     public CAnimParamHandle ParameterPosition
@@ -29,7 +29,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterOrientationOffset = new(0xE8DD6D011320E9C8);
+    internal static readonly LazySchema _ParameterOrientationOffset = new(0xE8DD6D011320E9C8);
     private CAnimParamHandleImpl? _ParameterOrientationInstance;
 
     public CAnimParamHandle ParameterOrientation
@@ -41,7 +41,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterPelvisOffsetOffset = new(0xE8DD6D01C4C67FA8);
+    internal static readonly LazySchema _ParameterPelvisOffsetOffset = new(0xE8DD6D01C4C67FA8);
     private CAnimParamHandleImpl? _ParameterPelvisOffsetInstance;
 
     public CAnimParamHandle ParameterPelvisOffset
@@ -53,7 +53,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterCameraOnlyOffset = new(0xE8DD6D013A129627);
+    internal static readonly LazySchema _ParameterCameraOnlyOffset = new(0xE8DD6D013A129627);
     private CAnimParamHandleImpl? _ParameterCameraOnlyInstance;
 
     public CAnimParamHandle ParameterCameraOnly
@@ -65,7 +65,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterWeaponDepenetrationDistanceOffset = new(0xE8DD6D01316BB0BD);
+    internal static readonly LazySchema _ParameterWeaponDepenetrationDistanceOffset = new(0xE8DD6D01316BB0BD);
     private CAnimParamHandleImpl? _ParameterWeaponDepenetrationDistanceInstance;
 
     public CAnimParamHandle ParameterWeaponDepenetrationDistance
@@ -77,7 +77,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterWeaponDepenetrationDeltaOffset = new(0xE8DD6D01D6C8CDF0);
+    internal static readonly LazySchema _ParameterWeaponDepenetrationDeltaOffset = new(0xE8DD6D01D6C8CDF0);
     private CAnimParamHandleImpl? _ParameterWeaponDepenetrationDeltaInstance;
 
     public CAnimParamHandle ParameterWeaponDepenetrationDelta
@@ -89,7 +89,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterCameraClearanceDistanceOffset = new(0xE8DD6D01F4F2C992);
+    internal static readonly LazySchema _ParameterCameraClearanceDistanceOffset = new(0xE8DD6D01F4F2C992);
     private CAnimParamHandleImpl? _ParameterCameraClearanceDistanceInstance;
 
     public CAnimParamHandle ParameterCameraClearanceDistance
@@ -101,7 +101,7 @@ internal partial class CAimCameraUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimCame
             return instance;
         }
     }
-    private static readonly LazySchema _OpFixedSettingsOffset = new(0xE8DD6D01E533AB09);
+    internal static readonly LazySchema _OpFixedSettingsOffset = new(0xE8DD6D01E533AB09);
     private AimCameraOpFixedSettings_tImpl? _OpFixedSettingsInstance;
 
     public AimCameraOpFixedSettings_t OpFixedSettings

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
 {
     public CNmGraphDocTargetSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionLabelsOffset = new(0xF34A1909D071C433);
+    internal static readonly LazySchema _OptionLabelsOffset = new(0xF34A1909D071C433);
 
     public ref CUtlVector<CUtlString> OptionLabels
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationScoreWeightOffset = new(0xF34A190984AD2F6B);
+    internal static readonly LazySchema _OrientationScoreWeightOffset = new(0xF34A190984AD2F6B);
 
     public ref float OrientationScoreWeight
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
             return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionScoreWeightOffset = new(0xF34A1909DD432F1E);
+    internal static readonly LazySchema _PositionScoreWeightOffset = new(0xF34A1909DD432F1E);
 
     public ref float PositionScoreWeight
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
             return ref _Handle.AsRef<float>(_PositionScoreWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF34A1909B81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF34A1909B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocTargetSelectorNodeImpl : CNmGraphDocVariationD
             return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xF34A1909507C679C);
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xF34A1909507C679C);
 
     public ref bool IgnoreInvalidOptions
     {

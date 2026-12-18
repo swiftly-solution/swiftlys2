@@ -17,7 +17,7 @@ internal partial class CSteamAudioBakedMaterialsDataImpl : SchemaClass, CSteamAu
 {
     public CSteamAudioBakedMaterialsDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProbesOffset = new(0xDC9AF7EF49D37E06);
+    internal static readonly LazySchema _ProbesOffset = new(0xDC9AF7EF49D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
@@ -29,7 +29,7 @@ internal partial class CSteamAudioBakedMaterialsDataImpl : SchemaClass, CSteamAu
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialTokensOffset = new(0xDC9AF7EF023FE732);
+    internal static readonly LazySchema _MaterialTokensOffset = new(0xDC9AF7EF023FE732);
 
     public ref CUtlVector<uint> MaterialTokens
     {
@@ -38,7 +38,7 @@ internal partial class CSteamAudioBakedMaterialsDataImpl : SchemaClass, CSteamAu
             return ref _Handle.AsRef<CUtlVector<uint>>(_MaterialTokensOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialWeightsOffset = new(0xDC9AF7EF809822A9);
+    internal static readonly LazySchema _MaterialWeightsOffset = new(0xDC9AF7EF809822A9);
 
     public ref CUtlVector<float> MaterialWeights
     {

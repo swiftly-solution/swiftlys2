@@ -17,7 +17,7 @@ internal partial class ModelConfigHandle_tImpl : SchemaClass, ModelConfigHandle_
 {
     public ModelConfigHandle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x5DC9B751DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x5DC9B751DCB0894A);
 
     public ref uint Value
     {

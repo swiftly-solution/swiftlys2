@@ -17,7 +17,7 @@ internal partial class CCompositeMaterialEditorDocImpl : SchemaClass, CComposite
 {
     public CCompositeMaterialEditorDocImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VersionOffset = new(0xEF8ED7DDB0AB8B1B);
+    internal static readonly LazySchema _VersionOffset = new(0xEF8ED7DDB0AB8B1B);
 
     public ref int Version
     {
@@ -26,7 +26,7 @@ internal partial class CCompositeMaterialEditorDocImpl : SchemaClass, CComposite
             return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static readonly LazySchema _PointsOffset = new(0xEF8ED7DD2B362046);
+    internal static readonly LazySchema _PointsOffset = new(0xEF8ED7DD2B362046);
 
     public ref CUtlVector<CompositeMaterialEditorPoint_t> Points
     {
@@ -35,7 +35,7 @@ internal partial class CCompositeMaterialEditorDocImpl : SchemaClass, CComposite
             return ref _Handle.AsRef<CUtlVector<CompositeMaterialEditorPoint_t>>(_PointsOffset.Value);
         }
     }
-    private static readonly LazySchema _KVthumbnailOffset = new(0xEF8ED7DDAE646E40);
+    internal static readonly LazySchema _KVthumbnailOffset = new(0xEF8ED7DDAE646E40);
     private SchemaUntypedField? _KVthumbnailInstance;
 
     public SchemaUntypedField KVthumbnail

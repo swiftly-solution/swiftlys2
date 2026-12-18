@@ -17,7 +17,7 @@ internal partial class PulseCursorID_tImpl : SchemaClass, PulseCursorID_t
 {
     public PulseCursorID_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x823828BADCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x823828BADCB0894A);
 
     public ref int Value
     {

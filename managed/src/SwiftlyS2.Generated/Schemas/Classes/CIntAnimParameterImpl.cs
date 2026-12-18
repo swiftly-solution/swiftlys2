@@ -17,7 +17,7 @@ internal partial class CIntAnimParameterImpl : CConcreteAnimParameterImpl, CIntA
 {
     public CIntAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0xD1AA42D5BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xD1AA42D5BBE0341F);
 
     public ref int DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CIntAnimParameterImpl : CConcreteAnimParameterImpl, CIntA
             return ref _Handle.AsRef<int>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinValueOffset = new(0xD1AA42D503F1334C);
+    internal static readonly LazySchema _MinValueOffset = new(0xD1AA42D503F1334C);
 
     public ref int MinValue
     {
@@ -35,7 +35,7 @@ internal partial class CIntAnimParameterImpl : CConcreteAnimParameterImpl, CIntA
             return ref _Handle.AsRef<int>(_MinValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxValueOffset = new(0xD1AA42D5857E5426);
+    internal static readonly LazySchema _MaxValueOffset = new(0xD1AA42D5857E5426);
 
     public ref int MaxValue
     {

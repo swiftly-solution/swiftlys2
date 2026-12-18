@@ -17,7 +17,7 @@ internal partial class C_OP_RadiusDecayImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_RadiusDecayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinRadiusOffset = new(0x119375431D07C7B7);
+    internal static readonly LazySchema _MinRadiusOffset = new(0x119375431D07C7B7);
 
     public ref float MinRadius
     {

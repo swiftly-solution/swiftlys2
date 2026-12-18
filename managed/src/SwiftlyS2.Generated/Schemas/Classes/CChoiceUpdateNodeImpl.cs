@@ -17,7 +17,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
 {
     public CChoiceUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0x1CF0A6AC7415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x1CF0A6AC7415FA72);
 
     public ref CUtlVector<CAnimUpdateNodeRef> Children
     {
@@ -26,7 +26,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x1CF0A6AC77B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x1CF0A6AC77B2F91E);
 
     public ref CUtlVector<float> Weights
     {
@@ -35,7 +35,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<CUtlVector<float>>(_WeightsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimesOffset = new(0x1CF0A6AC12AD0366);
+    internal static readonly LazySchema _BlendTimesOffset = new(0x1CF0A6AC12AD0366);
 
     public ref CUtlVector<float> BlendTimes
     {
@@ -44,7 +44,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<CUtlVector<float>>(_BlendTimesOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceMethodOffset = new(0x1CF0A6AC4E106F5B);
+    internal static readonly LazySchema _ChoiceMethodOffset = new(0x1CF0A6AC4E106F5B);
 
     public ref ChoiceMethod ChoiceMethod
     {
@@ -53,7 +53,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<ChoiceMethod>(_ChoiceMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceChangeMethodOffset = new(0x1CF0A6AC265F1E7F);
+    internal static readonly LazySchema _ChoiceChangeMethodOffset = new(0x1CF0A6AC265F1E7F);
 
     public ref ChoiceChangeMethod ChoiceChangeMethod
     {
@@ -62,7 +62,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<ChoiceChangeMethod>(_ChoiceChangeMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendMethodOffset = new(0x1CF0A6ACFF929529);
+    internal static readonly LazySchema _BlendMethodOffset = new(0x1CF0A6ACFF929529);
 
     public ref ChoiceBlendMethod BlendMethod
     {
@@ -71,7 +71,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<ChoiceBlendMethod>(_BlendMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0x1CF0A6AC73D026B1);
+    internal static readonly LazySchema _BlendTimeOffset = new(0x1CF0A6AC73D026B1);
 
     public ref float BlendTime
     {
@@ -80,7 +80,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CrossFadeOffset = new(0x1CF0A6AC64BEC665);
+    internal static readonly LazySchema _CrossFadeOffset = new(0x1CF0A6AC64BEC665);
 
     public ref bool CrossFade
     {
@@ -89,7 +89,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<bool>(_CrossFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChosenOffset = new(0x1CF0A6AC2FFC43FA);
+    internal static readonly LazySchema _ResetChosenOffset = new(0x1CF0A6AC2FFC43FA);
 
     public ref bool ResetChosen
     {
@@ -98,7 +98,7 @@ internal partial class CChoiceUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CChoiceU
             return ref _Handle.AsRef<bool>(_ResetChosenOffset.Value);
         }
     }
-    private static readonly LazySchema _DontResetSameSelectionOffset = new(0x1CF0A6ACB9EC0773);
+    internal static readonly LazySchema _DontResetSameSelectionOffset = new(0x1CF0A6ACB9EC0773);
 
     public ref bool DontResetSameSelection
     {

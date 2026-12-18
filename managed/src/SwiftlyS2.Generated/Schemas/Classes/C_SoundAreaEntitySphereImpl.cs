@@ -17,7 +17,7 @@ internal partial class C_SoundAreaEntitySphereImpl : C_SoundAreaEntityBaseImpl, 
 {
     public C_SoundAreaEntitySphereImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x9A2E8E695ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x9A2E8E695ACFC08D);
 
     public ref float Radius
     {

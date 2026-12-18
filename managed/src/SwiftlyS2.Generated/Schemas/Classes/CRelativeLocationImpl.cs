@@ -17,7 +17,7 @@ internal partial class CRelativeLocationImpl : SchemaClass, CRelativeLocation
 {
     public CRelativeLocationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0xA25CE2418ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0xA25CE2418ED6D5CD);
 
     public ref RelativeLocationType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CRelativeLocationImpl : SchemaClass, CRelativeLocation
             return ref _Handle.AsRef<RelativeLocationType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RelativeOffsetOffset = new(0xA25CE241B6F2D296);
+    internal static readonly LazySchema _RelativeOffsetOffset = new(0xA25CE241B6F2D296);
 
     public ref Vector RelativeOffset
     {
@@ -35,7 +35,7 @@ internal partial class CRelativeLocationImpl : SchemaClass, CRelativeLocation
             return ref _Handle.AsRef<Vector>(_RelativeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldSpacePosOffset = new(0xA25CE2410A43E96B);
+    internal static readonly LazySchema _WorldSpacePosOffset = new(0xA25CE2410A43E96B);
 
     public ref Vector WorldSpacePos
     {
@@ -44,7 +44,7 @@ internal partial class CRelativeLocationImpl : SchemaClass, CRelativeLocation
             return ref _Handle.AsRef<Vector>(_WorldSpacePosOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0xA25CE2416EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0xA25CE2416EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SpeedScaleNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_SpeedScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x3CD199511F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x3CD199511F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_SpeedScaleNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x3CD19951E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x3CD19951E87A9639);
 
     public string ParamName
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_SpeedScaleNodeImpl : CAnimGraphDoc_NodeImpl
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x3CD19951BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x3CD19951BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param

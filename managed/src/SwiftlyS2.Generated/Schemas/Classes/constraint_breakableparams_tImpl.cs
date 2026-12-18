@@ -17,7 +17,7 @@ internal partial class constraint_breakableparams_tImpl : SchemaClass, constrain
 {
     public constraint_breakableparams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrengthOffset = new(0xEDA0F377E07A18B0);
+    internal static readonly LazySchema _StrengthOffset = new(0xEDA0F377E07A18B0);
 
     public ref float Strength
     {
@@ -26,7 +26,7 @@ internal partial class constraint_breakableparams_tImpl : SchemaClass, constrain
             return ref _Handle.AsRef<float>(_StrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceLimitOffset = new(0xEDA0F3777F2D0897);
+    internal static readonly LazySchema _ForceLimitOffset = new(0xEDA0F3777F2D0897);
 
     public ref float ForceLimit
     {
@@ -35,7 +35,7 @@ internal partial class constraint_breakableparams_tImpl : SchemaClass, constrain
             return ref _Handle.AsRef<float>(_ForceLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _TorqueLimitOffset = new(0xEDA0F37777EB0DDE);
+    internal static readonly LazySchema _TorqueLimitOffset = new(0xEDA0F37777EB0DDE);
 
     public ref float TorqueLimit
     {
@@ -44,19 +44,19 @@ internal partial class constraint_breakableparams_tImpl : SchemaClass, constrain
             return ref _Handle.AsRef<float>(_TorqueLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyMassScaleOffset = new(0xEDA0F3775BED8FB5);
+    internal static readonly LazySchema _BodyMassScaleOffset = new(0xEDA0F3775BED8FB5);
     private SchemaFixedArray<float>? _BodyMassScaleInstance;
 
     public ISchemaFixedArray<float> BodyMassScale
     {
         get
         {
-            var instance = _BodyMassScaleInstance ??= new SchemaFixedArray<float>(0, 0xEDA0F3775BED8FB5, 2, 4, 4);
+            var instance = _BodyMassScaleInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _BodyMassScaleOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _IsActiveOffset = new(0xEDA0F3773D94F45F);
+    internal static readonly LazySchema _IsActiveOffset = new(0xEDA0F3773D94F45F);
 
     public ref bool IsActive
     {

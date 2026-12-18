@@ -17,7 +17,7 @@ internal partial class C_INIT_PlaneCullImpl : CParticleFunctionInitializerImpl, 
 {
     public C_INIT_PlaneCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0xCFA7A1100D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0xCFA7A1100D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_PlaneCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0xCFA7A11000DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0xCFA7A11000DC4A68);
     private CParticleCollectionFloatInputImpl? _DistanceInstance;
 
     public CParticleCollectionFloatInput Distance
@@ -38,7 +38,7 @@ internal partial class C_INIT_PlaneCullImpl : CParticleFunctionInitializerImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _CullInsideOffset = new(0xCFA7A110293E00AD);
+    internal static readonly LazySchema _CullInsideOffset = new(0xCFA7A110293E00AD);
 
     public ref bool CullInside
     {

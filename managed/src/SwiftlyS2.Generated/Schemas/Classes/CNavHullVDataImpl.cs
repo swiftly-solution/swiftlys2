@@ -17,7 +17,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
 {
     public CNavHullVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AgentEnabledOffset = new(0x74449E2E9D43CFF3);
+    internal static readonly LazySchema _AgentEnabledOffset = new(0x74449E2E9D43CFF3);
 
     public ref bool AgentEnabled
     {
@@ -26,7 +26,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<bool>(_AgentEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentRadiusOffset = new(0x74449E2ED9F4ED84);
+    internal static readonly LazySchema _AgentRadiusOffset = new(0x74449E2ED9F4ED84);
 
     public ref float AgentRadius
     {
@@ -35,7 +35,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentHeightOffset = new(0x74449E2E5A46CC6D);
+    internal static readonly LazySchema _AgentHeightOffset = new(0x74449E2E5A46CC6D);
 
     public ref float AgentHeight
     {
@@ -44,7 +44,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentShortHeightEnabledOffset = new(0x74449E2EB869D4B0);
+    internal static readonly LazySchema _AgentShortHeightEnabledOffset = new(0x74449E2EB869D4B0);
 
     public ref bool AgentShortHeightEnabled
     {
@@ -53,7 +53,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<bool>(_AgentShortHeightEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentShortHeightOffset = new(0x74449E2E82909A4B);
+    internal static readonly LazySchema _AgentShortHeightOffset = new(0x74449E2E82909A4B);
 
     public ref float AgentShortHeight
     {
@@ -62,7 +62,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentShortHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentCrawlEnabledOffset = new(0x74449E2E042611D2);
+    internal static readonly LazySchema _AgentCrawlEnabledOffset = new(0x74449E2E042611D2);
 
     public ref bool AgentCrawlEnabled
     {
@@ -71,7 +71,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<bool>(_AgentCrawlEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentCrawlHeightOffset = new(0x74449E2E8068594E);
+    internal static readonly LazySchema _AgentCrawlHeightOffset = new(0x74449E2E8068594E);
 
     public ref float AgentCrawlHeight
     {
@@ -80,7 +80,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentCrawlHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxClimbOffset = new(0x74449E2EDF3EC175);
+    internal static readonly LazySchema _AgentMaxClimbOffset = new(0x74449E2EDF3EC175);
 
     public ref float AgentMaxClimb
     {
@@ -89,7 +89,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentMaxClimbOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxSlopeOffset = new(0x74449E2EFAC02727);
+    internal static readonly LazySchema _AgentMaxSlopeOffset = new(0x74449E2EFAC02727);
 
     public ref int AgentMaxSlope
     {
@@ -98,7 +98,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<int>(_AgentMaxSlopeOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxJumpDownDistOffset = new(0x74449E2E1B440540);
+    internal static readonly LazySchema _AgentMaxJumpDownDistOffset = new(0x74449E2E1B440540);
 
     public ref float AgentMaxJumpDownDist
     {
@@ -107,7 +107,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentMaxJumpDownDistOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxJumpHorizDistBaseOffset = new(0x74449E2ED8C1AC5F);
+    internal static readonly LazySchema _AgentMaxJumpHorizDistBaseOffset = new(0x74449E2ED8C1AC5F);
 
     public ref float AgentMaxJumpHorizDistBase
     {
@@ -116,7 +116,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentMaxJumpHorizDistBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxJumpUpDistOffset = new(0x74449E2E0CA237AD);
+    internal static readonly LazySchema _AgentMaxJumpUpDistOffset = new(0x74449E2E0CA237AD);
 
     public ref float AgentMaxJumpUpDist
     {
@@ -125,7 +125,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<float>(_AgentMaxJumpUpDistOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentBorderErosionOffset = new(0x74449E2EC445012D);
+    internal static readonly LazySchema _AgentBorderErosionOffset = new(0x74449E2EC445012D);
 
     public ref int AgentBorderErosion
     {
@@ -134,7 +134,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<int>(_AgentBorderErosionOffset.Value);
         }
     }
-    private static readonly LazySchema _FlowMapGenerationEnabledOffset = new(0x74449E2E8E7494D0);
+    internal static readonly LazySchema _FlowMapGenerationEnabledOffset = new(0x74449E2E8E7494D0);
 
     public ref bool FlowMapGenerationEnabled
     {
@@ -143,7 +143,7 @@ internal partial class CNavHullVDataImpl : SchemaClass, CNavHullVData
             return ref _Handle.AsRef<bool>(_FlowMapGenerationEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FlowMapNodeMaxRadiusOffset = new(0x74449E2E19B2323B);
+    internal static readonly LazySchema _FlowMapNodeMaxRadiusOffset = new(0x74449E2E19B2323B);
 
     public ref float FlowMapNodeMaxRadius
     {

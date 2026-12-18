@@ -17,7 +17,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
 {
     public entitytable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x1E0697B537386AE0);
+    internal static readonly LazySchema _IdOffset = new(0x1E0697B537386AE0);
 
     public ref int Id
     {
@@ -26,7 +26,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<int>(_IdOffset.Value);
         }
     }
-    private static readonly LazySchema _EdictindexOffset = new(0x1E0697B547CC429C);
+    internal static readonly LazySchema _EdictindexOffset = new(0x1E0697B547CC429C);
 
     public ref uint Edictindex
     {
@@ -35,7 +35,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<uint>(_EdictindexOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveentityindexOffset = new(0x1E0697B5A4149BC9);
+    internal static readonly LazySchema _SaveentityindexOffset = new(0x1E0697B5A4149BC9);
 
     public ref uint Saveentityindex
     {
@@ -44,7 +44,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<uint>(_SaveentityindexOffset.Value);
         }
     }
-    private static readonly LazySchema _WasSavedOffset = new(0x1E0697B5F6764161);
+    internal static readonly LazySchema _WasSavedOffset = new(0x1E0697B5F6764161);
 
     public ref bool WasSaved
     {
@@ -53,7 +53,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<bool>(_WasSavedOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x1E0697B59C677A2C);
+    internal static readonly LazySchema _FlagsOffset = new(0x1E0697B59C677A2C);
 
     public ref SaveRestoreTableFlags_t Flags
     {
@@ -62,7 +62,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<SaveRestoreTableFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassnameOffset = new(0x1E0697B577200FFC);
+    internal static readonly LazySchema _ClassnameOffset = new(0x1E0697B577200FFC);
 
     public string Classname
     {
@@ -75,7 +75,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             Schema.SetString(_Handle, _ClassnameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GlobalnameOffset = new(0x1E0697B5D1D6920D);
+    internal static readonly LazySchema _GlobalnameOffset = new(0x1E0697B5D1D6920D);
 
     public string Globalname
     {
@@ -88,7 +88,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             Schema.SetString(_Handle, _GlobalnameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntitynameOffset = new(0x1E0697B531AC0661);
+    internal static readonly LazySchema _EntitynameOffset = new(0x1E0697B531AC0661);
 
     public string Entityname
     {
@@ -101,7 +101,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             Schema.SetString(_Handle, _EntitynameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LandmarkModelSpaceOffset = new(0x1E0697B548A680E4);
+    internal static readonly LazySchema _LandmarkModelSpaceOffset = new(0x1E0697B548A680E4);
 
     public ref Vector LandmarkModelSpace
     {
@@ -110,7 +110,7 @@ internal partial class entitytable_tImpl : SchemaClass, entitytable_t
             return ref _Handle.AsRef<Vector>(_LandmarkModelSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecacheEntityKeysOffset = new(0x1E0697B560FC00F1);
+    internal static readonly LazySchema _PrecacheEntityKeysOffset = new(0x1E0697B560FC00F1);
     private SchemaUntypedField? _PrecacheEntityKeysInstance;
 
     public SchemaUntypedField? PrecacheEntityKeys

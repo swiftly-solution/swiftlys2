@@ -17,7 +17,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
 {
     public C_INIT_PositionOffsetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetMinOffset = new(0x263FD76A7E1ECBDE);
+    internal static readonly LazySchema _OffsetMinOffset = new(0x263FD76A7E1ECBDE);
     private CPerParticleVecInputImpl? _OffsetMinInstance;
 
     public CPerParticleVecInput OffsetMin
@@ -29,7 +29,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetMaxOffset = new(0x263FD76A9009CD7C);
+    internal static readonly LazySchema _OffsetMaxOffset = new(0x263FD76A9009CD7C);
     private CPerParticleVecInputImpl? _OffsetMaxInstance;
 
     public CPerParticleVecInput OffsetMax
@@ -41,7 +41,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x263FD76AB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x263FD76AB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -53,7 +53,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
             return instance;
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0x263FD76A30E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x263FD76A30E716DE);
 
     public ref bool LocalCoords
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProportionalOffset = new(0x263FD76A891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0x263FD76A891F328A);
 
     public ref bool Proportional
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_PositionOffsetImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0x263FD76A7EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0x263FD76A7EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters

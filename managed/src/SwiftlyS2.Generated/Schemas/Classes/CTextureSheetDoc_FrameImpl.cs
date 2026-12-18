@@ -17,7 +17,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
 {
     public CTextureSheetDoc_FrameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ImageNameOffset = new(0x764E70F034294EA4);
+    internal static readonly LazySchema _ImageNameOffset = new(0x764E70F034294EA4);
 
     public string ImageName
     {
@@ -30,7 +30,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             Schema.SetCUtlString(_Handle, _ImageNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisplayTimeOffset = new(0x764E70F03D1A1D08);
+    internal static readonly LazySchema _DisplayTimeOffset = new(0x764E70F03D1A1D08);
 
     public ref float DisplayTime
     {
@@ -39,7 +39,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             return ref _Handle.AsRef<float>(_DisplayTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CropEnabledOffset = new(0x764E70F0F81160AC);
+    internal static readonly LazySchema _CropEnabledOffset = new(0x764E70F0F81160AC);
 
     public ref bool CropEnabled
     {
@@ -48,7 +48,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             return ref _Handle.AsRef<bool>(_CropEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcCropXStartOffset = new(0x764E70F09B5F5983);
+    internal static readonly LazySchema _SrcCropXStartOffset = new(0x764E70F09B5F5983);
 
     public ref int SrcCropXStart
     {
@@ -57,7 +57,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             return ref _Handle.AsRef<int>(_SrcCropXStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcCropYStartOffset = new(0x764E70F0779DC66E);
+    internal static readonly LazySchema _SrcCropYStartOffset = new(0x764E70F0779DC66E);
 
     public ref int SrcCropYStart
     {
@@ -66,7 +66,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             return ref _Handle.AsRef<int>(_SrcCropYStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcCropXEndOffset = new(0x764E70F0825EC076);
+    internal static readonly LazySchema _SrcCropXEndOffset = new(0x764E70F0825EC076);
 
     public ref int SrcCropXEnd
     {
@@ -75,7 +75,7 @@ internal partial class CTextureSheetDoc_FrameImpl : SchemaClass, CTextureSheetDo
             return ref _Handle.AsRef<int>(_SrcCropXEndOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcCropYEndOffset = new(0x764E70F0D46EED7B);
+    internal static readonly LazySchema _SrcCropYEndOffset = new(0x764E70F0D46EED7B);
 
     public ref int SrcCropYEnd
     {

@@ -17,7 +17,7 @@ internal partial class CStepsRemainingMetricEvaluatorImpl : CMotionMetricEvaluat
 {
     public CStepsRemainingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootIndicesOffset = new(0xDDD8E3884C840316);
+    internal static readonly LazySchema _FootIndicesOffset = new(0xDDD8E3884C840316);
 
     public ref CUtlVector<int> FootIndices
     {
@@ -26,7 +26,7 @@ internal partial class CStepsRemainingMetricEvaluatorImpl : CMotionMetricEvaluat
             return ref _Handle.AsRef<CUtlVector<int>>(_FootIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _MinStepsRemainingOffset = new(0xDDD8E388382CE1FC);
+    internal static readonly LazySchema _MinStepsRemainingOffset = new(0xDDD8E388382CE1FC);
 
     public ref float MinStepsRemaining
     {

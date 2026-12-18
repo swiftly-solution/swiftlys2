@@ -17,7 +17,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
 {
     public CBtActionAimImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SensorInputKeyOffset = new(0x43587513D2B0D4C1);
+    internal static readonly LazySchema _SensorInputKeyOffset = new(0x43587513D2B0D4C1);
 
     public string SensorInputKey
     {
@@ -30,7 +30,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             Schema.SetCUtlString(_Handle, _SensorInputKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AimReadyKeyOffset = new(0x435875136718A4C7);
+    internal static readonly LazySchema _AimReadyKeyOffset = new(0x435875136718A4C7);
 
     public string AimReadyKey
     {
@@ -43,7 +43,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             Schema.SetCUtlString(_Handle, _AimReadyKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ZoomCooldownTimestampOffset = new(0x43587513F2898D9F);
+    internal static readonly LazySchema _ZoomCooldownTimestampOffset = new(0x43587513F2898D9F);
 
     public ref float ZoomCooldownTimestamp
     {
@@ -52,7 +52,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<float>(_ZoomCooldownTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _DoneAimingOffset = new(0x43587513F2C3ADDE);
+    internal static readonly LazySchema _DoneAimingOffset = new(0x43587513F2C3ADDE);
 
     public ref bool DoneAiming
     {
@@ -61,7 +61,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<bool>(_DoneAimingOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpStartTimeOffset = new(0x43587513B67B575F);
+    internal static readonly LazySchema _LerpStartTimeOffset = new(0x43587513B67B575F);
 
     public ref float LerpStartTime
     {
@@ -70,7 +70,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<float>(_LerpStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _NextLookTargetLerpTimeOffset = new(0x43587513768D7F08);
+    internal static readonly LazySchema _NextLookTargetLerpTimeOffset = new(0x43587513768D7F08);
 
     public ref float NextLookTargetLerpTime
     {
@@ -79,7 +79,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<float>(_NextLookTargetLerpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PenaltyReductionRatioOffset = new(0x43587513BB3B4A10);
+    internal static readonly LazySchema _PenaltyReductionRatioOffset = new(0x43587513BB3B4A10);
 
     public ref float PenaltyReductionRatio
     {
@@ -88,7 +88,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<float>(_PenaltyReductionRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _NextLookTargetOffset = new(0x43587513C1D3F3CE);
+    internal static readonly LazySchema _NextLookTargetOffset = new(0x43587513C1D3F3CE);
 
     public ref QAngle NextLookTarget
     {
@@ -97,7 +97,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return ref _Handle.AsRef<QAngle>(_NextLookTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AimTimerOffset = new(0x4358751330E31F47);
+    internal static readonly LazySchema _AimTimerOffset = new(0x4358751330E31F47);
     private CountdownTimerImpl? _AimTimerInstance;
 
     public CountdownTimer AimTimer
@@ -109,7 +109,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return instance;
         }
     }
-    private static readonly LazySchema _SniperHoldTimerOffset = new(0x43587513B206F2AC);
+    internal static readonly LazySchema _SniperHoldTimerOffset = new(0x43587513B206F2AC);
     private CountdownTimerImpl? _SniperHoldTimerInstance;
 
     public CountdownTimer SniperHoldTimer
@@ -121,7 +121,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return instance;
         }
     }
-    private static readonly LazySchema _FocusIntervalTimerOffset = new(0x43587513267063CB);
+    internal static readonly LazySchema _FocusIntervalTimerOffset = new(0x43587513267063CB);
     private CountdownTimerImpl? _FocusIntervalTimerInstance;
 
     public CountdownTimer FocusIntervalTimer
@@ -133,7 +133,7 @@ internal partial class CBtActionAimImpl : CBtNodeImpl, CBtActionAim
             return instance;
         }
     }
-    private static readonly LazySchema _AcquiredOffset = new(0x435875131D2FE5B5);
+    internal static readonly LazySchema _AcquiredOffset = new(0x435875131D2FE5B5);
 
     public ref bool Acquired
     {

@@ -17,7 +17,7 @@ internal partial class PulseNodeDynamicOutflows_t__DynamicOutflow_tImpl : Schema
 {
     public PulseNodeDynamicOutflows_t__DynamicOutflow_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutflowIDOffset = new(0x4ACC8D59E16DD56);
+    internal static readonly LazySchema _OutflowIDOffset = new(0x4ACC8D59E16DD56);
 
     public ref CGlobalSymbol OutflowID
     {
@@ -26,7 +26,7 @@ internal partial class PulseNodeDynamicOutflows_t__DynamicOutflow_tImpl : Schema
             return ref _Handle.AsRef<CGlobalSymbol>(_OutflowIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionOffset = new(0x4ACC8D5D4CD5F59);
+    internal static readonly LazySchema _ConnectionOffset = new(0x4ACC8D5D4CD5F59);
     private CPulse_OutflowConnectionImpl? _ConnectionInstance;
 
     public CPulse_OutflowConnection Connection

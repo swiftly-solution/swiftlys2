@@ -17,7 +17,7 @@ internal partial class physics_save_sphere_tImpl : SchemaClass, physics_save_sph
 {
     public physics_save_sphere_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x836490590DBA4CB3);
+    internal static readonly LazySchema _RadiusOffset = new(0x836490590DBA4CB3);
 
     public ref float Radius
     {

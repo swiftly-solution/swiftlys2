@@ -17,7 +17,7 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
 {
     public CSoundEventConeEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EmitterAngleOffset = new(0x41DBEBEF9BAACEC6);
+    internal static readonly LazySchema _EmitterAngleOffset = new(0x41DBEBEF9BAACEC6);
 
     public ref float EmitterAngle
     {
@@ -26,7 +26,7 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
             return ref _Handle.AsRef<float>(_EmitterAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SweetSpotAngleOffset = new(0x41DBEBEFA6F5A5D0);
+    internal static readonly LazySchema _SweetSpotAngleOffset = new(0x41DBEBEFA6F5A5D0);
 
     public ref float SweetSpotAngle
     {
@@ -35,7 +35,7 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
             return ref _Handle.AsRef<float>(_SweetSpotAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _AttenMinOffset = new(0x41DBEBEF68F19CC3);
+    internal static readonly LazySchema _AttenMinOffset = new(0x41DBEBEF68F19CC3);
 
     public ref float AttenMin
     {
@@ -44,7 +44,7 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
             return ref _Handle.AsRef<float>(_AttenMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AttenMaxOffset = new(0x41DBEBEF5F06A7BD);
+    internal static readonly LazySchema _AttenMaxOffset = new(0x41DBEBEF5F06A7BD);
 
     public ref float AttenMax
     {
@@ -53,7 +53,7 @@ internal partial class CSoundEventConeEntityImpl : CSoundEventEntityImpl, CSound
             return ref _Handle.AsRef<float>(_AttenMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ParameterNameOffset = new(0x41DBEBEF73250A0B);
+    internal static readonly LazySchema _ParameterNameOffset = new(0x41DBEBEF73250A0B);
 
     public string ParameterName
     {

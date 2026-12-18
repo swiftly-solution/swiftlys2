@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SlowDownOnSlopesNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_SlowDownOnSlopesNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xCA5B62CE1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xCA5B62CE1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_SlowDownOnSlopesNodeImpl : CAnimGraphDoc_No
             return instance;
         }
     }
-    private static readonly LazySchema _SlowDownStrengthOffset = new(0xCA5B62CE8D85E247);
+    internal static readonly LazySchema _SlowDownStrengthOffset = new(0xCA5B62CE8D85E247);
 
     public ref float SlowDownStrength
     {

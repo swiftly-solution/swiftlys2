@@ -17,14 +17,14 @@ internal partial class CRangeFloatImpl : SchemaClass, CRangeFloat
 {
     public CRangeFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xD3CD83EB7F437844);
+    internal static readonly LazySchema _ValueOffset = new(0xD3CD83EB7F437844);
     private SchemaFixedArray<float>? _ValueInstance;
 
     public ISchemaFixedArray<float> Value
     {
         get
         {
-            var instance = _ValueInstance ??= new SchemaFixedArray<float>(0, 0xD3CD83EB7F437844, 2, 4, 4);
+            var instance = _ValueInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _ValueOffset.Value);
             return instance;
         }

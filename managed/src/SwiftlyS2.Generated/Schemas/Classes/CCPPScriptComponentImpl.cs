@@ -17,7 +17,7 @@ internal partial class CCPPScriptComponentImpl : CAnimGraphDoc_ComponentImpl, CC
 {
     public CCPPScriptComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptsToRunOffset = new(0x21E9FE4B378F3E0F);
+    internal static readonly LazySchema _ScriptsToRunOffset = new(0x21E9FE4B378F3E0F);
 
     public ref CUtlVector<CUtlString> ScriptsToRun
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_BaseImpl : SchemaClass, CPulseCell_Base
 {
     public CPulseCell_BaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EditorNodeIDOffset = new(0xA1B689158D964CBD);
+    internal static readonly LazySchema _EditorNodeIDOffset = new(0xA1B689158D964CBD);
     private PulseDocNodeID_tImpl? _EditorNodeIDInstance;
 
     public PulseDocNodeID_t EditorNodeID

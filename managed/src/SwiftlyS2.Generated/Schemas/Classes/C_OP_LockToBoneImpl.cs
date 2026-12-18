@@ -17,7 +17,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_LockToBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelInputOffset = new(0xF6C2B94DEB74120E);
+    internal static readonly LazySchema _ModelInputOffset = new(0xF6C2B94DEB74120E);
     private CParticleModelInputImpl? _ModelInputInstance;
 
     public CParticleModelInput ModelInput
@@ -29,7 +29,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0xF6C2B94D3A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0xF6C2B94D3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -41,7 +41,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _LifeTimeFadeStartOffset = new(0xF6C2B94D95A2845A);
+    internal static readonly LazySchema _LifeTimeFadeStartOffset = new(0xF6C2B94D95A2845A);
 
     public ref float LifeTimeFadeStart
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_LifeTimeFadeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeTimeFadeEndOffset = new(0xF6C2B94D222841EF);
+    internal static readonly LazySchema _LifeTimeFadeEndOffset = new(0xF6C2B94D222841EF);
 
     public ref float LifeTimeFadeEnd
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_LifeTimeFadeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpThresholdOffset = new(0xF6C2B94DB6BB1AD6);
+    internal static readonly LazySchema _JumpThresholdOffset = new(0xF6C2B94DB6BB1AD6);
 
     public ref float JumpThreshold
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_JumpThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0xF6C2B94D46CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0xF6C2B94D46CED122);
 
     public ref float PrevPosScale
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0xF6C2B94D6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0xF6C2B94D6A21BB0E);
 
     public string HitboxSetName
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _RigidOffset = new(0xF6C2B94DF9ED9C8C);
+    internal static readonly LazySchema _RigidOffset = new(0xF6C2B94DF9ED9C8C);
 
     public ref bool Rigid
     {
@@ -99,7 +99,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<bool>(_RigidOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0xF6C2B94D10D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0xF6C2B94D10D1938B);
 
     public ref bool UseBones
     {
@@ -108,7 +108,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xF6C2B94DE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xF6C2B94DE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -120,7 +120,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputPrevOffset = new(0xF6C2B94D68D9463B);
+    internal static readonly LazySchema _FieldOutputPrevOffset = new(0xF6C2B94D68D9463B);
     private ParticleAttributeIndex_tImpl? _FieldOutputPrevInstance;
 
     public ParticleAttributeIndex_t FieldOutputPrev
@@ -132,7 +132,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _RotationSetTypeOffset = new(0xF6C2B94D084883F9);
+    internal static readonly LazySchema _RotationSetTypeOffset = new(0xF6C2B94D084883F9);
 
     public ref ParticleRotationLockType_t RotationSetType
     {
@@ -141,7 +141,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<ParticleRotationLockType_t>(_RotationSetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RigidRotationLockOffset = new(0xF6C2B94D824664C5);
+    internal static readonly LazySchema _RigidRotationLockOffset = new(0xF6C2B94D824664C5);
 
     public ref bool RigidRotationLock
     {
@@ -150,7 +150,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<bool>(_RigidRotationLockOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0xF6C2B94D1992E6BF);
+    internal static readonly LazySchema _RotationOffset = new(0xF6C2B94D1992E6BF);
     private CPerParticleVecInputImpl? _RotationInstance;
 
     public CPerParticleVecInput Rotation
@@ -162,7 +162,7 @@ internal partial class C_OP_LockToBoneImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _RotLerpOffset = new(0xF6C2B94D2C030C4D);
+    internal static readonly LazySchema _RotLerpOffset = new(0xF6C2B94D2C030C4D);
     private CPerParticleFloatInputImpl? _RotLerpInstance;
 
     public CPerParticleFloatInput RotLerp

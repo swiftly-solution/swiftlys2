@@ -17,7 +17,7 @@ internal partial class C_OP_PlaneCullImpl : CParticleFunctionOperatorImpl, C_OP_
 {
     public C_OP_PlaneCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlaneControlPointOffset = new(0x352AAF45E621E9BC);
+    internal static readonly LazySchema _PlaneControlPointOffset = new(0x352AAF45E621E9BC);
 
     public ref int PlaneControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_PlaneCullImpl : CParticleFunctionOperatorImpl, C_OP_
             return ref _Handle.AsRef<int>(_PlaneControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneDirectionOffset = new(0x352AAF45B00A585A);
+    internal static readonly LazySchema _PlaneDirectionOffset = new(0x352AAF45B00A585A);
     private CParticleCollectionVecInputImpl? _PlaneDirectionInstance;
 
     public CParticleCollectionVecInput PlaneDirection
@@ -38,7 +38,7 @@ internal partial class C_OP_PlaneCullImpl : CParticleFunctionOperatorImpl, C_OP_
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0x352AAF4562418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x352AAF4562418E6E);
 
     public ref bool LocalSpace
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_PlaneCullImpl : CParticleFunctionOperatorImpl, C_OP_
             return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneOffsetOffset = new(0x352AAF45D394676C);
+    internal static readonly LazySchema _PlaneOffsetOffset = new(0x352AAF45D394676C);
 
     public ref float PlaneOffset
     {

@@ -17,14 +17,14 @@ internal partial class CSkillIntImpl : SchemaClass, CSkillInt
 {
     public CSkillIntImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xE86F537C7F437844);
+    internal static readonly LazySchema _ValueOffset = new(0xE86F537C7F437844);
     private SchemaFixedArray<int>? _ValueInstance;
 
     public ISchemaFixedArray<int> Value
     {
         get
         {
-            var instance = _ValueInstance ??= new SchemaFixedArray<int>(0, 0xE86F537C7F437844, 4, 4, 4);
+            var instance = _ValueInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _ValueOffset.Value);
             return instance;
         }

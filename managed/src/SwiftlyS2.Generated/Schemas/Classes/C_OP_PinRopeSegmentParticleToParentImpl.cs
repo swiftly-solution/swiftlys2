@@ -17,7 +17,7 @@ internal partial class C_OP_PinRopeSegmentParticleToParentImpl : CParticleFuncti
 {
     public C_OP_PinRopeSegmentParticleToParentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticleSelectionOffset = new(0x5F59F78EA2307EA7);
+    internal static readonly LazySchema _ParticleSelectionOffset = new(0x5F59F78EA2307EA7);
 
     public ref ParticleSelection_t ParticleSelection
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_PinRopeSegmentParticleToParentImpl : CParticleFuncti
             return ref _Handle.AsRef<ParticleSelection_t>(_ParticleSelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleNumberOffset = new(0x5F59F78E12F26402);
+    internal static readonly LazySchema _ParticleNumberOffset = new(0x5F59F78E12F26402);
     private CParticleCollectionFloatInputImpl? _ParticleNumberInstance;
 
     public CParticleCollectionFloatInput ParticleNumber
@@ -38,7 +38,7 @@ internal partial class C_OP_PinRopeSegmentParticleToParentImpl : CParticleFuncti
             return instance;
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x5F59F78ECF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x5F59F78ECF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation

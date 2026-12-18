@@ -17,7 +17,7 @@ internal partial class LookDataImpl : SchemaClass, LookData
 {
     public LookDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LookTargetOffset = new(0xED005936027CDD73);
+    internal static readonly LazySchema _LookTargetOffset = new(0xED005936027CDD73);
     private SchemaUntypedField? _LookTargetInstance;
 
     public SchemaUntypedField LookTarget

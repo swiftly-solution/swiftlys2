@@ -17,7 +17,7 @@ internal partial class CSymbolAnimParameterImpl : CConcreteAnimParameterImpl, CS
 {
     public CSymbolAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0xA3486AA2BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xA3486AA2BBE0341F);
 
     public ref CGlobalSymbol DefaultValue
     {

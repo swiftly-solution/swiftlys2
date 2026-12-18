@@ -17,7 +17,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
 {
     public CTriggerPhysicsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllerOffset = new(0xD6C7C8D38F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0xD6C7C8D38F2DD553);
     private IPhysicsMotionControllerImpl? _ControllerInstance;
 
     public IPhysicsMotionController? Controller
@@ -31,7 +31,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return instance;
         }
     }
-    private static readonly LazySchema _GravityScaleOffset = new(0xD6C7C8D3F22682F1);
+    internal static readonly LazySchema _GravityScaleOffset = new(0xD6C7C8D3F22682F1);
 
     public ref float GravityScale
     {
@@ -40,7 +40,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_GravityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearLimitOffset = new(0xD6C7C8D38455E743);
+    internal static readonly LazySchema _LinearLimitOffset = new(0xD6C7C8D38455E743);
 
     public ref float LinearLimit
     {
@@ -49,7 +49,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_LinearLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingOffset = new(0xD6C7C8D395E4E646);
+    internal static readonly LazySchema _LinearDampingOffset = new(0xD6C7C8D395E4E646);
 
     public ref float LinearDamping
     {
@@ -58,7 +58,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_LinearDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularLimitOffset = new(0xD6C7C8D3497B8D18);
+    internal static readonly LazySchema _AngularLimitOffset = new(0xD6C7C8D3497B8D18);
 
     public ref float AngularLimit
     {
@@ -67,7 +67,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_AngularLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingOffset = new(0xD6C7C8D36F1B9C61);
+    internal static readonly LazySchema _AngularDampingOffset = new(0xD6C7C8D36F1B9C61);
 
     public ref float AngularDamping
     {
@@ -76,7 +76,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_AngularDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearForceOffset = new(0xD6C7C8D32DAF4653);
+    internal static readonly LazySchema _LinearForceOffset = new(0xD6C7C8D32DAF4653);
 
     public ref float LinearForce
     {
@@ -85,7 +85,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_LinearForceOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xD6C7C8D3D2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0xD6C7C8D3D2C16DD7);
 
     public ref float Frequency
     {
@@ -94,7 +94,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingRatioOffset = new(0xD6C7C8D3B40C859E);
+    internal static readonly LazySchema _DampingRatioOffset = new(0xD6C7C8D3B40C859E);
 
     public ref float DampingRatio
     {
@@ -103,7 +103,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<float>(_DampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearForcePointAtOffset = new(0xD6C7C8D3C27DF46E);
+    internal static readonly LazySchema _LinearForcePointAtOffset = new(0xD6C7C8D3C27DF46E);
 
     public ref Vector LinearForcePointAt
     {
@@ -112,7 +112,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<Vector>(_LinearForcePointAtOffset.Value);
         }
     }
-    private static readonly LazySchema _CollapseToForcePointOffset = new(0xD6C7C8D3EB895D00);
+    internal static readonly LazySchema _CollapseToForcePointOffset = new(0xD6C7C8D3EB895D00);
 
     public ref bool CollapseToForcePoint
     {
@@ -121,7 +121,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<bool>(_CollapseToForcePointOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearForcePointAtWorldOffset = new(0xD6C7C8D3C80D3782);
+    internal static readonly LazySchema _LinearForcePointAtWorldOffset = new(0xD6C7C8D3C80D3782);
 
     public ref Vector LinearForcePointAtWorld
     {
@@ -130,7 +130,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<Vector>(_LinearForcePointAtWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearForceDirectionOffset = new(0xD6C7C8D36076B2FC);
+    internal static readonly LazySchema _LinearForceDirectionOffset = new(0xD6C7C8D36076B2FC);
 
     public ref Vector LinearForceDirection
     {
@@ -139,7 +139,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<Vector>(_LinearForceDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceDirectionIsInLocalSpaceOffset = new(0xD6C7C8D3C74995B5);
+    internal static readonly LazySchema _ForceDirectionIsInLocalSpaceOffset = new(0xD6C7C8D3C74995B5);
 
     public ref bool ForceDirectionIsInLocalSpace
     {
@@ -148,7 +148,7 @@ internal partial class CTriggerPhysicsImpl : CBaseTriggerImpl, CTriggerPhysics
             return ref _Handle.AsRef<bool>(_ForceDirectionIsInLocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ConvertToDebrisWhenPossibleOffset = new(0xD6C7C8D36AD4D155);
+    internal static readonly LazySchema _ConvertToDebrisWhenPossibleOffset = new(0xD6C7C8D36AD4D155);
 
     public ref bool ConvertToDebrisWhenPossible
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_FollowPathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x3161525C1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x3161525C1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BlendOutTimeOffset = new(0x3161525CEAA5AD2B);
+    internal static readonly LazySchema _BlendOutTimeOffset = new(0x3161525CEAA5AD2B);
 
     public ref float BlendOutTime
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_BlendOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockNonPathMovementOffset = new(0x3161525CC6CE607F);
+    internal static readonly LazySchema _BlockNonPathMovementOffset = new(0x3161525CC6CE607F);
 
     public ref bool BlockNonPathMovement
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_BlockNonPathMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _StopFeetAtGoalOffset = new(0x3161525CD5900E4B);
+    internal static readonly LazySchema _StopFeetAtGoalOffset = new(0x3161525CD5900E4B);
 
     public ref bool StopFeetAtGoal
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_StopFeetAtGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleSpeedOffset = new(0x3161525C2776330C);
+    internal static readonly LazySchema _ScaleSpeedOffset = new(0x3161525C2776330C);
 
     public ref bool ScaleSpeed
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_ScaleSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x3161525CB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x3161525CB731A42F);
 
     public ref float Scale
     {
@@ -74,7 +74,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinAngleOffset = new(0x3161525C0D726024);
+    internal static readonly LazySchema _MinAngleOffset = new(0x3161525C0D726024);
 
     public ref float MinAngle
     {
@@ -83,7 +83,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_MinAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleOffset = new(0x3161525CA4B3D8AE);
+    internal static readonly LazySchema _MaxAngleOffset = new(0x3161525CA4B3D8AE);
 
     public ref float MaxAngle
     {
@@ -92,7 +92,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_MaxAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedScaleBlendingOffset = new(0x3161525C6C96A1BD);
+    internal static readonly LazySchema _SpeedScaleBlendingOffset = new(0x3161525C6C96A1BD);
 
     public ref float SpeedScaleBlending
     {
@@ -101,7 +101,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_SpeedScaleBlendingOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceOffset = new(0x3161525CBB363416);
+    internal static readonly LazySchema _TurnToFaceOffset = new(0x3161525CBB363416);
 
     public ref bool TurnToFace
     {
@@ -110,7 +110,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_TurnToFaceOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x3161525CED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x3161525CED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -119,7 +119,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x3161525CE87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x3161525CE87A9639);
 
     public string ParamName
     {
@@ -132,7 +132,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x3161525CBCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x3161525CBCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -144,7 +144,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TurnToFaceOffsetOffset = new(0x3161525C359F1A87);
+    internal static readonly LazySchema _TurnToFaceOffsetOffset = new(0x3161525C359F1A87);
 
     public ref float TurnToFaceOffset
     {
@@ -153,7 +153,7 @@ internal partial class CAnimGraphDoc_FollowPathNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_TurnToFaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x3161525C15440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x3161525C15440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

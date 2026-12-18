@@ -17,7 +17,7 @@ internal partial class CPulseCell_WaitForObservableImpl : CPulseCell_BaseYieldin
 {
     public CPulseCell_WaitForObservableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionOffset = new(0xE6EB02CD5F2A883E);
+    internal static readonly LazySchema _ConditionOffset = new(0xE6EB02CD5F2A883E);
     private SchemaUntypedField? _ConditionInstance;
 
     public SchemaUntypedField Condition
@@ -29,7 +29,7 @@ internal partial class CPulseCell_WaitForObservableImpl : CPulseCell_BaseYieldin
             return instance;
         }
     }
-    private static readonly LazySchema _OnTrueOffset = new(0xE6EB02CD6EAE5D88);
+    internal static readonly LazySchema _OnTrueOffset = new(0xE6EB02CD6EAE5D88);
     private CPulse_ResumePointImpl? _OnTrueInstance;
 
     public CPulse_ResumePoint OnTrue

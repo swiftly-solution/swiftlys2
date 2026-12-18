@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ProxyNodeBaseImpl : CAnimGraphDoc_NodeImpl,
 {
     public CAnimGraphDoc_ProxyNodeBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProxyItemsOffset = new(0x50F8951F5C6DDCDD);
+    internal static readonly LazySchema _ProxyItemsOffset = new(0x50F8951F5C6DDCDD);
 
     public ref CUtlVector<CConnectionProxyItem> ProxyItems
     {

@@ -17,7 +17,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
 {
     public CLogicRelayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnSpawnOffset = new(0x15CFD4B964D99ADF);
+    internal static readonly LazySchema _OnSpawnOffset = new(0x15CFD4B964D99ADF);
 
     public ref CEntityIOOutput OnSpawn
     {
@@ -26,7 +26,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTriggerOffset = new(0x15CFD4B981E0BFEC);
+    internal static readonly LazySchema _OnTriggerOffset = new(0x15CFD4B981E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {
@@ -35,7 +35,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x15CFD4B93A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x15CFD4B93A7C5965);
 
     public ref bool Disabled
     {
@@ -44,7 +44,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitForRefireOffset = new(0x15CFD4B9AB85983A);
+    internal static readonly LazySchema _WaitForRefireOffset = new(0x15CFD4B9AB85983A);
 
     public ref bool WaitForRefire
     {
@@ -53,7 +53,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<bool>(_WaitForRefireOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerOnceOffset = new(0x15CFD4B981D75586);
+    internal static readonly LazySchema _TriggerOnceOffset = new(0x15CFD4B981D75586);
 
     public ref bool TriggerOnce
     {
@@ -62,7 +62,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<bool>(_TriggerOnceOffset.Value);
         }
     }
-    private static readonly LazySchema _FastRetriggerOffset = new(0x15CFD4B91AD2302E);
+    internal static readonly LazySchema _FastRetriggerOffset = new(0x15CFD4B91AD2302E);
 
     public ref bool FastRetrigger
     {
@@ -71,7 +71,7 @@ internal partial class CLogicRelayImpl : CLogicalEntityImpl, CLogicRelay
             return ref _Handle.AsRef<bool>(_FastRetriggerOffset.Value);
         }
     }
-    private static readonly LazySchema _PassthoughCallerOffset = new(0x15CFD4B969DA94C8);
+    internal static readonly LazySchema _PassthoughCallerOffset = new(0x15CFD4B969DA94C8);
 
     public ref bool PassthoughCaller
     {

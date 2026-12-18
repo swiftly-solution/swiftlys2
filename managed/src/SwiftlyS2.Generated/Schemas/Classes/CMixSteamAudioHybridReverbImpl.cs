@@ -17,7 +17,7 @@ internal partial class CMixSteamAudioHybridReverbImpl : CMixPropertyBaseImpl, CM
 {
     public CMixSteamAudioHybridReverbImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReverbTimeLowOffset = new(0x241B62D060D6A1F4);
+    internal static readonly LazySchema _ReverbTimeLowOffset = new(0x241B62D060D6A1F4);
 
     public ref float ReverbTimeLow
     {
@@ -26,7 +26,7 @@ internal partial class CMixSteamAudioHybridReverbImpl : CMixPropertyBaseImpl, CM
             return ref _Handle.AsRef<float>(_ReverbTimeLowOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverbTimeMidOffset = new(0x241B62D0CA9F83DC);
+    internal static readonly LazySchema _ReverbTimeMidOffset = new(0x241B62D0CA9F83DC);
 
     public ref float ReverbTimeMid
     {
@@ -35,7 +35,7 @@ internal partial class CMixSteamAudioHybridReverbImpl : CMixPropertyBaseImpl, CM
             return ref _Handle.AsRef<float>(_ReverbTimeMidOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverbTimeHighOffset = new(0x241B62D00BE39BEE);
+    internal static readonly LazySchema _ReverbTimeHighOffset = new(0x241B62D00BE39BEE);
 
     public ref float ReverbTimeHigh
     {
@@ -44,7 +44,7 @@ internal partial class CMixSteamAudioHybridReverbImpl : CMixPropertyBaseImpl, CM
             return ref _Handle.AsRef<float>(_ReverbTimeHighOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverbTimeOffset = new(0x241B62D08BD62124);
+    internal static readonly LazySchema _ReverbTimeOffset = new(0x241B62D08BD62124);
 
     public ref CUtlVector<float> ReverbTime
     {

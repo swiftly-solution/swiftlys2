@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SubGraphNodeImpl : CAnimGraphDoc_ContainerN
 {
     public CAnimGraphDoc_SubGraphNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubGraphFilenameOffset = new(0x5B72EB28933DB9A2);
+    internal static readonly LazySchema _SubGraphFilenameOffset = new(0x5B72EB28933DB9A2);
 
     public string SubGraphFilename
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_SubGraphNodeImpl : CAnimGraphDoc_ContainerN
             Schema.SetCUtlString(_Handle, _SubGraphFilenameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AnimNameMapOffset = new(0x5B72EB287A9C0423);
+    internal static readonly LazySchema _AnimNameMapOffset = new(0x5B72EB287A9C0423);
     private SchemaUntypedField? _AnimNameMapInstance;
 
     public SchemaUntypedField AnimNameMap

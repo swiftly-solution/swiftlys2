@@ -17,7 +17,7 @@ internal partial class CPulseTurtleGraphicsCursorImpl : CPulseExecCursorImpl, CP
 {
     public CPulseTurtleGraphicsCursorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0x6153058ED7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x6153058ED7D017D8);
 
     public ref Color Color
     {
@@ -26,7 +26,7 @@ internal partial class CPulseTurtleGraphicsCursorImpl : CPulseExecCursorImpl, CP
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x6153058EDE9CFC5D);
+    internal static readonly LazySchema _PosOffset = new(0x6153058EDE9CFC5D);
 
     public ref Vector2D Pos
     {
@@ -35,7 +35,7 @@ internal partial class CPulseTurtleGraphicsCursorImpl : CPulseExecCursorImpl, CP
             return ref _Handle.AsRef<Vector2D>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _HeadingDegOffset = new(0x6153058E63288B7D);
+    internal static readonly LazySchema _HeadingDegOffset = new(0x6153058E63288B7D);
 
     public ref float HeadingDeg
     {
@@ -44,7 +44,7 @@ internal partial class CPulseTurtleGraphicsCursorImpl : CPulseExecCursorImpl, CP
             return ref _Handle.AsRef<float>(_HeadingDegOffset.Value);
         }
     }
-    private static readonly LazySchema _PenUpOffset = new(0x6153058E2252C6FD);
+    internal static readonly LazySchema _PenUpOffset = new(0x6153058E2252C6FD);
 
     public ref bool PenUp
     {

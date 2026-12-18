@@ -17,7 +17,7 @@ internal partial class C_PhysMagnetImpl : CBaseAnimGraphImpl, C_PhysMagnet
 {
     public C_PhysMagnetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttachedObjectsFromServerOffset = new(0x6F22787DDABD68BF);
+    internal static readonly LazySchema _AttachedObjectsFromServerOffset = new(0x6F22787DDABD68BF);
 
     public ref CUtlVector<int> AttachedObjectsFromServer
     {
@@ -26,7 +26,7 @@ internal partial class C_PhysMagnetImpl : CBaseAnimGraphImpl, C_PhysMagnet
             return ref _Handle.AsRef<CUtlVector<int>>(_AttachedObjectsFromServerOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedObjectsOffset = new(0x6F22787D7ECAEAF4);
+    internal static readonly LazySchema _AttachedObjectsOffset = new(0x6F22787D7ECAEAF4);
 
     public ref CUtlVector<CHandle<C_BaseEntity>> AttachedObjects
     {

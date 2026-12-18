@@ -17,7 +17,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
 {
     public C_BasePropDoorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DoorStateOffset = new(0x661C59355D06645);
+    internal static readonly LazySchema _DoorStateOffset = new(0x661C59355D06645);
 
     public ref DoorState_t DoorState
     {
@@ -26,7 +26,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<DoorState_t>(_DoorStateOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelChangedOffset = new(0x661C59361DE9ABE);
+    internal static readonly LazySchema _ModelChangedOffset = new(0x661C59361DE9ABE);
 
     public ref bool ModelChanged
     {
@@ -35,7 +35,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<bool>(_ModelChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedOffset = new(0x661C593D08E97F3);
+    internal static readonly LazySchema _LockedOffset = new(0x661C593D08E97F3);
 
     public ref bool Locked
     {
@@ -44,7 +44,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<bool>(_LockedOffset.Value);
         }
     }
-    private static readonly LazySchema _NoNPCsOffset = new(0x661C593237405C2);
+    internal static readonly LazySchema _NoNPCsOffset = new(0x661C593237405C2);
 
     public ref bool NoNPCs
     {
@@ -53,7 +53,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<bool>(_NoNPCsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedPositionOffset = new(0x661C593C93C638A);
+    internal static readonly LazySchema _ClosedPositionOffset = new(0x661C593C93C638A);
 
     public ref Vector ClosedPosition
     {
@@ -62,7 +62,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<Vector>(_ClosedPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedAnglesOffset = new(0x661C59353D26DF1);
+    internal static readonly LazySchema _ClosedAnglesOffset = new(0x661C59353D26DF1);
 
     public ref QAngle ClosedAngles
     {
@@ -71,7 +71,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<QAngle>(_ClosedAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0x661C593B8DA1B0D);
+    internal static readonly LazySchema _MasterOffset = new(0x661C593B8DA1B0D);
 
     public ref CHandle<C_BasePropDoor> Master
     {
@@ -80,7 +80,7 @@ internal partial class C_BasePropDoorImpl : C_DynamicPropImpl, C_BasePropDoor
             return ref _Handle.AsRef<CHandle<C_BasePropDoor>>(_MasterOffset.Value);
         }
     }
-    private static readonly LazySchema _WhereToSetLightingOriginOffset = new(0x661C5938A4C309D);
+    internal static readonly LazySchema _WhereToSetLightingOriginOffset = new(0x661C5938A4C309D);
 
     public ref Vector WhereToSetLightingOrigin
     {

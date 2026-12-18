@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetInfoNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocTargetInfoNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InfoTypeOffset = new(0xF719CA64CE6BA20D);
+    internal static readonly LazySchema _InfoTypeOffset = new(0xF719CA64CE6BA20D);
 
     public ref CNmTargetInfoNode__Info_t InfoType
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTargetInfoNodeImpl : CNmGraphDocFlowNodeImpl, 
             return ref _Handle.AsRef<CNmTargetInfoNode__Info_t>(_InfoTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF719CA64B81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xF719CA64B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {

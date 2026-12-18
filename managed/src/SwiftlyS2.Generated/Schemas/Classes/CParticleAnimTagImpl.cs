@@ -17,7 +17,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
 {
     public CParticleAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticleSystemOffset = new(0x80C76F77C9C33AF8);
+    internal static readonly LazySchema _ParticleSystemOffset = new(0x80C76F77C9C33AF8);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ParticleSystem
     {
@@ -26,7 +26,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ParticleSystemOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSystemNameOffset = new(0x80C76F775B35985D);
+    internal static readonly LazySchema _ParticleSystemNameOffset = new(0x80C76F775B35985D);
 
     public string ParticleSystemName
     {
@@ -39,7 +39,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             Schema.SetCUtlString(_Handle, _ParticleSystemNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConfigNameOffset = new(0x80C76F7791DC0E44);
+    internal static readonly LazySchema _ConfigNameOffset = new(0x80C76F7791DC0E44);
 
     public string ConfigName
     {
@@ -52,7 +52,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DetachFromOwnerOffset = new(0x80C76F77357F7C69);
+    internal static readonly LazySchema _DetachFromOwnerOffset = new(0x80C76F77357F7C69);
 
     public ref bool DetachFromOwner
     {
@@ -61,7 +61,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<bool>(_DetachFromOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateOffset = new(0x80C76F77721C6688);
+    internal static readonly LazySchema _AggregateOffset = new(0x80C76F77721C6688);
 
     public ref bool Aggregate
     {
@@ -70,7 +70,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<bool>(_AggregateOffset.Value);
         }
     }
-    private static readonly LazySchema _StopWhenTagEndsOffset = new(0x80C76F77878BB46D);
+    internal static readonly LazySchema _StopWhenTagEndsOffset = new(0x80C76F77878BB46D);
 
     public ref bool StopWhenTagEnds
     {
@@ -79,7 +79,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset.Value);
         }
     }
-    private static readonly LazySchema _TagEndStopIsInstantOffset = new(0x80C76F7749C6A809);
+    internal static readonly LazySchema _TagEndStopIsInstantOffset = new(0x80C76F7749C6A809);
 
     public ref bool TagEndStopIsInstant
     {
@@ -88,7 +88,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<bool>(_TagEndStopIsInstantOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x80C76F77295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x80C76F77295DA9CB);
 
     public string AttachmentName
     {
@@ -101,7 +101,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentTypeOffset = new(0x80C76F77778D9A00);
+    internal static readonly LazySchema _AttachmentTypeOffset = new(0x80C76F77778D9A00);
 
     public ref ParticleAttachment_t AttachmentType
     {
@@ -110,7 +110,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentCP1NameOffset = new(0x80C76F77420E59C5);
+    internal static readonly LazySchema _AttachmentCP1NameOffset = new(0x80C76F77420E59C5);
 
     public string AttachmentCP1Name
     {
@@ -123,7 +123,7 @@ internal partial class CParticleAnimTagImpl : CAnimTagBaseImpl, CParticleAnimTag
             Schema.SetCUtlString(_Handle, _AttachmentCP1NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentCP1TypeOffset = new(0x80C76F77CD1D74D6);
+    internal static readonly LazySchema _AttachmentCP1TypeOffset = new(0x80C76F77CD1D74D6);
 
     public ref ParticleAttachment_t AttachmentCP1Type
     {

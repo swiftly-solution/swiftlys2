@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTimeControlledClipNodeImpl : CNmGraphDocVariat
 {
     public CNmGraphDocTimeControlledClipNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SampleRootMotionOffset = new(0x49D5B2B09443A5E9);
+    internal static readonly LazySchema _SampleRootMotionOffset = new(0x49D5B2B09443A5E9);
 
     public ref bool SampleRootMotion
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTimeControlledClipNodeImpl : CNmGraphDocVariat
             return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphEventsOffset = new(0x49D5B2B014A73162);
+    internal static readonly LazySchema _GraphEventsOffset = new(0x49D5B2B014A73162);
 
     public ref CUtlVector<CGlobalSymbol> GraphEvents
     {

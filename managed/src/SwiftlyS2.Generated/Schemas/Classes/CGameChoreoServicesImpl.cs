@@ -17,7 +17,7 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
 {
     public CGameChoreoServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OwnerOffset = new(0xF5FFE2B2F6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0xF5FFE2B2F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
@@ -26,7 +26,7 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
             return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptedSequenceOffset = new(0xF5FFE2B2E43BF85C);
+    internal static readonly LazySchema _ScriptedSequenceOffset = new(0xF5FFE2B2E43BF85C);
 
     public ref CHandle<CScriptedSequence> ScriptedSequence
     {
@@ -35,7 +35,7 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
             return ref _Handle.AsRef<CHandle<CScriptedSequence>>(_ScriptedSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptStateOffset = new(0xF5FFE2B2E4CD331F);
+    internal static readonly LazySchema _ScriptStateOffset = new(0xF5FFE2B2E4CD331F);
 
     public ref IChoreoServices__ScriptState_t ScriptState
     {
@@ -44,7 +44,7 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
             return ref _Handle.AsRef<IChoreoServices__ScriptState_t>(_ScriptStateOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoreoStateOffset = new(0xF5FFE2B251730DD8);
+    internal static readonly LazySchema _ChoreoStateOffset = new(0xF5FFE2B251730DD8);
 
     public ref IChoreoServices__ChoreoState_t ChoreoState
     {
@@ -53,7 +53,7 @@ internal partial class CGameChoreoServicesImpl : IChoreoServicesImpl, CGameChore
             return ref _Handle.AsRef<IChoreoServices__ChoreoState_t>(_ChoreoStateOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeStartedStateOffset = new(0xF5FFE2B20BD38900);
+    internal static readonly LazySchema _TimeStartedStateOffset = new(0xF5FFE2B20BD38900);
     private GameTime_tImpl? _TimeStartedStateInstance;
 
     public GameTime_t TimeStartedState

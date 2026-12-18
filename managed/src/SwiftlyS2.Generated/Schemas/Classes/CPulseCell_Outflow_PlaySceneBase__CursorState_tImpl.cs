@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlaySceneBase__CursorState_tImpl : Sch
 {
     public CPulseCell_Outflow_PlaySceneBase__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneInstanceOffset = new(0x16AE3F0C967C210);
+    internal static readonly LazySchema _SceneInstanceOffset = new(0x16AE3F0C967C210);
 
     public ref CHandle<CBaseEntity> SceneInstance
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_Outflow_PlaySceneBase__CursorState_tImpl : Sch
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SceneInstanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MainActorOffset = new(0x16AE3F0CCB20D99);
+    internal static readonly LazySchema _MainActorOffset = new(0x16AE3F0CCB20D99);
 
     public ref CHandle<CBaseEntity> MainActor
     {
@@ -35,7 +35,7 @@ internal partial class CPulseCell_Outflow_PlaySceneBase__CursorState_tImpl : Sch
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MainActorOffset.Value);
         }
     }
-    private static readonly LazySchema _CursorIDToEventIDOffset = new(0x16AE3F0209272D0);
+    internal static readonly LazySchema _CursorIDToEventIDOffset = new(0x16AE3F0209272D0);
     private SchemaUntypedField? _CursorIDToEventIDInstance;
 
     public SchemaUntypedField CursorIDToEventID

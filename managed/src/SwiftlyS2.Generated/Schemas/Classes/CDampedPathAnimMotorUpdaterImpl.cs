@@ -17,7 +17,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
 {
     public CDampedPathAnimMotorUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnticipationTimeOffset = new(0x1519DE4D43C5CA9B);
+    internal static readonly LazySchema _AnticipationTimeOffset = new(0x1519DE4D43C5CA9B);
 
     public ref float AnticipationTime
     {
@@ -26,7 +26,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return ref _Handle.AsRef<float>(_AnticipationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSpeedScaleOffset = new(0x1519DE4DED3B5DEE);
+    internal static readonly LazySchema _MinSpeedScaleOffset = new(0x1519DE4DED3B5DEE);
 
     public ref float MinSpeedScale
     {
@@ -35,7 +35,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return ref _Handle.AsRef<float>(_MinSpeedScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnticipationPosParamOffset = new(0x1519DE4D86389829);
+    internal static readonly LazySchema _AnticipationPosParamOffset = new(0x1519DE4D86389829);
     private CAnimParamHandleImpl? _AnticipationPosParamInstance;
 
     public CAnimParamHandle AnticipationPosParam
@@ -47,7 +47,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return instance;
         }
     }
-    private static readonly LazySchema _AnticipationHeadingParamOffset = new(0x1519DE4D095DAB6D);
+    internal static readonly LazySchema _AnticipationHeadingParamOffset = new(0x1519DE4D095DAB6D);
     private CAnimParamHandleImpl? _AnticipationHeadingParamInstance;
 
     public CAnimParamHandle AnticipationHeadingParam
@@ -59,7 +59,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return instance;
         }
     }
-    private static readonly LazySchema _SpringConstantOffset = new(0x1519DE4DCE2260BE);
+    internal static readonly LazySchema _SpringConstantOffset = new(0x1519DE4DCE2260BE);
 
     public ref float SpringConstant
     {
@@ -68,7 +68,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSpringTensionOffset = new(0x1519DE4DEEE56032);
+    internal static readonly LazySchema _MinSpringTensionOffset = new(0x1519DE4DEEE56032);
 
     public ref float MinSpringTension
     {
@@ -77,7 +77,7 @@ internal partial class CDampedPathAnimMotorUpdaterImpl : CPathAnimMotorUpdaterBa
             return ref _Handle.AsRef<float>(_MinSpringTensionOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSpringTensionOffset = new(0x1519DE4DD4910BE4);
+    internal static readonly LazySchema _MaxSpringTensionOffset = new(0x1519DE4DD4910BE4);
 
     public ref float MaxSpringTension
     {

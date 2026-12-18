@@ -17,7 +17,7 @@ internal partial class C_OP_RenderFlattenGrassImpl : CParticleFunctionRendererIm
 {
     public C_OP_RenderFlattenGrassImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlattenStrengthOffset = new(0x81877FD959D69362);
+    internal static readonly LazySchema _FlattenStrengthOffset = new(0x81877FD959D69362);
 
     public ref float FlattenStrength
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderFlattenGrassImpl : CParticleFunctionRendererIm
             return ref _Handle.AsRef<float>(_FlattenStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _StrengthFieldOverrideOffset = new(0x81877FD91996F4F8);
+    internal static readonly LazySchema _StrengthFieldOverrideOffset = new(0x81877FD91996F4F8);
     private ParticleAttributeIndex_tImpl? _StrengthFieldOverrideInstance;
 
     public ParticleAttributeIndex_t StrengthFieldOverride
@@ -38,7 +38,7 @@ internal partial class C_OP_RenderFlattenGrassImpl : CParticleFunctionRendererIm
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x81877FD9A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x81877FD9A7A20159);
 
     public ref float RadiusScale
     {

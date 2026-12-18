@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVariationIDComparisonNodeImpl : CNmGraphDocVar
 {
     public CNmGraphDocVariationIDComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparisonOffset = new(0x73C1C5BA897F8DE4);
+    internal static readonly LazySchema _ComparisonOffset = new(0x73C1C5BA897F8DE4);
 
     public ref CNmIDComparisonNode__Comparison_t Comparison
     {

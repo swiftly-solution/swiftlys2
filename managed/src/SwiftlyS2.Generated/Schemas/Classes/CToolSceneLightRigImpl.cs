@@ -17,7 +17,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
 {
     public CToolSceneLightRigImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RigTypeOffset = new(0x31E755F63879943D);
+    internal static readonly LazySchema _RigTypeOffset = new(0x31E755F63879943D);
 
     public ref LightRigType_t RigType
     {
@@ -26,7 +26,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return ref _Handle.AsRef<LightRigType_t>(_RigTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SunsOffset = new(0x31E755F66ADC2DD6);
+    internal static readonly LazySchema _SunsOffset = new(0x31E755F66ADC2DD6);
 
     public ref CUtlVector<CLightRigSunLight> Suns
     {
@@ -35,7 +35,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return ref _Handle.AsRef<CUtlVector<CLightRigSunLight>>(_SunsOffset.Value);
         }
     }
-    private static readonly LazySchema _PointLightsOffset = new(0x31E755F68406F3F8);
+    internal static readonly LazySchema _PointLightsOffset = new(0x31E755F68406F3F8);
 
     public ref CUtlVector<CLightRigPointLight> PointLights
     {
@@ -44,7 +44,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return ref _Handle.AsRef<CUtlVector<CLightRigPointLight>>(_PointLightsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotLightsOffset = new(0x31E755F65A8C751C);
+    internal static readonly LazySchema _SpotLightsOffset = new(0x31E755F65A8C751C);
 
     public ref CUtlVector<CLightRigSpotLight> SpotLights
     {
@@ -53,7 +53,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return ref _Handle.AsRef<CUtlVector<CLightRigSpotLight>>(_SpotLightsOffset.Value);
         }
     }
-    private static readonly LazySchema _BackgroundOffset = new(0x31E755F6E7BF991D);
+    internal static readonly LazySchema _BackgroundOffset = new(0x31E755F6E7BF991D);
     private CLightRigBackgroundImpl? _BackgroundInstance;
 
     public CLightRigBackground Background
@@ -65,7 +65,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return instance;
         }
     }
-    private static readonly LazySchema _GridOffset = new(0x31E755F6ED35FF11);
+    internal static readonly LazySchema _GridOffset = new(0x31E755F6ED35FF11);
     private CLightRigGridImpl? _GridInstance;
 
     public CLightRigGrid Grid
@@ -77,7 +77,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return instance;
         }
     }
-    private static readonly LazySchema _ExposureOffset = new(0x31E755F669ED0A00);
+    internal static readonly LazySchema _ExposureOffset = new(0x31E755F669ED0A00);
     private CLightRigExposureImpl? _ExposureInstance;
 
     public CLightRigExposure Exposure
@@ -89,7 +89,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return instance;
         }
     }
-    private static readonly LazySchema _PostProcessingOffset = new(0x31E755F6053326C4);
+    internal static readonly LazySchema _PostProcessingOffset = new(0x31E755F6053326C4);
     private CLightRigPostProcessingImpl? _PostProcessingInstance;
 
     public CLightRigPostProcessing PostProcessing
@@ -101,7 +101,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return instance;
         }
     }
-    private static readonly LazySchema _SkyOffset = new(0x31E755F658C1E8B6);
+    internal static readonly LazySchema _SkyOffset = new(0x31E755F658C1E8B6);
     private CLightRigSkyImpl? _SkyInstance;
 
     public CLightRigSky Sky
@@ -113,7 +113,7 @@ internal partial class CToolSceneLightRigImpl : SchemaClass, CToolSceneLightRig
             return instance;
         }
     }
-    private static readonly LazySchema _BackgroundMapOffset = new(0x31E755F6D0495449);
+    internal static readonly LazySchema _BackgroundMapOffset = new(0x31E755F6D0495449);
     private CLightRigVMapImpl? _BackgroundMapInstance;
 
     public CLightRigVMap BackgroundMap

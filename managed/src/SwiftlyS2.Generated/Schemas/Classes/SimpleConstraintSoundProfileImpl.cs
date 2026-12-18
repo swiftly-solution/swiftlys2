@@ -17,7 +17,7 @@ internal partial class SimpleConstraintSoundProfileImpl : SchemaClass, SimpleCon
 {
     public SimpleConstraintSoundProfileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KeyPointMinSoundThresholdOffset = new(0xB768AA94E378B596);
+    internal static readonly LazySchema _KeyPointMinSoundThresholdOffset = new(0xB768AA94E378B596);
 
     public ref float KeyPointMinSoundThreshold
     {
@@ -26,7 +26,7 @@ internal partial class SimpleConstraintSoundProfileImpl : SchemaClass, SimpleCon
             return ref _Handle.AsRef<float>(_KeyPointMinSoundThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _KeyPointMaxSoundThresholdOffset = new(0xB768AA944AAE38A8);
+    internal static readonly LazySchema _KeyPointMaxSoundThresholdOffset = new(0xB768AA944AAE38A8);
 
     public ref float KeyPointMaxSoundThreshold
     {
@@ -35,7 +35,7 @@ internal partial class SimpleConstraintSoundProfileImpl : SchemaClass, SimpleCon
             return ref _Handle.AsRef<float>(_KeyPointMaxSoundThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ReversalSoundThresholdSmallOffset = new(0xB768AA942C3F7268);
+    internal static readonly LazySchema _ReversalSoundThresholdSmallOffset = new(0xB768AA942C3F7268);
 
     public ref float ReversalSoundThresholdSmall
     {
@@ -44,7 +44,7 @@ internal partial class SimpleConstraintSoundProfileImpl : SchemaClass, SimpleCon
             return ref _Handle.AsRef<float>(_ReversalSoundThresholdSmallOffset.Value);
         }
     }
-    private static readonly LazySchema _ReversalSoundThresholdMediumOffset = new(0xB768AA943A717C2A);
+    internal static readonly LazySchema _ReversalSoundThresholdMediumOffset = new(0xB768AA943A717C2A);
 
     public ref float ReversalSoundThresholdMedium
     {
@@ -53,7 +53,7 @@ internal partial class SimpleConstraintSoundProfileImpl : SchemaClass, SimpleCon
             return ref _Handle.AsRef<float>(_ReversalSoundThresholdMediumOffset.Value);
         }
     }
-    private static readonly LazySchema _ReversalSoundThresholdLargeOffset = new(0xB768AA9410CF5CA0);
+    internal static readonly LazySchema _ReversalSoundThresholdLargeOffset = new(0xB768AA9410CF5CA0);
 
     public ref float ReversalSoundThresholdLarge
     {

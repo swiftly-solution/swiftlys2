@@ -17,7 +17,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
 {
     public CChangeLevelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MapNameOffset = new(0x52008134CE11EF47);
+    internal static readonly LazySchema _MapNameOffset = new(0x52008134CE11EF47);
 
     public string MapName
     {
@@ -30,7 +30,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             Schema.SetCUtlString(_Handle, _MapNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LandmarkNameOffset = new(0x520081342DEE941D);
+    internal static readonly LazySchema _LandmarkNameOffset = new(0x520081342DEE941D);
 
     public string LandmarkName
     {
@@ -43,7 +43,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             Schema.SetCUtlString(_Handle, _LandmarkNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnChangeLevelOffset = new(0x52008134EED57EDE);
+    internal static readonly LazySchema _OnChangeLevelOffset = new(0x52008134EED57EDE);
 
     public ref CEntityIOOutput OnChangeLevel
     {
@@ -52,7 +52,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             return ref _Handle.AsRef<CEntityIOOutput>(_OnChangeLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchedOffset = new(0x520081342BF07839);
+    internal static readonly LazySchema _TouchedOffset = new(0x520081342BF07839);
 
     public ref bool Touched
     {
@@ -61,7 +61,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             return ref _Handle.AsRef<bool>(_TouchedOffset.Value);
         }
     }
-    private static readonly LazySchema _NoTouchOffset = new(0x520081343004899D);
+    internal static readonly LazySchema _NoTouchOffset = new(0x520081343004899D);
 
     public ref bool NoTouch
     {
@@ -70,7 +70,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             return ref _Handle.AsRef<bool>(_NoTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _NewChapterOffset = new(0x520081342D184126);
+    internal static readonly LazySchema _NewChapterOffset = new(0x520081342D184126);
 
     public ref bool NewChapter
     {
@@ -79,7 +79,7 @@ internal partial class CChangeLevelImpl : CBaseTriggerImpl, CChangeLevel
             return ref _Handle.AsRef<bool>(_NewChapterOffset.Value);
         }
     }
-    private static readonly LazySchema _OnChangeLevelFiredOffset = new(0x520081341173C672);
+    internal static readonly LazySchema _OnChangeLevelFiredOffset = new(0x520081341173C672);
 
     public ref bool OnChangeLevelFired
     {

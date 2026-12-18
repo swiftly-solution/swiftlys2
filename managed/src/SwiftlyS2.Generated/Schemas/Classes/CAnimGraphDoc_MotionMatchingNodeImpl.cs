@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_MotionMatchingNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupsOffset = new(0x856DE0EF641FFE0D);
+    internal static readonly LazySchema _GroupsOffset = new(0x856DE0EF641FFE0D);
 
     public ref CUtlVector<SchemaUntypedField> Groups
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_GroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _MetricsOffset = new(0x856DE0EF2104DB96);
+    internal static readonly LazySchema _MetricsOffset = new(0x856DE0EF2104DB96);
 
     public ref CUtlVector<SchemaUntypedField> Metrics
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MetricsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendCurveOffset = new(0x856DE0EF91978183);
+    internal static readonly LazySchema _BlendCurveOffset = new(0x856DE0EF91978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0x856DE0EF6388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0x856DE0EF6388F067);
 
     public ref int RandomSeed
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleRateOffset = new(0x856DE0EF2545791F);
+    internal static readonly LazySchema _SampleRateOffset = new(0x856DE0EF2545791F);
 
     public ref float SampleRate
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_SampleRateOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchEveryTickOffset = new(0x856DE0EFF2CEEE05);
+    internal static readonly LazySchema _SearchEveryTickOffset = new(0x856DE0EFF2CEEE05);
 
     public ref bool SearchEveryTick
     {
@@ -74,7 +74,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_SearchEveryTickOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchIntervalOffset = new(0x856DE0EF93E76A9E);
+    internal static readonly LazySchema _SearchIntervalOffset = new(0x856DE0EF93E76A9E);
 
     public ref float SearchInterval
     {
@@ -83,7 +83,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_SearchIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchWhenMotionEndsOffset = new(0x856DE0EF0350FEA5);
+    internal static readonly LazySchema _SearchWhenMotionEndsOffset = new(0x856DE0EF0350FEA5);
 
     public ref bool SearchWhenMotionEnds
     {
@@ -92,7 +92,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_SearchWhenMotionEndsOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchWhenGoalChangesOffset = new(0x856DE0EF7EC9CEE3);
+    internal static readonly LazySchema _SearchWhenGoalChangesOffset = new(0x856DE0EF7EC9CEE3);
 
     public ref bool SearchWhenGoalChanges
     {
@@ -101,7 +101,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_SearchWhenGoalChangesOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0x856DE0EFA6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0x856DE0EFA6206E9F);
 
     public ref float BlendTime
     {
@@ -110,7 +110,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionThresholdOffset = new(0x856DE0EFFDC93176);
+    internal static readonly LazySchema _SelectionThresholdOffset = new(0x856DE0EFFDC93176);
 
     public ref float SelectionThreshold
     {
@@ -119,7 +119,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_SelectionThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ReselectionTimeWindowOffset = new(0x856DE0EF3E1DEB69);
+    internal static readonly LazySchema _ReselectionTimeWindowOffset = new(0x856DE0EF3E1DEB69);
 
     public ref float ReselectionTimeWindow
     {
@@ -128,7 +128,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_ReselectionTimeWindowOffset.Value);
         }
     }
-    private static readonly LazySchema _LockSelectionWhenWaningOffset = new(0x856DE0EFE226D6AE);
+    internal static readonly LazySchema _LockSelectionWhenWaningOffset = new(0x856DE0EFE226D6AE);
 
     public ref bool LockSelectionWhenWaning
     {
@@ -137,7 +137,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_LockSelectionWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableRotationCorrectionOffset = new(0x856DE0EF2632BA1C);
+    internal static readonly LazySchema _EnableRotationCorrectionOffset = new(0x856DE0EF2632BA1C);
 
     public ref bool EnableRotationCorrection
     {
@@ -146,7 +146,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_EnableRotationCorrectionOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistOffset = new(0x856DE0EF3FDD6989);
+    internal static readonly LazySchema _GoalAssistOffset = new(0x856DE0EF3FDD6989);
 
     public ref bool GoalAssist
     {
@@ -155,7 +155,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_GoalAssistOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistDistanceOffset = new(0x856DE0EF593568B0);
+    internal static readonly LazySchema _GoalAssistDistanceOffset = new(0x856DE0EF593568B0);
 
     public ref float GoalAssistDistance
     {
@@ -164,7 +164,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_GoalAssistDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistToleranceOffset = new(0x856DE0EFD338CA16);
+    internal static readonly LazySchema _GoalAssistToleranceOffset = new(0x856DE0EFD338CA16);
 
     public ref float GoalAssistTolerance
     {
@@ -173,7 +173,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_GoalAssistToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableDistanceScalingOffset = new(0x856DE0EF6CF73E92);
+    internal static readonly LazySchema _EnableDistanceScalingOffset = new(0x856DE0EF6CF73E92);
 
     public ref bool EnableDistanceScaling
     {
@@ -182,7 +182,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_EnableDistanceScalingOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_OuterRadiusOffset = new(0x856DE0EF632DCAF8);
+    internal static readonly LazySchema _DistanceScale_OuterRadiusOffset = new(0x856DE0EF632DCAF8);
 
     public ref float DistanceScale_OuterRadius
     {
@@ -191,7 +191,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_DistanceScale_OuterRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_InnerRadiusOffset = new(0x856DE0EFA3772AE7);
+    internal static readonly LazySchema _DistanceScale_InnerRadiusOffset = new(0x856DE0EFA3772AE7);
 
     public ref float DistanceScale_InnerRadius
     {
@@ -200,7 +200,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_DistanceScale_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_MaxScaleOffset = new(0x856DE0EF233075C7);
+    internal static readonly LazySchema _DistanceScale_MaxScaleOffset = new(0x856DE0EF233075C7);
 
     public ref float DistanceScale_MaxScale
     {
@@ -209,7 +209,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_DistanceScale_MaxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_MinScaleOffset = new(0x856DE0EFDE35375D);
+    internal static readonly LazySchema _DistanceScale_MinScaleOffset = new(0x856DE0EFDE35375D);
 
     public ref float DistanceScale_MinScale
     {
@@ -218,7 +218,7 @@ internal partial class CAnimGraphDoc_MotionMatchingNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_DistanceScale_MinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_DampingOffset = new(0x856DE0EFEA57FBF5);
+    internal static readonly LazySchema _DistanceScale_DampingOffset = new(0x856DE0EFEA57FBF5);
     private CAnimInputDampingImpl? _DistanceScale_DampingInstance;
 
     public CAnimInputDamping DistanceScale_Damping

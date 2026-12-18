@@ -17,7 +17,7 @@ internal partial class CNmBoneMaskBlendNode__CDefinitionImpl : CNmBoneMaskValueN
 {
     public CNmBoneMaskBlendNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceMaskNodeIdxOffset = new(0x551EA0BCFF243A47);
+    internal static readonly LazySchema _SourceMaskNodeIdxOffset = new(0x551EA0BCFF243A47);
 
     public ref short SourceMaskNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmBoneMaskBlendNode__CDefinitionImpl : CNmBoneMaskValueN
             return ref _Handle.AsRef<short>(_SourceMaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetMaskNodeIdxOffset = new(0x551EA0BC74E90A6F);
+    internal static readonly LazySchema _TargetMaskNodeIdxOffset = new(0x551EA0BC74E90A6F);
 
     public ref short TargetMaskNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmBoneMaskBlendNode__CDefinitionImpl : CNmBoneMaskValueN
             return ref _Handle.AsRef<short>(_TargetMaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightValueNodeIdxOffset = new(0x551EA0BC2735A990);
+    internal static readonly LazySchema _BlendWeightValueNodeIdxOffset = new(0x551EA0BC2735A990);
 
     public ref short BlendWeightValueNodeIdx
     {

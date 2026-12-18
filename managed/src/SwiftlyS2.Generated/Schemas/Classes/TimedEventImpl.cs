@@ -17,7 +17,7 @@ internal partial class TimedEventImpl : SchemaClass, TimedEvent
 {
     public TimedEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeBetweenEventsOffset = new(0x29B8A40865CE9715);
+    internal static readonly LazySchema _TimeBetweenEventsOffset = new(0x29B8A40865CE9715);
 
     public ref float TimeBetweenEvents
     {
@@ -26,7 +26,7 @@ internal partial class TimedEventImpl : SchemaClass, TimedEvent
             return ref _Handle.AsRef<float>(_TimeBetweenEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _NextEventOffset = new(0x29B8A40883C1623C);
+    internal static readonly LazySchema _NextEventOffset = new(0x29B8A40883C1623C);
 
     public ref float NextEvent
     {

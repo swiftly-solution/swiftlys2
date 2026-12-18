@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_FootLockNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xEB14979D1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xEB14979D1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0xEB14979D7A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xEB14979D7A87EDAF);
 
     public ref CUtlVector<CFootLockItem> Items
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<CUtlVector<CFootLockItem>>(_ItemsOffset.Value);
         }
     }
-    private static readonly LazySchema _HipBoneNameOffset = new(0xEB14979D2F56F84B);
+    internal static readonly LazySchema _HipBoneNameOffset = new(0xEB14979D2F56F84B);
 
     public string HipBoneName
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _HipBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0xEB14979DA6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0xEB14979DA6206E9F);
 
     public ref float BlendTime
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xEB14979D7C3F5AED);
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xEB14979D7C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
@@ -69,7 +69,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0xEB14979D65CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0xEB14979D65CC88B6);
 
     public ref bool ResetChild
     {
@@ -78,7 +78,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _IkSolverTypeOffset = new(0xEB14979DDD30189E);
+    internal static readonly LazySchema _IkSolverTypeOffset = new(0xEB14979DDD30189E);
 
     public ref IKSolverType IkSolverType
     {
@@ -87,7 +87,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<IKSolverType>(_IkSolverTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0xEB14979D58B8E174);
+    internal static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0xEB14979D58B8E174);
 
     public ref bool AlwaysUseFallbackHinge
     {
@@ -96,7 +96,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_AlwaysUseFallbackHingeOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0xEB14979D95B3EE60);
+    internal static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0xEB14979D95B3EE60);
 
     public ref bool ApplyLegTwistLimits
     {
@@ -105,7 +105,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLegTwistOffset = new(0xEB14979DB79440DC);
+    internal static readonly LazySchema _MaxLegTwistOffset = new(0xEB14979DB79440DC);
 
     public ref float MaxLegTwist
     {
@@ -114,7 +114,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MaxLegTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _StrideCurveScaleOffset = new(0xEB14979D24E250E9);
+    internal static readonly LazySchema _StrideCurveScaleOffset = new(0xEB14979D24E250E9);
 
     public ref float StrideCurveScale
     {
@@ -123,7 +123,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_StrideCurveScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StrideCurveLimitScaleOffset = new(0xEB14979DBE5E55F6);
+    internal static readonly LazySchema _StrideCurveLimitScaleOffset = new(0xEB14979DBE5E55F6);
 
     public ref float StrideCurveLimitScale
     {
@@ -132,7 +132,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_StrideCurveLimitScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableVerticalCurvedPathsOffset = new(0xEB14979D0A18A0EB);
+    internal static readonly LazySchema _EnableVerticalCurvedPathsOffset = new(0xEB14979D0A18A0EB);
 
     public ref bool EnableVerticalCurvedPaths
     {
@@ -141,7 +141,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableVerticalCurvedPathsOffset.Value);
         }
     }
-    private static readonly LazySchema _ModulateStepHeightOffset = new(0xEB14979D2412FFBF);
+    internal static readonly LazySchema _ModulateStepHeightOffset = new(0xEB14979D2412FFBF);
 
     public ref bool ModulateStepHeight
     {
@@ -150,7 +150,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ModulateStepHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightIncreaseScaleOffset = new(0xEB14979DAEFDE950);
+    internal static readonly LazySchema _StepHeightIncreaseScaleOffset = new(0xEB14979DAEFDE950);
 
     public ref float StepHeightIncreaseScale
     {
@@ -159,7 +159,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_StepHeightIncreaseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightDecreaseScaleOffset = new(0xEB14979D82893258);
+    internal static readonly LazySchema _StepHeightDecreaseScaleOffset = new(0xEB14979D82893258);
 
     public ref float StepHeightDecreaseScale
     {
@@ -168,7 +168,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_StepHeightDecreaseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableHipShiftOffset = new(0xEB14979D4C8F84A1);
+    internal static readonly LazySchema _EnableHipShiftOffset = new(0xEB14979D4C8F84A1);
 
     public ref bool EnableHipShift
     {
@@ -177,7 +177,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableHipShiftOffset.Value);
         }
     }
-    private static readonly LazySchema _HipShiftScaleOffset = new(0xEB14979D47C1BE5A);
+    internal static readonly LazySchema _HipShiftScaleOffset = new(0xEB14979D47C1BE5A);
 
     public ref float HipShiftScale
     {
@@ -186,7 +186,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_HipShiftScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipShiftDampingOffset = new(0xEB14979D0EA57628);
+    internal static readonly LazySchema _HipShiftDampingOffset = new(0xEB14979D0EA57628);
     private CAnimInputDampingImpl? _HipShiftDampingInstance;
 
     public CAnimInputDamping HipShiftDamping
@@ -198,7 +198,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _ApplyTiltOffset = new(0xEB14979D4568146C);
+    internal static readonly LazySchema _ApplyTiltOffset = new(0xEB14979D4568146C);
 
     public ref bool ApplyTilt
     {
@@ -207,7 +207,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ApplyTiltOffset.Value);
         }
     }
-    private static readonly LazySchema _TiltPlanePitchSpringStrengthOffset = new(0xEB14979D64893350);
+    internal static readonly LazySchema _TiltPlanePitchSpringStrengthOffset = new(0xEB14979D64893350);
 
     public ref float TiltPlanePitchSpringStrength
     {
@@ -216,7 +216,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_TiltPlanePitchSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TiltPlaneRollSpringStrengthOffset = new(0xEB14979DAD412E55);
+    internal static readonly LazySchema _TiltPlaneRollSpringStrengthOffset = new(0xEB14979DAD412E55);
 
     public ref float TiltPlaneRollSpringStrength
     {
@@ -225,7 +225,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_TiltPlaneRollSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableLockBreakingOffset = new(0xEB14979DEC9BF16C);
+    internal static readonly LazySchema _EnableLockBreakingOffset = new(0xEB14979DEC9BF16C);
 
     public ref bool EnableLockBreaking
     {
@@ -234,7 +234,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableLockBreakingOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBreakToleranceOffset = new(0xEB14979DC7586E26);
+    internal static readonly LazySchema _LockBreakToleranceOffset = new(0xEB14979DC7586E26);
 
     public ref float LockBreakTolerance
     {
@@ -243,7 +243,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_LockBreakToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBreakBlendTimeOffset = new(0xEB14979DA90CA227);
+    internal static readonly LazySchema _LockBreakBlendTimeOffset = new(0xEB14979DA90CA227);
 
     public ref float LockBreakBlendTime
     {
@@ -252,7 +252,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_LockBreakBlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableStretchingOffset = new(0xEB14979DE2E75A5D);
+    internal static readonly LazySchema _EnableStretchingOffset = new(0xEB14979DE2E75A5D);
 
     public ref bool EnableStretching
     {
@@ -261,7 +261,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableStretchingOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxStretchAmountOffset = new(0xEB14979D18F00468);
+    internal static readonly LazySchema _MaxStretchAmountOffset = new(0xEB14979D18F00468);
 
     public ref float MaxStretchAmount
     {
@@ -270,7 +270,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MaxStretchAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _StretchExtensionScaleOffset = new(0xEB14979DE711A7A5);
+    internal static readonly LazySchema _StretchExtensionScaleOffset = new(0xEB14979DE711A7A5);
 
     public ref float StretchExtensionScale
     {
@@ -279,7 +279,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_StretchExtensionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableGroundTracingOffset = new(0xEB14979D2B160D55);
+    internal static readonly LazySchema _EnableGroundTracingOffset = new(0xEB14979D2B160D55);
 
     public ref bool EnableGroundTracing
     {
@@ -288,7 +288,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableGroundTracingOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceAngleBlendOffset = new(0xEB14979D029B769E);
+    internal static readonly LazySchema _TraceAngleBlendOffset = new(0xEB14979D029B769E);
 
     public ref float TraceAngleBlend
     {
@@ -297,7 +297,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_TraceAngleBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyHipDropOffset = new(0xEB14979D3905DD5D);
+    internal static readonly LazySchema _ApplyHipDropOffset = new(0xEB14979D3905DD5D);
 
     public ref bool ApplyHipDrop
     {
@@ -306,7 +306,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ApplyHipDropOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFootHeightOffset = new(0xEB14979D42AF5050);
+    internal static readonly LazySchema _MaxFootHeightOffset = new(0xEB14979D42AF5050);
 
     public ref float MaxFootHeight
     {
@@ -315,7 +315,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MaxFootHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtensionScaleOffset = new(0xEB14979D4059BBBA);
+    internal static readonly LazySchema _ExtensionScaleOffset = new(0xEB14979D4059BBBA);
 
     public ref float ExtensionScale
     {
@@ -324,7 +324,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_ExtensionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDampingSettingsOffset = new(0xEB14979D3453D635);
+    internal static readonly LazySchema _HipDampingSettingsOffset = new(0xEB14979D3453D635);
     private CAnimInputDampingImpl? _HipDampingSettingsInstance;
 
     public CAnimInputDamping HipDampingSettings
@@ -336,7 +336,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _EnableRootHeightDampingOffset = new(0xEB14979D02F42911);
+    internal static readonly LazySchema _EnableRootHeightDampingOffset = new(0xEB14979D02F42911);
 
     public ref bool EnableRootHeightDamping
     {
@@ -345,7 +345,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_EnableRootHeightDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _RootHeightDampingOffset = new(0xEB14979D4DE10164);
+    internal static readonly LazySchema _RootHeightDampingOffset = new(0xEB14979D4DE10164);
     private CAnimInputDampingImpl? _RootHeightDampingInstance;
 
     public CAnimInputDamping RootHeightDamping
@@ -357,7 +357,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _MaxRootHeightOffsetOffset = new(0xEB14979DC33AC7DF);
+    internal static readonly LazySchema _MaxRootHeightOffsetOffset = new(0xEB14979DC33AC7DF);
 
     public ref float MaxRootHeightOffset
     {
@@ -366,7 +366,7 @@ internal partial class CAnimGraphDoc_FootLockNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_MaxRootHeightOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRootHeightOffsetOffset = new(0xEB14979DD9B970B1);
+    internal static readonly LazySchema _MinRootHeightOffsetOffset = new(0xEB14979DD9B970B1);
 
     public ref float MinRootHeightOffset
     {

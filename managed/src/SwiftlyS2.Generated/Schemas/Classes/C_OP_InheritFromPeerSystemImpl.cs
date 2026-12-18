@@ -17,7 +17,7 @@ internal partial class C_OP_InheritFromPeerSystemImpl : CParticleFunctionOperato
 {
     public C_OP_InheritFromPeerSystemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x8105C85DE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x8105C85DE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_InheritFromPeerSystemImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0x8105C85DAE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x8105C85DAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -41,7 +41,7 @@ internal partial class C_OP_InheritFromPeerSystemImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0x8105C85D2359F182);
+    internal static readonly LazySchema _IncrementOffset = new(0x8105C85D2359F182);
 
     public ref int Increment
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_InheritFromPeerSystemImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupIDOffset = new(0x8105C85D3BB05135);
+    internal static readonly LazySchema _GroupIDOffset = new(0x8105C85D3BB05135);
 
     public ref int GroupID
     {

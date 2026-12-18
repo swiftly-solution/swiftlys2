@@ -17,7 +17,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
 {
     public C_OP_RenderBlobsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CubeWidthOffset = new(0xB25239A3E172FDCC);
+    internal static readonly LazySchema _CubeWidthOffset = new(0xB25239A3E172FDCC);
     private CParticleCollectionRendererFloatInputImpl? _CubeWidthInstance;
 
     public CParticleCollectionRendererFloatInput CubeWidth
@@ -29,7 +29,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _CutoffRadiusOffset = new(0xB25239A33B9D5B46);
+    internal static readonly LazySchema _CutoffRadiusOffset = new(0xB25239A33B9D5B46);
     private CParticleCollectionRendererFloatInputImpl? _CutoffRadiusInstance;
 
     public CParticleCollectionRendererFloatInput CutoffRadius
@@ -41,7 +41,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _RenderRadiusOffset = new(0xB25239A35157484B);
+    internal static readonly LazySchema _RenderRadiusOffset = new(0xB25239A35157484B);
     private CParticleCollectionRendererFloatInputImpl? _RenderRadiusInstance;
 
     public CParticleCollectionRendererFloatInput RenderRadius
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _VertexCountKbOffset = new(0xB25239A36064907B);
+    internal static readonly LazySchema _VertexCountKbOffset = new(0xB25239A36064907B);
 
     public ref uint VertexCountKb
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<uint>(_VertexCountKbOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexCountKbOffset = new(0xB25239A36CDECFF7);
+    internal static readonly LazySchema _IndexCountKbOffset = new(0xB25239A36CDECFF7);
 
     public ref uint IndexCountKb
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<uint>(_IndexCountKbOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCPOffset = new(0xB25239A3DE3CC5E6);
+    internal static readonly LazySchema _ScaleCPOffset = new(0xB25239A3DE3CC5E6);
 
     public ref int ScaleCP
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialVarsOffset = new(0xB25239A3FA861D66);
+    internal static readonly LazySchema _MaterialVarsOffset = new(0xB25239A3FA861D66);
 
     public ref CUtlVector<MaterialVariable_t> MaterialVars
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderBlobsImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0xB25239A3888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0xB25239A3888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {

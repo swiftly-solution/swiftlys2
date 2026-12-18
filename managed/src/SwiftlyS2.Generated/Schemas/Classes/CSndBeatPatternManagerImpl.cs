@@ -17,7 +17,7 @@ internal partial class CSndBeatPatternManagerImpl : SchemaClass, CSndBeatPattern
 {
     public CSndBeatPatternManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PatternsOffset = new(0xB460D4C4CE1390E);
+    internal static readonly LazySchema _PatternsOffset = new(0xB460D4C4CE1390E);
 
     public ref CUtlVector<CSndBeatPattern> Patterns
     {
@@ -26,7 +26,7 @@ internal partial class CSndBeatPatternManagerImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<CUtlVector<CSndBeatPattern>>(_PatternsOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveTracksOffset = new(0xB460D4C273092D7);
+    internal static readonly LazySchema _ActiveTracksOffset = new(0xB460D4C273092D7);
 
     public ref CUtlVector<CSndBeatTrack> ActiveTracks
     {

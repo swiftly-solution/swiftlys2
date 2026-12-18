@@ -17,7 +17,7 @@ internal partial class ControlPointReference_tImpl : SchemaClass, ControlPointRe
 {
     public ControlPointReference_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNameStringOffset = new(0x83CD020625F4E2B6);
+    internal static readonly LazySchema _ControlPointNameStringOffset = new(0x83CD020625F4E2B6);
 
     public ref int ControlPointNameString
     {
@@ -26,7 +26,7 @@ internal partial class ControlPointReference_tImpl : SchemaClass, ControlPointRe
             return ref _Handle.AsRef<int>(_ControlPointNameStringOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetFromControlPointOffset = new(0x83CD0206C9E39FFF);
+    internal static readonly LazySchema _OffsetFromControlPointOffset = new(0x83CD0206C9E39FFF);
 
     public ref Vector OffsetFromControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class ControlPointReference_tImpl : SchemaClass, ControlPointRe
             return ref _Handle.AsRef<Vector>(_OffsetFromControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetInLocalSpaceOffset = new(0x83CD02064ADEF5FE);
+    internal static readonly LazySchema _OffsetInLocalSpaceOffset = new(0x83CD02064ADEF5FE);
 
     public ref bool OffsetInLocalSpace
     {

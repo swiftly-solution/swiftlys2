@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatMathNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocFloatMathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReturnAbsoluteResultOffset = new(0x33DF0B13065EA6EB);
+    internal static readonly LazySchema _ReturnAbsoluteResultOffset = new(0x33DF0B13065EA6EB);
 
     public ref bool ReturnAbsoluteResult
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatMathNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<bool>(_ReturnAbsoluteResultOffset.Value);
         }
     }
-    private static readonly LazySchema _ReturnNegatedResultOffset = new(0x33DF0B13535A6CA2);
+    internal static readonly LazySchema _ReturnNegatedResultOffset = new(0x33DF0B13535A6CA2);
 
     public ref bool ReturnNegatedResult
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatMathNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<bool>(_ReturnNegatedResultOffset.Value);
         }
     }
-    private static readonly LazySchema _OperatorOffset = new(0x33DF0B138ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0x33DF0B138ABE049D);
 
     public ref CNmFloatMathNode__Operator_t Operator
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocFloatMathNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<CNmFloatMathNode__Operator_t>(_OperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueBOffset = new(0x33DF0B134AD872B2);
+    internal static readonly LazySchema _ValueBOffset = new(0x33DF0B134AD872B2);
 
     public ref float ValueB
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocStateNode__StateEvent_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocStateNode__StateEvent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xDC5E5FAE95066900);
+    internal static readonly LazySchema _IDOffset = new(0xDC5E5FAE95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocStateNode__StateEvent_tImpl : SchemaClass, CNm
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEntryOffset = new(0xDC5E5FAE846CDB23);
+    internal static readonly LazySchema _IsEntryOffset = new(0xDC5E5FAE846CDB23);
 
     public ref bool IsEntry
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocStateNode__StateEvent_tImpl : SchemaClass, CNm
             return ref _Handle.AsRef<bool>(_IsEntryOffset.Value);
         }
     }
-    private static readonly LazySchema _IsFullyInStateOffset = new(0xDC5E5FAE52773EC9);
+    internal static readonly LazySchema _IsFullyInStateOffset = new(0xDC5E5FAE52773EC9);
 
     public ref bool IsFullyInState
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocStateNode__StateEvent_tImpl : SchemaClass, CNm
             return ref _Handle.AsRef<bool>(_IsFullyInStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IsExitOffset = new(0xDC5E5FAE7D4AC7D5);
+    internal static readonly LazySchema _IsExitOffset = new(0xDC5E5FAE7D4AC7D5);
 
     public ref bool IsExit
     {

@@ -17,31 +17,31 @@ internal partial class CMultiSourceImpl : CLogicalEntityImpl, CMultiSource
 {
     public CMultiSourceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RgEntitiesOffset = new(0x87DC5C660CB2E479);
+    internal static readonly LazySchema _RgEntitiesOffset = new(0x87DC5C660CB2E479);
     private SchemaFixedArray<CHandle<CBaseEntity>>? _RgEntitiesInstance;
 
     public ISchemaFixedArray<CHandle<CBaseEntity>> RgEntities
     {
         get
         {
-            var instance = _RgEntitiesInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 0x87DC5C660CB2E479, 32, 4, 4);
+            var instance = _RgEntitiesInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 32, 4, 4);
             instance.DangerousSetHandle(_Handle + _RgEntitiesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _RgTriggeredOffset = new(0x87DC5C664616C37F);
+    internal static readonly LazySchema _RgTriggeredOffset = new(0x87DC5C664616C37F);
     private SchemaFixedArray<int>? _RgTriggeredInstance;
 
     public ISchemaFixedArray<int> RgTriggered
     {
         get
         {
-            var instance = _RgTriggeredInstance ??= new SchemaFixedArray<int>(0, 0x87DC5C664616C37F, 32, 4, 4);
+            var instance = _RgTriggeredInstance ??= new SchemaFixedArray<int>(0, 32, 4, 4);
             instance.DangerousSetHandle(_Handle + _RgTriggeredOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _OnTriggerOffset = new(0x87DC5C6681E0BFEC);
+    internal static readonly LazySchema _OnTriggerOffset = new(0x87DC5C6681E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {
@@ -50,7 +50,7 @@ internal partial class CMultiSourceImpl : CLogicalEntityImpl, CMultiSource
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalOffset = new(0x87DC5C667223ED06);
+    internal static readonly LazySchema _TotalOffset = new(0x87DC5C667223ED06);
 
     public ref int Total
     {
@@ -59,7 +59,7 @@ internal partial class CMultiSourceImpl : CLogicalEntityImpl, CMultiSource
             return ref _Handle.AsRef<int>(_TotalOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalstateOffset = new(0x87DC5C6677A86653);
+    internal static readonly LazySchema _GlobalstateOffset = new(0x87DC5C6677A86653);
 
     public string Globalstate
     {

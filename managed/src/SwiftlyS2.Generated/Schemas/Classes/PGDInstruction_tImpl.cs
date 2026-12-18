@@ -17,7 +17,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
 {
     public PGDInstruction_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CodeOffset = new(0xE64AC70782D034B8);
+    internal static readonly LazySchema _CodeOffset = new(0xE64AC70782D034B8);
 
     public ref PulseInstructionCode_t Code
     {
@@ -26,7 +26,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return ref _Handle.AsRef<PulseInstructionCode_t>(_CodeOffset.Value);
         }
     }
-    private static readonly LazySchema _VarOffset = new(0xE64AC707FD79AE3A);
+    internal static readonly LazySchema _VarOffset = new(0xE64AC707FD79AE3A);
     private PulseRuntimeVarIndex_tImpl? _VarInstance;
 
     public PulseRuntimeVarIndex_t Var
@@ -38,7 +38,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _Reg0Offset = new(0xE64AC707203A137B);
+    internal static readonly LazySchema _Reg0Offset = new(0xE64AC707203A137B);
     private PulseRuntimeRegisterIndex_tImpl? _Reg0Instance;
 
     public PulseRuntimeRegisterIndex_t Reg0
@@ -50,7 +50,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _Reg1Offset = new(0xE64AC7071F3A11E8);
+    internal static readonly LazySchema _Reg1Offset = new(0xE64AC7071F3A11E8);
     private PulseRuntimeRegisterIndex_tImpl? _Reg1Instance;
 
     public PulseRuntimeRegisterIndex_t Reg1
@@ -62,7 +62,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _Reg2Offset = new(0xE64AC707223A16A1);
+    internal static readonly LazySchema _Reg2Offset = new(0xE64AC707223A16A1);
     private PulseRuntimeRegisterIndex_tImpl? _Reg2Instance;
 
     public PulseRuntimeRegisterIndex_t Reg2
@@ -74,7 +74,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _InvokeBindingIndexOffset = new(0xE64AC707758774C2);
+    internal static readonly LazySchema _InvokeBindingIndexOffset = new(0xE64AC707758774C2);
     private PulseRuntimeInvokeIndex_tImpl? _InvokeBindingIndexInstance;
 
     public PulseRuntimeInvokeIndex_t InvokeBindingIndex
@@ -86,7 +86,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _ChunkOffset = new(0xE64AC7071B1DB366);
+    internal static readonly LazySchema _ChunkOffset = new(0xE64AC7071B1DB366);
     private PulseRuntimeChunkIndex_tImpl? _ChunkInstance;
 
     public PulseRuntimeChunkIndex_t Chunk
@@ -98,7 +98,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _DestInstructionOffset = new(0xE64AC7071C9BCE7B);
+    internal static readonly LazySchema _DestInstructionOffset = new(0xE64AC7071C9BCE7B);
 
     public ref int DestInstruction
     {
@@ -107,7 +107,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return ref _Handle.AsRef<int>(_DestInstructionOffset.Value);
         }
     }
-    private static readonly LazySchema _CallInfoIndexOffset = new(0xE64AC7075A5CA29B);
+    internal static readonly LazySchema _CallInfoIndexOffset = new(0xE64AC7075A5CA29B);
     private PulseRuntimeCallInfoIndex_tImpl? _CallInfoIndexInstance;
 
     public PulseRuntimeCallInfoIndex_t CallInfoIndex
@@ -119,7 +119,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _ConstIdxOffset = new(0xE64AC707800942FF);
+    internal static readonly LazySchema _ConstIdxOffset = new(0xE64AC707800942FF);
     private PulseRuntimeConstantIndex_tImpl? _ConstIdxInstance;
 
     public PulseRuntimeConstantIndex_t ConstIdx
@@ -131,7 +131,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _DomainValueIdxOffset = new(0xE64AC70716115525);
+    internal static readonly LazySchema _DomainValueIdxOffset = new(0xE64AC70716115525);
     private PulseRuntimeDomainValueIndex_tImpl? _DomainValueIdxInstance;
 
     public PulseRuntimeDomainValueIndex_t DomainValueIdx
@@ -143,7 +143,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _BlackboardReferenceIdxOffset = new(0xE64AC70727CB71C0);
+    internal static readonly LazySchema _BlackboardReferenceIdxOffset = new(0xE64AC70727CB71C0);
     private PulseRuntimeBlackboardReferenceIndex_tImpl? _BlackboardReferenceIdxInstance;
 
     public PulseRuntimeBlackboardReferenceIndex_t BlackboardReferenceIdx
@@ -155,7 +155,7 @@ internal partial class PGDInstruction_tImpl : SchemaClass, PGDInstruction_t
             return instance;
         }
     }
-    private static readonly LazySchema _TempVarIdxOffset = new(0xE64AC7075C99AEBF);
+    internal static readonly LazySchema _TempVarIdxOffset = new(0xE64AC7075C99AEBF);
     private PulseRuntimeTempVarIndex_tImpl? _TempVarIdxInstance;
 
     public PulseRuntimeTempVarIndex_t TempVarIdx

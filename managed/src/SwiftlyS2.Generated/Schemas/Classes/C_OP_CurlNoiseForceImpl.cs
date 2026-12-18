@@ -17,7 +17,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
 {
     public C_OP_CurlNoiseForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NoiseTypeOffset = new(0xC8D644B26758ED35);
+    internal static readonly LazySchema _NoiseTypeOffset = new(0xC8D644B26758ED35);
 
     public ref ParticleDirectionNoiseType_t NoiseType
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return ref _Handle.AsRef<ParticleDirectionNoiseType_t>(_NoiseTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseFreqOffset = new(0xC8D644B20A299A63);
+    internal static readonly LazySchema _NoiseFreqOffset = new(0xC8D644B20A299A63);
     private CPerParticleVecInputImpl? _NoiseFreqInstance;
 
     public CPerParticleVecInput NoiseFreq
@@ -38,7 +38,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0xC8D644B29CE92E45);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0xC8D644B29CE92E45);
     private CPerParticleVecInputImpl? _NoiseScaleInstance;
 
     public CPerParticleVecInput NoiseScale
@@ -50,7 +50,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xC8D644B2BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xC8D644B2BD25CC2A);
     private CPerParticleVecInputImpl? _OffsetInstance;
 
     public CPerParticleVecInput Offset
@@ -62,7 +62,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetRateOffset = new(0xC8D644B23D58FFB8);
+    internal static readonly LazySchema _OffsetRateOffset = new(0xC8D644B23D58FFB8);
     private CPerParticleVecInputImpl? _OffsetRateInstance;
 
     public CPerParticleVecInput OffsetRate
@@ -74,7 +74,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _WorleySeedOffset = new(0xC8D644B2D6881198);
+    internal static readonly LazySchema _WorleySeedOffset = new(0xC8D644B2D6881198);
     private CPerParticleFloatInputImpl? _WorleySeedInstance;
 
     public CPerParticleFloatInput WorleySeed
@@ -86,7 +86,7 @@ internal partial class C_OP_CurlNoiseForceImpl : CParticleFunctionForceImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _WorleyJitterOffset = new(0xC8D644B2C7509CCF);
+    internal static readonly LazySchema _WorleyJitterOffset = new(0xC8D644B2C7509CCF);
     private CPerParticleFloatInputImpl? _WorleyJitterInstance;
 
     public CPerParticleFloatInput WorleyJitter

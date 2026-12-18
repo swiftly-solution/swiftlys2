@@ -17,7 +17,7 @@ internal partial class CMixEffectNameImpl : CMixPropertyBaseImpl, CMixEffectName
 {
     public CMixEffectNameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x4DB97FE6BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x4DB97FE6BBE0341F);
 
     public string DefaultValue
     {

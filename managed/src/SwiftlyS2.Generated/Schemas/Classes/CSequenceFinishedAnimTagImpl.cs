@@ -17,7 +17,7 @@ internal partial class CSequenceFinishedAnimTagImpl : CAnimTagBaseImpl, CSequenc
 {
     public CSequenceFinishedAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0x1B46C5202B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x1B46C5202B4A24CB);
 
     public string SequenceName
     {

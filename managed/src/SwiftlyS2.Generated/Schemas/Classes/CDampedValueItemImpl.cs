@@ -17,7 +17,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
 {
     public CDampedValueItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueTypeOffset = new(0xF436EBF19230252A);
+    internal static readonly LazySchema _ValueTypeOffset = new(0xF436EBF19230252A);
 
     public ref DampedValueType ValueType
     {
@@ -26,7 +26,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             return ref _Handle.AsRef<DampedValueType>(_ValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatParamNameInOffset = new(0xF436EBF10F50863A);
+    internal static readonly LazySchema _FloatParamNameInOffset = new(0xF436EBF10F50863A);
 
     public string FloatParamNameIn
     {
@@ -39,7 +39,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             Schema.SetCUtlString(_Handle, _FloatParamNameInOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatParamNameOutOffset = new(0xF436EBF1E53CECD3);
+    internal static readonly LazySchema _FloatParamNameOutOffset = new(0xF436EBF1E53CECD3);
 
     public string FloatParamNameOut
     {
@@ -52,7 +52,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             Schema.SetCUtlString(_Handle, _FloatParamNameOutOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VectorParamNameInOffset = new(0xF436EBF1193E11F7);
+    internal static readonly LazySchema _VectorParamNameInOffset = new(0xF436EBF1193E11F7);
 
     public string VectorParamNameIn
     {
@@ -65,7 +65,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             Schema.SetCUtlString(_Handle, _VectorParamNameInOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VectorParamNameOutOffset = new(0xF436EBF1C76FCB7C);
+    internal static readonly LazySchema _VectorParamNameOutOffset = new(0xF436EBF1C76FCB7C);
 
     public string VectorParamNameOut
     {
@@ -78,7 +78,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             Schema.SetCUtlString(_Handle, _VectorParamNameOutOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatParamInOffset = new(0xF436EBF184BA1B9D);
+    internal static readonly LazySchema _FloatParamInOffset = new(0xF436EBF184BA1B9D);
     private AnimParamIDImpl? _FloatParamInInstance;
 
     public AnimParamID FloatParamIn
@@ -90,7 +90,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _FloatParamOutOffset = new(0xF436EBF1A79A87A6);
+    internal static readonly LazySchema _FloatParamOutOffset = new(0xF436EBF1A79A87A6);
     private AnimParamIDImpl? _FloatParamOutInstance;
 
     public AnimParamID FloatParamOut
@@ -102,7 +102,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _VectorParamInOffset = new(0xF436EBF11F329800);
+    internal static readonly LazySchema _VectorParamInOffset = new(0xF436EBF11F329800);
     private AnimParamIDImpl? _VectorParamInInstance;
 
     public AnimParamID VectorParamIn
@@ -114,7 +114,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _VectorParamOutOffset = new(0xF436EBF1724238C5);
+    internal static readonly LazySchema _VectorParamOutOffset = new(0xF436EBF1724238C5);
     private AnimParamIDImpl? _VectorParamOutInstance;
 
     public AnimParamID VectorParamOut
@@ -126,7 +126,7 @@ internal partial class CDampedValueItemImpl : SchemaClass, CDampedValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xF436EBF115440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xF436EBF115440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

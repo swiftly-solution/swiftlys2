@@ -17,7 +17,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
 {
     public PulseScriptedSequenceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActorIDOffset = new(0x7C7814728383E163);
+    internal static readonly LazySchema _ActorIDOffset = new(0x7C7814728383E163);
 
     public ref int ActorID
     {
@@ -26,7 +26,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<int>(_ActorIDOffset.Value);
         }
     }
-    private static readonly LazySchema _PreIdleSequenceOffset = new(0x7C781472672B317E);
+    internal static readonly LazySchema _PreIdleSequenceOffset = new(0x7C781472672B317E);
 
     public string PreIdleSequence
     {
@@ -39,7 +39,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             Schema.SetCUtlString(_Handle, _PreIdleSequenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntrySequenceOffset = new(0x7C7814722635E511);
+    internal static readonly LazySchema _EntrySequenceOffset = new(0x7C7814722635E511);
 
     public string EntrySequence
     {
@@ -52,7 +52,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             Schema.SetCUtlString(_Handle, _EntrySequenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x7C78147209FFA3B5);
+    internal static readonly LazySchema _SequenceOffset = new(0x7C78147209FFA3B5);
 
     public string Sequence
     {
@@ -65,7 +65,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             Schema.SetCUtlString(_Handle, _SequenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExitSequenceOffset = new(0x7C7814725F482845);
+    internal static readonly LazySchema _ExitSequenceOffset = new(0x7C7814725F482845);
 
     public string ExitSequence
     {
@@ -78,7 +78,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             Schema.SetCUtlString(_Handle, _ExitSequenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoveToOffset = new(0x7C781472A9282EB9);
+    internal static readonly LazySchema _MoveToOffset = new(0x7C781472A9282EB9);
 
     public ref ScriptedMoveTo_t MoveTo
     {
@@ -87,7 +87,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<ScriptedMoveTo_t>(_MoveToOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveToGaitOffset = new(0x7C7814721217E084);
+    internal static readonly LazySchema _MoveToGaitOffset = new(0x7C7814721217E084);
 
     public ref SharedMovementGait_t MoveToGait
     {
@@ -96,7 +96,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<SharedMovementGait_t>(_MoveToGaitOffset.Value);
         }
     }
-    private static readonly LazySchema _HeldWeaponBehaviorOffset = new(0x7C781472D545A524);
+    internal static readonly LazySchema _HeldWeaponBehaviorOffset = new(0x7C781472D545A524);
 
     public ref ScriptedHeldWeaponBehavior_t HeldWeaponBehavior
     {
@@ -105,7 +105,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<ScriptedHeldWeaponBehavior_t>(_HeldWeaponBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopPreIdleSequenceOffset = new(0x7C7814728649E65F);
+    internal static readonly LazySchema _LoopPreIdleSequenceOffset = new(0x7C7814728649E65F);
 
     public ref bool LoopPreIdleSequence
     {
@@ -114,7 +114,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<bool>(_LoopPreIdleSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopActionSequenceOffset = new(0x7C78147242C7CFA4);
+    internal static readonly LazySchema _LoopActionSequenceOffset = new(0x7C78147242C7CFA4);
 
     public ref bool LoopActionSequence
     {
@@ -123,7 +123,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<bool>(_LoopActionSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopPostIdleSequenceOffset = new(0x7C781472C17036CA);
+    internal static readonly LazySchema _LoopPostIdleSequenceOffset = new(0x7C781472C17036CA);
 
     public ref bool LoopPostIdleSequence
     {
@@ -132,7 +132,7 @@ internal partial class PulseScriptedSequenceData_tImpl : SchemaClass, PulseScrip
             return ref _Handle.AsRef<bool>(_LoopPostIdleSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreLookAtOffset = new(0x7C781472ECC380B5);
+    internal static readonly LazySchema _IgnoreLookAtOffset = new(0x7C781472ECC380B5);
 
     public ref bool IgnoreLookAt
     {

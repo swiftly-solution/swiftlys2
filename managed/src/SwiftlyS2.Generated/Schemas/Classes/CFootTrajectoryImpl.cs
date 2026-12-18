@@ -17,7 +17,7 @@ internal partial class CFootTrajectoryImpl : SchemaClass, CFootTrajectory
 {
     public CFootTrajectoryImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x193297AFFE159136);
+    internal static readonly LazySchema _OffsetOffset = new(0x193297AFFE159136);
 
     public ref Vector Offset
     {
@@ -26,7 +26,7 @@ internal partial class CFootTrajectoryImpl : SchemaClass, CFootTrajectory
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffsetOffset = new(0x193297AFF811C66E);
+    internal static readonly LazySchema _RotationOffsetOffset = new(0x193297AFF811C66E);
 
     public ref float RotationOffset
     {
@@ -35,7 +35,7 @@ internal partial class CFootTrajectoryImpl : SchemaClass, CFootTrajectory
             return ref _Handle.AsRef<float>(_RotationOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ProgressionOffset = new(0x193297AF4C9E1656);
+    internal static readonly LazySchema _ProgressionOffset = new(0x193297AF4C9E1656);
 
     public ref float Progression
     {

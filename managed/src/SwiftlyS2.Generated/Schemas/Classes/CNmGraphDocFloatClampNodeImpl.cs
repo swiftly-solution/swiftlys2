@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatClampNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocFloatClampNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClampRangeOffset = new(0x88954A14FED5C4A1);
+    internal static readonly LazySchema _ClampRangeOffset = new(0x88954A14FED5C4A1);
     private SchemaUntypedField? _ClampRangeInstance;
 
     public SchemaUntypedField ClampRange

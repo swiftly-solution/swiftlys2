@@ -17,7 +17,7 @@ internal partial class CAssetTypeConfigImpl : SchemaClass, CAssetTypeConfig
 {
     public CAssetTypeConfigImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AssetTypesOffset = new(0xECFDE2E06C2AC4F0);
+    internal static readonly LazySchema _AssetTypesOffset = new(0xECFDE2E06C2AC4F0);
 
     public ref CUtlVector<PointerTo<CSimpleAssetTypeInfo>> AssetTypes
     {
@@ -26,7 +26,7 @@ internal partial class CAssetTypeConfigImpl : SchemaClass, CAssetTypeConfig
             return ref _Handle.AsRef<CUtlVector<PointerTo<CSimpleAssetTypeInfo>>>(_AssetTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _SubassetTypesOffset = new(0xECFDE2E023C6C220);
+    internal static readonly LazySchema _SubassetTypesOffset = new(0xECFDE2E023C6C220);
 
     public ref CUtlVector<PointerTo<CSubassetTypeInfo>> SubassetTypes
     {
@@ -35,7 +35,7 @@ internal partial class CAssetTypeConfigImpl : SchemaClass, CAssetTypeConfig
             return ref _Handle.AsRef<CUtlVector<PointerTo<CSubassetTypeInfo>>>(_SubassetTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _AssetWarningsOffset = new(0xECFDE2E07F1FD1EA);
+    internal static readonly LazySchema _AssetWarningsOffset = new(0xECFDE2E07F1FD1EA);
 
     public ref CUtlVector<PointerTo<CAssetWarning>> AssetWarnings
     {

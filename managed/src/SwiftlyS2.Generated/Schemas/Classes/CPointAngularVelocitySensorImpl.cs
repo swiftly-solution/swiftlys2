@@ -17,7 +17,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
 {
     public CPointAngularVelocitySensorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetEntityOffset = new(0x5B09D8F25D042A9);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x5B09D8F25D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
@@ -26,7 +26,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ThresholdOffset = new(0x5B09D8F7872FFEA);
+    internal static readonly LazySchema _ThresholdOffset = new(0x5B09D8F7872FFEA);
 
     public ref float Threshold
     {
@@ -35,7 +35,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<float>(_ThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCompareResultOffset = new(0x5B09D8F696B400D);
+    internal static readonly LazySchema _LastCompareResultOffset = new(0x5B09D8F696B400D);
 
     public ref int LastCompareResult
     {
@@ -44,7 +44,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<int>(_LastCompareResultOffset.Value);
         }
     }
-    private static readonly LazySchema _LastFireResultOffset = new(0x5B09D8FBC50E238);
+    internal static readonly LazySchema _LastFireResultOffset = new(0x5B09D8FBC50E238);
 
     public ref int LastFireResult
     {
@@ -53,7 +53,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<int>(_LastFireResultOffset.Value);
         }
     }
-    private static readonly LazySchema _FireTimeOffset = new(0x5B09D8F873CD172);
+    internal static readonly LazySchema _FireTimeOffset = new(0x5B09D8F873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
@@ -65,7 +65,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return instance;
         }
     }
-    private static readonly LazySchema _FireIntervalOffset = new(0x5B09D8F1B1AA6D2);
+    internal static readonly LazySchema _FireIntervalOffset = new(0x5B09D8F1B1AA6D2);
 
     public ref float FireInterval
     {
@@ -74,7 +74,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<float>(_FireIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAngVelocityOffset = new(0x5B09D8F10D82166);
+    internal static readonly LazySchema _LastAngVelocityOffset = new(0x5B09D8F10D82166);
 
     public ref float LastAngVelocity
     {
@@ -83,7 +83,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<float>(_LastAngVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _LastOrientationOffset = new(0x5B09D8FBB4E87E5);
+    internal static readonly LazySchema _LastOrientationOffset = new(0x5B09D8FBB4E87E5);
 
     public ref QAngle LastOrientation
     {
@@ -92,7 +92,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<QAngle>(_LastOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisOffset = new(0x5B09D8F0AF9CE54);
+    internal static readonly LazySchema _AxisOffset = new(0x5B09D8F0AF9CE54);
 
     public ref Vector Axis
     {
@@ -101,7 +101,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHelperOffset = new(0x5B09D8F7370F54C);
+    internal static readonly LazySchema _UseHelperOffset = new(0x5B09D8F7370F54C);
 
     public ref bool UseHelper
     {
@@ -110,7 +110,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<bool>(_UseHelperOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularVelocityOffset = new(0x5B09D8FA4D9E2BE);
+    internal static readonly LazySchema _AngularVelocityOffset = new(0x5B09D8FA4D9E2BE);
     private SchemaUntypedField? _AngularVelocityInstance;
 
     public SchemaUntypedField AngularVelocity
@@ -122,7 +122,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return instance;
         }
     }
-    private static readonly LazySchema _OnLessThanOffset = new(0x5B09D8FB6AC02FE);
+    internal static readonly LazySchema _OnLessThanOffset = new(0x5B09D8FB6AC02FE);
 
     public ref CEntityIOOutput OnLessThan
     {
@@ -131,7 +131,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLessThanOrEqualToOffset = new(0x5B09D8F28E696D8);
+    internal static readonly LazySchema _OnLessThanOrEqualToOffset = new(0x5B09D8F28E696D8);
 
     public ref CEntityIOOutput OnLessThanOrEqualTo
     {
@@ -140,7 +140,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLessThanOrEqualToOffset.Value);
         }
     }
-    private static readonly LazySchema _OnGreaterThanOffset = new(0x5B09D8F50BD472D);
+    internal static readonly LazySchema _OnGreaterThanOffset = new(0x5B09D8F50BD472D);
 
     public ref CEntityIOOutput OnGreaterThan
     {
@@ -149,7 +149,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOffset.Value);
         }
     }
-    private static readonly LazySchema _OnGreaterThanOrEqualToOffset = new(0x5B09D8F6483CABD);
+    internal static readonly LazySchema _OnGreaterThanOrEqualToOffset = new(0x5B09D8F6483CABD);
 
     public ref CEntityIOOutput OnGreaterThanOrEqualTo
     {
@@ -158,7 +158,7 @@ internal partial class CPointAngularVelocitySensorImpl : CPointEntityImpl, CPoin
             return ref _Handle.AsRef<CEntityIOOutput>(_OnGreaterThanOrEqualToOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEqualToOffset = new(0x5B09D8F87EEC581);
+    internal static readonly LazySchema _OnEqualToOffset = new(0x5B09D8F87EEC581);
 
     public ref CEntityIOOutput OnEqualTo
     {

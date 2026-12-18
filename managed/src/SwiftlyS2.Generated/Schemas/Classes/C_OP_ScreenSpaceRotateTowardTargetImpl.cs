@@ -17,7 +17,7 @@ internal partial class C_OP_ScreenSpaceRotateTowardTargetImpl : CParticleFunctio
 {
     public C_OP_ScreenSpaceRotateTowardTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetPositionOffset = new(0xD66164FC554C563B);
+    internal static readonly LazySchema _TargetPositionOffset = new(0xD66164FC554C563B);
     private CPerParticleVecInputImpl? _TargetPositionInstance;
 
     public CPerParticleVecInput TargetPosition
@@ -29,7 +29,7 @@ internal partial class C_OP_ScreenSpaceRotateTowardTargetImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0xD66164FC1239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0xD66164FC1239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
@@ -41,7 +41,7 @@ internal partial class C_OP_ScreenSpaceRotateTowardTargetImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0xD66164FCFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0xD66164FCFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_ScreenSpaceRotateTowardTargetImpl : CParticleFunctio
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ScreenEdgeAlignmentDistanceOffset = new(0xD66164FCDB3D3EAC);
+    internal static readonly LazySchema _ScreenEdgeAlignmentDistanceOffset = new(0xD66164FCDB3D3EAC);
     private CPerParticleFloatInputImpl? _ScreenEdgeAlignmentDistanceInstance;
 
     public CPerParticleFloatInput ScreenEdgeAlignmentDistance

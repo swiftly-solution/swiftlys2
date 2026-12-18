@@ -17,7 +17,7 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
 {
     public CAnimGraphDebugReplayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimGraphFileNameOffset = new(0x31D5349314D2CC69);
+    internal static readonly LazySchema _AnimGraphFileNameOffset = new(0x31D5349314D2CC69);
 
     public string AnimGraphFileName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
             Schema.SetCUtlString(_Handle, _AnimGraphFileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrameListOffset = new(0x31D5349393EB99F2);
+    internal static readonly LazySchema _FrameListOffset = new(0x31D5349393EB99F2);
 
     public ref CUtlVector<SchemaUntypedField> FrameList
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_FrameListOffset.Value);
         }
     }
-    private static readonly LazySchema _StartIndexOffset = new(0x31D534939F316D25);
+    internal static readonly LazySchema _StartIndexOffset = new(0x31D534939F316D25);
 
     public ref int StartIndex
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
             return ref _Handle.AsRef<int>(_StartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _WriteIndexOffset = new(0x31D53493161871B8);
+    internal static readonly LazySchema _WriteIndexOffset = new(0x31D53493161871B8);
 
     public ref int WriteIndex
     {
@@ -57,7 +57,7 @@ internal partial class CAnimGraphDebugReplayImpl : SchemaClass, CAnimGraphDebugR
             return ref _Handle.AsRef<int>(_WriteIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameCountOffset = new(0x31D53493B0C97215);
+    internal static readonly LazySchema _FrameCountOffset = new(0x31D53493B0C97215);
 
     public ref int FrameCount
     {

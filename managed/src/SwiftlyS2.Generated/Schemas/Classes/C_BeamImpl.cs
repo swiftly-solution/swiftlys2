@@ -17,7 +17,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
 {
     public C_BeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrameRateOffset = new(0x8485EE4074BE5A46);
+    internal static readonly LazySchema _FrameRateOffset = new(0x8485EE4074BE5A46);
 
     public ref float FrameRate
     {
@@ -26,7 +26,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_FrameRateOffset.Value);
         }
     }
-    private static readonly LazySchema _HDRColorScaleOffset = new(0x8485EE40C930B3E8);
+    internal static readonly LazySchema _HDRColorScaleOffset = new(0x8485EE40C930B3E8);
 
     public ref float HDRColorScale
     {
@@ -35,7 +35,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_HDRColorScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FireTimeOffset = new(0x8485EE40873CD172);
+    internal static readonly LazySchema _FireTimeOffset = new(0x8485EE40873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
@@ -47,7 +47,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return instance;
         }
     }
-    private static readonly LazySchema _DamageOffset = new(0x8485EE40DC60E53E);
+    internal static readonly LazySchema _DamageOffset = new(0x8485EE40DC60E53E);
 
     public ref float Damage
     {
@@ -56,7 +56,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _NumBeamEntsOffset = new(0x8485EE40D7D7CDFA);
+    internal static readonly LazySchema _NumBeamEntsOffset = new(0x8485EE40D7D7CDFA);
 
     public ref byte NumBeamEnts
     {
@@ -65,7 +65,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<byte>(_NumBeamEntsOffset.Value);
         }
     }
-    private static readonly LazySchema _QueryHandleHaloOffset = new(0x8485EE404C159A5F);
+    internal static readonly LazySchema _QueryHandleHaloOffset = new(0x8485EE404C159A5F);
 
     public ref int QueryHandleHalo
     {
@@ -74,7 +74,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<int>(_QueryHandleHaloOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMaterialOffset = new(0x8485EE405B164FBF);
+    internal static readonly LazySchema _BaseMaterialOffset = new(0x8485EE405B164FBF);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> BaseMaterial
     {
@@ -83,7 +83,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_BaseMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _HaloIndexOffset = new(0x8485EE40F6B595E1);
+    internal static readonly LazySchema _HaloIndexOffset = new(0x8485EE40F6B595E1);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> HaloIndex
     {
@@ -92,7 +92,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_HaloIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _BeamTypeOffset = new(0x8485EE40E65D2926);
+    internal static readonly LazySchema _BeamTypeOffset = new(0x8485EE40E65D2926);
 
     public ref BeamType_t BeamType
     {
@@ -101,7 +101,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<BeamType_t>(_BeamTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BeamFlagsOffset = new(0x8485EE40BB875091);
+    internal static readonly LazySchema _BeamFlagsOffset = new(0x8485EE40BB875091);
 
     public ref uint BeamFlags
     {
@@ -110,31 +110,31 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<uint>(_BeamFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachEntityOffset = new(0x8485EE406BCDCAD1);
+    internal static readonly LazySchema _AttachEntityOffset = new(0x8485EE406BCDCAD1);
     private SchemaFixedArray<CHandle<C_BaseEntity>>? _AttachEntityInstance;
 
     public ISchemaFixedArray<CHandle<C_BaseEntity>> AttachEntity
     {
         get
         {
-            var instance = _AttachEntityInstance ??= new SchemaFixedArray<CHandle<C_BaseEntity>>(0, 0x8485EE406BCDCAD1, 10, 4, 4);
+            var instance = _AttachEntityInstance ??= new SchemaFixedArray<CHandle<C_BaseEntity>>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _AttachEntityOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AttachIndexOffset = new(0x8485EE40502E5BEC);
+    internal static readonly LazySchema _AttachIndexOffset = new(0x8485EE40502E5BEC);
     private SchemaClassFixedArray<AttachmentHandle_t>? _AttachIndexInstance;
 
     public ISchemaClassFixedArray<AttachmentHandle_t> AttachIndex
     {
         get
         {
-            var instance = _AttachIndexInstance ??= new SchemaClassFixedArray<AttachmentHandle_t>(0, 0x8485EE40502E5BEC, 10, 1, 1);
+            var instance = _AttachIndexInstance ??= new SchemaClassFixedArray<AttachmentHandle_t>(0, 10, 1, 1);
             instance.DangerousSetHandle(_Handle + _AttachIndexOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x8485EE405A6716D3);
+    internal static readonly LazySchema _WidthOffset = new(0x8485EE405A6716D3);
 
     public ref float Width
     {
@@ -143,7 +143,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _EndWidthOffset = new(0x8485EE4031E2A13A);
+    internal static readonly LazySchema _EndWidthOffset = new(0x8485EE4031E2A13A);
 
     public ref float EndWidth
     {
@@ -152,7 +152,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_EndWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeLengthOffset = new(0x8485EE40BDBE91AF);
+    internal static readonly LazySchema _FadeLengthOffset = new(0x8485EE40BDBE91AF);
 
     public ref float FadeLength
     {
@@ -161,7 +161,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_FadeLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _HaloScaleOffset = new(0x8485EE40E01B893B);
+    internal static readonly LazySchema _HaloScaleOffset = new(0x8485EE40E01B893B);
 
     public ref float HaloScale
     {
@@ -170,7 +170,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_HaloScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0x8485EE406B89E71E);
+    internal static readonly LazySchema _AmplitudeOffset = new(0x8485EE406B89E71E);
 
     public ref float Amplitude
     {
@@ -179,7 +179,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFrameOffset = new(0x8485EE40EE6DF5C0);
+    internal static readonly LazySchema _StartFrameOffset = new(0x8485EE40EE6DF5C0);
 
     public ref float StartFrame
     {
@@ -188,7 +188,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_StartFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x8485EE40288671E4);
+    internal static readonly LazySchema _SpeedOffset = new(0x8485EE40288671E4);
 
     public ref float Speed
     {
@@ -197,7 +197,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameOffset = new(0x8485EE40F836C9F4);
+    internal static readonly LazySchema _FrameOffset = new(0x8485EE40F836C9F4);
 
     public ref float Frame
     {
@@ -206,7 +206,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<float>(_FrameOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnedOffOffset = new(0x8485EE40EC469948);
+    internal static readonly LazySchema _TurnedOffOffset = new(0x8485EE40EC469948);
 
     public ref bool TurnedOff
     {
@@ -215,7 +215,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<bool>(_TurnedOffOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPosOffset = new(0x8485EE408DD24760);
+    internal static readonly LazySchema _EndPosOffset = new(0x8485EE408DD24760);
 
     public ref Vector EndPos
     {
@@ -224,7 +224,7 @@ internal partial class C_BeamImpl : C_BaseModelEntityImpl, C_Beam
             return ref _Handle.AsRef<Vector>(_EndPosOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEntityOffset = new(0x8485EE4061070A9F);
+    internal static readonly LazySchema _EndEntityOffset = new(0x8485EE4061070A9F);
 
     public ref CHandle<C_BaseEntity> EndEntity
     {

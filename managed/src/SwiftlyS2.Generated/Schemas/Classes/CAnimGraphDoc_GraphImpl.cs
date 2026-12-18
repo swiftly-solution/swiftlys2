@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_GraphImpl : CAnimGraphDoc_SubGraphImpl, CAn
 {
     public CAnimGraphDoc_GraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsManagerOffset = new(0xF9B2A2724ADC0AB9);
+    internal static readonly LazySchema _SettingsManagerOffset = new(0xF9B2A2724ADC0AB9);
     private SchemaUntypedField? _SettingsManagerInstance;
 
     public SchemaUntypedField SettingsManager
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_GraphImpl : CAnimGraphDoc_SubGraphImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _ClipDataManagerOffset = new(0xF9B2A2720E7C58D2);
+    internal static readonly LazySchema _ClipDataManagerOffset = new(0xF9B2A2720E7C58D2);
     private CAnimGraphDoc_ClipDataManagerImpl? _ClipDataManagerInstance;
 
     public CAnimGraphDoc_ClipDataManager ClipDataManager
@@ -41,7 +41,7 @@ internal partial class CAnimGraphDoc_GraphImpl : CAnimGraphDoc_SubGraphImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0xF9B2A2725D35B6E1);
+    internal static readonly LazySchema _ModelNameOffset = new(0xF9B2A2725D35B6E1);
 
     public string ModelName
     {
@@ -54,7 +54,7 @@ internal partial class CAnimGraphDoc_GraphImpl : CAnimGraphDoc_SubGraphImpl, CAn
             Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PreviewModelNameOffset = new(0xF9B2A272FA4DFF2F);
+    internal static readonly LazySchema _PreviewModelNameOffset = new(0xF9B2A272FA4DFF2F);
 
     public string PreviewModelName
     {

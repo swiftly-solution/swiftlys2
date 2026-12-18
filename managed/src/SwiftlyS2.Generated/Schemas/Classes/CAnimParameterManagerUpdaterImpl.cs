@@ -17,7 +17,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
 {
     public CAnimParameterManagerUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParametersOffset = new(0x2289044E99935479);
+    internal static readonly LazySchema _ParametersOffset = new(0x2289044E99935479);
 
     public ref CUtlVector<SchemaUntypedField> Parameters
     {
@@ -26,7 +26,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParametersOffset.Value);
         }
     }
-    private static readonly LazySchema _IdToIndexMapOffset = new(0x2289044E7B873A5F);
+    internal static readonly LazySchema _IdToIndexMapOffset = new(0x2289044E7B873A5F);
     private SchemaUntypedField? _IdToIndexMapInstance;
 
     public SchemaUntypedField IdToIndexMap
@@ -38,7 +38,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
             return instance;
         }
     }
-    private static readonly LazySchema _NameToIndexMapOffset = new(0x2289044EDA1FC14D);
+    internal static readonly LazySchema _NameToIndexMapOffset = new(0x2289044EDA1FC14D);
     private SchemaUntypedField? _NameToIndexMapInstance;
 
     public SchemaUntypedField NameToIndexMap
@@ -50,7 +50,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
             return instance;
         }
     }
-    private static readonly LazySchema _IndexToHandleOffset = new(0x2289044E3F943600);
+    internal static readonly LazySchema _IndexToHandleOffset = new(0x2289044E3F943600);
 
     public ref CUtlVector<CAnimParamHandle> IndexToHandle
     {
@@ -59,7 +59,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
             return ref _Handle.AsRef<CUtlVector<CAnimParamHandle>>(_IndexToHandleOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoResetParamsOffset = new(0x2289044EA74F889F);
+    internal static readonly LazySchema _AutoResetParamsOffset = new(0x2289044EA74F889F);
 
     public ref CUtlVector<SchemaUntypedField> AutoResetParams
     {
@@ -68,7 +68,7 @@ internal partial class CAnimParameterManagerUpdaterImpl : SchemaClass, CAnimPara
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_AutoResetParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoResetMapOffset = new(0x2289044E024CB2F5);
+    internal static readonly LazySchema _AutoResetMapOffset = new(0x2289044E024CB2F5);
     private SchemaUntypedField? _AutoResetMapInstance;
 
     public SchemaUntypedField AutoResetMap

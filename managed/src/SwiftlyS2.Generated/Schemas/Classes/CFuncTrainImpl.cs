@@ -17,7 +17,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
 {
     public CFuncTrainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentTargetOffset = new(0xAAD8EE8EBD175911);
+    internal static readonly LazySchema _CurrentTargetOffset = new(0xAAD8EE8EBD175911);
 
     public ref CHandle<CBaseEntity> CurrentTarget
     {
@@ -26,7 +26,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivatedOffset = new(0xAAD8EE8E4337A09C);
+    internal static readonly LazySchema _ActivatedOffset = new(0xAAD8EE8E4337A09C);
 
     public ref bool Activated
     {
@@ -35,7 +35,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             return ref _Handle.AsRef<bool>(_ActivatedOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyOffset = new(0xAAD8EE8E430EC2D5);
+    internal static readonly LazySchema _EnemyOffset = new(0xAAD8EE8E430EC2D5);
 
     public ref CHandle<CBaseEntity> Enemy
     {
@@ -44,7 +44,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EnemyOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockDamageOffset = new(0xAAD8EE8EA5348091);
+    internal static readonly LazySchema _BlockDamageOffset = new(0xAAD8EE8EA5348091);
 
     public ref float BlockDamage
     {
@@ -53,7 +53,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             return ref _Handle.AsRef<float>(_BlockDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _NextBlockTimeOffset = new(0xAAD8EE8E82BC1902);
+    internal static readonly LazySchema _NextBlockTimeOffset = new(0xAAD8EE8E82BC1902);
     private GameTime_tImpl? _NextBlockTimeInstance;
 
     public GameTime_t NextBlockTime
@@ -65,7 +65,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             return instance;
         }
     }
-    private static readonly LazySchema _LastTargetOffset = new(0xAAD8EE8ECF22FD34);
+    internal static readonly LazySchema _LastTargetOffset = new(0xAAD8EE8ECF22FD34);
 
     public string LastTarget
     {
@@ -78,7 +78,7 @@ internal partial class CFuncTrainImpl : CBasePlatTrainImpl, CFuncTrain
             Schema.SetString(_Handle, _LastTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xAAD8EE8EC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xAAD8EE8EC631B7EA);
 
     public ref float Speed
     {

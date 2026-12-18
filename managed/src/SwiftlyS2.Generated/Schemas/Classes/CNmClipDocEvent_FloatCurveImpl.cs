@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_FloatCurveImpl : CNmClipDocEventImpl, CNm
 {
     public CNmClipDocEvent_FloatCurveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xCA64E85595066900);
+    internal static readonly LazySchema _IDOffset = new(0xCA64E85595066900);
 
     public string ID
     {
@@ -30,7 +30,7 @@ internal partial class CNmClipDocEvent_FloatCurveImpl : CNmClipDocEventImpl, CNm
             Schema.SetCUtlString(_Handle, _IDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0xCA64E855BFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xCA64E855BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

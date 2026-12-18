@@ -17,7 +17,7 @@ internal partial class PermEntityLumpData_tImpl : SchemaClass, PermEntityLumpDat
 {
     public PermEntityLumpData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x47DA25F14D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x47DA25F14D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class PermEntityLumpData_tImpl : SchemaClass, PermEntityLumpDat
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChildLumpsOffset = new(0x47DA25F1AFDAF56C);
+    internal static readonly LazySchema _ChildLumpsOffset = new(0x47DA25F1AFDAF56C);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>> ChildLumps
     {
@@ -39,7 +39,7 @@ internal partial class PermEntityLumpData_tImpl : SchemaClass, PermEntityLumpDat
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>>>(_ChildLumpsOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityKeyValuesOffset = new(0x47DA25F1DBD62937);
+    internal static readonly LazySchema _EntityKeyValuesOffset = new(0x47DA25F1DBD62937);
 
     public ref CUtlLeanVector<EntityKeyValueData_t, int> EntityKeyValues
     {

@@ -17,7 +17,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
 {
     public CGenericConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlaceAnchorsAtConstraintTransformOffset = new(0x1698284811916E70);
+    internal static readonly LazySchema _PlaceAnchorsAtConstraintTransformOffset = new(0x1698284811916E70);
 
     public ref bool PlaceAnchorsAtConstraintTransform
     {
@@ -26,7 +26,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<bool>(_PlaceAnchorsAtConstraintTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearMotionXOffset = new(0x1698284879962AA2);
+    internal static readonly LazySchema _LinearMotionXOffset = new(0x1698284879962AA2);
 
     public ref JointMotion_t LinearMotionX
     {
@@ -35,7 +35,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_LinearMotionXOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearMotionYOffset = new(0x169828487A962C35);
+    internal static readonly LazySchema _LinearMotionYOffset = new(0x169828487A962C35);
 
     public ref JointMotion_t LinearMotionY
     {
@@ -44,7 +44,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_LinearMotionYOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearMotionZOffset = new(0x169828487796277C);
+    internal static readonly LazySchema _LinearMotionZOffset = new(0x169828487796277C);
 
     public ref JointMotion_t LinearMotionZ
     {
@@ -53,7 +53,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_LinearMotionZOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFrequencyXOffset = new(0x16982848D427BA04);
+    internal static readonly LazySchema _LinearFrequencyXOffset = new(0x16982848D427BA04);
 
     public ref float LinearFrequencyX
     {
@@ -62,7 +62,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearFrequencyXOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFrequencyYOffset = new(0x16982848D527BB97);
+    internal static readonly LazySchema _LinearFrequencyYOffset = new(0x16982848D527BB97);
 
     public ref float LinearFrequencyY
     {
@@ -71,7 +71,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearFrequencyYOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFrequencyZOffset = new(0x16982848D627BD2A);
+    internal static readonly LazySchema _LinearFrequencyZOffset = new(0x16982848D627BD2A);
 
     public ref float LinearFrequencyZ
     {
@@ -80,7 +80,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearFrequencyZOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingRatioXOffset = new(0x16982848075BA1D5);
+    internal static readonly LazySchema _LinearDampingRatioXOffset = new(0x16982848075BA1D5);
 
     public ref float LinearDampingRatioX
     {
@@ -89,7 +89,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearDampingRatioXOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingRatioYOffset = new(0x16982848065BA042);
+    internal static readonly LazySchema _LinearDampingRatioYOffset = new(0x16982848065BA042);
 
     public ref float LinearDampingRatioY
     {
@@ -98,7 +98,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearDampingRatioYOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingRatioZOffset = new(0x16982848055B9EAF);
+    internal static readonly LazySchema _LinearDampingRatioZOffset = new(0x16982848055B9EAF);
 
     public ref float LinearDampingRatioZ
     {
@@ -107,7 +107,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_LinearDampingRatioZOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLinearImpulseXOffset = new(0x16982848DA6330BF);
+    internal static readonly LazySchema _MaxLinearImpulseXOffset = new(0x16982848DA6330BF);
 
     public ref float MaxLinearImpulseX
     {
@@ -116,7 +116,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxLinearImpulseXOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLinearImpulseYOffset = new(0x16982848D9632F2C);
+    internal static readonly LazySchema _MaxLinearImpulseYOffset = new(0x16982848D9632F2C);
 
     public ref float MaxLinearImpulseY
     {
@@ -125,7 +125,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxLinearImpulseYOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLinearImpulseZOffset = new(0x16982848DC6333E5);
+    internal static readonly LazySchema _MaxLinearImpulseZOffset = new(0x16982848DC6333E5);
 
     public ref float MaxLinearImpulseZ
     {
@@ -134,7 +134,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxLinearImpulseZOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeXOffset = new(0x16982848D1BE25CB);
+    internal static readonly LazySchema _BreakAfterTimeXOffset = new(0x16982848D1BE25CB);
 
     public ref float BreakAfterTimeX
     {
@@ -143,7 +143,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeXOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeYOffset = new(0x16982848D0BE2438);
+    internal static readonly LazySchema _BreakAfterTimeYOffset = new(0x16982848D0BE2438);
 
     public ref float BreakAfterTimeY
     {
@@ -152,7 +152,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeYOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeZOffset = new(0x16982848D3BE28F1);
+    internal static readonly LazySchema _BreakAfterTimeZOffset = new(0x16982848D3BE28F1);
 
     public ref float BreakAfterTimeZ
     {
@@ -161,7 +161,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeZOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeStartTimeXOffset = new(0x169828480B0683A6);
+    internal static readonly LazySchema _BreakAfterTimeStartTimeXOffset = new(0x169828480B0683A6);
     private GameTime_tImpl? _BreakAfterTimeStartTimeXInstance;
 
     public GameTime_t BreakAfterTimeStartTimeX
@@ -173,7 +173,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _BreakAfterTimeStartTimeYOffset = new(0x169828480C068539);
+    internal static readonly LazySchema _BreakAfterTimeStartTimeYOffset = new(0x169828480C068539);
     private GameTime_tImpl? _BreakAfterTimeStartTimeYInstance;
 
     public GameTime_t BreakAfterTimeStartTimeY
@@ -185,7 +185,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _BreakAfterTimeStartTimeZOffset = new(0x1698284809068080);
+    internal static readonly LazySchema _BreakAfterTimeStartTimeZOffset = new(0x1698284809068080);
     private GameTime_tImpl? _BreakAfterTimeStartTimeZInstance;
 
     public GameTime_t BreakAfterTimeStartTimeZ
@@ -197,7 +197,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _BreakAfterTimeThresholdXOffset = new(0x16982848EA81B5D4);
+    internal static readonly LazySchema _BreakAfterTimeThresholdXOffset = new(0x16982848EA81B5D4);
 
     public ref float BreakAfterTimeThresholdX
     {
@@ -206,7 +206,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeThresholdXOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeThresholdYOffset = new(0x16982848EB81B767);
+    internal static readonly LazySchema _BreakAfterTimeThresholdYOffset = new(0x16982848EB81B767);
 
     public ref float BreakAfterTimeThresholdY
     {
@@ -215,7 +215,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeThresholdYOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakAfterTimeThresholdZOffset = new(0x16982848EC81B8FA);
+    internal static readonly LazySchema _BreakAfterTimeThresholdZOffset = new(0x16982848EC81B8FA);
 
     public ref float BreakAfterTimeThresholdZ
     {
@@ -224,7 +224,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_BreakAfterTimeThresholdZOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceXOffset = new(0x1698284842CA87EB);
+    internal static readonly LazySchema _NotifyForceXOffset = new(0x1698284842CA87EB);
 
     public ref float NotifyForceX
     {
@@ -233,7 +233,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceXOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceYOffset = new(0x1698284841CA8658);
+    internal static readonly LazySchema _NotifyForceYOffset = new(0x1698284841CA8658);
 
     public ref float NotifyForceY
     {
@@ -242,7 +242,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceYOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceZOffset = new(0x1698284844CA8B11);
+    internal static readonly LazySchema _NotifyForceZOffset = new(0x1698284844CA8B11);
 
     public ref float NotifyForceZ
     {
@@ -251,7 +251,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceZOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceMinTimeXOffset = new(0x169828482CB94C2E);
+    internal static readonly LazySchema _NotifyForceMinTimeXOffset = new(0x169828482CB94C2E);
 
     public ref float NotifyForceMinTimeX
     {
@@ -260,7 +260,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceMinTimeXOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceMinTimeYOffset = new(0x169828482DB94DC1);
+    internal static readonly LazySchema _NotifyForceMinTimeYOffset = new(0x169828482DB94DC1);
 
     public ref float NotifyForceMinTimeY
     {
@@ -269,7 +269,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceMinTimeYOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceMinTimeZOffset = new(0x169828482AB94908);
+    internal static readonly LazySchema _NotifyForceMinTimeZOffset = new(0x169828482AB94908);
 
     public ref float NotifyForceMinTimeZ
     {
@@ -278,7 +278,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_NotifyForceMinTimeZOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceLastTimeXOffset = new(0x169828485B7371B4);
+    internal static readonly LazySchema _NotifyForceLastTimeXOffset = new(0x169828485B7371B4);
     private GameTime_tImpl? _NotifyForceLastTimeXInstance;
 
     public GameTime_t NotifyForceLastTimeX
@@ -290,7 +290,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _NotifyForceLastTimeYOffset = new(0x169828485C737347);
+    internal static readonly LazySchema _NotifyForceLastTimeYOffset = new(0x169828485C737347);
     private GameTime_tImpl? _NotifyForceLastTimeYInstance;
 
     public GameTime_t NotifyForceLastTimeY
@@ -302,7 +302,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _NotifyForceLastTimeZOffset = new(0x169828485D7374DA);
+    internal static readonly LazySchema _NotifyForceLastTimeZOffset = new(0x169828485D7374DA);
     private GameTime_tImpl? _NotifyForceLastTimeZInstance;
 
     public GameTime_t NotifyForceLastTimeZ
@@ -314,7 +314,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return instance;
         }
     }
-    private static readonly LazySchema _AxisNotifiedXOffset = new(0x169828483F5088F4);
+    internal static readonly LazySchema _AxisNotifiedXOffset = new(0x169828483F5088F4);
 
     public ref bool AxisNotifiedX
     {
@@ -323,7 +323,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<bool>(_AxisNotifiedXOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisNotifiedYOffset = new(0x1698284840508A87);
+    internal static readonly LazySchema _AxisNotifiedYOffset = new(0x1698284840508A87);
 
     public ref bool AxisNotifiedY
     {
@@ -332,7 +332,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<bool>(_AxisNotifiedYOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisNotifiedZOffset = new(0x1698284841508C1A);
+    internal static readonly LazySchema _AxisNotifiedZOffset = new(0x1698284841508C1A);
 
     public ref bool AxisNotifiedZ
     {
@@ -341,7 +341,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<bool>(_AxisNotifiedZOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularMotionXOffset = new(0x16982848F5DC3335);
+    internal static readonly LazySchema _AngularMotionXOffset = new(0x16982848F5DC3335);
 
     public ref JointMotion_t AngularMotionX
     {
@@ -350,7 +350,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_AngularMotionXOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularMotionYOffset = new(0x16982848F4DC31A2);
+    internal static readonly LazySchema _AngularMotionYOffset = new(0x16982848F4DC31A2);
 
     public ref JointMotion_t AngularMotionY
     {
@@ -359,7 +359,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_AngularMotionYOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularMotionZOffset = new(0x16982848F3DC300F);
+    internal static readonly LazySchema _AngularMotionZOffset = new(0x16982848F3DC300F);
 
     public ref JointMotion_t AngularMotionZ
     {
@@ -368,7 +368,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<JointMotion_t>(_AngularMotionZOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularFrequencyXOffset = new(0x1698284874F93B19);
+    internal static readonly LazySchema _AngularFrequencyXOffset = new(0x1698284874F93B19);
 
     public ref float AngularFrequencyX
     {
@@ -377,7 +377,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularFrequencyXOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularFrequencyYOffset = new(0x1698284873F93986);
+    internal static readonly LazySchema _AngularFrequencyYOffset = new(0x1698284873F93986);
 
     public ref float AngularFrequencyY
     {
@@ -386,7 +386,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularFrequencyYOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularFrequencyZOffset = new(0x1698284872F937F3);
+    internal static readonly LazySchema _AngularFrequencyZOffset = new(0x1698284872F937F3);
 
     public ref float AngularFrequencyZ
     {
@@ -395,7 +395,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularFrequencyZOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingRatioXOffset = new(0x169828486B71C0CE);
+    internal static readonly LazySchema _AngularDampingRatioXOffset = new(0x169828486B71C0CE);
 
     public ref float AngularDampingRatioX
     {
@@ -404,7 +404,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularDampingRatioXOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingRatioYOffset = new(0x169828486C71C261);
+    internal static readonly LazySchema _AngularDampingRatioYOffset = new(0x169828486C71C261);
 
     public ref float AngularDampingRatioY
     {
@@ -413,7 +413,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularDampingRatioYOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingRatioZOffset = new(0x169828486971BDA8);
+    internal static readonly LazySchema _AngularDampingRatioZOffset = new(0x169828486971BDA8);
 
     public ref float AngularDampingRatioZ
     {
@@ -422,7 +422,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_AngularDampingRatioZOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularImpulseXOffset = new(0x169828489B259BC6);
+    internal static readonly LazySchema _MaxAngularImpulseXOffset = new(0x169828489B259BC6);
 
     public ref float MaxAngularImpulseX
     {
@@ -431,7 +431,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxAngularImpulseXOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularImpulseYOffset = new(0x169828489C259D59);
+    internal static readonly LazySchema _MaxAngularImpulseYOffset = new(0x169828489C259D59);
 
     public ref float MaxAngularImpulseY
     {
@@ -440,7 +440,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxAngularImpulseYOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularImpulseZOffset = new(0x16982848992598A0);
+    internal static readonly LazySchema _MaxAngularImpulseZOffset = new(0x16982848992598A0);
 
     public ref float MaxAngularImpulseZ
     {
@@ -449,7 +449,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<float>(_MaxAngularImpulseZOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceReachedXOffset = new(0x169828486707AE55);
+    internal static readonly LazySchema _NotifyForceReachedXOffset = new(0x169828486707AE55);
 
     public ref CEntityIOOutput NotifyForceReachedX
     {
@@ -458,7 +458,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<CEntityIOOutput>(_NotifyForceReachedXOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceReachedYOffset = new(0x169828486607ACC2);
+    internal static readonly LazySchema _NotifyForceReachedYOffset = new(0x169828486607ACC2);
 
     public ref CEntityIOOutput NotifyForceReachedY
     {
@@ -467,7 +467,7 @@ internal partial class CGenericConstraintImpl : CPhysConstraintImpl, CGenericCon
             return ref _Handle.AsRef<CEntityIOOutput>(_NotifyForceReachedYOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyForceReachedZOffset = new(0x169828486507AB2F);
+    internal static readonly LazySchema _NotifyForceReachedZOffset = new(0x169828486507AB2F);
 
     public ref CEntityIOOutput NotifyForceReachedZ
     {

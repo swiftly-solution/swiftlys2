@@ -17,7 +17,7 @@ internal partial class CMixDualCompressorImpl : CMixPropertyBaseImpl, CMixDualCo
 {
     public CMixDualCompressorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x5887B9675A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x5887B9675A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixDualCompressorImpl : CMixPropertyBaseImpl, CMixDualCo
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _DescOffset = new(0x5887B96727917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x5887B96727917BC0);
     private VMixDualCompressorDesc_tImpl? _DescInstance;
 
     public VMixDualCompressorDesc_t Desc

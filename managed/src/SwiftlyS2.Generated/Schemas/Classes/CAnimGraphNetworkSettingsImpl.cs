@@ -17,7 +17,7 @@ internal partial class CAnimGraphNetworkSettingsImpl : CAnimGraphSettingsGroupIm
 {
     public CAnimGraphNetworkSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NetworkingEnabledOffset = new(0xAF5ADE2491EF35E0);
+    internal static readonly LazySchema _NetworkingEnabledOffset = new(0xAF5ADE2491EF35E0);
 
     public ref bool NetworkingEnabled
     {

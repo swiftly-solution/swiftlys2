@@ -17,7 +17,7 @@ internal partial class CNmSyncEventIndexConditionNode__CDefinitionImpl : CNmBool
 {
     public CNmSyncEventIndexConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x343CD5DB63F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x343CD5DB63F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmSyncEventIndexConditionNode__CDefinitionImpl : CNmBool
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerModeOffset = new(0x343CD5DB0431A60C);
+    internal static readonly LazySchema _TriggerModeOffset = new(0x343CD5DB0431A60C);
 
     public ref CNmSyncEventIndexConditionNode__TriggerMode_t TriggerMode
     {
@@ -35,7 +35,7 @@ internal partial class CNmSyncEventIndexConditionNode__CDefinitionImpl : CNmBool
             return ref _Handle.AsRef<CNmSyncEventIndexConditionNode__TriggerMode_t>(_TriggerModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncEventIdxOffset = new(0x343CD5DBC84F66C9);
+    internal static readonly LazySchema _SyncEventIdxOffset = new(0x343CD5DBC84F66C9);
 
     public ref int SyncEventIdx
     {

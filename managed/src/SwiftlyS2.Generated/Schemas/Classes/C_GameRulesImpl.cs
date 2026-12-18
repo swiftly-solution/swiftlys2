@@ -17,7 +17,7 @@ internal partial class C_GameRulesImpl : SchemaClass, C_GameRules
 {
     public C_GameRulesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x9AEF0738F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x9AEF0738F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class C_GameRulesImpl : SchemaClass, C_GameRules
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalPausedTicksOffset = new(0x9AEF073823281397);
+    internal static readonly LazySchema _TotalPausedTicksOffset = new(0x9AEF073823281397);
 
     public ref int TotalPausedTicks
     {
@@ -35,7 +35,7 @@ internal partial class C_GameRulesImpl : SchemaClass, C_GameRules
             return ref _Handle.AsRef<int>(_TotalPausedTicksOffset.Value);
         }
     }
-    private static readonly LazySchema _PauseStartTickOffset = new(0x9AEF0738E64EC54A);
+    internal static readonly LazySchema _PauseStartTickOffset = new(0x9AEF0738E64EC54A);
 
     public ref int PauseStartTick
     {
@@ -44,7 +44,7 @@ internal partial class C_GameRulesImpl : SchemaClass, C_GameRules
             return ref _Handle.AsRef<int>(_PauseStartTickOffset.Value);
         }
     }
-    private static readonly LazySchema _GamePausedOffset = new(0x9AEF0738582909A9);
+    internal static readonly LazySchema _GamePausedOffset = new(0x9AEF0738582909A9);
 
     public ref bool GamePaused
     {

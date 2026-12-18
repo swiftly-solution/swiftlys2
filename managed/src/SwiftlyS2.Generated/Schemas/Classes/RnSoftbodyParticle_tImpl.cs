@@ -17,7 +17,7 @@ internal partial class RnSoftbodyParticle_tImpl : SchemaClass, RnSoftbodyParticl
 {
     public RnSoftbodyParticle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MassInvOffset = new(0xFC49E2986218E3D2);
+    internal static readonly LazySchema _MassInvOffset = new(0xFC49E2986218E3D2);
 
     public ref float MassInv
     {

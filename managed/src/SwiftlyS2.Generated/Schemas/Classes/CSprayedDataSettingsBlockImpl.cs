@@ -17,7 +17,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
 {
     public CSprayedDataSettingsBlockImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDensityOffset = new(0xA8EE0C104EC7C6A7);
+    internal static readonly LazySchema _MinDensityOffset = new(0xA8EE0C104EC7C6A7);
 
     public ref float MinDensity
     {
@@ -26,7 +26,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_MinDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDensityOffset = new(0xA8EE0C105F134A79);
+    internal static readonly LazySchema _MaxDensityOffset = new(0xA8EE0C105F134A79);
 
     public ref float MaxDensity
     {
@@ -35,7 +35,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_MaxDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _MinScaleOffset = new(0xA8EE0C10D125D67D);
+    internal static readonly LazySchema _MinScaleOffset = new(0xA8EE0C10D125D67D);
 
     public ref float MinScale
     {
@@ -44,7 +44,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_MinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxScaleOffset = new(0xA8EE0C10FF4EC8E7);
+    internal static readonly LazySchema _MaxScaleOffset = new(0xA8EE0C10FF4EC8E7);
 
     public ref float MaxScale
     {
@@ -53,7 +53,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_MaxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinAngleOffset = new(0xA8EE0C108BD4DC62);
+    internal static readonly LazySchema _MinAngleOffset = new(0xA8EE0C108BD4DC62);
 
     public ref QAngle MinAngle
     {
@@ -62,7 +62,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<QAngle>(_MinAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleOffset = new(0xA8EE0C10B168C600);
+    internal static readonly LazySchema _MaxAngleOffset = new(0xA8EE0C10B168C600);
 
     public ref QAngle MaxAngle
     {
@@ -71,7 +71,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<QAngle>(_MaxAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinColorOffset = new(0xA8EE0C10297B4222);
+    internal static readonly LazySchema _MinColorOffset = new(0xA8EE0C10297B4222);
 
     public ref Vector MinColor
     {
@@ -80,7 +80,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<Vector>(_MinColorOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxColorOffset = new(0xA8EE0C1010588090);
+    internal static readonly LazySchema _MaxColorOffset = new(0xA8EE0C1010588090);
 
     public ref Vector MaxColor
     {
@@ -89,7 +89,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<Vector>(_MaxColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SpacingMulOffset = new(0xA8EE0C10957BD84A);
+    internal static readonly LazySchema _SpacingMulOffset = new(0xA8EE0C10957BD84A);
 
     public ref float SpacingMul
     {
@@ -98,7 +98,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_SpacingMulOffset.Value);
         }
     }
-    private static readonly LazySchema _SlopeThresholdOffset = new(0xA8EE0C1027A61D09);
+    internal static readonly LazySchema _SlopeThresholdOffset = new(0xA8EE0C1027A61D09);
 
     public ref float SlopeThreshold
     {
@@ -107,7 +107,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_SlopeThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterDirectionOffset = new(0xA8EE0C108DC13178);
+    internal static readonly LazySchema _MasterDirectionOffset = new(0xA8EE0C108DC13178);
 
     public ref Vector MasterDirection
     {
@@ -116,7 +116,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<Vector>(_MasterDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterDirectionInfluenceOffset = new(0xA8EE0C10FB517BFD);
+    internal static readonly LazySchema _MasterDirectionInfluenceOffset = new(0xA8EE0C10FB517BFD);
 
     public ref float MasterDirectionInfluence
     {
@@ -125,7 +125,7 @@ internal partial class CSprayedDataSettingsBlockImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<float>(_MasterDirectionInfluenceOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xA8EE0C106154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xA8EE0C106154EB7E);
 
     public ref bool Enabled
     {

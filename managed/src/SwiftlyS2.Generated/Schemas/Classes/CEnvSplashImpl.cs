@@ -17,7 +17,7 @@ internal partial class CEnvSplashImpl : CPointEntityImpl, CEnvSplash
 {
     public CEnvSplashImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x7DD98956B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x7DD98956B731A42F);
 
     public ref float Scale
     {

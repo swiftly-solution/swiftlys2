@@ -17,7 +17,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
 {
     public C_OP_MovementPlaceOnGroundImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x53323DE97F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x53323DE97F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
@@ -29,7 +29,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x53323DE9543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x53323DE9543C3798);
 
     public ref float MaxTraceLength
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ToleranceOffset = new(0x53323DE98C29728E);
+    internal static readonly LazySchema _ToleranceOffset = new(0x53323DE98C29728E);
 
     public ref float Tolerance
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceDirOffset = new(0x53323DE9B3F09745);
+    internal static readonly LazySchema _TraceDirOffset = new(0x53323DE9B3F09745);
     private CPerParticleVecInputImpl? _TraceDirInstance;
 
     public CPerParticleVecInput TraceDir
@@ -59,7 +59,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _TraceOffsetOffset = new(0x53323DE97EF6C397);
+    internal static readonly LazySchema _TraceOffsetOffset = new(0x53323DE97EF6C397);
 
     public ref float TraceOffset
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_TraceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpRateOffset = new(0x53323DE938B06C64);
+    internal static readonly LazySchema _LerpRateOffset = new(0x53323DE938B06C64);
 
     public ref float LerpRate
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_LerpRateOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x53323DE9D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x53323DE9D58A3195);
 
     public string CollisionGroupName
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x53323DE9BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x53323DE9BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -99,7 +99,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _RefCP1Offset = new(0x53323DE97D2F03D4);
+    internal static readonly LazySchema _RefCP1Offset = new(0x53323DE97D2F03D4);
 
     public ref int RefCP1
     {
@@ -108,7 +108,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_RefCP1Offset.Value);
         }
     }
-    private static readonly LazySchema _RefCP2Offset = new(0x53323DE9802F088D);
+    internal static readonly LazySchema _RefCP2Offset = new(0x53323DE9802F088D);
 
     public ref int RefCP2
     {
@@ -117,7 +117,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_RefCP2Offset.Value);
         }
     }
-    private static readonly LazySchema _LerpCPOffset = new(0x53323DE9D251F4EF);
+    internal static readonly LazySchema _LerpCPOffset = new(0x53323DE9D251F4EF);
 
     public ref int LerpCP
     {
@@ -126,7 +126,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_LerpCPOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceMissBehaviorOffset = new(0x53323DE91F2C7BCC);
+    internal static readonly LazySchema _TraceMissBehaviorOffset = new(0x53323DE91F2C7BCC);
 
     public ref ParticleTraceMissBehavior_t TraceMissBehavior
     {
@@ -135,7 +135,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<ParticleTraceMissBehavior_t>(_TraceMissBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeShotHullOffset = new(0x53323DE9C9640390);
+    internal static readonly LazySchema _IncludeShotHullOffset = new(0x53323DE9C9640390);
 
     public ref bool IncludeShotHull
     {
@@ -144,7 +144,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<bool>(_IncludeShotHullOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0x53323DE9EB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0x53323DE9EB8D4646);
 
     public ref bool IncludeWater
     {
@@ -153,7 +153,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<bool>(_IncludeWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0x53323DE9542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0x53323DE9542722AC);
 
     public ref bool SetNormal
     {
@@ -162,7 +162,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffsetOffset = new(0x53323DE9AB39558E);
+    internal static readonly LazySchema _ScaleOffsetOffset = new(0x53323DE9AB39558E);
 
     public ref bool ScaleOffset
     {
@@ -171,7 +171,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<bool>(_ScaleOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _PreserveOffsetCPOffset = new(0x53323DE958AC51C1);
+    internal static readonly LazySchema _PreserveOffsetCPOffset = new(0x53323DE958AC51C1);
 
     public ref int PreserveOffsetCP
     {
@@ -180,7 +180,7 @@ internal partial class C_OP_MovementPlaceOnGroundImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_PreserveOffsetCPOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreCPOffset = new(0x53323DE9F0DDC7AC);
+    internal static readonly LazySchema _IgnoreCPOffset = new(0x53323DE9F0DDC7AC);
 
     public ref int IgnoreCP
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_ListenForEntityOutput__CursorState_tIm
 {
     public CPulseCell_Outflow_ListenForEntityOutput__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0xC31517AD2F3BEB7A);
+    internal static readonly LazySchema _EntityOffset = new(0xC31517AD2F3BEB7A);
 
     public ref CHandle<CBaseEntity> Entity
     {

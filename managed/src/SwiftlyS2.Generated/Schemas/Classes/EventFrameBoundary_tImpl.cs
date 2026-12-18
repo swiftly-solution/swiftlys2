@@ -17,7 +17,7 @@ internal partial class EventFrameBoundary_tImpl : SchemaClass, EventFrameBoundar
 {
     public EventFrameBoundary_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrameTimeOffset = new(0xDFF6C21659DF875);
+    internal static readonly LazySchema _FrameTimeOffset = new(0xDFF6C21659DF875);
 
     public ref float FrameTime
     {

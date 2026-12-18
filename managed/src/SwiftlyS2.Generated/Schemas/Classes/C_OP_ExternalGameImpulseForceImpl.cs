@@ -17,7 +17,7 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
 {
     public C_OP_ExternalGameImpulseForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceScaleOffset = new(0x9579EDD64817F390);
+    internal static readonly LazySchema _ForceScaleOffset = new(0x9579EDD64817F390);
     private CPerParticleFloatInputImpl? _ForceScaleInstance;
 
     public CPerParticleFloatInput ForceScale
@@ -29,7 +29,7 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
             return instance;
         }
     }
-    private static readonly LazySchema _RopesOffset = new(0x9579EDD63A651EDA);
+    internal static readonly LazySchema _RopesOffset = new(0x9579EDD63A651EDA);
 
     public ref bool Ropes
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
             return ref _Handle.AsRef<bool>(_RopesOffset.Value);
         }
     }
-    private static readonly LazySchema _RopesZOnlyOffset = new(0x9579EDD686709BB2);
+    internal static readonly LazySchema _RopesZOnlyOffset = new(0x9579EDD686709BB2);
 
     public ref bool RopesZOnly
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
             return ref _Handle.AsRef<bool>(_RopesZOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplosionsOffset = new(0x9579EDD64CD39BC9);
+    internal static readonly LazySchema _ExplosionsOffset = new(0x9579EDD64CD39BC9);
 
     public ref bool Explosions
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_ExternalGameImpulseForceImpl : CParticleFunctionForc
             return ref _Handle.AsRef<bool>(_ExplosionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticlesOffset = new(0x9579EDD6B287A104);
+    internal static readonly LazySchema _ParticlesOffset = new(0x9579EDD6B287A104);
 
     public ref bool Particles
     {

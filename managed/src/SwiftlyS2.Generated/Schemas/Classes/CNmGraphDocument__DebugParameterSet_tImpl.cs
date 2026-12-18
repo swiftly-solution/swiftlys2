@@ -17,7 +17,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
 {
     public CNmGraphDocument__DebugParameterSet_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xAF145ED995066900);
+    internal static readonly LazySchema _IDOffset = new(0xAF145ED995066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoolValuesOffset = new(0xAF145ED957C27AE3);
+    internal static readonly LazySchema _BoolValuesOffset = new(0xAF145ED957C27AE3);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> BoolValues
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_BoolValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatValuesOffset = new(0xAF145ED925D898FB);
+    internal static readonly LazySchema _FloatValuesOffset = new(0xAF145ED925D898FB);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> FloatValues
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_FloatValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _IDValuesOffset = new(0xAF145ED906EC5C66);
+    internal static readonly LazySchema _IDValuesOffset = new(0xAF145ED906EC5C66);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> IDValues
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_IDValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorValuesOffset = new(0xAF145ED91FBF8A28);
+    internal static readonly LazySchema _VectorValuesOffset = new(0xAF145ED91FBF8A28);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> VectorValues
     {
@@ -62,7 +62,7 @@ internal partial class CNmGraphDocument__DebugParameterSet_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_VectorValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetValuesOffset = new(0xAF145ED9913AEBFE);
+    internal static readonly LazySchema _TargetValuesOffset = new(0xAF145ED9913AEBFE);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> TargetValues
     {

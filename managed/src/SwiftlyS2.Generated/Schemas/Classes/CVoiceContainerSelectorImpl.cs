@@ -17,7 +17,7 @@ internal partial class CVoiceContainerSelectorImpl : CVoiceContainerBaseImpl, CV
 {
     public CVoiceContainerSelectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModeOffset = new(0xF16C473A90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0xF16C473A90FD5BB2);
 
     public ref PlayBackMode_t Mode
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerSelectorImpl : CVoiceContainerBaseImpl, CV
             return ref _Handle.AsRef<PlayBackMode_t>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundsToPlayOffset = new(0xF16C473ADCB5F70E);
+    internal static readonly LazySchema _SoundsToPlayOffset = new(0xF16C473ADCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
@@ -38,7 +38,7 @@ internal partial class CVoiceContainerSelectorImpl : CVoiceContainerBaseImpl, CV
             return instance;
         }
     }
-    private static readonly LazySchema _ProbabilityWeightsOffset = new(0xF16C473A6DABFC99);
+    internal static readonly LazySchema _ProbabilityWeightsOffset = new(0xF16C473A6DABFC99);
 
     public ref CUtlVector<float> ProbabilityWeights
     {

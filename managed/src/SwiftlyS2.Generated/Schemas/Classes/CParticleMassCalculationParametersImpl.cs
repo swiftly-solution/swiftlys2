@@ -17,7 +17,7 @@ internal partial class CParticleMassCalculationParametersImpl : SchemaClass, CPa
 {
     public CParticleMassCalculationParametersImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MassModeOffset = new(0xAA3341F9D5B6E412);
+    internal static readonly LazySchema _MassModeOffset = new(0xAA3341F9D5B6E412);
 
     public ref ParticleMassMode_t MassMode
     {
@@ -26,7 +26,7 @@ internal partial class CParticleMassCalculationParametersImpl : SchemaClass, CPa
             return ref _Handle.AsRef<ParticleMassMode_t>(_MassModeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xAA3341F95ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xAA3341F95ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
@@ -38,7 +38,7 @@ internal partial class CParticleMassCalculationParametersImpl : SchemaClass, CPa
             return instance;
         }
     }
-    private static readonly LazySchema _NominalRadiusOffset = new(0xAA3341F9B6692A73);
+    internal static readonly LazySchema _NominalRadiusOffset = new(0xAA3341F9B6692A73);
     private CPerParticleFloatInputImpl? _NominalRadiusInstance;
 
     public CPerParticleFloatInput NominalRadius
@@ -50,7 +50,7 @@ internal partial class CParticleMassCalculationParametersImpl : SchemaClass, CPa
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xAA3341F9B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xAA3341F9B731A42F);
     private CPerParticleFloatInputImpl? _ScaleInstance;
 
     public CPerParticleFloatInput Scale

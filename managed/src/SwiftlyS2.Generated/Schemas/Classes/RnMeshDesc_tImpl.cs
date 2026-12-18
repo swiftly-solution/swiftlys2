@@ -17,7 +17,7 @@ internal partial class RnMeshDesc_tImpl : RnShapeDesc_tImpl, RnMeshDesc_t
 {
     public RnMeshDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MeshOffset = new(0xB236F002DEAFA33C);
+    internal static readonly LazySchema _MeshOffset = new(0xB236F002DEAFA33C);
     private RnMesh_tImpl? _MeshInstance;
 
     public RnMesh_t Mesh

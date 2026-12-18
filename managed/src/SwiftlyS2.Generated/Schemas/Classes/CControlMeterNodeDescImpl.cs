@@ -17,7 +17,7 @@ internal partial class CControlMeterNodeDescImpl : CVControlNodeBaseDescImpl, CC
 {
     public CControlMeterNodeDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsSubgraphOffset = new(0xAED1C831D74FF007);
+    internal static readonly LazySchema _IsSubgraphOffset = new(0xAED1C831D74FF007);
 
     public ref bool IsSubgraph
     {

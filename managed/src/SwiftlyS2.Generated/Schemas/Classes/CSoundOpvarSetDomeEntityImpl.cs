@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
 {
     public CSoundOpvarSetDomeEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ArDirectionsOffset = new(0xBFBF1D05990FF4A4);
+    internal static readonly LazySchema _ArDirectionsOffset = new(0xBFBF1D05990FF4A4);
 
     public ref CUtlVector<Vector> ArDirections
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<Vector>>(_ArDirectionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ArOpennessOffset = new(0xBFBF1D05F8239549);
+    internal static readonly LazySchema _ArOpennessOffset = new(0xBFBF1D05F8239549);
 
     public ref CUtlVector<float> ArOpenness
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<float>>(_ArOpennessOffset.Value);
         }
     }
-    private static readonly LazySchema _ArNeighborsOffset = new(0xBFBF1D05F3E3EDC9);
+    internal static readonly LazySchema _ArNeighborsOffset = new(0xBFBF1D05F3E3EDC9);
 
     public ref CUtlVector<int> ArNeighbors
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<int>>(_ArNeighborsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentIndexOffset = new(0xBFBF1D05AB513352);
+    internal static readonly LazySchema _CurrentIndexOffset = new(0xBFBF1D05AB513352);
 
     public ref int CurrentIndex
     {
@@ -53,7 +53,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_CurrentIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ArClusterParentOffset = new(0xBFBF1D05E40A2D94);
+    internal static readonly LazySchema _ArClusterParentOffset = new(0xBFBF1D05E40A2D94);
 
     public ref CUtlVector<int> ArClusterParent
     {
@@ -62,7 +62,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<int>>(_ArClusterParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ArClusterSizeOffset = new(0xBFBF1D050C93B5B5);
+    internal static readonly LazySchema _ArClusterSizeOffset = new(0xBFBF1D050C93B5B5);
 
     public ref CUtlVector<int> ArClusterSize
     {
@@ -71,7 +71,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<int>>(_ArClusterSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ArClusterWeightOffset = new(0xBFBF1D05BB4D328C);
+    internal static readonly LazySchema _ArClusterWeightOffset = new(0xBFBF1D05BB4D328C);
 
     public ref CUtlVector<float> ArClusterWeight
     {
@@ -80,7 +80,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<float>>(_ArClusterWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ArClusterDirSumOffset = new(0xBFBF1D0509CCF2C6);
+    internal static readonly LazySchema _ArClusterDirSumOffset = new(0xBFBF1D0509CCF2C6);
 
     public ref CUtlVector<Vector> ArClusterDirSum
     {
@@ -89,7 +89,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<CUtlVector<Vector>>(_ArClusterDirSumOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterIndexOffset = new(0xBFBF1D053006D287);
+    internal static readonly LazySchema _ClusterIndexOffset = new(0xBFBF1D053006D287);
 
     public ref int ClusterIndex
     {
@@ -98,7 +98,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_ClusterIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusteredOpennessOffset = new(0xBFBF1D05924AEE85);
+    internal static readonly LazySchema _ClusteredOpennessOffset = new(0xBFBF1D05924AEE85);
 
     public ref float ClusteredOpenness
     {
@@ -107,7 +107,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_ClusteredOpennessOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterDirectionOffset = new(0xBFBF1D05D6479E8E);
+    internal static readonly LazySchema _ClusterDirectionOffset = new(0xBFBF1D05D6479E8E);
 
     public ref Vector ClusterDirection
     {
@@ -116,7 +116,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<Vector>(_ClusterDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothedOpenDirOffset = new(0xBFBF1D05D35C2D11);
+    internal static readonly LazySchema _SmoothedOpenDirOffset = new(0xBFBF1D05D35C2D11);
 
     public ref Vector SmoothedOpenDir
     {
@@ -125,7 +125,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<Vector>(_SmoothedOpenDirOffset.Value);
         }
     }
-    private static readonly LazySchema _DirWarmupThinksRemainingOffset = new(0xBFBF1D0537CF55DF);
+    internal static readonly LazySchema _DirWarmupThinksRemainingOffset = new(0xBFBF1D0537CF55DF);
 
     public ref int DirWarmupThinksRemaining
     {
@@ -134,7 +134,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_DirWarmupThinksRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTraceOriginOffset = new(0xBFBF1D05681BD610);
+    internal static readonly LazySchema _LastTraceOriginOffset = new(0xBFBF1D05681BD610);
 
     public ref Vector LastTraceOrigin
     {
@@ -143,7 +143,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<Vector>(_LastTraceOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceOriginValidOffset = new(0xBFBF1D05305464AA);
+    internal static readonly LazySchema _TraceOriginValidOffset = new(0xBFBF1D05305464AA);
 
     public ref bool TraceOriginValid
     {
@@ -152,7 +152,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<bool>(_TraceOriginValidOffset.Value);
         }
     }
-    private static readonly LazySchema _CatchUpThinksRemainingOffset = new(0xBFBF1D056E618564);
+    internal static readonly LazySchema _CatchUpThinksRemainingOffset = new(0xBFBF1D056E618564);
 
     public ref int CatchUpThinksRemaining
     {
@@ -161,7 +161,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_CatchUpThinksRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _DiscontinuityPendingOffset = new(0xBFBF1D05518D8A08);
+    internal static readonly LazySchema _DiscontinuityPendingOffset = new(0xBFBF1D05518D8A08);
 
     public ref bool DiscontinuityPending
     {
@@ -170,7 +170,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<bool>(_DiscontinuityPendingOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothedOpennessOffset = new(0xBFBF1D050A48DDFF);
+    internal static readonly LazySchema _SmoothedOpennessOffset = new(0xBFBF1D050A48DDFF);
 
     public ref float SmoothedOpenness
     {
@@ -179,7 +179,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_SmoothedOpennessOffset.Value);
         }
     }
-    private static readonly LazySchema _LastSmoothTimeOffset = new(0xBFBF1D05C7238E5C);
+    internal static readonly LazySchema _LastSmoothTimeOffset = new(0xBFBF1D05C7238E5C);
     private GameTime_tImpl? _LastSmoothTimeInstance;
 
     public GameTime_t LastSmoothTime
@@ -191,7 +191,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return instance;
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0xBFBF1D054CF0EBC6);
+    internal static readonly LazySchema _SizeOffset = new(0xBFBF1D054CF0EBC6);
 
     public ref float Size
     {
@@ -200,7 +200,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalDirectionsOffset = new(0xBFBF1D052CDE169F);
+    internal static readonly LazySchema _TotalDirectionsOffset = new(0xBFBF1D052CDE169F);
 
     public ref int TotalDirections
     {
@@ -209,7 +209,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_TotalDirectionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TracesPerFrameOffset = new(0xBFBF1D0578339D73);
+    internal static readonly LazySchema _TracesPerFrameOffset = new(0xBFBF1D0578339D73);
 
     public ref int TracesPerFrame
     {
@@ -218,7 +218,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_TracesPerFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _DomeModeOffset = new(0xBFBF1D05C494A741);
+    internal static readonly LazySchema _DomeModeOffset = new(0xBFBF1D05C494A741);
 
     public ref bool DomeMode
     {
@@ -227,7 +227,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<bool>(_DomeModeOffset.Value);
         }
     }
-    private static readonly LazySchema _MultiWallOffset = new(0xBFBF1D053640EB2A);
+    internal static readonly LazySchema _MultiWallOffset = new(0xBFBF1D053640EB2A);
 
     public ref bool MultiWall
     {
@@ -236,7 +236,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<bool>(_MultiWallOffset.Value);
         }
     }
-    private static readonly LazySchema _WallTransmissionOffset = new(0xBFBF1D051D7206B7);
+    internal static readonly LazySchema _WallTransmissionOffset = new(0xBFBF1D051D7206B7);
 
     public ref float WallTransmission
     {
@@ -245,7 +245,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_WallTransmissionOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterKOffset = new(0xBFBF1D059494FE0E);
+    internal static readonly LazySchema _ClusterKOffset = new(0xBFBF1D059494FE0E);
 
     public ref int ClusterK
     {
@@ -254,7 +254,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<int>(_ClusterKOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterPOffset = new(0xBFBF1D0549B2C43D);
+    internal static readonly LazySchema _ClusterPOffset = new(0xBFBF1D0549B2C43D);
 
     public ref float ClusterP
     {
@@ -263,7 +263,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_ClusterPOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterBlendOffset = new(0xBFBF1D05FFB6AAF6);
+    internal static readonly LazySchema _ClusterBlendOffset = new(0xBFBF1D05FFB6AAF6);
 
     public ref float ClusterBlend
     {
@@ -272,7 +272,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_ClusterBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _OpennessExponentOffset = new(0xBFBF1D0554EC838B);
+    internal static readonly LazySchema _OpennessExponentOffset = new(0xBFBF1D0554EC838B);
 
     public ref float OpennessExponent
     {
@@ -281,7 +281,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_OpennessExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _ShoulderExponentOffset = new(0xBFBF1D05C96D29E8);
+    internal static readonly LazySchema _ShoulderExponentOffset = new(0xBFBF1D05C96D29E8);
 
     public ref float ShoulderExponent
     {
@@ -290,7 +290,7 @@ internal partial class CSoundOpvarSetDomeEntityImpl : CSoundOpvarSetPointEntityI
             return ref _Handle.AsRef<float>(_ShoulderExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothHalfLifeOffset = new(0xBFBF1D05641636A6);
+    internal static readonly LazySchema _SmoothHalfLifeOffset = new(0xBFBF1D05641636A6);
 
     public ref float SmoothHalfLife
     {

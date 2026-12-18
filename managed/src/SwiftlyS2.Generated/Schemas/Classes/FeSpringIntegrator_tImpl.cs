@@ -17,19 +17,19 @@ internal partial class FeSpringIntegrator_tImpl : SchemaClass, FeSpringIntegrato
 {
     public FeSpringIntegrator_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xFC6DF38BCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xFC6DF38BCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xFC6DF38BCD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SpringRestLengthOffset = new(0xFC6DF38B28C609E8);
+    internal static readonly LazySchema _SpringRestLengthOffset = new(0xFC6DF38B28C609E8);
 
     public ref float SpringRestLength
     {
@@ -38,7 +38,7 @@ internal partial class FeSpringIntegrator_tImpl : SchemaClass, FeSpringIntegrato
             return ref _Handle.AsRef<float>(_SpringRestLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringConstantOffset = new(0xFC6DF38B9346E79E);
+    internal static readonly LazySchema _SpringConstantOffset = new(0xFC6DF38B9346E79E);
 
     public ref float SpringConstant
     {
@@ -47,7 +47,7 @@ internal partial class FeSpringIntegrator_tImpl : SchemaClass, FeSpringIntegrato
             return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringDampingOffset = new(0xFC6DF38B20E775D0);
+    internal static readonly LazySchema _SpringDampingOffset = new(0xFC6DF38B20E775D0);
 
     public ref float SpringDamping
     {
@@ -56,7 +56,7 @@ internal partial class FeSpringIntegrator_tImpl : SchemaClass, FeSpringIntegrato
             return ref _Handle.AsRef<float>(_SpringDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeWeight0Offset = new(0xFC6DF38B6E62FEA1);
+    internal static readonly LazySchema _NodeWeight0Offset = new(0xFC6DF38B6E62FEA1);
 
     public ref float NodeWeight0
     {

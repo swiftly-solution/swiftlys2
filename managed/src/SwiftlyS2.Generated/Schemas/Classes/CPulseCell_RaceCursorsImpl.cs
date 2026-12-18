@@ -17,7 +17,7 @@ internal partial class CPulseCell_RaceCursorsImpl : CPulseCell_BaseYieldingInflo
 {
     public CPulseCell_RaceCursorsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutflowsOffset = new(0x63FBF7A48F0AFDF8);
+    internal static readonly LazySchema _OutflowsOffset = new(0x63FBF7A48F0AFDF8);
 
     public ref CUtlVector<CPulse_OutflowConnection> Outflows
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_RaceCursorsImpl : CPulseCell_BaseYieldingInflo
             return ref _Handle.AsRef<CUtlVector<CPulse_OutflowConnection>>(_OutflowsOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFinishedOffset = new(0x63FBF7A48D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0x63FBF7A48D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished

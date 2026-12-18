@@ -17,7 +17,7 @@ internal partial class CNmVariationHierarchyImpl : SchemaClass, CNmVariationHier
 {
     public CNmVariationHierarchyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariationsOffset = new(0xDAC57FF317F8DED7);
+    internal static readonly LazySchema _VariationsOffset = new(0xDAC57FF317F8DED7);
 
     public ref CUtlVector<NmVariation_t> Variations
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_IntervalTimerImpl : CPulseCell_BaseYieldingInf
 {
     public CPulseCell_IntervalTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CompletedOffset = new(0x33EF5E76818C0E92);
+    internal static readonly LazySchema _CompletedOffset = new(0x33EF5E76818C0E92);
     private CPulse_ResumePointImpl? _CompletedInstance;
 
     public CPulse_ResumePoint Completed
@@ -29,7 +29,7 @@ internal partial class CPulseCell_IntervalTimerImpl : CPulseCell_BaseYieldingInf
             return instance;
         }
     }
-    private static readonly LazySchema _OnIntervalOffset = new(0x33EF5E761A4FEF89);
+    internal static readonly LazySchema _OnIntervalOffset = new(0x33EF5E761A4FEF89);
     private SignatureOutflow_ContinueImpl? _OnIntervalInstance;
 
     public SignatureOutflow_Continue OnInterval

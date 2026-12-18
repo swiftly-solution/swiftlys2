@@ -17,7 +17,7 @@ internal partial class CnmGraphDocFootIKNode__CDataImpl : CNmGraphDocVariationDa
 {
     public CnmGraphDocFootIKNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LeftEffectorBoneNameOffset = new(0xAC57B3927F71AD95);
+    internal static readonly LazySchema _LeftEffectorBoneNameOffset = new(0xAC57B3927F71AD95);
 
     public string LeftEffectorBoneName
     {
@@ -30,7 +30,7 @@ internal partial class CnmGraphDocFootIKNode__CDataImpl : CNmGraphDocVariationDa
             Schema.SetCUtlString(_Handle, _LeftEffectorBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RightEffectorBoneNameOffset = new(0xAC57B392D004B340);
+    internal static readonly LazySchema _RightEffectorBoneNameOffset = new(0xAC57B392D004B340);
 
     public string RightEffectorBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CnmGraphDocFootIKNode__CDataImpl : CNmGraphDocVariationDa
             Schema.SetCUtlString(_Handle, _RightEffectorBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xAC57B3926D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xAC57B3926D3A08FC);
 
     public ref float BlendTimeSeconds
     {

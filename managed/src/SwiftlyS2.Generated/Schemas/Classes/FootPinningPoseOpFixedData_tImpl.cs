@@ -17,7 +17,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
 {
     public FootPinningPoseOpFixedData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootInfoOffset = new(0x87C487AD942F50C1);
+    internal static readonly LazySchema _FootInfoOffset = new(0x87C487AD942F50C1);
 
     public ref CUtlVector<FootFixedData_t> FootInfo
     {
@@ -26,7 +26,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<CUtlVector<FootFixedData_t>>(_FootInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0x87C487ADA6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0x87C487ADA6206E9F);
 
     public ref float BlendTime
     {
@@ -35,7 +35,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBreakDistanceOffset = new(0x87C487AD71965CA0);
+    internal static readonly LazySchema _LockBreakDistanceOffset = new(0x87C487AD71965CA0);
 
     public ref float LockBreakDistance
     {
@@ -44,7 +44,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<float>(_LockBreakDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLegTwistOffset = new(0x87C487ADB79440DC);
+    internal static readonly LazySchema _MaxLegTwistOffset = new(0x87C487ADB79440DC);
 
     public ref float MaxLegTwist
     {
@@ -53,7 +53,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<float>(_MaxLegTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _HipBoneIndexOffset = new(0x87C487AD12FFBC70);
+    internal static readonly LazySchema _HipBoneIndexOffset = new(0x87C487AD12FFBC70);
 
     public ref int HipBoneIndex
     {
@@ -62,7 +62,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<int>(_HipBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0x87C487AD95B3EE60);
+    internal static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0x87C487AD95B3EE60);
 
     public ref bool ApplyLegTwistLimits
     {
@@ -71,7 +71,7 @@ internal partial class FootPinningPoseOpFixedData_tImpl : SchemaClass, FootPinni
             return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0x87C487AD7C3F5AED);
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0x87C487AD7C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
 {
     public C_INIT_RtEnvCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TestDirOffset = new(0xEA96DD4FC17166B4);
+    internal static readonly LazySchema _TestDirOffset = new(0xEA96DD4FC17166B4);
 
     public ref Vector TestDir
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<Vector>(_TestDirOffset.Value);
         }
     }
-    private static readonly LazySchema _TestNormalOffset = new(0xEA96DD4FD4AC77F2);
+    internal static readonly LazySchema _TestNormalOffset = new(0xEA96DD4FD4AC77F2);
 
     public ref Vector TestNormal
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<Vector>(_TestNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _UseVelocityOffset = new(0xEA96DD4F5E806BAF);
+    internal static readonly LazySchema _UseVelocityOffset = new(0xEA96DD4F5E806BAF);
 
     public ref bool UseVelocity
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_UseVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _CullOnMissOffset = new(0xEA96DD4F5E118398);
+    internal static readonly LazySchema _CullOnMissOffset = new(0xEA96DD4F5E118398);
 
     public ref bool CullOnMiss
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_CullOnMissOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeAdjustOffset = new(0xEA96DD4FA38568F0);
+    internal static readonly LazySchema _LifeAdjustOffset = new(0xEA96DD4FA38568F0);
 
     public ref bool LifeAdjust
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_LifeAdjustOffset.Value);
         }
     }
-    private static readonly LazySchema _RtEnvNameOffset = new(0xEA96DD4FC32A9775);
+    internal static readonly LazySchema _RtEnvNameOffset = new(0xEA96DD4FC32A9775);
 
     public string RtEnvName
     {
@@ -75,7 +75,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             Schema.SetFixedString(_Handle, _RtEnvNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _RTEnvCPOffset = new(0xEA96DD4F01881731);
+    internal static readonly LazySchema _RTEnvCPOffset = new(0xEA96DD4F01881731);
 
     public ref int RTEnvCP
     {
@@ -84,7 +84,7 @@ internal partial class C_INIT_RtEnvCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<int>(_RTEnvCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ComponentOffset = new(0xEA96DD4FBFD0952C);
+    internal static readonly LazySchema _ComponentOffset = new(0xEA96DD4FBFD0952C);
 
     public ref int Component
     {

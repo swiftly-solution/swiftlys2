@@ -17,7 +17,7 @@ internal partial class CBoneConstraintPoseSpaceBoneImpl : CBaseConstraintImpl, C
 {
     public CBoneConstraintPoseSpaceBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputListOffset = new(0x496EBC215EB8D83);
+    internal static readonly LazySchema _InputListOffset = new(0x496EBC215EB8D83);
 
     public ref CUtlVector<CBoneConstraintPoseSpaceBone__Input_t> InputList
     {

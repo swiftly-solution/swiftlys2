@@ -17,7 +17,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
 {
     public CParticleVisibilityInputsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CameraBiasOffset = new(0xF3FC60F57CAF2EE5);
+    internal static readonly LazySchema _CameraBiasOffset = new(0xF3FC60F57CAF2EE5);
 
     public ref float CameraBias
     {
@@ -26,7 +26,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_CameraBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _CPinOffset = new(0xF3FC60F5CAA9CA3D);
+    internal static readonly LazySchema _CPinOffset = new(0xF3FC60F5CAA9CA3D);
 
     public ref int CPin
     {
@@ -35,7 +35,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<int>(_CPinOffset.Value);
         }
     }
-    private static readonly LazySchema _ProxyRadiusOffset = new(0xF3FC60F55BDAD4C7);
+    internal static readonly LazySchema _ProxyRadiusOffset = new(0xF3FC60F55BDAD4C7);
 
     public ref float ProxyRadius
     {
@@ -44,7 +44,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_ProxyRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xF3FC60F5E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xF3FC60F5E88A0D0F);
 
     public ref float InputMin
     {
@@ -53,7 +53,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xF3FC60F5D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xF3FC60F5D6766901);
 
     public ref float InputMax
     {
@@ -62,7 +62,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputPixelVisFadeOffset = new(0xF3FC60F521E711C1);
+    internal static readonly LazySchema _InputPixelVisFadeOffset = new(0xF3FC60F521E711C1);
 
     public ref float InputPixelVisFade
     {
@@ -71,7 +71,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_InputPixelVisFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoPixelVisibilityFallbackOffset = new(0xF3FC60F586460B8E);
+    internal static readonly LazySchema _NoPixelVisibilityFallbackOffset = new(0xF3FC60F586460B8E);
 
     public ref float NoPixelVisibilityFallback
     {
@@ -80,7 +80,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_NoPixelVisibilityFallbackOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceInputMinOffset = new(0xF3FC60F5D734ED90);
+    internal static readonly LazySchema _DistanceInputMinOffset = new(0xF3FC60F5D734ED90);
 
     public ref float DistanceInputMin
     {
@@ -89,7 +89,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_DistanceInputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceInputMaxOffset = new(0xF3FC60F5CD21561A);
+    internal static readonly LazySchema _DistanceInputMaxOffset = new(0xF3FC60F5CD21561A);
 
     public ref float DistanceInputMax
     {
@@ -98,7 +98,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_DistanceInputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DotInputMinOffset = new(0xF3FC60F5AD21DD8A);
+    internal static readonly LazySchema _DotInputMinOffset = new(0xF3FC60F5AD21DD8A);
 
     public ref float DotInputMin
     {
@@ -107,7 +107,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_DotInputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DotInputMaxOffset = new(0xF3FC60F5B7357500);
+    internal static readonly LazySchema _DotInputMaxOffset = new(0xF3FC60F5B7357500);
 
     public ref float DotInputMax
     {
@@ -116,7 +116,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_DotInputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DotCPAnglesOffset = new(0xF3FC60F50D0315CB);
+    internal static readonly LazySchema _DotCPAnglesOffset = new(0xF3FC60F50D0315CB);
 
     public ref bool DotCPAngles
     {
@@ -125,7 +125,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<bool>(_DotCPAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _DotCameraAnglesOffset = new(0xF3FC60F5A84A80CF);
+    internal static readonly LazySchema _DotCameraAnglesOffset = new(0xF3FC60F5A84A80CF);
 
     public ref bool DotCameraAngles
     {
@@ -134,7 +134,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<bool>(_DotCameraAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaScaleMinOffset = new(0xF3FC60F53AEC0597);
+    internal static readonly LazySchema _AlphaScaleMinOffset = new(0xF3FC60F53AEC0597);
 
     public ref float AlphaScaleMin
     {
@@ -143,7 +143,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_AlphaScaleMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaScaleMaxOffset = new(0xF3FC60F548FFA359);
+    internal static readonly LazySchema _AlphaScaleMaxOffset = new(0xF3FC60F548FFA359);
 
     public ref float AlphaScaleMax
     {
@@ -152,7 +152,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_AlphaScaleMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleMinOffset = new(0xF3FC60F53A308DB3);
+    internal static readonly LazySchema _RadiusScaleMinOffset = new(0xF3FC60F53A308DB3);
 
     public ref float RadiusScaleMin
     {
@@ -161,7 +161,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_RadiusScaleMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleMaxOffset = new(0xF3FC60F55044380D);
+    internal static readonly LazySchema _RadiusScaleMaxOffset = new(0xF3FC60F55044380D);
 
     public ref float RadiusScaleMax
     {
@@ -170,7 +170,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_RadiusScaleMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleFOVBaseOffset = new(0xF3FC60F521D6B3D5);
+    internal static readonly LazySchema _RadiusScaleFOVBaseOffset = new(0xF3FC60F521D6B3D5);
 
     public ref float RadiusScaleFOVBase
     {
@@ -179,7 +179,7 @@ internal partial class CParticleVisibilityInputsImpl : SchemaClass, CParticleVis
             return ref _Handle.AsRef<float>(_RadiusScaleFOVBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _RightEyeOffset = new(0xF3FC60F5D4BB0DBA);
+    internal static readonly LazySchema _RightEyeOffset = new(0xF3FC60F5D4BB0DBA);
 
     public ref bool RightEye
     {

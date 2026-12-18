@@ -17,7 +17,7 @@ internal partial class CLogicAutosaveImpl : CLogicalEntityImpl, CLogicAutosave
 {
     public CLogicAutosaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceNewLevelUnitOffset = new(0xE30CCBF21473BFDE);
+    internal static readonly LazySchema _ForceNewLevelUnitOffset = new(0xE30CCBF21473BFDE);
 
     public ref bool ForceNewLevelUnit
     {
@@ -26,7 +26,7 @@ internal partial class CLogicAutosaveImpl : CLogicalEntityImpl, CLogicAutosave
             return ref _Handle.AsRef<bool>(_ForceNewLevelUnitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHitPointsOffset = new(0xE30CCBF22C7E0C57);
+    internal static readonly LazySchema _MinHitPointsOffset = new(0xE30CCBF22C7E0C57);
 
     public ref int MinHitPoints
     {
@@ -35,7 +35,7 @@ internal partial class CLogicAutosaveImpl : CLogicalEntityImpl, CLogicAutosave
             return ref _Handle.AsRef<int>(_MinHitPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHitPointsToCommitOffset = new(0xE30CCBF23AAC1C7F);
+    internal static readonly LazySchema _MinHitPointsToCommitOffset = new(0xE30CCBF23AAC1C7F);
 
     public ref int MinHitPointsToCommit
     {

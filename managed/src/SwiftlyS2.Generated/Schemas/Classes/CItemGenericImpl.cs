@@ -17,7 +17,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
 {
     public CItemGenericImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HasTriggerRadiusOffset = new(0xE5C051B6D8BAB96B);
+    internal static readonly LazySchema _HasTriggerRadiusOffset = new(0xE5C051B6D8BAB96B);
 
     public ref bool HasTriggerRadius
     {
@@ -26,7 +26,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_HasTriggerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _HasPickupRadiusOffset = new(0xE5C051B6665CA089);
+    internal static readonly LazySchema _HasPickupRadiusOffset = new(0xE5C051B6665CA089);
 
     public ref bool HasPickupRadius
     {
@@ -35,7 +35,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_HasPickupRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _PickupRadiusSqrOffset = new(0xE5C051B6B3C8BD69);
+    internal static readonly LazySchema _PickupRadiusSqrOffset = new(0xE5C051B6B3C8BD69);
 
     public ref float PickupRadiusSqr
     {
@@ -44,7 +44,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<float>(_PickupRadiusSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerRadiusSqrOffset = new(0xE5C051B64E7B40B7);
+    internal static readonly LazySchema _TriggerRadiusSqrOffset = new(0xE5C051B64E7B40B7);
 
     public ref float TriggerRadiusSqr
     {
@@ -53,7 +53,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<float>(_TriggerRadiusSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPickupCheckOffset = new(0xE5C051B6CE974DB1);
+    internal static readonly LazySchema _LastPickupCheckOffset = new(0xE5C051B6CE974DB1);
     private GameTime_tImpl? _LastPickupCheckInstance;
 
     public GameTime_t LastPickupCheck
@@ -65,7 +65,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerCounterListenerAddedOffset = new(0xE5C051B6198E288E);
+    internal static readonly LazySchema _PlayerCounterListenerAddedOffset = new(0xE5C051B6198E288E);
 
     public ref bool PlayerCounterListenerAdded
     {
@@ -74,7 +74,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_PlayerCounterListenerAddedOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerInTriggerRadiusOffset = new(0xE5C051B66DC39F9F);
+    internal static readonly LazySchema _PlayerInTriggerRadiusOffset = new(0xE5C051B66DC39F9F);
 
     public ref bool PlayerInTriggerRadius
     {
@@ -83,7 +83,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_PlayerInTriggerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnParticleEffectOffset = new(0xE5C051B6576146D5);
+    internal static readonly LazySchema _SpawnParticleEffectOffset = new(0xE5C051B6576146D5);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> SpawnParticleEffect
     {
@@ -92,7 +92,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_SpawnParticleEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbientSoundEffectOffset = new(0xE5C051B65DD78861);
+    internal static readonly LazySchema _AmbientSoundEffectOffset = new(0xE5C051B65DD78861);
 
     public string AmbientSoundEffect
     {
@@ -105,7 +105,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _AmbientSoundEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AutoStartAmbientSoundOffset = new(0xE5C051B678660D41);
+    internal static readonly LazySchema _AutoStartAmbientSoundOffset = new(0xE5C051B678660D41);
 
     public ref bool AutoStartAmbientSound
     {
@@ -114,7 +114,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_AutoStartAmbientSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnScriptFunctionOffset = new(0xE5C051B6BC2C9805);
+    internal static readonly LazySchema _SpawnScriptFunctionOffset = new(0xE5C051B6BC2C9805);
 
     public string SpawnScriptFunction
     {
@@ -127,7 +127,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _SpawnScriptFunctionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PickupParticleEffectOffset = new(0xE5C051B6A61E7280);
+    internal static readonly LazySchema _PickupParticleEffectOffset = new(0xE5C051B6A61E7280);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> PickupParticleEffect
     {
@@ -136,7 +136,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_PickupParticleEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _PickupSoundEffectOffset = new(0xE5C051B6ECB75E7B);
+    internal static readonly LazySchema _PickupSoundEffectOffset = new(0xE5C051B6ECB75E7B);
 
     public string PickupSoundEffect
     {
@@ -149,7 +149,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _PickupSoundEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PickupScriptFunctionOffset = new(0xE5C051B64242F490);
+    internal static readonly LazySchema _PickupScriptFunctionOffset = new(0xE5C051B64242F490);
 
     public string PickupScriptFunction
     {
@@ -162,7 +162,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _PickupScriptFunctionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutParticleEffectOffset = new(0xE5C051B6FE95C38D);
+    internal static readonly LazySchema _TimeoutParticleEffectOffset = new(0xE5C051B6FE95C38D);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> TimeoutParticleEffect
     {
@@ -171,7 +171,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_TimeoutParticleEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeoutSoundEffectOffset = new(0xE5C051B6F5AD0260);
+    internal static readonly LazySchema _TimeoutSoundEffectOffset = new(0xE5C051B6F5AD0260);
 
     public string TimeoutSoundEffect
     {
@@ -184,7 +184,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _TimeoutSoundEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutScriptFunctionOffset = new(0xE5C051B6E8BF2F2D);
+    internal static readonly LazySchema _TimeoutScriptFunctionOffset = new(0xE5C051B6E8BF2F2D);
 
     public string TimeoutScriptFunction
     {
@@ -197,7 +197,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _TimeoutScriptFunctionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PickupFilterNameOffset = new(0xE5C051B613C0B032);
+    internal static readonly LazySchema _PickupFilterNameOffset = new(0xE5C051B613C0B032);
 
     public string PickupFilterName
     {
@@ -210,7 +210,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _PickupFilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PickupFilterOffset = new(0xE5C051B605240E41);
+    internal static readonly LazySchema _PickupFilterOffset = new(0xE5C051B605240E41);
 
     public ref CHandle<CBaseFilter> PickupFilter
     {
@@ -219,7 +219,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CHandle<CBaseFilter>>(_PickupFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPickupOffset = new(0xE5C051B628BC1F6C);
+    internal static readonly LazySchema _OnPickupOffset = new(0xE5C051B628BC1F6C);
 
     public ref CEntityIOOutput OnPickup
     {
@@ -228,7 +228,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPickupOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTimeoutOffset = new(0xE5C051B6C5301603);
+    internal static readonly LazySchema _OnTimeoutOffset = new(0xE5C051B6C5301603);
 
     public ref CEntityIOOutput OnTimeout
     {
@@ -237,7 +237,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTimeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTriggerStartTouchOffset = new(0xE5C051B66E537987);
+    internal static readonly LazySchema _OnTriggerStartTouchOffset = new(0xE5C051B66E537987);
 
     public ref CEntityIOOutput OnTriggerStartTouch
     {
@@ -246,7 +246,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerStartTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTriggerTouchOffset = new(0xE5C051B63BCAE033);
+    internal static readonly LazySchema _OnTriggerTouchOffset = new(0xE5C051B63BCAE033);
 
     public ref CEntityIOOutput OnTriggerTouch
     {
@@ -255,7 +255,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTriggerEndTouchOffset = new(0xE5C051B63DA3CB84);
+    internal static readonly LazySchema _OnTriggerEndTouchOffset = new(0xE5C051B63DA3CB84);
 
     public ref CEntityIOOutput OnTriggerEndTouch
     {
@@ -264,7 +264,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTriggerEndTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowPickupScriptFunctionOffset = new(0xE5C051B6DC2DF75F);
+    internal static readonly LazySchema _AllowPickupScriptFunctionOffset = new(0xE5C051B6DC2DF75F);
 
     public string AllowPickupScriptFunction
     {
@@ -277,7 +277,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _AllowPickupScriptFunctionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PickupRadiusOffset = new(0xE5C051B64EED9A9D);
+    internal static readonly LazySchema _PickupRadiusOffset = new(0xE5C051B64EED9A9D);
 
     public ref float PickupRadius
     {
@@ -286,7 +286,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<float>(_PickupRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerRadiusOffset = new(0xE5C051B6051F7F0F);
+    internal static readonly LazySchema _TriggerRadiusOffset = new(0xE5C051B6051F7F0F);
 
     public ref float TriggerRadius
     {
@@ -295,7 +295,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<float>(_TriggerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerSoundEffectOffset = new(0xE5C051B67E4EA459);
+    internal static readonly LazySchema _TriggerSoundEffectOffset = new(0xE5C051B67E4EA459);
 
     public string TriggerSoundEffect
     {
@@ -308,7 +308,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             Schema.SetString(_Handle, _TriggerSoundEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GlowWhenInTriggerOffset = new(0xE5C051B6FCAD755D);
+    internal static readonly LazySchema _GlowWhenInTriggerOffset = new(0xE5C051B6FCAD755D);
 
     public ref bool GlowWhenInTrigger
     {
@@ -317,7 +317,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_GlowWhenInTriggerOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowColorOffset = new(0xE5C051B674A5EE03);
+    internal static readonly LazySchema _GlowColorOffset = new(0xE5C051B674A5EE03);
 
     public ref Color GlowColor
     {
@@ -326,7 +326,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<Color>(_GlowColorOffset.Value);
         }
     }
-    private static readonly LazySchema _UseableOffset = new(0xE5C051B6E4DBE46C);
+    internal static readonly LazySchema _UseableOffset = new(0xE5C051B6E4DBE46C);
 
     public ref bool Useable
     {
@@ -335,7 +335,7 @@ internal partial class CItemGenericImpl : CItemImpl, CItemGeneric
             return ref _Handle.AsRef<bool>(_UseableOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerHelperOffset = new(0xE5C051B62DCBD7A9);
+    internal static readonly LazySchema _TriggerHelperOffset = new(0xE5C051B62DCBD7A9);
 
     public ref CHandle<CItemGenericTriggerHelper> TriggerHelper
     {

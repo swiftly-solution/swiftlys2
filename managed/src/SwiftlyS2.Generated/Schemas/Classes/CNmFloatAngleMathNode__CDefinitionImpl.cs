@@ -17,7 +17,7 @@ internal partial class CNmFloatAngleMathNode__CDefinitionImpl : CNmFloatValueNod
 {
     public CNmFloatAngleMathNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x464A924095E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x464A924095E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatAngleMathNode__CDefinitionImpl : CNmFloatValueNod
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _OperationOffset = new(0x464A9240AEA59026);
+    internal static readonly LazySchema _OperationOffset = new(0x464A9240AEA59026);
 
     public ref CNmFloatAngleMathNode__Operation_t Operation
     {

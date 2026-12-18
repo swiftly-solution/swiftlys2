@@ -17,19 +17,19 @@ internal partial class RnCapsule_tImpl : SchemaClass, RnCapsule_t
 {
     public RnCapsule_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterOffset = new(0xA2412C03C82A5908);
+    internal static readonly LazySchema _CenterOffset = new(0xA2412C03C82A5908);
     private SchemaFixedArray<Vector>? _CenterInstance;
 
     public ISchemaFixedArray<Vector> Center
     {
         get
         {
-            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 0xA2412C03C82A5908, 2, 12, 4);
+            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _CenterOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xA2412C035ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xA2412C035ACFC08D);
 
     public ref float Radius
     {

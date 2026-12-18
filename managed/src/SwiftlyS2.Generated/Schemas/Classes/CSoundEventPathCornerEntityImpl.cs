@@ -17,7 +17,7 @@ internal partial class CSoundEventPathCornerEntityImpl : CSoundEventMultiPointEn
 {
     public CSoundEventPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathCornerOffset = new(0x9EED262E0243CF47);
+    internal static readonly LazySchema _PathCornerOffset = new(0x9EED262E0243CF47);
 
     public string PathCorner
     {
@@ -30,7 +30,7 @@ internal partial class CSoundEventPathCornerEntityImpl : CSoundEventMultiPointEn
             Schema.SetString(_Handle, _PathCornerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CornerPairsNetworkedOffset = new(0x9EED262E4C7A9B2C);
+    internal static readonly LazySchema _CornerPairsNetworkedOffset = new(0x9EED262E4C7A9B2C);
 
     public ref CUtlVector<SoundeventPathCornerPairNetworked_t> CornerPairsNetworked
     {

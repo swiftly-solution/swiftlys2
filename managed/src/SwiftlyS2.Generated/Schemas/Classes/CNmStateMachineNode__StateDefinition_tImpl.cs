@@ -17,7 +17,7 @@ internal partial class CNmStateMachineNode__StateDefinition_tImpl : SchemaClass,
 {
     public CNmStateMachineNode__StateDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateNodeIdxOffset = new(0x539BB818074CB7A1);
+    internal static readonly LazySchema _StateNodeIdxOffset = new(0x539BB818074CB7A1);
 
     public ref short StateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmStateMachineNode__StateDefinition_tImpl : SchemaClass,
             return ref _Handle.AsRef<short>(_StateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EntryConditionNodeIdxOffset = new(0x539BB8180B262993);
+    internal static readonly LazySchema _EntryConditionNodeIdxOffset = new(0x539BB8180B262993);
 
     public ref short EntryConditionNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmStateMachineNode__StateDefinition_tImpl : SchemaClass,
             return ref _Handle.AsRef<short>(_EntryConditionNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionDefinitionsOffset = new(0x539BB818F02EF580);
+    internal static readonly LazySchema _TransitionDefinitionsOffset = new(0x539BB818F02EF580);
     private SchemaUntypedField? _TransitionDefinitionsInstance;
 
     public SchemaUntypedField TransitionDefinitions

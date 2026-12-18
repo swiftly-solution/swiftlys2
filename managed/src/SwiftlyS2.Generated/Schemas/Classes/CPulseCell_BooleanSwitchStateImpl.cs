@@ -17,7 +17,7 @@ internal partial class CPulseCell_BooleanSwitchStateImpl : CPulseCell_BaseStateI
 {
     public CPulseCell_BooleanSwitchStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionOffset = new(0xB0380EFD5F2A883E);
+    internal static readonly LazySchema _ConditionOffset = new(0xB0380EFD5F2A883E);
     private SchemaUntypedField? _ConditionInstance;
 
     public SchemaUntypedField Condition
@@ -29,7 +29,7 @@ internal partial class CPulseCell_BooleanSwitchStateImpl : CPulseCell_BaseStateI
             return instance;
         }
     }
-    private static readonly LazySchema _WhenTrueOffset = new(0xB0380EFDB329ED61);
+    internal static readonly LazySchema _WhenTrueOffset = new(0xB0380EFDB329ED61);
     private CPulse_OutflowConnectionImpl? _WhenTrueInstance;
 
     public CPulse_OutflowConnection WhenTrue
@@ -41,7 +41,7 @@ internal partial class CPulseCell_BooleanSwitchStateImpl : CPulseCell_BaseStateI
             return instance;
         }
     }
-    private static readonly LazySchema _WhenFalseOffset = new(0xB0380EFD4DD1A01C);
+    internal static readonly LazySchema _WhenFalseOffset = new(0xB0380EFD4DD1A01C);
     private CPulse_OutflowConnectionImpl? _WhenFalseInstance;
 
     public CPulse_OutflowConnection WhenFalse

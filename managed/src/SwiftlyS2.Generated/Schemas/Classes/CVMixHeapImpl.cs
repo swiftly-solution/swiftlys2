@@ -17,7 +17,7 @@ internal partial class CVMixHeapImpl : SchemaClass, CVMixHeap
 {
     public CVMixHeapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StorageOffset = new(0x4FA95790DBF05086);
+    internal static readonly LazySchema _StorageOffset = new(0x4FA95790DBF05086);
 
     public ref CUtlLeanVector<uint, int> Storage
     {

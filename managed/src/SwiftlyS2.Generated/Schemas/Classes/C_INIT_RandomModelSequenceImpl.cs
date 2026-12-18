@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomModelSequenceImpl : CParticleFunctionInitial
 {
     public C_INIT_RandomModelSequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActivityNameOffset = new(0x2F450DC3BF0C5087);
+    internal static readonly LazySchema _ActivityNameOffset = new(0x2F450DC3BF0C5087);
 
     public string ActivityName
     {
@@ -30,7 +30,7 @@ internal partial class C_INIT_RandomModelSequenceImpl : CParticleFunctionInitial
             Schema.SetFixedString(_Handle, _ActivityNameOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x2F450DC3A270F66B);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x2F450DC3A270F66B);
 
     public string SequenceName
     {
@@ -43,7 +43,7 @@ internal partial class C_INIT_RandomModelSequenceImpl : CParticleFunctionInitial
             Schema.SetFixedString(_Handle, _SequenceNameOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _ModelOffset = new(0x2F450DC3E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0x2F450DC3E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {

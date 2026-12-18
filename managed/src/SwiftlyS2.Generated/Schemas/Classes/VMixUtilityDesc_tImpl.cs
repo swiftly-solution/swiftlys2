@@ -17,7 +17,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
 {
     public VMixUtilityDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpOffset = new(0x9B3640C11384687E);
+    internal static readonly LazySchema _OpOffset = new(0x9B3640C11384687E);
 
     public ref VMixChannelOperation_t Op
     {
@@ -26,7 +26,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
             return ref _Handle.AsRef<VMixChannelOperation_t>(_OpOffset.Value);
         }
     }
-    private static readonly LazySchema _InputPanOffset = new(0x9B3640C17E813E04);
+    internal static readonly LazySchema _InputPanOffset = new(0x9B3640C17E813E04);
 
     public ref float InputPan
     {
@@ -35,7 +35,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
             return ref _Handle.AsRef<float>(_InputPanOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBalanceOffset = new(0x9B3640C1730ED266);
+    internal static readonly LazySchema _OutputBalanceOffset = new(0x9B3640C1730ED266);
 
     public ref float OutputBalance
     {
@@ -44,7 +44,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
             return ref _Handle.AsRef<float>(_OutputBalanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbOutputGainOffset = new(0x9B3640C167F97C23);
+    internal static readonly LazySchema _FldbOutputGainOffset = new(0x9B3640C167F97C23);
 
     public ref float FldbOutputGain
     {
@@ -53,7 +53,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
             return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static readonly LazySchema _BassMonoOffset = new(0x9B3640C1C65EDB7D);
+    internal static readonly LazySchema _BassMonoOffset = new(0x9B3640C1C65EDB7D);
 
     public ref bool BassMono
     {
@@ -62,7 +62,7 @@ internal partial class VMixUtilityDesc_tImpl : SchemaClass, VMixUtilityDesc_t
             return ref _Handle.AsRef<bool>(_BassMonoOffset.Value);
         }
     }
-    private static readonly LazySchema _BassFreqOffset = new(0x9B3640C13E71CC5A);
+    internal static readonly LazySchema _BassFreqOffset = new(0x9B3640C13E71CC5A);
 
     public ref float BassFreq
     {

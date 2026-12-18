@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
 {
     public CNmClipDocEvent_EntityAttributeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetOffset = new(0x3AEF4E39FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x3AEF4E39FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
             return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeNameOffset = new(0x3AEF4E399168F02C);
+    internal static readonly LazySchema _AttributeNameOffset = new(0x3AEF4E399168F02C);
 
     public string AttributeName
     {
@@ -39,7 +39,7 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
             Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueTypeOffset = new(0x3AEF4E39255F959E);
+    internal static readonly LazySchema _ValueTypeOffset = new(0x3AEF4E39255F959E);
 
     public ref CNmClipDocEvent_EntityAttribute_Type_t ValueType
     {
@@ -48,7 +48,7 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
             return ref _Handle.AsRef<CNmClipDocEvent_EntityAttribute_Type_t>(_ValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IntValueOffset = new(0x3AEF4E39BF67A7DB);
+    internal static readonly LazySchema _IntValueOffset = new(0x3AEF4E39BF67A7DB);
 
     public ref int IntValue
     {
@@ -57,7 +57,7 @@ internal partial class CNmClipDocEvent_EntityAttributeImpl : CNmClipDocEventImpl
             return ref _Handle.AsRef<int>(_IntValueOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatValueOffset = new(0x3AEF4E39ADBE62AA);
+    internal static readonly LazySchema _FloatValueOffset = new(0x3AEF4E39ADBE62AA);
     private SchemaUntypedField? _FloatValueInstance;
 
     public SchemaUntypedField FloatValue

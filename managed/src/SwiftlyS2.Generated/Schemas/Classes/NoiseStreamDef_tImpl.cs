@@ -17,7 +17,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
 {
     public NoiseStreamDef_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x4422298B18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x4422298B18853D59);
 
     public ref NoiseStreamType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<NoiseStreamType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ModifierOffset = new(0x4422298BB3DBA0B4);
+    internal static readonly LazySchema _ModifierOffset = new(0x4422298BB3DBA0B4);
 
     public ref NoiseStreamModifier_t Modifier
     {
@@ -35,7 +35,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<NoiseStreamModifier_t>(_ModifierOffset.Value);
         }
     }
-    private static readonly LazySchema _TurbulenceOffset = new(0x4422298B2444D4E8);
+    internal static readonly LazySchema _TurbulenceOffset = new(0x4422298B2444D4E8);
 
     public ref NoiseStreamTurbulence_t Turbulence
     {
@@ -44,7 +44,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<NoiseStreamTurbulence_t>(_TurbulenceOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x4422298B5F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x4422298B5F8D7716);
 
     public ref float OutputMin
     {
@@ -53,7 +53,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x4422298B51A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x4422298B51A0E8C4);
 
     public ref float OutputMax
     {
@@ -62,7 +62,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x4422298BB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x4422298BB731A42F);
 
     public ref float Scale
     {
@@ -71,7 +71,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetRateOffset = new(0x4422298BFDAA7A54);
+    internal static readonly LazySchema _OffsetRateOffset = new(0x4422298BFDAA7A54);
 
     public ref Vector OffsetRate
     {
@@ -80,7 +80,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<Vector>(_OffsetRateOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x4422298B7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x4422298B7F14BA34);
 
     public ref float Offset
     {
@@ -89,7 +89,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OctavesOffset = new(0x4422298B39286A1E);
+    internal static readonly LazySchema _OctavesOffset = new(0x4422298B39286A1E);
 
     public ref int Octaves
     {
@@ -98,7 +98,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<int>(_OctavesOffset.Value);
         }
     }
-    private static readonly LazySchema _TurbulenceScaleOffset = new(0x4422298B3230F76C);
+    internal static readonly LazySchema _TurbulenceScaleOffset = new(0x4422298B3230F76C);
 
     public ref float TurbulenceScale
     {
@@ -107,7 +107,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_TurbulenceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TurbulenceMixOffset = new(0x4422298B1FBDD178);
+    internal static readonly LazySchema _TurbulenceMixOffset = new(0x4422298B1FBDD178);
 
     public ref float TurbulenceMix
     {
@@ -116,7 +116,7 @@ internal partial class NoiseStreamDef_tImpl : SchemaClass, NoiseStreamDef_t
             return ref _Handle.AsRef<float>(_TurbulenceMixOffset.Value);
         }
     }
-    private static readonly LazySchema _OscillatorsOffset = new(0x4422298BD9E0F0DC);
+    internal static readonly LazySchema _OscillatorsOffset = new(0x4422298BD9E0F0DC);
 
     public ref CUtlVector<NoiseOscillatorDef_t> Oscillators
     {

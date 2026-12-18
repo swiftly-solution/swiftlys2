@@ -17,7 +17,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
 {
     public VMixConvolutionDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FldbGainOffset = new(0x451C060B31BF2DF2);
+    internal static readonly LazySchema _FldbGainOffset = new(0x451C060B31BF2DF2);
 
     public ref float FldbGain
     {
@@ -26,7 +26,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMSOffset = new(0x451C060B4EFEC8E7);
+    internal static readonly LazySchema _PreDelayMSOffset = new(0x451C060B4EFEC8E7);
 
     public ref float PreDelayMS
     {
@@ -35,7 +35,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_PreDelayMSOffset.Value);
         }
     }
-    private static readonly LazySchema _WetMixOffset = new(0x451C060BD5453C15);
+    internal static readonly LazySchema _WetMixOffset = new(0x451C060BD5453C15);
 
     public ref float WetMix
     {
@@ -44,7 +44,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbLowOffset = new(0x451C060B18EB7345);
+    internal static readonly LazySchema _FldbLowOffset = new(0x451C060B18EB7345);
 
     public ref float FldbLow
     {
@@ -53,7 +53,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_FldbLowOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbMidOffset = new(0x451C060BCF183661);
+    internal static readonly LazySchema _FldbMidOffset = new(0x451C060BCF183661);
 
     public ref float FldbMid
     {
@@ -62,7 +62,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_FldbMidOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbHighOffset = new(0x451C060B4A2BCD39);
+    internal static readonly LazySchema _FldbHighOffset = new(0x451C060B4A2BCD39);
 
     public ref float FldbHigh
     {
@@ -71,7 +71,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_FldbHighOffset.Value);
         }
     }
-    private static readonly LazySchema _LowCutoffFreqOffset = new(0x451C060B1E9A1CCC);
+    internal static readonly LazySchema _LowCutoffFreqOffset = new(0x451C060B1E9A1CCC);
 
     public ref float LowCutoffFreq
     {
@@ -80,7 +80,7 @@ internal partial class VMixConvolutionDesc_tImpl : SchemaClass, VMixConvolutionD
             return ref _Handle.AsRef<float>(_LowCutoffFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _HighCutoffFreqOffset = new(0x451C060B3FE556C8);
+    internal static readonly LazySchema _HighCutoffFreqOffset = new(0x451C060B3FE556C8);
 
     public ref float HighCutoffFreq
     {

@@ -17,7 +17,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
 {
     public CSeqAutoLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalReferenceOffset = new(0x1506328FC8D571D9);
+    internal static readonly LazySchema _LocalReferenceOffset = new(0x1506328FC8D571D9);
 
     public ref short LocalReference
     {
@@ -26,7 +26,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return ref _Handle.AsRef<short>(_LocalReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalPoseOffset = new(0x1506328F70BF8111);
+    internal static readonly LazySchema _LocalPoseOffset = new(0x1506328F70BF8111);
 
     public ref short LocalPose
     {
@@ -35,7 +35,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return ref _Handle.AsRef<short>(_LocalPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x1506328FDC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x1506328FDC74A14C);
     private CSeqAutoLayerFlagImpl? _FlagsInstance;
 
     public CSeqAutoLayerFlag Flags
@@ -47,7 +47,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return instance;
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x1506328FA539BEFF);
+    internal static readonly LazySchema _StartOffset = new(0x1506328FA539BEFF);
 
     public ref float Start
     {
@@ -56,7 +56,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return ref _Handle.AsRef<float>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakOffset = new(0x1506328F5BAE16B2);
+    internal static readonly LazySchema _PeakOffset = new(0x1506328F5BAE16B2);
 
     public ref float Peak
     {
@@ -65,7 +65,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return ref _Handle.AsRef<float>(_PeakOffset.Value);
         }
     }
-    private static readonly LazySchema _TailOffset = new(0x1506328FCF8F4203);
+    internal static readonly LazySchema _TailOffset = new(0x1506328FCF8F4203);
 
     public ref float Tail
     {
@@ -74,7 +74,7 @@ internal partial class CSeqAutoLayerImpl : SchemaClass, CSeqAutoLayer
             return ref _Handle.AsRef<float>(_TailOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x1506328F5B29CFCA);
+    internal static readonly LazySchema _EndOffset = new(0x1506328F5B29CFCA);
 
     public ref float End
     {

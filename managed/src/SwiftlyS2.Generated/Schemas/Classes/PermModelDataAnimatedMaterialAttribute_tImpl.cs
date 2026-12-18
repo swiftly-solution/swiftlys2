@@ -17,7 +17,7 @@ internal partial class PermModelDataAnimatedMaterialAttribute_tImpl : SchemaClas
 {
     public PermModelDataAnimatedMaterialAttribute_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeNameOffset = new(0x6489C15F1408864C);
+    internal static readonly LazySchema _AttributeNameOffset = new(0x6489C15F1408864C);
 
     public string AttributeName
     {
@@ -30,7 +30,7 @@ internal partial class PermModelDataAnimatedMaterialAttribute_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NumChannelsOffset = new(0x6489C15FEA44FE77);
+    internal static readonly LazySchema _NumChannelsOffset = new(0x6489C15FEA44FE77);
 
     public ref int NumChannels
     {

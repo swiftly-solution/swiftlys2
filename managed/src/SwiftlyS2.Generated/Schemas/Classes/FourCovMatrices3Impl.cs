@@ -17,7 +17,7 @@ internal partial class FourCovMatrices3Impl : SchemaClass, FourCovMatrices3
 {
     public FourCovMatrices3Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DiagOffset = new(0xCEA91E487CC0D332);
+    internal static readonly LazySchema _DiagOffset = new(0xCEA91E487CC0D332);
 
     public ref FourVectors Diag
     {
@@ -26,7 +26,7 @@ internal partial class FourCovMatrices3Impl : SchemaClass, FourCovMatrices3
             return ref _Handle.AsRef<FourVectors>(_DiagOffset.Value);
         }
     }
-    private static readonly LazySchema _XYOffset = new(0xCEA91E48A58DC304);
+    internal static readonly LazySchema _XYOffset = new(0xCEA91E48A58DC304);
 
     public ref fltx4 XY
     {
@@ -35,7 +35,7 @@ internal partial class FourCovMatrices3Impl : SchemaClass, FourCovMatrices3
             return ref _Handle.AsRef<fltx4>(_XYOffset.Value);
         }
     }
-    private static readonly LazySchema _XZOffset = new(0xCEA91E48A88DC7BD);
+    internal static readonly LazySchema _XZOffset = new(0xCEA91E48A88DC7BD);
 
     public ref fltx4 XZ
     {
@@ -44,7 +44,7 @@ internal partial class FourCovMatrices3Impl : SchemaClass, FourCovMatrices3
             return ref _Handle.AsRef<fltx4>(_XZOffset.Value);
         }
     }
-    private static readonly LazySchema _YZOffset = new(0xCEA91E489E8B7968);
+    internal static readonly LazySchema _YZOffset = new(0xCEA91E489E8B7968);
 
     public ref fltx4 YZ
     {

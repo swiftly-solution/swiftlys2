@@ -17,7 +17,7 @@ internal partial class constraint_axislimit_tImpl : SchemaClass, constraint_axis
 {
     public constraint_axislimit_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinRotationOffset = new(0x610A06522A8C970B);
+    internal static readonly LazySchema _MinRotationOffset = new(0x610A06522A8C970B);
 
     public ref float MinRotation
     {
@@ -26,7 +26,7 @@ internal partial class constraint_axislimit_tImpl : SchemaClass, constraint_axis
             return ref _Handle.AsRef<float>(_MinRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationOffset = new(0x610A0652FEB73D49);
+    internal static readonly LazySchema _MaxRotationOffset = new(0x610A0652FEB73D49);
 
     public ref float MaxRotation
     {
@@ -35,7 +35,7 @@ internal partial class constraint_axislimit_tImpl : SchemaClass, constraint_axis
             return ref _Handle.AsRef<float>(_MaxRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorTargetAngSpeedOffset = new(0x610A0652C783A98E);
+    internal static readonly LazySchema _MotorTargetAngSpeedOffset = new(0x610A0652C783A98E);
 
     public ref float MotorTargetAngSpeed
     {
@@ -44,7 +44,7 @@ internal partial class constraint_axislimit_tImpl : SchemaClass, constraint_axis
             return ref _Handle.AsRef<float>(_MotorTargetAngSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorMaxTorqueOffset = new(0x610A0652808C4A00);
+    internal static readonly LazySchema _MotorMaxTorqueOffset = new(0x610A0652808C4A00);
 
     public ref float MotorMaxTorque
     {

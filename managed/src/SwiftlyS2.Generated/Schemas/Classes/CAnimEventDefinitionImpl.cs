@@ -17,7 +17,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
 {
     public CAnimEventDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrameOffset = new(0x27C8C8BC494AFF02);
+    internal static readonly LazySchema _FrameOffset = new(0x27C8C8BC494AFF02);
 
     public ref int Frame
     {
@@ -26,7 +26,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return ref _Handle.AsRef<int>(_FrameOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFrameOffset = new(0x27C8C8BCEA91BD07);
+    internal static readonly LazySchema _EndFrameOffset = new(0x27C8C8BCEA91BD07);
 
     public ref int EndFrame
     {
@@ -35,7 +35,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x27C8C8BC0C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x27C8C8BC0C77829F);
 
     public ref float Cycle
     {
@@ -44,7 +44,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x27C8C8BCBC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x27C8C8BCBC5E3BAB);
 
     public ref float Duration
     {
@@ -53,7 +53,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _EventDataOffset = new(0x27C8C8BC03E547A7);
+    internal static readonly LazySchema _EventDataOffset = new(0x27C8C8BC03E547A7);
     private SchemaUntypedField? _EventDataInstance;
 
     public SchemaUntypedField EventData
@@ -65,7 +65,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return instance;
         }
     }
-    private static readonly LazySchema _LegacyOptionsOffset = new(0x27C8C8BCD613D4A1);
+    internal static readonly LazySchema _LegacyOptionsOffset = new(0x27C8C8BCD613D4A1);
 
     public ref CBufferString LegacyOptions
     {
@@ -74,7 +74,7 @@ internal partial class CAnimEventDefinitionImpl : SchemaClass, CAnimEventDefinit
             return ref _Handle.AsRef<CBufferString>(_LegacyOptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _EventNameOffset = new(0x27C8C8BC464F847D);
+    internal static readonly LazySchema _EventNameOffset = new(0x27C8C8BC464F847D);
 
     public ref CGlobalSymbol EventName
     {

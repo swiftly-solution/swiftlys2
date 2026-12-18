@@ -17,7 +17,7 @@ internal partial class CPulseCell_ApplyDynamicAttributeBase__CursorState_tImpl :
 {
     public CPulseCell_ApplyDynamicAttributeBase__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x91CD5BA26EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x91CD5BA26EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_ApplyDynamicAttributeBase__CursorState_tImpl :
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeKeyOffset = new(0x91CD5BA2562E1337);
+    internal static readonly LazySchema _AttributeKeyOffset = new(0x91CD5BA2562E1337);
 
     public string AttributeKey
     {

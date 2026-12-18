@@ -17,7 +17,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
 {
     public C_OP_RenderRopesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnableFadingAndClampingOffset = new(0x9BCDD8B21BC56ADD);
+    internal static readonly LazySchema _EnableFadingAndClampingOffset = new(0x9BCDD8B21BC56ADD);
 
     public ref bool EnableFadingAndClamping
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_EnableFadingAndClampingOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSizeOffset = new(0x9BCDD8B2BDC3B198);
+    internal static readonly LazySchema _MinSizeOffset = new(0x9BCDD8B2BDC3B198);
 
     public ref float MinSize
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_MinSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSizeOffset = new(0x9BCDD8B28CA4E6BE);
+    internal static readonly LazySchema _MaxSizeOffset = new(0x9BCDD8B28CA4E6BE);
 
     public ref float MaxSize
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_MaxSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeSizeOffset = new(0x9BCDD8B2BA251D92);
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x9BCDD8B2BA251D92);
 
     public ref float StartFadeSize
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_StartFadeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeSizeOffset = new(0x9BCDD8B22D3FD423);
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x9BCDD8B22D3FD423);
 
     public ref float EndFadeSize
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_EndFadeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeDotOffset = new(0x9BCDD8B2A5D81E0E);
+    internal static readonly LazySchema _StartFadeDotOffset = new(0x9BCDD8B2A5D81E0E);
 
     public ref float StartFadeDot
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_StartFadeDotOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeDotOffset = new(0x9BCDD8B2D549B121);
+    internal static readonly LazySchema _EndFadeDotOffset = new(0x9BCDD8B2D549B121);
 
     public ref float EndFadeDot
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_EndFadeDotOffset.Value);
         }
     }
-    private static readonly LazySchema _SubPixelAAScaleOffset = new(0x9BCDD8B23801ACCB);
+    internal static readonly LazySchema _SubPixelAAScaleOffset = new(0x9BCDD8B23801ACCB);
     private CParticleCollectionRendererFloatInputImpl? _SubPixelAAScaleInstance;
 
     public CParticleCollectionRendererFloatInput SubPixelAAScale
@@ -92,7 +92,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusTaperOffset = new(0x9BCDD8B26362520D);
+    internal static readonly LazySchema _RadiusTaperOffset = new(0x9BCDD8B26362520D);
 
     public ref float RadiusTaper
     {
@@ -101,7 +101,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_RadiusTaperOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTesselationOffset = new(0x9BCDD8B2ECCEE8B4);
+    internal static readonly LazySchema _MinTesselationOffset = new(0x9BCDD8B2ECCEE8B4);
 
     public ref int MinTesselation
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<int>(_MinTesselationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTesselationOffset = new(0x9BCDD8B2B609C442);
+    internal static readonly LazySchema _MaxTesselationOffset = new(0x9BCDD8B2B609C442);
 
     public ref int MaxTesselation
     {
@@ -119,7 +119,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<int>(_MaxTesselationOffset.Value);
         }
     }
-    private static readonly LazySchema _TessScaleOffset = new(0x9BCDD8B2EE9C9570);
+    internal static readonly LazySchema _TessScaleOffset = new(0x9BCDD8B2EE9C9570);
 
     public ref float TessScale
     {
@@ -128,7 +128,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_TessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureVWorldSizeOffset = new(0x9BCDD8B230B8BF35);
+    internal static readonly LazySchema _TextureVWorldSizeOffset = new(0x9BCDD8B230B8BF35);
     private CParticleCollectionRendererFloatInputImpl? _TextureVWorldSizeInstance;
 
     public CParticleCollectionRendererFloatInput TextureVWorldSize
@@ -140,7 +140,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _TextureVScrollRateOffset = new(0x9BCDD8B2DC8A591B);
+    internal static readonly LazySchema _TextureVScrollRateOffset = new(0x9BCDD8B2DC8A591B);
     private CParticleCollectionRendererFloatInputImpl? _TextureVScrollRateInstance;
 
     public CParticleCollectionRendererFloatInput TextureVScrollRate
@@ -152,7 +152,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _TextureVOffsetOffset = new(0x9BCDD8B21502ED5B);
+    internal static readonly LazySchema _TextureVOffsetOffset = new(0x9BCDD8B21502ED5B);
     private CParticleCollectionRendererFloatInputImpl? _TextureVOffsetInstance;
 
     public CParticleCollectionRendererFloatInput TextureVOffset
@@ -164,7 +164,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _TextureVParamsCPOffset = new(0x9BCDD8B2264B3E6B);
+    internal static readonly LazySchema _TextureVParamsCPOffset = new(0x9BCDD8B2264B3E6B);
 
     public ref int TextureVParamsCP
     {
@@ -173,7 +173,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<int>(_TextureVParamsCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampVOffset = new(0x9BCDD8B2D02C13FE);
+    internal static readonly LazySchema _ClampVOffset = new(0x9BCDD8B2D02C13FE);
 
     public ref bool ClampV
     {
@@ -182,7 +182,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_ClampVOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCP1Offset = new(0x9BCDD8B2B0AB7175);
+    internal static readonly LazySchema _ScaleCP1Offset = new(0x9BCDD8B2B0AB7175);
 
     public ref int ScaleCP1
     {
@@ -191,7 +191,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<int>(_ScaleCP1Offset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCP2Offset = new(0x9BCDD8B2ADAB6CBC);
+    internal static readonly LazySchema _ScaleCP2Offset = new(0x9BCDD8B2ADAB6CBC);
 
     public ref int ScaleCP2
     {
@@ -200,7 +200,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<int>(_ScaleCP2Offset.Value);
         }
     }
-    private static readonly LazySchema _ScaleVSizeByControlPointDistanceOffset = new(0x9BCDD8B22B989321);
+    internal static readonly LazySchema _ScaleVSizeByControlPointDistanceOffset = new(0x9BCDD8B22B989321);
 
     public ref float ScaleVSizeByControlPointDistance
     {
@@ -209,7 +209,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_ScaleVSizeByControlPointDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleVScrollByControlPointDistanceOffset = new(0x9BCDD8B2E2B0C749);
+    internal static readonly LazySchema _ScaleVScrollByControlPointDistanceOffset = new(0x9BCDD8B2E2B0C749);
 
     public ref float ScaleVScrollByControlPointDistance
     {
@@ -218,7 +218,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_ScaleVScrollByControlPointDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleVOffsetByControlPointDistanceOffset = new(0x9BCDD8B271D6B21B);
+    internal static readonly LazySchema _ScaleVOffsetByControlPointDistanceOffset = new(0x9BCDD8B271D6B21B);
 
     public ref float ScaleVOffsetByControlPointDistance
     {
@@ -227,7 +227,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_ScaleVOffsetByControlPointDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _UseScalarForTextureCoordinateOffset = new(0x9BCDD8B2BE8C7688);
+    internal static readonly LazySchema _UseScalarForTextureCoordinateOffset = new(0x9BCDD8B2BE8C7688);
 
     public ref bool UseScalarForTextureCoordinate
     {
@@ -236,7 +236,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_UseScalarForTextureCoordinateOffset.Value);
         }
     }
-    private static readonly LazySchema _ScalarFieldForTextureCoordinateOffset = new(0x9BCDD8B2455C28F7);
+    internal static readonly LazySchema _ScalarFieldForTextureCoordinateOffset = new(0x9BCDD8B2455C28F7);
     private ParticleAttributeIndex_tImpl? _ScalarFieldForTextureCoordinateInstance;
 
     public ParticleAttributeIndex_t ScalarFieldForTextureCoordinate
@@ -248,7 +248,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _ScalarAttributeTextureCoordScaleOffset = new(0x9BCDD8B279F074DD);
+    internal static readonly LazySchema _ScalarAttributeTextureCoordScaleOffset = new(0x9BCDD8B279F074DD);
 
     public ref float ScalarAttributeTextureCoordScale
     {
@@ -257,7 +257,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<float>(_ScalarAttributeTextureCoordScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverseOrderOffset = new(0x9BCDD8B212C75F97);
+    internal static readonly LazySchema _ReverseOrderOffset = new(0x9BCDD8B212C75F97);
 
     public ref bool ReverseOrder
     {
@@ -266,7 +266,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_ReverseOrderOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedLoopOffset = new(0x9BCDD8B27C20D1AB);
+    internal static readonly LazySchema _ClosedLoopOffset = new(0x9BCDD8B27C20D1AB);
 
     public ref bool ClosedLoop
     {
@@ -275,7 +275,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_ClosedLoopOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitFieldOffset = new(0x9BCDD8B205F58FA9);
+    internal static readonly LazySchema _SplitFieldOffset = new(0x9BCDD8B205F58FA9);
     private ParticleAttributeIndex_tImpl? _SplitFieldInstance;
 
     public ParticleAttributeIndex_t SplitField
@@ -287,7 +287,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _SortBySegmentIDOffset = new(0x9BCDD8B246C71BC4);
+    internal static readonly LazySchema _SortBySegmentIDOffset = new(0x9BCDD8B246C71BC4);
 
     public ref bool SortBySegmentID
     {
@@ -296,7 +296,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_SortBySegmentIDOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationTypeOffset = new(0x9BCDD8B2931FA045);
+    internal static readonly LazySchema _OrientationTypeOffset = new(0x9BCDD8B2931FA045);
 
     public ref ParticleOrientationChoiceList_t OrientationType
     {
@@ -305,7 +305,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<ParticleOrientationChoiceList_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorFieldForOrientationOffset = new(0x9BCDD8B2D2DFF7F5);
+    internal static readonly LazySchema _VectorFieldForOrientationOffset = new(0x9BCDD8B2D2DFF7F5);
     private ParticleAttributeIndex_tImpl? _VectorFieldForOrientationInstance;
 
     public ParticleAttributeIndex_t VectorFieldForOrientation
@@ -317,7 +317,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return instance;
         }
     }
-    private static readonly LazySchema _DrawAsOpaqueOffset = new(0x9BCDD8B23556AEE4);
+    internal static readonly LazySchema _DrawAsOpaqueOffset = new(0x9BCDD8B23556AEE4);
 
     public ref bool DrawAsOpaque
     {
@@ -326,7 +326,7 @@ internal partial class C_OP_RenderRopesImpl : CBaseRendererSource2Impl, C_OP_Ren
             return ref _Handle.AsRef<bool>(_DrawAsOpaqueOffset.Value);
         }
     }
-    private static readonly LazySchema _GenerateNormalsOffset = new(0x9BCDD8B20FBDD8F6);
+    internal static readonly LazySchema _GenerateNormalsOffset = new(0x9BCDD8B20FBDD8F6);
 
     public ref bool GenerateNormals
     {

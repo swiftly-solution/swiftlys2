@@ -17,7 +17,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
 {
     public C_CSGO_TeamPreviewCharacterPositionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariantOffset = new(0xE9AE6B39B2DB2B42);
+    internal static readonly LazySchema _VariantOffset = new(0xE9AE6B39B2DB2B42);
 
     public ref int Variant
     {
@@ -26,7 +26,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return ref _Handle.AsRef<int>(_VariantOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomOffset = new(0xE9AE6B39850EF8CE);
+    internal static readonly LazySchema _RandomOffset = new(0xE9AE6B39850EF8CE);
 
     public ref int Random
     {
@@ -35,7 +35,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return ref _Handle.AsRef<int>(_RandomOffset.Value);
         }
     }
-    private static readonly LazySchema _OrdinalOffset = new(0xE9AE6B394ABADF96);
+    internal static readonly LazySchema _OrdinalOffset = new(0xE9AE6B394ABADF96);
 
     public ref int Ordinal
     {
@@ -44,7 +44,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return ref _Handle.AsRef<int>(_OrdinalOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponNameOffset = new(0xE9AE6B3952FE8889);
+    internal static readonly LazySchema _WeaponNameOffset = new(0xE9AE6B3952FE8889);
 
     public string WeaponName
     {
@@ -57,7 +57,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             Schema.SetCUtlString(_Handle, _WeaponNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _XuidOffset = new(0xE9AE6B39C61EB42B);
+    internal static readonly LazySchema _XuidOffset = new(0xE9AE6B39C61EB42B);
 
     public ref ulong Xuid
     {
@@ -66,7 +66,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return ref _Handle.AsRef<ulong>(_XuidOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentItemOffset = new(0xE9AE6B396B625605);
+    internal static readonly LazySchema _AgentItemOffset = new(0xE9AE6B396B625605);
     private C_EconItemViewImpl? _AgentItemInstance;
 
     public C_EconItemView AgentItem
@@ -78,7 +78,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return instance;
         }
     }
-    private static readonly LazySchema _GlovesItemOffset = new(0xE9AE6B3992931DD0);
+    internal static readonly LazySchema _GlovesItemOffset = new(0xE9AE6B3992931DD0);
     private C_EconItemViewImpl? _GlovesItemInstance;
 
     public C_EconItemView GlovesItem
@@ -90,7 +90,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return instance;
         }
     }
-    private static readonly LazySchema _WeaponItemOffset = new(0xE9AE6B3989437C5A);
+    internal static readonly LazySchema _WeaponItemOffset = new(0xE9AE6B3989437C5A);
     private C_EconItemViewImpl? _WeaponItemInstance;
 
     public C_EconItemView WeaponItem
@@ -102,7 +102,7 @@ internal partial class C_CSGO_TeamPreviewCharacterPositionImpl : C_BaseEntityImp
             return instance;
         }
     }
-    private static readonly LazySchema _PetItemOffset = new(0xE9AE6B396F0615FD);
+    internal static readonly LazySchema _PetItemOffset = new(0xE9AE6B396F0615FD);
     private C_EconItemViewImpl? _PetItemInstance;
 
     public C_EconItemView PetItem

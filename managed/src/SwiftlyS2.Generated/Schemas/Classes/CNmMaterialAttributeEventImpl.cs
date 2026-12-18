@@ -17,7 +17,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
 {
     public CNmMaterialAttributeEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetOffset = new(0xFC131DAFA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0xFC131DAFA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
@@ -26,7 +26,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeNameOffset = new(0xFC131DA9168F02C);
+    internal static readonly LazySchema _AttributeNameOffset = new(0xFC131DA9168F02C);
 
     public string AttributeName
     {
@@ -39,7 +39,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttributeNameTokenOffset = new(0xFC131DA4C1F86C9);
+    internal static readonly LazySchema _AttributeNameTokenOffset = new(0xFC131DA4C1F86C9);
 
     public ref CUtlStringToken AttributeNameToken
     {
@@ -48,7 +48,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             return ref _Handle.AsRef<CUtlStringToken>(_AttributeNameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0xFC131DADBC57BA7);
+    internal static readonly LazySchema _XOffset = new(0xFC131DADBC57BA7);
     private SchemaUntypedField? _XInstance;
 
     public SchemaUntypedField X
@@ -60,7 +60,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             return instance;
         }
     }
-    private static readonly LazySchema _YOffset = new(0xFC131DADAC57A14);
+    internal static readonly LazySchema _YOffset = new(0xFC131DADAC57A14);
     private SchemaUntypedField? _YInstance;
 
     public SchemaUntypedField Y
@@ -72,7 +72,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             return instance;
         }
     }
-    private static readonly LazySchema _ZOffset = new(0xFC131DADDC57ECD);
+    internal static readonly LazySchema _ZOffset = new(0xFC131DADDC57ECD);
     private SchemaUntypedField? _ZInstance;
 
     public SchemaUntypedField Z
@@ -84,7 +84,7 @@ internal partial class CNmMaterialAttributeEventImpl : CNmEventImpl, CNmMaterial
             return instance;
         }
     }
-    private static readonly LazySchema _WOffset = new(0xFC131DAD0C56A56);
+    internal static readonly LazySchema _WOffset = new(0xFC131DAD0C56A56);
     private SchemaUntypedField? _WInstance;
 
     public SchemaUntypedField W

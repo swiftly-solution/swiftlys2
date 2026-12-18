@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointRotationImpl : CParticleFunctionPreEm
 {
     public C_OP_SetControlPointRotationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RotAxisOffset = new(0x8F20B2F891872163);
+    internal static readonly LazySchema _RotAxisOffset = new(0x8F20B2F891872163);
     private CParticleCollectionVecInputImpl? _RotAxisInstance;
 
     public CParticleCollectionVecInput RotAxis
@@ -29,7 +29,7 @@ internal partial class C_OP_SetControlPointRotationImpl : CParticleFunctionPreEm
             return instance;
         }
     }
-    private static readonly LazySchema _RotRateOffset = new(0x8F20B2F86747B556);
+    internal static readonly LazySchema _RotRateOffset = new(0x8F20B2F86747B556);
     private CParticleCollectionFloatInputImpl? _RotRateInstance;
 
     public CParticleCollectionFloatInput RotRate
@@ -41,7 +41,7 @@ internal partial class C_OP_SetControlPointRotationImpl : CParticleFunctionPreEm
             return instance;
         }
     }
-    private static readonly LazySchema _CPOffset = new(0x8F20B2F8EB661472);
+    internal static readonly LazySchema _CPOffset = new(0x8F20B2F8EB661472);
 
     public ref int CP
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_SetControlPointRotationImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCPOffset = new(0x8F20B2F8ACAAFF8F);
+    internal static readonly LazySchema _LocalCPOffset = new(0x8F20B2F8ACAAFF8F);
 
     public ref int LocalCP
     {

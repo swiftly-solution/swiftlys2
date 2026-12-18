@@ -17,7 +17,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
 {
     public CompositeMaterialInputLooseVariable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrNameOffset = new(0xAB8A0BE8BF1A7E13);
+    internal static readonly LazySchema _StrNameOffset = new(0xAB8A0BE8BF1A7E13);
 
     public string StrName
     {
@@ -30,7 +30,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExposeExternallyOffset = new(0xAB8A0BE852CA5AD1);
+    internal static readonly LazySchema _ExposeExternallyOffset = new(0xAB8A0BE852CA5AD1);
 
     public ref bool ExposeExternally
     {
@@ -39,7 +39,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_ExposeExternallyOffset.Value);
         }
     }
-    private static readonly LazySchema _StrExposedFriendlyNameOffset = new(0xAB8A0BE89897332C);
+    internal static readonly LazySchema _StrExposedFriendlyNameOffset = new(0xAB8A0BE89897332C);
 
     public string StrExposedFriendlyName
     {
@@ -52,7 +52,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrExposedFriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrExposedFriendlyGroupNameOffset = new(0xAB8A0BE8FD28A195);
+    internal static readonly LazySchema _StrExposedFriendlyGroupNameOffset = new(0xAB8A0BE8FD28A195);
 
     public string StrExposedFriendlyGroupName
     {
@@ -65,7 +65,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrExposedFriendlyGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExposedVariableIsFixedRangeOffset = new(0xAB8A0BE8BD2C8944);
+    internal static readonly LazySchema _ExposedVariableIsFixedRangeOffset = new(0xAB8A0BE8BD2C8944);
 
     public ref bool ExposedVariableIsFixedRange
     {
@@ -74,7 +74,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_ExposedVariableIsFixedRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrExposedVisibleWhenTrueOffset = new(0xAB8A0BE8088F76C6);
+    internal static readonly LazySchema _StrExposedVisibleWhenTrueOffset = new(0xAB8A0BE8088F76C6);
 
     public string StrExposedVisibleWhenTrue
     {
@@ -87,7 +87,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrExposedVisibleWhenTrueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrExposedHiddenWhenTrueOffset = new(0xAB8A0BE84FD98974);
+    internal static readonly LazySchema _StrExposedHiddenWhenTrueOffset = new(0xAB8A0BE84FD98974);
 
     public string StrExposedHiddenWhenTrue
     {
@@ -100,7 +100,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrExposedHiddenWhenTrueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrExposedValueListOffset = new(0xAB8A0BE85AFE334D);
+    internal static readonly LazySchema _StrExposedValueListOffset = new(0xAB8A0BE85AFE334D);
 
     public string StrExposedValueList
     {
@@ -113,7 +113,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrExposedValueListOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VariableTypeOffset = new(0xAB8A0BE874B2A8F1);
+    internal static readonly LazySchema _VariableTypeOffset = new(0xAB8A0BE874B2A8F1);
 
     public ref CompositeMaterialInputLooseVariableType_t VariableType
     {
@@ -122,7 +122,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CompositeMaterialInputLooseVariableType_t>(_VariableTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueBooleanOffset = new(0xAB8A0BE84DE46152);
+    internal static readonly LazySchema _ValueBooleanOffset = new(0xAB8A0BE84DE46152);
 
     public ref bool ValueBoolean
     {
@@ -131,7 +131,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_ValueBooleanOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueIntXOffset = new(0xAB8A0BE8DCCAE4B5);
+    internal static readonly LazySchema _ValueIntXOffset = new(0xAB8A0BE8DCCAE4B5);
 
     public ref int ValueIntX
     {
@@ -140,7 +140,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<int>(_ValueIntXOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueIntYOffset = new(0xAB8A0BE8DBCAE322);
+    internal static readonly LazySchema _ValueIntYOffset = new(0xAB8A0BE8DBCAE322);
 
     public ref int ValueIntY
     {
@@ -149,7 +149,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<int>(_ValueIntYOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueIntZOffset = new(0xAB8A0BE8DACAE18F);
+    internal static readonly LazySchema _ValueIntZOffset = new(0xAB8A0BE8DACAE18F);
 
     public ref int ValueIntZ
     {
@@ -158,7 +158,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<int>(_ValueIntZOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueIntWOffset = new(0xAB8A0BE8DDCAE648);
+    internal static readonly LazySchema _ValueIntWOffset = new(0xAB8A0BE8DDCAE648);
 
     public ref int ValueIntW
     {
@@ -167,7 +167,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<int>(_ValueIntWOffset.Value);
         }
     }
-    private static readonly LazySchema _HasFloatBoundsOffset = new(0xAB8A0BE8A94BE1E2);
+    internal static readonly LazySchema _HasFloatBoundsOffset = new(0xAB8A0BE8A94BE1E2);
 
     public ref bool HasFloatBounds
     {
@@ -176,7 +176,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_HasFloatBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatXOffset = new(0xAB8A0BE8BE0B10AA);
+    internal static readonly LazySchema _ValueFloatXOffset = new(0xAB8A0BE8BE0B10AA);
 
     public ref float ValueFloatX
     {
@@ -185,7 +185,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatXOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatX_MinOffset = new(0xAB8A0BE885C07CE9);
+    internal static readonly LazySchema _ValueFloatX_MinOffset = new(0xAB8A0BE885C07CE9);
 
     public ref float ValueFloatX_Min
     {
@@ -194,7 +194,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatX_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatX_MaxOffset = new(0xAB8A0BE877ACDF27);
+    internal static readonly LazySchema _ValueFloatX_MaxOffset = new(0xAB8A0BE877ACDF27);
 
     public ref float ValueFloatX_Max
     {
@@ -203,7 +203,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatX_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatYOffset = new(0xAB8A0BE8BF0B123D);
+    internal static readonly LazySchema _ValueFloatYOffset = new(0xAB8A0BE8BF0B123D);
 
     public ref float ValueFloatY
     {
@@ -212,7 +212,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatYOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatY_MinOffset = new(0xAB8A0BE81AB13F32);
+    internal static readonly LazySchema _ValueFloatY_MinOffset = new(0xAB8A0BE81AB13F32);
 
     public ref float ValueFloatY_Min
     {
@@ -221,7 +221,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatY_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatY_MaxOffset = new(0xAB8A0BE8249DC738);
+    internal static readonly LazySchema _ValueFloatY_MaxOffset = new(0xAB8A0BE8249DC738);
 
     public ref float ValueFloatY_Max
     {
@@ -230,7 +230,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatY_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatZOffset = new(0xAB8A0BE8BC0B0D84);
+    internal static readonly LazySchema _ValueFloatZOffset = new(0xAB8A0BE8BC0B0D84);
 
     public ref float ValueFloatZ
     {
@@ -239,7 +239,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatZOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatZ_MinOffset = new(0xAB8A0BE8B82D845B);
+    internal static readonly LazySchema _ValueFloatZ_MinOffset = new(0xAB8A0BE8B82D845B);
 
     public ref float ValueFloatZ_Min
     {
@@ -248,7 +248,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatZ_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatZ_MaxOffset = new(0xAB8A0BE8AE19ECE5);
+    internal static readonly LazySchema _ValueFloatZ_MaxOffset = new(0xAB8A0BE8AE19ECE5);
 
     public ref float ValueFloatZ_Max
     {
@@ -257,7 +257,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatZ_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatWOffset = new(0xAB8A0BE8B10AFC33);
+    internal static readonly LazySchema _ValueFloatWOffset = new(0xAB8A0BE8B10AFC33);
 
     public ref float ValueFloatW
     {
@@ -266,7 +266,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatWOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatW_MinOffset = new(0xAB8A0BE81793AAD8);
+    internal static readonly LazySchema _ValueFloatW_MinOffset = new(0xAB8A0BE81793AAD8);
 
     public ref float ValueFloatW_Min
     {
@@ -275,7 +275,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatW_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueFloatW_MaxOffset = new(0xAB8A0BE82DA75532);
+    internal static readonly LazySchema _ValueFloatW_MaxOffset = new(0xAB8A0BE82DA75532);
 
     public ref float ValueFloatW_Max
     {
@@ -284,7 +284,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_ValueFloatW_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _CValueColor4Offset = new(0xAB8A0BE801701ACA);
+    internal static readonly LazySchema _CValueColor4Offset = new(0xAB8A0BE801701ACA);
 
     public ref Color CValueColor4
     {
@@ -293,7 +293,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<Color>(_CValueColor4Offset.Value);
         }
     }
-    private static readonly LazySchema _ValueSystemVarOffset = new(0xAB8A0BE834FC3B84);
+    internal static readonly LazySchema _ValueSystemVarOffset = new(0xAB8A0BE834FC3B84);
 
     public ref CompositeMaterialVarSystemVar_t ValueSystemVar
     {
@@ -302,7 +302,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CompositeMaterialVarSystemVar_t>(_ValueSystemVarOffset.Value);
         }
     }
-    private static readonly LazySchema _StrResourceMaterialOffset = new(0xAB8A0BE898D8918D);
+    internal static readonly LazySchema _StrResourceMaterialOffset = new(0xAB8A0BE898D8918D);
     private SchemaUntypedField? _StrResourceMaterialInstance;
 
     public SchemaUntypedField StrResourceMaterial
@@ -314,7 +314,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return instance;
         }
     }
-    private static readonly LazySchema _StrTextureContentAssetPathOffset = new(0xAB8A0BE8683601D3);
+    internal static readonly LazySchema _StrTextureContentAssetPathOffset = new(0xAB8A0BE8683601D3);
 
     public string StrTextureContentAssetPath
     {
@@ -327,7 +327,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrTextureContentAssetPathOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrTextureRuntimeResourcePathOffset = new(0xAB8A0BE8FAF89B8E);
+    internal static readonly LazySchema _StrTextureRuntimeResourcePathOffset = new(0xAB8A0BE8FAF89B8E);
     private SchemaUntypedField? _StrTextureRuntimeResourcePathInstance;
 
     public SchemaUntypedField StrTextureRuntimeResourcePath
@@ -339,7 +339,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return instance;
         }
     }
-    private static readonly LazySchema _StrTextureCompilationVtexTemplateOffset = new(0xAB8A0BE83103EA5F);
+    internal static readonly LazySchema _StrTextureCompilationVtexTemplateOffset = new(0xAB8A0BE83103EA5F);
 
     public string StrTextureCompilationVtexTemplate
     {
@@ -352,7 +352,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrTextureCompilationVtexTemplateOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TextureTypeOffset = new(0xAB8A0BE8499BE6C8);
+    internal static readonly LazySchema _TextureTypeOffset = new(0xAB8A0BE8499BE6C8);
 
     public ref CompositeMaterialInputTextureType_t TextureType
     {
@@ -361,7 +361,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CompositeMaterialInputTextureType_t>(_TextureTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrStringOffset = new(0xAB8A0BE866B150B9);
+    internal static readonly LazySchema _StrStringOffset = new(0xAB8A0BE866B150B9);
 
     public string StrString
     {
@@ -374,7 +374,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrPanoramaPanelPathOffset = new(0xAB8A0BE8E142442C);
+    internal static readonly LazySchema _StrPanoramaPanelPathOffset = new(0xAB8A0BE8E142442C);
 
     public string StrPanoramaPanelPath
     {
@@ -387,7 +387,7 @@ internal partial class CompositeMaterialInputLooseVariable_tImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _StrPanoramaPanelPathOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PanoramaRenderResOffset = new(0xAB8A0BE8C6C9330C);
+    internal static readonly LazySchema _PanoramaRenderResOffset = new(0xAB8A0BE8C6C9330C);
 
     public ref int PanoramaRenderRes
     {

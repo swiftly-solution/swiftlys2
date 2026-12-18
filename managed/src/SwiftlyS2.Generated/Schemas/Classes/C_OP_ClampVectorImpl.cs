@@ -17,7 +17,7 @@ internal partial class C_OP_ClampVectorImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_ClampVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x5977BF1BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5977BF1BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_ClampVectorImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x5977BF1B2EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x5977BF1B2EFED678);
     private CPerParticleVecInputImpl? _OutputMinInstance;
 
     public CPerParticleVecInput OutputMin
@@ -41,7 +41,7 @@ internal partial class C_OP_ClampVectorImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x5977BF1B451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x5977BF1B451280D2);
     private CPerParticleVecInputImpl? _OutputMaxInstance;
 
     public CPerParticleVecInput OutputMax

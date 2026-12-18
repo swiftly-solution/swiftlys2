@@ -17,7 +17,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
 {
     public HullFlags_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Hull_HumanOffset = new(0x6601A7BA756C6ED0);
+    internal static readonly LazySchema _Hull_HumanOffset = new(0x6601A7BA756C6ED0);
 
     public ref bool Hull_Human
     {
@@ -26,7 +26,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_HumanOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_SmallCenteredOffset = new(0x6601A7BAA57EDD5E);
+    internal static readonly LazySchema _Hull_SmallCenteredOffset = new(0x6601A7BAA57EDD5E);
 
     public ref bool Hull_SmallCentered
     {
@@ -35,7 +35,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_SmallCenteredOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_WideHumanOffset = new(0x6601A7BAEA8B5AFD);
+    internal static readonly LazySchema _Hull_WideHumanOffset = new(0x6601A7BAEA8B5AFD);
 
     public ref bool Hull_WideHuman
     {
@@ -44,7 +44,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_WideHumanOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_TinyOffset = new(0x6601A7BA637634AD);
+    internal static readonly LazySchema _Hull_TinyOffset = new(0x6601A7BA637634AD);
 
     public ref bool Hull_Tiny
     {
@@ -53,7 +53,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_TinyOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_MediumOffset = new(0x6601A7BADB23BDB4);
+    internal static readonly LazySchema _Hull_MediumOffset = new(0x6601A7BADB23BDB4);
 
     public ref bool Hull_Medium
     {
@@ -62,7 +62,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_MediumOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_TinyCenteredOffset = new(0x6601A7BA139ED50D);
+    internal static readonly LazySchema _Hull_TinyCenteredOffset = new(0x6601A7BA139ED50D);
 
     public ref bool Hull_TinyCentered
     {
@@ -71,7 +71,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_TinyCenteredOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_LargeOffset = new(0x6601A7BA11910E06);
+    internal static readonly LazySchema _Hull_LargeOffset = new(0x6601A7BA11910E06);
 
     public ref bool Hull_Large
     {
@@ -80,7 +80,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_LargeOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_LargeCenteredOffset = new(0x6601A7BAEE04D78A);
+    internal static readonly LazySchema _Hull_LargeCenteredOffset = new(0x6601A7BAEE04D78A);
 
     public ref bool Hull_LargeCentered
     {
@@ -89,7 +89,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_LargeCenteredOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_MediumTallOffset = new(0x6601A7BA332567D3);
+    internal static readonly LazySchema _Hull_MediumTallOffset = new(0x6601A7BA332567D3);
 
     public ref bool Hull_MediumTall
     {
@@ -98,7 +98,7 @@ internal partial class HullFlags_tImpl : SchemaClass, HullFlags_t
             return ref _Handle.AsRef<bool>(_Hull_MediumTallOffset.Value);
         }
     }
-    private static readonly LazySchema _Hull_SmallOffset = new(0x6601A7BA86608A2A);
+    internal static readonly LazySchema _Hull_SmallOffset = new(0x6601A7BA86608A2A);
 
     public ref bool Hull_Small
     {

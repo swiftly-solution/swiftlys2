@@ -17,7 +17,7 @@ internal partial class CFollowPathInstanceDataImpl : SchemaClass, CFollowPathIns
 {
     public CFollowPathInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XLastPredictedTransformsDeltasOffset = new(0x558B9B8B483A040B);
+    internal static readonly LazySchema _XLastPredictedTransformsDeltasOffset = new(0x558B9B8B483A040B);
     private SchemaUntypedField? _XLastPredictedTransformsDeltasInstance;
 
     public SchemaUntypedField XLastPredictedTransformsDeltas
@@ -29,7 +29,7 @@ internal partial class CFollowPathInstanceDataImpl : SchemaClass, CFollowPathIns
             return instance;
         }
     }
-    private static readonly LazySchema _DampedTurnValueOffset = new(0x558B9B8B36AC933E);
+    internal static readonly LazySchema _DampedTurnValueOffset = new(0x558B9B8B36AC933E);
 
     public ref float DampedTurnValue
     {
@@ -38,7 +38,7 @@ internal partial class CFollowPathInstanceDataImpl : SchemaClass, CFollowPathIns
             return ref _Handle.AsRef<float>(_DampedTurnValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnAmountOffset = new(0x558B9B8B9B677100);
+    internal static readonly LazySchema _TurnAmountOffset = new(0x558B9B8B9B677100);
 
     public ref float TurnAmount
     {
@@ -47,7 +47,7 @@ internal partial class CFollowPathInstanceDataImpl : SchemaClass, CFollowPathIns
             return ref _Handle.AsRef<float>(_TurnAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictionScaleOffset = new(0x558B9B8BE91D4B2C);
+    internal static readonly LazySchema _PredictionScaleOffset = new(0x558B9B8BE91D4B2C);
     private SchemaUntypedField? _PredictionScaleInstance;
 
     public SchemaUntypedField PredictionScale
@@ -59,7 +59,7 @@ internal partial class CFollowPathInstanceDataImpl : SchemaClass, CFollowPathIns
             return instance;
         }
     }
-    private static readonly LazySchema _LastPathTimeOffset = new(0x558B9B8BCA380281);
+    internal static readonly LazySchema _LastPathTimeOffset = new(0x558B9B8BCA380281);
 
     public ref float LastPathTime
     {

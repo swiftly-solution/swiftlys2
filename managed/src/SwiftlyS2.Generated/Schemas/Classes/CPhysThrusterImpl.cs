@@ -17,7 +17,7 @@ internal partial class CPhysThrusterImpl : CPhysForceImpl, CPhysThruster
 {
     public CPhysThrusterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalOriginOffset = new(0xC6E190F75672584A);
+    internal static readonly LazySchema _LocalOriginOffset = new(0xC6E190F75672584A);
 
     public ref Vector LocalOrigin
     {

@@ -17,7 +17,7 @@ internal partial class CNmSelectorNode__CDefinitionImpl : CNmPoseNode__CDefiniti
 {
     public CNmSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionNodeIndicesOffset = new(0x4E964386DA97B15D);
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0x4E964386DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmSelectorNode__CDefinitionImpl : CNmPoseNode__CDefiniti
             return instance;
         }
     }
-    private static readonly LazySchema _ConditionNodeIndicesOffset = new(0x4E9643864A144D0F);
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0x4E9643864A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices

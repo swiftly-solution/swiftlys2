@@ -17,7 +17,7 @@ internal partial class CMixControlCrossfadeImpl : CMixPropertyBaseImpl, CMixCont
 {
     public CMixControlCrossfadeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeStartOffset = new(0xD92360C9E1A81343);
+    internal static readonly LazySchema _FadeStartOffset = new(0xD92360C9E1A81343);
 
     public ref float FadeStart
     {
@@ -26,7 +26,7 @@ internal partial class CMixControlCrossfadeImpl : CMixPropertyBaseImpl, CMixCont
             return ref _Handle.AsRef<float>(_FadeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndOffset = new(0xD92360C9BE7F4636);
+    internal static readonly LazySchema _FadeEndOffset = new(0xD92360C9BE7F4636);
 
     public ref float FadeEnd
     {

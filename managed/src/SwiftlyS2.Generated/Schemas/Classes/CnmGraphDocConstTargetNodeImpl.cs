@@ -17,7 +17,7 @@ internal partial class CnmGraphDocConstTargetNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CnmGraphDocConstTargetNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RotationOffset = new(0x695D4B316B0B23FF);
+    internal static readonly LazySchema _RotationOffset = new(0x695D4B316B0B23FF);
 
     public ref QAngle Rotation
     {
@@ -26,7 +26,7 @@ internal partial class CnmGraphDocConstTargetNodeImpl : CNmGraphDocFlowNodeImpl,
             return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslationOffset = new(0x695D4B3157AF3A4C);
+    internal static readonly LazySchema _TranslationOffset = new(0x695D4B3157AF3A4C);
 
     public ref Vector Translation
     {

@@ -17,7 +17,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
 {
     public CPhysSurfacePropertiesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x682A31344D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x682A31344D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0x682A313474C2670A);
+    internal static readonly LazySchema _NameHashOffset = new(0x682A313474C2670A);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseNameHashOffset = new(0x682A31347BCDC37B);
+    internal static readonly LazySchema _BaseNameHashOffset = new(0x682A31347BCDC37B);
 
     public ref uint BaseNameHash
     {
@@ -48,7 +48,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return ref _Handle.AsRef<uint>(_BaseNameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _HiddenOffset = new(0x682A313457D2DC99);
+    internal static readonly LazySchema _HiddenOffset = new(0x682A313457D2DC99);
 
     public ref bool Hidden
     {
@@ -57,7 +57,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0x682A313499F68389);
+    internal static readonly LazySchema _DescriptionOffset = new(0x682A313499F68389);
 
     public string Description
     {
@@ -70,7 +70,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PhysicsOffset = new(0x682A3134B4C7F5C2);
+    internal static readonly LazySchema _PhysicsOffset = new(0x682A3134B4C7F5C2);
     private CPhysSurfacePropertiesPhysicsImpl? _PhysicsInstance;
 
     public CPhysSurfacePropertiesPhysics Physics
@@ -82,7 +82,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return instance;
         }
     }
-    private static readonly LazySchema _VehicleParamsOffset = new(0x682A3134FF85787D);
+    internal static readonly LazySchema _VehicleParamsOffset = new(0x682A3134FF85787D);
     private CPhysSurfacePropertiesVehicleImpl? _VehicleParamsInstance;
 
     public CPhysSurfacePropertiesVehicle VehicleParams
@@ -94,7 +94,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return instance;
         }
     }
-    private static readonly LazySchema _AudioSoundsOffset = new(0x682A3134F7E0C689);
+    internal static readonly LazySchema _AudioSoundsOffset = new(0x682A3134F7E0C689);
     private CPhysSurfacePropertiesSoundNamesImpl? _AudioSoundsInstance;
 
     public CPhysSurfacePropertiesSoundNames AudioSounds
@@ -106,7 +106,7 @@ internal partial class CPhysSurfacePropertiesImpl : SchemaClass, CPhysSurfacePro
             return instance;
         }
     }
-    private static readonly LazySchema _AudioParamsOffset = new(0x682A3134BCDFAD3F);
+    internal static readonly LazySchema _AudioParamsOffset = new(0x682A3134BCDFAD3F);
     private CPhysSurfacePropertiesAudioImpl? _AudioParamsInstance;
 
     public CPhysSurfacePropertiesAudio AudioParams

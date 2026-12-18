@@ -17,7 +17,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
 {
     public C_OP_MultiSegmentDisplaySnapshotGeneratorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPSnapshotOffset = new(0xAF1E9A2886FAC63E);
+    internal static readonly LazySchema _CPSnapshotOffset = new(0xAF1E9A2886FAC63E);
 
     public ref int CPSnapshot
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return ref _Handle.AsRef<int>(_CPSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _SegCountOffset = new(0xAF1E9A283D8D04F1);
+    internal static readonly LazySchema _SegCountOffset = new(0xAF1E9A283D8D04F1);
 
     public ref ParticleMultiSegmentCountSelection_t SegCount
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return ref _Handle.AsRef<ParticleMultiSegmentCountSelection_t>(_SegCountOffset.Value);
         }
     }
-    private static readonly LazySchema _InputTypeOffset = new(0xAF1E9A28BFD8A33F);
+    internal static readonly LazySchema _InputTypeOffset = new(0xAF1E9A28BFD8A33F);
 
     public ref ParticleMultiSegmentInputSelection_t InputType
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return ref _Handle.AsRef<ParticleMultiSegmentInputSelection_t>(_InputTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrDefaultStringOffset = new(0xAF1E9A2888A41380);
+    internal static readonly LazySchema _StrDefaultStringOffset = new(0xAF1E9A2888A41380);
 
     public string StrDefaultString
     {
@@ -57,7 +57,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             Schema.SetCUtlString(_Handle, _StrDefaultStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xAF1E9A288DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xAF1E9A288DFCB984);
     private CParticleCollectionFloatInputImpl? _ValueInstance;
 
     public CParticleCollectionFloatInput Value
@@ -69,7 +69,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _ScollOffsetOffset = new(0xAF1E9A287C73B6E9);
+    internal static readonly LazySchema _ScollOffsetOffset = new(0xAF1E9A287C73B6E9);
     private CParticleCollectionFloatInputImpl? _ScollOffsetInstance;
 
     public CParticleCollectionFloatInput ScollOffset
@@ -81,7 +81,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _SpecialCharListOffset = new(0xAF1E9A28B0B2C0B4);
+    internal static readonly LazySchema _SpecialCharListOffset = new(0xAF1E9A28B0B2C0B4);
 
     public ref CUtlVector<ParticleMultiSegmentSpecialCharacter_t> SpecialCharList
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return ref _Handle.AsRef<CUtlVector<ParticleMultiSegmentSpecialCharacter_t>>(_SpecialCharListOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorUnlitOffset = new(0xAF1E9A28C4809660);
+    internal static readonly LazySchema _ColorUnlitOffset = new(0xAF1E9A28C4809660);
     private CParticleCollectionVecInputImpl? _ColorUnlitInstance;
 
     public CParticleCollectionVecInput ColorUnlit
@@ -102,7 +102,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _ColorLitOffset = new(0xAF1E9A28A908C2C1);
+    internal static readonly LazySchema _ColorLitOffset = new(0xAF1E9A28A908C2C1);
     private CParticleCollectionVecInputImpl? _ColorLitInstance;
 
     public CParticleCollectionVecInput ColorLit
@@ -114,7 +114,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xAF1E9A285ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xAF1E9A285ACFC08D);
     private CParticleCollectionFloatInputImpl? _RadiusInstance;
 
     public CParticleCollectionFloatInput Radius
@@ -126,7 +126,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _SpacingOffset = new(0xAF1E9A282B86F1BC);
+    internal static readonly LazySchema _SpacingOffset = new(0xAF1E9A282B86F1BC);
     private CParticleCollectionFloatInputImpl? _SpacingInstance;
 
     public CParticleCollectionFloatInput Spacing
@@ -138,7 +138,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _MinCountOffset = new(0xAF1E9A280C26E410);
+    internal static readonly LazySchema _MinCountOffset = new(0xAF1E9A280C26E410);
     private CParticleCollectionFloatInputImpl? _MinCountInstance;
 
     public CParticleCollectionFloatInput MinCount
@@ -150,7 +150,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _MaxCountOffset = new(0xAF1E9A28E9750CDE);
+    internal static readonly LazySchema _MaxCountOffset = new(0xAF1E9A28E9750CDE);
     private CParticleCollectionFloatInputImpl? _MaxCountInstance;
 
     public CParticleCollectionFloatInput MaxCount
@@ -162,7 +162,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PrependEmptyOffset = new(0xAF1E9A28162B1D2C);
+    internal static readonly LazySchema _PrependEmptyOffset = new(0xAF1E9A28162B1D2C);
 
     public ref bool PrependEmpty
     {
@@ -171,7 +171,7 @@ internal partial class C_OP_MultiSegmentDisplaySnapshotGeneratorImpl : CParticle
             return ref _Handle.AsRef<bool>(_PrependEmptyOffset.Value);
         }
     }
-    private static readonly LazySchema _DigitsAfterDecimalOffset = new(0xAF1E9A2806E992DC);
+    internal static readonly LazySchema _DigitsAfterDecimalOffset = new(0xAF1E9A2806E992DC);
     private CParticleCollectionFloatInputImpl? _DigitsAfterDecimalInstance;
 
     public CParticleCollectionFloatInput DigitsAfterDecimal

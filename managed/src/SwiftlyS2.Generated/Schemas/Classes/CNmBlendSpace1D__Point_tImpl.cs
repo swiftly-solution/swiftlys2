@@ -17,7 +17,7 @@ internal partial class CNmBlendSpace1D__Point_tImpl : SchemaClass, CNmBlendSpace
 {
     public CNmBlendSpace1D__Point_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x2EEFC4764D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x2EEFC4764D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CNmBlendSpace1D__Point_tImpl : SchemaClass, CNmBlendSpace
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x2EEFC4768DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0x2EEFC4768DFCB984);
 
     public ref float Value
     {
@@ -39,7 +39,7 @@ internal partial class CNmBlendSpace1D__Point_tImpl : SchemaClass, CNmBlendSpace
             return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
-    private static readonly LazySchema _PinIDOffset = new(0x2EEFC4764A4939B9);
+    internal static readonly LazySchema _PinIDOffset = new(0x2EEFC4764A4939B9);
     private SchemaUntypedField? _PinIDInstance;
 
     public SchemaUntypedField PinID

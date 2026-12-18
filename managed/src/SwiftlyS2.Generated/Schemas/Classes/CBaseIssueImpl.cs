@@ -17,7 +17,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
 {
     public CBaseIssueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeStringOffset = new(0xE0727D1E2E3EE7A9);
+    internal static readonly LazySchema _TypeStringOffset = new(0xE0727D1E2E3EE7A9);
 
     public string TypeString
     {
@@ -30,7 +30,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
             Schema.SetFixedString(_Handle, _TypeStringOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _DetailsStringOffset = new(0xE0727D1ECCE4C9BF);
+    internal static readonly LazySchema _DetailsStringOffset = new(0xE0727D1ECCE4C9BF);
 
     public string DetailsString
     {
@@ -43,7 +43,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
             Schema.SetFixedString(_Handle, _DetailsStringOffset.Value, value, 260);
         }
     }
-    private static readonly LazySchema _NumYesVotesOffset = new(0xE0727D1E7ED4202C);
+    internal static readonly LazySchema _NumYesVotesOffset = new(0xE0727D1E7ED4202C);
 
     public ref int NumYesVotes
     {
@@ -52,7 +52,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
             return ref _Handle.AsRef<int>(_NumYesVotesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumNoVotesOffset = new(0xE0727D1E54F18188);
+    internal static readonly LazySchema _NumNoVotesOffset = new(0xE0727D1E54F18188);
 
     public ref int NumNoVotes
     {
@@ -61,7 +61,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
             return ref _Handle.AsRef<int>(_NumNoVotesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumPotentialVotesOffset = new(0xE0727D1E61EC9307);
+    internal static readonly LazySchema _NumPotentialVotesOffset = new(0xE0727D1E61EC9307);
 
     public ref int NumPotentialVotes
     {
@@ -70,7 +70,7 @@ internal partial class CBaseIssueImpl : SchemaClass, CBaseIssue
             return ref _Handle.AsRef<int>(_NumPotentialVotesOffset.Value);
         }
     }
-    private static readonly LazySchema _VoteControllerOffset = new(0xE0727D1ECB818C7B);
+    internal static readonly LazySchema _VoteControllerOffset = new(0xE0727D1ECB818C7B);
     private CVoteControllerImpl? _VoteControllerInstance;
 
     public CVoteController? VoteController

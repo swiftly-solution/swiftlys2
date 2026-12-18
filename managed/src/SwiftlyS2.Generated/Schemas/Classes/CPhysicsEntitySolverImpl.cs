@@ -17,7 +17,7 @@ internal partial class CPhysicsEntitySolverImpl : CLogicalEntityImpl, CPhysicsEn
 {
     public CPhysicsEntitySolverImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MovingEntityOffset = new(0x2948C36FC1DA080E);
+    internal static readonly LazySchema _MovingEntityOffset = new(0x2948C36FC1DA080E);
 
     public ref CHandle<CBaseEntity> MovingEntity
     {
@@ -26,7 +26,7 @@ internal partial class CPhysicsEntitySolverImpl : CLogicalEntityImpl, CPhysicsEn
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MovingEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsBlockerOffset = new(0x2948C36F3DD8AB5E);
+    internal static readonly LazySchema _PhysicsBlockerOffset = new(0x2948C36F3DD8AB5E);
 
     public ref CHandle<CBaseEntity> PhysicsBlocker
     {
@@ -35,7 +35,7 @@ internal partial class CPhysicsEntitySolverImpl : CLogicalEntityImpl, CPhysicsEn
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_PhysicsBlockerOffset.Value);
         }
     }
-    private static readonly LazySchema _SeparationDurationOffset = new(0x2948C36F202FE0BD);
+    internal static readonly LazySchema _SeparationDurationOffset = new(0x2948C36F202FE0BD);
 
     public ref float SeparationDuration
     {
@@ -44,7 +44,7 @@ internal partial class CPhysicsEntitySolverImpl : CLogicalEntityImpl, CPhysicsEn
             return ref _Handle.AsRef<float>(_SeparationDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _CancelTimeOffset = new(0x2948C36F12944512);
+    internal static readonly LazySchema _CancelTimeOffset = new(0x2948C36F12944512);
     private GameTime_tImpl? _CancelTimeInstance;
 
     public GameTime_t CancelTime

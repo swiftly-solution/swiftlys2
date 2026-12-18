@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
 {
     public CNmGraphDocTransitionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationSecondsOffset = new(0x4A9B4C52917797C0);
+    internal static readonly LazySchema _DurationSecondsOffset = new(0x4A9B4C52917797C0);
 
     public ref float DurationSeconds
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<float>(_DurationSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampDurationToSourceOffset = new(0x4A9B4C52BF5EDDA0);
+    internal static readonly LazySchema _ClampDurationToSourceOffset = new(0x4A9B4C52BF5EDDA0);
 
     public ref bool ClampDurationToSource
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<bool>(_ClampDurationToSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionBlendOffset = new(0x4A9B4C528DADB2AE);
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x4A9B4C528DADB2AE);
 
     public ref NmRootMotionBlendMode_t RootMotionBlend
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<NmRootMotionBlendMode_t>(_RootMotionBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightEasingOffset = new(0x4A9B4C52E7454DC5);
+    internal static readonly LazySchema _BlendWeightEasingOffset = new(0x4A9B4C52E7454DC5);
 
     public ref NmEasingOperation_t BlendWeightEasing
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x4A9B4C521F75ED42);
+    internal static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x4A9B4C521F75ED42);
 
     public ref float BoneMaskBlendInTimePercentage
     {
@@ -62,7 +62,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<float>(_BoneMaskBlendInTimePercentageOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeMatchModeOffset = new(0x4A9B4C52C601AAEA);
+    internal static readonly LazySchema _TimeMatchModeOffset = new(0x4A9B4C52C601AAEA);
 
     public ref CNmGraphDocTransitionNode__TimeMatchMode_t TimeMatchMode
     {
@@ -71,7 +71,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<CNmGraphDocTransitionNode__TimeMatchMode_t>(_TimeMatchModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOffsetOffset = new(0x4A9B4C526F4EE629);
+    internal static readonly LazySchema _TimeOffsetOffset = new(0x4A9B4C526F4EE629);
 
     public ref float TimeOffset
     {
@@ -80,7 +80,7 @@ internal partial class CNmGraphDocTransitionNodeImpl : CNmGraphDocResultNodeImpl
             return ref _Handle.AsRef<float>(_TimeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CanBeForcedOffset = new(0x4A9B4C52B6EB0555);
+    internal static readonly LazySchema _CanBeForcedOffset = new(0x4A9B4C52B6EB0555);
 
     public ref bool CanBeForced
     {

@@ -17,7 +17,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
 {
     public CPhysSurfacePropertiesSoundNamesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ImpactSoftOffset = new(0xF2658A3949E7237B);
+    internal static readonly LazySchema _ImpactSoftOffset = new(0xF2658A3949E7237B);
 
     public string ImpactSoft
     {
@@ -30,7 +30,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _ImpactSoftOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ImpactHardOffset = new(0xF2658A3934A77BB2);
+    internal static readonly LazySchema _ImpactHardOffset = new(0xF2658A3934A77BB2);
 
     public string ImpactHard
     {
@@ -43,7 +43,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _ImpactHardOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ScrapeSmoothOffset = new(0xF2658A3902EA935F);
+    internal static readonly LazySchema _ScrapeSmoothOffset = new(0xF2658A3902EA935F);
 
     public string ScrapeSmooth
     {
@@ -56,7 +56,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _ScrapeSmoothOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ScrapeRoughOffset = new(0xF2658A39CE764A7E);
+    internal static readonly LazySchema _ScrapeRoughOffset = new(0xF2658A39CE764A7E);
 
     public string ScrapeRough
     {
@@ -69,7 +69,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _ScrapeRoughOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BulletImpactOffset = new(0xF2658A3943E056BB);
+    internal static readonly LazySchema _BulletImpactOffset = new(0xF2658A3943E056BB);
 
     public string BulletImpact
     {
@@ -82,7 +82,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _BulletImpactOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RollingOffset = new(0xF2658A39E0171912);
+    internal static readonly LazySchema _RollingOffset = new(0xF2658A39E0171912);
 
     public string Rolling
     {
@@ -95,7 +95,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _RollingOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BreakOffset = new(0xF2658A39382B2298);
+    internal static readonly LazySchema _BreakOffset = new(0xF2658A39382B2298);
 
     public string Break
     {
@@ -108,7 +108,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _BreakOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrainOffset = new(0xF2658A397EDA2E10);
+    internal static readonly LazySchema _StrainOffset = new(0xF2658A397EDA2E10);
 
     public string Strain
     {
@@ -121,7 +121,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _StrainOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MeleeImpactOffset = new(0xF2658A3976A52491);
+    internal static readonly LazySchema _MeleeImpactOffset = new(0xF2658A3976A52491);
 
     public string MeleeImpact
     {
@@ -134,7 +134,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _MeleeImpactOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PushOffOffset = new(0xF2658A39C825B1A2);
+    internal static readonly LazySchema _PushOffOffset = new(0xF2658A39C825B1A2);
 
     public string PushOff
     {
@@ -147,7 +147,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _PushOffOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SkidStopOffset = new(0xF2658A3976C778AE);
+    internal static readonly LazySchema _SkidStopOffset = new(0xF2658A3976C778AE);
 
     public string SkidStop
     {
@@ -160,7 +160,7 @@ internal partial class CPhysSurfacePropertiesSoundNamesImpl : SchemaClass, CPhys
             Schema.SetCUtlString(_Handle, _SkidStopOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResonantOffset = new(0xF2658A396BA8FAF5);
+    internal static readonly LazySchema _ResonantOffset = new(0xF2658A396BA8FAF5);
 
     public string Resonant
     {

@@ -17,7 +17,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
 {
     public CMorphSetDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WidthOffset = new(0xE777C2D4119108BB);
+    internal static readonly LazySchema _WidthOffset = new(0xE777C2D4119108BB);
 
     public ref int Width
     {
@@ -26,7 +26,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<int>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0xE777C2D4CAB61C56);
+    internal static readonly LazySchema _HeightOffset = new(0xE777C2D4CAB61C56);
 
     public ref int Height
     {
@@ -35,7 +35,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<int>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _BundleTypesOffset = new(0xE777C2D4B233045A);
+    internal static readonly LazySchema _BundleTypesOffset = new(0xE777C2D4B233045A);
 
     public ref CUtlVector<MorphBundleType_t> BundleTypes
     {
@@ -44,7 +44,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<CUtlVector<MorphBundleType_t>>(_BundleTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphDatasOffset = new(0xE777C2D4C1280FA2);
+    internal static readonly LazySchema _MorphDatasOffset = new(0xE777C2D4C1280FA2);
 
     public ref CUtlVector<CMorphData> MorphDatas
     {
@@ -53,7 +53,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<CUtlVector<CMorphData>>(_MorphDatasOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureAtlasOffset = new(0xE777C2D4B63CAC4D);
+    internal static readonly LazySchema _TextureAtlasOffset = new(0xE777C2D4B63CAC4D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureAtlas
     {
@@ -62,7 +62,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureAtlasOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexDescOffset = new(0xE777C2D4D73F3393);
+    internal static readonly LazySchema _FlexDescOffset = new(0xE777C2D4D73F3393);
 
     public ref CUtlVector<CFlexDesc> FlexDesc
     {
@@ -71,7 +71,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<CUtlVector<CFlexDesc>>(_FlexDescOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexControllersOffset = new(0xE777C2D4ABE5EBBB);
+    internal static readonly LazySchema _FlexControllersOffset = new(0xE777C2D4ABE5EBBB);
 
     public ref CUtlVector<CFlexController> FlexControllers
     {
@@ -80,7 +80,7 @@ internal partial class CMorphSetDataImpl : SchemaClass, CMorphSetData
             return ref _Handle.AsRef<CUtlVector<CFlexController>>(_FlexControllersOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexRulesOffset = new(0xE777C2D47FE50585);
+    internal static readonly LazySchema _FlexRulesOffset = new(0xE777C2D47FE50585);
 
     public ref CUtlVector<CFlexRule> FlexRules
     {

@@ -17,19 +17,19 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
 {
     public CDirectionalBlendUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequencesOffset = new(0xD7E03CEC996DA947);
+    internal static readonly LazySchema _SequencesOffset = new(0xD7E03CEC996DA947);
     private SchemaClassFixedArray<HSequence>? _SequencesInstance;
 
     public ISchemaClassFixedArray<HSequence> Sequences
     {
         get
         {
-            var instance = _SequencesInstance ??= new SchemaClassFixedArray<HSequence>(0, 0xD7E03CEC996DA947, 8, 4, 4);
+            var instance = _SequencesInstance ??= new SchemaClassFixedArray<HSequence>(0, 8, 4, 4);
             instance.DangerousSetHandle(_Handle + _SequencesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xD7E03CEC15440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xD7E03CEC15440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -41,7 +41,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return instance;
         }
     }
-    private static readonly LazySchema _BlendValueSourceOffset = new(0xD7E03CEC7AB7C374);
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0xD7E03CEC7AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
@@ -50,7 +50,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xD7E03CEC61990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xD7E03CEC61990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -62,7 +62,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return instance;
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0xD7E03CEC1AFA7387);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0xD7E03CEC1AFA7387);
 
     public ref float PlaybackSpeed
     {
@@ -71,7 +71,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xD7E03CEC3D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0xD7E03CEC3D9FF5AD);
 
     public ref float Duration
     {
@@ -80,7 +80,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0xD7E03CECC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0xD7E03CECC668A4CB);
 
     public ref bool Loop
     {
@@ -89,7 +89,7 @@ internal partial class CDirectionalBlendUpdateNodeImpl : CLeafUpdateNodeImpl, CD
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBlendOnResetOffset = new(0xD7E03CEC76334223);
+    internal static readonly LazySchema _LockBlendOnResetOffset = new(0xD7E03CEC76334223);
 
     public ref bool LockBlendOnReset
     {

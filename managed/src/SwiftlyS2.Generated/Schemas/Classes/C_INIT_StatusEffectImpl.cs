@@ -17,7 +17,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_StatusEffectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Detail2ComboOffset = new(0x4B342FEDDABDBAA0);
+    internal static readonly LazySchema _Detail2ComboOffset = new(0x4B342FEDDABDBAA0);
 
     public ref Detail2Combo_t Detail2Combo
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Detail2Combo_t>(_Detail2ComboOffset.Value);
         }
     }
-    private static readonly LazySchema _Detail2RotationOffset = new(0x4B342FEDA43F4C72);
+    internal static readonly LazySchema _Detail2RotationOffset = new(0x4B342FEDA43F4C72);
 
     public ref float Detail2Rotation
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_Detail2RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _Detail2ScaleOffset = new(0x4B342FED408BC6AE);
+    internal static readonly LazySchema _Detail2ScaleOffset = new(0x4B342FED408BC6AE);
 
     public ref float Detail2Scale
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_Detail2ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _Detail2BlendFactorOffset = new(0x4B342FEDC0666858);
+    internal static readonly LazySchema _Detail2BlendFactorOffset = new(0x4B342FEDC0666858);
 
     public ref float Detail2BlendFactor
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_Detail2BlendFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorWarpIntensityOffset = new(0x4B342FED03BEB6ED);
+    internal static readonly LazySchema _ColorWarpIntensityOffset = new(0x4B342FED03BEB6ED);
 
     public ref float ColorWarpIntensity
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_ColorWarpIntensityOffset.Value);
         }
     }
-    private static readonly LazySchema _DiffuseWarpBlendToFullOffset = new(0x4B342FED74B5C4FC);
+    internal static readonly LazySchema _DiffuseWarpBlendToFullOffset = new(0x4B342FED74B5C4FC);
 
     public ref float DiffuseWarpBlendToFull
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_DiffuseWarpBlendToFullOffset.Value);
         }
     }
-    private static readonly LazySchema _EnvMapIntensityOffset = new(0x4B342FEDF3BE760D);
+    internal static readonly LazySchema _EnvMapIntensityOffset = new(0x4B342FEDF3BE760D);
 
     public ref float EnvMapIntensity
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_EnvMapIntensityOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbientScaleOffset = new(0x4B342FED7C839F9D);
+    internal static readonly LazySchema _AmbientScaleOffset = new(0x4B342FED7C839F9D);
 
     public ref float AmbientScale
     {
@@ -89,7 +89,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_AmbientScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularColorOffset = new(0x4B342FED524950B7);
+    internal static readonly LazySchema _SpecularColorOffset = new(0x4B342FED524950B7);
 
     public ref Color SpecularColor
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Color>(_SpecularColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularScaleOffset = new(0x4B342FED3444DCD4);
+    internal static readonly LazySchema _SpecularScaleOffset = new(0x4B342FED3444DCD4);
 
     public ref float SpecularScale
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_SpecularScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularExponentOffset = new(0x4B342FED08D42D79);
+    internal static readonly LazySchema _SpecularExponentOffset = new(0x4B342FED08D42D79);
 
     public ref float SpecularExponent
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_SpecularExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularExponentBlendToFullOffset = new(0x4B342FEDF9B144E4);
+    internal static readonly LazySchema _SpecularExponentBlendToFullOffset = new(0x4B342FEDF9B144E4);
 
     public ref float SpecularExponentBlendToFull
     {
@@ -125,7 +125,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_SpecularExponentBlendToFullOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularBlendToFullOffset = new(0x4B342FEDD59D4FD9);
+    internal static readonly LazySchema _SpecularBlendToFullOffset = new(0x4B342FEDD59D4FD9);
 
     public ref float SpecularBlendToFull
     {
@@ -134,7 +134,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_SpecularBlendToFullOffset.Value);
         }
     }
-    private static readonly LazySchema _RimLightColorOffset = new(0x4B342FEDCBFCCC98);
+    internal static readonly LazySchema _RimLightColorOffset = new(0x4B342FEDCBFCCC98);
 
     public ref Color RimLightColor
     {
@@ -143,7 +143,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Color>(_RimLightColorOffset.Value);
         }
     }
-    private static readonly LazySchema _RimLightScaleOffset = new(0x4B342FED23E615CF);
+    internal static readonly LazySchema _RimLightScaleOffset = new(0x4B342FED23E615CF);
 
     public ref float RimLightScale
     {
@@ -152,7 +152,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_RimLightScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ReflectionsTintByBaseBlendToNoneOffset = new(0x4B342FEDC354754A);
+    internal static readonly LazySchema _ReflectionsTintByBaseBlendToNoneOffset = new(0x4B342FEDC354754A);
 
     public ref float ReflectionsTintByBaseBlendToNone
     {
@@ -161,7 +161,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_ReflectionsTintByBaseBlendToNoneOffset.Value);
         }
     }
-    private static readonly LazySchema _MetalnessBlendToFullOffset = new(0x4B342FED44B6A02C);
+    internal static readonly LazySchema _MetalnessBlendToFullOffset = new(0x4B342FED44B6A02C);
 
     public ref float MetalnessBlendToFull
     {
@@ -170,7 +170,7 @@ internal partial class C_INIT_StatusEffectImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_MetalnessBlendToFullOffset.Value);
         }
     }
-    private static readonly LazySchema _SelfIllumBlendToFullOffset = new(0x4B342FED0FCD5A19);
+    internal static readonly LazySchema _SelfIllumBlendToFullOffset = new(0x4B342FED0FCD5A19);
 
     public ref float SelfIllumBlendToFull
     {

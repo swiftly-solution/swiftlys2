@@ -17,7 +17,7 @@ internal partial class C_OP_OrientTo2dDirectionImpl : CParticleFunctionOperatorI
 {
     public C_OP_OrientTo2dDirectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputOffset = new(0x2AC61F041EA0ED5B);
+    internal static readonly LazySchema _InputOffset = new(0x2AC61F041EA0ED5B);
     private CPerParticleVecInputImpl? _InputInstance;
 
     public CPerParticleVecInput Input
@@ -29,7 +29,7 @@ internal partial class C_OP_OrientTo2dDirectionImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _RotOffsetOffset = new(0x2AC61F04D1EA9CDF);
+    internal static readonly LazySchema _RotOffsetOffset = new(0x2AC61F04D1EA9CDF);
 
     public ref float RotOffset
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_OrientTo2dDirectionImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_RotOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinStrengthOffset = new(0x2AC61F0412520F26);
+    internal static readonly LazySchema _SpinStrengthOffset = new(0x2AC61F0412520F26);
 
     public ref float SpinStrength
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_OrientTo2dDirectionImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_SpinStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x2AC61F04E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x2AC61F04E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

@@ -17,7 +17,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_OscillateVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RateMinOffset = new(0xEECAE90A645AF561);
+    internal static readonly LazySchema _RateMinOffset = new(0xEECAE90A645AF561);
 
     public ref Vector RateMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<Vector>(_RateMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RateMaxOffset = new(0xEECAE90A566E670F);
+    internal static readonly LazySchema _RateMaxOffset = new(0xEECAE90A566E670F);
 
     public ref Vector RateMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<Vector>(_RateMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyMinOffset = new(0xEECAE90A31C7331B);
+    internal static readonly LazySchema _FrequencyMinOffset = new(0xEECAE90A31C7331B);
 
     public ref Vector FrequencyMin
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<Vector>(_FrequencyMinOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyMaxOffset = new(0xEECAE90A27B39BA5);
+    internal static readonly LazySchema _FrequencyMaxOffset = new(0xEECAE90A27B39BA5);
 
     public ref Vector FrequencyMax
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<Vector>(_FrequencyMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xEECAE90AC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xEECAE90AC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
@@ -65,7 +65,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ProportionalOffset = new(0xEECAE90A891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0xEECAE90A891F328A);
 
     public ref bool Proportional
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static readonly LazySchema _ProportionalOpOffset = new(0xEECAE90A0F8832BD);
+    internal static readonly LazySchema _ProportionalOpOffset = new(0xEECAE90A0F8832BD);
 
     public ref bool ProportionalOp
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<bool>(_ProportionalOpOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xEECAE90A17412B2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xEECAE90A17412B2A);
 
     public ref bool Offset
     {
@@ -92,7 +92,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<bool>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_minOffset = new(0xEECAE90A5AC75BFB);
+    internal static readonly LazySchema _StartTime_minOffset = new(0xEECAE90A5AC75BFB);
 
     public ref float StartTime_min
     {
@@ -101,7 +101,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<float>(_StartTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_maxOffset = new(0xEECAE90A50B23185);
+    internal static readonly LazySchema _StartTime_maxOffset = new(0xEECAE90A50B23185);
 
     public ref float StartTime_max
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<float>(_StartTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_minOffset = new(0xEECAE90A7B891932);
+    internal static readonly LazySchema _EndTime_minOffset = new(0xEECAE90A7B891932);
 
     public ref float EndTime_min
     {
@@ -119,7 +119,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<float>(_EndTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_maxOffset = new(0xEECAE90A8575A138);
+    internal static readonly LazySchema _EndTime_maxOffset = new(0xEECAE90A8575A138);
 
     public ref float EndTime_max
     {
@@ -128,7 +128,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<float>(_EndTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _OscMultOffset = new(0xEECAE90A16278E94);
+    internal static readonly LazySchema _OscMultOffset = new(0xEECAE90A16278E94);
     private CPerParticleFloatInputImpl? _OscMultInstance;
 
     public CPerParticleFloatInput OscMult
@@ -140,7 +140,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _OscAddOffset = new(0xEECAE90A7B38A63D);
+    internal static readonly LazySchema _OscAddOffset = new(0xEECAE90A7B38A63D);
     private CPerParticleFloatInputImpl? _OscAddInstance;
 
     public CPerParticleFloatInput OscAdd
@@ -152,7 +152,7 @@ internal partial class C_OP_OscillateVectorImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _RateScaleOffset = new(0xEECAE90A58CBF9C1);
+    internal static readonly LazySchema _RateScaleOffset = new(0xEECAE90A58CBF9C1);
     private CPerParticleFloatInputImpl? _RateScaleInstance;
 
     public CPerParticleFloatInput RateScale

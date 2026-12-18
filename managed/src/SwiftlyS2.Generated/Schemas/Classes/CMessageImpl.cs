@@ -17,7 +17,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
 {
     public CMessageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MessageOffset = new(0xCCCF499CC5243DC);
+    internal static readonly LazySchema _MessageOffset = new(0xCCCF499CC5243DC);
 
     public string Message
     {
@@ -30,7 +30,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
             Schema.SetString(_Handle, _MessageOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MessageVolumeOffset = new(0xCCCF499C87F24D6);
+    internal static readonly LazySchema _MessageVolumeOffset = new(0xCCCF499C87F24D6);
 
     public ref float MessageVolume
     {
@@ -39,7 +39,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
             return ref _Handle.AsRef<float>(_MessageVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _MessageAttenuationOffset = new(0xCCCF4998F72B2B4);
+    internal static readonly LazySchema _MessageAttenuationOffset = new(0xCCCF4998F72B2B4);
 
     public ref int MessageAttenuation
     {
@@ -48,7 +48,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
             return ref _Handle.AsRef<int>(_MessageAttenuationOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xCCCF4997C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0xCCCF4997C5B0533);
 
     public ref float Radius
     {
@@ -57,7 +57,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseOffset = new(0xCCCF4991F22B8CC);
+    internal static readonly LazySchema _NoiseOffset = new(0xCCCF4991F22B8CC);
 
     public ref CGameSoundEventName Noise
     {
@@ -66,7 +66,7 @@ internal partial class CMessageImpl : CPointEntityImpl, CMessage
             return ref _Handle.AsRef<CGameSoundEventName>(_NoiseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnShowMessageOffset = new(0xCCCF499D586D920);
+    internal static readonly LazySchema _OnShowMessageOffset = new(0xCCCF499D586D920);
 
     public ref CEntityIOOutput OnShowMessage
     {

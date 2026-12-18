@@ -17,7 +17,7 @@ internal partial class CParticleModelInputImpl : CParticleInputImpl, CParticleMo
 {
     public CParticleModelInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0xC8FF4F3F18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xC8FF4F3F18853D59);
 
     public ref ParticleModelType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CParticleModelInputImpl : CParticleInputImpl, CParticleMo
             return ref _Handle.AsRef<ParticleModelType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NamedValueOffset = new(0xC8FF4F3FE0618727);
+    internal static readonly LazySchema _NamedValueOffset = new(0xC8FF4F3FE0618727);
     private SchemaUntypedField? _NamedValueInstance;
 
     public SchemaUntypedField NamedValue
@@ -38,7 +38,7 @@ internal partial class CParticleModelInputImpl : CParticleInputImpl, CParticleMo
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointOffset = new(0xC8FF4F3F0D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0xC8FF4F3F0D0DDF8C);
 
     public ref int ControlPoint
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
 {
     public C_OP_UpdateLightSourceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorTintOffset = new(0x6611EEDD569A6EA9);
+    internal static readonly LazySchema _ColorTintOffset = new(0x6611EEDD569A6EA9);
 
     public ref Color ColorTint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessScaleOffset = new(0x6611EEDD5EFC3AAE);
+    internal static readonly LazySchema _BrightnessScaleOffset = new(0x6611EEDD5EFC3AAE);
 
     public ref float BrightnessScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x6611EEDDA7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x6611EEDDA7A20159);
 
     public ref float RadiusScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinimumLightingRadiusOffset = new(0x6611EEDD946ABF7B);
+    internal static readonly LazySchema _MinimumLightingRadiusOffset = new(0x6611EEDD946ABF7B);
 
     public ref float MinimumLightingRadius
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_MinimumLightingRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MaximumLightingRadiusOffset = new(0x6611EEDD8804B57D);
+    internal static readonly LazySchema _MaximumLightingRadiusOffset = new(0x6611EEDD8804B57D);
 
     public ref float MaximumLightingRadius
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_UpdateLightSourceImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_MaximumLightingRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionDampingConstantOffset = new(0x6611EEDD074C2A6A);
+    internal static readonly LazySchema _PositionDampingConstantOffset = new(0x6611EEDD074C2A6A);
 
     public ref float PositionDampingConstant
     {

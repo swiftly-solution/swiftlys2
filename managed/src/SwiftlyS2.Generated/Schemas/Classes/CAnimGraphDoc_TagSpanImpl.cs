@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TagSpanImpl : SchemaClass, CAnimGraphDoc_Ta
 {
     public CAnimGraphDoc_TagSpanImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x96F8D342B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x96F8D342B4B6E980);
     private AnimTagIDImpl? _IdInstance;
 
     public AnimTagID Id
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_TagSpanImpl : SchemaClass, CAnimGraphDoc_Ta
             return instance;
         }
     }
-    private static readonly LazySchema _StartCycleOffset = new(0x96F8D34267649293);
+    internal static readonly LazySchema _StartCycleOffset = new(0x96F8D34267649293);
 
     public ref float StartCycle
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_TagSpanImpl : SchemaClass, CAnimGraphDoc_Ta
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x96F8D342A1702439);
+    internal static readonly LazySchema _DurationOffset = new(0x96F8D342A1702439);
 
     public ref float Duration
     {

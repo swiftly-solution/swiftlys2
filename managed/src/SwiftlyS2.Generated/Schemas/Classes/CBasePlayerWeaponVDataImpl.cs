@@ -17,7 +17,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
 {
     public CBasePlayerWeaponVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldModelOffset = new(0x64E418A0B9041909);
+    internal static readonly LazySchema _WorldModelOffset = new(0x64E418A0B9041909);
     private SchemaUntypedField? _WorldModelInstance;
 
     public SchemaUntypedField WorldModel
@@ -29,7 +29,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _WorldModelAg2OverrideOffset = new(0x64E418A0FBF9D8C5);
+    internal static readonly LazySchema _WorldModelAg2OverrideOffset = new(0x64E418A0FBF9D8C5);
     private SchemaUntypedField? _WorldModelAg2OverrideInstance;
 
     public SchemaUntypedField WorldModelAg2Override
@@ -41,7 +41,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ToolsOnlyOwnerModelNameOffset = new(0x64E418A06DD9DD04);
+    internal static readonly LazySchema _ToolsOnlyOwnerModelNameOffset = new(0x64E418A06DD9DD04);
     private SchemaUntypedField? _ToolsOnlyOwnerModelNameInstance;
 
     public SchemaUntypedField ToolsOnlyOwnerModelName
@@ -53,7 +53,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BuiltRightHandedOffset = new(0x64E418A08857B74F);
+    internal static readonly LazySchema _BuiltRightHandedOffset = new(0x64E418A08857B74F);
 
     public ref bool BuiltRightHanded
     {
@@ -62,7 +62,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_BuiltRightHandedOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowFlippingOffset = new(0x64E418A01B594D05);
+    internal static readonly LazySchema _AllowFlippingOffset = new(0x64E418A01B594D05);
 
     public ref bool AllowFlipping
     {
@@ -71,7 +71,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_AllowFlippingOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleAttachmentOffset = new(0x64E418A0E8A8FEA2);
+    internal static readonly LazySchema _MuzzleAttachmentOffset = new(0x64E418A0E8A8FEA2);
     private SchemaUntypedField? _MuzzleAttachmentInstance;
 
     public SchemaUntypedField MuzzleAttachment
@@ -83,7 +83,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _MuzzleFlashParticleOffset = new(0x64E418A0CE0726A3);
+    internal static readonly LazySchema _MuzzleFlashParticleOffset = new(0x64E418A0CE0726A3);
     private SchemaUntypedField? _MuzzleFlashParticleInstance;
 
     public SchemaUntypedField MuzzleFlashParticle
@@ -95,7 +95,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _MuzzleFlashParticleConfigOffset = new(0x64E418A029D7C081);
+    internal static readonly LazySchema _MuzzleFlashParticleConfigOffset = new(0x64E418A029D7C081);
 
     public string MuzzleFlashParticleConfig
     {
@@ -108,7 +108,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             Schema.SetCUtlString(_Handle, _MuzzleFlashParticleConfigOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BarrelSmokeParticleOffset = new(0x64E418A03406364F);
+    internal static readonly LazySchema _BarrelSmokeParticleOffset = new(0x64E418A03406364F);
     private SchemaUntypedField? _BarrelSmokeParticleInstance;
 
     public SchemaUntypedField BarrelSmokeParticle
@@ -120,7 +120,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _MuzzleSmokeShotThresholdOffset = new(0x64E418A036780024);
+    internal static readonly LazySchema _MuzzleSmokeShotThresholdOffset = new(0x64E418A036780024);
 
     public ref byte MuzzleSmokeShotThreshold
     {
@@ -129,7 +129,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<byte>(_MuzzleSmokeShotThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleSmokeTimeoutOffset = new(0x64E418A06F626E1A);
+    internal static readonly LazySchema _MuzzleSmokeTimeoutOffset = new(0x64E418A06F626E1A);
 
     public ref float MuzzleSmokeTimeout
     {
@@ -138,7 +138,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<float>(_MuzzleSmokeTimeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleSmokeDecrementRateOffset = new(0x64E418A0B407F926);
+    internal static readonly LazySchema _MuzzleSmokeDecrementRateOffset = new(0x64E418A0B407F926);
 
     public ref float MuzzleSmokeDecrementRate
     {
@@ -147,7 +147,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<float>(_MuzzleSmokeDecrementRateOffset.Value);
         }
     }
-    private static readonly LazySchema _GenerateMuzzleLightOffset = new(0x64E418A0F958D801);
+    internal static readonly LazySchema _GenerateMuzzleLightOffset = new(0x64E418A0F958D801);
 
     public ref bool GenerateMuzzleLight
     {
@@ -156,7 +156,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_GenerateMuzzleLightOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldAnimateInWorldOffset = new(0x64E418A04479CFA6);
+    internal static readonly LazySchema _ShouldAnimateInWorldOffset = new(0x64E418A04479CFA6);
 
     public ref bool ShouldAnimateInWorld
     {
@@ -165,7 +165,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_ShouldAnimateInWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _LinkedCooldownsOffset = new(0x64E418A039951A46);
+    internal static readonly LazySchema _LinkedCooldownsOffset = new(0x64E418A039951A46);
 
     public ref bool LinkedCooldowns
     {
@@ -174,7 +174,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_LinkedCooldownsOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x64E418A01873A1F7);
+    internal static readonly LazySchema _FlagsOffset = new(0x64E418A01873A1F7);
 
     public ref ItemFlagTypes_t Flags
     {
@@ -183,7 +183,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<ItemFlagTypes_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x64E418A054A5EA14);
+    internal static readonly LazySchema _WeightOffset = new(0x64E418A054A5EA14);
 
     public ref int Weight
     {
@@ -192,7 +192,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoSwitchToOffset = new(0x64E418A01E225763);
+    internal static readonly LazySchema _AutoSwitchToOffset = new(0x64E418A01E225763);
 
     public ref bool AutoSwitchTo
     {
@@ -201,7 +201,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_AutoSwitchToOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoSwitchFromOffset = new(0x64E418A01E5E509A);
+    internal static readonly LazySchema _AutoSwitchFromOffset = new(0x64E418A01E5E509A);
 
     public ref bool AutoSwitchFrom
     {
@@ -210,7 +210,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_AutoSwitchFromOffset.Value);
         }
     }
-    private static readonly LazySchema _PrimaryAmmoTypeOffset = new(0x64E418A05686E507);
+    internal static readonly LazySchema _PrimaryAmmoTypeOffset = new(0x64E418A05686E507);
     private AmmoIndex_tImpl? _PrimaryAmmoTypeInstance;
 
     public AmmoIndex_t PrimaryAmmoType
@@ -222,7 +222,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _SecondaryAmmoTypeOffset = new(0x64E418A046D1E9A7);
+    internal static readonly LazySchema _SecondaryAmmoTypeOffset = new(0x64E418A046D1E9A7);
     private AmmoIndex_tImpl? _SecondaryAmmoTypeInstance;
 
     public AmmoIndex_t SecondaryAmmoType
@@ -234,7 +234,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _MaxClip1Offset = new(0x64E418A0EF951A4F);
+    internal static readonly LazySchema _MaxClip1Offset = new(0x64E418A0EF951A4F);
 
     public ref int MaxClip1
     {
@@ -243,7 +243,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_MaxClip1Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxClip2Offset = new(0x64E418A0F0951BE2);
+    internal static readonly LazySchema _MaxClip2Offset = new(0x64E418A0F0951BE2);
 
     public ref int MaxClip2
     {
@@ -252,7 +252,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_MaxClip2Offset.Value);
         }
     }
-    private static readonly LazySchema _DefaultClip1Offset = new(0x64E418A0999A5252);
+    internal static readonly LazySchema _DefaultClip1Offset = new(0x64E418A0999A5252);
 
     public ref int DefaultClip1
     {
@@ -261,7 +261,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_DefaultClip1Offset.Value);
         }
     }
-    private static readonly LazySchema _DefaultClip2Offset = new(0x64E418A0989A50BF);
+    internal static readonly LazySchema _DefaultClip2Offset = new(0x64E418A0989A50BF);
 
     public ref int DefaultClip2
     {
@@ -270,7 +270,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_DefaultClip2Offset.Value);
         }
     }
-    private static readonly LazySchema _ReserveAmmoAsClipsOffset = new(0x64E418A016F78884);
+    internal static readonly LazySchema _ReserveAmmoAsClipsOffset = new(0x64E418A016F78884);
 
     public ref bool ReserveAmmoAsClips
     {
@@ -279,7 +279,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_ReserveAmmoAsClipsOffset.Value);
         }
     }
-    private static readonly LazySchema _TreatAsSingleClipOffset = new(0x64E418A01B25858D);
+    internal static readonly LazySchema _TreatAsSingleClipOffset = new(0x64E418A01B25858D);
 
     public ref bool TreatAsSingleClip
     {
@@ -288,7 +288,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_TreatAsSingleClipOffset.Value);
         }
     }
-    private static readonly LazySchema _KeepLoadedAmmoOffset = new(0x64E418A0C9C228BF);
+    internal static readonly LazySchema _KeepLoadedAmmoOffset = new(0x64E418A0C9C228BF);
 
     public ref bool KeepLoadedAmmo
     {
@@ -297,7 +297,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<bool>(_KeepLoadedAmmoOffset.Value);
         }
     }
-    private static readonly LazySchema _RumbleEffectOffset = new(0x64E418A0C5F24460);
+    internal static readonly LazySchema _RumbleEffectOffset = new(0x64E418A0C5F24460);
 
     public ref RumbleEffect_t RumbleEffect
     {
@@ -306,7 +306,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<RumbleEffect_t>(_RumbleEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _DropSpeedOffset = new(0x64E418A005B18969);
+    internal static readonly LazySchema _DropSpeedOffset = new(0x64E418A005B18969);
 
     public ref float DropSpeed
     {
@@ -315,7 +315,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<float>(_DropSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotOffset = new(0x64E418A0AC7A8798);
+    internal static readonly LazySchema _SlotOffset = new(0x64E418A0AC7A8798);
 
     public ref int Slot
     {
@@ -324,7 +324,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_SlotOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0x64E418A00617DD77);
+    internal static readonly LazySchema _PositionOffset = new(0x64E418A00617DD77);
 
     public ref int Position
     {
@@ -333,7 +333,7 @@ internal partial class CBasePlayerWeaponVDataImpl : CEntitySubclassVDataBaseImpl
             return ref _Handle.AsRef<int>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ShootSoundsOffset = new(0x64E418A0DF14A83B);
+    internal static readonly LazySchema _ShootSoundsOffset = new(0x64E418A0DF14A83B);
     private SchemaUntypedField? _ShootSoundsInstance;
 
     public SchemaUntypedField ShootSounds

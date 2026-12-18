@@ -17,7 +17,7 @@ internal partial class CBtNodeConditionImpl : CBtNodeDecoratorImpl, CBtNodeCondi
 {
     public CBtNodeConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NegatedOffset = new(0xD9C2E7ED3803BF0D);
+    internal static readonly LazySchema _NegatedOffset = new(0xD9C2E7ED3803BF0D);
 
     public ref bool Negated
     {

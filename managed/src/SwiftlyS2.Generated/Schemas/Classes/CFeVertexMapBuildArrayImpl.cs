@@ -17,7 +17,7 @@ internal partial class CFeVertexMapBuildArrayImpl : SchemaClass, CFeVertexMapBui
 {
     public CFeVertexMapBuildArrayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ArrayOffset = new(0x7F8ABE7424AA62A6);
+    internal static readonly LazySchema _ArrayOffset = new(0x7F8ABE7424AA62A6);
 
     public ref CUtlVector<PointerTo<FeVertexMapBuild_t>> Array
     {

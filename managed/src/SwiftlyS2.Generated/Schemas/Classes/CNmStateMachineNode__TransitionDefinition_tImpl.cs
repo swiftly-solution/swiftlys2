@@ -17,7 +17,7 @@ internal partial class CNmStateMachineNode__TransitionDefinition_tImpl : SchemaC
 {
     public CNmStateMachineNode__TransitionDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetStateIdxOffset = new(0x9404D2C4E5C0218C);
+    internal static readonly LazySchema _TargetStateIdxOffset = new(0x9404D2C4E5C0218C);
 
     public ref short TargetStateIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmStateMachineNode__TransitionDefinition_tImpl : SchemaC
             return ref _Handle.AsRef<short>(_TargetStateIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ConditionNodeIdxOffset = new(0x9404D2C4773FE641);
+    internal static readonly LazySchema _ConditionNodeIdxOffset = new(0x9404D2C4773FE641);
 
     public ref short ConditionNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmStateMachineNode__TransitionDefinition_tImpl : SchemaC
             return ref _Handle.AsRef<short>(_ConditionNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionNodeIdxOffset = new(0x9404D2C40D5CDE45);
+    internal static readonly LazySchema _TransitionNodeIdxOffset = new(0x9404D2C40D5CDE45);
 
     public ref short TransitionNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmStateMachineNode__TransitionDefinition_tImpl : SchemaC
             return ref _Handle.AsRef<short>(_TransitionNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _CanBeForcedOffset = new(0x9404D2C4B6EB0555);
+    internal static readonly LazySchema _CanBeForcedOffset = new(0x9404D2C4B6EB0555);
 
     public ref bool CanBeForced
     {

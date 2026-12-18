@@ -17,7 +17,7 @@ internal partial class CWarpSectionAnimTagImpl : CWarpSectionAnimTagBaseImpl, CW
 {
     public CWarpSectionAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WarpPositionOffset = new(0x4C7992E6A30D730C);
+    internal static readonly LazySchema _WarpPositionOffset = new(0x4C7992E6A30D730C);
 
     public ref bool WarpPosition
     {
@@ -26,7 +26,7 @@ internal partial class CWarpSectionAnimTagImpl : CWarpSectionAnimTagBaseImpl, CW
             return ref _Handle.AsRef<bool>(_WarpPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpOrientationOffset = new(0x4C7992E6613873F3);
+    internal static readonly LazySchema _WarpOrientationOffset = new(0x4C7992E6613873F3);
 
     public ref bool WarpOrientation
     {

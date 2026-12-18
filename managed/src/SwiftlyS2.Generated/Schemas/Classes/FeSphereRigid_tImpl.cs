@@ -17,7 +17,7 @@ internal partial class FeSphereRigid_tImpl : SchemaClass, FeSphereRigid_t
 {
     public FeSphereRigid_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SphereOffset = new(0xA76DA0A39E2AC48C);
+    internal static readonly LazySchema _SphereOffset = new(0xA76DA0A39E2AC48C);
 
     public ref fltx4 Sphere
     {
@@ -26,7 +26,7 @@ internal partial class FeSphereRigid_tImpl : SchemaClass, FeSphereRigid_t
             return ref _Handle.AsRef<fltx4>(_SphereOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0xA76DA0A3CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xA76DA0A3CD6694B9);
 
     public ref ushort Node
     {
@@ -35,7 +35,7 @@ internal partial class FeSphereRigid_tImpl : SchemaClass, FeSphereRigid_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0xA76DA0A30ED3454F);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0xA76DA0A30ED3454F);
 
     public ref ushort CollisionMask
     {
@@ -44,7 +44,7 @@ internal partial class FeSphereRigid_tImpl : SchemaClass, FeSphereRigid_t
             return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapIndexOffset = new(0xA76DA0A37B332E39);
+    internal static readonly LazySchema _VertexMapIndexOffset = new(0xA76DA0A37B332E39);
 
     public ref ushort VertexMapIndex
     {
@@ -53,7 +53,7 @@ internal partial class FeSphereRigid_tImpl : SchemaClass, FeSphereRigid_t
             return ref _Handle.AsRef<ushort>(_VertexMapIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xA76DA0A3B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0xA76DA0A3B8D52E48);
 
     public ref ushort Flags
     {

@@ -17,7 +17,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
 {
     public TextureGroup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x3186D8346154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x3186D8346154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _ReplaceTextureWithGradientOffset = new(0x3186D8344E3CBC5A);
+    internal static readonly LazySchema _ReplaceTextureWithGradientOffset = new(0x3186D8344E3CBC5A);
 
     public ref bool ReplaceTextureWithGradient
     {
@@ -35,7 +35,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<bool>(_ReplaceTextureWithGradientOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureOffset = new(0x3186D8348C0A2FB6);
+    internal static readonly LazySchema _TextureOffset = new(0x3186D8348C0A2FB6);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Texture
     {
@@ -44,7 +44,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureOffset.Value);
         }
     }
-    private static readonly LazySchema _GradientOffset = new(0x3186D83405C95F25);
+    internal static readonly LazySchema _GradientOffset = new(0x3186D83405C95F25);
     private SchemaUntypedField? _GradientInstance;
 
     public SchemaUntypedField Gradient
@@ -56,7 +56,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return instance;
         }
     }
-    private static readonly LazySchema _TextureTypeOffset = new(0x3186D834499BE6C8);
+    internal static readonly LazySchema _TextureTypeOffset = new(0x3186D834499BE6C8);
 
     public ref SpriteCardTextureType_t TextureType
     {
@@ -65,7 +65,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<SpriteCardTextureType_t>(_TextureTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureChannelsOffset = new(0x3186D834AB4AA2E8);
+    internal static readonly LazySchema _TextureChannelsOffset = new(0x3186D834AB4AA2E8);
 
     public ref SpriteCardTextureChannel_t TextureChannels
     {
@@ -74,7 +74,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<SpriteCardTextureChannel_t>(_TextureChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureBlendModeOffset = new(0x3186D83467D79D64);
+    internal static readonly LazySchema _TextureBlendModeOffset = new(0x3186D83467D79D64);
 
     public ref ParticleTextureLayerBlendType_t TextureBlendMode
     {
@@ -83,7 +83,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return ref _Handle.AsRef<ParticleTextureLayerBlendType_t>(_TextureBlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureBlendOffset = new(0x3186D8343577569D);
+    internal static readonly LazySchema _TextureBlendOffset = new(0x3186D8343577569D);
     private CParticleCollectionRendererFloatInputImpl? _TextureBlendInstance;
 
     public CParticleCollectionRendererFloatInput TextureBlend
@@ -95,7 +95,7 @@ internal partial class TextureGroup_tImpl : SchemaClass, TextureGroup_t
             return instance;
         }
     }
-    private static readonly LazySchema _TextureControlsOffset = new(0x3186D834AD3B9D2E);
+    internal static readonly LazySchema _TextureControlsOffset = new(0x3186D834AD3B9D2E);
     private TextureControls_tImpl? _TextureControlsInstance;
 
     public TextureControls_t TextureControls

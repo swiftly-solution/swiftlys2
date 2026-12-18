@@ -17,7 +17,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
 {
     public CPhysHingeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundInfoOffset = new(0xFCB149B185F704E8);
+    internal static readonly LazySchema _SoundInfoOffset = new(0xFCB149B185F704E8);
     private ConstraintSoundInfoImpl? _SoundInfoInstance;
 
     public ConstraintSoundInfo SoundInfo
@@ -29,7 +29,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return instance;
         }
     }
-    private static readonly LazySchema _NotifyMinLimitReachedOffset = new(0xFCB149B1CD28EA23);
+    internal static readonly LazySchema _NotifyMinLimitReachedOffset = new(0xFCB149B1CD28EA23);
 
     public ref CEntityIOOutput NotifyMinLimitReached
     {
@@ -38,7 +38,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMinLimitReachedOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifyMaxLimitReachedOffset = new(0xFCB149B15B33E6AD);
+    internal static readonly LazySchema _NotifyMaxLimitReachedOffset = new(0xFCB149B15B33E6AD);
 
     public ref CEntityIOOutput NotifyMaxLimitReached
     {
@@ -47,7 +47,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<CEntityIOOutput>(_NotifyMaxLimitReachedOffset.Value);
         }
     }
-    private static readonly LazySchema _AtMinLimitOffset = new(0xFCB149B119CAC3B7);
+    internal static readonly LazySchema _AtMinLimitOffset = new(0xFCB149B119CAC3B7);
 
     public ref bool AtMinLimit
     {
@@ -56,7 +56,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<bool>(_AtMinLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _AtMaxLimitOffset = new(0xFCB149B153E2D225);
+    internal static readonly LazySchema _AtMaxLimitOffset = new(0xFCB149B153E2D225);
 
     public ref bool AtMaxLimit
     {
@@ -65,7 +65,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<bool>(_AtMaxLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _HingeOffset = new(0xFCB149B13923C0AC);
+    internal static readonly LazySchema _HingeOffset = new(0xFCB149B13923C0AC);
     private constraint_hingeparams_tImpl? _HingeInstance;
 
     public constraint_hingeparams_t Hinge
@@ -77,7 +77,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return instance;
         }
     }
-    private static readonly LazySchema _HingeFrictionOffset = new(0xFCB149B11390591E);
+    internal static readonly LazySchema _HingeFrictionOffset = new(0xFCB149B11390591E);
 
     public ref float HingeFriction
     {
@@ -86,7 +86,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_HingeFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _SystemLoadScaleOffset = new(0xFCB149B19C24DB62);
+    internal static readonly LazySchema _SystemLoadScaleOffset = new(0xFCB149B19C24DB62);
 
     public ref float SystemLoadScale
     {
@@ -95,7 +95,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_SystemLoadScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAxisLocalOffset = new(0xFCB149B15A72A0AF);
+    internal static readonly LazySchema _IsAxisLocalOffset = new(0xFCB149B15A72A0AF);
 
     public ref bool IsAxisLocal
     {
@@ -104,7 +104,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<bool>(_IsAxisLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRotationOffset = new(0xFCB149B124801DAB);
+    internal static readonly LazySchema _MinRotationOffset = new(0xFCB149B124801DAB);
 
     public ref float MinRotation
     {
@@ -113,7 +113,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_MinRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationOffset = new(0xFCB149B1770EB7E9);
+    internal static readonly LazySchema _MaxRotationOffset = new(0xFCB149B1770EB7E9);
 
     public ref float MaxRotation
     {
@@ -122,7 +122,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_MaxRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialRotationOffset = new(0xFCB149B1C9493687);
+    internal static readonly LazySchema _InitialRotationOffset = new(0xFCB149B1C9493687);
 
     public ref float InitialRotation
     {
@@ -131,7 +131,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_InitialRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorFrequencyOffset = new(0xFCB149B156F7120A);
+    internal static readonly LazySchema _MotorFrequencyOffset = new(0xFCB149B156F7120A);
 
     public ref float MotorFrequency
     {
@@ -140,7 +140,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_MotorFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorDampingRatioOffset = new(0xFCB149B1D8669699);
+    internal static readonly LazySchema _MotorDampingRatioOffset = new(0xFCB149B1D8669699);
 
     public ref float MotorDampingRatio
     {
@@ -149,7 +149,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_MotorDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleSpeedOffset = new(0xFCB149B18CA05599);
+    internal static readonly LazySchema _AngleSpeedOffset = new(0xFCB149B18CA05599);
 
     public ref float AngleSpeed
     {
@@ -158,7 +158,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_AngleSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleSpeedThresholdOffset = new(0xFCB149B141F77A9C);
+    internal static readonly LazySchema _AngleSpeedThresholdOffset = new(0xFCB149B141F77A9C);
 
     public ref float AngleSpeedThreshold
     {
@@ -167,7 +167,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_AngleSpeedThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitsDebugVisRotationOffset = new(0xFCB149B1EB6B39D2);
+    internal static readonly LazySchema _LimitsDebugVisRotationOffset = new(0xFCB149B1EB6B39D2);
 
     public ref float LimitsDebugVisRotation
     {
@@ -176,7 +176,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<float>(_LimitsDebugVisRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartMovingOffset = new(0xFCB149B1F38945EA);
+    internal static readonly LazySchema _OnStartMovingOffset = new(0xFCB149B1F38945EA);
 
     public ref CEntityIOOutput OnStartMoving
     {
@@ -185,7 +185,7 @@ internal partial class CPhysHingeImpl : CPhysConstraintImpl, CPhysHinge
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStopMovingOffset = new(0xFCB149B1D3A538AE);
+    internal static readonly LazySchema _OnStopMovingOffset = new(0xFCB149B1D3A538AE);
 
     public ref CEntityIOOutput OnStopMoving
     {

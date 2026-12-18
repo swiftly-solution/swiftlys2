@@ -17,7 +17,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
 {
     public C_OP_ConstrainDistanceToPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDistanceOffset = new(0x8146F787F016B7AC);
+    internal static readonly LazySchema _MinDistanceOffset = new(0x8146F787F016B7AC);
 
     public ref float MinDistance
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistance0Offset = new(0x8146F7876FFBC6F0);
+    internal static readonly LazySchema _MaxDistance0Offset = new(0x8146F7876FFBC6F0);
 
     public ref float MaxDistance0
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return ref _Handle.AsRef<float>(_MaxDistance0Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistanceMidOffset = new(0x8146F7872D2B1E5A);
+    internal static readonly LazySchema _MaxDistanceMidOffset = new(0x8146F7872D2B1E5A);
 
     public ref float MaxDistanceMid
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return ref _Handle.AsRef<float>(_MaxDistanceMidOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistance1Offset = new(0x8146F78770FBC883);
+    internal static readonly LazySchema _MaxDistance1Offset = new(0x8146F78770FBC883);
 
     public ref float MaxDistance1
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return ref _Handle.AsRef<float>(_MaxDistance1Offset.Value);
         }
     }
-    private static readonly LazySchema _PathParametersOffset = new(0x8146F7878C111646);
+    internal static readonly LazySchema _PathParametersOffset = new(0x8146F7878C111646);
     private CPathParametersImpl? _PathParametersInstance;
 
     public CPathParameters PathParameters
@@ -65,7 +65,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return instance;
         }
     }
-    private static readonly LazySchema _TravelTimeOffset = new(0x8146F7870228B67A);
+    internal static readonly LazySchema _TravelTimeOffset = new(0x8146F7870228B67A);
 
     public ref float TravelTime
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return ref _Handle.AsRef<float>(_TravelTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldScaleOffset = new(0x8146F787BE94CE93);
+    internal static readonly LazySchema _FieldScaleOffset = new(0x8146F787BE94CE93);
     private ParticleAttributeIndex_tImpl? _FieldScaleInstance;
 
     public ParticleAttributeIndex_t FieldScale
@@ -86,7 +86,7 @@ internal partial class C_OP_ConstrainDistanceToPathImpl : CParticleFunctionConst
             return instance;
         }
     }
-    private static readonly LazySchema _ManualTFieldOffset = new(0x8146F7871190C51B);
+    internal static readonly LazySchema _ManualTFieldOffset = new(0x8146F7871190C51B);
     private ParticleAttributeIndex_tImpl? _ManualTFieldInstance;
 
     public ParticleAttributeIndex_t ManualTField

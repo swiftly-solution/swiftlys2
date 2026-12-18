@@ -17,7 +17,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
 {
     public C_OP_RenderMaterialProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialControlPointOffset = new(0xA7258058EACD475D);
+    internal static readonly LazySchema _MaterialControlPointOffset = new(0xA7258058EACD475D);
 
     public ref int MaterialControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<int>(_MaterialControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ProxyTypeOffset = new(0xA7258058066A337F);
+    internal static readonly LazySchema _ProxyTypeOffset = new(0xA7258058066A337F);
 
     public ref MaterialProxyType_t ProxyType
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<MaterialProxyType_t>(_ProxyTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialVarsOffset = new(0xA7258058FA861D66);
+    internal static readonly LazySchema _MaterialVarsOffset = new(0xA7258058FA861D66);
 
     public ref CUtlVector<MaterialVariable_t> MaterialVars
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<CUtlVector<MaterialVariable_t>>(_MaterialVarsOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideMaterialOffset = new(0xA72580582C055CBE);
+    internal static readonly LazySchema _OverrideMaterialOffset = new(0xA72580582C055CBE);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> OverrideMaterial
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_OverrideMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOverrideEnabledOffset = new(0xA725805832275723);
+    internal static readonly LazySchema _MaterialOverrideEnabledOffset = new(0xA725805832275723);
     private CParticleCollectionFloatInputImpl? _MaterialOverrideEnabledInstance;
 
     public CParticleCollectionFloatInput MaterialOverrideEnabled
@@ -65,7 +65,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _ColorScaleOffset = new(0xA72580589F9BB8BA);
+    internal static readonly LazySchema _ColorScaleOffset = new(0xA72580589F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0xA7258058A0DB7DD1);
+    internal static readonly LazySchema _AlphaOffset = new(0xA7258058A0DB7DD1);
     private CPerParticleFloatInputImpl? _AlphaInstance;
 
     public CPerParticleFloatInput Alpha
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderMaterialProxyImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _ColorBlendTypeOffset = new(0xA7258058DBC6EFCF);
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0xA7258058DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {

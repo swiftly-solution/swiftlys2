@@ -17,7 +17,7 @@ internal partial class IntervalTimerImpl : SchemaClass, IntervalTimer
 {
     public IntervalTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimestampOffset = new(0x8FD39659B6C56F43);
+    internal static readonly LazySchema _TimestampOffset = new(0x8FD39659B6C56F43);
     private GameTime_tImpl? _TimestampInstance;
 
     public GameTime_t Timestamp
@@ -29,7 +29,7 @@ internal partial class IntervalTimerImpl : SchemaClass, IntervalTimer
             return instance;
         }
     }
-    private static readonly LazySchema _WorldGroupIdOffset = new(0x8FD396597414B193);
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x8FD396597414B193);
 
     public ref uint WorldGroupId
     {

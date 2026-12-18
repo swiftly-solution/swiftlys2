@@ -17,7 +17,7 @@ internal partial class CMotionNodeBlend1DImpl : CMotionNodeImpl, CMotionNodeBlen
 {
     public CMotionNodeBlend1DImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendItemsOffset = new(0xB34B43D2BCCB1A7C);
+    internal static readonly LazySchema _BlendItemsOffset = new(0xB34B43D2BCCB1A7C);
 
     public ref CUtlVector<MotionBlendItem> BlendItems
     {
@@ -26,7 +26,7 @@ internal partial class CMotionNodeBlend1DImpl : CMotionNodeImpl, CMotionNodeBlen
             return ref _Handle.AsRef<CUtlVector<MotionBlendItem>>(_BlendItemsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xB34B43D2CA6E6F52);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xB34B43D2CA6E6F52);
 
     public ref int ParamIndex
     {

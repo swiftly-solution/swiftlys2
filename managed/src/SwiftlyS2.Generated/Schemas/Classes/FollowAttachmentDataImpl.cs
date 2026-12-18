@@ -17,7 +17,7 @@ internal partial class FollowAttachmentDataImpl : SchemaClass, FollowAttachmentD
 {
     public FollowAttachmentDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexOffset = new(0x7E37AD4D6AFA4155);
+    internal static readonly LazySchema _BoneIndexOffset = new(0x7E37AD4D6AFA4155);
 
     public ref int BoneIndex
     {
@@ -26,7 +26,7 @@ internal partial class FollowAttachmentDataImpl : SchemaClass, FollowAttachmentD
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentHandleOffset = new(0x7E37AD4DA203035E);
+    internal static readonly LazySchema _AttachmentHandleOffset = new(0x7E37AD4DA203035E);
     private AttachmentHandle_tImpl? _AttachmentHandleInstance;
 
     public AttachmentHandle_t AttachmentHandle

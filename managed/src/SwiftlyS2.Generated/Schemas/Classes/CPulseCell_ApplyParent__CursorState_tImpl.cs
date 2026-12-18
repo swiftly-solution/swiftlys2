@@ -17,7 +17,7 @@ internal partial class CPulseCell_ApplyParent__CursorState_tImpl : SchemaClass, 
 {
     public CPulseCell_ApplyParent__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentEntityOffset = new(0x2708EDCC3EFA0CF0);
+    internal static readonly LazySchema _ParentEntityOffset = new(0x2708EDCC3EFA0CF0);
 
     public ref CHandle<CBaseEntity> ParentEntity
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_ApplyParent__CursorState_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ParentEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildEntityOffset = new(0x2708EDCCE80F9900);
+    internal static readonly LazySchema _ChildEntityOffset = new(0x2708EDCCE80F9900);
 
     public ref CHandle<CBaseEntity> ChildEntity
     {

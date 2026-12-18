@@ -17,7 +17,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
 {
     public C_OP_GameDecalRendererImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecalGroupNameOffset = new(0x42DAAA6713ADF275);
+    internal static readonly LazySchema _DecalGroupNameOffset = new(0x42DAAA6713ADF275);
 
     public ref CGlobalSymbol DecalGroupName
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<CGlobalSymbol>(_DecalGroupNameOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTypeOffset = new(0x42DAAA67E1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0x42DAAA67E1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractionMaskOffset = new(0x42DAAA6776E7F97B);
+    internal static readonly LazySchema _InteractionMaskOffset = new(0x42DAAA6776E7F97B);
 
     public ref ParticleCollisionMask_t InteractionMask
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<ParticleCollisionMask_t>(_InteractionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupOffset = new(0x42DAAA670AC0C752);
+    internal static readonly LazySchema _CollisionGroupOffset = new(0x42DAAA670AC0C752);
 
     public ref ParticleCollisionGroup_t CollisionGroup
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<ParticleCollisionGroup_t>(_CollisionGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPosOffset = new(0x42DAAA6726654BFF);
+    internal static readonly LazySchema _StartPosOffset = new(0x42DAAA6726654BFF);
     private CPerParticleVecInputImpl? _StartPosInstance;
 
     public CPerParticleVecInput StartPos
@@ -65,7 +65,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _EndPosOffset = new(0x42DAAA678DD24760);
+    internal static readonly LazySchema _EndPosOffset = new(0x42DAAA678DD24760);
     private CPerParticleVecInputImpl? _EndPosInstance;
 
     public CPerParticleVecInput EndPos
@@ -77,7 +77,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _TraceBloatOffset = new(0x42DAAA674BE375F2);
+    internal static readonly LazySchema _TraceBloatOffset = new(0x42DAAA674BE375F2);
     private CPerParticleFloatInputImpl? _TraceBloatInstance;
 
     public CPerParticleFloatInput TraceBloat
@@ -89,7 +89,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _DecalSizeOffset = new(0x42DAAA6788E12609);
+    internal static readonly LazySchema _DecalSizeOffset = new(0x42DAAA6788E12609);
     private CPerParticleFloatInputImpl? _DecalSizeInstance;
 
     public CPerParticleFloatInput DecalSize
@@ -101,7 +101,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _DecalGroupIndexOffset = new(0x42DAAA6784206313);
+    internal static readonly LazySchema _DecalGroupIndexOffset = new(0x42DAAA6784206313);
     private CPerParticleFloatInputImpl? _DecalGroupIndexInstance;
 
     public CPerParticleFloatInput DecalGroupIndex
@@ -113,7 +113,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _DecalRotationOffset = new(0x42DAAA6788A29A9E);
+    internal static readonly LazySchema _DecalRotationOffset = new(0x42DAAA6788A29A9E);
     private CPerParticleFloatInputImpl? _DecalRotationInstance;
 
     public CPerParticleFloatInput DecalRotation
@@ -125,7 +125,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _ModulationColorOffset = new(0x42DAAA67C39DA78E);
+    internal static readonly LazySchema _ModulationColorOffset = new(0x42DAAA67C39DA78E);
     private CPerParticleVecInputImpl? _ModulationColorInstance;
 
     public CPerParticleVecInput ModulationColor
@@ -137,7 +137,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _UseGameDefaultDecalSizeOffset = new(0x42DAAA6749D51905);
+    internal static readonly LazySchema _UseGameDefaultDecalSizeOffset = new(0x42DAAA6749D51905);
 
     public ref bool UseGameDefaultDecalSize
     {
@@ -146,7 +146,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<bool>(_UseGameDefaultDecalSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomDecalRotationOffset = new(0x42DAAA673B9BD1F1);
+    internal static readonly LazySchema _RandomDecalRotationOffset = new(0x42DAAA673B9BD1F1);
 
     public ref bool RandomDecalRotation
     {
@@ -155,7 +155,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<bool>(_RandomDecalRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomlySelectDecalInGroupOffset = new(0x42DAAA670519A84C);
+    internal static readonly LazySchema _RandomlySelectDecalInGroupOffset = new(0x42DAAA670519A84C);
 
     public ref bool RandomlySelectDecalInGroup
     {
@@ -164,7 +164,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<bool>(_RandomlySelectDecalInGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _NoDecalsOnOwnerOffset = new(0x42DAAA672B2ECEB4);
+    internal static readonly LazySchema _NoDecalsOnOwnerOffset = new(0x42DAAA672B2ECEB4);
 
     public ref bool NoDecalsOnOwner
     {
@@ -173,7 +173,7 @@ internal partial class C_OP_GameDecalRendererImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<bool>(_NoDecalsOnOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _VisualizeTracesOffset = new(0x42DAAA67ED707633);
+    internal static readonly LazySchema _VisualizeTracesOffset = new(0x42DAAA67ED707633);
 
     public ref bool VisualizeTraces
     {

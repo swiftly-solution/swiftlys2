@@ -17,7 +17,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
 {
     public C_OP_ModelSurfaceSnapshotGeneratorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPSnapshotOffset = new(0xCFB908DE86FAC63E);
+    internal static readonly LazySchema _CPSnapshotOffset = new(0xCFB908DE86FAC63E);
 
     public ref int CPSnapshot
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_CPSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelInputOffset = new(0xCFB908DEEB74120E);
+    internal static readonly LazySchema _ModelInputOffset = new(0xCFB908DEEB74120E);
     private CParticleModelInputImpl? _ModelInputInstance;
 
     public CParticleModelInput ModelInput
@@ -38,7 +38,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _RecalcRateOffset = new(0xCFB908DE4DBA63D9);
+    internal static readonly LazySchema _RecalcRateOffset = new(0xCFB908DE4DBA63D9);
     private CParticleCollectionFloatInputImpl? _RecalcRateInstance;
 
     public CParticleCollectionFloatInput RecalcRate
@@ -50,7 +50,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _USpacingOffset = new(0xCFB908DECF6DFAF3);
+    internal static readonly LazySchema _USpacingOffset = new(0xCFB908DECF6DFAF3);
     private CParticleCollectionFloatInputImpl? _USpacingInstance;
 
     public CParticleCollectionFloatInput USpacing
@@ -62,7 +62,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _VSpacingOffset = new(0xCFB908DE60D31FE0);
+    internal static readonly LazySchema _VSpacingOffset = new(0xCFB908DE60D31FE0);
     private CParticleCollectionFloatInputImpl? _VSpacingInstance;
 
     public CParticleCollectionFloatInput VSpacing
@@ -74,7 +74,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SurfaceOffsetOffset = new(0xCFB908DE6276F65D);
+    internal static readonly LazySchema _SurfaceOffsetOffset = new(0xCFB908DE6276F65D);
     private CParticleCollectionFloatInputImpl? _SurfaceOffsetInstance;
 
     public CParticleCollectionFloatInput SurfaceOffset
@@ -86,7 +86,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0xCFB908DE542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0xCFB908DE542722AC);
 
     public ref bool SetNormal
     {
@@ -95,7 +95,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _SetUpOffset = new(0xCFB908DEF75E4AF6);
+    internal static readonly LazySchema _SetUpOffset = new(0xCFB908DEF75E4AF6);
 
     public ref bool SetUp
     {
@@ -104,7 +104,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_SetUpOffset.Value);
         }
     }
-    private static readonly LazySchema _SetGravityOffset = new(0xCFB908DECAEFF07B);
+    internal static readonly LazySchema _SetGravityOffset = new(0xCFB908DECAEFF07B);
 
     public ref bool SetGravity
     {
@@ -113,7 +113,7 @@ internal partial class C_OP_ModelSurfaceSnapshotGeneratorImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_SetGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _SetUVOffset = new(0xCFB908DED95E1BBC);
+    internal static readonly LazySchema _SetUVOffset = new(0xCFB908DED95E1BBC);
 
     public ref bool SetUV
     {

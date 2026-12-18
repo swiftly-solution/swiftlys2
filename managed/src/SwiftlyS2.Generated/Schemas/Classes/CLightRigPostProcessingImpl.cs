@@ -17,7 +17,7 @@ internal partial class CLightRigPostProcessingImpl : SchemaClass, CLightRigPostP
 {
     public CLightRigPostProcessingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PostProcessingOffset = new(0xFBA0EFE9FEBF934A);
+    internal static readonly LazySchema _PostProcessingOffset = new(0xFBA0EFE9FEBF934A);
 
     public ref CStrongHandle<InfoForResourceTypeCPostProcessingResource> PostProcessing
     {

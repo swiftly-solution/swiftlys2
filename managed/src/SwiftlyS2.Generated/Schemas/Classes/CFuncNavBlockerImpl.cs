@@ -17,7 +17,7 @@ internal partial class CFuncNavBlockerImpl : CBaseModelEntityImpl, CFuncNavBlock
 {
     public CFuncNavBlockerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x3F066D113A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x3F066D113A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CFuncNavBlockerImpl : CBaseModelEntityImpl, CFuncNavBlock
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockedTeamNumberOffset = new(0x3F066D11B33D3543);
+    internal static readonly LazySchema _BlockedTeamNumberOffset = new(0x3F066D11B33D3543);
 
     public ref int BlockedTeamNumber
     {

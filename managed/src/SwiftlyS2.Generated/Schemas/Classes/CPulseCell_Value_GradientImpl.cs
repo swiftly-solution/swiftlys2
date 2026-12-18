@@ -17,7 +17,7 @@ internal partial class CPulseCell_Value_GradientImpl : CPulseCell_BaseValueImpl,
 {
     public CPulseCell_Value_GradientImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GradientOffset = new(0x67D602E05C95F25);
+    internal static readonly LazySchema _GradientOffset = new(0x67D602E05C95F25);
     private SchemaUntypedField? _GradientInstance;
 
     public SchemaUntypedField Gradient

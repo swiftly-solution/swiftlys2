@@ -17,7 +17,7 @@ internal partial class CNmLegacyEventImpl : CNmEventImpl, CNmLegacyEvent
 {
     public CNmLegacyEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimEventClassNameOffset = new(0x78C36574C276DA33);
+    internal static readonly LazySchema _AnimEventClassNameOffset = new(0x78C36574C276DA33);
 
     public string AnimEventClassName
     {
@@ -30,7 +30,7 @@ internal partial class CNmLegacyEventImpl : CNmEventImpl, CNmLegacyEvent
             Schema.SetCUtlString(_Handle, _AnimEventClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _KVOffset = new(0x78C36574F70B8074);
+    internal static readonly LazySchema _KVOffset = new(0x78C36574F70B8074);
     private SchemaUntypedField? _KVInstance;
 
     public SchemaUntypedField KV

@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
 {
     public CModelConfigElement_AttachedModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InstanceNameOffset = new(0x82D04A99643AE8F9);
+    internal static readonly LazySchema _InstanceNameOffset = new(0x82D04A99643AE8F9);
 
     public string InstanceName
     {
@@ -30,7 +30,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _InstanceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityClassOffset = new(0x82D04A995BEE014A);
+    internal static readonly LazySchema _EntityClassOffset = new(0x82D04A995BEE014A);
 
     public string EntityClass
     {
@@ -43,7 +43,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _EntityClassOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModelOffset = new(0x82D04A99E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0x82D04A99E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -52,7 +52,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x82D04A99FE159136);
+    internal static readonly LazySchema _OffsetOffset = new(0x82D04A99FE159136);
 
     public ref Vector Offset
     {
@@ -61,7 +61,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AngOffsetOffset = new(0x82D04A9971C0EE4F);
+    internal static readonly LazySchema _AngOffsetOffset = new(0x82D04A9971C0EE4F);
 
     public ref QAngle AngOffset
     {
@@ -70,7 +70,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<QAngle>(_AngOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x82D04A999CFCA76B);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x82D04A999CFCA76B);
 
     public string AttachmentName
     {
@@ -83,7 +83,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LocalAttachmentOffsetNameOffset = new(0x82D04A9934391DC1);
+    internal static readonly LazySchema _LocalAttachmentOffsetNameOffset = new(0x82D04A9934391DC1);
 
     public string LocalAttachmentOffsetName
     {
@@ -96,7 +96,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _LocalAttachmentOffsetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentTypeOffset = new(0x82D04A99EB2E2AA0);
+    internal static readonly LazySchema _AttachmentTypeOffset = new(0x82D04A99EB2E2AA0);
 
     public ref ModelConfigAttachmentType_t AttachmentType
     {
@@ -105,7 +105,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<ModelConfigAttachmentType_t>(_AttachmentTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMergeFlexOffset = new(0x82D04A998B6BC852);
+    internal static readonly LazySchema _BoneMergeFlexOffset = new(0x82D04A998B6BC852);
 
     public ref bool BoneMergeFlex
     {
@@ -114,7 +114,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<bool>(_BoneMergeFlexOffset.Value);
         }
     }
-    private static readonly LazySchema _UserSpecifiedColorOffset = new(0x82D04A9952ADA09B);
+    internal static readonly LazySchema _UserSpecifiedColorOffset = new(0x82D04A9952ADA09B);
 
     public ref bool UserSpecifiedColor
     {
@@ -123,7 +123,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<bool>(_UserSpecifiedColorOffset.Value);
         }
     }
-    private static readonly LazySchema _UserSpecifiedMaterialGroupOffset = new(0x82D04A99DBD8A8C4);
+    internal static readonly LazySchema _UserSpecifiedMaterialGroupOffset = new(0x82D04A99DBD8A8C4);
 
     public ref bool UserSpecifiedMaterialGroup
     {
@@ -132,7 +132,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<bool>(_UserSpecifiedMaterialGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _BodygroupOnOtherModelsOffset = new(0x82D04A994536DE3B);
+    internal static readonly LazySchema _BodygroupOnOtherModelsOffset = new(0x82D04A994536DE3B);
 
     public string BodygroupOnOtherModels
     {
@@ -145,7 +145,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _BodygroupOnOtherModelsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MaterialGroupOnOtherModelsOffset = new(0x82D04A9959E9920E);
+    internal static readonly LazySchema _MaterialGroupOnOtherModelsOffset = new(0x82D04A9959E9920E);
 
     public string MaterialGroupOnOtherModels
     {
@@ -158,7 +158,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             Schema.SetCUtlString(_Handle, _MaterialGroupOnOtherModelsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CollideWithHierarchyOffset = new(0x82D04A99A4354364);
+    internal static readonly LazySchema _CollideWithHierarchyOffset = new(0x82D04A99A4354364);
 
     public ref bool CollideWithHierarchy
     {
@@ -167,7 +167,7 @@ internal partial class CModelConfigElement_AttachedModelImpl : CModelConfigEleme
             return ref _Handle.AsRef<bool>(_CollideWithHierarchyOffset.Value);
         }
     }
-    private static readonly LazySchema _CollideOutsideHierarchyOffset = new(0x82D04A9951A70BAF);
+    internal static readonly LazySchema _CollideOutsideHierarchyOffset = new(0x82D04A9951A70BAF);
 
     public ref bool CollideOutsideHierarchy
     {

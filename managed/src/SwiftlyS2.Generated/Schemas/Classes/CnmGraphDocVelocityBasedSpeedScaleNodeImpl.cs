@@ -17,7 +17,7 @@ internal partial class CnmGraphDocVelocityBasedSpeedScaleNodeImpl : CNmGraphDocF
 {
     public CnmGraphDocVelocityBasedSpeedScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredVelocityOffset = new(0xBB46140683596B4C);
+    internal static readonly LazySchema _DesiredVelocityOffset = new(0xBB46140683596B4C);
 
     public ref float DesiredVelocity
     {

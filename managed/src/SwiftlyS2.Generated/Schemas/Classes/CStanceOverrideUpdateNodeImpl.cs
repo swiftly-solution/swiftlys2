@@ -17,7 +17,7 @@ internal partial class CStanceOverrideUpdateNodeImpl : CUnaryUpdateNodeImpl, CSt
 {
     public CStanceOverrideUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootStanceInfoOffset = new(0x322EE1B7D5687289);
+    internal static readonly LazySchema _FootStanceInfoOffset = new(0x322EE1B7D5687289);
 
     public ref CUtlVector<StanceInfo_t> FootStanceInfo
     {
@@ -26,7 +26,7 @@ internal partial class CStanceOverrideUpdateNodeImpl : CUnaryUpdateNodeImpl, CSt
             return ref _Handle.AsRef<CUtlVector<StanceInfo_t>>(_FootStanceInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _StanceSourceNodeOffset = new(0x322EE1B7D25DA07A);
+    internal static readonly LazySchema _StanceSourceNodeOffset = new(0x322EE1B7D25DA07A);
     private CAnimUpdateNodeRefImpl? _StanceSourceNodeInstance;
 
     public CAnimUpdateNodeRef StanceSourceNode
@@ -38,7 +38,7 @@ internal partial class CStanceOverrideUpdateNodeImpl : CUnaryUpdateNodeImpl, CSt
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterOffset = new(0x322EE1B70C7008F6);
+    internal static readonly LazySchema _ParameterOffset = new(0x322EE1B70C7008F6);
     private CAnimParamHandleImpl? _ParameterInstance;
 
     public CAnimParamHandle Parameter
@@ -50,7 +50,7 @@ internal partial class CStanceOverrideUpdateNodeImpl : CUnaryUpdateNodeImpl, CSt
             return instance;
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x322EE1B71050A633);
+    internal static readonly LazySchema _ModeOffset = new(0x322EE1B71050A633);
 
     public ref StanceOverrideMode Mode
     {

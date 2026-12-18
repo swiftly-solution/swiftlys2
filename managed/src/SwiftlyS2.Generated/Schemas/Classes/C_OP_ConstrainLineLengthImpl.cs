@@ -17,7 +17,7 @@ internal partial class C_OP_ConstrainLineLengthImpl : CParticleFunctionConstrain
 {
     public C_OP_ConstrainLineLengthImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDistanceOffset = new(0x50EFFC4492BCAD06);
+    internal static readonly LazySchema _MinDistanceOffset = new(0x50EFFC4492BCAD06);
 
     public ref float MinDistance
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ConstrainLineLengthImpl : CParticleFunctionConstrain
             return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistanceOffset = new(0x50EFFC4498893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0x50EFFC4498893360);
 
     public ref float MaxDistance
     {

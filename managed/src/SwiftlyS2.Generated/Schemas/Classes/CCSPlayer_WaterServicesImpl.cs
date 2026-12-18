@@ -17,7 +17,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
 {
     public CCSPlayer_WaterServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextDrownDamageTimeOffset = new(0x81EE3221161B7836);
+    internal static readonly LazySchema _NextDrownDamageTimeOffset = new(0x81EE3221161B7836);
     private GameTime_tImpl? _NextDrownDamageTimeInstance;
 
     public GameTime_t NextDrownDamageTime
@@ -29,7 +29,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _DrownDmgRateOffset = new(0x81EE3221DB1DC111);
+    internal static readonly LazySchema _DrownDmgRateOffset = new(0x81EE3221DB1DC111);
 
     public ref int DrownDmgRate
     {
@@ -38,7 +38,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
             return ref _Handle.AsRef<int>(_DrownDmgRateOffset.Value);
         }
     }
-    private static readonly LazySchema _AirFinishedTimeOffset = new(0x81EE3221F32CD208);
+    internal static readonly LazySchema _AirFinishedTimeOffset = new(0x81EE3221F32CD208);
     private GameTime_tImpl? _AirFinishedTimeInstance;
 
     public GameTime_t AirFinishedTime
@@ -50,7 +50,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _WaterJumpTimeOffset = new(0x81EE3221E7A7489F);
+    internal static readonly LazySchema _WaterJumpTimeOffset = new(0x81EE3221E7A7489F);
 
     public ref float WaterJumpTime
     {
@@ -59,7 +59,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
             return ref _Handle.AsRef<float>(_WaterJumpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterJumpVelOffset = new(0x81EE3221B3333137);
+    internal static readonly LazySchema _WaterJumpVelOffset = new(0x81EE3221B3333137);
 
     public ref Vector WaterJumpVel
     {
@@ -68,7 +68,7 @@ internal partial class CCSPlayer_WaterServicesImpl : CPlayer_WaterServicesImpl, 
             return ref _Handle.AsRef<Vector>(_WaterJumpVelOffset.Value);
         }
     }
-    private static readonly LazySchema _SwimSoundTimeOffset = new(0x81EE32218B6E62D7);
+    internal static readonly LazySchema _SwimSoundTimeOffset = new(0x81EE32218B6E62D7);
 
     public ref float SwimSoundTime
     {

@@ -17,7 +17,7 @@ internal partial class CMixDelayImpulseResponseImpl : CMixPropertyBaseImpl, CMix
 {
     public CMixDelayImpulseResponseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreDelayMSOffset = new(0x5AA1DA0D4EFEC8E7);
+    internal static readonly LazySchema _PreDelayMSOffset = new(0x5AA1DA0D4EFEC8E7);
 
     public ref float PreDelayMS
     {

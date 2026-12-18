@@ -17,7 +17,7 @@ internal partial class CVMixDescriptionImpl : CVMixBaseGraphDescriptionImpl, CVM
 {
     public CVMixDescriptionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubmixListOffset = new(0xCA17AD94B500E19D);
+    internal static readonly LazySchema _SubmixListOffset = new(0xCA17AD94B500E19D);
 
     public ref CUtlLeanVector<CSubmix, int> SubmixList
     {
@@ -26,7 +26,7 @@ internal partial class CVMixDescriptionImpl : CVMixBaseGraphDescriptionImpl, CVM
             return ref _Handle.AsRef<CUtlLeanVector<CSubmix, int>>(_SubmixListOffset.Value);
         }
     }
-    private static readonly LazySchema _SourcesOffset = new(0xCA17AD9449C9E551);
+    internal static readonly LazySchema _SourcesOffset = new(0xCA17AD9449C9E551);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> Sources
     {
@@ -35,7 +35,7 @@ internal partial class CVMixDescriptionImpl : CVMixBaseGraphDescriptionImpl, CVM
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_SourcesOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpulseResponseValuesOffset = new(0xCA17AD94C2088359);
+    internal static readonly LazySchema _ImpulseResponseValuesOffset = new(0xCA17AD94C2088359);
 
     public ref CUtlLeanVector<ulong, int> ImpulseResponseValues
     {
@@ -44,7 +44,7 @@ internal partial class CVMixDescriptionImpl : CVMixBaseGraphDescriptionImpl, CVM
             return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_ImpulseResponseValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _NameHashCodeOffset = new(0xCA17AD9448744CA3);
+    internal static readonly LazySchema _NameHashCodeOffset = new(0xCA17AD9448744CA3);
 
     public ref uint NameHashCode
     {

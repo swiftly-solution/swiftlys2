@@ -17,7 +17,7 @@ internal partial class CPulseCell_Step_FollowEntityImpl : CPulseCell_BaseFlowImp
 {
     public CPulseCell_Step_FollowEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamBoneOrAttachNameOffset = new(0x75FAF4A9B89867BB);
+    internal static readonly LazySchema _ParamBoneOrAttachNameOffset = new(0x75FAF4A9B89867BB);
 
     public string ParamBoneOrAttachName
     {
@@ -30,7 +30,7 @@ internal partial class CPulseCell_Step_FollowEntityImpl : CPulseCell_BaseFlowImp
             Schema.SetCUtlString(_Handle, _ParamBoneOrAttachNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamBoneOrAttachNameChildOffset = new(0x75FAF4A902011093);
+    internal static readonly LazySchema _ParamBoneOrAttachNameChildOffset = new(0x75FAF4A902011093);
 
     public string ParamBoneOrAttachNameChild
     {

@@ -17,7 +17,7 @@ internal partial class CPulse_DomainValueImpl : SchemaClass, CPulse_DomainValue
 {
     public CPulse_DomainValueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x8F29D60118853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x8F29D60118853D59);
 
     public ref PulseDomainValueType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CPulse_DomainValueImpl : SchemaClass, CPulse_DomainValue
             return ref _Handle.AsRef<PulseDomainValueType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x8F29D601DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x8F29D601DCB0894A);
 
     public ref CGlobalSymbol Value
     {
@@ -35,7 +35,7 @@ internal partial class CPulse_DomainValueImpl : SchemaClass, CPulse_DomainValue
             return ref _Handle.AsRef<CGlobalSymbol>(_ValueOffset.Value);
         }
     }
-    private static readonly LazySchema _RequiredRuntimeTypeOffset = new(0x8F29D6013355393C);
+    internal static readonly LazySchema _RequiredRuntimeTypeOffset = new(0x8F29D6013355393C);
     private SchemaUntypedField? _RequiredRuntimeTypeInstance;
 
     public SchemaUntypedField RequiredRuntimeType

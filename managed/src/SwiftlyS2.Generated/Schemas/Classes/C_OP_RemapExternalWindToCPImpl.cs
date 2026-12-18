@@ -17,7 +17,7 @@ internal partial class C_OP_RemapExternalWindToCPImpl : CParticleFunctionPreEmis
 {
     public C_OP_RemapExternalWindToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0x19366DF9EB661472);
+    internal static readonly LazySchema _CPOffset = new(0x19366DF9EB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapExternalWindToCPImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputOffset = new(0x19366DF92077C953);
+    internal static readonly LazySchema _CPOutputOffset = new(0x19366DF92077C953);
 
     public ref int CPOutput
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapExternalWindToCPImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<int>(_CPOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x19366DF95F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0x19366DF95F596B51);
     private CParticleCollectionVecInputImpl? _ScaleInstance;
 
     public CParticleCollectionVecInput Scale
@@ -47,7 +47,7 @@ internal partial class C_OP_RemapExternalWindToCPImpl : CParticleFunctionPreEmis
             return instance;
         }
     }
-    private static readonly LazySchema _SetMagnitudeOffset = new(0x19366DF9B87FB05F);
+    internal static readonly LazySchema _SetMagnitudeOffset = new(0x19366DF9B87FB05F);
 
     public ref bool SetMagnitude
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RemapExternalWindToCPImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<bool>(_SetMagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _OutVectorFieldOffset = new(0x19366DF9F9041E74);
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0x19366DF9F9041E74);
 
     public ref int OutVectorField
     {

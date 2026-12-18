@@ -17,7 +17,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
 {
     public CVMixToolGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7728F8604D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x7728F8604D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GraphOutputChannelsOffset = new(0x7728F8606476037E);
+    internal static readonly LazySchema _GraphOutputChannelsOffset = new(0x7728F8606476037E);
 
     public ref int GraphOutputChannels
     {
@@ -39,7 +39,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
             return ref _Handle.AsRef<int>(_GraphOutputChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsMainGraphOffset = new(0x7728F86013899EBC);
+    internal static readonly LazySchema _IsMainGraphOffset = new(0x7728F86013899EBC);
 
     public ref bool IsMainGraph
     {
@@ -48,7 +48,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
             return ref _Handle.AsRef<bool>(_IsMainGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewNodeOffset = new(0x7728F860A7EE24BB);
+    internal static readonly LazySchema _PreviewNodeOffset = new(0x7728F860A7EE24BB);
 
     public ref int PreviewNode
     {
@@ -57,7 +57,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
             return ref _Handle.AsRef<int>(_PreviewNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _EditorNodesOffset = new(0x7728F86086FA9835);
+    internal static readonly LazySchema _EditorNodesOffset = new(0x7728F86086FA9835);
 
     public ref CUtlVector<CVMixEditorNode> EditorNodes
     {
@@ -66,7 +66,7 @@ internal partial class CVMixToolGraphImpl : SchemaClass, CVMixToolGraph
             return ref _Handle.AsRef<CUtlVector<CVMixEditorNode>>(_EditorNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _EditorEdgesOffset = new(0x7728F860F671261A);
+    internal static readonly LazySchema _EditorEdgesOffset = new(0x7728F860F671261A);
 
     public ref CUtlVector<CVMixEditorEdge> EditorEdges
     {

@@ -17,7 +17,7 @@ internal partial class CHitBoxSetImpl : SchemaClass, CHitBoxSet
 {
     public CHitBoxSetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x742AE9EC4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x742AE9EC4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CHitBoxSetImpl : SchemaClass, CHitBoxSet
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0x742AE9ECDE15EEFE);
+    internal static readonly LazySchema _NameHashOffset = new(0x742AE9ECDE15EEFE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class CHitBoxSetImpl : SchemaClass, CHitBoxSet
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _HitBoxesOffset = new(0x742AE9EC07A4113F);
+    internal static readonly LazySchema _HitBoxesOffset = new(0x742AE9EC07A4113F);
 
     public ref CUtlVector<CHitBox> HitBoxes
     {
@@ -48,7 +48,7 @@ internal partial class CHitBoxSetImpl : SchemaClass, CHitBoxSet
             return ref _Handle.AsRef<CUtlVector<CHitBox>>(_HitBoxesOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceFilenameOffset = new(0x742AE9ECD49CE26D);
+    internal static readonly LazySchema _SourceFilenameOffset = new(0x742AE9ECD49CE26D);
 
     public string SourceFilename
     {

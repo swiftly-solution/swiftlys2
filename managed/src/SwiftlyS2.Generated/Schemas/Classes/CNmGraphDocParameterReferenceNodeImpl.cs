@@ -17,7 +17,7 @@ internal partial class CNmGraphDocParameterReferenceNodeImpl : CNmGraphDocFlowNo
 {
     public CNmGraphDocParameterReferenceNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParameterUUIDOffset = new(0x65BFEBD12AC40923);
+    internal static readonly LazySchema _ParameterUUIDOffset = new(0x65BFEBD12AC40923);
     private SchemaUntypedField? _ParameterUUIDInstance;
 
     public SchemaUntypedField ParameterUUID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocParameterReferenceNodeImpl : CNmGraphDocFlowNo
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterValueTypeOffset = new(0x65BFEBD11E6D4129);
+    internal static readonly LazySchema _ParameterValueTypeOffset = new(0x65BFEBD11E6D4129);
 
     public ref NmGraphValueType_t ParameterValueType
     {
@@ -38,7 +38,7 @@ internal partial class CNmGraphDocParameterReferenceNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<NmGraphValueType_t>(_ParameterValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ParameterNameOffset = new(0x65BFEBD10F5FEC93);
+    internal static readonly LazySchema _ParameterNameOffset = new(0x65BFEBD10F5FEC93);
 
     public string ParameterName
     {
@@ -51,7 +51,7 @@ internal partial class CNmGraphDocParameterReferenceNodeImpl : CNmGraphDocFlowNo
             Schema.SetCUtlString(_Handle, _ParameterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParameterGroupNameOffset = new(0x65BFEBD10EA20E58);
+    internal static readonly LazySchema _ParameterGroupNameOffset = new(0x65BFEBD10EA20E58);
 
     public string ParameterGroupName
     {

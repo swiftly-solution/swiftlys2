@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToHandImpl : CParticleFunctionPreEmis
 {
     public C_OP_SetControlPointToHandImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP1Offset = new(0x5D527B26D4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0x5D527B26D4B1E579);
 
     public ref int CP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToHandImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _HandOffset = new(0x5D527B26D49ECB4C);
+    internal static readonly LazySchema _HandOffset = new(0x5D527B26D49ECB4C);
 
     public ref int Hand
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToHandImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<int>(_HandOffset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0x5D527B26408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0x5D527B26408288D9);
 
     public ref Vector CP1Pos
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToHandImpl : CParticleFunctionPreEmis
             return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientToHandOffset = new(0x5D527B26372CF7D8);
+    internal static readonly LazySchema _OrientToHandOffset = new(0x5D527B26372CF7D8);
 
     public ref bool OrientToHand
     {

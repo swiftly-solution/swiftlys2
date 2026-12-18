@@ -17,7 +17,7 @@ internal partial class CMapSharedEnvironmentImpl : CLogicalEntityImpl, CMapShare
 {
     public CMapSharedEnvironmentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetMapNameOffset = new(0xDA50C2DE129742FD);
+    internal static readonly LazySchema _TargetMapNameOffset = new(0xDA50C2DE129742FD);
 
     public string TargetMapName
     {

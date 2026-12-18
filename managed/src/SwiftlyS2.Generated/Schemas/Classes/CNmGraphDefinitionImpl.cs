@@ -17,7 +17,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
 {
     public CNmGraphDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariationIDOffset = new(0xE028E08C8B90A5E3);
+    internal static readonly LazySchema _VariationIDOffset = new(0xE028E08C8B90A5E3);
 
     public ref CGlobalSymbol VariationID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CGlobalSymbol>(_VariationIDOffset.Value);
         }
     }
-    private static readonly LazySchema _SkeletonOffset = new(0xE028E08CE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0xE028E08CE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
-    private static readonly LazySchema _SupportedSecondarySkeletonsOffset = new(0xE028E08CA49C77FF);
+    internal static readonly LazySchema _SupportedSecondarySkeletonsOffset = new(0xE028E08CA49C77FF);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>> SupportedSecondarySkeletons
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>>>(_SupportedSecondarySkeletonsOffset.Value);
         }
     }
-    private static readonly LazySchema _UserDataOffset = new(0xE028E08CBDF39484);
+    internal static readonly LazySchema _UserDataOffset = new(0xE028E08CBDF39484);
     private CNmGraphVariationUserDataImpl? _UserDataInstance;
 
     public CNmGraphVariationUserData? UserData
@@ -58,7 +58,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return instance;
         }
     }
-    private static readonly LazySchema _PersistentNodeIndicesOffset = new(0xE028E08C90896209);
+    internal static readonly LazySchema _PersistentNodeIndicesOffset = new(0xE028E08C90896209);
 
     public ref CUtlVector<short> PersistentNodeIndices
     {
@@ -67,7 +67,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<short>>(_PersistentNodeIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _RootNodeIdxOffset = new(0xE028E08C25EE94C4);
+    internal static readonly LazySchema _RootNodeIdxOffset = new(0xE028E08C25EE94C4);
 
     public ref short RootNodeIdx
     {
@@ -76,7 +76,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<short>(_RootNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlParameterIDsOffset = new(0xE028E08C500E5F9D);
+    internal static readonly LazySchema _ControlParameterIDsOffset = new(0xE028E08C500E5F9D);
 
     public ref CUtlVector<CGlobalSymbol> ControlParameterIDs
     {
@@ -85,7 +85,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ControlParameterIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _VirtualParameterIDsOffset = new(0xE028E08CB54BB9E7);
+    internal static readonly LazySchema _VirtualParameterIDsOffset = new(0xE028E08CB54BB9E7);
 
     public ref CUtlVector<CGlobalSymbol> VirtualParameterIDs
     {
@@ -94,7 +94,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_VirtualParameterIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _VirtualParameterNodeIndicesOffset = new(0xE028E08C1A18B610);
+    internal static readonly LazySchema _VirtualParameterNodeIndicesOffset = new(0xE028E08C1A18B610);
 
     public ref CUtlVector<short> VirtualParameterNodeIndices
     {
@@ -103,7 +103,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<short>>(_VirtualParameterNodeIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferencedGraphSlotsOffset = new(0xE028E08C6244F6FF);
+    internal static readonly LazySchema _ReferencedGraphSlotsOffset = new(0xE028E08C6244F6FF);
 
     public ref CUtlVector<CNmGraphDefinition__ReferencedGraphSlot_t> ReferencedGraphSlots
     {
@@ -112,7 +112,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ReferencedGraphSlot_t>>(_ReferencedGraphSlotsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExternalGraphSlotsOffset = new(0xE028E08CECBCD94F);
+    internal static readonly LazySchema _ExternalGraphSlotsOffset = new(0xE028E08CECBCD94F);
 
     public ref CUtlVector<CNmGraphDefinition__ExternalGraphSlot_t> ExternalGraphSlots
     {
@@ -121,7 +121,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalGraphSlot_t>>(_ExternalGraphSlotsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExternalPoseSlotsOffset = new(0xE028E08CC2BA12A0);
+    internal static readonly LazySchema _ExternalPoseSlotsOffset = new(0xE028E08CC2BA12A0);
 
     public ref CUtlVector<CNmGraphDefinition__ExternalPoseSlot_t> ExternalPoseSlots
     {
@@ -130,7 +130,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CNmGraphDefinition__ExternalPoseSlot_t>>(_ExternalPoseSlotsOffset.Value);
         }
     }
-    private static readonly LazySchema _NodePathsOffset = new(0xE028E08CFF3E5A07);
+    internal static readonly LazySchema _NodePathsOffset = new(0xE028E08CFF3E5A07);
 
     public ref CUtlVector<CUtlString> NodePaths
     {
@@ -139,7 +139,7 @@ internal partial class CNmGraphDefinitionImpl : SchemaClass, CNmGraphDefinition
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NodePathsOffset.Value);
         }
     }
-    private static readonly LazySchema _ResourcesOffset = new(0xE028E08C227C3612);
+    internal static readonly LazySchema _ResourcesOffset = new(0xE028E08C227C3612);
 
     public ref CUtlVector<SchemaUntypedField> Resources
     {

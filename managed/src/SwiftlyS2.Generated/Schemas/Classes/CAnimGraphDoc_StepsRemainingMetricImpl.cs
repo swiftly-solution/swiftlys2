@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StepsRemainingMetricImpl : CAnimGraphDoc_Mo
 {
     public CAnimGraphDoc_StepsRemainingMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FeetOffset = new(0x65F60337910AFF5);
+    internal static readonly LazySchema _FeetOffset = new(0x65F60337910AFF5);
 
     public ref CUtlVector<CUtlString> Feet
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_StepsRemainingMetricImpl : CAnimGraphDoc_Mo
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_FeetOffset.Value);
         }
     }
-    private static readonly LazySchema _MinStepsRemainingOffset = new(0x65F6033382CE1FC);
+    internal static readonly LazySchema _MinStepsRemainingOffset = new(0x65F6033382CE1FC);
 
     public ref float MinStepsRemaining
     {

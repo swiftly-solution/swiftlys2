@@ -17,7 +17,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
 {
     public C_EnvShakeVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoxMinsOffset = new(0xD1DAED06D8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0xD1DAED06D8201373);
 
     public ref Vector BoxMins
     {
@@ -26,7 +26,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0xD1DAED06817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0xD1DAED06817A3B31);
 
     public ref Vector BoxMaxs
     {
@@ -35,7 +35,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
             return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0xD1DAED06B44B0E18);
+    internal static readonly LazySchema _AmplitudeOffset = new(0xD1DAED06B44B0E18);
 
     public ref float Amplitude
     {
@@ -44,7 +44,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
             return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xD1DAED06D2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0xD1DAED06D2C16DD7);
 
     public ref float Frequency
     {
@@ -53,7 +53,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _FalloffDistanceOffset = new(0xD1DAED06CDEA07E4);
+    internal static readonly LazySchema _FalloffDistanceOffset = new(0xD1DAED06CDEA07E4);
 
     public ref float FalloffDistance
     {
@@ -62,7 +62,7 @@ internal partial class C_EnvShakeVolumeImpl : C_BaseEntityImpl, C_EnvShakeVolume
             return ref _Handle.AsRef<float>(_FalloffDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _RollScaleOffset = new(0xD1DAED06F2113F72);
+    internal static readonly LazySchema _RollScaleOffset = new(0xD1DAED06F2113F72);
 
     public ref float RollScale
     {

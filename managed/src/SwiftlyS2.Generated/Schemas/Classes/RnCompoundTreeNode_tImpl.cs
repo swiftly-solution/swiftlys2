@@ -17,7 +17,7 @@ internal partial class RnCompoundTreeNode_tImpl : SchemaClass, RnCompoundTreeNod
 {
     public RnCompoundTreeNode_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0xA6F03DD7F4B0AA63);
+    internal static readonly LazySchema _MinOffset = new(0xA6F03DD7F4B0AA63);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class RnCompoundTreeNode_tImpl : SchemaClass, RnCompoundTreeNod
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0xA6F03DD7EAC4225D);
+    internal static readonly LazySchema _MaxOffset = new(0xA6F03DD7EAC4225D);
 
     public ref Vector Max
     {
@@ -35,7 +35,7 @@ internal partial class RnCompoundTreeNode_tImpl : SchemaClass, RnCompoundTreeNod
             return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xA6F03DD718853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xA6F03DD718853D59);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
@@ -47,7 +47,7 @@ internal partial class RnCompoundTreeNode_tImpl : SchemaClass, RnCompoundTreeNod
             return instance;
         }
     }
-    private static readonly LazySchema _SubtreeEndOrCompoundIdOffset = new(0xA6F03DD794F576CF);
+    internal static readonly LazySchema _SubtreeEndOrCompoundIdOffset = new(0xA6F03DD794F576CF);
     private SchemaUntypedField? _SubtreeEndOrCompoundIdInstance;
 
     public SchemaUntypedField SubtreeEndOrCompoundId

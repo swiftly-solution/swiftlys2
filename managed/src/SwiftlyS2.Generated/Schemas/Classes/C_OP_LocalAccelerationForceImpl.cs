@@ -17,7 +17,7 @@ internal partial class C_OP_LocalAccelerationForceImpl : CParticleFunctionForceI
 {
     public C_OP_LocalAccelerationForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0x3A562A9FEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x3A562A9FEB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LocalAccelerationForceImpl : CParticleFunctionForceI
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCPOffset = new(0x3A562A9FDE3CC5E6);
+    internal static readonly LazySchema _ScaleCPOffset = new(0x3A562A9FDE3CC5E6);
 
     public ref int ScaleCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_LocalAccelerationForceImpl : CParticleFunctionForceI
             return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelOffset = new(0x3A562A9FEA9A0D73);
+    internal static readonly LazySchema _AccelOffset = new(0x3A562A9FEA9A0D73);
     private CParticleCollectionVecInputImpl? _AccelInstance;
 
     public CParticleCollectionVecInput Accel

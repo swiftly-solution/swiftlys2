@@ -17,7 +17,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
 {
     public CreateAttachmentFromVertexOpts_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8C22EA27CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x8C22EA27CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x8C22EA279CFCA76B);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x8C22EA279CFCA76B);
 
     public string AttachmentName
     {
@@ -43,7 +43,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AlignModeOffset = new(0x8C22EA2791A2C15A);
+    internal static readonly LazySchema _AlignModeOffset = new(0x8C22EA2791A2C15A);
 
     public ref VertexAttachmentAlignModeSchema_t AlignMode
     {
@@ -52,7 +52,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
             return ref _Handle.AsRef<VertexAttachmentAlignModeSchema_t>(_AlignModeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxInfluencesOffset = new(0x8C22EA273E9B57E1);
+    internal static readonly LazySchema _MaxInfluencesOffset = new(0x8C22EA273E9B57E1);
 
     public ref int MaxInfluences
     {
@@ -61,7 +61,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
             return ref _Handle.AsRef<int>(_MaxInfluencesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowPreviewOffset = new(0x8C22EA276ADFFA38);
+    internal static readonly LazySchema _ShowPreviewOffset = new(0x8C22EA276ADFFA38);
 
     public ref bool ShowPreview
     {
@@ -70,7 +70,7 @@ internal partial class CreateAttachmentFromVertexOpts_tImpl : SchemaClass, Creat
             return ref _Handle.AsRef<bool>(_ShowPreviewOffset.Value);
         }
     }
-    private static readonly LazySchema _HideConfigModelsOffset = new(0x8C22EA274B195A1D);
+    internal static readonly LazySchema _HideConfigModelsOffset = new(0x8C22EA274B195A1D);
 
     public ref bool HideConfigModels
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentToVectorImpl : C_OP_RemapD
 {
     public C_OP_RemapDistanceToLineSegmentToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xF88068A9E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xF88068A9E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentToVectorImpl : C_OP_RemapD
             return instance;
         }
     }
-    private static readonly LazySchema _MinOutputValueOffset = new(0xF88068A94BF7BCBF);
+    internal static readonly LazySchema _MinOutputValueOffset = new(0xF88068A94BF7BCBF);
 
     public ref Vector MinOutputValue
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentToVectorImpl : C_OP_RemapD
             return ref _Handle.AsRef<Vector>(_MinOutputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOutputValueOffset = new(0xF88068A9A7A69BC5);
+    internal static readonly LazySchema _MaxOutputValueOffset = new(0xF88068A9A7A69BC5);
 
     public ref Vector MaxOutputValue
     {

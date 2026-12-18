@@ -17,7 +17,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
 {
     public CSMatchStats_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Enemy5KsOffset = new(0x68F1494C51108145);
+    internal static readonly LazySchema _Enemy5KsOffset = new(0x68F1494C51108145);
 
     public ref int Enemy5Ks
     {
@@ -26,7 +26,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Enemy5KsOffset.Value);
         }
     }
-    private static readonly LazySchema _Enemy4KsOffset = new(0x68F1494CF438A94A);
+    internal static readonly LazySchema _Enemy4KsOffset = new(0x68F1494CF438A94A);
 
     public ref int Enemy4Ks
     {
@@ -35,7 +35,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Enemy4KsOffset.Value);
         }
     }
-    private static readonly LazySchema _Enemy3KsOffset = new(0x68F1494C874D3067);
+    internal static readonly LazySchema _Enemy3KsOffset = new(0x68F1494C874D3067);
 
     public ref int Enemy3Ks
     {
@@ -44,7 +44,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Enemy3KsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyKnifeKillsOffset = new(0x68F1494CFB4AAF5A);
+    internal static readonly LazySchema _EnemyKnifeKillsOffset = new(0x68F1494CFB4AAF5A);
 
     public ref int EnemyKnifeKills
     {
@@ -53,7 +53,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_EnemyKnifeKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyTaserKillsOffset = new(0x68F1494CCB2A57E0);
+    internal static readonly LazySchema _EnemyTaserKillsOffset = new(0x68F1494CCB2A57E0);
 
     public ref int EnemyTaserKills
     {
@@ -62,7 +62,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_EnemyTaserKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _Enemy2KsOffset = new(0x68F1494C18FBE094);
+    internal static readonly LazySchema _Enemy2KsOffset = new(0x68F1494C18FBE094);
 
     public ref int Enemy2Ks
     {
@@ -71,7 +71,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Enemy2KsOffset.Value);
         }
     }
-    private static readonly LazySchema _Utility_CountOffset = new(0x68F1494CF83A6B88);
+    internal static readonly LazySchema _Utility_CountOffset = new(0x68F1494CF83A6B88);
 
     public ref int Utility_Count
     {
@@ -80,7 +80,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Utility_CountOffset.Value);
         }
     }
-    private static readonly LazySchema _Utility_SuccessesOffset = new(0x68F1494CEA9323D0);
+    internal static readonly LazySchema _Utility_SuccessesOffset = new(0x68F1494CEA9323D0);
 
     public ref int Utility_Successes
     {
@@ -89,7 +89,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Utility_SuccessesOffset.Value);
         }
     }
-    private static readonly LazySchema _Utility_EnemiesOffset = new(0x68F1494CE0BA0E47);
+    internal static readonly LazySchema _Utility_EnemiesOffset = new(0x68F1494CE0BA0E47);
 
     public ref int Utility_Enemies
     {
@@ -98,7 +98,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Utility_EnemiesOffset.Value);
         }
     }
-    private static readonly LazySchema _Flash_CountOffset = new(0x68F1494CD659ADFA);
+    internal static readonly LazySchema _Flash_CountOffset = new(0x68F1494CD659ADFA);
 
     public ref int Flash_Count
     {
@@ -107,7 +107,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Flash_CountOffset.Value);
         }
     }
-    private static readonly LazySchema _Flash_SuccessesOffset = new(0x68F1494C278EEC8E);
+    internal static readonly LazySchema _Flash_SuccessesOffset = new(0x68F1494C278EEC8E);
 
     public ref int Flash_Successes
     {
@@ -116,7 +116,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_Flash_SuccessesOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthPointsRemovedTotalOffset = new(0x68F1494CE7E19AE8);
+    internal static readonly LazySchema _HealthPointsRemovedTotalOffset = new(0x68F1494CE7E19AE8);
 
     public ref float HealthPointsRemovedTotal
     {
@@ -125,7 +125,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<float>(_HealthPointsRemovedTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthPointsDealtTotalOffset = new(0x68F1494C7A86EE3E);
+    internal static readonly LazySchema _HealthPointsDealtTotalOffset = new(0x68F1494C7A86EE3E);
 
     public ref float HealthPointsDealtTotal
     {
@@ -134,7 +134,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<float>(_HealthPointsDealtTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _ShotsFiredTotalOffset = new(0x68F1494C791909D4);
+    internal static readonly LazySchema _ShotsFiredTotalOffset = new(0x68F1494C791909D4);
 
     public ref int ShotsFiredTotal
     {
@@ -143,7 +143,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_ShotsFiredTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _ShotsOnTargetTotalOffset = new(0x68F1494CFC5B274C);
+    internal static readonly LazySchema _ShotsOnTargetTotalOffset = new(0x68F1494CFC5B274C);
 
     public ref int ShotsOnTargetTotal
     {
@@ -152,7 +152,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_ShotsOnTargetTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _I1v1CountOffset = new(0x68F1494CEAC3EFFD);
+    internal static readonly LazySchema _I1v1CountOffset = new(0x68F1494CEAC3EFFD);
 
     public ref int I1v1Count
     {
@@ -161,7 +161,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_I1v1CountOffset.Value);
         }
     }
-    private static readonly LazySchema _I1v1WinsOffset = new(0x68F1494CF8124C11);
+    internal static readonly LazySchema _I1v1WinsOffset = new(0x68F1494CF8124C11);
 
     public ref int I1v1Wins
     {
@@ -170,7 +170,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_I1v1WinsOffset.Value);
         }
     }
-    private static readonly LazySchema _I1v2CountOffset = new(0x68F1494C00CDD07A);
+    internal static readonly LazySchema _I1v2CountOffset = new(0x68F1494C00CDD07A);
 
     public ref int I1v2Count
     {
@@ -179,7 +179,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_I1v2CountOffset.Value);
         }
     }
-    private static readonly LazySchema _I1v2WinsOffset = new(0x68F1494C56062908);
+    internal static readonly LazySchema _I1v2WinsOffset = new(0x68F1494C56062908);
 
     public ref int I1v2Wins
     {
@@ -188,7 +188,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_I1v2WinsOffset.Value);
         }
     }
-    private static readonly LazySchema _EntryCountOffset = new(0x68F1494CE6251007);
+    internal static readonly LazySchema _EntryCountOffset = new(0x68F1494CE6251007);
 
     public ref int EntryCount
     {
@@ -197,7 +197,7 @@ internal partial class CSMatchStats_tImpl : CSPerRoundStats_tImpl, CSMatchStats_
             return ref _Handle.AsRef<int>(_EntryCountOffset.Value);
         }
     }
-    private static readonly LazySchema _EntryWinsOffset = new(0x68F1494C81FCE62F);
+    internal static readonly LazySchema _EntryWinsOffset = new(0x68F1494C81FCE62F);
 
     public ref int EntryWins
     {

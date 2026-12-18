@@ -17,7 +17,7 @@ internal partial class CScriptItemImpl : CItemImpl, CScriptItem
 {
     public CScriptItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoveTypeOverrideOffset = new(0x501D9DD2B4DC8A64);
+    internal static readonly LazySchema _MoveTypeOverrideOffset = new(0x501D9DD2B4DC8A64);
 
     public ref MoveType_t MoveTypeOverride
     {

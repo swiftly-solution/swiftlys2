@@ -17,7 +17,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
 {
     public CLogicCollisionPairImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameAttach1Offset = new(0x9E0FC6AC6776530A);
+    internal static readonly LazySchema _NameAttach1Offset = new(0x9E0FC6AC6776530A);
 
     public string NameAttach1
     {
@@ -30,7 +30,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             Schema.SetString(_Handle, _NameAttach1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NameAttach2Offset = new(0x9E0FC6AC66765177);
+    internal static readonly LazySchema _NameAttach2Offset = new(0x9E0FC6AC66765177);
 
     public string NameAttach2
     {
@@ -43,7 +43,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             Schema.SetString(_Handle, _NameAttach2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _IncludeHierarchyOffset = new(0x9E0FC6ACC064916A);
+    internal static readonly LazySchema _IncludeHierarchyOffset = new(0x9E0FC6ACC064916A);
 
     public ref bool IncludeHierarchy
     {
@@ -52,7 +52,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             return ref _Handle.AsRef<bool>(_IncludeHierarchyOffset.Value);
         }
     }
-    private static readonly LazySchema _SupportMultipleEntitiesWithSameNameOffset = new(0x9E0FC6ACD009870A);
+    internal static readonly LazySchema _SupportMultipleEntitiesWithSameNameOffset = new(0x9E0FC6ACD009870A);
 
     public ref bool SupportMultipleEntitiesWithSameName
     {
@@ -61,7 +61,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             return ref _Handle.AsRef<bool>(_SupportMultipleEntitiesWithSameNameOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x9E0FC6AC28A745A5);
+    internal static readonly LazySchema _DisabledOffset = new(0x9E0FC6AC28A745A5);
 
     public ref bool Disabled
     {
@@ -70,7 +70,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SucceededOffset = new(0x9E0FC6AC48FBF712);
+    internal static readonly LazySchema _SucceededOffset = new(0x9E0FC6AC48FBF712);
 
     public ref bool Succeeded
     {
@@ -79,7 +79,7 @@ internal partial class CLogicCollisionPairImpl : CLogicalEntityImpl, CLogicColli
             return ref _Handle.AsRef<bool>(_SucceededOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowMissingOffset = new(0x9E0FC6ACC16B74A6);
+    internal static readonly LazySchema _AllowMissingOffset = new(0x9E0FC6ACC16B74A6);
 
     public ref bool AllowMissing
     {

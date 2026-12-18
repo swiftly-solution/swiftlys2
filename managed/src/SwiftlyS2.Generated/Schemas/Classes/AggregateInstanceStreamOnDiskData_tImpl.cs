@@ -17,7 +17,7 @@ internal partial class AggregateInstanceStreamOnDiskData_tImpl : SchemaClass, Ag
 {
     public AggregateInstanceStreamOnDiskData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecodedSizeOffset = new(0x8EDB1298803205A0);
+    internal static readonly LazySchema _DecodedSizeOffset = new(0x8EDB1298803205A0);
 
     public ref uint DecodedSize
     {
@@ -26,7 +26,7 @@ internal partial class AggregateInstanceStreamOnDiskData_tImpl : SchemaClass, Ag
             return ref _Handle.AsRef<uint>(_DecodedSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _BufferDataOffset = new(0x8EDB1298ED884C43);
+    internal static readonly LazySchema _BufferDataOffset = new(0x8EDB1298ED884C43);
 
     public ref CUtlBinaryBlock BufferData
     {

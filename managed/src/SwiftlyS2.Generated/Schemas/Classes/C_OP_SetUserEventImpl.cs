@@ -17,7 +17,7 @@ internal partial class C_OP_SetUserEventImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_SetUserEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputOffset = new(0x9A6F6FB81D4B7FFD);
+    internal static readonly LazySchema _InputOffset = new(0x9A6F6FB81D4B7FFD);
     private CPerParticleFloatInputImpl? _InputInstance;
 
     public CPerParticleFloatInput Input
@@ -29,7 +29,7 @@ internal partial class C_OP_SetUserEventImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _RisingEdgeOffset = new(0x9A6F6FB8DCFBDCF4);
+    internal static readonly LazySchema _RisingEdgeOffset = new(0x9A6F6FB8DCFBDCF4);
     private CPerParticleFloatInputImpl? _RisingEdgeInstance;
 
     public CPerParticleFloatInput RisingEdge
@@ -41,7 +41,7 @@ internal partial class C_OP_SetUserEventImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _RisingEventTypeOffset = new(0x9A6F6FB83790928D);
+    internal static readonly LazySchema _RisingEventTypeOffset = new(0x9A6F6FB83790928D);
 
     public ref EventTypeSelection_t RisingEventType
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_SetUserEventImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<EventTypeSelection_t>(_RisingEventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FallingEdgeOffset = new(0x9A6F6FB8CBE5115B);
+    internal static readonly LazySchema _FallingEdgeOffset = new(0x9A6F6FB8CBE5115B);
     private CPerParticleFloatInputImpl? _FallingEdgeInstance;
 
     public CPerParticleFloatInput FallingEdge
@@ -62,7 +62,7 @@ internal partial class C_OP_SetUserEventImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _FallingEventTypeOffset = new(0x9A6F6FB8C79ED114);
+    internal static readonly LazySchema _FallingEventTypeOffset = new(0x9A6F6FB8C79ED114);
 
     public ref EventTypeSelection_t FallingEventType
     {

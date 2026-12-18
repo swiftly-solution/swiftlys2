@@ -17,7 +17,7 @@ internal partial class RnNode_tImpl : SchemaClass, RnNode_t
 {
     public RnNode_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x7C7D54E2F4B0AA63);
+    internal static readonly LazySchema _MinOffset = new(0x7C7D54E2F4B0AA63);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class RnNode_tImpl : SchemaClass, RnNode_t
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildrenOffset = new(0x7C7D54E2D0F4635E);
+    internal static readonly LazySchema _ChildrenOffset = new(0x7C7D54E2D0F4635E);
 
     public ref uint Children
     {
@@ -35,7 +35,7 @@ internal partial class RnNode_tImpl : SchemaClass, RnNode_t
             return ref _Handle.AsRef<uint>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x7C7D54E2EAC4225D);
+    internal static readonly LazySchema _MaxOffset = new(0x7C7D54E2EAC4225D);
 
     public ref Vector Max
     {
@@ -44,7 +44,7 @@ internal partial class RnNode_tImpl : SchemaClass, RnNode_t
             return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TriangleOffsetOffset = new(0x7C7D54E2AFE22CE6);
+    internal static readonly LazySchema _TriangleOffsetOffset = new(0x7C7D54E2AFE22CE6);
 
     public ref uint TriangleOffset
     {

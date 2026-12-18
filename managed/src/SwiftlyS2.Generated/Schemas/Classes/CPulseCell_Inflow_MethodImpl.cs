@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
 {
     public CPulseCell_Inflow_MethodImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MethodNameOffset = new(0xFB5926557D863B13);
+    internal static readonly LazySchema _MethodNameOffset = new(0xFB5926557D863B13);
     private SchemaUntypedField? _MethodNameInstance;
 
     public SchemaUntypedField MethodName
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
             return instance;
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0xFB592655678744E9);
+    internal static readonly LazySchema _DescriptionOffset = new(0xFB592655678744E9);
 
     public string Description
     {
@@ -42,7 +42,7 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsPublicOffset = new(0xFB592655BAE30B50);
+    internal static readonly LazySchema _IsPublicOffset = new(0xFB592655BAE30B50);
 
     public ref bool IsPublic
     {
@@ -51,7 +51,7 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
             return ref _Handle.AsRef<bool>(_IsPublicOffset.Value);
         }
     }
-    private static readonly LazySchema _ArgsOffset = new(0xFB592655DAB98BBC);
+    internal static readonly LazySchema _ArgsOffset = new(0xFB592655DAB98BBC);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> Args
     {
@@ -60,7 +60,7 @@ internal partial class CPulseCell_Inflow_MethodImpl : CPulseCell_Inflow_BaseEntr
             return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ArgsOffset.Value);
         }
     }
-    private static readonly LazySchema _ReturnValuesOffset = new(0xFB592655EE828165);
+    internal static readonly LazySchema _ReturnValuesOffset = new(0xFB592655EE828165);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> ReturnValues
     {

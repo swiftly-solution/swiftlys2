@@ -17,7 +17,7 @@ internal partial class FourQuaternionsImpl : SchemaClass, FourQuaternions
 {
     public FourQuaternionsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XOffset = new(0x438DAD7AFD0C5087);
+    internal static readonly LazySchema _XOffset = new(0x438DAD7AFD0C5087);
 
     public ref fltx4 X
     {
@@ -26,7 +26,7 @@ internal partial class FourQuaternionsImpl : SchemaClass, FourQuaternions
             return ref _Handle.AsRef<fltx4>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x438DAD7AFC0C4EF4);
+    internal static readonly LazySchema _YOffset = new(0x438DAD7AFC0C4EF4);
 
     public ref fltx4 Y
     {
@@ -35,7 +35,7 @@ internal partial class FourQuaternionsImpl : SchemaClass, FourQuaternions
             return ref _Handle.AsRef<fltx4>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0x438DAD7AFF0C53AD);
+    internal static readonly LazySchema _ZOffset = new(0x438DAD7AFF0C53AD);
 
     public ref fltx4 Z
     {
@@ -44,7 +44,7 @@ internal partial class FourQuaternionsImpl : SchemaClass, FourQuaternions
             return ref _Handle.AsRef<fltx4>(_ZOffset.Value);
         }
     }
-    private static readonly LazySchema _WOffset = new(0x438DAD7AF20C3F36);
+    internal static readonly LazySchema _WOffset = new(0x438DAD7AF20C3F36);
 
     public ref fltx4 W
     {

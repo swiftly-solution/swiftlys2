@@ -17,7 +17,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
 {
     public CBaseEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CBodyComponentOffset = new(0x9DC483B8D116E3C5);
+    internal static readonly LazySchema _CBodyComponentOffset = new(0x9DC483B8D116E3C5);
     private CBodyComponentImpl? _CBodyComponentInstance;
 
     public CBodyComponent? CBodyComponent
@@ -31,7 +31,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkTransmitComponentOffset = new(0x9DC483B8FF010CE4);
+    internal static readonly LazySchema _NetworkTransmitComponentOffset = new(0x9DC483B8FF010CE4);
     private CNetworkTransmitComponentImpl? _NetworkTransmitComponentInstance;
 
     public CNetworkTransmitComponent NetworkTransmitComponent
@@ -43,7 +43,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ThinkFunctionsOffset = new(0x9DC483B8D2C79415);
+    internal static readonly LazySchema _ThinkFunctionsOffset = new(0x9DC483B8D2C79415);
 
     public ref CUtlVector<thinkfunc_t> ThinkFunctions
     {
@@ -52,7 +52,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CUtlVector<thinkfunc_t>>(_ThinkFunctionsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentThinkContextOffset = new(0x9DC483B8B04F8BF6);
+    internal static readonly LazySchema _CurrentThinkContextOffset = new(0x9DC483B8B04F8BF6);
 
     public ref int CurrentThinkContext
     {
@@ -61,7 +61,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_CurrentThinkContextOffset.Value);
         }
     }
-    private static readonly LazySchema _LastThinkTickOffset = new(0x9DC483B8CE8FE7F2);
+    internal static readonly LazySchema _LastThinkTickOffset = new(0x9DC483B8CE8FE7F2);
     private GameTick_tImpl? _LastThinkTickInstance;
 
     public GameTick_t LastThinkTick
@@ -73,7 +73,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _DisabledContextThinksOffset = new(0x9DC483B8C2C22BED);
+    internal static readonly LazySchema _DisabledContextThinksOffset = new(0x9DC483B8C2C22BED);
 
     public ref bool DisabledContextThinks
     {
@@ -82,7 +82,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_DisabledContextThinksOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSteadyStateOffset = new(0x9DC483B84626D6B4);
+    internal static readonly LazySchema _IsSteadyStateOffset = new(0x9DC483B84626D6B4);
 
     public ref CBitVec64 IsSteadyState
     {
@@ -91,7 +91,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CBitVec64>(_IsSteadyStateOffset.Value);
         }
     }
-    private static readonly LazySchema _LastNetworkChangeOffset = new(0x9DC483B80351D699);
+    internal static readonly LazySchema _LastNetworkChangeOffset = new(0x9DC483B80351D699);
 
     public ref float LastNetworkChange
     {
@@ -100,7 +100,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_LastNetworkChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ThinkOffset = new(0x9DC483B8BF50ED7B);
+    internal static readonly LazySchema _ThinkOffset = new(0x9DC483B8BF50ED7B);
     private SchemaUntypedField? _ThinkInstance;
 
     public SchemaUntypedField Think
@@ -112,7 +112,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ResponseContextsOffset = new(0x9DC483B85120C9AE);
+    internal static readonly LazySchema _ResponseContextsOffset = new(0x9DC483B85120C9AE);
 
     public ref CUtlVector<ResponseContext_t> ResponseContexts
     {
@@ -121,7 +121,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CUtlVector<ResponseContext_t>>(_ResponseContextsOffset.Value);
         }
     }
-    private static readonly LazySchema _ResponseContextOffset = new(0x9DC483B8ECDEFE61);
+    internal static readonly LazySchema _ResponseContextOffset = new(0x9DC483B8ECDEFE61);
 
     public string ResponseContext
     {
@@ -134,7 +134,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             Schema.SetString(_Handle, _ResponseContextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PfnTouchOffset = new(0x9DC483B880C078F6);
+    internal static readonly LazySchema _PfnTouchOffset = new(0x9DC483B880C078F6);
     private SchemaUntypedField? _PfnTouchInstance;
 
     public SchemaUntypedField PfnTouch
@@ -146,7 +146,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _PfnUseOffset = new(0x9DC483B8B37E14B6);
+    internal static readonly LazySchema _PfnUseOffset = new(0x9DC483B8B37E14B6);
     private SchemaUntypedField? _PfnUseInstance;
 
     public SchemaUntypedField PfnUse
@@ -158,7 +158,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _PfnBlockedOffset = new(0x9DC483B8C22ED911);
+    internal static readonly LazySchema _PfnBlockedOffset = new(0x9DC483B8C22ED911);
     private SchemaUntypedField? _PfnBlockedInstance;
 
     public SchemaUntypedField PfnBlocked
@@ -170,7 +170,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _PfnMoveDoneOffset = new(0x9DC483B8B5DF02BE);
+    internal static readonly LazySchema _PfnMoveDoneOffset = new(0x9DC483B8B5DF02BE);
     private SchemaUntypedField? _PfnMoveDoneInstance;
 
     public SchemaUntypedField PfnMoveDone
@@ -182,7 +182,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _HealthOffset = new(0x9DC483B8084CDAD2);
+    internal static readonly LazySchema _HealthOffset = new(0x9DC483B8084CDAD2);
 
     public ref int Health
     {
@@ -191,7 +191,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_HealthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxHealthOffset = new(0x9DC483B80D159178);
+    internal static readonly LazySchema _MaxHealthOffset = new(0x9DC483B80D159178);
 
     public ref int MaxHealth
     {
@@ -200,7 +200,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_MaxHealthOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeStateOffset = new(0x9DC483B81C93BCF0);
+    internal static readonly LazySchema _LifeStateOffset = new(0x9DC483B81C93BCF0);
 
     public ref byte LifeState
     {
@@ -209,7 +209,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_LifeStateOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageAccumulatorOffset = new(0x9DC483B85B3DCE98);
+    internal static readonly LazySchema _DamageAccumulatorOffset = new(0x9DC483B85B3DCE98);
 
     public ref float DamageAccumulator
     {
@@ -218,7 +218,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_DamageAccumulatorOffset.Value);
         }
     }
-    private static readonly LazySchema _TakesDamageOffset = new(0x9DC483B8FFF5420E);
+    internal static readonly LazySchema _TakesDamageOffset = new(0x9DC483B8FFF5420E);
 
     public ref bool TakesDamage
     {
@@ -227,7 +227,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_TakesDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _TakeDamageFlagsOffset = new(0x9DC483B81C16CB56);
+    internal static readonly LazySchema _TakeDamageFlagsOffset = new(0x9DC483B81C16CB56);
 
     public ref TakeDamageFlags_t TakeDamageFlags
     {
@@ -236,7 +236,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<TakeDamageFlags_t>(_TakeDamageFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _PlatformTypeOffset = new(0x9DC483B818698BA6);
+    internal static readonly LazySchema _PlatformTypeOffset = new(0x9DC483B818698BA6);
 
     public ref EntityPlatformTypes_t PlatformType
     {
@@ -245,7 +245,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<EntityPlatformTypes_t>(_PlatformTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveCollideOffset = new(0x9DC483B8C32EF192);
+    internal static readonly LazySchema _MoveCollideOffset = new(0x9DC483B8C32EF192);
 
     public ref MoveCollide_t MoveCollide
     {
@@ -254,7 +254,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<MoveCollide_t>(_MoveCollideOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveTypeOffset = new(0x9DC483B890BCCC1C);
+    internal static readonly LazySchema _MoveTypeOffset = new(0x9DC483B890BCCC1C);
 
     public ref MoveType_t MoveType
     {
@@ -263,7 +263,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<MoveType_t>(_MoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviouslySetMoveTypeOffset = new(0x9DC483B891E25748);
+    internal static readonly LazySchema _PreviouslySetMoveTypeOffset = new(0x9DC483B891E25748);
 
     public ref MoveType_t PreviouslySetMoveType
     {
@@ -272,7 +272,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<MoveType_t>(_PreviouslySetMoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ActualMoveTypeOffset = new(0x9DC483B85600AA92);
+    internal static readonly LazySchema _ActualMoveTypeOffset = new(0x9DC483B85600AA92);
 
     public ref MoveType_t ActualMoveType
     {
@@ -281,7 +281,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<MoveType_t>(_ActualMoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterTouchOffset = new(0x9DC483B86FDAC663);
+    internal static readonly LazySchema _WaterTouchOffset = new(0x9DC483B86FDAC663);
 
     public ref byte WaterTouch
     {
@@ -290,7 +290,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_WaterTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _SlimeTouchOffset = new(0x9DC483B849519DFE);
+    internal static readonly LazySchema _SlimeTouchOffset = new(0x9DC483B849519DFE);
 
     public ref byte SlimeTouch
     {
@@ -299,7 +299,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_SlimeTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _RestoreInHierarchyOffset = new(0x9DC483B8D3622095);
+    internal static readonly LazySchema _RestoreInHierarchyOffset = new(0x9DC483B8D3622095);
 
     public ref bool RestoreInHierarchy
     {
@@ -308,7 +308,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_RestoreInHierarchyOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x9DC483B8FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x9DC483B8FA08A9E8);
 
     public string Target
     {
@@ -321,7 +321,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             Schema.SetString(_Handle, _TargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DamageFilterOffset = new(0x9DC483B831E01230);
+    internal static readonly LazySchema _DamageFilterOffset = new(0x9DC483B831E01230);
 
     public ref CHandle<CBaseFilter> DamageFilter
     {
@@ -330,7 +330,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CHandle<CBaseFilter>>(_DamageFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageFilterNameOffset = new(0x9DC483B8F58A21C1);
+    internal static readonly LazySchema _DamageFilterNameOffset = new(0x9DC483B8F58A21C1);
 
     public string DamageFilterName
     {
@@ -343,7 +343,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             Schema.SetString(_Handle, _DamageFilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoveDoneTimeOffset = new(0x9DC483B860639E87);
+    internal static readonly LazySchema _MoveDoneTimeOffset = new(0x9DC483B860639E87);
 
     public ref float MoveDoneTime
     {
@@ -352,7 +352,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_MoveDoneTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SubclassIDOffset = new(0x9DC483B8C02CE796);
+    internal static readonly LazySchema _SubclassIDOffset = new(0x9DC483B8C02CE796);
 
     public ref CUtlStringToken SubclassID
     {
@@ -361,7 +361,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CUtlStringToken>(_SubclassIDOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimTimeOffset = new(0x9DC483B882735D4F);
+    internal static readonly LazySchema _AnimTimeOffset = new(0x9DC483B882735D4F);
 
     public ref float AnimTime
     {
@@ -370,7 +370,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_AnimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SimulationTimeOffset = new(0x9DC483B87FCB378D);
+    internal static readonly LazySchema _SimulationTimeOffset = new(0x9DC483B87FCB378D);
 
     public ref float SimulationTime
     {
@@ -379,7 +379,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_SimulationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateTimeOffset = new(0x9DC483B875C91626);
+    internal static readonly LazySchema _CreateTimeOffset = new(0x9DC483B875C91626);
     private GameTime_tImpl? _CreateTimeInstance;
 
     public GameTime_t CreateTime
@@ -391,7 +391,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ClientSideRagdollOffset = new(0x9DC483B8F1B9C3D0);
+    internal static readonly LazySchema _ClientSideRagdollOffset = new(0x9DC483B8F1B9C3D0);
 
     public ref bool ClientSideRagdoll
     {
@@ -400,7 +400,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_ClientSideRagdollOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationFrameOffset = new(0x9DC483B8937E9619);
+    internal static readonly LazySchema _InterpolationFrameOffset = new(0x9DC483B8937E9619);
 
     public ref byte InterpolationFrame
     {
@@ -409,7 +409,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_InterpolationFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevVPhysicsUpdatePosOffset = new(0x9DC483B825F6A1B4);
+    internal static readonly LazySchema _PrevVPhysicsUpdatePosOffset = new(0x9DC483B825F6A1B4);
 
     public ref Vector PrevVPhysicsUpdatePos
     {
@@ -418,7 +418,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<Vector>(_PrevVPhysicsUpdatePosOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamNumOffset = new(0x9DC483B8A5BFEFB3);
+    internal static readonly LazySchema _TeamNumOffset = new(0x9DC483B8A5BFEFB3);
 
     public ref byte TeamNum
     {
@@ -427,7 +427,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_TeamNumOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalnameOffset = new(0x9DC483B82F8B8190);
+    internal static readonly LazySchema _GlobalnameOffset = new(0x9DC483B82F8B8190);
 
     public string Globalname
     {
@@ -440,7 +440,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             Schema.SetString(_Handle, _GlobalnameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SentToClientsOffset = new(0x9DC483B81C68C809);
+    internal static readonly LazySchema _SentToClientsOffset = new(0x9DC483B81C68C809);
 
     public ref int SentToClients
     {
@@ -449,7 +449,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_SentToClientsOffset.Value);
         }
     }
-    private static readonly LazySchema _UniqueHammerIDOffset = new(0x9DC483B84A371EB2);
+    internal static readonly LazySchema _UniqueHammerIDOffset = new(0x9DC483B84A371EB2);
 
     public string UniqueHammerID
     {
@@ -462,7 +462,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             Schema.SetCUtlString(_Handle, _UniqueHammerIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpawnflagsOffset = new(0x9DC483B83A4BBF6B);
+    internal static readonly LazySchema _SpawnflagsOffset = new(0x9DC483B83A4BBF6B);
 
     public ref uint Spawnflags
     {
@@ -471,7 +471,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<uint>(_SpawnflagsOffset.Value);
         }
     }
-    private static readonly LazySchema _NextThinkTickOffset = new(0x9DC483B8B7CEF021);
+    internal static readonly LazySchema _NextThinkTickOffset = new(0x9DC483B8B7CEF021);
     private GameTick_tImpl? _NextThinkTickInstance;
 
     public GameTick_t NextThinkTick
@@ -483,7 +483,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _SimulationTickOffset = new(0x9DC483B8144F0737);
+    internal static readonly LazySchema _SimulationTickOffset = new(0x9DC483B8144F0737);
 
     public ref int SimulationTick
     {
@@ -492,7 +492,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_SimulationTickOffset.Value);
         }
     }
-    private static readonly LazySchema _OnKilledOffset = new(0x9DC483B8A64A5BF1);
+    internal static readonly LazySchema _OnKilledOffset = new(0x9DC483B8A64A5BF1);
 
     public ref CEntityIOOutput OnKilled
     {
@@ -501,7 +501,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnKilledOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x9DC483B8A4A37590);
+    internal static readonly LazySchema _FlagsOffset = new(0x9DC483B8A4A37590);
 
     public ref uint Flags
     {
@@ -510,7 +510,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsVelocityOffset = new(0x9DC483B816C096CC);
+    internal static readonly LazySchema _AbsVelocityOffset = new(0x9DC483B816C096CC);
 
     public ref Vector AbsVelocity
     {
@@ -519,7 +519,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<Vector>(_AbsVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityOffset = new(0x9DC483B87CF77892);
+    internal static readonly LazySchema _VelocityOffset = new(0x9DC483B87CF77892);
     private CNetworkVelocityVectorImpl? _VelocityInstance;
 
     public CNetworkVelocityVector Velocity
@@ -531,7 +531,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _BaseVelocityOffset = new(0x9DC483B813B19DCB);
+    internal static readonly LazySchema _BaseVelocityOffset = new(0x9DC483B813B19DCB);
 
     public ref Vector BaseVelocity
     {
@@ -540,7 +540,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<Vector>(_BaseVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _PushEnumCountOffset = new(0x9DC483B87BDCED73);
+    internal static readonly LazySchema _PushEnumCountOffset = new(0x9DC483B87BDCED73);
 
     public ref int PushEnumCount
     {
@@ -549,7 +549,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_PushEnumCountOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionOffset = new(0x9DC483B8C1E3AAA1);
+    internal static readonly LazySchema _CollisionOffset = new(0x9DC483B8C1E3AAA1);
     private CCollisionPropertyImpl? _CollisionInstance;
 
     public CCollisionProperty? Collision
@@ -563,7 +563,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _EffectEntityOffset = new(0x9DC483B86BA85951);
+    internal static readonly LazySchema _EffectEntityOffset = new(0x9DC483B86BA85951);
 
     public ref CHandle<CBaseEntity> EffectEntity
     {
@@ -572,7 +572,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EffectEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerEntityOffset = new(0x9DC483B86D279C31);
+    internal static readonly LazySchema _OwnerEntityOffset = new(0x9DC483B86D279C31);
 
     public ref CHandle<CBaseEntity> OwnerEntity
     {
@@ -581,7 +581,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectsOffset = new(0x9DC483B8DF272D79);
+    internal static readonly LazySchema _EffectsOffset = new(0x9DC483B8DF272D79);
 
     public ref uint Effects
     {
@@ -590,7 +590,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<uint>(_EffectsOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundEntityOffset = new(0x9DC483B8253120D3);
+    internal static readonly LazySchema _GroundEntityOffset = new(0x9DC483B8253120D3);
 
     public ref CHandle<CBaseEntity> GroundEntity
     {
@@ -599,7 +599,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_GroundEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundBodyIndexOffset = new(0x9DC483B81D1BA62A);
+    internal static readonly LazySchema _GroundBodyIndexOffset = new(0x9DC483B81D1BA62A);
 
     public ref int GroundBodyIndex
     {
@@ -608,7 +608,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_GroundBodyIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionOffset = new(0x9DC483B86F5FEBA1);
+    internal static readonly LazySchema _FrictionOffset = new(0x9DC483B86F5FEBA1);
 
     public ref float Friction
     {
@@ -617,7 +617,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_FrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _ElasticityOffset = new(0x9DC483B84EC38DF6);
+    internal static readonly LazySchema _ElasticityOffset = new(0x9DC483B84EC38DF6);
 
     public ref float Elasticity
     {
@@ -626,7 +626,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_ElasticityOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityScaleOffset = new(0x9DC483B8328A3947);
+    internal static readonly LazySchema _GravityScaleOffset = new(0x9DC483B8328A3947);
 
     public ref float GravityScale
     {
@@ -635,7 +635,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_GravityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeScaleOffset = new(0x9DC483B8B49D735C);
+    internal static readonly LazySchema _TimeScaleOffset = new(0x9DC483B8B49D735C);
 
     public ref float TimeScale
     {
@@ -644,7 +644,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterLevelOffset = new(0x9DC483B86CC4285C);
+    internal static readonly LazySchema _WaterLevelOffset = new(0x9DC483B86CC4285C);
 
     public ref float WaterLevel
     {
@@ -653,7 +653,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityDisabledOffset = new(0x9DC483B86489B245);
+    internal static readonly LazySchema _GravityDisabledOffset = new(0x9DC483B86489B245);
 
     public ref bool GravityDisabled
     {
@@ -662,7 +662,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_GravityDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimatedEveryTickOffset = new(0x9DC483B8FC757D7E);
+    internal static readonly LazySchema _AnimatedEveryTickOffset = new(0x9DC483B8FC757D7E);
 
     public ref bool AnimatedEveryTick
     {
@@ -671,7 +671,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_AnimatedEveryTickOffset.Value);
         }
     }
-    private static readonly LazySchema _ActualGravityScaleOffset = new(0x9DC483B8386AD491);
+    internal static readonly LazySchema _ActualGravityScaleOffset = new(0x9DC483B8386AD491);
 
     public ref float ActualGravityScale
     {
@@ -680,7 +680,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_ActualGravityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityActuallyDisabledOffset = new(0x9DC483B842E715B0);
+    internal static readonly LazySchema _GravityActuallyDisabledOffset = new(0x9DC483B842E715B0);
 
     public ref bool GravityActuallyDisabled
     {
@@ -689,7 +689,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_GravityActuallyDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableLowViolenceOffset = new(0x9DC483B8DE0FB0EE);
+    internal static readonly LazySchema _DisableLowViolenceOffset = new(0x9DC483B8DE0FB0EE);
 
     public ref bool DisableLowViolence
     {
@@ -698,7 +698,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_DisableLowViolenceOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterTypeOffset = new(0x9DC483B81053FF74);
+    internal static readonly LazySchema _WaterTypeOffset = new(0x9DC483B81053FF74);
 
     public ref byte WaterType
     {
@@ -707,7 +707,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<byte>(_WaterTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _EFlagsOffset = new(0x9DC483B8466C684A);
+    internal static readonly LazySchema _EFlagsOffset = new(0x9DC483B8466C684A);
 
     public ref int EFlags
     {
@@ -716,7 +716,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_EFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _OnUser1Offset = new(0x9DC483B8183E0806);
+    internal static readonly LazySchema _OnUser1Offset = new(0x9DC483B8183E0806);
 
     public ref CEntityIOOutput OnUser1
     {
@@ -725,7 +725,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUser1Offset.Value);
         }
     }
-    private static readonly LazySchema _OnUser2Offset = new(0x9DC483B8173E0673);
+    internal static readonly LazySchema _OnUser2Offset = new(0x9DC483B8173E0673);
 
     public ref CEntityIOOutput OnUser2
     {
@@ -734,7 +734,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUser2Offset.Value);
         }
     }
-    private static readonly LazySchema _OnUser3Offset = new(0x9DC483B8163E04E0);
+    internal static readonly LazySchema _OnUser3Offset = new(0x9DC483B8163E04E0);
 
     public ref CEntityIOOutput OnUser3
     {
@@ -743,7 +743,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUser3Offset.Value);
         }
     }
-    private static readonly LazySchema _OnUser4Offset = new(0x9DC483B81D3E0FE5);
+    internal static readonly LazySchema _OnUser4Offset = new(0x9DC483B81D3E0FE5);
 
     public ref CEntityIOOutput OnUser4
     {
@@ -752,7 +752,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUser4Offset.Value);
         }
     }
-    private static readonly LazySchema _InitialTeamNumOffset = new(0x9DC483B807D42CFF);
+    internal static readonly LazySchema _InitialTeamNumOffset = new(0x9DC483B807D42CFF);
 
     public ref int InitialTeamNum
     {
@@ -761,7 +761,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<int>(_InitialTeamNumOffset.Value);
         }
     }
-    private static readonly LazySchema _NavIgnoreUntilTimeOffset = new(0x9DC483B88228BC8B);
+    internal static readonly LazySchema _NavIgnoreUntilTimeOffset = new(0x9DC483B88228BC8B);
     private GameTime_tImpl? _NavIgnoreUntilTimeInstance;
 
     public GameTime_t NavIgnoreUntilTime
@@ -773,7 +773,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return instance;
         }
     }
-    private static readonly LazySchema _AngVelocityOffset = new(0x9DC483B8022592E4);
+    internal static readonly LazySchema _AngVelocityOffset = new(0x9DC483B8022592E4);
 
     public ref QAngle AngVelocity
     {
@@ -782,7 +782,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<QAngle>(_AngVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkQuantizeOriginAndAnglesOffset = new(0x9DC483B89E12171D);
+    internal static readonly LazySchema _NetworkQuantizeOriginAndAnglesOffset = new(0x9DC483B89E12171D);
 
     public ref bool NetworkQuantizeOriginAndAngles
     {
@@ -791,7 +791,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_NetworkQuantizeOriginAndAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _LagCompensateOffset = new(0x9DC483B835099A18);
+    internal static readonly LazySchema _LagCompensateOffset = new(0x9DC483B835099A18);
 
     public ref bool LagCompensate
     {
@@ -800,7 +800,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<bool>(_LagCompensateOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockerOffset = new(0x9DC483B840B754B7);
+    internal static readonly LazySchema _BlockerOffset = new(0x9DC483B840B754B7);
 
     public ref CHandle<CBaseEntity> Blocker
     {
@@ -809,7 +809,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_BlockerOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalTimeOffset = new(0x9DC483B8E23DEFC7);
+    internal static readonly LazySchema _LocalTimeOffset = new(0x9DC483B8E23DEFC7);
 
     public ref float LocalTime
     {
@@ -818,7 +818,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_LocalTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _VPhysicsUpdateLocalTimeOffset = new(0x9DC483B8CEAEBFA5);
+    internal static readonly LazySchema _VPhysicsUpdateLocalTimeOffset = new(0x9DC483B8CEAEBFA5);
 
     public ref float VPhysicsUpdateLocalTime
     {
@@ -827,7 +827,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<float>(_VPhysicsUpdateLocalTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _BloodTypeOffset = new(0x9DC483B8E472F393);
+    internal static readonly LazySchema _BloodTypeOffset = new(0x9DC483B8E472F393);
 
     public ref BloodType BloodType
     {
@@ -836,7 +836,7 @@ internal partial class CBaseEntityImpl : CEntityInstanceImpl, CBaseEntity
             return ref _Handle.AsRef<BloodType>(_BloodTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PulseGraphInstanceOffset = new(0x9DC483B87D608947);
+    internal static readonly LazySchema _PulseGraphInstanceOffset = new(0x9DC483B87D608947);
     private CPulseGraphInstance_ServerEntityImpl? _PulseGraphInstanceInstance;
 
     public CPulseGraphInstance_ServerEntity? PulseGraphInstance

@@ -17,7 +17,7 @@ internal partial class CGraphEditorStateImpl : SchemaClass, CGraphEditorState
 {
     public CGraphEditorStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewConfigOffset = new(0x5E2329BC026E5336);
+    internal static readonly LazySchema _ViewConfigOffset = new(0x5E2329BC026E5336);
     private SchemaUntypedField? _ViewConfigInstance;
 
     public SchemaUntypedField ViewConfig

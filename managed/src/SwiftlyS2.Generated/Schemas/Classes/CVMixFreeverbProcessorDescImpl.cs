@@ -17,7 +17,7 @@ internal partial class CVMixFreeverbProcessorDescImpl : CVMixBaseProcessorDescIm
 {
     public CVMixFreeverbProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x78DEDC8A27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x78DEDC8A27917BC0);
     private VMixFreeverbDesc_tImpl? _DescInstance;
 
     public VMixFreeverbDesc_t Desc

@@ -17,7 +17,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
 {
     public CBaseButtonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoveEntitySpaceOffset = new(0x1911FA7F325319F9);
+    internal static readonly LazySchema _MoveEntitySpaceOffset = new(0x1911FA7F325319F9);
 
     public ref QAngle MoveEntitySpace
     {
@@ -26,7 +26,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<QAngle>(_MoveEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _StayPushedOffset = new(0x1911FA7FF5E81349);
+    internal static readonly LazySchema _StayPushedOffset = new(0x1911FA7FF5E81349);
 
     public ref bool StayPushed
     {
@@ -35,7 +35,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_StayPushedOffset.Value);
         }
     }
-    private static readonly LazySchema _RotatingOffset = new(0x1911FA7F6DAD9199);
+    internal static readonly LazySchema _RotatingOffset = new(0x1911FA7F6DAD9199);
 
     public ref bool Rotating
     {
@@ -44,7 +44,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_RotatingOffset.Value);
         }
     }
-    private static readonly LazySchema _LsOffset = new(0x1911FA7FD3B05E88);
+    internal static readonly LazySchema _LsOffset = new(0x1911FA7FD3B05E88);
     private locksound_tImpl? _LsInstance;
 
     public locksound_t Ls
@@ -56,7 +56,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return instance;
         }
     }
-    private static readonly LazySchema _UseSoundOffset = new(0x1911FA7FCCC8AC24);
+    internal static readonly LazySchema _UseSoundOffset = new(0x1911FA7FCCC8AC24);
 
     public ref CGameSoundEventName UseSound
     {
@@ -65,7 +65,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CGameSoundEventName>(_UseSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedSoundOffset = new(0x1911FA7FB3FCB84B);
+    internal static readonly LazySchema _LockedSoundOffset = new(0x1911FA7FB3FCB84B);
 
     public ref CGameSoundEventName LockedSound
     {
@@ -74,7 +74,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CGameSoundEventName>(_LockedSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _UnlockedSoundOffset = new(0x1911FA7FDC697A96);
+    internal static readonly LazySchema _UnlockedSoundOffset = new(0x1911FA7FDC697A96);
 
     public ref CGameSoundEventName UnlockedSound
     {
@@ -83,7 +83,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CGameSoundEventName>(_UnlockedSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideAnticipationNameOffset = new(0x1911FA7FDBCCC724);
+    internal static readonly LazySchema _OverrideAnticipationNameOffset = new(0x1911FA7FDBCCC724);
 
     public string OverrideAnticipationName
     {
@@ -96,7 +96,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             Schema.SetString(_Handle, _OverrideAnticipationNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LockedOffset = new(0x1911FA7FD08E97F3);
+    internal static readonly LazySchema _LockedOffset = new(0x1911FA7FD08E97F3);
 
     public ref bool Locked
     {
@@ -105,7 +105,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_LockedOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x1911FA7F3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x1911FA7F3A7C5965);
 
     public ref bool Disabled
     {
@@ -114,7 +114,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x1911FA7FC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x1911FA7FC631B7EA);
 
     public ref float Speed
     {
@@ -123,7 +123,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _UseLockedTimeOffset = new(0x1911FA7FE94A05A1);
+    internal static readonly LazySchema _UseLockedTimeOffset = new(0x1911FA7FE94A05A1);
     private GameTime_tImpl? _UseLockedTimeInstance;
 
     public GameTime_t UseLockedTime
@@ -135,7 +135,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return instance;
         }
     }
-    private static readonly LazySchema _SolidBspOffset = new(0x1911FA7FA50CEC89);
+    internal static readonly LazySchema _SolidBspOffset = new(0x1911FA7FA50CEC89);
 
     public ref bool SolidBsp
     {
@@ -144,7 +144,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_SolidBspOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDamagedOffset = new(0x1911FA7F1667F41F);
+    internal static readonly LazySchema _OnDamagedOffset = new(0x1911FA7F1667F41F);
 
     public ref CEntityIOOutput OnDamaged
     {
@@ -153,7 +153,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CEntityIOOutput>(_OnDamagedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPressedOffset = new(0x1911FA7F6707E726);
+    internal static readonly LazySchema _OnPressedOffset = new(0x1911FA7F6707E726);
 
     public ref CEntityIOOutput OnPressed
     {
@@ -162,7 +162,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPressedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnUseLockedOffset = new(0x1911FA7FE603388D);
+    internal static readonly LazySchema _OnUseLockedOffset = new(0x1911FA7FE603388D);
 
     public ref CEntityIOOutput OnUseLocked
     {
@@ -171,7 +171,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUseLockedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnInOffset = new(0x1911FA7FE9F7186F);
+    internal static readonly LazySchema _OnInOffset = new(0x1911FA7FE9F7186F);
 
     public ref CEntityIOOutput OnIn
     {
@@ -180,7 +180,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CEntityIOOutput>(_OnInOffset.Value);
         }
     }
-    private static readonly LazySchema _OnOutOffset = new(0x1911FA7FF28E1D54);
+    internal static readonly LazySchema _OnOutOffset = new(0x1911FA7FF28E1D54);
 
     public ref CEntityIOOutput OnOut
     {
@@ -189,7 +189,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CEntityIOOutput>(_OnOutOffset.Value);
         }
     }
-    private static readonly LazySchema _StateOffset = new(0x1911FA7F7C824322);
+    internal static readonly LazySchema _StateOffset = new(0x1911FA7F7C824322);
 
     public ref int State
     {
@@ -198,7 +198,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<int>(_StateOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstraintOffset = new(0x1911FA7F16F916EC);
+    internal static readonly LazySchema _ConstraintOffset = new(0x1911FA7F16F916EC);
 
     public ref CHandle<CEntityInstance> Constraint
     {
@@ -207,7 +207,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstraintParentOffset = new(0x1911FA7F0E2D0AA4);
+    internal static readonly LazySchema _ConstraintParentOffset = new(0x1911FA7F0E2D0AA4);
 
     public ref CHandle<CEntityInstance> ConstraintParent
     {
@@ -216,7 +216,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ConstraintParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNpcExcludeOffset = new(0x1911FA7F4194963F);
+    internal static readonly LazySchema _ForceNpcExcludeOffset = new(0x1911FA7F4194963F);
 
     public ref bool ForceNpcExclude
     {
@@ -225,7 +225,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_ForceNpcExcludeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowEntityOffset = new(0x1911FA7F8B25D228);
+    internal static readonly LazySchema _GlowEntityOffset = new(0x1911FA7F8B25D228);
 
     public string GlowEntity
     {
@@ -238,7 +238,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             Schema.SetString(_Handle, _GlowEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GlowEntity1Offset = new(0x1911FA7F35C883E7);
+    internal static readonly LazySchema _GlowEntity1Offset = new(0x1911FA7F35C883E7);
 
     public ref CHandle<CBaseModelEntity> GlowEntity1
     {
@@ -247,7 +247,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_GlowEntity1Offset.Value);
         }
     }
-    private static readonly LazySchema _UsableOffset = new(0x1911FA7F44B8E369);
+    internal static readonly LazySchema _UsableOffset = new(0x1911FA7F44B8E369);
 
     public ref bool Usable
     {
@@ -256,7 +256,7 @@ internal partial class CBaseButtonImpl : CBaseToggleImpl, CBaseButton
             return ref _Handle.AsRef<bool>(_UsableOffset.Value);
         }
     }
-    private static readonly LazySchema _DisplayTextOffset = new(0x1911FA7FDE5320C5);
+    internal static readonly LazySchema _DisplayTextOffset = new(0x1911FA7FDE5320C5);
 
     public string DisplayText
     {

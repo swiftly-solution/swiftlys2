@@ -17,7 +17,7 @@ internal partial class C_OP_CullImpl : CParticleFunctionOperatorImpl, C_OP_Cull
 {
     public C_OP_CullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CullPercOffset = new(0xD1E3C83568069ED3);
+    internal static readonly LazySchema _CullPercOffset = new(0xD1E3C83568069ED3);
 
     public ref float CullPerc
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CullImpl : CParticleFunctionOperatorImpl, C_OP_Cull
             return ref _Handle.AsRef<float>(_CullPercOffset.Value);
         }
     }
-    private static readonly LazySchema _CullStartOffset = new(0xD1E3C835AB265851);
+    internal static readonly LazySchema _CullStartOffset = new(0xD1E3C835AB265851);
 
     public ref float CullStart
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_CullImpl : CParticleFunctionOperatorImpl, C_OP_Cull
             return ref _Handle.AsRef<float>(_CullStartOffset.Value);
         }
     }
-    private static readonly LazySchema _CullEndOffset = new(0xD1E3C835B8217F50);
+    internal static readonly LazySchema _CullEndOffset = new(0xD1E3C835B8217F50);
 
     public ref float CullEnd
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_CullImpl : CParticleFunctionOperatorImpl, C_OP_Cull
             return ref _Handle.AsRef<float>(_CullEndOffset.Value);
         }
     }
-    private static readonly LazySchema _CullExpOffset = new(0xD1E3C835BFF46C4A);
+    internal static readonly LazySchema _CullExpOffset = new(0xD1E3C835BFF46C4A);
 
     public ref float CullExp
     {

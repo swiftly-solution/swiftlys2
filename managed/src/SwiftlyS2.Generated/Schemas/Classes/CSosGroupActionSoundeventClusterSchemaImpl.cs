@@ -17,7 +17,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
 {
     public CSosGroupActionSoundeventClusterSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinNearbyOffset = new(0x7B0FC368DD207D3C);
+    internal static readonly LazySchema _MinNearbyOffset = new(0x7B0FC368DD207D3C);
 
     public ref int MinNearby
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             return ref _Handle.AsRef<int>(_MinNearbyOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterEpsilonOffset = new(0x7B0FC368D85674F7);
+    internal static readonly LazySchema _ClusterEpsilonOffset = new(0x7B0FC368D85674F7);
 
     public ref float ClusterEpsilon
     {
@@ -35,7 +35,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             return ref _Handle.AsRef<float>(_ClusterEpsilonOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldPlayOpvarOffset = new(0x7B0FC368FFE71768);
+    internal static readonly LazySchema _ShouldPlayOpvarOffset = new(0x7B0FC368FFE71768);
 
     public string ShouldPlayOpvar
     {
@@ -48,7 +48,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             Schema.SetCUtlString(_Handle, _ShouldPlayOpvarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ShouldPlayClusterChildOffset = new(0x7B0FC368F2A1690C);
+    internal static readonly LazySchema _ShouldPlayClusterChildOffset = new(0x7B0FC368F2A1690C);
 
     public string ShouldPlayClusterChild
     {
@@ -61,7 +61,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             Schema.SetCUtlString(_Handle, _ShouldPlayClusterChildOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ClusterSizeOpvarOffset = new(0x7B0FC368153B8D78);
+    internal static readonly LazySchema _ClusterSizeOpvarOffset = new(0x7B0FC368153B8D78);
 
     public string ClusterSizeOpvar
     {
@@ -74,7 +74,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             Schema.SetCUtlString(_Handle, _ClusterSizeOpvarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupBoundingBoxMinsOpvarOffset = new(0x7B0FC3686A214FB0);
+    internal static readonly LazySchema _GroupBoundingBoxMinsOpvarOffset = new(0x7B0FC3686A214FB0);
 
     public string GroupBoundingBoxMinsOpvar
     {
@@ -87,7 +87,7 @@ internal partial class CSosGroupActionSoundeventClusterSchemaImpl : CSosGroupAct
             Schema.SetCUtlString(_Handle, _GroupBoundingBoxMinsOpvarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupBoundingBoxMaxsOpvarOffset = new(0x7B0FC368B8AC7D92);
+    internal static readonly LazySchema _GroupBoundingBoxMaxsOpvarOffset = new(0x7B0FC368B8AC7D92);
 
     public string GroupBoundingBoxMaxsOpvar
     {

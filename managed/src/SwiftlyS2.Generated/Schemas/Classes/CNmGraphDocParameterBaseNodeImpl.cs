@@ -17,7 +17,7 @@ internal partial class CNmGraphDocParameterBaseNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocParameterBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNameOffset = new(0xD59AD5E9025FB2C7);
+    internal static readonly LazySchema _GroupNameOffset = new(0xD59AD5E9025FB2C7);
 
     public string GroupName
     {

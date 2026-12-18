@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_RootNodeImpl : CAnimGraphDoc_NodeImpl, CAni
 {
     public CAnimGraphDoc_RootNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x67B611DA1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x67B611DA1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection

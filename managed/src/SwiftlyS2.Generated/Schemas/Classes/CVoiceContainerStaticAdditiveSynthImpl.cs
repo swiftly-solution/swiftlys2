@@ -17,7 +17,7 @@ internal partial class CVoiceContainerStaticAdditiveSynthImpl : CVoiceContainerA
 {
     public CVoiceContainerStaticAdditiveSynthImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TonesOffset = new(0xE9663E55BAE6D716);
+    internal static readonly LazySchema _TonesOffset = new(0xE9663E55BAE6D716);
 
     public ref CUtlVector<CVoiceContainerStaticAdditiveSynth__CTone> Tones
     {

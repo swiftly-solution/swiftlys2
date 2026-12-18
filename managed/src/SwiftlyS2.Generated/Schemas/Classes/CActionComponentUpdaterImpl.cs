@@ -17,7 +17,7 @@ internal partial class CActionComponentUpdaterImpl : CAnimComponentUpdaterImpl, 
 {
     public CActionComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionsOffset = new(0xA700EA248D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0xA700EA248D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {

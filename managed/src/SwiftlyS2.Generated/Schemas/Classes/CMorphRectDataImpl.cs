@@ -17,7 +17,7 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
 {
     public CMorphRectDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XLeftDstOffset = new(0xB12257C224FC92D5);
+    internal static readonly LazySchema _XLeftDstOffset = new(0xB12257C224FC92D5);
 
     public ref short XLeftDst
     {
@@ -26,7 +26,7 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
             return ref _Handle.AsRef<short>(_XLeftDstOffset.Value);
         }
     }
-    private static readonly LazySchema _YTopDstOffset = new(0xB12257C291EBF0D2);
+    internal static readonly LazySchema _YTopDstOffset = new(0xB12257C291EBF0D2);
 
     public ref short YTopDst
     {
@@ -35,7 +35,7 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
             return ref _Handle.AsRef<short>(_YTopDstOffset.Value);
         }
     }
-    private static readonly LazySchema _UWidthSrcOffset = new(0xB12257C29F37ECB8);
+    internal static readonly LazySchema _UWidthSrcOffset = new(0xB12257C29F37ECB8);
 
     public ref float UWidthSrc
     {
@@ -44,7 +44,7 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
             return ref _Handle.AsRef<float>(_UWidthSrcOffset.Value);
         }
     }
-    private static readonly LazySchema _VHeightSrcOffset = new(0xB12257C230C84BA2);
+    internal static readonly LazySchema _VHeightSrcOffset = new(0xB12257C230C84BA2);
 
     public ref float VHeightSrc
     {
@@ -53,7 +53,7 @@ internal partial class CMorphRectDataImpl : SchemaClass, CMorphRectData
             return ref _Handle.AsRef<float>(_VHeightSrcOffset.Value);
         }
     }
-    private static readonly LazySchema _BundleDatasOffset = new(0xB12257C255A3B6A2);
+    internal static readonly LazySchema _BundleDatasOffset = new(0xB12257C255A3B6A2);
 
     public ref CUtlVector<CMorphBundleData> BundleDatas
     {

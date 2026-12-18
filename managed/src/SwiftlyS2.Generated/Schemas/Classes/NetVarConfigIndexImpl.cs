@@ -17,7 +17,7 @@ internal partial class NetVarConfigIndexImpl : SchemaClass, NetVarConfigIndex
 {
     public NetVarConfigIndexImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x51249341491963CB);
+    internal static readonly LazySchema _IndexOffset = new(0x51249341491963CB);
     private SchemaUntypedField? _IndexInstance;
 
     public SchemaUntypedField Index

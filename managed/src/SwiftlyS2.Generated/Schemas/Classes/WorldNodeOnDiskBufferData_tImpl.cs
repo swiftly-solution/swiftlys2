@@ -17,7 +17,7 @@ internal partial class WorldNodeOnDiskBufferData_tImpl : SchemaClass, WorldNodeO
 {
     public WorldNodeOnDiskBufferData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ElementCountOffset = new(0xC4F557DA51A2EF12);
+    internal static readonly LazySchema _ElementCountOffset = new(0xC4F557DA51A2EF12);
 
     public ref int ElementCount
     {
@@ -26,7 +26,7 @@ internal partial class WorldNodeOnDiskBufferData_tImpl : SchemaClass, WorldNodeO
             return ref _Handle.AsRef<int>(_ElementCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementSizeInBytesOffset = new(0xC4F557DAF602975C);
+    internal static readonly LazySchema _ElementSizeInBytesOffset = new(0xC4F557DAF602975C);
 
     public ref int ElementSizeInBytes
     {
@@ -35,7 +35,7 @@ internal partial class WorldNodeOnDiskBufferData_tImpl : SchemaClass, WorldNodeO
             return ref _Handle.AsRef<int>(_ElementSizeInBytesOffset.Value);
         }
     }
-    private static readonly LazySchema _InputLayoutFieldsOffset = new(0xC4F557DAFDECA2D8);
+    internal static readonly LazySchema _InputLayoutFieldsOffset = new(0xC4F557DAFDECA2D8);
 
     public ref CUtlVector<RenderInputLayoutField_t> InputLayoutFields
     {
@@ -44,7 +44,7 @@ internal partial class WorldNodeOnDiskBufferData_tImpl : SchemaClass, WorldNodeO
             return ref _Handle.AsRef<CUtlVector<RenderInputLayoutField_t>>(_InputLayoutFieldsOffset.Value);
         }
     }
-    private static readonly LazySchema _DataOffset = new(0xC4F557DA27938BB7);
+    internal static readonly LazySchema _DataOffset = new(0xC4F557DA27938BB7);
 
     public ref CUtlVector<byte> Data
     {

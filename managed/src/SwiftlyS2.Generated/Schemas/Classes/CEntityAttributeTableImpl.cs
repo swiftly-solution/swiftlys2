@@ -17,7 +17,7 @@ internal partial class CEntityAttributeTableImpl : SchemaClass, CEntityAttribute
 {
     public CEntityAttributeTableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributesOffset = new(0x5C8260D7E139C14);
+    internal static readonly LazySchema _AttributesOffset = new(0x5C8260D7E139C14);
     private SchemaUntypedField? _AttributesInstance;
 
     public SchemaUntypedField Attributes
@@ -29,7 +29,7 @@ internal partial class CEntityAttributeTableImpl : SchemaClass, CEntityAttribute
             return instance;
         }
     }
-    private static readonly LazySchema _NamesOffset = new(0x5C8260D8137270F);
+    internal static readonly LazySchema _NamesOffset = new(0x5C8260D8137270F);
     private SchemaUntypedField? _NamesInstance;
 
     public SchemaUntypedField Names

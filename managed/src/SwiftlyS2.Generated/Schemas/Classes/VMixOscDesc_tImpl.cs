@@ -17,7 +17,7 @@ internal partial class VMixOscDesc_tImpl : SchemaClass, VMixOscDesc_t
 {
     public VMixOscDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OscTypeOffset = new(0x414F0016106B4054);
+    internal static readonly LazySchema _OscTypeOffset = new(0x414F0016106B4054);
 
     public ref VMixLFOShape_t OscType
     {
@@ -26,7 +26,7 @@ internal partial class VMixOscDesc_tImpl : SchemaClass, VMixOscDesc_t
             return ref _Handle.AsRef<VMixLFOShape_t>(_OscTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FreqOffset = new(0x414F00164E0B0897);
+    internal static readonly LazySchema _FreqOffset = new(0x414F00164E0B0897);
 
     public ref float Freq
     {
@@ -35,7 +35,7 @@ internal partial class VMixOscDesc_tImpl : SchemaClass, VMixOscDesc_t
             return ref _Handle.AsRef<float>(_FreqOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseOffset = new(0x414F00163C22A9CA);
+    internal static readonly LazySchema _PhaseOffset = new(0x414F00163C22A9CA);
 
     public ref float Phase
     {

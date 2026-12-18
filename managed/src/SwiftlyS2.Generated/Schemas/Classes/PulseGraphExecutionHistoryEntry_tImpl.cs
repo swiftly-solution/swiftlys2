@@ -17,7 +17,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
 {
     public PulseGraphExecutionHistoryEntry_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CursorIDOffset = new(0x9346B0AB0B44CBF6);
+    internal static readonly LazySchema _CursorIDOffset = new(0x9346B0AB0B44CBF6);
     private PulseCursorID_tImpl? _CursorIDInstance;
 
     public PulseCursorID_t CursorID
@@ -29,7 +29,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return instance;
         }
     }
-    private static readonly LazySchema _EditorIDOffset = new(0x9346B0AB74188E69);
+    internal static readonly LazySchema _EditorIDOffset = new(0x9346B0AB74188E69);
     private PulseDocNodeID_tImpl? _EditorIDInstance;
 
     public PulseDocNodeID_t EditorID
@@ -41,7 +41,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return instance;
         }
     }
-    private static readonly LazySchema _SeqPointOffset = new(0x9346B0AB87450C52);
+    internal static readonly LazySchema _SeqPointOffset = new(0x9346B0AB87450C52);
     private SchemaUntypedField? _SeqPointInstance;
 
     public SchemaUntypedField SeqPoint
@@ -53,7 +53,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return instance;
         }
     }
-    private static readonly LazySchema _ExecTimeOffset = new(0x9346B0ABFAE08483);
+    internal static readonly LazySchema _ExecTimeOffset = new(0x9346B0ABFAE08483);
 
     public ref float ExecTime
     {
@@ -62,7 +62,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return ref _Handle.AsRef<float>(_ExecTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x9346B0AB5E9538F5);
+    internal static readonly LazySchema _FlagsOffset = new(0x9346B0AB5E9538F5);
 
     public ref uint Flags
     {
@@ -71,7 +71,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _TagNameOffset = new(0x9346B0ABBD7B50F8);
+    internal static readonly LazySchema _TagNameOffset = new(0x9346B0ABBD7B50F8);
     private SchemaUntypedField? _TagNameInstance;
 
     public SchemaUntypedField TagName
@@ -83,7 +83,7 @@ internal partial class PulseGraphExecutionHistoryEntry_tImpl : SchemaClass, Puls
             return instance;
         }
     }
-    private static readonly LazySchema _ChildIDOffset = new(0x9346B0AB721E4528);
+    internal static readonly LazySchema _ChildIDOffset = new(0x9346B0AB721E4528);
     private PulseCursorID_tImpl? _ChildIDInstance;
 
     public PulseCursorID_t ChildID

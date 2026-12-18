@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
 {
     public C_INIT_RemapNamedModelElementToScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0x4717248AE100C814);
+    internal static readonly LazySchema _ModelOffset = new(0x4717248AE100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _NamesOffset = new(0x4717248A0DA776AF);
+    internal static readonly LazySchema _NamesOffset = new(0x4717248A0DA776AF);
 
     public ref CUtlVector<CUtlString> Names
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NamesOffset.Value);
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0x4717248AFBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0x4717248AFBEDDADB);
 
     public ref CUtlVector<float> Values
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return ref _Handle.AsRef<CUtlVector<float>>(_ValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0x4717248AAE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x4717248AAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -56,7 +56,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x4717248AE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4717248AE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -68,7 +68,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x4717248AFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x4717248AFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -77,7 +77,7 @@ internal partial class C_INIT_RemapNamedModelElementToScalarImpl : CParticleFunc
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelFromRendererOffset = new(0x4717248AAEBA1F25);
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0x4717248AAEBA1F25);
 
     public ref bool ModelFromRenderer
     {

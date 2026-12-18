@@ -17,7 +17,7 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
 {
     public FeNodeBase_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x74CA29BECD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x74CA29BECD6694B9);
 
     public ref ushort Node
     {
@@ -26,19 +26,19 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _DummyOffset = new(0x74CA29BECD8BAE5F);
+    internal static readonly LazySchema _DummyOffset = new(0x74CA29BECD8BAE5F);
     private SchemaFixedArray<ushort>? _DummyInstance;
 
     public ISchemaFixedArray<ushort> Dummy
     {
         get
         {
-            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 0x74CA29BECD8BAE5F, 3, 2, 2);
+            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 3, 2, 2);
             instance.DangerousSetHandle(_Handle + _DummyOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeX0Offset = new(0x74CA29BE81C7FEB9);
+    internal static readonly LazySchema _NodeX0Offset = new(0x74CA29BE81C7FEB9);
 
     public ref ushort NodeX0
     {
@@ -47,7 +47,7 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
             return ref _Handle.AsRef<ushort>(_NodeX0Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeX1Offset = new(0x74CA29BE80C7FD26);
+    internal static readonly LazySchema _NodeX1Offset = new(0x74CA29BE80C7FD26);
 
     public ref ushort NodeX1
     {
@@ -56,7 +56,7 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
             return ref _Handle.AsRef<ushort>(_NodeX1Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeY0Offset = new(0x74CA29BE7BC5B6B0);
+    internal static readonly LazySchema _NodeY0Offset = new(0x74CA29BE7BC5B6B0);
 
     public ref ushort NodeY0
     {
@@ -65,7 +65,7 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
             return ref _Handle.AsRef<ushort>(_NodeY0Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeY1Offset = new(0x74CA29BE7CC5B843);
+    internal static readonly LazySchema _NodeY1Offset = new(0x74CA29BE7CC5B843);
 
     public ref ushort NodeY1
     {
@@ -74,7 +74,7 @@ internal partial class FeNodeBase_tImpl : SchemaClass, FeNodeBase_t
             return ref _Handle.AsRef<ushort>(_NodeY1Offset.Value);
         }
     }
-    private static readonly LazySchema _AdjustOffset = new(0x74CA29BE0F6C0983);
+    internal static readonly LazySchema _AdjustOffset = new(0x74CA29BE0F6C0983);
 
     public ref QuaternionStorage Adjust
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_GraphHookImpl : CPulseCell_Inflow_BaseE
 {
     public CPulseCell_Inflow_GraphHookImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HookNameOffset = new(0xEA4B2E6FA19F4D11);
+    internal static readonly LazySchema _HookNameOffset = new(0xEA4B2E6FA19F4D11);
     private SchemaUntypedField? _HookNameInstance;
 
     public SchemaUntypedField HookName

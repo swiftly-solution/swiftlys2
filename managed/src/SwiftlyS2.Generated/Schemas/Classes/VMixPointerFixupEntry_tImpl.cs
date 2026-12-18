@@ -17,7 +17,7 @@ internal partial class VMixPointerFixupEntry_tImpl : SchemaClass, VMixPointerFix
 {
     public VMixPointerFixupEntry_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x46F8E137B73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0x46F8E137B73DBE67);
 
     public ref uint Index
     {
@@ -26,7 +26,7 @@ internal partial class VMixPointerFixupEntry_tImpl : SchemaClass, VMixPointerFix
             return ref _Handle.AsRef<uint>(_IndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x46F8E137F836806A);
+    internal static readonly LazySchema _OffsetOffset = new(0x46F8E137F836806A);
     private CVMixDataOffsetImpl? _OffsetInstance;
 
     public CVMixDataOffset Offset

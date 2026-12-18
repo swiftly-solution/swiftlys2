@@ -17,7 +17,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
 {
     public C_OP_CalculateVectorAttributeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartValueOffset = new(0x447A59BC56F9B8E8);
+    internal static readonly LazySchema _StartValueOffset = new(0x447A59BC56F9B8E8);
 
     public ref Vector StartValue
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return ref _Handle.AsRef<Vector>(_StartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInput1Offset = new(0x447A59BCFDDCEC88);
+    internal static readonly LazySchema _FieldInput1Offset = new(0x447A59BCFDDCEC88);
     private ParticleAttributeIndex_tImpl? _FieldInput1Instance;
 
     public ParticleAttributeIndex_t FieldInput1
@@ -38,7 +38,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _InputScale1Offset = new(0x447A59BC66B56E68);
+    internal static readonly LazySchema _InputScale1Offset = new(0x447A59BC66B56E68);
 
     public ref float InputScale1
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return ref _Handle.AsRef<float>(_InputScale1Offset.Value);
         }
     }
-    private static readonly LazySchema _FieldInput2Offset = new(0x447A59BC00DCF141);
+    internal static readonly LazySchema _FieldInput2Offset = new(0x447A59BC00DCF141);
     private ParticleAttributeIndex_tImpl? _FieldInput2Instance;
 
     public ParticleAttributeIndex_t FieldInput2
@@ -59,7 +59,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _InputScale2Offset = new(0x447A59BC69B57321);
+    internal static readonly LazySchema _InputScale2Offset = new(0x447A59BC69B57321);
 
     public ref float InputScale2
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return ref _Handle.AsRef<float>(_InputScale2Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointInput1Offset = new(0x447A59BC2FE852C3);
+    internal static readonly LazySchema _ControlPointInput1Offset = new(0x447A59BC2FE852C3);
     private ControlPointReference_tImpl? _ControlPointInput1Instance;
 
     public ControlPointReference_t ControlPointInput1
@@ -80,7 +80,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointScale1Offset = new(0x447A59BC863910DF);
+    internal static readonly LazySchema _ControlPointScale1Offset = new(0x447A59BC863910DF);
 
     public ref float ControlPointScale1
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return ref _Handle.AsRef<float>(_ControlPointScale1Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointInput2Offset = new(0x447A59BC30E85456);
+    internal static readonly LazySchema _ControlPointInput2Offset = new(0x447A59BC30E85456);
     private ControlPointReference_tImpl? _ControlPointInput2Instance;
 
     public ControlPointReference_t ControlPointInput2
@@ -101,7 +101,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointScale2Offset = new(0x447A59BC87391272);
+    internal static readonly LazySchema _ControlPointScale2Offset = new(0x447A59BC87391272);
 
     public ref float ControlPointScale2
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return ref _Handle.AsRef<float>(_ControlPointScale2Offset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x447A59BCE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x447A59BCE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -122,7 +122,7 @@ internal partial class C_OP_CalculateVectorAttributeImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _FinalOutputScaleOffset = new(0x447A59BCADDD3664);
+    internal static readonly LazySchema _FinalOutputScaleOffset = new(0x447A59BCADDD3664);
 
     public ref Vector FinalOutputScale
     {

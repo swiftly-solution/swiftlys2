@@ -17,7 +17,7 @@ internal partial class CRelativeTransformImpl : SchemaClass, CRelativeTransform
 {
     public CRelativeTransformImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformIsWorldSpaceOffset = new(0xE7D2AACA45DC288D);
+    internal static readonly LazySchema _TransformIsWorldSpaceOffset = new(0xE7D2AACA45DC288D);
 
     public ref bool TransformIsWorldSpace
     {
@@ -26,7 +26,7 @@ internal partial class CRelativeTransformImpl : SchemaClass, CRelativeTransform
             return ref _Handle.AsRef<bool>(_TransformIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformOffset = new(0xE7D2AACA3A9A393B);
+    internal static readonly LazySchema _TransformOffset = new(0xE7D2AACA3A9A393B);
 
     public ref CTransform Transform
     {
@@ -35,7 +35,7 @@ internal partial class CRelativeTransformImpl : SchemaClass, CRelativeTransform
             return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformWSOffset = new(0xE7D2AACA567787F5);
+    internal static readonly LazySchema _TransformWSOffset = new(0xE7D2AACA567787F5);
 
     public ref CTransform TransformWS
     {
@@ -44,7 +44,7 @@ internal partial class CRelativeTransformImpl : SchemaClass, CRelativeTransform
             return ref _Handle.AsRef<CTransform>(_TransformWSOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0xE7D2AACA6EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0xE7D2AACA6EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {

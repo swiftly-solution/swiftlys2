@@ -17,7 +17,7 @@ internal partial class CLogicGameStateReportImpl : CBaseEntityImpl, CLogicGameSt
 {
     public CLogicGameStateReportImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xC21D32F93A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xC21D32F93A7C5965);
 
     public ref bool Disabled
     {

@@ -17,7 +17,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
 {
     public CMeshletDescriptorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PackedAABBOffset = new(0xAF93495D8D638233);
+    internal static readonly LazySchema _PackedAABBOffset = new(0xAF93495D8D638233);
     private PackedAABB_tImpl? _PackedAABBInstance;
 
     public PackedAABB_t PackedAABB
@@ -29,7 +29,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return instance;
         }
     }
-    private static readonly LazySchema _CullingDataOffset = new(0xAF93495DA6D54DC3);
+    internal static readonly LazySchema _CullingDataOffset = new(0xAF93495DA6D54DC3);
     private CDrawCullingDataImpl? _CullingDataInstance;
 
     public CDrawCullingData CullingData
@@ -41,7 +41,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return instance;
         }
     }
-    private static readonly LazySchema _VertexOffsetOffset = new(0xAF93495DF1F6FC40);
+    internal static readonly LazySchema _VertexOffsetOffset = new(0xAF93495DF1F6FC40);
 
     public ref uint VertexOffset
     {
@@ -50,7 +50,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return ref _Handle.AsRef<uint>(_VertexOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TriangleOffsetOffset = new(0xAF93495DAFE22CE6);
+    internal static readonly LazySchema _TriangleOffsetOffset = new(0xAF93495DAFE22CE6);
 
     public ref uint TriangleOffset
     {
@@ -59,7 +59,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return ref _Handle.AsRef<uint>(_TriangleOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexCountOffset = new(0xAF93495D12923E12);
+    internal static readonly LazySchema _VertexCountOffset = new(0xAF93495D12923E12);
 
     public ref byte VertexCount
     {
@@ -68,7 +68,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return ref _Handle.AsRef<byte>(_VertexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TriangleCountOffset = new(0xAF93495D5E82E240);
+    internal static readonly LazySchema _TriangleCountOffset = new(0xAF93495D5E82E240);
 
     public ref byte TriangleCount
     {
@@ -77,7 +77,7 @@ internal partial class CMeshletDescriptorImpl : SchemaClass, CMeshletDescriptor
             return ref _Handle.AsRef<byte>(_TriangleCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0xAF93495D9F407B79);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xAF93495D9F407B79);
 
     public ref ushort BoneIndex
     {

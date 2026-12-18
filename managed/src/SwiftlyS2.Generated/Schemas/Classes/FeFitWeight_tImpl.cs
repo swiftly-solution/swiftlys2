@@ -17,7 +17,7 @@ internal partial class FeFitWeight_tImpl : SchemaClass, FeFitWeight_t
 {
     public FeFitWeight_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightOffset = new(0x292AB604CFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0x292AB604CFFC66CB);
 
     public ref float Weight
     {
@@ -26,7 +26,7 @@ internal partial class FeFitWeight_tImpl : SchemaClass, FeFitWeight_t
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x292AB604CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x292AB604CD6694B9);
 
     public ref ushort Node
     {
@@ -35,7 +35,7 @@ internal partial class FeFitWeight_tImpl : SchemaClass, FeFitWeight_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _DummyOffset = new(0x292AB604CD8BAE5F);
+    internal static readonly LazySchema _DummyOffset = new(0x292AB604CD8BAE5F);
 
     public ref ushort Dummy
     {

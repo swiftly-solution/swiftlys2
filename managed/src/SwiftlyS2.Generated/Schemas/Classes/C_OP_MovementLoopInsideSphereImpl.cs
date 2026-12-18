@@ -17,7 +17,7 @@ internal partial class C_OP_MovementLoopInsideSphereImpl : CParticleFunctionOper
 {
     public C_OP_MovementLoopInsideSphereImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0x7C19959FEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x7C19959FEB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MovementLoopInsideSphereImpl : CParticleFunctionOper
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x7C19959F00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x7C19959F00DC4A68);
     private CParticleCollectionFloatInputImpl? _DistanceInstance;
 
     public CParticleCollectionFloatInput Distance
@@ -38,7 +38,7 @@ internal partial class C_OP_MovementLoopInsideSphereImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x7C19959F5F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0x7C19959F5F596B51);
     private CParticleCollectionVecInputImpl? _ScaleInstance;
 
     public CParticleCollectionVecInput Scale
@@ -50,7 +50,7 @@ internal partial class C_OP_MovementLoopInsideSphereImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _DistSqrAttrOffset = new(0x7C19959F767818FE);
+    internal static readonly LazySchema _DistSqrAttrOffset = new(0x7C19959F767818FE);
     private ParticleAttributeIndex_tImpl? _DistSqrAttrInstance;
 
     public ParticleAttributeIndex_t DistSqrAttr

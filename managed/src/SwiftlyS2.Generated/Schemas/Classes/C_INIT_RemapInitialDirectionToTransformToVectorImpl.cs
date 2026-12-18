@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
 {
     public C_INIT_RemapInitialDirectionToTransformToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xB8FCDAFFB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xB8FCDAFFB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xB8FCDAFFE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB8FCDAFFE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xB8FCDAFFB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xB8FCDAFFB731A42F);
 
     public ref float Scale
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetRotOffset = new(0xB8FCDAFFB414F849);
+    internal static readonly LazySchema _OffsetRotOffset = new(0xB8FCDAFFB414F849);
 
     public ref float OffsetRot
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
             return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetAxisOffset = new(0xB8FCDAFFFAB4918F);
+    internal static readonly LazySchema _OffsetAxisOffset = new(0xB8FCDAFFFAB4918F);
 
     public ref Vector OffsetAxis
     {
@@ -68,7 +68,7 @@ internal partial class C_INIT_RemapInitialDirectionToTransformToVectorImpl : CPa
             return ref _Handle.AsRef<Vector>(_OffsetAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0xB8FCDAFF48BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0xB8FCDAFF48BC424C);
 
     public ref bool Normalize
     {

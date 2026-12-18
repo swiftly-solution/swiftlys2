@@ -17,7 +17,7 @@ internal partial class CMixSteamAudioPathingImpl : CMixPropertyBaseImpl, CMixSte
 {
     public CMixSteamAudioPathingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathingMixLevelOffset = new(0xAA7DDBDB2209CCF4);
+    internal static readonly LazySchema _PathingMixLevelOffset = new(0xAA7DDBDB2209CCF4);
 
     public ref float PathingMixLevel
     {
@@ -26,19 +26,19 @@ internal partial class CMixSteamAudioPathingImpl : CMixPropertyBaseImpl, CMixSte
             return ref _Handle.AsRef<float>(_PathingMixLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingEQOffset = new(0xAA7DDBDBE08EB9A0);
+    internal static readonly LazySchema _PathingEQOffset = new(0xAA7DDBDBE08EB9A0);
     private SchemaFixedArray<float>? _PathingEQInstance;
 
     public ISchemaFixedArray<float> PathingEQ
     {
         get
         {
-            var instance = _PathingEQInstance ??= new SchemaFixedArray<float>(0, 0xAA7DDBDBE08EB9A0, 3, 4, 4);
+            var instance = _PathingEQInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _PathingEQOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PathingCoeffsOffset = new(0xAA7DDBDB76224064);
+    internal static readonly LazySchema _PathingCoeffsOffset = new(0xAA7DDBDB76224064);
 
     public ref CUtlVector<float> PathingCoeffs
     {
@@ -47,7 +47,7 @@ internal partial class CMixSteamAudioPathingImpl : CMixPropertyBaseImpl, CMixSte
             return ref _Handle.AsRef<CUtlVector<float>>(_PathingCoeffsOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingEQ1Offset = new(0xAA7DDBDB70049A34);
+    internal static readonly LazySchema _PathingEQ1Offset = new(0xAA7DDBDB70049A34);
 
     public ref CUtlVector<float> PathingEQ1
     {

@@ -17,7 +17,7 @@ internal partial class FeFitInfluence_tImpl : SchemaClass, FeFitInfluence_t
 {
     public FeFitInfluence_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VertexNodeOffset = new(0xF8271D2105342743);
+    internal static readonly LazySchema _VertexNodeOffset = new(0xF8271D2105342743);
 
     public ref uint VertexNode
     {
@@ -26,7 +26,7 @@ internal partial class FeFitInfluence_tImpl : SchemaClass, FeFitInfluence_t
             return ref _Handle.AsRef<uint>(_VertexNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xF8271D21CFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0xF8271D21CFFC66CB);
 
     public ref float Weight
     {
@@ -35,7 +35,7 @@ internal partial class FeFitInfluence_tImpl : SchemaClass, FeFitInfluence_t
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _MatrixNodeOffset = new(0xF8271D2189590174);
+    internal static readonly LazySchema _MatrixNodeOffset = new(0xF8271D2189590174);
 
     public ref uint MatrixNode
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_NormalizeVectorImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_NormalizeVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x53107B8BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x53107B8BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_NormalizeVectorImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x53107B8BB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x53107B8BB731A42F);
 
     public ref float Scale
     {

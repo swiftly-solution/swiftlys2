@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlayVOLineImpl : CPulseCell_BaseYieldi
 {
     public CPulseCell_Outflow_PlayVOLineImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnFinishedOffset = new(0x54A0846E8D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0x54A0846E8D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished

@@ -17,7 +17,7 @@ internal partial class CNmFloatCurveNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmFloatCurveNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x34D6839A95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x34D6839A95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatCurveNode__CDefinitionImpl : CNmFloatValueNode__C
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0x34D6839ABFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0x34D6839ABFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

@@ -17,7 +17,7 @@ internal partial class CompositeMaterialAssemblyProcedure_tImpl : SchemaClass, C
 {
     public CompositeMaterialAssemblyProcedure_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CompMatIncludesOffset = new(0x3EAE73ADA59263FD);
+    internal static readonly LazySchema _CompMatIncludesOffset = new(0x3EAE73ADA59263FD);
 
     public ref CUtlVector<SchemaUntypedField> CompMatIncludes
     {
@@ -26,7 +26,7 @@ internal partial class CompositeMaterialAssemblyProcedure_tImpl : SchemaClass, C
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_CompMatIncludesOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchFiltersOffset = new(0x3EAE73AD32585C99);
+    internal static readonly LazySchema _MatchFiltersOffset = new(0x3EAE73AD32585C99);
 
     public ref CUtlVector<CompositeMaterialMatchFilter_t> MatchFilters
     {
@@ -35,7 +35,7 @@ internal partial class CompositeMaterialAssemblyProcedure_tImpl : SchemaClass, C
             return ref _Handle.AsRef<CUtlVector<CompositeMaterialMatchFilter_t>>(_MatchFiltersOffset.Value);
         }
     }
-    private static readonly LazySchema _CompositeInputContainersOffset = new(0x3EAE73AD250F4DF4);
+    internal static readonly LazySchema _CompositeInputContainersOffset = new(0x3EAE73AD250F4DF4);
 
     public ref CUtlVector<CompositeMaterialInputContainer_t> CompositeInputContainers
     {
@@ -44,7 +44,7 @@ internal partial class CompositeMaterialAssemblyProcedure_tImpl : SchemaClass, C
             return ref _Handle.AsRef<CUtlVector<CompositeMaterialInputContainer_t>>(_CompositeInputContainersOffset.Value);
         }
     }
-    private static readonly LazySchema _PropertyMutatorsOffset = new(0x3EAE73AD78DD5C3B);
+    internal static readonly LazySchema _PropertyMutatorsOffset = new(0x3EAE73AD78DD5C3B);
 
     public ref CUtlVector<CompMatPropertyMutator_t> PropertyMutators
     {

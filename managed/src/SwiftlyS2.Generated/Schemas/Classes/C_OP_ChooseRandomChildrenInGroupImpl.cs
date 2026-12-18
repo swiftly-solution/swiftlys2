@@ -17,7 +17,7 @@ internal partial class C_OP_ChooseRandomChildrenInGroupImpl : CParticleFunctionP
 {
     public C_OP_ChooseRandomChildrenInGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0xF79CD816E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0xF79CD816E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ChooseRandomChildrenInGroupImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _NumberOfChildrenOffset = new(0xF79CD8160275D868);
+    internal static readonly LazySchema _NumberOfChildrenOffset = new(0xF79CD8160275D868);
     private CParticleCollectionFloatInputImpl? _NumberOfChildrenInstance;
 
     public CParticleCollectionFloatInput NumberOfChildren

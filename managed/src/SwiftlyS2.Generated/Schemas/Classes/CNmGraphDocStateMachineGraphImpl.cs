@@ -17,7 +17,7 @@ internal partial class CNmGraphDocStateMachineGraphImpl : CNmGraphDocGraphImpl, 
 {
     public CNmGraphDocStateMachineGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntryStateIDOffset = new(0xE53FA279AF5D44E9);
+    internal static readonly LazySchema _EntryStateIDOffset = new(0xE53FA279AF5D44E9);
     private SchemaUntypedField? _EntryStateIDInstance;
 
     public SchemaUntypedField EntryStateID

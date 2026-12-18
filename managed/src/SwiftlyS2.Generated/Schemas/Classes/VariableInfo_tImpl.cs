@@ -17,7 +17,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
 {
     public VariableInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xED8F756E4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xED8F756E4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameTokenOffset = new(0xED8F756E9293FEF3);
+    internal static readonly LazySchema _NameTokenOffset = new(0xED8F756E9293FEF3);
 
     public ref CUtlStringToken NameToken
     {
@@ -39,7 +39,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
             return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexOffset = new(0xED8F756EB73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0xED8F756EB73DBE67);
     private FuseVariableIndex_tImpl? _IndexInstance;
 
     public FuseVariableIndex_t Index
@@ -51,7 +51,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
             return instance;
         }
     }
-    private static readonly LazySchema _NumComponentsOffset = new(0xED8F756EC5454F4B);
+    internal static readonly LazySchema _NumComponentsOffset = new(0xED8F756EC5454F4B);
 
     public ref byte NumComponents
     {
@@ -60,7 +60,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
             return ref _Handle.AsRef<byte>(_NumComponentsOffset.Value);
         }
     }
-    private static readonly LazySchema _VarTypeOffset = new(0xED8F756E3AC34F99);
+    internal static readonly LazySchema _VarTypeOffset = new(0xED8F756E3AC34F99);
 
     public ref FuseVariableType_t VarType
     {
@@ -69,7 +69,7 @@ internal partial class VariableInfo_tImpl : SchemaClass, VariableInfo_t
             return ref _Handle.AsRef<FuseVariableType_t>(_VarTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AccessOffset = new(0xED8F756E73907152);
+    internal static readonly LazySchema _AccessOffset = new(0xED8F756E73907152);
 
     public ref FuseVariableAccess_t Access
     {

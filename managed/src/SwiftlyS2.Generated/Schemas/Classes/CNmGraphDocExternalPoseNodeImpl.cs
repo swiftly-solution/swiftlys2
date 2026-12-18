@@ -17,7 +17,7 @@ internal partial class CNmGraphDocExternalPoseNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocExternalPoseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShouldSampleRootMotionOffset = new(0xAAD2AEE352E61F0A);
+    internal static readonly LazySchema _ShouldSampleRootMotionOffset = new(0xAAD2AEE352E61F0A);
 
     public ref bool ShouldSampleRootMotion
     {

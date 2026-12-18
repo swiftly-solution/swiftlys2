@@ -17,7 +17,7 @@ internal partial class AnimNodeIDImpl : SchemaClass, AnimNodeID
 {
     public AnimNodeIDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x9E71ACD1B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x9E71ACD1B4B6E980);
 
     public ref uint Id
     {

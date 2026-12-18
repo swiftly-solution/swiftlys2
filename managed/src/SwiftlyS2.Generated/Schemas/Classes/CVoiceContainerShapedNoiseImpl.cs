@@ -17,7 +17,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
 {
     public CVoiceContainerShapedNoiseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseCurveForFrequencyOffset = new(0xC58213629099DACC);
+    internal static readonly LazySchema _UseCurveForFrequencyOffset = new(0xC58213629099DACC);
 
     public ref bool UseCurveForFrequency
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<bool>(_UseCurveForFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xC5821362D2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0xC5821362D2C16DD7);
 
     public ref float Frequency
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencySweepOffset = new(0xC5821362B670CD0F);
+    internal static readonly LazySchema _FrequencySweepOffset = new(0xC5821362B670CD0F);
     private SchemaUntypedField? _FrequencySweepInstance;
 
     public SchemaUntypedField FrequencySweep
@@ -47,7 +47,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return instance;
         }
     }
-    private static readonly LazySchema _UseCurveForResonanceOffset = new(0xC582136265C91FBE);
+    internal static readonly LazySchema _UseCurveForResonanceOffset = new(0xC582136265C91FBE);
 
     public ref bool UseCurveForResonance
     {
@@ -56,7 +56,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<bool>(_UseCurveForResonanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ResonanceOffset = new(0xC582136283BEE2DD);
+    internal static readonly LazySchema _ResonanceOffset = new(0xC582136283BEE2DD);
 
     public ref float Resonance
     {
@@ -65,7 +65,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<float>(_ResonanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ResonanceSweepOffset = new(0xC582136250CFD679);
+    internal static readonly LazySchema _ResonanceSweepOffset = new(0xC582136250CFD679);
     private SchemaUntypedField? _ResonanceSweepInstance;
 
     public SchemaUntypedField ResonanceSweep
@@ -77,7 +77,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return instance;
         }
     }
-    private static readonly LazySchema _UseCurveForAmplitudeOffset = new(0xC5821362F8970DD3);
+    internal static readonly LazySchema _UseCurveForAmplitudeOffset = new(0xC5821362F8970DD3);
 
     public ref bool UseCurveForAmplitude
     {
@@ -86,7 +86,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<bool>(_UseCurveForAmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _GainInDecibelsOffset = new(0xC5821362528C3F88);
+    internal static readonly LazySchema _GainInDecibelsOffset = new(0xC5821362528C3F88);
 
     public ref float GainInDecibels
     {
@@ -95,7 +95,7 @@ internal partial class CVoiceContainerShapedNoiseImpl : CVoiceContainerGenerator
             return ref _Handle.AsRef<float>(_GainInDecibelsOffset.Value);
         }
     }
-    private static readonly LazySchema _GainSweepOffset = new(0xC582136246A13F7A);
+    internal static readonly LazySchema _GainSweepOffset = new(0xC582136246A13F7A);
     private SchemaUntypedField? _GainSweepInstance;
 
     public SchemaUntypedField GainSweep

@@ -17,7 +17,7 @@ internal partial class PARTICLE_EHANDLE__Impl : SchemaClass, PARTICLE_EHANDLE__
 {
     public PARTICLE_EHANDLE__Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UnusedOffset = new(0x7E4CC5CF85CF281B);
+    internal static readonly LazySchema _UnusedOffset = new(0x7E4CC5CF85CF281B);
 
     public ref int Unused
     {

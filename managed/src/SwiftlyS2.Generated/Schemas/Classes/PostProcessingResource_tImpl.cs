@@ -17,7 +17,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
 {
     public PostProcessingResource_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HasTonemapParamsOffset = new(0x81127543E6A6D70D);
+    internal static readonly LazySchema _HasTonemapParamsOffset = new(0x81127543E6A6D70D);
 
     public ref bool HasTonemapParams
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasTonemapParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _ToneMapParamsOffset = new(0x811275437AD3669B);
+    internal static readonly LazySchema _ToneMapParamsOffset = new(0x811275437AD3669B);
     private PostProcessingTonemapParameters_tImpl? _ToneMapParamsInstance;
 
     public PostProcessingTonemapParameters_t ToneMapParams
@@ -38,7 +38,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return instance;
         }
     }
-    private static readonly LazySchema _HasBloomParamsOffset = new(0x81127543754C1410);
+    internal static readonly LazySchema _HasBloomParamsOffset = new(0x81127543754C1410);
 
     public ref bool HasBloomParams
     {
@@ -47,7 +47,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasBloomParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _BloomParamsOffset = new(0x81127543CEC3092A);
+    internal static readonly LazySchema _BloomParamsOffset = new(0x81127543CEC3092A);
     private PostProcessingBloomParameters_tImpl? _BloomParamsInstance;
 
     public PostProcessingBloomParameters_t BloomParams
@@ -59,7 +59,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return instance;
         }
     }
-    private static readonly LazySchema _HasVignetteParamsOffset = new(0x81127543593E9813);
+    internal static readonly LazySchema _HasVignetteParamsOffset = new(0x81127543593E9813);
 
     public ref bool HasVignetteParams
     {
@@ -68,7 +68,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasVignetteParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _VignetteParamsOffset = new(0x81127543FBBFC5B9);
+    internal static readonly LazySchema _VignetteParamsOffset = new(0x81127543FBBFC5B9);
     private PostProcessingVignetteParameters_tImpl? _VignetteParamsInstance;
 
     public PostProcessingVignetteParameters_t VignetteParams
@@ -80,7 +80,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return instance;
         }
     }
-    private static readonly LazySchema _HasLocalContrastParamsOffset = new(0x81127543247F8B76);
+    internal static readonly LazySchema _HasLocalContrastParamsOffset = new(0x81127543247F8B76);
 
     public ref bool HasLocalContrastParams
     {
@@ -89,7 +89,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasLocalContrastParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalConstrastParamsOffset = new(0x811275437AB7080F);
+    internal static readonly LazySchema _LocalConstrastParamsOffset = new(0x811275437AB7080F);
     private PostProcessingLocalContrastParameters_tImpl? _LocalConstrastParamsInstance;
 
     public PostProcessingLocalContrastParameters_t LocalConstrastParams
@@ -101,7 +101,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return instance;
         }
     }
-    private static readonly LazySchema _ColorCorrectionVolumeDimOffset = new(0x81127543BF8A2F78);
+    internal static readonly LazySchema _ColorCorrectionVolumeDimOffset = new(0x81127543BF8A2F78);
 
     public ref int ColorCorrectionVolumeDim
     {
@@ -110,7 +110,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<int>(_ColorCorrectionVolumeDimOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorCorrectionVolumeDataOffset = new(0x81127543211CF8FA);
+    internal static readonly LazySchema _ColorCorrectionVolumeDataOffset = new(0x81127543211CF8FA);
 
     public ref CUtlBinaryBlock ColorCorrectionVolumeData
     {
@@ -119,7 +119,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<CUtlBinaryBlock>(_ColorCorrectionVolumeDataOffset.Value);
         }
     }
-    private static readonly LazySchema _HasColorCorrectionOffset = new(0x811275434EDD24C6);
+    internal static readonly LazySchema _HasColorCorrectionOffset = new(0x811275434EDD24C6);
 
     public ref bool HasColorCorrection
     {
@@ -128,7 +128,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasColorCorrectionOffset.Value);
         }
     }
-    private static readonly LazySchema _HasFogScatteringParamsOffset = new(0x81127543EBB4887D);
+    internal static readonly LazySchema _HasFogScatteringParamsOffset = new(0x81127543EBB4887D);
 
     public ref bool HasFogScatteringParams
     {
@@ -137,7 +137,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasFogScatteringParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _FogScatteringParamsOffset = new(0x8112754373861903);
+    internal static readonly LazySchema _FogScatteringParamsOffset = new(0x8112754373861903);
     private PostProcessingFogScatteringParameters_tImpl? _FogScatteringParamsInstance;
 
     public PostProcessingFogScatteringParameters_t FogScatteringParams
@@ -149,7 +149,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return instance;
         }
     }
-    private static readonly LazySchema _HasLocalExposureParamsOffset = new(0x81127543713ED0F1);
+    internal static readonly LazySchema _HasLocalExposureParamsOffset = new(0x81127543713ED0F1);
 
     public ref bool HasLocalExposureParams
     {
@@ -158,7 +158,7 @@ internal partial class PostProcessingResource_tImpl : SchemaClass, PostProcessin
             return ref _Handle.AsRef<bool>(_HasLocalExposureParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalExposureParamsOffset = new(0x81127543A03A73BB);
+    internal static readonly LazySchema _LocalExposureParamsOffset = new(0x81127543A03A73BB);
     private PostProcessingLocalExposureParameters_tImpl? _LocalExposureParamsInstance;
 
     public PostProcessingLocalExposureParameters_t LocalExposureParams

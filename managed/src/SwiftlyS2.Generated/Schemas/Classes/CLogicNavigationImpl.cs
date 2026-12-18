@@ -17,7 +17,7 @@ internal partial class CLogicNavigationImpl : CLogicalEntityImpl, CLogicNavigati
 {
     public CLogicNavigationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsOnOffset = new(0x8E444D6254B260A0);
+    internal static readonly LazySchema _IsOnOffset = new(0x8E444D6254B260A0);
 
     public ref bool IsOn
     {
@@ -26,7 +26,7 @@ internal partial class CLogicNavigationImpl : CLogicalEntityImpl, CLogicNavigati
             return ref _Handle.AsRef<bool>(_IsOnOffset.Value);
         }
     }
-    private static readonly LazySchema _NavPropertyOffset = new(0x8E444D62C9E0B3E7);
+    internal static readonly LazySchema _NavPropertyOffset = new(0x8E444D62C9E0B3E7);
 
     public ref navproperties_t NavProperty
     {

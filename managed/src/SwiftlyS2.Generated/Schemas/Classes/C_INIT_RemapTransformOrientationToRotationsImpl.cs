@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapTransformOrientationToRotationsImpl : CPartic
 {
     public C_INIT_RemapTransformOrientationToRotationsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0x51F07293B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x51F07293B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RemapTransformOrientationToRotationsImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0x51F072931992E6BF);
+    internal static readonly LazySchema _RotationOffset = new(0x51F072931992E6BF);
 
     public ref Vector Rotation
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_RemapTransformOrientationToRotationsImpl : CPartic
             return ref _Handle.AsRef<Vector>(_RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _UseQuatOffset = new(0x51F0729343F0D4DB);
+    internal static readonly LazySchema _UseQuatOffset = new(0x51F0729343F0D4DB);
 
     public ref bool UseQuat
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_RemapTransformOrientationToRotationsImpl : CPartic
             return ref _Handle.AsRef<bool>(_UseQuatOffset.Value);
         }
     }
-    private static readonly LazySchema _WriteNormalOffset = new(0x51F07293C2EF44FF);
+    internal static readonly LazySchema _WriteNormalOffset = new(0x51F07293C2EF44FF);
 
     public ref bool WriteNormal
     {

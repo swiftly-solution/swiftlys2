@@ -17,7 +17,7 @@ internal partial class CGameSceneNodeHandleImpl : SchemaClass, CGameSceneNodeHan
 {
     public CGameSceneNodeHandleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OwnerOffset = new(0x9A961FAF6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x9A961FAF6D89572);
 
     public ref CHandle<CEntityInstance> Owner
     {
@@ -26,7 +26,7 @@ internal partial class CGameSceneNodeHandleImpl : SchemaClass, CGameSceneNodeHan
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x9A961FA4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x9A961FA4D8F5786);
 
     public ref CUtlStringToken Name
     {

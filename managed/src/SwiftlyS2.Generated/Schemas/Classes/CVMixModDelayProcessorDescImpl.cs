@@ -17,7 +17,7 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
 {
     public CVMixModDelayProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x95A0CCB627917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x95A0CCB627917BC0);
     private VMixModDelayDesc_tImpl? _DescInstance;
 
     public VMixModDelayDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _ParamCutoffFrequencyOffset = new(0x95A0CCB612AFDCC7);
+    internal static readonly LazySchema _ParamCutoffFrequencyOffset = new(0x95A0CCB612AFDCC7);
     private CVMixParameterFloatImpl? _ParamCutoffFrequencyInstance;
 
     public CVMixParameterFloat ParamCutoffFrequency
@@ -41,7 +41,7 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDelayOffset = new(0x95A0CCB6CA358765);
+    internal static readonly LazySchema _ParamDelayOffset = new(0x95A0CCB6CA358765);
     private CVMixParameterFloatImpl? _ParamDelayInstance;
 
     public CVMixParameterFloat ParamDelay
@@ -53,7 +53,7 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _ParamModRateOffset = new(0x95A0CCB6082299A4);
+    internal static readonly LazySchema _ParamModRateOffset = new(0x95A0CCB6082299A4);
     private CVMixParameterFloatImpl? _ParamModRateInstance;
 
     public CVMixParameterFloat ParamModRate
@@ -65,7 +65,7 @@ internal partial class CVMixModDelayProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _ParamModDepthOffset = new(0x95A0CCB6D9B8C77F);
+    internal static readonly LazySchema _ParamModDepthOffset = new(0x95A0CCB6D9B8C77F);
     private CVMixParameterFloatImpl? _ParamModDepthInstance;
 
     public CVMixParameterFloat ParamModDepth

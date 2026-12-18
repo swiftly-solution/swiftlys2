@@ -17,7 +17,7 @@ internal partial class CVectorAnimParameterImpl : CConcreteAnimParameterImpl, CV
 {
     public CVectorAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x74346C8BBBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x74346C8BBBE0341F);
 
     public ref Vector DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CVectorAnimParameterImpl : CConcreteAnimParameterImpl, CV
             return ref _Handle.AsRef<Vector>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolateOffset = new(0x74346C8BF6607650);
+    internal static readonly LazySchema _InterpolateOffset = new(0x74346C8BF6607650);
 
     public ref bool Interpolate
     {
@@ -35,7 +35,7 @@ internal partial class CVectorAnimParameterImpl : CConcreteAnimParameterImpl, CV
             return ref _Handle.AsRef<bool>(_InterpolateOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorTypeOffset = new(0x74346C8BF251F9D2);
+    internal static readonly LazySchema _VectorTypeOffset = new(0x74346C8BF251F9D2);
 
     public ref AnimParamVectorType_t VectorType
     {

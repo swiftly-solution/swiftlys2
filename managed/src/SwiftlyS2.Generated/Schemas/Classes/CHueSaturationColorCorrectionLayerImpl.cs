@@ -17,7 +17,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
 {
     public CHueSaturationColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HueMasterOffset = new(0xB4F61654B9C01C1B);
+    internal static readonly LazySchema _HueMasterOffset = new(0xB4F61654B9C01C1B);
 
     public ref int HueMaster
     {
@@ -26,7 +26,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueMasterOffset.Value);
         }
     }
-    private static readonly LazySchema _HueRedOffset = new(0xB4F61654E2992224);
+    internal static readonly LazySchema _HueRedOffset = new(0xB4F61654E2992224);
 
     public ref int HueRed
     {
@@ -35,7 +35,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueRedOffset.Value);
         }
     }
-    private static readonly LazySchema _HueYellowOffset = new(0xB4F61654E1396D21);
+    internal static readonly LazySchema _HueYellowOffset = new(0xB4F61654E1396D21);
 
     public ref int HueYellow
     {
@@ -44,7 +44,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueYellowOffset.Value);
         }
     }
-    private static readonly LazySchema _HueGreenOffset = new(0xB4F61654793FF554);
+    internal static readonly LazySchema _HueGreenOffset = new(0xB4F61654793FF554);
 
     public ref int HueGreen
     {
@@ -53,7 +53,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueGreenOffset.Value);
         }
     }
-    private static readonly LazySchema _HueCyanOffset = new(0xB4F6165407B73292);
+    internal static readonly LazySchema _HueCyanOffset = new(0xB4F6165407B73292);
 
     public ref int HueCyan
     {
@@ -62,7 +62,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueCyanOffset.Value);
         }
     }
-    private static readonly LazySchema _HueBlueOffset = new(0xB4F6165437B58775);
+    internal static readonly LazySchema _HueBlueOffset = new(0xB4F6165437B58775);
 
     public ref int HueBlue
     {
@@ -71,7 +71,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueBlueOffset.Value);
         }
     }
-    private static readonly LazySchema _HueMagentaOffset = new(0xB4F61654D06C8F70);
+    internal static readonly LazySchema _HueMagentaOffset = new(0xB4F61654D06C8F70);
 
     public ref int HueMagenta
     {
@@ -80,7 +80,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_HueMagentaOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationMasterOffset = new(0xB4F61654BB76147B);
+    internal static readonly LazySchema _SaturationMasterOffset = new(0xB4F61654BB76147B);
 
     public ref int SaturationMaster
     {
@@ -89,7 +89,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationMasterOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationRedOffset = new(0xB4F616546270D304);
+    internal static readonly LazySchema _SaturationRedOffset = new(0xB4F616546270D304);
 
     public ref int SaturationRed
     {
@@ -98,7 +98,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationRedOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationYellowOffset = new(0xB4F6165422595A81);
+    internal static readonly LazySchema _SaturationYellowOffset = new(0xB4F6165422595A81);
 
     public ref int SaturationYellow
     {
@@ -107,7 +107,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationYellowOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationGreenOffset = new(0xB4F6165415614034);
+    internal static readonly LazySchema _SaturationGreenOffset = new(0xB4F6165415614034);
 
     public ref int SaturationGreen
     {
@@ -116,7 +116,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationGreenOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationCyanOffset = new(0xB4F61654684174F2);
+    internal static readonly LazySchema _SaturationCyanOffset = new(0xB4F61654684174F2);
 
     public ref int SaturationCyan
     {
@@ -125,7 +125,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationCyanOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationBlueOffset = new(0xB4F61654B18E11D5);
+    internal static readonly LazySchema _SaturationBlueOffset = new(0xB4F61654B18E11D5);
 
     public ref int SaturationBlue
     {
@@ -134,7 +134,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationBlueOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationMagentaOffset = new(0xB4F616544E220450);
+    internal static readonly LazySchema _SaturationMagentaOffset = new(0xB4F616544E220450);
 
     public ref int SaturationMagenta
     {
@@ -143,7 +143,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_SaturationMagentaOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessMasterOffset = new(0xB4F616543A7FF96C);
+    internal static readonly LazySchema _BrightnessMasterOffset = new(0xB4F616543A7FF96C);
 
     public ref int BrightnessMaster
     {
@@ -152,7 +152,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessMasterOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessRedOffset = new(0xB4F616549CF29B0D);
+    internal static readonly LazySchema _BrightnessRedOffset = new(0xB4F616549CF29B0D);
 
     public ref int BrightnessRed
     {
@@ -161,7 +161,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessRedOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessYellowOffset = new(0xB4F61654D15A8FEE);
+    internal static readonly LazySchema _BrightnessYellowOffset = new(0xB4F61654D15A8FEE);
 
     public ref int BrightnessYellow
     {
@@ -170,7 +170,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessYellowOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessGreenOffset = new(0xB4F6165443F0A951);
+    internal static readonly LazySchema _BrightnessGreenOffset = new(0xB4F6165443F0A951);
 
     public ref int BrightnessGreen
     {
@@ -179,7 +179,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessGreenOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessCyanOffset = new(0xB4F616546A248DC5);
+    internal static readonly LazySchema _BrightnessCyanOffset = new(0xB4F616546A248DC5);
 
     public ref int BrightnessCyan
     {
@@ -188,7 +188,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessCyanOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessBlueOffset = new(0xB4F616544041913E);
+    internal static readonly LazySchema _BrightnessBlueOffset = new(0xB4F616544041913E);
 
     public ref int BrightnessBlue
     {
@@ -197,7 +197,7 @@ internal partial class CHueSaturationColorCorrectionLayerImpl : CColorCorrection
             return ref _Handle.AsRef<int>(_BrightnessBlueOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessMagentaOffset = new(0xB4F61654B5F2B631);
+    internal static readonly LazySchema _BrightnessMagentaOffset = new(0xB4F61654B5F2B631);
 
     public ref int BrightnessMagenta
     {

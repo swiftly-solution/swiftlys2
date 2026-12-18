@@ -17,7 +17,7 @@ internal partial class CPulse_ConstantImpl : SchemaClass, CPulse_Constant
 {
     public CPulse_ConstantImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x28B1B9F08ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x28B1B9F08ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
@@ -29,7 +29,7 @@ internal partial class CPulse_ConstantImpl : SchemaClass, CPulse_Constant
             return instance;
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x28B1B9F0DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x28B1B9F0DCB0894A);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value

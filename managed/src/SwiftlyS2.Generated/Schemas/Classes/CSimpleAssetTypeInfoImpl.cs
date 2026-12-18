@@ -17,7 +17,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
 {
     public CSimpleAssetTypeInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FriendlyNameOffset = new(0x78399444112DB23D);
+    internal static readonly LazySchema _FriendlyNameOffset = new(0x78399444112DB23D);
 
     public string FriendlyName
     {
@@ -30,7 +30,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExtOffset = new(0x78399444023CE6F4);
+    internal static readonly LazySchema _ExtOffset = new(0x78399444023CE6F4);
 
     public string Ext
     {
@@ -43,7 +43,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             Schema.SetCUtlString(_Handle, _ExtOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IconLgOffset = new(0x783994441BBCA1E9);
+    internal static readonly LazySchema _IconLgOffset = new(0x783994441BBCA1E9);
 
     public string IconLg
     {
@@ -56,7 +56,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             Schema.SetCUtlString(_Handle, _IconLgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IconSmOffset = new(0x78399444217FD59C);
+    internal static readonly LazySchema _IconSmOffset = new(0x78399444217FD59C);
 
     public string IconSm
     {
@@ -69,7 +69,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             Schema.SetCUtlString(_Handle, _IconSmOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SuppressSubstringsOffset = new(0x7839944456134CD2);
+    internal static readonly LazySchema _SuppressSubstringsOffset = new(0x7839944456134CD2);
 
     public ref CUtlVector<CUtlString> SuppressSubstrings
     {
@@ -78,7 +78,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SuppressSubstringsOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalExtensionsOffset = new(0x783994448C314796);
+    internal static readonly LazySchema _AdditionalExtensionsOffset = new(0x783994448C314796);
 
     public ref CUtlVector<CUtlString> AdditionalExtensions
     {
@@ -87,7 +87,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_AdditionalExtensionsOffset.Value);
         }
     }
-    private static readonly LazySchema _EngineCommandsOffset = new(0x783994445E1D0FD1);
+    internal static readonly LazySchema _EngineCommandsOffset = new(0x783994445E1D0FD1);
 
     public ref CUtlVector<AssetEngineCommand_t> EngineCommands
     {
@@ -96,7 +96,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<AssetEngineCommand_t>>(_EngineCommandsOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitToModsOffset = new(0x783994447C371728);
+    internal static readonly LazySchema _LimitToModsOffset = new(0x783994447C371728);
 
     public ref CUtlVector<CUtlString> LimitToMods
     {
@@ -105,7 +105,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LimitToModsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeFromModsOffset = new(0x7839944401089B94);
+    internal static readonly LazySchema _ExcludeFromModsOffset = new(0x7839944401089B94);
 
     public ref CUtlVector<CUtlString> ExcludeFromMods
     {
@@ -114,7 +114,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ExcludeFromModsOffset.Value);
         }
     }
-    private static readonly LazySchema _HideForRetailModsOffset = new(0x78399444098EC80A);
+    internal static readonly LazySchema _HideForRetailModsOffset = new(0x78399444098EC80A);
 
     public ref CUtlVector<CUtlString> HideForRetailMods
     {
@@ -123,7 +123,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_HideForRetailModsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewThumbnailOverlayIconOffset = new(0x7839944415E0BFDA);
+    internal static readonly LazySchema _PreviewThumbnailOverlayIconOffset = new(0x7839944415E0BFDA);
 
     public string PreviewThumbnailOverlayIcon
     {
@@ -136,7 +136,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             Schema.SetCUtlString(_Handle, _PreviewThumbnailOverlayIconOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ErrorOnUnrecognizedOutboundRefsOffset = new(0x783994449356FB71);
+    internal static readonly LazySchema _ErrorOnUnrecognizedOutboundRefsOffset = new(0x783994449356FB71);
 
     public ref bool ErrorOnUnrecognizedOutboundRefs
     {
@@ -145,7 +145,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_ErrorOnUnrecognizedOutboundRefsOffset.Value);
         }
     }
-    private static readonly LazySchema _UnrecognizedOutboundRefsErrorTypeExceptionsOffset = new(0x78399444D297287C);
+    internal static readonly LazySchema _UnrecognizedOutboundRefsErrorTypeExceptionsOffset = new(0x78399444D297287C);
 
     public ref CUtlVector<CUtlString> UnrecognizedOutboundRefsErrorTypeExceptions
     {
@@ -154,7 +154,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_UnrecognizedOutboundRefsErrorTypeExceptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _HideTypeByDefaultOffset = new(0x783994441B92BB69);
+    internal static readonly LazySchema _HideTypeByDefaultOffset = new(0x783994441B92BB69);
 
     public ref bool HideTypeByDefault
     {
@@ -163,7 +163,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_HideTypeByDefaultOffset.Value);
         }
     }
-    private static readonly LazySchema _CannotBeShownOffset = new(0x78399444CD45097C);
+    internal static readonly LazySchema _CannotBeShownOffset = new(0x78399444CD45097C);
 
     public ref bool CannotBeShown
     {
@@ -172,7 +172,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_CannotBeShownOffset.Value);
         }
     }
-    private static readonly LazySchema _IsNontrivialChildAssetTypeOffset = new(0x78399444FBBF5A63);
+    internal static readonly LazySchema _IsNontrivialChildAssetTypeOffset = new(0x78399444FBBF5A63);
 
     public ref bool IsNontrivialChildAssetType
     {
@@ -181,7 +181,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_IsNontrivialChildAssetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SuppressFullFingerprintCalculationOffset = new(0x783994449C062502);
+    internal static readonly LazySchema _SuppressFullFingerprintCalculationOffset = new(0x783994449C062502);
 
     public ref bool SuppressFullFingerprintCalculation
     {
@@ -190,7 +190,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_SuppressFullFingerprintCalculationOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreCompiledStateOffset = new(0x783994444FDFBF51);
+    internal static readonly LazySchema _IgnoreCompiledStateOffset = new(0x783994444FDFBF51);
 
     public ref bool IgnoreCompiledState
     {
@@ -199,7 +199,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_IgnoreCompiledStateOffset.Value);
         }
     }
-    private static readonly LazySchema _ContentFileIsTextOffset = new(0x78399444975AC3AB);
+    internal static readonly LazySchema _ContentFileIsTextOffset = new(0x78399444975AC3AB);
 
     public ref bool ContentFileIsText
     {
@@ -208,7 +208,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_ContentFileIsTextOffset.Value);
         }
     }
-    private static readonly LazySchema _PrefersLivePreviewOffset = new(0x783994443740857A);
+    internal static readonly LazySchema _PrefersLivePreviewOffset = new(0x783994443740857A);
 
     public ref bool PrefersLivePreview
     {
@@ -217,7 +217,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_PrefersLivePreviewOffset.Value);
         }
     }
-    private static readonly LazySchema _PresentInGameTreeOffset = new(0x783994440C8661A9);
+    internal static readonly LazySchema _PresentInGameTreeOffset = new(0x783994440C8661A9);
 
     public ref bool PresentInGameTree
     {
@@ -226,7 +226,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_PresentInGameTreeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldCompileErrorFallbackToDiskOffset = new(0x783994448836DB4D);
+    internal static readonly LazySchema _ShouldCompileErrorFallbackToDiskOffset = new(0x783994448836DB4D);
 
     public ref bool ShouldCompileErrorFallbackToDisk
     {
@@ -235,7 +235,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<bool>(_ShouldCompileErrorFallbackToDiskOffset.Value);
         }
     }
-    private static readonly LazySchema _AssetTypeVersionOffset = new(0x7839944421A31059);
+    internal static readonly LazySchema _AssetTypeVersionOffset = new(0x7839944421A31059);
 
     public ref int AssetTypeVersion
     {
@@ -244,7 +244,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<int>(_AssetTypeVersionOffset.Value);
         }
     }
-    private static readonly LazySchema _AssetThumbnailVersionOffset = new(0x78399444A5369177);
+    internal static readonly LazySchema _AssetThumbnailVersionOffset = new(0x78399444A5369177);
 
     public ref int AssetThumbnailVersion
     {
@@ -253,7 +253,7 @@ internal partial class CSimpleAssetTypeInfoImpl : SchemaClass, CSimpleAssetTypeI
             return ref _Handle.AsRef<int>(_AssetThumbnailVersionOffset.Value);
         }
     }
-    private static readonly LazySchema _Test_InjectSearchableOffset = new(0x78399444E628EFAF);
+    internal static readonly LazySchema _Test_InjectSearchableOffset = new(0x78399444E628EFAF);
 
     public string Test_InjectSearchable
     {

@@ -17,7 +17,7 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
 {
     public CMotionGraphGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SearchDBOffset = new(0x34D64AAF5662226F);
+    internal static readonly LazySchema _SearchDBOffset = new(0x34D64AAF5662226F);
     private CMotionSearchDBImpl? _SearchDBInstance;
 
     public CMotionSearchDB SearchDB
@@ -29,7 +29,7 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
             return instance;
         }
     }
-    private static readonly LazySchema _MotionGraphsOffset = new(0x34D64AAFE9CB46D2);
+    internal static readonly LazySchema _MotionGraphsOffset = new(0x34D64AAFE9CB46D2);
 
     public ref CUtlVector<SchemaUntypedField> MotionGraphs
     {
@@ -38,7 +38,7 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotionGraphsOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionGraphConfigsOffset = new(0x34D64AAF8D9A544C);
+    internal static readonly LazySchema _MotionGraphConfigsOffset = new(0x34D64AAF8D9A544C);
 
     public ref CUtlVector<CMotionGraphConfig> MotionGraphConfigs
     {
@@ -47,7 +47,7 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
             return ref _Handle.AsRef<CUtlVector<CMotionGraphConfig>>(_MotionGraphConfigsOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleToConfigOffset = new(0x34D64AAF85EC9B7C);
+    internal static readonly LazySchema _SampleToConfigOffset = new(0x34D64AAF85EC9B7C);
 
     public ref CUtlVector<int> SampleToConfig
     {
@@ -56,7 +56,7 @@ internal partial class CMotionGraphGroupImpl : SchemaClass, CMotionGraphGroup
             return ref _Handle.AsRef<CUtlVector<int>>(_SampleToConfigOffset.Value);
         }
     }
-    private static readonly LazySchema _IsActiveScriptOffset = new(0x34D64AAFF2DBEC2A);
+    internal static readonly LazySchema _IsActiveScriptOffset = new(0x34D64AAFF2DBEC2A);
     private AnimScriptHandleImpl? _IsActiveScriptInstance;
 
     public AnimScriptHandle IsActiveScript

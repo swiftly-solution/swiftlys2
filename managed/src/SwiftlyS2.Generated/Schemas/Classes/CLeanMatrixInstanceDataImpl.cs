@@ -17,7 +17,7 @@ internal partial class CLeanMatrixInstanceDataImpl : SchemaClass, CLeanMatrixIns
 {
     public CLeanMatrixInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueYOffset = new(0x4D3827A061D896E7);
+    internal static readonly LazySchema _ValueYOffset = new(0x4D3827A061D896E7);
 
     public ref float ValueY
     {
@@ -26,7 +26,7 @@ internal partial class CLeanMatrixInstanceDataImpl : SchemaClass, CLeanMatrixIns
             return ref _Handle.AsRef<float>(_ValueYOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueXOffset = new(0x4D3827A060D89554);
+    internal static readonly LazySchema _ValueXOffset = new(0x4D3827A060D89554);
 
     public ref float ValueX
     {

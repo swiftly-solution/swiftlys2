@@ -17,7 +17,7 @@ internal partial class CNmGraphDocAnimationPoseNodeImpl : CNmGraphDocVariationDa
 {
     public CNmGraphDocAnimationPoseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputTimeRemapRangeOffset = new(0xEEA67144E53BDBD4);
+    internal static readonly LazySchema _InputTimeRemapRangeOffset = new(0xEEA67144E53BDBD4);
     private SchemaUntypedField? _InputTimeRemapRangeInstance;
 
     public SchemaUntypedField InputTimeRemapRange
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocAnimationPoseNodeImpl : CNmGraphDocVariationDa
             return instance;
         }
     }
-    private static readonly LazySchema _FixedTimeValueOffset = new(0xEEA67144EB4CCC01);
+    internal static readonly LazySchema _FixedTimeValueOffset = new(0xEEA67144EB4CCC01);
 
     public ref float FixedTimeValue
     {
@@ -38,7 +38,7 @@ internal partial class CNmGraphDocAnimationPoseNodeImpl : CNmGraphDocVariationDa
             return ref _Handle.AsRef<float>(_FixedTimeValueOffset.Value);
         }
     }
-    private static readonly LazySchema _UseFramesAsInputOffset = new(0xEEA67144C9210EC6);
+    internal static readonly LazySchema _UseFramesAsInputOffset = new(0xEEA67144C9210EC6);
 
     public ref bool UseFramesAsInput
     {

@@ -17,7 +17,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
 {
     public CBaseAnimGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GraphControllerManagerOffset = new(0xE501DB1EF1B20F5A);
+    internal static readonly LazySchema _GraphControllerManagerOffset = new(0xE501DB1EF1B20F5A);
     private CAnimGraphControllerManagerImpl? _GraphControllerManagerInstance;
 
     public CAnimGraphControllerManager GraphControllerManager
@@ -29,7 +29,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _MainGraphControllerOffset = new(0xE501DB1E655CC5F6);
+    internal static readonly LazySchema _MainGraphControllerOffset = new(0xE501DB1E655CC5F6);
     private CAnimGraphControllerPtrImpl? _MainGraphControllerInstance;
 
     public CAnimGraphControllerPtr MainGraphController
@@ -41,7 +41,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _InitiallyPopulateInterpHistoryOffset = new(0xE501DB1E3087361C);
+    internal static readonly LazySchema _InitiallyPopulateInterpHistoryOffset = new(0xE501DB1E3087361C);
 
     public ref bool InitiallyPopulateInterpHistory
     {
@@ -50,7 +50,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_InitiallyPopulateInterpHistoryOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLayerCycleUpdatedOffset = new(0xE501DB1EDEFC292C);
+    internal static readonly LazySchema _OnLayerCycleUpdatedOffset = new(0xE501DB1EDEFC292C);
     private SchemaUntypedField? _OnLayerCycleUpdatedInstance;
 
     public SchemaUntypedField OnLayerCycleUpdated
@@ -62,7 +62,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _OnExternalChoreoGraphChangedOffset = new(0xE501DB1EA00A1521);
+    internal static readonly LazySchema _OnExternalChoreoGraphChangedOffset = new(0xE501DB1EA00A1521);
 
     public ref CEntityIOOutput OnExternalChoreoGraphChanged
     {
@@ -71,7 +71,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<CEntityIOOutput>(_OnExternalChoreoGraphChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoreoServicesOffset = new(0xE501DB1E89C6D559);
+    internal static readonly LazySchema _ChoreoServicesOffset = new(0xE501DB1E89C6D559);
     private IChoreoServicesImpl? _ChoreoServicesInstance;
 
     public IChoreoServices? ChoreoServices
@@ -85,7 +85,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _AnimGraphUpdateEnabledOffset = new(0xE501DB1E724F7FEE);
+    internal static readonly LazySchema _AnimGraphUpdateEnabledOffset = new(0xE501DB1E724F7FEE);
 
     public ref bool AnimGraphUpdateEnabled
     {
@@ -94,7 +94,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_AnimGraphUpdateEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationUpdateScheduledOffset = new(0xE501DB1E49747BCF);
+    internal static readonly LazySchema _AnimationUpdateScheduledOffset = new(0xE501DB1E49747BCF);
 
     public ref bool AnimationUpdateScheduled
     {
@@ -103,7 +103,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_AnimationUpdateScheduledOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceOffset = new(0xE501DB1E566BD764);
+    internal static readonly LazySchema _ForceOffset = new(0xE501DB1E566BD764);
 
     public ref Vector Force
     {
@@ -112,7 +112,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<Vector>(_ForceOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceBoneOffset = new(0xE501DB1EDDAC019E);
+    internal static readonly LazySchema _ForceBoneOffset = new(0xE501DB1EDDAC019E);
 
     public ref int ForceBone
     {
@@ -121,7 +121,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<int>(_ForceBoneOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollControlOffset = new(0xE501DB1EFF37C12F);
+    internal static readonly LazySchema _RagdollControlOffset = new(0xE501DB1EFF37C12F);
     private IPhysicsRagdollControlImpl? _RagdollControlInstance;
 
     public IPhysicsRagdollControl? RagdollControl
@@ -135,7 +135,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _RagdollPoseOffset = new(0xE501DB1E49F01F45);
+    internal static readonly LazySchema _RagdollPoseOffset = new(0xE501DB1E49F01F45);
     private PhysicsRagdollPose_tImpl? _RagdollPoseInstance;
 
     public PhysicsRagdollPose_t RagdollPose
@@ -147,7 +147,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return instance;
         }
     }
-    private static readonly LazySchema _RagdollEnabledOffset = new(0xE501DB1E03EA7599);
+    internal static readonly LazySchema _RagdollEnabledOffset = new(0xE501DB1E03EA7599);
 
     public ref bool RagdollEnabled
     {
@@ -156,7 +156,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_RagdollEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollClientSideOffset = new(0xE501DB1EB6A5159C);
+    internal static readonly LazySchema _RagdollClientSideOffset = new(0xE501DB1EB6A5159C);
 
     public ref bool RagdollClientSide
     {
@@ -165,7 +165,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_RagdollClientSideOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldUpdateTransformationsOffset = new(0xE501DB1E3B811E57);
+    internal static readonly LazySchema _ShouldUpdateTransformationsOffset = new(0xE501DB1E3B811E57);
 
     public ref bool ShouldUpdateTransformations
     {
@@ -174,7 +174,7 @@ internal partial class CBaseAnimGraphImpl : CBaseModelEntityImpl, CBaseAnimGraph
             return ref _Handle.AsRef<bool>(_ShouldUpdateTransformationsOffset.Value);
         }
     }
-    private static readonly LazySchema _XParentedRagdollRootInEntitySpaceOffset = new(0xE501DB1EFC4C1401);
+    internal static readonly LazySchema _XParentedRagdollRootInEntitySpaceOffset = new(0xE501DB1EFC4C1401);
 
     public ref CTransform XParentedRagdollRootInEntitySpace
     {

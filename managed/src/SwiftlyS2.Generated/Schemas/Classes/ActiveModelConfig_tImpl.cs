@@ -17,7 +17,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
 {
     public ActiveModelConfig_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HandleOffset = new(0x554D81919D208453);
+    internal static readonly LazySchema _HandleOffset = new(0x554D81919D208453);
     private ModelConfigHandle_tImpl? _HandleInstance;
 
     public ModelConfigHandle_t Handle
@@ -29,7 +29,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x554D8191CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x554D8191CAE8A266);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AssociatedEntitiesOffset = new(0x554D8191D6EB4F18);
+    internal static readonly LazySchema _AssociatedEntitiesOffset = new(0x554D8191D6EB4F18);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> AssociatedEntities
     {
@@ -51,7 +51,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_AssociatedEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _AssociatedEntityNamesOffset = new(0x554D8191EB3B241C);
+    internal static readonly LazySchema _AssociatedEntityNamesOffset = new(0x554D8191EB3B241C);
 
     public ref CUtlVector<SchemaUntypedField> AssociatedEntityNames
     {
@@ -60,7 +60,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_AssociatedEntityNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _AssociatedEntityCollidesWithHierarchyOffset = new(0x554D81914D723506);
+    internal static readonly LazySchema _AssociatedEntityCollidesWithHierarchyOffset = new(0x554D81914D723506);
 
     public ref CUtlLeanVector<bool, int> AssociatedEntityCollidesWithHierarchy
     {
@@ -69,7 +69,7 @@ internal partial class ActiveModelConfig_tImpl : SchemaClass, ActiveModelConfig_
             return ref _Handle.AsRef<CUtlLeanVector<bool, int>>(_AssociatedEntityCollidesWithHierarchyOffset.Value);
         }
     }
-    private static readonly LazySchema _AssociatedEntityCollidesOutsideHierarchyOffset = new(0x554D81917BBE47A9);
+    internal static readonly LazySchema _AssociatedEntityCollidesOutsideHierarchyOffset = new(0x554D81917BBE47A9);
 
     public ref CUtlLeanVector<bool, int> AssociatedEntityCollidesOutsideHierarchy
     {

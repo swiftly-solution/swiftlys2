@@ -17,7 +17,7 @@ internal partial class CDemoSettingsComponentImpl : CAnimGraphDoc_ComponentImpl,
 {
     public CDemoSettingsComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsOffset = new(0xA1991267B3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0xA1991267B3DE33A8);
     private CAnimDemoCaptureSettingsImpl? _SettingsInstance;
 
     public CAnimDemoCaptureSettings Settings

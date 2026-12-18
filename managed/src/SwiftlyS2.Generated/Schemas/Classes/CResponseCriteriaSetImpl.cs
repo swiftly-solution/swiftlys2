@@ -17,7 +17,7 @@ internal partial class CResponseCriteriaSetImpl : SchemaClass, CResponseCriteria
 {
     public CResponseCriteriaSetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OverrideOnAppendOffset = new(0x96E391140E1014F0);
+    internal static readonly LazySchema _OverrideOnAppendOffset = new(0x96E391140E1014F0);
 
     public ref bool OverrideOnAppend
     {

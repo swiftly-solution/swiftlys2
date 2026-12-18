@@ -17,19 +17,19 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
 {
     public OldFeEdge_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KOffset = new(0xBAF074C17C12054C);
+    internal static readonly LazySchema _KOffset = new(0xBAF074C17C12054C);
     private SchemaFixedArray<float>? _KInstance;
 
     public ISchemaFixedArray<float> K
     {
         get
         {
-            var instance = _KInstance ??= new SchemaFixedArray<float>(0, 0xBAF074C17C12054C, 3, 4, 4);
+            var instance = _KInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _KOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InvAOffset = new(0xBAF074C1518D5F7B);
+    internal static readonly LazySchema _InvAOffset = new(0xBAF074C1518D5F7B);
 
     public ref float InvA
     {
@@ -38,7 +38,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_InvAOffset.Value);
         }
     }
-    private static readonly LazySchema _TOffset = new(0xBAF074C1F10C3DA3);
+    internal static readonly LazySchema _TOffset = new(0xBAF074C1F10C3DA3);
 
     public ref float T
     {
@@ -47,7 +47,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_TOffset.Value);
         }
     }
-    private static readonly LazySchema _ThetaRelaxedOffset = new(0xBAF074C14C35B770);
+    internal static readonly LazySchema _ThetaRelaxedOffset = new(0xBAF074C14C35B770);
 
     public ref float ThetaRelaxed
     {
@@ -56,7 +56,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_ThetaRelaxedOffset.Value);
         }
     }
-    private static readonly LazySchema _ThetaFactorOffset = new(0xBAF074C165B8FFDA);
+    internal static readonly LazySchema _ThetaFactorOffset = new(0xBAF074C165B8FFDA);
 
     public ref float ThetaFactor
     {
@@ -65,7 +65,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_ThetaFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _C01Offset = new(0xBAF074C13DE93555);
+    internal static readonly LazySchema _C01Offset = new(0xBAF074C13DE93555);
 
     public ref float C01
     {
@@ -74,7 +74,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_C01Offset.Value);
         }
     }
-    private static readonly LazySchema _C02Offset = new(0xBAF074C13AE9309C);
+    internal static readonly LazySchema _C02Offset = new(0xBAF074C13AE9309C);
 
     public ref float C02
     {
@@ -83,7 +83,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_C02Offset.Value);
         }
     }
-    private static readonly LazySchema _C03Offset = new(0xBAF074C13BE9322F);
+    internal static readonly LazySchema _C03Offset = new(0xBAF074C13BE9322F);
 
     public ref float C03
     {
@@ -92,7 +92,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_C03Offset.Value);
         }
     }
-    private static readonly LazySchema _C04Offset = new(0xBAF074C138E92D76);
+    internal static readonly LazySchema _C04Offset = new(0xBAF074C138E92D76);
 
     public ref float C04
     {
@@ -101,7 +101,7 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_C04Offset.Value);
         }
     }
-    private static readonly LazySchema _AxialModelDistOffset = new(0xBAF074C1E53980E9);
+    internal static readonly LazySchema _AxialModelDistOffset = new(0xBAF074C1E53980E9);
 
     public ref float AxialModelDist
     {
@@ -110,26 +110,26 @@ internal partial class OldFeEdge_tImpl : SchemaClass, OldFeEdge_t
             return ref _Handle.AsRef<float>(_AxialModelDistOffset.Value);
         }
     }
-    private static readonly LazySchema _AxialModelWeightsOffset = new(0xBAF074C1D9CDB73E);
+    internal static readonly LazySchema _AxialModelWeightsOffset = new(0xBAF074C1D9CDB73E);
     private SchemaFixedArray<float>? _AxialModelWeightsInstance;
 
     public ISchemaFixedArray<float> AxialModelWeights
     {
         get
         {
-            var instance = _AxialModelWeightsInstance ??= new SchemaFixedArray<float>(0, 0xBAF074C1D9CDB73E, 4, 4, 4);
+            var instance = _AxialModelWeightsInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _AxialModelWeightsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0xBAF074C1F6FB9B19);
+    internal static readonly LazySchema _NodeOffset = new(0xBAF074C1F6FB9B19);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xBAF074C1F6FB9B19, 4, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }

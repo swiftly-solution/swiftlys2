@@ -17,31 +17,31 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
 {
     public CTimelineImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValuesOffset = new(0x36D1E6597BD8BFD5);
+    internal static readonly LazySchema _ValuesOffset = new(0x36D1E6597BD8BFD5);
     private SchemaFixedArray<float>? _ValuesInstance;
 
     public ISchemaFixedArray<float> Values
     {
         get
         {
-            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 0x36D1E6597BD8BFD5, 64, 4, 4);
+            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ValueCountsOffset = new(0x36D1E65961EF23CA);
+    internal static readonly LazySchema _ValueCountsOffset = new(0x36D1E65961EF23CA);
     private SchemaFixedArray<int>? _ValueCountsInstance;
 
     public ISchemaFixedArray<int> ValueCounts
     {
         get
         {
-            var instance = _ValueCountsInstance ??= new SchemaFixedArray<int>(0, 0x36D1E65961EF23CA, 64, 4, 4);
+            var instance = _ValueCountsInstance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _ValueCountsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BucketCountOffset = new(0x36D1E6596ACA5C8A);
+    internal static readonly LazySchema _BucketCountOffset = new(0x36D1E6596ACA5C8A);
 
     public ref int BucketCount
     {
@@ -50,7 +50,7 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
             return ref _Handle.AsRef<int>(_BucketCountOffset.Value);
         }
     }
-    private static readonly LazySchema _IntervalOffset = new(0x36D1E659320F7B8E);
+    internal static readonly LazySchema _IntervalOffset = new(0x36D1E659320F7B8E);
 
     public ref float Interval
     {
@@ -59,7 +59,7 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
             return ref _Handle.AsRef<float>(_IntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _FinalValueOffset = new(0x36D1E659534A71BA);
+    internal static readonly LazySchema _FinalValueOffset = new(0x36D1E659534A71BA);
 
     public ref float FinalValue
     {
@@ -68,7 +68,7 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
             return ref _Handle.AsRef<float>(_FinalValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressionTypeOffset = new(0x36D1E6593FD9B909);
+    internal static readonly LazySchema _CompressionTypeOffset = new(0x36D1E6593FD9B909);
 
     public ref TimelineCompression_t CompressionType
     {
@@ -77,7 +77,7 @@ internal partial class CTimelineImpl : IntervalTimerImpl, CTimeline
             return ref _Handle.AsRef<TimelineCompression_t>(_CompressionTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppedOffset = new(0x36D1E6591C198C2E);
+    internal static readonly LazySchema _StoppedOffset = new(0x36D1E6591C198C2E);
 
     public ref bool Stopped
     {

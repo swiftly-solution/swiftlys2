@@ -17,7 +17,7 @@ internal partial class NmBoneMaskSetDefinition_tImpl : SchemaClass, NmBoneMaskSe
 {
     public NmBoneMaskSetDefinition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xEA12116095066900);
+    internal static readonly LazySchema _IDOffset = new(0xEA12116095066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class NmBoneMaskSetDefinition_tImpl : SchemaClass, NmBoneMaskSe
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _PrimaryWeightListOffset = new(0xEA1211603AF7FF49);
+    internal static readonly LazySchema _PrimaryWeightListOffset = new(0xEA1211603AF7FF49);
     private CNmBoneWeightListImpl? _PrimaryWeightListInstance;
 
     public CNmBoneWeightList PrimaryWeightList
@@ -38,7 +38,7 @@ internal partial class NmBoneMaskSetDefinition_tImpl : SchemaClass, NmBoneMaskSe
             return instance;
         }
     }
-    private static readonly LazySchema _SecondaryWeightListsOffset = new(0xEA12116021DB2776);
+    internal static readonly LazySchema _SecondaryWeightListsOffset = new(0xEA12116021DB2776);
 
     public ref CUtlLeanVector<CNmBoneWeightList, int> SecondaryWeightLists
     {

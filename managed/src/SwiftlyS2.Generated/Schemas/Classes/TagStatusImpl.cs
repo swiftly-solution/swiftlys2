@@ -17,7 +17,7 @@ internal partial class TagStatusImpl : SchemaClass, TagStatus
 {
     public TagStatusImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagStatusOffset = new(0xE24342A56AC527C5);
+    internal static readonly LazySchema _TagStatusOffset = new(0xE24342A56AC527C5);
 
     public ref TagActionStatus TagStatus
     {
@@ -26,7 +26,7 @@ internal partial class TagStatusImpl : SchemaClass, TagStatus
             return ref _Handle.AsRef<TagActionStatus>(_TagStatusOffset.Value);
         }
     }
-    private static readonly LazySchema _TagStartAnimTimeOffset = new(0xE24342A5D6A7F39F);
+    internal static readonly LazySchema _TagStartAnimTimeOffset = new(0xE24342A5D6A7F39F);
 
     public ref float TagStartAnimTime
     {

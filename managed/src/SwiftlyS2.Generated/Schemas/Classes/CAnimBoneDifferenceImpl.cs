@@ -17,7 +17,7 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
 {
     public CAnimBoneDifferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xCC65F41E4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xCC65F41E4D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0xCC65F41E2FF7A69D);
+    internal static readonly LazySchema _ParentOffset = new(0xCC65F41E2FF7A69D);
 
     public ref CBufferString Parent
     {
@@ -35,7 +35,7 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
             return ref _Handle.AsRef<CBufferString>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _PosErrorOffset = new(0xCC65F41E48F0F4CD);
+    internal static readonly LazySchema _PosErrorOffset = new(0xCC65F41E48F0F4CD);
 
     public ref Vector PosError
     {
@@ -44,7 +44,7 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
             return ref _Handle.AsRef<Vector>(_PosErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _HasRotationOffset = new(0xCC65F41E84FE2D9D);
+    internal static readonly LazySchema _HasRotationOffset = new(0xCC65F41E84FE2D9D);
 
     public ref bool HasRotation
     {
@@ -53,7 +53,7 @@ internal partial class CAnimBoneDifferenceImpl : SchemaClass, CAnimBoneDifferenc
             return ref _Handle.AsRef<bool>(_HasRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _HasMovementOffset = new(0xCC65F41E07AC967A);
+    internal static readonly LazySchema _HasMovementOffset = new(0xCC65F41E07AC967A);
 
     public ref bool HasMovement
     {

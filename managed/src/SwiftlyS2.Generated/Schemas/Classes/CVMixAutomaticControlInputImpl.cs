@@ -17,7 +17,7 @@ internal partial class CVMixAutomaticControlInputImpl : SchemaClass, CVMixAutoma
 {
     public CVMixAutomaticControlInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x4A833C224D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x4A833C224D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixAutomaticControlInputImpl : SchemaClass, CVMixAutoma
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GraphInputIndexOffset = new(0x4A833C22DADDBB47);
+    internal static readonly LazySchema _GraphInputIndexOffset = new(0x4A833C22DADDBB47);
 
     public ref int GraphInputIndex
     {
@@ -39,7 +39,7 @@ internal partial class CVMixAutomaticControlInputImpl : SchemaClass, CVMixAutoma
             return ref _Handle.AsRef<int>(_GraphInputIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlTypeOffset = new(0x4A833C22556057DA);
+    internal static readonly LazySchema _ControlTypeOffset = new(0x4A833C22556057DA);
 
     public ref VMixAutoControlType_t ControlType
     {

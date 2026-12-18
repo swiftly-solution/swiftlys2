@@ -17,7 +17,7 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
 {
     public ragdoll_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ListOffset = new(0xC7E89F530CFB5881);
+    internal static readonly LazySchema _ListOffset = new(0xC7E89F530CFB5881);
 
     public ref CUtlVector<ragdollelement_t> List
     {
@@ -26,7 +26,7 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
             return ref _Handle.AsRef<CUtlVector<ragdollelement_t>>(_ListOffset.Value);
         }
     }
-    private static readonly LazySchema _HierarchyJointsOffset = new(0xC7E89F534421F4B5);
+    internal static readonly LazySchema _HierarchyJointsOffset = new(0xC7E89F534421F4B5);
 
     public ref CUtlVector<ragdollhierarchyjoint_t> HierarchyJoints
     {
@@ -35,7 +35,7 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
             return ref _Handle.AsRef<CUtlVector<ragdollhierarchyjoint_t>>(_HierarchyJointsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0xC7E89F534FEF9075);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xC7E89F534FEF9075);
 
     public ref CUtlVector<int> BoneIndex
     {
@@ -44,7 +44,7 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
             return ref _Handle.AsRef<CUtlVector<int>>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowStretchOffset = new(0xC7E89F5350E37D6F);
+    internal static readonly LazySchema _AllowStretchOffset = new(0xC7E89F5350E37D6F);
 
     public ref bool AllowStretch
     {
@@ -53,7 +53,7 @@ internal partial class ragdoll_tImpl : SchemaClass, ragdoll_t
             return ref _Handle.AsRef<bool>(_AllowStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _UnusedOffset = new(0xC7E89F5385CF281B);
+    internal static readonly LazySchema _UnusedOffset = new(0xC7E89F5385CF281B);
 
     public ref bool Unused
     {

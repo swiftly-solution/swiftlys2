@@ -17,7 +17,7 @@ internal partial class FuseFunctionIndex_tImpl : SchemaClass, FuseFunctionIndex_
 {
     public FuseFunctionIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x48B825DFDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x48B825DFDCB0894A);
 
     public ref ushort Value
     {

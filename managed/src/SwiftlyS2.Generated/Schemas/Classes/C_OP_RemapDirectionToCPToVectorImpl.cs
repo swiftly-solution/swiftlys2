@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
 {
     public C_OP_RemapDirectionToCPToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0x80443C5BEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x80443C5BEB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x80443C5BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x80443C5BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x80443C5BB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x80443C5BB731A42F);
 
     public ref float Scale
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetRotOffset = new(0x80443C5BB414F849);
+    internal static readonly LazySchema _OffsetRotOffset = new(0x80443C5BB414F849);
 
     public ref float OffsetRot
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetAxisOffset = new(0x80443C5BFAB4918F);
+    internal static readonly LazySchema _OffsetAxisOffset = new(0x80443C5BFAB4918F);
 
     public ref Vector OffsetAxis
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return ref _Handle.AsRef<Vector>(_OffsetAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0x80443C5B48BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0x80443C5B48BC424C);
 
     public ref bool Normalize
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_RemapDirectionToCPToVectorImpl : CParticleFunctionOp
             return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldStrengthOffset = new(0x80443C5BDBA3663E);
+    internal static readonly LazySchema _FieldStrengthOffset = new(0x80443C5BDBA3663E);
     private ParticleAttributeIndex_tImpl? _FieldStrengthInstance;
 
     public ParticleAttributeIndex_t FieldStrength

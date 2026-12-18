@@ -17,7 +17,7 @@ internal partial class VMixEQFilterDesc_tImpl : VMixFilterDesc_tImpl, VMixEQFilt
 {
     public VMixEQFilterDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelSetOffset = new(0x755E0F539B251258);
+    internal static readonly LazySchema _ChannelSetOffset = new(0x755E0F539B251258);
 
     public ref VMixFilterChannelSet_t ChannelSet
     {

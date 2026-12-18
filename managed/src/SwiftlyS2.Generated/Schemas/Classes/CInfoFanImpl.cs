@@ -17,7 +17,7 @@ internal partial class CInfoFanImpl : CPointEntityImpl, CInfoFan
 {
     public CInfoFanImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FanForceMaxRadiusOffset = new(0x1372EEA33EA45A67);
+    internal static readonly LazySchema _FanForceMaxRadiusOffset = new(0x1372EEA33EA45A67);
 
     public ref float FanForceMaxRadius
     {
@@ -26,7 +26,7 @@ internal partial class CInfoFanImpl : CPointEntityImpl, CInfoFan
             return ref _Handle.AsRef<float>(_FanForceMaxRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _FanForceMinRadiusOffset = new(0x1372EEA352CA71C5);
+    internal static readonly LazySchema _FanForceMinRadiusOffset = new(0x1372EEA352CA71C5);
 
     public ref float FanForceMinRadius
     {
@@ -35,7 +35,7 @@ internal partial class CInfoFanImpl : CPointEntityImpl, CInfoFan
             return ref _Handle.AsRef<float>(_FanForceMinRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveDistRangeOffset = new(0x1372EEA3EE91456F);
+    internal static readonly LazySchema _CurveDistRangeOffset = new(0x1372EEA3EE91456F);
 
     public ref float CurveDistRange
     {
@@ -44,7 +44,7 @@ internal partial class CInfoFanImpl : CPointEntityImpl, CInfoFan
             return ref _Handle.AsRef<float>(_CurveDistRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _FanForceCurveStringOffset = new(0x1372EEA3CC493A61);
+    internal static readonly LazySchema _FanForceCurveStringOffset = new(0x1372EEA3CC493A61);
 
     public string FanForceCurveString
     {

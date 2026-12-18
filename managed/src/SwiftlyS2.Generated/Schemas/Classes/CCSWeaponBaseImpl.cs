@@ -17,7 +17,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
 {
     public CCSWeaponBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RemoveableOffset = new(0x8102BA512A9A0EFD);
+    internal static readonly LazySchema _RemoveableOffset = new(0x8102BA512A9A0EFD);
 
     public ref bool Removeable
     {
@@ -26,7 +26,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_RemoveableOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerAmmoStockOnPickupOffset = new(0x8102BA51D64BCF69);
+    internal static readonly LazySchema _PlayerAmmoStockOnPickupOffset = new(0x8102BA51D64BCF69);
 
     public ref bool PlayerAmmoStockOnPickup
     {
@@ -35,7 +35,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_PlayerAmmoStockOnPickupOffset.Value);
         }
     }
-    private static readonly LazySchema _RequireUseToTouchOffset = new(0x8102BA51E52ED88D);
+    internal static readonly LazySchema _RequireUseToTouchOffset = new(0x8102BA51E52ED88D);
 
     public ref bool RequireUseToTouch
     {
@@ -44,7 +44,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_RequireUseToTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponGameplayAnimStateOffset = new(0x8102BA514CFB8FEA);
+    internal static readonly LazySchema _WeaponGameplayAnimStateOffset = new(0x8102BA514CFB8FEA);
 
     public ref WeaponGameplayAnimState WeaponGameplayAnimState
     {
@@ -53,7 +53,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<WeaponGameplayAnimState>(_WeaponGameplayAnimStateOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponGameplayAnimStateTimestampOffset = new(0x8102BA51180F65AD);
+    internal static readonly LazySchema _WeaponGameplayAnimStateTimestampOffset = new(0x8102BA51180F65AD);
     private GameTime_tImpl? _WeaponGameplayAnimStateTimestampInstance;
 
     public GameTime_t WeaponGameplayAnimStateTimestamp
@@ -65,7 +65,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _InspectCancelCompleteTimeOffset = new(0x8102BA51A9C029E5);
+    internal static readonly LazySchema _InspectCancelCompleteTimeOffset = new(0x8102BA51A9C029E5);
     private GameTime_tImpl? _InspectCancelCompleteTimeInstance;
 
     public GameTime_t InspectCancelCompleteTime
@@ -77,7 +77,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _InspectPendingOffset = new(0x8102BA51793FE8B6);
+    internal static readonly LazySchema _InspectPendingOffset = new(0x8102BA51793FE8B6);
 
     public ref bool InspectPending
     {
@@ -86,7 +86,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_InspectPendingOffset.Value);
         }
     }
-    private static readonly LazySchema _InspectShouldLoopOffset = new(0x8102BA51CB0DE08A);
+    internal static readonly LazySchema _InspectShouldLoopOffset = new(0x8102BA51CB0DE08A);
 
     public ref bool InspectShouldLoop
     {
@@ -95,7 +95,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_InspectShouldLoopOffset.Value);
         }
     }
-    private static readonly LazySchema _LastEmptySoundCmdNumOffset = new(0x8102BA513E7E6941);
+    internal static readonly LazySchema _LastEmptySoundCmdNumOffset = new(0x8102BA513E7E6941);
 
     public ref int LastEmptySoundCmdNum
     {
@@ -104,7 +104,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_LastEmptySoundCmdNumOffset.Value);
         }
     }
-    private static readonly LazySchema _FireOnEmptyOffset = new(0x8102BA5172D822E5);
+    internal static readonly LazySchema _FireOnEmptyOffset = new(0x8102BA5172D822E5);
 
     public ref bool FireOnEmpty
     {
@@ -113,7 +113,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_FireOnEmptyOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerPickupOffset = new(0x8102BA51DE81BF25);
+    internal static readonly LazySchema _OnPlayerPickupOffset = new(0x8102BA51DE81BF25);
 
     public ref CEntityIOOutput OnPlayerPickup
     {
@@ -122,7 +122,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerPickupOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponModeOffset = new(0x8102BA51AA0E449E);
+    internal static readonly LazySchema _WeaponModeOffset = new(0x8102BA51AA0E449E);
 
     public ref CSWeaponMode WeaponMode
     {
@@ -131,7 +131,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<CSWeaponMode>(_WeaponModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TurningInaccuracyDeltaOffset = new(0x8102BA51C32CA614);
+    internal static readonly LazySchema _TurningInaccuracyDeltaOffset = new(0x8102BA51C32CA614);
 
     public ref float TurningInaccuracyDelta
     {
@@ -140,7 +140,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_TurningInaccuracyDeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _TurningInaccuracyEyeDirLastOffset = new(0x8102BA51294B9004);
+    internal static readonly LazySchema _TurningInaccuracyEyeDirLastOffset = new(0x8102BA51294B9004);
 
     public ref Vector TurningInaccuracyEyeDirLast
     {
@@ -149,7 +149,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<Vector>(_TurningInaccuracyEyeDirLastOffset.Value);
         }
     }
-    private static readonly LazySchema _TurningInaccuracyOffset = new(0x8102BA51533B6902);
+    internal static readonly LazySchema _TurningInaccuracyOffset = new(0x8102BA51533B6902);
 
     public ref float TurningInaccuracy
     {
@@ -158,7 +158,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_TurningInaccuracyOffset.Value);
         }
     }
-    private static readonly LazySchema _AccuracyPenaltyOffset = new(0x8102BA517FB6DE25);
+    internal static readonly LazySchema _AccuracyPenaltyOffset = new(0x8102BA517FB6DE25);
 
     public ref float AccuracyPenalty
     {
@@ -167,7 +167,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_AccuracyPenaltyOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAccuracyUpdateTimeOffset = new(0x8102BA514B746ABE);
+    internal static readonly LazySchema _LastAccuracyUpdateTimeOffset = new(0x8102BA514B746ABE);
     private GameTime_tImpl? _LastAccuracyUpdateTimeInstance;
 
     public GameTime_t LastAccuracyUpdateTime
@@ -179,7 +179,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _AccuracySmoothedForZoomOffset = new(0x8102BA519B72CD81);
+    internal static readonly LazySchema _AccuracySmoothedForZoomOffset = new(0x8102BA519B72CD81);
 
     public ref float AccuracySmoothedForZoom
     {
@@ -188,7 +188,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_AccuracySmoothedForZoomOffset.Value);
         }
     }
-    private static readonly LazySchema _RecoilIndexOffset = new(0x8102BA5191B65146);
+    internal static readonly LazySchema _RecoilIndexOffset = new(0x8102BA5191B65146);
 
     public ref int RecoilIndex
     {
@@ -197,7 +197,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_RecoilIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _RecoilIndex1Offset = new(0x8102BA51D779E87B);
+    internal static readonly LazySchema _RecoilIndex1Offset = new(0x8102BA51D779E87B);
 
     public ref float RecoilIndex1
     {
@@ -206,7 +206,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_RecoilIndex1Offset.Value);
         }
     }
-    private static readonly LazySchema _BurstModeOffset = new(0x8102BA513016BB7E);
+    internal static readonly LazySchema _BurstModeOffset = new(0x8102BA513016BB7E);
 
     public ref bool BurstMode
     {
@@ -215,7 +215,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_BurstModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PostponeFireReadyTicksOffset = new(0x8102BA51EF9494E8);
+    internal static readonly LazySchema _PostponeFireReadyTicksOffset = new(0x8102BA51EF9494E8);
     private GameTick_tImpl? _PostponeFireReadyTicksInstance;
 
     public GameTick_t PostponeFireReadyTicks
@@ -227,7 +227,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _PostponeFireReadyFracOffset = new(0x8102BA51DC2054DC);
+    internal static readonly LazySchema _PostponeFireReadyFracOffset = new(0x8102BA51DC2054DC);
 
     public ref float PostponeFireReadyFrac
     {
@@ -236,7 +236,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_PostponeFireReadyFracOffset.Value);
         }
     }
-    private static readonly LazySchema _InReloadOffset = new(0x8102BA51184F0553);
+    internal static readonly LazySchema _InReloadOffset = new(0x8102BA51184F0553);
 
     public ref bool InReload
     {
@@ -245,7 +245,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_InReloadOffset.Value);
         }
     }
-    private static readonly LazySchema _DeployTickOffset = new(0x8102BA51FB490B1F);
+    internal static readonly LazySchema _DeployTickOffset = new(0x8102BA51FB490B1F);
     private GameTick_tImpl? _DeployTickInstance;
 
     public GameTick_t DeployTick
@@ -257,7 +257,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _AttackHoldStartTimeOffset = new(0x8102BA51E641D7E7);
+    internal static readonly LazySchema _AttackHoldStartTimeOffset = new(0x8102BA51E641D7E7);
     private GameTime_tImpl? _AttackHoldStartTimeInstance;
 
     public GameTime_t AttackHoldStartTime
@@ -269,7 +269,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _DroppedAtTimeOffset = new(0x8102BA51C3A8936F);
+    internal static readonly LazySchema _DroppedAtTimeOffset = new(0x8102BA51C3A8936F);
     private GameTime_tImpl? _DroppedAtTimeInstance;
 
     public GameTime_t DroppedAtTime
@@ -281,7 +281,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _IsHauledBackOffset = new(0x8102BA51D8C240B9);
+    internal static readonly LazySchema _IsHauledBackOffset = new(0x8102BA51D8C240B9);
 
     public ref bool IsHauledBack
     {
@@ -290,7 +290,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_IsHauledBackOffset.Value);
         }
     }
-    private static readonly LazySchema _SilencerOnOffset = new(0x8102BA5168D3A353);
+    internal static readonly LazySchema _SilencerOnOffset = new(0x8102BA5168D3A353);
 
     public ref bool SilencerOn
     {
@@ -299,7 +299,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_SilencerOnOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeSilencerSwitchCompleteOffset = new(0x8102BA51DCB190FA);
+    internal static readonly LazySchema _TimeSilencerSwitchCompleteOffset = new(0x8102BA51DCB190FA);
     private GameTime_tImpl? _TimeSilencerSwitchCompleteInstance;
 
     public GameTime_t TimeSilencerSwitchComplete
@@ -311,7 +311,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _IsInStealthReloadOffset = new(0x8102BA519FDE3664);
+    internal static readonly LazySchema _IsInStealthReloadOffset = new(0x8102BA519FDE3664);
 
     public ref bool IsInStealthReload
     {
@@ -320,7 +320,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_IsInStealthReloadOffset.Value);
         }
     }
-    private static readonly LazySchema _InSilentReloadSectionOffset = new(0x8102BA511E973BF9);
+    internal static readonly LazySchema _InSilentReloadSectionOffset = new(0x8102BA511E973BF9);
 
     public ref bool InSilentReloadSection
     {
@@ -329,7 +329,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_InSilentReloadSectionOffset.Value);
         }
     }
-    private static readonly LazySchema _SilentReloadStatPendingOffset = new(0x8102BA5115203E2A);
+    internal static readonly LazySchema _SilentReloadStatPendingOffset = new(0x8102BA5115203E2A);
 
     public ref bool SilentReloadStatPending
     {
@@ -338,7 +338,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_SilentReloadStatPendingOffset.Value);
         }
     }
-    private static readonly LazySchema _StealthReloadHoldStartTimeOffset = new(0x8102BA51BC16125B);
+    internal static readonly LazySchema _StealthReloadHoldStartTimeOffset = new(0x8102BA51BC16125B);
     private GameTime_tImpl? _StealthReloadHoldStartTimeInstance;
 
     public GameTime_t StealthReloadHoldStartTime
@@ -350,7 +350,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _ReloadHeldSinceStartOffset = new(0x8102BA51CBA649D1);
+    internal static readonly LazySchema _ReloadHeldSinceStartOffset = new(0x8102BA51CBA649D1);
 
     public ref bool ReloadHeldSinceStart
     {
@@ -359,7 +359,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_ReloadHeldSinceStartOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponActionPlaybackRateOffset = new(0x8102BA5114C24AAE);
+    internal static readonly LazySchema _WeaponActionPlaybackRateOffset = new(0x8102BA5114C24AAE);
 
     public ref float WeaponActionPlaybackRate
     {
@@ -368,7 +368,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_WeaponActionPlaybackRateOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalTeamNumberOffset = new(0x8102BA515DB51597);
+    internal static readonly LazySchema _OriginalTeamNumberOffset = new(0x8102BA515DB51597);
 
     public ref int OriginalTeamNumber
     {
@@ -377,7 +377,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_OriginalTeamNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _MostRecentTeamNumberOffset = new(0x8102BA51D818821C);
+    internal static readonly LazySchema _MostRecentTeamNumberOffset = new(0x8102BA51D818821C);
 
     public ref int MostRecentTeamNumber
     {
@@ -386,7 +386,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_MostRecentTeamNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _DroppedNearBuyZoneOffset = new(0x8102BA511DC5989F);
+    internal static readonly LazySchema _DroppedNearBuyZoneOffset = new(0x8102BA511DC5989F);
 
     public ref bool DroppedNearBuyZone
     {
@@ -395,7 +395,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_DroppedNearBuyZoneOffset.Value);
         }
     }
-    private static readonly LazySchema _NextAttackRenderTimeOffsetOffset = new(0x8102BA518D5552CC);
+    internal static readonly LazySchema _NextAttackRenderTimeOffsetOffset = new(0x8102BA518D5552CC);
 
     public ref float NextAttackRenderTimeOffset
     {
@@ -404,7 +404,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_NextAttackRenderTimeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CanBePickedUpOffset = new(0x8102BA51BC5DCE9D);
+    internal static readonly LazySchema _CanBePickedUpOffset = new(0x8102BA51BC5DCE9D);
 
     public ref bool CanBePickedUp
     {
@@ -413,7 +413,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_CanBePickedUpOffset.Value);
         }
     }
-    private static readonly LazySchema _UseCanOverrideNextOwnerTouchTimeOffset = new(0x8102BA515AD674E8);
+    internal static readonly LazySchema _UseCanOverrideNextOwnerTouchTimeOffset = new(0x8102BA515AD674E8);
 
     public ref bool UseCanOverrideNextOwnerTouchTime
     {
@@ -422,7 +422,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_UseCanOverrideNextOwnerTouchTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _NextOwnerTouchTimeOffset = new(0x8102BA51FECB784F);
+    internal static readonly LazySchema _NextOwnerTouchTimeOffset = new(0x8102BA51FECB784F);
     private GameTime_tImpl? _NextOwnerTouchTimeInstance;
 
     public GameTime_t NextOwnerTouchTime
@@ -434,7 +434,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _NextPrevOwnerTouchTimeOffset = new(0x8102BA515C688482);
+    internal static readonly LazySchema _NextPrevOwnerTouchTimeOffset = new(0x8102BA515C688482);
     private GameTime_tImpl? _NextPrevOwnerTouchTimeInstance;
 
     public GameTime_t NextPrevOwnerTouchTime
@@ -446,7 +446,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _NextPrevOwnerUseTimeOffset = new(0x8102BA51C84F06AE);
+    internal static readonly LazySchema _NextPrevOwnerUseTimeOffset = new(0x8102BA51C84F06AE);
     private GameTime_tImpl? _NextPrevOwnerUseTimeInstance;
 
     public GameTime_t NextPrevOwnerUseTime
@@ -458,7 +458,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _PrevOwnerOffset = new(0x8102BA5133F3C84D);
+    internal static readonly LazySchema _PrevOwnerOffset = new(0x8102BA5133F3C84D);
 
     public ref CHandle<CCSPlayerPawn> PrevOwner
     {
@@ -467,7 +467,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_PrevOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _DropTickOffset = new(0x8102BA51B2FC22F5);
+    internal static readonly LazySchema _DropTickOffset = new(0x8102BA51B2FC22F5);
     private GameTick_tImpl? _DropTickInstance;
 
     public GameTick_t DropTick
@@ -479,7 +479,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _WasActiveWeaponWhenDroppedOffset = new(0x8102BA51E6BC2F96);
+    internal static readonly LazySchema _WasActiveWeaponWhenDroppedOffset = new(0x8102BA51E6BC2F96);
 
     public ref bool WasActiveWeaponWhenDropped
     {
@@ -488,7 +488,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_WasActiveWeaponWhenDroppedOffset.Value);
         }
     }
-    private static readonly LazySchema _DonatedOffset = new(0x8102BA516864DC4A);
+    internal static readonly LazySchema _DonatedOffset = new(0x8102BA516864DC4A);
 
     public ref bool Donated
     {
@@ -497,7 +497,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_DonatedOffset.Value);
         }
     }
-    private static readonly LazySchema _LastShotTimeOffset = new(0x8102BA517A37978C);
+    internal static readonly LazySchema _LastShotTimeOffset = new(0x8102BA517A37978C);
     private GameTime_tImpl? _LastShotTimeInstance;
 
     public GameTime_t LastShotTime
@@ -509,7 +509,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _WasOwnedByCTOffset = new(0x8102BA5102E58E01);
+    internal static readonly LazySchema _WasOwnedByCTOffset = new(0x8102BA5102E58E01);
 
     public ref bool WasOwnedByCT
     {
@@ -518,7 +518,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_WasOwnedByCTOffset.Value);
         }
     }
-    private static readonly LazySchema _WasOwnedByTerroristOffset = new(0x8102BA517A3CE544);
+    internal static readonly LazySchema _WasOwnedByTerroristOffset = new(0x8102BA517A3CE544);
 
     public ref bool WasOwnedByTerrorist
     {
@@ -527,7 +527,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<bool>(_WasOwnedByTerroristOffset.Value);
         }
     }
-    private static readonly LazySchema _NumRemoveUnownedWeaponThinkOffset = new(0x8102BA51F8C16A23);
+    internal static readonly LazySchema _NumRemoveUnownedWeaponThinkOffset = new(0x8102BA51F8C16A23);
 
     public ref int NumRemoveUnownedWeaponThink
     {
@@ -536,7 +536,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_NumRemoveUnownedWeaponThinkOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightControllerOffset = new(0x8102BA5189739F40);
+    internal static readonly LazySchema _IronSightControllerOffset = new(0x8102BA5189739F40);
     private CIronSightControllerImpl? _IronSightControllerInstance;
 
     public CIronSightController IronSightController
@@ -548,7 +548,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _IronSightModeOffset = new(0x8102BA51AAF66648);
+    internal static readonly LazySchema _IronSightModeOffset = new(0x8102BA51AAF66648);
 
     public ref int IronSightMode
     {
@@ -557,7 +557,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<int>(_IronSightModeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLOSTraceFailureTimeOffset = new(0x8102BA51EFA6E48B);
+    internal static readonly LazySchema _LastLOSTraceFailureTimeOffset = new(0x8102BA51EFA6E48B);
     private GameTime_tImpl? _LastLOSTraceFailureTimeInstance;
 
     public GameTime_t LastLOSTraceFailureTime
@@ -569,7 +569,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return instance;
         }
     }
-    private static readonly LazySchema _WatTickOffsetOffset = new(0x8102BA519F5B6237);
+    internal static readonly LazySchema _WatTickOffsetOffset = new(0x8102BA519F5B6237);
 
     public ref float WatTickOffset
     {
@@ -578,7 +578,7 @@ internal partial class CCSWeaponBaseImpl : CBasePlayerWeaponImpl, CCSWeaponBase
             return ref _Handle.AsRef<float>(_WatTickOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _LastShakeTimeOffset = new(0x8102BA517BD64C62);
+    internal static readonly LazySchema _LastShakeTimeOffset = new(0x8102BA517BD64C62);
     private GameTime_tImpl? _LastShakeTimeInstance;
 
     public GameTime_t LastShakeTime

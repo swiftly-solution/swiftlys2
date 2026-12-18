@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomVectorComponentImpl : CParticleFunctionIniti
 {
     public C_INIT_RandomVectorComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0xD6D670313B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0xD6D670313B1A5649);
 
     public ref float Min
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomVectorComponentImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0xD6D670312D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0xD6D670312D06B887);
 
     public ref float Max
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomVectorComponentImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xD6D67031E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xD6D67031E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -47,7 +47,7 @@ internal partial class C_INIT_RandomVectorComponentImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _ComponentOffset = new(0xD6D67031BFD0952C);
+    internal static readonly LazySchema _ComponentOffset = new(0xD6D67031BFD0952C);
 
     public ref int Component
     {

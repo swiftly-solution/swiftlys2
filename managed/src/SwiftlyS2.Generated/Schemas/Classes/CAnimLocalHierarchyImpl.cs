@@ -17,7 +17,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
 {
     public CAnimLocalHierarchyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneOffset = new(0x3D14C1ED515646C4);
+    internal static readonly LazySchema _BoneOffset = new(0x3D14C1ED515646C4);
 
     public ref CBufferString Bone
     {
@@ -26,7 +26,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
             return ref _Handle.AsRef<CBufferString>(_BoneOffset.Value);
         }
     }
-    private static readonly LazySchema _NewParentOffset = new(0x3D14C1ED40620004);
+    internal static readonly LazySchema _NewParentOffset = new(0x3D14C1ED40620004);
 
     public ref CBufferString NewParent
     {
@@ -35,7 +35,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
             return ref _Handle.AsRef<CBufferString>(_NewParentOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFrameOffset = new(0x3D14C1ED9134F088);
+    internal static readonly LazySchema _StartFrameOffset = new(0x3D14C1ED9134F088);
 
     public ref int StartFrame
     {
@@ -44,7 +44,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
             return ref _Handle.AsRef<int>(_StartFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakFrameOffset = new(0x3D14C1ED3BAFAFC7);
+    internal static readonly LazySchema _PeakFrameOffset = new(0x3D14C1ED3BAFAFC7);
 
     public ref int PeakFrame
     {
@@ -53,7 +53,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
             return ref _Handle.AsRef<int>(_PeakFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _TailFrameOffset = new(0x3D14C1ED3F824524);
+    internal static readonly LazySchema _TailFrameOffset = new(0x3D14C1ED3F824524);
 
     public ref int TailFrame
     {
@@ -62,7 +62,7 @@ internal partial class CAnimLocalHierarchyImpl : SchemaClass, CAnimLocalHierarch
             return ref _Handle.AsRef<int>(_TailFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFrameOffset = new(0x3D14C1EDEA91BD07);
+    internal static readonly LazySchema _EndFrameOffset = new(0x3D14C1EDEA91BD07);
 
     public ref int EndFrame
     {

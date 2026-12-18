@@ -17,7 +17,7 @@ internal partial class C_EntityFlameImpl : C_BaseEntityImpl, C_EntityFlame
 {
     public C_EntityFlameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntAttachedOffset = new(0x1A59DEA309F89DF0);
+    internal static readonly LazySchema _EntAttachedOffset = new(0x1A59DEA309F89DF0);
 
     public ref CHandle<C_BaseEntity> EntAttached
     {
@@ -26,7 +26,7 @@ internal partial class C_EntityFlameImpl : C_BaseEntityImpl, C_EntityFlame
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntAttachedOffset.Value);
         }
     }
-    private static readonly LazySchema _OldAttachedOffset = new(0x1A59DEA39948EDC4);
+    internal static readonly LazySchema _OldAttachedOffset = new(0x1A59DEA39948EDC4);
 
     public ref CHandle<C_BaseEntity> OldAttached
     {
@@ -35,7 +35,7 @@ internal partial class C_EntityFlameImpl : C_BaseEntityImpl, C_EntityFlame
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_OldAttachedOffset.Value);
         }
     }
-    private static readonly LazySchema _CheapEffectOffset = new(0x1A59DEA3DF421B51);
+    internal static readonly LazySchema _CheapEffectOffset = new(0x1A59DEA3DF421B51);
 
     public ref bool CheapEffect
     {

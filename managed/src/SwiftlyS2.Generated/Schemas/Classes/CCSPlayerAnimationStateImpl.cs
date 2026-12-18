@@ -17,7 +17,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
 {
     public CCSPlayerAnimationStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentMoveTypeOffset = new(0x61E9023E76DDFB0F);
+    internal static readonly LazySchema _CurrentMoveTypeOffset = new(0x61E9023E76DDFB0F);
 
     public ref CCSPlayerAnimationState__MoveType_t CurrentMoveType
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<CCSPlayerAnimationState__MoveType_t>(_CurrentMoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundMoveStateOffset = new(0x61E9023EB6FF548C);
+    internal static readonly LazySchema _GroundMoveStateOffset = new(0x61E9023EB6FF548C);
 
     public ref CCSPlayerAnimationState__GroundMoveState_t GroundMoveState
     {
@@ -35,7 +35,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<CCSPlayerAnimationState__GroundMoveState_t>(_GroundMoveStateOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundActionDirectionOffset = new(0x61E9023E3B647D35);
+    internal static readonly LazySchema _GroundActionDirectionOffset = new(0x61E9023E3B647D35);
 
     public ref CCSPlayerAnimationState__Direction_t GroundActionDirection
     {
@@ -44,7 +44,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<CCSPlayerAnimationState__Direction_t>(_GroundActionDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _AirActionOffset = new(0x61E9023EF817B6CD);
+    internal static readonly LazySchema _AirActionOffset = new(0x61E9023EF817B6CD);
 
     public ref CCSPlayerAnimationState__AirAction_t AirAction
     {
@@ -53,7 +53,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<CCSPlayerAnimationState__AirAction_t>(_AirActionOffset.Value);
         }
     }
-    private static readonly LazySchema _WasOnGroundLastUpdateOffset = new(0x61E9023E39366DD5);
+    internal static readonly LazySchema _WasOnGroundLastUpdateOffset = new(0x61E9023E39366DD5);
 
     public ref bool WasOnGroundLastUpdate
     {
@@ -62,7 +62,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<bool>(_WasOnGroundLastUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _WasStationaryLastUpdateOffset = new(0x61E9023E201635BD);
+    internal static readonly LazySchema _WasStationaryLastUpdateOffset = new(0x61E9023E201635BD);
 
     public ref bool WasStationaryLastUpdate
     {
@@ -71,7 +71,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<bool>(_WasStationaryLastUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionStartTickOffset = new(0x61E9023E5731D994);
+    internal static readonly LazySchema _ActionStartTickOffset = new(0x61E9023E5731D994);
     private GameTick_tImpl? _ActionStartTickInstance;
 
     public GameTick_t ActionStartTick
@@ -83,7 +83,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return instance;
         }
     }
-    private static readonly LazySchema _StaticAimTimerStartTickOffset = new(0x61E9023EE8A0C512);
+    internal static readonly LazySchema _StaticAimTimerStartTickOffset = new(0x61E9023EE8A0C512);
     private GameTick_tImpl? _StaticAimTimerStartTickInstance;
 
     public GameTick_t StaticAimTimerStartTick
@@ -95,7 +95,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return instance;
         }
     }
-    private static readonly LazySchema _PlantAndTurnStartTickOffset = new(0x61E9023E9CE2D259);
+    internal static readonly LazySchema _PlantAndTurnStartTickOffset = new(0x61E9023E9CE2D259);
     private GameTick_tImpl? _PlantAndTurnStartTickInstance;
 
     public GameTick_t PlantAndTurnStartTick
@@ -107,7 +107,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return instance;
         }
     }
-    private static readonly LazySchema _TurnOnSpotAngleOffset = new(0x61E9023E0D6A5870);
+    internal static readonly LazySchema _TurnOnSpotAngleOffset = new(0x61E9023E0D6A5870);
 
     public ref float TurnOnSpotAngle
     {
@@ -116,7 +116,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_TurnOnSpotAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousAimYawOffset = new(0x61E9023E39949B92);
+    internal static readonly LazySchema _PreviousAimYawOffset = new(0x61E9023E39949B92);
 
     public ref float PreviousAimYaw
     {
@@ -125,7 +125,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_PreviousAimYawOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousHorizontalSpeedOffset = new(0x61E9023E325DC7A1);
+    internal static readonly LazySchema _PreviousHorizontalSpeedOffset = new(0x61E9023E325DC7A1);
 
     public ref float PreviousHorizontalSpeed
     {
@@ -134,7 +134,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_PreviousHorizontalSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FootIKOffsetLeftOffset = new(0x61E9023E2DA99E11);
+    internal static readonly LazySchema _FootIKOffsetLeftOffset = new(0x61E9023E2DA99E11);
 
     public ref float FootIKOffsetLeft
     {
@@ -143,7 +143,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_FootIKOffsetLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _FootIKOffsetRightOffset = new(0x61E9023E0491FB32);
+    internal static readonly LazySchema _FootIKOffsetRightOffset = new(0x61E9023E0491FB32);
 
     public ref float FootIKOffsetRight
     {
@@ -152,7 +152,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_FootIKOffsetRightOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponDropPercentageDueToMovementOffset = new(0x61E9023EBA897F70);
+    internal static readonly LazySchema _WeaponDropPercentageDueToMovementOffset = new(0x61E9023EBA897F70);
 
     public ref float WeaponDropPercentageDueToMovement
     {
@@ -161,7 +161,7 @@ internal partial class CCSPlayerAnimationStateImpl : SchemaClass, CCSPlayerAnima
             return ref _Handle.AsRef<float>(_WeaponDropPercentageDueToMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponDropSmoothDampVelocityOffset = new(0x61E9023E0C495F91);
+    internal static readonly LazySchema _WeaponDropSmoothDampVelocityOffset = new(0x61E9023E0C495F91);
 
     public ref float WeaponDropSmoothDampVelocity
     {

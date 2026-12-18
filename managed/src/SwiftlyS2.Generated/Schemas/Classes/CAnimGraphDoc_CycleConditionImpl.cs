@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
 {
     public CAnimGraphDoc_CycleConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparisonOpOffset = new(0x87696121BC2AB253);
+    internal static readonly LazySchema _ComparisonOpOffset = new(0x87696121BC2AB253);
 
     public ref Comparison_t ComparisonOp
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
             return ref _Handle.AsRef<Comparison_t>(_ComparisonOpOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonStringOffset = new(0x876961210AAA1B85);
+    internal static readonly LazySchema _ComparisonStringOffset = new(0x876961210AAA1B85);
 
     public string ComparisonString
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
             Schema.SetCUtlString(_Handle, _ComparisonStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ComparisonValueOffset = new(0x87696121E8EEEB1D);
+    internal static readonly LazySchema _ComparisonValueOffset = new(0x87696121E8EEEB1D);
 
     public ref float ComparisonValue
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
             return ref _Handle.AsRef<float>(_ComparisonValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonValueTypeOffset = new(0x876961216AA52395);
+    internal static readonly LazySchema _ComparisonValueTypeOffset = new(0x876961216AA52395);
 
     public ref ComparisonValueType ComparisonValueType
     {
@@ -57,7 +57,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
             return ref _Handle.AsRef<ComparisonValueType>(_ComparisonValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonParamNameOffset = new(0x876961218C840EE6);
+    internal static readonly LazySchema _ComparisonParamNameOffset = new(0x876961218C840EE6);
 
     public string ComparisonParamName
     {
@@ -70,7 +70,7 @@ internal partial class CAnimGraphDoc_CycleConditionImpl : CAnimGraphDoc_Conditio
             Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ComparisonParamIDOffset = new(0x87696121727BE180);
+    internal static readonly LazySchema _ComparisonParamIDOffset = new(0x87696121727BE180);
     private AnimParamIDImpl? _ComparisonParamIDInstance;
 
     public AnimParamID ComparisonParamID

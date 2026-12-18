@@ -17,7 +17,7 @@ internal partial class CScriptNavBlockerImpl : CFuncNavBlockerImpl, CScriptNavBl
 {
     public CScriptNavBlockerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExtentOffset = new(0x50903EB87AB1ED15);
+    internal static readonly LazySchema _ExtentOffset = new(0x50903EB87AB1ED15);
 
     public ref Vector Extent
     {

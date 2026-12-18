@@ -17,7 +17,7 @@ internal partial class CTonemapTriggerImpl : CBaseTriggerImpl, CTonemapTrigger
 {
     public CTonemapTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TonemapControllerNameOffset = new(0x82562698C641A282);
+    internal static readonly LazySchema _TonemapControllerNameOffset = new(0x82562698C641A282);
 
     public string TonemapControllerName
     {
@@ -30,7 +30,7 @@ internal partial class CTonemapTriggerImpl : CBaseTriggerImpl, CTonemapTrigger
             Schema.SetString(_Handle, _TonemapControllerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TonemapControllerOffset = new(0x82562698F5E1A34F);
+    internal static readonly LazySchema _TonemapControllerOffset = new(0x82562698F5E1A34F);
 
     public ref CHandle<CEntityInstance> TonemapController
     {

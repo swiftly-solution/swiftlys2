@@ -17,7 +17,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_MoveToHitboxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelInputOffset = new(0x4ACEA8FFEB74120E);
+    internal static readonly LazySchema _ModelInputOffset = new(0x4ACEA8FFEB74120E);
     private CParticleModelInputImpl? _ModelInputInstance;
 
     public CParticleModelInput ModelInput
@@ -29,7 +29,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x4ACEA8FF3A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0x4ACEA8FF3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -41,7 +41,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _LifeTimeLerpStartOffset = new(0x4ACEA8FFB9B0BE37);
+    internal static readonly LazySchema _LifeTimeLerpStartOffset = new(0x4ACEA8FFB9B0BE37);
 
     public ref float LifeTimeLerpStart
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_LifeTimeLerpStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeTimeLerpEndOffset = new(0x4ACEA8FF3BE2C292);
+    internal static readonly LazySchema _LifeTimeLerpEndOffset = new(0x4ACEA8FF3BE2C292);
 
     public ref float LifeTimeLerpEnd
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_LifeTimeLerpEndOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0x4ACEA8FF46CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0x4ACEA8FF46CED122);
 
     public ref float PrevPosScale
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x4ACEA8FF6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x4ACEA8FF6A21BB0E);
 
     public string HitboxSetName
     {
@@ -81,7 +81,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0x4ACEA8FF10D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0x4ACEA8FF10D1938B);
 
     public ref bool UseBones
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpTypeOffset = new(0x4ACEA8FF74114DCC);
+    internal static readonly LazySchema _LerpTypeOffset = new(0x4ACEA8FF74114DCC);
 
     public ref HitboxLerpType_t LerpType
     {
@@ -99,7 +99,7 @@ internal partial class C_OP_MoveToHitboxImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<HitboxLerpType_t>(_LerpTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x4ACEA8FFCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x4ACEA8FFCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation

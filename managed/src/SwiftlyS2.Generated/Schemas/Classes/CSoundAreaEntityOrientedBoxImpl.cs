@@ -17,7 +17,7 @@ internal partial class CSoundAreaEntityOrientedBoxImpl : CSoundAreaEntityBaseImp
 {
     public CSoundAreaEntityOrientedBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x5D327060F4B0AA63);
+    internal static readonly LazySchema _MinOffset = new(0x5D327060F4B0AA63);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class CSoundAreaEntityOrientedBoxImpl : CSoundAreaEntityBaseImp
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x5D327060EAC4225D);
+    internal static readonly LazySchema _MaxOffset = new(0x5D327060EAC4225D);
 
     public ref Vector Max
     {

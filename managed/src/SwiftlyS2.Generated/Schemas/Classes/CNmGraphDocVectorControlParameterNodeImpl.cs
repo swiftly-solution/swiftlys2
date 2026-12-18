@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVectorControlParameterNodeImpl : CNmGraphDocCo
 {
     public CNmGraphDocVectorControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewStartValueOffset = new(0x964E863A841402);
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0x964E863A841402);
 
     public ref Vector PreviewStartValue
     {

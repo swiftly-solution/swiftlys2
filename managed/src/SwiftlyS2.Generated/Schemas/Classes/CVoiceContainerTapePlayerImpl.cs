@@ -17,7 +17,7 @@ internal partial class CVoiceContainerTapePlayerImpl : CVoiceContainerAsyncGener
 {
     public CVoiceContainerTapePlayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShouldWraparoundOffset = new(0x47089DCA5F9E45A3);
+    internal static readonly LazySchema _ShouldWraparoundOffset = new(0x47089DCA5F9E45A3);
 
     public ref bool ShouldWraparound
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerTapePlayerImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<bool>(_ShouldWraparoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceAudioOffset = new(0x47089DCAE5E00DE2);
+    internal static readonly LazySchema _SourceAudioOffset = new(0x47089DCAE5E00DE2);
 
     public ref CStrongHandle<InfoForResourceTypeCVoiceContainerBase> SourceAudio
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerTapePlayerImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SourceAudioOffset.Value);
         }
     }
-    private static readonly LazySchema _TapeSpeedAttackTimeOffset = new(0x47089DCA795068DF);
+    internal static readonly LazySchema _TapeSpeedAttackTimeOffset = new(0x47089DCA795068DF);
 
     public ref float TapeSpeedAttackTime
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerTapePlayerImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<float>(_TapeSpeedAttackTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TapeSpeedReleaseTimeOffset = new(0x47089DCA2B3533C2);
+    internal static readonly LazySchema _TapeSpeedReleaseTimeOffset = new(0x47089DCA2B3533C2);
 
     public ref float TapeSpeedReleaseTime
     {

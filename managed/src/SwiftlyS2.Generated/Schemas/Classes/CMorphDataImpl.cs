@@ -17,7 +17,7 @@ internal partial class CMorphDataImpl : SchemaClass, CMorphData
 {
     public CMorphDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x603F8C4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x603F8C4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CMorphDataImpl : SchemaClass, CMorphData
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MorphRectDatasOffset = new(0x603F8CB92C9674);
+    internal static readonly LazySchema _MorphRectDatasOffset = new(0x603F8CB92C9674);
 
     public ref CUtlVector<CMorphRectData> MorphRectDatas
     {

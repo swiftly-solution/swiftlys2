@@ -17,7 +17,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
 {
     public C_OP_NoiseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x1F035961E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x1F035961E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x1F0359615F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x1F0359615F8D7716);
 
     public ref float OutputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x1F03596151A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x1F03596151A0E8C4);
 
     public ref float OutputMax
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _Fl4NoiseScaleOffset = new(0x1F035961F340DAD9);
+    internal static readonly LazySchema _Fl4NoiseScaleOffset = new(0x1F035961F340DAD9);
 
     public ref float Fl4NoiseScale
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
             return ref _Handle.AsRef<float>(_Fl4NoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveOffset = new(0x1F0359610FA86105);
+    internal static readonly LazySchema _AdditiveOffset = new(0x1F0359610FA86105);
 
     public ref bool Additive
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_NoiseImpl : CParticleFunctionOperatorImpl, C_OP_Nois
             return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAnimationTimeScaleOffset = new(0x1F035961504CBE30);
+    internal static readonly LazySchema _NoiseAnimationTimeScaleOffset = new(0x1F035961504CBE30);
 
     public ref float NoiseAnimationTimeScale
     {

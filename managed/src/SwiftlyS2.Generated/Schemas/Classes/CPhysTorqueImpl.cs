@@ -17,7 +17,7 @@ internal partial class CPhysTorqueImpl : CPhysForceImpl, CPhysTorque
 {
     public CPhysTorqueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AxisOffset = new(0x6EADFD042B06DE94);
+    internal static readonly LazySchema _AxisOffset = new(0x6EADFD042B06DE94);
 
     public ref Vector Axis
     {

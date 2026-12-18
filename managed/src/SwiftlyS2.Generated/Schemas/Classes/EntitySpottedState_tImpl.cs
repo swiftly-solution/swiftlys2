@@ -17,7 +17,7 @@ internal partial class EntitySpottedState_tImpl : SchemaClass, EntitySpottedStat
 {
     public EntitySpottedState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpottedOffset = new(0x6E33B0176DE4F1CA);
+    internal static readonly LazySchema _SpottedOffset = new(0x6E33B0176DE4F1CA);
 
     public ref bool Spotted
     {
@@ -26,14 +26,14 @@ internal partial class EntitySpottedState_tImpl : SchemaClass, EntitySpottedStat
             return ref _Handle.AsRef<bool>(_SpottedOffset.Value);
         }
     }
-    private static readonly LazySchema _SpottedByMaskOffset = new(0x6E33B0170BD77207);
+    internal static readonly LazySchema _SpottedByMaskOffset = new(0x6E33B0170BD77207);
     private SchemaFixedArray<uint>? _SpottedByMaskInstance;
 
     public ISchemaFixedArray<uint> SpottedByMask
     {
         get
         {
-            var instance = _SpottedByMaskInstance ??= new SchemaFixedArray<uint>(0, 0x6E33B0170BD77207, 2, 4, 4);
+            var instance = _SpottedByMaskInstance ??= new SchemaFixedArray<uint>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _SpottedByMaskOffset.Value);
             return instance;
         }

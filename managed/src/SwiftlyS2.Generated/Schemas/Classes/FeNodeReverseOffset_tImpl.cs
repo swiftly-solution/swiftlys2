@@ -17,7 +17,7 @@ internal partial class FeNodeReverseOffset_tImpl : SchemaClass, FeNodeReverseOff
 {
     public FeNodeReverseOffset_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0xA3D68D6AB2913856);
+    internal static readonly LazySchema _OffsetOffset = new(0xA3D68D6AB2913856);
 
     public ref Vector Offset
     {
@@ -26,7 +26,7 @@ internal partial class FeNodeReverseOffset_tImpl : SchemaClass, FeNodeReverseOff
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneCtrlOffset = new(0xA3D68D6AE9730872);
+    internal static readonly LazySchema _BoneCtrlOffset = new(0xA3D68D6AE9730872);
 
     public ref ushort BoneCtrl
     {
@@ -35,7 +35,7 @@ internal partial class FeNodeReverseOffset_tImpl : SchemaClass, FeNodeReverseOff
             return ref _Handle.AsRef<ushort>(_BoneCtrlOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetNodeOffset = new(0xA3D68D6A817BD540);
+    internal static readonly LazySchema _TargetNodeOffset = new(0xA3D68D6A817BD540);
 
     public ref ushort TargetNode
     {

@@ -17,7 +17,7 @@ internal partial class thinkfunc_tImpl : SchemaClass, thinkfunc_t
 {
     public thinkfunc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ThinkOffset = new(0x8ED693FABF50ED7B);
+    internal static readonly LazySchema _ThinkOffset = new(0x8ED693FABF50ED7B);
     private SchemaUntypedField? _ThinkInstance;
 
     public SchemaUntypedField Think
@@ -29,7 +29,7 @@ internal partial class thinkfunc_tImpl : SchemaClass, thinkfunc_t
             return instance;
         }
     }
-    private static readonly LazySchema _FnOffset = new(0x8ED693FAD922E237);
+    internal static readonly LazySchema _FnOffset = new(0x8ED693FAD922E237);
 
     public ref HSCRIPTHandler Fn
     {
@@ -38,7 +38,7 @@ internal partial class thinkfunc_tImpl : SchemaClass, thinkfunc_t
             return ref _Handle.AsRef<HSCRIPTHandler>(_FnOffset.Value);
         }
     }
-    private static readonly LazySchema _ContextOffset = new(0x8ED693FAB16905F8);
+    internal static readonly LazySchema _ContextOffset = new(0x8ED693FAB16905F8);
 
     public ref CUtlStringToken Context
     {
@@ -47,7 +47,7 @@ internal partial class thinkfunc_tImpl : SchemaClass, thinkfunc_t
             return ref _Handle.AsRef<CUtlStringToken>(_ContextOffset.Value);
         }
     }
-    private static readonly LazySchema _NextThinkTickOffset = new(0x8ED693FAB7CEF021);
+    internal static readonly LazySchema _NextThinkTickOffset = new(0x8ED693FAB7CEF021);
     private GameTick_tImpl? _NextThinkTickInstance;
 
     public GameTick_t NextThinkTick
@@ -59,7 +59,7 @@ internal partial class thinkfunc_tImpl : SchemaClass, thinkfunc_t
             return instance;
         }
     }
-    private static readonly LazySchema _LastThinkTickOffset = new(0x8ED693FACE8FE7F2);
+    internal static readonly LazySchema _LastThinkTickOffset = new(0x8ED693FACE8FE7F2);
     private GameTick_tImpl? _LastThinkTickInstance;
 
     public GameTick_t LastThinkTick

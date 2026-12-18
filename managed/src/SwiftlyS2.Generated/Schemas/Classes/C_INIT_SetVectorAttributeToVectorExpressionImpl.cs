@@ -17,7 +17,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
 {
     public C_INIT_SetVectorAttributeToVectorExpressionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionOffset = new(0x71A0FB13160B2427);
+    internal static readonly LazySchema _ExpressionOffset = new(0x71A0FB13160B2427);
 
     public ref VectorExpressionType_t Expression
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return ref _Handle.AsRef<VectorExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static readonly LazySchema _Input1Offset = new(0x71A0FB13E17F27DA);
+    internal static readonly LazySchema _Input1Offset = new(0x71A0FB13E17F27DA);
     private CPerParticleVecInputImpl? _Input1Instance;
 
     public CPerParticleVecInput Input1
@@ -38,7 +38,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _Input2Offset = new(0x71A0FB13E07F2647);
+    internal static readonly LazySchema _Input2Offset = new(0x71A0FB13E07F2647);
     private CPerParticleVecInputImpl? _Input2Instance;
 
     public CPerParticleVecInput Input2
@@ -50,7 +50,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _LerpOffset = new(0x71A0FB13622FAB06);
+    internal static readonly LazySchema _LerpOffset = new(0x71A0FB13622FAB06);
     private CPerParticleFloatInputImpl? _LerpInstance;
 
     public CPerParticleFloatInput Lerp
@@ -62,7 +62,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x71A0FB13324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x71A0FB13324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -74,7 +74,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x71A0FB13FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x71A0FB13FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -83,7 +83,7 @@ internal partial class C_INIT_SetVectorAttributeToVectorExpressionImpl : CPartic
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizedOutputOffset = new(0x71A0FB130AA98C55);
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x71A0FB130AA98C55);
 
     public ref bool NormalizedOutput
     {

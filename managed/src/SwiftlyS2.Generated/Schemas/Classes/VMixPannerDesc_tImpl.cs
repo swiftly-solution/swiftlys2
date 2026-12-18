@@ -17,7 +17,7 @@ internal partial class VMixPannerDesc_tImpl : SchemaClass, VMixPannerDesc_t
 {
     public VMixPannerDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x13827FF70F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x13827FF70F04B4ED);
 
     public ref VMixPannerType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class VMixPannerDesc_tImpl : SchemaClass, VMixPannerDesc_t
             return ref _Handle.AsRef<VMixPannerType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrengthOffset = new(0x13827FF78F67AF1A);
+    internal static readonly LazySchema _StrengthOffset = new(0x13827FF78F67AF1A);
 
     public ref float Strength
     {

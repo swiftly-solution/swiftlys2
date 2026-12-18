@@ -17,7 +17,7 @@ internal partial class CPathSimpleImpl : CBaseEntityImpl, CPathSimple
 {
     public CPathSimpleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPathQueryComponentOffset = new(0x10936CB34513F542);
+    internal static readonly LazySchema _CPathQueryComponentOffset = new(0x10936CB34513F542);
     private CPathQueryComponentImpl? _CPathQueryComponentInstance;
 
     public CPathQueryComponent CPathQueryComponent
@@ -29,7 +29,7 @@ internal partial class CPathSimpleImpl : CBaseEntityImpl, CPathSimple
             return instance;
         }
     }
-    private static readonly LazySchema _PathStringOffset = new(0x10936CB36EC51AA7);
+    internal static readonly LazySchema _PathStringOffset = new(0x10936CB36EC51AA7);
 
     public string PathString
     {
@@ -42,7 +42,7 @@ internal partial class CPathSimpleImpl : CBaseEntityImpl, CPathSimple
             Schema.SetCUtlString(_Handle, _PathStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ClosedLoopOffset = new(0x10936CB37C20D1AB);
+    internal static readonly LazySchema _ClosedLoopOffset = new(0x10936CB37C20D1AB);
 
     public ref bool ClosedLoop
     {

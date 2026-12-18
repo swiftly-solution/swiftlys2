@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTransitionConduitNodeImpl : CNmGraphDocStateMa
 {
     public CNmGraphDocTransitionConduitNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartStateIDOffset = new(0x583F0684FC94E26D);
+    internal static readonly LazySchema _StartStateIDOffset = new(0x583F0684FC94E26D);
     private SchemaUntypedField? _StartStateIDInstance;
 
     public SchemaUntypedField StartStateID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocTransitionConduitNodeImpl : CNmGraphDocStateMa
             return instance;
         }
     }
-    private static readonly LazySchema _EndStateIDOffset = new(0x583F068419404852);
+    internal static readonly LazySchema _EndStateIDOffset = new(0x583F068419404852);
     private SchemaUntypedField? _EndStateIDInstance;
 
     public SchemaUntypedField EndStateID

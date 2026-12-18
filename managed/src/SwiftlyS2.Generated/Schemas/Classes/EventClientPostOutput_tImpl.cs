@@ -17,7 +17,7 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
 {
     public EventClientPostOutput_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x98578A18F928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x98578A18F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
             return instance;
         }
     }
-    private static readonly LazySchema _RenderTimeOffset = new(0x98578A183C2AE65A);
+    internal static readonly LazySchema _RenderTimeOffset = new(0x98578A183C2AE65A);
 
     public ref double RenderTime
     {
@@ -38,7 +38,7 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
             return ref _Handle.AsRef<double>(_RenderTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeOffset = new(0x98578A18F2FB2D81);
+    internal static readonly LazySchema _RenderFrameTimeOffset = new(0x98578A18F2FB2D81);
 
     public ref float RenderFrameTime
     {
@@ -47,7 +47,7 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
             return ref _Handle.AsRef<float>(_RenderFrameTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x98578A18735692FF);
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x98578A18735692FF);
 
     public ref float RenderFrameTimeUnbounded
     {
@@ -56,7 +56,7 @@ internal partial class EventClientPostOutput_tImpl : SchemaClass, EventClientPos
             return ref _Handle.AsRef<float>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderOnlyOffset = new(0x98578A18E274559F);
+    internal static readonly LazySchema _RenderOnlyOffset = new(0x98578A18E274559F);
 
     public ref bool RenderOnly
     {

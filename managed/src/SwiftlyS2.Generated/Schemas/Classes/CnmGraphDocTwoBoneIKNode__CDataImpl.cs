@@ -17,7 +17,7 @@ internal partial class CnmGraphDocTwoBoneIKNode__CDataImpl : CNmGraphDocVariatio
 {
     public CnmGraphDocTwoBoneIKNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectorBoneNameOffset = new(0xBC56ECC0507D3A80);
+    internal static readonly LazySchema _EffectorBoneNameOffset = new(0xBC56ECC0507D3A80);
 
     public string EffectorBoneName
     {
@@ -30,7 +30,7 @@ internal partial class CnmGraphDocTwoBoneIKNode__CDataImpl : CNmGraphDocVariatio
             Schema.SetCUtlString(_Handle, _EffectorBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xBC56ECC06D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xBC56ECC06D3A08FC);
 
     public ref float BlendTimeSeconds
     {

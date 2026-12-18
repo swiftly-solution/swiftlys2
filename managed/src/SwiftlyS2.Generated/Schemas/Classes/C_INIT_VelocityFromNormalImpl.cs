@@ -17,7 +17,7 @@ internal partial class C_INIT_VelocityFromNormalImpl : CParticleFunctionInitiali
 {
     public C_INIT_VelocityFromNormalImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedMinOffset = new(0x33D27066B989E1F8);
+    internal static readonly LazySchema _SpeedMinOffset = new(0x33D27066B989E1F8);
 
     public ref float SpeedMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_VelocityFromNormalImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<float>(_SpeedMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedMaxOffset = new(0x33D27066CF9D8C52);
+    internal static readonly LazySchema _SpeedMaxOffset = new(0x33D27066CF9D8C52);
 
     public ref float SpeedMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_VelocityFromNormalImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<float>(_SpeedMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreDtOffset = new(0x33D27066330C0603);
+    internal static readonly LazySchema _IgnoreDtOffset = new(0x33D27066330C0603);
 
     public ref bool IgnoreDt
     {

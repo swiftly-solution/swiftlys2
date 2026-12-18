@@ -17,7 +17,7 @@ internal partial class CEnvEntityIgniterImpl : CBaseEntityImpl, CEnvEntityIgnite
 {
     public CEnvEntityIgniterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LifetimeOffset = new(0xF8FFE95A39B35564);
+    internal static readonly LazySchema _LifetimeOffset = new(0xF8FFE95A39B35564);
 
     public ref float Lifetime
     {

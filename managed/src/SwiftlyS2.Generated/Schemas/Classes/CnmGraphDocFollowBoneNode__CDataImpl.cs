@@ -17,7 +17,7 @@ internal partial class CnmGraphDocFollowBoneNode__CDataImpl : CNmGraphDocVariati
 {
     public CnmGraphDocFollowBoneNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x9CBF9C7BFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x9CBF9C7BFDEE0E0C);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class CnmGraphDocFollowBoneNode__CDataImpl : CNmGraphDocVariati
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FollowTargetBoneNameOffset = new(0x9CBF9C7BE25E20D0);
+    internal static readonly LazySchema _FollowTargetBoneNameOffset = new(0x9CBF9C7BE25E20D0);
 
     public string FollowTargetBoneName
     {

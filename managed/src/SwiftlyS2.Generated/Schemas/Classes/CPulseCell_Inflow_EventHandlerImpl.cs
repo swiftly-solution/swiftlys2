@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_EventHandlerImpl : CPulseCell_Inflow_Ba
 {
     public CPulseCell_Inflow_EventHandlerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventNameOffset = new(0x9BAF9AD81DFEB13C);
+    internal static readonly LazySchema _EventNameOffset = new(0x9BAF9AD81DFEB13C);
     private SchemaUntypedField? _EventNameInstance;
 
     public SchemaUntypedField EventName

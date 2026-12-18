@@ -12,7 +12,7 @@ internal class SchemaFixedArray<T> : SchemaField, ISchemaFixedArray<T> where T :
 
   public int ElementSize { get; set; }
 
-  public SchemaFixedArray(nint handle, ulong hash, int elementCount, int elementSize, int elementAlignment) : base(handle, hash) {
+  public SchemaFixedArray(nint handle, int elementCount, int elementSize, int elementAlignment) : base(handle) {
   
     ElementAlignment = elementAlignment;
     ElementCount = elementCount;

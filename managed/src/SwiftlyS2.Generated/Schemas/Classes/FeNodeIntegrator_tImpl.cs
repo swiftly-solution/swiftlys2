@@ -17,7 +17,7 @@ internal partial class FeNodeIntegrator_tImpl : SchemaClass, FeNodeIntegrator_t
 {
     public FeNodeIntegrator_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PointDampingOffset = new(0x64217E4215738003);
+    internal static readonly LazySchema _PointDampingOffset = new(0x64217E4215738003);
 
     public ref float PointDamping
     {
@@ -26,7 +26,7 @@ internal partial class FeNodeIntegrator_tImpl : SchemaClass, FeNodeIntegrator_t
             return ref _Handle.AsRef<float>(_PointDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationForceAttractionOffset = new(0x64217E423D09A7B3);
+    internal static readonly LazySchema _AnimationForceAttractionOffset = new(0x64217E423D09A7B3);
 
     public ref float AnimationForceAttraction
     {
@@ -35,7 +35,7 @@ internal partial class FeNodeIntegrator_tImpl : SchemaClass, FeNodeIntegrator_t
             return ref _Handle.AsRef<float>(_AnimationForceAttractionOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationVertexAttractionOffset = new(0x64217E424E9EA4DC);
+    internal static readonly LazySchema _AnimationVertexAttractionOffset = new(0x64217E424E9EA4DC);
 
     public ref float AnimationVertexAttraction
     {
@@ -44,7 +44,7 @@ internal partial class FeNodeIntegrator_tImpl : SchemaClass, FeNodeIntegrator_t
             return ref _Handle.AsRef<float>(_AnimationVertexAttractionOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityOffset = new(0x64217E4289B3B847);
+    internal static readonly LazySchema _GravityOffset = new(0x64217E4289B3B847);
 
     public ref float Gravity
     {

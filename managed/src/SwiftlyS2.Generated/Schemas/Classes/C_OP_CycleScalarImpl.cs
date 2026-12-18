@@ -17,7 +17,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_CycleScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DestFieldOffset = new(0x8E3188612E3589F3);
+    internal static readonly LazySchema _DestFieldOffset = new(0x8E3188612E3589F3);
     private ParticleAttributeIndex_tImpl? _DestFieldInstance;
 
     public ParticleAttributeIndex_t DestField
@@ -29,7 +29,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _StartValueOffset = new(0x8E31886151C82C2A);
+    internal static readonly LazySchema _StartValueOffset = new(0x8E31886151C82C2A);
 
     public ref float StartValue
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_StartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EndValueOffset = new(0x8E3188616EDBBCD5);
+    internal static readonly LazySchema _EndValueOffset = new(0x8E3188616EDBBCD5);
 
     public ref float EndValue
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_EndValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleTimeOffset = new(0x8E3188619EE036CE);
+    internal static readonly LazySchema _CycleTimeOffset = new(0x8E3188619EE036CE);
 
     public ref float CycleTime
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_CycleTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DoNotRepeatCycleOffset = new(0x8E318861B2E181D4);
+    internal static readonly LazySchema _DoNotRepeatCycleOffset = new(0x8E318861B2E181D4);
 
     public ref bool DoNotRepeatCycle
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<bool>(_DoNotRepeatCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _SynchronizeParticlesOffset = new(0x8E31886132C4244C);
+    internal static readonly LazySchema _SynchronizeParticlesOffset = new(0x8E31886132C4244C);
 
     public ref bool SynchronizeParticles
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<bool>(_SynchronizeParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _CPScaleOffset = new(0x8E318861048A0408);
+    internal static readonly LazySchema _CPScaleOffset = new(0x8E318861048A0408);
 
     public ref int CPScale
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<int>(_CPScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CPFieldMinOffset = new(0x8E3188613B60DFC2);
+    internal static readonly LazySchema _CPFieldMinOffset = new(0x8E3188613B60DFC2);
 
     public ref int CPFieldMin
     {
@@ -92,7 +92,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<int>(_CPFieldMinOffset.Value);
         }
     }
-    private static readonly LazySchema _CPFieldMaxOffset = new(0x8E318861254D3568);
+    internal static readonly LazySchema _CPFieldMaxOffset = new(0x8E318861254D3568);
 
     public ref int CPFieldMax
     {
@@ -101,7 +101,7 @@ internal partial class C_OP_CycleScalarImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<int>(_CPFieldMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x8E318861FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x8E318861FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

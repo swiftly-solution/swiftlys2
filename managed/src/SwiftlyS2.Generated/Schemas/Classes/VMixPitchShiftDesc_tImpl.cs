@@ -17,7 +17,7 @@ internal partial class VMixPitchShiftDesc_tImpl : SchemaClass, VMixPitchShiftDes
 {
     public VMixPitchShiftDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GrainSampleCountOffset = new(0xE7EEA08D6AA1D059);
+    internal static readonly LazySchema _GrainSampleCountOffset = new(0xE7EEA08D6AA1D059);
 
     public ref int GrainSampleCount
     {
@@ -26,7 +26,7 @@ internal partial class VMixPitchShiftDesc_tImpl : SchemaClass, VMixPitchShiftDes
             return ref _Handle.AsRef<int>(_GrainSampleCountOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchShiftOffset = new(0xE7EEA08DD8E35569);
+    internal static readonly LazySchema _PitchShiftOffset = new(0xE7EEA08DD8E35569);
 
     public ref float PitchShift
     {
@@ -35,7 +35,7 @@ internal partial class VMixPitchShiftDesc_tImpl : SchemaClass, VMixPitchShiftDes
             return ref _Handle.AsRef<float>(_PitchShiftOffset.Value);
         }
     }
-    private static readonly LazySchema _QualityOffset = new(0xE7EEA08D60857B42);
+    internal static readonly LazySchema _QualityOffset = new(0xE7EEA08D60857B42);
 
     public ref int Quality
     {
@@ -44,7 +44,7 @@ internal partial class VMixPitchShiftDesc_tImpl : SchemaClass, VMixPitchShiftDes
             return ref _Handle.AsRef<int>(_QualityOffset.Value);
         }
     }
-    private static readonly LazySchema _ProcTypeOffset = new(0xE7EEA08DB256235D);
+    internal static readonly LazySchema _ProcTypeOffset = new(0xE7EEA08DB256235D);
 
     public ref int ProcType
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_ListenForEntityOutputImpl : CPulseCell
 {
     public CPulseCell_Outflow_ListenForEntityOutputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnFiredOffset = new(0xCB35163784825730);
+    internal static readonly LazySchema _OnFiredOffset = new(0xCB35163784825730);
     private SignatureOutflow_ResumeImpl? _OnFiredInstance;
 
     public SignatureOutflow_Resume OnFired
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Outflow_ListenForEntityOutputImpl : CPulseCell
             return instance;
         }
     }
-    private static readonly LazySchema _StrEntityOutputOffset = new(0xCB351637C8E70456);
+    internal static readonly LazySchema _StrEntityOutputOffset = new(0xCB351637C8E70456);
 
     public ref CGlobalSymbol StrEntityOutput
     {
@@ -38,7 +38,7 @@ internal partial class CPulseCell_Outflow_ListenForEntityOutputImpl : CPulseCell
             return ref _Handle.AsRef<CGlobalSymbol>(_StrEntityOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _ListenUntilCanceledOffset = new(0xCB351637C798285D);
+    internal static readonly LazySchema _ListenUntilCanceledOffset = new(0xCB351637C798285D);
 
     public ref bool ListenUntilCanceled
     {

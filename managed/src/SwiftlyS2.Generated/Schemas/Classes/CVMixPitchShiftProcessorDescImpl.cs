@@ -17,7 +17,7 @@ internal partial class CVMixPitchShiftProcessorDescImpl : CVMixBaseProcessorDesc
 {
     public CVMixPitchShiftProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x56460FA127917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x56460FA127917BC0);
     private VMixPitchShiftDesc_tImpl? _DescInstance;
 
     public VMixPitchShiftDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixPitchShiftProcessorDescImpl : CVMixBaseProcessorDesc
             return instance;
         }
     }
-    private static readonly LazySchema _ParamPitchScaleOffset = new(0x56460FA170899212);
+    internal static readonly LazySchema _ParamPitchScaleOffset = new(0x56460FA170899212);
     private CVMixParameterFloatImpl? _ParamPitchScaleInstance;
 
     public CVMixParameterFloat ParamPitchScale

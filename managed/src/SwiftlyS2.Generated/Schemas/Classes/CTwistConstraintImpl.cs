@@ -17,7 +17,7 @@ internal partial class CTwistConstraintImpl : CBaseConstraintImpl, CTwistConstra
 {
     public CTwistConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InverseOffset = new(0xA3EC320A0DE8C163);
+    internal static readonly LazySchema _InverseOffset = new(0xA3EC320A0DE8C163);
 
     public ref bool Inverse
     {
@@ -26,7 +26,7 @@ internal partial class CTwistConstraintImpl : CBaseConstraintImpl, CTwistConstra
             return ref _Handle.AsRef<bool>(_InverseOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentBindRotationOffset = new(0xA3EC320AE46C74E5);
+    internal static readonly LazySchema _ParentBindRotationOffset = new(0xA3EC320AE46C74E5);
 
     public ref Quaternion ParentBindRotation
     {
@@ -35,7 +35,7 @@ internal partial class CTwistConstraintImpl : CBaseConstraintImpl, CTwistConstra
             return ref _Handle.AsRef<Quaternion>(_ParentBindRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildBindRotationOffset = new(0xA3EC320A0FCDDACB);
+    internal static readonly LazySchema _ChildBindRotationOffset = new(0xA3EC320A0FCDDACB);
 
     public ref Quaternion ChildBindRotation
     {

@@ -17,7 +17,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
 {
     public RTProxyInstanceInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x41A18F79CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x41A18F79CE6E9C28);
 
     public ref RTProxyInstanceFlags_t Flags
     {
@@ -26,7 +26,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<RTProxyInstanceFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AlbedoFormatOffset = new(0x41A18F797162BF9B);
+    internal static readonly LazySchema _AlbedoFormatOffset = new(0x41A18F797162BF9B);
 
     public ref VertexAlbedoFormat_t AlbedoFormat
     {
@@ -35,7 +35,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<VertexAlbedoFormat_t>(_AlbedoFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissiveFormatOffset = new(0x41A18F799F6D2A7D);
+    internal static readonly LazySchema _EmissiveFormatOffset = new(0x41A18F799F6D2A7D);
 
     public ref VertexAlbedoFormat_t EmissiveFormat
     {
@@ -44,7 +44,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<VertexAlbedoFormat_t>(_EmissiveFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _BLASCountOffset = new(0x41A18F794EC95C7A);
+    internal static readonly LazySchema _BLASCountOffset = new(0x41A18F794EC95C7A);
 
     public ref ushort BLASCount
     {
@@ -53,7 +53,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<ushort>(_BLASCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BLASIndexOffset = new(0x41A18F79AEAF4501);
+    internal static readonly LazySchema _BLASIndexOffset = new(0x41A18F79AEAF4501);
 
     public ref uint BLASIndex
     {
@@ -62,7 +62,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<uint>(_BLASIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoByteOffsetOffset = new(0x41A18F79F818F1FF);
+    internal static readonly LazySchema _VertexAlbedoByteOffsetOffset = new(0x41A18F79F818F1FF);
 
     public ref uint VertexAlbedoByteOffset
     {
@@ -71,7 +71,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<uint>(_VertexAlbedoByteOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveByteOffsetOffset = new(0x41A18F79C34241F5);
+    internal static readonly LazySchema _VertexEmissiveByteOffsetOffset = new(0x41A18F79C34241F5);
 
     public ref uint VertexEmissiveByteOffset
     {
@@ -80,7 +80,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<uint>(_VertexEmissiveByteOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissiveFactorOffset = new(0x41A18F7939C67965);
+    internal static readonly LazySchema _EmissiveFactorOffset = new(0x41A18F7939C67965);
 
     public ref float EmissiveFactor
     {
@@ -89,7 +89,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<float>(_EmissiveFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _MWorldFromLocalOffset = new(0x41A18F79296A78BF);
+    internal static readonly LazySchema _MWorldFromLocalOffset = new(0x41A18F79296A78BF);
 
     public ref matrix3x4_t MWorldFromLocal
     {
@@ -98,7 +98,7 @@ internal partial class RTProxyInstanceInfo_tImpl : SchemaClass, RTProxyInstanceI
             return ref _Handle.AsRef<matrix3x4_t>(_MWorldFromLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorSRGBOffset = new(0x41A18F79E2ADA627);
+    internal static readonly LazySchema _TintColorSRGBOffset = new(0x41A18F79E2ADA627);
 
     public ref Color TintColorSRGB
     {

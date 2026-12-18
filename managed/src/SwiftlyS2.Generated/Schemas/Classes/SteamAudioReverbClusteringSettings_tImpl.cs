@@ -17,7 +17,7 @@ internal partial class SteamAudioReverbClusteringSettings_tImpl : SchemaClass, S
 {
     public SteamAudioReverbClusteringSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnableClusteringOffset = new(0x8286B52F5229CD80);
+    internal static readonly LazySchema _EnableClusteringOffset = new(0x8286B52F5229CD80);
 
     public ref bool EnableClustering
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioReverbClusteringSettings_tImpl : SchemaClass, S
             return ref _Handle.AsRef<bool>(_EnableClusteringOffset.Value);
         }
     }
-    private static readonly LazySchema _CubeMapResolutionOffset = new(0x8286B52FFB26A0A8);
+    internal static readonly LazySchema _CubeMapResolutionOffset = new(0x8286B52FFB26A0A8);
 
     public ref int CubeMapResolution
     {
@@ -35,7 +35,7 @@ internal partial class SteamAudioReverbClusteringSettings_tImpl : SchemaClass, S
             return ref _Handle.AsRef<int>(_CubeMapResolutionOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthThresholdOffset = new(0x8286B52F0D845B0B);
+    internal static readonly LazySchema _DepthThresholdOffset = new(0x8286B52F0D845B0B);
 
     public ref float DepthThreshold
     {

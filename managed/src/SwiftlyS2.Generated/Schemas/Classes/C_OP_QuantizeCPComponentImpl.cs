@@ -17,7 +17,7 @@ internal partial class C_OP_QuantizeCPComponentImpl : CParticleFunctionPreEmissi
 {
     public C_OP_QuantizeCPComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0xDE980890EEDF8362);
+    internal static readonly LazySchema _InputValueOffset = new(0xDE980890EEDF8362);
     private CParticleCollectionFloatInputImpl? _InputValueInstance;
 
     public CParticleCollectionFloatInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_OP_QuantizeCPComponentImpl : CParticleFunctionPreEmissi
             return instance;
         }
     }
-    private static readonly LazySchema _CPOutputOffset = new(0xDE9808902077C953);
+    internal static readonly LazySchema _CPOutputOffset = new(0xDE9808902077C953);
 
     public ref int CPOutput
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_QuantizeCPComponentImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_CPOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _OutVectorFieldOffset = new(0xDE980890F9041E74);
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0xDE980890F9041E74);
 
     public ref int OutVectorField
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_QuantizeCPComponentImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _QuantizeValueOffset = new(0xDE98089065E1A349);
+    internal static readonly LazySchema _QuantizeValueOffset = new(0xDE98089065E1A349);
     private CParticleCollectionFloatInputImpl? _QuantizeValueInstance;
 
     public CParticleCollectionFloatInput QuantizeValue

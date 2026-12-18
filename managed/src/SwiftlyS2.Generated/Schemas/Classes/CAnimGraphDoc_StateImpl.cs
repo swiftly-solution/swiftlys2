@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
 {
     public CAnimGraphDoc_StateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransitionsOffset = new(0xFFD6856FAD108163);
+    internal static readonly LazySchema _TransitionsOffset = new(0xFFD6856FAD108163);
 
     public ref CUtlVector<SchemaUntypedField> Transitions
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TransitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionsOffset = new(0xFFD6856F8D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0xFFD6856F8D622684);
 
     public ref CUtlVector<CStateAction> Actions
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<CUtlVector<CStateAction>>(_ActionsOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xFFD6856F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFFD6856F4D8F5786);
 
     public string Name
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0xFFD6856F88A0B4DF);
+    internal static readonly LazySchema _CommentOffset = new(0xFFD6856F88A0B4DF);
 
     public string Comment
     {
@@ -61,7 +61,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StateIDOffset = new(0xFFD6856F5362B56B);
+    internal static readonly LazySchema _StateIDOffset = new(0xFFD6856F5362B56B);
     private AnimStateIDImpl? _StateIDInstance;
 
     public AnimStateID StateID
@@ -73,7 +73,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return instance;
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xFFD6856F4B57E0AA);
+    internal static readonly LazySchema _PositionOffset = new(0xFFD6856F4B57E0AA);
 
     public ref Vector2D Position
     {
@@ -82,7 +82,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<Vector2D>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStartStateOffset = new(0xFFD6856FB4CEE040);
+    internal static readonly LazySchema _IsStartStateOffset = new(0xFFD6856FB4CEE040);
 
     public ref bool IsStartState
     {
@@ -91,7 +91,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<bool>(_IsStartStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEndtStateOffset = new(0xFFD6856F6CF6DD3F);
+    internal static readonly LazySchema _IsEndtStateOffset = new(0xFFD6856F6CF6DD3F);
 
     public ref bool IsEndtState
     {
@@ -100,7 +100,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<bool>(_IsEndtStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IsInputToGraphOffset = new(0xFFD6856F1F43460E);
+    internal static readonly LazySchema _IsInputToGraphOffset = new(0xFFD6856F1F43460E);
 
     public ref bool IsInputToGraph
     {
@@ -109,7 +109,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<bool>(_IsInputToGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPassthroughOffset = new(0xFFD6856FF0AD9431);
+    internal static readonly LazySchema _IsPassthroughOffset = new(0xFFD6856FF0AD9431);
 
     public ref bool IsPassthrough
     {
@@ -118,7 +118,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<bool>(_IsPassthroughOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xFFD6856F4B319C83);
+    internal static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xFFD6856F4B319C83);
 
     public ref bool IsPassthroughRootMotion
     {
@@ -127,7 +127,7 @@ internal partial class CAnimGraphDoc_StateImpl : SchemaClass, CAnimGraphDoc_Stat
             return ref _Handle.AsRef<bool>(_IsPassthroughRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xFFD6856F0DFCB92D);
+    internal static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xFFD6856F0DFCB92D);
 
     public ref bool PreEvaluatePassthroughTransitionPath
     {

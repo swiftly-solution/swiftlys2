@@ -17,7 +17,7 @@ internal partial class CTriggerDetectBulletFireImpl : CBaseTriggerImpl, CTrigger
 {
     public CTriggerDetectBulletFireImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerFireOnlyOffset = new(0x93930A3D56D51CFE);
+    internal static readonly LazySchema _PlayerFireOnlyOffset = new(0x93930A3D56D51CFE);
 
     public ref bool PlayerFireOnly
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerDetectBulletFireImpl : CBaseTriggerImpl, CTrigger
             return ref _Handle.AsRef<bool>(_PlayerFireOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDetectedBulletFireOffset = new(0x93930A3D11D6C936);
+    internal static readonly LazySchema _OnDetectedBulletFireOffset = new(0x93930A3D11D6C936);
 
     public ref CEntityIOOutput OnDetectedBulletFire
     {

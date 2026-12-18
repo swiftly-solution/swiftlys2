@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBodyGroupNode__CDataImpl : CNmGraphDocVariatio
 {
     public CNmGraphDocBodyGroupNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNameOffset = new(0xF16CF1A9025FB2C7);
+    internal static readonly LazySchema _GroupNameOffset = new(0xF16CF1A9025FB2C7);
 
     public string GroupName
     {
@@ -30,7 +30,7 @@ internal partial class CNmGraphDocBodyGroupNode__CDataImpl : CNmGraphDocVariatio
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChoiceNameOffset = new(0xF16CF1A906409935);
+    internal static readonly LazySchema _ChoiceNameOffset = new(0xF16CF1A906409935);
 
     public string ChoiceName
     {

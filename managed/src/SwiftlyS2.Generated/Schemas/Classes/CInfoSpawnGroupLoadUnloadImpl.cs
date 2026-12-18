@@ -17,7 +17,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
 {
     public CInfoSpawnGroupLoadUnloadImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnSpawnGroupLoadStartedOffset = new(0x2537640F52B8B787);
+    internal static readonly LazySchema _OnSpawnGroupLoadStartedOffset = new(0x2537640F52B8B787);
 
     public ref CEntityIOOutput OnSpawnGroupLoadStarted
     {
@@ -26,7 +26,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnSpawnGroupLoadFinishedOffset = new(0x2537640FF5DA3EA8);
+    internal static readonly LazySchema _OnSpawnGroupLoadFinishedOffset = new(0x2537640FF5DA3EA8);
 
     public ref CEntityIOOutput OnSpawnGroupLoadFinished
     {
@@ -35,7 +35,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupLoadFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnSpawnGroupUnloadStartedOffset = new(0x2537640F89E6672A);
+    internal static readonly LazySchema _OnSpawnGroupUnloadStartedOffset = new(0x2537640F89E6672A);
 
     public ref CEntityIOOutput OnSpawnGroupUnloadStarted
     {
@@ -44,7 +44,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnSpawnGroupUnloadFinishedOffset = new(0x2537640F1268C477);
+    internal static readonly LazySchema _OnSpawnGroupUnloadFinishedOffset = new(0x2537640F1268C477);
 
     public ref CEntityIOOutput OnSpawnGroupUnloadFinished
     {
@@ -53,7 +53,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnSpawnGroupUnloadFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnGroupNameOffset = new(0x2537640FBEEECC58);
+    internal static readonly LazySchema _SpawnGroupNameOffset = new(0x2537640FBEEECC58);
 
     public string SpawnGroupName
     {
@@ -66,7 +66,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             Schema.SetString(_Handle, _SpawnGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpawnGroupFilterNameOffset = new(0x2537640FE9A4A47E);
+    internal static readonly LazySchema _SpawnGroupFilterNameOffset = new(0x2537640FE9A4A47E);
 
     public string SpawnGroupFilterName
     {
@@ -79,7 +79,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             Schema.SetString(_Handle, _SpawnGroupFilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LandmarkNameOffset = new(0x2537640F3207F70E);
+    internal static readonly LazySchema _LandmarkNameOffset = new(0x2537640F3207F70E);
 
     public string LandmarkName
     {
@@ -92,7 +92,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             Schema.SetString(_Handle, _LandmarkNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FixedSpawnGroupNameOffset = new(0x2537640FB094CD41);
+    internal static readonly LazySchema _FixedSpawnGroupNameOffset = new(0x2537640FB094CD41);
 
     public string FixedSpawnGroupName
     {
@@ -105,7 +105,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             Schema.SetCUtlString(_Handle, _FixedSpawnGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutIntervalOffset = new(0x2537640F354D6687);
+    internal static readonly LazySchema _TimeoutIntervalOffset = new(0x2537640F354D6687);
 
     public ref float TimeoutInterval
     {
@@ -114,7 +114,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<float>(_TimeoutIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoActivateOffset = new(0x2537640F8DAF22D7);
+    internal static readonly LazySchema _AutoActivateOffset = new(0x2537640F8DAF22D7);
 
     public ref bool AutoActivate
     {
@@ -123,7 +123,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<bool>(_AutoActivateOffset.Value);
         }
     }
-    private static readonly LazySchema _UnloadingStartedOffset = new(0x2537640F11D7B43F);
+    internal static readonly LazySchema _UnloadingStartedOffset = new(0x2537640F11D7B43F);
 
     public ref bool UnloadingStarted
     {
@@ -132,7 +132,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<bool>(_UnloadingStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _QueueActiveSpawnGroupChangeOffset = new(0x2537640FC2B29DC8);
+    internal static readonly LazySchema _QueueActiveSpawnGroupChangeOffset = new(0x2537640FC2B29DC8);
 
     public ref bool QueueActiveSpawnGroupChange
     {
@@ -141,7 +141,7 @@ internal partial class CInfoSpawnGroupLoadUnloadImpl : CLogicalEntityImpl, CInfo
             return ref _Handle.AsRef<bool>(_QueueActiveSpawnGroupChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _QueueFinishLoadingOffset = new(0x2537640F39EC1459);
+    internal static readonly LazySchema _QueueFinishLoadingOffset = new(0x2537640F39EC1459);
 
     public ref bool QueueFinishLoading
     {

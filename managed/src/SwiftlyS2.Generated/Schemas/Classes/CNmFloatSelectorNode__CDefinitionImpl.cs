@@ -17,7 +17,7 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
 {
     public CNmFloatSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionNodeIndicesOffset = new(0xA387F8324A144D0F);
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0xA387F8324A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
             return instance;
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0xA387F832FBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0xA387F832FBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
@@ -41,7 +41,7 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0xA387F832700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xA387F832700AB429);
 
     public ref float DefaultValue
     {
@@ -50,7 +50,7 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseTimeOffset = new(0xA387F832D0A54FCC);
+    internal static readonly LazySchema _EaseTimeOffset = new(0xA387F832D0A54FCC);
 
     public ref float EaseTime
     {
@@ -59,7 +59,7 @@ internal partial class CNmFloatSelectorNode__CDefinitionImpl : CNmFloatValueNode
             return ref _Handle.AsRef<float>(_EaseTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EasingOpOffset = new(0xA387F832CF457EAF);
+    internal static readonly LazySchema _EasingOpOffset = new(0xA387F832CF457EAF);
 
     public ref NmEasingOperation_t EasingOp
     {

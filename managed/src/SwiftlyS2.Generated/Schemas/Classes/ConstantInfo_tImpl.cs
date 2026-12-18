@@ -17,7 +17,7 @@ internal partial class ConstantInfo_tImpl : SchemaClass, ConstantInfo_t
 {
     public ConstantInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF4BEF78E4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xF4BEF78E4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ConstantInfo_tImpl : SchemaClass, ConstantInfo_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameTokenOffset = new(0xF4BEF78E9293FEF3);
+    internal static readonly LazySchema _NameTokenOffset = new(0xF4BEF78E9293FEF3);
 
     public ref CUtlStringToken NameToken
     {
@@ -39,7 +39,7 @@ internal partial class ConstantInfo_tImpl : SchemaClass, ConstantInfo_t
             return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xF4BEF78E8DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xF4BEF78E8DFCB984);
 
     public ref float Value
     {

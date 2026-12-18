@@ -17,7 +17,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
 {
     public CCSBotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EyePositionOffset = new(0x1CFE165D847A3605);
+    internal static readonly LazySchema _EyePositionOffset = new(0x1CFE165D847A3605);
 
     public ref Vector EyePosition
     {
@@ -26,7 +26,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_EyePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x1CFE165D4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x1CFE165D4D8F5786);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             Schema.SetFixedString(_Handle, _NameOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _CombatRangeOffset = new(0x1CFE165D7FF44CAE);
+    internal static readonly LazySchema _CombatRangeOffset = new(0x1CFE165D7FF44CAE);
 
     public ref float CombatRange
     {
@@ -48,7 +48,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_CombatRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRogueOffset = new(0x1CFE165DE8EBF51D);
+    internal static readonly LazySchema _IsRogueOffset = new(0x1CFE165DE8EBF51D);
 
     public ref bool IsRogue
     {
@@ -57,7 +57,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsRogueOffset.Value);
         }
     }
-    private static readonly LazySchema _RogueTimerOffset = new(0x1CFE165D9929D03A);
+    internal static readonly LazySchema _RogueTimerOffset = new(0x1CFE165D9929D03A);
     private CountdownTimerImpl? _RogueTimerInstance;
 
     public CountdownTimer RogueTimer
@@ -69,7 +69,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _DiedLastRoundOffset = new(0x1CFE165D7918194D);
+    internal static readonly LazySchema _DiedLastRoundOffset = new(0x1CFE165D7918194D);
 
     public ref bool DiedLastRound
     {
@@ -78,7 +78,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_DiedLastRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SafeTimeOffset = new(0x1CFE165DCD4F2CB1);
+    internal static readonly LazySchema _SafeTimeOffset = new(0x1CFE165DCD4F2CB1);
 
     public ref float SafeTime
     {
@@ -87,7 +87,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_SafeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _WasSafeOffset = new(0x1CFE165D6A526C0F);
+    internal static readonly LazySchema _WasSafeOffset = new(0x1CFE165D6A526C0F);
 
     public ref bool WasSafe
     {
@@ -96,7 +96,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_WasSafeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlindFireOffset = new(0x1CFE165D5C84B7B8);
+    internal static readonly LazySchema _BlindFireOffset = new(0x1CFE165D5C84B7B8);
 
     public ref bool BlindFire
     {
@@ -105,7 +105,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_BlindFireOffset.Value);
         }
     }
-    private static readonly LazySchema _SurpriseTimerOffset = new(0x1CFE165DA36B5C8B);
+    internal static readonly LazySchema _SurpriseTimerOffset = new(0x1CFE165DA36B5C8B);
     private CountdownTimerImpl? _SurpriseTimerInstance;
 
     public CountdownTimer SurpriseTimer
@@ -117,7 +117,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AllowActiveOffset = new(0x1CFE165DED9989D4);
+    internal static readonly LazySchema _AllowActiveOffset = new(0x1CFE165DED9989D4);
 
     public ref bool AllowActive
     {
@@ -126,7 +126,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_AllowActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _IsFollowingOffset = new(0x1CFE165D985B15A8);
+    internal static readonly LazySchema _IsFollowingOffset = new(0x1CFE165D985B15A8);
 
     public ref bool IsFollowing
     {
@@ -135,7 +135,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsFollowingOffset.Value);
         }
     }
-    private static readonly LazySchema _LeaderOffset = new(0x1CFE165D658B4E84);
+    internal static readonly LazySchema _LeaderOffset = new(0x1CFE165D658B4E84);
 
     public ref CHandle<CCSPlayerPawn> Leader
     {
@@ -144,7 +144,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_LeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowTimestampOffset = new(0x1CFE165DDF9139C0);
+    internal static readonly LazySchema _FollowTimestampOffset = new(0x1CFE165DDF9139C0);
 
     public ref float FollowTimestamp
     {
@@ -153,7 +153,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_FollowTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowAutoFollowTimeOffset = new(0x1CFE165DA781FC01);
+    internal static readonly LazySchema _AllowAutoFollowTimeOffset = new(0x1CFE165DA781FC01);
 
     public ref float AllowAutoFollowTime
     {
@@ -162,7 +162,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_AllowAutoFollowTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _HurryTimerOffset = new(0x1CFE165DFDAD0CF6);
+    internal static readonly LazySchema _HurryTimerOffset = new(0x1CFE165DFDAD0CF6);
     private CountdownTimerImpl? _HurryTimerInstance;
 
     public CountdownTimer HurryTimer
@@ -174,7 +174,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AlertTimerOffset = new(0x1CFE165DCF6A9726);
+    internal static readonly LazySchema _AlertTimerOffset = new(0x1CFE165DCF6A9726);
     private CountdownTimerImpl? _AlertTimerInstance;
 
     public CountdownTimer AlertTimer
@@ -186,7 +186,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _SneakTimerOffset = new(0x1CFE165D90AB3A2C);
+    internal static readonly LazySchema _SneakTimerOffset = new(0x1CFE165D90AB3A2C);
     private CountdownTimerImpl? _SneakTimerInstance;
 
     public CountdownTimer SneakTimer
@@ -198,7 +198,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _PanicTimerOffset = new(0x1CFE165DD2FFC665);
+    internal static readonly LazySchema _PanicTimerOffset = new(0x1CFE165DD2FFC665);
     private CountdownTimerImpl? _PanicTimerInstance;
 
     public CountdownTimer PanicTimer
@@ -210,7 +210,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _StateTimestampOffset = new(0x1CFE165D5C65DB5E);
+    internal static readonly LazySchema _StateTimestampOffset = new(0x1CFE165D5C65DB5E);
 
     public ref float StateTimestamp
     {
@@ -219,7 +219,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_StateTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAttackingOffset = new(0x1CFE165D4115CA53);
+    internal static readonly LazySchema _IsAttackingOffset = new(0x1CFE165D4115CA53);
 
     public ref bool IsAttacking
     {
@@ -228,7 +228,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsAttackingOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOpeningDoorOffset = new(0x1CFE165D75EC227F);
+    internal static readonly LazySchema _IsOpeningDoorOffset = new(0x1CFE165D75EC227F);
 
     public ref bool IsOpeningDoor
     {
@@ -237,7 +237,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsOpeningDoorOffset.Value);
         }
     }
-    private static readonly LazySchema _TaskEntityOffset = new(0x1CFE165DF6C25037);
+    internal static readonly LazySchema _TaskEntityOffset = new(0x1CFE165DF6C25037);
 
     public ref CHandle<CBaseEntity> TaskEntity
     {
@@ -246,7 +246,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TaskEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalPositionOffset = new(0x1CFE165D02ACD9A1);
+    internal static readonly LazySchema _GoalPositionOffset = new(0x1CFE165D02ACD9A1);
 
     public ref Vector GoalPosition
     {
@@ -255,7 +255,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_GoalPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalEntityOffset = new(0x1CFE165D7C389945);
+    internal static readonly LazySchema _GoalEntityOffset = new(0x1CFE165D7C389945);
 
     public ref CHandle<CBaseEntity> GoalEntity
     {
@@ -264,7 +264,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_GoalEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _AvoidOffset = new(0x1CFE165D6F622DBE);
+    internal static readonly LazySchema _AvoidOffset = new(0x1CFE165D6F622DBE);
 
     public ref CHandle<CBaseEntity> Avoid
     {
@@ -273,7 +273,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AvoidOffset.Value);
         }
     }
-    private static readonly LazySchema _AvoidTimestampOffset = new(0x1CFE165D6D375DA6);
+    internal static readonly LazySchema _AvoidTimestampOffset = new(0x1CFE165D6D375DA6);
 
     public ref float AvoidTimestamp
     {
@@ -282,7 +282,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_AvoidTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStoppingOffset = new(0x1CFE165DD9004179);
+    internal static readonly LazySchema _IsStoppingOffset = new(0x1CFE165DD9004179);
 
     public ref bool IsStopping
     {
@@ -291,7 +291,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsStoppingOffset.Value);
         }
     }
-    private static readonly LazySchema _HasVisitedEnemySpawnOffset = new(0x1CFE165D37ADF7A0);
+    internal static readonly LazySchema _HasVisitedEnemySpawnOffset = new(0x1CFE165D37ADF7A0);
 
     public ref bool HasVisitedEnemySpawn
     {
@@ -300,7 +300,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_HasVisitedEnemySpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _StillTimerOffset = new(0x1CFE165D2772246E);
+    internal static readonly LazySchema _StillTimerOffset = new(0x1CFE165D2772246E);
     private IntervalTimerImpl? _StillTimerInstance;
 
     public IntervalTimer StillTimer
@@ -312,7 +312,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _EyeAnglesUnderPathFinderControlOffset = new(0x1CFE165DA5BDDE74);
+    internal static readonly LazySchema _EyeAnglesUnderPathFinderControlOffset = new(0x1CFE165DA5BDDE74);
 
     public ref bool EyeAnglesUnderPathFinderControl
     {
@@ -321,7 +321,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_EyeAnglesUnderPathFinderControlOffset.Value);
         }
     }
-    private static readonly LazySchema _PathIndexOffset = new(0x1CFE165D1475A65A);
+    internal static readonly LazySchema _PathIndexOffset = new(0x1CFE165D1475A65A);
 
     public ref int PathIndex
     {
@@ -330,7 +330,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_PathIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AreaEnteredTimestampOffset = new(0x1CFE165D024F57F1);
+    internal static readonly LazySchema _AreaEnteredTimestampOffset = new(0x1CFE165D024F57F1);
     private GameTime_tImpl? _AreaEnteredTimestampInstance;
 
     public GameTime_t AreaEnteredTimestamp
@@ -342,7 +342,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _RepathTimerOffset = new(0x1CFE165D4AEA977C);
+    internal static readonly LazySchema _RepathTimerOffset = new(0x1CFE165D4AEA977C);
     private CountdownTimerImpl? _RepathTimerInstance;
 
     public CountdownTimer RepathTimer
@@ -354,7 +354,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AvoidFriendTimerOffset = new(0x1CFE165D71F4289B);
+    internal static readonly LazySchema _AvoidFriendTimerOffset = new(0x1CFE165D71F4289B);
     private CountdownTimerImpl? _AvoidFriendTimerInstance;
 
     public CountdownTimer AvoidFriendTimer
@@ -366,7 +366,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _IsFriendInTheWayOffset = new(0x1CFE165DF84E085C);
+    internal static readonly LazySchema _IsFriendInTheWayOffset = new(0x1CFE165DF84E085C);
 
     public ref bool IsFriendInTheWay
     {
@@ -375,7 +375,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsFriendInTheWayOffset.Value);
         }
     }
-    private static readonly LazySchema _PoliteTimerOffset = new(0x1CFE165D2C92F065);
+    internal static readonly LazySchema _PoliteTimerOffset = new(0x1CFE165D2C92F065);
     private CountdownTimerImpl? _PoliteTimerInstance;
 
     public CountdownTimer PoliteTimer
@@ -387,7 +387,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _IsWaitingBehindFriendOffset = new(0x1CFE165D8D7CD63C);
+    internal static readonly LazySchema _IsWaitingBehindFriendOffset = new(0x1CFE165D8D7CD63C);
 
     public ref bool IsWaitingBehindFriend
     {
@@ -396,7 +396,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsWaitingBehindFriendOffset.Value);
         }
     }
-    private static readonly LazySchema _PathLadderEndOffset = new(0x1CFE165D1850F03B);
+    internal static readonly LazySchema _PathLadderEndOffset = new(0x1CFE165D1850F03B);
 
     public ref float PathLadderEnd
     {
@@ -405,7 +405,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_PathLadderEndOffset.Value);
         }
     }
-    private static readonly LazySchema _MustRunTimerOffset = new(0x1CFE165D45DDFB8A);
+    internal static readonly LazySchema _MustRunTimerOffset = new(0x1CFE165D45DDFB8A);
     private CountdownTimerImpl? _MustRunTimerInstance;
 
     public CountdownTimer MustRunTimer
@@ -417,7 +417,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _WaitTimerOffset = new(0x1CFE165D65FC5371);
+    internal static readonly LazySchema _WaitTimerOffset = new(0x1CFE165D65FC5371);
     private CountdownTimerImpl? _WaitTimerInstance;
 
     public CountdownTimer WaitTimer
@@ -429,7 +429,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _UpdateTravelDistanceTimerOffset = new(0x1CFE165D67E5EA78);
+    internal static readonly LazySchema _UpdateTravelDistanceTimerOffset = new(0x1CFE165D67E5EA78);
     private CountdownTimerImpl? _UpdateTravelDistanceTimerInstance;
 
     public CountdownTimer UpdateTravelDistanceTimer
@@ -441,19 +441,19 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerTravelDistanceOffset = new(0x1CFE165DA4B8EEEF);
+    internal static readonly LazySchema _PlayerTravelDistanceOffset = new(0x1CFE165DA4B8EEEF);
     private SchemaFixedArray<float>? _PlayerTravelDistanceInstance;
 
     public ISchemaFixedArray<float> PlayerTravelDistance
     {
         get
         {
-            var instance = _PlayerTravelDistanceInstance ??= new SchemaFixedArray<float>(0, 0x1CFE165DA4B8EEEF, 64, 4, 4);
+            var instance = _PlayerTravelDistanceInstance ??= new SchemaFixedArray<float>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _PlayerTravelDistanceOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _TravelDistancePhaseOffset = new(0x1CFE165D1572AE9D);
+    internal static readonly LazySchema _TravelDistancePhaseOffset = new(0x1CFE165D1572AE9D);
 
     public ref byte TravelDistancePhase
     {
@@ -462,7 +462,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_TravelDistancePhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageEscortCountOffset = new(0x1CFE165DE7DC72ED);
+    internal static readonly LazySchema _HostageEscortCountOffset = new(0x1CFE165DE7DC72ED);
 
     public ref byte HostageEscortCount
     {
@@ -471,7 +471,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_HostageEscortCountOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageEscortCountTimestampOffset = new(0x1CFE165D52FB244B);
+    internal static readonly LazySchema _HostageEscortCountTimestampOffset = new(0x1CFE165D52FB244B);
 
     public ref float HostageEscortCountTimestamp
     {
@@ -480,7 +480,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_HostageEscortCountTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredTeamOffset = new(0x1CFE165D4C27289C);
+    internal static readonly LazySchema _DesiredTeamOffset = new(0x1CFE165D4C27289C);
 
     public ref int DesiredTeam
     {
@@ -489,7 +489,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_DesiredTeamOffset.Value);
         }
     }
-    private static readonly LazySchema _HasJoinedOffset = new(0x1CFE165D267EC342);
+    internal static readonly LazySchema _HasJoinedOffset = new(0x1CFE165D267EC342);
 
     public ref bool HasJoined
     {
@@ -498,7 +498,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_HasJoinedOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWaitingForHostageOffset = new(0x1CFE165D964A1230);
+    internal static readonly LazySchema _IsWaitingForHostageOffset = new(0x1CFE165D964A1230);
 
     public ref bool IsWaitingForHostage
     {
@@ -507,7 +507,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsWaitingForHostageOffset.Value);
         }
     }
-    private static readonly LazySchema _InhibitWaitingForHostageTimerOffset = new(0x1CFE165D12E79190);
+    internal static readonly LazySchema _InhibitWaitingForHostageTimerOffset = new(0x1CFE165D12E79190);
     private CountdownTimerImpl? _InhibitWaitingForHostageTimerInstance;
 
     public CountdownTimer InhibitWaitingForHostageTimer
@@ -519,7 +519,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _WaitForHostageTimerOffset = new(0x1CFE165D2BFAE489);
+    internal static readonly LazySchema _WaitForHostageTimerOffset = new(0x1CFE165D2BFAE489);
     private CountdownTimerImpl? _WaitForHostageTimerInstance;
 
     public CountdownTimer WaitForHostageTimer
@@ -531,7 +531,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _NoisePositionOffset = new(0x1CFE165D95F59336);
+    internal static readonly LazySchema _NoisePositionOffset = new(0x1CFE165D95F59336);
 
     public ref Vector NoisePosition
     {
@@ -540,7 +540,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_NoisePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseTravelDistanceOffset = new(0x1CFE165DFBC52452);
+    internal static readonly LazySchema _NoiseTravelDistanceOffset = new(0x1CFE165DFBC52452);
 
     public ref float NoiseTravelDistance
     {
@@ -549,7 +549,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_NoiseTravelDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseTimestampOffset = new(0x1CFE165D59D7AE8F);
+    internal static readonly LazySchema _NoiseTimestampOffset = new(0x1CFE165D59D7AE8F);
 
     public ref float NoiseTimestamp
     {
@@ -558,7 +558,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_NoiseTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseSourceOffset = new(0x1CFE165D6FD60BAC);
+    internal static readonly LazySchema _NoiseSourceOffset = new(0x1CFE165D6FD60BAC);
     private CCSPlayerPawnImpl? _NoiseSourceInstance;
 
     public CCSPlayerPawn? NoiseSource
@@ -572,7 +572,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _NoiseBendTimerOffset = new(0x1CFE165D0106074F);
+    internal static readonly LazySchema _NoiseBendTimerOffset = new(0x1CFE165D0106074F);
     private CountdownTimerImpl? _NoiseBendTimerInstance;
 
     public CountdownTimer NoiseBendTimer
@@ -584,7 +584,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _BentNoisePositionOffset = new(0x1CFE165DFC0A8717);
+    internal static readonly LazySchema _BentNoisePositionOffset = new(0x1CFE165DFC0A8717);
 
     public ref Vector BentNoisePosition
     {
@@ -593,7 +593,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_BentNoisePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _BendNoisePositionValidOffset = new(0x1CFE165DD2E17F63);
+    internal static readonly LazySchema _BendNoisePositionValidOffset = new(0x1CFE165DD2E17F63);
 
     public ref bool BendNoisePositionValid
     {
@@ -602,7 +602,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_BendNoisePositionValidOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAroundStateTimestampOffset = new(0x1CFE165DBB8E8FEC);
+    internal static readonly LazySchema _LookAroundStateTimestampOffset = new(0x1CFE165DBB8E8FEC);
 
     public ref float LookAroundStateTimestamp
     {
@@ -611,7 +611,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookAroundStateTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAheadAngleOffset = new(0x1CFE165DE1B3AC72);
+    internal static readonly LazySchema _LookAheadAngleOffset = new(0x1CFE165DE1B3AC72);
 
     public ref float LookAheadAngle
     {
@@ -620,7 +620,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookAheadAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _LookUpAngleOffset = new(0x1CFE165D23247B1A);
+    internal static readonly LazySchema _LookUpAngleOffset = new(0x1CFE165D23247B1A);
 
     public ref float LookUpAngle
     {
@@ -629,7 +629,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookUpAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardAngleOffset = new(0x1CFE165D1EA773D9);
+    internal static readonly LazySchema _ForwardAngleOffset = new(0x1CFE165D1EA773D9);
 
     public ref float ForwardAngle
     {
@@ -638,7 +638,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_ForwardAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _InhibitLookAroundTimestampOffset = new(0x1CFE165D42052B3A);
+    internal static readonly LazySchema _InhibitLookAroundTimestampOffset = new(0x1CFE165D42052B3A);
 
     public ref float InhibitLookAroundTimestamp
     {
@@ -647,7 +647,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_InhibitLookAroundTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotOffset = new(0x1CFE165D979DCA7B);
+    internal static readonly LazySchema _LookAtSpotOffset = new(0x1CFE165D979DCA7B);
 
     public ref Vector LookAtSpot
     {
@@ -656,7 +656,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_LookAtSpotOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotDurationOffset = new(0x1CFE165D4E0E35DF);
+    internal static readonly LazySchema _LookAtSpotDurationOffset = new(0x1CFE165D4E0E35DF);
 
     public ref float LookAtSpotDuration
     {
@@ -665,7 +665,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookAtSpotDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotTimestampOffset = new(0x1CFE165DD82BB759);
+    internal static readonly LazySchema _LookAtSpotTimestampOffset = new(0x1CFE165DD82BB759);
 
     public ref float LookAtSpotTimestamp
     {
@@ -674,7 +674,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookAtSpotTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotAngleToleranceOffset = new(0x1CFE165D35DB2DF5);
+    internal static readonly LazySchema _LookAtSpotAngleToleranceOffset = new(0x1CFE165D35DB2DF5);
 
     public ref float LookAtSpotAngleTolerance
     {
@@ -683,7 +683,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookAtSpotAngleToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotClearIfCloseOffset = new(0x1CFE165D785CD9B9);
+    internal static readonly LazySchema _LookAtSpotClearIfCloseOffset = new(0x1CFE165D785CD9B9);
 
     public ref bool LookAtSpotClearIfClose
     {
@@ -692,7 +692,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_LookAtSpotClearIfCloseOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtSpotAttackOffset = new(0x1CFE165D89782103);
+    internal static readonly LazySchema _LookAtSpotAttackOffset = new(0x1CFE165D89782103);
 
     public ref bool LookAtSpotAttack
     {
@@ -701,7 +701,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_LookAtSpotAttackOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtDescOffset = new(0x1CFE165D1BCD290E);
+    internal static readonly LazySchema _LookAtDescOffset = new(0x1CFE165D1BCD290E);
 
     public string LookAtDesc
     {
@@ -714,7 +714,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             Schema.SetString(_Handle, _LookAtDescOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PeripheralTimestampOffset = new(0x1CFE165DEABBC23F);
+    internal static readonly LazySchema _PeripheralTimestampOffset = new(0x1CFE165DEABBC23F);
 
     public ref float PeripheralTimestamp
     {
@@ -723,7 +723,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_PeripheralTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _ApproachPointCountOffset = new(0x1CFE165DBB4E85C4);
+    internal static readonly LazySchema _ApproachPointCountOffset = new(0x1CFE165DBB4E85C4);
 
     public ref byte ApproachPointCount
     {
@@ -732,7 +732,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_ApproachPointCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ApproachPointViewPositionOffset = new(0x1CFE165D0EBE87BB);
+    internal static readonly LazySchema _ApproachPointViewPositionOffset = new(0x1CFE165D0EBE87BB);
 
     public ref Vector ApproachPointViewPosition
     {
@@ -741,7 +741,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_ApproachPointViewPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewSteadyTimerOffset = new(0x1CFE165D634A52D7);
+    internal static readonly LazySchema _ViewSteadyTimerOffset = new(0x1CFE165D634A52D7);
     private IntervalTimerImpl? _ViewSteadyTimerInstance;
 
     public IntervalTimer ViewSteadyTimer
@@ -753,7 +753,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _TossGrenadeTimerOffset = new(0x1CFE165DB6FBFF99);
+    internal static readonly LazySchema _TossGrenadeTimerOffset = new(0x1CFE165DB6FBFF99);
     private CountdownTimerImpl? _TossGrenadeTimerInstance;
 
     public CountdownTimer TossGrenadeTimer
@@ -765,7 +765,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _IsAvoidingGrenadeOffset = new(0x1CFE165D3ACC70E8);
+    internal static readonly LazySchema _IsAvoidingGrenadeOffset = new(0x1CFE165D3ACC70E8);
     private CountdownTimerImpl? _IsAvoidingGrenadeInstance;
 
     public CountdownTimer IsAvoidingGrenade
@@ -777,7 +777,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _SpotCheckTimestampOffset = new(0x1CFE165D2B46BE5D);
+    internal static readonly LazySchema _SpotCheckTimestampOffset = new(0x1CFE165D2B46BE5D);
 
     public ref float SpotCheckTimestamp
     {
@@ -786,7 +786,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_SpotCheckTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _CheckedHidingSpotCountOffset = new(0x1CFE165D7C1B90E0);
+    internal static readonly LazySchema _CheckedHidingSpotCountOffset = new(0x1CFE165D7C1B90E0);
 
     public ref int CheckedHidingSpotCount
     {
@@ -795,7 +795,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_CheckedHidingSpotCountOffset.Value);
         }
     }
-    private static readonly LazySchema _LookPitchOffset = new(0x1CFE165D9D64CEC4);
+    internal static readonly LazySchema _LookPitchOffset = new(0x1CFE165D9D64CEC4);
 
     public ref float LookPitch
     {
@@ -804,7 +804,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookPitchOffset.Value);
         }
     }
-    private static readonly LazySchema _LookPitchVelOffset = new(0x1CFE165D35CDA5BF);
+    internal static readonly LazySchema _LookPitchVelOffset = new(0x1CFE165D35CDA5BF);
 
     public ref float LookPitchVel
     {
@@ -813,7 +813,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookPitchVelOffset.Value);
         }
     }
-    private static readonly LazySchema _LookYawOffset = new(0x1CFE165D84569319);
+    internal static readonly LazySchema _LookYawOffset = new(0x1CFE165D84569319);
 
     public ref float LookYaw
     {
@@ -822,7 +822,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookYawOffset.Value);
         }
     }
-    private static readonly LazySchema _LookYawVelOffset = new(0x1CFE165D66FBE00C);
+    internal static readonly LazySchema _LookYawVelOffset = new(0x1CFE165D66FBE00C);
 
     public ref float LookYawVel
     {
@@ -831,7 +831,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LookYawVelOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpotOffset = new(0x1CFE165D322B2410);
+    internal static readonly LazySchema _TargetSpotOffset = new(0x1CFE165D322B2410);
 
     public ref Vector TargetSpot
     {
@@ -840,7 +840,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_TargetSpotOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpotVelocityOffset = new(0x1CFE165D08431D43);
+    internal static readonly LazySchema _TargetSpotVelocityOffset = new(0x1CFE165D08431D43);
 
     public ref Vector TargetSpotVelocity
     {
@@ -849,7 +849,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_TargetSpotVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpotPredictedOffset = new(0x1CFE165D32A95D44);
+    internal static readonly LazySchema _TargetSpotPredictedOffset = new(0x1CFE165D32A95D44);
 
     public ref Vector TargetSpotPredicted
     {
@@ -858,7 +858,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_TargetSpotPredictedOffset.Value);
         }
     }
-    private static readonly LazySchema _AimErrorOffset = new(0x1CFE165DB9ECC560);
+    internal static readonly LazySchema _AimErrorOffset = new(0x1CFE165DB9ECC560);
 
     public ref QAngle AimError
     {
@@ -867,7 +867,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<QAngle>(_AimErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _AimGoalOffset = new(0x1CFE165DB293A8E9);
+    internal static readonly LazySchema _AimGoalOffset = new(0x1CFE165DB293A8E9);
 
     public ref QAngle AimGoal
     {
@@ -876,7 +876,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<QAngle>(_AimGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpotTimeOffset = new(0x1CFE165DFAA023C9);
+    internal static readonly LazySchema _TargetSpotTimeOffset = new(0x1CFE165DFAA023C9);
     private GameTime_tImpl? _TargetSpotTimeInstance;
 
     public GameTime_t TargetSpotTime
@@ -888,7 +888,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AimFocusOffset = new(0x1CFE165DE49DD71A);
+    internal static readonly LazySchema _AimFocusOffset = new(0x1CFE165DE49DD71A);
 
     public ref float AimFocus
     {
@@ -897,7 +897,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_AimFocusOffset.Value);
         }
     }
-    private static readonly LazySchema _AimFocusIntervalOffset = new(0x1CFE165D0D347F6F);
+    internal static readonly LazySchema _AimFocusIntervalOffset = new(0x1CFE165D0D347F6F);
 
     public ref float AimFocusInterval
     {
@@ -906,7 +906,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_AimFocusIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _AimFocusNextUpdateOffset = new(0x1CFE165D171BF4E6);
+    internal static readonly LazySchema _AimFocusNextUpdateOffset = new(0x1CFE165D171BF4E6);
     private GameTime_tImpl? _AimFocusNextUpdateInstance;
 
     public GameTime_t AimFocusNextUpdate
@@ -918,7 +918,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _IgnoreEnemiesTimerOffset = new(0x1CFE165DCFC4C322);
+    internal static readonly LazySchema _IgnoreEnemiesTimerOffset = new(0x1CFE165DCFC4C322);
     private CountdownTimerImpl? _IgnoreEnemiesTimerInstance;
 
     public CountdownTimer IgnoreEnemiesTimer
@@ -930,7 +930,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _EnemyOffset = new(0x1CFE165DD63838CB);
+    internal static readonly LazySchema _EnemyOffset = new(0x1CFE165DD63838CB);
 
     public ref CHandle<CCSPlayerPawn> Enemy
     {
@@ -939,7 +939,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_EnemyOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEnemyVisibleOffset = new(0x1CFE165D0457F7FF);
+    internal static readonly LazySchema _IsEnemyVisibleOffset = new(0x1CFE165D0457F7FF);
 
     public ref bool IsEnemyVisible
     {
@@ -948,7 +948,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsEnemyVisibleOffset.Value);
         }
     }
-    private static readonly LazySchema _VisibleEnemyPartsOffset = new(0x1CFE165DA37281F3);
+    internal static readonly LazySchema _VisibleEnemyPartsOffset = new(0x1CFE165DA37281F3);
 
     public ref byte VisibleEnemyParts
     {
@@ -957,7 +957,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_VisibleEnemyPartsOffset.Value);
         }
     }
-    private static readonly LazySchema _LastEnemyPositionOffset = new(0x1CFE165DB47A1A44);
+    internal static readonly LazySchema _LastEnemyPositionOffset = new(0x1CFE165DB47A1A44);
 
     public ref Vector LastEnemyPosition
     {
@@ -966,7 +966,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_LastEnemyPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _LastSawEnemyTimestampOffset = new(0x1CFE165D0F06E8FA);
+    internal static readonly LazySchema _LastSawEnemyTimestampOffset = new(0x1CFE165D0F06E8FA);
 
     public ref float LastSawEnemyTimestamp
     {
@@ -975,7 +975,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LastSawEnemyTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstSawEnemyTimestampOffset = new(0x1CFE165D66361312);
+    internal static readonly LazySchema _FirstSawEnemyTimestampOffset = new(0x1CFE165D66361312);
 
     public ref float FirstSawEnemyTimestamp
     {
@@ -984,7 +984,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_FirstSawEnemyTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentEnemyAcquireTimestampOffset = new(0x1CFE165D05FE4C96);
+    internal static readonly LazySchema _CurrentEnemyAcquireTimestampOffset = new(0x1CFE165D05FE4C96);
 
     public ref float CurrentEnemyAcquireTimestamp
     {
@@ -993,7 +993,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_CurrentEnemyAcquireTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyDeathTimestampOffset = new(0x1CFE165D49A3954D);
+    internal static readonly LazySchema _EnemyDeathTimestampOffset = new(0x1CFE165D49A3954D);
 
     public ref float EnemyDeathTimestamp
     {
@@ -1002,7 +1002,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_EnemyDeathTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _FriendDeathTimestampOffset = new(0x1CFE165DC6A37F13);
+    internal static readonly LazySchema _FriendDeathTimestampOffset = new(0x1CFE165DC6A37F13);
 
     public ref float FriendDeathTimestamp
     {
@@ -1011,7 +1011,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_FriendDeathTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLastEnemyDeadOffset = new(0x1CFE165D12BA73F1);
+    internal static readonly LazySchema _IsLastEnemyDeadOffset = new(0x1CFE165D12BA73F1);
 
     public ref bool IsLastEnemyDead
     {
@@ -1020,7 +1020,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsLastEnemyDeadOffset.Value);
         }
     }
-    private static readonly LazySchema _NearbyEnemyCountOffset = new(0x1CFE165DE4C9C125);
+    internal static readonly LazySchema _NearbyEnemyCountOffset = new(0x1CFE165DE4C9C125);
 
     public ref int NearbyEnemyCount
     {
@@ -1029,7 +1029,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_NearbyEnemyCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BomberOffset = new(0x1CFE165D1F24BFCA);
+    internal static readonly LazySchema _BomberOffset = new(0x1CFE165D1F24BFCA);
 
     public ref CHandle<CCSPlayerPawn> Bomber
     {
@@ -1038,7 +1038,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_BomberOffset.Value);
         }
     }
-    private static readonly LazySchema _NearbyFriendCountOffset = new(0x1CFE165D268D2385);
+    internal static readonly LazySchema _NearbyFriendCountOffset = new(0x1CFE165D268D2385);
 
     public ref int NearbyFriendCount
     {
@@ -1047,7 +1047,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_NearbyFriendCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosestVisibleFriendOffset = new(0x1CFE165DF41BB33A);
+    internal static readonly LazySchema _ClosestVisibleFriendOffset = new(0x1CFE165DF41BB33A);
 
     public ref CHandle<CCSPlayerPawn> ClosestVisibleFriend
     {
@@ -1056,7 +1056,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_ClosestVisibleFriendOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosestVisibleHumanFriendOffset = new(0x1CFE165D37571CF3);
+    internal static readonly LazySchema _ClosestVisibleHumanFriendOffset = new(0x1CFE165D37571CF3);
 
     public ref CHandle<CCSPlayerPawn> ClosestVisibleHumanFriend
     {
@@ -1065,7 +1065,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_ClosestVisibleHumanFriendOffset.Value);
         }
     }
-    private static readonly LazySchema _AttentionIntervalOffset = new(0x1CFE165D90537394);
+    internal static readonly LazySchema _AttentionIntervalOffset = new(0x1CFE165D90537394);
     private IntervalTimerImpl? _AttentionIntervalInstance;
 
     public IntervalTimer AttentionInterval
@@ -1077,7 +1077,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AttackerOffset = new(0x1CFE165D3CB57DEE);
+    internal static readonly LazySchema _AttackerOffset = new(0x1CFE165D3CB57DEE);
 
     public ref CHandle<CCSPlayerPawn> Attacker
     {
@@ -1086,7 +1086,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_AttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackedTimestampOffset = new(0x1CFE165DC2564304);
+    internal static readonly LazySchema _AttackedTimestampOffset = new(0x1CFE165DC2564304);
 
     public ref float AttackedTimestamp
     {
@@ -1095,7 +1095,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_AttackedTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _BurnedByFlamesTimerOffset = new(0x1CFE165D399D4DA9);
+    internal static readonly LazySchema _BurnedByFlamesTimerOffset = new(0x1CFE165D399D4DA9);
     private IntervalTimerImpl? _BurnedByFlamesTimerInstance;
 
     public IntervalTimer BurnedByFlamesTimer
@@ -1107,7 +1107,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _LastVictimIDOffset = new(0x1CFE165D8033F8F4);
+    internal static readonly LazySchema _LastVictimIDOffset = new(0x1CFE165D8033F8F4);
 
     public ref int LastVictimID
     {
@@ -1116,7 +1116,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_LastVictimIDOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAimingAtEnemyOffset = new(0x1CFE165D0D99047D);
+    internal static readonly LazySchema _IsAimingAtEnemyOffset = new(0x1CFE165D0D99047D);
 
     public ref bool IsAimingAtEnemy
     {
@@ -1125,7 +1125,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsAimingAtEnemyOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRapidFiringOffset = new(0x1CFE165DDE4888E6);
+    internal static readonly LazySchema _IsRapidFiringOffset = new(0x1CFE165DDE4888E6);
 
     public ref bool IsRapidFiring
     {
@@ -1134,7 +1134,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsRapidFiringOffset.Value);
         }
     }
-    private static readonly LazySchema _EquipTimerOffset = new(0x1CFE165D1E504868);
+    internal static readonly LazySchema _EquipTimerOffset = new(0x1CFE165D1E504868);
     private IntervalTimerImpl? _EquipTimerInstance;
 
     public IntervalTimer EquipTimer
@@ -1146,7 +1146,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _ZoomTimerOffset = new(0x1CFE165D690C50D3);
+    internal static readonly LazySchema _ZoomTimerOffset = new(0x1CFE165D690C50D3);
     private CountdownTimerImpl? _ZoomTimerInstance;
 
     public CountdownTimer ZoomTimer
@@ -1158,7 +1158,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _FireWeaponTimestampOffset = new(0x1CFE165D458E6273);
+    internal static readonly LazySchema _FireWeaponTimestampOffset = new(0x1CFE165D458E6273);
     private GameTime_tImpl? _FireWeaponTimestampInstance;
 
     public GameTime_t FireWeaponTimestamp
@@ -1170,7 +1170,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _LookForWeaponsOnGroundTimerOffset = new(0x1CFE165D1A0D7A39);
+    internal static readonly LazySchema _LookForWeaponsOnGroundTimerOffset = new(0x1CFE165D1A0D7A39);
     private CountdownTimerImpl? _LookForWeaponsOnGroundTimerInstance;
 
     public CountdownTimer LookForWeaponsOnGroundTimer
@@ -1182,7 +1182,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _IsSleepingOffset = new(0x1CFE165D360BFBD0);
+    internal static readonly LazySchema _IsSleepingOffset = new(0x1CFE165D360BFBD0);
 
     public ref bool IsSleeping
     {
@@ -1191,7 +1191,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsSleepingOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEnemySniperVisibleOffset = new(0x1CFE165DC7EE90F2);
+    internal static readonly LazySchema _IsEnemySniperVisibleOffset = new(0x1CFE165DC7EE90F2);
 
     public ref bool IsEnemySniperVisible
     {
@@ -1200,7 +1200,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsEnemySniperVisibleOffset.Value);
         }
     }
-    private static readonly LazySchema _SawEnemySniperTimerOffset = new(0x1CFE165DBB2E748A);
+    internal static readonly LazySchema _SawEnemySniperTimerOffset = new(0x1CFE165DBB2E748A);
     private CountdownTimerImpl? _SawEnemySniperTimerInstance;
 
     public CountdownTimer SawEnemySniperTimer
@@ -1212,7 +1212,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _EnemyQueueIndexOffset = new(0x1CFE165D9D0C9CAE);
+    internal static readonly LazySchema _EnemyQueueIndexOffset = new(0x1CFE165D9D0C9CAE);
 
     public ref byte EnemyQueueIndex
     {
@@ -1221,7 +1221,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_EnemyQueueIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyQueueCountOffset = new(0x1CFE165D8187FF91);
+    internal static readonly LazySchema _EnemyQueueCountOffset = new(0x1CFE165D8187FF91);
 
     public ref byte EnemyQueueCount
     {
@@ -1230,7 +1230,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_EnemyQueueCountOffset.Value);
         }
     }
-    private static readonly LazySchema _EnemyQueueAttendIndexOffset = new(0x1CFE165D0E18846A);
+    internal static readonly LazySchema _EnemyQueueAttendIndexOffset = new(0x1CFE165D0E18846A);
 
     public ref byte EnemyQueueAttendIndex
     {
@@ -1239,7 +1239,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<byte>(_EnemyQueueAttendIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStuckOffset = new(0x1CFE165D24C49E9B);
+    internal static readonly LazySchema _IsStuckOffset = new(0x1CFE165D24C49E9B);
 
     public ref bool IsStuck
     {
@@ -1248,7 +1248,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<bool>(_IsStuckOffset.Value);
         }
     }
-    private static readonly LazySchema _StuckTimestampOffset = new(0x1CFE165D1B5BADA9);
+    internal static readonly LazySchema _StuckTimestampOffset = new(0x1CFE165D1B5BADA9);
     private GameTime_tImpl? _StuckTimestampInstance;
 
     public GameTime_t StuckTimestamp
@@ -1260,7 +1260,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _StuckSpotOffset = new(0x1CFE165D0E386143);
+    internal static readonly LazySchema _StuckSpotOffset = new(0x1CFE165D0E386143);
 
     public ref Vector StuckSpot
     {
@@ -1269,7 +1269,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_StuckSpotOffset.Value);
         }
     }
-    private static readonly LazySchema _WiggleTimerOffset = new(0x1CFE165DEDBA9421);
+    internal static readonly LazySchema _WiggleTimerOffset = new(0x1CFE165DEDBA9421);
     private CountdownTimerImpl? _WiggleTimerInstance;
 
     public CountdownTimer WiggleTimer
@@ -1281,7 +1281,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _StuckJumpTimerOffset = new(0x1CFE165D1C8E034C);
+    internal static readonly LazySchema _StuckJumpTimerOffset = new(0x1CFE165D1C8E034C);
     private CountdownTimerImpl? _StuckJumpTimerInstance;
 
     public CountdownTimer StuckJumpTimer
@@ -1293,7 +1293,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _NextCleanupCheckTimestampOffset = new(0x1CFE165DB61EB6BC);
+    internal static readonly LazySchema _NextCleanupCheckTimestampOffset = new(0x1CFE165DB61EB6BC);
     private GameTime_tImpl? _NextCleanupCheckTimestampInstance;
 
     public GameTime_t NextCleanupCheckTimestamp
@@ -1305,19 +1305,19 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return instance;
         }
     }
-    private static readonly LazySchema _AvgVelOffset = new(0x1CFE165D99077BFE);
+    internal static readonly LazySchema _AvgVelOffset = new(0x1CFE165D99077BFE);
     private SchemaFixedArray<float>? _AvgVelInstance;
 
     public ISchemaFixedArray<float> AvgVel
     {
         get
         {
-            var instance = _AvgVelInstance ??= new SchemaFixedArray<float>(0, 0x1CFE165D99077BFE, 10, 4, 4);
+            var instance = _AvgVelInstance ??= new SchemaFixedArray<float>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _AvgVelOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AvgVelIndexOffset = new(0x1CFE165D17587BC2);
+    internal static readonly LazySchema _AvgVelIndexOffset = new(0x1CFE165D17587BC2);
 
     public ref int AvgVelIndex
     {
@@ -1326,7 +1326,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_AvgVelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AvgVelCountOffset = new(0x1CFE165DF4550CBD);
+    internal static readonly LazySchema _AvgVelCountOffset = new(0x1CFE165DF4550CBD);
 
     public ref int AvgVelCount
     {
@@ -1335,7 +1335,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<int>(_AvgVelCountOffset.Value);
         }
     }
-    private static readonly LazySchema _LastOriginOffset = new(0x1CFE165D61FB608B);
+    internal static readonly LazySchema _LastOriginOffset = new(0x1CFE165D61FB608B);
 
     public ref Vector LastOrigin
     {
@@ -1344,7 +1344,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_LastOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _LastRadioRecievedTimestampOffset = new(0x1CFE165D382B6DA1);
+    internal static readonly LazySchema _LastRadioRecievedTimestampOffset = new(0x1CFE165D382B6DA1);
 
     public ref float LastRadioRecievedTimestamp
     {
@@ -1353,7 +1353,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LastRadioRecievedTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _LastRadioSentTimestampOffset = new(0x1CFE165D7F5D6086);
+    internal static readonly LazySchema _LastRadioSentTimestampOffset = new(0x1CFE165D7F5D6086);
 
     public ref float LastRadioSentTimestamp
     {
@@ -1362,7 +1362,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_LastRadioSentTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _RadioSubjectOffset = new(0x1CFE165DF4F682DC);
+    internal static readonly LazySchema _RadioSubjectOffset = new(0x1CFE165DF4F682DC);
 
     public ref CHandle<CCSPlayerPawn> RadioSubject
     {
@@ -1371,7 +1371,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_RadioSubjectOffset.Value);
         }
     }
-    private static readonly LazySchema _RadioPositionOffset = new(0x1CFE165D08071A87);
+    internal static readonly LazySchema _RadioPositionOffset = new(0x1CFE165D08071A87);
 
     public ref Vector RadioPosition
     {
@@ -1380,7 +1380,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<Vector>(_RadioPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _VoiceEndTimestampOffset = new(0x1CFE165D0035D346);
+    internal static readonly LazySchema _VoiceEndTimestampOffset = new(0x1CFE165D0035D346);
 
     public ref float VoiceEndTimestamp
     {
@@ -1389,7 +1389,7 @@ internal partial class CCSBotImpl : CBotImpl, CCSBot
             return ref _Handle.AsRef<float>(_VoiceEndTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _LastValidReactionQueueFrameOffset = new(0x1CFE165DA506BCCE);
+    internal static readonly LazySchema _LastValidReactionQueueFrameOffset = new(0x1CFE165DA506BCCE);
 
     public ref int LastValidReactionQueueFrame
     {

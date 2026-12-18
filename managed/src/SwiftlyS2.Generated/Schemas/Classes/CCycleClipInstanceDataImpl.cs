@@ -17,7 +17,7 @@ internal partial class CCycleClipInstanceDataImpl : SchemaClass, CCycleClipInsta
 {
     public CCycleClipInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CycleOffset = new(0x2AACBED50C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x2AACBED50C77829F);
     private SchemaUntypedField? _CycleInstance;
 
     public SchemaUntypedField Cycle
@@ -29,7 +29,7 @@ internal partial class CCycleClipInstanceDataImpl : SchemaClass, CCycleClipInsta
             return instance;
         }
     }
-    private static readonly LazySchema _PrevCycleOffset = new(0x2AACBED5AA0F5CF4);
+    internal static readonly LazySchema _PrevCycleOffset = new(0x2AACBED5AA0F5CF4);
     private SchemaUntypedField? _PrevCycleInstance;
 
     public SchemaUntypedField PrevCycle

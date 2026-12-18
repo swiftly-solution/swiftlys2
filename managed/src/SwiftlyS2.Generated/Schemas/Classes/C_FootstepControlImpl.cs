@@ -17,7 +17,7 @@ internal partial class C_FootstepControlImpl : C_BaseTriggerImpl, C_FootstepCont
 {
     public C_FootstepControlImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceOffset = new(0x3E3103D6D0835C78);
+    internal static readonly LazySchema _SourceOffset = new(0x3E3103D6D0835C78);
 
     public string Source
     {
@@ -30,7 +30,7 @@ internal partial class C_FootstepControlImpl : C_BaseTriggerImpl, C_FootstepCont
             Schema.SetString(_Handle, _SourceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DestinationOffset = new(0x3E3103D66E5C12DF);
+    internal static readonly LazySchema _DestinationOffset = new(0x3E3103D66E5C12DF);
 
     public string Destination
     {

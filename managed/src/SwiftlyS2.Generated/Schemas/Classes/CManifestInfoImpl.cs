@@ -17,7 +17,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
 {
     public CManifestInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE7F68F87CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xE7F68F87CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupOffset = new(0xE7F68F87FA0AD40C);
+    internal static readonly LazySchema _GroupOffset = new(0xE7F68F87FA0AD40C);
 
     public string Group
     {
@@ -43,7 +43,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
             Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModOffset = new(0xE7F68F876B34CC03);
+    internal static readonly LazySchema _ModOffset = new(0xE7F68F876B34CC03);
 
     public string Mod
     {
@@ -56,7 +56,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
             Schema.SetCUtlString(_Handle, _ModOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SourceFileOffset = new(0xE7F68F879F08DB0E);
+    internal static readonly LazySchema _SourceFileOffset = new(0xE7F68F879F08DB0E);
 
     public string SourceFile
     {
@@ -69,7 +69,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
             Schema.SetCUtlString(_Handle, _SourceFileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SourceLineOffset = new(0xE7F68F87CA21D4AE);
+    internal static readonly LazySchema _SourceLineOffset = new(0xE7F68F87CA21D4AE);
 
     public ref int SourceLine
     {
@@ -78,7 +78,7 @@ internal partial class CManifestInfoImpl : SchemaClass, CManifestInfo
             return ref _Handle.AsRef<int>(_SourceLineOffset.Value);
         }
     }
-    private static readonly LazySchema _ResourcesOffset = new(0xE7F68F87FDED4D72);
+    internal static readonly LazySchema _ResourcesOffset = new(0xE7F68F87FDED4D72);
 
     public ref CUtlVector<CUtlString> Resources
     {

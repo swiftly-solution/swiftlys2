@@ -17,7 +17,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
 {
     public AggregateMeshInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VisClusterMemberOffsetOffset = new(0x609E946C6C3F158);
+    internal static readonly LazySchema _VisClusterMemberOffsetOffset = new(0x609E946C6C3F158);
 
     public ref uint VisClusterMemberOffset
     {
@@ -26,7 +26,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<uint>(_VisClusterMemberOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VisClusterMemberCountOffset = new(0x609E946C42DC1CA);
+    internal static readonly LazySchema _VisClusterMemberCountOffset = new(0x609E946C42DC1CA);
 
     public ref byte VisClusterMemberCount
     {
@@ -35,7 +35,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<byte>(_VisClusterMemberCountOffset.Value);
         }
     }
-    private static readonly LazySchema _HasTransformOffset = new(0x609E9467D1E0F35);
+    internal static readonly LazySchema _HasTransformOffset = new(0x609E9467D1E0F35);
 
     public ref bool HasTransform
     {
@@ -44,7 +44,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<bool>(_HasTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _LODGroupMaskOffset = new(0x609E94672482103);
+    internal static readonly LazySchema _LODGroupMaskOffset = new(0x609E94672482103);
 
     public ref byte LODGroupMask
     {
@@ -53,7 +53,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<byte>(_LODGroupMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawCallIndexOffset = new(0x609E946FA5614D5);
+    internal static readonly LazySchema _DrawCallIndexOffset = new(0x609E946FA5614D5);
 
     public ref short DrawCallIndex
     {
@@ -62,7 +62,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<short>(_DrawCallIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _LODSetupIndexOffset = new(0x609E946FDC9C6B7);
+    internal static readonly LazySchema _LODSetupIndexOffset = new(0x609E946FDC9C6B7);
 
     public ref short LODSetupIndex
     {
@@ -71,7 +71,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<short>(_LODSetupIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0x609E94650AFF21F);
+    internal static readonly LazySchema _TintColorOffset = new(0x609E94650AFF21F);
 
     public ref Color TintColor
     {
@@ -80,7 +80,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ObjectFlagsOffset = new(0x609E946E93821F5);
+    internal static readonly LazySchema _ObjectFlagsOffset = new(0x609E946E93821F5);
 
     public ref ObjectTypeFlags_t ObjectFlags
     {
@@ -89,7 +89,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<ObjectTypeFlags_t>(_ObjectFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LightProbeVolumePrecomputedHandshakeOffset = new(0x609E946C6233022);
+    internal static readonly LazySchema _LightProbeVolumePrecomputedHandshakeOffset = new(0x609E946C6233022);
 
     public ref int LightProbeVolumePrecomputedHandshake
     {
@@ -98,7 +98,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<int>(_LightProbeVolumePrecomputedHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceStreamOffsetOffset = new(0x609E946DD604379);
+    internal static readonly LazySchema _InstanceStreamOffsetOffset = new(0x609E946DD604379);
 
     public ref uint InstanceStreamOffset
     {
@@ -107,7 +107,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<uint>(_InstanceStreamOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoStreamOffsetOffset = new(0x609E94644E636B9);
+    internal static readonly LazySchema _VertexAlbedoStreamOffsetOffset = new(0x609E94644E636B9);
 
     public ref uint VertexAlbedoStreamOffset
     {
@@ -116,7 +116,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<uint>(_VertexAlbedoStreamOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveStreamOffsetOffset = new(0x609E946033DA9CB);
+    internal static readonly LazySchema _VertexEmissiveStreamOffsetOffset = new(0x609E946033DA9CB);
 
     public ref uint VertexEmissiveStreamOffset
     {
@@ -125,7 +125,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<uint>(_VertexEmissiveStreamOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceStreamsOffset = new(0x609E94630D081BB);
+    internal static readonly LazySchema _InstanceStreamsOffset = new(0x609E94630D081BB);
 
     public ref AggregateInstanceStream_t InstanceStreams
     {
@@ -134,7 +134,7 @@ internal partial class AggregateMeshInfo_tImpl : SchemaClass, AggregateMeshInfo_
             return ref _Handle.AsRef<AggregateInstanceStream_t>(_InstanceStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissiveFactorOffset = new(0x609E94639C67965);
+    internal static readonly LazySchema _EmissiveFactorOffset = new(0x609E94639C67965);
 
     public ref float EmissiveFactor
     {

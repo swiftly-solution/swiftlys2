@@ -17,7 +17,7 @@ internal partial class CNmGraphDocSyncEventIndexConditionNodeImpl : CNmGraphDocF
 {
     public CNmGraphDocSyncEventIndexConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TriggerModeOffset = new(0x20EAE86B0431A60C);
+    internal static readonly LazySchema _TriggerModeOffset = new(0x20EAE86B0431A60C);
 
     public ref CNmSyncEventIndexConditionNode__TriggerMode_t TriggerMode
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocSyncEventIndexConditionNodeImpl : CNmGraphDocF
             return ref _Handle.AsRef<CNmSyncEventIndexConditionNode__TriggerMode_t>(_TriggerModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncEventIdxOffset = new(0x20EAE86BF4D4CFFD);
+    internal static readonly LazySchema _SyncEventIdxOffset = new(0x20EAE86BF4D4CFFD);
 
     public ref int SyncEventIdx
     {

@@ -17,7 +17,7 @@ internal partial class FeCtrlSoftOffset_tImpl : SchemaClass, FeCtrlSoftOffset_t
 {
     public FeCtrlSoftOffset_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CtrlParentOffset = new(0xCA94FF2955049230);
+    internal static readonly LazySchema _CtrlParentOffset = new(0xCA94FF2955049230);
 
     public ref ushort CtrlParent
     {
@@ -26,7 +26,7 @@ internal partial class FeCtrlSoftOffset_tImpl : SchemaClass, FeCtrlSoftOffset_t
             return ref _Handle.AsRef<ushort>(_CtrlParentOffset.Value);
         }
     }
-    private static readonly LazySchema _CtrlChildOffset = new(0xCA94FF295BE48066);
+    internal static readonly LazySchema _CtrlChildOffset = new(0xCA94FF295BE48066);
 
     public ref ushort CtrlChild
     {
@@ -35,7 +35,7 @@ internal partial class FeCtrlSoftOffset_tImpl : SchemaClass, FeCtrlSoftOffset_t
             return ref _Handle.AsRef<ushort>(_CtrlChildOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xCA94FF29B2913856);
+    internal static readonly LazySchema _OffsetOffset = new(0xCA94FF29B2913856);
 
     public ref Vector Offset
     {
@@ -44,7 +44,7 @@ internal partial class FeCtrlSoftOffset_tImpl : SchemaClass, FeCtrlSoftOffset_t
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0xCA94FF29684C8871);
+    internal static readonly LazySchema _AlphaOffset = new(0xCA94FF29684C8871);
 
     public ref float Alpha
     {

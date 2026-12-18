@@ -17,7 +17,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
 {
     public CMotionMatchingUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DataSetOffset = new(0x69501C92DA4F8423);
+    internal static readonly LazySchema _DataSetOffset = new(0x69501C92DA4F8423);
     private CMotionDataSetImpl? _DataSetInstance;
 
     public CMotionDataSet DataSet
@@ -29,7 +29,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return instance;
         }
     }
-    private static readonly LazySchema _MetricsOffset = new(0x69501C922104DB96);
+    internal static readonly LazySchema _MetricsOffset = new(0x69501C922104DB96);
 
     public ref CUtlVector<SchemaUntypedField> Metrics
     {
@@ -38,7 +38,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MetricsOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x69501C9277B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x69501C9277B2F91E);
 
     public ref CUtlVector<float> Weights
     {
@@ -47,7 +47,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<CUtlVector<float>>(_WeightsOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchEveryTickOffset = new(0x69501C92F2CEEE05);
+    internal static readonly LazySchema _SearchEveryTickOffset = new(0x69501C92F2CEEE05);
 
     public ref bool SearchEveryTick
     {
@@ -56,7 +56,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_SearchEveryTickOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchIntervalOffset = new(0x69501C9293E76A9E);
+    internal static readonly LazySchema _SearchIntervalOffset = new(0x69501C9293E76A9E);
 
     public ref float SearchInterval
     {
@@ -65,7 +65,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_SearchIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchWhenClipEndsOffset = new(0x69501C926A2E4B81);
+    internal static readonly LazySchema _SearchWhenClipEndsOffset = new(0x69501C926A2E4B81);
 
     public ref bool SearchWhenClipEnds
     {
@@ -74,7 +74,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_SearchWhenClipEndsOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchWhenGoalChangesOffset = new(0x69501C927EC9CEE3);
+    internal static readonly LazySchema _SearchWhenGoalChangesOffset = new(0x69501C927EC9CEE3);
 
     public ref bool SearchWhenGoalChanges
     {
@@ -83,7 +83,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_SearchWhenGoalChangesOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendCurveOffset = new(0x69501C9291978183);
+    internal static readonly LazySchema _BlendCurveOffset = new(0x69501C9291978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
@@ -95,7 +95,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return instance;
         }
     }
-    private static readonly LazySchema _SampleRateOffset = new(0x69501C922545791F);
+    internal static readonly LazySchema _SampleRateOffset = new(0x69501C922545791F);
 
     public ref float SampleRate
     {
@@ -104,7 +104,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_SampleRateOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0x69501C92A6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0x69501C92A6206E9F);
 
     public ref float BlendTime
     {
@@ -113,7 +113,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockClipWhenWaningOffset = new(0x69501C9218DA5DAE);
+    internal static readonly LazySchema _LockClipWhenWaningOffset = new(0x69501C9218DA5DAE);
 
     public ref bool LockClipWhenWaning
     {
@@ -122,7 +122,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_LockClipWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionThresholdOffset = new(0x69501C92FDC93176);
+    internal static readonly LazySchema _SelectionThresholdOffset = new(0x69501C92FDC93176);
 
     public ref float SelectionThreshold
     {
@@ -131,7 +131,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_SelectionThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ReselectionTimeWindowOffset = new(0x69501C923E1DEB69);
+    internal static readonly LazySchema _ReselectionTimeWindowOffset = new(0x69501C923E1DEB69);
 
     public ref float ReselectionTimeWindow
     {
@@ -140,7 +140,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_ReselectionTimeWindowOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableRotationCorrectionOffset = new(0x69501C922632BA1C);
+    internal static readonly LazySchema _EnableRotationCorrectionOffset = new(0x69501C922632BA1C);
 
     public ref bool EnableRotationCorrection
     {
@@ -149,7 +149,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_EnableRotationCorrectionOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistOffset = new(0x69501C923FDD6989);
+    internal static readonly LazySchema _GoalAssistOffset = new(0x69501C923FDD6989);
 
     public ref bool GoalAssist
     {
@@ -158,7 +158,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<bool>(_GoalAssistOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistDistanceOffset = new(0x69501C92593568B0);
+    internal static readonly LazySchema _GoalAssistDistanceOffset = new(0x69501C92593568B0);
 
     public ref float GoalAssistDistance
     {
@@ -167,7 +167,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_GoalAssistDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalAssistToleranceOffset = new(0x69501C92D338CA16);
+    internal static readonly LazySchema _GoalAssistToleranceOffset = new(0x69501C92D338CA16);
 
     public ref float GoalAssistTolerance
     {
@@ -176,7 +176,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_GoalAssistToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_DampingOffset = new(0x69501C92EA57FBF5);
+    internal static readonly LazySchema _DistanceScale_DampingOffset = new(0x69501C92EA57FBF5);
     private CAnimInputDampingImpl? _DistanceScale_DampingInstance;
 
     public CAnimInputDamping DistanceScale_Damping
@@ -188,7 +188,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return instance;
         }
     }
-    private static readonly LazySchema _DistanceScale_OuterRadiusOffset = new(0x69501C92632DCAF8);
+    internal static readonly LazySchema _DistanceScale_OuterRadiusOffset = new(0x69501C92632DCAF8);
 
     public ref float DistanceScale_OuterRadius
     {
@@ -197,7 +197,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_DistanceScale_OuterRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_InnerRadiusOffset = new(0x69501C92A3772AE7);
+    internal static readonly LazySchema _DistanceScale_InnerRadiusOffset = new(0x69501C92A3772AE7);
 
     public ref float DistanceScale_InnerRadius
     {
@@ -206,7 +206,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_DistanceScale_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_MaxScaleOffset = new(0x69501C92233075C7);
+    internal static readonly LazySchema _DistanceScale_MaxScaleOffset = new(0x69501C92233075C7);
 
     public ref float DistanceScale_MaxScale
     {
@@ -215,7 +215,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_DistanceScale_MaxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceScale_MinScaleOffset = new(0x69501C92DE35375D);
+    internal static readonly LazySchema _DistanceScale_MinScaleOffset = new(0x69501C92DE35375D);
 
     public ref float DistanceScale_MinScale
     {
@@ -224,7 +224,7 @@ internal partial class CMotionMatchingUpdateNodeImpl : CLeafUpdateNodeImpl, CMot
             return ref _Handle.AsRef<float>(_DistanceScale_MinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableDistanceScalingOffset = new(0x69501C926CF73E92);
+    internal static readonly LazySchema _EnableDistanceScalingOffset = new(0x69501C926CF73E92);
 
     public ref bool EnableDistanceScaling
     {

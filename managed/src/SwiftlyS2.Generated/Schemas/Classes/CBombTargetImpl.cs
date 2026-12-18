@@ -17,7 +17,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
 {
     public CBombTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnBombExplodeOffset = new(0x1FEE3C3748E87715);
+    internal static readonly LazySchema _OnBombExplodeOffset = new(0x1FEE3C3748E87715);
 
     public ref CEntityIOOutput OnBombExplode
     {
@@ -26,7 +26,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBombExplodeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBombPlantedOffset = new(0x1FEE3C37B3C2496C);
+    internal static readonly LazySchema _OnBombPlantedOffset = new(0x1FEE3C37B3C2496C);
 
     public ref CEntityIOOutput OnBombPlanted
     {
@@ -35,7 +35,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBombPlantedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBombDefusedOffset = new(0x1FEE3C37BCDAD16E);
+    internal static readonly LazySchema _OnBombDefusedOffset = new(0x1FEE3C37BCDAD16E);
 
     public ref CEntityIOOutput OnBombDefused
     {
@@ -44,7 +44,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBombDefusedOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBombSiteBOffset = new(0x1FEE3C37A00C3E68);
+    internal static readonly LazySchema _IsBombSiteBOffset = new(0x1FEE3C37A00C3E68);
 
     public ref bool IsBombSiteB
     {
@@ -53,7 +53,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<bool>(_IsBombSiteBOffset.Value);
         }
     }
-    private static readonly LazySchema _IsHeistBombTargetOffset = new(0x1FEE3C374F83FD3F);
+    internal static readonly LazySchema _IsHeistBombTargetOffset = new(0x1FEE3C374F83FD3F);
 
     public ref bool IsHeistBombTarget
     {
@@ -62,7 +62,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<bool>(_IsHeistBombTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _BombPlantedHereOffset = new(0x1FEE3C37E2D52CF9);
+    internal static readonly LazySchema _BombPlantedHereOffset = new(0x1FEE3C37E2D52CF9);
 
     public ref bool BombPlantedHere
     {
@@ -71,7 +71,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<bool>(_BombPlantedHereOffset.Value);
         }
     }
-    private static readonly LazySchema _MountTargetOffset = new(0x1FEE3C375F784258);
+    internal static readonly LazySchema _MountTargetOffset = new(0x1FEE3C375F784258);
 
     public string MountTarget
     {
@@ -84,7 +84,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             Schema.SetString(_Handle, _MountTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InstructorHintOffset = new(0x1FEE3C37D6C2F245);
+    internal static readonly LazySchema _InstructorHintOffset = new(0x1FEE3C37D6C2F245);
 
     public ref CHandle<CBaseEntity> InstructorHint
     {
@@ -93,7 +93,7 @@ internal partial class CBombTargetImpl : CBaseTriggerImpl, CBombTarget
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InstructorHintOffset.Value);
         }
     }
-    private static readonly LazySchema _BombSiteDesignationOffset = new(0x1FEE3C376B71EF25);
+    internal static readonly LazySchema _BombSiteDesignationOffset = new(0x1FEE3C376B71EF25);
 
     public ref int BombSiteDesignation
     {

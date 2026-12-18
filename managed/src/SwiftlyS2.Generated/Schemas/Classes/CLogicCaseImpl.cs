@@ -17,19 +17,19 @@ internal partial class CLogicCaseImpl : CLogicalEntityImpl, CLogicCase
 {
     public CLogicCaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CaseOffset = new(0x4B6BB20CBD726255);
+    internal static readonly LazySchema _CaseOffset = new(0x4B6BB20CBD726255);
     private SchemaStringFixedArray? _CaseInstance;
 
     public ISchemaStringFixedArray Case
     {
         get
         {
-            var instance = _CaseInstance ??= new SchemaStringFixedArray(0, 0x4B6BB20CBD726255, 32, 8, 8);
+            var instance = _CaseInstance ??= new SchemaStringFixedArray(0, 32, 8, 8);
             instance.DangerousSetHandle(_Handle + _CaseOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ShuffleCasesOffset = new(0x4B6BB20C3441354F);
+    internal static readonly LazySchema _ShuffleCasesOffset = new(0x4B6BB20C3441354F);
 
     public ref int ShuffleCases
     {
@@ -38,7 +38,7 @@ internal partial class CLogicCaseImpl : CLogicalEntityImpl, CLogicCase
             return ref _Handle.AsRef<int>(_ShuffleCasesOffset.Value);
         }
     }
-    private static readonly LazySchema _LastShuffleCaseOffset = new(0x4B6BB20C053CE392);
+    internal static readonly LazySchema _LastShuffleCaseOffset = new(0x4B6BB20C053CE392);
 
     public ref int LastShuffleCase
     {
@@ -47,31 +47,31 @@ internal partial class CLogicCaseImpl : CLogicalEntityImpl, CLogicCase
             return ref _Handle.AsRef<int>(_LastShuffleCaseOffset.Value);
         }
     }
-    private static readonly LazySchema _UchShuffleCaseMapOffset = new(0x4B6BB20CF9FC41AE);
+    internal static readonly LazySchema _UchShuffleCaseMapOffset = new(0x4B6BB20CF9FC41AE);
     private SchemaFixedArray<byte>? _UchShuffleCaseMapInstance;
 
     public ISchemaFixedArray<byte> UchShuffleCaseMap
     {
         get
         {
-            var instance = _UchShuffleCaseMapInstance ??= new SchemaFixedArray<byte>(0, 0x4B6BB20CF9FC41AE, 32, 1, 1);
+            var instance = _UchShuffleCaseMapInstance ??= new SchemaFixedArray<byte>(0, 32, 1, 1);
             instance.DangerousSetHandle(_Handle + _UchShuffleCaseMapOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _OnCaseOffset = new(0x4B6BB20CF8743C7C);
+    internal static readonly LazySchema _OnCaseOffset = new(0x4B6BB20CF8743C7C);
     private SchemaFixedArray<CEntityIOOutput>? _OnCaseInstance;
 
     public ISchemaFixedArray<CEntityIOOutput> OnCase
     {
         get
         {
-            var instance = _OnCaseInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 0x4B6BB20CF8743C7C, 32, 24, 8);
+            var instance = _OnCaseInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 32, 24, 8);
             instance.DangerousSetHandle(_Handle + _OnCaseOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _OnDefaultOffset = new(0x4B6BB20C4B03C3CD);
+    internal static readonly LazySchema _OnDefaultOffset = new(0x4B6BB20C4B03C3CD);
     private SchemaUntypedField? _OnDefaultInstance;
 
     public SchemaUntypedField OnDefault

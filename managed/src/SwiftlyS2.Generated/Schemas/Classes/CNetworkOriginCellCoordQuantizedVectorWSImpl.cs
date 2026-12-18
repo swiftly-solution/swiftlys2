@@ -17,7 +17,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
 {
     public CNetworkOriginCellCoordQuantizedVectorWSImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CellXOffset = new(0xFC3E5E8502D23477);
+    internal static readonly LazySchema _CellXOffset = new(0xFC3E5E8502D23477);
 
     public ref ushort CellX
     {
@@ -26,7 +26,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<ushort>(_CellXOffset.Value);
         }
     }
-    private static readonly LazySchema _CellYOffset = new(0xFC3E5E8501D232E4);
+    internal static readonly LazySchema _CellYOffset = new(0xFC3E5E8501D232E4);
 
     public ref ushort CellY
     {
@@ -35,7 +35,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<ushort>(_CellYOffset.Value);
         }
     }
-    private static readonly LazySchema _CellZOffset = new(0xFC3E5E8504D2379D);
+    internal static readonly LazySchema _CellZOffset = new(0xFC3E5E8504D2379D);
 
     public ref ushort CellZ
     {
@@ -44,7 +44,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<ushort>(_CellZOffset.Value);
         }
     }
-    private static readonly LazySchema _OutsideWorldOffset = new(0xFC3E5E851AFE3ED4);
+    internal static readonly LazySchema _OutsideWorldOffset = new(0xFC3E5E851AFE3ED4);
 
     public ref ushort OutsideWorld
     {
@@ -53,7 +53,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<ushort>(_OutsideWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0xFC3E5E858FEB7867);
+    internal static readonly LazySchema _XOffset = new(0xFC3E5E858FEB7867);
 
     public ref CNetworkedQuantizedFloat X
     {
@@ -62,7 +62,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0xFC3E5E858EEB76D4);
+    internal static readonly LazySchema _YOffset = new(0xFC3E5E858EEB76D4);
 
     public ref CNetworkedQuantizedFloat Y
     {
@@ -71,7 +71,7 @@ internal partial class CNetworkOriginCellCoordQuantizedVectorWSImpl : SchemaClas
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0xFC3E5E8591EB7B8D);
+    internal static readonly LazySchema _ZOffset = new(0xFC3E5E8591EB7B8D);
 
     public ref CNetworkedQuantizedFloat Z
     {

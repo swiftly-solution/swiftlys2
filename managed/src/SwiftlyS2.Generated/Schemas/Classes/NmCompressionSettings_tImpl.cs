@@ -17,7 +17,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
 {
     public NmCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TranslationRangeXOffset = new(0xA8EC8858BF2C2B);
+    internal static readonly LazySchema _TranslationRangeXOffset = new(0xA8EC8858BF2C2B);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeXInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeX
@@ -29,7 +29,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return instance;
         }
     }
-    private static readonly LazySchema _TranslationRangeYOffset = new(0xA8EC8857BF2A98);
+    internal static readonly LazySchema _TranslationRangeYOffset = new(0xA8EC8857BF2A98);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeYInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeY
@@ -41,7 +41,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return instance;
         }
     }
-    private static readonly LazySchema _TranslationRangeZOffset = new(0xA8EC885ABF2F51);
+    internal static readonly LazySchema _TranslationRangeZOffset = new(0xA8EC885ABF2F51);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _TranslationRangeZInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t TranslationRangeZ
@@ -53,7 +53,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleRangeOffset = new(0xA8EC88E96F803E);
+    internal static readonly LazySchema _ScaleRangeOffset = new(0xA8EC88E96F803E);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _ScaleRangeInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t ScaleRange
@@ -65,7 +65,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return instance;
         }
     }
-    private static readonly LazySchema _TrackReadOffsetOffset = new(0xA8EC88177A1647);
+    internal static readonly LazySchema _TrackReadOffsetOffset = new(0xA8EC88177A1647);
 
     public ref int TrackReadOffset
     {
@@ -74,7 +74,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return ref _Handle.AsRef<int>(_TrackReadOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantRotationOffset = new(0xA8EC88C609717F);
+    internal static readonly LazySchema _ConstantRotationOffset = new(0xA8EC88C609717F);
 
     public ref Quaternion ConstantRotation
     {
@@ -83,7 +83,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return ref _Handle.AsRef<Quaternion>(_ConstantRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRotationStaticOffset = new(0xA8EC88D75373C5);
+    internal static readonly LazySchema _IsRotationStaticOffset = new(0xA8EC88D75373C5);
 
     public ref bool IsRotationStatic
     {
@@ -92,7 +92,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return ref _Handle.AsRef<bool>(_IsRotationStaticOffset.Value);
         }
     }
-    private static readonly LazySchema _IsTranslationStaticOffset = new(0xA8EC888ABDF382);
+    internal static readonly LazySchema _IsTranslationStaticOffset = new(0xA8EC888ABDF382);
 
     public ref bool IsTranslationStatic
     {
@@ -101,7 +101,7 @@ internal partial class NmCompressionSettings_tImpl : SchemaClass, NmCompressionS
             return ref _Handle.AsRef<bool>(_IsTranslationStaticOffset.Value);
         }
     }
-    private static readonly LazySchema _IsScaleStaticOffset = new(0xA8EC88FDB26607);
+    internal static readonly LazySchema _IsScaleStaticOffset = new(0xA8EC88FDB26607);
 
     public ref bool IsScaleStatic
     {

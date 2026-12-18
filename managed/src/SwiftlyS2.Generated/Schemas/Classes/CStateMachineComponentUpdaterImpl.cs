@@ -17,7 +17,7 @@ internal partial class CStateMachineComponentUpdaterImpl : CAnimComponentUpdater
 {
     public CStateMachineComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateMachineOffset = new(0x25255200BB7EEF2F);
+    internal static readonly LazySchema _StateMachineOffset = new(0x25255200BB7EEF2F);
     private CAnimStateMachineUpdaterImpl? _StateMachineInstance;
 
     public CAnimStateMachineUpdater StateMachine

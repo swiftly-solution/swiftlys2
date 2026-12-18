@@ -17,7 +17,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
 {
     public CHostageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnHostageBeginGrabOffset = new(0x1A122BDF0DA44EAC);
+    internal static readonly LazySchema _OnHostageBeginGrabOffset = new(0x1A122BDF0DA44EAC);
 
     public ref CEntityIOOutput OnHostageBeginGrab
     {
@@ -26,7 +26,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CEntityIOOutput>(_OnHostageBeginGrabOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFirstPickedUpOffset = new(0x1A122BDFCBF60E53);
+    internal static readonly LazySchema _OnFirstPickedUpOffset = new(0x1A122BDFCBF60E53);
 
     public ref CEntityIOOutput OnFirstPickedUp
     {
@@ -35,7 +35,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFirstPickedUpOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDroppedNotRescuedOffset = new(0x1A122BDFE6BC925E);
+    internal static readonly LazySchema _OnDroppedNotRescuedOffset = new(0x1A122BDFE6BC925E);
 
     public ref CEntityIOOutput OnDroppedNotRescued
     {
@@ -44,7 +44,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CEntityIOOutput>(_OnDroppedNotRescuedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnRescuedOffset = new(0x1A122BDF421F0657);
+    internal static readonly LazySchema _OnRescuedOffset = new(0x1A122BDF421F0657);
 
     public ref CEntityIOOutput OnRescued
     {
@@ -53,7 +53,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CEntityIOOutput>(_OnRescuedOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0x1A122BDF032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0x1A122BDF032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -65,7 +65,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _SpotRulesOffset = new(0x1A122BDF776CCE44);
+    internal static readonly LazySchema _SpotRulesOffset = new(0x1A122BDF776CCE44);
 
     public ref int SpotRules
     {
@@ -74,7 +74,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<int>(_SpotRulesOffset.Value);
         }
     }
-    private static readonly LazySchema _UiHostageSpawnExclusionGroupMaskOffset = new(0x1A122BDF1F6BC7DC);
+    internal static readonly LazySchema _UiHostageSpawnExclusionGroupMaskOffset = new(0x1A122BDF1F6BC7DC);
 
     public ref uint UiHostageSpawnExclusionGroupMask
     {
@@ -83,7 +83,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<uint>(_UiHostageSpawnExclusionGroupMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageSpawnRandomFactorOffset = new(0x1A122BDFD6DEF099);
+    internal static readonly LazySchema _HostageSpawnRandomFactorOffset = new(0x1A122BDFD6DEF099);
 
     public ref uint HostageSpawnRandomFactor
     {
@@ -92,7 +92,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<uint>(_HostageSpawnRandomFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _RemoveOffset = new(0x1A122BDFDE0A6D5D);
+    internal static readonly LazySchema _RemoveOffset = new(0x1A122BDFDE0A6D5D);
 
     public ref bool Remove
     {
@@ -101,7 +101,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_RemoveOffset.Value);
         }
     }
-    private static readonly LazySchema _VelOffset = new(0x1A122BDF62514398);
+    internal static readonly LazySchema _VelOffset = new(0x1A122BDF62514398);
 
     public ref Vector Vel
     {
@@ -110,7 +110,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<Vector>(_VelOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRescuedOffset = new(0x1A122BDF18E05CC8);
+    internal static readonly LazySchema _IsRescuedOffset = new(0x1A122BDF18E05CC8);
 
     public ref bool IsRescued
     {
@@ -119,7 +119,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_IsRescuedOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpedThisFrameOffset = new(0x1A122BDF6BF897BD);
+    internal static readonly LazySchema _JumpedThisFrameOffset = new(0x1A122BDF6BF897BD);
 
     public ref bool JumpedThisFrame
     {
@@ -128,7 +128,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_JumpedThisFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageStateOffset = new(0x1A122BDF5B4A8B2F);
+    internal static readonly LazySchema _HostageStateOffset = new(0x1A122BDF5B4A8B2F);
 
     public ref int HostageState
     {
@@ -137,7 +137,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<int>(_HostageStateOffset.Value);
         }
     }
-    private static readonly LazySchema _LeaderOffset = new(0x1A122BDF658B4E84);
+    internal static readonly LazySchema _LeaderOffset = new(0x1A122BDF658B4E84);
 
     public ref CHandle<CBaseEntity> Leader
     {
@@ -146,7 +146,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLeaderOffset = new(0x1A122BDF1598AC08);
+    internal static readonly LazySchema _LastLeaderOffset = new(0x1A122BDF1598AC08);
 
     public ref CHandle<CCSPlayerPawnBase> LastLeader
     {
@@ -155,7 +155,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CHandle<CCSPlayerPawnBase>>(_LastLeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _ReuseTimerOffset = new(0x1A122BDF6D7BFBA8);
+    internal static readonly LazySchema _ReuseTimerOffset = new(0x1A122BDF6D7BFBA8);
     private CountdownTimerImpl? _ReuseTimerInstance;
 
     public CountdownTimer ReuseTimer
@@ -167,7 +167,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _HasBeenUsedOffset = new(0x1A122BDF4B85A934);
+    internal static readonly LazySchema _HasBeenUsedOffset = new(0x1A122BDF4B85A934);
 
     public ref bool HasBeenUsed
     {
@@ -176,7 +176,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_HasBeenUsedOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelOffset = new(0x1A122BDF21A5D4B3);
+    internal static readonly LazySchema _AccelOffset = new(0x1A122BDF21A5D4B3);
 
     public ref Vector Accel
     {
@@ -185,7 +185,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<Vector>(_AccelOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRunningOffset = new(0x1A122BDFE59BA57C);
+    internal static readonly LazySchema _IsRunningOffset = new(0x1A122BDFE59BA57C);
 
     public ref bool IsRunning
     {
@@ -194,7 +194,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_IsRunningOffset.Value);
         }
     }
-    private static readonly LazySchema _IsCrouchingOffset = new(0x1A122BDF7C7E997D);
+    internal static readonly LazySchema _IsCrouchingOffset = new(0x1A122BDF7C7E997D);
 
     public ref bool IsCrouching
     {
@@ -203,7 +203,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_IsCrouchingOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpTimerOffset = new(0x1A122BDF6CBF3C9A);
+    internal static readonly LazySchema _JumpTimerOffset = new(0x1A122BDF6CBF3C9A);
     private CountdownTimerImpl? _JumpTimerInstance;
 
     public CountdownTimer JumpTimer
@@ -215,7 +215,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _IsWaitingForLeaderOffset = new(0x1A122BDF1E830BB2);
+    internal static readonly LazySchema _IsWaitingForLeaderOffset = new(0x1A122BDF1E830BB2);
 
     public ref bool IsWaitingForLeader
     {
@@ -224,7 +224,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_IsWaitingForLeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _RepathTimerOffset = new(0x1A122BDF4AEA977C);
+    internal static readonly LazySchema _RepathTimerOffset = new(0x1A122BDF4AEA977C);
     private CountdownTimerImpl? _RepathTimerInstance;
 
     public CountdownTimer RepathTimer
@@ -236,7 +236,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _InhibitDoorTimerOffset = new(0x1A122BDF4CDEAEF5);
+    internal static readonly LazySchema _InhibitDoorTimerOffset = new(0x1A122BDF4CDEAEF5);
     private CountdownTimerImpl? _InhibitDoorTimerInstance;
 
     public CountdownTimer InhibitDoorTimer
@@ -248,7 +248,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _InhibitObstacleAvoidanceTimerOffset = new(0x1A122BDF6310A196);
+    internal static readonly LazySchema _InhibitObstacleAvoidanceTimerOffset = new(0x1A122BDF6310A196);
     private CountdownTimerImpl? _InhibitObstacleAvoidanceTimerInstance;
 
     public CountdownTimer InhibitObstacleAvoidanceTimer
@@ -260,7 +260,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _WiggleTimerOffset = new(0x1A122BDFEDBA9421);
+    internal static readonly LazySchema _WiggleTimerOffset = new(0x1A122BDFEDBA9421);
     private CountdownTimerImpl? _WiggleTimerInstance;
 
     public CountdownTimer WiggleTimer
@@ -272,7 +272,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _IsAdjustedOffset = new(0x1A122BDFA875F12F);
+    internal static readonly LazySchema _IsAdjustedOffset = new(0x1A122BDFA875F12F);
 
     public ref bool IsAdjusted
     {
@@ -281,7 +281,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_IsAdjustedOffset.Value);
         }
     }
-    private static readonly LazySchema _HandsHaveBeenCutOffset = new(0x1A122BDF36E822D3);
+    internal static readonly LazySchema _HandsHaveBeenCutOffset = new(0x1A122BDF36E822D3);
 
     public ref bool HandsHaveBeenCut
     {
@@ -290,7 +290,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<bool>(_HandsHaveBeenCutOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageGrabberOffset = new(0x1A122BDF052DBC9F);
+    internal static readonly LazySchema _HostageGrabberOffset = new(0x1A122BDF052DBC9F);
 
     public ref CHandle<CCSPlayerPawn> HostageGrabber
     {
@@ -299,7 +299,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_HostageGrabberOffset.Value);
         }
     }
-    private static readonly LazySchema _LastGrabTimeOffset = new(0x1A122BDFCF347506);
+    internal static readonly LazySchema _LastGrabTimeOffset = new(0x1A122BDFCF347506);
     private GameTime_tImpl? _LastGrabTimeInstance;
 
     public GameTime_t LastGrabTime
@@ -311,7 +311,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _GrabStartTimeOffset = new(0x1A122BDF6CB07A96);
+    internal static readonly LazySchema _GrabStartTimeOffset = new(0x1A122BDF6CB07A96);
     private GameTime_tImpl? _GrabStartTimeInstance;
 
     public GameTime_t GrabStartTime
@@ -323,7 +323,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _PositionWhenStartedDroppingToGroundOffset = new(0x1A122BDF59A358F0);
+    internal static readonly LazySchema _PositionWhenStartedDroppingToGroundOffset = new(0x1A122BDF59A358F0);
 
     public ref Vector PositionWhenStartedDroppingToGround
     {
@@ -332,7 +332,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<Vector>(_PositionWhenStartedDroppingToGroundOffset.Value);
         }
     }
-    private static readonly LazySchema _GrabbedPosOffset = new(0x1A122BDFBB7B9A0C);
+    internal static readonly LazySchema _GrabbedPosOffset = new(0x1A122BDFBB7B9A0C);
 
     public ref Vector GrabbedPos
     {
@@ -341,7 +341,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<Vector>(_GrabbedPosOffset.Value);
         }
     }
-    private static readonly LazySchema _RescueStartTimeOffset = new(0x1A122BDF6085D94B);
+    internal static readonly LazySchema _RescueStartTimeOffset = new(0x1A122BDF6085D94B);
     private GameTime_tImpl? _RescueStartTimeInstance;
 
     public GameTime_t RescueStartTime
@@ -353,7 +353,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _GrabSuccessTimeOffset = new(0x1A122BDF2EA3F531);
+    internal static readonly LazySchema _GrabSuccessTimeOffset = new(0x1A122BDF2EA3F531);
     private GameTime_tImpl? _GrabSuccessTimeInstance;
 
     public GameTime_t GrabSuccessTime
@@ -365,7 +365,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _DropStartTimeOffset = new(0x1A122BDF61FA47CF);
+    internal static readonly LazySchema _DropStartTimeOffset = new(0x1A122BDF61FA47CF);
     private GameTime_tImpl? _DropStartTimeInstance;
 
     public GameTime_t DropStartTime
@@ -377,7 +377,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return instance;
         }
     }
-    private static readonly LazySchema _ApproachRewardPayoutsOffset = new(0x1A122BDF985F9A31);
+    internal static readonly LazySchema _ApproachRewardPayoutsOffset = new(0x1A122BDF985F9A31);
 
     public ref int ApproachRewardPayouts
     {
@@ -386,7 +386,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<int>(_ApproachRewardPayoutsOffset.Value);
         }
     }
-    private static readonly LazySchema _PickupEventCountOffset = new(0x1A122BDF3D4AD912);
+    internal static readonly LazySchema _PickupEventCountOffset = new(0x1A122BDF3D4AD912);
 
     public ref int PickupEventCount
     {
@@ -395,7 +395,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<int>(_PickupEventCountOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnGroundPosOffset = new(0x1A122BDFF05F3703);
+    internal static readonly LazySchema _SpawnGroundPosOffset = new(0x1A122BDFF05F3703);
 
     public ref Vector SpawnGroundPos
     {
@@ -404,7 +404,7 @@ internal partial class CHostageImpl : CHostageExpresserShimImpl, CHostage
             return ref _Handle.AsRef<Vector>(_SpawnGroundPosOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageResetPositionOffset = new(0x1A122BDF81ABDB0E);
+    internal static readonly LazySchema _HostageResetPositionOffset = new(0x1A122BDF81ABDB0E);
 
     public ref Vector HostageResetPosition
     {

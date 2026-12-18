@@ -17,7 +17,7 @@ internal partial class AutoTagVDataCondition_tImpl : SchemaClass, AutoTagVDataCo
 {
     public AutoTagVDataCondition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceFileOffset = new(0x87D2C7B69F08DB0E);
+    internal static readonly LazySchema _SourceFileOffset = new(0x87D2C7B69F08DB0E);
     private SchemaUntypedField? _SourceFileInstance;
 
     public SchemaUntypedField SourceFile
@@ -29,7 +29,7 @@ internal partial class AutoTagVDataCondition_tImpl : SchemaClass, AutoTagVDataCo
             return instance;
         }
     }
-    private static readonly LazySchema _AssetKeyOffset = new(0x87D2C7B607F95842);
+    internal static readonly LazySchema _AssetKeyOffset = new(0x87D2C7B607F95842);
     private SchemaUntypedField? _AssetKeyInstance;
 
     public SchemaUntypedField AssetKey
@@ -41,7 +41,7 @@ internal partial class AutoTagVDataCondition_tImpl : SchemaClass, AutoTagVDataCo
             return instance;
         }
     }
-    private static readonly LazySchema _AlternateAssetKeyOffset = new(0x87D2C7B672AC7CFA);
+    internal static readonly LazySchema _AlternateAssetKeyOffset = new(0x87D2C7B672AC7CFA);
     private SchemaUntypedField? _AlternateAssetKeyInstance;
 
     public SchemaUntypedField AlternateAssetKey
@@ -53,7 +53,7 @@ internal partial class AutoTagVDataCondition_tImpl : SchemaClass, AutoTagVDataCo
             return instance;
         }
     }
-    private static readonly LazySchema _ExpressionOffset = new(0x87D2C7B66B29706B);
+    internal static readonly LazySchema _ExpressionOffset = new(0x87D2C7B66B29706B);
 
     public string Expression
     {

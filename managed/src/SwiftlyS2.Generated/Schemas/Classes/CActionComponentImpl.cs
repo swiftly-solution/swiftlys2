@@ -17,7 +17,7 @@ internal partial class CActionComponentImpl : CAnimGraphDoc_ComponentImpl, CActi
 {
     public CActionComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionsOffset = new(0x334A330F8D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0x334A330F8D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {
@@ -26,7 +26,7 @@ internal partial class CActionComponentImpl : CAnimGraphDoc_ComponentImpl, CActi
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x334A330F63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x334A330F63D22D49);
 
     public string Name
     {

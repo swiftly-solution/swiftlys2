@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ConditionContainerImpl : SchemaClass, CAnim
 {
     public CAnimGraphDoc_ConditionContainerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionsOffset = new(0xD2AFD1CAEDDF6757);
+    internal static readonly LazySchema _ConditionsOffset = new(0xD2AFD1CAEDDF6757);
 
     public ref CUtlVector<SchemaUntypedField> Conditions
     {

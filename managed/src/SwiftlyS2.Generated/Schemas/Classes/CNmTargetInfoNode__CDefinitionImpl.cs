@@ -17,7 +17,7 @@ internal partial class CNmTargetInfoNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmTargetInfoNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x2288EABA95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x2288EABA95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetInfoNode__CDefinitionImpl : CNmFloatValueNode__C
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoTypeOffset = new(0x2288EABACE6BA20D);
+    internal static readonly LazySchema _InfoTypeOffset = new(0x2288EABACE6BA20D);
 
     public ref CNmTargetInfoNode__Info_t InfoType
     {
@@ -35,7 +35,7 @@ internal partial class CNmTargetInfoNode__CDefinitionImpl : CNmFloatValueNode__C
             return ref _Handle.AsRef<CNmTargetInfoNode__Info_t>(_InfoTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0x2288EABAB81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0x2288EABAB81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {

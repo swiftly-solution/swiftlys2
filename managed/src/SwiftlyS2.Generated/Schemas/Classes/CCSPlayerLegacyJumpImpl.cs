@@ -17,7 +17,7 @@ internal partial class CCSPlayerLegacyJumpImpl : SchemaClass, CCSPlayerLegacyJum
 {
     public CCSPlayerLegacyJumpImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OldJumpPressedOffset = new(0x5D0369C6030FC474);
+    internal static readonly LazySchema _OldJumpPressedOffset = new(0x5D0369C6030FC474);
 
     public ref bool OldJumpPressed
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerLegacyJumpImpl : SchemaClass, CCSPlayerLegacyJum
             return ref _Handle.AsRef<bool>(_OldJumpPressedOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpPressedTimeOffset = new(0x5D0369C621A2A38A);
+    internal static readonly LazySchema _JumpPressedTimeOffset = new(0x5D0369C621A2A38A);
 
     public ref float JumpPressedTime
     {

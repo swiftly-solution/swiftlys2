@@ -17,7 +17,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
 {
     public CPostProcessingVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PostSettingsOffset = new(0x5DBC28C1D2EB75A4);
+    internal static readonly LazySchema _PostSettingsOffset = new(0x5DBC28C1D2EB75A4);
 
     public ref CStrongHandle<InfoForResourceTypeCPostProcessingResource> PostSettings
     {
@@ -26,7 +26,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostSettingsOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeDurationOffset = new(0x5DBC28C1C4E6DEE1);
+    internal static readonly LazySchema _FadeDurationOffset = new(0x5DBC28C1C4E6DEE1);
 
     public ref float FadeDuration
     {
@@ -35,7 +35,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MinLogExposureOffset = new(0x5DBC28C17457F7D0);
+    internal static readonly LazySchema _MinLogExposureOffset = new(0x5DBC28C17457F7D0);
 
     public ref float MinLogExposure
     {
@@ -44,7 +44,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_MinLogExposureOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLogExposureOffset = new(0x5DBC28C1DC5D3ED6);
+    internal static readonly LazySchema _MaxLogExposureOffset = new(0x5DBC28C1DC5D3ED6);
 
     public ref float MaxLogExposure
     {
@@ -53,7 +53,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_MaxLogExposureOffset.Value);
         }
     }
-    private static readonly LazySchema _MinExposureOffset = new(0x5DBC28C122FAB634);
+    internal static readonly LazySchema _MinExposureOffset = new(0x5DBC28C122FAB634);
 
     public ref float MinExposure
     {
@@ -62,7 +62,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_MinExposureOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxExposureOffset = new(0x5DBC28C15D4951D6);
+    internal static readonly LazySchema _MaxExposureOffset = new(0x5DBC28C15D4951D6);
 
     public ref float MaxExposure
     {
@@ -71,7 +71,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_MaxExposureOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureCompensationOffset = new(0x5DBC28C16EC15498);
+    internal static readonly LazySchema _ExposureCompensationOffset = new(0x5DBC28C16EC15498);
 
     public ref float ExposureCompensation
     {
@@ -80,7 +80,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_ExposureCompensationOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureFadeSpeedUpOffset = new(0x5DBC28C19789BBB6);
+    internal static readonly LazySchema _ExposureFadeSpeedUpOffset = new(0x5DBC28C19789BBB6);
 
     public ref float ExposureFadeSpeedUp
     {
@@ -89,7 +89,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_ExposureFadeSpeedUpOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureFadeSpeedDownOffset = new(0x5DBC28C154685D1F);
+    internal static readonly LazySchema _ExposureFadeSpeedDownOffset = new(0x5DBC28C154685D1F);
 
     public ref float ExposureFadeSpeedDown
     {
@@ -98,7 +98,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_ExposureFadeSpeedDownOffset.Value);
         }
     }
-    private static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0x5DBC28C19C2546CB);
+    internal static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0x5DBC28C19C2546CB);
 
     public ref float TonemapEVSmoothingRange
     {
@@ -107,7 +107,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<float>(_TonemapEVSmoothingRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0x5DBC28C15AFF9193);
+    internal static readonly LazySchema _MasterOffset = new(0x5DBC28C15AFF9193);
 
     public ref bool Master
     {
@@ -116,7 +116,7 @@ internal partial class CPostProcessingVolumeImpl : CBaseTriggerImpl, CPostProces
             return ref _Handle.AsRef<bool>(_MasterOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureControlOffset = new(0x5DBC28C12C195925);
+    internal static readonly LazySchema _ExposureControlOffset = new(0x5DBC28C12C195925);
 
     public ref bool ExposureControl
     {

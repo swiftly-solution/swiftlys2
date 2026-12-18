@@ -17,7 +17,7 @@ internal partial class WrappedPhysicsJoint_tImpl : SchemaClass, WrappedPhysicsJo
 {
     public WrappedPhysicsJoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _JointOffset = new(0x7E3E532204C90C61);
+    internal static readonly LazySchema _JointOffset = new(0x7E3E532204C90C61);
     private IPhysicsJointImpl? _JointInstance;
 
     public IPhysicsJoint? Joint

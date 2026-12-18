@@ -17,7 +17,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
 {
     public sky3dparams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x49687CC482971C71);
+    internal static readonly LazySchema _ScaleOffset = new(0x49687CC482971C71);
 
     public ref short Scale
     {
@@ -26,7 +26,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
             return ref _Handle.AsRef<short>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginOffset = new(0x49687CC4D97F9A4F);
+    internal static readonly LazySchema _OriginOffset = new(0x49687CC4D97F9A4F);
 
     public ref Vector Origin
     {
@@ -35,7 +35,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _Clip3DSkyBoxNearToWorldFarOffset = new(0x49687CC482943804);
+    internal static readonly LazySchema _Clip3DSkyBoxNearToWorldFarOffset = new(0x49687CC482943804);
 
     public ref bool Clip3DSkyBoxNearToWorldFar
     {
@@ -44,7 +44,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
             return ref _Handle.AsRef<bool>(_Clip3DSkyBoxNearToWorldFarOffset.Value);
         }
     }
-    private static readonly LazySchema _Clip3DSkyBoxNearToWorldFarOffsetOffset = new(0x49687CC49D6E9441);
+    internal static readonly LazySchema _Clip3DSkyBoxNearToWorldFarOffsetOffset = new(0x49687CC49D6E9441);
 
     public ref float Clip3DSkyBoxNearToWorldFarOffset
     {
@@ -53,7 +53,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
             return ref _Handle.AsRef<float>(_Clip3DSkyBoxNearToWorldFarOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _FogOffset = new(0x49687CC4A1F3723F);
+    internal static readonly LazySchema _FogOffset = new(0x49687CC4A1F3723F);
     private fogparams_tImpl? _FogInstance;
 
     public fogparams_t Fog
@@ -65,7 +65,7 @@ internal partial class sky3dparams_tImpl : SchemaClass, sky3dparams_t
             return instance;
         }
     }
-    private static readonly LazySchema _WorldGroupIDOffset = new(0x49687CC49414E3F3);
+    internal static readonly LazySchema _WorldGroupIDOffset = new(0x49687CC49414E3F3);
 
     public ref uint WorldGroupID
     {

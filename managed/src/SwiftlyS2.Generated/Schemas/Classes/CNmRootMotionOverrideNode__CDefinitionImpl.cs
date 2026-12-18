@@ -17,7 +17,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
 {
     public CNmRootMotionOverrideNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredMovingVelocityNodeIdxOffset = new(0x63AAD28BA5EFD80B);
+    internal static readonly LazySchema _DesiredMovingVelocityNodeIdxOffset = new(0x63AAD28BA5EFD80B);
 
     public ref short DesiredMovingVelocityNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<short>(_DesiredMovingVelocityNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredFacingDirectionNodeIdxOffset = new(0x63AAD28BAC723A63);
+    internal static readonly LazySchema _DesiredFacingDirectionNodeIdxOffset = new(0x63AAD28BAC723A63);
 
     public ref short DesiredFacingDirectionNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<short>(_DesiredFacingDirectionNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearVelocityLimitNodeIdxOffset = new(0x63AAD28B56A698BD);
+    internal static readonly LazySchema _LinearVelocityLimitNodeIdxOffset = new(0x63AAD28B56A698BD);
 
     public ref short LinearVelocityLimitNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<short>(_LinearVelocityLimitNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularVelocityLimitNodeIdxOffset = new(0x63AAD28BCC9208F8);
+    internal static readonly LazySchema _AngularVelocityLimitNodeIdxOffset = new(0x63AAD28BCC9208F8);
 
     public ref short AngularVelocityLimitNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<short>(_AngularVelocityLimitNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledNodeIdxOffset = new(0x63AAD28B4437410D);
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x63AAD28B4437410D);
 
     public ref short EnabledNodeIdx
     {
@@ -62,7 +62,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLinearVelocityOffset = new(0x63AAD28B70FC93F7);
+    internal static readonly LazySchema _MaxLinearVelocityOffset = new(0x63AAD28B70FC93F7);
 
     public ref float MaxLinearVelocity
     {
@@ -71,7 +71,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularVelocityRadiansOffset = new(0x63AAD28BC15BAB90);
+    internal static readonly LazySchema _MaxAngularVelocityRadiansOffset = new(0x63AAD28BC15BAB90);
 
     public ref float MaxAngularVelocityRadians
     {
@@ -80,7 +80,7 @@ internal partial class CNmRootMotionOverrideNode__CDefinitionImpl : CNmPassthrou
             return ref _Handle.AsRef<float>(_MaxAngularVelocityRadiansOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideFlagsOffset = new(0x63AAD28BBDB571A4);
+    internal static readonly LazySchema _OverrideFlagsOffset = new(0x63AAD28BBDB571A4);
     private CNmBitFlagsImpl? _OverrideFlagsInstance;
 
     public CNmBitFlags OverrideFlags

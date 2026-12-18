@@ -17,7 +17,7 @@ internal partial class NavGravity_tImpl : SchemaClass, NavGravity_t
 {
     public NavGravity_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GravityOffset = new(0xAF45EC63A5AE4779);
+    internal static readonly LazySchema _GravityOffset = new(0xAF45EC63A5AE4779);
 
     public ref Vector Gravity
     {
@@ -26,7 +26,7 @@ internal partial class NavGravity_tImpl : SchemaClass, NavGravity_t
             return ref _Handle.AsRef<Vector>(_GravityOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultOffset = new(0xAF45EC6385F067BE);
+    internal static readonly LazySchema _DefaultOffset = new(0xAF45EC6385F067BE);
 
     public ref bool Default
     {

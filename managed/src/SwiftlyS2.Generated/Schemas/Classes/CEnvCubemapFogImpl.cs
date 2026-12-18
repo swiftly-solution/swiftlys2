@@ -17,7 +17,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
 {
     public CEnvCubemapFogImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndDistanceOffset = new(0x38A7692EB825C247);
+    internal static readonly LazySchema _EndDistanceOffset = new(0x38A7692EB825C247);
 
     public ref float EndDistance
     {
@@ -26,7 +26,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_EndDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDistanceOffset = new(0x38A7692E796C8142);
+    internal static readonly LazySchema _StartDistanceOffset = new(0x38A7692E796C8142);
 
     public ref float StartDistance
     {
@@ -35,7 +35,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_StartDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FogFalloffExponentOffset = new(0x38A7692E2068A39A);
+    internal static readonly LazySchema _FogFalloffExponentOffset = new(0x38A7692E2068A39A);
 
     public ref float FogFalloffExponent
     {
@@ -44,7 +44,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogFalloffExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightFogEnabledOffset = new(0x38A7692EFB7ED9F7);
+    internal static readonly LazySchema _HeightFogEnabledOffset = new(0x38A7692EFB7ED9F7);
 
     public ref bool HeightFogEnabled
     {
@@ -53,7 +53,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<bool>(_HeightFogEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightWidthOffset = new(0x38A7692E07936DE2);
+    internal static readonly LazySchema _FogHeightWidthOffset = new(0x38A7692E07936DE2);
 
     public ref float FogHeightWidth
     {
@@ -62,7 +62,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogHeightWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightEndOffset = new(0x38A7692E16176853);
+    internal static readonly LazySchema _FogHeightEndOffset = new(0x38A7692E16176853);
 
     public ref float FogHeightEnd
     {
@@ -71,7 +71,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogHeightEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightStartOffset = new(0x38A7692ED4580CB6);
+    internal static readonly LazySchema _FogHeightStartOffset = new(0x38A7692ED4580CB6);
 
     public ref float FogHeightStart
     {
@@ -80,7 +80,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogHeightStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightExponentOffset = new(0x38A7692E0864DD39);
+    internal static readonly LazySchema _FogHeightExponentOffset = new(0x38A7692E0864DD39);
 
     public ref float FogHeightExponent
     {
@@ -89,7 +89,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogHeightExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _LODBiasOffset = new(0x38A7692E6917C8A7);
+    internal static readonly LazySchema _LODBiasOffset = new(0x38A7692E6917C8A7);
 
     public ref float LODBias
     {
@@ -98,7 +98,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_LODBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x38A7692E8334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x38A7692E8334208F);
 
     public ref bool Active
     {
@@ -107,7 +107,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x38A7692E61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x38A7692E61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -116,7 +116,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxOpacityOffset = new(0x38A7692E7BF7FD56);
+    internal static readonly LazySchema _FogMaxOpacityOffset = new(0x38A7692E7BF7FD56);
 
     public ref float FogMaxOpacity
     {
@@ -125,7 +125,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<float>(_FogMaxOpacityOffset.Value);
         }
     }
-    private static readonly LazySchema _CubemapSourceTypeOffset = new(0x38A7692E30B17317);
+    internal static readonly LazySchema _CubemapSourceTypeOffset = new(0x38A7692E30B17317);
 
     public ref int CubemapSourceType
     {
@@ -134,7 +134,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<int>(_CubemapSourceTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyMaterialOffset = new(0x38A7692EC887319D);
+    internal static readonly LazySchema _SkyMaterialOffset = new(0x38A7692EC887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {
@@ -143,7 +143,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SkyMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyEntityOffset = new(0x38A7692E2BD44B1D);
+    internal static readonly LazySchema _SkyEntityOffset = new(0x38A7692E2BD44B1D);
 
     public string SkyEntity
     {
@@ -156,7 +156,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             Schema.SetString(_Handle, _SkyEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HeightFogTypeOffset = new(0x38A7692EE4F032BE);
+    internal static readonly LazySchema _HeightFogTypeOffset = new(0x38A7692EE4F032BE);
 
     public ref int HeightFogType
     {
@@ -165,7 +165,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<int>(_HeightFogTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightBlendModeOffset = new(0x38A7692EF5A81F60);
+    internal static readonly LazySchema _FogHeightBlendModeOffset = new(0x38A7692EF5A81F60);
 
     public ref int FogHeightBlendMode
     {
@@ -174,7 +174,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<int>(_FogHeightBlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _FogHeightCoordinateSpaceOffset = new(0x38A7692E5474AA14);
+    internal static readonly LazySchema _FogHeightCoordinateSpaceOffset = new(0x38A7692E5474AA14);
 
     public ref int FogHeightCoordinateSpace
     {
@@ -183,7 +183,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<int>(_FogHeightCoordinateSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceFogTypeOffset = new(0x38A7692E57802826);
+    internal static readonly LazySchema _DistanceFogTypeOffset = new(0x38A7692E57802826);
 
     public ref int DistanceFogType
     {
@@ -192,7 +192,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<int>(_DistanceFogTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceFogCurveStringOffset = new(0x38A7692E7D080E60);
+    internal static readonly LazySchema _DistanceFogCurveStringOffset = new(0x38A7692E7D080E60);
 
     public string DistanceFogCurveString
     {
@@ -205,7 +205,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             Schema.SetString(_Handle, _DistanceFogCurveStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HeightFogCurveStringOffset = new(0x38A7692E6E7D4A80);
+    internal static readonly LazySchema _HeightFogCurveStringOffset = new(0x38A7692E6E7D4A80);
 
     public string HeightFogCurveString
     {
@@ -218,7 +218,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             Schema.SetString(_Handle, _HeightFogCurveStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FogCubemapTextureOffset = new(0x38A7692E3470DA4D);
+    internal static readonly LazySchema _FogCubemapTextureOffset = new(0x38A7692E3470DA4D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> FogCubemapTexture
     {
@@ -227,7 +227,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FogCubemapTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _HasHeightFogEndOffset = new(0x38A7692E3484C961);
+    internal static readonly LazySchema _HasHeightFogEndOffset = new(0x38A7692E3484C961);
 
     public ref bool HasHeightFogEnd
     {
@@ -236,7 +236,7 @@ internal partial class CEnvCubemapFogImpl : CBaseEntityImpl, CEnvCubemapFog
             return ref _Handle.AsRef<bool>(_HasHeightFogEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstTimeOffset = new(0x38A7692ED23C3138);
+    internal static readonly LazySchema _FirstTimeOffset = new(0x38A7692ED23C3138);
 
     public ref bool FirstTime
     {

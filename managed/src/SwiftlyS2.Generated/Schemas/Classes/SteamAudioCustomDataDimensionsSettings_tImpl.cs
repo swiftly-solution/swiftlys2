@@ -17,7 +17,7 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
 {
     public SteamAudioCustomDataDimensionsSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AmbisonicsOrderOutsideFieldOffset = new(0xC2269447AD601D18);
+    internal static readonly LazySchema _AmbisonicsOrderOutsideFieldOffset = new(0xC2269447AD601D18);
 
     public ref int AmbisonicsOrderOutsideField
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
             return ref _Handle.AsRef<int>(_AmbisonicsOrderOutsideFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbisonicsOrderInsideSizeFieldOffset = new(0xC22694471EC95F98);
+    internal static readonly LazySchema _AmbisonicsOrderInsideSizeFieldOffset = new(0xC22694471EC95F98);
 
     public ref int AmbisonicsOrderInsideSizeField
     {
@@ -35,7 +35,7 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
             return ref _Handle.AsRef<int>(_AmbisonicsOrderInsideSizeFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _OutsideThresholdOffset = new(0xC2269447ED152BA5);
+    internal static readonly LazySchema _OutsideThresholdOffset = new(0xC2269447ED152BA5);
 
     public ref float OutsideThreshold
     {
@@ -44,7 +44,7 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
             return ref _Handle.AsRef<float>(_OutsideThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeThresholdOffset = new(0xC226944731EDE561);
+    internal static readonly LazySchema _SizeThresholdOffset = new(0xC226944731EDE561);
 
     public ref float SizeThreshold
     {
@@ -53,7 +53,7 @@ internal partial class SteamAudioCustomDataDimensionsSettings_tImpl : SchemaClas
             return ref _Handle.AsRef<float>(_SizeThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _InsideThresholdOffset = new(0xC226944778D01A9A);
+    internal static readonly LazySchema _InsideThresholdOffset = new(0xC226944778D01A9A);
 
     public ref float InsideThreshold
     {

@@ -17,14 +17,14 @@ internal partial class FeTreeChildren_tImpl : SchemaClass, FeTreeChildren_t
 {
     public FeTreeChildren_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildOffset = new(0xD4BAF4A0E8CD59A1);
+    internal static readonly LazySchema _ChildOffset = new(0xD4BAF4A0E8CD59A1);
     private SchemaFixedArray<ushort>? _ChildInstance;
 
     public ISchemaFixedArray<ushort> Child
     {
         get
         {
-            var instance = _ChildInstance ??= new SchemaFixedArray<ushort>(0, 0xD4BAF4A0E8CD59A1, 2, 2, 2);
+            var instance = _ChildInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _ChildOffset.Value);
             return instance;
         }

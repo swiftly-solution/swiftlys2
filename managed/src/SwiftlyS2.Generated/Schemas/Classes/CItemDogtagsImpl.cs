@@ -17,7 +17,7 @@ internal partial class CItemDogtagsImpl : CItemImpl, CItemDogtags
 {
     public CItemDogtagsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OwningPlayerOffset = new(0x69879A78258F5D24);
+    internal static readonly LazySchema _OwningPlayerOffset = new(0x69879A78258F5D24);
 
     public ref CHandle<CCSPlayerPawn> OwningPlayer
     {
@@ -26,7 +26,7 @@ internal partial class CItemDogtagsImpl : CItemImpl, CItemDogtags
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_OwningPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _KillingPlayerOffset = new(0x69879A784617E6C6);
+    internal static readonly LazySchema _KillingPlayerOffset = new(0x69879A784617E6C6);
 
     public ref CHandle<CCSPlayerPawn> KillingPlayer
     {

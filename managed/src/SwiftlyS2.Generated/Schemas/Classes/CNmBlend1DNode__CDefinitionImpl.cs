@@ -17,7 +17,7 @@ internal partial class CNmBlend1DNode__CDefinitionImpl : CNmParameterizedBlendNo
 {
     public CNmBlend1DNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParameterizationOffset = new(0xA5E668CDE173A928);
+    internal static readonly LazySchema _ParameterizationOffset = new(0xA5E668CDE173A928);
     private CNmParameterizedBlendNode__Parameterization_tImpl? _ParameterizationInstance;
 
     public CNmParameterizedBlendNode__Parameterization_t Parameterization

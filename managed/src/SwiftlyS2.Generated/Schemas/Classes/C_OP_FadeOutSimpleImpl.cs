@@ -17,7 +17,7 @@ internal partial class C_OP_FadeOutSimpleImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_FadeOutSimpleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeOutTimeOffset = new(0xD439658FE86D2FC2);
+    internal static readonly LazySchema _FadeOutTimeOffset = new(0xD439658FE86D2FC2);
 
     public ref float FadeOutTime
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_FadeOutSimpleImpl : CParticleFunctionOperatorImpl, C
             return ref _Handle.AsRef<float>(_FadeOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xD439658FE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xD439658FE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

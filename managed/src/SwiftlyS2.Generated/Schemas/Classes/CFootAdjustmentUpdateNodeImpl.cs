@@ -17,7 +17,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
 {
     public CFootAdjustmentUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipsOffset = new(0x667ADE248CB21A38);
+    internal static readonly LazySchema _ClipsOffset = new(0x667ADE248CB21A38);
 
     public ref CUtlVector<HSequence> Clips
     {
@@ -26,7 +26,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<CUtlVector<HSequence>>(_ClipsOffset.Value);
         }
     }
-    private static readonly LazySchema _BasePoseCacheHandleOffset = new(0x667ADE240690C505);
+    internal static readonly LazySchema _BasePoseCacheHandleOffset = new(0x667ADE240690C505);
     private CPoseHandleImpl? _BasePoseCacheHandleInstance;
 
     public CPoseHandle BasePoseCacheHandle
@@ -38,7 +38,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return instance;
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x667ADE24ED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x667ADE24ED73C452);
     private CAnimParamHandleImpl? _FacingTargetInstance;
 
     public CAnimParamHandle FacingTarget
@@ -50,7 +50,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return instance;
         }
     }
-    private static readonly LazySchema _TurnTimeMinOffset = new(0x667ADE247BF2813F);
+    internal static readonly LazySchema _TurnTimeMinOffset = new(0x667ADE247BF2813F);
 
     public ref float TurnTimeMin
     {
@@ -59,7 +59,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<float>(_TurnTimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnTimeMaxOffset = new(0x667ADE2489DF0F91);
+    internal static readonly LazySchema _TurnTimeMaxOffset = new(0x667ADE2489DF0F91);
 
     public ref float TurnTimeMax
     {
@@ -68,7 +68,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<float>(_TurnTimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightMaxOffset = new(0x667ADE24C48F8DDC);
+    internal static readonly LazySchema _StepHeightMaxOffset = new(0x667ADE24C48F8DDC);
 
     public ref float StepHeightMax
     {
@@ -77,7 +77,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<float>(_StepHeightMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightMaxAngleOffset = new(0x667ADE24E36AE247);
+    internal static readonly LazySchema _StepHeightMaxAngleOffset = new(0x667ADE24E36AE247);
 
     public ref float StepHeightMaxAngle
     {
@@ -86,7 +86,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<float>(_StepHeightMaxAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0x667ADE2465CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0x667ADE2465CC88B6);
 
     public ref bool ResetChild
     {
@@ -95,7 +95,7 @@ internal partial class CFootAdjustmentUpdateNodeImpl : CUnaryUpdateNodeImpl, CFo
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationDrivenOffset = new(0x667ADE24B5FFC0F3);
+    internal static readonly LazySchema _AnimationDrivenOffset = new(0x667ADE24B5FFC0F3);
 
     public ref bool AnimationDriven
     {

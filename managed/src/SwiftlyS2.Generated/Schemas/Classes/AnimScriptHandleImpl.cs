@@ -17,7 +17,7 @@ internal partial class AnimScriptHandleImpl : SchemaClass, AnimScriptHandle
 {
     public AnimScriptHandleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x8A9EC535B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x8A9EC535B4B6E980);
 
     public ref uint Id
     {

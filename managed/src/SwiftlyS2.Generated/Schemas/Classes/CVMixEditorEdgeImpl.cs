@@ -17,7 +17,7 @@ internal partial class CVMixEditorEdgeImpl : SchemaClass, CVMixEditorEdge
 {
     public CVMixEditorEdgeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Plug0Offset = new(0xA58F371ED6AA900B);
+    internal static readonly LazySchema _Plug0Offset = new(0xA58F371ED6AA900B);
 
     public string Plug0
     {
@@ -30,7 +30,7 @@ internal partial class CVMixEditorEdgeImpl : SchemaClass, CVMixEditorEdge
             Schema.SetCUtlString(_Handle, _Plug0Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Plug1Offset = new(0xA58F371ED5AA8E78);
+    internal static readonly LazySchema _Plug1Offset = new(0xA58F371ED5AA8E78);
 
     public string Plug1
     {

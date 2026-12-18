@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
 {
     public C_OP_SetControlPointOrientationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseWorldLocationOffset = new(0x2461079CF371AED7);
+    internal static readonly LazySchema _UseWorldLocationOffset = new(0x2461079CF371AED7);
 
     public ref bool UseWorldLocation
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<bool>(_UseWorldLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomizeOffset = new(0x2461079C4C98CC9C);
+    internal static readonly LazySchema _RandomizeOffset = new(0x2461079C4C98CC9C);
 
     public ref bool Randomize
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<bool>(_RandomizeOffset.Value);
         }
     }
-    private static readonly LazySchema _SetOnceOffset = new(0x2461079C6B261086);
+    internal static readonly LazySchema _SetOnceOffset = new(0x2461079C6B261086);
 
     public ref bool SetOnce
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<bool>(_SetOnceOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset = new(0x2461079CEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x2461079CEB661472);
 
     public ref int CP
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _HeadLocationOffset = new(0x2461079CA8ECDA78);
+    internal static readonly LazySchema _HeadLocationOffset = new(0x2461079CA8ECDA78);
 
     public ref int HeadLocation
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<int>(_HeadLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0x2461079C1992E6BF);
+    internal static readonly LazySchema _RotationOffset = new(0x2461079C1992E6BF);
 
     public ref QAngle Rotation
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationBOffset = new(0x2461079C3F41A047);
+    internal static readonly LazySchema _RotationBOffset = new(0x2461079C3F41A047);
 
     public ref QAngle RotationB
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_SetControlPointOrientationImpl : CParticleFunctionPr
             return ref _Handle.AsRef<QAngle>(_RotationBOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x2461079CCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x2461079CCF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation

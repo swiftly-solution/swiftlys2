@@ -17,7 +17,7 @@ internal partial class CWorldCompositionChunkReferenceElement_tImpl : SchemaClas
 {
     public CWorldCompositionChunkReferenceElement_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrMapToLoadOffset = new(0x9B80004DE87F0C1B);
+    internal static readonly LazySchema _StrMapToLoadOffset = new(0x9B80004DE87F0C1B);
 
     public string StrMapToLoad
     {
@@ -30,7 +30,7 @@ internal partial class CWorldCompositionChunkReferenceElement_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _StrMapToLoadOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrLandmarkNameOffset = new(0x9B80004DE0BB30D3);
+    internal static readonly LazySchema _StrLandmarkNameOffset = new(0x9B80004DE0BB30D3);
 
     public string StrLandmarkName
     {

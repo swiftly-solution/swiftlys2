@@ -17,7 +17,7 @@ internal partial class CNmFootstepEventPercentageThroughNode__CDefinitionImpl : 
 {
     public CNmFootstepEventPercentageThroughNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x998F83E463F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x998F83E463F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFootstepEventPercentageThroughNode__CDefinitionImpl : 
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseConditionOffset = new(0x998F83E479D4BD7D);
+    internal static readonly LazySchema _PhaseConditionOffset = new(0x998F83E479D4BD7D);
 
     public ref NmFootPhaseCondition_t PhaseCondition
     {
@@ -35,7 +35,7 @@ internal partial class CNmFootstepEventPercentageThroughNode__CDefinitionImpl : 
             return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset.Value);
         }
     }
-    private static readonly LazySchema _EventConditionRulesOffset = new(0x998F83E4A904315F);
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0x998F83E4A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules

@@ -17,19 +17,19 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
 {
     public CLogicBranchListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LogicBranchNamesOffset = new(0xB21E12B82C1677D7);
+    internal static readonly LazySchema _LogicBranchNamesOffset = new(0xB21E12B82C1677D7);
     private SchemaStringFixedArray? _LogicBranchNamesInstance;
 
     public ISchemaStringFixedArray LogicBranchNames
     {
         get
         {
-            var instance = _LogicBranchNamesInstance ??= new SchemaStringFixedArray(0, 0xB21E12B82C1677D7, 16, 8, 8);
+            var instance = _LogicBranchNamesInstance ??= new SchemaStringFixedArray(0, 16, 8, 8);
             instance.DangerousSetHandle(_Handle + _LogicBranchNamesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _LogicBranchListOffset = new(0xB21E12B8E4DEC285);
+    internal static readonly LazySchema _LogicBranchListOffset = new(0xB21E12B8E4DEC285);
 
     public ref CUtlVector<CHandle<CBaseEntity>> LogicBranchList
     {
@@ -38,7 +38,7 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_LogicBranchListOffset.Value);
         }
     }
-    private static readonly LazySchema _LastStateOffset = new(0xB21E12B89A391AC5);
+    internal static readonly LazySchema _LastStateOffset = new(0xB21E12B89A391AC5);
 
     public ref CLogicBranchList__LogicBranchListenerLastState_t LastState
     {
@@ -47,7 +47,7 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
             return ref _Handle.AsRef<CLogicBranchList__LogicBranchListenerLastState_t>(_LastStateOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAllTrueOffset = new(0xB21E12B8419FFFAF);
+    internal static readonly LazySchema _OnAllTrueOffset = new(0xB21E12B8419FFFAF);
 
     public ref CEntityIOOutput OnAllTrue
     {
@@ -56,7 +56,7 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAllTrueOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAllFalseOffset = new(0xB21E12B86EFCD332);
+    internal static readonly LazySchema _OnAllFalseOffset = new(0xB21E12B86EFCD332);
 
     public ref CEntityIOOutput OnAllFalse
     {
@@ -65,7 +65,7 @@ internal partial class CLogicBranchListImpl : CLogicalEntityImpl, CLogicBranchLi
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAllFalseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMixedOffset = new(0xB21E12B8EBC72437);
+    internal static readonly LazySchema _OnMixedOffset = new(0xB21E12B8EBC72437);
 
     public ref CEntityIOOutput OnMixed
     {

@@ -17,7 +17,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
 {
     public TextureControls_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FinalTextureScaleUOffset = new(0x6019C255986FEDD1);
+    internal static readonly LazySchema _FinalTextureScaleUOffset = new(0x6019C255986FEDD1);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureScaleUInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureScaleU
@@ -29,7 +29,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _FinalTextureScaleVOffset = new(0x6019C255956FE918);
+    internal static readonly LazySchema _FinalTextureScaleVOffset = new(0x6019C255956FE918);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureScaleVInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureScaleV
@@ -41,7 +41,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _FinalTextureOffsetUOffset = new(0x6019C25524B7447E);
+    internal static readonly LazySchema _FinalTextureOffsetUOffset = new(0x6019C25524B7447E);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureOffsetUInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureOffsetU
@@ -53,7 +53,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _FinalTextureOffsetVOffset = new(0x6019C25523B742EB);
+    internal static readonly LazySchema _FinalTextureOffsetVOffset = new(0x6019C25523B742EB);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureOffsetVInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureOffsetV
@@ -65,7 +65,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _FinalTextureUVRotationOffset = new(0x6019C2550D61C771);
+    internal static readonly LazySchema _FinalTextureUVRotationOffset = new(0x6019C2550D61C771);
     private CParticleCollectionRendererFloatInputImpl? _FinalTextureUVRotationInstance;
 
     public CParticleCollectionRendererFloatInput FinalTextureUVRotation
@@ -77,7 +77,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _ZoomScaleOffset = new(0x6019C25565643B72);
+    internal static readonly LazySchema _ZoomScaleOffset = new(0x6019C25565643B72);
     private CParticleCollectionRendererFloatInputImpl? _ZoomScaleInstance;
 
     public CParticleCollectionRendererFloatInput ZoomScale
@@ -89,7 +89,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _DistortionOffset = new(0x6019C25570283608);
+    internal static readonly LazySchema _DistortionOffset = new(0x6019C25570283608);
     private CParticleCollectionRendererFloatInputImpl? _DistortionInstance;
 
     public CParticleCollectionRendererFloatInput Distortion
@@ -101,7 +101,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return instance;
         }
     }
-    private static readonly LazySchema _RandomizeOffsetsOffset = new(0x6019C25541B7E31C);
+    internal static readonly LazySchema _RandomizeOffsetsOffset = new(0x6019C25541B7E31C);
 
     public ref bool RandomizeOffsets
     {
@@ -110,7 +110,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<bool>(_RandomizeOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampUVsOffset = new(0x6019C255993F389C);
+    internal static readonly LazySchema _ClampUVsOffset = new(0x6019C255993F389C);
 
     public ref bool ClampUVs
     {
@@ -119,7 +119,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<bool>(_ClampUVsOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleBlendOffset = new(0x6019C25569A29D11);
+    internal static readonly LazySchema _PerParticleBlendOffset = new(0x6019C25569A29D11);
 
     public ref SpriteCardPerParticleScale_t PerParticleBlend
     {
@@ -128,7 +128,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleScaleOffset = new(0x6019C255E1BE0540);
+    internal static readonly LazySchema _PerParticleScaleOffset = new(0x6019C255E1BE0540);
 
     public ref SpriteCardPerParticleScale_t PerParticleScale
     {
@@ -137,7 +137,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleOffsetUOffset = new(0x6019C2559749CC58);
+    internal static readonly LazySchema _PerParticleOffsetUOffset = new(0x6019C2559749CC58);
 
     public ref SpriteCardPerParticleScale_t PerParticleOffsetU
     {
@@ -146,7 +146,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetUOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleOffsetVOffset = new(0x6019C2559A49D111);
+    internal static readonly LazySchema _PerParticleOffsetVOffset = new(0x6019C2559A49D111);
 
     public ref SpriteCardPerParticleScale_t PerParticleOffsetV
     {
@@ -155,7 +155,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleOffsetVOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleRotationOffset = new(0x6019C2557AD51358);
+    internal static readonly LazySchema _PerParticleRotationOffset = new(0x6019C2557AD51358);
 
     public ref SpriteCardPerParticleScale_t PerParticleRotation
     {
@@ -164,7 +164,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleZoomOffset = new(0x6019C255F0492151);
+    internal static readonly LazySchema _PerParticleZoomOffset = new(0x6019C255F0492151);
 
     public ref SpriteCardPerParticleScale_t PerParticleZoom
     {
@@ -173,7 +173,7 @@ internal partial class TextureControls_tImpl : SchemaClass, TextureControls_t
             return ref _Handle.AsRef<SpriteCardPerParticleScale_t>(_PerParticleZoomOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleDistortionOffset = new(0x6019C2553A9977DD);
+    internal static readonly LazySchema _PerParticleDistortionOffset = new(0x6019C2553A9977DD);
 
     public ref SpriteCardPerParticleScale_t PerParticleDistortion
     {

@@ -17,7 +17,7 @@ internal partial class CRenderComponentImpl : CEntityComponentImpl, CRenderCompo
 {
     public CRenderComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x8830FA5F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x8830FA5F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CRenderComponentImpl : CEntityComponentImpl, CRenderCompo
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRenderingWithViewModelsOffset = new(0x8830FA5700AA428);
+    internal static readonly LazySchema _IsRenderingWithViewModelsOffset = new(0x8830FA5700AA428);
 
     public ref bool IsRenderingWithViewModels
     {
@@ -35,7 +35,7 @@ internal partial class CRenderComponentImpl : CEntityComponentImpl, CRenderCompo
             return ref _Handle.AsRef<bool>(_IsRenderingWithViewModelsOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitscreenFlagsOffset = new(0x8830FA5CACF9032);
+    internal static readonly LazySchema _SplitscreenFlagsOffset = new(0x8830FA5CACF9032);
 
     public ref uint SplitscreenFlags
     {
@@ -44,7 +44,7 @@ internal partial class CRenderComponentImpl : CEntityComponentImpl, CRenderCompo
             return ref _Handle.AsRef<uint>(_SplitscreenFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableRenderingOffset = new(0x8830FA50FAC7C5E);
+    internal static readonly LazySchema _EnableRenderingOffset = new(0x8830FA50FAC7C5E);
 
     public ref bool EnableRendering
     {
@@ -53,7 +53,7 @@ internal partial class CRenderComponentImpl : CEntityComponentImpl, CRenderCompo
             return ref _Handle.AsRef<bool>(_EnableRenderingOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationReadyToDrawOffset = new(0x8830FA51A075A53);
+    internal static readonly LazySchema _InterpolationReadyToDrawOffset = new(0x8830FA51A075A53);
 
     public ref bool InterpolationReadyToDraw
     {

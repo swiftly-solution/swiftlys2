@@ -17,7 +17,7 @@ internal partial class C_SoundAreaEntityBaseImpl : C_BaseEntityImpl, C_SoundArea
 {
     public C_SoundAreaEntityBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xA9821CE13A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xA9821CE13A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class C_SoundAreaEntityBaseImpl : C_BaseEntityImpl, C_SoundArea
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _WasEnabledOffset = new(0xA9821CE17399C3FF);
+    internal static readonly LazySchema _WasEnabledOffset = new(0xA9821CE17399C3FF);
 
     public ref bool WasEnabled
     {
@@ -35,7 +35,7 @@ internal partial class C_SoundAreaEntityBaseImpl : C_BaseEntityImpl, C_SoundArea
             return ref _Handle.AsRef<bool>(_WasEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundAreaTypeOffset = new(0xA9821CE1227612E5);
+    internal static readonly LazySchema _SoundAreaTypeOffset = new(0xA9821CE1227612E5);
 
     public string SoundAreaType
     {
@@ -48,7 +48,7 @@ internal partial class C_SoundAreaEntityBaseImpl : C_BaseEntityImpl, C_SoundArea
             Schema.SetString(_Handle, _SoundAreaTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0xA9821CE1DE9CFC5D);
+    internal static readonly LazySchema _PosOffset = new(0xA9821CE1DE9CFC5D);
 
     public ref Vector Pos
     {

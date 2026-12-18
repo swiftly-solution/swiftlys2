@@ -17,7 +17,7 @@ internal partial class CVMixDynamicsCompressorProcessorDescImpl : CVMixBaseProce
 {
     public CVMixDynamicsCompressorProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x58A8E6D227917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x58A8E6D227917BC0);
     private VMixDynamicsCompressorDesc_tImpl? _DescInstance;
 
     public VMixDynamicsCompressorDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixDynamicsCompressorProcessorDescImpl : CVMixBaseProce
             return instance;
         }
     }
-    private static readonly LazySchema _OutParamLevelOffset = new(0x58A8E6D24EE63A32);
+    internal static readonly LazySchema _OutParamLevelOffset = new(0x58A8E6D24EE63A32);
     private CVMixParameterFloatImpl? _OutParamLevelInstance;
 
     public CVMixParameterFloat OutParamLevel
@@ -41,7 +41,7 @@ internal partial class CVMixDynamicsCompressorProcessorDescImpl : CVMixBaseProce
             return instance;
         }
     }
-    private static readonly LazySchema _OutParamdBLevelOffset = new(0x58A8E6D2B5E8DB6C);
+    internal static readonly LazySchema _OutParamdBLevelOffset = new(0x58A8E6D2B5E8DB6C);
     private CVMixParameterFloatImpl? _OutParamdBLevelInstance;
 
     public CVMixParameterFloat OutParamdBLevel
@@ -53,7 +53,7 @@ internal partial class CVMixDynamicsCompressorProcessorDescImpl : CVMixBaseProce
             return instance;
         }
     }
-    private static readonly LazySchema _OutParamReductionOffset = new(0x58A8E6D2B15FB285);
+    internal static readonly LazySchema _OutParamReductionOffset = new(0x58A8E6D2B15FB285);
     private CVMixParameterFloatImpl? _OutParamReductionInstance;
 
     public CVMixParameterFloat OutParamReduction

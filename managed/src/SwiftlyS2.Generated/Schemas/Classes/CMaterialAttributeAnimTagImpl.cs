@@ -17,7 +17,7 @@ internal partial class CMaterialAttributeAnimTagImpl : CAnimTagBaseImpl, CMateri
 {
     public CMaterialAttributeAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeNameOffset = new(0x509D90A81408864C);
+    internal static readonly LazySchema _AttributeNameOffset = new(0x509D90A81408864C);
 
     public string AttributeName
     {
@@ -30,7 +30,7 @@ internal partial class CMaterialAttributeAnimTagImpl : CAnimTagBaseImpl, CMateri
             Schema.SetCUtlString(_Handle, _AttributeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttributeTypeOffset = new(0x509D90A84243CC37);
+    internal static readonly LazySchema _AttributeTypeOffset = new(0x509D90A84243CC37);
 
     public ref MatterialAttributeTagType_t AttributeType
     {
@@ -39,7 +39,7 @@ internal partial class CMaterialAttributeAnimTagImpl : CAnimTagBaseImpl, CMateri
             return ref _Handle.AsRef<MatterialAttributeTagType_t>(_AttributeTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x509D90A88DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0x509D90A88DFCB984);
 
     public ref float Value
     {
@@ -48,7 +48,7 @@ internal partial class CMaterialAttributeAnimTagImpl : CAnimTagBaseImpl, CMateri
             return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x509D90A8D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x509D90A8D7D017D8);
 
     public ref Color Color
     {

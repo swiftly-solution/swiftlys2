@@ -17,7 +17,7 @@ internal partial class RnHalfEdge_tImpl : SchemaClass, RnHalfEdge_t
 {
     public RnHalfEdge_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextOffset = new(0xB67DE42E8D575D9C);
+    internal static readonly LazySchema _NextOffset = new(0xB67DE42E8D575D9C);
 
     public ref byte Next
     {
@@ -26,7 +26,7 @@ internal partial class RnHalfEdge_tImpl : SchemaClass, RnHalfEdge_t
             return ref _Handle.AsRef<byte>(_NextOffset.Value);
         }
     }
-    private static readonly LazySchema _TwinOffset = new(0xB67DE42EF8C9A257);
+    internal static readonly LazySchema _TwinOffset = new(0xB67DE42EF8C9A257);
 
     public ref byte Twin
     {
@@ -35,7 +35,7 @@ internal partial class RnHalfEdge_tImpl : SchemaClass, RnHalfEdge_t
             return ref _Handle.AsRef<byte>(_TwinOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginOffset = new(0xB67DE42E57B6C543);
+    internal static readonly LazySchema _OriginOffset = new(0xB67DE42E57B6C543);
 
     public ref byte Origin
     {
@@ -44,7 +44,7 @@ internal partial class RnHalfEdge_tImpl : SchemaClass, RnHalfEdge_t
             return ref _Handle.AsRef<byte>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _FaceOffset = new(0xB67DE42EABBCFB38);
+    internal static readonly LazySchema _FaceOffset = new(0xB67DE42EABBCFB38);
 
     public ref byte Face
     {

@@ -17,7 +17,7 @@ internal partial class CLogicEventListenerImpl : CLogicalEntityImpl, CLogicEvent
 {
     public CLogicEventListenerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrEventNameOffset = new(0xD797C990BC41C13B);
+    internal static readonly LazySchema _StrEventNameOffset = new(0xD797C990BC41C13B);
 
     public string StrEventName
     {
@@ -30,7 +30,7 @@ internal partial class CLogicEventListenerImpl : CLogicalEntityImpl, CLogicEvent
             Schema.SetCUtlString(_Handle, _StrEventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsEnabledOffset = new(0xD797C9905360D70E);
+    internal static readonly LazySchema _IsEnabledOffset = new(0xD797C9905360D70E);
 
     public ref bool IsEnabled
     {
@@ -39,7 +39,7 @@ internal partial class CLogicEventListenerImpl : CLogicalEntityImpl, CLogicEvent
             return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamOffset = new(0xD797C990BEB42230);
+    internal static readonly LazySchema _TeamOffset = new(0xD797C990BEB42230);
 
     public ref int Team
     {
@@ -48,7 +48,7 @@ internal partial class CLogicEventListenerImpl : CLogicalEntityImpl, CLogicEvent
             return ref _Handle.AsRef<int>(_TeamOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEventFiredOffset = new(0xD797C990E84EA158);
+    internal static readonly LazySchema _OnEventFiredOffset = new(0xD797C990E84EA158);
     private SchemaUntypedField? _OnEventFiredInstance;
 
     public SchemaUntypedField OnEventFired

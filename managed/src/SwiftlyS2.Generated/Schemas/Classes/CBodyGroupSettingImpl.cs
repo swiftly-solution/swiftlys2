@@ -17,7 +17,7 @@ internal partial class CBodyGroupSettingImpl : SchemaClass, CBodyGroupSetting
 {
     public CBodyGroupSettingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BodyGroupNameOffset = new(0xC078388F0E290077);
+    internal static readonly LazySchema _BodyGroupNameOffset = new(0xC078388F0E290077);
 
     public string BodyGroupName
     {
@@ -30,7 +30,7 @@ internal partial class CBodyGroupSettingImpl : SchemaClass, CBodyGroupSetting
             Schema.SetCUtlString(_Handle, _BodyGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BodyGroupOptionOffset = new(0xC078388F09FA2D31);
+    internal static readonly LazySchema _BodyGroupOptionOffset = new(0xC078388F09FA2D31);
 
     public ref int BodyGroupOption
     {

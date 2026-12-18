@@ -17,7 +17,7 @@ internal partial class CLogicPlayerProxyBaseImpl : CLogicalEntityImpl, CLogicPla
 {
     public CLogicPlayerProxyBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerHasAmmoOffset = new(0x652D06B66A23AB96);
+    internal static readonly LazySchema _PlayerHasAmmoOffset = new(0x652D06B66A23AB96);
 
     public ref CEntityIOOutput PlayerHasAmmo
     {
@@ -26,7 +26,7 @@ internal partial class CLogicPlayerProxyBaseImpl : CLogicalEntityImpl, CLogicPla
             return ref _Handle.AsRef<CEntityIOOutput>(_PlayerHasAmmoOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerHasNoAmmoOffset = new(0x652D06B606CA340D);
+    internal static readonly LazySchema _PlayerHasNoAmmoOffset = new(0x652D06B606CA340D);
 
     public ref CEntityIOOutput PlayerHasNoAmmo
     {
@@ -35,7 +35,7 @@ internal partial class CLogicPlayerProxyBaseImpl : CLogicalEntityImpl, CLogicPla
             return ref _Handle.AsRef<CEntityIOOutput>(_PlayerHasNoAmmoOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerDiedOffset = new(0x652D06B6B440E03E);
+    internal static readonly LazySchema _PlayerDiedOffset = new(0x652D06B6B440E03E);
 
     public ref CEntityIOOutput PlayerDied
     {
@@ -44,7 +44,7 @@ internal partial class CLogicPlayerProxyBaseImpl : CLogicalEntityImpl, CLogicPla
             return ref _Handle.AsRef<CEntityIOOutput>(_PlayerDiedOffset.Value);
         }
     }
-    private static readonly LazySchema _RequestedPlayerHealthOffset = new(0x652D06B6F1F83D58);
+    internal static readonly LazySchema _RequestedPlayerHealthOffset = new(0x652D06B6F1F83D58);
     private SchemaUntypedField? _RequestedPlayerHealthInstance;
 
     public SchemaUntypedField RequestedPlayerHealth
@@ -56,7 +56,7 @@ internal partial class CLogicPlayerProxyBaseImpl : CLogicalEntityImpl, CLogicPla
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerOffset = new(0x652D06B668856C16);
+    internal static readonly LazySchema _PlayerOffset = new(0x652D06B668856C16);
 
     public ref CHandle<CBaseEntity> Player
     {

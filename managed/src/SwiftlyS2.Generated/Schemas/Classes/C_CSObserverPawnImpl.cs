@@ -17,7 +17,7 @@ internal partial class C_CSObserverPawnImpl : C_CSPlayerPawnBaseImpl, C_CSObserv
 {
     public C_CSObserverPawnImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DetectParentChangeOffset = new(0xE5BA529506EC7868);
+    internal static readonly LazySchema _DetectParentChangeOffset = new(0xE5BA529506EC7868);
 
     public ref CHandle<CEntityInstance> DetectParentChange
     {

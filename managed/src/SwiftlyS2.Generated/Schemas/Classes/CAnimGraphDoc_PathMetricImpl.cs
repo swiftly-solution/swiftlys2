@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_PathMetricImpl : CAnimGraphDoc_MotionMetric
 {
     public CAnimGraphDoc_PathMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0x3686343D00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x3686343D00DC4A68);
 
     public ref float Distance
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_PathMetricImpl : CAnimGraphDoc_MotionMetric
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _PathSamplesOffset = new(0x3686343D1F55BC75);
+    internal static readonly LazySchema _PathSamplesOffset = new(0x3686343D1F55BC75);
 
     public ref CUtlVector<float> PathSamples
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_PathMetricImpl : CAnimGraphDoc_MotionMetric
             return ref _Handle.AsRef<CUtlVector<float>>(_PathSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtrapolateMovementOffset = new(0x3686343DCBEE3025);
+    internal static readonly LazySchema _ExtrapolateMovementOffset = new(0x3686343DCBEE3025);
 
     public ref bool ExtrapolateMovement
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_PathMetricImpl : CAnimGraphDoc_MotionMetric
             return ref _Handle.AsRef<bool>(_ExtrapolateMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _MinExtrapolationSpeedOffset = new(0x3686343D9F6FB95C);
+    internal static readonly LazySchema _MinExtrapolationSpeedOffset = new(0x3686343D9F6FB95C);
 
     public ref float MinExtrapolationSpeed
     {

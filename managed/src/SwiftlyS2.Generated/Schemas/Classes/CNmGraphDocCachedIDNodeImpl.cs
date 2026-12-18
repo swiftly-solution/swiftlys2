@@ -17,7 +17,7 @@ internal partial class CNmGraphDocCachedIDNodeImpl : CNmGraphDocFlowNodeImpl, CN
 {
     public CNmGraphDocCachedIDNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModeOffset = new(0x8FAA814E90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0x8FAA814E90FD5BB2);
 
     public ref NmCachedValueMode_t Mode
     {

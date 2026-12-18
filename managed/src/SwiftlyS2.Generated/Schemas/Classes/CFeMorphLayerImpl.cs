@@ -17,7 +17,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
 {
     public CFeMorphLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xB30F1160CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xB30F1160CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0xB30F1160DE15EEFE);
+    internal static readonly LazySchema _NameHashOffset = new(0xB30F1160DE15EEFE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0xB30F1160EBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0xB30F1160EBA045DA);
 
     public ref CUtlVector<ushort> Nodes
     {
@@ -48,7 +48,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _InitPosOffset = new(0xB30F11608D152323);
+    internal static readonly LazySchema _InitPosOffset = new(0xB30F11608D152323);
 
     public ref CUtlVector<Vector> InitPos
     {
@@ -57,7 +57,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             return ref _Handle.AsRef<CUtlVector<Vector>>(_InitPosOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityOffset = new(0xB30F1160790C70C5);
+    internal static readonly LazySchema _GravityOffset = new(0xB30F1160790C70C5);
 
     public ref CUtlVector<float> Gravity
     {
@@ -66,7 +66,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             return ref _Handle.AsRef<CUtlVector<float>>(_GravityOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalStrengthOffset = new(0xB30F1160686343FF);
+    internal static readonly LazySchema _GoalStrengthOffset = new(0xB30F1160686343FF);
 
     public ref CUtlVector<float> GoalStrength
     {
@@ -75,7 +75,7 @@ internal partial class CFeMorphLayerImpl : SchemaClass, CFeMorphLayer
             return ref _Handle.AsRef<CUtlVector<float>>(_GoalStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalDampingOffset = new(0xB30F11600F3CA820);
+    internal static readonly LazySchema _GoalDampingOffset = new(0xB30F11600F3CA820);
 
     public ref CUtlVector<float> GoalDamping
     {

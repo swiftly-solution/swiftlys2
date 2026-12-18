@@ -17,7 +17,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
 {
     public PostProcessingBloomParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendModeOffset = new(0x30F41F3C8D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0x30F41F3C8D5006AB);
 
     public ref BloomBlendMode_t BlendMode
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<BloomBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _BloomStrengthOffset = new(0x30F41F3C398A137F);
+    internal static readonly LazySchema _BloomStrengthOffset = new(0x30F41F3C398A137F);
 
     public ref float BloomStrength
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_BloomStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ScreenBloomStrengthOffset = new(0x30F41F3CE8A0AA33);
+    internal static readonly LazySchema _ScreenBloomStrengthOffset = new(0x30F41F3CE8A0AA33);
 
     public ref float ScreenBloomStrength
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ScreenBloomStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BlurBloomStrengthOffset = new(0x30F41F3CF8D07238);
+    internal static readonly LazySchema _BlurBloomStrengthOffset = new(0x30F41F3CF8D07238);
 
     public ref float BlurBloomStrength
     {
@@ -53,7 +53,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_BlurBloomStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BloomThresholdOffset = new(0x30F41F3C06FD7D91);
+    internal static readonly LazySchema _BloomThresholdOffset = new(0x30F41F3C06FD7D91);
 
     public ref float BloomThreshold
     {
@@ -62,7 +62,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_BloomThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _BloomThresholdWidthOffset = new(0x30F41F3CF71B95FB);
+    internal static readonly LazySchema _BloomThresholdWidthOffset = new(0x30F41F3CF71B95FB);
 
     public ref float BloomThresholdWidth
     {
@@ -71,7 +71,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_BloomThresholdWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyboxBloomStrengthOffset = new(0x30F41F3C99229415);
+    internal static readonly LazySchema _SkyboxBloomStrengthOffset = new(0x30F41F3C99229415);
 
     public ref float SkyboxBloomStrength
     {
@@ -80,7 +80,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_SkyboxBloomStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BloomStartValueOffset = new(0x30F41F3C214727D7);
+    internal static readonly LazySchema _BloomStartValueOffset = new(0x30F41F3C214727D7);
 
     public ref float BloomStartValue
     {
@@ -89,7 +89,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_BloomStartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomStrengthOffset = new(0x30F41F3C347885E6);
+    internal static readonly LazySchema _ComputeBloomStrengthOffset = new(0x30F41F3C347885E6);
 
     public ref float ComputeBloomStrength
     {
@@ -98,7 +98,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomThresholdOffset = new(0x30F41F3C37939E0E);
+    internal static readonly LazySchema _ComputeBloomThresholdOffset = new(0x30F41F3C37939E0E);
 
     public ref float ComputeBloomThreshold
     {
@@ -107,7 +107,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomRadiusOffset = new(0x30F41F3C6AD33551);
+    internal static readonly LazySchema _ComputeBloomRadiusOffset = new(0x30F41F3C6AD33551);
 
     public ref float ComputeBloomRadius
     {
@@ -116,7 +116,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomEffectsScaleOffset = new(0x30F41F3C7863A30F);
+    internal static readonly LazySchema _ComputeBloomEffectsScaleOffset = new(0x30F41F3C7863A30F);
 
     public ref float ComputeBloomEffectsScale
     {
@@ -125,7 +125,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomEffectsScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomLensDirtStrengthOffset = new(0x30F41F3C7236C0F3);
+    internal static readonly LazySchema _ComputeBloomLensDirtStrengthOffset = new(0x30F41F3C7236C0F3);
 
     public ref float ComputeBloomLensDirtStrength
     {
@@ -134,7 +134,7 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomLensDirtStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeBloomLensDirtBlackLevelOffset = new(0x30F41F3CB4FB5025);
+    internal static readonly LazySchema _ComputeBloomLensDirtBlackLevelOffset = new(0x30F41F3CB4FB5025);
 
     public ref float ComputeBloomLensDirtBlackLevel
     {
@@ -143,26 +143,26 @@ internal partial class PostProcessingBloomParameters_tImpl : SchemaClass, PostPr
             return ref _Handle.AsRef<float>(_ComputeBloomLensDirtBlackLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _BlurWeightOffset = new(0x30F41F3CAF5FB432);
+    internal static readonly LazySchema _BlurWeightOffset = new(0x30F41F3CAF5FB432);
     private SchemaFixedArray<float>? _BlurWeightInstance;
 
     public ISchemaFixedArray<float> BlurWeight
     {
         get
         {
-            var instance = _BlurWeightInstance ??= new SchemaFixedArray<float>(0, 0x30F41F3CAF5FB432, 5, 4, 4);
+            var instance = _BlurWeightInstance ??= new SchemaFixedArray<float>(0, 5, 4, 4);
             instance.DangerousSetHandle(_Handle + _BlurWeightOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BlurTintOffset = new(0x30F41F3CC8FE1D49);
+    internal static readonly LazySchema _BlurTintOffset = new(0x30F41F3CC8FE1D49);
     private SchemaFixedArray<Vector>? _BlurTintInstance;
 
     public ISchemaFixedArray<Vector> BlurTint
     {
         get
         {
-            var instance = _BlurTintInstance ??= new SchemaFixedArray<Vector>(0, 0x30F41F3CC8FE1D49, 5, 12, 4);
+            var instance = _BlurTintInstance ??= new SchemaFixedArray<Vector>(0, 5, 12, 4);
             instance.DangerousSetHandle(_Handle + _BlurTintOffset.Value);
             return instance;
         }

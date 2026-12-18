@@ -17,7 +17,7 @@ internal partial class CVoiceContainerVMixSndImpl : CVoiceContainerBaseImpl, CVo
 {
     public CVoiceContainerVMixSndImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ResourceNameOffset = new(0x60624EE69EEC4BD6);
+    internal static readonly LazySchema _ResourceNameOffset = new(0x60624EE69EEC4BD6);
 
     public string ResourceName
     {

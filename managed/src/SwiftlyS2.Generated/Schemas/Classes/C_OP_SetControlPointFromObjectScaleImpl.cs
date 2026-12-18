@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointFromObjectScaleImpl : CParticleFuncti
 {
     public C_OP_SetControlPointFromObjectScaleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInputOffset = new(0xB0DB8599FB805736);
+    internal static readonly LazySchema _CPInputOffset = new(0xB0DB8599FB805736);
 
     public ref int CPInput
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointFromObjectScaleImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputOffset = new(0xB0DB85992077C953);
+    internal static readonly LazySchema _CPOutputOffset = new(0xB0DB85992077C953);
 
     public ref int CPOutput
     {

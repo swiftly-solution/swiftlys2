@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
 {
     public CAnimGraphDoc_StateStatusConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceValueOffset = new(0x1FAE081ACE391DE9);
+    internal static readonly LazySchema _SourceValueOffset = new(0x1FAE081ACE391DE9);
 
     public ref StateValue SourceValue
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             return ref _Handle.AsRef<StateValue>(_SourceValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonValueTypeOffset = new(0x1FAE081A6AA52395);
+    internal static readonly LazySchema _ComparisonValueTypeOffset = new(0x1FAE081A6AA52395);
 
     public ref StateComparisonValueType ComparisonValueType
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             return ref _Handle.AsRef<StateComparisonValueType>(_ComparisonValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonFixedValueOffset = new(0x1FAE081A157D27BF);
+    internal static readonly LazySchema _ComparisonFixedValueOffset = new(0x1FAE081A157D27BF);
 
     public ref float ComparisonFixedValue
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             return ref _Handle.AsRef<float>(_ComparisonFixedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonStateValueOffset = new(0x1FAE081ACD7E0946);
+    internal static readonly LazySchema _ComparisonStateValueOffset = new(0x1FAE081ACD7E0946);
 
     public ref StateValue ComparisonStateValue
     {
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             return ref _Handle.AsRef<StateValue>(_ComparisonStateValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonParamNameOffset = new(0x1FAE081A8C840EE6);
+    internal static readonly LazySchema _ComparisonParamNameOffset = new(0x1FAE081A8C840EE6);
 
     public string ComparisonParamName
     {
@@ -66,7 +66,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             Schema.SetCUtlString(_Handle, _ComparisonParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ComparisonParamIDOffset = new(0x1FAE081A727BE180);
+    internal static readonly LazySchema _ComparisonParamIDOffset = new(0x1FAE081A727BE180);
     private AnimParamIDImpl? _ComparisonParamIDInstance;
 
     public AnimParamID ComparisonParamID
@@ -78,7 +78,7 @@ internal partial class CAnimGraphDoc_StateStatusConditionImpl : CAnimGraphDoc_Co
             return instance;
         }
     }
-    private static readonly LazySchema _ComparisonOpOffset = new(0x1FAE081ABC2AB253);
+    internal static readonly LazySchema _ComparisonOpOffset = new(0x1FAE081ABC2AB253);
 
     public ref Comparison_t ComparisonOp
     {

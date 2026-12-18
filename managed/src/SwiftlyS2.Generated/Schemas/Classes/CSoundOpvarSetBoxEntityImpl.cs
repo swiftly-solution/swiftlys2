@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
 {
     public CSoundOpvarSetBoxEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceInnerMinsOffset = new(0xF8CE3A9DC7540883);
+    internal static readonly LazySchema _DistanceInnerMinsOffset = new(0xF8CE3A9DC7540883);
 
     public ref Vector DistanceInnerMins
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_DistanceInnerMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceInnerMaxsOffset = new(0xF8CE3A9D705E7E61);
+    internal static readonly LazySchema _DistanceInnerMaxsOffset = new(0xF8CE3A9D705E7E61);
 
     public ref Vector DistanceInnerMaxs
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_DistanceInnerMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOuterMinsOffset = new(0xF8CE3A9D185EC6F4);
+    internal static readonly LazySchema _DistanceOuterMinsOffset = new(0xF8CE3A9D185EC6F4);
 
     public ref Vector DistanceOuterMins
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOuterMaxsOffset = new(0xF8CE3A9D99738B36);
+    internal static readonly LazySchema _DistanceOuterMaxsOffset = new(0xF8CE3A9D99738B36);
 
     public ref Vector DistanceOuterMaxs
     {
@@ -53,7 +53,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxDirectionOffset = new(0xF8CE3A9D89616543);
+    internal static readonly LazySchema _BoxDirectionOffset = new(0xF8CE3A9D89616543);
 
     public ref int BoxDirection
     {
@@ -62,7 +62,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<int>(_BoxDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerMinsOffset = new(0xF8CE3A9D4C5EAC7A);
+    internal static readonly LazySchema _InnerMinsOffset = new(0xF8CE3A9D4C5EAC7A);
 
     public ref Vector InnerMins
     {
@@ -71,7 +71,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_InnerMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerMaxsOffset = new(0xF8CE3A9DCD68E360);
+    internal static readonly LazySchema _InnerMaxsOffset = new(0xF8CE3A9DCD68E360);
 
     public ref Vector InnerMaxs
     {
@@ -80,7 +80,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_InnerMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterMinsOffset = new(0xF8CE3A9D30928F3D);
+    internal static readonly LazySchema _OuterMinsOffset = new(0xF8CE3A9D30928F3D);
 
     public ref Vector OuterMins
     {
@@ -89,7 +89,7 @@ internal partial class CSoundOpvarSetBoxEntityImpl : CSoundOpvarSetPointEntityIm
             return ref _Handle.AsRef<Vector>(_OuterMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterMaxsOffset = new(0xF8CE3A9DC9A77947);
+    internal static readonly LazySchema _OuterMaxsOffset = new(0xF8CE3A9DC9A77947);
 
     public ref Vector OuterMaxs
     {

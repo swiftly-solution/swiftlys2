@@ -17,7 +17,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
 {
     public C_OP_VectorFieldSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x4679512A3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x4679512A3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeToWriteOffset = new(0x4679512A389A3CC1);
+    internal static readonly LazySchema _AttributeToWriteOffset = new(0x4679512A389A3CC1);
     private ParticleAttributeIndex_tImpl? _AttributeToWriteInstance;
 
     public ParticleAttributeIndex_t AttributeToWrite
@@ -38,7 +38,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceCPOffset = new(0x4679512AC8E9CB31);
+    internal static readonly LazySchema _LocalSpaceCPOffset = new(0x4679512AC8E9CB31);
 
     public ref int LocalSpaceCP
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<int>(_LocalSpaceCPOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x4679512ACF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x4679512ACF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -59,7 +59,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x4679512A5F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0x4679512A5F596B51);
     private CPerParticleVecInputImpl? _ScaleInstance;
 
     public CPerParticleVecInput Scale
@@ -71,7 +71,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _BoundaryDampeningOffset = new(0x4679512A6C557EF8);
+    internal static readonly LazySchema _BoundaryDampeningOffset = new(0x4679512A6C557EF8);
 
     public ref float BoundaryDampening
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_BoundaryDampeningOffset.Value);
         }
     }
-    private static readonly LazySchema _SetVelocityOffset = new(0x4679512A996C0A34);
+    internal static readonly LazySchema _SetVelocityOffset = new(0x4679512A996C0A34);
 
     public ref bool SetVelocity
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_SetVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _LockToSurfaceOffset = new(0x4679512A81E43C02);
+    internal static readonly LazySchema _LockToSurfaceOffset = new(0x4679512A81E43C02);
 
     public ref bool LockToSurface
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_VectorFieldSnapshotImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_LockToSurfaceOffset.Value);
         }
     }
-    private static readonly LazySchema _GridSpacingOffset = new(0x4679512AB7D1BFB8);
+    internal static readonly LazySchema _GridSpacingOffset = new(0x4679512AB7D1BFB8);
 
     public ref float GridSpacing
     {

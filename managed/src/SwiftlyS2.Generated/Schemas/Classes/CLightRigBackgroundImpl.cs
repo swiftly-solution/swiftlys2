@@ -17,7 +17,7 @@ internal partial class CLightRigBackgroundImpl : SchemaClass, CLightRigBackgroun
 {
     public CLightRigBackgroundImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x443E479C6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x443E479C6154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigBackgroundImpl : SchemaClass, CLightRigBackgroun
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x443E479CD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x443E479CD7D017D8);
 
     public ref Color Color
     {

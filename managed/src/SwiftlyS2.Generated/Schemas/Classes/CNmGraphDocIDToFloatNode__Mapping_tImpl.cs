@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDToFloatNode__Mapping_tImpl : SchemaClass, CN
 {
     public CNmGraphDocIDToFloatNode__Mapping_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x88E9E79E95066900);
+    internal static readonly LazySchema _IDOffset = new(0x88E9E79E95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDToFloatNode__Mapping_tImpl : SchemaClass, CN
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x88E9E79E6B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x88E9E79E6B99AEEA);
 
     public ref float Value
     {

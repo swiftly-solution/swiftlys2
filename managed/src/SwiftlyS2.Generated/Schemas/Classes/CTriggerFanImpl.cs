@@ -17,7 +17,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
 {
     public CTriggerFanImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FanOriginOffsetOffset = new(0x6A8B5C2BAFB9770B);
+    internal static readonly LazySchema _FanOriginOffsetOffset = new(0x6A8B5C2BAFB9770B);
 
     public ref Vector FanOriginOffset
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_FanOriginOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOffset = new(0x6A8B5C2BDAE41DEE);
+    internal static readonly LazySchema _DirectionOffset = new(0x6A8B5C2BDAE41DEE);
 
     public ref Vector Direction
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _PushTowardsInfoTargetOffset = new(0x6A8B5C2BB6D3B4CE);
+    internal static readonly LazySchema _PushTowardsInfoTargetOffset = new(0x6A8B5C2BB6D3B4CE);
 
     public ref bool PushTowardsInfoTarget
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_PushTowardsInfoTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _PushAwayFromInfoTargetOffset = new(0x6A8B5C2BF3F3D5EE);
+    internal static readonly LazySchema _PushAwayFromInfoTargetOffset = new(0x6A8B5C2BF3F3D5EE);
 
     public ref bool PushAwayFromInfoTarget
     {
@@ -53,7 +53,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_PushAwayFromInfoTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseDeltaOffset = new(0x6A8B5C2BDC0D2AE8);
+    internal static readonly LazySchema _NoiseDeltaOffset = new(0x6A8B5C2BDC0D2AE8);
 
     public ref Quaternion NoiseDelta
     {
@@ -62,7 +62,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Quaternion>(_NoiseDeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoFanOffset = new(0x6A8B5C2B423064AC);
+    internal static readonly LazySchema _InfoFanOffset = new(0x6A8B5C2B423064AC);
 
     public ref CHandle<CInfoFan> InfoFan
     {
@@ -71,7 +71,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<CHandle<CInfoFan>>(_InfoFanOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceOffset = new(0x6A8B5C2BCA90E47A);
+    internal static readonly LazySchema _ForceOffset = new(0x6A8B5C2BCA90E47A);
 
     public ref float Force
     {
@@ -80,7 +80,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_ForceOffset.Value);
         }
     }
-    private static readonly LazySchema _FalloffOffset = new(0x6A8B5C2B76E955A5);
+    internal static readonly LazySchema _FalloffOffset = new(0x6A8B5C2B76E955A5);
 
     public ref bool Falloff
     {
@@ -89,7 +89,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_FalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _RampTimerOffset = new(0x6A8B5C2B21725ED6);
+    internal static readonly LazySchema _RampTimerOffset = new(0x6A8B5C2B21725ED6);
     private CountdownTimerImpl? _RampTimerInstance;
 
     public CountdownTimer RampTimer
@@ -101,7 +101,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return instance;
         }
     }
-    private static readonly LazySchema _FanOriginWSOffset = new(0x6A8B5C2BB1BF460A);
+    internal static readonly LazySchema _FanOriginWSOffset = new(0x6A8B5C2BB1BF460A);
 
     public ref Vector FanOriginWS
     {
@@ -110,7 +110,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_FanOriginWSOffset.Value);
         }
     }
-    private static readonly LazySchema _FanOriginLSOffset = new(0x6A8B5C2BF1CC76BD);
+    internal static readonly LazySchema _FanOriginLSOffset = new(0x6A8B5C2BF1CC76BD);
 
     public ref Vector FanOriginLS
     {
@@ -119,7 +119,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_FanOriginLSOffset.Value);
         }
     }
-    private static readonly LazySchema _FanEndLSOffset = new(0x6A8B5C2B53F6BE42);
+    internal static readonly LazySchema _FanEndLSOffset = new(0x6A8B5C2B53F6BE42);
 
     public ref Vector FanEndLS
     {
@@ -128,7 +128,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_FanEndLSOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseDirectionTargetOffset = new(0x6A8B5C2B59781ABB);
+    internal static readonly LazySchema _NoiseDirectionTargetOffset = new(0x6A8B5C2B59781ABB);
 
     public ref Vector NoiseDirectionTarget
     {
@@ -137,7 +137,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<Vector>(_NoiseDirectionTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoFan1Offset = new(0x6A8B5C2B8E6431BA);
+    internal static readonly LazySchema _InfoFan1Offset = new(0x6A8B5C2B8E6431BA);
 
     public string InfoFan1
     {
@@ -150,7 +150,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             Schema.SetString(_Handle, _InfoFan1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _RopeForceScaleOffset = new(0x6A8B5C2B08EB54C8);
+    internal static readonly LazySchema _RopeForceScaleOffset = new(0x6A8B5C2B08EB54C8);
 
     public ref float RopeForceScale
     {
@@ -159,7 +159,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_RopeForceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleForceScaleOffset = new(0x6A8B5C2B8DB0C4D2);
+    internal static readonly LazySchema _ParticleForceScaleOffset = new(0x6A8B5C2B8DB0C4D2);
 
     public ref float ParticleForceScale
     {
@@ -168,7 +168,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_ParticleForceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerForceOffset = new(0x6A8B5C2B3081B6B5);
+    internal static readonly LazySchema _PlayerForceOffset = new(0x6A8B5C2B3081B6B5);
 
     public ref float PlayerForce
     {
@@ -177,7 +177,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_PlayerForceOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerWindblockOffset = new(0x6A8B5C2B59B4AC7B);
+    internal static readonly LazySchema _PlayerWindblockOffset = new(0x6A8B5C2B59B4AC7B);
 
     public ref bool PlayerWindblock
     {
@@ -186,7 +186,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_PlayerWindblockOffset.Value);
         }
     }
-    private static readonly LazySchema _NPCForceOffset = new(0x6A8B5C2B9BD16135);
+    internal static readonly LazySchema _NPCForceOffset = new(0x6A8B5C2B9BD16135);
 
     public ref float NPCForce
     {
@@ -195,7 +195,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_NPCForceOffset.Value);
         }
     }
-    private static readonly LazySchema _RampTimeOffset = new(0x6A8B5C2B7F655EF6);
+    internal static readonly LazySchema _RampTimeOffset = new(0x6A8B5C2B7F655EF6);
 
     public ref float RampTime
     {
@@ -204,7 +204,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_RampTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseDegreesOffset = new(0x6A8B5C2BB9B3398E);
+    internal static readonly LazySchema _NoiseDegreesOffset = new(0x6A8B5C2BB9B3398E);
 
     public ref float NoiseDegrees
     {
@@ -213,7 +213,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_NoiseDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseSpeedOffset = new(0x6A8B5C2B5C5BB620);
+    internal static readonly LazySchema _NoiseSpeedOffset = new(0x6A8B5C2B5C5BB620);
 
     public ref float NoiseSpeed
     {
@@ -222,7 +222,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<float>(_NoiseSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _PushPlayerOffset = new(0x6A8B5C2B9DD4D118);
+    internal static readonly LazySchema _PushPlayerOffset = new(0x6A8B5C2B9DD4D118);
 
     public ref bool PushPlayer
     {
@@ -231,7 +231,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_PushPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _RampDownOffset = new(0x6A8B5C2B16C1F4F9);
+    internal static readonly LazySchema _RampDownOffset = new(0x6A8B5C2B16C1F4F9);
 
     public ref bool RampDown
     {
@@ -240,7 +240,7 @@ internal partial class CTriggerFanImpl : CBaseTriggerImpl, CTriggerFan
             return ref _Handle.AsRef<bool>(_RampDownOffset.Value);
         }
     }
-    private static readonly LazySchema _ManagerFanIdxOffset = new(0x6A8B5C2B2401CC88);
+    internal static readonly LazySchema _ManagerFanIdxOffset = new(0x6A8B5C2B2401CC88);
 
     public ref int ManagerFanIdx
     {

@@ -17,7 +17,7 @@ internal partial class CAttachmentImpl : SchemaClass, CAttachment
 {
     public CAttachmentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x5F09808F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x5F09808F4D8F5786);
 
     public string Name
     {
@@ -30,67 +30,67 @@ internal partial class CAttachmentImpl : SchemaClass, CAttachment
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InfluenceNamesOffset = new(0x5F09808FFD9B3CB8);
+    internal static readonly LazySchema _InfluenceNamesOffset = new(0x5F09808FFD9B3CB8);
     private SchemaUtlStringFixedArray? _InfluenceNamesInstance;
 
     public ISchemaUtlStringFixedArray InfluenceNames
     {
         get
         {
-            var instance = _InfluenceNamesInstance ??= new SchemaUtlStringFixedArray(0, 0x5F09808FFD9B3CB8, 3, 8, 8);
+            var instance = _InfluenceNamesInstance ??= new SchemaUtlStringFixedArray(0, 3, 8, 8);
             instance.DangerousSetHandle(_Handle + _InfluenceNamesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InfluenceRotationsOffset = new(0x5F09808FD277168B);
+    internal static readonly LazySchema _InfluenceRotationsOffset = new(0x5F09808FD277168B);
     private SchemaFixedArray<Quaternion>? _InfluenceRotationsInstance;
 
     public ISchemaFixedArray<Quaternion> InfluenceRotations
     {
         get
         {
-            var instance = _InfluenceRotationsInstance ??= new SchemaFixedArray<Quaternion>(0, 0x5F09808FD277168B, 3, 16, 16);
+            var instance = _InfluenceRotationsInstance ??= new SchemaFixedArray<Quaternion>(0, 3, 16, 16);
             instance.DangerousSetHandle(_Handle + _InfluenceRotationsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InfluenceOffsetsOffset = new(0x5F09808F767C44DC);
+    internal static readonly LazySchema _InfluenceOffsetsOffset = new(0x5F09808F767C44DC);
     private SchemaFixedArray<Vector>? _InfluenceOffsetsInstance;
 
     public ISchemaFixedArray<Vector> InfluenceOffsets
     {
         get
         {
-            var instance = _InfluenceOffsetsInstance ??= new SchemaFixedArray<Vector>(0, 0x5F09808F767C44DC, 3, 12, 4);
+            var instance = _InfluenceOffsetsInstance ??= new SchemaFixedArray<Vector>(0, 3, 12, 4);
             instance.DangerousSetHandle(_Handle + _InfluenceOffsetsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InfluenceWeightsOffset = new(0x5F09808F49916951);
+    internal static readonly LazySchema _InfluenceWeightsOffset = new(0x5F09808F49916951);
     private SchemaFixedArray<float>? _InfluenceWeightsInstance;
 
     public ISchemaFixedArray<float> InfluenceWeights
     {
         get
         {
-            var instance = _InfluenceWeightsInstance ??= new SchemaFixedArray<float>(0, 0x5F09808F49916951, 3, 4, 4);
+            var instance = _InfluenceWeightsInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _InfluenceWeightsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InfluenceRootTransformOffset = new(0x5F09808F5763011C);
+    internal static readonly LazySchema _InfluenceRootTransformOffset = new(0x5F09808F5763011C);
     private SchemaFixedArray<bool>? _InfluenceRootTransformInstance;
 
     public ISchemaFixedArray<bool> InfluenceRootTransform
     {
         get
         {
-            var instance = _InfluenceRootTransformInstance ??= new SchemaFixedArray<bool>(0, 0x5F09808F5763011C, 3, 1, 1);
+            var instance = _InfluenceRootTransformInstance ??= new SchemaFixedArray<bool>(0, 3, 1, 1);
             instance.DangerousSetHandle(_Handle + _InfluenceRootTransformOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _InfluencesOffset = new(0x5F09808F8E94AB85);
+    internal static readonly LazySchema _InfluencesOffset = new(0x5F09808F8E94AB85);
 
     public ref byte Influences
     {
@@ -99,7 +99,7 @@ internal partial class CAttachmentImpl : SchemaClass, CAttachment
             return ref _Handle.AsRef<byte>(_InfluencesOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreRotationOffset = new(0x5F09808FC7A0F33D);
+    internal static readonly LazySchema _IgnoreRotationOffset = new(0x5F09808FC7A0F33D);
 
     public ref bool IgnoreRotation
     {

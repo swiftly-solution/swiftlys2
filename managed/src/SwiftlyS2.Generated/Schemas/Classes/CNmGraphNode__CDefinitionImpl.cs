@@ -17,7 +17,7 @@ internal partial class CNmGraphNode__CDefinitionImpl : SchemaClass, CNmGraphNode
 {
     public CNmGraphNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIdxOffset = new(0x97FBD3EF124AB5CC);
+    internal static readonly LazySchema _NodeIdxOffset = new(0x97FBD3EF124AB5CC);
 
     public ref short NodeIdx
     {

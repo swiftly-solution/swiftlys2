@@ -17,7 +17,7 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
 {
     public C_OP_ScreenSpacePositionOfTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetPositionOffset = new(0x5FF537BA554C563B);
+    internal static readonly LazySchema _TargetPositionOffset = new(0x5FF537BA554C563B);
     private CPerParticleVecInputImpl? _TargetPositionInstance;
 
     public CPerParticleVecInput TargetPosition
@@ -29,7 +29,7 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _OututBehindnessOffset = new(0x5FF537BADB123D49);
+    internal static readonly LazySchema _OututBehindnessOffset = new(0x5FF537BADB123D49);
 
     public ref bool OututBehindness
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
             return ref _Handle.AsRef<bool>(_OututBehindnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BehindFieldOutputOffset = new(0x5FF537BA69F4F392);
+    internal static readonly LazySchema _BehindFieldOutputOffset = new(0x5FF537BA69F4F392);
     private ParticleAttributeIndex_tImpl? _BehindFieldOutputInstance;
 
     public ParticleAttributeIndex_t BehindFieldOutput
@@ -50,7 +50,7 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _BehindOutputRemapOffset = new(0x5FF537BA4B35FBF3);
+    internal static readonly LazySchema _BehindOutputRemapOffset = new(0x5FF537BA4B35FBF3);
     private CParticleRemapFloatInputImpl? _BehindOutputRemapInstance;
 
     public CParticleRemapFloatInput BehindOutputRemap
@@ -62,7 +62,7 @@ internal partial class C_OP_ScreenSpacePositionOfTargetImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _BehindSetMethodOffset = new(0x5FF537BAFE7A7BDA);
+    internal static readonly LazySchema _BehindSetMethodOffset = new(0x5FF537BAFE7A7BDA);
 
     public ref ParticleSetMethod_t BehindSetMethod
     {

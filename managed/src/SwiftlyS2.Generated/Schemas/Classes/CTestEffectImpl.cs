@@ -17,7 +17,7 @@ internal partial class CTestEffectImpl : CBaseEntityImpl, CTestEffect
 {
     public CTestEffectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopOffset = new(0xF4103FBFFFB6D07A);
+    internal static readonly LazySchema _LoopOffset = new(0xF4103FBFFFB6D07A);
 
     public ref int Loop
     {
@@ -26,7 +26,7 @@ internal partial class CTestEffectImpl : CBaseEntityImpl, CTestEffect
             return ref _Handle.AsRef<int>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _BeamOffset = new(0xF4103FBF54034EE3);
+    internal static readonly LazySchema _BeamOffset = new(0xF4103FBF54034EE3);
 
     public ref int Beam
     {
@@ -35,31 +35,31 @@ internal partial class CTestEffectImpl : CBaseEntityImpl, CTestEffect
             return ref _Handle.AsRef<int>(_BeamOffset.Value);
         }
     }
-    private static readonly LazySchema _Beam1Offset = new(0xF4103FBFC4017428);
+    internal static readonly LazySchema _Beam1Offset = new(0xF4103FBFC4017428);
     private SchemaFixedArray<CHandle<CBeam>>? _Beam1Instance;
 
     public ISchemaFixedArray<CHandle<CBeam>> Beam1
     {
         get
         {
-            var instance = _Beam1Instance ??= new SchemaFixedArray<CHandle<CBeam>>(0, 0xF4103FBFC4017428, 24, 4, 4);
+            var instance = _Beam1Instance ??= new SchemaFixedArray<CHandle<CBeam>>(0, 24, 4, 4);
             instance.DangerousSetHandle(_Handle + _Beam1Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BeamTimeOffset = new(0xF4103FBF60293F01);
+    internal static readonly LazySchema _BeamTimeOffset = new(0xF4103FBF60293F01);
     private SchemaClassFixedArray<GameTime_t>? _BeamTimeInstance;
 
     public ISchemaClassFixedArray<GameTime_t> BeamTime
     {
         get
         {
-            var instance = _BeamTimeInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0xF4103FBF60293F01, 24, 4, 4);
+            var instance = _BeamTimeInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 24, 4, 4);
             instance.DangerousSetHandle(_Handle + _BeamTimeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xF4103FBF67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xF4103FBF67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime

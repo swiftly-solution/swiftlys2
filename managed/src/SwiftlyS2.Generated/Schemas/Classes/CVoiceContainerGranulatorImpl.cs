@@ -17,7 +17,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
 {
     public CVoiceContainerGranulatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GrainLengthOffset = new(0x30F273589D2BE672);
+    internal static readonly LazySchema _GrainLengthOffset = new(0x30F273589D2BE672);
 
     public ref float GrainLength
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<float>(_GrainLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _GrainCrossfadeAmountOffset = new(0x30F27358AE31A7DC);
+    internal static readonly LazySchema _GrainCrossfadeAmountOffset = new(0x30F27358AE31A7DC);
 
     public ref float GrainCrossfadeAmount
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<float>(_GrainCrossfadeAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _StartJitterOffset = new(0x30F27358FBAD6833);
+    internal static readonly LazySchema _StartJitterOffset = new(0x30F27358FBAD6833);
 
     public ref float StartJitter
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<float>(_StartJitterOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackJitterOffset = new(0x30F273583904EEB8);
+    internal static readonly LazySchema _PlaybackJitterOffset = new(0x30F273583904EEB8);
 
     public ref float PlaybackJitter
     {
@@ -53,7 +53,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<float>(_PlaybackJitterOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldWraparoundOffset = new(0x30F273585F9E45A3);
+    internal static readonly LazySchema _ShouldWraparoundOffset = new(0x30F273585F9E45A3);
 
     public ref bool ShouldWraparound
     {
@@ -62,7 +62,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<bool>(_ShouldWraparoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceAudioOffset = new(0x30F27358E5E00DE2);
+    internal static readonly LazySchema _SourceAudioOffset = new(0x30F27358E5E00DE2);
 
     public ref CStrongHandle<InfoForResourceTypeCVoiceContainerBase> SourceAudio
     {
@@ -71,7 +71,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SourceAudioOffset.Value);
         }
     }
-    private static readonly LazySchema _DoubleBufferSourceAudioOffset = new(0x30F2735898423C5B);
+    internal static readonly LazySchema _DoubleBufferSourceAudioOffset = new(0x30F2735898423C5B);
 
     public ref bool DoubleBufferSourceAudio
     {
@@ -80,7 +80,7 @@ internal partial class CVoiceContainerGranulatorImpl : CVoiceContainerAsyncGener
             return ref _Handle.AsRef<bool>(_DoubleBufferSourceAudioOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSourceLengthOffset = new(0x30F27358ACF0A106);
+    internal static readonly LazySchema _MaxSourceLengthOffset = new(0x30F27358ACF0A106);
 
     public ref float MaxSourceLength
     {

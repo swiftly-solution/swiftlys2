@@ -17,7 +17,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
 {
     public CEnvCubemapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Entity_hCubemapTextureOffset = new(0xD6FB78464906C709);
+    internal static readonly LazySchema _Entity_hCubemapTextureOffset = new(0xD6FB78464906C709);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hCubemapTexture
     {
@@ -26,7 +26,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hCubemapTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bCustomCubemapTextureOffset = new(0xD6FB78461E6DC6A4);
+    internal static readonly LazySchema _Entity_bCustomCubemapTextureOffset = new(0xD6FB78461E6DC6A4);
 
     public ref bool Entity_bCustomCubemapTexture
     {
@@ -35,7 +35,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bCustomCubemapTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_flInfluenceRadiusOffset = new(0xD6FB7846C7454EDE);
+    internal static readonly LazySchema _Entity_flInfluenceRadiusOffset = new(0xD6FB7846C7454EDE);
 
     public ref float Entity_flInfluenceRadius
     {
@@ -44,7 +44,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<float>(_Entity_flInfluenceRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_vBoxProjectMinsOffset = new(0xD6FB7846DFB51948);
+    internal static readonly LazySchema _Entity_vBoxProjectMinsOffset = new(0xD6FB7846DFB51948);
 
     public ref Vector Entity_vBoxProjectMins
     {
@@ -53,7 +53,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<Vector>(_Entity_vBoxProjectMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_vBoxProjectMaxsOffset = new(0xD6FB7846712D3052);
+    internal static readonly LazySchema _Entity_vBoxProjectMaxsOffset = new(0xD6FB7846712D3052);
 
     public ref Vector Entity_vBoxProjectMaxs
     {
@@ -62,7 +62,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<Vector>(_Entity_vBoxProjectMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bMoveableOffset = new(0xD6FB784654059592);
+    internal static readonly LazySchema _Entity_bMoveableOffset = new(0xD6FB784654059592);
 
     public ref bool Entity_bMoveable
     {
@@ -71,7 +71,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bMoveableOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nHandshakeOffset = new(0xD6FB7846069A2774);
+    internal static readonly LazySchema _Entity_nHandshakeOffset = new(0xD6FB7846069A2774);
 
     public ref int Entity_nHandshake
     {
@@ -80,7 +80,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<int>(_Entity_nHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nEnvCubeMapArrayIndexOffset = new(0xD6FB784621687DA4);
+    internal static readonly LazySchema _Entity_nEnvCubeMapArrayIndexOffset = new(0xD6FB784621687DA4);
 
     public ref int Entity_nEnvCubeMapArrayIndex
     {
@@ -89,7 +89,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<int>(_Entity_nEnvCubeMapArrayIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nPriorityOffset = new(0xD6FB7846BAACBFAB);
+    internal static readonly LazySchema _Entity_nPriorityOffset = new(0xD6FB7846BAACBFAB);
 
     public ref int Entity_nPriority
     {
@@ -98,7 +98,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<int>(_Entity_nPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_flEdgeFadeDistOffset = new(0xD6FB7846B6CBA4FE);
+    internal static readonly LazySchema _Entity_flEdgeFadeDistOffset = new(0xD6FB7846B6CBA4FE);
 
     public ref float Entity_flEdgeFadeDist
     {
@@ -107,7 +107,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<float>(_Entity_flEdgeFadeDistOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_vEdgeFadeDistsOffset = new(0xD6FB7846B07D9139);
+    internal static readonly LazySchema _Entity_vEdgeFadeDistsOffset = new(0xD6FB7846B07D9139);
 
     public ref Vector Entity_vEdgeFadeDists
     {
@@ -116,7 +116,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<Vector>(_Entity_vEdgeFadeDistsOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_flDiffuseScaleOffset = new(0xD6FB7846A14F91F9);
+    internal static readonly LazySchema _Entity_flDiffuseScaleOffset = new(0xD6FB7846A14F91F9);
 
     public ref float Entity_flDiffuseScale
     {
@@ -125,7 +125,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<float>(_Entity_flDiffuseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bStartDisabledOffset = new(0xD6FB7846D04F520D);
+    internal static readonly LazySchema _Entity_bStartDisabledOffset = new(0xD6FB7846D04F520D);
 
     public ref bool Entity_bStartDisabled
     {
@@ -134,7 +134,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bStartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bDefaultEnvMapOffset = new(0xD6FB784626B7497F);
+    internal static readonly LazySchema _Entity_bDefaultEnvMapOffset = new(0xD6FB784626B7497F);
 
     public ref bool Entity_bDefaultEnvMap
     {
@@ -143,7 +143,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bDefaultEnvMapOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bDefaultSpecEnvMapOffset = new(0xD6FB7846D2CEAC08);
+    internal static readonly LazySchema _Entity_bDefaultSpecEnvMapOffset = new(0xD6FB7846D2CEAC08);
 
     public ref bool Entity_bDefaultSpecEnvMap
     {
@@ -152,7 +152,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bDefaultSpecEnvMapOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bIndoorCubeMapOffset = new(0xD6FB7846F5F722D5);
+    internal static readonly LazySchema _Entity_bIndoorCubeMapOffset = new(0xD6FB7846F5F722D5);
 
     public ref bool Entity_bIndoorCubeMap
     {
@@ -161,7 +161,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bIndoorCubeMapOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bCopyDiffuseFromDefaultCubemapOffset = new(0xD6FB7846DF047EA2);
+    internal static readonly LazySchema _Entity_bCopyDiffuseFromDefaultCubemapOffset = new(0xD6FB7846DF047EA2);
 
     public ref bool Entity_bCopyDiffuseFromDefaultCubemap
     {
@@ -170,7 +170,7 @@ internal partial class CEnvCubemapImpl : CBaseEntityImpl, CEnvCubemap
             return ref _Handle.AsRef<bool>(_Entity_bCopyDiffuseFromDefaultCubemapOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bEnabledOffset = new(0xD6FB7846453FD9DC);
+    internal static readonly LazySchema _Entity_bEnabledOffset = new(0xD6FB7846453FD9DC);
 
     public ref bool Entity_bEnabled
     {

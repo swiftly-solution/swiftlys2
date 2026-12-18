@@ -17,7 +17,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
 {
     public C_LocalTempEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x3D70697F9C677A2C);
+    internal static readonly LazySchema _FlagsOffset = new(0x3D70697F9C677A2C);
 
     public ref int Flags
     {
@@ -26,7 +26,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DieOffset = new(0x3D70697FD86296D1);
+    internal static readonly LazySchema _DieOffset = new(0x3D70697FD86296D1);
     private GameTime_tImpl? _DieInstance;
 
     public GameTime_t Die
@@ -38,7 +38,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return instance;
         }
     }
-    private static readonly LazySchema _FrameMaxOffset = new(0x3D70697FD39C85E2);
+    internal static readonly LazySchema _FrameMaxOffset = new(0x3D70697FD39C85E2);
 
     public ref float FrameMax
     {
@@ -47,7 +47,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_FrameMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0x3D70697FFD0C5087);
+    internal static readonly LazySchema _XOffset = new(0x3D70697FFD0C5087);
 
     public ref float X
     {
@@ -56,7 +56,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x3D70697FFC0C4EF4);
+    internal static readonly LazySchema _YOffset = new(0x3D70697FFC0C4EF4);
 
     public ref float Y
     {
@@ -65,7 +65,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeSpeedOffset = new(0x3D70697F785C93EE);
+    internal static readonly LazySchema _FadeSpeedOffset = new(0x3D70697F785C93EE);
 
     public ref float FadeSpeed
     {
@@ -74,7 +74,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_FadeSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceFactorOffset = new(0x3D70697F3447A1EE);
+    internal static readonly LazySchema _BounceFactorOffset = new(0x3D70697F3447A1EE);
 
     public ref float BounceFactor
     {
@@ -83,7 +83,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_BounceFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _HitSoundOffset = new(0x3D70697F0D1009A1);
+    internal static readonly LazySchema _HitSoundOffset = new(0x3D70697F0D1009A1);
 
     public ref int HitSound
     {
@@ -92,7 +92,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_HitSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x3D70697F94E4E309);
+    internal static readonly LazySchema _PriorityOffset = new(0x3D70697F94E4E309);
 
     public ref int Priority
     {
@@ -101,7 +101,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _TentOffsetOffset = new(0x3D70697F1FB084E3);
+    internal static readonly LazySchema _TentOffsetOffset = new(0x3D70697F1FB084E3);
 
     public ref Vector TentOffset
     {
@@ -110,7 +110,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<Vector>(_TentOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TempEntAngVelocityOffset = new(0x3D70697F10DE2607);
+    internal static readonly LazySchema _TempEntAngVelocityOffset = new(0x3D70697F10DE2607);
 
     public ref QAngle TempEntAngVelocity
     {
@@ -119,7 +119,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<QAngle>(_TempEntAngVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _Tempent_renderamtOffset = new(0x3D70697F54508DB1);
+    internal static readonly LazySchema _Tempent_renderamtOffset = new(0x3D70697F54508DB1);
 
     public ref int Tempent_renderamt
     {
@@ -128,7 +128,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_Tempent_renderamtOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOffset = new(0x3D70697F363057B2);
+    internal static readonly LazySchema _NormalOffset = new(0x3D70697F363057B2);
 
     public ref Vector Normal
     {
@@ -137,7 +137,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<Vector>(_NormalOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteScaleOffset = new(0x3D70697FE39D2B84);
+    internal static readonly LazySchema _SpriteScaleOffset = new(0x3D70697FE39D2B84);
 
     public ref float SpriteScale
     {
@@ -146,7 +146,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_SpriteScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FlickerFrameOffset = new(0x3D70697FFE048CE0);
+    internal static readonly LazySchema _FlickerFrameOffset = new(0x3D70697FFE048CE0);
 
     public ref int FlickerFrame
     {
@@ -155,7 +155,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_FlickerFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameRateOffset = new(0x3D70697F74BE5A46);
+    internal static readonly LazySchema _FrameRateOffset = new(0x3D70697F74BE5A46);
 
     public ref float FrameRate
     {
@@ -164,7 +164,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_FrameRateOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameOffset = new(0x3D70697FF836C9F4);
+    internal static readonly LazySchema _FrameOffset = new(0x3D70697FF836C9F4);
 
     public ref float Frame
     {
@@ -173,7 +173,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<float>(_FrameOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpactEffectOffset = new(0x3D70697F6C7A9371);
+    internal static readonly LazySchema _ImpactEffectOffset = new(0x3D70697F6C7A9371);
 
     public string ImpactEffect
     {
@@ -186,7 +186,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             Schema.SetString(_Handle, _ImpactEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParticleEffectOffset = new(0x3D70697FD9595AED);
+    internal static readonly LazySchema _ParticleEffectOffset = new(0x3D70697FD9595AED);
 
     public string ParticleEffect
     {
@@ -199,7 +199,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             Schema.SetString(_Handle, _ParticleEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParticleCollisionOffset = new(0x3D70697F6F4333F1);
+    internal static readonly LazySchema _ParticleCollisionOffset = new(0x3D70697F6F4333F1);
 
     public ref bool ParticleCollision
     {
@@ -208,7 +208,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<bool>(_ParticleCollisionOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCollisionFrameOffset = new(0x3D70697FD1C537F9);
+    internal static readonly LazySchema _LastCollisionFrameOffset = new(0x3D70697FD1C537F9);
 
     public ref int LastCollisionFrame
     {
@@ -217,7 +217,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<int>(_LastCollisionFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCollisionOriginOffset = new(0x3D70697F552ADE49);
+    internal static readonly LazySchema _LastCollisionOriginOffset = new(0x3D70697F552ADE49);
 
     public ref Vector LastCollisionOrigin
     {
@@ -226,7 +226,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<Vector>(_LastCollisionOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _TempEntVelocityOffset = new(0x3D70697FFD14115F);
+    internal static readonly LazySchema _TempEntVelocityOffset = new(0x3D70697FFD14115F);
 
     public ref Vector TempEntVelocity
     {
@@ -235,7 +235,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<Vector>(_TempEntVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevAbsOriginOffset = new(0x3D70697F8F24D3A2);
+    internal static readonly LazySchema _PrevAbsOriginOffset = new(0x3D70697F8F24D3A2);
 
     public ref Vector PrevAbsOrigin
     {
@@ -244,7 +244,7 @@ internal partial class C_LocalTempEntityImpl : CBaseAnimGraphImpl, C_LocalTempEn
             return ref _Handle.AsRef<Vector>(_PrevAbsOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _TempEntAccelerationOffset = new(0x3D70697F0CF41E18);
+    internal static readonly LazySchema _TempEntAccelerationOffset = new(0x3D70697F0CF41E18);
 
     public ref Vector TempEntAcceleration
     {

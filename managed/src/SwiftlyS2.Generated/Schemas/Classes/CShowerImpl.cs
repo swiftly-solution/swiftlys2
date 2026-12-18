@@ -17,7 +17,7 @@ internal partial class CShowerImpl : CModelPointEntityImpl, CShower
 {
     public CShowerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedOffset = new(0x1E4708BCC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x1E4708BCC631B7EA);
 
     public ref float Speed
     {

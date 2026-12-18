@@ -17,7 +17,7 @@ internal partial class CNmIDBasedSelectorNode__CDefinitionImpl : CNmPoseNode__CD
 {
     public CNmIDBasedSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionNodeIndicesOffset = new(0x28793D28DA97B15D);
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0x28793D28DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmIDBasedSelectorNode__CDefinitionImpl : CNmPoseNode__CD
             return instance;
         }
     }
-    private static readonly LazySchema _OptionIDsOffset = new(0x28793D288B69497E);
+    internal static readonly LazySchema _OptionIDsOffset = new(0x28793D288B69497E);
     private SchemaUntypedField? _OptionIDsInstance;
 
     public SchemaUntypedField OptionIDs
@@ -41,7 +41,7 @@ internal partial class CNmIDBasedSelectorNode__CDefinitionImpl : CNmPoseNode__CD
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterNodeIdxOffset = new(0x28793D28FE88B1EF);
+    internal static readonly LazySchema _ParameterNodeIdxOffset = new(0x28793D28FE88B1EF);
 
     public ref short ParameterNodeIdx
     {
@@ -50,7 +50,7 @@ internal partial class CNmIDBasedSelectorNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackNodeIdxOffset = new(0x28793D28AFA8F89E);
+    internal static readonly LazySchema _FallbackNodeIdxOffset = new(0x28793D28AFA8F89E);
 
     public ref short FallbackNodeIdx
     {
@@ -59,7 +59,7 @@ internal partial class CNmIDBasedSelectorNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<short>(_FallbackNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0x28793D28507C679C);
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0x28793D28507C679C);
 
     public ref bool IgnoreInvalidOptions
     {

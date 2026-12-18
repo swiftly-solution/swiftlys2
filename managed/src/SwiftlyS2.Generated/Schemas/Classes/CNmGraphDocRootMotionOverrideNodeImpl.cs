@@ -17,7 +17,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
 {
     public CNmGraphDocRootMotionOverrideNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxLinearVelocityOffset = new(0x2302773B1B307CF1);
+    internal static readonly LazySchema _MaxLinearVelocityOffset = new(0x2302773B1B307CF1);
 
     public ref float MaxLinearVelocity
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<float>(_MaxLinearVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularVelocityDegreesOffset = new(0x2302773B6F2F0275);
+    internal static readonly LazySchema _MaxAngularVelocityDegreesOffset = new(0x2302773B6F2F0275);
 
     public ref float MaxAngularVelocityDegrees
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<float>(_MaxAngularVelocityDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideMoveDirXOffset = new(0x2302773B8BE38E01);
+    internal static readonly LazySchema _OverrideMoveDirXOffset = new(0x2302773B8BE38E01);
 
     public ref bool OverrideMoveDirX
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<bool>(_OverrideMoveDirXOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideMoveDirYOffset = new(0x2302773B8AE38C6E);
+    internal static readonly LazySchema _OverrideMoveDirYOffset = new(0x2302773B8AE38C6E);
 
     public ref bool OverrideMoveDirY
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<bool>(_OverrideMoveDirYOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideMoveDirZOffset = new(0x2302773B89E38ADB);
+    internal static readonly LazySchema _OverrideMoveDirZOffset = new(0x2302773B89E38ADB);
 
     public ref bool OverrideMoveDirZ
     {
@@ -62,7 +62,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<bool>(_OverrideMoveDirZOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowPitchForFacingOffset = new(0x2302773B81C44741);
+    internal static readonly LazySchema _AllowPitchForFacingOffset = new(0x2302773B81C44741);
 
     public ref bool AllowPitchForFacing
     {
@@ -71,7 +71,7 @@ internal partial class CNmGraphDocRootMotionOverrideNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<bool>(_AllowPitchForFacingOffset.Value);
         }
     }
-    private static readonly LazySchema _ListenForRootMotionEventsOffset = new(0x2302773B7636BBDA);
+    internal static readonly LazySchema _ListenForRootMotionEventsOffset = new(0x2302773B7636BBDA);
 
     public ref bool ListenForRootMotionEvents
     {

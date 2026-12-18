@@ -17,7 +17,7 @@ internal partial class FeBandBendLimit_tImpl : SchemaClass, FeBandBendLimit_t
 {
     public FeBandBendLimit_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistMinOffset = new(0xB667406005D5EE89);
+    internal static readonly LazySchema _DistMinOffset = new(0xB667406005D5EE89);
 
     public ref float DistMin
     {
@@ -26,7 +26,7 @@ internal partial class FeBandBendLimit_tImpl : SchemaClass, FeBandBendLimit_t
             return ref _Handle.AsRef<float>(_DistMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DistMaxOffset = new(0xB6674060F7C250C7);
+    internal static readonly LazySchema _DistMaxOffset = new(0xB6674060F7C250C7);
 
     public ref float DistMax
     {
@@ -35,14 +35,14 @@ internal partial class FeBandBendLimit_tImpl : SchemaClass, FeBandBendLimit_t
             return ref _Handle.AsRef<float>(_DistMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0xB6674060CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xB6674060CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xB6674060CD6694B9, 6, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 6, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }

@@ -17,7 +17,7 @@ internal partial class CMixOutputImpl : CMixPropertyBaseImpl, CMixOutput
 {
     public CMixOutputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Volume1Offset = new(0x3EBDDFF12B272668);
+    internal static readonly LazySchema _Volume1Offset = new(0x3EBDDFF12B272668);
 
     public ref float Volume1
     {
@@ -26,7 +26,7 @@ internal partial class CMixOutputImpl : CMixPropertyBaseImpl, CMixOutput
             return ref _Handle.AsRef<float>(_Volume1Offset.Value);
         }
     }
-    private static readonly LazySchema _Volume2Offset = new(0x3EBDDFF12E272B21);
+    internal static readonly LazySchema _Volume2Offset = new(0x3EBDDFF12E272B21);
 
     public ref float Volume2
     {
@@ -35,7 +35,7 @@ internal partial class CMixOutputImpl : CMixPropertyBaseImpl, CMixOutput
             return ref _Handle.AsRef<float>(_Volume2Offset.Value);
         }
     }
-    private static readonly LazySchema _SendToOffset = new(0x3EBDDFF138EFB5AA);
+    internal static readonly LazySchema _SendToOffset = new(0x3EBDDFF138EFB5AA);
 
     public string SendTo
     {

@@ -17,7 +17,7 @@ internal partial class CFuncTankTrainImpl : CFuncTrackTrainImpl, CFuncTankTrain
 {
     public CFuncTankTrainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnDeathOffset = new(0xF7897E7E6F756BD2);
+    internal static readonly LazySchema _OnDeathOffset = new(0xF7897E7E6F756BD2);
 
     public ref CEntityIOOutput OnDeath
     {

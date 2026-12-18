@@ -17,7 +17,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
 {
     public C_OP_MovementSkinnedPositionFromCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SnapshotControlPointNumberOffset = new(0x6BA7A3C29D3EEDD);
+    internal static readonly LazySchema _SnapshotControlPointNumberOffset = new(0x6BA7A3C29D3EEDD);
 
     public ref int SnapshotControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<int>(_SnapshotControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x6BA7A3C3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x6BA7A3C3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomOffset = new(0x6BA7A3CD13B9DC2);
+    internal static readonly LazySchema _RandomOffset = new(0x6BA7A3CD13B9DC2);
 
     public ref bool Random
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<bool>(_RandomOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0x6BA7A3C6388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0x6BA7A3C6388F067);
 
     public ref int RandomSeed
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0x6BA7A3C542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0x6BA7A3C542722AC);
 
     public ref bool SetNormal
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _SetRadiusOffset = new(0x6BA7A3C918808D1);
+    internal static readonly LazySchema _SetRadiusOffset = new(0x6BA7A3C918808D1);
 
     public ref bool SetRadius
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<bool>(_SetRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexTypeOffset = new(0x6BA7A3CDEEB271F);
+    internal static readonly LazySchema _IndexTypeOffset = new(0x6BA7A3CDEEB271F);
 
     public ref SnapshotIndexType_t IndexType
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return ref _Handle.AsRef<SnapshotIndexType_t>(_IndexTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ReadIndexOffset = new(0x6BA7A3C7E9602C9);
+    internal static readonly LazySchema _ReadIndexOffset = new(0x6BA7A3C7E9602C9);
     private CPerParticleFloatInputImpl? _ReadIndexInstance;
 
     public CPerParticleFloatInput ReadIndex
@@ -92,7 +92,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0x6BA7A3CB3721674);
+    internal static readonly LazySchema _IncrementOffset = new(0x6BA7A3CB3721674);
     private CParticleCollectionFloatInputImpl? _IncrementInstance;
 
     public CParticleCollectionFloatInput Increment
@@ -104,7 +104,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _FullLoopIncrementOffset = new(0x6BA7A3C278D3497);
+    internal static readonly LazySchema _FullLoopIncrementOffset = new(0x6BA7A3C278D3497);
     private CParticleCollectionFloatInputImpl? _FullLoopIncrementInstance;
 
     public CParticleCollectionFloatInput FullLoopIncrement
@@ -116,7 +116,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _SnapShotStartPointOffset = new(0x6BA7A3CA7DF116B);
+    internal static readonly LazySchema _SnapShotStartPointOffset = new(0x6BA7A3CA7DF116B);
     private CParticleCollectionFloatInputImpl? _SnapShotStartPointInstance;
 
     public CParticleCollectionFloatInput SnapShotStartPoint
@@ -128,7 +128,7 @@ internal partial class C_OP_MovementSkinnedPositionFromCPSnapshotImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x6BA7A3CCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x6BA7A3CCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation

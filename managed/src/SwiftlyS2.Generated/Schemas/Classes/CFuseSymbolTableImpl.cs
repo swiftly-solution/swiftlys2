@@ -17,7 +17,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
 {
     public CFuseSymbolTableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConstantsOffset = new(0xD8A03B41460C1382);
+    internal static readonly LazySchema _ConstantsOffset = new(0xD8A03B41460C1382);
 
     public ref CUtlVector<ConstantInfo_t> Constants
     {
@@ -26,7 +26,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
             return ref _Handle.AsRef<CUtlVector<ConstantInfo_t>>(_ConstantsOffset.Value);
         }
     }
-    private static readonly LazySchema _VariablesOffset = new(0xD8A03B4106AE7DE2);
+    internal static readonly LazySchema _VariablesOffset = new(0xD8A03B4106AE7DE2);
 
     public ref CUtlVector<VariableInfo_t> Variables
     {
@@ -35,7 +35,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
             return ref _Handle.AsRef<CUtlVector<VariableInfo_t>>(_VariablesOffset.Value);
         }
     }
-    private static readonly LazySchema _FunctionsOffset = new(0xD8A03B41F6EF246E);
+    internal static readonly LazySchema _FunctionsOffset = new(0xD8A03B41F6EF246E);
 
     public ref CUtlVector<FunctionInfo_t> Functions
     {
@@ -44,7 +44,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
             return ref _Handle.AsRef<CUtlVector<FunctionInfo_t>>(_FunctionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantMapOffset = new(0xD8A03B4198BF6E51);
+    internal static readonly LazySchema _ConstantMapOffset = new(0xD8A03B4198BF6E51);
     private SchemaUntypedField? _ConstantMapInstance;
 
     public SchemaUntypedField ConstantMap
@@ -56,7 +56,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
             return instance;
         }
     }
-    private static readonly LazySchema _VariableMapOffset = new(0xD8A03B410FDE3671);
+    internal static readonly LazySchema _VariableMapOffset = new(0xD8A03B410FDE3671);
     private SchemaUntypedField? _VariableMapInstance;
 
     public SchemaUntypedField VariableMap
@@ -68,7 +68,7 @@ internal partial class CFuseSymbolTableImpl : SchemaClass, CFuseSymbolTable
             return instance;
         }
     }
-    private static readonly LazySchema _FunctionMapOffset = new(0xD8A03B4147A33EC5);
+    internal static readonly LazySchema _FunctionMapOffset = new(0xD8A03B4147A33EC5);
     private SchemaUntypedField? _FunctionMapInstance;
 
     public SchemaUntypedField FunctionMap

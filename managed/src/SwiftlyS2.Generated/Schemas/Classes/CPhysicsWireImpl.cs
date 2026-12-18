@@ -17,7 +17,7 @@ internal partial class CPhysicsWireImpl : CBaseEntityImpl, CPhysicsWire
 {
     public CPhysicsWireImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DensityOffset = new(0x455AFD76A65E630F);
+    internal static readonly LazySchema _DensityOffset = new(0x455AFD76A65E630F);
 
     public ref int Density
     {

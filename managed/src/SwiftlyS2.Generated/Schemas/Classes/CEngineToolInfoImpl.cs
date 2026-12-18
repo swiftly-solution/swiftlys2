@@ -17,7 +17,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
 {
     public CEngineToolInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LibraryOffset = new(0xAC7DD6A37F96D50);
+    internal static readonly LazySchema _LibraryOffset = new(0xAC7DD6A37F96D50);
 
     public string Library
     {
@@ -30,7 +30,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             Schema.SetCUtlString(_Handle, _LibraryOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InterfaceNameOffset = new(0xAC7DD6ABBE55A13);
+    internal static readonly LazySchema _InterfaceNameOffset = new(0xAC7DD6ABBE55A13);
 
     public string InterfaceName
     {
@@ -43,7 +43,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             Schema.SetCUtlString(_Handle, _InterfaceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ShowInRevisionSubMenuOffset = new(0xAC7DD6A916755C7);
+    internal static readonly LazySchema _ShowInRevisionSubMenuOffset = new(0xAC7DD6A916755C7);
 
     public ref bool ShowInRevisionSubMenu
     {
@@ -52,7 +52,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_ShowInRevisionSubMenuOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowInToolsMenuOffset = new(0xAC7DD6A0EA6972D);
+    internal static readonly LazySchema _ShowInToolsMenuOffset = new(0xAC7DD6A0EA6972D);
 
     public ref bool ShowInToolsMenu
     {
@@ -61,7 +61,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_ShowInToolsMenuOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSecondaryToolOffset = new(0xAC7DD6A96FC4103);
+    internal static readonly LazySchema _IsSecondaryToolOffset = new(0xAC7DD6A96FC4103);
 
     public ref bool IsSecondaryTool
     {
@@ -70,7 +70,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_IsSecondaryToolOffset.Value);
         }
     }
-    private static readonly LazySchema _DoNotWarnAboutLargeAssetBatchesOffset = new(0xAC7DD6A46C4D3B1);
+    internal static readonly LazySchema _DoNotWarnAboutLargeAssetBatchesOffset = new(0xAC7DD6A46C4D3B1);
 
     public ref bool DoNotWarnAboutLargeAssetBatches
     {
@@ -79,7 +79,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_DoNotWarnAboutLargeAssetBatchesOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorkshopManagerToolOffset = new(0xAC7DD6A29817DCD);
+    internal static readonly LazySchema _IsWorkshopManagerToolOffset = new(0xAC7DD6A29817DCD);
 
     public ref bool IsWorkshopManagerTool
     {
@@ -88,7 +88,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_IsWorkshopManagerToolOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorkshopItemToolOffset = new(0xAC7DD6AC6F8273D);
+    internal static readonly LazySchema _IsWorkshopItemToolOffset = new(0xAC7DD6AC6F8273D);
 
     public ref bool IsWorkshopItemTool
     {
@@ -97,7 +97,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_IsWorkshopItemToolOffset.Value);
         }
     }
-    private static readonly LazySchema _CanHighlightSubassetsOffset = new(0xAC7DD6AC53630FA);
+    internal static readonly LazySchema _CanHighlightSubassetsOffset = new(0xAC7DD6AC53630FA);
 
     public ref bool CanHighlightSubassets
     {
@@ -106,7 +106,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<bool>(_CanHighlightSubassetsOffset.Value);
         }
     }
-    private static readonly LazySchema _AssetTypesOffset = new(0xAC7DD6A6C2AC4F0);
+    internal static readonly LazySchema _AssetTypesOffset = new(0xAC7DD6A6C2AC4F0);
 
     public ref CUtlVector<CUtlString> AssetTypes
     {
@@ -115,7 +115,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_AssetTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitToModsOffset = new(0xAC7DD6A7C371728);
+    internal static readonly LazySchema _LimitToModsOffset = new(0xAC7DD6A7C371728);
 
     public ref CUtlVector<CUtlString> LimitToMods
     {
@@ -124,7 +124,7 @@ internal partial class CEngineToolInfoImpl : CBaseToolInfoImpl, CEngineToolInfo
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LimitToModsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeFromModsOffset = new(0xAC7DD6A01089B94);
+    internal static readonly LazySchema _ExcludeFromModsOffset = new(0xAC7DD6A01089B94);
 
     public ref CUtlVector<CUtlString> ExcludeFromMods
     {

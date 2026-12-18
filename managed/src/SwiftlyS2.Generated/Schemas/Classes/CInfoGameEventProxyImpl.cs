@@ -17,7 +17,7 @@ internal partial class CInfoGameEventProxyImpl : CPointEntityImpl, CInfoGameEven
 {
     public CInfoGameEventProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventNameOffset = new(0x483B3FC078114A54);
+    internal static readonly LazySchema _EventNameOffset = new(0x483B3FC078114A54);
 
     public string EventName
     {
@@ -30,7 +30,7 @@ internal partial class CInfoGameEventProxyImpl : CPointEntityImpl, CInfoGameEven
             Schema.SetString(_Handle, _EventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0x483B3FC03FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0x483B3FC03FC92844);
 
     public ref float Range
     {

@@ -17,7 +17,7 @@ internal partial class EventClientProcessNetworking_tImpl : SchemaClass, EventCl
 {
     public EventClientProcessNetworking_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TickCountOffset = new(0x89FEDE50E25E6B27);
+    internal static readonly LazySchema _TickCountOffset = new(0x89FEDE50E25E6B27);
 
     public ref int TickCount
     {

@@ -17,7 +17,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
 {
     public CConcreteAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewButtonOffset = new(0xFB67B7E37D0352C7);
+    internal static readonly LazySchema _PreviewButtonOffset = new(0xFB67B7E37D0352C7);
 
     public ref AnimParamButton_t PreviewButton
     {
@@ -26,7 +26,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
             return ref _Handle.AsRef<AnimParamButton_t>(_PreviewButtonOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkSettingOffset = new(0xFB67B7E3EEBF9DD2);
+    internal static readonly LazySchema _NetworkSettingOffset = new(0xFB67B7E3EEBF9DD2);
 
     public ref AnimParamNetworkSetting NetworkSetting
     {
@@ -35,7 +35,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
             return ref _Handle.AsRef<AnimParamNetworkSetting>(_NetworkSettingOffset.Value);
         }
     }
-    private static readonly LazySchema _UseMostRecentValueOffset = new(0xFB67B7E37693B669);
+    internal static readonly LazySchema _UseMostRecentValueOffset = new(0xFB67B7E37693B669);
 
     public ref bool UseMostRecentValue
     {
@@ -44,7 +44,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
             return ref _Handle.AsRef<bool>(_UseMostRecentValueOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoResetOffset = new(0xFB67B7E3EBC32499);
+    internal static readonly LazySchema _AutoResetOffset = new(0xFB67B7E3EBC32499);
 
     public ref bool AutoReset
     {
@@ -53,7 +53,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
             return ref _Handle.AsRef<bool>(_AutoResetOffset.Value);
         }
     }
-    private static readonly LazySchema _GameWritableOffset = new(0xFB67B7E3FB2CA7F7);
+    internal static readonly LazySchema _GameWritableOffset = new(0xFB67B7E3FB2CA7F7);
 
     public ref bool GameWritable
     {
@@ -62,7 +62,7 @@ internal partial class CConcreteAnimParameterImpl : CAnimParameterBaseImpl, CCon
             return ref _Handle.AsRef<bool>(_GameWritableOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphWritableOffset = new(0xFB67B7E30633E7B7);
+    internal static readonly LazySchema _GraphWritableOffset = new(0xFB67B7E30633E7B7);
 
     public ref bool GraphWritable
     {

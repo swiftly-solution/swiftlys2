@@ -17,7 +17,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
 {
     public RnMesh_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x5F23FA63F4B0AA63);
+    internal static readonly LazySchema _MinOffset = new(0x5F23FA63F4B0AA63);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x5F23FA63EAC4225D);
+    internal static readonly LazySchema _MaxOffset = new(0x5F23FA63EAC4225D);
 
     public ref Vector Max
     {
@@ -35,7 +35,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0x5F23FA63EBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0x5F23FA63EBA045DA);
 
     public ref CUtlVector<RnNode_t> Nodes
     {
@@ -44,7 +44,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<CUtlVector<RnNode_t>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _VerticesOffset = new(0x5F23FA63E4F9760E);
+    internal static readonly LazySchema _VerticesOffset = new(0x5F23FA63E4F9760E);
     private SchemaUntypedField? _VerticesInstance;
 
     public SchemaUntypedField Vertices
@@ -56,7 +56,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return instance;
         }
     }
-    private static readonly LazySchema _TrianglesOffset = new(0x5F23FA6365BD00C2);
+    internal static readonly LazySchema _TrianglesOffset = new(0x5F23FA6365BD00C2);
 
     public ref CUtlVector<RnTriangle_t> Triangles
     {
@@ -65,7 +65,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<CUtlVector<RnTriangle_t>>(_TrianglesOffset.Value);
         }
     }
-    private static readonly LazySchema _WingsOffset = new(0x5F23FA63B34C1A4B);
+    internal static readonly LazySchema _WingsOffset = new(0x5F23FA63B34C1A4B);
 
     public ref CUtlVector<RnWing_t> Wings
     {
@@ -74,7 +74,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<CUtlVector<RnWing_t>>(_WingsOffset.Value);
         }
     }
-    private static readonly LazySchema _TriangleEdgeFlagsOffset = new(0x5F23FA6379FF46EF);
+    internal static readonly LazySchema _TriangleEdgeFlagsOffset = new(0x5F23FA6379FF46EF);
 
     public ref CUtlVector<byte> TriangleEdgeFlags
     {
@@ -83,7 +83,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_TriangleEdgeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialsOffset = new(0x5F23FA639E4B1B69);
+    internal static readonly LazySchema _MaterialsOffset = new(0x5F23FA639E4B1B69);
 
     public ref CUtlVector<byte> Materials
     {
@@ -92,7 +92,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_MaterialsOffset.Value);
         }
     }
-    private static readonly LazySchema _OrthographicAreasOffset = new(0x5F23FA63B74855D3);
+    internal static readonly LazySchema _OrthographicAreasOffset = new(0x5F23FA63B74855D3);
 
     public ref Vector OrthographicAreas
     {
@@ -101,7 +101,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<Vector>(_OrthographicAreasOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x5F23FA63CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x5F23FA63CE6E9C28);
 
     public ref uint Flags
     {
@@ -110,7 +110,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugFlagsOffset = new(0x5F23FA6321AEBFEF);
+    internal static readonly LazySchema _DebugFlagsOffset = new(0x5F23FA6321AEBFEF);
 
     public ref uint DebugFlags
     {
@@ -119,7 +119,7 @@ internal partial class RnMesh_tImpl : SchemaClass, RnMesh_t
             return ref _Handle.AsRef<uint>(_DebugFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfaceAreaOffset = new(0x5F23FA63E4AE7C2F);
+    internal static readonly LazySchema _SurfaceAreaOffset = new(0x5F23FA63E4AE7C2F);
 
     public ref float SurfaceArea
     {

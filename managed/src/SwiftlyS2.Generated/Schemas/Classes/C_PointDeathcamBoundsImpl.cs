@@ -17,7 +17,7 @@ internal partial class C_PointDeathcamBoundsImpl : C_BaseEntityImpl, C_PointDeat
 {
     public C_PointDeathcamBoundsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoxMinsOffset = new(0x9391B57BD8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0x9391B57BD8201373);
 
     public ref Vector BoxMins
     {
@@ -26,7 +26,7 @@ internal partial class C_PointDeathcamBoundsImpl : C_BaseEntityImpl, C_PointDeat
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0x9391B57B817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0x9391B57B817A3B31);
 
     public ref Vector BoxMaxs
     {
@@ -35,7 +35,7 @@ internal partial class C_PointDeathcamBoundsImpl : C_BaseEntityImpl, C_PointDeat
             return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpDistanceOffset = new(0x9391B57B70E6DCCD);
+    internal static readonly LazySchema _LerpDistanceOffset = new(0x9391B57B70E6DCCD);
 
     public ref float LerpDistance
     {

@@ -17,7 +17,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
 {
     public CSteamAudioBakedDimensionsDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsOffset = new(0xB8BDCBF6B3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0xB8BDCBF6B3DE33A8);
     private SteamAudioCustomDataDimensionsSettings_tImpl? _SettingsInstance;
 
     public SteamAudioCustomDataDimensionsSettings_t Settings
@@ -29,7 +29,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return instance;
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0xB8BDCBF649D37E06);
+    internal static readonly LazySchema _ProbesOffset = new(0xB8BDCBF649D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
@@ -41,7 +41,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return instance;
         }
     }
-    private static readonly LazySchema _InOutOffset = new(0xB8BDCBF6F387EE22);
+    internal static readonly LazySchema _InOutOffset = new(0xB8BDCBF6F387EE22);
 
     public ref CUtlVector<float> InOut
     {
@@ -50,7 +50,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return ref _Handle.AsRef<CUtlVector<float>>(_InOutOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0xB8BDCBF6DABBAEBC);
+    internal static readonly LazySchema _SizeOffset = new(0xB8BDCBF6DABBAEBC);
 
     public ref CUtlVector<float> Size
     {
@@ -59,7 +59,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return ref _Handle.AsRef<CUtlVector<float>>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _OutsideFieldOffset = new(0xB8BDCBF64CC1CB58);
+    internal static readonly LazySchema _OutsideFieldOffset = new(0xB8BDCBF64CC1CB58);
 
     public ref CUtlVector<CSteamAudioAmbisonicsField> OutsideField
     {
@@ -68,7 +68,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return ref _Handle.AsRef<CUtlVector<CSteamAudioAmbisonicsField>>(_OutsideFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InsideSmallSizeFieldOffset = new(0xB8BDCBF6BA49C7DF);
+    internal static readonly LazySchema _InsideSmallSizeFieldOffset = new(0xB8BDCBF6BA49C7DF);
 
     public ref CUtlVector<CSteamAudioAmbisonicsField> InsideSmallSizeField
     {
@@ -77,7 +77,7 @@ internal partial class CSteamAudioBakedDimensionsDataImpl : SchemaClass, CSteamA
             return ref _Handle.AsRef<CUtlVector<CSteamAudioAmbisonicsField>>(_InsideSmallSizeFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _MovablesOffset = new(0xB8BDCBF6D92B2A8E);
+    internal static readonly LazySchema _MovablesOffset = new(0xB8BDCBF6D92B2A8E);
     private SchemaUntypedField? _MovablesInstance;
 
     public SchemaUntypedField Movables

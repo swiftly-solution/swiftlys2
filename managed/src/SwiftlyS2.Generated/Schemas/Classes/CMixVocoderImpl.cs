@@ -17,7 +17,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
 {
     public CMixVocoderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BandCountOffset = new(0xF274CD5872E16EF9);
+    internal static readonly LazySchema _BandCountOffset = new(0xF274CD5872E16EF9);
 
     public ref int BandCount
     {
@@ -26,7 +26,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<int>(_BandCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BandwidthOffset = new(0xF274CD58BB43932C);
+    internal static readonly LazySchema _BandwidthOffset = new(0xF274CD58BB43932C);
 
     public ref float Bandwidth
     {
@@ -35,7 +35,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_BandwidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FldBModGainOffset = new(0xF274CD581EEAC180);
+    internal static readonly LazySchema _FldBModGainOffset = new(0xF274CD581EEAC180);
 
     public ref float FldBModGain
     {
@@ -44,7 +44,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_FldBModGainOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTimeOffset = new(0xF274CD58C5A41DD6);
+    internal static readonly LazySchema _AttackTimeOffset = new(0xF274CD58C5A41DD6);
 
     public ref float AttackTime
     {
@@ -53,7 +53,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_AttackTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeOffset = new(0xF274CD5886296445);
+    internal static readonly LazySchema _ReleaseTimeOffset = new(0xF274CD5886296445);
 
     public ref float ReleaseTime
     {
@@ -62,7 +62,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_ReleaseTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FreqRangeStartOffset = new(0xF274CD58B4752A4E);
+    internal static readonly LazySchema _FreqRangeStartOffset = new(0xF274CD58B4752A4E);
 
     public ref float FreqRangeStart
     {
@@ -71,7 +71,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_FreqRangeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FreqRangeEndOffset = new(0xF274CD58884ECF5B);
+    internal static readonly LazySchema _FreqRangeEndOffset = new(0xF274CD58884ECF5B);
 
     public ref float FreqRangeEnd
     {
@@ -80,7 +80,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_FreqRangeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FldBUnvoicedGainOffset = new(0xF274CD58B45A3DEF);
+    internal static readonly LazySchema _FldBUnvoicedGainOffset = new(0xF274CD58B45A3DEF);
 
     public ref float FldBUnvoicedGain
     {
@@ -89,7 +89,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<float>(_FldBUnvoicedGainOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugBandOffset = new(0xF274CD586E77C31B);
+    internal static readonly LazySchema _DebugBandOffset = new(0xF274CD586E77C31B);
 
     public ref int DebugBand
     {
@@ -98,7 +98,7 @@ internal partial class CMixVocoderImpl : CMixPropertyBaseImpl, CMixVocoder
             return ref _Handle.AsRef<int>(_DebugBandOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakModeOffset = new(0xF274CD5887DF35F9);
+    internal static readonly LazySchema _PeakModeOffset = new(0xF274CD5887DF35F9);
 
     public ref bool PeakMode
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_PathHelperNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_PathHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x4C0F86E11F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x4C0F86E11F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_PathHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _StoppingRadiusOffset = new(0x4C0F86E13172E3D9);
+    internal static readonly LazySchema _StoppingRadiusOffset = new(0x4C0F86E13172E3D9);
 
     public ref float StoppingRadius
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_PathHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_StoppingRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppingSpeedScaleOffset = new(0x4C0F86E1A2389D04);
+    internal static readonly LazySchema _StoppingSpeedScaleOffset = new(0x4C0F86E1A2389D04);
 
     public ref float StoppingSpeedScale
     {

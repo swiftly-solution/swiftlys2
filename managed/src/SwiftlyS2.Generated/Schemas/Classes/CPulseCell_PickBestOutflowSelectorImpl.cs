@@ -17,7 +17,7 @@ internal partial class CPulseCell_PickBestOutflowSelectorImpl : CPulseCell_BaseF
 {
     public CPulseCell_PickBestOutflowSelectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CheckTypeOffset = new(0x7239DF04A94C6E6B);
+    internal static readonly LazySchema _CheckTypeOffset = new(0x7239DF04A94C6E6B);
 
     public ref PulseBestOutflowRules_t CheckType
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_PickBestOutflowSelectorImpl : CPulseCell_BaseF
             return ref _Handle.AsRef<PulseBestOutflowRules_t>(_CheckTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OutflowListOffset = new(0x7239DF041461E743);
+    internal static readonly LazySchema _OutflowListOffset = new(0x7239DF041461E743);
     private PulseSelectorOutflowList_tImpl? _OutflowListInstance;
 
     public PulseSelectorOutflowList_t OutflowList

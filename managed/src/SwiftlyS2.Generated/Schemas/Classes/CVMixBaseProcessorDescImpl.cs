@@ -17,7 +17,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
 {
     public CVMixBaseProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xFE20EC7C4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFE20EC7C4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebugIdOffset = new(0xFE20EC7C0D1706B1);
+    internal static readonly LazySchema _DebugIdOffset = new(0xFE20EC7C0D1706B1);
 
     public ref uint DebugId
     {
@@ -39,7 +39,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             return ref _Handle.AsRef<uint>(_DebugIdOffset.Value);
         }
     }
-    private static readonly LazySchema _FlxfadeOffset = new(0xFE20EC7C66180AA3);
+    internal static readonly LazySchema _FlxfadeOffset = new(0xFE20EC7C66180AA3);
 
     public ref float Flxfade
     {
@@ -48,7 +48,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             return ref _Handle.AsRef<float>(_FlxfadeOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelsOffset = new(0xFE20EC7C5A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0xFE20EC7C5A815AD1);
 
     public ref int Channels
     {
@@ -57,7 +57,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugBypassOffset = new(0xFE20EC7CDDBB8948);
+    internal static readonly LazySchema _DebugBypassOffset = new(0xFE20EC7CDDBB8948);
 
     public ref bool DebugBypass
     {
@@ -66,7 +66,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             return ref _Handle.AsRef<bool>(_DebugBypassOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamEnableOffset = new(0xFE20EC7C18F2B181);
+    internal static readonly LazySchema _ParamEnableOffset = new(0xFE20EC7C18F2B181);
     private CVMixParameterFloatImpl? _ParamEnableInstance;
 
     public CVMixParameterFloat ParamEnable
@@ -78,7 +78,7 @@ internal partial class CVMixBaseProcessorDescImpl : SchemaClass, CVMixBaseProces
             return instance;
         }
     }
-    private static readonly LazySchema _ParamMixOffset = new(0xFE20EC7CFE3A573C);
+    internal static readonly LazySchema _ParamMixOffset = new(0xFE20EC7CFE3A573C);
     private CVMixParameterFloatImpl? _ParamMixInstance;
 
     public CVMixParameterFloat ParamMix

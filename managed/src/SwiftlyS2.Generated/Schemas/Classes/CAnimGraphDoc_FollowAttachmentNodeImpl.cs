@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_FollowAttachmentNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x152EC64E1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x152EC64E1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
             return instance;
         }
     }
-    private static readonly LazySchema _BoneNameOffset = new(0x152EC64EFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x152EC64EFDEE0E0C);
 
     public string BoneName
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x152EC64E295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x152EC64E295DA9CB);
 
     public string AttachmentName
     {
@@ -55,7 +55,7 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MatchTranslationOffset = new(0x152EC64E96FCC779);
+    internal static readonly LazySchema _MatchTranslationOffset = new(0x152EC64E96FCC779);
 
     public ref bool MatchTranslation
     {
@@ -64,7 +64,7 @@ internal partial class CAnimGraphDoc_FollowAttachmentNodeImpl : CAnimGraphDoc_No
             return ref _Handle.AsRef<bool>(_MatchTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchRotationOffset = new(0x152EC64EA4FB561C);
+    internal static readonly LazySchema _MatchRotationOffset = new(0x152EC64EA4FB561C);
 
     public ref bool MatchRotation
     {

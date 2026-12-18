@@ -17,7 +17,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
 {
     public CCSPlayer_AimPunchServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PredictableBaseTickOffset = new(0xDFFC786DC958216A);
+    internal static readonly LazySchema _PredictableBaseTickOffset = new(0xDFFC786DC958216A);
     private GameTick_tImpl? _PredictableBaseTickInstance;
 
     public GameTick_t PredictableBaseTick
@@ -29,7 +29,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
             return instance;
         }
     }
-    private static readonly LazySchema _PredictableBaseTickInterpAmountOffset = new(0xDFFC786D8B6226DC);
+    internal static readonly LazySchema _PredictableBaseTickInterpAmountOffset = new(0xDFFC786D8B6226DC);
 
     public ref float PredictableBaseTickInterpAmount
     {
@@ -38,7 +38,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
             return ref _Handle.AsRef<float>(_PredictableBaseTickInterpAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictableBaseAngleOffset = new(0xDFFC786D480B1352);
+    internal static readonly LazySchema _PredictableBaseAngleOffset = new(0xDFFC786D480B1352);
 
     public ref QAngle PredictableBaseAngle
     {
@@ -47,7 +47,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
             return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictableBaseAngleVelOffset = new(0xDFFC786D10CC32A5);
+    internal static readonly LazySchema _PredictableBaseAngleVelOffset = new(0xDFFC786D10CC32A5);
 
     public ref QAngle PredictableBaseAngleVel
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
             return ref _Handle.AsRef<QAngle>(_PredictableBaseAngleVelOffset.Value);
         }
     }
-    private static readonly LazySchema _UnpredictableBaseTickOffset = new(0xDFFC786DD8B95A17);
+    internal static readonly LazySchema _UnpredictableBaseTickOffset = new(0xDFFC786DD8B95A17);
     private GameTick_tImpl? _UnpredictableBaseTickInstance;
 
     public GameTick_t UnpredictableBaseTick
@@ -68,7 +68,7 @@ internal partial class CCSPlayer_AimPunchServicesImpl : CPlayerPawnComponentImpl
             return instance;
         }
     }
-    private static readonly LazySchema _UnpredictableBaseAngleOffset = new(0xDFFC786DD6BE4DE1);
+    internal static readonly LazySchema _UnpredictableBaseAngleOffset = new(0xDFFC786DD6BE4DE1);
 
     public ref QAngle UnpredictableBaseAngle
     {

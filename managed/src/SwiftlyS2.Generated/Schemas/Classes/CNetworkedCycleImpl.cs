@@ -17,7 +17,7 @@ internal partial class CNetworkedCycleImpl : SchemaClass, CNetworkedCycle
 {
     public CNetworkedCycleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CycleUnclampedOffset = new(0x9B2966A572B8BBBE);
+    internal static readonly LazySchema _CycleUnclampedOffset = new(0x9B2966A572B8BBBE);
 
     public ref float CycleUnclamped
     {
@@ -26,7 +26,7 @@ internal partial class CNetworkedCycleImpl : SchemaClass, CNetworkedCycle
             return ref _Handle.AsRef<float>(_CycleUnclampedOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevCycleUnclampedOffset = new(0x9B2966A5BD306BDF);
+    internal static readonly LazySchema _PrevCycleUnclampedOffset = new(0x9B2966A5BD306BDF);
 
     public ref float PrevCycleUnclamped
     {
@@ -35,7 +35,7 @@ internal partial class CNetworkedCycleImpl : SchemaClass, CNetworkedCycle
             return ref _Handle.AsRef<float>(_PrevCycleUnclampedOffset.Value);
         }
     }
-    private static readonly LazySchema _CyclesPerSecondOffset = new(0x9B2966A544417193);
+    internal static readonly LazySchema _CyclesPerSecondOffset = new(0x9B2966A544417193);
     private SchemaUntypedField? _CyclesPerSecondInstance;
 
     public SchemaUntypedField CyclesPerSecond
@@ -47,7 +47,7 @@ internal partial class CNetworkedCycleImpl : SchemaClass, CNetworkedCycle
             return instance;
         }
     }
-    private static readonly LazySchema _CycleZeroTimeOffset = new(0x9B2966A540321698);
+    internal static readonly LazySchema _CycleZeroTimeOffset = new(0x9B2966A540321698);
     private SchemaUntypedField? _CycleZeroTimeInstance;
 
     public SchemaUntypedField CycleZeroTime
@@ -59,7 +59,7 @@ internal partial class CNetworkedCycleImpl : SchemaClass, CNetworkedCycle
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCountOffset = new(0x9B2966A589B18BCF);
+    internal static readonly LazySchema _ResetCountOffset = new(0x9B2966A589B18BCF);
     private SchemaUntypedField? _ResetCountInstance;
 
     public SchemaUntypedField ResetCount

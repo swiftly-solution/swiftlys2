@@ -17,7 +17,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
 {
     public CRagdollPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPropDataComponentOffset = new(0x9505BA78ACBC1DDE);
+    internal static readonly LazySchema _CPropDataComponentOffset = new(0x9505BA78ACBC1DDE);
     private CPropDataComponentImpl? _CPropDataComponentInstance;
 
     public CPropDataComponent CPropDataComponent
@@ -29,7 +29,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _RagdollOffset = new(0x9505BA78F62C6568);
+    internal static readonly LazySchema _RagdollOffset = new(0x9505BA78F62C6568);
     private ragdoll_tImpl? _RagdollInstance;
 
     public ragdoll_t Ragdoll
@@ -41,7 +41,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x9505BA7861ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x9505BA7861ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -50,7 +50,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MassScaleOffset = new(0x9505BA7801B9E905);
+    internal static readonly LazySchema _MassScaleOffset = new(0x9505BA7801B9E905);
 
     public ref float MassScale
     {
@@ -59,7 +59,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<float>(_MassScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BuoyancyScaleOffset = new(0x9505BA78296C36AB);
+    internal static readonly LazySchema _BuoyancyScaleOffset = new(0x9505BA78296C36AB);
 
     public ref float BuoyancyScale
     {
@@ -68,7 +68,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<float>(_BuoyancyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RagEnabledOffset = new(0x9505BA78CD1FB84A);
+    internal static readonly LazySchema _RagEnabledOffset = new(0x9505BA78CD1FB84A);
 
     public ref CUtlVector<bool> RagEnabled
     {
@@ -77,7 +77,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CUtlVector<bool>>(_RagEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _RagPosOffset = new(0x9505BA7897C85315);
+    internal static readonly LazySchema _RagPosOffset = new(0x9505BA7897C85315);
 
     public ref CUtlVector<Vector> RagPos
     {
@@ -86,7 +86,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CUtlVector<Vector>>(_RagPosOffset.Value);
         }
     }
-    private static readonly LazySchema _RagAnglesOffset = new(0x9505BA78FD4E530D);
+    internal static readonly LazySchema _RagAnglesOffset = new(0x9505BA78FD4E530D);
 
     public ref CUtlVector<QAngle> RagAngles
     {
@@ -95,7 +95,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CUtlVector<QAngle>>(_RagAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _LastUpdateTickCountOffset = new(0x9505BA785A98C204);
+    internal static readonly LazySchema _LastUpdateTickCountOffset = new(0x9505BA785A98C204);
 
     public ref uint LastUpdateTickCount
     {
@@ -104,7 +104,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<uint>(_LastUpdateTickCountOffset.Value);
         }
     }
-    private static readonly LazySchema _AllAsleepOffset = new(0x9505BA783DE13402);
+    internal static readonly LazySchema _AllAsleepOffset = new(0x9505BA783DE13402);
 
     public ref bool AllAsleep
     {
@@ -113,7 +113,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_AllAsleepOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstCollisionAfterLaunchOffset = new(0x9505BA78C9D93EAC);
+    internal static readonly LazySchema _FirstCollisionAfterLaunchOffset = new(0x9505BA78C9D93EAC);
 
     public ref bool FirstCollisionAfterLaunch
     {
@@ -122,7 +122,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_FirstCollisionAfterLaunchOffset.Value);
         }
     }
-    private static readonly LazySchema _NavObstacleTypeOffset = new(0x9505BA7881B09A2F);
+    internal static readonly LazySchema _NavObstacleTypeOffset = new(0x9505BA7881B09A2F);
 
     public ref INavObstacle__NavObstacleType_t NavObstacleType
     {
@@ -131,7 +131,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<INavObstacle__NavObstacleType_t>(_NavObstacleTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateNavWhenMovingOffset = new(0x9505BA78BD48B1CF);
+    internal static readonly LazySchema _UpdateNavWhenMovingOffset = new(0x9505BA78BD48B1CF);
 
     public ref bool UpdateNavWhenMoving
     {
@@ -140,7 +140,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_UpdateNavWhenMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNavObstacleCutOffset = new(0x9505BA7856F775A0);
+    internal static readonly LazySchema _ForceNavObstacleCutOffset = new(0x9505BA7856F775A0);
 
     public ref bool ForceNavObstacleCut
     {
@@ -149,7 +149,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_ForceNavObstacleCutOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedToReferenceFrameOffset = new(0x9505BA78D2A5449A);
+    internal static readonly LazySchema _AttachedToReferenceFrameOffset = new(0x9505BA78D2A5449A);
 
     public ref bool AttachedToReferenceFrame
     {
@@ -158,7 +158,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_AttachedToReferenceFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageEntityOffset = new(0x9505BA784C4C28C5);
+    internal static readonly LazySchema _DamageEntityOffset = new(0x9505BA784C4C28C5);
 
     public ref CHandle<CBaseEntity> DamageEntity
     {
@@ -167,7 +167,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_DamageEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _KillerOffset = new(0x9505BA780F088B1C);
+    internal static readonly LazySchema _KillerOffset = new(0x9505BA780F088B1C);
 
     public ref CHandle<CBaseEntity> Killer
     {
@@ -176,7 +176,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_KillerOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsAttackerOffset = new(0x9505BA787A5EB877);
+    internal static readonly LazySchema _PhysicsAttackerOffset = new(0x9505BA787A5EB877);
 
     public ref CHandle<CBasePlayerPawn> PhysicsAttacker
     {
@@ -185,7 +185,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_PhysicsAttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0x9505BA785B5C0E32);
+    internal static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0x9505BA785B5C0E32);
     private GameTime_tImpl? _LastPhysicsInfluenceTimeInstance;
 
     public GameTime_t LastPhysicsInfluenceTime
@@ -197,7 +197,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _FadeOutStartTimeOffset = new(0x9505BA78A63078C0);
+    internal static readonly LazySchema _FadeOutStartTimeOffset = new(0x9505BA78A63078C0);
     private GameTime_tImpl? _FadeOutStartTimeInstance;
 
     public GameTime_t FadeOutStartTime
@@ -209,7 +209,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _FadeTimeOffset = new(0x9505BA7800BEDB08);
+    internal static readonly LazySchema _FadeTimeOffset = new(0x9505BA7800BEDB08);
 
     public ref float FadeTime
     {
@@ -218,7 +218,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastOriginOffset = new(0x9505BA78F13D764B);
+    internal static readonly LazySchema _LastOriginOffset = new(0x9505BA78F13D764B);
 
     public ref Vector LastOrigin
     {
@@ -227,7 +227,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<Vector>(_LastOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _AwakeTimeOffset = new(0x9505BA78D471FE9B);
+    internal static readonly LazySchema _AwakeTimeOffset = new(0x9505BA78D471FE9B);
     private GameTime_tImpl? _AwakeTimeInstance;
 
     public GameTime_t AwakeTime
@@ -239,7 +239,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _LastOriginChangeTimeOffset = new(0x9505BA78B66C9A18);
+    internal static readonly LazySchema _LastOriginChangeTimeOffset = new(0x9505BA78B66C9A18);
     private GameTime_tImpl? _LastOriginChangeTimeInstance;
 
     public GameTime_t LastOriginChangeTime
@@ -251,7 +251,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _StrOriginClassNameOffset = new(0x9505BA7809148529);
+    internal static readonly LazySchema _StrOriginClassNameOffset = new(0x9505BA7809148529);
 
     public string StrOriginClassName
     {
@@ -264,7 +264,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             Schema.SetString(_Handle, _StrOriginClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrSourceClassNameOffset = new(0x9505BA78F3FD1A0C);
+    internal static readonly LazySchema _StrSourceClassNameOffset = new(0x9505BA78F3FD1A0C);
 
     public string StrSourceClassName
     {
@@ -277,7 +277,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             Schema.SetString(_Handle, _StrSourceClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HasBeenPhysgunnedOffset = new(0x9505BA785058D154);
+    internal static readonly LazySchema _HasBeenPhysgunnedOffset = new(0x9505BA785058D154);
 
     public ref bool HasBeenPhysgunned
     {
@@ -286,7 +286,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_HasBeenPhysgunnedOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowStretchOffset = new(0x9505BA78F6CDF40F);
+    internal static readonly LazySchema _AllowStretchOffset = new(0x9505BA78F6CDF40F);
 
     public ref bool AllowStretch
     {
@@ -295,7 +295,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_AllowStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightOffset = new(0x9505BA78E5D6B9CE);
+    internal static readonly LazySchema _BlendWeightOffset = new(0x9505BA78E5D6B9CE);
 
     public ref float BlendWeight
     {
@@ -304,7 +304,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<float>(_BlendWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultFadeScaleOffset = new(0x9505BA784DA9700C);
+    internal static readonly LazySchema _DefaultFadeScaleOffset = new(0x9505BA784DA9700C);
 
     public ref float DefaultFadeScale
     {
@@ -313,7 +313,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<float>(_DefaultFadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollMinsOffset = new(0x9505BA78CD1755B5);
+    internal static readonly LazySchema _RagdollMinsOffset = new(0x9505BA78CD1755B5);
 
     public ref CUtlVector<Vector> RagdollMins
     {
@@ -322,7 +322,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CUtlVector<Vector>>(_RagdollMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollMaxsOffset = new(0x9505BA7833F9714F);
+    internal static readonly LazySchema _RagdollMaxsOffset = new(0x9505BA7833F9714F);
 
     public ref CUtlVector<Vector> RagdollMaxs
     {
@@ -331,7 +331,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<CUtlVector<Vector>>(_RagdollMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDeleteActivationRecordOffset = new(0x9505BA7838134064);
+    internal static readonly LazySchema _ShouldDeleteActivationRecordOffset = new(0x9505BA7838134064);
 
     public ref bool ShouldDeleteActivationRecord
     {
@@ -340,7 +340,7 @@ internal partial class CRagdollPropImpl : CBaseAnimGraphImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_ShouldDeleteActivationRecordOffset.Value);
         }
     }
-    private static readonly LazySchema _NavObstaclesOffset = new(0x9505BA788BA5B580);
+    internal static readonly LazySchema _NavObstaclesOffset = new(0x9505BA788BA5B580);
 
     public ref CUtlVector<PointerTo<INavObstacle>> NavObstacles
     {

@@ -17,7 +17,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
 {
     public CSelectorUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0x23CD95F27415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x23CD95F27415FA72);
 
     public ref CUtlVector<CAnimUpdateNodeRef> Children
     {
@@ -26,7 +26,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0x23CD95F2B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x23CD95F2B46C8540);
 
     public ref CUtlVector<byte> Tags
     {
@@ -35,7 +35,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<CUtlVector<byte>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendCurveOffset = new(0x23CD95F291978183);
+    internal static readonly LazySchema _BlendCurveOffset = new(0x23CD95F291978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve
@@ -47,7 +47,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return instance;
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0x23CD95F2A6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0x23CD95F2A6206E9F);
     private SchemaUntypedField? _BlendTimeInstance;
 
     public SchemaUntypedField BlendTime
@@ -59,7 +59,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterOffset = new(0x23CD95F20C7008F6);
+    internal static readonly LazySchema _ParameterOffset = new(0x23CD95F20C7008F6);
     private CAnimParamHandleImpl? _ParameterInstance;
 
     public CAnimParamHandle Parameter
@@ -71,7 +71,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return instance;
         }
     }
-    private static readonly LazySchema _TagIndexOffset = new(0x23CD95F2C2026AAD);
+    internal static readonly LazySchema _TagIndexOffset = new(0x23CD95F2C2026AAD);
 
     public ref int TagIndex
     {
@@ -80,7 +80,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TagBehaviorOffset = new(0x23CD95F2698EF70A);
+    internal static readonly LazySchema _TagBehaviorOffset = new(0x23CD95F2698EF70A);
 
     public ref SelectorTagBehavior_t TagBehavior
     {
@@ -89,7 +89,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<SelectorTagBehavior_t>(_TagBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetOnChangeOffset = new(0x23CD95F2E8AD58E9);
+    internal static readonly LazySchema _ResetOnChangeOffset = new(0x23CD95F2E8AD58E9);
 
     public ref bool ResetOnChange
     {
@@ -98,7 +98,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<bool>(_ResetOnChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x23CD95F2EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x23CD95F2EED48004);
 
     public ref bool LockWhenWaning
     {
@@ -107,7 +107,7 @@ internal partial class CSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CSelec
             return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncCyclesOnChangeOffset = new(0x23CD95F25DD67E78);
+    internal static readonly LazySchema _SyncCyclesOnChangeOffset = new(0x23CD95F25DD67E78);
 
     public ref bool SyncCyclesOnChange
     {

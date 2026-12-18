@@ -17,7 +17,7 @@ internal partial class CSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseImpl, CS
 {
     public CSequenceUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0xB5F91396E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0xB5F91396E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -29,7 +29,7 @@ internal partial class CSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseImpl, CS
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xB5F913963D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0xB5F913963D9FF5AD);
 
     public ref float Duration
     {
@@ -38,7 +38,7 @@ internal partial class CSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseImpl, CS
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamSpansOffset = new(0xB5F91396DAC91553);
+    internal static readonly LazySchema _ParamSpansOffset = new(0xB5F91396DAC91553);
     private CParamSpanUpdaterImpl? _ParamSpansInstance;
 
     public CParamSpanUpdater ParamSpans
@@ -50,7 +50,7 @@ internal partial class CSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseImpl, CS
             return instance;
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0xB5F91396B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xB5F91396B46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {

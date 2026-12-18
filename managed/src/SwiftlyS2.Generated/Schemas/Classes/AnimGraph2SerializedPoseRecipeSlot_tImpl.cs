@@ -17,7 +17,7 @@ internal partial class AnimGraph2SerializedPoseRecipeSlot_tImpl : SchemaClass, A
 {
     public AnimGraph2SerializedPoseRecipeSlot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TopologyOffset = new(0x53900E1C0A5A1224);
+    internal static readonly LazySchema _TopologyOffset = new(0x53900E1C0A5A1224);
 
     public ref CUtlBinaryBlock Topology
     {

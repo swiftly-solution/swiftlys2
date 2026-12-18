@@ -17,7 +17,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
 {
     public PostProcessingFogScatteringParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0xAE3B2EF52E1F6E07);
+    internal static readonly LazySchema _RadiusOffset = new(0xAE3B2EF52E1F6E07);
 
     public ref float Radius
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xAE3B2EF555E6EFAD);
+    internal static readonly LazySchema _ScaleOffset = new(0xAE3B2EF555E6EFAD);
 
     public ref float Scale
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CubemapScaleOffset = new(0xAE3B2EF593A389D0);
+    internal static readonly LazySchema _CubemapScaleOffset = new(0xAE3B2EF593A389D0);
 
     public ref float CubemapScale
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_CubemapScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumetricScaleOffset = new(0xAE3B2EF515A15A21);
+    internal static readonly LazySchema _VolumetricScaleOffset = new(0xAE3B2EF515A15A21);
 
     public ref float VolumetricScale
     {
@@ -53,7 +53,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_VolumetricScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _GradientScaleOffset = new(0xAE3B2EF58473F465);
+    internal static readonly LazySchema _GradientScaleOffset = new(0xAE3B2EF58473F465);
 
     public ref float GradientScale
     {
@@ -62,7 +62,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_GradientScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterScaleOffset = new(0xAE3B2EF5A973E52E);
+    internal static readonly LazySchema _WaterScaleOffset = new(0xAE3B2EF5A973E52E);
 
     public ref float WaterScale
     {
@@ -71,7 +71,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_WaterScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterDensityOffset = new(0xAE3B2EF52C55B87C);
+    internal static readonly LazySchema _WaterDensityOffset = new(0xAE3B2EF52C55B87C);
 
     public ref float WaterDensity
     {
@@ -80,7 +80,7 @@ internal partial class PostProcessingFogScatteringParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_WaterDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterDepthBlurRadiusOffset = new(0xAE3B2EF52C22ADB2);
+    internal static readonly LazySchema _WaterDepthBlurRadiusOffset = new(0xAE3B2EF52C22ADB2);
 
     public ref float WaterDepthBlurRadius
     {

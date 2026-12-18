@@ -17,7 +17,7 @@ internal partial class CNmEntityAttributeIntEventImpl : CNmEntityAttributeEventB
 {
     public CNmEntityAttributeIntEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IntValueOffset = new(0x22C4DC17BF67A7DB);
+    internal static readonly LazySchema _IntValueOffset = new(0x22C4DC17BF67A7DB);
 
     public ref int IntValue
     {

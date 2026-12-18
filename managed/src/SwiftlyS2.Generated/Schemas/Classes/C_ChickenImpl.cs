@@ -17,7 +17,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
 {
     public C_ChickenImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LeaderOffset = new(0x94F0C692658B4E84);
+    internal static readonly LazySchema _LeaderOffset = new(0x94F0C692658B4E84);
 
     public ref CHandle<C_CSPlayerPawn> Leader
     {
@@ -26,7 +26,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_LeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0x94F0C692357473F4);
+    internal static readonly LazySchema _OwnerOffset = new(0x94F0C692357473F4);
 
     public ref CHandle<CCSPlayerController> Owner
     {
@@ -35,7 +35,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeManagerOffset = new(0x94F0C692537B0586);
+    internal static readonly LazySchema _AttributeManagerOffset = new(0x94F0C692537B0586);
     private C_AttributeContainerImpl? _AttributeManagerInstance;
 
     public C_AttributeContainer AttributeManager
@@ -47,7 +47,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return instance;
         }
     }
-    private static readonly LazySchema _AttributesInitializedOffset = new(0x94F0C692F31EBCBA);
+    internal static readonly LazySchema _AttributesInitializedOffset = new(0x94F0C692F31EBCBA);
 
     public ref bool AttributesInitialized
     {
@@ -56,7 +56,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return ref _Handle.AsRef<bool>(_AttributesInitializedOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterWakeParticlesOffset = new(0x94F0C692CDF07831);
+    internal static readonly LazySchema _WaterWakeParticlesOffset = new(0x94F0C692CDF07831);
     private ParticleIndex_tImpl? _WaterWakeParticlesInstance;
 
     public ParticleIndex_t WaterWakeParticles
@@ -68,7 +68,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return instance;
         }
     }
-    private static readonly LazySchema _IsPreviewModelOffset = new(0x94F0C6925E7336C4);
+    internal static readonly LazySchema _IsPreviewModelOffset = new(0x94F0C6925E7336C4);
 
     public ref bool IsPreviewModel
     {
@@ -77,7 +77,7 @@ internal partial class C_ChickenImpl : C_DynamicPropImpl, C_Chicken
             return ref _Handle.AsRef<bool>(_IsPreviewModelOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnDyingParticlesOffset = new(0x94F0C692FDEDB160);
+    internal static readonly LazySchema _SpawnDyingParticlesOffset = new(0x94F0C692FDEDB160);
 
     public ref bool SpawnDyingParticles
     {

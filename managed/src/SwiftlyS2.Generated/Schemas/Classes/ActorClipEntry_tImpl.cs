@@ -17,7 +17,7 @@ internal partial class ActorClipEntry_tImpl : SchemaClass, ActorClipEntry_t
 {
     public ActorClipEntry_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipNameOffset = new(0x8717E4FB9E9C55AF);
+    internal static readonly LazySchema _ClipNameOffset = new(0x8717E4FB9E9C55AF);
 
     public string ClipName
     {
@@ -30,7 +30,7 @@ internal partial class ActorClipEntry_tImpl : SchemaClass, ActorClipEntry_t
             Schema.SetCUtlString(_Handle, _ClipNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LoopingOffset = new(0x8717E4FB25449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0x8717E4FB25449B0D);
 
     public ref bool Looping
     {

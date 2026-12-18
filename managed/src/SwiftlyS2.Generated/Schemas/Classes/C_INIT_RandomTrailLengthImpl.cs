@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomTrailLengthImpl : CParticleFunctionInitializ
 {
     public C_INIT_RandomTrailLengthImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinLengthOffset = new(0x6418031B95FB8E51);
+    internal static readonly LazySchema _MinLengthOffset = new(0x6418031B95FB8E51);
 
     public ref float MinLength
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomTrailLengthImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_MinLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLengthOffset = new(0x6418031B87A8B4C7);
+    internal static readonly LazySchema _MaxLengthOffset = new(0x6418031B87A8B4C7);
 
     public ref float MaxLength
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomTrailLengthImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_MaxLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthRandExponentOffset = new(0x6418031B41B064A7);
+    internal static readonly LazySchema _LengthRandExponentOffset = new(0x6418031B41B064A7);
 
     public ref float LengthRandExponent
     {

@@ -17,7 +17,7 @@ internal partial class C_MultimeterImpl : CBaseAnimGraphImpl, C_Multimeter
 {
     public C_MultimeterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetC4Offset = new(0x4DE5F6818574BDFD);
+    internal static readonly LazySchema _TargetC4Offset = new(0x4DE5F6818574BDFD);
 
     public ref CHandle<C_PlantedC4> TargetC4
     {

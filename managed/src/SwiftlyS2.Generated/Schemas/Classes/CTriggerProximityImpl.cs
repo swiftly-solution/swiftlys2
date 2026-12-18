@@ -17,7 +17,7 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
 {
     public CTriggerProximityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MeasureTargetOffset = new(0x98F0621FF81BC1A8);
+    internal static readonly LazySchema _MeasureTargetOffset = new(0x98F0621FF81BC1A8);
 
     public ref CHandle<CBaseEntity> MeasureTarget
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _MeasureTarget1Offset = new(0x98F0621F29C47B3A);
+    internal static readonly LazySchema _MeasureTarget1Offset = new(0x98F0621F29C47B3A);
 
     public string MeasureTarget1
     {
@@ -39,7 +39,7 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
             Schema.SetString(_Handle, _MeasureTarget1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x98F0621F2E1F6E07);
+    internal static readonly LazySchema _RadiusOffset = new(0x98F0621F2E1F6E07);
 
     public ref float Radius
     {
@@ -48,7 +48,7 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchersOffset = new(0x98F0621FA0F3A2B0);
+    internal static readonly LazySchema _TouchersOffset = new(0x98F0621FA0F3A2B0);
 
     public ref int Touchers
     {
@@ -57,7 +57,7 @@ internal partial class CTriggerProximityImpl : CBaseTriggerImpl, CTriggerProximi
             return ref _Handle.AsRef<int>(_TouchersOffset.Value);
         }
     }
-    private static readonly LazySchema _NearestEntityDistanceOffset = new(0x98F0621F28AD73D5);
+    internal static readonly LazySchema _NearestEntityDistanceOffset = new(0x98F0621F28AD73D5);
     private SchemaUntypedField? _NearestEntityDistanceInstance;
 
     public SchemaUntypedField NearestEntityDistance

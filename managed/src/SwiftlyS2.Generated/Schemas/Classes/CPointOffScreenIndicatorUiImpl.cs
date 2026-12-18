@@ -17,7 +17,7 @@ internal partial class CPointOffScreenIndicatorUiImpl : C_PointClientUIWorldPane
 {
     public CPointOffScreenIndicatorUiImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BeenEnabledOffset = new(0x25A993307631D6F8);
+    internal static readonly LazySchema _BeenEnabledOffset = new(0x25A993307631D6F8);
 
     public ref bool BeenEnabled
     {
@@ -26,7 +26,7 @@ internal partial class CPointOffScreenIndicatorUiImpl : C_PointClientUIWorldPane
             return ref _Handle.AsRef<bool>(_BeenEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _HideOffset = new(0x25A993302D926E0D);
+    internal static readonly LazySchema _HideOffset = new(0x25A993302D926E0D);
 
     public ref bool Hide
     {
@@ -35,7 +35,7 @@ internal partial class CPointOffScreenIndicatorUiImpl : C_PointClientUIWorldPane
             return ref _Handle.AsRef<bool>(_HideOffset.Value);
         }
     }
-    private static readonly LazySchema _SeenTargetTimeOffset = new(0x25A99330DCFFF61C);
+    internal static readonly LazySchema _SeenTargetTimeOffset = new(0x25A99330DCFFF61C);
 
     public ref float SeenTargetTime
     {
@@ -44,7 +44,7 @@ internal partial class CPointOffScreenIndicatorUiImpl : C_PointClientUIWorldPane
             return ref _Handle.AsRef<float>(_SeenTargetTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetPanelOffset = new(0x25A99330678AAF10);
+    internal static readonly LazySchema _TargetPanelOffset = new(0x25A99330678AAF10);
     private C_PointClientUIWorldPanelImpl? _TargetPanelInstance;
 
     public C_PointClientUIWorldPanel? TargetPanel

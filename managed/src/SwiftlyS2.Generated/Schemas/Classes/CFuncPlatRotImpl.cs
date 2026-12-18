@@ -17,7 +17,7 @@ internal partial class CFuncPlatRotImpl : CFuncPlatImpl, CFuncPlatRot
 {
     public CFuncPlatRotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndOffset = new(0xF566498E5B29CFCA);
+    internal static readonly LazySchema _EndOffset = new(0xF566498E5B29CFCA);
 
     public ref QAngle End
     {
@@ -26,7 +26,7 @@ internal partial class CFuncPlatRotImpl : CFuncPlatImpl, CFuncPlatRot
             return ref _Handle.AsRef<QAngle>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0xF566498EA539BEFF);
+    internal static readonly LazySchema _StartOffset = new(0xF566498EA539BEFF);
 
     public ref QAngle Start
     {

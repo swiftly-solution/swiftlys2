@@ -17,7 +17,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
 {
     public CParticleSystemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SnapshotFileNameOffset = new(0x8F6D2B258D2636C1);
+    internal static readonly LazySchema _SnapshotFileNameOffset = new(0x8F6D2B258D2636C1);
 
     public string SnapshotFileName
     {
@@ -30,7 +30,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             Schema.SetFixedString(_Handle, _SnapshotFileNameOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x8F6D2B258334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x8F6D2B258334208F);
 
     public ref bool Active
     {
@@ -39,7 +39,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _FrozenOffset = new(0x8F6D2B25119A2BE3);
+    internal static readonly LazySchema _FrozenOffset = new(0x8F6D2B25119A2BE3);
 
     public ref bool Frozen
     {
@@ -48,7 +48,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_FrozenOffset.Value);
         }
     }
-    private static readonly LazySchema _FreezeTransitionDurationOffset = new(0x8F6D2B259CE29C67);
+    internal static readonly LazySchema _FreezeTransitionDurationOffset = new(0x8F6D2B259CE29C67);
 
     public ref float FreezeTransitionDuration
     {
@@ -57,7 +57,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<float>(_FreezeTransitionDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _StopTypeOffset = new(0x8F6D2B2513397259);
+    internal static readonly LazySchema _StopTypeOffset = new(0x8F6D2B2513397259);
 
     public ref int StopType
     {
@@ -66,7 +66,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<int>(_StopTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimateDuringGameplayPauseOffset = new(0x8F6D2B25A4EB73F5);
+    internal static readonly LazySchema _AnimateDuringGameplayPauseOffset = new(0x8F6D2B25A4EB73F5);
 
     public ref bool AnimateDuringGameplayPause
     {
@@ -75,7 +75,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_AnimateDuringGameplayPauseOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectIndexOffset = new(0x8F6D2B253C93DC73);
+    internal static readonly LazySchema _EffectIndexOffset = new(0x8F6D2B253C93DC73);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> EffectIndex
     {
@@ -84,7 +84,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x8F6D2B2567FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x8F6D2B2567FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -96,7 +96,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return instance;
         }
     }
-    private static readonly LazySchema _PreSimTimeOffset = new(0x8F6D2B25CD67F64E);
+    internal static readonly LazySchema _PreSimTimeOffset = new(0x8F6D2B25CD67F64E);
 
     public ref float PreSimTime
     {
@@ -105,43 +105,43 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<float>(_PreSimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ServerControlPointsOffset = new(0x8F6D2B2561386048);
+    internal static readonly LazySchema _ServerControlPointsOffset = new(0x8F6D2B2561386048);
     private SchemaFixedArray<Vector>? _ServerControlPointsInstance;
 
     public ISchemaFixedArray<Vector> ServerControlPoints
     {
         get
         {
-            var instance = _ServerControlPointsInstance ??= new SchemaFixedArray<Vector>(0, 0x8F6D2B2561386048, 4, 12, 4);
+            var instance = _ServerControlPointsInstance ??= new SchemaFixedArray<Vector>(0, 4, 12, 4);
             instance.DangerousSetHandle(_Handle + _ServerControlPointsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ServerControlPointAssignmentsOffset = new(0x8F6D2B25E9DEDAC8);
+    internal static readonly LazySchema _ServerControlPointAssignmentsOffset = new(0x8F6D2B25E9DEDAC8);
     private SchemaFixedArray<byte>? _ServerControlPointAssignmentsInstance;
 
     public ISchemaFixedArray<byte> ServerControlPointAssignments
     {
         get
         {
-            var instance = _ServerControlPointAssignmentsInstance ??= new SchemaFixedArray<byte>(0, 0x8F6D2B25E9DEDAC8, 4, 1, 1);
+            var instance = _ServerControlPointAssignmentsInstance ??= new SchemaFixedArray<byte>(0, 4, 1, 1);
             instance.DangerousSetHandle(_Handle + _ServerControlPointAssignmentsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointEntsOffset = new(0x8F6D2B25ECA36598);
+    internal static readonly LazySchema _ControlPointEntsOffset = new(0x8F6D2B25ECA36598);
     private SchemaFixedArray<CHandle<CBaseEntity>>? _ControlPointEntsInstance;
 
     public ISchemaFixedArray<CHandle<CBaseEntity>> ControlPointEnts
     {
         get
         {
-            var instance = _ControlPointEntsInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 0x8F6D2B25ECA36598, 64, 4, 4);
+            var instance = _ControlPointEntsInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _ControlPointEntsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DataStringLocalizedOffset = new(0x8F6D2B25C35393AD);
+    internal static readonly LazySchema _DataStringLocalizedOffset = new(0x8F6D2B25C35393AD);
 
     public ref bool DataStringLocalized
     {
@@ -150,7 +150,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_DataStringLocalizedOffset.Value);
         }
     }
-    private static readonly LazySchema _StrDataStringOffset = new(0x8F6D2B25F9AB1DE1);
+    internal static readonly LazySchema _StrDataStringOffset = new(0x8F6D2B25F9AB1DE1);
 
     public string StrDataString
     {
@@ -163,7 +163,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             Schema.SetCUtlString(_Handle, _StrDataStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NoSaveOffset = new(0x8F6D2B257507B947);
+    internal static readonly LazySchema _NoSaveOffset = new(0x8F6D2B257507B947);
 
     public ref bool NoSave
     {
@@ -172,7 +172,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_NoSaveOffset.Value);
         }
     }
-    private static readonly LazySchema _NoFreezeOffset = new(0x8F6D2B256015A661);
+    internal static readonly LazySchema _NoFreezeOffset = new(0x8F6D2B256015A661);
 
     public ref bool NoFreeze
     {
@@ -181,7 +181,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_NoFreezeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoRampOffset = new(0x8F6D2B25AD7F8116);
+    internal static readonly LazySchema _NoRampOffset = new(0x8F6D2B25AD7F8116);
 
     public ref bool NoRamp
     {
@@ -190,7 +190,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_NoRampOffset.Value);
         }
     }
-    private static readonly LazySchema _StartActiveOffset = new(0x8F6D2B25953CBC21);
+    internal static readonly LazySchema _StartActiveOffset = new(0x8F6D2B25953CBC21);
 
     public ref bool StartActive
     {
@@ -199,7 +199,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<bool>(_StartActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x8F6D2B2582D2BFC7);
+    internal static readonly LazySchema _EffectNameOffset = new(0x8F6D2B2582D2BFC7);
 
     public string EffectName
     {
@@ -212,19 +212,19 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ControlPointNamesOffset = new(0x8F6D2B258DBFEC78);
+    internal static readonly LazySchema _ControlPointNamesOffset = new(0x8F6D2B258DBFEC78);
     private SchemaStringFixedArray? _ControlPointNamesInstance;
 
     public ISchemaStringFixedArray ControlPointNames
     {
         get
         {
-            var instance = _ControlPointNamesInstance ??= new SchemaStringFixedArray(0, 0x8F6D2B258DBFEC78, 64, 8, 8);
+            var instance = _ControlPointNamesInstance ??= new SchemaStringFixedArray(0, 64, 8, 8);
             instance.DangerousSetHandle(_Handle + _ControlPointNamesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DataCPOffset = new(0x8F6D2B258DC46F82);
+    internal static readonly LazySchema _DataCPOffset = new(0x8F6D2B258DC46F82);
 
     public ref int DataCP
     {
@@ -233,7 +233,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<int>(_DataCPOffset.Value);
         }
     }
-    private static readonly LazySchema _DataCPValueOffset = new(0x8F6D2B250AC27507);
+    internal static readonly LazySchema _DataCPValueOffset = new(0x8F6D2B250AC27507);
 
     public ref Vector DataCPValue
     {
@@ -242,7 +242,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<Vector>(_DataCPValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TintCPOffset = new(0x8F6D2B2554940ABB);
+    internal static readonly LazySchema _TintCPOffset = new(0x8F6D2B2554940ABB);
 
     public ref int TintCP
     {
@@ -251,7 +251,7 @@ internal partial class CParticleSystemImpl : CBaseModelEntityImpl, CParticleSyst
             return ref _Handle.AsRef<int>(_TintCPOffset.Value);
         }
     }
-    private static readonly LazySchema _TintOffset = new(0x8F6D2B25CEA8BB7D);
+    internal static readonly LazySchema _TintOffset = new(0x8F6D2B25CEA8BB7D);
 
     public ref Color Tint
     {

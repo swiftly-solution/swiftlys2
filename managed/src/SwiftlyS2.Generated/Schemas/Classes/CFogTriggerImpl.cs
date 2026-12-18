@@ -17,7 +17,7 @@ internal partial class CFogTriggerImpl : CBaseTriggerImpl, CFogTrigger
 {
     public CFogTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FogOffset = new(0x18A9AE6A9014635F);
+    internal static readonly LazySchema _FogOffset = new(0x18A9AE6A9014635F);
     private fogparams_tImpl? _FogInstance;
 
     public fogparams_t Fog

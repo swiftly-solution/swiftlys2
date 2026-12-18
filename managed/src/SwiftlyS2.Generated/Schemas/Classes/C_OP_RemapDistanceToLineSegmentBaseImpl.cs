@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
 {
     public C_OP_RemapDistanceToLineSegmentBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP0Offset = new(0xD8219F7AD3B1E3E6);
+    internal static readonly LazySchema _CP0Offset = new(0xD8219F7AD3B1E3E6);
 
     public ref int CP0
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_CP0Offset.Value);
         }
     }
-    private static readonly LazySchema _CP1Offset = new(0xD8219F7AD4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0xD8219F7AD4B1E579);
 
     public ref int CP1
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _MinInputValueOffset = new(0xD8219F7ABDB4BC64);
+    internal static readonly LazySchema _MinInputValueOffset = new(0xD8219F7ABDB4BC64);
 
     public ref float MinInputValue
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_MinInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxInputValueOffset = new(0xD8219F7A3EF75C2A);
+    internal static readonly LazySchema _MaxInputValueOffset = new(0xD8219F7A3EF75C2A);
 
     public ref float MaxInputValue
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapDistanceToLineSegmentBaseImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_MaxInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InfiniteLineOffset = new(0xD8219F7A9C5BC47F);
+    internal static readonly LazySchema _InfiniteLineOffset = new(0xD8219F7A9C5BC47F);
 
     public ref bool InfiniteLine
     {

@@ -17,7 +17,7 @@ internal partial class CNmFloatChannelSet_tImpl : SchemaClass, CNmFloatChannelSe
 {
     public CNmFloatChannelSet_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xE2B9F90D95066900);
+    internal static readonly LazySchema _IDOffset = new(0xE2B9F90D95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatChannelSet_tImpl : SchemaClass, CNmFloatChannelSe
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelIDsOffset = new(0xE2B9F90DBC07ADCE);
+    internal static readonly LazySchema _ChannelIDsOffset = new(0xE2B9F90DBC07ADCE);
 
     public ref CUtlLeanVector<CGlobalSymbol, int> ChannelIDs
     {

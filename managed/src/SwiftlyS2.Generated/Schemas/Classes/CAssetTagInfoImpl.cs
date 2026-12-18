@@ -17,7 +17,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
 {
     public CAssetTagInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagNameOffset = new(0x3BADF2B6647DC278);
+    internal static readonly LazySchema _TagNameOffset = new(0x3BADF2B6647DC278);
 
     public string TagName
     {
@@ -30,7 +30,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _TagNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagDescriptionOffset = new(0x3BADF2B66B9EE807);
+    internal static readonly LazySchema _TagDescriptionOffset = new(0x3BADF2B66B9EE807);
 
     public string TagDescription
     {
@@ -43,7 +43,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _TagDescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagIconOffset = new(0x3BADF2B6A372F092);
+    internal static readonly LazySchema _TagIconOffset = new(0x3BADF2B6A372F092);
 
     public string TagIcon
     {
@@ -56,7 +56,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _TagIconOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagColorOffset = new(0x3BADF2B690E85812);
+    internal static readonly LazySchema _TagColorOffset = new(0x3BADF2B690E85812);
 
     public ref Color TagColor
     {
@@ -65,7 +65,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             return ref _Handle.AsRef<Color>(_TagColorOffset.Value);
         }
     }
-    private static readonly LazySchema _TagAliasesOffset = new(0x3BADF2B66FEC6E71);
+    internal static readonly LazySchema _TagAliasesOffset = new(0x3BADF2B66FEC6E71);
 
     public ref CUtlVector<CUtlString> TagAliases
     {
@@ -74,7 +74,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_TagAliasesOffset.Value);
         }
     }
-    private static readonly LazySchema _ThumbnailOverlayImageOffset = new(0x3BADF2B6F8E94C92);
+    internal static readonly LazySchema _ThumbnailOverlayImageOffset = new(0x3BADF2B6F8E94C92);
 
     public string ThumbnailOverlayImage
     {
@@ -87,7 +87,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _ThumbnailOverlayImageOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagIndicatesRejectedAssetOffset = new(0x3BADF2B633A19099);
+    internal static readonly LazySchema _TagIndicatesRejectedAssetOffset = new(0x3BADF2B633A19099);
 
     public ref bool TagIndicatesRejectedAsset
     {
@@ -96,7 +96,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             return ref _Handle.AsRef<bool>(_TagIndicatesRejectedAssetOffset.Value);
         }
     }
-    private static readonly LazySchema _TagHidesAssetByDefaultOffset = new(0x3BADF2B66CA22606);
+    internal static readonly LazySchema _TagHidesAssetByDefaultOffset = new(0x3BADF2B66CA22606);
 
     public ref bool TagHidesAssetByDefault
     {
@@ -105,7 +105,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             return ref _Handle.AsRef<bool>(_TagHidesAssetByDefaultOffset.Value);
         }
     }
-    private static readonly LazySchema _RestrictAutoTagToAssetTypeOffset = new(0x3BADF2B6E769CC55);
+    internal static readonly LazySchema _RestrictAutoTagToAssetTypeOffset = new(0x3BADF2B6E769CC55);
 
     public string RestrictAutoTagToAssetType
     {
@@ -118,7 +118,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _RestrictAutoTagToAssetTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AutoFilterTagOffset = new(0x3BADF2B6FD3792B0);
+    internal static readonly LazySchema _AutoFilterTagOffset = new(0x3BADF2B6FD3792B0);
 
     public string AutoFilterTag
     {
@@ -131,7 +131,7 @@ internal partial class CAssetTagInfoImpl : SchemaClass, CAssetTagInfo
             Schema.SetCUtlString(_Handle, _AutoFilterTagOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AutoDataTagOffset = new(0x3BADF2B6848A5886);
+    internal static readonly LazySchema _AutoDataTagOffset = new(0x3BADF2B6848A5886);
     private AutoTagVDataCondition_tImpl? _AutoDataTagInstance;
 
     public AutoTagVDataCondition_t AutoDataTag

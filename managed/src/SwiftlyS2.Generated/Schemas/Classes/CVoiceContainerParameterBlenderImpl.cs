@@ -17,7 +17,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
 {
     public CVoiceContainerParameterBlenderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstSoundOffset = new(0xEC5F1A42666B0138);
+    internal static readonly LazySchema _FirstSoundOffset = new(0xEC5F1A42666B0138);
     private CSoundContainerReferenceImpl? _FirstSoundInstance;
 
     public CSoundContainerReference FirstSound
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return instance;
         }
     }
-    private static readonly LazySchema _SecondSoundOffset = new(0xEC5F1A42A2BC3E5C);
+    internal static readonly LazySchema _SecondSoundOffset = new(0xEC5F1A42A2BC3E5C);
     private CSoundContainerReferenceImpl? _SecondSoundInstance;
 
     public CSoundContainerReference SecondSound
@@ -41,7 +41,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return instance;
         }
     }
-    private static readonly LazySchema _EnableOcclusionBlendOffset = new(0xEC5F1A42041C67C2);
+    internal static readonly LazySchema _EnableOcclusionBlendOffset = new(0xEC5F1A42041C67C2);
 
     public ref bool EnableOcclusionBlend
     {
@@ -50,7 +50,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return ref _Handle.AsRef<bool>(_EnableOcclusionBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _Curve1Offset = new(0xEC5F1A423B9F58DF);
+    internal static readonly LazySchema _Curve1Offset = new(0xEC5F1A423B9F58DF);
     private SchemaUntypedField? _Curve1Instance;
 
     public SchemaUntypedField Curve1
@@ -62,7 +62,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return instance;
         }
     }
-    private static readonly LazySchema _Curve2Offset = new(0xEC5F1A423C9F5A72);
+    internal static readonly LazySchema _Curve2Offset = new(0xEC5F1A423C9F5A72);
     private SchemaUntypedField? _Curve2Instance;
 
     public SchemaUntypedField Curve2
@@ -74,7 +74,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return instance;
         }
     }
-    private static readonly LazySchema _EnableDistanceBlendOffset = new(0xEC5F1A428EDC5388);
+    internal static readonly LazySchema _EnableDistanceBlendOffset = new(0xEC5F1A428EDC5388);
 
     public ref bool EnableDistanceBlend
     {
@@ -83,7 +83,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return ref _Handle.AsRef<bool>(_EnableDistanceBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _Curve3Offset = new(0xEC5F1A423D9F5C05);
+    internal static readonly LazySchema _Curve3Offset = new(0xEC5F1A423D9F5C05);
     private SchemaUntypedField? _Curve3Instance;
 
     public SchemaUntypedField Curve3
@@ -95,7 +95,7 @@ internal partial class CVoiceContainerParameterBlenderImpl : CVoiceContainerBase
             return instance;
         }
     }
-    private static readonly LazySchema _Curve4Offset = new(0xEC5F1A42369F5100);
+    internal static readonly LazySchema _Curve4Offset = new(0xEC5F1A42369F5100);
     private SchemaUntypedField? _Curve4Instance;
 
     public SchemaUntypedField Curve4

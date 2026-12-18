@@ -17,7 +17,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
 {
     public CCSPlayer_MovementServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimationStateOffset = new(0xD20D9A03347C94DE);
+    internal static readonly LazySchema _AnimationStateOffset = new(0xD20D9A03347C94DE);
     private CCSPlayerAnimationStateImpl? _AnimationStateInstance;
 
     public CCSPlayerAnimationState AnimationState
@@ -29,7 +29,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return instance;
         }
     }
-    private static readonly LazySchema _UsingGroundTopologyOffsetOffset = new(0xD20D9A03F0083882);
+    internal static readonly LazySchema _UsingGroundTopologyOffsetOffset = new(0xD20D9A03F0083882);
 
     public ref bool UsingGroundTopologyOffset
     {
@@ -38,7 +38,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_UsingGroundTopologyOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _UsingGroundTopologyOffsetTransitionSmoothingOffset = new(0xD20D9A03F5D9BC1B);
+    internal static readonly LazySchema _UsingGroundTopologyOffsetTransitionSmoothingOffset = new(0xD20D9A03F5D9BC1B);
 
     public ref float UsingGroundTopologyOffsetTransitionSmoothing
     {
@@ -47,7 +47,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_UsingGroundTopologyOffsetTransitionSmoothingOffset.Value);
         }
     }
-    private static readonly LazySchema _LadderNormalOffset = new(0xD20D9A0308F3CAF6);
+    internal static readonly LazySchema _LadderNormalOffset = new(0xD20D9A0308F3CAF6);
 
     public ref Vector LadderNormal
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector>(_LadderNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _LadderSurfacePropIndexOffset = new(0xD20D9A03149CA20B);
+    internal static readonly LazySchema _LadderSurfacePropIndexOffset = new(0xD20D9A03149CA20B);
 
     public ref int LadderSurfacePropIndex
     {
@@ -65,7 +65,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_LadderSurfacePropIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckedOffset = new(0xD20D9A0314A05A59);
+    internal static readonly LazySchema _DuckedOffset = new(0xD20D9A0314A05A59);
 
     public ref bool Ducked
     {
@@ -74,7 +74,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_DuckedOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckAmountOffset = new(0xD20D9A03E4F7740E);
+    internal static readonly LazySchema _DuckAmountOffset = new(0xD20D9A03E4F7740E);
 
     public ref float DuckAmount
     {
@@ -83,7 +83,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_DuckAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckSpeedOffset = new(0xD20D9A03A8A12375);
+    internal static readonly LazySchema _DuckSpeedOffset = new(0xD20D9A03A8A12375);
 
     public ref float DuckSpeed
     {
@@ -92,7 +92,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_DuckSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckOverrideOffset = new(0xD20D9A03BD1EB2E8);
+    internal static readonly LazySchema _DuckOverrideOffset = new(0xD20D9A03BD1EB2E8);
 
     public ref bool DuckOverride
     {
@@ -101,7 +101,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_DuckOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiresDuckOffset = new(0xD20D9A03A4034739);
+    internal static readonly LazySchema _DesiresDuckOffset = new(0xD20D9A03A4034739);
 
     public ref bool DesiresDuck
     {
@@ -110,7 +110,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_DesiresDuckOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckingOffset = new(0xD20D9A038B221170);
+    internal static readonly LazySchema _DuckingOffset = new(0xD20D9A038B221170);
 
     public ref bool Ducking
     {
@@ -119,7 +119,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_DuckingOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckRootOffsetOffset = new(0xD20D9A03A14675F1);
+    internal static readonly LazySchema _DuckRootOffsetOffset = new(0xD20D9A03A14675F1);
 
     public ref float DuckRootOffset
     {
@@ -128,7 +128,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_DuckRootOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckViewOffsetOffset = new(0xD20D9A037C01EEC8);
+    internal static readonly LazySchema _DuckViewOffsetOffset = new(0xD20D9A037C01EEC8);
 
     public ref float DuckViewOffset
     {
@@ -137,7 +137,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_DuckViewOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _LastDuckTimeOffset = new(0xD20D9A038F382A43);
+    internal static readonly LazySchema _LastDuckTimeOffset = new(0xD20D9A038F382A43);
 
     public ref float LastDuckTime
     {
@@ -146,7 +146,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_LastDuckTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _BombPlantViewOffsetOffset = new(0xD20D9A037FD144AA);
+    internal static readonly LazySchema _BombPlantViewOffsetOffset = new(0xD20D9A037FD144AA);
 
     public ref float BombPlantViewOffset
     {
@@ -155,7 +155,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_BombPlantViewOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPositionAtFullCrouchSpeedOffset = new(0xD20D9A039A4D02D7);
+    internal static readonly LazySchema _LastPositionAtFullCrouchSpeedOffset = new(0xD20D9A039A4D02D7);
 
     public ref Vector2D LastPositionAtFullCrouchSpeed
     {
@@ -164,7 +164,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector2D>(_LastPositionAtFullCrouchSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DuckUntilOnGroundOffset = new(0xD20D9A03E36DF24A);
+    internal static readonly LazySchema _DuckUntilOnGroundOffset = new(0xD20D9A03E36DF24A);
 
     public ref bool DuckUntilOnGround
     {
@@ -173,7 +173,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_DuckUntilOnGroundOffset.Value);
         }
     }
-    private static readonly LazySchema _HasWalkMovedSinceLastJumpOffset = new(0xD20D9A03D7D69D61);
+    internal static readonly LazySchema _HasWalkMovedSinceLastJumpOffset = new(0xD20D9A03D7D69D61);
 
     public ref bool HasWalkMovedSinceLastJump
     {
@@ -182,7 +182,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_HasWalkMovedSinceLastJumpOffset.Value);
         }
     }
-    private static readonly LazySchema _InStuckTestOffset = new(0xD20D9A03FD08796A);
+    internal static readonly LazySchema _InStuckTestOffset = new(0xD20D9A03FD08796A);
 
     public ref bool InStuckTest
     {
@@ -191,7 +191,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_InStuckTestOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceCountOffset = new(0xD20D9A0350BCDC69);
+    internal static readonly LazySchema _TraceCountOffset = new(0xD20D9A0350BCDC69);
 
     public ref int TraceCount
     {
@@ -200,7 +200,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_TraceCountOffset.Value);
         }
     }
-    private static readonly LazySchema _StuckLastOffset = new(0xD20D9A03D68B88FB);
+    internal static readonly LazySchema _StuckLastOffset = new(0xD20D9A03D68B88FB);
 
     public ref int StuckLast
     {
@@ -209,7 +209,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_StuckLastOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedCroppedOffset = new(0xD20D9A03E1DFE49B);
+    internal static readonly LazySchema _SpeedCroppedOffset = new(0xD20D9A03E1DFE49B);
 
     public ref bool SpeedCropped
     {
@@ -218,7 +218,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_SpeedCroppedOffset.Value);
         }
     }
-    private static readonly LazySchema _OldWaterLevelOffset = new(0xD20D9A03B1357405);
+    internal static readonly LazySchema _OldWaterLevelOffset = new(0xD20D9A03B1357405);
 
     public ref int OldWaterLevel
     {
@@ -227,7 +227,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_OldWaterLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterEntryTimeOffset = new(0xD20D9A03513244FF);
+    internal static readonly LazySchema _WaterEntryTimeOffset = new(0xD20D9A03513244FF);
 
     public ref float WaterEntryTime
     {
@@ -236,7 +236,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_WaterEntryTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardOffset = new(0xD20D9A035C40A2FA);
+    internal static readonly LazySchema _ForwardOffset = new(0xD20D9A035C40A2FA);
 
     public ref Vector Forward
     {
@@ -245,7 +245,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector>(_ForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftOffset = new(0xD20D9A03C965C1D0);
+    internal static readonly LazySchema _LeftOffset = new(0xD20D9A03C965C1D0);
 
     public ref Vector Left
     {
@@ -254,7 +254,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector>(_LeftOffset.Value);
         }
     }
-    private static readonly LazySchema _UpOffset = new(0xD20D9A03988DA280);
+    internal static readonly LazySchema _UpOffset = new(0xD20D9A03988DA280);
 
     public ref Vector Up
     {
@@ -263,7 +263,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector>(_UpOffset.Value);
         }
     }
-    private static readonly LazySchema _GameCodeHasMovedPlayerAfterCommandOffset = new(0xD20D9A032045380F);
+    internal static readonly LazySchema _GameCodeHasMovedPlayerAfterCommandOffset = new(0xD20D9A032045380F);
 
     public ref int GameCodeHasMovedPlayerAfterCommand
     {
@@ -272,7 +272,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_GameCodeHasMovedPlayerAfterCommandOffset.Value);
         }
     }
-    private static readonly LazySchema _MadeFootstepNoiseOffset = new(0xD20D9A03AB117268);
+    internal static readonly LazySchema _MadeFootstepNoiseOffset = new(0xD20D9A03AB117268);
 
     public ref bool MadeFootstepNoise
     {
@@ -281,7 +281,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_MadeFootstepNoiseOffset.Value);
         }
     }
-    private static readonly LazySchema _FootstepsOffset = new(0xD20D9A031262251B);
+    internal static readonly LazySchema _FootstepsOffset = new(0xD20D9A031262251B);
 
     public ref int Footsteps
     {
@@ -290,7 +290,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<int>(_FootstepsOffset.Value);
         }
     }
-    private static readonly LazySchema _StashGrenadeParameterWhenOffset = new(0xD20D9A03FCB5208F);
+    internal static readonly LazySchema _StashGrenadeParameterWhenOffset = new(0xD20D9A03FCB5208F);
     private GameTime_tImpl? _StashGrenadeParameterWhenInstance;
 
     public GameTime_t StashGrenadeParameterWhen
@@ -302,7 +302,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return instance;
         }
     }
-    private static readonly LazySchema _UseFrictionStashedSpeedOffset = new(0xD20D9A033C4BD165);
+    internal static readonly LazySchema _UseFrictionStashedSpeedOffset = new(0xD20D9A033C4BD165);
 
     public ref bool UseFrictionStashedSpeed
     {
@@ -311,7 +311,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_UseFrictionStashedSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _UseFrictionStashedSpeedUntilFracOffset = new(0xD20D9A03A77B65FD);
+    internal static readonly LazySchema _UseFrictionStashedSpeedUntilFracOffset = new(0xD20D9A03A77B65FD);
 
     public ref float UseFrictionStashedSpeedUntilFrac
     {
@@ -320,7 +320,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_UseFrictionStashedSpeedUntilFracOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionStashedSpeedOffset = new(0xD20D9A039A6C0ADA);
+    internal static readonly LazySchema _FrictionStashedSpeedOffset = new(0xD20D9A039A6C0ADA);
 
     public ref float FrictionStashedSpeed
     {
@@ -329,7 +329,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_FrictionStashedSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _StaminaOffset = new(0xD20D9A03EE725C8C);
+    internal static readonly LazySchema _StaminaOffset = new(0xD20D9A03EE725C8C);
 
     public ref float Stamina
     {
@@ -338,7 +338,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_StaminaOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightAtJumpStartOffset = new(0xD20D9A03DDECB4A7);
+    internal static readonly LazySchema _HeightAtJumpStartOffset = new(0xD20D9A03DDECB4A7);
 
     public ref float HeightAtJumpStart
     {
@@ -347,7 +347,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_HeightAtJumpStartOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxJumpHeightThisJumpOffset = new(0xD20D9A03C5568E64);
+    internal static readonly LazySchema _MaxJumpHeightThisJumpOffset = new(0xD20D9A03C5568E64);
 
     public ref float MaxJumpHeightThisJump
     {
@@ -356,7 +356,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_MaxJumpHeightThisJumpOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxJumpHeightLastJumpOffset = new(0xD20D9A0388EBCFD8);
+    internal static readonly LazySchema _MaxJumpHeightLastJumpOffset = new(0xD20D9A0388EBCFD8);
 
     public ref float MaxJumpHeightLastJump
     {
@@ -365,7 +365,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_MaxJumpHeightLastJumpOffset.Value);
         }
     }
-    private static readonly LazySchema _StaminaAtJumpStartOffset = new(0xD20D9A03C3FDC1E3);
+    internal static readonly LazySchema _StaminaAtJumpStartOffset = new(0xD20D9A03C3FDC1E3);
 
     public ref float StaminaAtJumpStart
     {
@@ -374,7 +374,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_StaminaAtJumpStartOffset.Value);
         }
     }
-    private static readonly LazySchema _VelMulAtJumpStartOffset = new(0xD20D9A03B873F5D3);
+    internal static readonly LazySchema _VelMulAtJumpStartOffset = new(0xD20D9A03B873F5D3);
 
     public ref float VelMulAtJumpStart
     {
@@ -383,7 +383,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_VelMulAtJumpStartOffset.Value);
         }
     }
-    private static readonly LazySchema _AccumulatedJumpErrorOffset = new(0xD20D9A032700AC7F);
+    internal static readonly LazySchema _AccumulatedJumpErrorOffset = new(0xD20D9A032700AC7F);
 
     public ref float AccumulatedJumpError
     {
@@ -392,7 +392,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_AccumulatedJumpErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyJumpOffset = new(0xD20D9A03316C1A66);
+    internal static readonly LazySchema _LegacyJumpOffset = new(0xD20D9A03316C1A66);
     private CCSPlayerLegacyJumpImpl? _LegacyJumpInstance;
 
     public CCSPlayerLegacyJump LegacyJump
@@ -404,7 +404,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return instance;
         }
     }
-    private static readonly LazySchema _ModernJumpOffset = new(0xD20D9A03552BD122);
+    internal static readonly LazySchema _ModernJumpOffset = new(0xD20D9A03552BD122);
     private CCSPlayerModernJumpImpl? _ModernJumpInstance;
 
     public CCSPlayerModernJump ModernJump
@@ -416,7 +416,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return instance;
         }
     }
-    private static readonly LazySchema _LastJumpTickOffset = new(0xD20D9A03B2C4EE6C);
+    internal static readonly LazySchema _LastJumpTickOffset = new(0xD20D9A03B2C4EE6C);
     private GameTick_tImpl? _LastJumpTickInstance;
 
     public GameTick_t LastJumpTick
@@ -428,7 +428,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return instance;
         }
     }
-    private static readonly LazySchema _LastJumpFracOffset = new(0xD20D9A035A88108B);
+    internal static readonly LazySchema _LastJumpFracOffset = new(0xD20D9A035A88108B);
 
     public ref float LastJumpFrac
     {
@@ -437,7 +437,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_LastJumpFracOffset.Value);
         }
     }
-    private static readonly LazySchema _LastJumpVelocityZOffset = new(0xD20D9A031736B002);
+    internal static readonly LazySchema _LastJumpVelocityZOffset = new(0xD20D9A031736B002);
 
     public ref float LastJumpVelocityZ
     {
@@ -446,7 +446,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_LastJumpVelocityZOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpApexPendingOffset = new(0xD20D9A03B2669F50);
+    internal static readonly LazySchema _JumpApexPendingOffset = new(0xD20D9A03B2669F50);
 
     public ref bool JumpApexPending
     {
@@ -455,7 +455,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<bool>(_JumpApexPendingOffset.Value);
         }
     }
-    private static readonly LazySchema _TicksSinceLastSurfingDetectedOffset = new(0xD20D9A0332924D1F);
+    internal static readonly LazySchema _TicksSinceLastSurfingDetectedOffset = new(0xD20D9A0332924D1F);
 
     public ref float TicksSinceLastSurfingDetected
     {
@@ -464,7 +464,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<float>(_TicksSinceLastSurfingDetectedOffset.Value);
         }
     }
-    private static readonly LazySchema _WalkWishVelOffset = new(0xD20D9A030F991F7A);
+    internal static readonly LazySchema _WalkWishVelOffset = new(0xD20D9A030F991F7A);
 
     public ref Vector2D WalkWishVel
     {
@@ -473,7 +473,7 @@ internal partial class CCSPlayer_MovementServicesImpl : CPlayer_MovementServices
             return ref _Handle.AsRef<Vector2D>(_WalkWishVelOffset.Value);
         }
     }
-    private static readonly LazySchema _HasEverProcessedCommandOffset = new(0xD20D9A037B4A289E);
+    internal static readonly LazySchema _HasEverProcessedCommandOffset = new(0xD20D9A037B4A289E);
 
     public ref bool HasEverProcessedCommand
     {

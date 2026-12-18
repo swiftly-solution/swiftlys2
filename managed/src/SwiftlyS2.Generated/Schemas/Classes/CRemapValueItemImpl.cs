@@ -17,7 +17,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
 {
     public CRemapValueItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueTypeOffset = new(0xC0531C8B9230252A);
+    internal static readonly LazySchema _ValueTypeOffset = new(0xC0531C8B9230252A);
 
     public ref RemapValueType ValueType
     {
@@ -26,7 +26,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return ref _Handle.AsRef<RemapValueType>(_ValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatParamNameInOffset = new(0xC0531C8B0F50863A);
+    internal static readonly LazySchema _FloatParamNameInOffset = new(0xC0531C8B0F50863A);
 
     public string FloatParamNameIn
     {
@@ -39,7 +39,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             Schema.SetCUtlString(_Handle, _FloatParamNameInOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatParamNameOutOffset = new(0xC0531C8BE53CECD3);
+    internal static readonly LazySchema _FloatParamNameOutOffset = new(0xC0531C8BE53CECD3);
 
     public string FloatParamNameOut
     {
@@ -52,7 +52,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             Schema.SetCUtlString(_Handle, _FloatParamNameOutOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VectorParamNameInOffset = new(0xC0531C8B193E11F7);
+    internal static readonly LazySchema _VectorParamNameInOffset = new(0xC0531C8B193E11F7);
 
     public string VectorParamNameIn
     {
@@ -65,7 +65,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             Schema.SetCUtlString(_Handle, _VectorParamNameInOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VectorParamNameOutOffset = new(0xC0531C8BC76FCB7C);
+    internal static readonly LazySchema _VectorParamNameOutOffset = new(0xC0531C8BC76FCB7C);
 
     public string VectorParamNameOut
     {
@@ -78,7 +78,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             Schema.SetCUtlString(_Handle, _VectorParamNameOutOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatParamInOffset = new(0xC0531C8B84BA1B9D);
+    internal static readonly LazySchema _FloatParamInOffset = new(0xC0531C8B84BA1B9D);
     private AnimParamIDImpl? _FloatParamInInstance;
 
     public AnimParamID FloatParamIn
@@ -90,7 +90,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _FloatParamOutOffset = new(0xC0531C8BA79A87A6);
+    internal static readonly LazySchema _FloatParamOutOffset = new(0xC0531C8BA79A87A6);
     private AnimParamIDImpl? _FloatParamOutInstance;
 
     public AnimParamID FloatParamOut
@@ -102,7 +102,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _VectorParamInOffset = new(0xC0531C8B1F329800);
+    internal static readonly LazySchema _VectorParamInOffset = new(0xC0531C8B1F329800);
     private AnimParamIDImpl? _VectorParamInInstance;
 
     public AnimParamID VectorParamIn
@@ -114,7 +114,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _VectorParamOutOffset = new(0xC0531C8B724238C5);
+    internal static readonly LazySchema _VectorParamOutOffset = new(0xC0531C8B724238C5);
     private AnimParamIDImpl? _VectorParamOutInstance;
 
     public AnimParamID VectorParamOut
@@ -126,7 +126,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return instance;
         }
     }
-    private static readonly LazySchema _MinInputValueOffset = new(0xC0531C8BBDB4BC64);
+    internal static readonly LazySchema _MinInputValueOffset = new(0xC0531C8BBDB4BC64);
 
     public ref float MinInputValue
     {
@@ -135,7 +135,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return ref _Handle.AsRef<float>(_MinInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxInputValueOffset = new(0xC0531C8B3EF75C2A);
+    internal static readonly LazySchema _MaxInputValueOffset = new(0xC0531C8B3EF75C2A);
 
     public ref float MaxInputValue
     {
@@ -144,7 +144,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return ref _Handle.AsRef<float>(_MaxInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinOutputValueOffset = new(0xC0531C8BF63C7011);
+    internal static readonly LazySchema _MinOutputValueOffset = new(0xC0531C8BF63C7011);
 
     public ref float MinOutputValue
     {
@@ -153,7 +153,7 @@ internal partial class CRemapValueItemImpl : SchemaClass, CRemapValueItem
             return ref _Handle.AsRef<float>(_MinOutputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOutputValueOffset = new(0xC0531C8BA91B71B3);
+    internal static readonly LazySchema _MaxOutputValueOffset = new(0xC0531C8BA91B71B3);
 
     public ref float MaxOutputValue
     {

@@ -17,7 +17,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
 {
     public FuncMoverMovementSummary_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTOffset = new(0x9909AC4460C53E3);
+    internal static readonly LazySchema _StartTOffset = new(0x9909AC4460C53E3);
 
     public ref float StartT
     {
@@ -26,7 +26,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<float>(_StartTOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTOffset = new(0x9909AC491E0CA58);
+    internal static readonly LazySchema _EndTOffset = new(0x9909AC491E0CA58);
 
     public ref float EndT
     {
@@ -35,7 +35,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<float>(_EndTOffset.Value);
         }
     }
-    private static readonly LazySchema _StartNodeIndexOffset = new(0x9909AC44EAFA3A9);
+    internal static readonly LazySchema _StartNodeIndexOffset = new(0x9909AC44EAFA3A9);
 
     public ref int StartNodeIndex
     {
@@ -44,7 +44,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<int>(_StartNodeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _StopNodeIndexOffset = new(0x9909AC4D250BF8F);
+    internal static readonly LazySchema _StopNodeIndexOffset = new(0x9909AC4D250BF8F);
 
     public ref int StopNodeIndex
     {
@@ -53,7 +53,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<int>(_StopNodeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MovementModeOffset = new(0x9909AC4FC238447);
+    internal static readonly LazySchema _MovementModeOffset = new(0x9909AC4FC238447);
 
     public ref int MovementMode
     {
@@ -62,7 +62,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<int>(_MovementModeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x9909AC4B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x9909AC4B8D52E48);
 
     public ref FuncMoverMovementSummaryFlags_t Flags
     {
@@ -71,7 +71,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return ref _Handle.AsRef<FuncMoverMovementSummaryFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _TickOffset = new(0x9909AC4E0BD7428);
+    internal static readonly LazySchema _TickOffset = new(0x9909AC4E0BD7428);
     private GameTick_tImpl? _TickInstance;
 
     public GameTick_t Tick
@@ -83,7 +83,7 @@ internal partial class FuncMoverMovementSummary_tImpl : SchemaClass, FuncMoverMo
             return instance;
         }
     }
-    private static readonly LazySchema _PathMoverOffset = new(0x9909AC4859FD12D);
+    internal static readonly LazySchema _PathMoverOffset = new(0x9909AC4859FD12D);
 
     public ref CHandle<CPathMover> PathMover
     {

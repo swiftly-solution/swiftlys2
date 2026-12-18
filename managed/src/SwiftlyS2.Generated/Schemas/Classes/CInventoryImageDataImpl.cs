@@ -17,7 +17,7 @@ internal partial class CInventoryImageDataImpl : SchemaClass, CInventoryImageDat
 {
     public CInventoryImageDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeTypeOffset = new(0xC07EF69336BB8131);
+    internal static readonly LazySchema _NodeTypeOffset = new(0xC07EF69336BB8131);
 
     public ref InventoryNodeType_t NodeType
     {
@@ -26,7 +26,7 @@ internal partial class CInventoryImageDataImpl : SchemaClass, CInventoryImageDat
             return ref _Handle.AsRef<InventoryNodeType_t>(_NodeTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xC07EF6938D39BDE6);
+    internal static readonly LazySchema _NameOffset = new(0xC07EF6938D39BDE6);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CInventoryImageDataImpl : SchemaClass, CInventoryImageDat
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Inventory_image_dataOffset = new(0xC07EF6932AA67AC6);
+    internal static readonly LazySchema _Inventory_image_dataOffset = new(0xC07EF6932AA67AC6);
     private inv_image_data_tImpl? _Inventory_image_dataInstance;
 
     public inv_image_data_t Inventory_image_data

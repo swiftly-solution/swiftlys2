@@ -17,7 +17,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
 {
     public C_OP_SetPerChildControlPointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0xC456E2B9E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0xC456E2B9E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstControlPointOffset = new(0xC456E2B972117650);
+    internal static readonly LazySchema _FirstControlPointOffset = new(0xC456E2B972117650);
 
     public ref int FirstControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _NumControlPointsOffset = new(0xC456E2B9551EBC4F);
+    internal static readonly LazySchema _NumControlPointsOffset = new(0xC456E2B9551EBC4F);
 
     public ref int NumControlPoints
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleIncrementOffset = new(0xC456E2B973AF63D0);
+    internal static readonly LazySchema _ParticleIncrementOffset = new(0xC456E2B973AF63D0);
     private CParticleCollectionFloatInputImpl? _ParticleIncrementInstance;
 
     public CParticleCollectionFloatInput ParticleIncrement
@@ -56,7 +56,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _FirstSourcePointOffset = new(0xC456E2B99D7DC18E);
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0xC456E2B99D7DC18E);
     private CParticleCollectionFloatInputImpl? _FirstSourcePointInstance;
 
     public CParticleCollectionFloatInput FirstSourcePoint
@@ -68,7 +68,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _SetOrientationOffset = new(0xC456E2B9E1390E37);
+    internal static readonly LazySchema _SetOrientationOffset = new(0xC456E2B9E1390E37);
 
     public ref bool SetOrientation
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<bool>(_SetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationFieldOffset = new(0xC456E2B9FFE45E9F);
+    internal static readonly LazySchema _OrientationFieldOffset = new(0xC456E2B9FFE45E9F);
     private ParticleAttributeIndex_tImpl? _OrientationFieldInstance;
 
     public ParticleAttributeIndex_t OrientationField
@@ -89,7 +89,7 @@ internal partial class C_OP_SetPerChildControlPointImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _NumBasedOnParticleCountOffset = new(0xC456E2B9401CC5D0);
+    internal static readonly LazySchema _NumBasedOnParticleCountOffset = new(0xC456E2B9401CC5D0);
 
     public ref bool NumBasedOnParticleCount
     {

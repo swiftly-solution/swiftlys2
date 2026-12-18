@@ -17,7 +17,7 @@ internal partial class C_OP_DampenToCPImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_DampenToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xB04699CE3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xB04699CE3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DampenToCPImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0xB04699CE3FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0xB04699CE3FC92844);
 
     public ref float Range
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DampenToCPImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xB04699CEB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xB04699CEB731A42F);
 
     public ref float Scale
     {

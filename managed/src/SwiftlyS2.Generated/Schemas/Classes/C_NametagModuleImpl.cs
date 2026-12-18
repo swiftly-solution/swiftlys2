@@ -17,7 +17,7 @@ internal partial class C_NametagModuleImpl : C_CS2WeaponModuleBaseImpl, C_Nameta
 {
     public C_NametagModuleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrNametagStringOffset = new(0x21AB1C5487C1D06C);
+    internal static readonly LazySchema _StrNametagStringOffset = new(0x21AB1C5487C1D06C);
 
     public string StrNametagString
     {

@@ -17,7 +17,7 @@ internal partial class CNmCachedFloatNode__CDefinitionImpl : CNmFloatValueNode__
 {
     public CNmCachedFloatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x3390BC2F95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x3390BC2F95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmCachedFloatNode__CDefinitionImpl : CNmFloatValueNode__
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x3390BC2F90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0x3390BC2F90FD5BB2);
 
     public ref NmCachedValueMode_t Mode
     {

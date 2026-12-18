@@ -17,7 +17,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
 {
     public MovementDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GoalWayPointPosOffset = new(0x9D77934091B2AC1D);
+    internal static readonly LazySchema _GoalWayPointPosOffset = new(0x9D77934091B2AC1D);
 
     public ref Vector GoalWayPointPos
     {
@@ -26,7 +26,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return ref _Handle.AsRef<Vector>(_GoalWayPointPosOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveDirOffset = new(0x9D7793403C9821BF);
+    internal static readonly LazySchema _MoveDirOffset = new(0x9D7793403C9821BF);
     private SchemaUntypedField? _MoveDirInstance;
 
     public SchemaUntypedField MoveDir
@@ -38,7 +38,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _AccelerationOffset = new(0x9D77934018AF3A91);
+    internal static readonly LazySchema _AccelerationOffset = new(0x9D77934018AF3A91);
     private SchemaUntypedField? _AccelerationInstance;
 
     public SchemaUntypedField Acceleration
@@ -50,7 +50,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentMoveSpeedOffset = new(0x9D7793402DC5BA78);
+    internal static readonly LazySchema _CurrentMoveSpeedOffset = new(0x9D7793402DC5BA78);
     private SchemaUntypedField? _CurrentMoveSpeedInstance;
 
     public SchemaUntypedField CurrentMoveSpeed
@@ -62,7 +62,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _TargetMoveSpeedOffset = new(0x9D7793404E0A57EA);
+    internal static readonly LazySchema _TargetMoveSpeedOffset = new(0x9D7793404E0A57EA);
     private SchemaUntypedField? _TargetMoveSpeedInstance;
 
     public SchemaUntypedField TargetMoveSpeed
@@ -74,7 +74,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _GoalDistanceOffset = new(0x9D77934093CDFB0B);
+    internal static readonly LazySchema _GoalDistanceOffset = new(0x9D77934093CDFB0B);
     private SchemaUntypedField? _GoalDistanceInstance;
 
     public SchemaUntypedField GoalDistance
@@ -86,7 +86,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _BoundaryRadiusOffset = new(0x9D779340EAA8B14F);
+    internal static readonly LazySchema _BoundaryRadiusOffset = new(0x9D779340EAA8B14F);
     private SchemaUntypedField? _BoundaryRadiusInstance;
 
     public SchemaUntypedField BoundaryRadius
@@ -98,7 +98,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _GoalChangedOffset = new(0x9D77934035661DB2);
+    internal static readonly LazySchema _GoalChangedOffset = new(0x9D77934035661DB2);
 
     public ref bool GoalChanged
     {
@@ -107,7 +107,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return ref _Handle.AsRef<bool>(_GoalChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _HasPathOffset = new(0x9D77934055BD9884);
+    internal static readonly LazySchema _HasPathOffset = new(0x9D77934055BD9884);
     private SchemaUntypedField? _HasPathInstance;
 
     public SchemaUntypedField HasPath
@@ -119,7 +119,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _FacingHeadingOffset = new(0x9D779340468A8059);
+    internal static readonly LazySchema _FacingHeadingOffset = new(0x9D779340468A8059);
     private SchemaUntypedField? _FacingHeadingInstance;
 
     public SchemaUntypedField FacingHeading
@@ -131,7 +131,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _ManualFacingDirectionOffset = new(0x9D779340050A712E);
+    internal static readonly LazySchema _ManualFacingDirectionOffset = new(0x9D779340050A712E);
 
     public ref Vector ManualFacingDirection
     {
@@ -140,7 +140,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return ref _Handle.AsRef<Vector>(_ManualFacingDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ManualFacingTargetOffset = new(0x9D779340BA28DB3C);
+    internal static readonly LazySchema _ManualFacingTargetOffset = new(0x9D779340BA28DB3C);
 
     public ref Vector ManualFacingTarget
     {
@@ -149,7 +149,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return ref _Handle.AsRef<Vector>(_ManualFacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingModeOffset = new(0x9D779340E554ACBC);
+    internal static readonly LazySchema _FacingModeOffset = new(0x9D779340E554ACBC);
     private SchemaUntypedField? _FacingModeInstance;
 
     public SchemaUntypedField FacingMode
@@ -161,7 +161,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _ForceFacingOffset = new(0x9D77934053CE3CEE);
+    internal static readonly LazySchema _ForceFacingOffset = new(0x9D77934053CE3CEE);
     private SchemaUntypedField? _ForceFacingInstance;
 
     public SchemaUntypedField ForceFacing
@@ -173,7 +173,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _ActiveMotorIndexOffset = new(0x9D7793405A3853D4);
+    internal static readonly LazySchema _ActiveMotorIndexOffset = new(0x9D7793405A3853D4);
     private SchemaUntypedField? _ActiveMotorIndexInstance;
 
     public SchemaUntypedField ActiveMotorIndex
@@ -185,7 +185,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _OnGroundOffset = new(0x9D779340E1C4912B);
+    internal static readonly LazySchema _OnGroundOffset = new(0x9D779340E1C4912B);
     private SchemaUntypedField? _OnGroundInstance;
 
     public SchemaUntypedField OnGround
@@ -197,7 +197,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _FacingPositionOffset = new(0x9D779340475A3AA8);
+    internal static readonly LazySchema _FacingPositionOffset = new(0x9D779340475A3AA8);
     private SchemaUntypedField? _FacingPositionInstance;
 
     public SchemaUntypedField FacingPosition
@@ -209,7 +209,7 @@ internal partial class MovementDataImpl : SchemaClass, MovementData
             return instance;
         }
     }
-    private static readonly LazySchema _PrevFacingPositionOffset = new(0x9D779340B6A62BF9);
+    internal static readonly LazySchema _PrevFacingPositionOffset = new(0x9D779340B6A62BF9);
 
     public ref Vector PrevFacingPosition
     {

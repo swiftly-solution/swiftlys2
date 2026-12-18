@@ -17,7 +17,7 @@ internal partial class SolveIKChainPoseOpFixedSettings_tImpl : SchemaClass, Solv
 {
     public SolveIKChainPoseOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChainsToSolveDataOffset = new(0x983BF8BD94B979E5);
+    internal static readonly LazySchema _ChainsToSolveDataOffset = new(0x983BF8BD94B979E5);
 
     public ref CUtlVector<ChainToSolveData_t> ChainsToSolveData
     {

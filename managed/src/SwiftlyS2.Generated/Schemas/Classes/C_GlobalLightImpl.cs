@@ -17,7 +17,7 @@ internal partial class C_GlobalLightImpl : C_BaseEntityImpl, C_GlobalLight
 {
     public C_GlobalLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WindClothForceHandleOffset = new(0xFE3192F05542DD2E);
+    internal static readonly LazySchema _WindClothForceHandleOffset = new(0xFE3192F05542DD2E);
 
     public ref ushort WindClothForceHandle
     {

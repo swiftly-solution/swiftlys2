@@ -17,7 +17,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
 {
     public CMixFlangerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DelayOffset = new(0x59E0A7957D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x59E0A7957D68FD6E);
 
     public ref float Delay
     {
@@ -26,7 +26,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackOffset = new(0x59E0A795CD5446D4);
+    internal static readonly LazySchema _FeedbackOffset = new(0x59E0A795CD5446D4);
 
     public ref float Feedback
     {
@@ -35,7 +35,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_FeedbackOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedfowardOffset = new(0x59E0A79529EA4C22);
+    internal static readonly LazySchema _FeedfowardOffset = new(0x59E0A79529EA4C22);
 
     public ref float Feedfoward
     {
@@ -44,7 +44,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_FeedfowardOffset.Value);
         }
     }
-    private static readonly LazySchema _ModRateOffset = new(0x59E0A7950EA039FF);
+    internal static readonly LazySchema _ModRateOffset = new(0x59E0A7950EA039FF);
 
     public ref float ModRate
     {
@@ -53,7 +53,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_ModRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ModDepthOffset = new(0x59E0A795F59E0B82);
+    internal static readonly LazySchema _ModDepthOffset = new(0x59E0A795F59E0B82);
 
     public ref float ModDepth
     {
@@ -62,7 +62,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_ModDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseInvertOffset = new(0x59E0A79598B8BD4C);
+    internal static readonly LazySchema _PhaseInvertOffset = new(0x59E0A79598B8BD4C);
 
     public ref bool PhaseInvert
     {
@@ -71,7 +71,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<bool>(_PhaseInvertOffset.Value);
         }
     }
-    private static readonly LazySchema _GlideTimeOffset = new(0x59E0A795F7DC34FD);
+    internal static readonly LazySchema _GlideTimeOffset = new(0x59E0A795F7DC34FD);
 
     public ref float GlideTime
     {
@@ -80,7 +80,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<float>(_GlideTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _AntialiasingOffset = new(0x59E0A79568103E09);
+    internal static readonly LazySchema _AntialiasingOffset = new(0x59E0A79568103E09);
 
     public ref bool Antialiasing
     {
@@ -89,7 +89,7 @@ internal partial class CMixFlangerImpl : CMixPropertyBaseImpl, CMixFlanger
             return ref _Handle.AsRef<bool>(_AntialiasingOffset.Value);
         }
     }
-    private static readonly LazySchema _GainOffset = new(0x59E0A7957E5A38A8);
+    internal static readonly LazySchema _GainOffset = new(0x59E0A7957E5A38A8);
 
     public ref float Gain
     {

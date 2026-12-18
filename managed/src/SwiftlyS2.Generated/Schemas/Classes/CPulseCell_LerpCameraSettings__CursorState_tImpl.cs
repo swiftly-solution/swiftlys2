@@ -17,7 +17,7 @@ internal partial class CPulseCell_LerpCameraSettings__CursorState_tImpl : CPulse
 {
     public CPulseCell_LerpCameraSettings__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CameraOffset = new(0x84AB53FD538EFB98);
+    internal static readonly LazySchema _CameraOffset = new(0x84AB53FD538EFB98);
 
     public ref CHandle<CPointCamera> Camera
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_LerpCameraSettings__CursorState_tImpl : CPulse
             return ref _Handle.AsRef<CHandle<CPointCamera>>(_CameraOffset.Value);
         }
     }
-    private static readonly LazySchema _OverlaidStartOffset = new(0x84AB53FD54E9A76F);
+    internal static readonly LazySchema _OverlaidStartOffset = new(0x84AB53FD54E9A76F);
     private PointCameraSettings_tImpl? _OverlaidStartInstance;
 
     public PointCameraSettings_t OverlaidStart
@@ -38,7 +38,7 @@ internal partial class CPulseCell_LerpCameraSettings__CursorState_tImpl : CPulse
             return instance;
         }
     }
-    private static readonly LazySchema _OverlaidEndOffset = new(0x84AB53FD3CDFDEFA);
+    internal static readonly LazySchema _OverlaidEndOffset = new(0x84AB53FD3CDFDEFA);
     private PointCameraSettings_tImpl? _OverlaidEndInstance;
 
     public PointCameraSettings_t OverlaidEnd

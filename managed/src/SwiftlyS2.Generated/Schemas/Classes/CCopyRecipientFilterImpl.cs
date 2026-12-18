@@ -17,7 +17,7 @@ internal partial class CCopyRecipientFilterImpl : SchemaClass, CCopyRecipientFil
 {
     public CCopyRecipientFilterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0xB27F546C36B92FAC);
+    internal static readonly LazySchema _FlagsOffset = new(0xB27F546C36B92FAC);
 
     public ref int Flags
     {
@@ -26,7 +26,7 @@ internal partial class CCopyRecipientFilterImpl : SchemaClass, CCopyRecipientFil
             return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _RecipientsOffset = new(0xB27F546CDF6522D1);
+    internal static readonly LazySchema _RecipientsOffset = new(0xB27F546CDF6522D1);
 
     public ref CUtlVector<uint> Recipients
     {
@@ -35,7 +35,7 @@ internal partial class CCopyRecipientFilterImpl : SchemaClass, CCopyRecipientFil
             return ref _Handle.AsRef<CUtlVector<uint>>(_RecipientsOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotPlayerExcludedDueToPredictionOffset = new(0xB27F546CA4F2B69C);
+    internal static readonly LazySchema _SlotPlayerExcludedDueToPredictionOffset = new(0xB27F546CA4F2B69C);
 
     public ref uint SlotPlayerExcludedDueToPrediction
     {

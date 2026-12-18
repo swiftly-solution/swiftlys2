@@ -17,7 +17,7 @@ internal partial class CAnimUserImpl : SchemaClass, CAnimUser
 {
     public CAnimUserImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xA77D4C084D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xA77D4C084D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimUserImpl : SchemaClass, CAnimUser
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xA77D4C0818853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xA77D4C0818853D59);
 
     public ref int Type
     {

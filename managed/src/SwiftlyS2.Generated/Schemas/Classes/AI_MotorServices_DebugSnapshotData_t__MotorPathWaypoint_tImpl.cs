@@ -17,7 +17,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t
 {
     public AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x38290840934F4E0A);
+    internal static readonly LazySchema _PositionOffset = new(0x38290840934F4E0A);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _Nav_typeOffset = new(0x38290840DE1A548F);
+    internal static readonly LazySchema _Nav_typeOffset = new(0x38290840DE1A548F);
 
     public ref uint Nav_type
     {
@@ -35,7 +35,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t
             return ref _Handle.AsRef<uint>(_Nav_typeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x382908409C677A2C);
+    internal static readonly LazySchema _FlagsOffset = new(0x382908409C677A2C);
 
     public ref uint Flags
     {

@@ -17,7 +17,7 @@ internal partial class SlopeDataImpl : SchemaClass, SlopeData
 {
     public SlopeDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SlopeNormalOffset = new(0x7F2D2390294F61EF);
+    internal static readonly LazySchema _SlopeNormalOffset = new(0x7F2D2390294F61EF);
 
     public ref Vector SlopeNormal
     {

@@ -17,7 +17,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
 {
     public C_PlayerVisibilityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VisibilityStrengthOffset = new(0x67FF23E69B9E8E4E);
+    internal static readonly LazySchema _VisibilityStrengthOffset = new(0x67FF23E69B9E8E4E);
 
     public ref float VisibilityStrength
     {
@@ -26,7 +26,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
             return ref _Handle.AsRef<float>(_VisibilityStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FogDistanceMultiplierOffset = new(0x67FF23E6DB1CD031);
+    internal static readonly LazySchema _FogDistanceMultiplierOffset = new(0x67FF23E6DB1CD031);
 
     public ref float FogDistanceMultiplier
     {
@@ -35,7 +35,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
             return ref _Handle.AsRef<float>(_FogDistanceMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _FogMaxDensityMultiplierOffset = new(0x67FF23E67F993C70);
+    internal static readonly LazySchema _FogMaxDensityMultiplierOffset = new(0x67FF23E67F993C70);
 
     public ref float FogMaxDensityMultiplier
     {
@@ -44,7 +44,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
             return ref _Handle.AsRef<float>(_FogMaxDensityMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeTimeOffset = new(0x67FF23E600BEDB08);
+    internal static readonly LazySchema _FadeTimeOffset = new(0x67FF23E600BEDB08);
 
     public ref float FadeTime
     {
@@ -53,7 +53,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
             return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x67FF23E661ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x67FF23E661ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -62,7 +62,7 @@ internal partial class C_PlayerVisibilityImpl : C_BaseEntityImpl, C_PlayerVisibi
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEnabledOffset = new(0x67FF23E65360D70E);
+    internal static readonly LazySchema _IsEnabledOffset = new(0x67FF23E65360D70E);
 
     public ref bool IsEnabled
     {

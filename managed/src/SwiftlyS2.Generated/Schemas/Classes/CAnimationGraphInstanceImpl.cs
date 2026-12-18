@@ -17,7 +17,7 @@ internal partial class CAnimationGraphInstanceImpl : SchemaClass, CAnimationGrap
 {
     public CAnimationGraphInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagDispatchDirtyOffset = new(0xA355E9FFD2F48627);
+    internal static readonly LazySchema _TagDispatchDirtyOffset = new(0xA355E9FFD2F48627);
 
     public ref bool TagDispatchDirty
     {

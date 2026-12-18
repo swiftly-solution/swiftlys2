@@ -17,7 +17,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
 {
     public CFishImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PoolOffset = new(0xC43C8434366BF523);
+    internal static readonly LazySchema _PoolOffset = new(0xC43C8434366BF523);
 
     public ref CHandle<CFishPool> Pool
     {
@@ -26,7 +26,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<CHandle<CFishPool>>(_PoolOffset.Value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0xC43C8434B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xC43C8434B4B6E980);
 
     public ref uint Id
     {
@@ -35,7 +35,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<uint>(_IdOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0xC43C8434DBC57BA7);
+    internal static readonly LazySchema _XOffset = new(0xC43C8434DBC57BA7);
 
     public ref float X
     {
@@ -44,7 +44,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0xC43C8434DAC57A14);
+    internal static readonly LazySchema _YOffset = new(0xC43C8434DAC57A14);
 
     public ref float Y
     {
@@ -53,7 +53,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0xC43C8434DDC57ECD);
+    internal static readonly LazySchema _ZOffset = new(0xC43C8434DDC57ECD);
 
     public ref float Z
     {
@@ -62,7 +62,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_ZOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xC43C8434D4164938);
+    internal static readonly LazySchema _AngleOffset = new(0xC43C8434D4164938);
 
     public ref float Angle
     {
@@ -71,7 +71,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleChangeOffset = new(0xC43C84343E25ADF0);
+    internal static readonly LazySchema _AngleChangeOffset = new(0xC43C84343E25ADF0);
 
     public ref float AngleChange
     {
@@ -80,7 +80,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_AngleChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardOffset = new(0xC43C84348C0AF53A);
+    internal static readonly LazySchema _ForwardOffset = new(0xC43C84348C0AF53A);
 
     public ref Vector Forward
     {
@@ -89,7 +89,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<Vector>(_ForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _PerpOffset = new(0xC43C8434607EC05C);
+    internal static readonly LazySchema _PerpOffset = new(0xC43C8434607EC05C);
 
     public ref Vector Perp
     {
@@ -98,7 +98,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<Vector>(_PerpOffset.Value);
         }
     }
-    private static readonly LazySchema _PoolOriginOffset = new(0xC43C843442AD682D);
+    internal static readonly LazySchema _PoolOriginOffset = new(0xC43C843442AD682D);
 
     public ref Vector PoolOrigin
     {
@@ -107,7 +107,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<Vector>(_PoolOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterLevelOffset = new(0xC43C8434E63A21D6);
+    internal static readonly LazySchema _WaterLevelOffset = new(0xC43C8434E63A21D6);
 
     public ref float WaterLevel
     {
@@ -116,7 +116,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xC43C8434A4BD35A0);
+    internal static readonly LazySchema _SpeedOffset = new(0xC43C8434A4BD35A0);
 
     public ref float Speed
     {
@@ -125,7 +125,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredSpeedOffset = new(0xC43C843492BBF450);
+    internal static readonly LazySchema _DesiredSpeedOffset = new(0xC43C843492BBF450);
 
     public ref float DesiredSpeed
     {
@@ -134,7 +134,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_DesiredSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _CalmSpeedOffset = new(0xC43C84340BF88DE9);
+    internal static readonly LazySchema _CalmSpeedOffset = new(0xC43C84340BF88DE9);
 
     public ref float CalmSpeed
     {
@@ -143,7 +143,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_CalmSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _PanicSpeedOffset = new(0xC43C8434270FACBF);
+    internal static readonly LazySchema _PanicSpeedOffset = new(0xC43C8434270FACBF);
 
     public ref float PanicSpeed
     {
@@ -152,7 +152,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_PanicSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _AvoidRangeOffset = new(0xC43C84346BCFA4EB);
+    internal static readonly LazySchema _AvoidRangeOffset = new(0xC43C84346BCFA4EB);
 
     public ref float AvoidRange
     {
@@ -161,7 +161,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<float>(_AvoidRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnTimerOffset = new(0xC43C8434700B062B);
+    internal static readonly LazySchema _TurnTimerOffset = new(0xC43C8434700B062B);
     private CountdownTimerImpl? _TurnTimerInstance;
 
     public CountdownTimer TurnTimer
@@ -173,7 +173,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _TurnClockwiseOffset = new(0xC43C8434C5ECCED4);
+    internal static readonly LazySchema _TurnClockwiseOffset = new(0xC43C8434C5ECCED4);
 
     public ref bool TurnClockwise
     {
@@ -182,7 +182,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return ref _Handle.AsRef<bool>(_TurnClockwiseOffset.Value);
         }
     }
-    private static readonly LazySchema _GoTimerOffset = new(0xC43C84348CBF9730);
+    internal static readonly LazySchema _GoTimerOffset = new(0xC43C84348CBF9730);
     private CountdownTimerImpl? _GoTimerInstance;
 
     public CountdownTimer GoTimer
@@ -194,7 +194,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _MoveTimerOffset = new(0xC43C8434254C6AC5);
+    internal static readonly LazySchema _MoveTimerOffset = new(0xC43C8434254C6AC5);
     private CountdownTimerImpl? _MoveTimerInstance;
 
     public CountdownTimer MoveTimer
@@ -206,7 +206,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _PanicTimerOffset = new(0xC43C8434D2FFC665);
+    internal static readonly LazySchema _PanicTimerOffset = new(0xC43C8434D2FFC665);
     private CountdownTimerImpl? _PanicTimerInstance;
 
     public CountdownTimer PanicTimer
@@ -218,7 +218,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _DisperseTimerOffset = new(0xC43C8434C8E05E9F);
+    internal static readonly LazySchema _DisperseTimerOffset = new(0xC43C8434C8E05E9F);
     private CountdownTimerImpl? _DisperseTimerInstance;
 
     public CountdownTimer DisperseTimer
@@ -230,7 +230,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _ProximityTimerOffset = new(0xC43C8434ABE32A63);
+    internal static readonly LazySchema _ProximityTimerOffset = new(0xC43C8434ABE32A63);
     private CountdownTimerImpl? _ProximityTimerInstance;
 
     public CountdownTimer ProximityTimer
@@ -242,7 +242,7 @@ internal partial class CFishImpl : CBaseAnimGraphImpl, CFish
             return instance;
         }
     }
-    private static readonly LazySchema _VisibleOffset = new(0xC43C8434002CBAC1);
+    internal static readonly LazySchema _VisibleOffset = new(0xC43C8434002CBAC1);
 
     public ref CUtlVector<PointerTo<CFish>> Visible
     {

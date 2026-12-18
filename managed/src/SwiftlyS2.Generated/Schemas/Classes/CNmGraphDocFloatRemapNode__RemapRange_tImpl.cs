@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatRemapNode__RemapRange_tImpl : SchemaClass
 {
     public CNmGraphDocFloatRemapNode__RemapRange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BeginOffset = new(0xC2B4B73F7504C130);
+    internal static readonly LazySchema _BeginOffset = new(0xC2B4B73F7504C130);
 
     public ref float Begin
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatRemapNode__RemapRange_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_BeginOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0xC2B4B73F9616A27C);
+    internal static readonly LazySchema _EndOffset = new(0xC2B4B73F9616A27C);
 
     public ref float End
     {

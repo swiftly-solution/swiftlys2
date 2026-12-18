@@ -17,7 +17,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
 {
     public ConstraintSoundInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SamplerOffset = new(0x79068C49FCCD6193);
+    internal static readonly LazySchema _SamplerOffset = new(0x79068C49FCCD6193);
     private VelocitySamplerImpl? _SamplerInstance;
 
     public VelocitySampler Sampler
@@ -29,7 +29,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             return instance;
         }
     }
-    private static readonly LazySchema _SoundProfileOffset = new(0x79068C49D9300921);
+    internal static readonly LazySchema _SoundProfileOffset = new(0x79068C49D9300921);
     private SimpleConstraintSoundProfileImpl? _SoundProfileInstance;
 
     public SimpleConstraintSoundProfile SoundProfile
@@ -41,7 +41,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             return instance;
         }
     }
-    private static readonly LazySchema _ForwardAxisOffset = new(0x79068C49DC95B25F);
+    internal static readonly LazySchema _ForwardAxisOffset = new(0x79068C49DC95B25F);
 
     public ref Vector ForwardAxis
     {
@@ -50,7 +50,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             return ref _Handle.AsRef<Vector>(_ForwardAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _TravelSoundFwdOffset = new(0x79068C497A65F069);
+    internal static readonly LazySchema _TravelSoundFwdOffset = new(0x79068C497A65F069);
 
     public string TravelSoundFwd
     {
@@ -63,7 +63,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             Schema.SetString(_Handle, _TravelSoundFwdOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TravelSoundBackOffset = new(0x79068C49506B73E3);
+    internal static readonly LazySchema _TravelSoundBackOffset = new(0x79068C49506B73E3);
 
     public string TravelSoundBack
     {
@@ -76,7 +76,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             Schema.SetString(_Handle, _TravelSoundBackOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ReversalSoundSmallOffset = new(0x79068C4920E822CD);
+    internal static readonly LazySchema _ReversalSoundSmallOffset = new(0x79068C4920E822CD);
 
     public string ReversalSoundSmall
     {
@@ -89,7 +89,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             Schema.SetString(_Handle, _ReversalSoundSmallOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ReversalSoundMediumOffset = new(0x79068C49B6EF1B25);
+    internal static readonly LazySchema _ReversalSoundMediumOffset = new(0x79068C49B6EF1B25);
 
     public string ReversalSoundMedium
     {
@@ -102,7 +102,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             Schema.SetString(_Handle, _ReversalSoundMediumOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ReversalSoundLargeOffset = new(0x79068C493C3D3869);
+    internal static readonly LazySchema _ReversalSoundLargeOffset = new(0x79068C493C3D3869);
 
     public string ReversalSoundLarge
     {
@@ -115,7 +115,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             Schema.SetString(_Handle, _ReversalSoundLargeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PlayTravelSoundOffset = new(0x79068C49FF3432DE);
+    internal static readonly LazySchema _PlayTravelSoundOffset = new(0x79068C49FF3432DE);
 
     public ref bool PlayTravelSound
     {
@@ -124,7 +124,7 @@ internal partial class ConstraintSoundInfoImpl : SchemaClass, ConstraintSoundInf
             return ref _Handle.AsRef<bool>(_PlayTravelSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayReversalSoundOffset = new(0x79068C4941EF4324);
+    internal static readonly LazySchema _PlayReversalSoundOffset = new(0x79068C4941EF4324);
 
     public ref bool PlayReversalSound
     {

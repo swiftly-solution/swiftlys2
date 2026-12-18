@@ -17,7 +17,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
 {
     public CSeqS1SeqDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x6EF8193563D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x6EF8193563D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x6EF81935DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x6EF81935DC74A14C);
     private CSeqSeqDescFlagImpl? _FlagsInstance;
 
     public CSeqSeqDescFlag Flags
@@ -38,7 +38,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _FetchOffset = new(0x6EF81935ED8BE703);
+    internal static readonly LazySchema _FetchOffset = new(0x6EF81935ED8BE703);
     private CSeqMultiFetchImpl? _FetchInstance;
 
     public CSeqMultiFetch Fetch
@@ -50,7 +50,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _LocalWeightlistOffset = new(0x6EF819356F64F49C);
+    internal static readonly LazySchema _LocalWeightlistOffset = new(0x6EF819356F64F49C);
 
     public ref int LocalWeightlist
     {
@@ -59,7 +59,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<int>(_LocalWeightlistOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoLayerArrayOffset = new(0x6EF81935834EB170);
+    internal static readonly LazySchema _AutoLayerArrayOffset = new(0x6EF81935834EB170);
 
     public ref CUtlVector<CSeqAutoLayer> AutoLayerArray
     {
@@ -68,7 +68,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<CUtlVector<CSeqAutoLayer>>(_AutoLayerArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _IKLockArrayOffset = new(0x6EF81935BF1FEC6B);
+    internal static readonly LazySchema _IKLockArrayOffset = new(0x6EF81935BF1FEC6B);
 
     public ref CUtlVector<CSeqIKLock> IKLockArray
     {
@@ -77,7 +77,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<CUtlVector<CSeqIKLock>>(_IKLockArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionOffset = new(0x6EF8193582B0A282);
+    internal static readonly LazySchema _TransitionOffset = new(0x6EF8193582B0A282);
     private CSeqTransitionImpl? _TransitionInstance;
 
     public CSeqTransition Transition
@@ -89,7 +89,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _SequenceKeysOffset = new(0x6EF81935C7ACD18C);
+    internal static readonly LazySchema _SequenceKeysOffset = new(0x6EF81935C7ACD18C);
     private SchemaUntypedField? _SequenceKeysInstance;
 
     public SchemaUntypedField SequenceKeys
@@ -101,7 +101,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _LegacyKeyValueTextOffset = new(0x6EF81935D12D4AC1);
+    internal static readonly LazySchema _LegacyKeyValueTextOffset = new(0x6EF81935D12D4AC1);
 
     public ref CBufferString LegacyKeyValueText
     {
@@ -110,7 +110,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<CBufferString>(_LegacyKeyValueTextOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityArrayOffset = new(0x6EF8193538F0ACE1);
+    internal static readonly LazySchema _ActivityArrayOffset = new(0x6EF8193538F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {
@@ -119,7 +119,7 @@ internal partial class CSeqS1SeqDescImpl : SchemaClass, CSeqS1SeqDesc
             return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _FootMotionOffset = new(0x6EF8193543CF70A3);
+    internal static readonly LazySchema _FootMotionOffset = new(0x6EF8193543CF70A3);
 
     public ref CUtlVector<CFootMotion> FootMotion
     {

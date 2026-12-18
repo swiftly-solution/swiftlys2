@@ -17,7 +17,7 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
 {
     public CBoneConstraintPoseSpaceMorphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x6ECAD65A7559AC1F);
+    internal static readonly LazySchema _BoneNameOffset = new(0x6ECAD65A7559AC1F);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x6ECAD65A7B86DB7C);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x6ECAD65A7B86DB7C);
 
     public string AttachmentName
     {
@@ -43,7 +43,7 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputMorphOffset = new(0x6ECAD65ADC9A8262);
+    internal static readonly LazySchema _OutputMorphOffset = new(0x6ECAD65ADC9A8262);
 
     public ref CUtlVector<CUtlString> OutputMorph
     {
@@ -52,7 +52,7 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutputMorphOffset.Value);
         }
     }
-    private static readonly LazySchema _InputListOffset = new(0x6ECAD65A15EB8D83);
+    internal static readonly LazySchema _InputListOffset = new(0x6ECAD65A15EB8D83);
 
     public ref CUtlVector<CBoneConstraintPoseSpaceMorph__Input_t> InputList
     {
@@ -61,7 +61,7 @@ internal partial class CBoneConstraintPoseSpaceMorphImpl : CBoneConstraintBaseIm
             return ref _Handle.AsRef<CUtlVector<CBoneConstraintPoseSpaceMorph__Input_t>>(_InputListOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampOffset = new(0x6ECAD65A84C7929C);
+    internal static readonly LazySchema _ClampOffset = new(0x6ECAD65A84C7929C);
 
     public ref bool Clamp
     {

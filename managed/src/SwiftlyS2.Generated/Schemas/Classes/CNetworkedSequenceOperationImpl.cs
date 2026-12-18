@@ -17,7 +17,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
 {
     public CNetworkedSequenceOperationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0x3EA8ECC5E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x3EA8ECC5E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -29,7 +29,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return instance;
         }
     }
-    private static readonly LazySchema _PrevCycleOffset = new(0x3EA8ECC5AA0F5CF4);
+    internal static readonly LazySchema _PrevCycleOffset = new(0x3EA8ECC5AA0F5CF4);
 
     public ref float PrevCycle
     {
@@ -38,7 +38,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<float>(_PrevCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x3EA8ECC50C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x3EA8ECC50C77829F);
 
     public ref float Cycle
     {
@@ -47,7 +47,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x3EA8ECC57B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x3EA8ECC57B81E7AB);
 
     public ref CNetworkedQuantizedFloat Weight
     {
@@ -56,7 +56,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceChangeNetworkedOffset = new(0x3EA8ECC510DEC927);
+    internal static readonly LazySchema _SequenceChangeNetworkedOffset = new(0x3EA8ECC510DEC927);
 
     public ref bool SequenceChangeNetworked
     {
@@ -65,7 +65,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<bool>(_SequenceChangeNetworkedOffset.Value);
         }
     }
-    private static readonly LazySchema _DiscontinuityOffset = new(0x3EA8ECC5C37DF9B1);
+    internal static readonly LazySchema _DiscontinuityOffset = new(0x3EA8ECC5C37DF9B1);
 
     public ref bool Discontinuity
     {
@@ -74,7 +74,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<bool>(_DiscontinuityOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevCycleFromDiscontinuityOffset = new(0x3EA8ECC581FD154E);
+    internal static readonly LazySchema _PrevCycleFromDiscontinuityOffset = new(0x3EA8ECC581FD154E);
 
     public ref float PrevCycleFromDiscontinuity
     {
@@ -83,7 +83,7 @@ internal partial class CNetworkedSequenceOperationImpl : SchemaClass, CNetworked
             return ref _Handle.AsRef<float>(_PrevCycleFromDiscontinuityOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevCycleForAnimEventDetectionOffset = new(0x3EA8ECC5B36E4559);
+    internal static readonly LazySchema _PrevCycleForAnimEventDetectionOffset = new(0x3EA8ECC5B36E4559);
 
     public ref float PrevCycleForAnimEventDetection
     {

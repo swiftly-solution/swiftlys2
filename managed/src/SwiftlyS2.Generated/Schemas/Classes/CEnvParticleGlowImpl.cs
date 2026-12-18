@@ -17,7 +17,7 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
 {
     public CEnvParticleGlowImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AlphaScaleOffset = new(0x38100F3AEC6D3C25);
+    internal static readonly LazySchema _AlphaScaleOffset = new(0x38100F3AEC6D3C25);
 
     public ref float AlphaScale
     {
@@ -26,7 +26,7 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
             return ref _Handle.AsRef<float>(_AlphaScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x38100F3AA7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x38100F3AA7A20159);
 
     public ref float RadiusScale
     {
@@ -35,7 +35,7 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SelfIllumScaleOffset = new(0x38100F3A0478CE14);
+    internal static readonly LazySchema _SelfIllumScaleOffset = new(0x38100F3A0478CE14);
 
     public ref float SelfIllumScale
     {
@@ -44,7 +44,7 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
             return ref _Handle.AsRef<float>(_SelfIllumScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTintOffset = new(0x38100F3AD55CDDFD);
+    internal static readonly LazySchema _ColorTintOffset = new(0x38100F3AD55CDDFD);
 
     public ref Color ColorTint
     {
@@ -53,7 +53,7 @@ internal partial class CEnvParticleGlowImpl : CParticleSystemImpl, CEnvParticleG
             return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureOverrideOffset = new(0x38100F3AEC1F5A56);
+    internal static readonly LazySchema _TextureOverrideOffset = new(0x38100F3AEC1F5A56);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureOverride
     {

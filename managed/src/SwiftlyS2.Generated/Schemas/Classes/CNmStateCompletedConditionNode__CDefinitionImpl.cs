@@ -17,7 +17,7 @@ internal partial class CNmStateCompletedConditionNode__CDefinitionImpl : CNmBool
 {
     public CNmStateCompletedConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x4C5A15CA63F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x4C5A15CA63F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmStateCompletedConditionNode__CDefinitionImpl : CNmBool
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionDurationOverrideNodeIdxOffset = new(0x4C5A15CACD97BBA1);
+    internal static readonly LazySchema _TransitionDurationOverrideNodeIdxOffset = new(0x4C5A15CACD97BBA1);
 
     public ref short TransitionDurationOverrideNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmStateCompletedConditionNode__CDefinitionImpl : CNmBool
             return ref _Handle.AsRef<short>(_TransitionDurationOverrideNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionDurationSecondsOffset = new(0x4C5A15CAD5E92B1D);
+    internal static readonly LazySchema _TransitionDurationSecondsOffset = new(0x4C5A15CAD5E92B1D);
 
     public ref float TransitionDurationSeconds
     {

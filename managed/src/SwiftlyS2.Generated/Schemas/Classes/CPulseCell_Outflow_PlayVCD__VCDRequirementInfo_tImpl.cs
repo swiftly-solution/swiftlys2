@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_tImpl : Sc
 {
     public CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventIDOffset = new(0xB1E264BFC9E05126);
+    internal static readonly LazySchema _EventIDOffset = new(0xB1E264BFC9E05126);
 
     public ref int EventID
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_tImpl : Sc
             return ref _Handle.AsRef<int>(_EventIDOffset.Value);
         }
     }
-    private static readonly LazySchema _OutflowOffset = new(0xB1E264BFA23DA55B);
+    internal static readonly LazySchema _OutflowOffset = new(0xB1E264BFA23DA55B);
     private CPulse_OutflowConnectionImpl? _OutflowInstance;
 
     public CPulse_OutflowConnection Outflow

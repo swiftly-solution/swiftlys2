@@ -17,7 +17,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
 {
     public CDetailPropModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelNameOffset = new(0x8BE8363BD7A1D881);
+    internal static readonly LazySchema _ModelNameOffset = new(0x8BE8363BD7A1D881);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
@@ -29,7 +29,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialGroupOffset = new(0x8BE8363B52256223);
+    internal static readonly LazySchema _MaterialGroupOffset = new(0x8BE8363B52256223);
     private SchemaUntypedField? _MaterialGroupInstance;
 
     public SchemaUntypedField MaterialGroup
@@ -41,7 +41,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return instance;
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x8BE8363B7B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x8BE8363B7B81E7AB);
 
     public ref float Weight
     {
@@ -50,7 +50,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeSizeOffset = new(0x8BE8363BBA251D92);
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x8BE8363BBA251D92);
 
     public ref float StartFadeSize
     {
@@ -59,7 +59,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_StartFadeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeSizeOffset = new(0x8BE8363B2D3FD423);
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x8BE8363B2D3FD423);
 
     public ref float EndFadeSize
     {
@@ -68,7 +68,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_EndFadeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldSpaceOrientationOffset = new(0x8BE8363B0366A743);
+    internal static readonly LazySchema _WorldSpaceOrientationOffset = new(0x8BE8363B0366A743);
 
     public ref bool WorldSpaceOrientation
     {
@@ -77,7 +77,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<bool>(_WorldSpaceOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientToSurfaceOffset = new(0x8BE8363B627C4242);
+    internal static readonly LazySchema _OrientToSurfaceOffset = new(0x8BE8363B627C4242);
 
     public ref float OrientToSurface
     {
@@ -86,7 +86,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_OrientToSurfaceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSurfaceSlopeOffset = new(0x8BE8363B8E12BB4F);
+    internal static readonly LazySchema _MinSurfaceSlopeOffset = new(0x8BE8363B8E12BB4F);
 
     public ref float MinSurfaceSlope
     {
@@ -95,7 +95,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_MinSurfaceSlopeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSurfaceSlopeOffset = new(0x8BE8363B87885A65);
+    internal static readonly LazySchema _MaxSurfaceSlopeOffset = new(0x8BE8363B87885A65);
 
     public ref float MaxSurfaceSlope
     {
@@ -104,7 +104,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_MaxSurfaceSlopeOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomVerticalOffsetMinOffset = new(0x8BE8363BC42FDE0F);
+    internal static readonly LazySchema _RandomVerticalOffsetMinOffset = new(0x8BE8363BC42FDE0F);
 
     public ref float RandomVerticalOffsetMin
     {
@@ -113,7 +113,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_RandomVerticalOffsetMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomVerticalOffsetMaxOffset = new(0x8BE8363BB21C3A01);
+    internal static readonly LazySchema _RandomVerticalOffsetMaxOffset = new(0x8BE8363BB21C3A01);
 
     public ref float RandomVerticalOffsetMax
     {
@@ -122,7 +122,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_RandomVerticalOffsetMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomRotationMinOffset = new(0x8BE8363B512F0E30);
+    internal static readonly LazySchema _RandomRotationMinOffset = new(0x8BE8363B512F0E30);
 
     public ref QAngle RandomRotationMin
     {
@@ -131,7 +131,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<QAngle>(_RandomRotationMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomRotationMaxOffset = new(0x8BE8363B471B76BA);
+    internal static readonly LazySchema _RandomRotationMaxOffset = new(0x8BE8363B471B76BA);
 
     public ref QAngle RandomRotationMax
     {
@@ -140,7 +140,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<QAngle>(_RandomRotationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomScaleMinOffset = new(0x8BE8363B93E90E96);
+    internal static readonly LazySchema _RandomScaleMinOffset = new(0x8BE8363B93E90E96);
 
     public ref float RandomScaleMin
     {
@@ -149,7 +149,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_RandomScaleMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomScaleMaxOffset = new(0x8BE8363B85FC8044);
+    internal static readonly LazySchema _RandomScaleMaxOffset = new(0x8BE8363B85FC8044);
 
     public ref float RandomScaleMax
     {
@@ -158,7 +158,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_RandomScaleMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DensityMinScaleOffset = new(0x8BE8363B4D415FD3);
+    internal static readonly LazySchema _DensityMinScaleOffset = new(0x8BE8363B4D415FD3);
 
     public ref float DensityMinScale
     {
@@ -167,7 +167,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_DensityMinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightMinScaleOffset = new(0x8BE8363BBEFED0D0);
+    internal static readonly LazySchema _BlendWeightMinScaleOffset = new(0x8BE8363BBEFED0D0);
 
     public ref float BlendWeightMinScale
     {
@@ -176,7 +176,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_BlendWeightMinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightMinOffset = new(0x8BE8363BF78970BA);
+    internal static readonly LazySchema _BlendWeightMinOffset = new(0x8BE8363BF78970BA);
 
     public ref float BlendWeightMin
     {
@@ -185,7 +185,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_BlendWeightMinOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightMaxOffset = new(0x8BE8363BE19E68D0);
+    internal static readonly LazySchema _BlendWeightMaxOffset = new(0x8BE8363BE19E68D0);
 
     public ref float BlendWeightMax
     {
@@ -194,7 +194,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_BlendWeightMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightFullDenstityOffset = new(0x8BE8363B3FFB7F4F);
+    internal static readonly LazySchema _BlendWeightFullDenstityOffset = new(0x8BE8363B3FFB7F4F);
 
     public ref float BlendWeightFullDenstity
     {
@@ -203,7 +203,7 @@ internal partial class CDetailPropModelImpl : SchemaClass, CDetailPropModel
             return ref _Handle.AsRef<float>(_BlendWeightFullDenstityOffset.Value);
         }
     }
-    private static readonly LazySchema _CastStaticShadowsOffset = new(0x8BE8363BDC124FB1);
+    internal static readonly LazySchema _CastStaticShadowsOffset = new(0x8BE8363BDC124FB1);
 
     public ref bool CastStaticShadows
     {

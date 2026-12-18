@@ -17,7 +17,7 @@ internal partial class CPulseCell_Step_SetAnimGraphParamImpl : CPulseCell_BaseFl
 {
     public CPulseCell_Step_SetAnimGraphParamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamNameOffset = new(0x7727698D230FDA59);
+    internal static readonly LazySchema _ParamNameOffset = new(0x7727698D230FDA59);
 
     public string ParamName
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDComparisonNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocIDComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparisonOffset = new(0xC38D81AD897F8DE4);
+    internal static readonly LazySchema _ComparisonOffset = new(0xC38D81AD897F8DE4);
 
     public ref CNmIDComparisonNode__Comparison_t Comparison
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDComparisonNodeImpl : CNmGraphDocFlowNodeImpl
             return ref _Handle.AsRef<CNmIDComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0xC38D81ADFBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0xC38D81ADFBEDDADB);
 
     public ref CUtlVector<CGlobalSymbol> Values
     {

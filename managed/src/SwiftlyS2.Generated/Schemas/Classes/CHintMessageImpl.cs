@@ -17,7 +17,7 @@ internal partial class CHintMessageImpl : SchemaClass, CHintMessage
 {
     public CHintMessageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HintStringOffset = new(0x7663729E433E2101);
+    internal static readonly LazySchema _HintStringOffset = new(0x7663729E433E2101);
 
     public string HintString
     {
@@ -30,7 +30,7 @@ internal partial class CHintMessageImpl : SchemaClass, CHintMessage
             Schema.SetString(_Handle, _HintStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ArgsOffset = new(0x7663729E5D6040DC);
+    internal static readonly LazySchema _ArgsOffset = new(0x7663729E5D6040DC);
 
     public ref CUtlVector<CString> Args
     {
@@ -39,7 +39,7 @@ internal partial class CHintMessageImpl : SchemaClass, CHintMessage
             return ref _Handle.AsRef<CUtlVector<CString>>(_ArgsOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x7663729E3D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0x7663729E3D9FF5AD);
 
     public ref float Duration
     {

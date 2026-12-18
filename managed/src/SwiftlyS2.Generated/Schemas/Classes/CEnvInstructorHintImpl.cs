@@ -17,7 +17,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
 {
     public CEnvInstructorHintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x9C18AB2774FF65FE);
+    internal static readonly LazySchema _NameOffset = new(0x9C18AB2774FF65FE);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Replace_KeyOffset = new(0x9C18AB27CAC8205B);
+    internal static readonly LazySchema _Replace_KeyOffset = new(0x9C18AB27CAC8205B);
 
     public string Replace_Key
     {
@@ -43,7 +43,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _Replace_KeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HintTargetEntityOffset = new(0x9C18AB270024C1BE);
+    internal static readonly LazySchema _HintTargetEntityOffset = new(0x9C18AB270024C1BE);
 
     public string HintTargetEntity
     {
@@ -56,7 +56,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _HintTargetEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutOffset = new(0x9C18AB272EC6CDDF);
+    internal static readonly LazySchema _TimeoutOffset = new(0x9C18AB272EC6CDDF);
 
     public ref int Timeout
     {
@@ -65,7 +65,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<int>(_TimeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _DisplayLimitOffset = new(0x9C18AB27271D9139);
+    internal static readonly LazySchema _DisplayLimitOffset = new(0x9C18AB27271D9139);
 
     public ref int DisplayLimit
     {
@@ -74,7 +74,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<int>(_DisplayLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _Icon_OnscreenOffset = new(0x9C18AB27548D6DF4);
+    internal static readonly LazySchema _Icon_OnscreenOffset = new(0x9C18AB27548D6DF4);
 
     public string Icon_Onscreen
     {
@@ -87,7 +87,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _Icon_OnscreenOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Icon_OffscreenOffset = new(0x9C18AB274628C556);
+    internal static readonly LazySchema _Icon_OffscreenOffset = new(0x9C18AB274628C556);
 
     public string Icon_Offscreen
     {
@@ -100,7 +100,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _Icon_OffscreenOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CaptionOffset = new(0x9C18AB27BE8E34DD);
+    internal static readonly LazySchema _CaptionOffset = new(0x9C18AB27BE8E34DD);
 
     public string Caption
     {
@@ -113,7 +113,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _CaptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActivatorCaptionOffset = new(0x9C18AB271D0AA53E);
+    internal static readonly LazySchema _ActivatorCaptionOffset = new(0x9C18AB271D0AA53E);
 
     public string ActivatorCaption
     {
@@ -126,7 +126,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _ActivatorCaptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x9C18AB27D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x9C18AB27D7D017D8);
 
     public ref Color Color
     {
@@ -135,7 +135,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _IconOffsetOffset = new(0x9C18AB273AAB3E4F);
+    internal static readonly LazySchema _IconOffsetOffset = new(0x9C18AB273AAB3E4F);
 
     public ref float IconOffset
     {
@@ -144,7 +144,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<float>(_IconOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0x9C18AB27E5645A66);
+    internal static readonly LazySchema _RangeOffset = new(0x9C18AB27E5645A66);
 
     public ref float Range
     {
@@ -153,7 +153,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _PulseOptionOffset = new(0x9C18AB279E936B74);
+    internal static readonly LazySchema _PulseOptionOffset = new(0x9C18AB279E936B74);
 
     public ref byte PulseOption
     {
@@ -162,7 +162,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<byte>(_PulseOptionOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaOptionOffset = new(0x9C18AB2788681071);
+    internal static readonly LazySchema _AlphaOptionOffset = new(0x9C18AB2788681071);
 
     public ref byte AlphaOption
     {
@@ -171,7 +171,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<byte>(_AlphaOptionOffset.Value);
         }
     }
-    private static readonly LazySchema _ShakeOptionOffset = new(0x9C18AB277869770F);
+    internal static readonly LazySchema _ShakeOptionOffset = new(0x9C18AB277869770F);
 
     public ref byte ShakeOption
     {
@@ -180,7 +180,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<byte>(_ShakeOptionOffset.Value);
         }
     }
-    private static readonly LazySchema _StaticOffset = new(0x9C18AB27D28EB09B);
+    internal static readonly LazySchema _StaticOffset = new(0x9C18AB27D28EB09B);
 
     public ref bool Static
     {
@@ -189,7 +189,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_StaticOffset.Value);
         }
     }
-    private static readonly LazySchema _NoOffscreenOffset = new(0x9C18AB271F602A3B);
+    internal static readonly LazySchema _NoOffscreenOffset = new(0x9C18AB271F602A3B);
 
     public ref bool NoOffscreen
     {
@@ -198,7 +198,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_NoOffscreenOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceCaptionOffset = new(0x9C18AB272E745F66);
+    internal static readonly LazySchema _ForceCaptionOffset = new(0x9C18AB272E745F66);
 
     public ref bool ForceCaption
     {
@@ -207,7 +207,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_ForceCaptionOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceTypeOffset = new(0x9C18AB270B1E1D07);
+    internal static readonly LazySchema _InstanceTypeOffset = new(0x9C18AB270B1E1D07);
 
     public ref int InstanceType
     {
@@ -216,7 +216,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<int>(_InstanceTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SuppressRestOffset = new(0x9C18AB27A146CD34);
+    internal static readonly LazySchema _SuppressRestOffset = new(0x9C18AB27A146CD34);
 
     public ref bool SuppressRest
     {
@@ -225,7 +225,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_SuppressRestOffset.Value);
         }
     }
-    private static readonly LazySchema _BindingOffset = new(0x9C18AB2705585C6A);
+    internal static readonly LazySchema _BindingOffset = new(0x9C18AB2705585C6A);
 
     public string Binding
     {
@@ -238,7 +238,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             Schema.SetString(_Handle, _BindingOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AllowNoDrawTargetOffset = new(0x9C18AB275B687C32);
+    internal static readonly LazySchema _AllowNoDrawTargetOffset = new(0x9C18AB275B687C32);
 
     public ref bool AllowNoDrawTarget
     {
@@ -247,7 +247,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_AllowNoDrawTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoStartOffset = new(0x9C18AB2769B4CC76);
+    internal static readonly LazySchema _AutoStartOffset = new(0x9C18AB2769B4CC76);
 
     public ref bool AutoStart
     {
@@ -256,7 +256,7 @@ internal partial class CEnvInstructorHintImpl : CPointEntityImpl, CEnvInstructor
             return ref _Handle.AsRef<bool>(_AutoStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalPlayerOnlyOffset = new(0x9C18AB2751ED238F);
+    internal static readonly LazySchema _LocalPlayerOnlyOffset = new(0x9C18AB2751ED238F);
 
     public ref bool LocalPlayerOnly
     {

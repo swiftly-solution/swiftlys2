@@ -17,7 +17,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
 {
     public CHitBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x97E3DD244D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x97E3DD244D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SurfacePropertyOffset = new(0x97E3DD241A25534C);
+    internal static readonly LazySchema _SurfacePropertyOffset = new(0x97E3DD241A25534C);
 
     public string SurfaceProperty
     {
@@ -43,7 +43,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             Schema.SetCUtlString(_Handle, _SurfacePropertyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BoneNameOffset = new(0x97E3DD247559AC1F);
+    internal static readonly LazySchema _BoneNameOffset = new(0x97E3DD247559AC1F);
 
     public string BoneName
     {
@@ -56,7 +56,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MinBoundsOffset = new(0x97E3DD24114799FE);
+    internal static readonly LazySchema _MinBoundsOffset = new(0x97E3DD24114799FE);
 
     public ref Vector MinBounds
     {
@@ -65,7 +65,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0x97E3DD24C0B4CE60);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0x97E3DD24C0B4CE60);
 
     public ref Vector MaxBounds
     {
@@ -74,7 +74,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeRadiusOffset = new(0x97E3DD24D8107F0E);
+    internal static readonly LazySchema _ShapeRadiusOffset = new(0x97E3DD24D8107F0E);
 
     public ref float ShapeRadius
     {
@@ -83,7 +83,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<float>(_ShapeRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneNameHashOffset = new(0x97E3DD24767FF938);
+    internal static readonly LazySchema _BoneNameHashOffset = new(0x97E3DD24767FF938);
 
     public ref uint BoneNameHash
     {
@@ -92,7 +92,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<uint>(_BoneNameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupIdOffset = new(0x97E3DD245BB08395);
+    internal static readonly LazySchema _GroupIdOffset = new(0x97E3DD245BB08395);
 
     public ref int GroupId
     {
@@ -101,7 +101,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<int>(_GroupIdOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeTypeOffset = new(0x97E3DD24AE159B72);
+    internal static readonly LazySchema _ShapeTypeOffset = new(0x97E3DD24AE159B72);
 
     public ref byte ShapeType
     {
@@ -110,7 +110,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<byte>(_ShapeTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslationOnlyOffset = new(0x97E3DD24B775D846);
+    internal static readonly LazySchema _TranslationOnlyOffset = new(0x97E3DD24B775D846);
 
     public ref bool TranslationOnly
     {
@@ -119,7 +119,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<bool>(_TranslationOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _CRCOffset = new(0x97E3DD244E8CCEF9);
+    internal static readonly LazySchema _CRCOffset = new(0x97E3DD244E8CCEF9);
 
     public ref uint CRC
     {
@@ -128,7 +128,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<uint>(_CRCOffset.Value);
         }
     }
-    private static readonly LazySchema _CRenderColorOffset = new(0x97E3DD24723B0259);
+    internal static readonly LazySchema _CRenderColorOffset = new(0x97E3DD24723B0259);
 
     public ref Color CRenderColor
     {
@@ -137,7 +137,7 @@ internal partial class CHitBoxImpl : SchemaClass, CHitBox
             return ref _Handle.AsRef<Color>(_CRenderColorOffset.Value);
         }
     }
-    private static readonly LazySchema _HitBoxIndexOffset = new(0x97E3DD24770A3AE9);
+    internal static readonly LazySchema _HitBoxIndexOffset = new(0x97E3DD24770A3AE9);
 
     public ref ushort HitBoxIndex
     {

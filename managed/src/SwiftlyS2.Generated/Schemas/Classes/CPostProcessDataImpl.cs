@@ -17,7 +17,7 @@ internal partial class CPostProcessDataImpl : SchemaClass, CPostProcessData
 {
     public CPostProcessDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LayersOffset = new(0x22D07D192B20A1FF);
+    internal static readonly LazySchema _LayersOffset = new(0x22D07D192B20A1FF);
 
     public ref CUtlVector<PointerTo<CColorCorrectionLayer>> Layers
     {

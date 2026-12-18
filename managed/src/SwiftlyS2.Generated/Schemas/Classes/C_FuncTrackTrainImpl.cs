@@ -17,7 +17,7 @@ internal partial class C_FuncTrackTrainImpl : C_BaseModelEntityImpl, C_FuncTrack
 {
     public C_FuncTrackTrainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LongAxisOffset = new(0x5640726DE6D8F0A);
+    internal static readonly LazySchema _LongAxisOffset = new(0x5640726DE6D8F0A);
 
     public ref int LongAxis
     {
@@ -26,7 +26,7 @@ internal partial class C_FuncTrackTrainImpl : C_BaseModelEntityImpl, C_FuncTrack
             return ref _Handle.AsRef<int>(_LongAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x56407265ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x56407265ACFC08D);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class C_FuncTrackTrainImpl : C_BaseModelEntityImpl, C_FuncTrack
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _LineLengthOffset = new(0x564072608A049AD);
+    internal static readonly LazySchema _LineLengthOffset = new(0x564072608A049AD);
 
     public ref float LineLength
     {

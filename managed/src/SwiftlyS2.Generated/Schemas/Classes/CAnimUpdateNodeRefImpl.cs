@@ -17,7 +17,7 @@ internal partial class CAnimUpdateNodeRefImpl : SchemaClass, CAnimUpdateNodeRef
 {
     public CAnimUpdateNodeRefImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIndexOffset = new(0x71F7CF87E37313D3);
+    internal static readonly LazySchema _NodeIndexOffset = new(0x71F7CF87E37313D3);
 
     public ref int NodeIndex
     {

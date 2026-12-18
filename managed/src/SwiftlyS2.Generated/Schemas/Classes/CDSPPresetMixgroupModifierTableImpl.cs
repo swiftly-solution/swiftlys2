@@ -17,7 +17,7 @@ internal partial class CDSPPresetMixgroupModifierTableImpl : SchemaClass, CDSPPr
 {
     public CDSPPresetMixgroupModifierTableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TableOffset = new(0xB4266D22715EA0FF);
+    internal static readonly LazySchema _TableOffset = new(0xB4266D22715EA0FF);
 
     public ref CUtlVector<CDspPresetModifierList> Table
     {

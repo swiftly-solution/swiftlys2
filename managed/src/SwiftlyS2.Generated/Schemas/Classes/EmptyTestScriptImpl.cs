@@ -17,7 +17,7 @@ internal partial class EmptyTestScriptImpl : CAnimScriptBaseImpl, EmptyTestScrip
 {
     public EmptyTestScriptImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TestOffset = new(0xB7F6B6D5FAAC6DA3);
+    internal static readonly LazySchema _TestOffset = new(0xB7F6B6D5FAAC6DA3);
     private SchemaUntypedField? _TestInstance;
 
     public SchemaUntypedField Test

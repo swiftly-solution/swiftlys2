@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_CreateOnGridImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XCountOffset = new(0x2C82A08B6E80D4FA);
+    internal static readonly LazySchema _XCountOffset = new(0x2C82A08B6E80D4FA);
     private CParticleCollectionFloatInputImpl? _XCountInstance;
 
     public CParticleCollectionFloatInput XCount
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _YCountOffset = new(0x2C82A08B51D32897);
+    internal static readonly LazySchema _YCountOffset = new(0x2C82A08B51D32897);
     private CParticleCollectionFloatInputImpl? _YCountInstance;
 
     public CParticleCollectionFloatInput YCount
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _ZCountOffset = new(0x2C82A08BCCE7A908);
+    internal static readonly LazySchema _ZCountOffset = new(0x2C82A08BCCE7A908);
     private CParticleCollectionFloatInputImpl? _ZCountInstance;
 
     public CParticleCollectionFloatInput ZCount
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _XSpacingOffset = new(0x2C82A08B374E0750);
+    internal static readonly LazySchema _XSpacingOffset = new(0x2C82A08B374E0750);
     private CParticleCollectionFloatInputImpl? _XSpacingInstance;
 
     public CParticleCollectionFloatInput XSpacing
@@ -65,7 +65,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _YSpacingOffset = new(0x2C82A08B836B50C9);
+    internal static readonly LazySchema _YSpacingOffset = new(0x2C82A08B836B50C9);
     private CParticleCollectionFloatInputImpl? _YSpacingInstance;
 
     public CParticleCollectionFloatInput YSpacing
@@ -77,7 +77,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _ZSpacingOffset = new(0x2C82A08BF78FF062);
+    internal static readonly LazySchema _ZSpacingOffset = new(0x2C82A08BF78FF062);
     private CParticleCollectionFloatInputImpl? _ZSpacingInstance;
 
     public CParticleCollectionFloatInput ZSpacing
@@ -89,7 +89,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x2C82A08B3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x2C82A08B3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0x2C82A08B62418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x2C82A08B62418E6E);
 
     public ref bool LocalSpace
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _CenterOffset = new(0x2C82A08B69BF05E4);
+    internal static readonly LazySchema _CenterOffset = new(0x2C82A08B69BF05E4);
 
     public ref bool Center
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_CreateOnGridImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<bool>(_CenterOffset.Value);
         }
     }
-    private static readonly LazySchema _HollowOffset = new(0x2C82A08B22E4957E);
+    internal static readonly LazySchema _HollowOffset = new(0x2C82A08B22E4957E);
 
     public ref bool Hollow
     {

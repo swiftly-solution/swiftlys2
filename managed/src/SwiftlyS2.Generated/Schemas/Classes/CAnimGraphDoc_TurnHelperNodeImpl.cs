@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_TurnHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x8E092D511F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x8E092D511F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x8E092D51ED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x8E092D51ED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnStartTimeOffset = new(0x8E092D5175897B83);
+    internal static readonly LazySchema _TurnStartTimeOffset = new(0x8E092D5175897B83);
 
     public ref float TurnStartTime
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_TurnStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnDurationOffset = new(0x8E092D51879BD946);
+    internal static readonly LazySchema _TurnDurationOffset = new(0x8E092D51879BD946);
 
     public ref float TurnDuration
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_TurnDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchChildDurationOffset = new(0x8E092D516B6788BC);
+    internal static readonly LazySchema _MatchChildDurationOffset = new(0x8E092D516B6788BC);
 
     public ref bool MatchChildDuration
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_MatchChildDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _UseManualTurnOffsetOffset = new(0x8E092D519290C2BE);
+    internal static readonly LazySchema _UseManualTurnOffsetOffset = new(0x8E092D519290C2BE);
 
     public ref bool UseManualTurnOffset
     {
@@ -74,7 +74,7 @@ internal partial class CAnimGraphDoc_TurnHelperNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_UseManualTurnOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ManualTurnOffsetOffset = new(0x8E092D5161F53BBB);
+    internal static readonly LazySchema _ManualTurnOffsetOffset = new(0x8E092D5161F53BBB);
 
     public ref float ManualTurnOffset
     {

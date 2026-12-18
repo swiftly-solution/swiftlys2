@@ -17,7 +17,7 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
 {
     public CNmGraphDocGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xDCDC103395066900);
+    internal static readonly LazySchema _IDOffset = new(0xDCDC103395066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
             return instance;
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0xDCDC1033780F027A);
+    internal static readonly LazySchema _NodesOffset = new(0xDCDC1033780F027A);
 
     public ref CUtlVector<PointerTo<CNmGraphDocNode>> Nodes
     {
@@ -38,7 +38,7 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
             return ref _Handle.AsRef<CUtlVector<PointerTo<CNmGraphDocNode>>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphTypeOffset = new(0xDCDC1033EDFA861F);
+    internal static readonly LazySchema _GraphTypeOffset = new(0xDCDC1033EDFA861F);
 
     public ref NmGraphDocGraphType_t GraphType
     {
@@ -47,7 +47,7 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
             return ref _Handle.AsRef<NmGraphDocGraphType_t>(_GraphTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewOffsetOffset = new(0xDCDC10337DABD58B);
+    internal static readonly LazySchema _ViewOffsetOffset = new(0xDCDC10337DABD58B);
 
     public ref Vector2D ViewOffset
     {
@@ -56,7 +56,7 @@ internal partial class CNmGraphDocGraphImpl : SchemaClass, CNmGraphDocGraph
             return ref _Handle.AsRef<Vector2D>(_ViewOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewZoomOffset = new(0xDCDC1033FCC38C81);
+    internal static readonly LazySchema _ViewZoomOffset = new(0xDCDC1033FCC38C81);
 
     public ref float ViewZoom
     {

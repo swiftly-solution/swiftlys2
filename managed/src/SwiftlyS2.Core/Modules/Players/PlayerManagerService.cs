@@ -27,7 +27,6 @@ internal class PlayerManagerService : IPlayerManagerService
     private static readonly Lock _slotLock = new();
     private static readonly Player?[] _playersBySlot = new Player?[MaxPlayerSlots];
     private static Player[] _activePlayersSnapshot = [];
-    private static nint _pawnComponentChainerOffset = -1;
 
     public static ConcurrentDictionary<int, IPlayer> PlayerObjects { get; } = new();
     public static ConcurrentDictionary<ulong, IPlayer> SessionIdToPlayerObjects { get; } = new();
@@ -143,13 +142,7 @@ internal class PlayerManagerService : IPlayerManagerService
     internal static IPlayer? ResolvePlayerFromPawnComponentPtr( nint componentPtr )
     {
         if (componentPtr == 0) return null;
-        var offset = _pawnComponentChainerOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0x8B6AC9BCF63F0E7D);
-            _pawnComponentChainerOffset = offset;
-        }
-        var pawnPtr = componentPtr.Read<nint>(offset);
+        var pawnPtr = componentPtr.Read<nint>(CPlayerPawnComponentImpl.___m_pChainEntityOffset.Value);
         return pawnPtr != 0 ? ResolvePlayerFromPawnPtr(pawnPtr) : null;
     }
 
@@ -219,7 +212,7 @@ internal class PlayerManagerService : IPlayerManagerService
             return aimedPlayer is { IsValid: true } && MatchesSearchMode(player, aimedPlayer, searchMode)
                 && EventPublisher.InvokeOnFindTargettedPlayers(player, target, searchMode, aimedPlayer, true) ? [aimedPlayer] : [];
         }
-        else if(target == "@me")
+        else if (target == "@me")
         {
             return player != null && player.IsValid && MatchesSearchMode(player, player, searchMode)
                 && EventPublisher.InvokeOnFindTargettedPlayers(player, target, searchMode, player, true) ? [player] : [];
@@ -270,7 +263,7 @@ internal class PlayerManagerService : IPlayerManagerService
             return false;
 
         var targetPawn = targetPlayer.Pawn;
-        if(targetPawn == null || !targetPawn.IsValid) return false;
+        if (targetPawn == null || !targetPawn.IsValid) return false;
 
         var targetLifeState = targetPawn.LifeState;
         if (searchMode.HasFlag(TargetSearchMode.Alive) && targetLifeState != (byte)LifeState_t.LIFE_ALIVE)
@@ -279,11 +272,11 @@ internal class PlayerManagerService : IPlayerManagerService
         if (searchMode.HasFlag(TargetSearchMode.Dead) && targetLifeState != (byte)LifeState_t.LIFE_DEAD)
             return false;
 
-        if(player != null)
+        if (player != null)
         {
             var playerPawn = player.Pawn;
 
-            if(playerPawn == null || !playerPawn.IsValid)
+            if (playerPawn == null || !playerPawn.IsValid)
                 return false;
 
             var targetTeam = targetPawn.TeamNum;

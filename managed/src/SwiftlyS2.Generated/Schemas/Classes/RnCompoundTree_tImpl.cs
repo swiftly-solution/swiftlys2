@@ -17,7 +17,7 @@ internal partial class RnCompoundTree_tImpl : SchemaClass, RnCompoundTree_t
 {
     public RnCompoundTree_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodesOffset = new(0xAFA9C34BEBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0xAFA9C34BEBA045DA);
 
     public ref CUtlLeanVector<RnCompoundTreeNode_t, int> Nodes
     {
@@ -26,7 +26,7 @@ internal partial class RnCompoundTree_tImpl : SchemaClass, RnCompoundTree_t
             return ref _Handle.AsRef<CUtlLeanVector<RnCompoundTreeNode_t, int>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _StartIterationIndexOffset = new(0xAFA9C34BA37E88C6);
+    internal static readonly LazySchema _StartIterationIndexOffset = new(0xAFA9C34BA37E88C6);
 
     public ref uint StartIterationIndex
     {

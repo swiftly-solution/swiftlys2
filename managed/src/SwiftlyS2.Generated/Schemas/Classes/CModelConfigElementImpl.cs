@@ -17,7 +17,7 @@ internal partial class CModelConfigElementImpl : SchemaClass, CModelConfigElemen
 {
     public CModelConfigElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ElementNameOffset = new(0x240CE3EFEBDAB614);
+    internal static readonly LazySchema _ElementNameOffset = new(0x240CE3EFEBDAB614);
 
     public string ElementName
     {
@@ -30,7 +30,7 @@ internal partial class CModelConfigElementImpl : SchemaClass, CModelConfigElemen
             Schema.SetCUtlString(_Handle, _ElementNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NestedElementsOffset = new(0x240CE3EFA31BDBC3);
+    internal static readonly LazySchema _NestedElementsOffset = new(0x240CE3EFA31BDBC3);
 
     public ref CUtlVector<PointerTo<CModelConfigElement>> NestedElements
     {

@@ -17,7 +17,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
 {
     public CVoiceContainerRandomSamplerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AmplitudeOffset = new(0xDCA93E5CB44B0E18);
+    internal static readonly LazySchema _AmplitudeOffset = new(0xDCA93E5CB44B0E18);
 
     public ref float Amplitude
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
             return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeJitterOffset = new(0xDCA93E5C108296CE);
+    internal static readonly LazySchema _AmplitudeJitterOffset = new(0xDCA93E5C108296CE);
 
     public ref float AmplitudeJitter
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
             return ref _Handle.AsRef<float>(_AmplitudeJitterOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeJitterOffset = new(0xDCA93E5C70047B44);
+    internal static readonly LazySchema _TimeJitterOffset = new(0xDCA93E5C70047B44);
 
     public ref float TimeJitter
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
             return ref _Handle.AsRef<float>(_TimeJitterOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLengthOffset = new(0xDCA93E5C87A8B4C7);
+    internal static readonly LazySchema _MaxLengthOffset = new(0xDCA93E5C87A8B4C7);
 
     public ref float MaxLength
     {
@@ -53,7 +53,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
             return ref _Handle.AsRef<float>(_MaxLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _NumDelayVariationsOffset = new(0xDCA93E5C9356280C);
+    internal static readonly LazySchema _NumDelayVariationsOffset = new(0xDCA93E5C9356280C);
 
     public ref int NumDelayVariations
     {
@@ -62,7 +62,7 @@ internal partial class CVoiceContainerRandomSamplerImpl : CVoiceContainerAsyncGe
             return ref _Handle.AsRef<int>(_NumDelayVariationsOffset.Value);
         }
     }
-    private static readonly LazySchema _GrainResourcesOffset = new(0xDCA93E5C95692BB9);
+    internal static readonly LazySchema _GrainResourcesOffset = new(0xDCA93E5C95692BB9);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>> GrainResources
     {

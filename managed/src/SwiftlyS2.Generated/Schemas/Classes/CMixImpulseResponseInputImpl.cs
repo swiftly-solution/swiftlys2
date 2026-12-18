@@ -17,7 +17,7 @@ internal partial class CMixImpulseResponseInputImpl : CMixPropertyBaseImpl, CMix
 {
     public CMixImpulseResponseInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x6B7AAAB8BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x6B7AAAB8BBE0341F);
 
     public string DefaultValue
     {

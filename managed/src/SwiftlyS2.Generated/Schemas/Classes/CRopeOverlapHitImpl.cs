@@ -17,7 +17,7 @@ internal partial class CRopeOverlapHitImpl : SchemaClass, CRopeOverlapHit
 {
     public CRopeOverlapHitImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x9262EE3E6EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x9262EE3E6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CRopeOverlapHitImpl : SchemaClass, CRopeOverlapHit
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OverlappingLinksOffset = new(0x9262EE3E44D0B359);
+    internal static readonly LazySchema _OverlappingLinksOffset = new(0x9262EE3E44D0B359);
 
     public ref CUtlVector<int> OverlappingLinks
     {

@@ -17,7 +17,7 @@ internal partial class ModelBoneFlexDriver_tImpl : SchemaClass, ModelBoneFlexDri
 {
     public ModelBoneFlexDriver_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0xBCBDE5AAFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0xBCBDE5AAFDEE0E0C);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class ModelBoneFlexDriver_tImpl : SchemaClass, ModelBoneFlexDri
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BoneNameTokenOffset = new(0xBCBDE5AA44D1E369);
+    internal static readonly LazySchema _BoneNameTokenOffset = new(0xBCBDE5AA44D1E369);
 
     public ref uint BoneNameToken
     {
@@ -39,7 +39,7 @@ internal partial class ModelBoneFlexDriver_tImpl : SchemaClass, ModelBoneFlexDri
             return ref _Handle.AsRef<uint>(_BoneNameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlsOffset = new(0xBCBDE5AA5FCAD2B7);
+    internal static readonly LazySchema _ControlsOffset = new(0xBCBDE5AA5FCAD2B7);
 
     public ref CUtlVector<ModelBoneFlexDriverControl_t> Controls
     {

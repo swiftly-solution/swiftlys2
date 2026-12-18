@@ -17,7 +17,7 @@ internal partial class CEntityInstanceImpl : SchemaClass, CEntityInstance
 {
     public CEntityInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PrivateVScriptsOffset = new(0xB6DD442EB087F3B2);
+    internal static readonly LazySchema _PrivateVScriptsOffset = new(0xB6DD442EB087F3B2);
 
     public string PrivateVScripts
     {
@@ -30,7 +30,7 @@ internal partial class CEntityInstanceImpl : SchemaClass, CEntityInstance
             Schema.SetString(_Handle, _PrivateVScriptsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0xB6DD442EA8A45978);
+    internal static readonly LazySchema _EntityOffset = new(0xB6DD442EA8A45978);
     private CEntityIdentityImpl? _EntityInstance;
 
     public CEntityIdentity? Entity
@@ -44,7 +44,7 @@ internal partial class CEntityInstanceImpl : SchemaClass, CEntityInstance
             return instance;
         }
     }
-    private static readonly LazySchema _CScriptComponentOffset = new(0xB6DD442E3F4202B4);
+    internal static readonly LazySchema _CScriptComponentOffset = new(0xB6DD442E3F4202B4);
     private CScriptComponentImpl? _CScriptComponentInstance;
 
     public CScriptComponent? CScriptComponent

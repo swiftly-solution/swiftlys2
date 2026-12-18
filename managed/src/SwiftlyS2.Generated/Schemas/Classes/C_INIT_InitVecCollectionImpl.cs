@@ -17,7 +17,7 @@ internal partial class C_INIT_InitVecCollectionImpl : CParticleFunctionInitializ
 {
     public C_INIT_InitVecCollectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x2F5AD47234445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x2F5AD47234445438);
     private CParticleCollectionVecInputImpl? _InputValueInstance;
 
     public CParticleCollectionVecInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_INIT_InitVecCollectionImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x2F5AD472324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x2F5AD472324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField

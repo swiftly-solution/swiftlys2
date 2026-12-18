@@ -17,7 +17,7 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
 {
     public CNmAnimationPoseNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PoseTimeValueNodeIdxOffset = new(0xAEB5DD4EE17A4AC5);
+    internal static readonly LazySchema _PoseTimeValueNodeIdxOffset = new(0xAEB5DD4EE17A4AC5);
 
     public ref short PoseTimeValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
             return ref _Handle.AsRef<short>(_PoseTimeValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DataSlotIdxOffset = new(0xAEB5DD4EB1C15B68);
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0xAEB5DD4EB1C15B68);
 
     public ref short DataSlotIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
             return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputTimeRemapRangeOffset = new(0xAEB5DD4EE53BDBD4);
+    internal static readonly LazySchema _InputTimeRemapRangeOffset = new(0xAEB5DD4EE53BDBD4);
     private SchemaUntypedField? _InputTimeRemapRangeInstance;
 
     public SchemaUntypedField InputTimeRemapRange
@@ -47,7 +47,7 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
             return instance;
         }
     }
-    private static readonly LazySchema _UserSpecifiedTimeOffset = new(0xAEB5DD4E0D7319E7);
+    internal static readonly LazySchema _UserSpecifiedTimeOffset = new(0xAEB5DD4E0D7319E7);
 
     public ref float UserSpecifiedTime
     {
@@ -56,7 +56,7 @@ internal partial class CNmAnimationPoseNode__CDefinitionImpl : CNmPoseNode__CDef
             return ref _Handle.AsRef<float>(_UserSpecifiedTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseFramesAsInputOffset = new(0xAEB5DD4EF0C41386);
+    internal static readonly LazySchema _UseFramesAsInputOffset = new(0xAEB5DD4EF0C41386);
 
     public ref bool UseFramesAsInput
     {

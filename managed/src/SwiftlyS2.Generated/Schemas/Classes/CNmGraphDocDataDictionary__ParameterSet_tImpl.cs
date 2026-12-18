@@ -17,7 +17,7 @@ internal partial class CNmGraphDocDataDictionary__ParameterSet_tImpl : SchemaCla
 {
     public CNmGraphDocDataDictionary__ParameterSet_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x607E5B074D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x607E5B074D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CNmGraphDocDataDictionary__ParameterSet_tImpl : SchemaCla
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParametersOffset = new(0x607E5B0799935479);
+    internal static readonly LazySchema _ParametersOffset = new(0x607E5B0799935479);
 
     public ref CUtlVector<CNmGraphDocDataDictionary__Parameter_t> Parameters
     {

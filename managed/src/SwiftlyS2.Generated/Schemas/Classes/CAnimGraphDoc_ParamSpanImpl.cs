@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ParamSpanImpl : SchemaClass, CAnimGraphDoc_
 {
     public CAnimGraphDoc_ParamSpanImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SamplesOffset = new(0xF6CEEDFF364CA9DC);
+    internal static readonly LazySchema _SamplesOffset = new(0xF6CEEDFF364CA9DC);
 
     public ref CUtlVector<CAnimGraphDoc_ParamSpanSample> Samples
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_ParamSpanImpl : SchemaClass, CAnimGraphDoc_
             return ref _Handle.AsRef<CUtlVector<CAnimGraphDoc_ParamSpanSample>>(_SamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xF6CEEDFFE87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xF6CEEDFFE87A9639);
 
     public string ParamName
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_ParamSpanImpl : SchemaClass, CAnimGraphDoc_
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0xF6CEEDFFB4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xF6CEEDFFB4B6E980);
     private AnimParamIDImpl? _IdInstance;
 
     public AnimParamID Id
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_ParamSpanImpl : SchemaClass, CAnimGraphDoc_
             return instance;
         }
     }
-    private static readonly LazySchema _StartCycleOffset = new(0xF6CEEDFFABB46051);
+    internal static readonly LazySchema _StartCycleOffset = new(0xF6CEEDFFABB46051);
 
     public ref float StartCycle
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_ParamSpanImpl : SchemaClass, CAnimGraphDoc_
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCycleOffset = new(0xF6CEEDFF176E8F62);
+    internal static readonly LazySchema _EndCycleOffset = new(0xF6CEEDFF176E8F62);
 
     public ref float EndCycle
     {

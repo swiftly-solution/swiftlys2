@@ -17,7 +17,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
 {
     public CEntityIdentityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameStringTableIndexOffset = new(0xAE42345F85F9915F);
+    internal static readonly LazySchema _NameStringTableIndexOffset = new(0xAE42345F85F9915F);
 
     public ref int NameStringTableIndex
     {
@@ -26,7 +26,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return ref _Handle.AsRef<int>(_NameStringTableIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xAE42345F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xAE42345F4D8F5786);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DesignerNameOffset = new(0xAE42345FBFC1F33F);
+    internal static readonly LazySchema _DesignerNameOffset = new(0xAE42345FBFC1F33F);
 
     public string DesignerName
     {
@@ -52,7 +52,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             Schema.SetString(_Handle, _DesignerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xAE42345FDC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0xAE42345FDC74A14C);
 
     public ref uint Flags
     {
@@ -61,7 +61,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldGroupIdOffset = new(0xAE42345F0BECFAC7);
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0xAE42345F0BECFAC7);
 
     public ref uint WorldGroupId
     {
@@ -70,7 +70,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return ref _Handle.AsRef<uint>(_WorldGroupIdOffset.Value);
         }
     }
-    private static readonly LazySchema _DataObjectTypesOffset = new(0xAE42345F6C7E475F);
+    internal static readonly LazySchema _DataObjectTypesOffset = new(0xAE42345F6C7E475F);
 
     public ref uint DataObjectTypes
     {
@@ -79,7 +79,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return ref _Handle.AsRef<uint>(_DataObjectTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _PathIndexOffset = new(0xAE42345F2DA3F47A);
+    internal static readonly LazySchema _PathIndexOffset = new(0xAE42345F2DA3F47A);
 
     public ref ChangeAccessorFieldPathIndex_t PathIndex
     {
@@ -88,7 +88,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return ref _Handle.AsRef<ChangeAccessorFieldPathIndex_t>(_PathIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributesOffset = new(0xAE42345F1DCF7962);
+    internal static readonly LazySchema _AttributesOffset = new(0xAE42345F1DCF7962);
     private CEntityAttributeTableImpl? _AttributesInstance;
 
     public CEntityAttributeTable? Attributes
@@ -102,7 +102,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return instance;
         }
     }
-    private static readonly LazySchema _PrevOffset = new(0xAE42345FD49AD9AA);
+    internal static readonly LazySchema _PrevOffset = new(0xAE42345FD49AD9AA);
     private CEntityIdentityImpl? _PrevInstance;
 
     public CEntityIdentity? Prev
@@ -116,7 +116,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return instance;
         }
     }
-    private static readonly LazySchema _NextOffset = new(0xAE42345F32B11E0E);
+    internal static readonly LazySchema _NextOffset = new(0xAE42345F32B11E0E);
     private CEntityIdentityImpl? _NextInstance;
 
     public CEntityIdentity? Next
@@ -130,7 +130,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return instance;
         }
     }
-    private static readonly LazySchema _PrevByClassOffset = new(0xAE42345F1F46E9A5);
+    internal static readonly LazySchema _PrevByClassOffset = new(0xAE42345F1F46E9A5);
     private CEntityIdentityImpl? _PrevByClassInstance;
 
     public CEntityIdentity? PrevByClass
@@ -144,7 +144,7 @@ internal partial class CEntityIdentityImpl : SchemaClass, CEntityIdentity
             return instance;
         }
     }
-    private static readonly LazySchema _NextByClassOffset = new(0xAE42345F908D6209);
+    internal static readonly LazySchema _NextByClassOffset = new(0xAE42345F908D6209);
     private CEntityIdentityImpl? _NextByClassInstance;
 
     public CEntityIdentity? NextByClass

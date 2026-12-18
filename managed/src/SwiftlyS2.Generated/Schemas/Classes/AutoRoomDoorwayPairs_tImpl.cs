@@ -17,7 +17,7 @@ internal partial class AutoRoomDoorwayPairs_tImpl : SchemaClass, AutoRoomDoorway
 {
     public AutoRoomDoorwayPairs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _P1Offset = new(0x735A94BECD01805E);
+    internal static readonly LazySchema _P1Offset = new(0x735A94BECD01805E);
 
     public ref Vector P1
     {
@@ -26,7 +26,7 @@ internal partial class AutoRoomDoorwayPairs_tImpl : SchemaClass, AutoRoomDoorway
             return ref _Handle.AsRef<Vector>(_P1Offset.Value);
         }
     }
-    private static readonly LazySchema _P2Offset = new(0x735A94BECC017ECB);
+    internal static readonly LazySchema _P2Offset = new(0x735A94BECC017ECB);
 
     public ref Vector P2
     {

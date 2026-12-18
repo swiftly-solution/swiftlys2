@@ -17,7 +17,7 @@ internal partial class AggregateVertexEmissiveStreamOnDiskData_tImpl : SchemaCla
 {
     public AggregateVertexEmissiveStreamOnDiskData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BufferDataOffset = new(0x863A20EAED884C43);
+    internal static readonly LazySchema _BufferDataOffset = new(0x863A20EAED884C43);
 
     public ref CUtlBinaryBlock BufferData
     {

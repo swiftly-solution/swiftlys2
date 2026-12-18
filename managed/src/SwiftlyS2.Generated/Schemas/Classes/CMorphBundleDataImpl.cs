@@ -17,7 +17,7 @@ internal partial class CMorphBundleDataImpl : SchemaClass, CMorphBundleData
 {
     public CMorphBundleDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ULeftSrcOffset = new(0x8F3A47DCADC9D147);
+    internal static readonly LazySchema _ULeftSrcOffset = new(0x8F3A47DCADC9D147);
 
     public ref float ULeftSrc
     {
@@ -26,7 +26,7 @@ internal partial class CMorphBundleDataImpl : SchemaClass, CMorphBundleData
             return ref _Handle.AsRef<float>(_ULeftSrcOffset.Value);
         }
     }
-    private static readonly LazySchema _VTopSrcOffset = new(0x8F3A47DCEF710ED0);
+    internal static readonly LazySchema _VTopSrcOffset = new(0x8F3A47DCEF710ED0);
 
     public ref float VTopSrc
     {
@@ -35,7 +35,7 @@ internal partial class CMorphBundleDataImpl : SchemaClass, CMorphBundleData
             return ref _Handle.AsRef<float>(_VTopSrcOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetsOffset = new(0x8F3A47DCD6CBA75B);
+    internal static readonly LazySchema _OffsetsOffset = new(0x8F3A47DCD6CBA75B);
 
     public ref CUtlVector<float> Offsets
     {
@@ -44,7 +44,7 @@ internal partial class CMorphBundleDataImpl : SchemaClass, CMorphBundleData
             return ref _Handle.AsRef<CUtlVector<float>>(_OffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _RangesOffset = new(0x8F3A47DC24CF5F13);
+    internal static readonly LazySchema _RangesOffset = new(0x8F3A47DC24CF5F13);
 
     public ref CUtlVector<float> Ranges
     {

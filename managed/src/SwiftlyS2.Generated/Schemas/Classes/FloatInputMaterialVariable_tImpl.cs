@@ -17,7 +17,7 @@ internal partial class FloatInputMaterialVariable_tImpl : SchemaClass, FloatInpu
 {
     public FloatInputMaterialVariable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrVariableOffset = new(0xEFEA50FDA52C3390);
+    internal static readonly LazySchema _StrVariableOffset = new(0xEFEA50FDA52C3390);
 
     public string StrVariable
     {
@@ -30,7 +30,7 @@ internal partial class FloatInputMaterialVariable_tImpl : SchemaClass, FloatInpu
             Schema.SetCUtlString(_Handle, _StrVariableOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputOffset = new(0xEFEA50FD1D4B7FFD);
+    internal static readonly LazySchema _InputOffset = new(0xEFEA50FD1D4B7FFD);
     private CParticleCollectionFloatInputImpl? _InputInstance;
 
     public CParticleCollectionFloatInput Input

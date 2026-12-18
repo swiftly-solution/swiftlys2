@@ -17,7 +17,7 @@ internal partial class ExtraVertexStreamOverride_tImpl : BaseSceneObjectOverride
 {
     public ExtraVertexStreamOverride_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubSceneObjectOffset = new(0x38857FE855C3CCBC);
+    internal static readonly LazySchema _SubSceneObjectOffset = new(0x38857FE855C3CCBC);
 
     public ref uint SubSceneObject
     {
@@ -26,7 +26,7 @@ internal partial class ExtraVertexStreamOverride_tImpl : BaseSceneObjectOverride
             return ref _Handle.AsRef<uint>(_SubSceneObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawCallIndexOffset = new(0x38857FE8FA5614D5);
+    internal static readonly LazySchema _DrawCallIndexOffset = new(0x38857FE8FA5614D5);
 
     public ref uint DrawCallIndex
     {
@@ -35,7 +35,7 @@ internal partial class ExtraVertexStreamOverride_tImpl : BaseSceneObjectOverride
             return ref _Handle.AsRef<uint>(_DrawCallIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalMeshDrawPrimitiveFlagsOffset = new(0x38857FE8F0E57F2B);
+    internal static readonly LazySchema _AdditionalMeshDrawPrimitiveFlagsOffset = new(0x38857FE8F0E57F2B);
 
     public ref MeshDrawPrimitiveFlags_t AdditionalMeshDrawPrimitiveFlags
     {
@@ -44,7 +44,7 @@ internal partial class ExtraVertexStreamOverride_tImpl : BaseSceneObjectOverride
             return ref _Handle.AsRef<MeshDrawPrimitiveFlags_t>(_AdditionalMeshDrawPrimitiveFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraBufferBindingOffset = new(0x38857FE800630FD0);
+    internal static readonly LazySchema _ExtraBufferBindingOffset = new(0x38857FE800630FD0);
     private CRenderBufferBindingImpl? _ExtraBufferBindingInstance;
 
     public CRenderBufferBinding ExtraBufferBinding

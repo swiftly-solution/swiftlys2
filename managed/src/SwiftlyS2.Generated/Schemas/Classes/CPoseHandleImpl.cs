@@ -17,7 +17,7 @@ internal partial class CPoseHandleImpl : SchemaClass, CPoseHandle
 {
     public CPoseHandleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x2F05C439B73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0x2F05C439B73DBE67);
 
     public ref ushort Index
     {
@@ -26,7 +26,7 @@ internal partial class CPoseHandleImpl : SchemaClass, CPoseHandle
             return ref _Handle.AsRef<ushort>(_IndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x2F05C43921B39888);
+    internal static readonly LazySchema _TypeOffset = new(0x2F05C43921B39888);
 
     public ref PoseType_t Type
     {

@@ -17,7 +17,7 @@ internal partial class CNmVirtualParameterTargetNode__CDefinitionImpl : CNmTarge
 {
     public CNmVirtualParameterTargetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0xB17F7CE05C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0xB17F7CE05C29A73C);
 
     public ref short ChildNodeIdx
     {

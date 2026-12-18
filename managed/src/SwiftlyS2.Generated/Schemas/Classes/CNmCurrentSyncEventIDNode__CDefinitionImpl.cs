@@ -17,7 +17,7 @@ internal partial class CNmCurrentSyncEventIDNode__CDefinitionImpl : CNmIDValueNo
 {
     public CNmCurrentSyncEventIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x792E5F1463F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x792E5F1463F0228C);
 
     public ref short SourceStateNodeIdx
     {

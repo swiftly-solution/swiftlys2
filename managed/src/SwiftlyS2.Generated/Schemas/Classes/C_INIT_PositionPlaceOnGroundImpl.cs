@@ -17,7 +17,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
 {
     public C_INIT_PositionPlaceOnGroundImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0xA022821E7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0xA022821E7F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
@@ -29,7 +29,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0xA022821E543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0xA022821E543C3798);
     private CPerParticleFloatInputImpl? _MaxTraceLengthInstance;
 
     public CPerParticleFloatInput MaxTraceLength
@@ -41,7 +41,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _TraceDirOffset = new(0xA022821EB3F09745);
+    internal static readonly LazySchema _TraceDirOffset = new(0xA022821EB3F09745);
     private CPerParticleVecInputImpl? _TraceDirInstance;
 
     public CPerParticleVecInput TraceDir
@@ -53,7 +53,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0xA022821ED58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0xA022821ED58A3195);
 
     public string CollisionGroupName
     {
@@ -66,7 +66,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0xA022821EBD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0xA022821EBD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -75,7 +75,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceMissBehaviorOffset = new(0xA022821E1F2C7BCC);
+    internal static readonly LazySchema _TraceMissBehaviorOffset = new(0xA022821E1F2C7BCC);
 
     public ref ParticleTraceMissBehavior_t TraceMissBehavior
     {
@@ -84,7 +84,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<ParticleTraceMissBehavior_t>(_TraceMissBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0xA022821EEB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0xA022821EEB8D4646);
 
     public ref bool IncludeWater
     {
@@ -93,7 +93,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_IncludeWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeOffset = new(0xA022821E7FE8DE0B);
+    internal static readonly LazySchema _AttributeOffset = new(0xA022821E7FE8DE0B);
     private ParticleAttributeIndex_tImpl? _AttributeInstance;
 
     public ParticleAttributeIndex_t Attribute
@@ -105,7 +105,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _SetPXYZOnlyOffset = new(0xA022821E93ED3336);
+    internal static readonly LazySchema _SetPXYZOnlyOffset = new(0xA022821E93ED3336);
 
     public ref bool SetPXYZOnly
     {
@@ -114,7 +114,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_SetPXYZOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0xA022821E542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0xA022821E542722AC);
 
     public ref bool SetNormal
     {
@@ -123,7 +123,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundNormalAttributeOffset = new(0xA022821E64EE124B);
+    internal static readonly LazySchema _GroundNormalAttributeOffset = new(0xA022821E64EE124B);
     private ParticleAttributeIndex_tImpl? _GroundNormalAttributeInstance;
 
     public ParticleAttributeIndex_t GroundNormalAttribute
@@ -135,7 +135,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetonColOnlyOffset = new(0xA022821E0720D19D);
+    internal static readonly LazySchema _OffsetonColOnlyOffset = new(0xA022821E0720D19D);
 
     public ref bool OffsetonColOnly
     {
@@ -144,7 +144,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<bool>(_OffsetonColOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetByRadiusFactorOffset = new(0xA022821E61169F50);
+    internal static readonly LazySchema _OffsetByRadiusFactorOffset = new(0xA022821E61169F50);
 
     public ref float OffsetByRadiusFactor
     {
@@ -153,7 +153,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<float>(_OffsetByRadiusFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _PreserveOffsetCPOffset = new(0xA022821E58AC51C1);
+    internal static readonly LazySchema _PreserveOffsetCPOffset = new(0xA022821E58AC51C1);
 
     public ref int PreserveOffsetCP
     {
@@ -162,7 +162,7 @@ internal partial class C_INIT_PositionPlaceOnGroundImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<int>(_PreserveOffsetCPOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreCPOffset = new(0xA022821EF0DDC7AC);
+    internal static readonly LazySchema _IgnoreCPOffset = new(0xA022821EF0DDC7AC);
 
     public ref int IgnoreCP
     {

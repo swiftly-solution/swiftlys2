@@ -17,7 +17,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
 {
     public CKeepUprightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldGoalAxisOffset = new(0xB65A0D30836922ED);
+    internal static readonly LazySchema _WorldGoalAxisOffset = new(0xB65A0D30836922ED);
 
     public ref Vector WorldGoalAxis
     {
@@ -26,7 +26,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return ref _Handle.AsRef<Vector>(_WorldGoalAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalTestAxisOffset = new(0xB65A0D30B678975D);
+    internal static readonly LazySchema _LocalTestAxisOffset = new(0xB65A0D30B678975D);
 
     public ref Vector LocalTestAxis
     {
@@ -35,7 +35,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return ref _Handle.AsRef<Vector>(_LocalTestAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _ControllerOffset = new(0xB65A0D308F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0xB65A0D308F2DD553);
     private IPhysicsMotionControllerImpl? _ControllerInstance;
 
     public IPhysicsMotionController? Controller
@@ -49,7 +49,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return instance;
         }
     }
-    private static readonly LazySchema _NameAttachOffset = new(0xB65A0D30BECAEF3F);
+    internal static readonly LazySchema _NameAttachOffset = new(0xB65A0D30BECAEF3F);
 
     public string NameAttach
     {
@@ -62,7 +62,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             Schema.SetString(_Handle, _NameAttachOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachedObjectOffset = new(0xB65A0D301AE8F30A);
+    internal static readonly LazySchema _AttachedObjectOffset = new(0xB65A0D301AE8F30A);
 
     public ref CHandle<CBaseEntity> AttachedObject
     {
@@ -71,7 +71,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttachedObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularLimitOffset = new(0xB65A0D30497B8D18);
+    internal static readonly LazySchema _AngularLimitOffset = new(0xB65A0D30497B8D18);
 
     public ref float AngularLimit
     {
@@ -80,7 +80,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return ref _Handle.AsRef<float>(_AngularLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0xB65A0D308334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0xB65A0D308334208F);
 
     public ref bool Active
     {
@@ -89,7 +89,7 @@ internal partial class CKeepUprightImpl : CPointEntityImpl, CKeepUpright
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _DampAllRotationOffset = new(0xB65A0D30AAA70B9C);
+    internal static readonly LazySchema _DampAllRotationOffset = new(0xB65A0D30AAA70B9C);
 
     public ref bool DampAllRotation
     {

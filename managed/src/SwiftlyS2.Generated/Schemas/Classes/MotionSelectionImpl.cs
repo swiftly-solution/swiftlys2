@@ -17,7 +17,7 @@ internal partial class MotionSelectionImpl : SchemaClass, MotionSelection
 {
     public MotionSelectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConfigIndexOffset = new(0x6004D4E3636A4289);
+    internal static readonly LazySchema _ConfigIndexOffset = new(0x6004D4E3636A4289);
     private NetVarConfigIndexImpl? _ConfigIndexInstance;
 
     public NetVarConfigIndex ConfigIndex
@@ -29,7 +29,7 @@ internal partial class MotionSelectionImpl : SchemaClass, MotionSelection
             return instance;
         }
     }
-    private static readonly LazySchema _CycleZeroTimeOffset = new(0x6004D4E340321698);
+    internal static readonly LazySchema _CycleZeroTimeOffset = new(0x6004D4E340321698);
     private SchemaUntypedField? _CycleZeroTimeInstance;
 
     public SchemaUntypedField CycleZeroTime
@@ -41,7 +41,7 @@ internal partial class MotionSelectionImpl : SchemaClass, MotionSelection
             return instance;
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0x6004D4E3FA2B402D);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x6004D4E3FA2B402D);
     private SchemaUntypedField? _PlaybackSpeedInstance;
 
     public SchemaUntypedField PlaybackSpeed
@@ -53,7 +53,7 @@ internal partial class MotionSelectionImpl : SchemaClass, MotionSelection
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x6004D4E367FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x6004D4E367FE9DC4);
     private SchemaUntypedField? _StartTimeInstance;
 
     public SchemaUntypedField StartTime
@@ -65,7 +65,7 @@ internal partial class MotionSelectionImpl : SchemaClass, MotionSelection
             return instance;
         }
     }
-    private static readonly LazySchema _SampleOffset = new(0x6004D4E3BAD1917B);
+    internal static readonly LazySchema _SampleOffset = new(0x6004D4E3BAD1917B);
 
     public ref int Sample
     {

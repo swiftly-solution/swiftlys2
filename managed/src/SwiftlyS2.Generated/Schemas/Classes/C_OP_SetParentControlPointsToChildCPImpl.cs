@@ -17,7 +17,7 @@ internal partial class C_OP_SetParentControlPointsToChildCPImpl : CParticleFunct
 {
     public C_OP_SetParentControlPointsToChildCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x9A9F20B7E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x9A9F20B7E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetParentControlPointsToChildCPImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildControlPointOffset = new(0x9A9F20B78DDB3CFC);
+    internal static readonly LazySchema _ChildControlPointOffset = new(0x9A9F20B78DDB3CFC);
 
     public ref int ChildControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetParentControlPointsToChildCPImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_ChildControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _NumControlPointsOffset = new(0x9A9F20B7551EBC4F);
+    internal static readonly LazySchema _NumControlPointsOffset = new(0x9A9F20B7551EBC4F);
 
     public ref int NumControlPoints
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetParentControlPointsToChildCPImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstSourcePointOffset = new(0x9A9F20B79D7DC18E);
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0x9A9F20B79D7DC18E);
 
     public ref int FirstSourcePoint
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetParentControlPointsToChildCPImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static readonly LazySchema _SetOrientationOffset = new(0x9A9F20B7E1390E37);
+    internal static readonly LazySchema _SetOrientationOffset = new(0x9A9F20B7E1390E37);
 
     public ref bool SetOrientation
     {

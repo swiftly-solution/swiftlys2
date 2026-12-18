@@ -17,7 +17,7 @@ internal partial class QueuedAISearchId_tImpl : SchemaClass, QueuedAISearchId_t
 {
     public QueuedAISearchId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xBEB4B3A4DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xBEB4B3A4DCB0894A);
 
     public ref ulong Value
     {

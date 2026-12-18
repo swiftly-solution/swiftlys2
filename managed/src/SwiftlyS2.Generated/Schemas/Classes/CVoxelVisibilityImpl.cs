@@ -17,7 +17,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
 {
     public CVoxelVisibilityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseClusterCountOffset = new(0xDA27CA12A16788C5);
+    internal static readonly LazySchema _BaseClusterCountOffset = new(0xDA27CA12A16788C5);
 
     public ref uint BaseClusterCount
     {
@@ -26,7 +26,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<uint>(_BaseClusterCountOffset.Value);
         }
     }
-    private static readonly LazySchema _PVSBytesPerClusterOffset = new(0xDA27CA122C2340E0);
+    internal static readonly LazySchema _PVSBytesPerClusterOffset = new(0xDA27CA122C2340E0);
 
     public ref uint PVSBytesPerCluster
     {
@@ -35,7 +35,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<uint>(_PVSBytesPerClusterOffset.Value);
         }
     }
-    private static readonly LazySchema _MinBoundsOffset = new(0xDA27CA12114799FE);
+    internal static readonly LazySchema _MinBoundsOffset = new(0xDA27CA12114799FE);
 
     public ref Vector MinBounds
     {
@@ -44,7 +44,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0xDA27CA12C0B4CE60);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0xDA27CA12C0B4CE60);
 
     public ref Vector MaxBounds
     {
@@ -53,7 +53,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _GridSizeOffset = new(0xDA27CA12975208C2);
+    internal static readonly LazySchema _GridSizeOffset = new(0xDA27CA12975208C2);
 
     public ref float GridSize
     {
@@ -62,7 +62,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<float>(_GridSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyVisibilityClusterOffset = new(0xDA27CA12B43BF514);
+    internal static readonly LazySchema _SkyVisibilityClusterOffset = new(0xDA27CA12B43BF514);
 
     public ref uint SkyVisibilityCluster
     {
@@ -71,7 +71,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<uint>(_SkyVisibilityClusterOffset.Value);
         }
     }
-    private static readonly LazySchema _SunVisibilityClusterOffset = new(0xDA27CA12848C92AD);
+    internal static readonly LazySchema _SunVisibilityClusterOffset = new(0xDA27CA12848C92AD);
 
     public ref uint SunVisibilityCluster
     {
@@ -80,7 +80,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return ref _Handle.AsRef<uint>(_SunVisibilityClusterOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeBlockOffset = new(0xDA27CA12A64594EA);
+    internal static readonly LazySchema _NodeBlockOffset = new(0xDA27CA12A64594EA);
     private VoxelVisBlockOffset_tImpl? _NodeBlockInstance;
 
     public VoxelVisBlockOffset_t NodeBlock
@@ -92,7 +92,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return instance;
         }
     }
-    private static readonly LazySchema _RegionBlockOffset = new(0xDA27CA121918C67A);
+    internal static readonly LazySchema _RegionBlockOffset = new(0xDA27CA121918C67A);
     private VoxelVisBlockOffset_tImpl? _RegionBlockInstance;
 
     public VoxelVisBlockOffset_t RegionBlock
@@ -104,7 +104,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return instance;
         }
     }
-    private static readonly LazySchema _EnclosedClusterListBlockOffset = new(0xDA27CA121F5DD1A9);
+    internal static readonly LazySchema _EnclosedClusterListBlockOffset = new(0xDA27CA121F5DD1A9);
     private VoxelVisBlockOffset_tImpl? _EnclosedClusterListBlockInstance;
 
     public VoxelVisBlockOffset_t EnclosedClusterListBlock
@@ -116,7 +116,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return instance;
         }
     }
-    private static readonly LazySchema _EnclosedClustersBlockOffset = new(0xDA27CA12F75E07CE);
+    internal static readonly LazySchema _EnclosedClustersBlockOffset = new(0xDA27CA12F75E07CE);
     private VoxelVisBlockOffset_tImpl? _EnclosedClustersBlockInstance;
 
     public VoxelVisBlockOffset_t EnclosedClustersBlock
@@ -128,7 +128,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return instance;
         }
     }
-    private static readonly LazySchema _MasksBlockOffset = new(0xDA27CA121853F2AB);
+    internal static readonly LazySchema _MasksBlockOffset = new(0xDA27CA121853F2AB);
     private VoxelVisBlockOffset_tImpl? _MasksBlockInstance;
 
     public VoxelVisBlockOffset_t MasksBlock
@@ -140,7 +140,7 @@ internal partial class CVoxelVisibilityImpl : SchemaClass, CVoxelVisibility
             return instance;
         }
     }
-    private static readonly LazySchema _VisBlocksOffset = new(0xDA27CA128C69D893);
+    internal static readonly LazySchema _VisBlocksOffset = new(0xDA27CA128C69D893);
     private VoxelVisBlockOffset_tImpl? _VisBlocksInstance;
 
     public VoxelVisBlockOffset_t VisBlocks

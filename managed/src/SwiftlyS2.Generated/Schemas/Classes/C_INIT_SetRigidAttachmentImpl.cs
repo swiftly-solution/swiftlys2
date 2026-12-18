@@ -17,7 +17,7 @@ internal partial class C_INIT_SetRigidAttachmentImpl : CParticleFunctionInitiali
 {
     public C_INIT_SetRigidAttachmentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xF6F728143F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xF6F728143F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_SetRigidAttachmentImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0xF6F72814AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0xF6F72814AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -38,7 +38,7 @@ internal partial class C_INIT_SetRigidAttachmentImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xF6F72814E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xF6F72814E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -50,7 +50,7 @@ internal partial class C_INIT_SetRigidAttachmentImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0xF6F7281462418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0xF6F7281462418E6E);
 
     public ref bool LocalSpace
     {

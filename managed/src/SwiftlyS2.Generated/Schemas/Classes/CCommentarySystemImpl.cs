@@ -17,7 +17,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
 {
     public CCommentarySystemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommentaryEnabledMidGameOffset = new(0x87CBBE6A45558B4F);
+    internal static readonly LazySchema _CommentaryEnabledMidGameOffset = new(0x87CBBE6A45558B4F);
 
     public ref bool CommentaryEnabledMidGame
     {
@@ -26,7 +26,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<bool>(_CommentaryEnabledMidGameOffset.Value);
         }
     }
-    private static readonly LazySchema _NextTeleportTimeOffset = new(0x87CBBE6A92701808);
+    internal static readonly LazySchema _NextTeleportTimeOffset = new(0x87CBBE6A92701808);
     private GameTime_tImpl? _NextTeleportTimeInstance;
 
     public GameTime_t NextTeleportTime
@@ -38,7 +38,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return instance;
         }
     }
-    private static readonly LazySchema _TeleportStageOffset = new(0x87CBBE6A75C25D8B);
+    internal static readonly LazySchema _TeleportStageOffset = new(0x87CBBE6A75C25D8B);
 
     public ref int TeleportStage
     {
@@ -47,7 +47,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<int>(_TeleportStageOffset.Value);
         }
     }
-    private static readonly LazySchema _CheatStateOffset = new(0x87CBBE6AA9DE3831);
+    internal static readonly LazySchema _CheatStateOffset = new(0x87CBBE6AA9DE3831);
 
     public ref bool CheatState
     {
@@ -56,7 +56,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<bool>(_CheatStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IsFirstSpawnGroupToLoadOffset = new(0x87CBBE6A1BDE1032);
+    internal static readonly LazySchema _IsFirstSpawnGroupToLoadOffset = new(0x87CBBE6A1BDE1032);
 
     public ref bool IsFirstSpawnGroupToLoad
     {
@@ -65,7 +65,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<bool>(_IsFirstSpawnGroupToLoadOffset.Value);
         }
     }
-    private static readonly LazySchema _ModifiedConvarsOffset = new(0x87CBBE6A28C8A4E8);
+    internal static readonly LazySchema _ModifiedConvarsOffset = new(0x87CBBE6A28C8A4E8);
 
     public ref CUtlVector<modifiedconvars_t> ModifiedConvars
     {
@@ -74,7 +74,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<CUtlVector<modifiedconvars_t>>(_ModifiedConvarsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentNodeOffset = new(0x87CBBE6A5C1029D4);
+    internal static readonly LazySchema _CurrentNodeOffset = new(0x87CBBE6A5C1029D4);
 
     public ref CHandle<CPointCommentaryNode> CurrentNode
     {
@@ -83,7 +83,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_CurrentNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveCommentaryNodeOffset = new(0x87CBBE6AEA08BE3C);
+    internal static readonly LazySchema _ActiveCommentaryNodeOffset = new(0x87CBBE6AEA08BE3C);
 
     public ref CHandle<CPointCommentaryNode> ActiveCommentaryNode
     {
@@ -92,7 +92,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_ActiveCommentaryNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCommentaryNodeOffset = new(0x87CBBE6A33A2318A);
+    internal static readonly LazySchema _LastCommentaryNodeOffset = new(0x87CBBE6A33A2318A);
 
     public ref CHandle<CPointCommentaryNode> LastCommentaryNode
     {
@@ -101,7 +101,7 @@ internal partial class CCommentarySystemImpl : SchemaClass, CCommentarySystem
             return ref _Handle.AsRef<CHandle<CPointCommentaryNode>>(_LastCommentaryNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0x87CBBE6A5CCA593A);
+    internal static readonly LazySchema _NodesOffset = new(0x87CBBE6A5CCA593A);
 
     public ref CUtlVector<CHandle<CPointCommentaryNode>> Nodes
     {

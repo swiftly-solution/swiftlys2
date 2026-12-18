@@ -17,7 +17,7 @@ internal partial class WaterWheelFrictionScale_tImpl : SchemaClass, WaterWheelFr
 {
     public WaterWheelFrictionScale_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x79315E8EF2D4C09B);
+    internal static readonly LazySchema _FractionOfWheelSubmergedOffset = new(0x79315E8EF2D4C09B);
 
     public ref float FractionOfWheelSubmerged
     {
@@ -26,7 +26,7 @@ internal partial class WaterWheelFrictionScale_tImpl : SchemaClass, WaterWheelFr
             return ref _Handle.AsRef<float>(_FractionOfWheelSubmergedOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionScaleOffset = new(0x79315E8ECB7D1875);
+    internal static readonly LazySchema _FrictionScaleOffset = new(0x79315E8ECB7D1875);
 
     public ref float FrictionScale
     {

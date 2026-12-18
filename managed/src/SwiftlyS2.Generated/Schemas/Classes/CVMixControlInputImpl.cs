@@ -17,7 +17,7 @@ internal partial class CVMixControlInputImpl : CVMixInputBaseImpl, CVMixControlI
 {
     public CVMixControlInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x7EA7B155700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x7EA7B155700AB429);
 
     public ref float DefaultValue
     {

@@ -17,7 +17,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
 {
     public C_BaseGrenadeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HasWarnedAIOffset = new(0xCD6A98E052149340);
+    internal static readonly LazySchema _HasWarnedAIOffset = new(0xCD6A98E052149340);
 
     public ref bool HasWarnedAI
     {
@@ -26,7 +26,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<bool>(_HasWarnedAIOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSmokeGrenadeOffset = new(0xCD6A98E0D26F58DC);
+    internal static readonly LazySchema _IsSmokeGrenadeOffset = new(0xCD6A98E0D26F58DC);
 
     public ref bool IsSmokeGrenade
     {
@@ -35,7 +35,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<bool>(_IsSmokeGrenadeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLiveOffset = new(0xCD6A98E04DBE6B1F);
+    internal static readonly LazySchema _IsLiveOffset = new(0xCD6A98E04DBE6B1F);
 
     public ref bool IsLive
     {
@@ -44,7 +44,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<bool>(_IsLiveOffset.Value);
         }
     }
-    private static readonly LazySchema _DmgRadiusOffset = new(0xCD6A98E0B9ADFB35);
+    internal static readonly LazySchema _DmgRadiusOffset = new(0xCD6A98E0B9ADFB35);
 
     public ref float DmgRadius
     {
@@ -53,7 +53,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<float>(_DmgRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DetonateTimeOffset = new(0xCD6A98E0884102F2);
+    internal static readonly LazySchema _DetonateTimeOffset = new(0xCD6A98E0884102F2);
     private GameTime_tImpl? _DetonateTimeInstance;
 
     public GameTime_t DetonateTime
@@ -65,7 +65,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _WarnAITimeOffset = new(0xCD6A98E0FC4F4550);
+    internal static readonly LazySchema _WarnAITimeOffset = new(0xCD6A98E0FC4F4550);
 
     public ref float WarnAITime
     {
@@ -74,7 +74,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<float>(_WarnAITimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageOffset = new(0xCD6A98E0DC60E53E);
+    internal static readonly LazySchema _DamageOffset = new(0xCD6A98E0DC60E53E);
 
     public ref float Damage
     {
@@ -83,7 +83,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceSoundOffset = new(0xCD6A98E0060D1544);
+    internal static readonly LazySchema _BounceSoundOffset = new(0xCD6A98E0060D1544);
 
     public string BounceSound
     {
@@ -96,7 +96,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             Schema.SetString(_Handle, _BounceSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExplosionSoundOffset = new(0xCD6A98E0EA1C20EF);
+    internal static readonly LazySchema _ExplosionSoundOffset = new(0xCD6A98E0EA1C20EF);
 
     public string ExplosionSound
     {
@@ -109,7 +109,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             Schema.SetCUtlString(_Handle, _ExplosionSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ThrowerOffset = new(0xCD6A98E0C9CF8702);
+    internal static readonly LazySchema _ThrowerOffset = new(0xCD6A98E0C9CF8702);
 
     public ref CHandle<C_CSPlayerPawn> Thrower
     {
@@ -118,7 +118,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_ThrowerOffset.Value);
         }
     }
-    private static readonly LazySchema _NextAttackOffset = new(0xCD6A98E03DFDCDEA);
+    internal static readonly LazySchema _NextAttackOffset = new(0xCD6A98E03DFDCDEA);
     private GameTime_tImpl? _NextAttackInstance;
 
     public GameTime_t NextAttack
@@ -130,7 +130,7 @@ internal partial class C_BaseGrenadeImpl : CBaseAnimGraphImpl, C_BaseGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _OriginalThrowerOffset = new(0xCD6A98E034FD45A3);
+    internal static readonly LazySchema _OriginalThrowerOffset = new(0xCD6A98E034FD45A3);
 
     public ref CHandle<C_CSPlayerPawn> OriginalThrower
     {

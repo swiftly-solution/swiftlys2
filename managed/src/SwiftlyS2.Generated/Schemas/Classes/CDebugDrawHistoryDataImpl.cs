@@ -17,7 +17,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
 {
     public CDebugDrawHistoryDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0xC0AC823D6EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0xC0AC823D6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _EtypeOffset = new(0xC0AC823D9F0CE368);
+    internal static readonly LazySchema _EtypeOffset = new(0xC0AC823D9F0CE368);
 
     public ref ESceneViewDebugOverlaysListenerDataType_t Etype
     {
@@ -35,7 +35,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<ESceneViewDebugOverlaysListenerDataType_t>(_EtypeOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorsOffset = new(0xC0AC823D6B034803);
+    internal static readonly LazySchema _VectorsOffset = new(0xC0AC823D6B034803);
 
     public ref CUtlLeanVector<Vector4D, int> Vectors
     {
@@ -44,7 +44,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<Vector4D, int>>(_VectorsOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorsOffset = new(0xC0AC823D945C0751);
+    internal static readonly LazySchema _ColorsOffset = new(0xC0AC823D945C0751);
 
     public ref CUtlLeanVector<Color, int> Colors
     {
@@ -53,7 +53,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<Color, int>>(_ColorsOffset.Value);
         }
     }
-    private static readonly LazySchema _DimensionsOffset = new(0xC0AC823DF7AB8E50);
+    internal static readonly LazySchema _DimensionsOffset = new(0xC0AC823DF7AB8E50);
 
     public ref CUtlLeanVector<float, int> Dimensions
     {
@@ -62,7 +62,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<float, int>>(_DimensionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimesOffset = new(0xC0AC823D86A55CD5);
+    internal static readonly LazySchema _TimesOffset = new(0xC0AC823D86A55CD5);
 
     public ref CUtlLeanVector<double, int> Times
     {
@@ -71,7 +71,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<double, int>>(_TimesOffset.Value);
         }
     }
-    private static readonly LazySchema _Uint64sOffset = new(0xC0AC823D39771940);
+    internal static readonly LazySchema _Uint64sOffset = new(0xC0AC823D39771940);
 
     public ref CUtlLeanVector<ulong, int> Uint64s
     {
@@ -80,7 +80,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_Uint64sOffset.Value);
         }
     }
-    private static readonly LazySchema _BoolsOffset = new(0xC0AC823D7C3341EA);
+    internal static readonly LazySchema _BoolsOffset = new(0xC0AC823D7C3341EA);
 
     public ref CUtlLeanVector<bool, int> Bools
     {
@@ -89,7 +89,7 @@ internal partial class CDebugDrawHistoryDataImpl : SchemaClass, CDebugDrawHistor
             return ref _Handle.AsRef<CUtlLeanVector<bool, int>>(_BoolsOffset.Value);
         }
     }
-    private static readonly LazySchema _StringsOffset = new(0xC0AC823D6ED10D31);
+    internal static readonly LazySchema _StringsOffset = new(0xC0AC823D6ED10D31);
 
     public ref CUtlLeanVector<CUtlString, int> Strings
     {

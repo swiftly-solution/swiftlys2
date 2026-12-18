@@ -17,7 +17,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
 {
     public C_EnvVolumetricFogVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActiveOffset = new(0x3A1C5F1C8334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x3A1C5F1C8334208F);
 
     public ref bool Active
     {
@@ -26,7 +26,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMinsOffset = new(0x3A1C5F1CD8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0x3A1C5F1CD8201373);
 
     public ref Vector BoxMins
     {
@@ -35,7 +35,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0x3A1C5F1C817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0x3A1C5F1C817A3B31);
 
     public ref Vector BoxMaxs
     {
@@ -44,7 +44,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x3A1C5F1C61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x3A1C5F1C61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -53,7 +53,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectUseLPVsOffset = new(0x3A1C5F1CF6508E3D);
+    internal static readonly LazySchema _IndirectUseLPVsOffset = new(0x3A1C5F1CF6508E3D);
 
     public ref bool IndirectUseLPVs
     {
@@ -62,7 +62,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_IndirectUseLPVsOffset.Value);
         }
     }
-    private static readonly LazySchema _StrengthOffset = new(0x3A1C5F1C8F67AF1A);
+    internal static readonly LazySchema _StrengthOffset = new(0x3A1C5F1C8F67AF1A);
 
     public ref float Strength
     {
@@ -71,7 +71,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_StrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FalloffShapeOffset = new(0x3A1C5F1C413F21CA);
+    internal static readonly LazySchema _FalloffShapeOffset = new(0x3A1C5F1C413F21CA);
 
     public ref int FalloffShape
     {
@@ -80,7 +80,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<int>(_FalloffShapeOffset.Value);
         }
     }
-    private static readonly LazySchema _FalloffExponentOffset = new(0x3A1C5F1CE4B7D948);
+    internal static readonly LazySchema _FalloffExponentOffset = new(0x3A1C5F1CE4B7D948);
 
     public ref float FalloffExponent
     {
@@ -89,7 +89,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_FalloffExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightFogDepthOffset = new(0x3A1C5F1CE7A4BA15);
+    internal static readonly LazySchema _HeightFogDepthOffset = new(0x3A1C5F1CE7A4BA15);
 
     public ref float HeightFogDepth
     {
@@ -98,7 +98,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_HeightFogDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightFogEdgeWidthOffset = new(0x3A1C5F1C4605AE81);
+    internal static readonly LazySchema _HeightFogEdgeWidthOffset = new(0x3A1C5F1C4605AE81);
 
     public ref float HeightFogEdgeWidth
     {
@@ -107,7 +107,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_HeightFogEdgeWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectLightStrengthOffset = new(0x3A1C5F1C1CE20160);
+    internal static readonly LazySchema _IndirectLightStrengthOffset = new(0x3A1C5F1C1CE20160);
 
     public ref float IndirectLightStrength
     {
@@ -116,7 +116,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_IndirectLightStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _SunLightStrengthOffset = new(0x3A1C5F1CDE47D3A2);
+    internal static readonly LazySchema _SunLightStrengthOffset = new(0x3A1C5F1CDE47D3A2);
 
     public ref float SunLightStrength
     {
@@ -125,7 +125,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_SunLightStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseStrengthOffset = new(0x3A1C5F1C556ED5D0);
+    internal static readonly LazySchema _NoiseStrengthOffset = new(0x3A1C5F1C556ED5D0);
 
     public ref float NoiseStrength
     {
@@ -134,7 +134,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<float>(_NoiseStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0x3A1C5F1CAF2613F3);
+    internal static readonly LazySchema _TintColorOffset = new(0x3A1C5F1CAF2613F3);
 
     public ref Color TintColor
     {
@@ -143,7 +143,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideTintColorOffset = new(0x3A1C5F1CF384934B);
+    internal static readonly LazySchema _OverrideTintColorOffset = new(0x3A1C5F1CF384934B);
 
     public ref bool OverrideTintColor
     {
@@ -152,7 +152,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_OverrideTintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideIndirectLightStrengthOffset = new(0x3A1C5F1C9AA2A58C);
+    internal static readonly LazySchema _OverrideIndirectLightStrengthOffset = new(0x3A1C5F1C9AA2A58C);
 
     public ref bool OverrideIndirectLightStrength
     {
@@ -161,7 +161,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_OverrideIndirectLightStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideSunLightStrengthOffset = new(0x3A1C5F1C892B7A46);
+    internal static readonly LazySchema _OverrideSunLightStrengthOffset = new(0x3A1C5F1C892B7A46);
 
     public ref bool OverrideSunLightStrength
     {
@@ -170,7 +170,7 @@ internal partial class C_EnvVolumetricFogVolumeImpl : C_BaseEntityImpl, C_EnvVol
             return ref _Handle.AsRef<bool>(_OverrideSunLightStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideNoiseStrengthOffset = new(0x3A1C5F1C47655E8C);
+    internal static readonly LazySchema _OverrideNoiseStrengthOffset = new(0x3A1C5F1C47655E8C);
 
     public ref bool OverrideNoiseStrength
     {

@@ -17,7 +17,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
 {
     public CShatterGlassShardImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShardHandleOffset = new(0x1350BEC3018E384F);
+    internal static readonly LazySchema _ShardHandleOffset = new(0x1350BEC3018E384F);
 
     public ref uint ShardHandle
     {
@@ -26,7 +26,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<uint>(_ShardHandleOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelVerticesOffset = new(0x1350BEC349BB3ECE);
+    internal static readonly LazySchema _PanelVerticesOffset = new(0x1350BEC349BB3ECE);
 
     public ref CUtlVector<Vector2D> PanelVertices
     {
@@ -35,7 +35,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PanelVerticesOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalPanelSpaceOriginOffset = new(0x1350BEC3D2F782FE);
+    internal static readonly LazySchema _LocalPanelSpaceOriginOffset = new(0x1350BEC3D2F782FE);
 
     public ref Vector2D LocalPanelSpaceOrigin
     {
@@ -44,7 +44,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<Vector2D>(_LocalPanelSpaceOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelOffset = new(0x1350BEC3E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0x1350BEC3E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -53,7 +53,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsEntityOffset = new(0x1350BEC396EA280F);
+    internal static readonly LazySchema _PhysicsEntityOffset = new(0x1350BEC396EA280F);
 
     public ref CHandle<CShatterGlassShardPhysics> PhysicsEntity
     {
@@ -62,7 +62,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<CHandle<CShatterGlassShardPhysics>>(_PhysicsEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentPanelOffset = new(0x1350BEC3385216AF);
+    internal static readonly LazySchema _ParentPanelOffset = new(0x1350BEC3385216AF);
 
     public ref CHandle<CFuncShatterglass> ParentPanel
     {
@@ -71,7 +71,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<CHandle<CFuncShatterglass>>(_ParentPanelOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentShardOffset = new(0x1350BEC3E3717B41);
+    internal static readonly LazySchema _ParentShardOffset = new(0x1350BEC3E3717B41);
 
     public ref uint ParentShard
     {
@@ -80,7 +80,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<uint>(_ParentShardOffset.Value);
         }
     }
-    private static readonly LazySchema _ShatterStressTypeOffset = new(0x1350BEC300D3667A);
+    internal static readonly LazySchema _ShatterStressTypeOffset = new(0x1350BEC300D3667A);
 
     public ref ShatterGlassStressType ShatterStressType
     {
@@ -89,7 +89,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<ShatterGlassStressType>(_ShatterStressTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StressVelocityOffset = new(0x1350BEC3A4B62C52);
+    internal static readonly LazySchema _StressVelocityOffset = new(0x1350BEC3A4B62C52);
 
     public ref Vector StressVelocity
     {
@@ -98,7 +98,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<Vector>(_StressVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _CreatedModelOffset = new(0x1350BEC3CC206618);
+    internal static readonly LazySchema _CreatedModelOffset = new(0x1350BEC3CC206618);
 
     public ref bool CreatedModel
     {
@@ -107,7 +107,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<bool>(_CreatedModelOffset.Value);
         }
     }
-    private static readonly LazySchema _LongestEdgeOffset = new(0x1350BEC3B6906D8E);
+    internal static readonly LazySchema _LongestEdgeOffset = new(0x1350BEC3B6906D8E);
 
     public ref float LongestEdge
     {
@@ -116,7 +116,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_LongestEdgeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShortestEdgeOffset = new(0x1350BEC30012FB38);
+    internal static readonly LazySchema _ShortestEdgeOffset = new(0x1350BEC30012FB38);
 
     public ref float ShortestEdge
     {
@@ -125,7 +125,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_ShortestEdgeOffset.Value);
         }
     }
-    private static readonly LazySchema _LongestAcrossOffset = new(0x1350BEC398AEE1F6);
+    internal static readonly LazySchema _LongestAcrossOffset = new(0x1350BEC398AEE1F6);
 
     public ref float LongestAcross
     {
@@ -134,7 +134,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_LongestAcrossOffset.Value);
         }
     }
-    private static readonly LazySchema _ShortestAcrossOffset = new(0x1350BEC3A14E5348);
+    internal static readonly LazySchema _ShortestAcrossOffset = new(0x1350BEC3A14E5348);
 
     public ref float ShortestAcross
     {
@@ -143,7 +143,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_ShortestAcrossOffset.Value);
         }
     }
-    private static readonly LazySchema _SumOfAllEdgesOffset = new(0x1350BEC31E8C597C);
+    internal static readonly LazySchema _SumOfAllEdgesOffset = new(0x1350BEC31E8C597C);
 
     public ref float SumOfAllEdges
     {
@@ -152,7 +152,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_SumOfAllEdgesOffset.Value);
         }
     }
-    private static readonly LazySchema _AreaOffset = new(0x1350BEC3623D1622);
+    internal static readonly LazySchema _AreaOffset = new(0x1350BEC3623D1622);
 
     public ref float Area
     {
@@ -161,7 +161,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<float>(_AreaOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFrameEdgeOffset = new(0x1350BEC34F0A3650);
+    internal static readonly LazySchema _OnFrameEdgeOffset = new(0x1350BEC34F0A3650);
 
     public ref OnFrame OnFrameEdge
     {
@@ -170,7 +170,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<OnFrame>(_OnFrameEdgeOffset.Value);
         }
     }
-    private static readonly LazySchema _SubShardGenerationOffset = new(0x1350BEC34106ACCD);
+    internal static readonly LazySchema _SubShardGenerationOffset = new(0x1350BEC34106ACCD);
 
     public ref int SubShardGeneration
     {
@@ -179,7 +179,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<int>(_SubShardGenerationOffset.Value);
         }
     }
-    private static readonly LazySchema _AverageVertPositionOffset = new(0x1350BEC302B48078);
+    internal static readonly LazySchema _AverageVertPositionOffset = new(0x1350BEC302B48078);
 
     public ref Vector2D AverageVertPosition
     {
@@ -188,7 +188,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<Vector2D>(_AverageVertPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _AverageVertPositionIsValidOffset = new(0x1350BEC33261C872);
+    internal static readonly LazySchema _AverageVertPositionIsValidOffset = new(0x1350BEC33261C872);
 
     public ref bool AverageVertPositionIsValid
     {
@@ -197,7 +197,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<bool>(_AverageVertPositionIsValidOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelSpaceStressPositionAOffset = new(0x1350BEC34DFDAE31);
+    internal static readonly LazySchema _PanelSpaceStressPositionAOffset = new(0x1350BEC34DFDAE31);
 
     public ref Vector2D PanelSpaceStressPositionA
     {
@@ -206,7 +206,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionAOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelSpaceStressPositionBOffset = new(0x1350BEC34AFDA978);
+    internal static readonly LazySchema _PanelSpaceStressPositionBOffset = new(0x1350BEC34AFDA978);
 
     public ref Vector2D PanelSpaceStressPositionB
     {
@@ -215,7 +215,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<Vector2D>(_PanelSpaceStressPositionBOffset.Value);
         }
     }
-    private static readonly LazySchema _StressPositionAIsValidOffset = new(0x1350BEC39B0D4BAD);
+    internal static readonly LazySchema _StressPositionAIsValidOffset = new(0x1350BEC39B0D4BAD);
 
     public ref bool StressPositionAIsValid
     {
@@ -224,7 +224,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<bool>(_StressPositionAIsValidOffset.Value);
         }
     }
-    private static readonly LazySchema _StressPositionBIsValidOffset = new(0x1350BEC32AC62BB2);
+    internal static readonly LazySchema _StressPositionBIsValidOffset = new(0x1350BEC32AC62BB2);
 
     public ref bool StressPositionBIsValid
     {
@@ -233,7 +233,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<bool>(_StressPositionBIsValidOffset.Value);
         }
     }
-    private static readonly LazySchema _FlaggedForRemovalOffset = new(0x1350BEC35D1816FC);
+    internal static readonly LazySchema _FlaggedForRemovalOffset = new(0x1350BEC35D1816FC);
 
     public ref bool FlaggedForRemoval
     {
@@ -242,7 +242,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<bool>(_FlaggedForRemovalOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsEntitySpawnedAtTimeOffset = new(0x1350BEC3AA81B16F);
+    internal static readonly LazySchema _PhysicsEntitySpawnedAtTimeOffset = new(0x1350BEC3AA81B16F);
     private GameTime_tImpl? _PhysicsEntitySpawnedAtTimeInstance;
 
     public GameTime_t PhysicsEntitySpawnedAtTime
@@ -254,7 +254,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return instance;
         }
     }
-    private static readonly LazySchema _EntityHittingMeOffset = new(0x1350BEC3820AF257);
+    internal static readonly LazySchema _EntityHittingMeOffset = new(0x1350BEC3820AF257);
 
     public ref CHandle<CBaseEntity> EntityHittingMe
     {
@@ -263,7 +263,7 @@ internal partial class CShatterGlassShardImpl : SchemaClass, CShatterGlassShard
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityHittingMeOffset.Value);
         }
     }
-    private static readonly LazySchema _NeighborsOffset = new(0x1350BEC3622F1068);
+    internal static readonly LazySchema _NeighborsOffset = new(0x1350BEC3622F1068);
 
     public ref CUtlVector<uint> Neighbors
     {

@@ -17,7 +17,7 @@ internal partial class CMotionSearchNodeImpl : SchemaClass, CMotionSearchNode
 {
     public CMotionSearchNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0x7CB28AA07415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x7CB28AA07415FA72);
 
     public ref CUtlVector<PointerTo<CMotionSearchNode>> Children
     {
@@ -26,7 +26,7 @@ internal partial class CMotionSearchNodeImpl : SchemaClass, CMotionSearchNode
             return ref _Handle.AsRef<CUtlVector<PointerTo<CMotionSearchNode>>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _QuantizerOffset = new(0x7CB28AA0C7DE6374);
+    internal static readonly LazySchema _QuantizerOffset = new(0x7CB28AA0C7DE6374);
     private CVectorQuantizerImpl? _QuantizerInstance;
 
     public CVectorQuantizer Quantizer
@@ -38,7 +38,7 @@ internal partial class CMotionSearchNodeImpl : SchemaClass, CMotionSearchNode
             return instance;
         }
     }
-    private static readonly LazySchema _SampleCodesOffset = new(0x7CB28AA0D703E42F);
+    internal static readonly LazySchema _SampleCodesOffset = new(0x7CB28AA0D703E42F);
 
     public ref CUtlVector<CUtlVector<SampleCode>> SampleCodes
     {
@@ -47,7 +47,7 @@ internal partial class CMotionSearchNodeImpl : SchemaClass, CMotionSearchNode
             return ref _Handle.AsRef<CUtlVector<CUtlVector<SampleCode>>>(_SampleCodesOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleIndicesOffset = new(0x7CB28AA02EDA0064);
+    internal static readonly LazySchema _SampleIndicesOffset = new(0x7CB28AA02EDA0064);
 
     public ref CUtlVector<CUtlVector<int>> SampleIndices
     {
@@ -56,7 +56,7 @@ internal partial class CMotionSearchNodeImpl : SchemaClass, CMotionSearchNode
             return ref _Handle.AsRef<CUtlVector<CUtlVector<int>>>(_SampleIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectableSamplesOffset = new(0x7CB28AA0C1D40F34);
+    internal static readonly LazySchema _SelectableSamplesOffset = new(0x7CB28AA0C1D40F34);
 
     public ref CUtlVector<int> SelectableSamples
     {

@@ -17,7 +17,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
 {
     public CBaseClientUIEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x51A22D116154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x51A22D116154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DialogXMLNameOffset = new(0x51A22D11D13858C9);
+    internal static readonly LazySchema _DialogXMLNameOffset = new(0x51A22D11D13858C9);
 
     public string DialogXMLName
     {
@@ -39,7 +39,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             Schema.SetString(_Handle, _DialogXMLNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PanelClassNameOffset = new(0x51A22D115C958CBC);
+    internal static readonly LazySchema _PanelClassNameOffset = new(0x51A22D115C958CBC);
 
     public string PanelClassName
     {
@@ -52,7 +52,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             Schema.SetString(_Handle, _PanelClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PanelIDOffset = new(0x51A22D1107A4EF60);
+    internal static readonly LazySchema _PanelIDOffset = new(0x51A22D1107A4EF60);
 
     public string PanelID
     {
@@ -65,7 +65,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             Schema.SetString(_Handle, _PanelIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CustomOutput0Offset = new(0x51A22D119AA5C775);
+    internal static readonly LazySchema _CustomOutput0Offset = new(0x51A22D119AA5C775);
     private SchemaUntypedField? _CustomOutput0Instance;
 
     public SchemaUntypedField CustomOutput0
@@ -77,7 +77,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput1Offset = new(0x51A22D1199A5C5E2);
+    internal static readonly LazySchema _CustomOutput1Offset = new(0x51A22D1199A5C5E2);
     private SchemaUntypedField? _CustomOutput1Instance;
 
     public SchemaUntypedField CustomOutput1
@@ -89,7 +89,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput2Offset = new(0x51A22D1198A5C44F);
+    internal static readonly LazySchema _CustomOutput2Offset = new(0x51A22D1198A5C44F);
     private SchemaUntypedField? _CustomOutput2Instance;
 
     public SchemaUntypedField CustomOutput2
@@ -101,7 +101,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput3Offset = new(0x51A22D1197A5C2BC);
+    internal static readonly LazySchema _CustomOutput3Offset = new(0x51A22D1197A5C2BC);
     private SchemaUntypedField? _CustomOutput3Instance;
 
     public SchemaUntypedField CustomOutput3
@@ -113,7 +113,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput4Offset = new(0x51A22D1196A5C129);
+    internal static readonly LazySchema _CustomOutput4Offset = new(0x51A22D1196A5C129);
     private SchemaUntypedField? _CustomOutput4Instance;
 
     public SchemaUntypedField CustomOutput4
@@ -125,7 +125,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput5Offset = new(0x51A22D1195A5BF96);
+    internal static readonly LazySchema _CustomOutput5Offset = new(0x51A22D1195A5BF96);
     private SchemaUntypedField? _CustomOutput5Instance;
 
     public SchemaUntypedField CustomOutput5
@@ -137,7 +137,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput6Offset = new(0x51A22D1194A5BE03);
+    internal static readonly LazySchema _CustomOutput6Offset = new(0x51A22D1194A5BE03);
     private SchemaUntypedField? _CustomOutput6Instance;
 
     public SchemaUntypedField CustomOutput6
@@ -149,7 +149,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput7Offset = new(0x51A22D1193A5BC70);
+    internal static readonly LazySchema _CustomOutput7Offset = new(0x51A22D1193A5BC70);
     private SchemaUntypedField? _CustomOutput7Instance;
 
     public SchemaUntypedField CustomOutput7
@@ -161,7 +161,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput8Offset = new(0x51A22D11A2A5D40D);
+    internal static readonly LazySchema _CustomOutput8Offset = new(0x51A22D11A2A5D40D);
     private SchemaUntypedField? _CustomOutput8Instance;
 
     public SchemaUntypedField CustomOutput8
@@ -173,7 +173,7 @@ internal partial class CBaseClientUIEntityImpl : CBaseModelEntityImpl, CBaseClie
             return instance;
         }
     }
-    private static readonly LazySchema _CustomOutput9Offset = new(0x51A22D11A1A5D27A);
+    internal static readonly LazySchema _CustomOutput9Offset = new(0x51A22D11A1A5D27A);
     private SchemaUntypedField? _CustomOutput9Instance;
 
     public SchemaUntypedField CustomOutput9

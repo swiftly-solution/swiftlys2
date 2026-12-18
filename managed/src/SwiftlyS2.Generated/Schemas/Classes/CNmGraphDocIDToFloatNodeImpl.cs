@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDToFloatNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocIDToFloatNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0xFEE5FBC5BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xFEE5FBC5BBE0341F);
 
     public ref float DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDToFloatNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MappingsOffset = new(0xFEE5FBC5896152E2);
+    internal static readonly LazySchema _MappingsOffset = new(0xFEE5FBC5896152E2);
 
     public ref CUtlVector<CNmGraphDocIDToFloatNode__Mapping_t> Mappings
     {

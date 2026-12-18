@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
 {
     public C_OP_RemapDotProductToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputCP1Offset = new(0xDC012AAEA0CCAE3F);
+    internal static readonly LazySchema _InputCP1Offset = new(0xDC012AAEA0CCAE3F);
 
     public ref int InputCP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_InputCP1Offset.Value);
         }
     }
-    private static readonly LazySchema _InputCP2Offset = new(0xDC012AAEA1CCAFD2);
+    internal static readonly LazySchema _InputCP2Offset = new(0xDC012AAEA1CCAFD2);
 
     public ref int InputCP2
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_InputCP2Offset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0xDC012AAE50DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0xDC012AAE50DF5703);
 
     public ref int OutputCP
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutVectorFieldOffset = new(0xDC012AAEF9041E74);
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0xDC012AAEF9041E74);
 
     public ref int OutVectorField
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xDC012AAEE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xDC012AAEE88A0D0F);
     private CParticleCollectionFloatInputImpl? _InputMinInstance;
 
     public CParticleCollectionFloatInput InputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xDC012AAED6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xDC012AAED6766901);
     private CParticleCollectionFloatInputImpl? _InputMaxInstance;
 
     public CParticleCollectionFloatInput InputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xDC012AAE5F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xDC012AAE5F8D7716);
     private CParticleCollectionFloatInputImpl? _OutputMinInstance;
 
     public CParticleCollectionFloatInput OutputMin
@@ -89,7 +89,7 @@ internal partial class C_OP_RemapDotProductToCPImpl : CParticleFunctionPreEmissi
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xDC012AAE51A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xDC012AAE51A0E8C4);
     private CParticleCollectionFloatInputImpl? _OutputMaxInstance;
 
     public CParticleCollectionFloatInput OutputMax

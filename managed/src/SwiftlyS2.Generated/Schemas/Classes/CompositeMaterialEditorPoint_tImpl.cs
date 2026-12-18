@@ -17,7 +17,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
 {
     public CompositeMaterialEditorPoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelNameOffset = new(0xE9A3EC5DD7A1D881);
+    internal static readonly LazySchema _ModelNameOffset = new(0xE9A3EC5DD7A1D881);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
@@ -29,7 +29,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return instance;
         }
     }
-    private static readonly LazySchema _SequenceIndexOffset = new(0xE9A3EC5DF87A9C78);
+    internal static readonly LazySchema _SequenceIndexOffset = new(0xE9A3EC5DF87A9C78);
 
     public ref int SequenceIndex
     {
@@ -38,7 +38,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return ref _Handle.AsRef<int>(_SequenceIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0xE9A3EC5D0C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0xE9A3EC5D0C77829F);
 
     public ref float Cycle
     {
@@ -47,7 +47,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _KVModelStateChoicesOffset = new(0xE9A3EC5DBE6D8ED6);
+    internal static readonly LazySchema _KVModelStateChoicesOffset = new(0xE9A3EC5DBE6D8ED6);
     private SchemaUntypedField? _KVModelStateChoicesInstance;
 
     public SchemaUntypedField KVModelStateChoices
@@ -59,7 +59,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return instance;
         }
     }
-    private static readonly LazySchema _EnableChildModelOffset = new(0xE9A3EC5D14C4CFD9);
+    internal static readonly LazySchema _EnableChildModelOffset = new(0xE9A3EC5D14C4CFD9);
 
     public ref bool EnableChildModel
     {
@@ -68,7 +68,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return ref _Handle.AsRef<bool>(_EnableChildModelOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildModelNameOffset = new(0xE9A3EC5D268E1C19);
+    internal static readonly LazySchema _ChildModelNameOffset = new(0xE9A3EC5D268E1C19);
     private SchemaUntypedField? _ChildModelNameInstance;
 
     public SchemaUntypedField ChildModelName
@@ -80,7 +80,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return instance;
         }
     }
-    private static readonly LazySchema _CompositeMaterialAssemblyProceduresOffset = new(0xE9A3EC5D00101B5F);
+    internal static readonly LazySchema _CompositeMaterialAssemblyProceduresOffset = new(0xE9A3EC5D00101B5F);
 
     public ref CUtlVector<CompositeMaterialAssemblyProcedure_t> CompositeMaterialAssemblyProcedures
     {
@@ -89,7 +89,7 @@ internal partial class CompositeMaterialEditorPoint_tImpl : SchemaClass, Composi
             return ref _Handle.AsRef<CUtlVector<CompositeMaterialAssemblyProcedure_t>>(_CompositeMaterialAssemblyProceduresOffset.Value);
         }
     }
-    private static readonly LazySchema _CompositeMaterialsOffset = new(0xE9A3EC5D9B099A8A);
+    internal static readonly LazySchema _CompositeMaterialsOffset = new(0xE9A3EC5D9B099A8A);
 
     public ref CUtlVector<CompositeMaterial_t> CompositeMaterials
     {

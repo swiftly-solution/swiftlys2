@@ -17,7 +17,7 @@ internal partial class CNmGraphEventConditionNode__Condition_tImpl : SchemaClass
 {
     public CNmGraphEventConditionNode__Condition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventIDOffset = new(0xA3252A829D798A72);
+    internal static readonly LazySchema _EventIDOffset = new(0xA3252A829D798A72);
 
     public ref CGlobalSymbol EventID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphEventConditionNode__Condition_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTypeConditionOffset = new(0xA3252A829BED2960);
+    internal static readonly LazySchema _EventTypeConditionOffset = new(0xA3252A829BED2960);
 
     public ref NmGraphEventTypeCondition_t EventTypeCondition
     {

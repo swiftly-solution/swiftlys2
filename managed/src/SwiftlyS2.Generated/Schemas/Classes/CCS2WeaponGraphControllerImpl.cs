@@ -17,7 +17,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
 {
     public CCS2WeaponGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionOffset = new(0x8553337E7918619F);
+    internal static readonly LazySchema _ActionOffset = new(0x8553337E7918619F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Action
     {
@@ -26,7 +26,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionResetOffset = new(0x8553337E580F422E);
+    internal static readonly LazySchema _ActionResetOffset = new(0x8553337E580F422E);
 
     public ref CAnimGraph2ParamOptionalRefBool ActionReset
     {
@@ -35,7 +35,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_ActionResetOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponActionSpeedScaleOffset = new(0x8553337EC667EC52);
+    internal static readonly LazySchema _WeaponActionSpeedScaleOffset = new(0x8553337EC667EC52);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponActionSpeedScale
     {
@@ -44,7 +44,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponActionSpeedScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponCategoryOffset = new(0x8553337EE2B7A95D);
+    internal static readonly LazySchema _WeaponCategoryOffset = new(0x8553337EE2B7A95D);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponCategory
     {
@@ -53,7 +53,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponCategoryOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponTypeOffset = new(0x8553337E0C0E3309);
+    internal static readonly LazySchema _WeaponTypeOffset = new(0x8553337E0C0E3309);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponType
     {
@@ -62,7 +62,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponExtraInfoOffset = new(0x8553337EF4004D3D);
+    internal static readonly LazySchema _WeaponExtraInfoOffset = new(0x8553337EF4004D3D);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponExtraInfo
     {
@@ -71,7 +71,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponExtraInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponAmmoOffset = new(0x8553337ED1A06C75);
+    internal static readonly LazySchema _WeaponAmmoOffset = new(0x8553337ED1A06C75);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmo
     {
@@ -80,7 +80,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponAmmoMaxOffset = new(0x8553337EEE4C1969);
+    internal static readonly LazySchema _WeaponAmmoMaxOffset = new(0x8553337EEE4C1969);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmoMax
     {
@@ -89,7 +89,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponAmmoReserveOffset = new(0x8553337E000AC7BB);
+    internal static readonly LazySchema _WeaponAmmoReserveOffset = new(0x8553337E000AC7BB);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponAmmoReserve
     {
@@ -98,7 +98,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponAmmoReserveOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponIsSilencedOffset = new(0x8553337EBF4E259C);
+    internal static readonly LazySchema _WeaponIsSilencedOffset = new(0x8553337EBF4E259C);
 
     public ref CAnimGraph2ParamOptionalRefBool WeaponIsSilenced
     {
@@ -107,7 +107,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_WeaponIsSilencedOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponIronsightAmountOffset = new(0x8553337E4239F6F6);
+    internal static readonly LazySchema _WeaponIronsightAmountOffset = new(0x8553337E4239F6F6);
 
     public ref CAnimGraph2ParamOptionalRefFloat WeaponIronsightAmount
     {
@@ -116,7 +116,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_WeaponIronsightAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _IsUsingLegacyModelOffset = new(0x8553337EBA564E5D);
+    internal static readonly LazySchema _IsUsingLegacyModelOffset = new(0x8553337EBA564E5D);
 
     public ref CAnimGraph2ParamOptionalRefBool IsUsingLegacyModel
     {
@@ -125,7 +125,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_IsUsingLegacyModelOffset.Value);
         }
     }
-    private static readonly LazySchema _IdleVariationOffset = new(0x8553337ECF0EF118);
+    internal static readonly LazySchema _IdleVariationOffset = new(0x8553337ECF0EF118);
 
     public ref CAnimGraph2ParamOptionalRefFloat IdleVariation
     {
@@ -134,7 +134,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdleVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _DeployVariationOffset = new(0x8553337E95BD68D7);
+    internal static readonly LazySchema _DeployVariationOffset = new(0x8553337E95BD68D7);
 
     public ref CAnimGraph2ParamOptionalRefFloat DeployVariation
     {
@@ -143,7 +143,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_DeployVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTypeOffset = new(0x8553337E0CCFAC15);
+    internal static readonly LazySchema _AttackTypeOffset = new(0x8553337E0CCFAC15);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol AttackType
     {
@@ -152,7 +152,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_AttackTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackThrowStrengthOffset = new(0x8553337EB4387222);
+    internal static readonly LazySchema _AttackThrowStrengthOffset = new(0x8553337EB4387222);
 
     public ref CAnimGraph2ParamOptionalRefFloat AttackThrowStrength
     {
@@ -161,7 +161,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackThrowStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackVariationOffset = new(0x8553337E70A63014);
+    internal static readonly LazySchema _AttackVariationOffset = new(0x8553337E70A63014);
 
     public ref CAnimGraph2ParamOptionalRefFloat AttackVariation
     {
@@ -170,7 +170,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AttackVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _InspectVariationOffset = new(0x8553337EBDFCECA4);
+    internal static readonly LazySchema _InspectVariationOffset = new(0x8553337EBDFCECA4);
 
     public ref CAnimGraph2ParamOptionalRefFloat InspectVariation
     {
@@ -179,7 +179,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_InspectVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _InspectExtraInfoOffset = new(0x8553337EF50D283F);
+    internal static readonly LazySchema _InspectExtraInfoOffset = new(0x8553337EF50D283F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol InspectExtraInfo
     {
@@ -188,7 +188,7 @@ internal partial class CCS2WeaponGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_InspectExtraInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _ReloadStageOffset = new(0x8553337E7F8E072A);
+    internal static readonly LazySchema _ReloadStageOffset = new(0x8553337E7F8E072A);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ReloadStage
     {

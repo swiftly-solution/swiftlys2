@@ -17,7 +17,7 @@ internal partial class CSequenceUpdateNodeBaseImpl : CLeafUpdateNodeImpl, CSeque
 {
     public CSequenceUpdateNodeBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0x6FCA4DDB1AFA7387);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x6FCA4DDB1AFA7387);
 
     public ref float PlaybackSpeed
     {
@@ -26,7 +26,7 @@ internal partial class CSequenceUpdateNodeBaseImpl : CLeafUpdateNodeImpl, CSeque
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x6FCA4DDBC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x6FCA4DDBC668A4CB);
 
     public ref bool Loop
     {

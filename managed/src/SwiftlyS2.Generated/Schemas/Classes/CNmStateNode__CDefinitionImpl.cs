@@ -17,7 +17,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
 {
     public CNmStateNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0x1C1728105C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0x1C1728105C29A73C);
 
     public ref short ChildNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return ref _Handle.AsRef<short>(_ChildNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EntryEventsOffset = new(0x1C172810211A7856);
+    internal static readonly LazySchema _EntryEventsOffset = new(0x1C172810211A7856);
     private SchemaUntypedField? _EntryEventsInstance;
 
     public SchemaUntypedField EntryEvents
@@ -38,7 +38,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return instance;
         }
     }
-    private static readonly LazySchema _ExecuteEventsOffset = new(0x1C1728103BF4FF69);
+    internal static readonly LazySchema _ExecuteEventsOffset = new(0x1C1728103BF4FF69);
     private SchemaUntypedField? _ExecuteEventsInstance;
 
     public SchemaUntypedField ExecuteEvents
@@ -50,7 +50,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return instance;
         }
     }
-    private static readonly LazySchema _ExitEventsOffset = new(0x1C17281096F711C4);
+    internal static readonly LazySchema _ExitEventsOffset = new(0x1C17281096F711C4);
     private SchemaUntypedField? _ExitEventsInstance;
 
     public SchemaUntypedField ExitEvents
@@ -62,7 +62,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return instance;
         }
     }
-    private static readonly LazySchema _TimedRemainingEventsOffset = new(0x1C172810DFC9D945);
+    internal static readonly LazySchema _TimedRemainingEventsOffset = new(0x1C172810DFC9D945);
     private SchemaUntypedField? _TimedRemainingEventsInstance;
 
     public SchemaUntypedField TimedRemainingEvents
@@ -74,7 +74,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return instance;
         }
     }
-    private static readonly LazySchema _TimedElapsedEventsOffset = new(0x1C172810E054F8B9);
+    internal static readonly LazySchema _TimedElapsedEventsOffset = new(0x1C172810E054F8B9);
     private SchemaUntypedField? _TimedElapsedEventsInstance;
 
     public SchemaUntypedField TimedElapsedEvents
@@ -86,7 +86,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return instance;
         }
     }
-    private static readonly LazySchema _LayerWeightNodeIdxOffset = new(0x1C17281069611331);
+    internal static readonly LazySchema _LayerWeightNodeIdxOffset = new(0x1C17281069611331);
 
     public ref short LayerWeightNodeIdx
     {
@@ -95,7 +95,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return ref _Handle.AsRef<short>(_LayerWeightNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerRootMotionWeightNodeIdxOffset = new(0x1C17281040566E47);
+    internal static readonly LazySchema _LayerRootMotionWeightNodeIdxOffset = new(0x1C17281040566E47);
 
     public ref short LayerRootMotionWeightNodeIdx
     {
@@ -104,7 +104,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return ref _Handle.AsRef<short>(_LayerRootMotionWeightNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerBoneMaskNodeIdxOffset = new(0x1C1728101BA67627);
+    internal static readonly LazySchema _LayerBoneMaskNodeIdxOffset = new(0x1C1728101BA67627);
 
     public ref short LayerBoneMaskNodeIdx
     {
@@ -113,7 +113,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return ref _Handle.AsRef<short>(_LayerBoneMaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOffStateOffset = new(0x1C172810291F238F);
+    internal static readonly LazySchema _IsOffStateOffset = new(0x1C172810291F238F);
 
     public ref bool IsOffState
     {
@@ -122,7 +122,7 @@ internal partial class CNmStateNode__CDefinitionImpl : CNmPoseNode__CDefinitionI
             return ref _Handle.AsRef<bool>(_IsOffStateOffset.Value);
         }
     }
-    private static readonly LazySchema _UseActualElapsedTimeInStateForTimedEventsOffset = new(0x1C1728106B790DFA);
+    internal static readonly LazySchema _UseActualElapsedTimeInStateForTimedEventsOffset = new(0x1C1728106B790DFA);
 
     public ref bool UseActualElapsedTimeInStateForTimedEvents
     {

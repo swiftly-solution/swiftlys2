@@ -17,7 +17,7 @@ internal partial class CCSPlayerController_DamageServicesImpl : CPlayerControlle
 {
     public CCSPlayerController_DamageServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SendUpdateOffset = new(0xC354634BBB7D4BC2);
+    internal static readonly LazySchema _SendUpdateOffset = new(0xC354634BBB7D4BC2);
 
     public ref int SendUpdate
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerController_DamageServicesImpl : CPlayerControlle
             return ref _Handle.AsRef<int>(_SendUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageListOffset = new(0xC354634B48D4B628);
+    internal static readonly LazySchema _DamageListOffset = new(0xC354634B48D4B628);
 
     public ref CUtlVector<CDamageRecord> DamageList
     {

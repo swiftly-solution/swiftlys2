@@ -17,7 +17,7 @@ internal partial class CTransitionUpdateDataImpl : SchemaClass, CTransitionUpdat
 {
     public CTransitionUpdateDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SrcStateIndexOffset = new(0xF3F18D08D2AF559E);
+    internal static readonly LazySchema _SrcStateIndexOffset = new(0xF3F18D08D2AF559E);
 
     public ref byte SrcStateIndex
     {
@@ -26,7 +26,7 @@ internal partial class CTransitionUpdateDataImpl : SchemaClass, CTransitionUpdat
             return ref _Handle.AsRef<byte>(_SrcStateIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestStateIndexOffset = new(0xF3F18D0876246C8A);
+    internal static readonly LazySchema _DestStateIndexOffset = new(0xF3F18D0876246C8A);
 
     public ref byte DestStateIndex
     {
@@ -35,7 +35,7 @@ internal partial class CTransitionUpdateDataImpl : SchemaClass, CTransitionUpdat
             return ref _Handle.AsRef<byte>(_DestStateIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _HandshakeMaskToDisableFirstOffset = new(0xF3F18D08E58422C5);
+    internal static readonly LazySchema _HandshakeMaskToDisableFirstOffset = new(0xF3F18D08E58422C5);
     private SchemaUntypedField? _HandshakeMaskToDisableFirstInstance;
 
     public SchemaUntypedField HandshakeMaskToDisableFirst
@@ -47,7 +47,7 @@ internal partial class CTransitionUpdateDataImpl : SchemaClass, CTransitionUpdat
             return instance;
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0xF3F18D083A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xF3F18D083A7C5965);
     private SchemaUntypedField? _DisabledInstance;
 
     public SchemaUntypedField Disabled

@@ -17,7 +17,7 @@ internal partial class CStopwatchImpl : CStopwatchBaseImpl, CStopwatch
 {
     public CStopwatchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IntervalOffset = new(0x40B847F1320F7B8E);
+    internal static readonly LazySchema _IntervalOffset = new(0x40B847F1320F7B8E);
 
     public ref float Interval
     {

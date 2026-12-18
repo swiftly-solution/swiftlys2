@@ -17,7 +17,7 @@ internal partial class CDampedValueUpdateItemImpl : SchemaClass, CDampedValueUpd
 {
     public CDampedValueUpdateItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampingOffset = new(0x4B11725415440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x4B11725415440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -29,7 +29,7 @@ internal partial class CDampedValueUpdateItemImpl : SchemaClass, CDampedValueUpd
             return instance;
         }
     }
-    private static readonly LazySchema _ParamInOffset = new(0x4B117254ED40E37B);
+    internal static readonly LazySchema _ParamInOffset = new(0x4B117254ED40E37B);
     private CAnimParamHandleImpl? _ParamInInstance;
 
     public CAnimParamHandle ParamIn
@@ -41,7 +41,7 @@ internal partial class CDampedValueUpdateItemImpl : SchemaClass, CDampedValueUpd
             return instance;
         }
     }
-    private static readonly LazySchema _ParamOutOffset = new(0x4B117254AA5799A8);
+    internal static readonly LazySchema _ParamOutOffset = new(0x4B117254AA5799A8);
     private CAnimParamHandleImpl? _ParamOutInstance;
 
     public CAnimParamHandle ParamOut

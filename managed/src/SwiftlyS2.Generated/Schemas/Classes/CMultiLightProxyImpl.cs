@@ -17,7 +17,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
 {
     public CMultiLightProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightNameFilterOffset = new(0xF2B647B3071F3A26);
+    internal static readonly LazySchema _LightNameFilterOffset = new(0xF2B647B3071F3A26);
 
     public string LightNameFilter
     {
@@ -30,7 +30,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             Schema.SetString(_Handle, _LightNameFilterOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LightClassFilterOffset = new(0xF2B647B32B566D5B);
+    internal static readonly LazySchema _LightClassFilterOffset = new(0xF2B647B32B566D5B);
 
     public string LightClassFilter
     {
@@ -43,7 +43,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             Schema.SetString(_Handle, _LightClassFilterOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LightRadiusFilterOffset = new(0xF2B647B3DBC59891);
+    internal static readonly LazySchema _LightRadiusFilterOffset = new(0xF2B647B3DBC59891);
 
     public ref float LightRadiusFilter
     {
@@ -52,7 +52,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             return ref _Handle.AsRef<float>(_LightRadiusFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessDeltaOffset = new(0xF2B647B3E60D5182);
+    internal static readonly LazySchema _BrightnessDeltaOffset = new(0xF2B647B3E60D5182);
 
     public ref float BrightnessDelta
     {
@@ -61,7 +61,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             return ref _Handle.AsRef<float>(_BrightnessDeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _PerformScreenFadeOffset = new(0xF2B647B3F3DAE928);
+    internal static readonly LazySchema _PerformScreenFadeOffset = new(0xF2B647B3F3DAE928);
 
     public ref bool PerformScreenFade
     {
@@ -70,7 +70,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             return ref _Handle.AsRef<bool>(_PerformScreenFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetBrightnessMultiplierOffset = new(0xF2B647B3B84CF4BA);
+    internal static readonly LazySchema _TargetBrightnessMultiplierOffset = new(0xF2B647B3B84CF4BA);
 
     public ref float TargetBrightnessMultiplier
     {
@@ -79,7 +79,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             return ref _Handle.AsRef<float>(_TargetBrightnessMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentBrightnessMultiplierOffset = new(0xF2B647B3C03C5EEC);
+    internal static readonly LazySchema _CurrentBrightnessMultiplierOffset = new(0xF2B647B3C03C5EEC);
 
     public ref float CurrentBrightnessMultiplier
     {
@@ -88,7 +88,7 @@ internal partial class CMultiLightProxyImpl : CLogicalEntityImpl, CMultiLightPro
             return ref _Handle.AsRef<float>(_CurrentBrightnessMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _LightsOffset = new(0xF2B647B3A5ECA534);
+    internal static readonly LazySchema _LightsOffset = new(0xF2B647B3A5ECA534);
 
     public ref CUtlVector<CHandle<CLightEntity>> Lights
     {

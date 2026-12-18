@@ -17,7 +17,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
 {
     public C_OP_DistanceToTransformImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x4E442549E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4E442549E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x4E442549E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x4E442549E88A0D0F);
     private CPerParticleFloatInputImpl? _InputMinInstance;
 
     public CPerParticleFloatInput InputMin
@@ -41,7 +41,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x4E442549D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x4E442549D6766901);
     private CPerParticleFloatInputImpl? _InputMaxInstance;
 
     public CPerParticleFloatInput InputMax
@@ -53,7 +53,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x4E4425495F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x4E4425495F8D7716);
     private CPerParticleFloatInputImpl? _OutputMinInstance;
 
     public CPerParticleFloatInput OutputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x4E44254951A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x4E44254951A0E8C4);
     private CPerParticleFloatInputImpl? _OutputMaxInstance;
 
     public CPerParticleFloatInput OutputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _TransformStartOffset = new(0x4E442549D94FA7F9);
+    internal static readonly LazySchema _TransformStartOffset = new(0x4E442549D94FA7F9);
     private CParticleTransformInputImpl? _TransformStartInstance;
 
     public CParticleTransformInput TransformStart
@@ -89,7 +89,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _LOSOffset = new(0x4E4425499C25C2ED);
+    internal static readonly LazySchema _LOSOffset = new(0x4E4425499C25C2ED);
 
     public ref bool LOS
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_LOSOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x4E442549D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x4E442549D58A3195);
 
     public string CollisionGroupName
     {
@@ -111,7 +111,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x4E442549BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x4E442549BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -120,7 +120,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x4E442549543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x4E442549543C3798);
 
     public ref float MaxTraceLength
     {
@@ -129,7 +129,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LOSScaleOffset = new(0x4E442549259F6F3B);
+    internal static readonly LazySchema _LOSScaleOffset = new(0x4E442549259F6F3B);
 
     public ref float LOSScale
     {
@@ -138,7 +138,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_LOSScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x4E442549FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x4E442549FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -147,7 +147,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x4E4425493FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x4E4425493FA53B84);
 
     public ref bool ActiveRange
     {
@@ -156,7 +156,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveOffset = new(0x4E4425490FA86105);
+    internal static readonly LazySchema _AdditiveOffset = new(0x4E4425490FA86105);
 
     public ref bool Additive
     {
@@ -165,7 +165,7 @@ internal partial class C_OP_DistanceToTransformImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _ComponentScaleOffset = new(0x4E442549B17954E2);
+    internal static readonly LazySchema _ComponentScaleOffset = new(0x4E442549B17954E2);
     private CPerParticleVecInputImpl? _ComponentScaleInstance;
 
     public CPerParticleVecInput ComponentScale

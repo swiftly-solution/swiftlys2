@@ -17,7 +17,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
 {
     public CTriggerPushImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PushEntitySpaceOffset = new(0x92E0F2F21952BFD6);
+    internal static readonly LazySchema _PushEntitySpaceOffset = new(0x92E0F2F21952BFD6);
 
     public ref QAngle PushEntitySpace
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<QAngle>(_PushEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _PushDirEntitySpaceOffset = new(0x92E0F2F2A3C4D4F3);
+    internal static readonly LazySchema _PushDirEntitySpaceOffset = new(0x92E0F2F2A3C4D4F3);
 
     public ref Vector PushDirEntitySpace
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<Vector>(_PushDirEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerOnStartTouchOffset = new(0x92E0F2F2365C0A51);
+    internal static readonly LazySchema _TriggerOnStartTouchOffset = new(0x92E0F2F2365C0A51);
 
     public ref bool TriggerOnStartTouch
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<bool>(_TriggerOnStartTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _UsePathSimpleOffset = new(0x92E0F2F21BFD6EF1);
+    internal static readonly LazySchema _UsePathSimpleOffset = new(0x92E0F2F21BFD6EF1);
 
     public ref bool UsePathSimple
     {
@@ -53,7 +53,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<bool>(_UsePathSimpleOffset.Value);
         }
     }
-    private static readonly LazySchema _PathSimpleNameOffset = new(0x92E0F2F2AB7E7D7F);
+    internal static readonly LazySchema _PathSimpleNameOffset = new(0x92E0F2F2AB7E7D7F);
 
     public string PathSimpleName
     {
@@ -66,7 +66,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             Schema.SetString(_Handle, _PathSimpleNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathSimpleOffset = new(0x92E0F2F2FA868DCC);
+    internal static readonly LazySchema _PathSimpleOffset = new(0x92E0F2F2FA868DCC);
 
     public ref CHandle<CPathSimple> PathSimple
     {
@@ -75,7 +75,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<CHandle<CPathSimple>>(_PathSimpleOffset.Value);
         }
     }
-    private static readonly LazySchema _SplinePushTypeOffset = new(0x92E0F2F229A29DE0);
+    internal static readonly LazySchema _SplinePushTypeOffset = new(0x92E0F2F229A29DE0);
 
     public ref uint SplinePushType
     {
@@ -84,7 +84,7 @@ internal partial class CTriggerPushImpl : CBaseTriggerImpl, CTriggerPush
             return ref _Handle.AsRef<uint>(_SplinePushTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x92E0F2F2C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x92E0F2F2C631B7EA);
 
     public ref float Speed
     {

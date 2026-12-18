@@ -17,7 +17,7 @@ internal partial class NmContactAudioInfo_tImpl : SchemaClass, NmContactAudioInf
 {
     public NmContactAudioInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AudioActionIDOffset = new(0xBB0BC481A70F0456);
+    internal static readonly LazySchema _AudioActionIDOffset = new(0xBB0BC481A70F0456);
 
     public ref CGlobalSymbol AudioActionID
     {
@@ -26,7 +26,7 @@ internal partial class NmContactAudioInfo_tImpl : SchemaClass, NmContactAudioInf
             return ref _Handle.AsRef<CGlobalSymbol>(_AudioActionIDOffset.Value);
         }
     }
-    private static readonly LazySchema _AudioTypeIDOffset = new(0xBB0BC481E0E8F6A4);
+    internal static readonly LazySchema _AudioTypeIDOffset = new(0xBB0BC481E0E8F6A4);
 
     public ref CGlobalSymbol AudioTypeID
     {
@@ -35,7 +35,7 @@ internal partial class NmContactAudioInfo_tImpl : SchemaClass, NmContactAudioInf
             return ref _Handle.AsRef<CGlobalSymbol>(_AudioTypeIDOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundeventOverrideIDOffset = new(0xBB0BC481A8F8F339);
+    internal static readonly LazySchema _SoundeventOverrideIDOffset = new(0xBB0BC481A8F8F339);
 
     public ref CGlobalSymbol SoundeventOverrideID
     {

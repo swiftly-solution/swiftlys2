@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetOffsetNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocTargetOffsetNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsBoneSpaceOffsetOffset = new(0xF44BB17F7B33F588);
+    internal static readonly LazySchema _IsBoneSpaceOffsetOffset = new(0xF44BB17F7B33F588);
 
     public ref bool IsBoneSpaceOffset
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTargetOffsetNodeImpl : CNmGraphDocFlowNodeImpl
             return ref _Handle.AsRef<bool>(_IsBoneSpaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffsetOffset = new(0xF44BB17FD70314A4);
+    internal static readonly LazySchema _RotationOffsetOffset = new(0xF44BB17FD70314A4);
 
     public ref QAngle RotationOffset
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTargetOffsetNodeImpl : CNmGraphDocFlowNodeImpl
             return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslationOffsetOffset = new(0xF44BB17F1ABA9777);
+    internal static readonly LazySchema _TranslationOffsetOffset = new(0xF44BB17F1ABA9777);
 
     public ref Vector TranslationOffset
     {

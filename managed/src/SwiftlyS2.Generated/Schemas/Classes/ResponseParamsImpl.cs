@@ -17,7 +17,7 @@ internal partial class ResponseParamsImpl : SchemaClass, ResponseParams
 {
     public ResponseParamsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OddsOffset = new(0x5C5BE8C4E9B76DD7);
+    internal static readonly LazySchema _OddsOffset = new(0x5C5BE8C4E9B76DD7);
 
     public ref short Odds
     {
@@ -26,7 +26,7 @@ internal partial class ResponseParamsImpl : SchemaClass, ResponseParams
             return ref _Handle.AsRef<short>(_OddsOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x5C5BE8C49C677A2C);
+    internal static readonly LazySchema _FlagsOffset = new(0x5C5BE8C49C677A2C);
 
     public ref short Flags
     {
@@ -35,7 +35,7 @@ internal partial class ResponseParamsImpl : SchemaClass, ResponseParams
             return ref _Handle.AsRef<short>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowupOffset = new(0x5C5BE8C481D8C38F);
+    internal static readonly LazySchema _FollowupOffset = new(0x5C5BE8C481D8C38F);
     private ResponseFollowupImpl? _FollowupInstance;
 
     public ResponseFollowup? Followup

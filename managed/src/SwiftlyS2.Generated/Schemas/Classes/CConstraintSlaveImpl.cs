@@ -17,7 +17,7 @@ internal partial class CConstraintSlaveImpl : SchemaClass, CConstraintSlave
 {
     public CConstraintSlaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseOrientationOffset = new(0xE0E093BC46E6EA75);
+    internal static readonly LazySchema _BaseOrientationOffset = new(0xE0E093BC46E6EA75);
 
     public ref Quaternion BaseOrientation
     {
@@ -26,7 +26,7 @@ internal partial class CConstraintSlaveImpl : SchemaClass, CConstraintSlave
             return ref _Handle.AsRef<Quaternion>(_BaseOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _BasePositionOffset = new(0xE0E093BCC510D587);
+    internal static readonly LazySchema _BasePositionOffset = new(0xE0E093BCC510D587);
 
     public ref Vector BasePosition
     {
@@ -35,7 +35,7 @@ internal partial class CConstraintSlaveImpl : SchemaClass, CConstraintSlave
             return ref _Handle.AsRef<Vector>(_BasePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneHashOffset = new(0xE0E093BCD4010F03);
+    internal static readonly LazySchema _BoneHashOffset = new(0xE0E093BCD4010F03);
 
     public ref uint BoneHash
     {
@@ -44,7 +44,7 @@ internal partial class CConstraintSlaveImpl : SchemaClass, CConstraintSlave
             return ref _Handle.AsRef<uint>(_BoneHashOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xE0E093BC7B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0xE0E093BC7B81E7AB);
 
     public ref float Weight
     {
@@ -53,7 +53,7 @@ internal partial class CConstraintSlaveImpl : SchemaClass, CConstraintSlave
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xE0E093BC63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0xE0E093BC63D22D49);
 
     public string Name
     {

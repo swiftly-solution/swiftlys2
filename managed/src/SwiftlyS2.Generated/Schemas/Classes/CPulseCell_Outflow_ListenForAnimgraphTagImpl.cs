@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_ListenForAnimgraphTagImpl : CPulseCell
 {
     public CPulseCell_Outflow_ListenForAnimgraphTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnStartOffset = new(0xAD79BF78C3FE848C);
+    internal static readonly LazySchema _OnStartOffset = new(0xAD79BF78C3FE848C);
     private CPulse_ResumePointImpl? _OnStartInstance;
 
     public CPulse_ResumePoint OnStart
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Outflow_ListenForAnimgraphTagImpl : CPulseCell
             return instance;
         }
     }
-    private static readonly LazySchema _OnEndOffset = new(0xAD79BF78B88A4375);
+    internal static readonly LazySchema _OnEndOffset = new(0xAD79BF78B88A4375);
     private CPulse_ResumePointImpl? _OnEndInstance;
 
     public CPulse_ResumePoint OnEnd
@@ -41,7 +41,7 @@ internal partial class CPulseCell_Outflow_ListenForAnimgraphTagImpl : CPulseCell
             return instance;
         }
     }
-    private static readonly LazySchema _TagNameOffset = new(0xAD79BF78647DC278);
+    internal static readonly LazySchema _TagNameOffset = new(0xAD79BF78647DC278);
 
     public ref CGlobalSymbol TagName
     {

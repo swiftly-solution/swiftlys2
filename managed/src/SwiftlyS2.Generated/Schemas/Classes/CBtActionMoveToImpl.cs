@@ -17,7 +17,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
 {
     public CBtActionMoveToImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DestinationInputKeyOffset = new(0xD3E75386EA98FEAB);
+    internal static readonly LazySchema _DestinationInputKeyOffset = new(0xD3E75386EA98FEAB);
 
     public string DestinationInputKey
     {
@@ -30,7 +30,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             Schema.SetCUtlString(_Handle, _DestinationInputKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HidingSpotInputKeyOffset = new(0xD3E75386B3449D70);
+    internal static readonly LazySchema _HidingSpotInputKeyOffset = new(0xD3E75386B3449D70);
 
     public string HidingSpotInputKey
     {
@@ -43,7 +43,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             Schema.SetCUtlString(_Handle, _HidingSpotInputKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ThreatInputKeyOffset = new(0xD3E75386E8FD875B);
+    internal static readonly LazySchema _ThreatInputKeyOffset = new(0xD3E75386E8FD875B);
 
     public string ThreatInputKey
     {
@@ -56,7 +56,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             Schema.SetCUtlString(_Handle, _ThreatInputKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DestinationOffset = new(0xD3E753868964CB9F);
+    internal static readonly LazySchema _DestinationOffset = new(0xD3E753868964CB9F);
 
     public ref Vector Destination
     {
@@ -65,7 +65,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<Vector>(_DestinationOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoLookAdjustOffset = new(0xD3E75386CC24EFB6);
+    internal static readonly LazySchema _AutoLookAdjustOffset = new(0xD3E75386CC24EFB6);
 
     public ref bool AutoLookAdjust
     {
@@ -74,7 +74,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<bool>(_AutoLookAdjustOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputePathOffset = new(0xD3E75386E6332AE9);
+    internal static readonly LazySchema _ComputePathOffset = new(0xD3E75386E6332AE9);
 
     public ref bool ComputePath
     {
@@ -83,7 +83,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<bool>(_ComputePathOffset.Value);
         }
     }
-    private static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0xD3E753868B6813F3);
+    internal static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0xD3E753868B6813F3);
 
     public ref float DamagingAreasPenaltyCost
     {
@@ -92,7 +92,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset.Value);
         }
     }
-    private static readonly LazySchema _CheckApproximateCornersTimerOffset = new(0xD3E7538689360D84);
+    internal static readonly LazySchema _CheckApproximateCornersTimerOffset = new(0xD3E7538689360D84);
     private CountdownTimerImpl? _CheckApproximateCornersTimerInstance;
 
     public CountdownTimer CheckApproximateCornersTimer
@@ -104,7 +104,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return instance;
         }
     }
-    private static readonly LazySchema _CheckHighPriorityItemOffset = new(0xD3E7538619EE60B4);
+    internal static readonly LazySchema _CheckHighPriorityItemOffset = new(0xD3E7538619EE60B4);
     private CountdownTimerImpl? _CheckHighPriorityItemInstance;
 
     public CountdownTimer CheckHighPriorityItem
@@ -116,7 +116,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return instance;
         }
     }
-    private static readonly LazySchema _RepathTimerOffset = new(0xD3E753866BF3B99C);
+    internal static readonly LazySchema _RepathTimerOffset = new(0xD3E753866BF3B99C);
     private CountdownTimerImpl? _RepathTimerInstance;
 
     public CountdownTimer RepathTimer
@@ -128,7 +128,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return instance;
         }
     }
-    private static readonly LazySchema _ArrivalEpsilonOffset = new(0xD3E75386193730DE);
+    internal static readonly LazySchema _ArrivalEpsilonOffset = new(0xD3E75386193730DE);
 
     public ref float ArrivalEpsilon
     {
@@ -137,7 +137,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<float>(_ArrivalEpsilonOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalArrivalEpsilon2DOffset = new(0xD3E7538601105845);
+    internal static readonly LazySchema _AdditionalArrivalEpsilon2DOffset = new(0xD3E7538601105845);
 
     public ref float AdditionalArrivalEpsilon2D
     {
@@ -146,7 +146,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<float>(_AdditionalArrivalEpsilon2DOffset.Value);
         }
     }
-    private static readonly LazySchema _HidingSpotCheckDistanceThresholdOffset = new(0xD3E75386BA171B2E);
+    internal static readonly LazySchema _HidingSpotCheckDistanceThresholdOffset = new(0xD3E75386BA171B2E);
 
     public ref float HidingSpotCheckDistanceThreshold
     {
@@ -155,7 +155,7 @@ internal partial class CBtActionMoveToImpl : CBtNodeImpl, CBtActionMoveTo
             return ref _Handle.AsRef<float>(_HidingSpotCheckDistanceThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _NearestAreaDistanceThresholdOffset = new(0xD3E75386C5DEF260);
+    internal static readonly LazySchema _NearestAreaDistanceThresholdOffset = new(0xD3E75386C5DEF260);
 
     public ref float NearestAreaDistanceThreshold
     {

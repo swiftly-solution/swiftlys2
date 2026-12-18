@@ -17,7 +17,7 @@ internal partial class CVMixVsndInputImpl : SchemaClass, CVMixVsndInput
 {
     public CVMixVsndInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x2ED16435BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x2ED16435BBE0341F);
 
     public string DefaultValue
     {

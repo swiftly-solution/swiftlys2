@@ -17,7 +17,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
 {
     public PerTickSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartingLocalToWorldOffset = new(0x11D36C0F5B919F53);
+    internal static readonly LazySchema _StartingLocalToWorldOffset = new(0x11D36C0F5B919F53);
 
     public ref CTransform StartingLocalToWorld
     {
@@ -26,7 +26,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<CTransform>(_StartingLocalToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevLocalToWorldOffset = new(0x11D36C0F62DBBE0A);
+    internal static readonly LazySchema _PrevLocalToWorldOffset = new(0x11D36C0F62DBBE0A);
 
     public ref CTransform PrevLocalToWorld
     {
@@ -35,7 +35,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<CTransform>(_PrevLocalToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _FinalLocalToWorldOffset = new(0x11D36C0F36122EC1);
+    internal static readonly LazySchema _FinalLocalToWorldOffset = new(0x11D36C0F36122EC1);
 
     public ref CTransform FinalLocalToWorld
     {
@@ -44,7 +44,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<CTransform>(_FinalLocalToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionOffset = new(0x11D36C0F664A3F27);
+    internal static readonly LazySchema _RootMotionOffset = new(0x11D36C0F664A3F27);
     private CRootMotionImpl? _RootMotionInstance;
 
     public CRootMotion RootMotion
@@ -56,7 +56,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return instance;
         }
     }
-    private static readonly LazySchema _UpdateIDOffset = new(0x11D36C0FF208AC19);
+    internal static readonly LazySchema _UpdateIDOffset = new(0x11D36C0FF208AC19);
 
     public ref int UpdateID
     {
@@ -65,7 +65,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<int>(_UpdateIDOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTimeStepOffset = new(0x11D36C0F091381EC);
+    internal static readonly LazySchema _LastTimeStepOffset = new(0x11D36C0F091381EC);
 
     public ref float LastTimeStep
     {
@@ -74,7 +74,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<float>(_LastTimeStepOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevAnimTimeOffset = new(0x11D36C0F80A9B72A);
+    internal static readonly LazySchema _PrevAnimTimeOffset = new(0x11D36C0F80A9B72A);
 
     public ref float PrevAnimTime
     {
@@ -83,7 +83,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<float>(_PrevAnimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _NextAnimTimeOffset = new(0x11D36C0FA62CED86);
+    internal static readonly LazySchema _NextAnimTimeOffset = new(0x11D36C0FA62CED86);
 
     public ref float NextAnimTime
     {
@@ -92,7 +92,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<float>(_NextAnimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _AwakenOffset = new(0x11D36C0FD0F65996);
+    internal static readonly LazySchema _AwakenOffset = new(0x11D36C0FD0F65996);
 
     public ref bool Awaken
     {
@@ -101,7 +101,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<bool>(_AwakenOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportedOffset = new(0x11D36C0FF215321F);
+    internal static readonly LazySchema _TeleportedOffset = new(0x11D36C0FF215321F);
 
     public ref bool Teleported
     {
@@ -110,7 +110,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<bool>(_TeleportedOffset.Value);
         }
     }
-    private static readonly LazySchema _IsClientOffset = new(0x11D36C0FDA4BF30E);
+    internal static readonly LazySchema _IsClientOffset = new(0x11D36C0FDA4BF30E);
 
     public ref bool IsClient
     {
@@ -119,7 +119,7 @@ internal partial class PerTickSettings_tImpl : SchemaClass, PerTickSettings_t
             return ref _Handle.AsRef<bool>(_IsClientOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPredictedOffset = new(0x11D36C0F9154FC4B);
+    internal static readonly LazySchema _IsPredictedOffset = new(0x11D36C0F9154FC4B);
 
     public ref bool IsPredicted
     {

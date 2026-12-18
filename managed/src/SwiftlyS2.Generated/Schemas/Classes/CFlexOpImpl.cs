@@ -17,7 +17,7 @@ internal partial class CFlexOpImpl : SchemaClass, CFlexOp
 {
     public CFlexOpImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpCodeOffset = new(0xC684CC9A9850F387);
+    internal static readonly LazySchema _OpCodeOffset = new(0xC684CC9A9850F387);
 
     public ref FlexOpCode_t OpCode
     {
@@ -26,7 +26,7 @@ internal partial class CFlexOpImpl : SchemaClass, CFlexOp
             return ref _Handle.AsRef<FlexOpCode_t>(_OpCodeOffset.Value);
         }
     }
-    private static readonly LazySchema _DataOffset = new(0xC684CC9A1621C725);
+    internal static readonly LazySchema _DataOffset = new(0xC684CC9A1621C725);
 
     public ref int Data
     {

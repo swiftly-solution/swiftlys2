@@ -17,7 +17,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
 {
     public CRemapValueUpdateItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamInOffset = new(0x93C5E8D6ED40E37B);
+    internal static readonly LazySchema _ParamInOffset = new(0x93C5E8D6ED40E37B);
     private CAnimParamHandleImpl? _ParamInInstance;
 
     public CAnimParamHandle ParamIn
@@ -29,7 +29,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
             return instance;
         }
     }
-    private static readonly LazySchema _ParamOutOffset = new(0x93C5E8D6AA5799A8);
+    internal static readonly LazySchema _ParamOutOffset = new(0x93C5E8D6AA5799A8);
     private CAnimParamHandleImpl? _ParamOutInstance;
 
     public CAnimParamHandle ParamOut
@@ -41,7 +41,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
             return instance;
         }
     }
-    private static readonly LazySchema _MinInputValueOffset = new(0x93C5E8D6BDB4BC64);
+    internal static readonly LazySchema _MinInputValueOffset = new(0x93C5E8D6BDB4BC64);
 
     public ref float MinInputValue
     {
@@ -50,7 +50,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
             return ref _Handle.AsRef<float>(_MinInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxInputValueOffset = new(0x93C5E8D63EF75C2A);
+    internal static readonly LazySchema _MaxInputValueOffset = new(0x93C5E8D63EF75C2A);
 
     public ref float MaxInputValue
     {
@@ -59,7 +59,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
             return ref _Handle.AsRef<float>(_MaxInputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinOutputValueOffset = new(0x93C5E8D6F63C7011);
+    internal static readonly LazySchema _MinOutputValueOffset = new(0x93C5E8D6F63C7011);
 
     public ref float MinOutputValue
     {
@@ -68,7 +68,7 @@ internal partial class CRemapValueUpdateItemImpl : SchemaClass, CRemapValueUpdat
             return ref _Handle.AsRef<float>(_MinOutputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOutputValueOffset = new(0x93C5E8D6A91B71B3);
+    internal static readonly LazySchema _MaxOutputValueOffset = new(0x93C5E8D6A91B71B3);
 
     public ref float MaxOutputValue
     {

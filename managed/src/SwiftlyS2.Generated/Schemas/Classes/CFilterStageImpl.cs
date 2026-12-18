@@ -17,7 +17,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
 {
     public CFilterStageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterTypeOffset = new(0x38F1B4EA7E582F6F);
+    internal static readonly LazySchema _FilterTypeOffset = new(0x38F1B4EA7E582F6F);
 
     public string FilterType
     {
@@ -30,7 +30,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             Schema.SetCUtlString(_Handle, _FilterTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0x38F1B4EAD2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0x38F1B4EAD2C16DD7);
 
     public ref float Frequency
     {
@@ -39,7 +39,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _QOffset = new(0x38F1B4EA96122E3A);
+    internal static readonly LazySchema _QOffset = new(0x38F1B4EA96122E3A);
 
     public ref float Q
     {
@@ -48,7 +48,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             return ref _Handle.AsRef<float>(_QOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbGainOffset = new(0x38F1B4EA31BF2DF2);
+    internal static readonly LazySchema _FldbGainOffset = new(0x38F1B4EA31BF2DF2);
 
     public ref float FldbGain
     {
@@ -57,7 +57,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterSlopeOffset = new(0x38F1B4EA6387D992);
+    internal static readonly LazySchema _FilterSlopeOffset = new(0x38F1B4EA6387D992);
 
     public ref VMixFilterSlope_t FilterSlope
     {
@@ -66,7 +66,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             return ref _Handle.AsRef<VMixFilterSlope_t>(_FilterSlopeOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelSetOffset = new(0x38F1B4EA9B251258);
+    internal static readonly LazySchema _ChannelSetOffset = new(0x38F1B4EA9B251258);
 
     public ref VMixFilterChannelSet_t ChannelSet
     {
@@ -75,7 +75,7 @@ internal partial class CFilterStageImpl : SchemaClass, CFilterStage
             return ref _Handle.AsRef<VMixFilterChannelSet_t>(_ChannelSetOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableOffset = new(0x38F1B4EA13C00D2E);
+    internal static readonly LazySchema _EnableOffset = new(0x38F1B4EA13C00D2E);
 
     public ref bool Enable
     {

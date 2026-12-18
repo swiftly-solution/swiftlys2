@@ -17,7 +17,7 @@ internal partial class CPulseCell_LimitCountImpl : CPulseCell_BaseRequirementImp
 {
     public CPulseCell_LimitCountImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LimitCountOffset = new(0x879D9892603807FF);
+    internal static readonly LazySchema _LimitCountOffset = new(0x879D9892603807FF);
 
     public ref int LimitCount
     {

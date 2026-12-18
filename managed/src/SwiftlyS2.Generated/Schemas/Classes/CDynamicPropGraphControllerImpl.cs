@@ -17,7 +17,7 @@ internal partial class CDynamicPropGraphControllerImpl : CAnimGraphControllerBas
 {
     public CDynamicPropGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionStateOffset = new(0xFC377D0227AA6025);
+    internal static readonly LazySchema _ActionStateOffset = new(0xFC377D0227AA6025);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol ActionState
     {

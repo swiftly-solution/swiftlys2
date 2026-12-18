@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeBlend2DItemImpl : CAnimGraphDoc_Blend2D
 {
     public CAnimGraphDoc_NodeBlend2DItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xDC063D741F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xDC063D741F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_NodeBlend2DItemImpl : CAnimGraphDoc_Blend2D
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xDC063D744D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xDC063D744D8F5786);
 
     public string Name
     {

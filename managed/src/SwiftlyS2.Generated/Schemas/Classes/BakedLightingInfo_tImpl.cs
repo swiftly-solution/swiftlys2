@@ -17,7 +17,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
 {
     public BakedLightingInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightmapVersionNumberOffset = new(0x6909F4EF909450E0);
+    internal static readonly LazySchema _LightmapVersionNumberOffset = new(0x6909F4EF909450E0);
 
     public ref uint LightmapVersionNumber
     {
@@ -26,7 +26,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<uint>(_LightmapVersionNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LightmapGameVersionNumberOffset = new(0x6909F4EFC1181112);
+    internal static readonly LazySchema _LightmapGameVersionNumberOffset = new(0x6909F4EFC1181112);
 
     public ref uint LightmapGameVersionNumber
     {
@@ -35,7 +35,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<uint>(_LightmapGameVersionNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LightmapUvScaleOffset = new(0x6909F4EF36320516);
+    internal static readonly LazySchema _LightmapUvScaleOffset = new(0x6909F4EF36320516);
 
     public ref Vector2D LightmapUvScale
     {
@@ -44,7 +44,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<Vector2D>(_LightmapUvScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HasLightmapsOffset = new(0x6909F4EF86932F1E);
+    internal static readonly LazySchema _HasLightmapsOffset = new(0x6909F4EF86932F1E);
 
     public ref bool HasLightmaps
     {
@@ -53,7 +53,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<bool>(_HasLightmapsOffset.Value);
         }
     }
-    private static readonly LazySchema _BakedShadowsGamma20Offset = new(0x6909F4EF2FA903D4);
+    internal static readonly LazySchema _BakedShadowsGamma20Offset = new(0x6909F4EF2FA903D4);
 
     public ref bool BakedShadowsGamma20
     {
@@ -62,7 +62,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<bool>(_BakedShadowsGamma20Offset.Value);
         }
     }
-    private static readonly LazySchema _CompressionEnabledOffset = new(0x6909F4EF0082912E);
+    internal static readonly LazySchema _CompressionEnabledOffset = new(0x6909F4EF0082912E);
 
     public ref bool CompressionEnabled
     {
@@ -71,7 +71,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<bool>(_CompressionEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _LPVEncodingOffset = new(0x6909F4EF3369FF94);
+    internal static readonly LazySchema _LPVEncodingOffset = new(0x6909F4EF3369FF94);
 
     public ref byte LPVEncoding
     {
@@ -80,7 +80,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<byte>(_LPVEncodingOffset.Value);
         }
     }
-    private static readonly LazySchema _LightmapEncodingOffset = new(0x6909F4EF184FF5BA);
+    internal static readonly LazySchema _LightmapEncodingOffset = new(0x6909F4EF184FF5BA);
 
     public ref byte LightmapEncoding
     {
@@ -89,7 +89,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<byte>(_LightmapEncodingOffset.Value);
         }
     }
-    private static readonly LazySchema _ChartPackIterationsOffset = new(0x6909F4EF7CF370A6);
+    internal static readonly LazySchema _ChartPackIterationsOffset = new(0x6909F4EF7CF370A6);
 
     public ref byte ChartPackIterations
     {
@@ -98,7 +98,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<byte>(_ChartPackIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _VradQualityOffset = new(0x6909F4EFDFCA05D9);
+    internal static readonly LazySchema _VradQualityOffset = new(0x6909F4EFDFCA05D9);
 
     public ref byte VradQuality
     {
@@ -107,7 +107,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<byte>(_VradQualityOffset.Value);
         }
     }
-    private static readonly LazySchema _LightMapsOffset = new(0x6909F4EF6F2EFF94);
+    internal static readonly LazySchema _LightMapsOffset = new(0x6909F4EF6F2EFF94);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>> LightMaps
     {
@@ -116,7 +116,7 @@ internal partial class BakedLightingInfo_tImpl : SchemaClass, BakedLightingInfo_
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>>(_LightMapsOffset.Value);
         }
     }
-    private static readonly LazySchema _BakedShadowsOffset = new(0x6909F4EFE8C9B481);
+    internal static readonly LazySchema _BakedShadowsOffset = new(0x6909F4EFE8C9B481);
 
     public ref CUtlVector<BakedLightingInfo_t__BakedShadowAssignment_t> BakedShadows
     {

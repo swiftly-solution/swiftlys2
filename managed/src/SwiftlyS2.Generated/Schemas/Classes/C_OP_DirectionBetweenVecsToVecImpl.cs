@@ -17,7 +17,7 @@ internal partial class C_OP_DirectionBetweenVecsToVecImpl : CParticleFunctionOpe
 {
     public C_OP_DirectionBetweenVecsToVecImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x6022BA82E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x6022BA82E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_DirectionBetweenVecsToVecImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _Point1Offset = new(0x6022BA8204AD2BC0);
+    internal static readonly LazySchema _Point1Offset = new(0x6022BA8204AD2BC0);
     private CPerParticleVecInputImpl? _Point1Instance;
 
     public CPerParticleVecInput Point1
@@ -41,7 +41,7 @@ internal partial class C_OP_DirectionBetweenVecsToVecImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _Point2Offset = new(0x6022BA8207AD3079);
+    internal static readonly LazySchema _Point2Offset = new(0x6022BA8207AD3079);
     private CPerParticleVecInputImpl? _Point2Instance;
 
     public CPerParticleVecInput Point2

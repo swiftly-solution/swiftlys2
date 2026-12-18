@@ -17,7 +17,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
 {
     public DynamicVolumeDef_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceOffset = new(0x9D661554D0835C78);
+    internal static readonly LazySchema _SourceOffset = new(0x9D661554D0835C78);
 
     public ref CHandle<CBaseEntity> Source
     {
@@ -26,7 +26,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SourceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x9D661554FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x9D661554FA08A9E8);
 
     public ref CHandle<CBaseEntity> Target
     {
@@ -35,7 +35,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _HullIdxOffset = new(0x9D661554595B303D);
+    internal static readonly LazySchema _HullIdxOffset = new(0x9D661554595B303D);
 
     public ref int HullIdx
     {
@@ -44,7 +44,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<int>(_HullIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceAnchorPosOffset = new(0x9D661554E6AC3899);
+    internal static readonly LazySchema _SourceAnchorPosOffset = new(0x9D661554E6AC3899);
 
     public ref Vector SourceAnchorPos
     {
@@ -53,7 +53,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<Vector>(_SourceAnchorPosOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetAnchorPosOffset = new(0x9D6615540976AD91);
+    internal static readonly LazySchema _TargetAnchorPosOffset = new(0x9D6615540976AD91);
 
     public ref Vector TargetAnchorPos
     {
@@ -62,7 +62,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<Vector>(_TargetAnchorPosOffset.Value);
         }
     }
-    private static readonly LazySchema _AreaSrcOffset = new(0x9D661554E55D859E);
+    internal static readonly LazySchema _AreaSrcOffset = new(0x9D661554E55D859E);
 
     public ref uint AreaSrc
     {
@@ -71,7 +71,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<uint>(_AreaSrcOffset.Value);
         }
     }
-    private static readonly LazySchema _AreaDstOffset = new(0x9D66155487799313);
+    internal static readonly LazySchema _AreaDstOffset = new(0x9D66155487799313);
 
     public ref uint AreaDst
     {
@@ -80,7 +80,7 @@ internal partial class DynamicVolumeDef_tImpl : SchemaClass, DynamicVolumeDef_t
             return ref _Handle.AsRef<uint>(_AreaDstOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedOffset = new(0x9D6615544C8B6515);
+    internal static readonly LazySchema _AttachedOffset = new(0x9D6615544C8B6515);
 
     public ref bool Attached
     {

@@ -17,7 +17,7 @@ internal partial class PulseNodeDynamicOutflows_tImpl : SchemaClass, PulseNodeDy
 {
     public PulseNodeDynamicOutflows_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutflowsOffset = new(0x3F600DF58F0AFDF8);
+    internal static readonly LazySchema _OutflowsOffset = new(0x3F600DF58F0AFDF8);
 
     public ref CUtlVector<PulseNodeDynamicOutflows_t__DynamicOutflow_t> Outflows
     {

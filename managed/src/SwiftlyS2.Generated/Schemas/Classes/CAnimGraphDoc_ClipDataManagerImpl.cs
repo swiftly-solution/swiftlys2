@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ClipDataManagerImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ClipDataManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemTableOffset = new(0x1D1AD10BF56C2B3A);
+    internal static readonly LazySchema _ItemTableOffset = new(0x1D1AD10BF56C2B3A);
     private SchemaUntypedField? _ItemTableInstance;
 
     public SchemaUntypedField ItemTable

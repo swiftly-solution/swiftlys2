@@ -17,7 +17,7 @@ internal partial class CNmIDSelectorNode__CDefinitionImpl : CNmIDValueNode__CDef
 {
     public CNmIDSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionNodeIndicesOffset = new(0x23876114A144D0F);
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0x23876114A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmIDSelectorNode__CDefinitionImpl : CNmIDValueNode__CDef
             return instance;
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0x2387611FBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0x2387611FBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values
@@ -41,7 +41,7 @@ internal partial class CNmIDSelectorNode__CDefinitionImpl : CNmIDValueNode__CDef
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x2387611BBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x2387611BBE0341F);
 
     public ref CGlobalSymbol DefaultValue
     {

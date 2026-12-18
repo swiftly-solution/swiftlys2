@@ -17,7 +17,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
 {
     public CNmAimCSNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VerticalAngleNodeIdxOffset = new(0xE1CD14C20A1F17AD);
+    internal static readonly LazySchema _VerticalAngleNodeIdxOffset = new(0xE1CD14C20A1F17AD);
 
     public ref short VerticalAngleNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_VerticalAngleNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _HorizontalAngleNodeIdxOffset = new(0xE1CD14C28E2FD3DB);
+    internal static readonly LazySchema _HorizontalAngleNodeIdxOffset = new(0xE1CD14C28E2FD3DB);
 
     public ref short HorizontalAngleNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_HorizontalAngleNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponCategoryNodeIdxOffset = new(0xE1CD14C216D198E4);
+    internal static readonly LazySchema _WeaponCategoryNodeIdxOffset = new(0xE1CD14C216D198E4);
 
     public ref short WeaponCategoryNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_WeaponCategoryNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponTypeNodeIdxOffset = new(0xE1CD14C247A17C20);
+    internal static readonly LazySchema _WeaponTypeNodeIdxOffset = new(0xE1CD14C247A17C20);
 
     public ref short WeaponTypeNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_WeaponTypeNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponActionNodeIdxOffset = new(0xE1CD14C21E89B1E6);
+    internal static readonly LazySchema _WeaponActionNodeIdxOffset = new(0xE1CD14C21E89B1E6);
 
     public ref short WeaponActionNodeIdx
     {
@@ -62,7 +62,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_WeaponActionNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponDropNodeIdxOffset = new(0xE1CD14C202143DDF);
+    internal static readonly LazySchema _WeaponDropNodeIdxOffset = new(0xE1CD14C202143DDF);
 
     public ref short WeaponDropNodeIdx
     {
@@ -71,7 +71,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_WeaponDropNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsDefusingNodeIdxOffset = new(0xE1CD14C22EF39CB7);
+    internal static readonly LazySchema _IsDefusingNodeIdxOffset = new(0xE1CD14C22EF39CB7);
 
     public ref short IsDefusingNodeIdx
     {
@@ -80,7 +80,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_IsDefusingNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _CrouchWeightNodeIdxOffset = new(0xE1CD14C2F62E5CC2);
+    internal static readonly LazySchema _CrouchWeightNodeIdxOffset = new(0xE1CD14C2F62E5CC2);
 
     public ref short CrouchWeightNodeIdx
     {
@@ -89,7 +89,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_CrouchWeightNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0xE1CD14C2CB9B86F0);
+    internal static readonly LazySchema _HandIKBlendInTimeSecondsOffset = new(0xE1CD14C2CB9B86F0);
 
     public ref float HandIKBlendInTimeSeconds
     {
@@ -98,7 +98,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<float>(_HandIKBlendInTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0xE1CD14C2E3226BAE);
+    internal static readonly LazySchema _ActionBlendTimeSecondsOffset = new(0xE1CD14C2E3226BAE);
 
     public ref float ActionBlendTimeSeconds
     {
@@ -107,7 +107,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<float>(_ActionBlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0xE1CD14C27FD19463);
+    internal static readonly LazySchema _PlantingBlendTimeSecondsOffset = new(0xE1CD14C27FD19463);
 
     public ref float PlantingBlendTimeSeconds
     {
@@ -116,7 +116,7 @@ internal partial class CNmAimCSNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<float>(_PlantingBlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0xE1CD14C2C42BD597);
+    internal static readonly LazySchema _TransitionBlendTimeSecondsOffset = new(0xE1CD14C2C42BD597);
 
     public ref float TransitionBlendTimeSeconds
     {

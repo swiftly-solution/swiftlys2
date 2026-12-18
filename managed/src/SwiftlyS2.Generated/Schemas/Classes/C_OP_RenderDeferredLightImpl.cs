@@ -17,7 +17,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
 {
     public C_OP_RenderDeferredLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0x44291266A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x44291266A7A20159);
 
     public ref float RadiusScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaScaleOffset = new(0x44291266EC6D3C25);
+    internal static readonly LazySchema _AlphaScaleOffset = new(0x44291266EC6D3C25);
 
     public ref float AlphaScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_AlphaScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _Alpha2FieldOffset = new(0x44291266F60EADC1);
+    internal static readonly LazySchema _Alpha2FieldOffset = new(0x44291266F60EADC1);
     private ParticleAttributeIndex_tImpl? _Alpha2FieldInstance;
 
     public ParticleAttributeIndex_t Alpha2Field
@@ -47,7 +47,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _ColorScaleOffset = new(0x442912669F9BB8BA);
+    internal static readonly LazySchema _ColorScaleOffset = new(0x442912669F9BB8BA);
     private CParticleCollectionVecInputImpl? _ColorScaleInstance;
 
     public CParticleCollectionVecInput ColorScale
@@ -59,7 +59,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _ColorBlendTypeOffset = new(0x44291266DBC6EFCF);
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0x44291266DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseTextureOffset = new(0x4429126624A2D28F);
+    internal static readonly LazySchema _UseTextureOffset = new(0x4429126624A2D28F);
 
     public ref bool UseTexture
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<bool>(_UseTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAlphaTestWindowOffset = new(0x44291266951B0D10);
+    internal static readonly LazySchema _UseAlphaTestWindowOffset = new(0x44291266951B0D10);
 
     public ref bool UseAlphaTestWindow
     {
@@ -86,7 +86,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<bool>(_UseAlphaTestWindowOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureOffset = new(0x442912668C0A2FB6);
+    internal static readonly LazySchema _TextureOffset = new(0x442912668C0A2FB6);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Texture
     {
@@ -95,7 +95,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaTestPointFieldOffset = new(0x442912666AD21C15);
+    internal static readonly LazySchema _AlphaTestPointFieldOffset = new(0x442912666AD21C15);
     private ParticleAttributeIndex_tImpl? _AlphaTestPointFieldInstance;
 
     public ParticleAttributeIndex_t AlphaTestPointField
@@ -107,7 +107,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaTestRangeFieldOffset = new(0x442912663E3E66D4);
+    internal static readonly LazySchema _AlphaTestRangeFieldOffset = new(0x442912663E3E66D4);
     private ParticleAttributeIndex_tImpl? _AlphaTestRangeFieldInstance;
 
     public ParticleAttributeIndex_t AlphaTestRangeField
@@ -119,7 +119,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaTestSharpnessFieldOffset = new(0x44291266BCB74B82);
+    internal static readonly LazySchema _AlphaTestSharpnessFieldOffset = new(0x44291266BCB74B82);
     private ParticleAttributeIndex_tImpl? _AlphaTestSharpnessFieldInstance;
 
     public ParticleAttributeIndex_t AlphaTestSharpnessField
@@ -131,7 +131,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return instance;
         }
     }
-    private static readonly LazySchema _LightDistanceOffset = new(0x44291266FAE1FD66);
+    internal static readonly LazySchema _LightDistanceOffset = new(0x44291266FAE1FD66);
 
     public ref float LightDistance
     {
@@ -140,7 +140,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_LightDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFalloffOffset = new(0x44291266A8F25925);
+    internal static readonly LazySchema _StartFalloffOffset = new(0x44291266A8F25925);
 
     public ref float StartFalloff
     {
@@ -149,7 +149,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_StartFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceFalloffOffset = new(0x44291266A9C33036);
+    internal static readonly LazySchema _DistanceFalloffOffset = new(0x44291266A9C33036);
 
     public ref float DistanceFalloff
     {
@@ -158,7 +158,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_DistanceFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotFoVOffset = new(0x44291266D202E536);
+    internal static readonly LazySchema _SpotFoVOffset = new(0x44291266D202E536);
 
     public ref float SpotFoV
     {
@@ -167,7 +167,7 @@ internal partial class C_OP_RenderDeferredLightImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<float>(_SpotFoVOffset.Value);
         }
     }
-    private static readonly LazySchema _HSVShiftControlPointOffset = new(0x442912668848C01F);
+    internal static readonly LazySchema _HSVShiftControlPointOffset = new(0x442912668848C01F);
 
     public ref int HSVShiftControlPoint
     {

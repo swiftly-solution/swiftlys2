@@ -17,7 +17,7 @@ internal partial class CNmBodyGroupEventImpl : CNmEventImpl, CNmBodyGroupEvent
 {
     public CNmBodyGroupEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetOffset = new(0xBC3A0016FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0xBC3A0016FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
@@ -26,7 +26,7 @@ internal partial class CNmBodyGroupEventImpl : CNmEventImpl, CNmBodyGroupEvent
             return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupNameOffset = new(0xBC3A0016025FB2C7);
+    internal static readonly LazySchema _GroupNameOffset = new(0xBC3A0016025FB2C7);
 
     public string GroupName
     {
@@ -39,7 +39,7 @@ internal partial class CNmBodyGroupEventImpl : CNmEventImpl, CNmBodyGroupEvent
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChoiceNameOffset = new(0xBC3A001606409935);
+    internal static readonly LazySchema _ChoiceNameOffset = new(0xBC3A001606409935);
 
     public string ChoiceName
     {

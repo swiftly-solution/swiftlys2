@@ -17,7 +17,7 @@ internal partial class C_WeaponBaseItemImpl : C_CSWeaponBaseImpl, C_WeaponBaseIt
 {
     public C_WeaponBaseItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceInProgressOffset = new(0x4CCED8516DDA8858);
+    internal static readonly LazySchema _SequenceInProgressOffset = new(0x4CCED8516DDA8858);
 
     public ref bool SequenceInProgress
     {
@@ -26,7 +26,7 @@ internal partial class C_WeaponBaseItemImpl : C_CSWeaponBaseImpl, C_WeaponBaseIt
             return ref _Handle.AsRef<bool>(_SequenceInProgressOffset.Value);
         }
     }
-    private static readonly LazySchema _RedrawOffset = new(0x4CCED851612F4EB2);
+    internal static readonly LazySchema _RedrawOffset = new(0x4CCED851612F4EB2);
 
     public ref bool Redraw
     {

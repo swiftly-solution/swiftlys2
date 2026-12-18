@@ -17,7 +17,7 @@ internal partial class NmGraphDocPin_tImpl : SchemaClass, NmGraphDocPin_t
 {
     public NmGraphDocPin_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xA05A46B695066900);
+    internal static readonly LazySchema _IDOffset = new(0xA05A46B695066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class NmGraphDocPin_tImpl : SchemaClass, NmGraphDocPin_t
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xA05A46B64D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xA05A46B64D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class NmGraphDocPin_tImpl : SchemaClass, NmGraphDocPin_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xA05A46B60F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0xA05A46B60F04B4ED);
 
     public ref NmGraphValueType_t Type
     {
@@ -51,7 +51,7 @@ internal partial class NmGraphDocPin_tImpl : SchemaClass, NmGraphDocPin_t
             return ref _Handle.AsRef<NmGraphValueType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsDynamicPinOffset = new(0xA05A46B61C247775);
+    internal static readonly LazySchema _IsDynamicPinOffset = new(0xA05A46B61C247775);
 
     public ref bool IsDynamicPin
     {
@@ -60,7 +60,7 @@ internal partial class NmGraphDocPin_tImpl : SchemaClass, NmGraphDocPin_t
             return ref _Handle.AsRef<bool>(_IsDynamicPinOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowMultipleOutConnectionsOffset = new(0xA05A46B6CF01AE0F);
+    internal static readonly LazySchema _AllowMultipleOutConnectionsOffset = new(0xA05A46B6CF01AE0F);
 
     public ref bool AllowMultipleOutConnections
     {

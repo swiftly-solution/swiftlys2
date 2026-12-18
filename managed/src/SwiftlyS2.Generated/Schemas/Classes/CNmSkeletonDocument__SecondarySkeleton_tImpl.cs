@@ -17,7 +17,7 @@ internal partial class CNmSkeletonDocument__SecondarySkeleton_tImpl : SchemaClas
 {
     public CNmSkeletonDocument__SecondarySkeleton_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonOffset = new(0xEEFE71E77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0xEEFE71E77F030E);
 
     public string Skeleton
     {
@@ -30,7 +30,7 @@ internal partial class CNmSkeletonDocument__SecondarySkeleton_tImpl : SchemaClas
             Schema.SetCUtlString(_Handle, _SkeletonOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachToBoneIDOffset = new(0xEEFE71B2F06B3A);
+    internal static readonly LazySchema _AttachToBoneIDOffset = new(0xEEFE71B2F06B3A);
 
     public ref CGlobalSymbol AttachToBoneID
     {

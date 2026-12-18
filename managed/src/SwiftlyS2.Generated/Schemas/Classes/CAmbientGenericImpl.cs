@@ -17,7 +17,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
 {
     public CAmbientGenericImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0xD45BE96FA921CA53);
+    internal static readonly LazySchema _RadiusOffset = new(0xD45BE96FA921CA53);
 
     public ref float Radius
     {
@@ -26,7 +26,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRadiusOffset = new(0xD45BE96F89E61C15);
+    internal static readonly LazySchema _MaxRadiusOffset = new(0xD45BE96F89E61C15);
 
     public ref float MaxRadius
     {
@@ -35,7 +35,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<float>(_MaxRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundLevelOffset = new(0xD45BE96FB69D19BB);
+    internal static readonly LazySchema _SoundLevelOffset = new(0xD45BE96FB69D19BB);
 
     public ref soundlevel_t SoundLevel
     {
@@ -44,7 +44,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<soundlevel_t>(_SoundLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _DpvOffset = new(0xD45BE96FD7C5AFFD);
+    internal static readonly LazySchema _DpvOffset = new(0xD45BE96FD7C5AFFD);
     private dynpitchvol_tImpl? _DpvInstance;
 
     public dynpitchvol_t Dpv
@@ -56,7 +56,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return instance;
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0xD45BE96FC4EB465B);
+    internal static readonly LazySchema _ActiveOffset = new(0xD45BE96FC4EB465B);
 
     public ref bool Active
     {
@@ -65,7 +65,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopingOffset = new(0xD45BE96F4FEBC8C1);
+    internal static readonly LazySchema _LoopingOffset = new(0xD45BE96F4FEBC8C1);
 
     public ref bool Looping
     {
@@ -74,7 +74,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOffset = new(0xD45BE96F5FF1867C);
+    internal static readonly LazySchema _SoundOffset = new(0xD45BE96F5FF1867C);
 
     public ref CGameSoundEventName Sound
     {
@@ -83,7 +83,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceEntNameOffset = new(0xD45BE96F2FABBF97);
+    internal static readonly LazySchema _SourceEntNameOffset = new(0xD45BE96F2FABBF97);
 
     public string SourceEntName
     {
@@ -96,7 +96,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             Schema.SetString(_Handle, _SourceEntNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundSourceOffset = new(0xD45BE96FA2036C43);
+    internal static readonly LazySchema _SoundSourceOffset = new(0xD45BE96FA2036C43);
 
     public ref CHandle<CBaseEntity> SoundSource
     {
@@ -105,7 +105,7 @@ internal partial class CAmbientGenericImpl : CPointEntityImpl, CAmbientGeneric
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SoundSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundSourceEntIndexOffset = new(0xD45BE96F5C1CB026);
+    internal static readonly LazySchema _SoundSourceEntIndexOffset = new(0xD45BE96F5C1CB026);
 
     public ref uint SoundSourceEntIndex
     {

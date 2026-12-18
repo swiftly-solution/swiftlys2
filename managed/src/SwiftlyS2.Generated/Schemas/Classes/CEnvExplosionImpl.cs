@@ -17,7 +17,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
 {
     public CEnvExplosionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MagnitudeOffset = new(0x27411F012CBE4C2);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x27411F012CBE4C2);
 
     public ref int Magnitude
     {
@@ -26,7 +26,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<int>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerDamageOffset = new(0x27411F08C95143B);
+    internal static readonly LazySchema _PlayerDamageOffset = new(0x27411F08C95143B);
 
     public ref float PlayerDamage
     {
@@ -35,7 +35,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<float>(_PlayerDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOverrideOffset = new(0x27411F0CD5417B2);
+    internal static readonly LazySchema _RadiusOverrideOffset = new(0x27411F0CD5417B2);
 
     public ref int RadiusOverride
     {
@@ -44,7 +44,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<int>(_RadiusOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerRadiusOffset = new(0x27411F032121407);
+    internal static readonly LazySchema _InnerRadiusOffset = new(0x27411F032121407);
 
     public ref float InnerRadius
     {
@@ -53,7 +53,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageForceOffset = new(0x27411F0AB66D0A5);
+    internal static readonly LazySchema _DamageForceOffset = new(0x27411F0AB66D0A5);
 
     public ref float DamageForce
     {
@@ -62,7 +62,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<float>(_DamageForceOffset.Value);
         }
     }
-    private static readonly LazySchema _InflictorOffset = new(0x27411F04D7B4137);
+    internal static readonly LazySchema _InflictorOffset = new(0x27411F04D7B4137);
 
     public ref CHandle<CBaseEntity> Inflictor
     {
@@ -71,7 +71,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_InflictorOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomDamageTypeOffset = new(0x27411F0E0A58F6E);
+    internal static readonly LazySchema _CustomDamageTypeOffset = new(0x27411F0E0A58F6E);
 
     public ref DamageTypes_t CustomDamageType
     {
@@ -80,7 +80,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<DamageTypes_t>(_CustomDamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _HasCustomDamageTypeOffset = new(0x27411F0B048DF49);
+    internal static readonly LazySchema _HasCustomDamageTypeOffset = new(0x27411F0B048DF49);
 
     public ref bool HasCustomDamageType
     {
@@ -89,7 +89,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<bool>(_HasCustomDamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateDebrisOffset = new(0x27411F08F0AE362);
+    internal static readonly LazySchema _CreateDebrisOffset = new(0x27411F08F0AE362);
 
     public ref bool CreateDebris
     {
@@ -98,7 +98,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<bool>(_CreateDebrisOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomEffectNameOffset = new(0x27411F0455090C0);
+    internal static readonly LazySchema _CustomEffectNameOffset = new(0x27411F0455090C0);
 
     public string CustomEffectName
     {
@@ -111,7 +111,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             Schema.SetString(_Handle, _CustomEffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CustomSoundNameOffset = new(0x27411F0876FC976);
+    internal static readonly LazySchema _CustomSoundNameOffset = new(0x27411F0876FC976);
 
     public string CustomSoundName
     {
@@ -124,7 +124,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             Schema.SetString(_Handle, _CustomSoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SuppressParticleImpulseOffset = new(0x27411F02C7847BB);
+    internal static readonly LazySchema _SuppressParticleImpulseOffset = new(0x27411F02C7847BB);
 
     public ref bool SuppressParticleImpulse
     {
@@ -133,7 +133,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<bool>(_SuppressParticleImpulseOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassIgnoreOffset = new(0x27411F0A0290EDE);
+    internal static readonly LazySchema _ClassIgnoreOffset = new(0x27411F0A0290EDE);
 
     public ref Class_T ClassIgnore
     {
@@ -142,7 +142,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<Class_T>(_ClassIgnoreOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassIgnore2Offset = new(0x27411F00CA27D84);
+    internal static readonly LazySchema _ClassIgnore2Offset = new(0x27411F00CA27D84);
 
     public ref Class_T ClassIgnore2
     {
@@ -151,7 +151,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             return ref _Handle.AsRef<Class_T>(_ClassIgnore2Offset.Value);
         }
     }
-    private static readonly LazySchema _EntityIgnoreNameOffset = new(0x27411F0A786C06F);
+    internal static readonly LazySchema _EntityIgnoreNameOffset = new(0x27411F0A786C06F);
 
     public string EntityIgnoreName
     {
@@ -164,7 +164,7 @@ internal partial class CEnvExplosionImpl : CModelPointEntityImpl, CEnvExplosion
             Schema.SetString(_Handle, _EntityIgnoreNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityIgnoreOffset = new(0x27411F08F1E5202);
+    internal static readonly LazySchema _EntityIgnoreOffset = new(0x27411F08F1E5202);
 
     public ref CHandle<CBaseEntity> EntityIgnore
     {

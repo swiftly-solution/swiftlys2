@@ -17,7 +17,7 @@ internal partial class CNmPassthroughNode__CDefinitionImpl : CNmPoseNode__CDefin
 {
     public CNmPassthroughNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0x989A91ED5C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0x989A91ED5C29A73C);
 
     public ref short ChildNodeIdx
     {

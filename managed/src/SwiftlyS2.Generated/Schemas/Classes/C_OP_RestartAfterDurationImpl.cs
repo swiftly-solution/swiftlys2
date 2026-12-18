@@ -17,7 +17,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
 {
     public C_OP_RestartAfterDurationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationMinOffset = new(0x3F8C903A5D25DBDD);
+    internal static readonly LazySchema _DurationMinOffset = new(0x3F8C903A5D25DBDD);
 
     public ref float DurationMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_DurationMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationMaxOffset = new(0x3F8C903A671263E3);
+    internal static readonly LazySchema _DurationMaxOffset = new(0x3F8C903A671263E3);
 
     public ref float DurationMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_DurationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset = new(0x3F8C903AEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x3F8C903AEB661472);
 
     public ref int CP
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _CPFieldOffset = new(0x3F8C903A50B79876);
+    internal static readonly LazySchema _CPFieldOffset = new(0x3F8C903A50B79876);
 
     public ref int CPField
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<int>(_CPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x3F8C903AE3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x3F8C903AE3F3C965);
 
     public ref int ChildGroupID
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RestartAfterDurationImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyChildrenOffset = new(0x3F8C903AD53575B0);
+    internal static readonly LazySchema _OnlyChildrenOffset = new(0x3F8C903AD53575B0);
 
     public ref bool OnlyChildren
     {

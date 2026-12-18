@@ -17,7 +17,7 @@ internal partial class CBaseModelEntity__OnDamageLevelChangedArgs_tImpl : Schema
 {
     public CBaseModelEntity__OnDamageLevelChangedArgs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HitGroupOffset = new(0xA9864F6FB0AC5DF9);
+    internal static readonly LazySchema _HitGroupOffset = new(0xA9864F6FB0AC5DF9);
 
     public ref HitGroup_t HitGroup
     {
@@ -26,7 +26,7 @@ internal partial class CBaseModelEntity__OnDamageLevelChangedArgs_tImpl : Schema
             return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageLevelOffset = new(0xA9864F6F08DA2442);
+    internal static readonly LazySchema _DamageLevelOffset = new(0xA9864F6F08DA2442);
 
     public ref int DamageLevel
     {
@@ -35,7 +35,7 @@ internal partial class CBaseModelEntity__OnDamageLevelChangedArgs_tImpl : Schema
             return ref _Handle.AsRef<int>(_DamageLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageLevelsRemainingOffset = new(0xA9864F6F66EF701D);
+    internal static readonly LazySchema _DamageLevelsRemainingOffset = new(0xA9864F6F66EF701D);
 
     public ref int DamageLevelsRemaining
     {
@@ -44,7 +44,7 @@ internal partial class CBaseModelEntity__OnDamageLevelChangedArgs_tImpl : Schema
             return ref _Handle.AsRef<int>(_DamageLevelsRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevDamageLevelOffset = new(0xA9864F6F54282245);
+    internal static readonly LazySchema _PrevDamageLevelOffset = new(0xA9864F6F54282245);
 
     public ref int PrevDamageLevel
     {

@@ -17,7 +17,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
 {
     public CDistanceRemainingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDistanceOffset = new(0xEF12BCC898893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xEF12BCC898893360);
 
     public ref float MaxDistance
     {
@@ -26,7 +26,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinDistanceOffset = new(0xEF12BCC892BCAD06);
+    internal static readonly LazySchema _MinDistanceOffset = new(0xEF12BCC892BCAD06);
 
     public ref float MinDistance
     {
@@ -35,7 +35,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartGoalFilterDistanceOffset = new(0xEF12BCC8531B6E2B);
+    internal static readonly LazySchema _StartGoalFilterDistanceOffset = new(0xEF12BCC8531B6E2B);
 
     public ref float StartGoalFilterDistance
     {
@@ -44,7 +44,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<float>(_StartGoalFilterDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxGoalOvershootScaleOffset = new(0xEF12BCC8D2E0A335);
+    internal static readonly LazySchema _MaxGoalOvershootScaleOffset = new(0xEF12BCC8D2E0A335);
 
     public ref float MaxGoalOvershootScale
     {
@@ -53,7 +53,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<float>(_MaxGoalOvershootScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterFixedMinDistanceOffset = new(0xEF12BCC85AD937B2);
+    internal static readonly LazySchema _FilterFixedMinDistanceOffset = new(0xEF12BCC85AD937B2);
 
     public ref bool FilterFixedMinDistance
     {
@@ -62,7 +62,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<bool>(_FilterFixedMinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterGoalDistanceOffset = new(0xEF12BCC8A9641DB3);
+    internal static readonly LazySchema _FilterGoalDistanceOffset = new(0xEF12BCC8A9641DB3);
 
     public ref bool FilterGoalDistance
     {
@@ -71,7 +71,7 @@ internal partial class CDistanceRemainingMetricEvaluatorImpl : CMotionMetricEval
             return ref _Handle.AsRef<bool>(_FilterGoalDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterGoalOvershootOffset = new(0xEF12BCC89A875DD1);
+    internal static readonly LazySchema _FilterGoalOvershootOffset = new(0xEF12BCC89A875DD1);
 
     public ref bool FilterGoalOvershoot
     {

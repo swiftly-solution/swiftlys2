@@ -17,7 +17,7 @@ internal partial class CTriggerBrushImpl : CBaseModelEntityImpl, CTriggerBrush
 {
     public CTriggerBrushImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnStartTouchOffset = new(0xD9D3DFB2B4E38193);
+    internal static readonly LazySchema _OnStartTouchOffset = new(0xD9D3DFB2B4E38193);
 
     public ref CEntityIOOutput OnStartTouch
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerBrushImpl : CBaseModelEntityImpl, CTriggerBrush
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEndTouchOffset = new(0xD9D3DFB25D181B48);
+    internal static readonly LazySchema _OnEndTouchOffset = new(0xD9D3DFB25D181B48);
 
     public ref CEntityIOOutput OnEndTouch
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerBrushImpl : CBaseModelEntityImpl, CTriggerBrush
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnUseOffset = new(0xD9D3DFB2C3D50673);
+    internal static readonly LazySchema _OnUseOffset = new(0xD9D3DFB2C3D50673);
 
     public ref CEntityIOOutput OnUse
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerBrushImpl : CBaseModelEntityImpl, CTriggerBrush
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUseOffset.Value);
         }
     }
-    private static readonly LazySchema _InputFilterOffset = new(0xD9D3DFB2D5B46E3A);
+    internal static readonly LazySchema _InputFilterOffset = new(0xD9D3DFB2D5B46E3A);
 
     public ref int InputFilter
     {
@@ -53,7 +53,7 @@ internal partial class CTriggerBrushImpl : CBaseModelEntityImpl, CTriggerBrush
             return ref _Handle.AsRef<int>(_InputFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _DontMessageParentOffset = new(0xD9D3DFB2EE2AF166);
+    internal static readonly LazySchema _DontMessageParentOffset = new(0xD9D3DFB2EE2AF166);
 
     public ref int DontMessageParent
     {

@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
 {
     public CSoundOpvarSetPointEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnEnterOffset = new(0x20C7B9D2BEFE0C56);
+    internal static readonly LazySchema _OnEnterOffset = new(0x20C7B9D2BEFE0C56);
 
     public ref CEntityIOOutput OnEnter
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEnterOffset.Value);
         }
     }
-    private static readonly LazySchema _OnExitOffset = new(0x20C7B9D2DBE3B800);
+    internal static readonly LazySchema _OnExitOffset = new(0x20C7B9D2DBE3B800);
 
     public ref CEntityIOOutput OnExit
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<CEntityIOOutput>(_OnExitOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoDisableOffset = new(0x20C7B9D2EB2D561E);
+    internal static readonly LazySchema _AutoDisableOffset = new(0x20C7B9D2EB2D561E);
 
     public ref bool AutoDisable
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<bool>(_AutoDisableOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMinOffset = new(0x20C7B9D2EFD80FE4);
+    internal static readonly LazySchema _DistanceMinOffset = new(0x20C7B9D2EFD80FE4);
 
     public ref float DistanceMin
     {
@@ -53,7 +53,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_DistanceMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMaxOffset = new(0x20C7B9D2FDEBADA6);
+    internal static readonly LazySchema _DistanceMaxOffset = new(0x20C7B9D2FDEBADA6);
 
     public ref float DistanceMax
     {
@@ -62,7 +62,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_DistanceMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMapMinOffset = new(0x20C7B9D20597EACA);
+    internal static readonly LazySchema _DistanceMapMinOffset = new(0x20C7B9D20597EACA);
 
     public ref float DistanceMapMin
     {
@@ -71,7 +71,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_DistanceMapMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMapMaxOffset = new(0x20C7B9D20FAB8240);
+    internal static readonly LazySchema _DistanceMapMaxOffset = new(0x20C7B9D20FAB8240);
 
     public ref float DistanceMapMax
     {
@@ -80,7 +80,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_DistanceMapMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionRadiusOffset = new(0x20C7B9D289718616);
+    internal static readonly LazySchema _OcclusionRadiusOffset = new(0x20C7B9D289718616);
 
     public ref float OcclusionRadius
     {
@@ -89,7 +89,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_OcclusionRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionMinOffset = new(0x20C7B9D262E6EDCC);
+    internal static readonly LazySchema _OcclusionMinOffset = new(0x20C7B9D262E6EDCC);
 
     public ref float OcclusionMin
     {
@@ -98,7 +98,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_OcclusionMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionMaxOffset = new(0x20C7B9D270D37C1E);
+    internal static readonly LazySchema _OcclusionMaxOffset = new(0x20C7B9D270D37C1E);
 
     public ref float OcclusionMax
     {
@@ -107,7 +107,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_OcclusionMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ValSetOnDisableOffset = new(0x20C7B9D2B0981239);
+    internal static readonly LazySchema _ValSetOnDisableOffset = new(0x20C7B9D2B0981239);
 
     public ref float ValSetOnDisable
     {
@@ -116,7 +116,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_ValSetOnDisableOffset.Value);
         }
     }
-    private static readonly LazySchema _SetValueOnDisableOffset = new(0x20C7B9D2C65C0E77);
+    internal static readonly LazySchema _SetValueOnDisableOffset = new(0x20C7B9D2C65C0E77);
 
     public ref bool SetValueOnDisable
     {
@@ -125,7 +125,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<bool>(_SetValueOnDisableOffset.Value);
         }
     }
-    private static readonly LazySchema _ReloadingOffset = new(0x20C7B9D2214BCD0C);
+    internal static readonly LazySchema _ReloadingOffset = new(0x20C7B9D2214BCD0C);
 
     public ref bool Reloading
     {
@@ -134,7 +134,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<bool>(_ReloadingOffset.Value);
         }
     }
-    private static readonly LazySchema _SimulationModeOffset = new(0x20C7B9D2F03B8CF9);
+    internal static readonly LazySchema _SimulationModeOffset = new(0x20C7B9D2F03B8CF9);
 
     public ref int SimulationMode
     {
@@ -143,7 +143,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<int>(_SimulationModeOffset.Value);
         }
     }
-    private static readonly LazySchema _VisibilitySamplesOffset = new(0x20C7B9D26F7CDB90);
+    internal static readonly LazySchema _VisibilitySamplesOffset = new(0x20C7B9D26F7CDB90);
 
     public ref int VisibilitySamples
     {
@@ -152,7 +152,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<int>(_VisibilitySamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicProxyPointOffset = new(0x20C7B9D27E7B7DE0);
+    internal static readonly LazySchema _DynamicProxyPointOffset = new(0x20C7B9D27E7B7DE0);
 
     public ref Vector DynamicProxyPoint
     {
@@ -161,7 +161,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<Vector>(_DynamicProxyPointOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicMaximumOcclusionOffset = new(0x20C7B9D22C356E6F);
+    internal static readonly LazySchema _DynamicMaximumOcclusionOffset = new(0x20C7B9D22C356E6F);
 
     public ref float DynamicMaximumOcclusion
     {
@@ -170,7 +170,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_DynamicMaximumOcclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicEntityOffset = new(0x20C7B9D235753447);
+    internal static readonly LazySchema _DynamicEntityOffset = new(0x20C7B9D235753447);
 
     public ref CHandle<CEntityInstance> DynamicEntity
     {
@@ -179,7 +179,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_DynamicEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicEntityNameOffset = new(0x20C7B9D28FB78B06);
+    internal static readonly LazySchema _DynamicEntityNameOffset = new(0x20C7B9D28FB78B06);
 
     public string DynamicEntityName
     {
@@ -192,7 +192,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             Schema.SetString(_Handle, _DynamicEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathingDistanceNormFactorOffset = new(0x20C7B9D25735CE5A);
+    internal static readonly LazySchema _PathingDistanceNormFactorOffset = new(0x20C7B9D25735CE5A);
 
     public ref float PathingDistanceNormFactor
     {
@@ -201,7 +201,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<float>(_PathingDistanceNormFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingSourcePosOffset = new(0x20C7B9D209C40953);
+    internal static readonly LazySchema _PathingSourcePosOffset = new(0x20C7B9D209C40953);
 
     public ref Vector PathingSourcePos
     {
@@ -210,7 +210,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<Vector>(_PathingSourcePosOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingListenerPosOffset = new(0x20C7B9D271BDE848);
+    internal static readonly LazySchema _PathingListenerPosOffset = new(0x20C7B9D271BDE848);
 
     public ref Vector PathingListenerPos
     {
@@ -219,7 +219,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<Vector>(_PathingListenerPosOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingDirectionOffset = new(0x20C7B9D2CFA4D6D3);
+    internal static readonly LazySchema _PathingDirectionOffset = new(0x20C7B9D2CFA4D6D3);
 
     public ref Vector PathingDirection
     {
@@ -228,7 +228,7 @@ internal partial class CSoundOpvarSetPointEntityImpl : CSoundOpvarSetPointBaseIm
             return ref _Handle.AsRef<Vector>(_PathingDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingSourceIndexOffset = new(0x20C7B9D2830DE611);
+    internal static readonly LazySchema _PathingSourceIndexOffset = new(0x20C7B9D2830DE611);
 
     public ref int PathingSourceIndex
     {

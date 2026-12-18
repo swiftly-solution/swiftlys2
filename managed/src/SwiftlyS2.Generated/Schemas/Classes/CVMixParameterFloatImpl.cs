@@ -17,7 +17,7 @@ internal partial class CVMixParameterFloatImpl : SchemaClass, CVMixParameterFloa
 {
     public CVMixParameterFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x500C8315F836806A);
+    internal static readonly LazySchema _OffsetOffset = new(0x500C8315F836806A);
     private CVMixDataOffsetImpl? _OffsetInstance;
 
     public CVMixDataOffset Offset

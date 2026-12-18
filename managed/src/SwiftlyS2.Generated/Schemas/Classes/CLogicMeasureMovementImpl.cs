@@ -17,7 +17,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
 {
     public CLogicMeasureMovementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrMeasureTargetOffset = new(0x11EA274585646A89);
+    internal static readonly LazySchema _StrMeasureTargetOffset = new(0x11EA274585646A89);
 
     public string StrMeasureTarget
     {
@@ -30,7 +30,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             Schema.SetString(_Handle, _StrMeasureTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrMeasureReferenceOffset = new(0x11EA2745CF4AF1BD);
+    internal static readonly LazySchema _StrMeasureReferenceOffset = new(0x11EA2745CF4AF1BD);
 
     public string StrMeasureReference
     {
@@ -43,7 +43,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             Schema.SetString(_Handle, _StrMeasureReferenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrTargetReferenceOffset = new(0x11EA27453E928D56);
+    internal static readonly LazySchema _StrTargetReferenceOffset = new(0x11EA27453E928D56);
 
     public string StrTargetReference
     {
@@ -56,7 +56,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             Schema.SetString(_Handle, _StrTargetReferenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MeasureTargetOffset = new(0x11EA2745F81BC1A8);
+    internal static readonly LazySchema _MeasureTargetOffset = new(0x11EA2745F81BC1A8);
 
     public ref CHandle<CBaseEntity> MeasureTarget
     {
@@ -65,7 +65,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _MeasureReferenceOffset = new(0x11EA274567F65D7A);
+    internal static readonly LazySchema _MeasureReferenceOffset = new(0x11EA274567F65D7A);
 
     public ref CHandle<CBaseEntity> MeasureReference
     {
@@ -74,7 +74,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_MeasureReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x11EA2745CE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x11EA2745CE35901A);
 
     public ref CHandle<CBaseEntity> Target
     {
@@ -83,7 +83,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetReferenceOffset = new(0x11EA2745EB33504F);
+    internal static readonly LazySchema _TargetReferenceOffset = new(0x11EA2745EB33504F);
 
     public ref CHandle<CBaseEntity> TargetReference
     {
@@ -92,7 +92,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x11EA2745B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x11EA2745B731A42F);
 
     public ref float Scale
     {
@@ -101,7 +101,7 @@ internal partial class CLogicMeasureMovementImpl : CLogicalEntityImpl, CLogicMea
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MeasureTypeOffset = new(0x11EA274593190C1B);
+    internal static readonly LazySchema _MeasureTypeOffset = new(0x11EA274593190C1B);
 
     public ref int MeasureType
     {

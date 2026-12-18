@@ -17,7 +17,7 @@ internal partial class INavObstacleImpl : SchemaClass, INavObstacle
 {
     public INavObstacleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0xD6337050037544C4);
+    internal static readonly LazySchema _IdOffset = new(0xD6337050037544C4);
 
     public ref ulong Id
     {

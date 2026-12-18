@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlayVOLine__CursorState_tImpl : Schema
 {
     public CPulseCell_Outflow_PlayVOLine__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneInstanceOffset = new(0x9C2DCC0EC967C210);
+    internal static readonly LazySchema _SceneInstanceOffset = new(0x9C2DCC0EC967C210);
 
     public ref CHandle<CBaseEntity> SceneInstance
     {

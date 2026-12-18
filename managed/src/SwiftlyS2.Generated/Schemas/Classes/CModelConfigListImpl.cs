@@ -17,7 +17,7 @@ internal partial class CModelConfigListImpl : SchemaClass, CModelConfigList
 {
     public CModelConfigListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HideMaterialGroupInToolsOffset = new(0x5291D8D9214E9E53);
+    internal static readonly LazySchema _HideMaterialGroupInToolsOffset = new(0x5291D8D9214E9E53);
 
     public ref bool HideMaterialGroupInTools
     {
@@ -26,7 +26,7 @@ internal partial class CModelConfigListImpl : SchemaClass, CModelConfigList
             return ref _Handle.AsRef<bool>(_HideMaterialGroupInToolsOffset.Value);
         }
     }
-    private static readonly LazySchema _HideRenderColorInToolsOffset = new(0x5291D8D9C25B2716);
+    internal static readonly LazySchema _HideRenderColorInToolsOffset = new(0x5291D8D9C25B2716);
 
     public ref bool HideRenderColorInTools
     {
@@ -35,7 +35,7 @@ internal partial class CModelConfigListImpl : SchemaClass, CModelConfigList
             return ref _Handle.AsRef<bool>(_HideRenderColorInToolsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConfigsOffset = new(0x5291D8D906111EDC);
+    internal static readonly LazySchema _ConfigsOffset = new(0x5291D8D906111EDC);
 
     public ref CUtlVector<PointerTo<CModelConfig>> Configs
     {

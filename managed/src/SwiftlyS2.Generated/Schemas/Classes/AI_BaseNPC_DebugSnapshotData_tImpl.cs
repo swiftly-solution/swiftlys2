@@ -17,7 +17,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
 {
     public AI_BaseNPC_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Npc_stateOffset = new(0x92164B5757DA063E);
+    internal static readonly LazySchema _Npc_stateOffset = new(0x92164B5757DA063E);
 
     public ref CGlobalSymbol Npc_state
     {
@@ -26,7 +26,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return ref _Handle.AsRef<CGlobalSymbol>(_Npc_stateOffset.Value);
         }
     }
-    private static readonly LazySchema _Current_enemyOffset = new(0x92164B573B77EA5D);
+    internal static readonly LazySchema _Current_enemyOffset = new(0x92164B573B77EA5D);
 
     public ref CHandle<C_BaseEntity> Current_enemy
     {
@@ -35,7 +35,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_Current_enemyOffset.Value);
         }
     }
-    private static readonly LazySchema _S_current_scheduleOffset = new(0x92164B577C36272C);
+    internal static readonly LazySchema _S_current_scheduleOffset = new(0x92164B577C36272C);
 
     public string S_current_schedule
     {
@@ -48,7 +48,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             Schema.SetCUtlString(_Handle, _S_current_scheduleOffset.Value, value);
         }
     }
-    private static readonly LazySchema _S_current_taskOffset = new(0x92164B573CBAABCC);
+    internal static readonly LazySchema _S_current_taskOffset = new(0x92164B573CBAABCC);
 
     public ref CGlobalSymbol S_current_task
     {
@@ -57,7 +57,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return ref _Handle.AsRef<CGlobalSymbol>(_S_current_taskOffset.Value);
         }
     }
-    private static readonly LazySchema _S_prev_scheduleOffset = new(0x92164B574799DD26);
+    internal static readonly LazySchema _S_prev_scheduleOffset = new(0x92164B574799DD26);
 
     public string S_prev_schedule
     {
@@ -70,7 +70,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             Schema.SetCUtlString(_Handle, _S_prev_scheduleOffset.Value, value);
         }
     }
-    private static readonly LazySchema _S_npc_current_movementOffset = new(0x92164B5740D0BBF4);
+    internal static readonly LazySchema _S_npc_current_movementOffset = new(0x92164B5740D0BBF4);
 
     public string S_npc_current_movement
     {
@@ -83,7 +83,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             Schema.SetCUtlString(_Handle, _S_npc_current_movementOffset.Value, value);
         }
     }
-    private static readonly LazySchema _S_last_task_end_locationOffset = new(0x92164B57CD46DB23);
+    internal static readonly LazySchema _S_last_task_end_locationOffset = new(0x92164B57CD46DB23);
 
     public string S_last_task_end_location
     {
@@ -96,7 +96,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             Schema.SetCUtlString(_Handle, _S_last_task_end_locationOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConditionsOffset = new(0x92164B5780E0D0B7);
+    internal static readonly LazySchema _ConditionsOffset = new(0x92164B5780E0D0B7);
 
     public ref CUtlVector<CGlobalSymbol> Conditions
     {
@@ -105,7 +105,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ConditionsOffset.Value);
         }
     }
-    private static readonly LazySchema _Anim_eventsOffset = new(0x92164B5772C71F2C);
+    internal static readonly LazySchema _Anim_eventsOffset = new(0x92164B5772C71F2C);
 
     public ref CUtlVector<CGlobalSymbol> Anim_events
     {
@@ -114,7 +114,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_Anim_eventsOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimgraphOffset = new(0x92164B57BA9B5054);
+    internal static readonly LazySchema _AnimgraphOffset = new(0x92164B57BA9B5054);
     private AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl? _AnimgraphInstance;
 
     public AI_BaseNPCAnimGraph_DebugSnapshotData_t Animgraph
@@ -126,7 +126,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return instance;
         }
     }
-    private static readonly LazySchema _NavigatorOffset = new(0x92164B5702BB9C3E);
+    internal static readonly LazySchema _NavigatorOffset = new(0x92164B5702BB9C3E);
     private AI_Navigator_DebugSnapshotData_tImpl? _NavigatorInstance;
 
     public AI_Navigator_DebugSnapshotData_t Navigator
@@ -138,7 +138,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return instance;
         }
     }
-    private static readonly LazySchema _MotorServicesOffset = new(0x92164B573FC09BDE);
+    internal static readonly LazySchema _MotorServicesOffset = new(0x92164B573FC09BDE);
     private AI_MotorServices_DebugSnapshotData_tImpl? _MotorServicesInstance;
 
     public AI_MotorServices_DebugSnapshotData_t MotorServices
@@ -150,7 +150,7 @@ internal partial class AI_BaseNPC_DebugSnapshotData_tImpl : DebugSnapshotBaseStr
             return instance;
         }
     }
-    private static readonly LazySchema _FacingServicesOffset = new(0x92164B57F3306973);
+    internal static readonly LazySchema _FacingServicesOffset = new(0x92164B57F3306973);
     private AI_FacingServices_DebugSnapshotData_tImpl? _FacingServicesInstance;
 
     public AI_FacingServices_DebugSnapshotData_t FacingServices

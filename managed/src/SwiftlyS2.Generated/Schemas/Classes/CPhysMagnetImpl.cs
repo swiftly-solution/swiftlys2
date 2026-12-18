@@ -17,7 +17,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
 {
     public CPhysMagnetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnMagnetAttachOffset = new(0x5772891055B6907B);
+    internal static readonly LazySchema _OnMagnetAttachOffset = new(0x5772891055B6907B);
 
     public ref CEntityIOOutput OnMagnetAttach
     {
@@ -26,7 +26,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMagnetAttachOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMagnetDetachOffset = new(0x57728910FA716045);
+    internal static readonly LazySchema _OnMagnetDetachOffset = new(0x57728910FA716045);
 
     public ref CEntityIOOutput OnMagnetDetach
     {
@@ -35,7 +35,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMagnetDetachOffset.Value);
         }
     }
-    private static readonly LazySchema _MassScaleOffset = new(0x5772891001B9E905);
+    internal static readonly LazySchema _MassScaleOffset = new(0x5772891001B9E905);
 
     public ref float MassScale
     {
@@ -44,7 +44,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<float>(_MassScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceLimitOffset = new(0x57728910BA45B8F7);
+    internal static readonly LazySchema _ForceLimitOffset = new(0x57728910BA45B8F7);
 
     public ref float ForceLimit
     {
@@ -53,7 +53,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<float>(_ForceLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _TorqueLimitOffset = new(0x577289106D51FE3E);
+    internal static readonly LazySchema _TorqueLimitOffset = new(0x577289106D51FE3E);
 
     public ref float TorqueLimit
     {
@@ -62,7 +62,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<float>(_TorqueLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnettedEntitiesOffset = new(0x57728910E39284F3);
+    internal static readonly LazySchema _MagnettedEntitiesOffset = new(0x57728910E39284F3);
 
     public ref CUtlVector<magnetted_objects_t> MagnettedEntities
     {
@@ -71,7 +71,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<CUtlVector<magnetted_objects_t>>(_MagnettedEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x577289108334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x577289108334208F);
 
     public ref bool Active
     {
@@ -80,7 +80,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _HasHitSomethingOffset = new(0x577289109E7903E0);
+    internal static readonly LazySchema _HasHitSomethingOffset = new(0x577289109E7903E0);
 
     public ref bool HasHitSomething
     {
@@ -89,7 +89,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<bool>(_HasHitSomethingOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalMassOffset = new(0x57728910A3F382DB);
+    internal static readonly LazySchema _TotalMassOffset = new(0x57728910A3F382DB);
 
     public ref float TotalMass
     {
@@ -98,7 +98,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<float>(_TotalMassOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x577289105ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x577289105ACFC08D);
 
     public ref float Radius
     {
@@ -107,7 +107,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _NextSuckTimeOffset = new(0x577289102E3592CD);
+    internal static readonly LazySchema _NextSuckTimeOffset = new(0x577289102E3592CD);
     private GameTime_tImpl? _NextSuckTimeInstance;
 
     public GameTime_t NextSuckTime
@@ -119,7 +119,7 @@ internal partial class CPhysMagnetImpl : CBaseAnimGraphImpl, CPhysMagnet
             return instance;
         }
     }
-    private static readonly LazySchema _MaxObjectsAttachedOffset = new(0x57728910326F6EB6);
+    internal static readonly LazySchema _MaxObjectsAttachedOffset = new(0x57728910326F6EB6);
 
     public ref int MaxObjectsAttached
     {

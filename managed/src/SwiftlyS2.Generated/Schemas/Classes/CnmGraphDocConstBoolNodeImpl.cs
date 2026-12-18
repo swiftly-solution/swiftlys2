@@ -17,7 +17,7 @@ internal partial class CnmGraphDocConstBoolNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CnmGraphDocConstBoolNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x793020AC05AAB4AA);
+    internal static readonly LazySchema _ValueOffset = new(0x793020AC05AAB4AA);
 
     public ref bool Value
     {

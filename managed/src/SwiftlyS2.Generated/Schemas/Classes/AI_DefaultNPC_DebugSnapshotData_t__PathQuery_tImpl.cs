@@ -17,7 +17,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl : Sche
 {
     public AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InitialMovementIdOffset = new(0x694C69B73FDEDBCB);
+    internal static readonly LazySchema _InitialMovementIdOffset = new(0x694C69B73FDEDBCB);
 
     public ref CGlobalSymbol InitialMovementId
     {
@@ -26,7 +26,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl : Sche
             return ref _Handle.AsRef<CGlobalSymbol>(_InitialMovementIdOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentMovementIdOffset = new(0x694C69B7009EA592);
+    internal static readonly LazySchema _CurrentMovementIdOffset = new(0x694C69B7009EA592);
 
     public ref CGlobalSymbol CurrentMovementId
     {
@@ -35,7 +35,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl : Sche
             return ref _Handle.AsRef<CGlobalSymbol>(_CurrentMovementIdOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x694C69B7137F1E0E);
+    internal static readonly LazySchema _ModeOffset = new(0x694C69B7137F1E0E);
 
     public ref CGlobalSymbol Mode
     {
@@ -44,7 +44,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl : Sche
             return ref _Handle.AsRef<CGlobalSymbol>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x694C69B718853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x694C69B718853D59);
 
     public ref CGlobalSymbol Type
     {
@@ -53,7 +53,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl : Sche
             return ref _Handle.AsRef<CGlobalSymbol>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StateOffset = new(0x694C69B77C824322);
+    internal static readonly LazySchema _StateOffset = new(0x694C69B77C824322);
 
     public ref CGlobalSymbol State
     {

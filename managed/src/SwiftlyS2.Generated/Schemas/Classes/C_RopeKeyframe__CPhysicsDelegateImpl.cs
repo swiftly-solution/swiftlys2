@@ -17,7 +17,7 @@ internal partial class C_RopeKeyframe__CPhysicsDelegateImpl : SchemaClass, C_Rop
 {
     public C_RopeKeyframe__CPhysicsDelegateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KeyframeOffset = new(0xC5F0857AF88E03A7);
+    internal static readonly LazySchema _KeyframeOffset = new(0xC5F0857AF88E03A7);
     private C_RopeKeyframeImpl? _KeyframeInstance;
 
     public C_RopeKeyframe? Keyframe

@@ -17,7 +17,7 @@ internal partial class CNmIsExternalPoseSetNode__CDefinitionImpl : CNmBoolValueN
 {
     public CNmIsExternalPoseSetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExternalPoseNodeIdxOffset = new(0xB81951058EE54182);
+    internal static readonly LazySchema _ExternalPoseNodeIdxOffset = new(0xB81951058EE54182);
 
     public ref short ExternalPoseNodeIdx
     {

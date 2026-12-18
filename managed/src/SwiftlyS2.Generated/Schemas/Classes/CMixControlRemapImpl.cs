@@ -17,7 +17,7 @@ internal partial class CMixControlRemapImpl : CMixPropertyBaseImpl, CMixControlR
 {
     public CMixControlRemapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputMinOffset = new(0xF326AA0AE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xF326AA0AE88A0D0F);
 
     public ref float InputMin
     {
@@ -26,7 +26,7 @@ internal partial class CMixControlRemapImpl : CMixPropertyBaseImpl, CMixControlR
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xF326AA0AD6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xF326AA0AD6766901);
 
     public ref float InputMax
     {
@@ -35,7 +35,7 @@ internal partial class CMixControlRemapImpl : CMixPropertyBaseImpl, CMixControlR
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputStartOffset = new(0xF326AA0A306D561A);
+    internal static readonly LazySchema _OutputStartOffset = new(0xF326AA0A306D561A);
 
     public ref float OutputStart
     {
@@ -44,7 +44,7 @@ internal partial class CMixControlRemapImpl : CMixPropertyBaseImpl, CMixControlR
             return ref _Handle.AsRef<float>(_OutputStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputEndOffset = new(0xF326AA0AF07D83AF);
+    internal static readonly LazySchema _OutputEndOffset = new(0xF326AA0AF07D83AF);
 
     public ref float OutputEnd
     {
@@ -53,7 +53,7 @@ internal partial class CMixControlRemapImpl : CMixPropertyBaseImpl, CMixControlR
             return ref _Handle.AsRef<float>(_OutputEndOffset.Value);
         }
     }
-    private static readonly LazySchema _PowerOffset = new(0xF326AA0A5B4BCC80);
+    internal static readonly LazySchema _PowerOffset = new(0xF326AA0A5B4BCC80);
 
     public ref float Power
     {

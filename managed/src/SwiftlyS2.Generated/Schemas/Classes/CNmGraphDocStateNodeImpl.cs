@@ -17,7 +17,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
 {
     public CNmGraphDocStateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x2A58029E0F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x2A58029E0F04B4ED);
 
     public ref CNmGraphDocStateNode__StateType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CNmGraphDocStateNode__StateType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CloneSourceStateIDOffset = new(0x2A58029E9698872D);
+    internal static readonly LazySchema _CloneSourceStateIDOffset = new(0x2A58029E9698872D);
     private SchemaUntypedField? _CloneSourceStateIDInstance;
 
     public SchemaUntypedField CloneSourceStateID
@@ -38,7 +38,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return instance;
         }
     }
-    private static readonly LazySchema _CloneStateVersionOffset = new(0x2A58029E1E035E69);
+    internal static readonly LazySchema _CloneStateVersionOffset = new(0x2A58029E1E035E69);
     private SchemaUntypedField? _CloneStateVersionInstance;
 
     public SchemaUntypedField CloneStateVersion
@@ -50,7 +50,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return instance;
         }
     }
-    private static readonly LazySchema _StateEventsOffset = new(0x2A58029EBBAB7383);
+    internal static readonly LazySchema _StateEventsOffset = new(0x2A58029EBBAB7383);
 
     public ref CUtlVector<CNmGraphDocStateNode__StateEvent_t> StateEvents
     {
@@ -59,7 +59,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocStateNode__StateEvent_t>>(_StateEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimedStateEventsOffset = new(0x2A58029E7A607E14);
+    internal static readonly LazySchema _TimedStateEventsOffset = new(0x2A58029E7A607E14);
 
     public ref CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t> TimedStateEvents
     {
@@ -68,7 +68,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t>>(_TimedStateEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _EventsOffset = new(0x2A58029E6ED4D924);
+    internal static readonly LazySchema _EventsOffset = new(0x2A58029E6ED4D924);
 
     public ref CUtlVector<CGlobalSymbol> Events
     {
@@ -77,7 +77,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_EventsOffset.Value);
         }
     }
-    private static readonly LazySchema _EntryEventsOffset = new(0x2A58029E211A7856);
+    internal static readonly LazySchema _EntryEventsOffset = new(0x2A58029E211A7856);
 
     public ref CUtlVector<CGlobalSymbol> EntryEvents
     {
@@ -86,7 +86,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_EntryEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExecuteEventsOffset = new(0x2A58029E3BF4FF69);
+    internal static readonly LazySchema _ExecuteEventsOffset = new(0x2A58029E3BF4FF69);
 
     public ref CUtlVector<CGlobalSymbol> ExecuteEvents
     {
@@ -95,7 +95,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ExecuteEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExitEventsOffset = new(0x2A58029E96F711C4);
+    internal static readonly LazySchema _ExitEventsOffset = new(0x2A58029E96F711C4);
 
     public ref CUtlVector<CGlobalSymbol> ExitEvents
     {
@@ -104,7 +104,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_ExitEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeRemainingEventsOffset = new(0x2A58029EE20C2201);
+    internal static readonly LazySchema _TimeRemainingEventsOffset = new(0x2A58029EE20C2201);
 
     public ref CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t> TimeRemainingEvents
     {
@@ -113,7 +113,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t>>(_TimeRemainingEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeElapsedEventsOffset = new(0x2A58029EB403A4DD);
+    internal static readonly LazySchema _TimeElapsedEventsOffset = new(0x2A58029EB403A4DD);
 
     public ref CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t> TimeElapsedEvents
     {
@@ -122,7 +122,7 @@ internal partial class CNmGraphDocStateNodeImpl : CNmGraphDocStateMachineGraphNo
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocStateNode__TimedStateEvent_t>>(_TimeElapsedEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _UseActualElapsedTimeInStateForTimedEventsOffset = new(0x2A58029E6B790DFA);
+    internal static readonly LazySchema _UseActualElapsedTimeInStateForTimedEventsOffset = new(0x2A58029E6B790DFA);
 
     public ref bool UseActualElapsedTimeInStateForTimedEvents
     {

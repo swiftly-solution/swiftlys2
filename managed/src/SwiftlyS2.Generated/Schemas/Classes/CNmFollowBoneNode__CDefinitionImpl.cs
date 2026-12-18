@@ -17,7 +17,7 @@ internal partial class CNmFollowBoneNode__CDefinitionImpl : CNmPassthroughNode__
 {
     public CNmFollowBoneNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneOffset = new(0x51BD725C8020F02F);
+    internal static readonly LazySchema _BoneOffset = new(0x51BD725C8020F02F);
 
     public ref CGlobalSymbol Bone
     {
@@ -26,7 +26,7 @@ internal partial class CNmFollowBoneNode__CDefinitionImpl : CNmPassthroughNode__
             return ref _Handle.AsRef<CGlobalSymbol>(_BoneOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowTargetBoneOffset = new(0x51BD725C38216D8B);
+    internal static readonly LazySchema _FollowTargetBoneOffset = new(0x51BD725C38216D8B);
 
     public ref CGlobalSymbol FollowTargetBone
     {
@@ -35,7 +35,7 @@ internal partial class CNmFollowBoneNode__CDefinitionImpl : CNmPassthroughNode__
             return ref _Handle.AsRef<CGlobalSymbol>(_FollowTargetBoneOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledNodeIdxOffset = new(0x51BD725CF7CDF5E9);
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0x51BD725CF7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmFollowBoneNode__CDefinitionImpl : CNmPassthroughNode__
             return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x51BD725C90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0x51BD725C90FD5BB2);
 
     public ref NmFollowBoneMode_t Mode
     {

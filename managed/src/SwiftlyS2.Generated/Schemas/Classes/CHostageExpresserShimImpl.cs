@@ -17,7 +17,7 @@ internal partial class CHostageExpresserShimImpl : CBaseCombatCharacterImpl, CHo
 {
     public CHostageExpresserShimImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpresserOffset = new(0xD6B3DCE7697CAC2A);
+    internal static readonly LazySchema _ExpresserOffset = new(0xD6B3DCE7697CAC2A);
     private CAI_ExpresserImpl? _ExpresserInstance;
 
     public CAI_Expresser? Expresser

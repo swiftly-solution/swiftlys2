@@ -17,7 +17,7 @@ internal partial class CVoiceContainerDecayingSineWaveImpl : CVoiceContainerGene
 {
     public CVoiceContainerDecayingSineWaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrequencyOffset = new(0x3383CD01D2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0x3383CD01D2C16DD7);
 
     public ref float Frequency
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerDecayingSineWaveImpl : CVoiceContainerGene
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _DecayTimeOffset = new(0x3383CD01E94A0656);
+    internal static readonly LazySchema _DecayTimeOffset = new(0x3383CD01E94A0656);
 
     public ref float DecayTime
     {

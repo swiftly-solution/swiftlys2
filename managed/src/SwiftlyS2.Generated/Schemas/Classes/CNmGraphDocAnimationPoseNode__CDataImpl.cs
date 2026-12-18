@@ -17,7 +17,7 @@ internal partial class CNmGraphDocAnimationPoseNode__CDataImpl : CNmGraphDocVari
 {
     public CNmGraphDocAnimationPoseNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipOffset = new(0x695ED8A910ECBF9B);
+    internal static readonly LazySchema _ClipOffset = new(0x695ED8A910ECBF9B);
 
     public string Clip
     {
@@ -30,7 +30,7 @@ internal partial class CNmGraphDocAnimationPoseNode__CDataImpl : CNmGraphDocVari
             Schema.SetCUtlString(_Handle, _ClipOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VariationTimeValueOffset = new(0x695ED8A9673D45EC);
+    internal static readonly LazySchema _VariationTimeValueOffset = new(0x695ED8A9673D45EC);
 
     public ref float VariationTimeValue
     {

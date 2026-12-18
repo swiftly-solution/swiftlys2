@@ -17,7 +17,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
 {
     public CBlend2DUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemsOffset = new(0xEA40B5A7A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xEA40B5A7A87EDAF);
 
     public ref CUtlVector<BlendItem_t> Items
     {
@@ -26,7 +26,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<CUtlVector<BlendItem_t>>(_ItemsOffset.Value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0xEA40B5AB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xEA40B5AB46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
@@ -35,7 +35,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamSpansOffset = new(0xEA40B5ADAC91553);
+    internal static readonly LazySchema _ParamSpansOffset = new(0xEA40B5ADAC91553);
     private CParamSpanUpdaterImpl? _ParamSpansInstance;
 
     public CParamSpanUpdater ParamSpans
@@ -47,7 +47,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return instance;
         }
     }
-    private static readonly LazySchema _NodeItemIndicesOffset = new(0xEA40B5AE050EB13);
+    internal static readonly LazySchema _NodeItemIndicesOffset = new(0xEA40B5AE050EB13);
 
     public ref CUtlVector<int> NodeItemIndices
     {
@@ -56,7 +56,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<CUtlVector<int>>(_NodeItemIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xEA40B5A15440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xEA40B5A15440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -68,7 +68,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return instance;
         }
     }
-    private static readonly LazySchema _BlendSourceXOffset = new(0xEA40B5A6AABD08F);
+    internal static readonly LazySchema _BlendSourceXOffset = new(0xEA40B5A6AABD08F);
 
     public ref AnimValueSource BlendSourceX
     {
@@ -77,7 +77,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<AnimValueSource>(_BlendSourceXOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamXOffset = new(0xEA40B5A4D0E84BE);
+    internal static readonly LazySchema _ParamXOffset = new(0xEA40B5A4D0E84BE);
     private CAnimParamHandleImpl? _ParamXInstance;
 
     public CAnimParamHandle ParamX
@@ -89,7 +89,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return instance;
         }
     }
-    private static readonly LazySchema _BlendSourceYOffset = new(0xEA40B5A69ABCEFC);
+    internal static readonly LazySchema _BlendSourceYOffset = new(0xEA40B5A69ABCEFC);
 
     public ref AnimValueSource BlendSourceY
     {
@@ -98,7 +98,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<AnimValueSource>(_BlendSourceYOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamYOffset = new(0xEA40B5A4E0E8651);
+    internal static readonly LazySchema _ParamYOffset = new(0xEA40B5A4E0E8651);
     private CAnimParamHandleImpl? _ParamYInstance;
 
     public CAnimParamHandle ParamY
@@ -110,7 +110,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return instance;
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0xEA40B5ADBED6224);
+    internal static readonly LazySchema _BlendModeOffset = new(0xEA40B5ADBED6224);
 
     public ref Blend2DMode BlendMode
     {
@@ -119,7 +119,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<Blend2DMode>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0xEA40B5A1AFA7387);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0xEA40B5A1AFA7387);
 
     public ref float PlaybackSpeed
     {
@@ -128,7 +128,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0xEA40B5AC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0xEA40B5AC668A4CB);
 
     public ref bool Loop
     {
@@ -137,7 +137,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBlendOnResetOffset = new(0xEA40B5A76334223);
+    internal static readonly LazySchema _LockBlendOnResetOffset = new(0xEA40B5A76334223);
 
     public ref bool LockBlendOnReset
     {
@@ -146,7 +146,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<bool>(_LockBlendOnResetOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0xEA40B5AEED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xEA40B5AEED48004);
 
     public ref bool LockWhenWaning
     {
@@ -155,7 +155,7 @@ internal partial class CBlend2DUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBlend2
             return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimEventsAndTagsOnMostWeightedOnlyOffset = new(0xEA40B5AB97E1262);
+    internal static readonly LazySchema _AnimEventsAndTagsOnMostWeightedOnlyOffset = new(0xEA40B5AB97E1262);
 
     public ref bool AnimEventsAndTagsOnMostWeightedOnly
     {

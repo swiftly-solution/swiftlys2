@@ -17,7 +17,7 @@ internal partial class CNmConstVectorNode__CDefinitionImpl : CNmVectorValueNode_
 {
     public CNmConstVectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x78163C736B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x78163C736B99AEEA);
 
     public ref Vector Value
     {

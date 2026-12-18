@@ -17,7 +17,7 @@ internal partial class CColorCorrectionLayerImpl : SchemaClass, CColorCorrection
 {
     public CColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x56C7CEA4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x56C7CEA4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CColorCorrectionLayerImpl : SchemaClass, CColorCorrection
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpacityPercentOffset = new(0x56C7CEA79B5A93B);
+    internal static readonly LazySchema _OpacityPercentOffset = new(0x56C7CEA79B5A93B);
 
     public ref int OpacityPercent
     {
@@ -39,7 +39,7 @@ internal partial class CColorCorrectionLayerImpl : SchemaClass, CColorCorrection
             return ref _Handle.AsRef<int>(_OpacityPercentOffset.Value);
         }
     }
-    private static readonly LazySchema _VisibleOffset = new(0x56C7CEA73EEB681);
+    internal static readonly LazySchema _VisibleOffset = new(0x56C7CEA73EEB681);
 
     public ref bool Visible
     {
@@ -48,7 +48,7 @@ internal partial class CColorCorrectionLayerImpl : SchemaClass, CColorCorrection
             return ref _Handle.AsRef<bool>(_VisibleOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerMaskOffset = new(0x56C7CEADE43E2B8);
+    internal static readonly LazySchema _LayerMaskOffset = new(0x56C7CEADE43E2B8);
     private CLayerMaskImpl? _LayerMaskInstance;
 
     public CLayerMask? LayerMask

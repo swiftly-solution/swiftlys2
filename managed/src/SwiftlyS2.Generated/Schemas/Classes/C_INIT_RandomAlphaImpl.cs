@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomAlphaImpl : CParticleFunctionInitializerImpl
 {
     public C_INIT_RandomAlphaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x3D7FD5BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x3D7FD5BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RandomAlphaImpl : CParticleFunctionInitializerImpl
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaMinOffset = new(0x3D7FD5BD7670531);
+    internal static readonly LazySchema _AlphaMinOffset = new(0x3D7FD5BD7670531);
 
     public ref int AlphaMin
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_RandomAlphaImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<int>(_AlphaMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaMaxOffset = new(0x3D7FD5BE97AA93F);
+    internal static readonly LazySchema _AlphaMaxOffset = new(0x3D7FD5BE97AA93F);
 
     public ref int AlphaMax
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_RandomAlphaImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<int>(_AlphaMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaRandExponentOffset = new(0x3D7FD5BA2C243B5);
+    internal static readonly LazySchema _AlphaRandExponentOffset = new(0x3D7FD5BA2C243B5);
 
     public ref float AlphaRandExponent
     {

@@ -17,7 +17,7 @@ internal partial class CompositeMaterial_tImpl : SchemaClass, CompositeMaterial_
 {
     public CompositeMaterial_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetKVsOffset = new(0x377DD636D0B16C4A);
+    internal static readonly LazySchema _TargetKVsOffset = new(0x377DD636D0B16C4A);
     private SchemaUntypedField? _TargetKVsInstance;
 
     public SchemaUntypedField TargetKVs
@@ -29,7 +29,7 @@ internal partial class CompositeMaterial_tImpl : SchemaClass, CompositeMaterial_
             return instance;
         }
     }
-    private static readonly LazySchema _PreGenerationKVsOffset = new(0x377DD636899F61EA);
+    internal static readonly LazySchema _PreGenerationKVsOffset = new(0x377DD636899F61EA);
     private SchemaUntypedField? _PreGenerationKVsInstance;
 
     public SchemaUntypedField PreGenerationKVs
@@ -41,7 +41,7 @@ internal partial class CompositeMaterial_tImpl : SchemaClass, CompositeMaterial_
             return instance;
         }
     }
-    private static readonly LazySchema _FinalKVsOffset = new(0x377DD636ED5FE46F);
+    internal static readonly LazySchema _FinalKVsOffset = new(0x377DD636ED5FE46F);
     private SchemaUntypedField? _FinalKVsInstance;
 
     public SchemaUntypedField FinalKVs
@@ -53,7 +53,7 @@ internal partial class CompositeMaterial_tImpl : SchemaClass, CompositeMaterial_
             return instance;
         }
     }
-    private static readonly LazySchema _GeneratedTexturesOffset = new(0x377DD636EEB6BB92);
+    internal static readonly LazySchema _GeneratedTexturesOffset = new(0x377DD636EEB6BB92);
 
     public ref CUtlVector<GeneratedTextureHandle_t> GeneratedTextures
     {

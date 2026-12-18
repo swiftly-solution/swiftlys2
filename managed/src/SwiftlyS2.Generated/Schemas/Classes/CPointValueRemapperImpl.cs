@@ -17,7 +17,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
 {
     public CPointValueRemapperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xA8CB433D3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xA8CB433D3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateOnClientOffset = new(0xA8CB433DAF3BE806);
+    internal static readonly LazySchema _UpdateOnClientOffset = new(0xA8CB433DAF3BE806);
 
     public ref bool UpdateOnClient
     {
@@ -35,7 +35,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<bool>(_UpdateOnClientOffset.Value);
         }
     }
-    private static readonly LazySchema _InputTypeOffset = new(0xA8CB433DBFD8A33F);
+    internal static readonly LazySchema _InputTypeOffset = new(0xA8CB433DBFD8A33F);
 
     public ref ValueRemapperInputType_t InputType
     {
@@ -44,7 +44,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<ValueRemapperInputType_t>(_InputTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapLineStartNameOffset = new(0xA8CB433DD35A8A1B);
+    internal static readonly LazySchema _RemapLineStartNameOffset = new(0xA8CB433DD35A8A1B);
 
     public string RemapLineStartName
     {
@@ -57,7 +57,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _RemapLineStartNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RemapLineEndNameOffset = new(0xA8CB433D104A9202);
+    internal static readonly LazySchema _RemapLineEndNameOffset = new(0xA8CB433D104A9202);
 
     public string RemapLineEndName
     {
@@ -70,7 +70,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _RemapLineEndNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RemapLineStartOffset = new(0xA8CB433D5B4CD88A);
+    internal static readonly LazySchema _RemapLineStartOffset = new(0xA8CB433D5B4CD88A);
 
     public ref CHandle<CBaseEntity> RemapLineStart
     {
@@ -79,7 +79,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_RemapLineStartOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapLineEndOffset = new(0xA8CB433D696F1CDF);
+    internal static readonly LazySchema _RemapLineEndOffset = new(0xA8CB433D696F1CDF);
 
     public ref CHandle<CBaseEntity> RemapLineEnd
     {
@@ -88,7 +88,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_RemapLineEndOffset.Value);
         }
     }
-    private static readonly LazySchema _MaximumChangePerSecondOffset = new(0xA8CB433D31BE784E);
+    internal static readonly LazySchema _MaximumChangePerSecondOffset = new(0xA8CB433D31BE784E);
 
     public ref float MaximumChangePerSecond
     {
@@ -97,7 +97,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_MaximumChangePerSecondOffset.Value);
         }
     }
-    private static readonly LazySchema _DisengageDistanceOffset = new(0xA8CB433D4FB62599);
+    internal static readonly LazySchema _DisengageDistanceOffset = new(0xA8CB433D4FB62599);
 
     public ref float DisengageDistance
     {
@@ -106,7 +106,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_DisengageDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _EngageDistanceOffset = new(0xA8CB433D79DA89F7);
+    internal static readonly LazySchema _EngageDistanceOffset = new(0xA8CB433D79DA89F7);
 
     public ref float EngageDistance
     {
@@ -115,7 +115,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_EngageDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _RequiresUseKeyOffset = new(0xA8CB433D9780DD63);
+    internal static readonly LazySchema _RequiresUseKeyOffset = new(0xA8CB433D9780DD63);
 
     public ref bool RequiresUseKey
     {
@@ -124,7 +124,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<bool>(_RequiresUseKeyOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputTypeOffset = new(0xA8CB433DA9E2FFB0);
+    internal static readonly LazySchema _OutputTypeOffset = new(0xA8CB433DA9E2FFB0);
 
     public ref ValueRemapperOutputType_t OutputType
     {
@@ -133,7 +133,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<ValueRemapperOutputType_t>(_OutputTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputEntityNameOffset = new(0xA8CB433D0F9F4D94);
+    internal static readonly LazySchema _OutputEntityNameOffset = new(0xA8CB433D0F9F4D94);
 
     public string OutputEntityName
     {
@@ -146,7 +146,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _OutputEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputEntity2NameOffset = new(0xA8CB433D8D3AC53C);
+    internal static readonly LazySchema _OutputEntity2NameOffset = new(0xA8CB433D8D3AC53C);
 
     public string OutputEntity2Name
     {
@@ -159,7 +159,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _OutputEntity2NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputEntity3NameOffset = new(0xA8CB433D8F43AAE7);
+    internal static readonly LazySchema _OutputEntity3NameOffset = new(0xA8CB433D8F43AAE7);
 
     public string OutputEntity3Name
     {
@@ -172,7 +172,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _OutputEntity3NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputEntity4NameOffset = new(0xA8CB433DCCF46672);
+    internal static readonly LazySchema _OutputEntity4NameOffset = new(0xA8CB433DCCF46672);
 
     public string OutputEntity4Name
     {
@@ -185,7 +185,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _OutputEntity4NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputEntitiesOffset = new(0xA8CB433D7E483685);
+    internal static readonly LazySchema _OutputEntitiesOffset = new(0xA8CB433D7E483685);
 
     public ref CUtlVector<CHandle<CBaseEntity>> OutputEntities
     {
@@ -194,7 +194,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_OutputEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _HapticsTypeOffset = new(0xA8CB433D50735A5F);
+    internal static readonly LazySchema _HapticsTypeOffset = new(0xA8CB433D50735A5F);
 
     public ref ValueRemapperHapticsType_t HapticsType
     {
@@ -203,7 +203,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<ValueRemapperHapticsType_t>(_HapticsTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MomentumTypeOffset = new(0xA8CB433D6875FE23);
+    internal static readonly LazySchema _MomentumTypeOffset = new(0xA8CB433D6875FE23);
 
     public ref ValueRemapperMomentumType_t MomentumType
     {
@@ -212,7 +212,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<ValueRemapperMomentumType_t>(_MomentumTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MomentumModifierOffset = new(0xA8CB433DA9B3FFFC);
+    internal static readonly LazySchema _MomentumModifierOffset = new(0xA8CB433DA9B3FFFC);
 
     public ref float MomentumModifier
     {
@@ -221,7 +221,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_MomentumModifierOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapValueOffset = new(0xA8CB433D6A65638C);
+    internal static readonly LazySchema _SnapValueOffset = new(0xA8CB433D6A65638C);
 
     public ref float SnapValue
     {
@@ -230,7 +230,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_SnapValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentMomentumOffset = new(0xA8CB433DBCCCE092);
+    internal static readonly LazySchema _CurrentMomentumOffset = new(0xA8CB433DBCCCE092);
 
     public ref float CurrentMomentum
     {
@@ -239,7 +239,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_CurrentMomentumOffset.Value);
         }
     }
-    private static readonly LazySchema _RatchetTypeOffset = new(0xA8CB433DCAD3FF06);
+    internal static readonly LazySchema _RatchetTypeOffset = new(0xA8CB433DCAD3FF06);
 
     public ref ValueRemapperRatchetType_t RatchetType
     {
@@ -248,7 +248,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<ValueRemapperRatchetType_t>(_RatchetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RatchetOffsetOffset = new(0xA8CB433DDA07538B);
+    internal static readonly LazySchema _RatchetOffsetOffset = new(0xA8CB433DDA07538B);
 
     public ref float RatchetOffset
     {
@@ -257,7 +257,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_RatchetOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _InputOffsetOffset = new(0xA8CB433D857DD592);
+    internal static readonly LazySchema _InputOffsetOffset = new(0xA8CB433D857DD592);
 
     public ref float InputOffset
     {
@@ -266,7 +266,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_InputOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EngagedOffset = new(0xA8CB433D25A9B25E);
+    internal static readonly LazySchema _EngagedOffset = new(0xA8CB433D25A9B25E);
 
     public ref bool Engaged
     {
@@ -275,7 +275,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<bool>(_EngagedOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstUpdateOffset = new(0xA8CB433DE5EB2E80);
+    internal static readonly LazySchema _FirstUpdateOffset = new(0xA8CB433DE5EB2E80);
 
     public ref bool FirstUpdate
     {
@@ -284,7 +284,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<bool>(_FirstUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousValueOffset = new(0xA8CB433DB5220A7B);
+    internal static readonly LazySchema _PreviousValueOffset = new(0xA8CB433DB5220A7B);
 
     public ref float PreviousValue
     {
@@ -293,7 +293,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_PreviousValueOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousUpdateTickTimeOffset = new(0xA8CB433DB5083C83);
+    internal static readonly LazySchema _PreviousUpdateTickTimeOffset = new(0xA8CB433DB5083C83);
     private GameTime_tImpl? _PreviousUpdateTickTimeInstance;
 
     public GameTime_t PreviousUpdateTickTime
@@ -305,7 +305,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return instance;
         }
     }
-    private static readonly LazySchema _PreviousTestPointOffset = new(0xA8CB433DBD7D11C2);
+    internal static readonly LazySchema _PreviousTestPointOffset = new(0xA8CB433DBD7D11C2);
 
     public ref Vector PreviousTestPoint
     {
@@ -314,7 +314,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<Vector>(_PreviousTestPointOffset.Value);
         }
     }
-    private static readonly LazySchema _UsingPlayerOffset = new(0xA8CB433D048D4614);
+    internal static readonly LazySchema _UsingPlayerOffset = new(0xA8CB433D048D4614);
 
     public ref CHandle<CBasePlayerPawn> UsingPlayer
     {
@@ -323,7 +323,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_UsingPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomOutputValueOffset = new(0xA8CB433D952E20FE);
+    internal static readonly LazySchema _CustomOutputValueOffset = new(0xA8CB433D952E20FE);
 
     public ref float CustomOutputValue
     {
@@ -332,7 +332,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<float>(_CustomOutputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundEngageOffset = new(0xA8CB433DA8AF4343);
+    internal static readonly LazySchema _SoundEngageOffset = new(0xA8CB433DA8AF4343);
 
     public string SoundEngage
     {
@@ -345,7 +345,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _SoundEngageOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundDisengageOffset = new(0xA8CB433DC289956F);
+    internal static readonly LazySchema _SoundDisengageOffset = new(0xA8CB433DC289956F);
 
     public string SoundDisengage
     {
@@ -358,7 +358,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _SoundDisengageOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundReachedValueZeroOffset = new(0xA8CB433D1C304389);
+    internal static readonly LazySchema _SoundReachedValueZeroOffset = new(0xA8CB433D1C304389);
 
     public string SoundReachedValueZero
     {
@@ -371,7 +371,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _SoundReachedValueZeroOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundReachedValueOneOffset = new(0xA8CB433D685D5F85);
+    internal static readonly LazySchema _SoundReachedValueOneOffset = new(0xA8CB433D685D5F85);
 
     public string SoundReachedValueOne
     {
@@ -384,7 +384,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _SoundReachedValueOneOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundMovingLoopOffset = new(0xA8CB433D990A15C8);
+    internal static readonly LazySchema _SoundMovingLoopOffset = new(0xA8CB433D990A15C8);
 
     public string SoundMovingLoop
     {
@@ -397,7 +397,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             Schema.SetString(_Handle, _SoundMovingLoopOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xA8CB433DFC27FA8A);
+    internal static readonly LazySchema _PositionOffset = new(0xA8CB433DFC27FA8A);
     private SchemaUntypedField? _PositionInstance;
 
     public SchemaUntypedField Position
@@ -409,7 +409,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return instance;
         }
     }
-    private static readonly LazySchema _PositionDeltaOffset = new(0xA8CB433DB249BB1C);
+    internal static readonly LazySchema _PositionDeltaOffset = new(0xA8CB433DB249BB1C);
     private SchemaUntypedField? _PositionDeltaInstance;
 
     public SchemaUntypedField PositionDelta
@@ -421,7 +421,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return instance;
         }
     }
-    private static readonly LazySchema _OnReachedValueZeroOffset = new(0xA8CB433D8746DCB5);
+    internal static readonly LazySchema _OnReachedValueZeroOffset = new(0xA8CB433D8746DCB5);
 
     public ref CEntityIOOutput OnReachedValueZero
     {
@@ -430,7 +430,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnReachedValueZeroOffset.Value);
         }
     }
-    private static readonly LazySchema _OnReachedValueOneOffset = new(0xA8CB433D40852301);
+    internal static readonly LazySchema _OnReachedValueOneOffset = new(0xA8CB433D40852301);
 
     public ref CEntityIOOutput OnReachedValueOne
     {
@@ -439,7 +439,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnReachedValueOneOffset.Value);
         }
     }
-    private static readonly LazySchema _OnReachedValueCustomOffset = new(0xA8CB433DD209F610);
+    internal static readonly LazySchema _OnReachedValueCustomOffset = new(0xA8CB433DD209F610);
 
     public ref CEntityIOOutput OnReachedValueCustom
     {
@@ -448,7 +448,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnReachedValueCustomOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEngageOffset = new(0xA8CB433DF404507F);
+    internal static readonly LazySchema _OnEngageOffset = new(0xA8CB433DF404507F);
 
     public ref CEntityIOOutput OnEngage
     {
@@ -457,7 +457,7 @@ internal partial class CPointValueRemapperImpl : CBaseEntityImpl, CPointValueRem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEngageOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDisengageOffset = new(0xA8CB433D22E0E24B);
+    internal static readonly LazySchema _OnDisengageOffset = new(0xA8CB433D22E0E24B);
 
     public ref CEntityIOOutput OnDisengage
     {

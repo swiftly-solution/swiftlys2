@@ -17,7 +17,7 @@ internal partial class C_CSGO_PreviewModelImpl : CBaseAnimGraphImpl, C_CSGO_Prev
 {
     public C_CSGO_PreviewModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultAnimOffset = new(0x5EC3E36D133A38E7);
+    internal static readonly LazySchema _DefaultAnimOffset = new(0x5EC3E36D133A38E7);
 
     public string DefaultAnim
     {
@@ -30,7 +30,7 @@ internal partial class C_CSGO_PreviewModelImpl : CBaseAnimGraphImpl, C_CSGO_Prev
             Schema.SetCUtlString(_Handle, _DefaultAnimOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DefaultAnimLoopModeOffset = new(0x5EC3E36DA8B8D256);
+    internal static readonly LazySchema _DefaultAnimLoopModeOffset = new(0x5EC3E36DA8B8D256);
 
     public ref AnimLoopMode_t DefaultAnimLoopMode
     {
@@ -39,7 +39,7 @@ internal partial class C_CSGO_PreviewModelImpl : CBaseAnimGraphImpl, C_CSGO_Prev
             return ref _Handle.AsRef<AnimLoopMode_t>(_DefaultAnimLoopModeOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialModelScaleOffset = new(0x5EC3E36D29183C78);
+    internal static readonly LazySchema _InitialModelScaleOffset = new(0x5EC3E36D29183C78);
 
     public ref float InitialModelScale
     {
@@ -48,7 +48,7 @@ internal partial class C_CSGO_PreviewModelImpl : CBaseAnimGraphImpl, C_CSGO_Prev
             return ref _Handle.AsRef<float>(_InitialModelScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialWeaponStateOffset = new(0x5EC3E36DCE375EC3);
+    internal static readonly LazySchema _InitialWeaponStateOffset = new(0x5EC3E36DCE375EC3);
 
     public string InitialWeaponState
     {

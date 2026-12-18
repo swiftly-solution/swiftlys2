@@ -17,7 +17,7 @@ internal partial class CCSGameModeRulesImpl : SchemaClass, CCSGameModeRules
 {
     public CCSGameModeRulesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x5093D6A4F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x5093D6A4F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {

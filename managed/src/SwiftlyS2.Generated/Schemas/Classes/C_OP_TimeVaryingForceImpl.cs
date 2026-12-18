@@ -17,7 +17,7 @@ internal partial class C_OP_TimeVaryingForceImpl : CParticleFunctionForceImpl, C
 {
     public C_OP_TimeVaryingForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartLerpTimeOffset = new(0xAC89FC47C1D0DC21);
+    internal static readonly LazySchema _StartLerpTimeOffset = new(0xAC89FC47C1D0DC21);
 
     public ref float StartLerpTime
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_TimeVaryingForceImpl : CParticleFunctionForceImpl, C
             return ref _Handle.AsRef<float>(_StartLerpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartingForceOffset = new(0xAC89FC478FA47818);
+    internal static readonly LazySchema _StartingForceOffset = new(0xAC89FC478FA47818);
 
     public ref Vector StartingForce
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_TimeVaryingForceImpl : CParticleFunctionForceImpl, C
             return ref _Handle.AsRef<Vector>(_StartingForceOffset.Value);
         }
     }
-    private static readonly LazySchema _EndLerpTimeOffset = new(0xAC89FC47AA182894);
+    internal static readonly LazySchema _EndLerpTimeOffset = new(0xAC89FC47AA182894);
 
     public ref float EndLerpTime
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_TimeVaryingForceImpl : CParticleFunctionForceImpl, C
             return ref _Handle.AsRef<float>(_EndLerpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndingForceOffset = new(0xAC89FC47CEB5307D);
+    internal static readonly LazySchema _EndingForceOffset = new(0xAC89FC47CEB5307D);
 
     public ref Vector EndingForce
     {

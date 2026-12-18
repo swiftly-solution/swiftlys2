@@ -17,7 +17,7 @@ internal partial class SummaryTakeDamageInfo_tImpl : SchemaClass, SummaryTakeDam
 {
     public SummaryTakeDamageInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SummarisedCountOffset = new(0x8A8061E2B62D7D04);
+    internal static readonly LazySchema _SummarisedCountOffset = new(0x8A8061E2B62D7D04);
 
     public ref int SummarisedCount
     {
@@ -26,7 +26,7 @@ internal partial class SummaryTakeDamageInfo_tImpl : SchemaClass, SummaryTakeDam
             return ref _Handle.AsRef<int>(_SummarisedCountOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoOffset = new(0x8A8061E20FB40705);
+    internal static readonly LazySchema _InfoOffset = new(0x8A8061E20FB40705);
 
     public ref CTakeDamageInfo Info
     {
@@ -35,7 +35,7 @@ internal partial class SummaryTakeDamageInfo_tImpl : SchemaClass, SummaryTakeDam
             return ref _Handle.AsRef<CTakeDamageInfo>(_InfoOffset.Value);
         }
     }
-    private static readonly LazySchema _ResultOffset = new(0x8A8061E20A377624);
+    internal static readonly LazySchema _ResultOffset = new(0x8A8061E20A377624);
 
     public ref CTakeDamageResult Result
     {
@@ -44,7 +44,7 @@ internal partial class SummaryTakeDamageInfo_tImpl : SchemaClass, SummaryTakeDam
             return ref _Handle.AsRef<CTakeDamageResult>(_ResultOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x8A8061E295A3933A);
+    internal static readonly LazySchema _TargetOffset = new(0x8A8061E295A3933A);
 
     public ref CHandle<C_BaseEntity> Target
     {

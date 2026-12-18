@@ -17,7 +17,7 @@ internal partial class CDestructiblePartsComponentImpl : SchemaClass, CDestructi
 {
     public CDestructiblePartsComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0xE69A9E51F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0xE69A9E51F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CDestructiblePartsComponentImpl : SchemaClass, CDestructi
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageTakenByHitGroupOffset = new(0xE69A9E51F137427A);
+    internal static readonly LazySchema _DamageTakenByHitGroupOffset = new(0xE69A9E51F137427A);
 
     public ref CUtlVector<ushort> DamageTakenByHitGroup
     {
@@ -35,7 +35,7 @@ internal partial class CDestructiblePartsComponentImpl : SchemaClass, CDestructi
             return ref _Handle.AsRef<CUtlVector<ushort>>(_DamageTakenByHitGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0xE69A9E51F6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0xE69A9E51F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
@@ -44,7 +44,7 @@ internal partial class CDestructiblePartsComponentImpl : SchemaClass, CDestructi
             return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimGraphDestructibleGraphControllerOffset = new(0xE69A9E5185A33CD0);
+    internal static readonly LazySchema _AnimGraphDestructibleGraphControllerOffset = new(0xE69A9E5185A33CD0);
     private CAnimGraphControllerPtrImpl? _AnimGraphDestructibleGraphControllerInstance;
 
     public CAnimGraphControllerPtr AnimGraphDestructibleGraphController

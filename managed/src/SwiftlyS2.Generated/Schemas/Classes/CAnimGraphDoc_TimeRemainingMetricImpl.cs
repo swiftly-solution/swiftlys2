@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TimeRemainingMetricImpl : CAnimGraphDoc_Mot
 {
     public CAnimGraphDoc_TimeRemainingMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatchByTimeRemainingOffset = new(0x690EF411BB70462E);
+    internal static readonly LazySchema _MatchByTimeRemainingOffset = new(0x690EF411BB70462E);
 
     public ref bool MatchByTimeRemaining
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_TimeRemainingMetricImpl : CAnimGraphDoc_Mot
             return ref _Handle.AsRef<bool>(_MatchByTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTimeRemainingOffset = new(0x690EF41186818AD6);
+    internal static readonly LazySchema _MaxTimeRemainingOffset = new(0x690EF41186818AD6);
 
     public ref float MaxTimeRemaining
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_TimeRemainingMetricImpl : CAnimGraphDoc_Mot
             return ref _Handle.AsRef<float>(_MaxTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterByTimeRemainingOffset = new(0x690EF41168E9E5BD);
+    internal static readonly LazySchema _FilterByTimeRemainingOffset = new(0x690EF41168E9E5BD);
 
     public ref bool FilterByTimeRemaining
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_TimeRemainingMetricImpl : CAnimGraphDoc_Mot
             return ref _Handle.AsRef<bool>(_FilterByTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTimeRemainingOffset = new(0x690EF41104DD377C);
+    internal static readonly LazySchema _MinTimeRemainingOffset = new(0x690EF41104DD377C);
 
     public ref float MinTimeRemaining
     {

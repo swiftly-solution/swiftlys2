@@ -17,7 +17,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
 {
     public C_OP_FadeOutImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeOutTimeMinOffset = new(0xDB3026B50D900CF6);
+    internal static readonly LazySchema _FadeOutTimeMinOffset = new(0xDB3026B50D900CF6);
 
     public ref float FadeOutTimeMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
             return ref _Handle.AsRef<float>(_FadeOutTimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutTimeMaxOffset = new(0xDB3026B5FFA37EA4);
+    internal static readonly LazySchema _FadeOutTimeMaxOffset = new(0xDB3026B5FFA37EA4);
 
     public ref float FadeOutTimeMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
             return ref _Handle.AsRef<float>(_FadeOutTimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutTimeExpOffset = new(0xDB3026B596AB9995);
+    internal static readonly LazySchema _FadeOutTimeExpOffset = new(0xDB3026B596AB9995);
 
     public ref float FadeOutTimeExp
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
             return ref _Handle.AsRef<float>(_FadeOutTimeExpOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeBiasOffset = new(0xDB3026B5D35FA840);
+    internal static readonly LazySchema _FadeBiasOffset = new(0xDB3026B5D35FA840);
 
     public ref float FadeBias
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
             return ref _Handle.AsRef<float>(_FadeBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _ProportionalOffset = new(0xDB3026B5891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0xDB3026B5891F328A);
 
     public ref bool Proportional
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_FadeOutImpl : CParticleFunctionOperatorImpl, C_OP_Fa
             return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseInAndOutOffset = new(0xDB3026B5D14612BF);
+    internal static readonly LazySchema _EaseInAndOutOffset = new(0xDB3026B5D14612BF);
 
     public ref bool EaseInAndOut
     {

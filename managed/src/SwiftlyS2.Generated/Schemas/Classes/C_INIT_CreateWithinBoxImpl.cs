@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
 {
     public C_INIT_CreateWithinBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x331A2B22B0765F37);
+    internal static readonly LazySchema _MinOffset = new(0x331A2B22B0765F37);
     private CPerParticleVecInputImpl? _MinInstance;
 
     public CPerParticleVecInput Min
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x331A2B22BE89FCF9);
+    internal static readonly LazySchema _MaxOffset = new(0x331A2B22BE89FCF9);
     private CPerParticleVecInputImpl? _MaxInstance;
 
     public CPerParticleVecInput Max
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x331A2B223F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x331A2B223F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0x331A2B2262418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x331A2B2262418E6E);
 
     public ref bool LocalSpace
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0x331A2B227EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0x331A2B227EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters
@@ -71,7 +71,7 @@ internal partial class C_INIT_CreateWithinBoxImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _UseNewCodeOffset = new(0x331A2B227C6D1CDF);
+    internal static readonly LazySchema _UseNewCodeOffset = new(0x331A2B227C6D1CDF);
 
     public ref bool UseNewCode
     {

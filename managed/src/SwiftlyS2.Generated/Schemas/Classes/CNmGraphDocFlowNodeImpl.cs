@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFlowNodeImpl : CNmGraphDocNodeImpl, CNmGraphDo
 {
     public CNmGraphDocFlowNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputPinsOffset = new(0xBF65A639041D8D93);
+    internal static readonly LazySchema _InputPinsOffset = new(0xBF65A639041D8D93);
     private SchemaUntypedField? _InputPinsInstance;
 
     public SchemaUntypedField InputPins
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocFlowNodeImpl : CNmGraphDocNodeImpl, CNmGraphDo
             return instance;
         }
     }
-    private static readonly LazySchema _OutputPinsOffset = new(0xBF65A639BBD86760);
+    internal static readonly LazySchema _OutputPinsOffset = new(0xBF65A639BBD86760);
     private SchemaUntypedField? _OutputPinsInstance;
 
     public SchemaUntypedField OutputPins

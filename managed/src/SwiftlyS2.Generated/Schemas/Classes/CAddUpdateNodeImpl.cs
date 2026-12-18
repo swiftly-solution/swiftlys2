@@ -17,7 +17,7 @@ internal partial class CAddUpdateNodeImpl : CBinaryUpdateNodeImpl, CAddUpdateNod
 {
     public CAddUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootMotionTimingOffset = new(0x607346F4BB17F13D);
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x607346F4BB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
@@ -26,7 +26,7 @@ internal partial class CAddUpdateNodeImpl : CBinaryUpdateNodeImpl, CAddUpdateNod
             return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyToFootMotionOffset = new(0x607346F43D831E94);
+    internal static readonly LazySchema _ApplyToFootMotionOffset = new(0x607346F43D831E94);
 
     public ref bool ApplyToFootMotion
     {
@@ -35,7 +35,7 @@ internal partial class CAddUpdateNodeImpl : CBinaryUpdateNodeImpl, CAddUpdateNod
             return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0x607346F4FF2DBB45);
+    internal static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0x607346F4FF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
@@ -44,7 +44,7 @@ internal partial class CAddUpdateNodeImpl : CBinaryUpdateNodeImpl, CAddUpdateNod
             return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static readonly LazySchema _UseModelSpaceOffset = new(0x607346F448863521);
+    internal static readonly LazySchema _UseModelSpaceOffset = new(0x607346F448863521);
 
     public ref bool UseModelSpace
     {
@@ -53,7 +53,7 @@ internal partial class CAddUpdateNodeImpl : CBinaryUpdateNodeImpl, CAddUpdateNod
             return ref _Handle.AsRef<bool>(_UseModelSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyScaleOffset = new(0x607346F469D11233);
+    internal static readonly LazySchema _ApplyScaleOffset = new(0x607346F469D11233);
 
     public ref bool ApplyScale
     {

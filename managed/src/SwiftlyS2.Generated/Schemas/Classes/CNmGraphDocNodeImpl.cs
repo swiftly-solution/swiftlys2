@@ -17,7 +17,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
 {
     public CNmGraphDocNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x24016BD995066900);
+    internal static readonly LazySchema _IDOffset = new(0x24016BD995066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x24016BD94D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x24016BD94D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatingCommentOffset = new(0x24016BD995BD3A0C);
+    internal static readonly LazySchema _FloatingCommentOffset = new(0x24016BD995BD3A0C);
 
     public string FloatingComment
     {
@@ -55,7 +55,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
             Schema.SetCUtlString(_Handle, _FloatingCommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0x24016BD94B57E0AA);
+    internal static readonly LazySchema _PositionOffset = new(0x24016BD94B57E0AA);
 
     public ref Vector2D Position
     {
@@ -64,7 +64,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
             return ref _Handle.AsRef<Vector2D>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildGraphOffset = new(0x24016BD9D7D56CED);
+    internal static readonly LazySchema _ChildGraphOffset = new(0x24016BD9D7D56CED);
     private CNmGraphDocGraphImpl? _ChildGraphInstance;
 
     public CNmGraphDocGraph? ChildGraph
@@ -78,7 +78,7 @@ internal partial class CNmGraphDocNodeImpl : SchemaClass, CNmGraphDocNode
             return instance;
         }
     }
-    private static readonly LazySchema _SecondaryGraphOffset = new(0x24016BD9905B1799);
+    internal static readonly LazySchema _SecondaryGraphOffset = new(0x24016BD9905B1799);
     private CNmGraphDocGraphImpl? _SecondaryGraphInstance;
 
     public CNmGraphDocGraph? SecondaryGraph

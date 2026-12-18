@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatCurveNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocFloatCurveNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurveOffset = new(0xA9B56754BFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xA9B56754BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

@@ -17,7 +17,7 @@ internal partial class CFuncVPhysicsClipImpl : CBaseModelEntityImpl, CFuncVPhysi
 {
     public CFuncVPhysicsClipImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xE695DCD93A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xE695DCD93A7C5965);
 
     public ref bool Disabled
     {

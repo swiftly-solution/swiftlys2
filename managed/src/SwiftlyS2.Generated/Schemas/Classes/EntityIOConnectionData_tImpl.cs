@@ -17,7 +17,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
 {
     public EntityIOConnectionData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutputNameOffset = new(0xDEBEBB4D5BFC85BF);
+    internal static readonly LazySchema _OutputNameOffset = new(0xDEBEBB4D5BFC85BF);
 
     public string OutputName
     {
@@ -30,7 +30,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             Schema.SetCUtlString(_Handle, _OutputNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetTypeOffset = new(0xDEBEBB4D13C167A0);
+    internal static readonly LazySchema _TargetTypeOffset = new(0xDEBEBB4D13C167A0);
 
     public ref uint TargetType
     {
@@ -39,7 +39,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             return ref _Handle.AsRef<uint>(_TargetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetNameOffset = new(0xDEBEBB4DC58FE46B);
+    internal static readonly LazySchema _TargetNameOffset = new(0xDEBEBB4DC58FE46B);
 
     public string TargetName
     {
@@ -52,7 +52,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             Schema.SetCUtlString(_Handle, _TargetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputNameOffset = new(0xDEBEBB4D61478B20);
+    internal static readonly LazySchema _InputNameOffset = new(0xDEBEBB4D61478B20);
 
     public string InputName
     {
@@ -65,7 +65,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             Schema.SetCUtlString(_Handle, _InputNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OverrideParamOffset = new(0xDEBEBB4DB454EE6A);
+    internal static readonly LazySchema _OverrideParamOffset = new(0xDEBEBB4DB454EE6A);
 
     public string OverrideParam
     {
@@ -78,7 +78,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             Schema.SetCUtlString(_Handle, _OverrideParamOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0xDEBEBB4D7D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0xDEBEBB4D7D68FD6E);
 
     public ref float Delay
     {
@@ -87,7 +87,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _TimesToFireOffset = new(0xDEBEBB4D0393A604);
+    internal static readonly LazySchema _TimesToFireOffset = new(0xDEBEBB4D0393A604);
 
     public ref int TimesToFire
     {
@@ -96,7 +96,7 @@ internal partial class EntityIOConnectionData_tImpl : SchemaClass, EntityIOConne
             return ref _Handle.AsRef<int>(_TimesToFireOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamMapOffset = new(0xDEBEBB4DF64DD25C);
+    internal static readonly LazySchema _ParamMapOffset = new(0xDEBEBB4DF64DD25C);
     private SchemaUntypedField? _ParamMapInstance;
 
     public SchemaUntypedField ParamMap

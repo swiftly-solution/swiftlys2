@@ -17,7 +17,7 @@ internal partial class C_OP_CollideWithSelfImpl : CParticleFunctionConstraintImp
 {
     public C_OP_CollideWithSelfImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0xEF46C0CBA7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xEF46C0CBA7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale
@@ -29,7 +29,7 @@ internal partial class C_OP_CollideWithSelfImpl : CParticleFunctionConstraintImp
             return instance;
         }
     }
-    private static readonly LazySchema _MinimumSpeedOffset = new(0xEF46C0CB2F9BEFCC);
+    internal static readonly LazySchema _MinimumSpeedOffset = new(0xEF46C0CB2F9BEFCC);
     private CPerParticleFloatInputImpl? _MinimumSpeedInstance;
 
     public CPerParticleFloatInput MinimumSpeed

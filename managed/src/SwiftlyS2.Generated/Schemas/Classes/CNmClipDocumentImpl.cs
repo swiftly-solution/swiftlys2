@@ -17,7 +17,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
 {
     public CNmClipDocumentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceFilenameOffset = new(0x64AF70BC840BDD4D);
+    internal static readonly LazySchema _SourceFilenameOffset = new(0x64AF70BC840BDD4D);
 
     public string SourceFilename
     {
@@ -30,7 +30,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             Schema.SetCUtlString(_Handle, _SourceFilenameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AnimationSkeletonNameOffset = new(0x64AF70BC30EB5925);
+    internal static readonly LazySchema _AnimationSkeletonNameOffset = new(0x64AF70BC30EB5925);
 
     public string AnimationSkeletonName
     {
@@ -43,7 +43,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             Schema.SetCUtlString(_Handle, _AnimationSkeletonNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SecondaryAnimationSkeletonNamesOffset = new(0x64AF70BC4CF777EE);
+    internal static readonly LazySchema _SecondaryAnimationSkeletonNamesOffset = new(0x64AF70BC4CF777EE);
 
     public ref CUtlVector<CUtlString> SecondaryAnimationSkeletonNames
     {
@@ -52,7 +52,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SecondaryAnimationSkeletonNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTracksOffset = new(0x64AF70BCF21973A7);
+    internal static readonly LazySchema _EventTracksOffset = new(0x64AF70BCF21973A7);
 
     public ref CUtlLeanVector<CNmClipDocEventTrack, int> EventTracks
     {
@@ -61,7 +61,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<CUtlLeanVector<CNmClipDocEventTrack, int>>(_EventTracksOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFrameOffset = new(0x64AF70BC9134F088);
+    internal static readonly LazySchema _StartFrameOffset = new(0x64AF70BC9134F088);
 
     public ref int StartFrame
     {
@@ -70,7 +70,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<int>(_StartFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFrameOffset = new(0x64AF70BCEA91BD07);
+    internal static readonly LazySchema _EndFrameOffset = new(0x64AF70BCEA91BD07);
 
     public ref int EndFrame
     {
@@ -79,7 +79,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedScaleModeOffset = new(0x64AF70BC9A904D89);
+    internal static readonly LazySchema _SpeedScaleModeOffset = new(0x64AF70BC9A904D89);
 
     public ref CNmClipDocument__SpeedScale_t SpeedScaleMode
     {
@@ -88,7 +88,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<CNmClipDocument__SpeedScale_t>(_SpeedScaleModeOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOverrideSecondsOffset = new(0x64AF70BCC8038B38);
+    internal static readonly LazySchema _DurationOverrideSecondsOffset = new(0x64AF70BCC8038B38);
 
     public ref float DurationOverrideSeconds
     {
@@ -97,7 +97,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<float>(_DurationOverrideSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedScaleOffset = new(0x64AF70BC5E957F80);
+    internal static readonly LazySchema _SpeedScaleOffset = new(0x64AF70BC5E957F80);
 
     public ref float SpeedScale
     {
@@ -106,7 +106,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<float>(_SpeedScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveTypeOffset = new(0x64AF70BC9D63C2ED);
+    internal static readonly LazySchema _AdditiveTypeOffset = new(0x64AF70BC9D63C2ED);
 
     public ref CNmClipDocument__AdditiveType_t AdditiveType
     {
@@ -115,7 +115,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<CNmClipDocument__AdditiveType_t>(_AdditiveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveBaseFilenameOffset = new(0x64AF70BCF128DF4D);
+    internal static readonly LazySchema _AdditiveBaseFilenameOffset = new(0x64AF70BCF128DF4D);
 
     public string AdditiveBaseFilename
     {
@@ -128,7 +128,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             Schema.SetCUtlString(_Handle, _AdditiveBaseFilenameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AdditiveBaseFrameOffset = new(0x64AF70BC97E3E7E5);
+    internal static readonly LazySchema _AdditiveBaseFrameOffset = new(0x64AF70BC97E3E7E5);
 
     public ref CNmClipDocument__AdditiveBaseFrame_t AdditiveBaseFrame
     {
@@ -137,7 +137,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<CNmClipDocument__AdditiveBaseFrame_t>(_AdditiveBaseFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveBaseFrameIdxOffset = new(0x64AF70BC09D8E1F4);
+    internal static readonly LazySchema _AdditiveBaseFrameIdxOffset = new(0x64AF70BC09D8E1F4);
 
     public ref int AdditiveBaseFrameIdx
     {
@@ -146,7 +146,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<int>(_AdditiveBaseFrameIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseReferencePoseForSecondaryAnimAdditivesOffset = new(0x64AF70BCC26A7AA3);
+    internal static readonly LazySchema _UseReferencePoseForSecondaryAnimAdditivesOffset = new(0x64AF70BCC26A7AA3);
 
     public ref bool UseReferencePoseForSecondaryAnimAdditives
     {
@@ -155,7 +155,7 @@ internal partial class CNmClipDocumentImpl : CNmAnimDocumentImpl, CNmClipDocumen
             return ref _Handle.AsRef<bool>(_UseReferencePoseForSecondaryAnimAdditivesOffset.Value);
         }
     }
-    private static readonly LazySchema _BonesToSampleInModelSpaceOffset = new(0x64AF70BC8BF63931);
+    internal static readonly LazySchema _BonesToSampleInModelSpaceOffset = new(0x64AF70BC8BF63931);
 
     public ref CUtlVector<CUtlString> BonesToSampleInModelSpace
     {

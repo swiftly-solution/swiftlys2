@@ -17,7 +17,7 @@ internal partial class CBlendCurveImpl : SchemaClass, CBlendCurve
 {
     public CBlendCurveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPoint1Offset = new(0x837A0008CD928165);
+    internal static readonly LazySchema _ControlPoint1Offset = new(0x837A0008CD928165);
 
     public ref float ControlPoint1
     {
@@ -26,7 +26,7 @@ internal partial class CBlendCurveImpl : SchemaClass, CBlendCurve
             return ref _Handle.AsRef<float>(_ControlPoint1Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPoint2Offset = new(0x837A0008CA927CAC);
+    internal static readonly LazySchema _ControlPoint2Offset = new(0x837A0008CA927CAC);
 
     public ref float ControlPoint2
     {

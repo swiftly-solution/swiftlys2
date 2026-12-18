@@ -17,7 +17,7 @@ internal partial class C_OP_RemapVectorComponentToScalarImpl : CParticleFunction
 {
     public C_OP_RemapVectorComponentToScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldInputOffset = new(0x39413771AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x39413771AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapVectorComponentToScalarImpl : CParticleFunction
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x39413771E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x39413771E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_OP_RemapVectorComponentToScalarImpl : CParticleFunction
             return instance;
         }
     }
-    private static readonly LazySchema _ComponentOffset = new(0x39413771BFD0952C);
+    internal static readonly LazySchema _ComponentOffset = new(0x39413771BFD0952C);
 
     public ref int Component
     {

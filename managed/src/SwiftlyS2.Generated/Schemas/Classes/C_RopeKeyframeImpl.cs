@@ -17,7 +17,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
 {
     public C_RopeKeyframeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LinksTouchingSomethingOffset = new(0x831E8EF7E627DDE1);
+    internal static readonly LazySchema _LinksTouchingSomethingOffset = new(0x831E8EF7E627DDE1);
     private SchemaUntypedField? _LinksTouchingSomethingInstance;
 
     public SchemaUntypedField LinksTouchingSomething
@@ -29,7 +29,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _LinksTouchingSomething1Offset = new(0x831E8EF7EFC776C5);
+    internal static readonly LazySchema _LinksTouchingSomething1Offset = new(0x831E8EF7EFC776C5);
 
     public ref int LinksTouchingSomething1
     {
@@ -38,7 +38,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<int>(_LinksTouchingSomething1Offset.Value);
         }
     }
-    private static readonly LazySchema _ApplyWindOffset = new(0x831E8EF71F8A2A6D);
+    internal static readonly LazySchema _ApplyWindOffset = new(0x831E8EF71F8A2A6D);
 
     public ref bool ApplyWind
     {
@@ -47,7 +47,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<bool>(_ApplyWindOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevLockedPointsOffset = new(0x831E8EF7D834BA3D);
+    internal static readonly LazySchema _PrevLockedPointsOffset = new(0x831E8EF7D834BA3D);
 
     public ref int PrevLockedPoints
     {
@@ -56,7 +56,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<int>(_PrevLockedPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcePointMoveCounterOffset = new(0x831E8EF729920626);
+    internal static readonly LazySchema _ForcePointMoveCounterOffset = new(0x831E8EF729920626);
 
     public ref int ForcePointMoveCounter
     {
@@ -65,31 +65,31 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<int>(_ForcePointMoveCounterOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevEndPointPosOffset = new(0x831E8EF7A90B7A95);
+    internal static readonly LazySchema _PrevEndPointPosOffset = new(0x831E8EF7A90B7A95);
     private SchemaFixedArray<bool>? _PrevEndPointPosInstance;
 
     public ISchemaFixedArray<bool> PrevEndPointPos
     {
         get
         {
-            var instance = _PrevEndPointPosInstance ??= new SchemaFixedArray<bool>(0, 0x831E8EF7A90B7A95, 2, 1, 1);
+            var instance = _PrevEndPointPosInstance ??= new SchemaFixedArray<bool>(0, 2, 1, 1);
             instance.DangerousSetHandle(_Handle + _PrevEndPointPosOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PrevEndPointPos2Offset = new(0x831E8EF717686869);
+    internal static readonly LazySchema _PrevEndPointPos2Offset = new(0x831E8EF717686869);
     private SchemaFixedArray<Vector>? _PrevEndPointPos2Instance;
 
     public ISchemaFixedArray<Vector> PrevEndPointPos2
     {
         get
         {
-            var instance = _PrevEndPointPos2Instance ??= new SchemaFixedArray<Vector>(0, 0x831E8EF717686869, 2, 12, 4);
+            var instance = _PrevEndPointPos2Instance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _PrevEndPointPos2Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CurScrollOffset = new(0x831E8EF7945F115A);
+    internal static readonly LazySchema _CurScrollOffset = new(0x831E8EF7945F115A);
 
     public ref float CurScroll
     {
@@ -98,7 +98,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_CurScrollOffset.Value);
         }
     }
-    private static readonly LazySchema _ScrollSpeedOffset = new(0x831E8EF7448C9F71);
+    internal static readonly LazySchema _ScrollSpeedOffset = new(0x831E8EF7448C9F71);
 
     public ref float ScrollSpeed
     {
@@ -107,7 +107,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_ScrollSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _RopeFlagsOffset = new(0x831E8EF72EF994F4);
+    internal static readonly LazySchema _RopeFlagsOffset = new(0x831E8EF72EF994F4);
 
     public ref ushort RopeFlags
     {
@@ -116,7 +116,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<ushort>(_RopeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _RopeMaterialModelIndexOffset = new(0x831E8EF7831DE452);
+    internal static readonly LazySchema _RopeMaterialModelIndexOffset = new(0x831E8EF7831DE452);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> RopeMaterialModelIndex
     {
@@ -125,7 +125,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_RopeMaterialModelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentsOffset = new(0x831E8EF74878E17B);
+    internal static readonly LazySchema _SegmentsOffset = new(0x831E8EF74878E17B);
 
     public ref byte Segments
     {
@@ -134,7 +134,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<byte>(_SegmentsOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPointOffset = new(0x831E8EF7CCE549A9);
+    internal static readonly LazySchema _StartPointOffset = new(0x831E8EF7CCE549A9);
 
     public ref CHandle<C_BaseEntity> StartPoint
     {
@@ -143,7 +143,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_StartPointOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointOffset = new(0x831E8EF75E8C8D3A);
+    internal static readonly LazySchema _EndPointOffset = new(0x831E8EF75E8C8D3A);
 
     public ref CHandle<C_BaseEntity> EndPoint
     {
@@ -152,7 +152,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EndPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAttachmentOffset = new(0x831E8EF71022E6F5);
+    internal static readonly LazySchema _StartAttachmentOffset = new(0x831E8EF71022E6F5);
     private AttachmentHandle_tImpl? _StartAttachmentInstance;
 
     public AttachmentHandle_t StartAttachment
@@ -164,7 +164,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _EndAttachmentOffset = new(0x831E8EF7D537713C);
+    internal static readonly LazySchema _EndAttachmentOffset = new(0x831E8EF7D537713C);
     private AttachmentHandle_tImpl? _EndAttachmentInstance;
 
     public AttachmentHandle_t EndAttachment
@@ -176,7 +176,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _SubdivOffset = new(0x831E8EF7785F10D8);
+    internal static readonly LazySchema _SubdivOffset = new(0x831E8EF7785F10D8);
 
     public ref byte Subdiv
     {
@@ -185,7 +185,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<byte>(_SubdivOffset.Value);
         }
     }
-    private static readonly LazySchema _RopeLengthOffset = new(0x831E8EF7C27FC78D);
+    internal static readonly LazySchema _RopeLengthOffset = new(0x831E8EF7C27FC78D);
 
     public ref short RopeLength
     {
@@ -194,7 +194,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<short>(_RopeLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _SlackOffset = new(0x831E8EF784ECDEA7);
+    internal static readonly LazySchema _SlackOffset = new(0x831E8EF784ECDEA7);
 
     public ref short Slack
     {
@@ -203,7 +203,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<short>(_SlackOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureScaleOffset = new(0x831E8EF7A14A014E);
+    internal static readonly LazySchema _TextureScaleOffset = new(0x831E8EF7A14A014E);
 
     public ref float TextureScale
     {
@@ -212,7 +212,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_TextureScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedPointsOffset = new(0x831E8EF7CE6446D4);
+    internal static readonly LazySchema _LockedPointsOffset = new(0x831E8EF7CE6446D4);
 
     public ref byte LockedPoints
     {
@@ -221,7 +221,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<byte>(_LockedPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _ChangeCountOffset = new(0x831E8EF7167C12A8);
+    internal static readonly LazySchema _ChangeCountOffset = new(0x831E8EF7167C12A8);
 
     public ref byte ChangeCount
     {
@@ -230,7 +230,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<byte>(_ChangeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x831E8EF72FD9239F);
+    internal static readonly LazySchema _WidthOffset = new(0x831E8EF72FD9239F);
 
     public ref float Width
     {
@@ -239,7 +239,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsDelegateOffset = new(0x831E8EF735892BF5);
+    internal static readonly LazySchema _PhysicsDelegateOffset = new(0x831E8EF735892BF5);
     private C_RopeKeyframe__CPhysicsDelegateImpl? _PhysicsDelegateInstance;
 
     public C_RopeKeyframe__CPhysicsDelegate PhysicsDelegate
@@ -251,7 +251,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0x831E8EF7888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x831E8EF7888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
@@ -260,7 +260,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureHeightOffset = new(0x831E8EF76982C8A7);
+    internal static readonly LazySchema _TextureHeightOffset = new(0x831E8EF76982C8A7);
 
     public ref int TextureHeight
     {
@@ -269,7 +269,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<int>(_TextureHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpulseOffset = new(0x831E8EF7D205FB34);
+    internal static readonly LazySchema _ImpulseOffset = new(0x831E8EF7D205FB34);
 
     public ref Vector Impulse
     {
@@ -278,7 +278,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<Vector>(_ImpulseOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousImpulseOffset = new(0x831E8EF79B5D625B);
+    internal static readonly LazySchema _PreviousImpulseOffset = new(0x831E8EF79B5D625B);
 
     public ref Vector PreviousImpulse
     {
@@ -287,7 +287,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<Vector>(_PreviousImpulseOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentGustTimerOffset = new(0x831E8EF72306BB3C);
+    internal static readonly LazySchema _CurrentGustTimerOffset = new(0x831E8EF72306BB3C);
 
     public ref float CurrentGustTimer
     {
@@ -296,7 +296,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_CurrentGustTimerOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentGustLifetimeOffset = new(0x831E8EF71744F3CC);
+    internal static readonly LazySchema _CurrentGustLifetimeOffset = new(0x831E8EF71744F3CC);
 
     public ref float CurrentGustLifetime
     {
@@ -305,7 +305,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_CurrentGustLifetimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToNextGustOffset = new(0x831E8EF7A17D05F1);
+    internal static readonly LazySchema _TimeToNextGustOffset = new(0x831E8EF7A17D05F1);
 
     public ref float TimeToNextGust
     {
@@ -314,7 +314,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<float>(_TimeToNextGustOffset.Value);
         }
     }
-    private static readonly LazySchema _WindDirOffset = new(0x831E8EF74BD3B852);
+    internal static readonly LazySchema _WindDirOffset = new(0x831E8EF74BD3B852);
 
     public ref Vector WindDir
     {
@@ -323,7 +323,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<Vector>(_WindDirOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorModOffset = new(0x831E8EF70D8D56F0);
+    internal static readonly LazySchema _ColorModOffset = new(0x831E8EF70D8D56F0);
 
     public ref Vector ColorMod
     {
@@ -332,31 +332,31 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<Vector>(_ColorModOffset.Value);
         }
     }
-    private static readonly LazySchema _CachedEndPointAttachmentPosOffset = new(0x831E8EF7D96E3197);
+    internal static readonly LazySchema _CachedEndPointAttachmentPosOffset = new(0x831E8EF7D96E3197);
     private SchemaFixedArray<Vector>? _CachedEndPointAttachmentPosInstance;
 
     public ISchemaFixedArray<Vector> CachedEndPointAttachmentPos
     {
         get
         {
-            var instance = _CachedEndPointAttachmentPosInstance ??= new SchemaFixedArray<Vector>(0, 0x831E8EF7D96E3197, 2, 12, 4);
+            var instance = _CachedEndPointAttachmentPosInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentPosOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CachedEndPointAttachmentAngleOffset = new(0x831E8EF7ED46DE1E);
+    internal static readonly LazySchema _CachedEndPointAttachmentAngleOffset = new(0x831E8EF7ED46DE1E);
     private SchemaFixedArray<QAngle>? _CachedEndPointAttachmentAngleInstance;
 
     public ISchemaFixedArray<QAngle> CachedEndPointAttachmentAngle
     {
         get
         {
-            var instance = _CachedEndPointAttachmentAngleInstance ??= new SchemaFixedArray<QAngle>(0, 0x831E8EF7ED46DE1E, 2, 12, 4);
+            var instance = _CachedEndPointAttachmentAngleInstance ??= new SchemaFixedArray<QAngle>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _CachedEndPointAttachmentAngleOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ConstrainBetweenEndpointsOffset = new(0x831E8EF705033E3C);
+    internal static readonly LazySchema _ConstrainBetweenEndpointsOffset = new(0x831E8EF705033E3C);
 
     public ref bool ConstrainBetweenEndpoints
     {
@@ -365,7 +365,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return ref _Handle.AsRef<bool>(_ConstrainBetweenEndpointsOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointAttachmentPositionsDirtyOffset = new(0x831E8EF73755EBDD);
+    internal static readonly LazySchema _EndPointAttachmentPositionsDirtyOffset = new(0x831E8EF73755EBDD);
     private SchemaUntypedField? _EndPointAttachmentPositionsDirtyInstance;
 
     public SchemaUntypedField EndPointAttachmentPositionsDirty
@@ -377,7 +377,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _EndPointAttachmentAnglesDirtyOffset = new(0x831E8EF76022CA9B);
+    internal static readonly LazySchema _EndPointAttachmentAnglesDirtyOffset = new(0x831E8EF76022CA9B);
     private SchemaUntypedField? _EndPointAttachmentAnglesDirtyInstance;
 
     public SchemaUntypedField EndPointAttachmentAnglesDirty
@@ -389,7 +389,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _NewDataThisFrameOffset = new(0x831E8EF72E844916);
+    internal static readonly LazySchema _NewDataThisFrameOffset = new(0x831E8EF72E844916);
     private SchemaUntypedField? _NewDataThisFrameInstance;
 
     public SchemaUntypedField NewDataThisFrame
@@ -401,7 +401,7 @@ internal partial class C_RopeKeyframeImpl : C_BaseModelEntityImpl, C_RopeKeyfram
             return instance;
         }
     }
-    private static readonly LazySchema _PhysicsInittedOffset = new(0x831E8EF7E2042F45);
+    internal static readonly LazySchema _PhysicsInittedOffset = new(0x831E8EF7E2042F45);
     private SchemaUntypedField? _PhysicsInittedInstance;
 
     public SchemaUntypedField PhysicsInitted

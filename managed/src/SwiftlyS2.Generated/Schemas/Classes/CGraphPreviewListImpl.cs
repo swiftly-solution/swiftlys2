@@ -17,7 +17,7 @@ internal partial class CGraphPreviewListImpl : SchemaClass, CGraphPreviewList
 {
     public CGraphPreviewListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VolumeOffset = new(0x7A40C4727647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x7A40C4727647E0C9);
 
     public ref float Volume
     {
@@ -26,7 +26,7 @@ internal partial class CGraphPreviewListImpl : SchemaClass, CGraphPreviewList
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewListOffset = new(0x7A40C4727035D7DF);
+    internal static readonly LazySchema _PreviewListOffset = new(0x7A40C4727035D7DF);
     private CPreviewListImpl? _PreviewListInstance;
 
     public CPreviewList PreviewList
@@ -38,7 +38,7 @@ internal partial class CGraphPreviewListImpl : SchemaClass, CGraphPreviewList
             return instance;
         }
     }
-    private static readonly LazySchema _PreviewGraphNameOffset = new(0x7A40C4721B481FA6);
+    internal static readonly LazySchema _PreviewGraphNameOffset = new(0x7A40C4721B481FA6);
 
     public string PreviewGraphName
     {

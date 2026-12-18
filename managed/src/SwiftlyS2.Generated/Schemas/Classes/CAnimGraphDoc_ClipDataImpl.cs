@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ClipDataImpl : SchemaClass, CAnimGraphDoc_C
 {
     public CAnimGraphDoc_ClipDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagSpansOffset = new(0x867ABAF4A56106AC);
+    internal static readonly LazySchema _TagSpansOffset = new(0x867ABAF4A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_ClipDataImpl : SchemaClass, CAnimGraphDoc_C
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _ClipNameOffset = new(0x867ABAF477D84420);
+    internal static readonly LazySchema _ClipNameOffset = new(0x867ABAF477D84420);
 
     public string ClipName
     {

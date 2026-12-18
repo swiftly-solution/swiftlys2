@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetSelectorNode__CDataImpl : CNmGraphDocVar
 {
     public CNmGraphDocTargetSelectorNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrAlignmentBoneNameOffset = new(0x376832FE788CAA2C);
+    internal static readonly LazySchema _StrAlignmentBoneNameOffset = new(0x376832FE788CAA2C);
 
     public ref CGlobalSymbol StrAlignmentBoneName
     {

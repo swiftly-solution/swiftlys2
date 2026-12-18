@@ -17,7 +17,7 @@ internal partial class FeFollowNode_tImpl : SchemaClass, FeFollowNode_t
 {
     public FeFollowNode_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentNodeOffset = new(0x8BE908126CBBA7F9);
+    internal static readonly LazySchema _ParentNodeOffset = new(0x8BE908126CBBA7F9);
 
     public ref ushort ParentNode
     {
@@ -26,7 +26,7 @@ internal partial class FeFollowNode_tImpl : SchemaClass, FeFollowNode_t
             return ref _Handle.AsRef<ushort>(_ParentNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildNodeOffset = new(0x8BE9081292A8E0E9);
+    internal static readonly LazySchema _ChildNodeOffset = new(0x8BE9081292A8E0E9);
 
     public ref ushort ChildNode
     {
@@ -35,7 +35,7 @@ internal partial class FeFollowNode_tImpl : SchemaClass, FeFollowNode_t
             return ref _Handle.AsRef<ushort>(_ChildNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x8BE90812CFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0x8BE90812CFFC66CB);
 
     public ref float Weight
     {

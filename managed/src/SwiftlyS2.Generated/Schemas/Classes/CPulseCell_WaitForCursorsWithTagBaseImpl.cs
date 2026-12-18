@@ -17,7 +17,7 @@ internal partial class CPulseCell_WaitForCursorsWithTagBaseImpl : CPulseCell_Bas
 {
     public CPulseCell_WaitForCursorsWithTagBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CursorsAllowedToWaitOffset = new(0xA8108DB0236617EC);
+    internal static readonly LazySchema _CursorsAllowedToWaitOffset = new(0xA8108DB0236617EC);
 
     public ref int CursorsAllowedToWait
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_WaitForCursorsWithTagBaseImpl : CPulseCell_Bas
             return ref _Handle.AsRef<int>(_CursorsAllowedToWaitOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitCompleteOffset = new(0xA8108DB02C41AD97);
+    internal static readonly LazySchema _WaitCompleteOffset = new(0xA8108DB02C41AD97);
     private CPulse_ResumePointImpl? _WaitCompleteInstance;
 
     public CPulse_ResumePoint WaitComplete

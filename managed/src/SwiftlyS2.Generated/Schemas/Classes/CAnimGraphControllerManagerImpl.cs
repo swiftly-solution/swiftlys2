@@ -17,7 +17,7 @@ internal partial class CAnimGraphControllerManagerImpl : SchemaClass, CAnimGraph
 {
     public CAnimGraphControllerManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllersOffset = new(0x991B1F440CF2DE16);
+    internal static readonly LazySchema _ControllersOffset = new(0x991B1F440CF2DE16);
 
     public ref CUtlVector<PointerTo<CAnimGraphControllerBase>> Controllers
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphControllerManagerImpl : SchemaClass, CAnimGraph
             return ref _Handle.AsRef<CUtlVector<PointerTo<CAnimGraphControllerBase>>>(_ControllersOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphBindingsCreatedOffset = new(0x991B1F443C33156F);
+    internal static readonly LazySchema _GraphBindingsCreatedOffset = new(0x991B1F443C33156F);
 
     public ref bool GraphBindingsCreated
     {

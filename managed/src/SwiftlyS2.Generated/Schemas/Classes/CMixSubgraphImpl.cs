@@ -17,7 +17,7 @@ internal partial class CMixSubgraphImpl : CMixPropertyBaseImpl, CMixSubgraph
 {
     public CMixSubgraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubgraphFileOffset = new(0xCCFBA5B69B1474C9);
+    internal static readonly LazySchema _SubgraphFileOffset = new(0xCCFBA5B69B1474C9);
 
     public string SubgraphFile
     {
@@ -30,7 +30,7 @@ internal partial class CMixSubgraphImpl : CMixPropertyBaseImpl, CMixSubgraph
             Schema.SetCUtlString(_Handle, _SubgraphFileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SubgraphNameOffset = new(0xCCFBA5B612802694);
+    internal static readonly LazySchema _SubgraphNameOffset = new(0xCCFBA5B612802694);
 
     public string SubgraphName
     {

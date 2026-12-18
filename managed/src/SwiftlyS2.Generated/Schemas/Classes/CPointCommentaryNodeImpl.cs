@@ -17,7 +17,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
 {
     public CPointCommentaryNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreCommandsOffset = new(0x1EE820D5A9BA18C4);
+    internal static readonly LazySchema _PreCommandsOffset = new(0x1EE820D5A9BA18C4);
 
     public string PreCommands
     {
@@ -30,7 +30,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _PreCommandsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PostCommandsOffset = new(0x1EE820D52B9BBDED);
+    internal static readonly LazySchema _PostCommandsOffset = new(0x1EE820D52B9BBDED);
 
     public string PostCommands
     {
@@ -43,7 +43,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _PostCommandsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CommentaryFileOffset = new(0x1EE820D5996CE112);
+    internal static readonly LazySchema _CommentaryFileOffset = new(0x1EE820D5996CE112);
 
     public string CommentaryFile
     {
@@ -56,7 +56,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _CommentaryFileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ViewTargetOffset = new(0x1EE820D57F25C3A9);
+    internal static readonly LazySchema _ViewTargetOffset = new(0x1EE820D57F25C3A9);
 
     public string ViewTarget
     {
@@ -69,7 +69,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _ViewTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ViewTarget1Offset = new(0x1EE820D5367DC4F3);
+    internal static readonly LazySchema _ViewTarget1Offset = new(0x1EE820D5367DC4F3);
 
     public ref CHandle<CBaseEntity> ViewTarget1
     {
@@ -78,7 +78,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ViewTarget1Offset.Value);
         }
     }
-    private static readonly LazySchema _ViewTargetAnglesOffset = new(0x1EE820D57036CBB3);
+    internal static readonly LazySchema _ViewTargetAnglesOffset = new(0x1EE820D57036CBB3);
 
     public ref CHandle<CBaseEntity> ViewTargetAngles
     {
@@ -87,7 +87,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ViewTargetAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewPositionOffset = new(0x1EE820D5F077F9E3);
+    internal static readonly LazySchema _ViewPositionOffset = new(0x1EE820D5F077F9E3);
 
     public string ViewPosition
     {
@@ -100,7 +100,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _ViewPositionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ViewPosition2Offset = new(0x1EE820D50C900ACD);
+    internal static readonly LazySchema _ViewPosition2Offset = new(0x1EE820D50C900ACD);
 
     public ref CHandle<CBaseEntity> ViewPosition2
     {
@@ -109,7 +109,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ViewPosition2Offset.Value);
         }
     }
-    private static readonly LazySchema _ViewPositionMoverOffset = new(0x1EE820D596E47DAA);
+    internal static readonly LazySchema _ViewPositionMoverOffset = new(0x1EE820D596E47DAA);
 
     public ref CHandle<CBaseEntity> ViewPositionMover
     {
@@ -118,7 +118,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ViewPositionMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventMovementOffset = new(0x1EE820D50513BCD8);
+    internal static readonly LazySchema _PreventMovementOffset = new(0x1EE820D50513BCD8);
 
     public ref bool PreventMovement
     {
@@ -127,7 +127,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_PreventMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _UnderCrosshairOffset = new(0x1EE820D53DF2740B);
+    internal static readonly LazySchema _UnderCrosshairOffset = new(0x1EE820D53DF2740B);
 
     public ref bool UnderCrosshair
     {
@@ -136,7 +136,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_UnderCrosshairOffset.Value);
         }
     }
-    private static readonly LazySchema _UnstoppableOffset = new(0x1EE820D532F081DA);
+    internal static readonly LazySchema _UnstoppableOffset = new(0x1EE820D532F081DA);
 
     public ref bool Unstoppable
     {
@@ -145,7 +145,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_UnstoppableOffset.Value);
         }
     }
-    private static readonly LazySchema _FinishedTimeOffset = new(0x1EE820D5E2616940);
+    internal static readonly LazySchema _FinishedTimeOffset = new(0x1EE820D5E2616940);
     private GameTime_tImpl? _FinishedTimeInstance;
 
     public GameTime_t FinishedTime
@@ -157,7 +157,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return instance;
         }
     }
-    private static readonly LazySchema _FinishOriginOffset = new(0x1EE820D5343348F4);
+    internal static readonly LazySchema _FinishOriginOffset = new(0x1EE820D5343348F4);
 
     public ref Vector FinishOrigin
     {
@@ -166,7 +166,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<Vector>(_FinishOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalAnglesOffset = new(0x1EE820D53F12AD96);
+    internal static readonly LazySchema _OriginalAnglesOffset = new(0x1EE820D53F12AD96);
 
     public ref QAngle OriginalAngles
     {
@@ -175,7 +175,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<QAngle>(_OriginalAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _FinishAnglesOffset = new(0x1EE820D58F00F976);
+    internal static readonly LazySchema _FinishAnglesOffset = new(0x1EE820D58F00F976);
 
     public ref QAngle FinishAngles
     {
@@ -184,7 +184,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<QAngle>(_FinishAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventChangesWhileMovingOffset = new(0x1EE820D532F652B1);
+    internal static readonly LazySchema _PreventChangesWhileMovingOffset = new(0x1EE820D532F652B1);
 
     public ref bool PreventChangesWhileMoving
     {
@@ -193,7 +193,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_PreventChangesWhileMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x1EE820D53A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x1EE820D53A7C5965);
 
     public ref bool Disabled
     {
@@ -202,7 +202,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportOriginOffset = new(0x1EE820D52953C748);
+    internal static readonly LazySchema _TeleportOriginOffset = new(0x1EE820D52953C748);
 
     public ref Vector TeleportOrigin
     {
@@ -211,7 +211,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<Vector>(_TeleportOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _AbortedPlaybackAtOffset = new(0x1EE820D5A444B332);
+    internal static readonly LazySchema _AbortedPlaybackAtOffset = new(0x1EE820D5A444B332);
     private GameTime_tImpl? _AbortedPlaybackAtInstance;
 
     public GameTime_t AbortedPlaybackAt
@@ -223,7 +223,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return instance;
         }
     }
-    private static readonly LazySchema _OnCommentaryStartedOffset = new(0x1EE820D50D986100);
+    internal static readonly LazySchema _OnCommentaryStartedOffset = new(0x1EE820D50D986100);
 
     public ref CEntityIOOutput OnCommentaryStarted
     {
@@ -232,7 +232,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCommentaryStoppedOffset = new(0x1EE820D5C05AD020);
+    internal static readonly LazySchema _OnCommentaryStoppedOffset = new(0x1EE820D5C05AD020);
 
     public ref CEntityIOOutput OnCommentaryStopped
     {
@@ -241,7 +241,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryStoppedOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x1EE820D58334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x1EE820D58334208F);
 
     public ref bool Active
     {
@@ -250,7 +250,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x1EE820D567FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x1EE820D567FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -262,7 +262,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeInCommentaryOffset = new(0x1EE820D50E5851F2);
+    internal static readonly LazySchema _StartTimeInCommentaryOffset = new(0x1EE820D50E5851F2);
 
     public ref float StartTimeInCommentary
     {
@@ -271,7 +271,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<float>(_StartTimeInCommentaryOffset.Value);
         }
     }
-    private static readonly LazySchema _TitleOffset = new(0x1EE820D53337D6B1);
+    internal static readonly LazySchema _TitleOffset = new(0x1EE820D53337D6B1);
 
     public string Title
     {
@@ -284,7 +284,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _TitleOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpeakersOffset = new(0x1EE820D5874211AB);
+    internal static readonly LazySchema _SpeakersOffset = new(0x1EE820D5874211AB);
 
     public string Speakers
     {
@@ -297,7 +297,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             Schema.SetString(_Handle, _SpeakersOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NodeNumberOffset = new(0x1EE820D57BCFC491);
+    internal static readonly LazySchema _NodeNumberOffset = new(0x1EE820D57BCFC491);
 
     public ref int NodeNumber
     {
@@ -306,7 +306,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<int>(_NodeNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeNumberMaxOffset = new(0x1EE820D5BFDF2335);
+    internal static readonly LazySchema _NodeNumberMaxOffset = new(0x1EE820D5BFDF2335);
 
     public ref int NodeNumberMax
     {
@@ -315,7 +315,7 @@ internal partial class CPointCommentaryNodeImpl : CBaseAnimGraphImpl, CPointComm
             return ref _Handle.AsRef<int>(_NodeNumberMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ListenedToOffset = new(0x1EE820D545A4FC32);
+    internal static readonly LazySchema _ListenedToOffset = new(0x1EE820D545A4FC32);
 
     public ref bool ListenedTo
     {

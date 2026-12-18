@@ -17,7 +17,7 @@ internal partial class CAnimTagManagerUpdaterImpl : SchemaClass, CAnimTagManager
 {
     public CAnimTagManagerUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagsOffset = new(0xF09D3FB1B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xF09D3FB1B46C8540);
 
     public ref CUtlVector<SchemaUntypedField> Tags
     {

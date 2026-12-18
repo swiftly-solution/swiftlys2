@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointFieldToWaterImpl : CParticleFunctionP
 {
     public C_OP_SetControlPointFieldToWaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceCPOffset = new(0x77BA8CA24C01E3B7);
+    internal static readonly LazySchema _SourceCPOffset = new(0x77BA8CA24C01E3B7);
 
     public ref int SourceCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointFieldToWaterImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_SourceCPOffset.Value);
         }
     }
-    private static readonly LazySchema _DestCPOffset = new(0x77BA8CA2E27355DA);
+    internal static readonly LazySchema _DestCPOffset = new(0x77BA8CA2E27355DA);
 
     public ref int DestCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointFieldToWaterImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_DestCPOffset.Value);
         }
     }
-    private static readonly LazySchema _CPFieldOffset = new(0x77BA8CA250B79876);
+    internal static readonly LazySchema _CPFieldOffset = new(0x77BA8CA250B79876);
 
     public ref int CPField
     {

@@ -17,7 +17,7 @@ internal partial class CEnvMuzzleFlashImpl : CPointEntityImpl, CEnvMuzzleFlash
 {
     public CEnvMuzzleFlashImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x2EBDF9DEB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x2EBDF9DEB731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class CEnvMuzzleFlashImpl : CPointEntityImpl, CEnvMuzzleFlash
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentAttachmentOffset = new(0x2EBDF9DE0061F288);
+    internal static readonly LazySchema _ParentAttachmentOffset = new(0x2EBDF9DE0061F288);
 
     public string ParentAttachment
     {

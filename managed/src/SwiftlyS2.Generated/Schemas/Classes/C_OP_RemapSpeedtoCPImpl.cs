@@ -17,7 +17,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
 {
     public C_OP_RemapSpeedtoCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InControlPointNumberOffset = new(0x15A0E8C3E7CB99DE);
+    internal static readonly LazySchema _InControlPointNumberOffset = new(0x15A0E8C3E7CB99DE);
 
     public ref int InControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<int>(_InControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0x15A0E8C3D021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0x15A0E8C3D021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0x15A0E8C3C257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0x15A0E8C3C257B93B);
 
     public ref int Field
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<int>(_FieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x15A0E8C3E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x15A0E8C3E88A0D0F);
 
     public ref float InputMin
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x15A0E8C3D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x15A0E8C3D6766901);
 
     public ref float InputMax
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x15A0E8C35F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x15A0E8C35F8D7716);
 
     public ref float OutputMin
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x15A0E8C351A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x15A0E8C351A0E8C4);
 
     public ref float OutputMax
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_RemapSpeedtoCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseDeltaVOffset = new(0x15A0E8C389609F7C);
+    internal static readonly LazySchema _UseDeltaVOffset = new(0x15A0E8C389609F7C);
 
     public ref bool UseDeltaV
     {

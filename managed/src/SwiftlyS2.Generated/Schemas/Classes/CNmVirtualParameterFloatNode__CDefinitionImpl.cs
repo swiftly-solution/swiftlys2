@@ -17,7 +17,7 @@ internal partial class CNmVirtualParameterFloatNode__CDefinitionImpl : CNmFloatV
 {
     public CNmVirtualParameterFloatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0x29E3EB575C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0x29E3EB575C29A73C);
 
     public ref short ChildNodeIdx
     {

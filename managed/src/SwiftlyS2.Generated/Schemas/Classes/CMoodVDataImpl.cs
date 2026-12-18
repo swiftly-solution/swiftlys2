@@ -17,7 +17,7 @@ internal partial class CMoodVDataImpl : SchemaClass, CMoodVData
 {
     public CMoodVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelNameOffset = new(0x3C9F4201002A227C);
+    internal static readonly LazySchema _ModelNameOffset = new(0x3C9F4201002A227C);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
@@ -29,7 +29,7 @@ internal partial class CMoodVDataImpl : SchemaClass, CMoodVData
             return instance;
         }
     }
-    private static readonly LazySchema _MoodTypeOffset = new(0x3C9F42019039BEAA);
+    internal static readonly LazySchema _MoodTypeOffset = new(0x3C9F42019039BEAA);
 
     public ref MoodType_t MoodType
     {
@@ -38,7 +38,7 @@ internal partial class CMoodVDataImpl : SchemaClass, CMoodVData
             return ref _Handle.AsRef<MoodType_t>(_MoodTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationLayersOffset = new(0x3C9F420179729D37);
+    internal static readonly LazySchema _AnimationLayersOffset = new(0x3C9F420179729D37);
 
     public ref CUtlVector<MoodAnimationLayer_t> AnimationLayers
     {

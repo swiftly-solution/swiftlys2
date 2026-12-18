@@ -17,7 +17,7 @@ internal partial class CNmVirtualParameterBoneMaskNode__CDefinitionImpl : CNmBon
 {
     public CNmVirtualParameterBoneMaskNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0x4C267E9D5C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0x4C267E9D5C29A73C);
 
     public ref short ChildNodeIdx
     {

@@ -17,7 +17,7 @@ internal partial class CConnectionProxyItemImpl : SchemaClass, CConnectionProxyI
 {
     public CConnectionProxyItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7F472EA94D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x7F472EA94D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CConnectionProxyItemImpl : SchemaClass, CConnectionProxyI
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputIDOffset = new(0x7F472EA98456A4A9);
+    internal static readonly LazySchema _OutputIDOffset = new(0x7F472EA98456A4A9);
     private AnimNodeOutputIDImpl? _OutputIDInstance;
 
     public AnimNodeOutputID OutputID
@@ -42,7 +42,7 @@ internal partial class CConnectionProxyItemImpl : SchemaClass, CConnectionProxyI
             return instance;
         }
     }
-    private static readonly LazySchema _InputConnectionOffset = new(0x7F472EA91F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x7F472EA91F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection

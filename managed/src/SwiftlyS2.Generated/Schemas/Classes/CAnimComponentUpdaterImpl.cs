@@ -17,7 +17,7 @@ internal partial class CAnimComponentUpdaterImpl : SchemaClass, CAnimComponentUp
 {
     public CAnimComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x3E0F51C74D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x3E0F51C74D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimComponentUpdaterImpl : SchemaClass, CAnimComponentUp
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0x3E0F51C7B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x3E0F51C7B4B6E980);
     private AnimComponentIDImpl? _IdInstance;
 
     public AnimComponentID Id
@@ -42,7 +42,7 @@ internal partial class CAnimComponentUpdaterImpl : SchemaClass, CAnimComponentUp
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkModeOffset = new(0x3E0F51C7E3307112);
+    internal static readonly LazySchema _NetworkModeOffset = new(0x3E0F51C7E3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {
@@ -51,7 +51,7 @@ internal partial class CAnimComponentUpdaterImpl : SchemaClass, CAnimComponentUp
             return ref _Handle.AsRef<AnimNodeNetworkMode>(_NetworkModeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartEnabledOffset = new(0x3E0F51C7500D5C24);
+    internal static readonly LazySchema _StartEnabledOffset = new(0x3E0F51C7500D5C24);
 
     public ref bool StartEnabled
     {

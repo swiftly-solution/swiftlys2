@@ -17,7 +17,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
 {
     public CRR_ResponseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x7B8008788ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x7B8008788ED6D5CD);
 
     public ref byte Type
     {
@@ -26,7 +26,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             return ref _Handle.AsRef<byte>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ResponseNameOffset = new(0x7B800878C2716964);
+    internal static readonly LazySchema _ResponseNameOffset = new(0x7B800878C2716964);
 
     public string ResponseName
     {
@@ -39,7 +39,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             Schema.SetFixedString(_Handle, _ResponseNameOffset.Value, value, 192);
         }
     }
-    private static readonly LazySchema _MatchingRuleOffset = new(0x7B80087820850239);
+    internal static readonly LazySchema _MatchingRuleOffset = new(0x7B80087820850239);
 
     public string MatchingRule
     {
@@ -52,7 +52,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             Schema.SetFixedString(_Handle, _MatchingRuleOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _ParamsOffset = new(0x7B800878900020D3);
+    internal static readonly LazySchema _ParamsOffset = new(0x7B800878900020D3);
     private ResponseParamsImpl? _ParamsInstance;
 
     public ResponseParams Params
@@ -64,7 +64,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             return instance;
         }
     }
-    private static readonly LazySchema _MatchScoreOffset = new(0x7B80087861BE6F08);
+    internal static readonly LazySchema _MatchScoreOffset = new(0x7B80087861BE6F08);
 
     public ref float MatchScore
     {
@@ -73,7 +73,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             return ref _Handle.AsRef<float>(_MatchScoreOffset.Value);
         }
     }
-    private static readonly LazySchema _AnyMatchingRulesInCooldownOffset = new(0x7B800878579F1BE7);
+    internal static readonly LazySchema _AnyMatchingRulesInCooldownOffset = new(0x7B800878579F1BE7);
 
     public ref bool AnyMatchingRulesInCooldown
     {
@@ -82,7 +82,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             return ref _Handle.AsRef<bool>(_AnyMatchingRulesInCooldownOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeakerContextOffset = new(0x7B80087877C70A38);
+    internal static readonly LazySchema _SpeakerContextOffset = new(0x7B80087877C70A38);
 
     public string SpeakerContext
     {
@@ -95,7 +95,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             Schema.SetString(_Handle, _SpeakerContextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WorldContextOffset = new(0x7B8008781DC998DF);
+    internal static readonly LazySchema _WorldContextOffset = new(0x7B8008781DC998DF);
 
     public string WorldContext
     {
@@ -108,7 +108,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             Schema.SetString(_Handle, _WorldContextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FollowupOffset = new(0x7B800878B1F72BFD);
+    internal static readonly LazySchema _FollowupOffset = new(0x7B800878B1F72BFD);
     private ResponseFollowupImpl? _FollowupInstance;
 
     public ResponseFollowup Followup
@@ -120,7 +120,7 @@ internal partial class CRR_ResponseImpl : SchemaClass, CRR_Response
             return instance;
         }
     }
-    private static readonly LazySchema _RecipientFilterOffset = new(0x7B800878CC301E4A);
+    internal static readonly LazySchema _RecipientFilterOffset = new(0x7B800878CC301E4A);
     private SchemaUntypedField? _RecipientFilterInstance;
 
     public SchemaUntypedField RecipientFilter

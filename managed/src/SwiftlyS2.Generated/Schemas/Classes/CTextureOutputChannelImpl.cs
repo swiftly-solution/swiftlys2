@@ -17,7 +17,7 @@ internal partial class CTextureOutputChannelImpl : SchemaClass, CTextureOutputCh
 {
     public CTextureOutputChannelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SrcChannelsOffset = new(0xA9F9137DF4F7969);
+    internal static readonly LazySchema _SrcChannelsOffset = new(0xA9F9137DF4F7969);
 
     public string SrcChannels
     {
@@ -30,7 +30,7 @@ internal partial class CTextureOutputChannelImpl : SchemaClass, CTextureOutputCh
             Schema.SetCUtlString(_Handle, _SrcChannelsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DstChannelsOffset = new(0xA9F913700FD4BC4);
+    internal static readonly LazySchema _DstChannelsOffset = new(0xA9F913700FD4BC4);
 
     public string DstChannels
     {
@@ -43,7 +43,7 @@ internal partial class CTextureOutputChannelImpl : SchemaClass, CTextureOutputCh
             Schema.SetCUtlString(_Handle, _DstChannelsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MipAlgorithmOffset = new(0xA9F91376EB074CE);
+    internal static readonly LazySchema _MipAlgorithmOffset = new(0xA9F91376EB074CE);
     private CImageProcessorImpl? _MipAlgorithmInstance;
 
     public CImageProcessor MipAlgorithm
@@ -55,7 +55,7 @@ internal partial class CTextureOutputChannelImpl : SchemaClass, CTextureOutputCh
             return instance;
         }
     }
-    private static readonly LazySchema _OutputColorSpaceOffset = new(0xA9F9137A5963427);
+    internal static readonly LazySchema _OutputColorSpaceOffset = new(0xA9F9137A5963427);
 
     public string OutputColorSpace
     {
@@ -68,7 +68,7 @@ internal partial class CTextureOutputChannelImpl : SchemaClass, CTextureOutputCh
             Schema.SetCUtlString(_Handle, _OutputColorSpaceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputTextureArrayOffset = new(0xA9F9137D7C534AB);
+    internal static readonly LazySchema _InputTextureArrayOffset = new(0xA9F9137D7C534AB);
 
     public ref CUtlVector<CUtlString> InputTextureArray
     {

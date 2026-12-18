@@ -17,7 +17,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
 {
     public C_OP_DriveCPFromGlobalSoundFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutputControlPointOffset = new(0x1E3FE630266B0FD9);
+    internal static readonly LazySchema _OutputControlPointOffset = new(0x1E3FE630266B0FD9);
 
     public ref int OutputControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutputControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x1E3FE630324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x1E3FE630324F6F74);
 
     public ref int OutputField
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutputFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x1E3FE630E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x1E3FE630E88A0D0F);
 
     public ref float InputMin
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x1E3FE630D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x1E3FE630D6766901);
 
     public ref float InputMax
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x1E3FE6305F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x1E3FE6305F8D7716);
 
     public ref float OutputMin
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x1E3FE63051A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x1E3FE63051A0E8C4);
 
     public ref float OutputMax
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StackNameOffset = new(0x1E3FE6308C81C05C);
+    internal static readonly LazySchema _StackNameOffset = new(0x1E3FE6308C81C05C);
 
     public string StackName
     {
@@ -84,7 +84,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             Schema.SetCUtlString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorNameOffset = new(0x1E3FE63091CAF75E);
+    internal static readonly LazySchema _OperatorNameOffset = new(0x1E3FE63091CAF75E);
 
     public string OperatorName
     {
@@ -97,7 +97,7 @@ internal partial class C_OP_DriveCPFromGlobalSoundFloatImpl : CParticleFunctionP
             Schema.SetCUtlString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FieldNameOffset = new(0x1E3FE6300A25F4C4);
+    internal static readonly LazySchema _FieldNameOffset = new(0x1E3FE6300A25F4C4);
 
     public string FieldName
     {

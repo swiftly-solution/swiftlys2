@@ -17,7 +17,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
 {
     public C_OP_VelocityMatchingForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DirScaleOffset = new(0x8B7E85343A95212C);
+    internal static readonly LazySchema _DirScaleOffset = new(0x8B7E85343A95212C);
 
     public ref float DirScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_DirScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpdScaleOffset = new(0x8B7E8534B3DC18DA);
+    internal static readonly LazySchema _SpdScaleOffset = new(0x8B7E8534B3DC18DA);
 
     public ref float SpdScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_SpdScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _NeighborDistanceOffset = new(0x8B7E8534F03C7C66);
+    internal static readonly LazySchema _NeighborDistanceOffset = new(0x8B7E8534F03C7C66);
 
     public ref float NeighborDistance
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_NeighborDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingStrengthOffset = new(0x8B7E85340D514274);
+    internal static readonly LazySchema _FacingStrengthOffset = new(0x8B7E85340D514274);
 
     public ref float FacingStrength
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_FacingStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAABBOffset = new(0x8B7E853429AAFF2E);
+    internal static readonly LazySchema _UseAABBOffset = new(0x8B7E853429AAFF2E);
 
     public ref bool UseAABB
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_VelocityMatchingForceImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<bool>(_UseAABBOffset.Value);
         }
     }
-    private static readonly LazySchema _CPBroadcastOffset = new(0x8B7E85344C1065B5);
+    internal static readonly LazySchema _CPBroadcastOffset = new(0x8B7E85344C1065B5);
 
     public ref int CPBroadcast
     {

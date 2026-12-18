@@ -17,7 +17,7 @@ internal partial class PulseRuntimeBlackboardReferenceIndex_tImpl : SchemaClass,
 {
     public PulseRuntimeBlackboardReferenceIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xE01C0CE3DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xE01C0CE3DCB0894A);
 
     public ref short Value
     {

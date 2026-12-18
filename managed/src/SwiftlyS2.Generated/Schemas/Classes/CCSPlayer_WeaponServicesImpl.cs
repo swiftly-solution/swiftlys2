@@ -17,7 +17,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
 {
     public CCSPlayer_WeaponServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextAttackOffset = new(0x13067CB23DFDCDEA);
+    internal static readonly LazySchema _NextAttackOffset = new(0x13067CB23DFDCDEA);
     private GameTime_tImpl? _NextAttackInstance;
 
     public GameTime_t NextAttack
@@ -29,7 +29,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return instance;
         }
     }
-    private static readonly LazySchema _SavedWeaponOffset = new(0x13067CB248BC7512);
+    internal static readonly LazySchema _SavedWeaponOffset = new(0x13067CB248BC7512);
 
     public ref CHandle<CBasePlayerWeapon> SavedWeapon
     {
@@ -38,7 +38,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_SavedWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToMeleeOffset = new(0x13067CB2B21B94A7);
+    internal static readonly LazySchema _TimeToMeleeOffset = new(0x13067CB2B21B94A7);
 
     public ref int TimeToMelee
     {
@@ -47,7 +47,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<int>(_TimeToMeleeOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToSecondaryOffset = new(0x13067CB2CA0FD845);
+    internal static readonly LazySchema _TimeToSecondaryOffset = new(0x13067CB2CA0FD845);
 
     public ref int TimeToSecondary
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<int>(_TimeToSecondaryOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToPrimaryOffset = new(0x13067CB2B1AFDA45);
+    internal static readonly LazySchema _TimeToPrimaryOffset = new(0x13067CB2B1AFDA45);
 
     public ref int TimeToPrimary
     {
@@ -65,7 +65,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<int>(_TimeToPrimaryOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToSniperRifleOffset = new(0x13067CB2A9FF6B8C);
+    internal static readonly LazySchema _TimeToSniperRifleOffset = new(0x13067CB2A9FF6B8C);
 
     public ref int TimeToSniperRifle
     {
@@ -74,7 +74,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<int>(_TimeToSniperRifleOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBeingGivenItemOffset = new(0x13067CB2D16DF82E);
+    internal static readonly LazySchema _IsBeingGivenItemOffset = new(0x13067CB2D16DF82E);
 
     public ref bool IsBeingGivenItem
     {
@@ -83,7 +83,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<bool>(_IsBeingGivenItemOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPickingUpItemWithUseOffset = new(0x13067CB2833CCD8D);
+    internal static readonly LazySchema _IsPickingUpItemWithUseOffset = new(0x13067CB2833CCD8D);
 
     public ref bool IsPickingUpItemWithUse
     {
@@ -92,7 +92,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<bool>(_IsPickingUpItemWithUseOffset.Value);
         }
     }
-    private static readonly LazySchema _PickedUpWeaponOffset = new(0x13067CB21EEE10C0);
+    internal static readonly LazySchema _PickedUpWeaponOffset = new(0x13067CB21EEE10C0);
 
     public ref bool PickedUpWeapon
     {
@@ -101,7 +101,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<bool>(_PickedUpWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableAutoDeployOffset = new(0x13067CB2B208C90B);
+    internal static readonly LazySchema _DisableAutoDeployOffset = new(0x13067CB2B208C90B);
 
     public ref bool DisableAutoDeploy
     {
@@ -110,7 +110,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<bool>(_DisableAutoDeployOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPickingUpGroundWeaponOffset = new(0x13067CB2CA423D76);
+    internal static readonly LazySchema _IsPickingUpGroundWeaponOffset = new(0x13067CB2CA423D76);
 
     public ref bool IsPickingUpGroundWeapon
     {
@@ -119,7 +119,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<bool>(_IsPickingUpGroundWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkAnimTimingOffset = new(0x13067CB253AFB9FA);
+    internal static readonly LazySchema _NetworkAnimTimingOffset = new(0x13067CB253AFB9FA);
 
     public ref CUtlVector<byte> NetworkAnimTiming
     {
@@ -128,7 +128,7 @@ internal partial class CCSPlayer_WeaponServicesImpl : CPlayer_WeaponServicesImpl
             return ref _Handle.AsRef<CUtlVector<byte>>(_NetworkAnimTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockInspectUntilNextGraphUpdateOffset = new(0x13067CB2029ABB28);
+    internal static readonly LazySchema _BlockInspectUntilNextGraphUpdateOffset = new(0x13067CB2029ABB28);
 
     public ref bool BlockInspectUntilNextGraphUpdate
     {

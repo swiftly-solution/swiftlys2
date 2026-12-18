@@ -17,7 +17,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
 {
     public CFuncTrackTrainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PpathOffset = new(0x416637FB5A26CD88);
+    internal static readonly LazySchema _PpathOffset = new(0x416637FB5A26CD88);
 
     public ref CHandle<CPathTrack> Ppath
     {
@@ -26,7 +26,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpathOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthOffset = new(0x416637FB3AFED1B5);
+    internal static readonly LazySchema _LengthOffset = new(0x416637FB3AFED1B5);
 
     public ref float Length
     {
@@ -35,7 +35,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static readonly LazySchema _PosPrevOffset = new(0x416637FB359844A8);
+    internal static readonly LazySchema _PosPrevOffset = new(0x416637FB359844A8);
 
     public ref Vector PosPrev
     {
@@ -44,7 +44,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<Vector>(_PosPrevOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevOffset = new(0x416637FB560A937E);
+    internal static readonly LazySchema _PrevOffset = new(0x416637FB560A937E);
 
     public ref QAngle Prev
     {
@@ -53,7 +53,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<QAngle>(_PrevOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x416637FBC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x416637FBC631B7EA);
 
     public ref float Speed
     {
@@ -62,7 +62,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlMinsOffset = new(0x416637FB8E95DFBB);
+    internal static readonly LazySchema _ControlMinsOffset = new(0x416637FB8E95DFBB);
 
     public ref Vector ControlMins
     {
@@ -71,7 +71,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<Vector>(_ControlMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlMaxsOffset = new(0x416637FBE56D54C9);
+    internal static readonly LazySchema _ControlMaxsOffset = new(0x416637FBE56D54C9);
 
     public ref Vector ControlMaxs
     {
@@ -80,7 +80,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<Vector>(_ControlMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _LastBlockPosOffset = new(0x416637FB93D6BD54);
+    internal static readonly LazySchema _LastBlockPosOffset = new(0x416637FB93D6BD54);
 
     public ref Vector LastBlockPos
     {
@@ -89,7 +89,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<Vector>(_LastBlockPosOffset.Value);
         }
     }
-    private static readonly LazySchema _LastBlockTickOffset = new(0x416637FBBAD8855B);
+    internal static readonly LazySchema _LastBlockTickOffset = new(0x416637FBBAD8855B);
 
     public ref int LastBlockTick
     {
@@ -98,7 +98,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<int>(_LastBlockTickOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0x416637FB7647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x416637FB7647E0C9);
 
     public ref float Volume
     {
@@ -107,7 +107,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _BankOffset = new(0x416637FB80D0525D);
+    internal static readonly LazySchema _BankOffset = new(0x416637FB80D0525D);
 
     public ref float Bank
     {
@@ -116,7 +116,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_BankOffset.Value);
         }
     }
-    private static readonly LazySchema _OldSpeedOffset = new(0x416637FB6FB3C229);
+    internal static readonly LazySchema _OldSpeedOffset = new(0x416637FB6FB3C229);
 
     public ref float OldSpeed
     {
@@ -125,7 +125,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_OldSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockDamageOffset = new(0x416637FBA5348091);
+    internal static readonly LazySchema _BlockDamageOffset = new(0x416637FBA5348091);
 
     public ref float BlockDamage
     {
@@ -134,7 +134,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_BlockDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0x416637FB8A71EDE2);
+    internal static readonly LazySchema _HeightOffset = new(0x416637FB8A71EDE2);
 
     public ref float Height
     {
@@ -143,7 +143,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSpeedOffset = new(0x416637FB992A9164);
+    internal static readonly LazySchema _MaxSpeedOffset = new(0x416637FB992A9164);
 
     public ref float MaxSpeed
     {
@@ -152,7 +152,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_MaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DirOffset = new(0x416637FBD9FF9EB4);
+    internal static readonly LazySchema _DirOffset = new(0x416637FBD9FF9EB4);
 
     public ref float Dir
     {
@@ -161,7 +161,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_DirOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundMoveOffset = new(0x416637FB73E14089);
+    internal static readonly LazySchema _SoundMoveOffset = new(0x416637FB73E14089);
 
     public ref CGameSoundEventName SoundMove
     {
@@ -170,7 +170,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundMovePingOffset = new(0x416637FB68B489FD);
+    internal static readonly LazySchema _SoundMovePingOffset = new(0x416637FB68B489FD);
 
     public ref CGameSoundEventName SoundMovePing
     {
@@ -179,7 +179,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundMovePingOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundStartOffset = new(0x416637FB7CA15A30);
+    internal static readonly LazySchema _SoundStartOffset = new(0x416637FB7CA15A30);
 
     public ref CGameSoundEventName SoundStart
     {
@@ -188,7 +188,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundStopOffset = new(0x416637FB34D8E0B4);
+    internal static readonly LazySchema _SoundStopOffset = new(0x416637FB34D8E0B4);
 
     public ref CGameSoundEventName SoundStop
     {
@@ -197,7 +197,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundStopOffset.Value);
         }
     }
-    private static readonly LazySchema _StrPathTargetOffset = new(0x416637FB7AF8129A);
+    internal static readonly LazySchema _StrPathTargetOffset = new(0x416637FB7AF8129A);
 
     public ref CGameSoundEventName StrPathTarget
     {
@@ -206,7 +206,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CGameSoundEventName>(_StrPathTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveSoundMinDurationOffset = new(0x416637FB00A53693);
+    internal static readonly LazySchema _MoveSoundMinDurationOffset = new(0x416637FB00A53693);
 
     public ref float MoveSoundMinDuration
     {
@@ -215,7 +215,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_MoveSoundMinDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveSoundMaxDurationOffset = new(0x416637FBA06C5829);
+    internal static readonly LazySchema _MoveSoundMaxDurationOffset = new(0x416637FBA06C5829);
 
     public ref float MoveSoundMaxDuration
     {
@@ -224,7 +224,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_MoveSoundMaxDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _NextMoveSoundTimeOffset = new(0x416637FB05BD176B);
+    internal static readonly LazySchema _NextMoveSoundTimeOffset = new(0x416637FB05BD176B);
     private GameTime_tImpl? _NextMoveSoundTimeInstance;
 
     public GameTime_t NextMoveSoundTime
@@ -236,7 +236,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return instance;
         }
     }
-    private static readonly LazySchema _MoveSoundMinPitchOffset = new(0x416637FBFED455E3);
+    internal static readonly LazySchema _MoveSoundMinPitchOffset = new(0x416637FBFED455E3);
 
     public ref float MoveSoundMinPitch
     {
@@ -245,7 +245,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_MoveSoundMinPitchOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveSoundMaxPitchOffset = new(0x416637FBE1C88895);
+    internal static readonly LazySchema _MoveSoundMaxPitchOffset = new(0x416637FBE1C88895);
 
     public ref float MoveSoundMaxPitch
     {
@@ -254,7 +254,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_MoveSoundMaxPitchOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationTypeOffset = new(0x416637FB468ECE0A);
+    internal static readonly LazySchema _OrientationTypeOffset = new(0x416637FB468ECE0A);
 
     public ref TrainOrientationType_t OrientationType
     {
@@ -263,7 +263,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<TrainOrientationType_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityTypeOffset = new(0x416637FBA952DF0B);
+    internal static readonly LazySchema _VelocityTypeOffset = new(0x416637FBA952DF0B);
 
     public ref TrainVelocityType_t VelocityType
     {
@@ -272,7 +272,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<TrainVelocityType_t>(_VelocityTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartOffset = new(0x416637FBC3FE848C);
+    internal static readonly LazySchema _OnStartOffset = new(0x416637FBC3FE848C);
 
     public ref CEntityIOOutput OnStart
     {
@@ -281,7 +281,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OnNextOffset = new(0x416637FBFE51ADC1);
+    internal static readonly LazySchema _OnNextOffset = new(0x416637FBFE51ADC1);
 
     public ref CEntityIOOutput OnNext
     {
@@ -290,7 +290,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CEntityIOOutput>(_OnNextOffset.Value);
         }
     }
-    private static readonly LazySchema _OnArrivedAtDestinationNodeOffset = new(0x416637FBCAE21100);
+    internal static readonly LazySchema _OnArrivedAtDestinationNodeOffset = new(0x416637FBCAE21100);
 
     public ref CEntityIOOutput OnArrivedAtDestinationNode
     {
@@ -299,7 +299,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<CEntityIOOutput>(_OnArrivedAtDestinationNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _ManualSpeedChangesOffset = new(0x416637FBB3C37B9B);
+    internal static readonly LazySchema _ManualSpeedChangesOffset = new(0x416637FBB3C37B9B);
 
     public ref bool ManualSpeedChanges
     {
@@ -308,7 +308,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<bool>(_ManualSpeedChangesOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredSpeedOffset = new(0x416637FBF7F86D26);
+    internal static readonly LazySchema _DesiredSpeedOffset = new(0x416637FBF7F86D26);
 
     public ref float DesiredSpeed
     {
@@ -317,7 +317,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_DesiredSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedChangeTimeOffset = new(0x416637FBCC334417);
+    internal static readonly LazySchema _SpeedChangeTimeOffset = new(0x416637FBCC334417);
     private GameTime_tImpl? _SpeedChangeTimeInstance;
 
     public GameTime_t SpeedChangeTime
@@ -329,7 +329,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return instance;
         }
     }
-    private static readonly LazySchema _AccelSpeedOffset = new(0x416637FB345C91CC);
+    internal static readonly LazySchema _AccelSpeedOffset = new(0x416637FB345C91CC);
 
     public ref float AccelSpeed
     {
@@ -338,7 +338,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_AccelSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DecelSpeedOffset = new(0x416637FBC85D7DF7);
+    internal static readonly LazySchema _DecelSpeedOffset = new(0x416637FBC85D7DF7);
 
     public ref float DecelSpeed
     {
@@ -347,7 +347,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<float>(_DecelSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelToSpeedOffset = new(0x416637FB540D38C1);
+    internal static readonly LazySchema _AccelToSpeedOffset = new(0x416637FB540D38C1);
 
     public ref bool AccelToSpeed
     {
@@ -356,7 +356,7 @@ internal partial class CFuncTrackTrainImpl : CBaseModelEntityImpl, CFuncTrackTra
             return ref _Handle.AsRef<bool>(_AccelToSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _NextMPSoundTimeOffset = new(0x416637FB251847DB);
+    internal static readonly LazySchema _NextMPSoundTimeOffset = new(0x416637FB251847DB);
     private GameTime_tImpl? _NextMPSoundTimeInstance;
 
     public GameTime_t NextMPSoundTime

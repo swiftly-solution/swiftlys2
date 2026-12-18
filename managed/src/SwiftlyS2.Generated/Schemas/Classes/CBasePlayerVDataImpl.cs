@@ -17,7 +17,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
 {
     public CBasePlayerVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelNameOffset = new(0x89A654F0002A227C);
+    internal static readonly LazySchema _ModelNameOffset = new(0x89A654F0002A227C);
     private SchemaUntypedField? _ModelNameInstance;
 
     public SchemaUntypedField ModelName
@@ -29,7 +29,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _ModelNameAg2OverrideOffset = new(0x89A654F0A1FED936);
+    internal static readonly LazySchema _ModelNameAg2OverrideOffset = new(0x89A654F0A1FED936);
     private SchemaUntypedField? _ModelNameAg2OverrideInstance;
 
     public SchemaUntypedField ModelNameAg2Override
@@ -41,7 +41,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _HeadDamageMultiplierOffset = new(0x89A654F0306CEA07);
+    internal static readonly LazySchema _HeadDamageMultiplierOffset = new(0x89A654F0306CEA07);
     private CSkillFloatImpl? _HeadDamageMultiplierInstance;
 
     public CSkillFloat HeadDamageMultiplier
@@ -53,7 +53,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _ChestDamageMultiplierOffset = new(0x89A654F0C82E808E);
+    internal static readonly LazySchema _ChestDamageMultiplierOffset = new(0x89A654F0C82E808E);
     private CSkillFloatImpl? _ChestDamageMultiplierInstance;
 
     public CSkillFloat ChestDamageMultiplier
@@ -65,7 +65,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _StomachDamageMultiplierOffset = new(0x89A654F0F84BFAFA);
+    internal static readonly LazySchema _StomachDamageMultiplierOffset = new(0x89A654F0F84BFAFA);
     private CSkillFloatImpl? _StomachDamageMultiplierInstance;
 
     public CSkillFloat StomachDamageMultiplier
@@ -77,7 +77,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _ArmDamageMultiplierOffset = new(0x89A654F071454291);
+    internal static readonly LazySchema _ArmDamageMultiplierOffset = new(0x89A654F071454291);
     private CSkillFloatImpl? _ArmDamageMultiplierInstance;
 
     public CSkillFloat ArmDamageMultiplier
@@ -89,7 +89,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _LegDamageMultiplierOffset = new(0x89A654F0F2F8B1BB);
+    internal static readonly LazySchema _LegDamageMultiplierOffset = new(0x89A654F0F2F8B1BB);
     private CSkillFloatImpl? _LegDamageMultiplierInstance;
 
     public CSkillFloat LegDamageMultiplier
@@ -101,7 +101,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return instance;
         }
     }
-    private static readonly LazySchema _HoldBreathTimeOffset = new(0x89A654F093F22051);
+    internal static readonly LazySchema _HoldBreathTimeOffset = new(0x89A654F093F22051);
 
     public ref float HoldBreathTime
     {
@@ -110,7 +110,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<float>(_HoldBreathTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DrowningDamageIntervalOffset = new(0x89A654F05ECD13F9);
+    internal static readonly LazySchema _DrowningDamageIntervalOffset = new(0x89A654F05ECD13F9);
 
     public ref float DrowningDamageInterval
     {
@@ -119,7 +119,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<float>(_DrowningDamageIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _DrowningDamageInitialOffset = new(0x89A654F0155618A2);
+    internal static readonly LazySchema _DrowningDamageInitialOffset = new(0x89A654F0155618A2);
 
     public ref int DrowningDamageInitial
     {
@@ -128,7 +128,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<int>(_DrowningDamageInitialOffset.Value);
         }
     }
-    private static readonly LazySchema _DrowningDamageMaxOffset = new(0x89A654F0E3FA4428);
+    internal static readonly LazySchema _DrowningDamageMaxOffset = new(0x89A654F0E3FA4428);
 
     public ref int DrowningDamageMax
     {
@@ -137,7 +137,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<int>(_DrowningDamageMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterSpeedOffset = new(0x89A654F0CED804D7);
+    internal static readonly LazySchema _WaterSpeedOffset = new(0x89A654F0CED804D7);
 
     public ref int WaterSpeed
     {
@@ -146,7 +146,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<int>(_WaterSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _UseRangeOffset = new(0x89A654F03B375BF3);
+    internal static readonly LazySchema _UseRangeOffset = new(0x89A654F03B375BF3);
 
     public ref float UseRange
     {
@@ -155,7 +155,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<float>(_UseRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAngleToleranceOffset = new(0x89A654F01A464300);
+    internal static readonly LazySchema _UseAngleToleranceOffset = new(0x89A654F01A464300);
 
     public ref float UseAngleTolerance
     {
@@ -164,7 +164,7 @@ internal partial class CBasePlayerVDataImpl : CEntitySubclassVDataBaseImpl, CBas
             return ref _Handle.AsRef<float>(_UseAngleToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _CrouchTimeOffset = new(0x89A654F01E805FB4);
+    internal static readonly LazySchema _CrouchTimeOffset = new(0x89A654F01E805FB4);
 
     public ref float CrouchTime
     {

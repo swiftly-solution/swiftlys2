@@ -17,7 +17,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
 {
     public CPlayer_MovementServices_HumanoidImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StepSoundTimeOffset = new(0xB65FEA796DEC5F7D);
+    internal static readonly LazySchema _StepSoundTimeOffset = new(0xB65FEA796DEC5F7D);
 
     public ref float StepSoundTime
     {
@@ -26,7 +26,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<float>(_StepSoundTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FallVelocityOffset = new(0xB65FEA796D8D7D9D);
+    internal static readonly LazySchema _FallVelocityOffset = new(0xB65FEA796D8D7D9D);
 
     public ref float FallVelocity
     {
@@ -35,7 +35,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<float>(_FallVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundNormalOffset = new(0xB65FEA79ED2C77CD);
+    internal static readonly LazySchema _GroundNormalOffset = new(0xB65FEA79ED2C77CD);
 
     public ref Vector GroundNormal
     {
@@ -44,7 +44,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<Vector>(_GroundNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfaceFrictionOffset = new(0xB65FEA792BCEE768);
+    internal static readonly LazySchema _SurfaceFrictionOffset = new(0xB65FEA792BCEE768);
 
     public ref float SurfaceFriction
     {
@@ -53,7 +53,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<float>(_SurfaceFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropsOffset = new(0xB65FEA7974007B42);
+    internal static readonly LazySchema _SurfacePropsOffset = new(0xB65FEA7974007B42);
 
     public ref CUtlStringToken SurfaceProps
     {
@@ -62,7 +62,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropsOffset.Value);
         }
     }
-    private static readonly LazySchema _StepsideOffset = new(0xB65FEA7919FC0520);
+    internal static readonly LazySchema _StepsideOffset = new(0xB65FEA7919FC0520);
 
     public ref int Stepside
     {
@@ -71,7 +71,7 @@ internal partial class CPlayer_MovementServices_HumanoidImpl : CPlayer_MovementS
             return ref _Handle.AsRef<int>(_StepsideOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothedVelocityOffset = new(0xB65FEA7999186E1D);
+    internal static readonly LazySchema _SmoothedVelocityOffset = new(0xB65FEA7999186E1D);
 
     public ref Vector SmoothedVelocity
     {

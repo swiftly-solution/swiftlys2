@@ -17,7 +17,7 @@ internal partial class GetVarTarget_tImpl : SchemaClass, GetVarTarget_t
 {
     public GetVarTarget_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VarDefIDOffset = new(0xEAE99A7EBC03F484);
+    internal static readonly LazySchema _VarDefIDOffset = new(0xEAE99A7EBC03F484);
     private PulseDocNodeID_tImpl? _VarDefIDInstance;
 
     public PulseDocNodeID_t VarDefID
@@ -29,7 +29,7 @@ internal partial class GetVarTarget_tImpl : SchemaClass, GetVarTarget_t
             return instance;
         }
     }
-    private static readonly LazySchema _StrValueEncodedOffset = new(0xEAE99A7E6CC89DCD);
+    internal static readonly LazySchema _StrValueEncodedOffset = new(0xEAE99A7E6CC89DCD);
 
     public string StrValueEncoded
     {

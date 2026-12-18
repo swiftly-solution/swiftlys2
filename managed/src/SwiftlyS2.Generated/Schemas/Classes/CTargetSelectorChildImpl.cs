@@ -17,7 +17,7 @@ internal partial class CTargetSelectorChildImpl : SchemaClass, CTargetSelectorCh
 {
     public CTargetSelectorChildImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xBDD0A2484D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xBDD0A2484D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CTargetSelectorChildImpl : SchemaClass, CTargetSelectorCh
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputConnectionOffset = new(0xBDD0A2481F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xBDD0A2481F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection

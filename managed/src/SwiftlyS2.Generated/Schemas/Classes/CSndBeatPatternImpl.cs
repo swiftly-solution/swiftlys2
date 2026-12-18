@@ -17,7 +17,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
 {
     public CSndBeatPatternImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x6C0E36654D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x6C0E36654D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SyncPriorityOffset = new(0x6C0E3665A7C7E480);
+    internal static readonly LazySchema _SyncPriorityOffset = new(0x6C0E3665A7C7E480);
 
     public ref float SyncPriority
     {
@@ -39,7 +39,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<float>(_SyncPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncStartTypeOffset = new(0x6C0E36653ACF6D52);
+    internal static readonly LazySchema _SyncStartTypeOffset = new(0x6C0E36653ACF6D52);
 
     public ref SndBeatSyncStartType_t SyncStartType
     {
@@ -48,7 +48,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<SndBeatSyncStartType_t>(_SyncStartTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncTypeOffset = new(0x6C0E366570235FDA);
+    internal static readonly LazySchema _SyncTypeOffset = new(0x6C0E366570235FDA);
 
     public ref SndBeatSyncType_t SyncType
     {
@@ -57,7 +57,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<SndBeatSyncType_t>(_SyncTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeSignatureOffset = new(0x6C0E36655C8CE99E);
+    internal static readonly LazySchema _TimeSignatureOffset = new(0x6C0E36655C8CE99E);
     private SndBeatTimeSignature_tImpl? _TimeSignatureInstance;
 
     public SndBeatTimeSignature_t TimeSignature
@@ -69,7 +69,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return instance;
         }
     }
-    private static readonly LazySchema _LengthOffset = new(0x6C0E3665FF9776DF);
+    internal static readonly LazySchema _LengthOffset = new(0x6C0E3665FF9776DF);
 
     public ref float Length
     {
@@ -78,7 +78,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopingOffset = new(0x6C0E366525449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0x6C0E366525449B0D);
 
     public ref bool Looping
     {
@@ -87,7 +87,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayEventTypeOffset = new(0x6C0E36657B511719);
+    internal static readonly LazySchema _PlayEventTypeOffset = new(0x6C0E36657B511719);
 
     public ref SndBeatEventType_t PlayEventType
     {
@@ -96,7 +96,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<SndBeatEventType_t>(_PlayEventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayBeatMultOffset = new(0x6C0E3665A5AAC147);
+    internal static readonly LazySchema _PlayBeatMultOffset = new(0x6C0E3665A5AAC147);
 
     public ref float PlayBeatMult
     {
@@ -105,7 +105,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<float>(_PlayBeatMultOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayKeyTypeOffset = new(0x6C0E3665E605833A);
+    internal static readonly LazySchema _PlayKeyTypeOffset = new(0x6C0E3665E605833A);
 
     public ref SndBeatKeyType_t PlayKeyType
     {
@@ -114,7 +114,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<SndBeatKeyType_t>(_PlayKeyTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PatternKeysOffset = new(0x6C0E3665C7A0A3C9);
+    internal static readonly LazySchema _PatternKeysOffset = new(0x6C0E3665C7A0A3C9);
 
     public ref CUtlVector<SndBeatEventKeys_t> PatternKeys
     {
@@ -123,7 +123,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<CUtlVector<SndBeatEventKeys_t>>(_PatternKeysOffset.Value);
         }
     }
-    private static readonly LazySchema _PatternFloatsOffset = new(0x6C0E366557E13A26);
+    internal static readonly LazySchema _PatternFloatsOffset = new(0x6C0E366557E13A26);
 
     public ref CUtlVector<SndBeatEventKeyedFloats_t> PatternFloats
     {
@@ -132,7 +132,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedFloats_t>>(_PatternFloatsOffset.Value);
         }
     }
-    private static readonly LazySchema _PatternSndEvtsOffset = new(0x6C0E36656BD0868E);
+    internal static readonly LazySchema _PatternSndEvtsOffset = new(0x6C0E36656BD0868E);
 
     public ref CUtlVector<SndBeatEventKeyedSndEvts_t> PatternSndEvts
     {
@@ -141,7 +141,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedSndEvts_t>>(_PatternSndEvtsOffset.Value);
         }
     }
-    private static readonly LazySchema _PatternMidiOffset = new(0x6C0E36652A5C59B8);
+    internal static readonly LazySchema _PatternMidiOffset = new(0x6C0E36652A5C59B8);
 
     public ref CUtlVector<SndBeatEventKeyedMidiNotes_t> PatternMidi
     {
@@ -150,7 +150,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<CUtlVector<SndBeatEventKeyedMidiNotes_t>>(_PatternMidiOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncEventTypeOffset = new(0x6C0E3665872BE346);
+    internal static readonly LazySchema _SyncEventTypeOffset = new(0x6C0E3665872BE346);
 
     public ref SndBeatEventType_t SyncEventType
     {
@@ -159,7 +159,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<SndBeatEventType_t>(_SyncEventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncBeatMultOffset = new(0x6C0E3665A650F4DA);
+    internal static readonly LazySchema _SyncBeatMultOffset = new(0x6C0E3665A650F4DA);
 
     public ref float SyncBeatMult
     {
@@ -168,7 +168,7 @@ internal partial class CSndBeatPatternImpl : SchemaClass, CSndBeatPattern
             return ref _Handle.AsRef<float>(_SyncBeatMultOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncPatternKeysOffset = new(0x6C0E366586B4A804);
+    internal static readonly LazySchema _SyncPatternKeysOffset = new(0x6C0E366586B4A804);
 
     public ref CUtlVector<SndBeatEventKeys_t> SyncPatternKeys
     {

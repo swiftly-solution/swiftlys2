@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomSecondSequenceImpl : CParticleFunctionInitia
 {
     public C_INIT_RandomSecondSequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceMinOffset = new(0xC1CE11E0D30682F0);
+    internal static readonly LazySchema _SequenceMinOffset = new(0xC1CE11E0D30682F0);
 
     public ref int SequenceMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomSecondSequenceImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<int>(_SequenceMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceMaxOffset = new(0xC1CE11E0C8F2EB7A);
+    internal static readonly LazySchema _SequenceMaxOffset = new(0xC1CE11E0C8F2EB7A);
 
     public ref int SequenceMax
     {

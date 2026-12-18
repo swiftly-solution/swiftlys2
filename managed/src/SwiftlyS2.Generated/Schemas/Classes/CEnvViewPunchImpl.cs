@@ -17,7 +17,7 @@ internal partial class CEnvViewPunchImpl : CPointEntityImpl, CEnvViewPunch
 {
     public CEnvViewPunchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0xB707E1B05ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xB707E1B05ACFC08D);
 
     public ref float Radius
     {
@@ -26,7 +26,7 @@ internal partial class CEnvViewPunchImpl : CPointEntityImpl, CEnvViewPunch
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewPunchOffset = new(0xB707E1B0061B7CBA);
+    internal static readonly LazySchema _ViewPunchOffset = new(0xB707E1B0061B7CBA);
 
     public ref QAngle ViewPunch
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
 {
     public C_INIT_RandomSequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceMinOffset = new(0x78382338D30682F0);
+    internal static readonly LazySchema _SequenceMinOffset = new(0x78382338D30682F0);
 
     public ref int SequenceMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<int>(_SequenceMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceMaxOffset = new(0x78382338C8F2EB7A);
+    internal static readonly LazySchema _SequenceMaxOffset = new(0x78382338C8F2EB7A);
 
     public ref int SequenceMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<int>(_SequenceMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ShuffleOffset = new(0x7838233828BD2B2E);
+    internal static readonly LazySchema _ShuffleOffset = new(0x7838233828BD2B2E);
 
     public ref bool Shuffle
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_ShuffleOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearOffset = new(0x78382338B9313720);
+    internal static readonly LazySchema _LinearOffset = new(0x78382338B9313720);
 
     public ref bool Linear
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_RandomSequenceImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_LinearOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightedListOffset = new(0x783823385554D8B8);
+    internal static readonly LazySchema _WeightedListOffset = new(0x783823385554D8B8);
 
     public ref CUtlVector<SequenceWeightedList_t> WeightedList
     {

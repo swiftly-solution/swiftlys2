@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_CycleShuffled__InstanceState_tImpl : S
 {
     public CPulseCell_Outflow_CycleShuffled__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShuffleOffset = new(0xD33F67BD200E9ACE);
+    internal static readonly LazySchema _ShuffleOffset = new(0xD33F67BD200E9ACE);
     private SchemaUntypedField? _ShuffleInstance;
 
     public SchemaUntypedField Shuffle
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Outflow_CycleShuffled__InstanceState_tImpl : S
             return instance;
         }
     }
-    private static readonly LazySchema _NextShuffleOffset = new(0xD33F67BD741282A5);
+    internal static readonly LazySchema _NextShuffleOffset = new(0xD33F67BD741282A5);
 
     public ref int NextShuffle
     {

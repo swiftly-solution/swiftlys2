@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_JiggleBoneNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_JiggleBoneNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xB3C43C641F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xB3C43C641F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_JiggleBoneNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0xB3C43C647A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xB3C43C647A87EDAF);
 
     public ref CUtlVector<CJiggleBoneItem> Items
     {

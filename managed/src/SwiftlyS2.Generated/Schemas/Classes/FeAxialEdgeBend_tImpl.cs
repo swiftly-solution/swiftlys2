@@ -17,7 +17,7 @@ internal partial class FeAxialEdgeBend_tImpl : SchemaClass, FeAxialEdgeBend_t
 {
     public FeAxialEdgeBend_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TeOffset = new(0x6CF84D703C453EB2);
+    internal static readonly LazySchema _TeOffset = new(0x6CF84D703C453EB2);
 
     public ref float Te
     {
@@ -26,7 +26,7 @@ internal partial class FeAxialEdgeBend_tImpl : SchemaClass, FeAxialEdgeBend_t
             return ref _Handle.AsRef<float>(_TeOffset.Value);
         }
     }
-    private static readonly LazySchema _TvOffset = new(0x6CF84D704B45564F);
+    internal static readonly LazySchema _TvOffset = new(0x6CF84D704B45564F);
 
     public ref float Tv
     {
@@ -35,7 +35,7 @@ internal partial class FeAxialEdgeBend_tImpl : SchemaClass, FeAxialEdgeBend_t
             return ref _Handle.AsRef<float>(_TvOffset.Value);
         }
     }
-    private static readonly LazySchema _DistOffset = new(0x6CF84D701234268F);
+    internal static readonly LazySchema _DistOffset = new(0x6CF84D701234268F);
 
     public ref float Dist
     {
@@ -44,26 +44,26 @@ internal partial class FeAxialEdgeBend_tImpl : SchemaClass, FeAxialEdgeBend_t
             return ref _Handle.AsRef<float>(_DistOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x6CF84D70CFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0x6CF84D70CFFC66CB);
     private SchemaFixedArray<float>? _WeightInstance;
 
     public ISchemaFixedArray<float> Weight
     {
         get
         {
-            var instance = _WeightInstance ??= new SchemaFixedArray<float>(0, 0x6CF84D70CFFC66CB, 4, 4, 4);
+            var instance = _WeightInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _WeightOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x6CF84D70CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x6CF84D70CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x6CF84D70CD6694B9, 6, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 6, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }

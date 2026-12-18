@@ -17,7 +17,7 @@ internal partial class CFlashbangProjectileImpl : CBaseCSGrenadeProjectileImpl, 
 {
     public CFlashbangProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeToDetonateOffset = new(0x9F4F2EA190E2E597);
+    internal static readonly LazySchema _TimeToDetonateOffset = new(0x9F4F2EA190E2E597);
 
     public ref float TimeToDetonate
     {
@@ -26,7 +26,7 @@ internal partial class CFlashbangProjectileImpl : CBaseCSGrenadeProjectileImpl, 
             return ref _Handle.AsRef<float>(_TimeToDetonateOffset.Value);
         }
     }
-    private static readonly LazySchema _NumOpponentsHitOffset = new(0x9F4F2EA1CA7913A4);
+    internal static readonly LazySchema _NumOpponentsHitOffset = new(0x9F4F2EA1CA7913A4);
 
     public ref byte NumOpponentsHit
     {
@@ -35,7 +35,7 @@ internal partial class CFlashbangProjectileImpl : CBaseCSGrenadeProjectileImpl, 
             return ref _Handle.AsRef<byte>(_NumOpponentsHitOffset.Value);
         }
     }
-    private static readonly LazySchema _NumTeammatesHitOffset = new(0x9F4F2EA1BC5B8F41);
+    internal static readonly LazySchema _NumTeammatesHitOffset = new(0x9F4F2EA1BC5B8F41);
 
     public ref byte NumTeammatesHit
     {

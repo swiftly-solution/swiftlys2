@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_YieldImpl : CPulseCell_BaseYieldingInfl
 {
     public CPulseCell_Inflow_YieldImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UnyieldResumeOffset = new(0x1A4BFE3D504DFCDC);
+    internal static readonly LazySchema _UnyieldResumeOffset = new(0x1A4BFE3D504DFCDC);
     private CPulse_ResumePointImpl? _UnyieldResumeInstance;
 
     public CPulse_ResumePoint UnyieldResume

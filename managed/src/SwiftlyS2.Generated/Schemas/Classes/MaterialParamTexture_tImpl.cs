@@ -17,7 +17,7 @@ internal partial class MaterialParamTexture_tImpl : MaterialParam_tImpl, Materia
 {
     public MaterialParamTexture_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x17803E3B7F437844);
+    internal static readonly LazySchema _ValueOffset = new(0x17803E3B7F437844);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Value
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVectorInfoNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocVectorInfoNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredInfoOffset = new(0x617D2A3A38B16675);
+    internal static readonly LazySchema _DesiredInfoOffset = new(0x617D2A3A38B16675);
 
     public ref CNmVectorInfoNode__Info_t DesiredInfo
     {

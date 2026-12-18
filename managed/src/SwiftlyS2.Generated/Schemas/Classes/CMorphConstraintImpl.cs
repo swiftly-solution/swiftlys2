@@ -17,7 +17,7 @@ internal partial class CMorphConstraintImpl : CBaseConstraintImpl, CMorphConstra
 {
     public CMorphConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetMorphOffset = new(0xC24859C39FF7D337);
+    internal static readonly LazySchema _TargetMorphOffset = new(0xC24859C39FF7D337);
 
     public string TargetMorph
     {
@@ -30,7 +30,7 @@ internal partial class CMorphConstraintImpl : CBaseConstraintImpl, CMorphConstra
             Schema.SetCUtlString(_Handle, _TargetMorphOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SlaveChannelOffset = new(0xC24859C3A439DE4F);
+    internal static readonly LazySchema _SlaveChannelOffset = new(0xC24859C3A439DE4F);
 
     public ref int SlaveChannel
     {
@@ -39,7 +39,7 @@ internal partial class CMorphConstraintImpl : CBaseConstraintImpl, CMorphConstra
             return ref _Handle.AsRef<int>(_SlaveChannelOffset.Value);
         }
     }
-    private static readonly LazySchema _MinOffset = new(0xC24859C33B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0xC24859C33B1A5649);
 
     public ref float Min
     {
@@ -48,7 +48,7 @@ internal partial class CMorphConstraintImpl : CBaseConstraintImpl, CMorphConstra
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0xC24859C32D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0xC24859C32D06B887);
 
     public ref float Max
     {

@@ -17,7 +17,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
 {
     public CSAdditionalPerRoundStats_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NumChickensKilledOffset = new(0x719C617993548CDE);
+    internal static readonly LazySchema _NumChickensKilledOffset = new(0x719C617993548CDE);
 
     public ref int NumChickensKilled
     {
@@ -26,7 +26,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_NumChickensKilledOffset.Value);
         }
     }
-    private static readonly LazySchema _KillsWhileBlindOffset = new(0x719C61794FEC6186);
+    internal static readonly LazySchema _KillsWhileBlindOffset = new(0x719C61794FEC6186);
 
     public ref int KillsWhileBlind
     {
@@ -35,7 +35,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_KillsWhileBlindOffset.Value);
         }
     }
-    private static readonly LazySchema _BombCarrierkillsOffset = new(0x719C617913457A30);
+    internal static readonly LazySchema _BombCarrierkillsOffset = new(0x719C617913457A30);
 
     public ref int BombCarrierkills
     {
@@ -44,7 +44,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_BombCarrierkillsOffset.Value);
         }
     }
-    private static readonly LazySchema _BurnDamageInflictedOffset = new(0x719C6179ADDF061F);
+    internal static readonly LazySchema _BurnDamageInflictedOffset = new(0x719C6179ADDF061F);
 
     public ref float BurnDamageInflicted
     {
@@ -53,7 +53,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<float>(_BurnDamageInflictedOffset.Value);
         }
     }
-    private static readonly LazySchema _BlastDamageInflictedOffset = new(0x719C6179FDBAB060);
+    internal static readonly LazySchema _BlastDamageInflictedOffset = new(0x719C6179FDBAB060);
 
     public ref float BlastDamageInflicted
     {
@@ -62,7 +62,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<float>(_BlastDamageInflictedOffset.Value);
         }
     }
-    private static readonly LazySchema _DinksOffset = new(0x719C617910BCE83D);
+    internal static readonly LazySchema _DinksOffset = new(0x719C617910BCE83D);
 
     public ref int Dinks
     {
@@ -71,7 +71,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_DinksOffset.Value);
         }
     }
-    private static readonly LazySchema _FreshStartThisRoundOffset = new(0x719C617970D4A3AF);
+    internal static readonly LazySchema _FreshStartThisRoundOffset = new(0x719C617970D4A3AF);
 
     public ref bool FreshStartThisRound
     {
@@ -80,7 +80,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<bool>(_FreshStartThisRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _BombPlantedAndAliveOffset = new(0x719C61794FD0C1E9);
+    internal static readonly LazySchema _BombPlantedAndAliveOffset = new(0x719C61794FD0C1E9);
 
     public ref bool BombPlantedAndAlive
     {
@@ -89,7 +89,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<bool>(_BombPlantedAndAliveOffset.Value);
         }
     }
-    private static readonly LazySchema _DefuseStartsOffset = new(0x719C61791903FF7E);
+    internal static readonly LazySchema _DefuseStartsOffset = new(0x719C61791903FF7E);
 
     public ref int DefuseStarts
     {
@@ -98,7 +98,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_DefuseStartsOffset.Value);
         }
     }
-    private static readonly LazySchema _HostagePickUpsOffset = new(0x719C6179FD0E2017);
+    internal static readonly LazySchema _HostagePickUpsOffset = new(0x719C6179FD0E2017);
 
     public ref int HostagePickUps
     {
@@ -107,7 +107,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_HostagePickUpsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumTeammatesFlashedOffset = new(0x719C61795A41A67F);
+    internal static readonly LazySchema _NumTeammatesFlashedOffset = new(0x719C61795A41A67F);
 
     public ref int NumTeammatesFlashed
     {
@@ -116,7 +116,7 @@ internal partial class CSAdditionalPerRoundStats_tImpl : SchemaClass, CSAddition
             return ref _Handle.AsRef<int>(_NumTeammatesFlashedOffset.Value);
         }
     }
-    private static readonly LazySchema _StrAnnotationsWorkshopIdOffset = new(0x719C617947F710D6);
+    internal static readonly LazySchema _StrAnnotationsWorkshopIdOffset = new(0x719C617947F710D6);
 
     public string StrAnnotationsWorkshopId
     {

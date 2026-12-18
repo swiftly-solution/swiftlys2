@@ -17,7 +17,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
 {
     public CFlashlightEffectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsOnOffset = new(0xEBDE2D256387DB60);
+    internal static readonly LazySchema _IsOnOffset = new(0xEBDE2D256387DB60);
 
     public ref bool IsOn
     {
@@ -26,7 +26,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<bool>(_IsOnOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleFlashEnabledOffset = new(0xEBDE2D25D6D5860B);
+    internal static readonly LazySchema _MuzzleFlashEnabledOffset = new(0xEBDE2D25D6D5860B);
 
     public ref bool MuzzleFlashEnabled
     {
@@ -35,7 +35,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<bool>(_MuzzleFlashEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleFlashBrightnessOffset = new(0xEBDE2D25415CEFF3);
+    internal static readonly LazySchema _MuzzleFlashBrightnessOffset = new(0xEBDE2D25415CEFF3);
 
     public ref float MuzzleFlashBrightness
     {
@@ -44,7 +44,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<float>(_MuzzleFlashBrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _QuatMuzzleFlashOrientationOffset = new(0xEBDE2D250975C41F);
+    internal static readonly LazySchema _QuatMuzzleFlashOrientationOffset = new(0xEBDE2D250975C41F);
 
     public ref Quaternion QuatMuzzleFlashOrientation
     {
@@ -53,7 +53,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<Quaternion>(_QuatMuzzleFlashOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleFlashOriginOffset = new(0xEBDE2D2545E17058);
+    internal static readonly LazySchema _MuzzleFlashOriginOffset = new(0xEBDE2D2545E17058);
 
     public ref Vector MuzzleFlashOrigin
     {
@@ -62,7 +62,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<Vector>(_MuzzleFlashOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _FovOffset = new(0xEBDE2D252B42860E);
+    internal static readonly LazySchema _FovOffset = new(0xEBDE2D252B42860E);
 
     public ref float Fov
     {
@@ -71,7 +71,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<float>(_FovOffset.Value);
         }
     }
-    private static readonly LazySchema _FarZOffset = new(0xEBDE2D2538F5E41A);
+    internal static readonly LazySchema _FarZOffset = new(0xEBDE2D2538F5E41A);
 
     public ref float FarZ
     {
@@ -80,7 +80,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<float>(_FarZOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearAttenOffset = new(0xEBDE2D25C8181E8E);
+    internal static readonly LazySchema _LinearAttenOffset = new(0xEBDE2D25C8181E8E);
 
     public ref float LinearAtten
     {
@@ -89,7 +89,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<float>(_LinearAttenOffset.Value);
         }
     }
-    private static readonly LazySchema _CastsShadowsOffset = new(0xEBDE2D2550106BD4);
+    internal static readonly LazySchema _CastsShadowsOffset = new(0xEBDE2D2550106BD4);
 
     public ref bool CastsShadows
     {
@@ -98,7 +98,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<bool>(_CastsShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentPullBackDistOffset = new(0xEBDE2D25D54681B8);
+    internal static readonly LazySchema _CurrentPullBackDistOffset = new(0xEBDE2D25D54681B8);
 
     public ref float CurrentPullBackDist
     {
@@ -107,7 +107,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<float>(_CurrentPullBackDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FlashlightTextureOffset = new(0xEBDE2D25EB8A7FE2);
+    internal static readonly LazySchema _FlashlightTextureOffset = new(0xEBDE2D25EB8A7FE2);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> FlashlightTexture
     {
@@ -116,7 +116,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FlashlightTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _MuzzleFlashTextureOffset = new(0xEBDE2D253CB41B51);
+    internal static readonly LazySchema _MuzzleFlashTextureOffset = new(0xEBDE2D253CB41B51);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> MuzzleFlashTexture
     {
@@ -125,7 +125,7 @@ internal partial class CFlashlightEffectImpl : SchemaClass, CFlashlightEffect
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_MuzzleFlashTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureNameOffset = new(0xEBDE2D25DE109A2F);
+    internal static readonly LazySchema _TextureNameOffset = new(0xEBDE2D25DE109A2F);
 
     public string TextureName
     {

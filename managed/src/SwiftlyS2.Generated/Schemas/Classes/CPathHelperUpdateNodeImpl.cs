@@ -17,7 +17,7 @@ internal partial class CPathHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CPathHe
 {
     public CPathHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StoppingRadiusOffset = new(0xB24262C3172E3D9);
+    internal static readonly LazySchema _StoppingRadiusOffset = new(0xB24262C3172E3D9);
 
     public ref float StoppingRadius
     {
@@ -26,7 +26,7 @@ internal partial class CPathHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CPathHe
             return ref _Handle.AsRef<float>(_StoppingRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppingSpeedScaleOffset = new(0xB24262CA2389D04);
+    internal static readonly LazySchema _StoppingSpeedScaleOffset = new(0xB24262CA2389D04);
 
     public ref float StoppingSpeedScale
     {

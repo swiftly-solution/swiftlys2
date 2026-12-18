@@ -17,7 +17,7 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_ColorInterpolateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorFadeOffset = new(0x2F5E97470841572E);
+    internal static readonly LazySchema _ColorFadeOffset = new(0x2F5E97470841572E);
 
     public ref Color ColorFade
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<Color>(_ColorFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeStartTimeOffset = new(0x2F5E974786B28BFA);
+    internal static readonly LazySchema _FadeStartTimeOffset = new(0x2F5E974786B28BFA);
 
     public ref float FadeStartTime
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_FadeStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndTimeOffset = new(0x2F5E974700D5CA4F);
+    internal static readonly LazySchema _FadeEndTimeOffset = new(0x2F5E974700D5CA4F);
 
     public ref float FadeEndTime
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_FadeEndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x2F5E9747E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x2F5E9747E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -56,7 +56,7 @@ internal partial class C_OP_ColorInterpolateImpl : CParticleFunctionOperatorImpl
             return instance;
         }
     }
-    private static readonly LazySchema _EaseInOutOffset = new(0x2F5E97475172CF48);
+    internal static readonly LazySchema _EaseInOutOffset = new(0x2F5E97475172CF48);
 
     public ref bool EaseInOut
     {

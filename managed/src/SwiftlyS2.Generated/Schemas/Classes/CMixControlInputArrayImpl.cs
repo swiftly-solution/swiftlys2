@@ -17,7 +17,7 @@ internal partial class CMixControlInputArrayImpl : CMixPropertyBaseImpl, CMixCon
 {
     public CMixControlInputArrayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VflDataOffset = new(0x8C56A3D4B6310F6B);
+    internal static readonly LazySchema _VflDataOffset = new(0x8C56A3D4B6310F6B);
 
     public ref CUtlVector<float> VflData
     {

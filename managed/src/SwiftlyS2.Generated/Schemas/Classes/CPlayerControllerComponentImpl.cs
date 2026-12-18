@@ -17,7 +17,7 @@ internal partial class CPlayerControllerComponentImpl : SchemaClass, CPlayerCont
 {
     public CPlayerControllerComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0xC96CF122F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0xC96CF122F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {

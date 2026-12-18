@@ -17,19 +17,19 @@ internal partial class CDrawCullingDataImpl : SchemaClass, CDrawCullingData
 {
     public CDrawCullingDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConeAxisOffset = new(0x80665970C59E234F);
+    internal static readonly LazySchema _ConeAxisOffset = new(0x80665970C59E234F);
     private SchemaFixedArray<byte>? _ConeAxisInstance;
 
     public ISchemaFixedArray<byte> ConeAxis
     {
         get
         {
-            var instance = _ConeAxisInstance ??= new SchemaFixedArray<byte>(0, 0x80665970C59E234F, 3, 1, 1);
+            var instance = _ConeAxisInstance ??= new SchemaFixedArray<byte>(0, 3, 1, 1);
             instance.DangerousSetHandle(_Handle + _ConeAxisOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ConeCutoffOffset = new(0x80665970CAE61D67);
+    internal static readonly LazySchema _ConeCutoffOffset = new(0x80665970CAE61D67);
 
     public ref byte ConeCutoff
     {

@@ -17,7 +17,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
 {
     public CAnimationGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x338D4483CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x338D4483CE6E9C28);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x338D44834D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x338D44834D8F5786);
 
     public ref CBufferString Name
     {
@@ -35,7 +35,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalHAnimArray_HandleOffset = new(0x338D44834059130D);
+    internal static readonly LazySchema _LocalHAnimArray_HandleOffset = new(0x338D44834059130D);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCAnimData>> LocalHAnimArray_Handle
     {
@@ -44,7 +44,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimData>>>(_LocalHAnimArray_HandleOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludedGroupArray_HandleOffset = new(0x338D4483029BD190);
+    internal static readonly LazySchema _IncludedGroupArray_HandleOffset = new(0x338D4483029BD190);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>> IncludedGroupArray_Handle
     {
@@ -53,7 +53,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>>>(_IncludedGroupArray_HandleOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectHSeqGroup_HandleOffset = new(0x338D44836F0E7A99);
+    internal static readonly LazySchema _DirectHSeqGroup_HandleOffset = new(0x338D44836F0E7A99);
 
     public ref CStrongHandle<InfoForResourceTypeCSequenceGroupData> DirectHSeqGroup_Handle
     {
@@ -62,7 +62,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCSequenceGroupData>>(_DirectHSeqGroup_HandleOffset.Value);
         }
     }
-    private static readonly LazySchema _DecodeKeyOffset = new(0x338D4483923D44D6);
+    internal static readonly LazySchema _DecodeKeyOffset = new(0x338D4483923D44D6);
     private CAnimKeyDataImpl? _DecodeKeyInstance;
 
     public CAnimKeyData DecodeKey
@@ -74,7 +74,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return instance;
         }
     }
-    private static readonly LazySchema _ScriptsOffset = new(0x338D4483F1FF2218);
+    internal static readonly LazySchema _ScriptsOffset = new(0x338D4483F1FF2218);
 
     public ref CUtlVector<CBufferString> Scripts
     {
@@ -83,7 +83,7 @@ internal partial class CAnimationGroupImpl : SchemaClass, CAnimationGroup
             return ref _Handle.AsRef<CUtlVector<CBufferString>>(_ScriptsOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalExtRefsOffset = new(0x338D448349CEFD51);
+    internal static readonly LazySchema _AdditionalExtRefsOffset = new(0x338D448349CEFD51);
 
     public ref CUtlVector<SchemaUntypedField> AdditionalExtRefs
     {

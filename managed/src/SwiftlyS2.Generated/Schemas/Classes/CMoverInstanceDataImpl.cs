@@ -17,7 +17,7 @@ internal partial class CMoverInstanceDataImpl : SchemaClass, CMoverInstanceData
 {
     public CMoverInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampedValueOffset = new(0x4E0C5C3C3BD4B675);
+    internal static readonly LazySchema _DampedValueOffset = new(0x4E0C5C3C3BD4B675);
 
     public ref float DampedValue
     {
@@ -26,7 +26,7 @@ internal partial class CMoverInstanceDataImpl : SchemaClass, CMoverInstanceData
             return ref _Handle.AsRef<float>(_DampedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MovementOffset = new(0x4E0C5C3CC72B27FC);
+    internal static readonly LazySchema _MovementOffset = new(0x4E0C5C3CC72B27FC);
 
     public ref Vector Movement
     {
@@ -35,7 +35,7 @@ internal partial class CMoverInstanceDataImpl : SchemaClass, CMoverInstanceData
             return ref _Handle.AsRef<Vector>(_MovementOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0x4E0C5C3C8A84EDDF);
+    internal static readonly LazySchema _RotationOffset = new(0x4E0C5C3C8A84EDDF);
     private SchemaUntypedField? _RotationInstance;
 
     public SchemaUntypedField Rotation
@@ -47,7 +47,7 @@ internal partial class CMoverInstanceDataImpl : SchemaClass, CMoverInstanceData
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOrientationOffset = new(0x4E0C5C3CEA8C11A2);
+    internal static readonly LazySchema _TargetOrientationOffset = new(0x4E0C5C3CEA8C11A2);
     private SchemaUntypedField? _TargetOrientationInstance;
 
     public SchemaUntypedField TargetOrientation

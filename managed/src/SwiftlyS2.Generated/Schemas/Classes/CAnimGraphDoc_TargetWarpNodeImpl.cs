@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_TargetWarpNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xBB373A6D1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xBB373A6D1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _LinearRootMotionModeOffset = new(0xBB373A6D9318C494);
+    internal static readonly LazySchema _LinearRootMotionModeOffset = new(0xBB373A6D9318C494);
 
     public ref TargetWarpLinearRootMotionMode LinearRootMotionMode
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<TargetWarpLinearRootMotionMode>(_LinearRootMotionModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleModeOffset = new(0xBB373A6DD21DC8BC);
+    internal static readonly LazySchema _AngleModeOffset = new(0xBB373A6DD21DC8BC);
 
     public ref TargetWarpAngleMode_t AngleMode
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<TargetWarpAngleMode_t>(_AngleModeOffset.Value);
         }
     }
-    private static readonly LazySchema _CorrectionMethodOffset = new(0xBB373A6D1E19BA51);
+    internal static readonly LazySchema _CorrectionMethodOffset = new(0xBB373A6D1E19BA51);
 
     public ref TargetWarpCorrectionMethod CorrectionMethod
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<TargetWarpCorrectionMethod>(_CorrectionMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetWarpTimingMethodOffset = new(0xBB373A6DEC684360);
+    internal static readonly LazySchema _TargetWarpTimingMethodOffset = new(0xBB373A6DEC684360);
 
     public ref TargetWarpTimingMethod TargetWarpTimingMethod
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<TargetWarpTimingMethod>(_TargetWarpTimingMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveHeadingParamIDOffset = new(0xBB373A6D5BE61036);
+    internal static readonly LazySchema _MoveHeadingParamIDOffset = new(0xBB373A6D5BE61036);
     private AnimParamIDImpl? _MoveHeadingParamIDInstance;
 
     public AnimParamID MoveHeadingParamID
@@ -77,7 +77,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _DesiredMoveHeadingParamIDOffset = new(0xBB373A6D90C16EE6);
+    internal static readonly LazySchema _DesiredMoveHeadingParamIDOffset = new(0xBB373A6D90C16EE6);
     private AnimParamIDImpl? _DesiredMoveHeadingParamIDInstance;
 
     public AnimParamID DesiredMoveHeadingParamID
@@ -89,7 +89,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TargetPositionParamIDOffset = new(0xBB373A6D94334525);
+    internal static readonly LazySchema _TargetPositionParamIDOffset = new(0xBB373A6D94334525);
     private AnimParamIDImpl? _TargetPositionParamIDInstance;
 
     public AnimParamID TargetPositionParamID
@@ -101,7 +101,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0xBB373A6DABCF9ECD);
+    internal static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0xBB373A6DABCF9ECD);
 
     public ref bool TargetPositionIsWorldSpace
     {
@@ -110,7 +110,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetFacePositionParamIDOffset = new(0xBB373A6D5B0104B2);
+    internal static readonly LazySchema _TargetFacePositionParamIDOffset = new(0xBB373A6D5B0104B2);
     private AnimParamIDImpl? _TargetFacePositionParamIDInstance;
 
     public AnimParamID TargetFacePositionParamID
@@ -122,7 +122,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0xBB373A6D504B4258);
+    internal static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0xBB373A6D504B4258);
 
     public ref bool TargetFacePositionIsWorldSpace
     {
@@ -131,7 +131,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpVectorParamIDOffset = new(0xBB373A6D7B13E72E);
+    internal static readonly LazySchema _TargetUpVectorParamIDOffset = new(0xBB373A6D7B13E72E);
     private AnimParamIDImpl? _TargetUpVectorParamIDInstance;
 
     public AnimParamID TargetUpVectorParamID
@@ -143,7 +143,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _OnlyWarpWhenTagIsFoundOffset = new(0xBB373A6D4B577309);
+    internal static readonly LazySchema _OnlyWarpWhenTagIsFoundOffset = new(0xBB373A6D4B577309);
 
     public ref bool OnlyWarpWhenTagIsFound
     {
@@ -152,7 +152,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_OnlyWarpWhenTagIsFoundOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpOrientationDuringTranslationOffset = new(0xBB373A6D5672A125);
+    internal static readonly LazySchema _WarpOrientationDuringTranslationOffset = new(0xBB373A6D5672A125);
 
     public ref bool WarpOrientationDuringTranslation
     {
@@ -161,7 +161,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<bool>(_WarpOrientationDuringTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleOffset = new(0xBB373A6DA4B3D8AE);
+    internal static readonly LazySchema _MaxAngleOffset = new(0xBB373A6DA4B3D8AE);
 
     public ref float MaxAngle
     {
@@ -170,7 +170,7 @@ internal partial class CAnimGraphDoc_TargetWarpNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_MaxAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpAroundCenterOffset = new(0xBB373A6DB19C474F);
+    internal static readonly LazySchema _WarpAroundCenterOffset = new(0xBB373A6DB19C474F);
 
     public ref bool WarpAroundCenter
     {

@@ -17,7 +17,7 @@ internal partial class magnetted_objects_tImpl : SchemaClass, magnetted_objects_
 {
     public magnetted_objects_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x494D696825B27FD0);
+    internal static readonly LazySchema _EntityOffset = new(0x494D696825B27FD0);
 
     public ref CHandle<CBaseEntity> Entity
     {

@@ -17,7 +17,7 @@ internal partial class ragdollhierarchyjoint_tImpl : SchemaClass, ragdollhierarc
 {
     public ragdollhierarchyjoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentIndexOffset = new(0x3D7AD556FE49C863);
+    internal static readonly LazySchema _ParentIndexOffset = new(0x3D7AD556FE49C863);
 
     public ref int ParentIndex
     {
@@ -26,7 +26,7 @@ internal partial class ragdollhierarchyjoint_tImpl : SchemaClass, ragdollhierarc
             return ref _Handle.AsRef<int>(_ParentIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildIndexOffset = new(0x3D7AD556226EC483);
+    internal static readonly LazySchema _ChildIndexOffset = new(0x3D7AD556226EC483);
 
     public ref int ChildIndex
     {

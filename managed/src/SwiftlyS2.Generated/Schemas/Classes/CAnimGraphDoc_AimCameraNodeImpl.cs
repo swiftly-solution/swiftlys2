@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
 {
     public CAnimGraphDoc_AimCameraNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x28B0234C1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x28B0234C1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _IkChainOffset = new(0x28B0234CAF2F43AE);
+    internal static readonly LazySchema _IkChainOffset = new(0x28B0234CAF2F43AE);
 
     public string IkChain
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _IkChainOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CameraJointNameOffset = new(0x28B0234CA605D871);
+    internal static readonly LazySchema _CameraJointNameOffset = new(0x28B0234CA605D871);
 
     public string CameraJointName
     {
@@ -55,7 +55,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _CameraJointNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PelvisJointNameOffset = new(0x28B0234C3210B6BF);
+    internal static readonly LazySchema _PelvisJointNameOffset = new(0x28B0234C3210B6BF);
 
     public string PelvisJointName
     {
@@ -68,7 +68,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _PelvisJointNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ClavicleLeftJointNameOffset = new(0x28B0234C8408D6F2);
+    internal static readonly LazySchema _ClavicleLeftJointNameOffset = new(0x28B0234C8408D6F2);
 
     public string ClavicleLeftJointName
     {
@@ -81,7 +81,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _ClavicleLeftJointNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ClavicleRightJointNameOffset = new(0x28B0234C96CCE51F);
+    internal static readonly LazySchema _ClavicleRightJointNameOffset = new(0x28B0234C96CCE51F);
 
     public string ClavicleRightJointName
     {
@@ -94,7 +94,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _ClavicleRightJointNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParameterNamePositionOffset = new(0x28B0234C0A24A760);
+    internal static readonly LazySchema _ParameterNamePositionOffset = new(0x28B0234C0A24A760);
     private AnimParamIDImpl? _ParameterNamePositionInstance;
 
     public AnimParamID ParameterNamePosition
@@ -106,7 +106,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterNameOrientationOffset = new(0x28B0234C7F4C52A7);
+    internal static readonly LazySchema _ParameterNameOrientationOffset = new(0x28B0234C7F4C52A7);
     private AnimParamIDImpl? _ParameterNameOrientationInstance;
 
     public AnimParamID ParameterNameOrientation
@@ -118,7 +118,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterNamePelvisOffsetOffset = new(0x28B0234CF94442B9);
+    internal static readonly LazySchema _ParameterNamePelvisOffsetOffset = new(0x28B0234CF94442B9);
     private AnimParamIDImpl? _ParameterNamePelvisOffsetInstance;
 
     public AnimParamID ParameterNamePelvisOffset
@@ -130,7 +130,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterCameraOnlyOffset = new(0x28B0234CAA1573A1);
+    internal static readonly LazySchema _ParameterCameraOnlyOffset = new(0x28B0234CAA1573A1);
     private AnimParamIDImpl? _ParameterCameraOnlyInstance;
 
     public AnimParamID ParameterCameraOnly
@@ -142,7 +142,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterCameraClearanceDistanceOffset = new(0x28B0234C3FBF9934);
+    internal static readonly LazySchema _ParameterCameraClearanceDistanceOffset = new(0x28B0234C3FBF9934);
     private AnimParamIDImpl? _ParameterCameraClearanceDistanceInstance;
 
     public AnimParamID ParameterCameraClearanceDistance
@@ -154,7 +154,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterWeaponDepenetrationDistanceOffset = new(0x28B0234C359F8243);
+    internal static readonly LazySchema _ParameterWeaponDepenetrationDistanceOffset = new(0x28B0234C359F8243);
     private AnimParamIDImpl? _ParameterWeaponDepenetrationDistanceInstance;
 
     public AnimParamID ParameterWeaponDepenetrationDistance
@@ -166,7 +166,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterWeaponDepenetrationDeltaOffset = new(0x28B0234C7E7205CE);
+    internal static readonly LazySchema _ParameterWeaponDepenetrationDeltaOffset = new(0x28B0234C7E7205CE);
     private AnimParamIDImpl? _ParameterWeaponDepenetrationDeltaInstance;
 
     public AnimParamID ParameterWeaponDepenetrationDelta
@@ -178,7 +178,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _DepenetrationJointNameOffset = new(0x28B0234C9458BD9E);
+    internal static readonly LazySchema _DepenetrationJointNameOffset = new(0x28B0234C9458BD9E);
 
     public string DepenetrationJointName
     {
@@ -191,7 +191,7 @@ internal partial class CAnimGraphDoc_AimCameraNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _DepenetrationJointNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PropJointsOffset = new(0x28B0234C24880565);
+    internal static readonly LazySchema _PropJointsOffset = new(0x28B0234C24880565);
 
     public ref CUtlVector<CAnimGraphDoc_AimCameraNode_PropJoint> PropJoints
     {

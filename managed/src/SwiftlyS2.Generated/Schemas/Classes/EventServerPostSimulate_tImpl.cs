@@ -17,7 +17,7 @@ internal partial class EventServerPostSimulate_tImpl : EventSimulate_tImpl, Even
 {
     public EventServerPostSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastTickBeforeClientUpdateOffset = new(0x302874F71F345D8D);
+    internal static readonly LazySchema _LastTickBeforeClientUpdateOffset = new(0x302874F71F345D8D);
 
     public ref bool LastTickBeforeClientUpdate
     {

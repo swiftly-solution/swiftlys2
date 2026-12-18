@@ -17,7 +17,7 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
 {
     public CInfoDynamicShadowHintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x46DDE8EE3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x46DDE8EE3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0x46DDE8EE3FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0x46DDE8EE3FC92844);
 
     public ref float Range
     {
@@ -35,7 +35,7 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ImportanceOffset = new(0x46DDE8EE85D7F083);
+    internal static readonly LazySchema _ImportanceOffset = new(0x46DDE8EE85D7F083);
 
     public ref int Importance
     {
@@ -44,7 +44,7 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
             return ref _Handle.AsRef<int>(_ImportanceOffset.Value);
         }
     }
-    private static readonly LazySchema _LightChoiceOffset = new(0x46DDE8EED82DFBD8);
+    internal static readonly LazySchema _LightChoiceOffset = new(0x46DDE8EED82DFBD8);
 
     public ref int LightChoice
     {
@@ -53,7 +53,7 @@ internal partial class CInfoDynamicShadowHintImpl : CPointEntityImpl, CInfoDynam
             return ref _Handle.AsRef<int>(_LightChoiceOffset.Value);
         }
     }
-    private static readonly LazySchema _LightOffset = new(0x46DDE8EEF68359B1);
+    internal static readonly LazySchema _LightOffset = new(0x46DDE8EEF68359B1);
 
     public ref CHandle<CBaseEntity> Light
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParamsImpl : CPulseCell_
 {
     public CPulseCell_Test_MultiOutflow_WithParamsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Out1Offset = new(0x99BFB89905F293AA);
+    internal static readonly LazySchema _Out1Offset = new(0x99BFB89905F293AA);
     private SignatureOutflow_ContinueImpl? _Out1Instance;
 
     public SignatureOutflow_Continue Out1
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParamsImpl : CPulseCell_
             return instance;
         }
     }
-    private static readonly LazySchema _Out2Offset = new(0x99BFB89904F29217);
+    internal static readonly LazySchema _Out2Offset = new(0x99BFB89904F29217);
     private SignatureOutflow_ContinueImpl? _Out2Instance;
 
     public SignatureOutflow_Continue Out2

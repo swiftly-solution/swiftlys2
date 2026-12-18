@@ -17,7 +17,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
 {
     public C_OP_SetFloatAttributeToVectorExpressionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionOffset = new(0x26D81D160B2427);
+    internal static readonly LazySchema _ExpressionOffset = new(0x26D81D160B2427);
 
     public ref VectorFloatExpressionType_t Expression
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
             return ref _Handle.AsRef<VectorFloatExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static readonly LazySchema _Input1Offset = new(0x26D81DE17F27DA);
+    internal static readonly LazySchema _Input1Offset = new(0x26D81DE17F27DA);
     private CPerParticleVecInputImpl? _Input1Instance;
 
     public CPerParticleVecInput Input1
@@ -38,7 +38,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
             return instance;
         }
     }
-    private static readonly LazySchema _Input2Offset = new(0x26D81DE07F2647);
+    internal static readonly LazySchema _Input2Offset = new(0x26D81DE07F2647);
     private CPerParticleVecInputImpl? _Input2Instance;
 
     public CPerParticleVecInput Input2
@@ -50,7 +50,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0x26D81D1239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0x26D81D1239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
@@ -62,7 +62,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x26D81D324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x26D81D324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -74,7 +74,7 @@ internal partial class C_OP_SetFloatAttributeToVectorExpressionImpl : CParticleF
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x26D81DFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x26D81DFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

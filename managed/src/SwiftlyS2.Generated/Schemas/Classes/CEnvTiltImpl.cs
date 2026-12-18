@@ -17,7 +17,7 @@ internal partial class CEnvTiltImpl : CPointEntityImpl, CEnvTilt
 {
     public CEnvTiltImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationOffset = new(0xF90425169879A98D);
+    internal static readonly LazySchema _DurationOffset = new(0xF90425169879A98D);
 
     public ref float Duration
     {
@@ -26,7 +26,7 @@ internal partial class CEnvTiltImpl : CPointEntityImpl, CEnvTilt
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xF90425167C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0xF90425167C5B0533);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CEnvTiltImpl : CPointEntityImpl, CEnvTilt
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TiltTimeOffset = new(0xF9042516B3956BFF);
+    internal static readonly LazySchema _TiltTimeOffset = new(0xF9042516B3956BFF);
 
     public ref float TiltTime
     {
@@ -44,7 +44,7 @@ internal partial class CEnvTiltImpl : CPointEntityImpl, CEnvTilt
             return ref _Handle.AsRef<float>(_TiltTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StopTimeOffset = new(0xF90425166BFFEDC4);
+    internal static readonly LazySchema _StopTimeOffset = new(0xF90425166BFFEDC4);
     private GameTime_tImpl? _StopTimeInstance;
 
     public GameTime_t StopTime

@@ -17,7 +17,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_RotateVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x43DEF471E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x43DEF471E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _RotAxisMinOffset = new(0x43DEF471E51ED175);
+    internal static readonly LazySchema _RotAxisMinOffset = new(0x43DEF471E51ED175);
 
     public ref Vector RotAxisMin
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<Vector>(_RotAxisMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RotAxisMaxOffset = new(0x43DEF471CF32368B);
+    internal static readonly LazySchema _RotAxisMaxOffset = new(0x43DEF471CF32368B);
 
     public ref Vector RotAxisMax
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<Vector>(_RotAxisMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RotRateMinOffset = new(0x43DEF4710EE55F62);
+    internal static readonly LazySchema _RotRateMinOffset = new(0x43DEF4710EE55F62);
 
     public ref float RotRateMin
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_RotRateMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RotRateMaxOffset = new(0x43DEF471F8D1B508);
+    internal static readonly LazySchema _RotRateMaxOffset = new(0x43DEF471F8D1B508);
 
     public ref float RotRateMax
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_RotRateMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0x43DEF47148BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0x43DEF47148BC424C);
 
     public ref bool Normalize
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_RotateVectorImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x43DEF471B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x43DEF471B731A42F);
     private CPerParticleFloatInputImpl? _ScaleInstance;
 
     public CPerParticleFloatInput Scale

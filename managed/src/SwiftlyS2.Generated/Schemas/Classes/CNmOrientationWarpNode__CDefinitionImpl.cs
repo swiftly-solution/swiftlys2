@@ -17,7 +17,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
 {
     public CNmOrientationWarpNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0x1265525761EC8947);
+    internal static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0x1265525761EC8947);
 
     public ref short ClipReferenceNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetValueNodeIdxOffset = new(0x12655257A040C7E8);
+    internal static readonly LazySchema _TargetValueNodeIdxOffset = new(0x12655257A040C7E8);
 
     public ref short TargetValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOffsetNodeOffset = new(0x12655257174AF9D6);
+    internal static readonly LazySchema _IsOffsetNodeOffset = new(0x12655257174AF9D6);
 
     public ref bool IsOffsetNode
     {
@@ -44,7 +44,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<bool>(_IsOffsetNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOffsetRelativeToCharacterOffset = new(0x1265525793271816);
+    internal static readonly LazySchema _IsOffsetRelativeToCharacterOffset = new(0x1265525793271816);
 
     public ref bool IsOffsetRelativeToCharacter
     {
@@ -53,7 +53,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<bool>(_IsOffsetRelativeToCharacterOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpTranslationOffset = new(0x12655257AF94D4C6);
+    internal static readonly LazySchema _WarpTranslationOffset = new(0x12655257AF94D4C6);
 
     public ref bool WarpTranslation
     {
@@ -62,7 +62,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<bool>(_WarpTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignmentModeOffset = new(0x12655257A76010A5);
+    internal static readonly LazySchema _AlignmentModeOffset = new(0x12655257A76010A5);
 
     public ref CNmOrientationWarpNode__AlignmentMode_t AlignmentMode
     {
@@ -71,7 +71,7 @@ internal partial class CNmOrientationWarpNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<CNmOrientationWarpNode__AlignmentMode_t>(_AlignmentModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingModeOffset = new(0x12655257DDB31BE3);
+    internal static readonly LazySchema _SamplingModeOffset = new(0x12655257DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {

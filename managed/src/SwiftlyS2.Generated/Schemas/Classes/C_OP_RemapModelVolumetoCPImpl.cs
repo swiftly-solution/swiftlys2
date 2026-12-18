@@ -17,7 +17,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
 {
     public C_OP_RemapModelVolumetoCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BBoxTypeOffset = new(0x5F3AA677780A22F6);
+    internal static readonly LazySchema _BBoxTypeOffset = new(0x5F3AA677780A22F6);
 
     public ref BBoxVolumeType_t BBoxType
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<BBoxVolumeType_t>(_BBoxTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _InControlPointNumberOffset = new(0x5F3AA677E7CB99DE);
+    internal static readonly LazySchema _InControlPointNumberOffset = new(0x5F3AA677E7CB99DE);
 
     public ref int InControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<int>(_InControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0x5F3AA677D021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0x5F3AA677D021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OutControlPointMaxNumberOffset = new(0x5F3AA677420C1A45);
+    internal static readonly LazySchema _OutControlPointMaxNumberOffset = new(0x5F3AA677420C1A45);
 
     public ref int OutControlPointMaxNumber
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<int>(_OutControlPointMaxNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0x5F3AA677C257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0x5F3AA677C257B93B);
 
     public ref int Field
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<int>(_FieldOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x5F3AA677E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x5F3AA677E88A0D0F);
 
     public ref float InputMin
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x5F3AA677D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x5F3AA677D6766901);
 
     public ref float InputMax
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x5F3AA6775F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x5F3AA6775F8D7716);
 
     public ref float OutputMin
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x5F3AA67751A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x5F3AA67751A0E8C4);
 
     public ref float OutputMax
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BBoxOnlyOffset = new(0x5F3AA67725A324B4);
+    internal static readonly LazySchema _BBoxOnlyOffset = new(0x5F3AA67725A324B4);
 
     public ref bool BBoxOnly
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_RemapModelVolumetoCPImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<bool>(_BBoxOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _CubeRootOffset = new(0x5F3AA67717695018);
+    internal static readonly LazySchema _CubeRootOffset = new(0x5F3AA67717695018);
 
     public ref bool CubeRoot
     {

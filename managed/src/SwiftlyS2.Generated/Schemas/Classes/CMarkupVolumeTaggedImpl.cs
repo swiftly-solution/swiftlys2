@@ -17,7 +17,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
 {
     public CMarkupVolumeTaggedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNamesOffset = new(0x4113340CB853197C);
+    internal static readonly LazySchema _GroupNamesOffset = new(0x4113340CB853197C);
 
     public ref CUtlVector<CGlobalSymbol> GroupNames
     {
@@ -26,7 +26,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GroupNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0x4113340C31C5D020);
+    internal static readonly LazySchema _TagsOffset = new(0x4113340C31C5D020);
 
     public ref CUtlVector<CGlobalSymbol> Tags
     {
@@ -35,7 +35,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsGroupOffset = new(0x4113340CB68D3FDC);
+    internal static readonly LazySchema _IsGroupOffset = new(0x4113340CB68D3FDC);
 
     public ref bool IsGroup
     {
@@ -44,7 +44,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<bool>(_IsGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupByPrefabOffset = new(0x4113340CBCD6E7A7);
+    internal static readonly LazySchema _GroupByPrefabOffset = new(0x4113340CBCD6E7A7);
 
     public ref bool GroupByPrefab
     {
@@ -53,7 +53,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<bool>(_GroupByPrefabOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupByVolumeOffset = new(0x4113340CFE19F503);
+    internal static readonly LazySchema _GroupByVolumeOffset = new(0x4113340CFE19F503);
 
     public ref bool GroupByVolume
     {
@@ -62,7 +62,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<bool>(_GroupByVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupOtherGroupsOffset = new(0x4113340CE6C708E6);
+    internal static readonly LazySchema _GroupOtherGroupsOffset = new(0x4113340CE6C708E6);
 
     public ref bool GroupOtherGroups
     {
@@ -71,7 +71,7 @@ internal partial class CMarkupVolumeTaggedImpl : CMarkupVolumeImpl, CMarkupVolum
             return ref _Handle.AsRef<bool>(_GroupOtherGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsInGroupOffset = new(0x4113340C19D5C241);
+    internal static readonly LazySchema _IsInGroupOffset = new(0x4113340C19D5C241);
 
     public ref bool IsInGroup
     {

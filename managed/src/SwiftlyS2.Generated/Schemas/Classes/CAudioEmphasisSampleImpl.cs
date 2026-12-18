@@ -17,7 +17,7 @@ internal partial class CAudioEmphasisSampleImpl : SchemaClass, CAudioEmphasisSam
 {
     public CAudioEmphasisSampleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeOffset = new(0x37D4D710C957229E);
+    internal static readonly LazySchema _TimeOffset = new(0x37D4D710C957229E);
 
     public ref float Time
     {
@@ -26,7 +26,7 @@ internal partial class CAudioEmphasisSampleImpl : SchemaClass, CAudioEmphasisSam
             return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x37D4D7108DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0x37D4D7108DFCB984);
 
     public ref float Value
     {

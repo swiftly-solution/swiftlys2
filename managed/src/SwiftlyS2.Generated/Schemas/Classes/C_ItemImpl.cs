@@ -17,7 +17,7 @@ internal partial class C_ItemImpl : C_EconEntityImpl, C_Item
 {
     public C_ItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReticleHintTextNameOffset = new(0xFC218C3092CED5CC);
+    internal static readonly LazySchema _ReticleHintTextNameOffset = new(0xFC218C3092CED5CC);
 
     public string ReticleHintTextName
     {

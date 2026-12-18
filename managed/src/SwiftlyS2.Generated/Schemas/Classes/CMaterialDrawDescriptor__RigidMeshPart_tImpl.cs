@@ -17,7 +17,7 @@ internal partial class CMaterialDrawDescriptor__RigidMeshPart_tImpl : SchemaClas
 {
     public CMaterialDrawDescriptor__RigidMeshPart_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RigidBLASIndexOffset = new(0xD375EED8EE87873E);
+    internal static readonly LazySchema _RigidBLASIndexOffset = new(0xD375EED8EE87873E);
 
     public ref ushort RigidBLASIndex
     {
@@ -26,7 +26,7 @@ internal partial class CMaterialDrawDescriptor__RigidMeshPart_tImpl : SchemaClas
             return ref _Handle.AsRef<ushort>(_RigidBLASIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0xD375EED89F407B79);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xD375EED89F407B79);
 
     public ref short BoneIndex
     {
@@ -35,7 +35,7 @@ internal partial class CMaterialDrawDescriptor__RigidMeshPart_tImpl : SchemaClas
             return ref _Handle.AsRef<short>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _StartIndexOffsetOffset = new(0xD375EED891EF1626);
+    internal static readonly LazySchema _StartIndexOffsetOffset = new(0xD375EED891EF1626);
 
     public ref uint StartIndexOffset
     {
@@ -44,7 +44,7 @@ internal partial class CMaterialDrawDescriptor__RigidMeshPart_tImpl : SchemaClas
             return ref _Handle.AsRef<uint>(_StartIndexOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _PrimitiveCountOffset = new(0xD375EED8B627A621);
+    internal static readonly LazySchema _PrimitiveCountOffset = new(0xD375EED8B627A621);
 
     public ref uint PrimitiveCount
     {

@@ -17,7 +17,7 @@ internal partial class CTwoBoneIKUpdateNodeImpl : CUnaryUpdateNodeImpl, CTwoBone
 {
     public CTwoBoneIKUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedDataOffset = new(0x419F07E36960AF8C);
+    internal static readonly LazySchema _OpFixedDataOffset = new(0x419F07E36960AF8C);
     private TwoBoneIKSettings_tImpl? _OpFixedDataInstance;
 
     public TwoBoneIKSettings_t OpFixedData

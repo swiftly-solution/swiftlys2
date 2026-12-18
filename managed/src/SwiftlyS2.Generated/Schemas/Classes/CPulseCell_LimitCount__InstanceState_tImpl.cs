@@ -17,7 +17,7 @@ internal partial class CPulseCell_LimitCount__InstanceState_tImpl : SchemaClass,
 {
     public CPulseCell_LimitCount__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentCountOffset = new(0x8CD3F919BE40B2AD);
+    internal static readonly LazySchema _CurrentCountOffset = new(0x8CD3F919BE40B2AD);
 
     public ref int CurrentCount
     {

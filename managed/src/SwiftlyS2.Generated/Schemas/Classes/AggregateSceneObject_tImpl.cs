@@ -17,7 +17,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
 {
     public AggregateSceneObject_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AllFlagsOffset = new(0xEF81F2D4DD9F35F7);
+    internal static readonly LazySchema _AllFlagsOffset = new(0xEF81F2D4DD9F35F7);
 
     public ref ObjectTypeFlags_t AllFlags
     {
@@ -26,7 +26,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<ObjectTypeFlags_t>(_AllFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AnyFlagsOffset = new(0xEF81F2D456CC84B4);
+    internal static readonly LazySchema _AnyFlagsOffset = new(0xEF81F2D456CC84B4);
 
     public ref ObjectTypeFlags_t AnyFlags
     {
@@ -35,7 +35,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<ObjectTypeFlags_t>(_AnyFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerOffset = new(0xEF81F2D4477C7B2A);
+    internal static readonly LazySchema _LayerOffset = new(0xEF81F2D4477C7B2A);
 
     public ref short Layer
     {
@@ -44,7 +44,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<short>(_LayerOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceStreamOffset = new(0xEF81F2D4B5A8384A);
+    internal static readonly LazySchema _InstanceStreamOffset = new(0xEF81F2D4B5A8384A);
 
     public ref short InstanceStream
     {
@@ -53,7 +53,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<short>(_InstanceStreamOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoStreamOffset = new(0xEF81F2D42540B1EA);
+    internal static readonly LazySchema _VertexAlbedoStreamOffset = new(0xEF81F2D42540B1EA);
 
     public ref short VertexAlbedoStream
     {
@@ -62,7 +62,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<short>(_VertexAlbedoStreamOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveStreamOffset = new(0xEF81F2D403495594);
+    internal static readonly LazySchema _VertexEmissiveStreamOffset = new(0xEF81F2D403495594);
 
     public ref short VertexEmissiveStream
     {
@@ -71,7 +71,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<short>(_VertexEmissiveStreamOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateMeshesOffset = new(0xEF81F2D402570BA1);
+    internal static readonly LazySchema _AggregateMeshesOffset = new(0xEF81F2D402570BA1);
 
     public ref CUtlVector<AggregateMeshInfo_t> AggregateMeshes
     {
@@ -80,7 +80,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<CUtlVector<AggregateMeshInfo_t>>(_AggregateMeshesOffset.Value);
         }
     }
-    private static readonly LazySchema _LodSetupsOffset = new(0xEF81F2D4B0CE61E2);
+    internal static readonly LazySchema _LodSetupsOffset = new(0xEF81F2D4B0CE61E2);
 
     public ref CUtlVector<AggregateLODSetup_t> LodSetups
     {
@@ -89,7 +89,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<CUtlVector<AggregateLODSetup_t>>(_LodSetupsOffset.Value);
         }
     }
-    private static readonly LazySchema _VisClusterMembershipOffset = new(0xEF81F2D4F2C828CD);
+    internal static readonly LazySchema _VisClusterMembershipOffset = new(0xEF81F2D4F2C828CD);
 
     public ref CUtlVector<ushort> VisClusterMembership
     {
@@ -98,7 +98,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<CUtlVector<ushort>>(_VisClusterMembershipOffset.Value);
         }
     }
-    private static readonly LazySchema _FragmentTransformsOffset = new(0xEF81F2D4192EBA20);
+    internal static readonly LazySchema _FragmentTransformsOffset = new(0xEF81F2D4192EBA20);
 
     public ref CUtlVector<matrix3x4_t> FragmentTransforms
     {
@@ -107,7 +107,7 @@ internal partial class AggregateSceneObject_tImpl : SchemaClass, AggregateSceneO
             return ref _Handle.AsRef<CUtlVector<matrix3x4_t>>(_FragmentTransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderableModelOffset = new(0xEF81F2D42AEEFA82);
+    internal static readonly LazySchema _RenderableModelOffset = new(0xEF81F2D42AEEFA82);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> RenderableModel
     {

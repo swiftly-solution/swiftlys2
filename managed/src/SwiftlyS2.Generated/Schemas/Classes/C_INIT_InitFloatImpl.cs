@@ -17,7 +17,7 @@ internal partial class C_INIT_InitFloatImpl : CParticleFunctionInitializerImpl, 
 {
     public C_INIT_InitFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x6A1DAB2A34445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x6A1DAB2A34445438);
     private CPerParticleFloatInputImpl? _InputValueInstance;
 
     public CPerParticleFloatInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_INIT_InitFloatImpl : CParticleFunctionInitializerImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x6A1DAB2A324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x6A1DAB2A324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -41,7 +41,7 @@ internal partial class C_INIT_InitFloatImpl : CParticleFunctionInitializerImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x6A1DAB2AFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x6A1DAB2AFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_InitFloatImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _InputStrengthOffset = new(0x6A1DAB2ABAC712FE);
+    internal static readonly LazySchema _InputStrengthOffset = new(0x6A1DAB2ABAC712FE);
     private CPerParticleFloatInputImpl? _InputStrengthInstance;
 
     public CPerParticleFloatInput InputStrength

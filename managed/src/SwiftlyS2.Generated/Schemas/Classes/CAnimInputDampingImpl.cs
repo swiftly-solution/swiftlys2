@@ -17,7 +17,7 @@ internal partial class CAnimInputDampingImpl : SchemaClass, CAnimInputDamping
 {
     public CAnimInputDampingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedFunctionOffset = new(0xFAECFC318682F508);
+    internal static readonly LazySchema _SpeedFunctionOffset = new(0xFAECFC318682F508);
 
     public ref DampingSpeedFunction SpeedFunction
     {
@@ -26,7 +26,7 @@ internal partial class CAnimInputDampingImpl : SchemaClass, CAnimInputDamping
             return ref _Handle.AsRef<DampingSpeedFunction>(_SpeedFunctionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedScaleOffset = new(0xFAECFC31E70BB6FE);
+    internal static readonly LazySchema _SpeedScaleOffset = new(0xFAECFC31E70BB6FE);
 
     public ref float SpeedScale
     {
@@ -35,7 +35,7 @@ internal partial class CAnimInputDampingImpl : SchemaClass, CAnimInputDamping
             return ref _Handle.AsRef<float>(_SpeedScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FallingSpeedScaleOffset = new(0xFAECFC31128A6857);
+    internal static readonly LazySchema _FallingSpeedScaleOffset = new(0xFAECFC31128A6857);
 
     public ref float FallingSpeedScale
     {

@@ -17,7 +17,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
 {
     public CPointAngleSensorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x1E4356013A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x1E4356013A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtNameOffset = new(0x1E435601A28C338C);
+    internal static readonly LazySchema _LookAtNameOffset = new(0x1E435601A28C338C);
 
     public string LookAtName
     {
@@ -39,7 +39,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             Schema.SetString(_Handle, _LookAtNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetEntityOffset = new(0x1E43560125D042A9);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x1E43560125D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
@@ -48,7 +48,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAtEntityOffset = new(0x1E435601073CB5DE);
+    internal static readonly LazySchema _LookAtEntityOffset = new(0x1E435601073CB5DE);
 
     public ref CHandle<CBaseEntity> LookAtEntity
     {
@@ -57,7 +57,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LookAtEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x1E435601BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x1E435601BC5E3BAB);
 
     public ref float Duration
     {
@@ -66,7 +66,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _DotToleranceOffset = new(0x1E4356011A15A535);
+    internal static readonly LazySchema _DotToleranceOffset = new(0x1E4356011A15A535);
 
     public ref float DotTolerance
     {
@@ -75,7 +75,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<float>(_DotToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingTimeOffset = new(0x1E43560177B926C8);
+    internal static readonly LazySchema _FacingTimeOffset = new(0x1E43560177B926C8);
     private GameTime_tImpl? _FacingTimeInstance;
 
     public GameTime_t FacingTime
@@ -87,7 +87,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return instance;
         }
     }
-    private static readonly LazySchema _FiredOffset = new(0x1E435601E8E73267);
+    internal static readonly LazySchema _FiredOffset = new(0x1E435601E8E73267);
 
     public ref bool Fired
     {
@@ -96,7 +96,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<bool>(_FiredOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFacingLookatOffset = new(0x1E4356011F71721C);
+    internal static readonly LazySchema _OnFacingLookatOffset = new(0x1E4356011F71721C);
 
     public ref CEntityIOOutput OnFacingLookat
     {
@@ -105,7 +105,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFacingLookatOffset.Value);
         }
     }
-    private static readonly LazySchema _OnNotFacingLookatOffset = new(0x1E435601A7B496D5);
+    internal static readonly LazySchema _OnNotFacingLookatOffset = new(0x1E435601A7B496D5);
 
     public ref CEntityIOOutput OnNotFacingLookat
     {
@@ -114,7 +114,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return ref _Handle.AsRef<CEntityIOOutput>(_OnNotFacingLookatOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetDirOffset = new(0x1E435601946F7FDF);
+    internal static readonly LazySchema _TargetDirOffset = new(0x1E435601946F7FDF);
     private SchemaUntypedField? _TargetDirInstance;
 
     public SchemaUntypedField TargetDir
@@ -126,7 +126,7 @@ internal partial class CPointAngleSensorImpl : CPointEntityImpl, CPointAngleSens
             return instance;
         }
     }
-    private static readonly LazySchema _FacingPercentageOffset = new(0x1E4356018B451097);
+    internal static readonly LazySchema _FacingPercentageOffset = new(0x1E4356018B451097);
     private SchemaUntypedField? _FacingPercentageInstance;
 
     public SchemaUntypedField FacingPercentage

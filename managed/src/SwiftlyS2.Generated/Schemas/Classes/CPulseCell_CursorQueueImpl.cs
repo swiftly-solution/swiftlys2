@@ -17,7 +17,7 @@ internal partial class CPulseCell_CursorQueueImpl : CPulseCell_WaitForCursorsWit
 {
     public CPulseCell_CursorQueueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CursorsAllowedToRunParallelOffset = new(0xDAB7EC55AC04AAF9);
+    internal static readonly LazySchema _CursorsAllowedToRunParallelOffset = new(0xDAB7EC55AC04AAF9);
 
     public ref int CursorsAllowedToRunParallel
     {

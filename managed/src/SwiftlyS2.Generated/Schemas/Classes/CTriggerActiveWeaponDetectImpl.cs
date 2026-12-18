@@ -17,7 +17,7 @@ internal partial class CTriggerActiveWeaponDetectImpl : CBaseTriggerImpl, CTrigg
 {
     public CTriggerActiveWeaponDetectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnTouchedActiveWeaponOffset = new(0x68F50CC727D5D394);
+    internal static readonly LazySchema _OnTouchedActiveWeaponOffset = new(0x68F50CC727D5D394);
 
     public ref CEntityIOOutput OnTouchedActiveWeapon
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerActiveWeaponDetectImpl : CBaseTriggerImpl, CTrigg
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchedActiveWeaponOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponClassNameOffset = new(0x68F50CC7BD3D5B08);
+    internal static readonly LazySchema _WeaponClassNameOffset = new(0x68F50CC7BD3D5B08);
 
     public string WeaponClassName
     {

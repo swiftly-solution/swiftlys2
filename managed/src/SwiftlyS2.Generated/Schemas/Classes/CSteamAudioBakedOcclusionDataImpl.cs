@@ -17,7 +17,7 @@ internal partial class CSteamAudioBakedOcclusionDataImpl : SchemaClass, CSteamAu
 {
     public CSteamAudioBakedOcclusionDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsOffset = new(0x2D94E8C0B3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0x2D94E8C0B3DE33A8);
     private SteamAudioCustomDataOcclusionSettings_tImpl? _SettingsInstance;
 
     public SteamAudioCustomDataOcclusionSettings_t Settings
@@ -29,7 +29,7 @@ internal partial class CSteamAudioBakedOcclusionDataImpl : SchemaClass, CSteamAu
             return instance;
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0x2D94E8C049D37E06);
+    internal static readonly LazySchema _ProbesOffset = new(0x2D94E8C049D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
@@ -41,7 +41,7 @@ internal partial class CSteamAudioBakedOcclusionDataImpl : SchemaClass, CSteamAu
             return instance;
         }
     }
-    private static readonly LazySchema _PathingRatioOffset = new(0x2D94E8C0851D8DE9);
+    internal static readonly LazySchema _PathingRatioOffset = new(0x2D94E8C0851D8DE9);
 
     public ref CUtlVector<float> PathingRatio
     {
@@ -50,7 +50,7 @@ internal partial class CSteamAudioBakedOcclusionDataImpl : SchemaClass, CSteamAu
             return ref _Handle.AsRef<CUtlVector<float>>(_PathingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _PathingDeviationOffset = new(0x2D94E8C0808E85C5);
+    internal static readonly LazySchema _PathingDeviationOffset = new(0x2D94E8C0808E85C5);
 
     public ref CUtlVector<float> PathingDeviation
     {
@@ -59,7 +59,7 @@ internal partial class CSteamAudioBakedOcclusionDataImpl : SchemaClass, CSteamAu
             return ref _Handle.AsRef<CUtlVector<float>>(_PathingDeviationOffset.Value);
         }
     }
-    private static readonly LazySchema _ReflectionEnergyOffset = new(0x2D94E8C0E22F61C8);
+    internal static readonly LazySchema _ReflectionEnergyOffset = new(0x2D94E8C0E22F61C8);
 
     public ref CUtlVector<float> ReflectionEnergy
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomYawFlipImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_RandomYawFlipImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PercentOffset = new(0x86C3C253183D7FC4);
+    internal static readonly LazySchema _PercentOffset = new(0x86C3C253183D7FC4);
 
     public ref float Percent
     {

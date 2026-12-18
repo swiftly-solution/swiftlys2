@@ -17,7 +17,7 @@ internal partial class C_BaseClientUIEntityImpl : C_BaseModelEntityImpl, C_BaseC
 {
     public C_BaseClientUIEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x6695E9D06154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x6695E9D06154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class C_BaseClientUIEntityImpl : C_BaseModelEntityImpl, C_BaseC
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DialogXMLNameOffset = new(0x6695E9D0D13858C9);
+    internal static readonly LazySchema _DialogXMLNameOffset = new(0x6695E9D0D13858C9);
 
     public string DialogXMLName
     {
@@ -39,7 +39,7 @@ internal partial class C_BaseClientUIEntityImpl : C_BaseModelEntityImpl, C_BaseC
             Schema.SetString(_Handle, _DialogXMLNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PanelClassNameOffset = new(0x6695E9D05C958CBC);
+    internal static readonly LazySchema _PanelClassNameOffset = new(0x6695E9D05C958CBC);
 
     public string PanelClassName
     {
@@ -52,7 +52,7 @@ internal partial class C_BaseClientUIEntityImpl : C_BaseModelEntityImpl, C_BaseC
             Schema.SetString(_Handle, _PanelClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PanelIDOffset = new(0x6695E9D007A4EF60);
+    internal static readonly LazySchema _PanelIDOffset = new(0x6695E9D007A4EF60);
 
     public string PanelID
     {

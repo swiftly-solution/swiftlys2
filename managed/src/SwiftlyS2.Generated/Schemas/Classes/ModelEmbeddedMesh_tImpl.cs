@@ -17,7 +17,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
 {
     public ModelEmbeddedMesh_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x9EB0DD6ECAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x9EB0DD6ECAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MeshIndexOffset = new(0x9EB0DD6E07C0EC64);
+    internal static readonly LazySchema _MeshIndexOffset = new(0x9EB0DD6E07C0EC64);
 
     public ref int MeshIndex
     {
@@ -39,7 +39,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<int>(_MeshIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DataBlockOffset = new(0x9EB0DD6E3D4FDE56);
+    internal static readonly LazySchema _DataBlockOffset = new(0x9EB0DD6E3D4FDE56);
 
     public ref int DataBlock
     {
@@ -48,7 +48,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<int>(_DataBlockOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphBlockOffset = new(0x9EB0DD6E73C9235E);
+    internal static readonly LazySchema _MorphBlockOffset = new(0x9EB0DD6E73C9235E);
 
     public ref int MorphBlock
     {
@@ -57,7 +57,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<int>(_MorphBlockOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexBuffersOffset = new(0x9EB0DD6E967BB5EA);
+    internal static readonly LazySchema _VertexBuffersOffset = new(0x9EB0DD6E967BB5EA);
 
     public ref CUtlVector<ModelMeshBufferData_t> VertexBuffers
     {
@@ -66,7 +66,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_VertexBuffersOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexBuffersOffset = new(0x9EB0DD6EF9221876);
+    internal static readonly LazySchema _IndexBuffersOffset = new(0x9EB0DD6EF9221876);
 
     public ref CUtlVector<ModelMeshBufferData_t> IndexBuffers
     {
@@ -75,7 +75,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_IndexBuffersOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolsBuffersOffset = new(0x9EB0DD6ED56473DF);
+    internal static readonly LazySchema _ToolsBuffersOffset = new(0x9EB0DD6ED56473DF);
 
     public ref CUtlVector<ModelMeshBufferData_t> ToolsBuffers
     {
@@ -84,7 +84,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<CUtlVector<ModelMeshBufferData_t>>(_ToolsBuffersOffset.Value);
         }
     }
-    private static readonly LazySchema _VBIBBlockOffset = new(0x9EB0DD6EF5E4DCB7);
+    internal static readonly LazySchema _VBIBBlockOffset = new(0x9EB0DD6EF5E4DCB7);
 
     public ref int VBIBBlock
     {
@@ -93,7 +93,7 @@ internal partial class ModelEmbeddedMesh_tImpl : SchemaClass, ModelEmbeddedMesh_
             return ref _Handle.AsRef<int>(_VBIBBlockOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolsVBBlockOffset = new(0x9EB0DD6EB4D00411);
+    internal static readonly LazySchema _ToolsVBBlockOffset = new(0x9EB0DD6EB4D00411);
 
     public ref int ToolsVBBlock
     {

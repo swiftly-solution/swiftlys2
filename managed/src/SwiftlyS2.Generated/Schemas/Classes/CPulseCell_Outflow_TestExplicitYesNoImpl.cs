@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_TestExplicitYesNoImpl : CPulseCell_Bas
 {
     public CPulseCell_Outflow_TestExplicitYesNoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _YesOffset = new(0xA1B4A577DA358F10);
+    internal static readonly LazySchema _YesOffset = new(0xA1B4A577DA358F10);
     private CPulse_OutflowConnectionImpl? _YesInstance;
 
     public CPulse_OutflowConnection Yes
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Outflow_TestExplicitYesNoImpl : CPulseCell_Bas
             return instance;
         }
     }
-    private static readonly LazySchema _NoOffset = new(0xA1B4A577E004A07A);
+    internal static readonly LazySchema _NoOffset = new(0xA1B4A577E004A07A);
     private CPulse_OutflowConnectionImpl? _NoInstance;
 
     public CPulse_OutflowConnection No

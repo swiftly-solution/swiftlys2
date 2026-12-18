@@ -17,19 +17,19 @@ internal partial class audioparams_tImpl : SchemaClass, audioparams_t
 {
     public audioparams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalSoundOffset = new(0x6D349E3CCE184A47);
+    internal static readonly LazySchema _LocalSoundOffset = new(0x6D349E3CCE184A47);
     private SchemaFixedArray<Vector>? _LocalSoundInstance;
 
     public ISchemaFixedArray<Vector> LocalSound
     {
         get
         {
-            var instance = _LocalSoundInstance ??= new SchemaFixedArray<Vector>(0, 0x6D349E3CCE184A47, 8, 12, 4);
+            var instance = _LocalSoundInstance ??= new SchemaFixedArray<Vector>(0, 8, 12, 4);
             instance.DangerousSetHandle(_Handle + _LocalSoundOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SoundscapeIndexOffset = new(0x6D349E3C046FCFEE);
+    internal static readonly LazySchema _SoundscapeIndexOffset = new(0x6D349E3C046FCFEE);
 
     public ref int SoundscapeIndex
     {
@@ -38,7 +38,7 @@ internal partial class audioparams_tImpl : SchemaClass, audioparams_t
             return ref _Handle.AsRef<int>(_SoundscapeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBitsOffset = new(0x6D349E3C1DE85B60);
+    internal static readonly LazySchema _LocalBitsOffset = new(0x6D349E3C1DE85B60);
 
     public ref byte LocalBits
     {
@@ -47,7 +47,7 @@ internal partial class audioparams_tImpl : SchemaClass, audioparams_t
             return ref _Handle.AsRef<byte>(_LocalBitsOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundscapeEntityListIndexOffset = new(0x6D349E3CA4E4FB9B);
+    internal static readonly LazySchema _SoundscapeEntityListIndexOffset = new(0x6D349E3CA4E4FB9B);
 
     public ref int SoundscapeEntityListIndex
     {
@@ -56,7 +56,7 @@ internal partial class audioparams_tImpl : SchemaClass, audioparams_t
             return ref _Handle.AsRef<int>(_SoundscapeEntityListIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundEventHashOffset = new(0x6D349E3C335E17CC);
+    internal static readonly LazySchema _SoundEventHashOffset = new(0x6D349E3C335E17CC);
 
     public ref uint SoundEventHash
     {

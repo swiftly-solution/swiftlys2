@@ -17,7 +17,7 @@ internal partial class CModelConfigImpl : SchemaClass, CModelConfig
 {
     public CModelConfigImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConfigNameOffset = new(0xF6401D5DA7B74064);
+    internal static readonly LazySchema _ConfigNameOffset = new(0xF6401D5DA7B74064);
 
     public string ConfigName
     {
@@ -30,7 +30,7 @@ internal partial class CModelConfigImpl : SchemaClass, CModelConfig
             Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ElementsOffset = new(0xF6401D5DC36D5D4C);
+    internal static readonly LazySchema _ElementsOffset = new(0xF6401D5DC36D5D4C);
 
     public ref CUtlVector<PointerTo<CModelConfigElement>> Elements
     {
@@ -39,7 +39,7 @@ internal partial class CModelConfigImpl : SchemaClass, CModelConfig
             return ref _Handle.AsRef<CUtlVector<PointerTo<CModelConfigElement>>>(_ElementsOffset.Value);
         }
     }
-    private static readonly LazySchema _TopLevelOffset = new(0xF6401D5D0EC64BE2);
+    internal static readonly LazySchema _TopLevelOffset = new(0xF6401D5D0EC64BE2);
 
     public ref bool TopLevel
     {
@@ -48,7 +48,7 @@ internal partial class CModelConfigImpl : SchemaClass, CModelConfig
             return ref _Handle.AsRef<bool>(_TopLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveInEditorByDefaultOffset = new(0xF6401D5D6E287741);
+    internal static readonly LazySchema _ActiveInEditorByDefaultOffset = new(0xF6401D5D6E287741);
 
     public ref bool ActiveInEditorByDefault
     {

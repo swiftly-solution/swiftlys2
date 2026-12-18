@@ -17,7 +17,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
 {
     public CVSoundImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SentencesOffset = new(0x478C98730FF1D785);
+    internal static readonly LazySchema _SentencesOffset = new(0x478C98730FF1D785);
 
     public ref CUtlLeanVector<CAudioSentence, int> Sentences
     {
@@ -26,7 +26,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<CUtlLeanVector<CAudioSentence, int>>(_SentencesOffset.Value);
         }
     }
-    private static readonly LazySchema _RateOffset = new(0x478C987331106783);
+    internal static readonly LazySchema _RateOffset = new(0x478C987331106783);
 
     public ref int Rate
     {
@@ -35,7 +35,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<int>(_RateOffset.Value);
         }
     }
-    private static readonly LazySchema _FormatOffset = new(0x478C9873A87491AE);
+    internal static readonly LazySchema _FormatOffset = new(0x478C9873A87491AE);
 
     public ref CVSoundFormat_t Format
     {
@@ -44,7 +44,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<CVSoundFormat_t>(_FormatOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelsOffset = new(0x478C98735A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x478C98735A815AD1);
 
     public ref uint Channels
     {
@@ -53,7 +53,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<uint>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopStartOffset = new(0x478C9873A12E4295);
+    internal static readonly LazySchema _LoopStartOffset = new(0x478C9873A12E4295);
 
     public ref int LoopStart
     {
@@ -62,7 +62,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<int>(_LoopStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleCountOffset = new(0x478C98732DEF676A);
+    internal static readonly LazySchema _SampleCountOffset = new(0x478C98732DEF676A);
 
     public ref uint SampleCount
     {
@@ -71,7 +71,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<uint>(_SampleCountOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x478C9873BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x478C9873BC5E3BAB);
 
     public ref float Duration
     {
@@ -80,7 +80,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _StreamingSizeOffset = new(0x478C9873CB44A8AE);
+    internal static readonly LazySchema _StreamingSizeOffset = new(0x478C9873CB44A8AE);
 
     public ref uint StreamingSize
     {
@@ -89,7 +89,7 @@ internal partial class CVSoundImpl : SchemaClass, CVSound
             return ref _Handle.AsRef<uint>(_StreamingSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopEndOffset = new(0x478C9873900B36CC);
+    internal static readonly LazySchema _LoopEndOffset = new(0x478C9873900B36CC);
 
     public ref int LoopEnd
     {

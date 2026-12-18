@@ -17,7 +17,7 @@ internal partial class HSequenceImpl : SchemaClass, HSequence
 {
     public HSequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x5388CC0EDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x5388CC0EDCB0894A);
 
     public ref int Value
     {

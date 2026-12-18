@@ -17,7 +17,7 @@ internal partial class CBodyComponentBaseAnimGraphImpl : CBodyComponentSkeletonI
 {
     public CBodyComponentBaseAnimGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimationControllerOffset = new(0xD004A34F552AD749);
+    internal static readonly LazySchema _AnimationControllerOffset = new(0xD004A34F552AD749);
     private CBaseAnimGraphControllerImpl? _AnimationControllerInstance;
 
     public CBaseAnimGraphController AnimationController

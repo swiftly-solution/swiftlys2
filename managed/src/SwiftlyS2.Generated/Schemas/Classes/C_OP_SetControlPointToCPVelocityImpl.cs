@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
 {
     public C_OP_SetControlPointToCPVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInputOffset = new(0x8D70A057FB805736);
+    internal static readonly LazySchema _CPInputOffset = new(0x8D70A057FB805736);
 
     public ref int CPInput
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputVelOffset = new(0x8D70A0576AC86D06);
+    internal static readonly LazySchema _CPOutputVelOffset = new(0x8D70A0576AC86D06);
 
     public ref int CPOutputVel
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_CPOutputVelOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0x8D70A05748BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0x8D70A05748BC424C);
 
     public ref bool Normalize
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
             return ref _Handle.AsRef<bool>(_NormalizeOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputMagOffset = new(0x8D70A05704FD82D2);
+    internal static readonly LazySchema _CPOutputMagOffset = new(0x8D70A05704FD82D2);
 
     public ref int CPOutputMag
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_CPOutputMagOffset.Value);
         }
     }
-    private static readonly LazySchema _CPFieldOffset = new(0x8D70A05750B79876);
+    internal static readonly LazySchema _CPFieldOffset = new(0x8D70A05750B79876);
 
     public ref int CPField
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointToCPVelocityImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_CPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonVelocityOffset = new(0x8D70A05723BF409F);
+    internal static readonly LazySchema _ComparisonVelocityOffset = new(0x8D70A05723BF409F);
     private CParticleCollectionVecInputImpl? _ComparisonVelocityInstance;
 
     public CParticleCollectionVecInput ComparisonVelocity

@@ -17,7 +17,7 @@ internal partial class CnmGraphDocFootIKNodeImpl : CNmGraphDocVariationDataNodeI
 {
     public CnmGraphDocFootIKNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x129E9E55F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x129E9E55F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
@@ -26,7 +26,7 @@ internal partial class CnmGraphDocFootIKNodeImpl : CNmGraphDocVariationDataNodeI
             return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0x129E9E58D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0x129E9E58D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {

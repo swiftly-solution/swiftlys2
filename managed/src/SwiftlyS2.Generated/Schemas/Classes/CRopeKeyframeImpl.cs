@@ -17,7 +17,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
 {
     public CRopeKeyframeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RopeFlagsOffset = new(0x76EE758E2EF994F4);
+    internal static readonly LazySchema _RopeFlagsOffset = new(0x76EE758E2EF994F4);
 
     public ref ushort RopeFlags
     {
@@ -26,7 +26,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<ushort>(_RopeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _NextLinkNameOffset = new(0x76EE758EFD59AE1A);
+    internal static readonly LazySchema _NextLinkNameOffset = new(0x76EE758EFD59AE1A);
 
     public string NextLinkName
     {
@@ -39,7 +39,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             Schema.SetString(_Handle, _NextLinkNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SlackOffset = new(0x76EE758E84ECDEA7);
+    internal static readonly LazySchema _SlackOffset = new(0x76EE758E84ECDEA7);
 
     public ref short Slack
     {
@@ -48,7 +48,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<short>(_SlackOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x76EE758E2FD9239F);
+    internal static readonly LazySchema _WidthOffset = new(0x76EE758E2FD9239F);
 
     public ref float Width
     {
@@ -57,7 +57,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureScaleOffset = new(0x76EE758EA14A014E);
+    internal static readonly LazySchema _TextureScaleOffset = new(0x76EE758EA14A014E);
 
     public ref float TextureScale
     {
@@ -66,7 +66,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<float>(_TextureScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentsOffset = new(0x76EE758E4878E17B);
+    internal static readonly LazySchema _SegmentsOffset = new(0x76EE758E4878E17B);
 
     public ref byte Segments
     {
@@ -75,7 +75,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<byte>(_SegmentsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstrainBetweenEndpointsOffset = new(0x76EE758E05033E3C);
+    internal static readonly LazySchema _ConstrainBetweenEndpointsOffset = new(0x76EE758E05033E3C);
 
     public ref bool ConstrainBetweenEndpoints
     {
@@ -84,7 +84,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<bool>(_ConstrainBetweenEndpointsOffset.Value);
         }
     }
-    private static readonly LazySchema _StrRopeMaterialModelOffset = new(0x76EE758E7A58C07A);
+    internal static readonly LazySchema _StrRopeMaterialModelOffset = new(0x76EE758E7A58C07A);
 
     public string StrRopeMaterialModel
     {
@@ -97,7 +97,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             Schema.SetString(_Handle, _StrRopeMaterialModelOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RopeMaterialModelIndexOffset = new(0x76EE758E831DE452);
+    internal static readonly LazySchema _RopeMaterialModelIndexOffset = new(0x76EE758E831DE452);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> RopeMaterialModelIndex
     {
@@ -106,7 +106,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_RopeMaterialModelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SubdivOffset = new(0x76EE758E785F10D8);
+    internal static readonly LazySchema _SubdivOffset = new(0x76EE758E785F10D8);
 
     public ref byte Subdiv
     {
@@ -115,7 +115,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<byte>(_SubdivOffset.Value);
         }
     }
-    private static readonly LazySchema _ChangeCountOffset = new(0x76EE758E167C12A8);
+    internal static readonly LazySchema _ChangeCountOffset = new(0x76EE758E167C12A8);
 
     public ref byte ChangeCount
     {
@@ -124,7 +124,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<byte>(_ChangeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _RopeLengthOffset = new(0x76EE758EC27FC78D);
+    internal static readonly LazySchema _RopeLengthOffset = new(0x76EE758EC27FC78D);
 
     public ref short RopeLength
     {
@@ -133,7 +133,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<short>(_RopeLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedPointsOffset = new(0x76EE758ECE6446D4);
+    internal static readonly LazySchema _LockedPointsOffset = new(0x76EE758ECE6446D4);
 
     public ref byte LockedPoints
     {
@@ -142,7 +142,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<byte>(_LockedPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _CreatedFromMapFileOffset = new(0x76EE758EB4684909);
+    internal static readonly LazySchema _CreatedFromMapFileOffset = new(0x76EE758EB4684909);
 
     public ref bool CreatedFromMapFile
     {
@@ -151,7 +151,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<bool>(_CreatedFromMapFileOffset.Value);
         }
     }
-    private static readonly LazySchema _ScrollSpeedOffset = new(0x76EE758E448C9F71);
+    internal static readonly LazySchema _ScrollSpeedOffset = new(0x76EE758E448C9F71);
 
     public ref float ScrollSpeed
     {
@@ -160,7 +160,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<float>(_ScrollSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPointValidOffset = new(0x76EE758E949209D3);
+    internal static readonly LazySchema _StartPointValidOffset = new(0x76EE758E949209D3);
 
     public ref bool StartPointValid
     {
@@ -169,7 +169,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<bool>(_StartPointValidOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointValidOffset = new(0x76EE758E938F0CDE);
+    internal static readonly LazySchema _EndPointValidOffset = new(0x76EE758E938F0CDE);
 
     public ref bool EndPointValid
     {
@@ -178,7 +178,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<bool>(_EndPointValidOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPointOffset = new(0x76EE758ECCE549A9);
+    internal static readonly LazySchema _StartPointOffset = new(0x76EE758ECCE549A9);
 
     public ref CHandle<CBaseEntity> StartPoint
     {
@@ -187,7 +187,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_StartPointOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointOffset = new(0x76EE758E5E8C8D3A);
+    internal static readonly LazySchema _EndPointOffset = new(0x76EE758E5E8C8D3A);
 
     public ref CHandle<CBaseEntity> EndPoint
     {
@@ -196,7 +196,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EndPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAttachmentOffset = new(0x76EE758E1022E6F5);
+    internal static readonly LazySchema _StartAttachmentOffset = new(0x76EE758E1022E6F5);
     private AttachmentHandle_tImpl? _StartAttachmentInstance;
 
     public AttachmentHandle_t StartAttachment
@@ -208,7 +208,7 @@ internal partial class CRopeKeyframeImpl : CBaseModelEntityImpl, CRopeKeyframe
             return instance;
         }
     }
-    private static readonly LazySchema _EndAttachmentOffset = new(0x76EE758ED537713C);
+    internal static readonly LazySchema _EndAttachmentOffset = new(0x76EE758ED537713C);
     private AttachmentHandle_tImpl? _EndAttachmentInstance;
 
     public AttachmentHandle_t EndAttachment

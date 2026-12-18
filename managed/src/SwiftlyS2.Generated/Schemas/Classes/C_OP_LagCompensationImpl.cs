@@ -17,7 +17,7 @@ internal partial class C_OP_LagCompensationImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_LagCompensationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredVelocityCPOffset = new(0x21277E4532AACEC5);
+    internal static readonly LazySchema _DesiredVelocityCPOffset = new(0x21277E4532AACEC5);
 
     public ref int DesiredVelocityCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LagCompensationImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_DesiredVelocityCPOffset.Value);
         }
     }
-    private static readonly LazySchema _LatencyCPOffset = new(0x21277E45B100FE8E);
+    internal static readonly LazySchema _LatencyCPOffset = new(0x21277E45B100FE8E);
 
     public ref int LatencyCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_LagCompensationImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_LatencyCPOffset.Value);
         }
     }
-    private static readonly LazySchema _LatencyCPFieldOffset = new(0x21277E458E1CEB3A);
+    internal static readonly LazySchema _LatencyCPFieldOffset = new(0x21277E458E1CEB3A);
 
     public ref int LatencyCPField
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_LagCompensationImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_LatencyCPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredVelocityCPFieldOffset = new(0x21277E45B59E9007);
+    internal static readonly LazySchema _DesiredVelocityCPFieldOffset = new(0x21277E45B59E9007);
 
     public ref int DesiredVelocityCPField
     {

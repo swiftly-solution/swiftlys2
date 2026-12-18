@@ -17,7 +17,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
 {
     public CSplineConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnchorOffsetRestoreOffset = new(0xC2DC06A0E08CAB0B);
+    internal static readonly LazySchema _AnchorOffsetRestoreOffset = new(0xC2DC06A0E08CAB0B);
 
     public ref Vector AnchorOffsetRestore
     {
@@ -26,7 +26,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<Vector>(_AnchorOffsetRestoreOffset.Value);
         }
     }
-    private static readonly LazySchema _SplineEntityOffset = new(0xC2DC06A0C3BD15D5);
+    internal static readonly LazySchema _SplineEntityOffset = new(0xC2DC06A0C3BD15D5);
 
     public ref CHandle<CBaseEntity> SplineEntity
     {
@@ -35,7 +35,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_SplineEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _SplineBodyOffset = new(0xC2DC06A0D6C1EF02);
+    internal static readonly LazySchema _SplineBodyOffset = new(0xC2DC06A0D6C1EF02);
     private IPhysicsBodyImpl? _SplineBodyInstance;
 
     public IPhysicsBody? SplineBody
@@ -49,7 +49,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return instance;
         }
     }
-    private static readonly LazySchema _EnableLateralConstraintOffset = new(0xC2DC06A0B19E8CC2);
+    internal static readonly LazySchema _EnableLateralConstraintOffset = new(0xC2DC06A0B19E8CC2);
 
     public ref bool EnableLateralConstraint
     {
@@ -58,7 +58,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<bool>(_EnableLateralConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableVerticalConstraintOffset = new(0xC2DC06A0767B49F3);
+    internal static readonly LazySchema _EnableVerticalConstraintOffset = new(0xC2DC06A0767B49F3);
 
     public ref bool EnableVerticalConstraint
     {
@@ -67,7 +67,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<bool>(_EnableVerticalConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableAngularConstraintOffset = new(0xC2DC06A0F98A5C8B);
+    internal static readonly LazySchema _EnableAngularConstraintOffset = new(0xC2DC06A0F98A5C8B);
 
     public ref bool EnableAngularConstraint
     {
@@ -76,7 +76,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableLimitOffset = new(0xC2DC06A044207D3D);
+    internal static readonly LazySchema _EnableLimitOffset = new(0xC2DC06A044207D3D);
 
     public ref bool EnableLimit
     {
@@ -85,7 +85,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<bool>(_EnableLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _FireEventsOnPathOffset = new(0xC2DC06A00576E172);
+    internal static readonly LazySchema _FireEventsOnPathOffset = new(0xC2DC06A00576E172);
 
     public ref bool FireEventsOnPath
     {
@@ -94,7 +94,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<bool>(_FireEventsOnPathOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFrequencyOffset = new(0xC2DC06A02FE6B034);
+    internal static readonly LazySchema _LinearFrequencyOffset = new(0xC2DC06A02FE6B034);
 
     public ref float LinearFrequency
     {
@@ -103,7 +103,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<float>(_LinearFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _LinarDampingRatioOffset = new(0xC2DC06A0E8F28508);
+    internal static readonly LazySchema _LinarDampingRatioOffset = new(0xC2DC06A0E8F28508);
 
     public ref float LinarDampingRatio
     {
@@ -112,7 +112,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<float>(_LinarDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _JointFrictionOffset = new(0xC2DC06A05CA9FD47);
+    internal static readonly LazySchema _JointFrictionOffset = new(0xC2DC06A05CA9FD47);
 
     public ref float JointFriction
     {
@@ -121,7 +121,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<float>(_JointFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionTimeOffset = new(0xC2DC06A08D4BFC39);
+    internal static readonly LazySchema _TransitionTimeOffset = new(0xC2DC06A08D4BFC39);
 
     public ref float TransitionTime
     {
@@ -130,7 +130,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PreSolveAnchorPosOffset = new(0xC2DC06A0C7C3B9AE);
+    internal static readonly LazySchema _PreSolveAnchorPosOffset = new(0xC2DC06A0C7C3B9AE);
 
     public ref Vector PreSolveAnchorPos
     {
@@ -139,7 +139,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return ref _Handle.AsRef<Vector>(_PreSolveAnchorPosOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTransitionTimeOffset = new(0xC2DC06A0527F6AA9);
+    internal static readonly LazySchema _StartTransitionTimeOffset = new(0xC2DC06A0527F6AA9);
     private GameTime_tImpl? _StartTransitionTimeInstance;
 
     public GameTime_t StartTransitionTime
@@ -151,7 +151,7 @@ internal partial class CSplineConstraintImpl : CPhysConstraintImpl, CSplineConst
             return instance;
         }
     }
-    private static readonly LazySchema _TangentSpaceAnchorAtTransitionStartOffset = new(0xC2DC06A0743F2C75);
+    internal static readonly LazySchema _TangentSpaceAnchorAtTransitionStartOffset = new(0xC2DC06A0743F2C75);
 
     public ref Vector TangentSpaceAnchorAtTransitionStart
     {

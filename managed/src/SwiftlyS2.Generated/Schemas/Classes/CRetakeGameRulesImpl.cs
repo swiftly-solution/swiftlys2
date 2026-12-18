@@ -17,7 +17,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
 {
     public CRetakeGameRulesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatchSeedOffset = new(0x34813D492DE0044B);
+    internal static readonly LazySchema _MatchSeedOffset = new(0x34813D492DE0044B);
 
     public ref int MatchSeed
     {
@@ -26,7 +26,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
             return ref _Handle.AsRef<int>(_MatchSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockersPresentOffset = new(0x34813D49BE2F2F2D);
+    internal static readonly LazySchema _BlockersPresentOffset = new(0x34813D49BE2F2F2D);
 
     public ref bool BlockersPresent
     {
@@ -35,7 +35,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
             return ref _Handle.AsRef<bool>(_BlockersPresentOffset.Value);
         }
     }
-    private static readonly LazySchema _RoundInProgressOffset = new(0x34813D49AE69021B);
+    internal static readonly LazySchema _RoundInProgressOffset = new(0x34813D49AE69021B);
 
     public ref bool RoundInProgress
     {
@@ -44,7 +44,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
             return ref _Handle.AsRef<bool>(_RoundInProgressOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstSecondHalfRoundOffset = new(0x34813D49E229A099);
+    internal static readonly LazySchema _FirstSecondHalfRoundOffset = new(0x34813D49E229A099);
 
     public ref int FirstSecondHalfRound
     {
@@ -53,7 +53,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
             return ref _Handle.AsRef<int>(_FirstSecondHalfRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _BombSiteOffset = new(0x34813D49E7E88ECF);
+    internal static readonly LazySchema _BombSiteOffset = new(0x34813D49E7E88ECF);
 
     public ref int BombSite
     {
@@ -62,7 +62,7 @@ internal partial class CRetakeGameRulesImpl : SchemaClass, CRetakeGameRules
             return ref _Handle.AsRef<int>(_BombSiteOffset.Value);
         }
     }
-    private static readonly LazySchema _BombPlanterOffset = new(0x34813D491A1306A3);
+    internal static readonly LazySchema _BombPlanterOffset = new(0x34813D491A1306A3);
 
     public ref CHandle<CCSPlayerPawn> BombPlanter
     {

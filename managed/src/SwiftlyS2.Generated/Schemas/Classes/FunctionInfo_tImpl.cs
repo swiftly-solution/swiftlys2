@@ -17,7 +17,7 @@ internal partial class FunctionInfo_tImpl : SchemaClass, FunctionInfo_t
 {
     public FunctionInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xFCE0933A4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFCE0933A4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FunctionInfo_tImpl : SchemaClass, FunctionInfo_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameTokenOffset = new(0xFCE0933A9293FEF3);
+    internal static readonly LazySchema _NameTokenOffset = new(0xFCE0933A9293FEF3);
 
     public ref CUtlStringToken NameToken
     {
@@ -39,7 +39,7 @@ internal partial class FunctionInfo_tImpl : SchemaClass, FunctionInfo_t
             return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamCountOffset = new(0xFCE0933ADD5DEEAD);
+    internal static readonly LazySchema _ParamCountOffset = new(0xFCE0933ADD5DEEAD);
 
     public ref int ParamCount
     {
@@ -48,7 +48,7 @@ internal partial class FunctionInfo_tImpl : SchemaClass, FunctionInfo_t
             return ref _Handle.AsRef<int>(_ParamCountOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexOffset = new(0xFCE0933AB73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0xFCE0933AB73DBE67);
     private FuseFunctionIndex_tImpl? _IndexInstance;
 
     public FuseFunctionIndex_t Index
@@ -60,7 +60,7 @@ internal partial class FunctionInfo_tImpl : SchemaClass, FunctionInfo_t
             return instance;
         }
     }
-    private static readonly LazySchema _IsPureOffset = new(0xFCE0933AA5A65B13);
+    internal static readonly LazySchema _IsPureOffset = new(0xFCE0933AA5A65B13);
 
     public ref bool IsPure
     {

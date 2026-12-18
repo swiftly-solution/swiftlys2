@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBoneMaskNodeImpl : CNmGraphDocVariationDataNod
 {
     public CNmGraphDocBoneMaskNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaskIDOffset = new(0xA94E9E37D9A7AFCC);
+    internal static readonly LazySchema _MaskIDOffset = new(0xA94E9E37D9A7AFCC);
 
     public ref CGlobalSymbol MaskID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocBoneMaskNodeImpl : CNmGraphDocVariationDataNod
             return ref _Handle.AsRef<CGlobalSymbol>(_MaskIDOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOptionalMaskOffset = new(0xA94E9E37A633FA85);
+    internal static readonly LazySchema _IsOptionalMaskOffset = new(0xA94E9E37A633FA85);
 
     public ref bool IsOptionalMask
     {

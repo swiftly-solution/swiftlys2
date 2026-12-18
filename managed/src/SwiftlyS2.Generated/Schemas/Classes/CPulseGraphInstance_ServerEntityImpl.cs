@@ -17,7 +17,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
 {
     public CPulseGraphInstance_ServerEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OwnerOffset = new(0x6DFF458BF6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x6DFF458BF6D89572);
 
     public ref CHandle<CBaseEntity> Owner
     {
@@ -26,7 +26,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivatedOffset = new(0x6DFF458BF8E37A5C);
+    internal static readonly LazySchema _ActivatedOffset = new(0x6DFF458BF8E37A5C);
 
     public ref bool Activated
     {
@@ -35,7 +35,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
             return ref _Handle.AsRef<bool>(_ActivatedOffset.Value);
         }
     }
-    private static readonly LazySchema _NameFixupStaticPrefixOffset = new(0x6DFF458BFFD2D6AB);
+    internal static readonly LazySchema _NameFixupStaticPrefixOffset = new(0x6DFF458BFFD2D6AB);
 
     public string NameFixupStaticPrefix
     {
@@ -48,7 +48,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
             Schema.SetString(_Handle, _NameFixupStaticPrefixOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameFixupParentOffset = new(0x6DFF458B7B08ECF1);
+    internal static readonly LazySchema _NameFixupParentOffset = new(0x6DFF458B7B08ECF1);
 
     public string NameFixupParent
     {
@@ -61,7 +61,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
             Schema.SetString(_Handle, _NameFixupParentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameFixupLocalOffset = new(0x6DFF458B508F29A4);
+    internal static readonly LazySchema _NameFixupLocalOffset = new(0x6DFF458B508F29A4);
 
     public string NameFixupLocal
     {
@@ -74,7 +74,7 @@ internal partial class CPulseGraphInstance_ServerEntityImpl : CBasePulseGraphIns
             Schema.SetString(_Handle, _NameFixupLocalOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ProceduralWorldNameForRelaysOffset = new(0x6DFF458B05373F31);
+    internal static readonly LazySchema _ProceduralWorldNameForRelaysOffset = new(0x6DFF458B05373F31);
 
     public string ProceduralWorldNameForRelays
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_EmitTagActionImpl : CAnimGraphDoc_ActionImp
 {
     public CAnimGraphDoc_EmitTagActionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagOffset = new(0x446896A98419ADB3);
+    internal static readonly LazySchema _TagOffset = new(0x446896A98419ADB3);
     private AnimTagIDImpl? _TagInstance;
 
     public AnimTagID Tag

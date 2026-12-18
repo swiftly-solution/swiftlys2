@@ -17,7 +17,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
 {
     public CBaseModelEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CRenderComponentOffset = new(0x517849F7E8F59505);
+    internal static readonly LazySchema _CRenderComponentOffset = new(0x517849F7E8F59505);
     private CRenderComponentImpl? _CRenderComponentInstance;
 
     public CRenderComponent? CRenderComponent
@@ -31,7 +31,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _CHitboxComponentOffset = new(0x517849F70E786123);
+    internal static readonly LazySchema _CHitboxComponentOffset = new(0x517849F70E786123);
     private CHitboxComponentImpl? _CHitboxComponentInstance;
 
     public CHitboxComponent CHitboxComponent
@@ -43,7 +43,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ChoreoComponentOffset = new(0x517849F79C0DA7BC);
+    internal static readonly LazySchema _ChoreoComponentOffset = new(0x517849F79C0DA7BC);
     private CChoreoComponentImpl? _ChoreoComponentInstance;
 
     public CChoreoComponent? ChoreoComponent
@@ -57,7 +57,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed0Offset = new(0x517849F747691C40);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed0Offset = new(0x517849F747691C40);
 
     public ref HitGroup_t DestructiblePartInitialStateDestructed0
     {
@@ -66,7 +66,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<HitGroup_t>(_DestructiblePartInitialStateDestructed0Offset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed1Offset = new(0x517849F748691DD3);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed1Offset = new(0x517849F748691DD3);
 
     public ref HitGroup_t DestructiblePartInitialStateDestructed1
     {
@@ -75,7 +75,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<HitGroup_t>(_DestructiblePartInitialStateDestructed1Offset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed2Offset = new(0x517849F749691F66);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed2Offset = new(0x517849F749691F66);
 
     public ref HitGroup_t DestructiblePartInitialStateDestructed2
     {
@@ -84,7 +84,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<HitGroup_t>(_DestructiblePartInitialStateDestructed2Offset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed3Offset = new(0x517849F74A6920F9);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed3Offset = new(0x517849F74A6920F9);
 
     public ref HitGroup_t DestructiblePartInitialStateDestructed3
     {
@@ -93,7 +93,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<HitGroup_t>(_DestructiblePartInitialStateDestructed3Offset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed4Offset = new(0x517849F74B69228C);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed4Offset = new(0x517849F74B69228C);
 
     public ref HitGroup_t DestructiblePartInitialStateDestructed4
     {
@@ -102,7 +102,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<HitGroup_t>(_DestructiblePartInitialStateDestructed4Offset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed0_PartIndexOffset = new(0x517849F7D7803958);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed0_PartIndexOffset = new(0x517849F7D7803958);
 
     public ref int DestructiblePartInitialStateDestructed0_PartIndex
     {
@@ -111,7 +111,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<int>(_DestructiblePartInitialStateDestructed0_PartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed1_PartIndexOffset = new(0x517849F7F18ACB17);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed1_PartIndexOffset = new(0x517849F7F18ACB17);
 
     public ref int DestructiblePartInitialStateDestructed1_PartIndex
     {
@@ -120,7 +120,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<int>(_DestructiblePartInitialStateDestructed1_PartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed2_PartIndexOffset = new(0x517849F75197A2DA);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed2_PartIndexOffset = new(0x517849F75197A2DA);
 
     public ref int DestructiblePartInitialStateDestructed2_PartIndex
     {
@@ -129,7 +129,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<int>(_DestructiblePartInitialStateDestructed2_PartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed3_PartIndexOffset = new(0x517849F7A59BCFC9);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed3_PartIndexOffset = new(0x517849F7A59BCFC9);
 
     public ref int DestructiblePartInitialStateDestructed3_PartIndex
     {
@@ -138,7 +138,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<int>(_DestructiblePartInitialStateDestructed3_PartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed4_PartIndexOffset = new(0x517849F76D7C6A3C);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed4_PartIndexOffset = new(0x517849F76D7C6A3C);
 
     public ref int DestructiblePartInitialStateDestructed4_PartIndex
     {
@@ -147,7 +147,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<int>(_DestructiblePartInitialStateDestructed4_PartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed0_GenerateBreakpiecesOffset = new(0x517849F772F41162);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed0_GenerateBreakpiecesOffset = new(0x517849F772F41162);
 
     public ref bool DestructiblePartInitialStateDestructed0_GenerateBreakpieces
     {
@@ -156,7 +156,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_DestructiblePartInitialStateDestructed0_GenerateBreakpiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed1_GenerateBreakpiecesOffset = new(0x517849F7867C8105);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed1_GenerateBreakpiecesOffset = new(0x517849F7867C8105);
 
     public ref bool DestructiblePartInitialStateDestructed1_GenerateBreakpieces
     {
@@ -165,7 +165,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_DestructiblePartInitialStateDestructed1_GenerateBreakpiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed2_GenerateBreakpiecesOffset = new(0x517849F7A3D6ADC4);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed2_GenerateBreakpiecesOffset = new(0x517849F7A3D6ADC4);
 
     public ref bool DestructiblePartInitialStateDestructed2_GenerateBreakpieces
     {
@@ -174,7 +174,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_DestructiblePartInitialStateDestructed2_GenerateBreakpiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed3_GenerateBreakpiecesOffset = new(0x517849F7D37A3D87);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed3_GenerateBreakpiecesOffset = new(0x517849F7D37A3D87);
 
     public ref bool DestructiblePartInitialStateDestructed3_GenerateBreakpieces
     {
@@ -183,7 +183,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_DestructiblePartInitialStateDestructed3_GenerateBreakpiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartInitialStateDestructed4_GenerateBreakpiecesOffset = new(0x517849F757044C56);
+    internal static readonly LazySchema _DestructiblePartInitialStateDestructed4_GenerateBreakpiecesOffset = new(0x517849F757044C56);
 
     public ref bool DestructiblePartInitialStateDestructed4_GenerateBreakpieces
     {
@@ -192,7 +192,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_DestructiblePartInitialStateDestructed4_GenerateBreakpiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _DestructiblePartsSystemComponentOffset = new(0x517849F77992C14B);
+    internal static readonly LazySchema _DestructiblePartsSystemComponentOffset = new(0x517849F77992C14B);
     private CDestructiblePartsComponentImpl? _DestructiblePartsSystemComponentInstance;
 
     public CDestructiblePartsComponent? DestructiblePartsSystemComponent
@@ -206,7 +206,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _OnDestructibleHitGroupDamageLevelChangedOffset = new(0x517849F72743C319);
+    internal static readonly LazySchema _OnDestructibleHitGroupDamageLevelChangedOffset = new(0x517849F72743C319);
     private SchemaUntypedField? _OnDestructibleHitGroupDamageLevelChangedInstance;
 
     public SchemaUntypedField OnDestructibleHitGroupDamageLevelChanged
@@ -218,7 +218,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _DissolveStartTimeOffset = new(0x517849F7833C5731);
+    internal static readonly LazySchema _DissolveStartTimeOffset = new(0x517849F7833C5731);
     private GameTime_tImpl? _DissolveStartTimeInstance;
 
     public GameTime_t DissolveStartTime
@@ -230,7 +230,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _OnIgniteOffset = new(0x517849F757BDA972);
+    internal static readonly LazySchema _OnIgniteOffset = new(0x517849F757BDA972);
 
     public ref CEntityIOOutput OnIgnite
     {
@@ -239,7 +239,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnIgniteOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderModeOffset = new(0x517849F7679967A6);
+    internal static readonly LazySchema _RenderModeOffset = new(0x517849F7679967A6);
 
     public ref RenderMode_t RenderMode
     {
@@ -248,7 +248,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<RenderMode_t>(_RenderModeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFXOffset = new(0x517849F7E510717F);
+    internal static readonly LazySchema _RenderFXOffset = new(0x517849F7E510717F);
 
     public ref RenderFx_t RenderFX
     {
@@ -257,7 +257,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<RenderFx_t>(_RenderFXOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowFadeInViewOffset = new(0x517849F7CDE3B31E);
+    internal static readonly LazySchema _AllowFadeInViewOffset = new(0x517849F7CDE3B31E);
 
     public ref bool AllowFadeInView
     {
@@ -266,7 +266,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_AllowFadeInViewOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderOffset = new(0x517849F7470D2A38);
+    internal static readonly LazySchema _RenderOffset = new(0x517849F7470D2A38);
 
     public ref Color Render
     {
@@ -275,7 +275,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<Color>(_RenderOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderAttributesOffset = new(0x517849F7BF74B4AC);
+    internal static readonly LazySchema _RenderAttributesOffset = new(0x517849F7BF74B4AC);
 
     public ref CUtlVector<EntityRenderAttribute_t> RenderAttributes
     {
@@ -284,7 +284,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<CUtlVector<EntityRenderAttribute_t>>(_RenderAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderToCubemapsOffset = new(0x517849F78A23364A);
+    internal static readonly LazySchema _RenderToCubemapsOffset = new(0x517849F78A23364A);
 
     public ref bool RenderToCubemaps
     {
@@ -293,7 +293,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_RenderToCubemapsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExpandRenderBoundsToIncludeClothOffset = new(0x517849F7DF5A3EE9);
+    internal static readonly LazySchema _ExpandRenderBoundsToIncludeClothOffset = new(0x517849F7DF5A3EE9);
 
     public ref bool ExpandRenderBoundsToIncludeCloth
     {
@@ -302,7 +302,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_ExpandRenderBoundsToIncludeClothOffset.Value);
         }
     }
-    private static readonly LazySchema _NoInterpolateOffset = new(0x517849F76E001CB9);
+    internal static readonly LazySchema _NoInterpolateOffset = new(0x517849F76E001CB9);
 
     public ref bool NoInterpolate
     {
@@ -311,7 +311,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<bool>(_NoInterpolateOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionOffset = new(0x517849F7AE8E690F);
+    internal static readonly LazySchema _CollisionOffset = new(0x517849F7AE8E690F);
     private CCollisionPropertyImpl? _CollisionInstance;
 
     public CCollisionProperty Collision
@@ -323,7 +323,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _GlowOffset = new(0x517849F7A7E70C3C);
+    internal static readonly LazySchema _GlowOffset = new(0x517849F7A7E70C3C);
     private CGlowPropertyImpl? _GlowInstance;
 
     public CGlowProperty Glow
@@ -335,7 +335,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _GlowBackfaceMultOffset = new(0x517849F74F285CEE);
+    internal static readonly LazySchema _GlowBackfaceMultOffset = new(0x517849F74F285CEE);
 
     public ref float GlowBackfaceMult
     {
@@ -344,7 +344,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<float>(_GlowBackfaceMultOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeMinDistOffset = new(0x517849F77FBCF6A9);
+    internal static readonly LazySchema _FadeMinDistOffset = new(0x517849F77FBCF6A9);
 
     public ref float FadeMinDist
     {
@@ -353,7 +353,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<float>(_FadeMinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeMaxDistOffset = new(0x517849F70B8328FB);
+    internal static readonly LazySchema _FadeMaxDistOffset = new(0x517849F70B8328FB);
 
     public ref float FadeMaxDist
     {
@@ -362,7 +362,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<float>(_FadeMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeScaleOffset = new(0x517849F786B56425);
+    internal static readonly LazySchema _FadeScaleOffset = new(0x517849F786B56425);
 
     public ref float FadeScale
     {
@@ -371,7 +371,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<float>(_FadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowStrengthOffset = new(0x517849F73F1ED282);
+    internal static readonly LazySchema _ShadowStrengthOffset = new(0x517849F73F1ED282);
 
     public ref float ShadowStrength
     {
@@ -380,7 +380,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<float>(_ShadowStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ObjectCullingOffset = new(0x517849F71A0D757A);
+    internal static readonly LazySchema _ObjectCullingOffset = new(0x517849F71A0D757A);
 
     public ref byte ObjectCulling
     {
@@ -389,7 +389,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<byte>(_ObjectCullingOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupTotalRequestCountOffset = new(0x517849F774E80E82);
+    internal static readonly LazySchema _BodyGroupTotalRequestCountOffset = new(0x517849F774E80E82);
 
     public ref uint BodyGroupTotalRequestCount
     {
@@ -398,7 +398,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return ref _Handle.AsRef<uint>(_BodyGroupTotalRequestCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupRequestsOffset = new(0x517849F7F5330AA2);
+    internal static readonly LazySchema _BodyGroupRequestsOffset = new(0x517849F7F5330AA2);
     private SchemaUntypedField? _BodyGroupRequestsInstance;
 
     public SchemaUntypedField BodyGroupRequests
@@ -410,7 +410,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _BodyGroupChoicesOffset = new(0x517849F7BA57332C);
+    internal static readonly LazySchema _BodyGroupChoicesOffset = new(0x517849F7BA57332C);
     private SchemaUntypedField? _BodyGroupChoicesInstance;
 
     public SchemaUntypedField BodyGroupChoices
@@ -422,7 +422,7 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ViewOffsetOffset = new(0x517849F739DB834B);
+    internal static readonly LazySchema _ViewOffsetOffset = new(0x517849F739DB834B);
     private CNetworkViewOffsetVectorImpl? _ViewOffsetInstance;
 
     public CNetworkViewOffsetVector ViewOffset
@@ -434,14 +434,14 @@ internal partial class CBaseModelEntityImpl : CBaseEntityImpl, CBaseModelEntity
             return instance;
         }
     }
-    private static readonly LazySchema _DisabledHitGroupsOffset = new(0x517849F7DDB01736);
+    internal static readonly LazySchema _DisabledHitGroupsOffset = new(0x517849F7DDB01736);
     private SchemaFixedArray<uint>? _DisabledHitGroupsInstance;
 
     public ISchemaFixedArray<uint> DisabledHitGroups
     {
         get
         {
-            var instance = _DisabledHitGroupsInstance ??= new SchemaFixedArray<uint>(0, 0x517849F7DDB01736, 1, 4, 4);
+            var instance = _DisabledHitGroupsInstance ??= new SchemaFixedArray<uint>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _DisabledHitGroupsOffset.Value);
             return instance;
         }

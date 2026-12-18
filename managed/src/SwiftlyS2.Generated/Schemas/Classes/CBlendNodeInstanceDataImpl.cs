@@ -17,7 +17,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
 {
     public CBlendNodeInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampedValueOffset = new(0xCAC3ECE0EAD75CB);
+    internal static readonly LazySchema _DampedValueOffset = new(0xCAC3ECE0EAD75CB);
 
     public ref float DampedValue
     {
@@ -26,7 +26,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return ref _Handle.AsRef<float>(_DampedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0xCAC3ECE0C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0xCAC3ECE0C77829F);
 
     public ref float Cycle
     {
@@ -35,7 +35,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleZeroTimeOffset = new(0xCAC3ECE40321698);
+    internal static readonly LazySchema _CycleZeroTimeOffset = new(0xCAC3ECE40321698);
 
     public ref float CycleZeroTime
     {
@@ -44,7 +44,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return ref _Handle.AsRef<float>(_CycleZeroTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackRateOffset = new(0xCAC3ECEC396F9D8);
+    internal static readonly LazySchema _PlaybackRateOffset = new(0xCAC3ECEC396F9D8);
 
     public ref float PlaybackRate
     {
@@ -53,7 +53,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return ref _Handle.AsRef<float>(_PlaybackRateOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendValueOffset = new(0xCAC3ECEE14CD067);
+    internal static readonly LazySchema _BlendValueOffset = new(0xCAC3ECEE14CD067);
     private SchemaUntypedField? _BlendValueInstance;
 
     public SchemaUntypedField BlendValue
@@ -65,7 +65,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xCAC3ECEBC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0xCAC3ECEBC5E3BAB);
 
     public ref float Duration
     {
@@ -74,7 +74,7 @@ internal partial class CBlendNodeInstanceDataImpl : SchemaClass, CBlendNodeInsta
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetCountOffset = new(0xCAC3ECE89B18BCF);
+    internal static readonly LazySchema _ResetCountOffset = new(0xCAC3ECE89B18BCF);
     private SchemaUntypedField? _ResetCountInstance;
 
     public SchemaUntypedField ResetCount

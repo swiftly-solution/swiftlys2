@@ -17,7 +17,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
 {
     public CLeanMatrixUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrameCornersOffset = new(0xDB33C9A617463774);
+    internal static readonly LazySchema _FrameCornersOffset = new(0xDB33C9A617463774);
     private SchemaUntypedField? _FrameCornersInstance;
 
     public SchemaUntypedField FrameCorners
@@ -29,19 +29,19 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return instance;
         }
     }
-    private static readonly LazySchema _PosesOffset = new(0xDB33C9A6B851C9F5);
+    internal static readonly LazySchema _PosesOffset = new(0xDB33C9A6B851C9F5);
     private SchemaClassFixedArray<CPoseHandle>? _PosesInstance;
 
     public ISchemaClassFixedArray<CPoseHandle> Poses
     {
         get
         {
-            var instance = _PosesInstance ??= new SchemaClassFixedArray<CPoseHandle>(0, 0xDB33C9A6B851C9F5, 9, 4, 2);
+            var instance = _PosesInstance ??= new SchemaClassFixedArray<CPoseHandle>(0, 9, 4, 2);
             instance.DangerousSetHandle(_Handle + _PosesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xDB33C9A615440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xDB33C9A615440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -53,7 +53,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return instance;
         }
     }
-    private static readonly LazySchema _BlendSourceOffset = new(0xDB33C9A6EB9142CD);
+    internal static readonly LazySchema _BlendSourceOffset = new(0xDB33C9A6EB9142CD);
 
     public ref AnimVectorSource BlendSource
     {
@@ -62,7 +62,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return ref _Handle.AsRef<AnimVectorSource>(_BlendSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xDB33C9A661990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xDB33C9A661990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -74,7 +74,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return instance;
         }
     }
-    private static readonly LazySchema _VerticalAxisOffset = new(0xDB33C9A6F82ED1C6);
+    internal static readonly LazySchema _VerticalAxisOffset = new(0xDB33C9A6F82ED1C6);
 
     public ref Vector VerticalAxis
     {
@@ -83,7 +83,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return ref _Handle.AsRef<Vector>(_VerticalAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _HorizontalAxisOffset = new(0xDB33C9A6FE8AD688);
+    internal static readonly LazySchema _HorizontalAxisOffset = new(0xDB33C9A6FE8AD688);
 
     public ref Vector HorizontalAxis
     {
@@ -92,7 +92,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return ref _Handle.AsRef<Vector>(_HorizontalAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0xDB33C9A6E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0xDB33C9A6E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -104,7 +104,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return instance;
         }
     }
-    private static readonly LazySchema _MaxValueOffset = new(0xDB33C9A6D0A5C87C);
+    internal static readonly LazySchema _MaxValueOffset = new(0xDB33C9A6D0A5C87C);
 
     public ref float MaxValue
     {
@@ -113,7 +113,7 @@ internal partial class CLeanMatrixUpdateNodeImpl : CLeafUpdateNodeImpl, CLeanMat
             return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceMaxFrameOffset = new(0xDB33C9A65FD0AE0B);
+    internal static readonly LazySchema _SequenceMaxFrameOffset = new(0xDB33C9A65FD0AE0B);
 
     public ref int SequenceMaxFrame
     {

@@ -17,7 +17,7 @@ internal partial class CItemGenericTriggerHelperImpl : CBaseModelEntityImpl, CIt
 {
     public CItemGenericTriggerHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentItemOffset = new(0x9E59EC5AEA0B7250);
+    internal static readonly LazySchema _ParentItemOffset = new(0x9E59EC5AEA0B7250);
 
     public ref CHandle<CItemGeneric> ParentItem
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_ReadFromNeighboringParticleImpl : CParticleFunctionO
 {
     public C_OP_ReadFromNeighboringParticleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldInputOffset = new(0xDC4AE427AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0xDC4AE427AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -29,7 +29,7 @@ internal partial class C_OP_ReadFromNeighboringParticleImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xDC4AE427E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xDC4AE427E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_OP_ReadFromNeighboringParticleImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0xDC4AE4272359F182);
+    internal static readonly LazySchema _IncrementOffset = new(0xDC4AE4272359F182);
 
     public ref int Increment
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_ReadFromNeighboringParticleImpl : CParticleFunctionO
             return ref _Handle.AsRef<int>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceCheckOffset = new(0xDC4AE4272F031DC2);
+    internal static readonly LazySchema _DistanceCheckOffset = new(0xDC4AE4272F031DC2);
     private CPerParticleFloatInputImpl? _DistanceCheckInstance;
 
     public CPerParticleFloatInput DistanceCheck
@@ -62,7 +62,7 @@ internal partial class C_OP_ReadFromNeighboringParticleImpl : CParticleFunctionO
             return instance;
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0xDC4AE427CF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0xDC4AE427CF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation

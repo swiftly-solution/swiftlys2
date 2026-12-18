@@ -17,7 +17,7 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
 {
     public CompMatMutatorCondition_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MutatorConditionOffset = new(0xF34FC6BC15498DCE);
+    internal static readonly LazySchema _MutatorConditionOffset = new(0xF34FC6BC15498DCE);
 
     public ref CompMatPropertyMutatorConditionType_t MutatorCondition
     {
@@ -26,7 +26,7 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
             return ref _Handle.AsRef<CompMatPropertyMutatorConditionType_t>(_MutatorConditionOffset.Value);
         }
     }
-    private static readonly LazySchema _StrMutatorConditionContainerNameOffset = new(0xF34FC6BC0DEE1B79);
+    internal static readonly LazySchema _StrMutatorConditionContainerNameOffset = new(0xF34FC6BC0DEE1B79);
 
     public string StrMutatorConditionContainerName
     {
@@ -39,7 +39,7 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
             Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrMutatorConditionContainerVarNameOffset = new(0xF34FC6BCE96A00DC);
+    internal static readonly LazySchema _StrMutatorConditionContainerVarNameOffset = new(0xF34FC6BCE96A00DC);
 
     public string StrMutatorConditionContainerVarName
     {
@@ -52,7 +52,7 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
             Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrMutatorConditionContainerVarValueOffset = new(0xF34FC6BC8F774E14);
+    internal static readonly LazySchema _StrMutatorConditionContainerVarValueOffset = new(0xF34FC6BC8F774E14);
 
     public string StrMutatorConditionContainerVarValue
     {
@@ -65,7 +65,7 @@ internal partial class CompMatMutatorCondition_tImpl : SchemaClass, CompMatMutat
             Schema.SetCUtlString(_Handle, _StrMutatorConditionContainerVarValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PassWhenTrueOffset = new(0xF34FC6BC5B723AC8);
+    internal static readonly LazySchema _PassWhenTrueOffset = new(0xF34FC6BC5B723AC8);
 
     public ref bool PassWhenTrue
     {

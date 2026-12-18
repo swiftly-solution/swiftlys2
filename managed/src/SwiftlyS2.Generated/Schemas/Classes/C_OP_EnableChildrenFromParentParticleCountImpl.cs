@@ -17,7 +17,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
 {
     public C_OP_EnableChildrenFromParentParticleCountImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0xDF13D5F2E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0xDF13D5F2E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstChildOffset = new(0xDF13D5F22DF4A8BD);
+    internal static readonly LazySchema _FirstChildOffset = new(0xDF13D5F22DF4A8BD);
 
     public ref int FirstChild
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
             return ref _Handle.AsRef<int>(_FirstChildOffset.Value);
         }
     }
-    private static readonly LazySchema _NumChildrenToEnableOffset = new(0xDF13D5F28039247A);
+    internal static readonly LazySchema _NumChildrenToEnableOffset = new(0xDF13D5F28039247A);
     private CParticleCollectionFloatInputImpl? _NumChildrenToEnableInstance;
 
     public CParticleCollectionFloatInput NumChildrenToEnable
@@ -47,7 +47,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _DisableChildrenOffset = new(0xDF13D5F2F13DBFCC);
+    internal static readonly LazySchema _DisableChildrenOffset = new(0xDF13D5F2F13DBFCC);
 
     public ref bool DisableChildren
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
             return ref _Handle.AsRef<bool>(_DisableChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayEndcapOnStopOffset = new(0xDF13D5F2CEC82FA1);
+    internal static readonly LazySchema _PlayEndcapOnStopOffset = new(0xDF13D5F2CEC82FA1);
 
     public ref bool PlayEndcapOnStop
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_EnableChildrenFromParentParticleCountImpl : CParticl
             return ref _Handle.AsRef<bool>(_PlayEndcapOnStopOffset.Value);
         }
     }
-    private static readonly LazySchema _DestroyImmediatelyOffset = new(0xDF13D5F275F43101);
+    internal static readonly LazySchema _DestroyImmediatelyOffset = new(0xDF13D5F275F43101);
 
     public ref bool DestroyImmediately
     {

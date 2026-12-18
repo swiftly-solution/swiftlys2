@@ -17,7 +17,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
 {
     public CAnimParameterBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x9E097C8F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x9E097C8F4D8F5786);
 
     public ref CGlobalSymbol Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0x9E097C8F88A0B4DF);
+    internal static readonly LazySchema _CommentOffset = new(0x9E097C8F88A0B4DF);
 
     public string Comment
     {
@@ -39,7 +39,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupOffset = new(0x9E097C8F9FC645AC);
+    internal static readonly LazySchema _GroupOffset = new(0x9E097C8F9FC645AC);
 
     public string Group
     {
@@ -52,7 +52,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0x9E097C8FB4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x9E097C8FB4B6E980);
     private AnimParamIDImpl? _IdInstance;
 
     public AnimParamID Id
@@ -64,7 +64,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             return instance;
         }
     }
-    private static readonly LazySchema _ComponentNameOffset = new(0x9E097C8F7CAC3EA3);
+    internal static readonly LazySchema _ComponentNameOffset = new(0x9E097C8F7CAC3EA3);
 
     public string ComponentName
     {
@@ -77,7 +77,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             Schema.SetCUtlString(_Handle, _ComponentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NetworkingRequestedOffset = new(0x9E097C8FE57548D5);
+    internal static readonly LazySchema _NetworkingRequestedOffset = new(0x9E097C8FE57548D5);
 
     public ref bool NetworkingRequested
     {
@@ -86,7 +86,7 @@ internal partial class CAnimParameterBaseImpl : SchemaClass, CAnimParameterBase
             return ref _Handle.AsRef<bool>(_NetworkingRequestedOffset.Value);
         }
     }
-    private static readonly LazySchema _IsReferencedOffset = new(0x9E097C8FCEABFB2A);
+    internal static readonly LazySchema _IsReferencedOffset = new(0x9E097C8FCEABFB2A);
 
     public ref bool IsReferenced
     {

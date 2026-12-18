@@ -17,7 +17,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
 {
     public CAnimSkeletonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LocalSpaceTransformsOffset = new(0x33309AA433B34B4F);
+    internal static readonly LazySchema _LocalSpaceTransformsOffset = new(0x33309AA433B34B4F);
 
     public ref CUtlVector<CTransform> LocalSpaceTransforms
     {
@@ -26,7 +26,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_LocalSpaceTransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelSpaceTransformsOffset = new(0x33309AA4F9870969);
+    internal static readonly LazySchema _ModelSpaceTransformsOffset = new(0x33309AA4F9870969);
 
     public ref CUtlVector<CTransform> ModelSpaceTransforms
     {
@@ -35,7 +35,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_ModelSpaceTransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneNamesOffset = new(0x33309AA43CC0D1ED);
+    internal static readonly LazySchema _BoneNamesOffset = new(0x33309AA43CC0D1ED);
 
     public ref CUtlVector<CUtlString> BoneNames
     {
@@ -44,7 +44,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildrenOffset = new(0x33309AA47415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x33309AA47415FA72);
 
     public ref CUtlVector<CUtlVector<int>> Children
     {
@@ -53,7 +53,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CUtlVector<int>>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentsOffset = new(0x33309AA470DBC8AA);
+    internal static readonly LazySchema _ParentsOffset = new(0x33309AA470DBC8AA);
 
     public ref CUtlVector<int> Parents
     {
@@ -62,7 +62,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<int>>(_ParentsOffset.Value);
         }
     }
-    private static readonly LazySchema _FeetOffset = new(0x33309AA47910AFF5);
+    internal static readonly LazySchema _FeetOffset = new(0x33309AA47910AFF5);
 
     public ref CUtlVector<CAnimFoot> Feet
     {
@@ -71,7 +71,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CAnimFoot>>(_FeetOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphNamesOffset = new(0x33309AA4E8F4EC4F);
+    internal static readonly LazySchema _MorphNamesOffset = new(0x33309AA4E8F4EC4F);
 
     public ref CUtlVector<CUtlString> MorphNames
     {
@@ -80,7 +80,7 @@ internal partial class CAnimSkeletonImpl : SchemaClass, CAnimSkeleton
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_MorphNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _LodBoneCountsOffset = new(0x33309AA4403723B2);
+    internal static readonly LazySchema _LodBoneCountsOffset = new(0x33309AA4403723B2);
 
     public ref CUtlVector<int> LodBoneCounts
     {

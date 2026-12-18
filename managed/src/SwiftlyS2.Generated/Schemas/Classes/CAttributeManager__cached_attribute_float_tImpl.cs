@@ -17,7 +17,7 @@ internal partial class CAttributeManager__cached_attribute_float_tImpl : SchemaC
 {
     public CAttributeManager__cached_attribute_float_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InOffset = new(0xE3C5A1BAD526F734);
+    internal static readonly LazySchema _InOffset = new(0xE3C5A1BAD526F734);
 
     public ref float In
     {
@@ -26,7 +26,7 @@ internal partial class CAttributeManager__cached_attribute_float_tImpl : SchemaC
             return ref _Handle.AsRef<float>(_InOffset.Value);
         }
     }
-    private static readonly LazySchema _AttribHookOffset = new(0xE3C5A1BACD388D67);
+    internal static readonly LazySchema _AttribHookOffset = new(0xE3C5A1BACD388D67);
 
     public string AttribHook
     {
@@ -39,7 +39,7 @@ internal partial class CAttributeManager__cached_attribute_float_tImpl : SchemaC
             Schema.SetString(_Handle, _AttribHookOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutOffset = new(0xE3C5A1BA546B7BE1);
+    internal static readonly LazySchema _OutOffset = new(0xE3C5A1BA546B7BE1);
 
     public ref float Out
     {

@@ -17,7 +17,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
 {
     public ModelSkeletonData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x8349B622FDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x8349B622FDEE0E0C);
 
     public ref CUtlVector<CUtlString> BoneName
     {
@@ -26,7 +26,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BoneNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0x8349B6220AABB9D1);
+    internal static readonly LazySchema _ParentOffset = new(0x8349B6220AABB9D1);
 
     public ref CUtlVector<short> Parent
     {
@@ -35,7 +35,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<short>>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneSphereOffset = new(0x8349B6222F22FB5A);
+    internal static readonly LazySchema _BoneSphereOffset = new(0x8349B6222F22FB5A);
 
     public ref CUtlVector<float> BoneSphere
     {
@@ -44,7 +44,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<float>>(_BoneSphereOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagOffset = new(0x8349B622CED32C4B);
+    internal static readonly LazySchema _FlagOffset = new(0x8349B622CED32C4B);
 
     public ref CUtlVector<uint> Flag
     {
@@ -53,7 +53,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<uint>>(_FlagOffset.Value);
         }
     }
-    private static readonly LazySchema _BonePosParentOffset = new(0x8349B622E59E127F);
+    internal static readonly LazySchema _BonePosParentOffset = new(0x8349B622E59E127F);
 
     public ref CUtlVector<Vector> BonePosParent
     {
@@ -62,7 +62,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<Vector>>(_BonePosParentOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneRotParentOffset = new(0x8349B622A6E3A10C);
+    internal static readonly LazySchema _BoneRotParentOffset = new(0x8349B622A6E3A10C);
 
     public ref CUtlVector<QuaternionStorage> BoneRotParent
     {
@@ -71,7 +71,7 @@ internal partial class ModelSkeletonData_tImpl : SchemaClass, ModelSkeletonData_
             return ref _Handle.AsRef<CUtlVector<QuaternionStorage>>(_BoneRotParentOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneScaleParentOffset = new(0x8349B622FA2ED87F);
+    internal static readonly LazySchema _BoneScaleParentOffset = new(0x8349B622FA2ED87F);
 
     public ref CUtlVector<float> BoneScaleParent
     {

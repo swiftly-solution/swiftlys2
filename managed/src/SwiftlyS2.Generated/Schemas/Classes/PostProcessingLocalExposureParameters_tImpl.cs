@@ -17,7 +17,7 @@ internal partial class PostProcessingLocalExposureParameters_tImpl : SchemaClass
 {
     public PostProcessingLocalExposureParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShadowOffsetEVOffset = new(0xB93A68C570208EB9);
+    internal static readonly LazySchema _ShadowOffsetEVOffset = new(0xB93A68C570208EB9);
 
     public ref float ShadowOffsetEV
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingLocalExposureParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_ShadowOffsetEVOffset.Value);
         }
     }
-    private static readonly LazySchema _HighlightOffsetEVOffset = new(0xB93A68C5BA56DBEB);
+    internal static readonly LazySchema _HighlightOffsetEVOffset = new(0xB93A68C5BA56DBEB);
 
     public ref float HighlightOffsetEV
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingLocalExposureParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_HighlightOffsetEVOffset.Value);
         }
     }
-    private static readonly LazySchema _SigmaOffset = new(0xB93A68C5E523A720);
+    internal static readonly LazySchema _SigmaOffset = new(0xB93A68C5E523A720);
 
     public ref float Sigma
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingLocalExposureParameters_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_SigmaOffset.Value);
         }
     }
-    private static readonly LazySchema _BoostLocalContrastOffset = new(0xB93A68C526D26025);
+    internal static readonly LazySchema _BoostLocalContrastOffset = new(0xB93A68C526D26025);
 
     public ref float BoostLocalContrast
     {

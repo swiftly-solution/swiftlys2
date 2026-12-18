@@ -17,7 +17,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
 {
     public CVMixCommandImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommandOffset = new(0x649AD283F33296FE);
+    internal static readonly LazySchema _CommandOffset = new(0x649AD283F33296FE);
 
     public ref VMixGraphCommandID_t Command
     {
@@ -26,7 +26,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return ref _Handle.AsRef<VMixGraphCommandID_t>(_CommandOffset.Value);
         }
     }
-    private static readonly LazySchema _ParameterNameHashOffset = new(0x649AD28324A4107F);
+    internal static readonly LazySchema _ParameterNameHashOffset = new(0x649AD28324A4107F);
 
     public ref uint ParameterNameHash
     {
@@ -35,7 +35,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return ref _Handle.AsRef<uint>(_ParameterNameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputSubmixOffset = new(0x649AD283822DD794);
+    internal static readonly LazySchema _OutputSubmixOffset = new(0x649AD283822DD794);
     private CVMixDataOffsetImpl? _OutputSubmixInstance;
 
     public CVMixDataOffset OutputSubmix
@@ -47,7 +47,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return instance;
         }
     }
-    private static readonly LazySchema _InputSubmix0Offset = new(0x649AD2831FEEE711);
+    internal static readonly LazySchema _InputSubmix0Offset = new(0x649AD2831FEEE711);
     private CVMixDataOffsetImpl? _InputSubmix0Instance;
 
     public CVMixDataOffset InputSubmix0
@@ -59,7 +59,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return instance;
         }
     }
-    private static readonly LazySchema _InputSubmix1Offset = new(0x649AD2831EEEE57E);
+    internal static readonly LazySchema _InputSubmix1Offset = new(0x649AD2831EEEE57E);
     private CVMixDataOffsetImpl? _InputSubmix1Instance;
 
     public CVMixDataOffset InputSubmix1
@@ -71,7 +71,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return instance;
         }
     }
-    private static readonly LazySchema _ProcessorOffset = new(0x649AD28312BAA203);
+    internal static readonly LazySchema _ProcessorOffset = new(0x649AD28312BAA203);
 
     public ref int Processor
     {
@@ -80,7 +80,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return ref _Handle.AsRef<int>(_ProcessorOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValue0Offset = new(0x649AD283754B10E4);
+    internal static readonly LazySchema _InputValue0Offset = new(0x649AD283754B10E4);
     private CVMixDataOffsetImpl? _InputValue0Instance;
 
     public CVMixDataOffset InputValue0
@@ -92,7 +92,7 @@ internal partial class CVMixCommandImpl : SchemaClass, CVMixCommand
             return instance;
         }
     }
-    private static readonly LazySchema _InputValue1Offset = new(0x649AD283764B1277);
+    internal static readonly LazySchema _InputValue1Offset = new(0x649AD283764B1277);
     private CVMixDataOffsetImpl? _InputValue1Instance;
 
     public CVMixDataOffset InputValue1

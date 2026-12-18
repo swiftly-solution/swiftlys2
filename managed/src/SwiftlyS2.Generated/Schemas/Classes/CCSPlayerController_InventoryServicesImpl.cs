@@ -17,7 +17,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
 {
     public CCSPlayerController_InventoryServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MusicIDOffset = new(0xC1D0078289F71A5C);
+    internal static readonly LazySchema _MusicIDOffset = new(0xC1D0078289F71A5C);
 
     public ref ushort MusicID
     {
@@ -26,19 +26,19 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<ushort>(_MusicIDOffset.Value);
         }
     }
-    private static readonly LazySchema _RankOffset = new(0xC1D007826A7861C7);
+    internal static readonly LazySchema _RankOffset = new(0xC1D007826A7861C7);
     private SchemaFixedArray<MedalRank_t>? _RankInstance;
 
     public ISchemaFixedArray<MedalRank_t> Rank
     {
         get
         {
-            var instance = _RankInstance ??= new SchemaFixedArray<MedalRank_t>(0, 0xC1D007826A7861C7, 6, 4, 4);
+            var instance = _RankInstance ??= new SchemaFixedArray<MedalRank_t>(0, 6, 4, 4);
             instance.DangerousSetHandle(_Handle + _RankOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PersonaDataPublicLevelOffset = new(0xC1D00782BE2880D0);
+    internal static readonly LazySchema _PersonaDataPublicLevelOffset = new(0xC1D00782BE2880D0);
 
     public ref int PersonaDataPublicLevel
     {
@@ -47,7 +47,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<int>(_PersonaDataPublicLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _PersonaDataPublicCommendsLeaderOffset = new(0xC1D00782671B0B25);
+    internal static readonly LazySchema _PersonaDataPublicCommendsLeaderOffset = new(0xC1D00782671B0B25);
 
     public ref int PersonaDataPublicCommendsLeader
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsLeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _PersonaDataPublicCommendsTeacherOffset = new(0xC1D00782610CA282);
+    internal static readonly LazySchema _PersonaDataPublicCommendsTeacherOffset = new(0xC1D00782610CA282);
 
     public ref int PersonaDataPublicCommendsTeacher
     {
@@ -65,7 +65,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsTeacherOffset.Value);
         }
     }
-    private static readonly LazySchema _PersonaDataPublicCommendsFriendlyOffset = new(0xC1D00782B3DA495B);
+    internal static readonly LazySchema _PersonaDataPublicCommendsFriendlyOffset = new(0xC1D00782B3DA495B);
 
     public ref int PersonaDataPublicCommendsFriendly
     {
@@ -74,7 +74,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<int>(_PersonaDataPublicCommendsFriendlyOffset.Value);
         }
     }
-    private static readonly LazySchema _PersonaDataXpTrailLevelOffset = new(0xC1D0078228192B7D);
+    internal static readonly LazySchema _PersonaDataXpTrailLevelOffset = new(0xC1D0078228192B7D);
 
     public ref int PersonaDataXpTrailLevel
     {
@@ -83,19 +83,19 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<int>(_PersonaDataXpTrailLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _EquippedPlayerSprayIDsOffset = new(0xC1D00782CE970C93);
+    internal static readonly LazySchema _EquippedPlayerSprayIDsOffset = new(0xC1D00782CE970C93);
     private SchemaFixedArray<uint>? _EquippedPlayerSprayIDsInstance;
 
     public ISchemaFixedArray<uint> EquippedPlayerSprayIDs
     {
         get
         {
-            var instance = _EquippedPlayerSprayIDsInstance ??= new SchemaFixedArray<uint>(0, 0xC1D00782CE970C93, 1, 4, 4);
+            var instance = _EquippedPlayerSprayIDsInstance ??= new SchemaFixedArray<uint>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _EquippedPlayerSprayIDsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentLoadoutHashOffset = new(0xC1D007824F832E99);
+    internal static readonly LazySchema _CurrentLoadoutHashOffset = new(0xC1D007824F832E99);
 
     public ref ulong CurrentLoadoutHash
     {
@@ -104,7 +104,7 @@ internal partial class CCSPlayerController_InventoryServicesImpl : CPlayerContro
             return ref _Handle.AsRef<ulong>(_CurrentLoadoutHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ServerAuthoritativeWeaponSlotsOffset = new(0xC1D007826EED2FF6);
+    internal static readonly LazySchema _ServerAuthoritativeWeaponSlotsOffset = new(0xC1D007826EED2FF6);
 
     public ref CUtlVector<ServerAuthoritativeWeaponSlot_t> ServerAuthoritativeWeaponSlots
     {

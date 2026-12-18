@@ -17,7 +17,7 @@ internal partial class CNmFixedWeightBoneMaskNode__CDefinitionImpl : CNmBoneMask
 {
     public CNmFixedWeightBoneMaskNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneWeightOffset = new(0x26E0BD7363DE76E9);
+    internal static readonly LazySchema _BoneWeightOffset = new(0x26E0BD7363DE76E9);
 
     public ref float BoneWeight
     {

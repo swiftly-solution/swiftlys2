@@ -17,7 +17,7 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
 {
     public C_OP_BoxConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x111EED71B0765F37);
+    internal static readonly LazySchema _MinOffset = new(0x111EED71B0765F37);
     private CParticleCollectionVecInputImpl? _MinInstance;
 
     public CParticleCollectionVecInput Min
@@ -29,7 +29,7 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x111EED71BE89FCF9);
+    internal static readonly LazySchema _MaxOffset = new(0x111EED71BE89FCF9);
     private CParticleCollectionVecInputImpl? _MaxInstance;
 
     public CParticleCollectionVecInput Max
@@ -41,7 +41,7 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _CPOffset = new(0x111EED71EB661472);
+    internal static readonly LazySchema _CPOffset = new(0x111EED71EB661472);
 
     public ref int CP
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0x111EED7162418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x111EED7162418E6E);
 
     public ref bool LocalSpace
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_BoxConstraintImpl : CParticleFunctionConstraintImpl,
             return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _AccountForRadiusOffset = new(0x111EED71E4DE9E21);
+    internal static readonly LazySchema _AccountForRadiusOffset = new(0x111EED71E4DE9E21);
 
     public ref bool AccountForRadius
     {

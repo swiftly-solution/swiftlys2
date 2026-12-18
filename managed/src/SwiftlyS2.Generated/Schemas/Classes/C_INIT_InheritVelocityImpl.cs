@@ -17,7 +17,7 @@ internal partial class C_INIT_InheritVelocityImpl : CParticleFunctionInitializer
 {
     public C_INIT_InheritVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x227ECF463F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x227ECF463F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InheritVelocityImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityScaleOffset = new(0x227ECF46E161DDAA);
+    internal static readonly LazySchema _VelocityScaleOffset = new(0x227ECF46E161DDAA);
 
     public ref float VelocityScale
     {

@@ -17,7 +17,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
 {
     public RnBlendVertex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Weight0Offset = new(0xE168A4F195C99E6F);
+    internal static readonly LazySchema _Weight0Offset = new(0xE168A4F195C99E6F);
 
     public ref ushort Weight0
     {
@@ -26,7 +26,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Weight0Offset.Value);
         }
     }
-    private static readonly LazySchema _Index0Offset = new(0xE168A4F1CD32A2F5);
+    internal static readonly LazySchema _Index0Offset = new(0xE168A4F1CD32A2F5);
 
     public ref ushort Index0
     {
@@ -35,7 +35,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Index0Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight1Offset = new(0xE168A4F194C99CDC);
+    internal static readonly LazySchema _Weight1Offset = new(0xE168A4F194C99CDC);
 
     public ref ushort Weight1
     {
@@ -44,7 +44,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Weight1Offset.Value);
         }
     }
-    private static readonly LazySchema _Index1Offset = new(0xE168A4F1CC32A162);
+    internal static readonly LazySchema _Index1Offset = new(0xE168A4F1CC32A162);
 
     public ref ushort Index1
     {
@@ -53,7 +53,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Index1Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight2Offset = new(0xE168A4F197C9A195);
+    internal static readonly LazySchema _Weight2Offset = new(0xE168A4F197C9A195);
 
     public ref ushort Weight2
     {
@@ -62,7 +62,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Weight2Offset.Value);
         }
     }
-    private static readonly LazySchema _Index2Offset = new(0xE168A4F1CB329FCF);
+    internal static readonly LazySchema _Index2Offset = new(0xE168A4F1CB329FCF);
 
     public ref ushort Index2
     {
@@ -71,7 +71,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_Index2Offset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xE168A4F1CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xE168A4F1CE6E9C28);
 
     public ref ushort Flags
     {
@@ -80,7 +80,7 @@ internal partial class RnBlendVertex_tImpl : SchemaClass, RnBlendVertex_t
             return ref _Handle.AsRef<ushort>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetIndexOffset = new(0xE168A4F1F1A91080);
+    internal static readonly LazySchema _TargetIndexOffset = new(0xE168A4F1F1A91080);
 
     public ref ushort TargetIndex
     {

@@ -17,7 +17,7 @@ internal partial class CVoiceContainerLoopTriggerWithRandomPannerImpl : CVoiceCo
 {
     public CVoiceContainerLoopTriggerWithRandomPannerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RandomPannerControlsOffset = new(0x20EAB9B0788B5490);
+    internal static readonly LazySchema _RandomPannerControlsOffset = new(0x20EAB9B0788B5490);
     private CRandomPannerControlsImpl? _RandomPannerControlsInstance;
 
     public CRandomPannerControls RandomPannerControls

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatSelectorNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocFloatSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionsOffset = new(0x4144E144DC407EC5);
+    internal static readonly LazySchema _OptionsOffset = new(0x4144E144DC407EC5);
 
     public ref CUtlVector<CNmGraphDocFloatSelectorNode__Option_t> Options
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatSelectorNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocFloatSelectorNode__Option_t>>(_OptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x4144E144700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x4144E144700AB429);
 
     public ref float DefaultValue
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatSelectorNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EasingOffset = new(0x4144E14411B219C8);
+    internal static readonly LazySchema _EasingOffset = new(0x4144E14411B219C8);
 
     public ref NmEasingOperation_t Easing
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocFloatSelectorNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseTimeOffset = new(0x4144E144DC9CAB2E);
+    internal static readonly LazySchema _EaseTimeOffset = new(0x4144E144DC9CAB2E);
 
     public ref float EaseTime
     {

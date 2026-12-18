@@ -17,7 +17,7 @@ internal partial class EventClientFrameSimulate_tImpl : SchemaClass, EventClient
 {
     public EventClientFrameSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x18229C4F928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x18229C4F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientFrameSimulate_tImpl : SchemaClass, EventClient
             return instance;
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x18229C41168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x18229C41168EC02);
 
     public ref float RealTime
     {
@@ -38,7 +38,7 @@ internal partial class EventClientFrameSimulate_tImpl : SchemaClass, EventClient
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameTimeOffset = new(0x18229C4659DF875);
+    internal static readonly LazySchema _FrameTimeOffset = new(0x18229C4659DF875);
 
     public ref float FrameTime
     {
@@ -47,7 +47,7 @@ internal partial class EventClientFrameSimulate_tImpl : SchemaClass, EventClient
             return ref _Handle.AsRef<float>(_FrameTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ScheduleSendTickPacketOffset = new(0x18229C400A650C3);
+    internal static readonly LazySchema _ScheduleSendTickPacketOffset = new(0x18229C400A650C3);
 
     public ref bool ScheduleSendTickPacket
     {

@@ -17,7 +17,7 @@ internal partial class CFilterContextImpl : CBaseFilterImpl, CFilterContext
 {
     public CFilterContextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterContextOffset = new(0xA9DA7EEFF90438D1);
+    internal static readonly LazySchema _FilterContextOffset = new(0xA9DA7EEFF90438D1);
 
     public string FilterContext
     {

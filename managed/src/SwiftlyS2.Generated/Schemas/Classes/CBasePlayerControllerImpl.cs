@@ -17,7 +17,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
 {
     public CBasePlayerControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InButtonsWhichAreTogglesOffset = new(0x3979FF6E84B9651F);
+    internal static readonly LazySchema _InButtonsWhichAreTogglesOffset = new(0x3979FF6E84B9651F);
 
     public ref ulong InButtonsWhichAreToggles
     {
@@ -26,7 +26,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<ulong>(_InButtonsWhichAreTogglesOffset.Value);
         }
     }
-    private static readonly LazySchema _TickBaseOffset = new(0x3979FF6E09A8C76D);
+    internal static readonly LazySchema _TickBaseOffset = new(0x3979FF6E09A8C76D);
 
     public ref uint TickBase
     {
@@ -35,7 +35,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<uint>(_TickBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _PawnOffset = new(0x3979FF6E7C628C1D);
+    internal static readonly LazySchema _PawnOffset = new(0x3979FF6E7C628C1D);
 
     public ref CHandle<CBasePlayerPawn> Pawn
     {
@@ -44,7 +44,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<CHandle<CBasePlayerPawn>>(_PawnOffset.Value);
         }
     }
-    private static readonly LazySchema _KnownTeamMismatchOffset = new(0x3979FF6EDDCE3C49);
+    internal static readonly LazySchema _KnownTeamMismatchOffset = new(0x3979FF6EDDCE3C49);
 
     public ref bool KnownTeamMismatch
     {
@@ -53,7 +53,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_KnownTeamMismatchOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitScreenSlotOffset = new(0x3979FF6EDB96ED47);
+    internal static readonly LazySchema _SplitScreenSlotOffset = new(0x3979FF6EDB96ED47);
 
     public ref uint SplitScreenSlot
     {
@@ -62,7 +62,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<uint>(_SplitScreenSlotOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitOwnerOffset = new(0x3979FF6E7F6EFD54);
+    internal static readonly LazySchema _SplitOwnerOffset = new(0x3979FF6E7F6EFD54);
 
     public ref CHandle<CBasePlayerController> SplitOwner
     {
@@ -71,7 +71,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<CHandle<CBasePlayerController>>(_SplitOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitScreenPlayersOffset = new(0x3979FF6E533D1C5D);
+    internal static readonly LazySchema _SplitScreenPlayersOffset = new(0x3979FF6E533D1C5D);
 
     public ref CUtlVector<CHandle<CBasePlayerController>> SplitScreenPlayers
     {
@@ -80,7 +80,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerController>>>(_SplitScreenPlayersOffset.Value);
         }
     }
-    private static readonly LazySchema _IsHLTVOffset = new(0x3979FF6E5DC66E6B);
+    internal static readonly LazySchema _IsHLTVOffset = new(0x3979FF6E5DC66E6B);
 
     public ref bool IsHLTV
     {
@@ -89,7 +89,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_IsHLTVOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectedOffset = new(0x3979FF6E97963D8B);
+    internal static readonly LazySchema _ConnectedOffset = new(0x3979FF6E97963D8B);
 
     public ref PlayerConnectedState Connected
     {
@@ -98,7 +98,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<PlayerConnectedState>(_ConnectedOffset.Value);
         }
     }
-    private static readonly LazySchema _MostConnectedOffset = new(0x3979FF6E3AED17EE);
+    internal static readonly LazySchema _MostConnectedOffset = new(0x3979FF6E3AED17EE);
 
     public ref PlayerConnectedState MostConnected
     {
@@ -107,7 +107,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<PlayerConnectedState>(_MostConnectedOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerNameOffset = new(0x3979FF6EDE61DD3B);
+    internal static readonly LazySchema _PlayerNameOffset = new(0x3979FF6EDE61DD3B);
 
     public string PlayerName
     {
@@ -120,7 +120,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             Schema.SetFixedString(_Handle, _PlayerNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _NetworkIDStringOffset = new(0x3979FF6E0EA4B3D6);
+    internal static readonly LazySchema _NetworkIDStringOffset = new(0x3979FF6E0EA4B3D6);
 
     public string NetworkIDString
     {
@@ -133,7 +133,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             Schema.SetCUtlString(_Handle, _NetworkIDStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LerpTimeOffset = new(0x3979FF6E9FF4229D);
+    internal static readonly LazySchema _LerpTimeOffset = new(0x3979FF6E9FF4229D);
 
     public ref float LerpTime
     {
@@ -142,7 +142,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<float>(_LerpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LagCompensationOffset = new(0x3979FF6E648FCFD5);
+    internal static readonly LazySchema _LagCompensationOffset = new(0x3979FF6E648FCFD5);
 
     public ref bool LagCompensation
     {
@@ -151,7 +151,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_LagCompensationOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictOffset = new(0x3979FF6E21F4FE0A);
+    internal static readonly LazySchema _PredictOffset = new(0x3979FF6E21F4FE0A);
 
     public ref bool Predict
     {
@@ -160,7 +160,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_PredictOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLowViolenceOffset = new(0x3979FF6E302B094C);
+    internal static readonly LazySchema _IsLowViolenceOffset = new(0x3979FF6E302B094C);
 
     public ref bool IsLowViolence
     {
@@ -169,7 +169,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_IsLowViolenceOffset.Value);
         }
     }
-    private static readonly LazySchema _GamePausedOffset = new(0x3979FF6E582909A9);
+    internal static readonly LazySchema _GamePausedOffset = new(0x3979FF6E582909A9);
 
     public ref bool GamePaused
     {
@@ -178,7 +178,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_GamePausedOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreGlobalChatOffset = new(0x3979FF6E926A5FDF);
+    internal static readonly LazySchema _IgnoreGlobalChatOffset = new(0x3979FF6E926A5FDF);
 
     public ref ChatIgnoreType_t IgnoreGlobalChat
     {
@@ -187,7 +187,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<ChatIgnoreType_t>(_IgnoreGlobalChatOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPlayerTalkTimeOffset = new(0x3979FF6EE68B6D11);
+    internal static readonly LazySchema _LastPlayerTalkTimeOffset = new(0x3979FF6EE68B6D11);
 
     public ref float LastPlayerTalkTime
     {
@@ -196,7 +196,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<float>(_LastPlayerTalkTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastEntitySteadyStateOffset = new(0x3979FF6E884773FB);
+    internal static readonly LazySchema _LastEntitySteadyStateOffset = new(0x3979FF6E884773FB);
 
     public ref float LastEntitySteadyState
     {
@@ -205,7 +205,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<float>(_LastEntitySteadyStateOffset.Value);
         }
     }
-    private static readonly LazySchema _AvailableEntitySteadyStateOffset = new(0x3979FF6E77E35552);
+    internal static readonly LazySchema _AvailableEntitySteadyStateOffset = new(0x3979FF6E77E35552);
 
     public ref int AvailableEntitySteadyState
     {
@@ -214,7 +214,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<int>(_AvailableEntitySteadyStateOffset.Value);
         }
     }
-    private static readonly LazySchema _HasAnySteadyStateEntsOffset = new(0x3979FF6E039D58D0);
+    internal static readonly LazySchema _HasAnySteadyStateEntsOffset = new(0x3979FF6E039D58D0);
 
     public ref bool HasAnySteadyStateEnts
     {
@@ -223,7 +223,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_HasAnySteadyStateEntsOffset.Value);
         }
     }
-    private static readonly LazySchema _SteamIDOffset = new(0x3979FF6EB22F805E);
+    internal static readonly LazySchema _SteamIDOffset = new(0x3979FF6EB22F805E);
 
     public ref ulong SteamID
     {
@@ -232,7 +232,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<ulong>(_SteamIDOffset.Value);
         }
     }
-    private static readonly LazySchema _NoClipEnabledOffset = new(0x3979FF6E520E7FBD);
+    internal static readonly LazySchema _NoClipEnabledOffset = new(0x3979FF6E520E7FBD);
 
     public ref bool NoClipEnabled
     {
@@ -241,7 +241,7 @@ internal partial class CBasePlayerControllerImpl : CBaseEntityImpl, CBasePlayerC
             return ref _Handle.AsRef<bool>(_NoClipEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredFOVOffset = new(0x3979FF6E38022E09);
+    internal static readonly LazySchema _DesiredFOVOffset = new(0x3979FF6E38022E09);
 
     public ref uint DesiredFOV
     {

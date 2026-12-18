@@ -17,7 +17,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
 {
     public C_INIT_InitFromCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x772EF71B3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x772EF71B3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _StrSnapshotSubsetOffset = new(0x772EF71BBD8A8E5E);
+    internal static readonly LazySchema _StrSnapshotSubsetOffset = new(0x772EF71BBD8A8E5E);
 
     public string StrSnapshotSubset
     {
@@ -39,7 +39,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttributeToReadOffset = new(0x772EF71BE0F61F9E);
+    internal static readonly LazySchema _AttributeToReadOffset = new(0x772EF71BE0F61F9E);
     private ParticleAttributeIndex_tImpl? _AttributeToReadInstance;
 
     public ParticleAttributeIndex_t AttributeToRead
@@ -51,7 +51,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _AttributeToWriteOffset = new(0x772EF71B389A3CC1);
+    internal static readonly LazySchema _AttributeToWriteOffset = new(0x772EF71B389A3CC1);
     private ParticleAttributeIndex_tImpl? _AttributeToWriteInstance;
 
     public ParticleAttributeIndex_t AttributeToWrite
@@ -63,7 +63,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceCPOffset = new(0x772EF71BC8E9CB31);
+    internal static readonly LazySchema _LocalSpaceCPOffset = new(0x772EF71BC8E9CB31);
 
     public ref int LocalSpaceCP
     {
@@ -72,7 +72,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_LocalSpaceCPOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomOffset = new(0x772EF71BD13B9DC2);
+    internal static readonly LazySchema _RandomOffset = new(0x772EF71BD13B9DC2);
 
     public ref bool Random
     {
@@ -81,7 +81,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<bool>(_RandomOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverseOffset = new(0x772EF71BEA4E22E5);
+    internal static readonly LazySchema _ReverseOffset = new(0x772EF71BEA4E22E5);
 
     public ref bool Reverse
     {
@@ -90,7 +90,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<bool>(_ReverseOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapShotIncrementOffset = new(0x772EF71BC1AED602);
+    internal static readonly LazySchema _SnapShotIncrementOffset = new(0x772EF71BC1AED602);
     private CParticleCollectionFloatInputImpl? _SnapShotIncrementInstance;
 
     public CParticleCollectionFloatInput SnapShotIncrement
@@ -102,7 +102,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _ManualSnapshotIndexOffset = new(0x772EF71BA02E904D);
+    internal static readonly LazySchema _ManualSnapshotIndexOffset = new(0x772EF71BA02E904D);
     private CPerParticleFloatInputImpl? _ManualSnapshotIndexInstance;
 
     public CPerParticleFloatInput ManualSnapshotIndex
@@ -114,7 +114,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0x772EF71B6388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0x772EF71B6388F067);
 
     public ref int RandomSeed
     {
@@ -123,7 +123,7 @@ internal partial class C_INIT_InitFromCPSnapshotImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceAnglesOffset = new(0x772EF71BF571F352);
+    internal static readonly LazySchema _LocalSpaceAnglesOffset = new(0x772EF71BF571F352);
 
     public ref bool LocalSpaceAngles
     {

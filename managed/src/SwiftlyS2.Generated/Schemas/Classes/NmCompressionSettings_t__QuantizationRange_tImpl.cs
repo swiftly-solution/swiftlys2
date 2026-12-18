@@ -17,7 +17,7 @@ internal partial class NmCompressionSettings_t__QuantizationRange_tImpl : Schema
 {
     public NmCompressionSettings_t__QuantizationRange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RangeStartOffset = new(0xA662A641F7D21E68);
+    internal static readonly LazySchema _RangeStartOffset = new(0xA662A641F7D21E68);
 
     public ref float RangeStart
     {
@@ -26,7 +26,7 @@ internal partial class NmCompressionSettings_t__QuantizationRange_tImpl : Schema
             return ref _Handle.AsRef<float>(_RangeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeLengthOffset = new(0xA662A6418C3501A8);
+    internal static readonly LazySchema _RangeLengthOffset = new(0xA662A6418C3501A8);
 
     public ref float RangeLength
     {

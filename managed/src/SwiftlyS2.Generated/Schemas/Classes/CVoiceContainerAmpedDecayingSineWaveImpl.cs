@@ -17,7 +17,7 @@ internal partial class CVoiceContainerAmpedDecayingSineWaveImpl : CVoiceContaine
 {
     public CVoiceContainerAmpedDecayingSineWaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GainAmountOffset = new(0x312CFD9CB3BC88F4);
+    internal static readonly LazySchema _GainAmountOffset = new(0x312CFD9CB3BC88F4);
 
     public ref float GainAmount
     {

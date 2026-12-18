@@ -17,7 +17,7 @@ internal partial class CScriptUniformRandomStreamImpl : SchemaClass, CScriptUnif
 {
     public CScriptUniformRandomStreamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptScopeOffset = new(0xF6699588B14F90D4);
+    internal static readonly LazySchema _ScriptScopeOffset = new(0xF6699588B14F90D4);
 
     public ref HSCRIPTHandler ScriptScope
     {
@@ -26,7 +26,7 @@ internal partial class CScriptUniformRandomStreamImpl : SchemaClass, CScriptUnif
             return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptScopeOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialSeedOffset = new(0xF6699588944D5EB2);
+    internal static readonly LazySchema _InitialSeedOffset = new(0xF6699588944D5EB2);
 
     public ref int InitialSeed
     {

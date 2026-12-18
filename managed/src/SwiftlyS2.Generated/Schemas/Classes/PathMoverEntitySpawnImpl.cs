@@ -17,7 +17,7 @@ internal partial class PathMoverEntitySpawnImpl : SchemaClass, PathMoverEntitySp
 {
     public PathMoverEntitySpawnImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoverOffset = new(0x5D73FCD3B39FF614);
+    internal static readonly LazySchema _MoverOffset = new(0x5D73FCD3B39FF614);
 
     public ref CHandle<CFuncMover> Mover
     {
@@ -26,7 +26,7 @@ internal partial class PathMoverEntitySpawnImpl : SchemaClass, PathMoverEntitySp
             return ref _Handle.AsRef<CHandle<CFuncMover>>(_MoverOffset.Value);
         }
     }
-    private static readonly LazySchema _OtherEntitiesOffset = new(0x5D73FCD3303E251A);
+    internal static readonly LazySchema _OtherEntitiesOffset = new(0x5D73FCD3303E251A);
 
     public ref CUtlVector<CHandle<CBaseEntity>> OtherEntities
     {
@@ -35,7 +35,7 @@ internal partial class PathMoverEntitySpawnImpl : SchemaClass, PathMoverEntitySp
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_OtherEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnNumberOffset = new(0x5D73FCD36C730DFD);
+    internal static readonly LazySchema _SpawnNumberOffset = new(0x5D73FCD36C730DFD);
 
     public ref int SpawnNumber
     {

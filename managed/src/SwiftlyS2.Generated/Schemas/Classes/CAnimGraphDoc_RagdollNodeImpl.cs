@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_RagdollNodeImpl : CAnimGraphDoc_NodeImpl, C
 {
     public CAnimGraphDoc_RagdollNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListNameOffset = new(0x4E15E855C4E07306);
+    internal static readonly LazySchema _WeightListNameOffset = new(0x4E15E855C4E07306);
 
     public string WeightListName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_RagdollNodeImpl : CAnimGraphDoc_NodeImpl, C
             Schema.SetCUtlString(_Handle, _WeightListNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PoseControlMethodOffset = new(0x4E15E85588DA12AC);
+    internal static readonly LazySchema _PoseControlMethodOffset = new(0x4E15E85588DA12AC);
 
     public ref RagdollPoseControl PoseControlMethod
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_RagdollNodeImpl : CAnimGraphDoc_NodeImpl, C
             return ref _Handle.AsRef<RagdollPoseControl>(_PoseControlMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _InputConnectionOffset = new(0x4E15E8551F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x4E15E8551F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection

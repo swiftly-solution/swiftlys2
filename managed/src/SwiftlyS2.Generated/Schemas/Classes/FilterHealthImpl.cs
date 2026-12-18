@@ -17,7 +17,7 @@ internal partial class FilterHealthImpl : CBaseFilterImpl, FilterHealth
 {
     public FilterHealthImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AdrenalineActiveOffset = new(0x4DD06C81671CFB30);
+    internal static readonly LazySchema _AdrenalineActiveOffset = new(0x4DD06C81671CFB30);
 
     public ref bool AdrenalineActive
     {
@@ -26,7 +26,7 @@ internal partial class FilterHealthImpl : CBaseFilterImpl, FilterHealth
             return ref _Handle.AsRef<bool>(_AdrenalineActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthMinOffset = new(0x4DD06C8117D5C166);
+    internal static readonly LazySchema _HealthMinOffset = new(0x4DD06C8117D5C166);
 
     public ref int HealthMin
     {
@@ -35,7 +35,7 @@ internal partial class FilterHealthImpl : CBaseFilterImpl, FilterHealth
             return ref _Handle.AsRef<int>(_HealthMinOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthMaxOffset = new(0x4DD06C8129E96574);
+    internal static readonly LazySchema _HealthMaxOffset = new(0x4DD06C8129E96574);
 
     public ref int HealthMax
     {

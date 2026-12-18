@@ -17,7 +17,7 @@ internal partial class CVMixControlMeterImpl : CVMixInputBaseImpl, CVMixControlM
 {
     public CVMixControlMeterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueIndexOffset = new(0x8E30B7D49567C242);
+    internal static readonly LazySchema _ValueIndexOffset = new(0x8E30B7D49567C242);
     private CVMixDataOffsetImpl? _ValueIndexInstance;
 
     public CVMixDataOffset ValueIndex

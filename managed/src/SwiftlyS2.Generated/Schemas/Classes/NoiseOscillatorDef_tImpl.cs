@@ -17,7 +17,7 @@ internal partial class NoiseOscillatorDef_tImpl : SchemaClass, NoiseOscillatorDe
 {
     public NoiseOscillatorDef_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhaseOffset = new(0xB33CBEA13C22A9CA);
+    internal static readonly LazySchema _PhaseOffset = new(0xB33CBEA13C22A9CA);
 
     public ref float Phase
     {
@@ -26,7 +26,7 @@ internal partial class NoiseOscillatorDef_tImpl : SchemaClass, NoiseOscillatorDe
             return ref _Handle.AsRef<float>(_PhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xB33CBEA1D2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0xB33CBEA1D2C16DD7);
 
     public ref float Frequency
     {
@@ -35,7 +35,7 @@ internal partial class NoiseOscillatorDef_tImpl : SchemaClass, NoiseOscillatorDe
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0xB33CBEA1B44B0E18);
+    internal static readonly LazySchema _AmplitudeOffset = new(0xB33CBEA1B44B0E18);
 
     public ref float Amplitude
     {

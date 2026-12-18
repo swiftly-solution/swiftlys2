@@ -17,7 +17,7 @@ internal partial class CGenericShapeProxyImpl : SchemaClass, CGenericShapeProxy
 {
     public CGenericShapeProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VertsOffset = new(0xCEAA54A4FCD95543);
+    internal static readonly LazySchema _VertsOffset = new(0xCEAA54A4FCD95543);
     private SchemaUntypedField? _VertsInstance;
 
     public SchemaUntypedField Verts

@@ -17,7 +17,7 @@ internal partial class CPulse_InstructionDebugImpl : SchemaClass, CPulse_Instruc
 {
     public CPulse_InstructionDebugImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlowNodeIDOffset = new(0xD615D74B8ED47FBC);
+    internal static readonly LazySchema _FlowNodeIDOffset = new(0xD615D74B8ED47FBC);
     private PulseDocNodeID_tImpl? _FlowNodeIDInstance;
 
     public PulseDocNodeID_t FlowNodeID
@@ -29,7 +29,7 @@ internal partial class CPulse_InstructionDebugImpl : SchemaClass, CPulse_Instruc
             return instance;
         }
     }
-    private static readonly LazySchema _ValueNodeIDOffset = new(0xD615D74BF8348FC7);
+    internal static readonly LazySchema _ValueNodeIDOffset = new(0xD615D74BF8348FC7);
     private PulseDocNodeID_tImpl? _ValueNodeIDInstance;
 
     public PulseDocNodeID_t ValueNodeID
@@ -41,7 +41,7 @@ internal partial class CPulse_InstructionDebugImpl : SchemaClass, CPulse_Instruc
             return instance;
         }
     }
-    private static readonly LazySchema _SequencePointNameOffset = new(0xD615D74BF45FA85D);
+    internal static readonly LazySchema _SequencePointNameOffset = new(0xD615D74BF45FA85D);
     private SchemaUntypedField? _SequencePointNameInstance;
 
     public SchemaUntypedField SequencePointName

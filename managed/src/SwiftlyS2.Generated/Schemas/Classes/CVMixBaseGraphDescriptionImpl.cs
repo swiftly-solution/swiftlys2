@@ -17,7 +17,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
 {
     public CVMixBaseGraphDescriptionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x5E47F1214D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x5E47F1214D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GraphOutputChannelsOffset = new(0x5E47F1216476037E);
+    internal static readonly LazySchema _GraphOutputChannelsOffset = new(0x5E47F1216476037E);
 
     public ref int GraphOutputChannels
     {
@@ -39,7 +39,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<int>(_GraphOutputChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsMainGraphOffset = new(0x5E47F12113899EBC);
+    internal static readonly LazySchema _IsMainGraphOffset = new(0x5E47F12113899EBC);
 
     public ref bool IsMainGraph
     {
@@ -48,7 +48,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<bool>(_IsMainGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _ProcessorNodesOffset = new(0x5E47F121FD45E4DC);
+    internal static readonly LazySchema _ProcessorNodesOffset = new(0x5E47F121FD45E4DC);
 
     public ref CUtlLeanVector<SchemaUntypedField, int> ProcessorNodes
     {
@@ -57,7 +57,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<SchemaUntypedField, int>>(_ProcessorNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphInputsOffset = new(0x5E47F121B829B7E2);
+    internal static readonly LazySchema _GraphInputsOffset = new(0x5E47F121B829B7E2);
 
     public ref CUtlLeanVector<CVMixGraphInput, int> GraphInputs
     {
@@ -66,7 +66,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixGraphInput, int>>(_GraphInputsOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlTransientInputsOffset = new(0x5E47F12101952FAD);
+    internal static readonly LazySchema _ControlTransientInputsOffset = new(0x5E47F12101952FAD);
 
     public ref CUtlLeanVector<CVMixControlInput, int> ControlTransientInputs
     {
@@ -75,7 +75,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixControlInput, int>>(_ControlTransientInputsOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlOutputsOffset = new(0x5E47F121F87FCC6C);
+    internal static readonly LazySchema _ControlOutputsOffset = new(0x5E47F121F87FCC6C);
 
     public ref CUtlLeanVector<CVMixControlOutput, int> ControlOutputs
     {
@@ -84,7 +84,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixControlOutput, int>>(_ControlOutputsOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpulseResponseInputsOffset = new(0x5E47F1215E9F3606);
+    internal static readonly LazySchema _ImpulseResponseInputsOffset = new(0x5E47F1215E9F3606);
 
     public ref CUtlLeanVector<CVMixImpulseResponseInput, int> ImpulseResponseInputs
     {
@@ -93,7 +93,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixImpulseResponseInput, int>>(_ImpulseResponseInputsOffset.Value);
         }
     }
-    private static readonly LazySchema _MixCommandsOffset = new(0x5E47F1216BE9EF07);
+    internal static readonly LazySchema _MixCommandsOffset = new(0x5E47F1216BE9EF07);
 
     public ref CUtlLeanVector<CVMixCommand, int> MixCommands
     {
@@ -102,7 +102,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixCommand, int>>(_MixCommandsOffset.Value);
         }
     }
-    private static readonly LazySchema _HeapOffset = new(0x5E47F121E445FC7F);
+    internal static readonly LazySchema _HeapOffset = new(0x5E47F121E445FC7F);
     private CVMixHeapImpl? _HeapInstance;
 
     public CVMixHeap Heap
@@ -114,7 +114,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return instance;
         }
     }
-    private static readonly LazySchema _AudioMetersOffset = new(0x5E47F1211BA54127);
+    internal static readonly LazySchema _AudioMetersOffset = new(0x5E47F1211BA54127);
 
     public ref CUtlLeanVector<CVMixAudioMeter, int> AudioMeters
     {
@@ -123,7 +123,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixAudioMeter, int>>(_AudioMetersOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlMetersOffset = new(0x5E47F121AF4E953C);
+    internal static readonly LazySchema _ControlMetersOffset = new(0x5E47F121AF4E953C);
 
     public ref CUtlLeanVector<CVMixControlMeter, int> ControlMeters
     {
@@ -132,7 +132,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixControlMeter, int>>(_ControlMetersOffset.Value);
         }
     }
-    private static readonly LazySchema _NameInputMetersOffset = new(0x5E47F121B6B63758);
+    internal static readonly LazySchema _NameInputMetersOffset = new(0x5E47F121B6B63758);
 
     public ref CUtlLeanVector<CVMixNameInputMeter, int> NameInputMeters
     {
@@ -141,7 +141,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixNameInputMeter, int>>(_NameInputMetersOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditionalOutputsOffset = new(0x5E47F121DB942906);
+    internal static readonly LazySchema _AdditionalOutputsOffset = new(0x5E47F121DB942906);
 
     public ref CUtlLeanVector<CVMixAdditionalOutput, int> AdditionalOutputs
     {
@@ -150,7 +150,7 @@ internal partial class CVMixBaseGraphDescriptionImpl : SchemaClass, CVMixBaseGra
             return ref _Handle.AsRef<CUtlLeanVector<CVMixAdditionalOutput, int>>(_AdditionalOutputsOffset.Value);
         }
     }
-    private static readonly LazySchema _AutomaticControlInputsOffset = new(0x5E47F121CDC9B964);
+    internal static readonly LazySchema _AutomaticControlInputsOffset = new(0x5E47F121CDC9B964);
 
     public ref CUtlLeanVector<CVMixAutomaticControlInput, int> AutomaticControlInputs
     {

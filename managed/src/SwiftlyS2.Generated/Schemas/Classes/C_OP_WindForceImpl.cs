@@ -17,7 +17,7 @@ internal partial class C_OP_WindForceImpl : CParticleFunctionForceImpl, C_OP_Win
 {
     public C_OP_WindForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceOffset = new(0xBBD251C2E530B0A8);
+    internal static readonly LazySchema _ForceOffset = new(0xBBD251C2E530B0A8);
 
     public ref Vector Force
     {

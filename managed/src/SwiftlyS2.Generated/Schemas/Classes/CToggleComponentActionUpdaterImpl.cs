@@ -17,7 +17,7 @@ internal partial class CToggleComponentActionUpdaterImpl : CAnimActionUpdaterImp
 {
     public CToggleComponentActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentIDOffset = new(0x4641AA28C1B9267D);
+    internal static readonly LazySchema _ComponentIDOffset = new(0x4641AA28C1B9267D);
     private AnimComponentIDImpl? _ComponentIDInstance;
 
     public AnimComponentID ComponentID
@@ -29,7 +29,7 @@ internal partial class CToggleComponentActionUpdaterImpl : CAnimActionUpdaterImp
             return instance;
         }
     }
-    private static readonly LazySchema _SetEnabledOffset = new(0x4641AA28BC6294B8);
+    internal static readonly LazySchema _SetEnabledOffset = new(0x4641AA28BC6294B8);
 
     public ref bool SetEnabled
     {

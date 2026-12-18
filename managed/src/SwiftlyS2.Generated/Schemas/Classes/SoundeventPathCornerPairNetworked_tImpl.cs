@@ -17,7 +17,7 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
 {
     public SoundeventPathCornerPairNetworked_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _P1Offset = new(0x138FC2E2CD01805E);
+    internal static readonly LazySchema _P1Offset = new(0x138FC2E2CD01805E);
 
     public ref Vector P1
     {
@@ -26,7 +26,7 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
             return ref _Handle.AsRef<Vector>(_P1Offset.Value);
         }
     }
-    private static readonly LazySchema _P2Offset = new(0x138FC2E2CC017ECB);
+    internal static readonly LazySchema _P2Offset = new(0x138FC2E2CC017ECB);
 
     public ref Vector P2
     {
@@ -35,7 +35,7 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
             return ref _Handle.AsRef<Vector>(_P2Offset.Value);
         }
     }
-    private static readonly LazySchema _PathLengthSqrOffset = new(0x138FC2E284D826AA);
+    internal static readonly LazySchema _PathLengthSqrOffset = new(0x138FC2E284D826AA);
 
     public ref float PathLengthSqr
     {
@@ -44,7 +44,7 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
             return ref _Handle.AsRef<float>(_PathLengthSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _P1PctOffset = new(0x138FC2E258AEE12B);
+    internal static readonly LazySchema _P1PctOffset = new(0x138FC2E258AEE12B);
 
     public ref float P1Pct
     {
@@ -53,7 +53,7 @@ internal partial class SoundeventPathCornerPairNetworked_tImpl : SchemaClass, So
             return ref _Handle.AsRef<float>(_P1PctOffset.Value);
         }
     }
-    private static readonly LazySchema _P2PctOffset = new(0x138FC2E294B6CBA8);
+    internal static readonly LazySchema _P2PctOffset = new(0x138FC2E294B6CBA8);
 
     public ref float P2Pct
     {

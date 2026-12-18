@@ -17,7 +17,7 @@ internal partial class CInstructorEventEntityImpl : CPointEntityImpl, CInstructo
 {
     public CInstructorEventEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x6DE6628874FF65FE);
+    internal static readonly LazySchema _NameOffset = new(0x6DE6628874FF65FE);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CInstructorEventEntityImpl : CPointEntityImpl, CInstructo
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HintTargetEntityOffset = new(0x6DE662880024C1BE);
+    internal static readonly LazySchema _HintTargetEntityOffset = new(0x6DE662880024C1BE);
 
     public string HintTargetEntity
     {
@@ -43,7 +43,7 @@ internal partial class CInstructorEventEntityImpl : CPointEntityImpl, CInstructo
             Schema.SetString(_Handle, _HintTargetEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetPlayerOffset = new(0x6DE66288BA425153);
+    internal static readonly LazySchema _TargetPlayerOffset = new(0x6DE66288BA425153);
 
     public ref CHandle<CBasePlayerPawn> TargetPlayer
     {

@@ -17,7 +17,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
 {
     public VPhysXBodyPart_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x53DE59CDCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x53DE59CDCE6E9C28);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _MassOffset = new(0x53DE59CDCD83D263);
+    internal static readonly LazySchema _MassOffset = new(0x53DE59CDCD83D263);
 
     public ref float Mass
     {
@@ -35,7 +35,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_MassOffset.Value);
         }
     }
-    private static readonly LazySchema _RnShapeOffset = new(0x53DE59CDD69E7012);
+    internal static readonly LazySchema _RnShapeOffset = new(0x53DE59CDD69E7012);
     private VPhysics2ShapeDef_tImpl? _RnShapeInstance;
 
     public VPhysics2ShapeDef_t RnShape
@@ -47,7 +47,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return instance;
         }
     }
-    private static readonly LazySchema _CollisionAttributeIndexOffset = new(0x53DE59CDC7B64DF7);
+    internal static readonly LazySchema _CollisionAttributeIndexOffset = new(0x53DE59CDC7B64DF7);
 
     public ref ushort CollisionAttributeIndex
     {
@@ -56,7 +56,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<ushort>(_CollisionAttributeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ReservedOffset = new(0x53DE59CD94BD4B01);
+    internal static readonly LazySchema _ReservedOffset = new(0x53DE59CD94BD4B01);
 
     public ref ushort Reserved
     {
@@ -65,7 +65,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<ushort>(_ReservedOffset.Value);
         }
     }
-    private static readonly LazySchema _InertiaScaleOffset = new(0x53DE59CD4E6CAB2F);
+    internal static readonly LazySchema _InertiaScaleOffset = new(0x53DE59CD4E6CAB2F);
 
     public ref float InertiaScale
     {
@@ -74,7 +74,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_InertiaScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingOffset = new(0x53DE59CD4E6B7F64);
+    internal static readonly LazySchema _LinearDampingOffset = new(0x53DE59CD4E6B7F64);
 
     public ref float LinearDamping
     {
@@ -83,7 +83,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_LinearDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingOffset = new(0x53DE59CD0E32E897);
+    internal static readonly LazySchema _AngularDampingOffset = new(0x53DE59CD0E32E897);
 
     public ref float AngularDamping
     {
@@ -92,7 +92,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_AngularDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDragOffset = new(0x53DE59CDB3D686BC);
+    internal static readonly LazySchema _LinearDragOffset = new(0x53DE59CDB3D686BC);
 
     public ref float LinearDrag
     {
@@ -101,7 +101,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_LinearDragOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDragOffset = new(0x53DE59CDDCE9A7D1);
+    internal static readonly LazySchema _AngularDragOffset = new(0x53DE59CDDCE9A7D1);
 
     public ref float AngularDrag
     {
@@ -110,7 +110,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<float>(_AngularDragOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideMassCenterOffset = new(0x53DE59CD19E47DF8);
+    internal static readonly LazySchema _OverrideMassCenterOffset = new(0x53DE59CD19E47DF8);
 
     public ref bool OverrideMassCenter
     {
@@ -119,7 +119,7 @@ internal partial class VPhysXBodyPart_tImpl : SchemaClass, VPhysXBodyPart_t
             return ref _Handle.AsRef<bool>(_OverrideMassCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _MassCenterOverrideOffset = new(0x53DE59CD7249FAE4);
+    internal static readonly LazySchema _MassCenterOverrideOffset = new(0x53DE59CD7249FAE4);
 
     public ref Vector MassCenterOverride
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_OscillateScalarSimpleImpl : CParticleFunctionOperato
 {
     public C_OP_OscillateScalarSimpleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RateOffset = new(0xDD611E3FEC3280E7);
+    internal static readonly LazySchema _RateOffset = new(0xDD611E3FEC3280E7);
 
     public ref float Rate
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_OscillateScalarSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_RateOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xDD611E3FBCCAA981);
+    internal static readonly LazySchema _FrequencyOffset = new(0xDD611E3FBCCAA981);
 
     public ref float Frequency
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_OscillateScalarSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xDD611E3FC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xDD611E3FC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
@@ -47,7 +47,7 @@ internal partial class C_OP_OscillateScalarSimpleImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _OscMultOffset = new(0xDD611E3F16278E94);
+    internal static readonly LazySchema _OscMultOffset = new(0xDD611E3F16278E94);
 
     public ref float OscMult
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_OscillateScalarSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_OscMultOffset.Value);
         }
     }
-    private static readonly LazySchema _OscAddOffset = new(0xDD611E3F7B38A63D);
+    internal static readonly LazySchema _OscAddOffset = new(0xDD611E3F7B38A63D);
 
     public ref float OscAdd
     {

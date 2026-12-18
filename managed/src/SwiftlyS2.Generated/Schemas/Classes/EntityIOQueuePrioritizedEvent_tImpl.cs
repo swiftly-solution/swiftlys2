@@ -17,7 +17,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
 {
     public EntityIOQueuePrioritizedEvent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FireTimeOffset = new(0xE77B3E33873CD172);
+    internal static readonly LazySchema _FireTimeOffset = new(0xE77B3E33873CD172);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
@@ -29,7 +29,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return instance;
         }
     }
-    private static readonly LazySchema _TargetTypeOffset = new(0xE77B3E3313C167A0);
+    internal static readonly LazySchema _TargetTypeOffset = new(0xE77B3E3313C167A0);
 
     public ref EntityIOTargetType_t TargetType
     {
@@ -38,7 +38,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return ref _Handle.AsRef<EntityIOTargetType_t>(_TargetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xE77B3E33ACA49732);
+    internal static readonly LazySchema _TargetOffset = new(0xE77B3E33ACA49732);
 
     public string Target
     {
@@ -51,7 +51,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             Schema.SetString(_Handle, _TargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetInputOffset = new(0xE77B3E33C4CE88F6);
+    internal static readonly LazySchema _TargetInputOffset = new(0xE77B3E33C4CE88F6);
 
     public string TargetInput
     {
@@ -64,7 +64,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             Schema.SetString(_Handle, _TargetInputOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActivatorOffset = new(0xE77B3E33AB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0xE77B3E33AB093BB2);
 
     public ref CHandle<CEntityInstance> Activator
     {
@@ -73,7 +73,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _CallerOffset = new(0xE77B3E333F9735FC);
+    internal static readonly LazySchema _CallerOffset = new(0xE77B3E333F9735FC);
 
     public ref CHandle<CEntityInstance> Caller
     {
@@ -82,7 +82,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_CallerOffset.Value);
         }
     }
-    private static readonly LazySchema _EntTargetOffset = new(0xE77B3E333ECEE27D);
+    internal static readonly LazySchema _EntTargetOffset = new(0xE77B3E333ECEE27D);
 
     public ref CHandle<CEntityInstance> EntTarget
     {
@@ -91,7 +91,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _VariantValueOffset = new(0xE77B3E3391FCB0A7);
+    internal static readonly LazySchema _VariantValueOffset = new(0xE77B3E3391FCB0A7);
 
     public ref CVariant<CVariantDefaultAllocator> VariantValue
     {
@@ -100,7 +100,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return ref _Handle.AsRef<CVariant<CVariantDefaultAllocator>>(_VariantValueOffset.Value);
         }
     }
-    private static readonly LazySchema _PulseArgumentsOffset = new(0xE77B3E3361D8E31E);
+    internal static readonly LazySchema _PulseArgumentsOffset = new(0xE77B3E3361D8E31E);
     private SchemaUntypedField? _PulseArgumentsInstance;
 
     public SchemaUntypedField PulseArguments
@@ -112,7 +112,7 @@ internal partial class EntityIOQueuePrioritizedEvent_tImpl : SchemaClass, Entity
             return instance;
         }
     }
-    private static readonly LazySchema _ParamMapOffset = new(0xE77B3E33F64DD25C);
+    internal static readonly LazySchema _ParamMapOffset = new(0xE77B3E33F64DD25C);
     private SchemaUntypedField? _ParamMapInstance;
 
     public SchemaUntypedField ParamMap

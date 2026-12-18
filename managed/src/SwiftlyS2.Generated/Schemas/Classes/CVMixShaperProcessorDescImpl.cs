@@ -17,7 +17,7 @@ internal partial class CVMixShaperProcessorDescImpl : CVMixBaseProcessorDescImpl
 {
     public CVMixShaperProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xDB60C0A427917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xDB60C0A427917BC0);
     private VMixShaperDesc_tImpl? _DescInstance;
 
     public VMixShaperDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixShaperProcessorDescImpl : CVMixBaseProcessorDescImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDriveOffset = new(0xDB60C0A43F3B1D36);
+    internal static readonly LazySchema _ParamDriveOffset = new(0xDB60C0A43F3B1D36);
     private CVMixParameterFloatImpl? _ParamDriveInstance;
 
     public CVMixParameterFloat ParamDrive

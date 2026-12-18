@@ -17,7 +17,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
 {
     public C_CSGO_MapPreviewCameraPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ZFarOffset = new(0x2FE21796578834A4);
+    internal static readonly LazySchema _ZFarOffset = new(0x2FE21796578834A4);
 
     public ref float ZFar
     {
@@ -26,7 +26,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_ZFarOffset.Value);
         }
     }
-    private static readonly LazySchema _ZNearOffset = new(0x2FE21796C81DED31);
+    internal static readonly LazySchema _ZNearOffset = new(0x2FE21796C81DED31);
 
     public ref float ZNear
     {
@@ -35,7 +35,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_ZNearOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x2FE21796C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x2FE21796C668A4CB);
 
     public ref bool Loop
     {
@@ -44,7 +44,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _VerticalFOVOffset = new(0x2FE217966018076A);
+    internal static readonly LazySchema _VerticalFOVOffset = new(0x2FE217966018076A);
 
     public ref bool VerticalFOV
     {
@@ -53,7 +53,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<bool>(_VerticalFOVOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantSpeedOffset = new(0x2FE21796FCDE80E0);
+    internal static readonly LazySchema _ConstantSpeedOffset = new(0x2FE21796FCDE80E0);
 
     public ref bool ConstantSpeed
     {
@@ -62,7 +62,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<bool>(_ConstantSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x2FE21796BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x2FE21796BC5E3BAB);
 
     public ref float Duration
     {
@@ -71,7 +71,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _PathLengthOffset = new(0x2FE21796A94E20F4);
+    internal static readonly LazySchema _PathLengthOffset = new(0x2FE21796A94E20F4);
 
     public ref float PathLength
     {
@@ -80,7 +80,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_PathLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _PathDurationOffset = new(0x2FE217960BE880F8);
+    internal static readonly LazySchema _PathDurationOffset = new(0x2FE217960BE880F8);
 
     public ref float PathDuration
     {
@@ -89,7 +89,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_PathDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _DofEnabledOffset = new(0x2FE21796EDC8F923);
+    internal static readonly LazySchema _DofEnabledOffset = new(0x2FE21796EDC8F923);
 
     public ref bool DofEnabled
     {
@@ -98,7 +98,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<bool>(_DofEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DofNearBlurryOffset = new(0x2FE217967C69D002);
+    internal static readonly LazySchema _DofNearBlurryOffset = new(0x2FE217967C69D002);
 
     public ref float DofNearBlurry
     {
@@ -107,7 +107,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_DofNearBlurryOffset.Value);
         }
     }
-    private static readonly LazySchema _DofNearCrispOffset = new(0x2FE21796B0E97BC1);
+    internal static readonly LazySchema _DofNearCrispOffset = new(0x2FE21796B0E97BC1);
 
     public ref float DofNearCrisp
     {
@@ -116,7 +116,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_DofNearCrispOffset.Value);
         }
     }
-    private static readonly LazySchema _DofFarCrispOffset = new(0x2FE217962EC98B88);
+    internal static readonly LazySchema _DofFarCrispOffset = new(0x2FE217962EC98B88);
 
     public ref float DofFarCrisp
     {
@@ -125,7 +125,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_DofFarCrispOffset.Value);
         }
     }
-    private static readonly LazySchema _DofFarBlurryOffset = new(0x2FE21796312C6605);
+    internal static readonly LazySchema _DofFarBlurryOffset = new(0x2FE21796312C6605);
 
     public ref float DofFarBlurry
     {
@@ -134,7 +134,7 @@ internal partial class C_CSGO_MapPreviewCameraPathImpl : C_BaseEntityImpl, C_CSG
             return ref _Handle.AsRef<float>(_DofFarBlurryOffset.Value);
         }
     }
-    private static readonly LazySchema _DofTiltToGroundOffset = new(0x2FE217963DF50E81);
+    internal static readonly LazySchema _DofTiltToGroundOffset = new(0x2FE217963DF50E81);
 
     public ref float DofTiltToGround
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_CollideWithParentParticlesImpl : CParticleFunctionCo
 {
     public C_OP_CollideWithParentParticlesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentRadiusScaleOffset = new(0x73030DD0CD77EF69);
+    internal static readonly LazySchema _ParentRadiusScaleOffset = new(0x73030DD0CD77EF69);
     private CPerParticleFloatInputImpl? _ParentRadiusScaleInstance;
 
     public CPerParticleFloatInput ParentRadiusScale
@@ -29,7 +29,7 @@ internal partial class C_OP_CollideWithParentParticlesImpl : CParticleFunctionCo
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x73030DD0A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x73030DD0A7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale

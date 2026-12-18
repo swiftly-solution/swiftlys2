@@ -17,7 +17,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
 {
     public RTProxyBLAS_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstIndexOffset = new(0x1854A2C68317E0B);
+    internal static readonly LazySchema _FirstIndexOffset = new(0x1854A2C68317E0B);
 
     public ref uint FirstIndex
     {
@@ -26,7 +26,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<uint>(_FirstIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexCountOffset = new(0x1854A2CB0202EFE);
+    internal static readonly LazySchema _IndexCountOffset = new(0x1854A2CB0202EFE);
 
     public ref uint IndexCount
     {
@@ -35,7 +35,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<uint>(_IndexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _VBByteOffsetOffset = new(0x1854A2C0CF4C9E4);
+    internal static readonly LazySchema _VBByteOffsetOffset = new(0x1854A2C0CF4C9E4);
 
     public ref uint VBByteOffset
     {
@@ -44,7 +44,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<uint>(_VBByteOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseVertexOffset = new(0x1854A2C48F55CFA);
+    internal static readonly LazySchema _BaseVertexOffset = new(0x1854A2C48F55CFA);
 
     public ref uint BaseVertex
     {
@@ -53,7 +53,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<uint>(_BaseVertexOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexCountOffset = new(0x1854A2C12923E12);
+    internal static readonly LazySchema _VertexCountOffset = new(0x1854A2C12923E12);
 
     public ref ushort VertexCount
     {
@@ -62,7 +62,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<ushort>(_VertexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _AlbedoFormatOffset = new(0x1854A2C7162BF9B);
+    internal static readonly LazySchema _AlbedoFormatOffset = new(0x1854A2C7162BF9B);
 
     public ref VertexAlbedoFormat_t AlbedoFormat
     {
@@ -71,7 +71,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<VertexAlbedoFormat_t>(_AlbedoFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundLsOffset = new(0x1854A2C164BE442);
+    internal static readonly LazySchema _BoundLsOffset = new(0x1854A2C164BE442);
     private AABB_tImpl? _BoundLsInstance;
 
     public AABB_t BoundLs
@@ -83,7 +83,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return instance;
         }
     }
-    private static readonly LazySchema _VertexOriginLsOffset = new(0x1854A2C3B66F5A8);
+    internal static readonly LazySchema _VertexOriginLsOffset = new(0x1854A2C3B66F5A8);
 
     public ref Vector VertexOriginLs
     {
@@ -92,7 +92,7 @@ internal partial class RTProxyBLAS_tImpl : SchemaClass, RTProxyBLAS_t
             return ref _Handle.AsRef<Vector>(_VertexOriginLsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexExtentLsOffset = new(0x1854A2C9666FC2A);
+    internal static readonly LazySchema _VertexExtentLsOffset = new(0x1854A2C9666FC2A);
 
     public ref Vector VertexExtentLs
     {

@@ -17,7 +17,7 @@ internal partial class CFlexControllerImpl : SchemaClass, CFlexController
 {
     public CFlexControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x5265FDF16750BACB);
+    internal static readonly LazySchema _NameOffset = new(0x5265FDF16750BACB);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CFlexControllerImpl : SchemaClass, CFlexController
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x5265FDF1B580AB00);
+    internal static readonly LazySchema _TypeOffset = new(0x5265FDF1B580AB00);
 
     public string Type
     {
@@ -43,7 +43,7 @@ internal partial class CFlexControllerImpl : SchemaClass, CFlexController
             Schema.SetCUtlString(_Handle, _TypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MinOffset = new(0x5265FDF1C98F4557);
+    internal static readonly LazySchema _MinOffset = new(0x5265FDF1C98F4557);
 
     public ref float Min
     {
@@ -52,7 +52,7 @@ internal partial class CFlexControllerImpl : SchemaClass, CFlexController
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x5265FDF1D7A2E319);
+    internal static readonly LazySchema _MaxOffset = new(0x5265FDF1D7A2E319);
 
     public ref float Max
     {

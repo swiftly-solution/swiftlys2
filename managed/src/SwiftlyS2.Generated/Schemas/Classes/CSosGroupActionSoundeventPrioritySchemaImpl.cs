@@ -17,7 +17,7 @@ internal partial class CSosGroupActionSoundeventPrioritySchemaImpl : CSosGroupAc
 {
     public CSosGroupActionSoundeventPrioritySchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PriorityValueOffset = new(0x1E84D860257F7BF6);
+    internal static readonly LazySchema _PriorityValueOffset = new(0x1E84D860257F7BF6);
 
     public string PriorityValue
     {
@@ -30,7 +30,7 @@ internal partial class CSosGroupActionSoundeventPrioritySchemaImpl : CSosGroupAc
             Schema.SetCUtlString(_Handle, _PriorityValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PriorityVolumeScalarOffset = new(0x1E84D860F21824AF);
+    internal static readonly LazySchema _PriorityVolumeScalarOffset = new(0x1E84D860F21824AF);
 
     public string PriorityVolumeScalar
     {
@@ -43,7 +43,7 @@ internal partial class CSosGroupActionSoundeventPrioritySchemaImpl : CSosGroupAc
             Schema.SetCUtlString(_Handle, _PriorityVolumeScalarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PriorityContributeButDontReadOffset = new(0x1E84D8608078C7B6);
+    internal static readonly LazySchema _PriorityContributeButDontReadOffset = new(0x1E84D8608078C7B6);
 
     public string PriorityContributeButDontRead
     {
@@ -56,7 +56,7 @@ internal partial class CSosGroupActionSoundeventPrioritySchemaImpl : CSosGroupAc
             Schema.SetCUtlString(_Handle, _PriorityContributeButDontReadOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PriorityReadButDontContributeOffset = new(0x1E84D860112DDB84);
+    internal static readonly LazySchema _PriorityReadButDontContributeOffset = new(0x1E84D860112DDB84);
 
     public string PriorityReadButDontContribute
     {

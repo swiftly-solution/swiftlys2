@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomAlphaWindowThresholdImpl : CParticleFunction
 {
     public C_INIT_RandomAlphaWindowThresholdImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x68DB6A2E3B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0x68DB6A2E3B1A5649);
 
     public ref float Min
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomAlphaWindowThresholdImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x68DB6A2E2D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0x68DB6A2E2D06B887);
 
     public ref float Max
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomAlphaWindowThresholdImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ExponentOffset = new(0x68DB6A2E20A7BCBC);
+    internal static readonly LazySchema _ExponentOffset = new(0x68DB6A2E20A7BCBC);
 
     public ref float Exponent
     {

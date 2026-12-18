@@ -17,19 +17,19 @@ internal partial class FeTaperedCapsuleRigid_tImpl : SchemaClass, FeTaperedCapsu
 {
     public FeTaperedCapsuleRigid_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SphereOffset = new(0x4B2017EE9E2AC48C);
+    internal static readonly LazySchema _SphereOffset = new(0x4B2017EE9E2AC48C);
     private SchemaFixedArray<fltx4>? _SphereInstance;
 
     public ISchemaFixedArray<fltx4> Sphere
     {
         get
         {
-            var instance = _SphereInstance ??= new SchemaFixedArray<fltx4>(0, 0x4B2017EE9E2AC48C, 2, 16, 16);
+            var instance = _SphereInstance ??= new SchemaFixedArray<fltx4>(0, 2, 16, 16);
             instance.DangerousSetHandle(_Handle + _SphereOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x4B2017EECD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x4B2017EECD6694B9);
 
     public ref ushort Node
     {
@@ -38,7 +38,7 @@ internal partial class FeTaperedCapsuleRigid_tImpl : SchemaClass, FeTaperedCapsu
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0x4B2017EE0ED3454F);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0x4B2017EE0ED3454F);
 
     public ref ushort CollisionMask
     {
@@ -47,7 +47,7 @@ internal partial class FeTaperedCapsuleRigid_tImpl : SchemaClass, FeTaperedCapsu
             return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapIndexOffset = new(0x4B2017EE7B332E39);
+    internal static readonly LazySchema _VertexMapIndexOffset = new(0x4B2017EE7B332E39);
 
     public ref ushort VertexMapIndex
     {
@@ -56,7 +56,7 @@ internal partial class FeTaperedCapsuleRigid_tImpl : SchemaClass, FeTaperedCapsu
             return ref _Handle.AsRef<ushort>(_VertexMapIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x4B2017EEB8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x4B2017EEB8D52E48);
 
     public ref ushort Flags
     {

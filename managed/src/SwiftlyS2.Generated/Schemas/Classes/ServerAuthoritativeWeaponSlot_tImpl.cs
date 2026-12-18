@@ -17,7 +17,7 @@ internal partial class ServerAuthoritativeWeaponSlot_tImpl : SchemaClass, Server
 {
     public ServerAuthoritativeWeaponSlot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClassOffset = new(0x8AF3F5CAECD2A54A);
+    internal static readonly LazySchema _ClassOffset = new(0x8AF3F5CAECD2A54A);
 
     public ref ushort Class
     {
@@ -26,7 +26,7 @@ internal partial class ServerAuthoritativeWeaponSlot_tImpl : SchemaClass, Server
             return ref _Handle.AsRef<ushort>(_ClassOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotOffset = new(0x8AF3F5CAF5443C5E);
+    internal static readonly LazySchema _SlotOffset = new(0x8AF3F5CAF5443C5E);
 
     public ref ushort Slot
     {
@@ -35,7 +35,7 @@ internal partial class ServerAuthoritativeWeaponSlot_tImpl : SchemaClass, Server
             return ref _Handle.AsRef<ushort>(_SlotOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemDefIdxOffset = new(0x8AF3F5CA7BE26777);
+    internal static readonly LazySchema _ItemDefIdxOffset = new(0x8AF3F5CA7BE26777);
 
     public ref ushort ItemDefIdx
     {

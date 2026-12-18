@@ -17,7 +17,7 @@ internal partial class CNmEventImpl : SchemaClass, CNmEvent
 {
     public CNmEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xF987100967FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xF987100967FE9DC4);
     private NmPercent_tImpl? _StartTimeInstance;
 
     public NmPercent_t StartTime
@@ -29,7 +29,7 @@ internal partial class CNmEventImpl : SchemaClass, CNmEvent
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xF9871009BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0xF9871009BC5E3BAB);
     private NmPercent_tImpl? _DurationInstance;
 
     public NmPercent_t Duration
@@ -41,7 +41,7 @@ internal partial class CNmEventImpl : SchemaClass, CNmEvent
             return instance;
         }
     }
-    private static readonly LazySchema _SyncIDOffset = new(0xF987100915636837);
+    internal static readonly LazySchema _SyncIDOffset = new(0xF987100915636837);
 
     public ref CGlobalSymbol SyncID
     {

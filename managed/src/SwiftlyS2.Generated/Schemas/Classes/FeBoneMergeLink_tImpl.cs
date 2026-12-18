@@ -17,7 +17,7 @@ internal partial class FeBoneMergeLink_tImpl : SchemaClass, FeBoneMergeLink_t
 {
     public FeBoneMergeLink_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentHashOffset = new(0x340733717479603D);
+    internal static readonly LazySchema _ParentHashOffset = new(0x340733717479603D);
 
     public ref uint ParentHash
     {
@@ -26,7 +26,7 @@ internal partial class FeBoneMergeLink_tImpl : SchemaClass, FeBoneMergeLink_t
             return ref _Handle.AsRef<uint>(_ParentHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildNodeOffset = new(0x3407337184D14B09);
+    internal static readonly LazySchema _ChildNodeOffset = new(0x3407337184D14B09);
 
     public ref ushort ChildNode
     {

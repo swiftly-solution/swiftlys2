@@ -17,7 +17,7 @@ internal partial class CPulseCell_ExampleCriteria__Criteria_tImpl : SchemaClass,
 {
     public CPulseCell_ExampleCriteria__Criteria_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FloatValue1Offset = new(0x9C86EC19138B644B);
+    internal static readonly LazySchema _FloatValue1Offset = new(0x9C86EC19138B644B);
 
     public ref float FloatValue1
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_ExampleCriteria__Criteria_tImpl : SchemaClass,
             return ref _Handle.AsRef<float>(_FloatValue1Offset.Value);
         }
     }
-    private static readonly LazySchema _FloatValue2Offset = new(0x9C86EC19148B65DE);
+    internal static readonly LazySchema _FloatValue2Offset = new(0x9C86EC19148B65DE);
 
     public ref float FloatValue2
     {
@@ -35,7 +35,7 @@ internal partial class CPulseCell_ExampleCriteria__Criteria_tImpl : SchemaClass,
             return ref _Handle.AsRef<float>(_FloatValue2Offset.Value);
         }
     }
-    private static readonly LazySchema _MyBoolOffset = new(0x9C86EC19BAFBA8C7);
+    internal static readonly LazySchema _MyBoolOffset = new(0x9C86EC19BAFBA8C7);
 
     public ref bool MyBool
     {

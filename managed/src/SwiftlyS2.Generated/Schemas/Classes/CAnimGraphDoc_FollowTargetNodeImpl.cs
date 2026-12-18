@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FollowTargetNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_FollowTargetNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x610C9261F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x610C9261F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FollowTargetNodeImpl : CAnimGraphDoc_NodeIm
             return instance;
         }
     }
-    private static readonly LazySchema _BoneNameOffset = new(0x610C926FDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x610C926FDEE0E0C);
 
     public string BoneName
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_FollowTargetNodeImpl : CAnimGraphDoc_NodeIm
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetSettingsOffset = new(0x610C926D6828E35);
+    internal static readonly LazySchema _TargetSettingsOffset = new(0x610C926D6828E35);
     private IKTargetSettings_tImpl? _TargetSettingsInstance;
 
     public IKTargetSettings_t TargetSettings
@@ -54,7 +54,7 @@ internal partial class CAnimGraphDoc_FollowTargetNodeImpl : CAnimGraphDoc_NodeIm
             return instance;
         }
     }
-    private static readonly LazySchema _MatchTargetOrientationOffset = new(0x610C92642E0C3DB);
+    internal static readonly LazySchema _MatchTargetOrientationOffset = new(0x610C92642E0C3DB);
 
     public ref bool MatchTargetOrientation
     {

@@ -17,7 +17,7 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
 {
     public FeRigidColliderIndices_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TaperedCapsuleRigidIndexOffset = new(0x3411B17B4168EBCE);
+    internal static readonly LazySchema _TaperedCapsuleRigidIndexOffset = new(0x3411B17B4168EBCE);
 
     public ref ushort TaperedCapsuleRigidIndex
     {
@@ -26,7 +26,7 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
             return ref _Handle.AsRef<ushort>(_TaperedCapsuleRigidIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SphereRigidIndexOffset = new(0x3411B17B3AA961B5);
+    internal static readonly LazySchema _SphereRigidIndexOffset = new(0x3411B17B3AA961B5);
 
     public ref ushort SphereRigidIndex
     {
@@ -35,7 +35,7 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
             return ref _Handle.AsRef<ushort>(_SphereRigidIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxRigidIndexOffset = new(0x3411B17B46589173);
+    internal static readonly LazySchema _BoxRigidIndexOffset = new(0x3411B17B46589173);
 
     public ref ushort BoxRigidIndex
     {
@@ -44,7 +44,7 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
             return ref _Handle.AsRef<ushort>(_BoxRigidIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SDFRigidIndexOffset = new(0x3411B17BCE5B5E19);
+    internal static readonly LazySchema _SDFRigidIndexOffset = new(0x3411B17BCE5B5E19);
 
     public ref ushort SDFRigidIndex
     {
@@ -53,7 +53,7 @@ internal partial class FeRigidColliderIndices_tImpl : SchemaClass, FeRigidCollid
             return ref _Handle.AsRef<ushort>(_SDFRigidIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionPlaneIndexOffset = new(0x3411B17B7638A2B9);
+    internal static readonly LazySchema _CollisionPlaneIndexOffset = new(0x3411B17B7638A2B9);
 
     public ref ushort CollisionPlaneIndex
     {

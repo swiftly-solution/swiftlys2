@@ -17,7 +17,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
 {
     public ParticleNamedValueConfiguration_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConfigNameOffset = new(0x4C42AD0EA7B74064);
+    internal static readonly LazySchema _ConfigNameOffset = new(0x4C42AD0EA7B74064);
 
     public string ConfigName
     {
@@ -30,7 +30,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
             Schema.SetCUtlString(_Handle, _ConfigNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConfigValueOffset = new(0x4C42AD0ECF981D3C);
+    internal static readonly LazySchema _ConfigValueOffset = new(0x4C42AD0ECF981D3C);
     private SchemaUntypedField? _ConfigValueInstance;
 
     public SchemaUntypedField ConfigValue
@@ -42,7 +42,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
             return instance;
         }
     }
-    private static readonly LazySchema _BoundValuePathOffset = new(0x4C42AD0ED4977C9F);
+    internal static readonly LazySchema _BoundValuePathOffset = new(0x4C42AD0ED4977C9F);
 
     public string BoundValuePath
     {
@@ -55,7 +55,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
             Schema.SetCUtlString(_Handle, _BoundValuePathOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachTypeOffset = new(0x4C42AD0E432E8381);
+    internal static readonly LazySchema _AttachTypeOffset = new(0x4C42AD0E432E8381);
 
     public ref ParticleAttachment_t AttachType
     {
@@ -64,7 +64,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrEntityScopeOffset = new(0x4C42AD0ECCAF0621);
+    internal static readonly LazySchema _StrEntityScopeOffset = new(0x4C42AD0ECCAF0621);
 
     public string StrEntityScope
     {
@@ -77,7 +77,7 @@ internal partial class ParticleNamedValueConfiguration_tImpl : SchemaClass, Part
             Schema.SetCUtlString(_Handle, _StrEntityScopeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrAttachmentNameOffset = new(0x4C42AD0EEB143B4E);
+    internal static readonly LazySchema _StrAttachmentNameOffset = new(0x4C42AD0EEB143B4E);
 
     public string StrAttachmentName
     {

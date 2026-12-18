@@ -17,7 +17,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
 {
     public CSeqMultiFetchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x3846FD62DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x3846FD62DC74A14C);
     private CSeqMultiFetchFlagImpl? _FlagsInstance;
 
     public CSeqMultiFetchFlag Flags
@@ -29,7 +29,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return instance;
         }
     }
-    private static readonly LazySchema _LocalReferenceArrayOffset = new(0x3846FD6290C98686);
+    internal static readonly LazySchema _LocalReferenceArrayOffset = new(0x3846FD6290C98686);
 
     public ref CUtlVector<short> LocalReferenceArray
     {
@@ -38,31 +38,31 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<CUtlVector<short>>(_LocalReferenceArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupSizeOffset = new(0x3846FD6258533CF9);
+    internal static readonly LazySchema _GroupSizeOffset = new(0x3846FD6258533CF9);
     private SchemaFixedArray<int>? _GroupSizeInstance;
 
     public ISchemaFixedArray<int> GroupSize
     {
         get
         {
-            var instance = _GroupSizeInstance ??= new SchemaFixedArray<int>(0, 0x3846FD6258533CF9, 2, 4, 4);
+            var instance = _GroupSizeInstance ??= new SchemaFixedArray<int>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _GroupSizeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _LocalPoseOffset = new(0x3846FD6270BF8111);
+    internal static readonly LazySchema _LocalPoseOffset = new(0x3846FD6270BF8111);
     private SchemaFixedArray<int>? _LocalPoseInstance;
 
     public ISchemaFixedArray<int> LocalPose
     {
         get
         {
-            var instance = _LocalPoseInstance ??= new SchemaFixedArray<int>(0, 0x3846FD6270BF8111, 2, 4, 4);
+            var instance = _LocalPoseInstance ??= new SchemaFixedArray<int>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _LocalPoseOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PoseKeyArray0Offset = new(0x3846FD62E139B398);
+    internal static readonly LazySchema _PoseKeyArray0Offset = new(0x3846FD62E139B398);
 
     public ref CUtlVector<float> PoseKeyArray0
     {
@@ -71,7 +71,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray0Offset.Value);
         }
     }
-    private static readonly LazySchema _PoseKeyArray1Offset = new(0x3846FD62E239B52B);
+    internal static readonly LazySchema _PoseKeyArray1Offset = new(0x3846FD62E239B52B);
 
     public ref CUtlVector<float> PoseKeyArray1
     {
@@ -80,7 +80,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<CUtlVector<float>>(_PoseKeyArray1Offset.Value);
         }
     }
-    private static readonly LazySchema _LocalCyclePoseParameterOffset = new(0x3846FD62722CCD8E);
+    internal static readonly LazySchema _LocalCyclePoseParameterOffset = new(0x3846FD62722CCD8E);
 
     public ref int LocalCyclePoseParameter
     {
@@ -89,7 +89,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<int>(_LocalCyclePoseParameterOffset.Value);
         }
     }
-    private static readonly LazySchema _CalculatePoseParametersOffset = new(0x3846FD6259BED3FE);
+    internal static readonly LazySchema _CalculatePoseParametersOffset = new(0x3846FD6259BED3FE);
 
     public ref bool CalculatePoseParameters
     {
@@ -98,7 +98,7 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<bool>(_CalculatePoseParametersOffset.Value);
         }
     }
-    private static readonly LazySchema _FixedBlendWeightOffset = new(0x3846FD626C68A6B4);
+    internal static readonly LazySchema _FixedBlendWeightOffset = new(0x3846FD626C68A6B4);
 
     public ref bool FixedBlendWeight
     {
@@ -107,14 +107,14 @@ internal partial class CSeqMultiFetchImpl : SchemaClass, CSeqMultiFetch
             return ref _Handle.AsRef<bool>(_FixedBlendWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FixedBlendWeightValsOffset = new(0x3846FD6221B3BB76);
+    internal static readonly LazySchema _FixedBlendWeightValsOffset = new(0x3846FD6221B3BB76);
     private SchemaFixedArray<float>? _FixedBlendWeightValsInstance;
 
     public ISchemaFixedArray<float> FixedBlendWeightVals
     {
         get
         {
-            var instance = _FixedBlendWeightValsInstance ??= new SchemaFixedArray<float>(0, 0x3846FD6221B3BB76, 2, 4, 4);
+            var instance = _FixedBlendWeightValsInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _FixedBlendWeightValsOffset.Value);
             return instance;
         }

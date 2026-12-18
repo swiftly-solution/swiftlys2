@@ -17,7 +17,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
 {
     public CVNodeTypeDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xAF0908914D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xAF0908914D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IconNameOffset = new(0xAF09089168CD8333);
+    internal static readonly LazySchema _IconNameOffset = new(0xAF09089168CD8333);
 
     public string IconName
     {
@@ -43,7 +43,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             Schema.SetCUtlString(_Handle, _IconNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PrefixOffset = new(0xAF0908913EF59269);
+    internal static readonly LazySchema _PrefixOffset = new(0xAF0908913EF59269);
 
     public string Prefix
     {
@@ -56,7 +56,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             Schema.SetCUtlString(_Handle, _PrefixOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputNamesOffset = new(0xAF09089176A053A9);
+    internal static readonly LazySchema _InputNamesOffset = new(0xAF09089176A053A9);
 
     public ref CUtlVector<CUtlString> InputNames
     {
@@ -65,7 +65,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InputNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputNamesOffset = new(0xAF0908919A86A024);
+    internal static readonly LazySchema _OutputNamesOffset = new(0xAF0908919A86A024);
 
     public ref CUtlVector<CUtlString> OutputNames
     {
@@ -74,7 +74,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutputNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _InputTypeIdsOffset = new(0xAF09089187D74807);
+    internal static readonly LazySchema _InputTypeIdsOffset = new(0xAF09089187D74807);
 
     public ref CUtlVector<int> InputTypeIds
     {
@@ -83,7 +83,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<CUtlVector<int>>(_InputTypeIdsOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputTypeIdsOffset = new(0xAF0908913828B896);
+    internal static readonly LazySchema _OutputTypeIdsOffset = new(0xAF0908913828B896);
 
     public ref CUtlVector<int> OutputTypeIds
     {
@@ -92,7 +92,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<CUtlVector<int>>(_OutputTypeIdsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsGroupOffset = new(0xAF090891B68D3FDC);
+    internal static readonly LazySchema _IsGroupOffset = new(0xAF090891B68D3FDC);
 
     public ref bool IsGroup
     {
@@ -101,7 +101,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_IsGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _AppliesToMainGraphOffset = new(0xAF090891DA89834D);
+    internal static readonly LazySchema _AppliesToMainGraphOffset = new(0xAF090891DA89834D);
 
     public ref bool AppliesToMainGraph
     {
@@ -110,7 +110,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_AppliesToMainGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _AppliesToVoiceGraphOffset = new(0xAF090891E04068DC);
+    internal static readonly LazySchema _AppliesToVoiceGraphOffset = new(0xAF090891E04068DC);
 
     public ref bool AppliesToVoiceGraph
     {
@@ -119,7 +119,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_AppliesToVoiceGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAudioTrackOffset = new(0xAF0908910467CCE0);
+    internal static readonly LazySchema _IsAudioTrackOffset = new(0xAF0908910467CCE0);
 
     public ref bool IsAudioTrack
     {
@@ -128,7 +128,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_IsAudioTrackOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAudioOutputOffset = new(0xAF090891683460C0);
+    internal static readonly LazySchema _IsAudioOutputOffset = new(0xAF090891683460C0);
 
     public ref bool IsAudioOutput
     {
@@ -137,7 +137,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_IsAudioOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _IsControlInputOffset = new(0xAF090891A37BD2D2);
+    internal static readonly LazySchema _IsControlInputOffset = new(0xAF090891A37BD2D2);
 
     public ref bool IsControlInput
     {
@@ -146,7 +146,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_IsControlInputOffset.Value);
         }
     }
-    private static readonly LazySchema _IsControlOutputOffset = new(0xAF090891A9E7BAC7);
+    internal static readonly LazySchema _IsControlOutputOffset = new(0xAF090891A9E7BAC7);
 
     public ref bool IsControlOutput
     {
@@ -155,7 +155,7 @@ internal partial class CVNodeTypeDescImpl : SchemaClass, CVNodeTypeDesc
             return ref _Handle.AsRef<bool>(_IsControlOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSubgraphNodeOffset = new(0xAF09089112D102A7);
+    internal static readonly LazySchema _IsSubgraphNodeOffset = new(0xAF09089112D102A7);
 
     public ref bool IsSubgraphNode
     {

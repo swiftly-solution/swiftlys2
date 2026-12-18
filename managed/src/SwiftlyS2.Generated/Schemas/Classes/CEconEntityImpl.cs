@@ -17,7 +17,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
 {
     public CEconEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeManagerOffset = new(0xCD91F684537B0586);
+    internal static readonly LazySchema _AttributeManagerOffset = new(0xCD91F684537B0586);
     private CAttributeContainerImpl? _AttributeManagerInstance;
 
     public CAttributeContainer AttributeManager
@@ -29,7 +29,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return instance;
         }
     }
-    private static readonly LazySchema _OriginalOwnerXuidLowOffset = new(0xCD91F6843C990CE3);
+    internal static readonly LazySchema _OriginalOwnerXuidLowOffset = new(0xCD91F6843C990CE3);
 
     public ref uint OriginalOwnerXuidLow
     {
@@ -38,7 +38,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<uint>(_OriginalOwnerXuidLowOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalOwnerXuidHighOffset = new(0xCD91F6842628947F);
+    internal static readonly LazySchema _OriginalOwnerXuidHighOffset = new(0xCD91F6842628947F);
 
     public ref uint OriginalOwnerXuidHigh
     {
@@ -47,7 +47,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<uint>(_OriginalOwnerXuidHighOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackPaintKitOffset = new(0xCD91F6840A12D48F);
+    internal static readonly LazySchema _FallbackPaintKitOffset = new(0xCD91F6840A12D48F);
 
     public ref int FallbackPaintKit
     {
@@ -56,7 +56,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<int>(_FallbackPaintKitOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackSeedOffset = new(0xCD91F684A1B165B2);
+    internal static readonly LazySchema _FallbackSeedOffset = new(0xCD91F684A1B165B2);
 
     public ref int FallbackSeed
     {
@@ -65,7 +65,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<int>(_FallbackSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackWearOffset = new(0xCD91F68486253266);
+    internal static readonly LazySchema _FallbackWearOffset = new(0xCD91F68486253266);
 
     public ref float FallbackWear
     {
@@ -74,7 +74,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<float>(_FallbackWearOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackStatTrakOffset = new(0xCD91F68467ECC1E7);
+    internal static readonly LazySchema _FallbackStatTrakOffset = new(0xCD91F68467ECC1E7);
 
     public ref int FallbackStatTrak
     {
@@ -83,7 +83,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<int>(_FallbackStatTrakOffset.Value);
         }
     }
-    private static readonly LazySchema _OldProvideeOffset = new(0xCD91F684289C89E0);
+    internal static readonly LazySchema _OldProvideeOffset = new(0xCD91F684289C89E0);
 
     public ref CHandle<CBaseEntity> OldProvidee
     {
@@ -92,7 +92,7 @@ internal partial class CEconEntityImpl : CBaseAnimGraphImpl, CEconEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OldProvideeOffset.Value);
         }
     }
-    private static readonly LazySchema _OldOwnerClassOffset = new(0xCD91F684D62FABE8);
+    internal static readonly LazySchema _OldOwnerClassOffset = new(0xCD91F684D62FABE8);
 
     public ref int OldOwnerClass
     {

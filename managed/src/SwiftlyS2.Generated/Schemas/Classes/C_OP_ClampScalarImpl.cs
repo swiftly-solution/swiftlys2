@@ -17,7 +17,7 @@ internal partial class C_OP_ClampScalarImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_ClampScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x2D8090A0E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x2D8090A0E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_ClampScalarImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x2D8090A05F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x2D8090A05F8D7716);
     private CPerParticleFloatInputImpl? _OutputMinInstance;
 
     public CPerParticleFloatInput OutputMin
@@ -41,7 +41,7 @@ internal partial class C_OP_ClampScalarImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x2D8090A051A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x2D8090A051A0E8C4);
     private CPerParticleFloatInputImpl? _OutputMaxInstance;
 
     public CPerParticleFloatInput OutputMax

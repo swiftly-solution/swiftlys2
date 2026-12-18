@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetPointNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CNmGraphDocTargetPointNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xE32455D6B81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xE32455D6B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {

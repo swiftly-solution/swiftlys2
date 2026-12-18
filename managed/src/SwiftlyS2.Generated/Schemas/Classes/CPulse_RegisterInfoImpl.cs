@@ -17,7 +17,7 @@ internal partial class CPulse_RegisterInfoImpl : SchemaClass, CPulse_RegisterInf
 {
     public CPulse_RegisterInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RegOffset = new(0x8D60BE3D464A7749);
+    internal static readonly LazySchema _RegOffset = new(0x8D60BE3D464A7749);
     private PulseRuntimeRegisterIndex_tImpl? _RegInstance;
 
     public PulseRuntimeRegisterIndex_t Reg
@@ -29,7 +29,7 @@ internal partial class CPulse_RegisterInfoImpl : SchemaClass, CPulse_RegisterInf
             return instance;
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x8D60BE3D8ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x8D60BE3D8ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
@@ -41,7 +41,7 @@ internal partial class CPulse_RegisterInfoImpl : SchemaClass, CPulse_RegisterInf
             return instance;
         }
     }
-    private static readonly LazySchema _OriginNameOffset = new(0x8D60BE3D745ADAEC);
+    internal static readonly LazySchema _OriginNameOffset = new(0x8D60BE3D745ADAEC);
     private SchemaUntypedField? _OriginNameInstance;
 
     public SchemaUntypedField OriginName
@@ -53,7 +53,7 @@ internal partial class CPulse_RegisterInfoImpl : SchemaClass, CPulse_RegisterInf
             return instance;
         }
     }
-    private static readonly LazySchema _WrittenByInstructionOffset = new(0x8D60BE3D5311609B);
+    internal static readonly LazySchema _WrittenByInstructionOffset = new(0x8D60BE3D5311609B);
 
     public ref int WrittenByInstruction
     {
@@ -62,7 +62,7 @@ internal partial class CPulse_RegisterInfoImpl : SchemaClass, CPulse_RegisterInf
             return ref _Handle.AsRef<int>(_WrittenByInstructionOffset.Value);
         }
     }
-    private static readonly LazySchema _LastReadByInstructionOffset = new(0x8D60BE3D9D1961CC);
+    internal static readonly LazySchema _LastReadByInstructionOffset = new(0x8D60BE3D9D1961CC);
 
     public ref int LastReadByInstruction
     {

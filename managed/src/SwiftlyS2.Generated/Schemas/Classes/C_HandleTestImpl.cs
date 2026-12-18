@@ -17,7 +17,7 @@ internal partial class C_HandleTestImpl : C_BaseEntityImpl, C_HandleTest
 {
     public C_HandleTestImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HandleOffset = new(0xA51E2D519D208453);
+    internal static readonly LazySchema _HandleOffset = new(0xA51E2D519D208453);
 
     public ref CHandle<C_BaseEntity> Handle
     {
@@ -26,7 +26,7 @@ internal partial class C_HandleTestImpl : C_BaseEntityImpl, C_HandleTest
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_HandleOffset.Value);
         }
     }
-    private static readonly LazySchema _SendHandleOffset = new(0xA51E2D51EACC8501);
+    internal static readonly LazySchema _SendHandleOffset = new(0xA51E2D51EACC8501);
 
     public ref bool SendHandle
     {

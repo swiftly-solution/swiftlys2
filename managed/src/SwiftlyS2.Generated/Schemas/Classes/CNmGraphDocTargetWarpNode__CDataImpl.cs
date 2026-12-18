@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetWarpNode__CDataImpl : CNmGraphDocVariati
 {
     public CNmGraphDocTargetWarpNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrAlignmentBoneNameOffset = new(0x740A9913788CAA2C);
+    internal static readonly LazySchema _StrAlignmentBoneNameOffset = new(0x740A9913788CAA2C);
 
     public ref CGlobalSymbol StrAlignmentBoneName
     {

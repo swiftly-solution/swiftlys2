@@ -17,7 +17,7 @@ internal partial class ExternalAnimGraphHandle_tImpl : SchemaClass, ExternalAnim
 {
     public ExternalAnimGraphHandle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x680C252CDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x680C252CDCB0894A);
 
     public ref uint Value
     {

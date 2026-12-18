@@ -17,7 +17,7 @@ internal partial class C_INIT_RadiusFromCPObjectImpl : CParticleFunctionInitiali
 {
     public C_INIT_RadiusFromCPObjectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0xC79B0CC80D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0xC79B0CC80D0DDF8C);
 
     public ref int ControlPoint
     {

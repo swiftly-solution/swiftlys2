@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatRemapNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocFloatRemapNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputRangeOffset = new(0xA9BB0AE096AEBF0);
+    internal static readonly LazySchema _InputRangeOffset = new(0xA9BB0AE096AEBF0);
     private CNmGraphDocFloatRemapNode__RemapRange_tImpl? _InputRangeInstance;
 
     public CNmGraphDocFloatRemapNode__RemapRange_t InputRange
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocFloatRemapNodeImpl : CNmGraphDocFlowNodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRangeOffset = new(0xA9BB0AE37E0CA29);
+    internal static readonly LazySchema _OutputRangeOffset = new(0xA9BB0AE37E0CA29);
     private CNmGraphDocFloatRemapNode__RemapRange_tImpl? _OutputRangeInstance;
 
     public CNmGraphDocFloatRemapNode__RemapRange_t OutputRange

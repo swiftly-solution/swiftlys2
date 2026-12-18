@@ -17,7 +17,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
 {
     public C_FishImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PosOffset = new(0x6D5CD2ED44CEBEA9);
+    internal static readonly LazySchema _PosOffset = new(0x6D5CD2ED44CEBEA9);
 
     public ref Vector Pos
     {
@@ -26,7 +26,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _VelOffset = new(0x6D5CD2ED62514398);
+    internal static readonly LazySchema _VelOffset = new(0x6D5CD2ED62514398);
 
     public ref Vector Vel
     {
@@ -35,7 +35,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<Vector>(_VelOffset.Value);
         }
     }
-    private static readonly LazySchema _AnglesOffset = new(0x6D5CD2ED2A156111);
+    internal static readonly LazySchema _AnglesOffset = new(0x6D5CD2ED2A156111);
 
     public ref QAngle Angles
     {
@@ -44,7 +44,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalLifeStateOffset = new(0x6D5CD2ED009F2CCF);
+    internal static readonly LazySchema _LocalLifeStateOffset = new(0x6D5CD2ED009F2CCF);
 
     public ref int LocalLifeState
     {
@@ -53,7 +53,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<int>(_LocalLifeStateOffset.Value);
         }
     }
-    private static readonly LazySchema _DeathDepthOffset = new(0x6D5CD2ED3FF442B2);
+    internal static readonly LazySchema _DeathDepthOffset = new(0x6D5CD2ED3FF442B2);
 
     public ref float DeathDepth
     {
@@ -62,7 +62,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_DeathDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _DeathAngleOffset = new(0x6D5CD2ED20AA95F0);
+    internal static readonly LazySchema _DeathAngleOffset = new(0x6D5CD2ED20AA95F0);
 
     public ref float DeathAngle
     {
@@ -71,7 +71,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_DeathAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _BuoyancyOffset = new(0x6D5CD2ED9CDF3AF3);
+    internal static readonly LazySchema _BuoyancyOffset = new(0x6D5CD2ED9CDF3AF3);
 
     public ref float Buoyancy
     {
@@ -80,7 +80,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_BuoyancyOffset.Value);
         }
     }
-    private static readonly LazySchema _WiggleTimerOffset = new(0x6D5CD2EDEDBA9421);
+    internal static readonly LazySchema _WiggleTimerOffset = new(0x6D5CD2EDEDBA9421);
     private CountdownTimerImpl? _WiggleTimerInstance;
 
     public CountdownTimer WiggleTimer
@@ -92,7 +92,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return instance;
         }
     }
-    private static readonly LazySchema _WigglePhaseOffset = new(0x6D5CD2ED5F4A5DE7);
+    internal static readonly LazySchema _WigglePhaseOffset = new(0x6D5CD2ED5F4A5DE7);
 
     public ref float WigglePhase
     {
@@ -101,7 +101,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_WigglePhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _WiggleRateOffset = new(0x6D5CD2EDA4956132);
+    internal static readonly LazySchema _WiggleRateOffset = new(0x6D5CD2EDA4956132);
 
     public ref float WiggleRate
     {
@@ -110,7 +110,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_WiggleRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ActualPosOffset = new(0x6D5CD2ED8F84BB17);
+    internal static readonly LazySchema _ActualPosOffset = new(0x6D5CD2ED8F84BB17);
 
     public ref Vector ActualPos
     {
@@ -119,7 +119,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<Vector>(_ActualPosOffset.Value);
         }
     }
-    private static readonly LazySchema _ActualAnglesOffset = new(0x6D5CD2ED974EEE17);
+    internal static readonly LazySchema _ActualAnglesOffset = new(0x6D5CD2ED974EEE17);
 
     public ref QAngle ActualAngles
     {
@@ -128,7 +128,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<QAngle>(_ActualAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _PoolOriginOffset = new(0x6D5CD2ED42AD682D);
+    internal static readonly LazySchema _PoolOriginOffset = new(0x6D5CD2ED42AD682D);
 
     public ref Vector PoolOrigin
     {
@@ -137,7 +137,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<Vector>(_PoolOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterLevelOffset = new(0x6D5CD2EDE63A21D6);
+    internal static readonly LazySchema _WaterLevelOffset = new(0x6D5CD2EDE63A21D6);
 
     public ref float WaterLevel
     {
@@ -146,7 +146,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _GotUpdateOffset = new(0x6D5CD2ED805BE3FC);
+    internal static readonly LazySchema _GotUpdateOffset = new(0x6D5CD2ED805BE3FC);
 
     public ref bool GotUpdate
     {
@@ -155,7 +155,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<bool>(_GotUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0x6D5CD2EDDBC57BA7);
+    internal static readonly LazySchema _XOffset = new(0x6D5CD2EDDBC57BA7);
 
     public ref float X
     {
@@ -164,7 +164,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x6D5CD2EDDAC57A14);
+    internal static readonly LazySchema _YOffset = new(0x6D5CD2EDDAC57A14);
 
     public ref float Y
     {
@@ -173,7 +173,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0x6D5CD2EDDDC57ECD);
+    internal static readonly LazySchema _ZOffset = new(0x6D5CD2EDDDC57ECD);
 
     public ref float Z
     {
@@ -182,7 +182,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_ZOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0x6D5CD2EDD4164938);
+    internal static readonly LazySchema _AngleOffset = new(0x6D5CD2EDD4164938);
 
     public ref float Angle
     {
@@ -191,19 +191,19 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorHistoryOffset = new(0x6D5CD2ED545CFE53);
+    internal static readonly LazySchema _ErrorHistoryOffset = new(0x6D5CD2ED545CFE53);
     private SchemaFixedArray<float>? _ErrorHistoryInstance;
 
     public ISchemaFixedArray<float> ErrorHistory
     {
         get
         {
-            var instance = _ErrorHistoryInstance ??= new SchemaFixedArray<float>(0, 0x6D5CD2ED545CFE53, 20, 4, 4);
+            var instance = _ErrorHistoryInstance ??= new SchemaFixedArray<float>(0, 20, 4, 4);
             instance.DangerousSetHandle(_Handle + _ErrorHistoryOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ErrorHistoryIndexOffset = new(0x6D5CD2ED806A9C29);
+    internal static readonly LazySchema _ErrorHistoryIndexOffset = new(0x6D5CD2ED806A9C29);
 
     public ref int ErrorHistoryIndex
     {
@@ -212,7 +212,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<int>(_ErrorHistoryIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorHistoryCountOffset = new(0x6D5CD2ED3354F472);
+    internal static readonly LazySchema _ErrorHistoryCountOffset = new(0x6D5CD2ED3354F472);
 
     public ref int ErrorHistoryCount
     {
@@ -221,7 +221,7 @@ internal partial class C_FishImpl : CBaseAnimGraphImpl, C_Fish
             return ref _Handle.AsRef<int>(_ErrorHistoryCountOffset.Value);
         }
     }
-    private static readonly LazySchema _AverageErrorOffset = new(0x6D5CD2ED64C543AE);
+    internal static readonly LazySchema _AverageErrorOffset = new(0x6D5CD2ED64C543AE);
 
     public ref float AverageError
     {

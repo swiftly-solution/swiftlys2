@@ -17,7 +17,7 @@ internal partial class C_OP_SetCPOrientationToDirectionImpl : CParticleFunctionO
 {
     public C_OP_SetCPOrientationToDirectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputControlPointOffset = new(0x761C6D886A869E3E);
+    internal static readonly LazySchema _InputControlPointOffset = new(0x761C6D886A869E3E);
 
     public ref int InputControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetCPOrientationToDirectionImpl : CParticleFunctionO
             return ref _Handle.AsRef<int>(_InputControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputControlPointOffset = new(0x761C6D88266B0FD9);
+    internal static readonly LazySchema _OutputControlPointOffset = new(0x761C6D88266B0FD9);
 
     public ref int OutputControlPoint
     {

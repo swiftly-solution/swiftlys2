@@ -17,7 +17,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
 {
     public C_INIT_RingWaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xA5DA0691B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xA5DA0691B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParticlesPerOrbitOffset = new(0xA5DA069184EA503F);
+    internal static readonly LazySchema _ParticlesPerOrbitOffset = new(0xA5DA069184EA503F);
     private CParticleCollectionFloatInputImpl? _ParticlesPerOrbitInstance;
 
     public CParticleCollectionFloatInput ParticlesPerOrbit
@@ -41,7 +41,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _InitialRadiusOffset = new(0xA5DA06918B8AAB8B);
+    internal static readonly LazySchema _InitialRadiusOffset = new(0xA5DA06918B8AAB8B);
     private CPerParticleFloatInputImpl? _InitialRadiusInstance;
 
     public CPerParticleFloatInput InitialRadius
@@ -53,7 +53,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ThicknessOffset = new(0xA5DA0691DC7C1987);
+    internal static readonly LazySchema _ThicknessOffset = new(0xA5DA0691DC7C1987);
     private CPerParticleFloatInputImpl? _ThicknessInstance;
 
     public CPerParticleFloatInput Thickness
@@ -65,7 +65,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _InitialSpeedMinOffset = new(0xA5DA0691E36FD694);
+    internal static readonly LazySchema _InitialSpeedMinOffset = new(0xA5DA0691E36FD694);
     private CPerParticleFloatInputImpl? _InitialSpeedMinInstance;
 
     public CPerParticleFloatInput InitialSpeedMin
@@ -77,7 +77,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _InitialSpeedMaxOffset = new(0xA5DA0691D184D4F6);
+    internal static readonly LazySchema _InitialSpeedMaxOffset = new(0xA5DA0691D184D4F6);
     private CPerParticleFloatInputImpl? _InitialSpeedMaxInstance;
 
     public CPerParticleFloatInput InitialSpeedMax
@@ -89,7 +89,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _RollOffset = new(0xA5DA069188F97A90);
+    internal static readonly LazySchema _RollOffset = new(0xA5DA069188F97A90);
     private CPerParticleFloatInputImpl? _RollInstance;
 
     public CPerParticleFloatInput Roll
@@ -101,7 +101,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _PitchOffset = new(0xA5DA06911CBA22DB);
+    internal static readonly LazySchema _PitchOffset = new(0xA5DA06911CBA22DB);
     private CPerParticleFloatInputImpl? _PitchInstance;
 
     public CPerParticleFloatInput Pitch
@@ -113,7 +113,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _YawOffset = new(0xA5DA0691B40C1E8A);
+    internal static readonly LazySchema _YawOffset = new(0xA5DA0691B40C1E8A);
     private CPerParticleFloatInputImpl? _YawInstance;
 
     public CPerParticleFloatInput Yaw
@@ -125,7 +125,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _EvenDistributionOffset = new(0xA5DA069184932067);
+    internal static readonly LazySchema _EvenDistributionOffset = new(0xA5DA069184932067);
 
     public ref bool EvenDistribution
     {
@@ -134,7 +134,7 @@ internal partial class C_INIT_RingWaveImpl : CParticleFunctionInitializerImpl, C
             return ref _Handle.AsRef<bool>(_EvenDistributionOffset.Value);
         }
     }
-    private static readonly LazySchema _XYVelocityOnlyOffset = new(0xA5DA0691A20CED5B);
+    internal static readonly LazySchema _XYVelocityOnlyOffset = new(0xA5DA0691A20CED5B);
 
     public ref bool XYVelocityOnly
     {

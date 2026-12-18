@@ -17,7 +17,7 @@ internal partial class CExampleSchemaVData_PolymorphicDerivedBImpl : CExampleSch
 {
     public CExampleSchemaVData_PolymorphicDerivedBImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DerivedBOffset = new(0x2A5BE585B46A6150);
+    internal static readonly LazySchema _DerivedBOffset = new(0x2A5BE585B46A6150);
 
     public ref int DerivedB
     {

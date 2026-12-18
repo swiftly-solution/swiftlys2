@@ -17,7 +17,7 @@ internal partial class C_CSGO_TeamPreviewCameraImpl : C_CSGO_MapPreviewCameraPat
 {
     public C_CSGO_TeamPreviewCameraImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariantOffset = new(0x8EC5BA78B2DB2B42);
+    internal static readonly LazySchema _VariantOffset = new(0x8EC5BA78B2DB2B42);
 
     public ref int Variant
     {

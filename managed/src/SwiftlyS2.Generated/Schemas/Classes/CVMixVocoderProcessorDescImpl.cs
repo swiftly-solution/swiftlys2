@@ -17,7 +17,7 @@ internal partial class CVMixVocoderProcessorDescImpl : CVMixBaseProcessorDescImp
 {
     public CVMixVocoderProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x2E168DB27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x2E168DB27917BC0);
     private VMixVocoderDesc_tImpl? _DescInstance;
 
     public VMixVocoderDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixVocoderProcessorDescImpl : CVMixBaseProcessorDescImp
             return instance;
         }
     }
-    private static readonly LazySchema _ParamBandwidthOffset = new(0x2E168DBA1994663);
+    internal static readonly LazySchema _ParamBandwidthOffset = new(0x2E168DBA1994663);
     private CVMixParameterFloatImpl? _ParamBandwidthInstance;
 
     public CVMixParameterFloat ParamBandwidth

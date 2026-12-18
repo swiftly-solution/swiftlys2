@@ -17,7 +17,7 @@ internal partial class CPAssignment_tImpl : SchemaClass, CPAssignment_t
 {
     public CPAssignment_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPNumberOffset = new(0xEB6A63F032CCA91F);
+    internal static readonly LazySchema _CPNumberOffset = new(0xEB6A63F032CCA91F);
 
     public ref int CPNumber
     {
@@ -26,7 +26,7 @@ internal partial class CPAssignment_tImpl : SchemaClass, CPAssignment_t
             return ref _Handle.AsRef<int>(_CPNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0xEB6A63F0DFC9BE09);
+    internal static readonly LazySchema _PosOffset = new(0xEB6A63F0DFC9BE09);
     private CPerParticleVecInputImpl? _PosInstance;
 
     public CPerParticleVecInput Pos
@@ -38,7 +38,7 @@ internal partial class CPAssignment_tImpl : SchemaClass, CPAssignment_t
             return instance;
         }
     }
-    private static readonly LazySchema _OrientationModeOffset = new(0xEB6A63F0272947BA);
+    internal static readonly LazySchema _OrientationModeOffset = new(0xEB6A63F0272947BA);
 
     public ref ParticleOrientationSetMode_t OrientationMode
     {

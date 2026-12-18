@@ -17,7 +17,7 @@ internal partial class CVoiceContainerEnumImpl : CVoiceContainerBaseImpl, CVoice
 {
     public CVoiceContainerEnumImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundsToPlayOffset = new(0x7B05DBE2DCB5F70E);
+    internal static readonly LazySchema _SoundsToPlayOffset = new(0x7B05DBE2DCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerEnumImpl : CVoiceContainerBaseImpl, CVoice
             return instance;
         }
     }
-    private static readonly LazySchema _SelectionOffset = new(0x7B05DBE242040D4A);
+    internal static readonly LazySchema _SelectionOffset = new(0x7B05DBE242040D4A);
 
     public ref int Selection
     {
@@ -38,7 +38,7 @@ internal partial class CVoiceContainerEnumImpl : CVoiceContainerBaseImpl, CVoice
             return ref _Handle.AsRef<int>(_SelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _CrossfadeTimeOffset = new(0x7B05DBE2C5C1DD52);
+    internal static readonly LazySchema _CrossfadeTimeOffset = new(0x7B05DBE2C5C1DD52);
 
     public ref float CrossfadeTime
     {

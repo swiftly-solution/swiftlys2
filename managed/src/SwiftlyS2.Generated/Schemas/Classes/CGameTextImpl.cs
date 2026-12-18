@@ -17,7 +17,7 @@ internal partial class CGameTextImpl : CRulePointEntityImpl, CGameText
 {
     public CGameTextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MessageOffset = new(0x8AF55797CC5243DC);
+    internal static readonly LazySchema _MessageOffset = new(0x8AF55797CC5243DC);
 
     public string Message
     {
@@ -30,7 +30,7 @@ internal partial class CGameTextImpl : CRulePointEntityImpl, CGameText
             Schema.SetString(_Handle, _MessageOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TextParmsOffset = new(0x8AF5579715FCA35D);
+    internal static readonly LazySchema _TextParmsOffset = new(0x8AF5579715FCA35D);
     private hudtextparms_tImpl? _TextParmsInstance;
 
     public hudtextparms_t TextParms

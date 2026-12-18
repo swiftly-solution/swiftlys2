@@ -17,7 +17,7 @@ internal partial class CGamePlayerZoneImpl : CRuleBrushEntityImpl, CGamePlayerZo
 {
     public CGamePlayerZoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnPlayerInZoneOffset = new(0x35811C97FBD22730);
+    internal static readonly LazySchema _OnPlayerInZoneOffset = new(0x35811C97FBD22730);
 
     public ref CEntityIOOutput OnPlayerInZone
     {
@@ -26,7 +26,7 @@ internal partial class CGamePlayerZoneImpl : CRuleBrushEntityImpl, CGamePlayerZo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerInZoneOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerOutZoneOffset = new(0x35811C97E3DE880D);
+    internal static readonly LazySchema _OnPlayerOutZoneOffset = new(0x35811C97E3DE880D);
 
     public ref CEntityIOOutput OnPlayerOutZone
     {
@@ -35,7 +35,7 @@ internal partial class CGamePlayerZoneImpl : CRuleBrushEntityImpl, CGamePlayerZo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerOutZoneOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayersInCountOffset = new(0x35811C9706A59501);
+    internal static readonly LazySchema _PlayersInCountOffset = new(0x35811C9706A59501);
     private SchemaUntypedField? _PlayersInCountInstance;
 
     public SchemaUntypedField PlayersInCount
@@ -47,7 +47,7 @@ internal partial class CGamePlayerZoneImpl : CRuleBrushEntityImpl, CGamePlayerZo
             return instance;
         }
     }
-    private static readonly LazySchema _PlayersOutCountOffset = new(0x35811C976894D862);
+    internal static readonly LazySchema _PlayersOutCountOffset = new(0x35811C976894D862);
     private SchemaUntypedField? _PlayersOutCountInstance;
 
     public SchemaUntypedField PlayersOutCount

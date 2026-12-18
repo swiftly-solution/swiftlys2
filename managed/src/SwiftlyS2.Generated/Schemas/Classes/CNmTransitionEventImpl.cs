@@ -17,7 +17,7 @@ internal partial class CNmTransitionEventImpl : CNmEventImpl, CNmTransitionEvent
 {
     public CNmTransitionEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RuleOffset = new(0x11493D8CBA097173);
+    internal static readonly LazySchema _RuleOffset = new(0x11493D8CBA097173);
 
     public ref NmTransitionRule_t Rule
     {
@@ -26,7 +26,7 @@ internal partial class CNmTransitionEventImpl : CNmEventImpl, CNmTransitionEvent
             return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset.Value);
         }
     }
-    private static readonly LazySchema _IDOffset = new(0x11493D8C95066900);
+    internal static readonly LazySchema _IDOffset = new(0x11493D8C95066900);
 
     public ref CGlobalSymbol ID
     {

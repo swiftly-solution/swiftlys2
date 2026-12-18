@@ -17,7 +17,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
 {
     public CRenderMeshImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneObjectsOffset = new(0x8593C3BF332235A1);
+    internal static readonly LazySchema _SceneObjectsOffset = new(0x8593C3BF332235A1);
     private SchemaUntypedField? _SceneObjectsInstance;
 
     public SchemaUntypedField SceneObjects
@@ -29,7 +29,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return instance;
         }
     }
-    private static readonly LazySchema _ConstraintsOffset = new(0x8593C3BF251CBAAB);
+    internal static readonly LazySchema _ConstraintsOffset = new(0x8593C3BF251CBAAB);
 
     public ref CUtlLeanVector<PointerTo<CBaseConstraint>, int> Constraints
     {
@@ -38,7 +38,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return ref _Handle.AsRef<CUtlLeanVector<PointerTo<CBaseConstraint>, int>>(_ConstraintsOffset.Value);
         }
     }
-    private static readonly LazySchema _SkeletonOffset = new(0x8593C3BFE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0x8593C3BFE77F030E);
     private CRenderSkeletonImpl? _SkeletonInstance;
 
     public CRenderSkeleton Skeleton
@@ -50,7 +50,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return instance;
         }
     }
-    private static readonly LazySchema _UseUV2ForChartingOffset = new(0x8593C3BFFE2DF46A);
+    internal static readonly LazySchema _UseUV2ForChartingOffset = new(0x8593C3BFFE2DF46A);
 
     public ref bool UseUV2ForCharting
     {
@@ -59,7 +59,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return ref _Handle.AsRef<bool>(_UseUV2ForChartingOffset.Value);
         }
     }
-    private static readonly LazySchema _EmbeddedMapMeshOffset = new(0x8593C3BF6E866052);
+    internal static readonly LazySchema _EmbeddedMapMeshOffset = new(0x8593C3BF6E866052);
 
     public ref bool EmbeddedMapMesh
     {
@@ -68,7 +68,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return ref _Handle.AsRef<bool>(_EmbeddedMapMeshOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshDeformParamsOffset = new(0x8593C3BF061DBB9B);
+    internal static readonly LazySchema _MeshDeformParamsOffset = new(0x8593C3BF061DBB9B);
     private DynamicMeshDeformParams_tImpl? _MeshDeformParamsInstance;
 
     public DynamicMeshDeformParams_t MeshDeformParams
@@ -80,7 +80,7 @@ internal partial class CRenderMeshImpl : SchemaClass, CRenderMesh
             return instance;
         }
     }
-    private static readonly LazySchema _GroomDataOffset = new(0x8593C3BFCFCDEA93);
+    internal static readonly LazySchema _GroomDataOffset = new(0x8593C3BFCFCDEA93);
     private CRenderGroomImpl? _GroomDataInstance;
 
     public CRenderGroom? GroomData

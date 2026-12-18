@@ -17,7 +17,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
 {
     public vphysics_save_ragdoll_control_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinSpringFrequencyOffset = new(0x72246FEF73308A8E);
+    internal static readonly LazySchema _MinSpringFrequencyOffset = new(0x72246FEF73308A8E);
 
     public ref float MinSpringFrequency
     {
@@ -26,7 +26,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<float>(_MinSpringFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSpringFrequencyOffset = new(0x72246FEF5CDA1790);
+    internal static readonly LazySchema _MaxSpringFrequencyOffset = new(0x72246FEF5CDA1790);
 
     public ref float MaxSpringFrequency
     {
@@ -35,7 +35,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<float>(_MaxSpringFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxStretchOffset = new(0x72246FEFBCF894C4);
+    internal static readonly LazySchema _MaxStretchOffset = new(0x72246FEFBCF894C4);
 
     public ref float MaxStretch
     {
@@ -44,7 +44,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<float>(_MaxStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0x72246FEF83AB44C3);
+    internal static readonly LazySchema _SolidCollisionAtZeroWeightOffset = new(0x72246FEF83AB44C3);
 
     public ref bool SolidCollisionAtZeroWeight
     {
@@ -53,7 +53,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<bool>(_SolidCollisionAtZeroWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _RequiresDynamicBodiesOffset = new(0x72246FEF14A2DE42);
+    internal static readonly LazySchema _RequiresDynamicBodiesOffset = new(0x72246FEF14A2DE42);
 
     public ref bool RequiresDynamicBodies
     {
@@ -62,7 +62,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<bool>(_RequiresDynamicBodiesOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreTeleportOffset = new(0x72246FEFA5B55A3C);
+    internal static readonly LazySchema _IgnoreTeleportOffset = new(0x72246FEFA5B55A3C);
 
     public ref bool IgnoreTeleport
     {
@@ -71,7 +71,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<bool>(_IgnoreTeleportOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearVelocityAccumulatorOffset = new(0x72246FEF234C2417);
+    internal static readonly LazySchema _LinearVelocityAccumulatorOffset = new(0x72246FEF234C2417);
 
     public ref Vector LinearVelocityAccumulator
     {
@@ -80,7 +80,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<Vector>(_LinearVelocityAccumulatorOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularVelocityAccumulatorOffset = new(0x72246FEF6A0C2134);
+    internal static readonly LazySchema _AngularVelocityAccumulatorOffset = new(0x72246FEF6A0C2134);
     private SchemaUntypedField? _AngularVelocityAccumulatorInstance;
 
     public SchemaUntypedField AngularVelocityAccumulator
@@ -92,7 +92,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return instance;
         }
     }
-    private static readonly LazySchema _ForceAccumulatorOffset = new(0x72246FEF51B18C06);
+    internal static readonly LazySchema _ForceAccumulatorOffset = new(0x72246FEF51B18C06);
 
     public ref Vector ForceAccumulator
     {
@@ -101,7 +101,7 @@ internal partial class vphysics_save_ragdoll_control_tImpl : SchemaClass, vphysi
             return ref _Handle.AsRef<Vector>(_ForceAccumulatorOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyCountOffset = new(0x72246FEF918D0BD8);
+    internal static readonly LazySchema _BodyCountOffset = new(0x72246FEF918D0BD8);
 
     public ref int BodyCount
     {

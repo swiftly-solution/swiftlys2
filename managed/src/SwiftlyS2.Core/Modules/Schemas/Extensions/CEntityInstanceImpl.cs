@@ -21,7 +21,6 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
     internal const uint DeletedSlot = 0xFFFFFFFEu;
 
     private static nint _IdentityDesignerNameOffset = -1;
-    private static nint _IdentityFlagsOffset = -1;
 
     internal uint _registeredSlot = UntrackedSlot;
     internal int _densePosition = -1;
@@ -41,25 +40,13 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static nint ReadDesignerSymbolPtr( nint identPtr )
     {
-        var offset = _IdentityDesignerNameOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xAE42345FBFC1F33F);
-            _IdentityDesignerNameOffset = offset;
-        }
-        return identPtr.Read<nint>(offset);
+        return identPtr.Read<nint>(CEntityIdentityImpl._DesignerNameOffset.Value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static uint ReadIdentityFlags( nint identPtr )
     {
-        var offset = _IdentityFlagsOffset;
-        if (offset == -1)
-        {
-            offset = Schema.GetOffset(0xAE42345FDC74A14C);
-            _IdentityFlagsOffset = offset;
-        }
-        return identPtr.Read<uint>(offset);
+        return identPtr.Read<uint>(CEntityIdentityImpl._FlagsOffset.Value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

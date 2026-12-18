@@ -17,7 +17,7 @@ internal partial class ClutterTile_tImpl : SchemaClass, ClutterTile_t
 {
     public ClutterTile_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstInstanceOffset = new(0xAC4066F19AF07072);
+    internal static readonly LazySchema _FirstInstanceOffset = new(0xAC4066F19AF07072);
 
     public ref uint FirstInstance
     {
@@ -26,7 +26,7 @@ internal partial class ClutterTile_tImpl : SchemaClass, ClutterTile_t
             return ref _Handle.AsRef<uint>(_FirstInstanceOffset.Value);
         }
     }
-    private static readonly LazySchema _LastInstanceOffset = new(0xAC4066F10D99AC92);
+    internal static readonly LazySchema _LastInstanceOffset = new(0xAC4066F10D99AC92);
 
     public ref uint LastInstance
     {
@@ -35,7 +35,7 @@ internal partial class ClutterTile_tImpl : SchemaClass, ClutterTile_t
             return ref _Handle.AsRef<uint>(_LastInstanceOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsWsOffset = new(0xAC4066F1BE54855A);
+    internal static readonly LazySchema _BoundsWsOffset = new(0xAC4066F1BE54855A);
     private AABB_tImpl? _BoundsWsInstance;
 
     public AABB_t BoundsWs

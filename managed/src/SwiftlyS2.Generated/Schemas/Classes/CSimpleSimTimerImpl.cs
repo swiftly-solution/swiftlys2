@@ -17,7 +17,7 @@ internal partial class CSimpleSimTimerImpl : SchemaClass, CSimpleSimTimer
 {
     public CSimpleSimTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextOffset = new(0x4169D31C3BE2574E);
+    internal static readonly LazySchema _NextOffset = new(0x4169D31C3BE2574E);
     private GameTime_tImpl? _NextInstance;
 
     public GameTime_t Next
@@ -29,7 +29,7 @@ internal partial class CSimpleSimTimerImpl : SchemaClass, CSimpleSimTimer
             return instance;
         }
     }
-    private static readonly LazySchema _WorldGroupIdOffset = new(0x4169D31C7414B193);
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x4169D31C7414B193);
 
     public ref uint WorldGroupId
     {

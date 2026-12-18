@@ -17,7 +17,7 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
 {
     public CFuncTimescaleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredTimescaleOffset = new(0x93388D41E4EE9A68);
+    internal static readonly LazySchema _DesiredTimescaleOffset = new(0x93388D41E4EE9A68);
 
     public ref float DesiredTimescale
     {
@@ -26,7 +26,7 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
             return ref _Handle.AsRef<float>(_DesiredTimescaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelerationOffset = new(0x93388D41071E739B);
+    internal static readonly LazySchema _AccelerationOffset = new(0x93388D41071E739B);
 
     public ref float Acceleration
     {
@@ -35,7 +35,7 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
             return ref _Handle.AsRef<float>(_AccelerationOffset.Value);
         }
     }
-    private static readonly LazySchema _MinBlendRateOffset = new(0x93388D41E90D5E26);
+    internal static readonly LazySchema _MinBlendRateOffset = new(0x93388D41E90D5E26);
 
     public ref float MinBlendRate
     {
@@ -44,7 +44,7 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
             return ref _Handle.AsRef<float>(_MinBlendRateOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendDeltaMultiplierOffset = new(0x93388D413D2158F7);
+    internal static readonly LazySchema _BlendDeltaMultiplierOffset = new(0x93388D413D2158F7);
 
     public ref float BlendDeltaMultiplier
     {
@@ -53,7 +53,7 @@ internal partial class CFuncTimescaleImpl : CBaseEntityImpl, CFuncTimescale
             return ref _Handle.AsRef<float>(_BlendDeltaMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _IsStartedOffset = new(0x93388D41C4A4378E);
+    internal static readonly LazySchema _IsStartedOffset = new(0x93388D41C4A4378E);
 
     public ref bool IsStarted
     {

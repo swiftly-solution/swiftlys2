@@ -17,7 +17,7 @@ internal partial class CBlend2DInstanceDataImpl : SchemaClass, CBlend2DInstanceD
 {
     public CBlend2DInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampedValueOffset = new(0x479D67640EAD75CB);
+    internal static readonly LazySchema _DampedValueOffset = new(0x479D67640EAD75CB);
 
     public ref Vector2D DampedValue
     {
@@ -26,7 +26,7 @@ internal partial class CBlend2DInstanceDataImpl : SchemaClass, CBlend2DInstanceD
             return ref _Handle.AsRef<Vector2D>(_DampedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x479D67640C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x479D67640C77829F);
 
     public ref float Cycle
     {
@@ -35,7 +35,7 @@ internal partial class CBlend2DInstanceDataImpl : SchemaClass, CBlend2DInstanceD
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevCycleOffset = new(0x479D6764AA0F5CF4);
+    internal static readonly LazySchema _PrevCycleOffset = new(0x479D6764AA0F5CF4);
 
     public ref float PrevCycle
     {

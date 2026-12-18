@@ -17,7 +17,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
 {
     public CSeqSynthAnimDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7D8317C163D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x7D8317C163D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x7D8317C1DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x7D8317C1DC74A14C);
     private CSeqSeqDescFlagImpl? _FlagsInstance;
 
     public CSeqSeqDescFlag Flags
@@ -38,7 +38,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionOffset = new(0x7D8317C182B0A282);
+    internal static readonly LazySchema _TransitionOffset = new(0x7D8317C182B0A282);
     private CSeqTransitionImpl? _TransitionInstance;
 
     public CSeqTransition Transition
@@ -50,7 +50,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
             return instance;
         }
     }
-    private static readonly LazySchema _LocalBaseReferenceOffset = new(0x7D8317C1FE93178E);
+    internal static readonly LazySchema _LocalBaseReferenceOffset = new(0x7D8317C1FE93178E);
 
     public ref short LocalBaseReference
     {
@@ -59,7 +59,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
             return ref _Handle.AsRef<short>(_LocalBaseReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBoneMaskOffset = new(0x7D8317C191EDF3D2);
+    internal static readonly LazySchema _LocalBoneMaskOffset = new(0x7D8317C191EDF3D2);
 
     public ref short LocalBoneMask
     {
@@ -68,7 +68,7 @@ internal partial class CSeqSynthAnimDescImpl : SchemaClass, CSeqSynthAnimDesc
             return ref _Handle.AsRef<short>(_LocalBoneMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityArrayOffset = new(0x7D8317C138F0ACE1);
+    internal static readonly LazySchema _ActivityArrayOffset = new(0x7D8317C138F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {

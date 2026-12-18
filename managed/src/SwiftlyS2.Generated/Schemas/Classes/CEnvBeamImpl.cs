@@ -17,7 +17,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
 {
     public CEnvBeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActiveOffset = new(0x84C6714A8E29CBCF);
+    internal static readonly LazySchema _ActiveOffset = new(0x84C6714A8E29CBCF);
 
     public ref int Active
     {
@@ -26,7 +26,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<int>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteTextureOffset = new(0x84C6714A095DE4B7);
+    internal static readonly LazySchema _SpriteTextureOffset = new(0x84C6714A095DE4B7);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SpriteTexture
     {
@@ -35,7 +35,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SpriteTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _StartEntityOffset = new(0x84C6714AA162CA40);
+    internal static readonly LazySchema _StartEntityOffset = new(0x84C6714AA162CA40);
 
     public string StartEntity
     {
@@ -48,7 +48,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             Schema.SetString(_Handle, _StartEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EndEntityOffset = new(0x84C6714A636BA021);
+    internal static readonly LazySchema _EndEntityOffset = new(0x84C6714A636BA021);
 
     public string EndEntity
     {
@@ -61,7 +61,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             Schema.SetString(_Handle, _EndEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LifeOffset = new(0x84C6714AA5A4067F);
+    internal static readonly LazySchema _LifeOffset = new(0x84C6714AA5A4067F);
 
     public ref float Life
     {
@@ -70,7 +70,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<float>(_LifeOffset.Value);
         }
     }
-    private static readonly LazySchema _BoltWidthOffset = new(0x84C6714A165169F2);
+    internal static readonly LazySchema _BoltWidthOffset = new(0x84C6714A165169F2);
 
     public ref float BoltWidth
     {
@@ -79,7 +79,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<float>(_BoltWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAmplitudeOffset = new(0x84C6714A414FFA76);
+    internal static readonly LazySchema _NoiseAmplitudeOffset = new(0x84C6714A414FFA76);
 
     public ref float NoiseAmplitude
     {
@@ -88,7 +88,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<float>(_NoiseAmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x84C6714AA4BD35A0);
+    internal static readonly LazySchema _SpeedOffset = new(0x84C6714AA4BD35A0);
 
     public ref int Speed
     {
@@ -97,7 +97,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<int>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _RestrikeOffset = new(0x84C6714A4647E3AA);
+    internal static readonly LazySchema _RestrikeOffset = new(0x84C6714A4647E3AA);
 
     public ref float Restrike
     {
@@ -106,7 +106,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<float>(_RestrikeOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteNameOffset = new(0x84C6714A096530FF);
+    internal static readonly LazySchema _SpriteNameOffset = new(0x84C6714A096530FF);
 
     public string SpriteName
     {
@@ -119,7 +119,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             Schema.SetString(_Handle, _SpriteNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrameStartOffset = new(0x84C6714ABA4C58E6);
+    internal static readonly LazySchema _FrameStartOffset = new(0x84C6714ABA4C58E6);
 
     public ref int FrameStart
     {
@@ -128,7 +128,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<int>(_FrameStartOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointWorldOffset = new(0x84C6714ADCC233A4);
+    internal static readonly LazySchema _EndPointWorldOffset = new(0x84C6714ADCC233A4);
 
     public ref Vector EndPointWorld
     {
@@ -137,7 +137,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<Vector>(_EndPointWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPointRelativeOffset = new(0x84C6714AA25C0E48);
+    internal static readonly LazySchema _EndPointRelativeOffset = new(0x84C6714AA25C0E48);
 
     public ref Vector EndPointRelative
     {
@@ -146,7 +146,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<Vector>(_EndPointRelativeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x84C6714AA921CA53);
+    internal static readonly LazySchema _RadiusOffset = new(0x84C6714AA921CA53);
 
     public ref float Radius
     {
@@ -155,7 +155,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchTypeOffset = new(0x84C6714A159DBEB0);
+    internal static readonly LazySchema _TouchTypeOffset = new(0x84C6714A159DBEB0);
 
     public ref Touch_t TouchType
     {
@@ -164,7 +164,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<Touch_t>(_TouchTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterNameOffset = new(0x84C6714A09C86445);
+    internal static readonly LazySchema _FilterNameOffset = new(0x84C6714A09C86445);
 
     public string FilterName
     {
@@ -177,7 +177,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0x84C6714A45D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0x84C6714A45D9E0B1);
 
     public ref CHandle<CBaseEntity> Filter
     {
@@ -186,7 +186,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_FilterOffset.Value);
         }
     }
-    private static readonly LazySchema _DecalOffset = new(0x84C6714AC8536FA6);
+    internal static readonly LazySchema _DecalOffset = new(0x84C6714AC8536FA6);
 
     public string Decal
     {
@@ -199,7 +199,7 @@ internal partial class CEnvBeamImpl : CBeamImpl, CEnvBeam
             Schema.SetString(_Handle, _DecalOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnTouchedByEntityOffset = new(0x84C6714ACB930C48);
+    internal static readonly LazySchema _OnTouchedByEntityOffset = new(0x84C6714ACB930C48);
 
     public ref CEntityIOOutput OnTouchedByEntity
     {

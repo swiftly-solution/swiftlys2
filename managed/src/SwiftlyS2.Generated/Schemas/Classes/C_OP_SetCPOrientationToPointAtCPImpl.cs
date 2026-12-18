@@ -17,7 +17,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
 {
     public C_OP_SetCPOrientationToPointAtCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputCPOffset = new(0xEB886769F39A3C14);
+    internal static readonly LazySchema _InputCPOffset = new(0xEB886769F39A3C14);
 
     public ref int InputCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_InputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0xEB88676950DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0xEB88676950DF5703);
 
     public ref int OutputCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0xEB886769CF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0xEB886769CF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation
@@ -47,7 +47,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _B2DOrientationOffset = new(0xEB886769D5B7C017);
+    internal static readonly LazySchema _B2DOrientationOffset = new(0xEB886769D5B7C017);
 
     public ref bool B2DOrientation
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<bool>(_B2DOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _AvoidSingularityOffset = new(0xEB8867694B0F0B45);
+    internal static readonly LazySchema _AvoidSingularityOffset = new(0xEB8867694B0F0B45);
 
     public ref bool AvoidSingularity
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_SetCPOrientationToPointAtCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<bool>(_AvoidSingularityOffset.Value);
         }
     }
-    private static readonly LazySchema _PointAwayOffset = new(0xEB88676987355BAF);
+    internal static readonly LazySchema _PointAwayOffset = new(0xEB88676987355BAF);
 
     public ref bool PointAway
     {

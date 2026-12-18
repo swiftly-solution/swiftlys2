@@ -17,7 +17,7 @@ internal partial class PulseRuntimeCallInfoIndex_tImpl : SchemaClass, PulseRunti
 {
     public PulseRuntimeCallInfoIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xF715E3DDDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xF715E3DDDCB0894A);
 
     public ref int Value
     {

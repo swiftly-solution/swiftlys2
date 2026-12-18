@@ -17,7 +17,7 @@ internal partial class CnmGraphDocConstIDNodeImpl : CNmGraphDocFlowNodeImpl, Cnm
 {
     public CnmGraphDocConstIDNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x5A6A14056B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x5A6A14056B99AEEA);
 
     public ref CGlobalSymbol Value
     {

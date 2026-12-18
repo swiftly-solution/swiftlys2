@@ -17,7 +17,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_FadeAndKillImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartFadeInTimeOffset = new(0x66AFC90439639779);
+    internal static readonly LazySchema _StartFadeInTimeOffset = new(0x66AFC90439639779);
 
     public ref float StartFadeInTime
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_StartFadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeInTimeOffset = new(0x66AFC90436A35C84);
+    internal static readonly LazySchema _EndFadeInTimeOffset = new(0x66AFC90436A35C84);
 
     public ref float EndFadeInTime
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_EndFadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeOutTimeOffset = new(0x66AFC9046ABCF324);
+    internal static readonly LazySchema _StartFadeOutTimeOffset = new(0x66AFC9046ABCF324);
 
     public ref float StartFadeOutTime
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_StartFadeOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeOutTimeOffset = new(0x66AFC904FE87D7E7);
+    internal static readonly LazySchema _EndFadeOutTimeOffset = new(0x66AFC904FE87D7E7);
 
     public ref float EndFadeOutTime
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_EndFadeOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAlphaOffset = new(0x66AFC9046A7A5D0B);
+    internal static readonly LazySchema _StartAlphaOffset = new(0x66AFC9046A7A5D0B);
 
     public ref float StartAlpha
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_StartAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _EndAlphaOffset = new(0x66AFC9047A639CC0);
+    internal static readonly LazySchema _EndAlphaOffset = new(0x66AFC9047A639CC0);
 
     public ref float EndAlpha
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_FadeAndKillImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<float>(_EndAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcePreserveParticleOrderOffset = new(0x66AFC904FEB98B86);
+    internal static readonly LazySchema _ForcePreserveParticleOrderOffset = new(0x66AFC904FEB98B86);
 
     public ref bool ForcePreserveParticleOrder
     {

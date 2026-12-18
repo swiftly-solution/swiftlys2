@@ -17,7 +17,7 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
 {
     public C_OP_ControlPointToRadialScreenSpaceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInOffset = new(0xF5E82FE8CAF7E91D);
+    internal static readonly LazySchema _CPInOffset = new(0xF5E82FE8CAF7E91D);
 
     public ref int CPIn
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_CPInOffset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0xF5E82FE8408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0xF5E82FE8408288D9);
 
     public ref Vector CP1Pos
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
             return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutOffset = new(0xF5E82FE8BAE50826);
+    internal static readonly LazySchema _CPOutOffset = new(0xF5E82FE8BAE50826);
 
     public ref int CPOut
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_CPOutOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutFieldOffset = new(0xF5E82FE8A29393C2);
+    internal static readonly LazySchema _CPOutFieldOffset = new(0xF5E82FE8A29393C2);
 
     public ref int CPOutField
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ControlPointToRadialScreenSpaceImpl : CParticleFunct
             return ref _Handle.AsRef<int>(_CPOutFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _CPSSPosOutOffset = new(0xF5E82FE881CD01AE);
+    internal static readonly LazySchema _CPSSPosOutOffset = new(0xF5E82FE881CD01AE);
 
     public ref int CPSSPosOut
     {

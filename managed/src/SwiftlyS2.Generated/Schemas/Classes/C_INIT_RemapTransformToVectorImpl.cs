@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
 {
     public C_INIT_RemapTransformToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xED3971B7E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xED3971B7E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xED3971B7367FBCC9);
+    internal static readonly LazySchema _InputMinOffset = new(0xED3971B7367FBCC9);
 
     public ref Vector InputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<Vector>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xED3971B7286C1F07);
+    internal static readonly LazySchema _InputMaxOffset = new(0xED3971B7286C1F07);
 
     public ref Vector InputMax
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<Vector>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xED3971B7A04D6C7C);
+    internal static readonly LazySchema _OutputMinOffset = new(0xED3971B7A04D6C7C);
 
     public ref Vector OutputMin
     {
@@ -56,7 +56,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xED3971B78E39C86E);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xED3971B78E39C86E);
 
     public ref Vector OutputMax
     {
@@ -65,7 +65,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0xED3971B7B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xED3971B7B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -77,7 +77,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceTransformOffset = new(0xED3971B733F99C86);
+    internal static readonly LazySchema _LocalSpaceTransformOffset = new(0xED3971B733F99C86);
     private CParticleTransformInputImpl? _LocalSpaceTransformInstance;
 
     public CParticleTransformInput LocalSpaceTransform
@@ -89,7 +89,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xED3971B767FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xED3971B767FE9DC4);
 
     public ref float StartTime
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xED3971B72041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0xED3971B72041DF9D);
 
     public ref float EndTime
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0xED3971B7FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0xED3971B7FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xED3971B717412B2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xED3971B717412B2A);
 
     public ref bool Offset
     {
@@ -125,7 +125,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<bool>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelerateOffset = new(0xED3971B7A9BEFF50);
+    internal static readonly LazySchema _AccelerateOffset = new(0xED3971B7A9BEFF50);
 
     public ref bool Accelerate
     {
@@ -134,7 +134,7 @@ internal partial class C_INIT_RemapTransformToVectorImpl : CParticleFunctionInit
             return ref _Handle.AsRef<bool>(_AccelerateOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapBiasOffset = new(0xED3971B7490D7325);
+    internal static readonly LazySchema _RemapBiasOffset = new(0xED3971B7490D7325);
 
     public ref float RemapBias
     {

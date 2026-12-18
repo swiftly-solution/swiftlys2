@@ -17,7 +17,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
 {
     public C_CSTeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TeamMatchStatOffset = new(0x911D9134D2C89DC0);
+    internal static readonly LazySchema _TeamMatchStatOffset = new(0x911D9134D2C89DC0);
 
     public string TeamMatchStat
     {
@@ -30,7 +30,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             Schema.SetFixedString(_Handle, _TeamMatchStatOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _NumMapVictoriesOffset = new(0x911D91342BC4DE0F);
+    internal static readonly LazySchema _NumMapVictoriesOffset = new(0x911D91342BC4DE0F);
 
     public ref int NumMapVictories
     {
@@ -39,7 +39,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<int>(_NumMapVictoriesOffset.Value);
         }
     }
-    private static readonly LazySchema _SurrenderedOffset = new(0x911D9134CFFCED54);
+    internal static readonly LazySchema _SurrenderedOffset = new(0x911D9134CFFCED54);
 
     public ref bool Surrendered
     {
@@ -48,7 +48,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<bool>(_SurrenderedOffset.Value);
         }
     }
-    private static readonly LazySchema _ScoreFirstHalfOffset = new(0x911D9134E497F5A0);
+    internal static readonly LazySchema _ScoreFirstHalfOffset = new(0x911D9134E497F5A0);
 
     public ref int ScoreFirstHalf
     {
@@ -57,7 +57,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<int>(_ScoreFirstHalfOffset.Value);
         }
     }
-    private static readonly LazySchema _ScoreSecondHalfOffset = new(0x911D9134A75CAE2C);
+    internal static readonly LazySchema _ScoreSecondHalfOffset = new(0x911D9134A75CAE2C);
 
     public ref int ScoreSecondHalf
     {
@@ -66,7 +66,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<int>(_ScoreSecondHalfOffset.Value);
         }
     }
-    private static readonly LazySchema _ScoreOvertimeOffset = new(0x911D9134A22D3CEE);
+    internal static readonly LazySchema _ScoreOvertimeOffset = new(0x911D9134A22D3CEE);
 
     public ref int ScoreOvertime
     {
@@ -75,7 +75,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<int>(_ScoreOvertimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ClanTeamnameOffset = new(0x911D913446453F76);
+    internal static readonly LazySchema _ClanTeamnameOffset = new(0x911D913446453F76);
 
     public string ClanTeamname
     {
@@ -88,7 +88,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             Schema.SetFixedString(_Handle, _ClanTeamnameOffset.Value, value, 129);
         }
     }
-    private static readonly LazySchema _ClanIDOffset = new(0x911D91340A807BAD);
+    internal static readonly LazySchema _ClanIDOffset = new(0x911D91340A807BAD);
 
     public ref uint ClanID
     {
@@ -97,7 +97,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             return ref _Handle.AsRef<uint>(_ClanIDOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamFlagImageOffset = new(0x911D9134F7FF31D0);
+    internal static readonly LazySchema _TeamFlagImageOffset = new(0x911D9134F7FF31D0);
 
     public string TeamFlagImage
     {
@@ -110,7 +110,7 @@ internal partial class C_CSTeamImpl : C_TeamImpl, C_CSTeam
             Schema.SetFixedString(_Handle, _TeamFlagImageOffset.Value, value, 8);
         }
     }
-    private static readonly LazySchema _TeamLogoImageOffset = new(0x911D913481DF092B);
+    internal static readonly LazySchema _TeamLogoImageOffset = new(0x911D913481DF092B);
 
     public string TeamLogoImage
     {

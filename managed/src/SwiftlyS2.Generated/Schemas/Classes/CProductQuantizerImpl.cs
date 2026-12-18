@@ -17,7 +17,7 @@ internal partial class CProductQuantizerImpl : SchemaClass, CProductQuantizer
 {
     public CProductQuantizerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubQuantizersOffset = new(0x5B1A8128593CF0B5);
+    internal static readonly LazySchema _SubQuantizersOffset = new(0x5B1A8128593CF0B5);
 
     public ref CUtlVector<CVectorQuantizer> SubQuantizers
     {
@@ -26,7 +26,7 @@ internal partial class CProductQuantizerImpl : SchemaClass, CProductQuantizer
             return ref _Handle.AsRef<CUtlVector<CVectorQuantizer>>(_SubQuantizersOffset.Value);
         }
     }
-    private static readonly LazySchema _DimensionsOffset = new(0x5B1A81282D8795AC);
+    internal static readonly LazySchema _DimensionsOffset = new(0x5B1A81282D8795AC);
 
     public ref int Dimensions
     {

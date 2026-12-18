@@ -17,7 +17,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
 {
     public CPointPrefabImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetMapNameOffset = new(0x2C6EB7C6129742FD);
+    internal static readonly LazySchema _TargetMapNameOffset = new(0x2C6EB7C6129742FD);
 
     public string TargetMapName
     {
@@ -30,7 +30,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             Schema.SetString(_Handle, _TargetMapNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ForceWorldGroupIDOffset = new(0x2C6EB7C61F55F68E);
+    internal static readonly LazySchema _ForceWorldGroupIDOffset = new(0x2C6EB7C61F55F68E);
 
     public string ForceWorldGroupID
     {
@@ -43,7 +43,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             Schema.SetString(_Handle, _ForceWorldGroupIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AssociatedRelayTargetNameOffset = new(0x2C6EB7C6A6960E7A);
+    internal static readonly LazySchema _AssociatedRelayTargetNameOffset = new(0x2C6EB7C6A6960E7A);
 
     public string AssociatedRelayTargetName
     {
@@ -56,7 +56,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             Schema.SetString(_Handle, _AssociatedRelayTargetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FixupNamesOffset = new(0x2C6EB7C6821D8FCF);
+    internal static readonly LazySchema _FixupNamesOffset = new(0x2C6EB7C6821D8FCF);
 
     public ref bool FixupNames
     {
@@ -65,7 +65,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             return ref _Handle.AsRef<bool>(_FixupNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _LoadDynamicOffset = new(0x2C6EB7C6A3437F12);
+    internal static readonly LazySchema _LoadDynamicOffset = new(0x2C6EB7C6A3437F12);
 
     public ref bool LoadDynamic
     {
@@ -74,7 +74,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             return ref _Handle.AsRef<bool>(_LoadDynamicOffset.Value);
         }
     }
-    private static readonly LazySchema _AssociatedRelayEntityOffset = new(0x2C6EB7C683435943);
+    internal static readonly LazySchema _AssociatedRelayEntityOffset = new(0x2C6EB7C683435943);
 
     public ref CHandle<CPointPrefab> AssociatedRelayEntity
     {
@@ -83,7 +83,7 @@ internal partial class CPointPrefabImpl : CServerOnlyPointEntityImpl, CPointPref
             return ref _Handle.AsRef<CHandle<CPointPrefab>>(_AssociatedRelayEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ProceduralRelaySourcesOffset = new(0x2C6EB7C6EAD1E93F);
+    internal static readonly LazySchema _ProceduralRelaySourcesOffset = new(0x2C6EB7C6EAD1E93F);
 
     public ref CUtlVector<CHandle<CBaseEntity>> ProceduralRelaySources
     {

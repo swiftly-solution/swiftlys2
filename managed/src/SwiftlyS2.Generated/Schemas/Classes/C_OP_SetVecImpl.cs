@@ -17,7 +17,7 @@ internal partial class C_OP_SetVecImpl : CParticleFunctionOperatorImpl, C_OP_Set
 {
     public C_OP_SetVecImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x24E155B734445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x24E155B734445438);
     private CPerParticleVecInputImpl? _InputValueInstance;
 
     public CPerParticleVecInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_OP_SetVecImpl : CParticleFunctionOperatorImpl, C_OP_Set
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x24E155B7324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x24E155B7324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -41,7 +41,7 @@ internal partial class C_OP_SetVecImpl : CParticleFunctionOperatorImpl, C_OP_Set
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x24E155B7FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x24E155B7FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_SetVecImpl : CParticleFunctionOperatorImpl, C_OP_Set
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpOffset = new(0x24E155B75C17F8E8);
+    internal static readonly LazySchema _LerpOffset = new(0x24E155B75C17F8E8);
     private CPerParticleFloatInputImpl? _LerpInstance;
 
     public CPerParticleFloatInput Lerp
@@ -62,7 +62,7 @@ internal partial class C_OP_SetVecImpl : CParticleFunctionOperatorImpl, C_OP_Set
             return instance;
         }
     }
-    private static readonly LazySchema _NormalizedOutputOffset = new(0x24E155B70AA98C55);
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x24E155B70AA98C55);
 
     public ref bool NormalizedOutput
     {

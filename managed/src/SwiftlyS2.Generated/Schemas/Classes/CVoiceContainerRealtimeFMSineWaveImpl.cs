@@ -17,7 +17,7 @@ internal partial class CVoiceContainerRealtimeFMSineWaveImpl : CVoiceContainerGe
 {
     public CVoiceContainerRealtimeFMSineWaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CarrierFrequencyOffset = new(0x3AB0D193041DC311);
+    internal static readonly LazySchema _CarrierFrequencyOffset = new(0x3AB0D193041DC311);
 
     public ref float CarrierFrequency
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerRealtimeFMSineWaveImpl : CVoiceContainerGe
             return ref _Handle.AsRef<float>(_CarrierFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _ModulatorFrequencyOffset = new(0x3AB0D193656A8FFE);
+    internal static readonly LazySchema _ModulatorFrequencyOffset = new(0x3AB0D193656A8FFE);
 
     public ref float ModulatorFrequency
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerRealtimeFMSineWaveImpl : CVoiceContainerGe
             return ref _Handle.AsRef<float>(_ModulatorFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _ModulatorAmountOffset = new(0x3AB0D1939B320E5C);
+    internal static readonly LazySchema _ModulatorAmountOffset = new(0x3AB0D1939B320E5C);
 
     public ref float ModulatorAmount
     {

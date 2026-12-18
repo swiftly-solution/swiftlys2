@@ -17,7 +17,7 @@ internal partial class CCommentaryAutoImpl : CBaseEntityImpl, CCommentaryAuto
 {
     public CCommentaryAutoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnCommentaryNewGameOffset = new(0x5BB39498C3245D97);
+    internal static readonly LazySchema _OnCommentaryNewGameOffset = new(0x5BB39498C3245D97);
 
     public ref CEntityIOOutput OnCommentaryNewGame
     {
@@ -26,7 +26,7 @@ internal partial class CCommentaryAutoImpl : CBaseEntityImpl, CCommentaryAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryNewGameOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCommentaryMidGameOffset = new(0x5BB39498A1777FCB);
+    internal static readonly LazySchema _OnCommentaryMidGameOffset = new(0x5BB39498A1777FCB);
 
     public ref CEntityIOOutput OnCommentaryMidGame
     {
@@ -35,7 +35,7 @@ internal partial class CCommentaryAutoImpl : CBaseEntityImpl, CCommentaryAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCommentaryMidGameOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCommentaryMultiplayerSpawnOffset = new(0x5BB3949819FDEEB2);
+    internal static readonly LazySchema _OnCommentaryMultiplayerSpawnOffset = new(0x5BB3949819FDEEB2);
 
     public ref CEntityIOOutput OnCommentaryMultiplayerSpawn
     {

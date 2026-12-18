@@ -17,7 +17,7 @@ internal partial class EventSimulate_tImpl : SchemaClass, EventSimulate_t
 {
     public EventSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x39B7BD6EF928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x39B7BD6EF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventSimulate_tImpl : SchemaClass, EventSimulate_t
             return instance;
         }
     }
-    private static readonly LazySchema _FirstTickOffset = new(0x39B7BD6EC8198F38);
+    internal static readonly LazySchema _FirstTickOffset = new(0x39B7BD6EC8198F38);
 
     public ref bool FirstTick
     {
@@ -38,7 +38,7 @@ internal partial class EventSimulate_tImpl : SchemaClass, EventSimulate_t
             return ref _Handle.AsRef<bool>(_FirstTickOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTickOffset = new(0x39B7BD6E1704CC30);
+    internal static readonly LazySchema _LastTickOffset = new(0x39B7BD6E1704CC30);
 
     public ref bool LastTick
     {

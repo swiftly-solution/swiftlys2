@@ -17,14 +17,14 @@ internal partial class RnTriangle_tImpl : SchemaClass, RnTriangle_t
 {
     public RnTriangle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x2136F8E2B73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0x2136F8E2B73DBE67);
     private SchemaFixedArray<int>? _IndexInstance;
 
     public ISchemaFixedArray<int> Index
     {
         get
         {
-            var instance = _IndexInstance ??= new SchemaFixedArray<int>(0, 0x2136F8E2B73DBE67, 3, 4, 4);
+            var instance = _IndexInstance ??= new SchemaFixedArray<int>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _IndexOffset.Value);
             return instance;
         }

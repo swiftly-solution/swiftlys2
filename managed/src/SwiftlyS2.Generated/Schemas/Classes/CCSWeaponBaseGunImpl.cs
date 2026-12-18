@@ -17,7 +17,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
 {
     public CCSWeaponBaseGunImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ZoomLevelOffset = new(0xBC30B081444E63A0);
+    internal static readonly LazySchema _ZoomLevelOffset = new(0xBC30B081444E63A0);
 
     public ref int ZoomLevel
     {
@@ -26,7 +26,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<int>(_ZoomLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _BurstShotsRemainingOffset = new(0xBC30B081F53841A5);
+    internal static readonly LazySchema _BurstShotsRemainingOffset = new(0xBC30B081F53841A5);
 
     public ref int BurstShotsRemaining
     {
@@ -35,7 +35,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<int>(_BurstShotsRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _SilencedModelIndexOffset = new(0xBC30B08178E5CAAB);
+    internal static readonly LazySchema _SilencedModelIndexOffset = new(0xBC30B08178E5CAAB);
 
     public ref int SilencedModelIndex
     {
@@ -44,7 +44,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<int>(_SilencedModelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _InPrecacheOffset = new(0xBC30B081495003CB);
+    internal static readonly LazySchema _InPrecacheOffset = new(0xBC30B081495003CB);
 
     public ref bool InPrecache
     {
@@ -53,7 +53,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<bool>(_InPrecacheOffset.Value);
         }
     }
-    private static readonly LazySchema _NeedsBoltActionOffset = new(0xBC30B0813632E797);
+    internal static readonly LazySchema _NeedsBoltActionOffset = new(0xBC30B0813632E797);
 
     public ref bool NeedsBoltAction
     {
@@ -62,7 +62,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<bool>(_NeedsBoltActionOffset.Value);
         }
     }
-    private static readonly LazySchema _RevolverCylinderIdxOffset = new(0xBC30B08119D0E90B);
+    internal static readonly LazySchema _RevolverCylinderIdxOffset = new(0xBC30B08119D0E90B);
 
     public ref int RevolverCylinderIdx
     {
@@ -71,7 +71,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<int>(_RevolverCylinderIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SkillReloadAvailableOffset = new(0xBC30B081C7961BE2);
+    internal static readonly LazySchema _SkillReloadAvailableOffset = new(0xBC30B081C7961BE2);
 
     public ref bool SkillReloadAvailable
     {
@@ -80,7 +80,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<bool>(_SkillReloadAvailableOffset.Value);
         }
     }
-    private static readonly LazySchema _SkillReloadLiftedReloadKeyOffset = new(0xBC30B0819C3A15B5);
+    internal static readonly LazySchema _SkillReloadLiftedReloadKeyOffset = new(0xBC30B0819C3A15B5);
 
     public ref bool SkillReloadLiftedReloadKey
     {
@@ -89,7 +89,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<bool>(_SkillReloadLiftedReloadKeyOffset.Value);
         }
     }
-    private static readonly LazySchema _SkillBoltInterruptAvailableOffset = new(0xBC30B0816FE62EEF);
+    internal static readonly LazySchema _SkillBoltInterruptAvailableOffset = new(0xBC30B0816FE62EEF);
 
     public ref bool SkillBoltInterruptAvailable
     {
@@ -98,7 +98,7 @@ internal partial class CCSWeaponBaseGunImpl : CCSWeaponBaseImpl, CCSWeaponBaseGu
             return ref _Handle.AsRef<bool>(_SkillBoltInterruptAvailableOffset.Value);
         }
     }
-    private static readonly LazySchema _SkillBoltLiftedFireKeyOffset = new(0xBC30B081AB7AEB7C);
+    internal static readonly LazySchema _SkillBoltLiftedFireKeyOffset = new(0xBC30B081AB7AEB7C);
 
     public ref bool SkillBoltLiftedFireKey
     {

@@ -17,7 +17,7 @@ internal partial class EntityRenderAttribute_tImpl : SchemaClass, EntityRenderAt
 {
     public EntityRenderAttribute_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xBC8CD39195066900);
+    internal static readonly LazySchema _IDOffset = new(0xBC8CD39195066900);
 
     public ref CUtlStringToken ID
     {
@@ -26,7 +26,7 @@ internal partial class EntityRenderAttribute_tImpl : SchemaClass, EntityRenderAt
             return ref _Handle.AsRef<CUtlStringToken>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0xBC8CD391A2E804BB);
+    internal static readonly LazySchema _ValuesOffset = new(0xBC8CD391A2E804BB);
 
     public ref Vector4D Values
     {

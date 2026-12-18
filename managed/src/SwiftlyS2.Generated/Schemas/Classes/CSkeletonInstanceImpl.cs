@@ -17,7 +17,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
 {
     public CSkeletonInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelStateOffset = new(0xD6C6252E52AC8C4F);
+    internal static readonly LazySchema _ModelStateOffset = new(0xD6C6252E52AC8C4F);
     private CModelStateImpl? _ModelStateInstance;
 
     public CModelState ModelState
@@ -29,7 +29,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return instance;
         }
     }
-    private static readonly LazySchema _UseParentRenderBoundsOffset = new(0xD6C6252E15B8267D);
+    internal static readonly LazySchema _UseParentRenderBoundsOffset = new(0xD6C6252E15B8267D);
 
     public ref bool UseParentRenderBounds
     {
@@ -38,7 +38,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<bool>(_UseParentRenderBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableSolidCollisionsForHierarchyOffset = new(0xD6C6252E50FCF465);
+    internal static readonly LazySchema _DisableSolidCollisionsForHierarchyOffset = new(0xD6C6252E50FCF465);
 
     public ref bool DisableSolidCollisionsForHierarchy
     {
@@ -47,7 +47,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<bool>(_DisableSolidCollisionsForHierarchyOffset.Value);
         }
     }
-    private static readonly LazySchema _DirtyMotionTypeOffset = new(0xD6C6252E6EB99391);
+    internal static readonly LazySchema _DirtyMotionTypeOffset = new(0xD6C6252E6EB99391);
 
     public ref bool DirtyMotionType
     {
@@ -56,7 +56,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<bool>(_DirtyMotionTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsGeneratingLatchedParentSpaceStateOffset = new(0xD6C6252ED0EFEAB7);
+    internal static readonly LazySchema _IsGeneratingLatchedParentSpaceStateOffset = new(0xD6C6252ED0EFEAB7);
 
     public ref bool IsGeneratingLatchedParentSpaceState
     {
@@ -65,7 +65,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<bool>(_IsGeneratingLatchedParentSpaceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialGroupOffset = new(0xD6C6252E2B778F03);
+    internal static readonly LazySchema _MaterialGroupOffset = new(0xD6C6252E2B778F03);
 
     public ref CUtlStringToken MaterialGroup
     {
@@ -74,7 +74,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<CUtlStringToken>(_MaterialGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetOffset = new(0xD6C6252E80C42271);
+    internal static readonly LazySchema _HitboxSetOffset = new(0xD6C6252E80C42271);
 
     public ref byte HitboxSet
     {
@@ -83,7 +83,7 @@ internal partial class CSkeletonInstanceImpl : CGameSceneNodeImpl, CSkeletonInst
             return ref _Handle.AsRef<byte>(_HitboxSetOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceServerConstraintsEnabledOffset = new(0xD6C6252E44ADABC6);
+    internal static readonly LazySchema _ForceServerConstraintsEnabledOffset = new(0xD6C6252E44ADABC6);
 
     public ref bool ForceServerConstraintsEnabled
     {

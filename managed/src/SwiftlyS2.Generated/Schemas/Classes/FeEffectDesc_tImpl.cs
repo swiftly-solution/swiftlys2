@@ -17,7 +17,7 @@ internal partial class FeEffectDesc_tImpl : SchemaClass, FeEffectDesc_t
 {
     public FeEffectDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x3462F54326980769);
+    internal static readonly LazySchema _NameOffset = new(0x3462F54326980769);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FeEffectDesc_tImpl : SchemaClass, FeEffectDesc_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0x3462F543BA4B2BDE);
+    internal static readonly LazySchema _NameHashOffset = new(0x3462F543BA4B2BDE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class FeEffectDesc_tImpl : SchemaClass, FeEffectDesc_t
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x3462F543EEF036F9);
+    internal static readonly LazySchema _TypeOffset = new(0x3462F543EEF036F9);
 
     public ref int Type
     {
@@ -48,7 +48,7 @@ internal partial class FeEffectDesc_tImpl : SchemaClass, FeEffectDesc_t
             return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamsOffset = new(0x3462F543900020D3);
+    internal static readonly LazySchema _ParamsOffset = new(0x3462F543900020D3);
     private SchemaUntypedField? _ParamsInstance;
 
     public SchemaUntypedField Params

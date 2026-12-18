@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIsExternalPoseSetNodeImpl : CNmGraphDocFlowNod
 {
     public CNmGraphDocIsExternalPoseSetNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SlotIDOffset = new(0xDDDCAD09EA2BB724);
+    internal static readonly LazySchema _SlotIDOffset = new(0xDDDCAD09EA2BB724);
 
     public ref CGlobalSymbol SlotID
     {

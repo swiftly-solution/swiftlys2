@@ -17,7 +17,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
 {
     public C_BreakablePropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPropDataComponentOffset = new(0x6A873A3FACBC1DDE);
+    internal static readonly LazySchema _CPropDataComponentOffset = new(0x6A873A3FACBC1DDE);
     private CPropDataComponentImpl? _CPropDataComponentInstance;
 
     public CPropDataComponent CPropDataComponent
@@ -29,7 +29,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return instance;
         }
     }
-    private static readonly LazySchema _OnStartDeathOffset = new(0x6A873A3FF3ED4C8E);
+    internal static readonly LazySchema _OnStartDeathOffset = new(0x6A873A3FF3ED4C8E);
 
     public ref CEntityIOOutput OnStartDeath
     {
@@ -38,7 +38,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartDeathOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBreakOffset = new(0x6A873A3F46BFEC4F);
+    internal static readonly LazySchema _OnBreakOffset = new(0x6A873A3F46BFEC4F);
 
     public ref CEntityIOOutput OnBreak
     {
@@ -47,7 +47,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBreakOffset.Value);
         }
     }
-    private static readonly LazySchema _OnHealthChangedOffset = new(0x6A873A3FEAC125B2);
+    internal static readonly LazySchema _OnHealthChangedOffset = new(0x6A873A3FEAC125B2);
     private SchemaUntypedField? _OnHealthChangedInstance;
 
     public SchemaUntypedField OnHealthChanged
@@ -59,7 +59,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return instance;
         }
     }
-    private static readonly LazySchema _OnTakeDamageOffset = new(0x6A873A3FCC9E35D2);
+    internal static readonly LazySchema _OnTakeDamageOffset = new(0x6A873A3FCC9E35D2);
 
     public ref CEntityIOOutput OnTakeDamage
     {
@@ -68,7 +68,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTakeDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpactEnergyScaleOffset = new(0x6A873A3FC66BAC1B);
+    internal static readonly LazySchema _ImpactEnergyScaleOffset = new(0x6A873A3FC66BAC1B);
 
     public ref float ImpactEnergyScale
     {
@@ -77,7 +77,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_ImpactEnergyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHealthDmgOffset = new(0x6A873A3F91F14A4A);
+    internal static readonly LazySchema _MinHealthDmgOffset = new(0x6A873A3F91F14A4A);
 
     public ref int MinHealthDmg
     {
@@ -86,7 +86,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<int>(_MinHealthDmgOffset.Value);
         }
     }
-    private static readonly LazySchema _PressureDelayOffset = new(0x6A873A3F4852270B);
+    internal static readonly LazySchema _PressureDelayOffset = new(0x6A873A3F4852270B);
 
     public ref float PressureDelay
     {
@@ -95,7 +95,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_PressureDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _DefBurstScaleOffset = new(0x6A873A3F8D3953C6);
+    internal static readonly LazySchema _DefBurstScaleOffset = new(0x6A873A3F8D3953C6);
 
     public ref float DefBurstScale
     {
@@ -104,7 +104,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_DefBurstScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DefBurstOffsetOffset = new(0x6A873A3F1E951FF1);
+    internal static readonly LazySchema _DefBurstOffsetOffset = new(0x6A873A3F1E951FF1);
 
     public ref Vector DefBurstOffset
     {
@@ -113,7 +113,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<Vector>(_DefBurstOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakerOffset = new(0x6A873A3F161604FD);
+    internal static readonly LazySchema _BreakerOffset = new(0x6A873A3F161604FD);
 
     public ref CHandle<C_BaseEntity> Breaker
     {
@@ -122,7 +122,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_BreakerOffset.Value);
         }
     }
-    private static readonly LazySchema _PerformanceModeOffset = new(0x6A873A3FC12B4C52);
+    internal static readonly LazySchema _PerformanceModeOffset = new(0x6A873A3FC12B4C52);
 
     public ref PerformanceMode_t PerformanceMode
     {
@@ -131,7 +131,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<PerformanceMode_t>(_PerformanceModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventDamageBeforeTimeOffset = new(0x6A873A3F431B46E8);
+    internal static readonly LazySchema _PreventDamageBeforeTimeOffset = new(0x6A873A3F431B46E8);
     private GameTime_tImpl? _PreventDamageBeforeTimeInstance;
 
     public GameTime_t PreventDamageBeforeTime
@@ -143,7 +143,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return instance;
         }
     }
-    private static readonly LazySchema _BreakableContentsTypeOffset = new(0x6A873A3FC332D3A2);
+    internal static readonly LazySchema _BreakableContentsTypeOffset = new(0x6A873A3FC332D3A2);
 
     public ref BreakableContentsType_t BreakableContentsType
     {
@@ -152,7 +152,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<BreakableContentsType_t>(_BreakableContentsTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrBreakableContentsPropGroupOverrideOffset = new(0x6A873A3FFEDC11AB);
+    internal static readonly LazySchema _StrBreakableContentsPropGroupOverrideOffset = new(0x6A873A3FFEDC11AB);
 
     public string StrBreakableContentsPropGroupOverride
     {
@@ -165,7 +165,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetCUtlString(_Handle, _StrBreakableContentsPropGroupOverrideOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrBreakableContentsParticleOverrideOffset = new(0x6A873A3F61C07367);
+    internal static readonly LazySchema _StrBreakableContentsParticleOverrideOffset = new(0x6A873A3F61C07367);
 
     public string StrBreakableContentsParticleOverride
     {
@@ -178,7 +178,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetCUtlString(_Handle, _StrBreakableContentsParticleOverrideOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HasBreakPiecesOrCommandsOffset = new(0x6A873A3F8BD56C36);
+    internal static readonly LazySchema _HasBreakPiecesOrCommandsOffset = new(0x6A873A3F8BD56C36);
 
     public ref bool HasBreakPiecesOrCommands
     {
@@ -187,7 +187,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<bool>(_HasBreakPiecesOrCommandsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeDamageOffset = new(0x6A873A3FEADCF523);
+    internal static readonly LazySchema _ExplodeDamageOffset = new(0x6A873A3FEADCF523);
 
     public ref float ExplodeDamage
     {
@@ -196,7 +196,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_ExplodeDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeRadiusOffset = new(0x6A873A3F229BEC64);
+    internal static readonly LazySchema _ExplodeRadiusOffset = new(0x6A873A3F229BEC64);
 
     public ref float ExplodeRadius
     {
@@ -205,7 +205,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_ExplodeRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplosionTypeOffset = new(0x6A873A3F4867BD6D);
+    internal static readonly LazySchema _ExplosionTypeOffset = new(0x6A873A3F4867BD6D);
 
     public ref CGlobalSymbol ExplosionType
     {
@@ -214,7 +214,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CGlobalSymbol>(_ExplosionTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplosionDelayOffset = new(0x6A873A3F9DB4A86F);
+    internal static readonly LazySchema _ExplosionDelayOffset = new(0x6A873A3F9DB4A86F);
 
     public ref float ExplosionDelay
     {
@@ -223,7 +223,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_ExplosionDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplosionBuildupSoundOffset = new(0x6A873A3F835ABA6C);
+    internal static readonly LazySchema _ExplosionBuildupSoundOffset = new(0x6A873A3F835ABA6C);
 
     public string ExplosionBuildupSound
     {
@@ -236,7 +236,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetString(_Handle, _ExplosionBuildupSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExplosionCustomEffectOffset = new(0x6A873A3FBC8BEFBE);
+    internal static readonly LazySchema _ExplosionCustomEffectOffset = new(0x6A873A3FBC8BEFBE);
 
     public string ExplosionCustomEffect
     {
@@ -249,7 +249,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetString(_Handle, _ExplosionCustomEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExplosionCustomSoundOffset = new(0x6A873A3FE729842A);
+    internal static readonly LazySchema _ExplosionCustomSoundOffset = new(0x6A873A3FE729842A);
 
     public string ExplosionCustomSound
     {
@@ -262,7 +262,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetString(_Handle, _ExplosionCustomSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExplosionModifierOffset = new(0x6A873A3F531D2849);
+    internal static readonly LazySchema _ExplosionModifierOffset = new(0x6A873A3F531D2849);
 
     public string ExplosionModifier
     {
@@ -275,7 +275,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             Schema.SetString(_Handle, _ExplosionModifierOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PhysicsAttackerOffset = new(0x6A873A3F7A5EB877);
+    internal static readonly LazySchema _PhysicsAttackerOffset = new(0x6A873A3F7A5EB877);
 
     public ref CHandle<C_BasePlayerPawn> PhysicsAttacker
     {
@@ -284,7 +284,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<CHandle<C_BasePlayerPawn>>(_PhysicsAttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0x6A873A3F5B5C0E32);
+    internal static readonly LazySchema _LastPhysicsInfluenceTimeOffset = new(0x6A873A3F5B5C0E32);
     private GameTime_tImpl? _LastPhysicsInfluenceTimeInstance;
 
     public GameTime_t LastPhysicsInfluenceTime
@@ -296,7 +296,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultFadeScaleOffset = new(0x6A873A3F4DA9700C);
+    internal static readonly LazySchema _DefaultFadeScaleOffset = new(0x6A873A3F4DA9700C);
 
     public ref float DefaultFadeScale
     {
@@ -305,7 +305,7 @@ internal partial class C_BreakablePropImpl : CBasePropImpl, C_BreakableProp
             return ref _Handle.AsRef<float>(_DefaultFadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAttackerOffset = new(0x6A873A3F65CAEF84);
+    internal static readonly LazySchema _LastAttackerOffset = new(0x6A873A3F65CAEF84);
 
     public ref CHandle<C_BaseEntity> LastAttacker
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SingleFrameNodeImpl : CAnimGraphDoc_NodeImp
 {
     public CAnimGraphDoc_SingleFrameNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0x47C509C32B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x47C509C32B4A24CB);
 
     public string SequenceName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_SingleFrameNodeImpl : CAnimGraphDoc_NodeImp
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrameSelectionOffset = new(0x47C509C33188AC2D);
+    internal static readonly LazySchema _FrameSelectionOffset = new(0x47C509C33188AC2D);
 
     public ref SingleFrameSelection FrameSelection
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_SingleFrameNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<SingleFrameSelection>(_FrameSelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameIndexOffset = new(0x47C509C3A816E9B6);
+    internal static readonly LazySchema _FrameIndexOffset = new(0x47C509C3A816E9B6);
 
     public ref int FrameIndex
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_SingleFrameNodeImpl : CAnimGraphDoc_NodeImp
             return ref _Handle.AsRef<int>(_FrameIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionsOffset = new(0x47C509C38D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0x47C509C38D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {

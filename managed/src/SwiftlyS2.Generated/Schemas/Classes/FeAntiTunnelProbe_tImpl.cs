@@ -17,7 +17,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
 {
     public FeAntiTunnelProbe_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightOffset = new(0xBC54CE0BCFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0xBC54CE0BCFFC66CB);
 
     public ref float Weight
     {
@@ -26,7 +26,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xBC54CE0BB8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0xBC54CE0BB8D52E48);
 
     public ref uint Flags
     {
@@ -35,7 +35,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeNodeOffset = new(0xBC54CE0B5F3CB12D);
+    internal static readonly LazySchema _ProbeNodeOffset = new(0xBC54CE0B5F3CB12D);
 
     public ref ushort ProbeNode
     {
@@ -44,7 +44,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<ushort>(_ProbeNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _CountOffset = new(0xBC54CE0B67983E28);
+    internal static readonly LazySchema _CountOffset = new(0xBC54CE0B67983E28);
 
     public ref ushort Count
     {
@@ -53,7 +53,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<ushort>(_CountOffset.Value);
         }
     }
-    private static readonly LazySchema _BeginOffset = new(0xBC54CE0BC630D75A);
+    internal static readonly LazySchema _BeginOffset = new(0xBC54CE0BC630D75A);
 
     public ref uint Begin
     {
@@ -62,7 +62,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<uint>(_BeginOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivationDistanceOffset = new(0xBC54CE0BEAB1A998);
+    internal static readonly LazySchema _ActivationDistanceOffset = new(0xBC54CE0BEAB1A998);
 
     public ref float ActivationDistance
     {
@@ -71,7 +71,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<float>(_ActivationDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _CurvatureRadiusOffset = new(0xBC54CE0BADAE92BE);
+    internal static readonly LazySchema _CurvatureRadiusOffset = new(0xBC54CE0BADAE92BE);
 
     public ref float CurvatureRadius
     {
@@ -80,7 +80,7 @@ internal partial class FeAntiTunnelProbe_tImpl : SchemaClass, FeAntiTunnelProbe_
             return ref _Handle.AsRef<float>(_CurvatureRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _BiasOffset = new(0xBC54CE0B30667CD6);
+    internal static readonly LazySchema _BiasOffset = new(0xBC54CE0B30667CD6);
 
     public ref float Bias
     {

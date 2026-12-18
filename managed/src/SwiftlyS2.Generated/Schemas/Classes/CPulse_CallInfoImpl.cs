@@ -17,7 +17,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
 {
     public CPulse_CallInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PortNameOffset = new(0x6ADF88D807237B65);
+    internal static readonly LazySchema _PortNameOffset = new(0x6ADF88D807237B65);
     private SchemaUntypedField? _PortNameInstance;
 
     public SchemaUntypedField PortName
@@ -29,7 +29,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _EditorNodeIDOffset = new(0x6ADF88D88D964CBD);
+    internal static readonly LazySchema _EditorNodeIDOffset = new(0x6ADF88D88D964CBD);
     private PulseDocNodeID_tImpl? _EditorNodeIDInstance;
 
     public PulseDocNodeID_t EditorNodeID
@@ -41,7 +41,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _RegisterMapOffset = new(0x6ADF88D87BD4CE96);
+    internal static readonly LazySchema _RegisterMapOffset = new(0x6ADF88D87BD4CE96);
     private PulseRegisterMap_tImpl? _RegisterMapInstance;
 
     public PulseRegisterMap_t RegisterMap
@@ -53,7 +53,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _CallMethodIDOffset = new(0x6ADF88D805714471);
+    internal static readonly LazySchema _CallMethodIDOffset = new(0x6ADF88D805714471);
     private PulseDocNodeID_tImpl? _CallMethodIDInstance;
 
     public PulseDocNodeID_t CallMethodID
@@ -65,7 +65,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _SrcChunkOffset = new(0x6ADF88D8313F814A);
+    internal static readonly LazySchema _SrcChunkOffset = new(0x6ADF88D8313F814A);
     private PulseRuntimeChunkIndex_tImpl? _SrcChunkInstance;
 
     public PulseRuntimeChunkIndex_t SrcChunk
@@ -77,7 +77,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _SrcInstructionOffset = new(0x6ADF88D899E09AE7);
+    internal static readonly LazySchema _SrcInstructionOffset = new(0x6ADF88D899E09AE7);
 
     public ref int SrcInstruction
     {
@@ -86,7 +86,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return ref _Handle.AsRef<int>(_SrcInstructionOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakDestChunkOffset = new(0x6ADF88D82C5BAF7D);
+    internal static readonly LazySchema _BreakDestChunkOffset = new(0x6ADF88D82C5BAF7D);
     private PulseRuntimeChunkIndex_tImpl? _BreakDestChunkInstance;
 
     public PulseRuntimeChunkIndex_t BreakDestChunk
@@ -98,7 +98,7 @@ internal partial class CPulse_CallInfoImpl : SchemaClass, CPulse_CallInfo
             return instance;
         }
     }
-    private static readonly LazySchema _BreakDestInstructionOffset = new(0x6ADF88D8FE7622E0);
+    internal static readonly LazySchema _BreakDestInstructionOffset = new(0x6ADF88D8FE7622E0);
 
     public ref int BreakDestInstruction
     {

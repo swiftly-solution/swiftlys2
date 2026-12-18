@@ -17,7 +17,7 @@ internal partial class CExampleSchemaVData_MonomorphicImpl : SchemaClass, CExamp
 {
     public CExampleSchemaVData_MonomorphicImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Example1Offset = new(0x43DB481BF8CF69BC);
+    internal static readonly LazySchema _Example1Offset = new(0x43DB481BF8CF69BC);
 
     public ref int Example1
     {
@@ -26,7 +26,7 @@ internal partial class CExampleSchemaVData_MonomorphicImpl : SchemaClass, CExamp
             return ref _Handle.AsRef<int>(_Example1Offset.Value);
         }
     }
-    private static readonly LazySchema _Example2Offset = new(0x43DB481BFBCF6E75);
+    internal static readonly LazySchema _Example2Offset = new(0x43DB481BFBCF6E75);
 
     public ref int Example2
     {

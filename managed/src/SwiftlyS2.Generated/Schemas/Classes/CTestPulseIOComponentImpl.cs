@@ -17,7 +17,7 @@ internal partial class CTestPulseIOComponentImpl : SchemaClass, CTestPulseIOComp
 {
     public CTestPulseIOComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentDataOffset = new(0x38B7AE6EF07BDB48);
+    internal static readonly LazySchema _ComponentDataOffset = new(0x38B7AE6EF07BDB48);
 
     public string ComponentData
     {
@@ -30,7 +30,7 @@ internal partial class CTestPulseIOComponentImpl : SchemaClass, CTestPulseIOComp
             Schema.SetCUtlString(_Handle, _ComponentDataOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnComponentTestFuncOffset = new(0x38B7AE6E61B44981);
+    internal static readonly LazySchema _OnComponentTestFuncOffset = new(0x38B7AE6E61B44981);
     private SchemaUntypedField? _OnComponentTestFuncInstance;
 
     public SchemaUntypedField OnComponentTestFunc

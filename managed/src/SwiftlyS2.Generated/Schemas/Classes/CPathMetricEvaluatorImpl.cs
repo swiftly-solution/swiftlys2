@@ -17,7 +17,7 @@ internal partial class CPathMetricEvaluatorImpl : CMotionMetricEvaluatorImpl, CP
 {
     public CPathMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathTimeSamplesOffset = new(0x6BF20F3A94DC552A);
+    internal static readonly LazySchema _PathTimeSamplesOffset = new(0x6BF20F3A94DC552A);
 
     public ref CUtlVector<float> PathTimeSamples
     {
@@ -26,7 +26,7 @@ internal partial class CPathMetricEvaluatorImpl : CMotionMetricEvaluatorImpl, CP
             return ref _Handle.AsRef<CUtlVector<float>>(_PathTimeSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x6BF20F3A00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x6BF20F3A00DC4A68);
 
     public ref float Distance
     {
@@ -35,7 +35,7 @@ internal partial class CPathMetricEvaluatorImpl : CMotionMetricEvaluatorImpl, CP
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtrapolateMovementOffset = new(0x6BF20F3ACBEE3025);
+    internal static readonly LazySchema _ExtrapolateMovementOffset = new(0x6BF20F3ACBEE3025);
 
     public ref bool ExtrapolateMovement
     {
@@ -44,7 +44,7 @@ internal partial class CPathMetricEvaluatorImpl : CMotionMetricEvaluatorImpl, CP
             return ref _Handle.AsRef<bool>(_ExtrapolateMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _MinExtrapolationSpeedOffset = new(0x6BF20F3A9F6FB95C);
+    internal static readonly LazySchema _MinExtrapolationSpeedOffset = new(0x6BF20F3A9F6FB95C);
 
     public ref float MinExtrapolationSpeed
     {

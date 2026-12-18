@@ -17,7 +17,7 @@ internal partial class CSoundStackSaveImpl : CLogicalEntityImpl, CSoundStackSave
 {
     public CSoundStackSaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StackNameOffset = new(0xF9E7A22E3B3E9CD4);
+    internal static readonly LazySchema _StackNameOffset = new(0xF9E7A22E3B3E9CD4);
 
     public string StackName
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapInitialTransformDirectionToRotationImpl : CPa
 {
     public C_INIT_RemapInitialTransformDirectionToRotationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0x5301B477B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x5301B477B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RemapInitialTransformDirectionToRotationImpl : CPa
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x5301B477E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5301B477E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_INIT_RemapInitialTransformDirectionToRotationImpl : CPa
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetRotOffset = new(0x5301B477B414F849);
+    internal static readonly LazySchema _OffsetRotOffset = new(0x5301B477B414F849);
 
     public ref float OffsetRot
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_RemapInitialTransformDirectionToRotationImpl : CPa
             return ref _Handle.AsRef<float>(_OffsetRotOffset.Value);
         }
     }
-    private static readonly LazySchema _ComponentOffset = new(0x5301B477BFD0952C);
+    internal static readonly LazySchema _ComponentOffset = new(0x5301B477BFD0952C);
 
     public ref int Component
     {

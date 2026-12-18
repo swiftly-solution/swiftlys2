@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_IDImpl : CNmClipDocEventImpl, CNmClipDocE
 {
     public CNmClipDocEvent_IDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xC434213595066900);
+    internal static readonly LazySchema _IDOffset = new(0xC434213595066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEvent_IDImpl : CNmClipDocEventImpl, CNmClipDocE
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondaryIDOffset = new(0xC43421359B39DB84);
+    internal static readonly LazySchema _SecondaryIDOffset = new(0xC43421359B39DB84);
 
     public ref CGlobalSymbol SecondaryID
     {

@@ -17,7 +17,7 @@ internal partial class EntityKeyValueData_tImpl : SchemaClass, EntityKeyValueDat
 {
     public EntityKeyValueData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConnectionsOffset = new(0x66FE4A4558F33FBE);
+    internal static readonly LazySchema _ConnectionsOffset = new(0x66FE4A4558F33FBE);
 
     public ref CUtlVector<EntityIOConnectionData_t> Connections
     {
@@ -26,7 +26,7 @@ internal partial class EntityKeyValueData_tImpl : SchemaClass, EntityKeyValueDat
             return ref _Handle.AsRef<CUtlVector<EntityIOConnectionData_t>>(_ConnectionsOffset.Value);
         }
     }
-    private static readonly LazySchema _KeyValuesDataOffset = new(0x66FE4A451BD58EB2);
+    internal static readonly LazySchema _KeyValuesDataOffset = new(0x66FE4A451BD58EB2);
 
     public ref CUtlBinaryBlock KeyValuesData
     {

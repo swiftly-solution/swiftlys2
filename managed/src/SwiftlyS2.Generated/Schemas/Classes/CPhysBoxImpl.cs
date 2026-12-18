@@ -17,7 +17,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
 {
     public CPhysBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DamageTypeOffset = new(0x914B502B17488B28);
+    internal static readonly LazySchema _DamageTypeOffset = new(0x914B502B17488B28);
 
     public ref int DamageType
     {
@@ -26,7 +26,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<int>(_DamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageToEnableMotionOffset = new(0x914B502B6A217278);
+    internal static readonly LazySchema _DamageToEnableMotionOffset = new(0x914B502B6A217278);
 
     public ref int DamageToEnableMotion
     {
@@ -35,7 +35,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<int>(_DamageToEnableMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceToEnableMotionOffset = new(0x914B502B95BEED1A);
+    internal static readonly LazySchema _ForceToEnableMotionOffset = new(0x914B502B95BEED1A);
 
     public ref float ForceToEnableMotion
     {
@@ -44,7 +44,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<float>(_ForceToEnableMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _HoverPosePositionOffset = new(0x914B502BE70418E3);
+    internal static readonly LazySchema _HoverPosePositionOffset = new(0x914B502BE70418E3);
 
     public ref Vector HoverPosePosition
     {
@@ -53,7 +53,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<Vector>(_HoverPosePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _HoverPoseAnglesOffset = new(0x914B502B086A1BC6);
+    internal static readonly LazySchema _HoverPoseAnglesOffset = new(0x914B502B086A1BC6);
 
     public ref QAngle HoverPoseAngles
     {
@@ -62,7 +62,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<QAngle>(_HoverPoseAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _NotSolidToWorldOffset = new(0x914B502B13A06DE8);
+    internal static readonly LazySchema _NotSolidToWorldOffset = new(0x914B502B13A06DE8);
 
     public ref bool NotSolidToWorld
     {
@@ -71,7 +71,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<bool>(_NotSolidToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableUseOutputOffset = new(0x914B502B2426C360);
+    internal static readonly LazySchema _EnableUseOutputOffset = new(0x914B502B2426C360);
 
     public ref bool EnableUseOutput
     {
@@ -80,7 +80,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<bool>(_EnableUseOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _HoverPoseFlagsOffset = new(0x914B502BE0BEF17B);
+    internal static readonly LazySchema _HoverPoseFlagsOffset = new(0x914B502BE0BEF17B);
 
     public ref HoverPoseFlags_t HoverPoseFlags
     {
@@ -89,7 +89,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<HoverPoseFlags_t>(_HoverPoseFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchOutputPerEntityDelayOffset = new(0x914B502B0F1EF0C0);
+    internal static readonly LazySchema _TouchOutputPerEntityDelayOffset = new(0x914B502B0F1EF0C0);
 
     public ref float TouchOutputPerEntityDelay
     {
@@ -98,7 +98,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<float>(_TouchOutputPerEntityDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupOffset = new(0x914B502B6426430E);
+    internal static readonly LazySchema _CollisionGroupOffset = new(0x914B502B6426430E);
 
     public string CollisionGroup
     {
@@ -111,7 +111,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             Schema.SetString(_Handle, _CollisionGroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractsAsOffset = new(0x914B502B488FC5DC);
+    internal static readonly LazySchema _InteractsAsOffset = new(0x914B502B488FC5DC);
 
     public string InteractsAs
     {
@@ -124,7 +124,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             Schema.SetString(_Handle, _InteractsAsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractsWithOffset = new(0x914B502B84AB4214);
+    internal static readonly LazySchema _InteractsWithOffset = new(0x914B502B84AB4214);
 
     public string InteractsWith
     {
@@ -137,7 +137,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             Schema.SetString(_Handle, _InteractsWithOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractsExcludeOffset = new(0x914B502BECFBE0D6);
+    internal static readonly LazySchema _InteractsExcludeOffset = new(0x914B502BECFBE0D6);
 
     public string InteractsExclude
     {
@@ -150,7 +150,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             Schema.SetString(_Handle, _InteractsExcludeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnDamagedOffset = new(0x914B502B1667F41F);
+    internal static readonly LazySchema _OnDamagedOffset = new(0x914B502B1667F41F);
 
     public ref CEntityIOOutput OnDamaged
     {
@@ -159,7 +159,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<CEntityIOOutput>(_OnDamagedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAwakenedOffset = new(0x914B502B03EDBB66);
+    internal static readonly LazySchema _OnAwakenedOffset = new(0x914B502B03EDBB66);
 
     public ref CEntityIOOutput OnAwakened
     {
@@ -168,7 +168,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAwakenedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMotionEnabledOffset = new(0x914B502BBB216C9F);
+    internal static readonly LazySchema _OnMotionEnabledOffset = new(0x914B502BBB216C9F);
 
     public ref CEntityIOOutput OnMotionEnabled
     {
@@ -177,7 +177,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMotionEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerUseOffset = new(0x914B502B611C9A14);
+    internal static readonly LazySchema _OnPlayerUseOffset = new(0x914B502B611C9A14);
 
     public ref CEntityIOOutput OnPlayerUse
     {
@@ -186,7 +186,7 @@ internal partial class CPhysBoxImpl : CBreakableImpl, CPhysBox
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerUseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartTouchOffset = new(0x914B502BB4E38193);
+    internal static readonly LazySchema _OnStartTouchOffset = new(0x914B502BB4E38193);
 
     public ref CEntityIOOutput OnStartTouch
     {

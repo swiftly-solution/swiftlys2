@@ -17,7 +17,7 @@ internal partial class CTriggerMultipleImpl : CBaseTriggerImpl, CTriggerMultiple
 {
     public CTriggerMultipleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnTriggerOffset = new(0x327F607E81E0BFEC);
+    internal static readonly LazySchema _OnTriggerOffset = new(0x327F607E81E0BFEC);
 
     public ref CEntityIOOutput OnTrigger
     {

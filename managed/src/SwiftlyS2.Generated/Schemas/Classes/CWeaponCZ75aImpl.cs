@@ -17,7 +17,7 @@ internal partial class CWeaponCZ75aImpl : CCSWeaponBaseGunImpl, CWeaponCZ75a
 {
     public CWeaponCZ75aImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MagazineRemovedOffset = new(0x5FFE9C69188A471);
+    internal static readonly LazySchema _MagazineRemovedOffset = new(0x5FFE9C69188A471);
 
     public ref bool MagazineRemoved
     {

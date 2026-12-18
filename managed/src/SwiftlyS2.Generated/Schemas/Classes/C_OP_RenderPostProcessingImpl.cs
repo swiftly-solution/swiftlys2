@@ -17,7 +17,7 @@ internal partial class C_OP_RenderPostProcessingImpl : CParticleFunctionRenderer
 {
     public C_OP_RenderPostProcessingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PostProcessStrengthOffset = new(0xD64D179C653C1A17);
+    internal static readonly LazySchema _PostProcessStrengthOffset = new(0xD64D179C653C1A17);
     private CPerParticleFloatInputImpl? _PostProcessStrengthInstance;
 
     public CPerParticleFloatInput PostProcessStrength
@@ -29,7 +29,7 @@ internal partial class C_OP_RenderPostProcessingImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _PostTextureOffset = new(0xD64D179C943F8D28);
+    internal static readonly LazySchema _PostTextureOffset = new(0xD64D179C943F8D28);
 
     public ref CStrongHandle<InfoForResourceTypeCPostProcessingResource> PostTexture
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_RenderPostProcessingImpl : CParticleFunctionRenderer
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCPostProcessingResource>>(_PostTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0xD64D179CE7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0xD64D179CE7EFB335);
 
     public ref ParticlePostProcessPriorityGroup_t Priority
     {

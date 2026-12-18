@@ -17,7 +17,7 @@ internal partial class CMixDynamicsCompressorImpl : CMixPropertyBaseImpl, CMixDy
 {
     public CMixDynamicsCompressorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x717CEE075A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x717CEE075A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixDynamicsCompressorImpl : CMixPropertyBaseImpl, CMixDy
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _DescOffset = new(0x717CEE0727917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x717CEE0727917BC0);
     private VMixDynamicsCompressorDesc_tImpl? _DescInstance;
 
     public VMixDynamicsCompressorDesc_t Desc
@@ -38,7 +38,7 @@ internal partial class CMixDynamicsCompressorImpl : CMixPropertyBaseImpl, CMixDy
             return instance;
         }
     }
-    private static readonly LazySchema _UIPageOffset = new(0x717CEE079AAB3D24);
+    internal static readonly LazySchema _UIPageOffset = new(0x717CEE079AAB3D24);
 
     public ref int UIPage
     {
@@ -47,7 +47,7 @@ internal partial class CMixDynamicsCompressorImpl : CMixPropertyBaseImpl, CMixDy
             return ref _Handle.AsRef<int>(_UIPageOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLimiterOffset = new(0x717CEE074B88DE13);
+    internal static readonly LazySchema _IsLimiterOffset = new(0x717CEE074B88DE13);
 
     public ref bool IsLimiter
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_GroupNodeImpl : CAnimGraphDoc_ContainerNode
 {
     public CAnimGraphDoc_GroupNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeMgrOffset = new(0x2E557F95C0781E95);
+    internal static readonly LazySchema _NodeMgrOffset = new(0x2E557F95C0781E95);
     private CAnimGraphDoc_NodeManagerImpl? _NodeMgrInstance;
 
     public CAnimGraphDoc_NodeManager NodeMgr

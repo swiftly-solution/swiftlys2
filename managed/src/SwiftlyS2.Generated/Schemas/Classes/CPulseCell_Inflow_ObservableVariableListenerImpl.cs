@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_ObservableVariableListenerImpl : CPulse
 {
     public CPulseCell_Inflow_ObservableVariableListenerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlackboardReferenceOffset = new(0x6186DA17C5B268D);
+    internal static readonly LazySchema _BlackboardReferenceOffset = new(0x6186DA17C5B268D);
     private PulseRuntimeBlackboardReferenceIndex_tImpl? _BlackboardReferenceInstance;
 
     public PulseRuntimeBlackboardReferenceIndex_t BlackboardReference
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Inflow_ObservableVariableListenerImpl : CPulse
             return instance;
         }
     }
-    private static readonly LazySchema _SelfReferenceOffset = new(0x6186DA14772CFC4);
+    internal static readonly LazySchema _SelfReferenceOffset = new(0x6186DA14772CFC4);
 
     public ref bool SelfReference
     {

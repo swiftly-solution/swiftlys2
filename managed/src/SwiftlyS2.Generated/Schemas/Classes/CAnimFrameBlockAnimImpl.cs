@@ -17,7 +17,7 @@ internal partial class CAnimFrameBlockAnimImpl : SchemaClass, CAnimFrameBlockAni
 {
     public CAnimFrameBlockAnimImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartFrameOffset = new(0x6318445C9134F088);
+    internal static readonly LazySchema _StartFrameOffset = new(0x6318445C9134F088);
 
     public ref int StartFrame
     {
@@ -26,7 +26,7 @@ internal partial class CAnimFrameBlockAnimImpl : SchemaClass, CAnimFrameBlockAni
             return ref _Handle.AsRef<int>(_StartFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFrameOffset = new(0x6318445CEA91BD07);
+    internal static readonly LazySchema _EndFrameOffset = new(0x6318445CEA91BD07);
 
     public ref int EndFrame
     {
@@ -35,7 +35,7 @@ internal partial class CAnimFrameBlockAnimImpl : SchemaClass, CAnimFrameBlockAni
             return ref _Handle.AsRef<int>(_EndFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentIndexArrayOffset = new(0x6318445C1A46EA6B);
+    internal static readonly LazySchema _SegmentIndexArrayOffset = new(0x6318445C1A46EA6B);
 
     public ref CUtlVector<int> SegmentIndexArray
     {

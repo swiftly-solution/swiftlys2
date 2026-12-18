@@ -17,7 +17,7 @@ internal partial class C_OP_DiffusionImpl : CParticleFunctionOperatorImpl, C_OP_
 {
     public C_OP_DiffusionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0x2D5ABEF4A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x2D5ABEF4A7A20159);
 
     public ref float RadiusScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DiffusionImpl : CParticleFunctionOperatorImpl, C_OP_
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x2D5ABEF4E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x2D5ABEF4E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_OP_DiffusionImpl : CParticleFunctionOperatorImpl, C_OP_
             return instance;
         }
     }
-    private static readonly LazySchema _VoxelGridResolutionOffset = new(0x2D5ABEF45AA7D7ED);
+    internal static readonly LazySchema _VoxelGridResolutionOffset = new(0x2D5ABEF45AA7D7ED);
 
     public ref int VoxelGridResolution
     {

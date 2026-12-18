@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointPositionToRandomActiveCPImpl : CParti
 {
     public C_OP_SetControlPointPositionToRandomActiveCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP1Offset = new(0x7B108D36D4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0x7B108D36D4B1E579);
 
     public ref int CP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointPositionToRandomActiveCPImpl : CParti
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _HeadLocationMinOffset = new(0x7B108D360E904014);
+    internal static readonly LazySchema _HeadLocationMinOffset = new(0x7B108D360E904014);
 
     public ref int HeadLocationMin
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointPositionToRandomActiveCPImpl : CParti
             return ref _Handle.AsRef<int>(_HeadLocationMinOffset.Value);
         }
     }
-    private static readonly LazySchema _HeadLocationMaxOffset = new(0x7B108D36FCA53E76);
+    internal static readonly LazySchema _HeadLocationMaxOffset = new(0x7B108D36FCA53E76);
 
     public ref int HeadLocationMax
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointPositionToRandomActiveCPImpl : CParti
             return ref _Handle.AsRef<int>(_HeadLocationMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetRateOffset = new(0x7B108D369E741FFC);
+    internal static readonly LazySchema _ResetRateOffset = new(0x7B108D369E741FFC);
     private CParticleCollectionFloatInputImpl? _ResetRateInstance;
 
     public CParticleCollectionFloatInput ResetRate

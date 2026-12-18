@@ -17,7 +17,7 @@ internal partial class C_INIT_ScaleVelocityImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_ScaleVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0xF226CCC35F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0xF226CCC35F596B51);
     private CParticleCollectionVecInputImpl? _ScaleInstance;
 
     public CParticleCollectionVecInput Scale

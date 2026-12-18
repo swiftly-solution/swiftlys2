@@ -17,7 +17,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
 {
     public C_OP_WorldTraceConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOffset = new(0xD88A859FEB661472);
+    internal static readonly LazySchema _CPOffset = new(0xD88A859FEB661472);
 
     public ref int CP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _CpOffsetOffset = new(0xD88A859FA3985361);
+    internal static readonly LazySchema _CpOffsetOffset = new(0xD88A859FA3985361);
 
     public ref Vector CpOffset
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<Vector>(_CpOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionModeOffset = new(0xD88A859F2EB03DC4);
+    internal static readonly LazySchema _CollisionModeOffset = new(0xD88A859F2EB03DC4);
 
     public ref ParticleCollisionMode_t CollisionMode
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<ParticleCollisionMode_t>(_CollisionModeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionModeMinOffset = new(0xD88A859F6BF73D98);
+    internal static readonly LazySchema _CollisionModeMinOffset = new(0xD88A859F6BF73D98);
 
     public ref ParticleCollisionMode_t CollisionModeMin
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<ParticleCollisionMode_t>(_CollisionModeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0xD88A859FBD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0xD88A859FBD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0xD88A859FD58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0xD88A859FD58A3195);
 
     public string CollisionGroupName
     {
@@ -75,7 +75,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _WorldOnlyOffset = new(0xD88A859FC03ED30D);
+    internal static readonly LazySchema _WorldOnlyOffset = new(0xD88A859FC03ED30D);
 
     public ref bool WorldOnly
     {
@@ -84,7 +84,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_WorldOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _BrushOnlyOffset = new(0xD88A859F66F92BAD);
+    internal static readonly LazySchema _BrushOnlyOffset = new(0xD88A859F66F92BAD);
 
     public ref bool BrushOnly
     {
@@ -93,7 +93,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_BrushOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0xD88A859FEB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0xD88A859FEB8D4646);
 
     public ref bool IncludeWater
     {
@@ -102,7 +102,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_IncludeWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreCPOffset = new(0xD88A859FF0DDC7AC);
+    internal static readonly LazySchema _IgnoreCPOffset = new(0xD88A859FF0DDC7AC);
 
     public ref int IgnoreCP
     {
@@ -111,7 +111,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<int>(_IgnoreCPOffset.Value);
         }
     }
-    private static readonly LazySchema _CpMovementToleranceOffset = new(0xD88A859FC12044AC);
+    internal static readonly LazySchema _CpMovementToleranceOffset = new(0xD88A859FC12044AC);
 
     public ref float CpMovementTolerance
     {
@@ -120,7 +120,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_CpMovementToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _RetestRateOffset = new(0xD88A859F38DA66AC);
+    internal static readonly LazySchema _RetestRateOffset = new(0xD88A859F38DA66AC);
 
     public ref float RetestRate
     {
@@ -129,7 +129,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_RetestRateOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceToleranceOffset = new(0xD88A859F8AA4F663);
+    internal static readonly LazySchema _TraceToleranceOffset = new(0xD88A859F8AA4F663);
 
     public ref float TraceTolerance
     {
@@ -138,7 +138,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_TraceToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionConfirmationSpeedOffset = new(0xD88A859F18CD4FE3);
+    internal static readonly LazySchema _CollisionConfirmationSpeedOffset = new(0xD88A859F18CD4FE3);
 
     public ref float CollisionConfirmationSpeed
     {
@@ -147,7 +147,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_CollisionConfirmationSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTracesPerFrameOffset = new(0xD88A859F849E53A7);
+    internal static readonly LazySchema _MaxTracesPerFrameOffset = new(0xD88A859F849E53A7);
 
     public ref float MaxTracesPerFrame
     {
@@ -156,7 +156,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_MaxTracesPerFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0xD88A859FA7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xD88A859FA7A20159);
     private CPerParticleFloatInputImpl? _RadiusScaleInstance;
 
     public CPerParticleFloatInput RadiusScale
@@ -168,7 +168,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _BounceAmountOffset = new(0xD88A859F43A3ECA3);
+    internal static readonly LazySchema _BounceAmountOffset = new(0xD88A859F43A3ECA3);
     private CPerParticleFloatInputImpl? _BounceAmountInstance;
 
     public CPerParticleFloatInput BounceAmount
@@ -180,7 +180,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _SlideAmountOffset = new(0xD88A859F674011EC);
+    internal static readonly LazySchema _SlideAmountOffset = new(0xD88A859F674011EC);
     private CPerParticleFloatInputImpl? _SlideAmountInstance;
 
     public CPerParticleFloatInput SlideAmount
@@ -192,7 +192,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _RandomDirScaleOffset = new(0xD88A859FDAE4B057);
+    internal static readonly LazySchema _RandomDirScaleOffset = new(0xD88A859FDAE4B057);
     private CPerParticleFloatInputImpl? _RandomDirScaleInstance;
 
     public CPerParticleFloatInput RandomDirScale
@@ -204,7 +204,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _DecayBounceOffset = new(0xD88A859FC161B795);
+    internal static readonly LazySchema _DecayBounceOffset = new(0xD88A859FC161B795);
 
     public ref bool DecayBounce
     {
@@ -213,7 +213,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_DecayBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _KillonContactOffset = new(0xD88A859FDB24D138);
+    internal static readonly LazySchema _KillonContactOffset = new(0xD88A859FDB24D138);
 
     public ref bool KillonContact
     {
@@ -222,7 +222,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_KillonContactOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSpeedOffset = new(0xD88A859F4A4CBC54);
+    internal static readonly LazySchema _MinSpeedOffset = new(0xD88A859F4A4CBC54);
 
     public ref float MinSpeed
     {
@@ -231,7 +231,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_MinSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _KillonContactBounceOffset = new(0xD88A859F8C8583D0);
+    internal static readonly LazySchema _KillonContactBounceOffset = new(0xD88A859F8C8583D0);
 
     public ref bool KillonContactBounce
     {
@@ -240,7 +240,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_KillonContactBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0xD88A859F542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0xD88A859F542722AC);
 
     public ref bool SetNormal
     {
@@ -249,7 +249,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _StickOnCollisionFieldOffset = new(0xD88A859FA94734FA);
+    internal static readonly LazySchema _StickOnCollisionFieldOffset = new(0xD88A859FA94734FA);
     private ParticleAttributeIndex_tImpl? _StickOnCollisionFieldInstance;
 
     public ParticleAttributeIndex_t StickOnCollisionField
@@ -261,7 +261,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _StopSpeedOffset = new(0xD88A859FC6DE3582);
+    internal static readonly LazySchema _StopSpeedOffset = new(0xD88A859FC6DE3582);
     private CPerParticleFloatInputImpl? _StopSpeedInstance;
 
     public CPerParticleFloatInput StopSpeed
@@ -273,7 +273,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _EntityStickDataFieldOffset = new(0xD88A859F9BA1B8FA);
+    internal static readonly LazySchema _EntityStickDataFieldOffset = new(0xD88A859F9BA1B8FA);
     private ParticleAttributeIndex_tImpl? _EntityStickDataFieldInstance;
 
     public ParticleAttributeIndex_t EntityStickDataField
@@ -285,7 +285,7 @@ internal partial class C_OP_WorldTraceConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _EntityStickNormalFieldOffset = new(0xD88A859FBB3D8ECF);
+    internal static readonly LazySchema _EntityStickNormalFieldOffset = new(0xD88A859FBB3D8ECF);
     private ParticleAttributeIndex_tImpl? _EntityStickNormalFieldInstance;
 
     public ParticleAttributeIndex_t EntityStickNormalField

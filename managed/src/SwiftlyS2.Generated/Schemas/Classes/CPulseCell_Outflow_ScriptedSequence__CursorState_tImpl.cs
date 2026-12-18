@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_ScriptedSequence__CursorState_tImpl : 
 {
     public CPulseCell_Outflow_ScriptedSequence__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptedSequenceOffset = new(0xA508823E4DD9D67A);
+    internal static readonly LazySchema _ScriptedSequenceOffset = new(0xA508823E4DD9D67A);
 
     public ref CHandle<CBaseEntity> ScriptedSequence
     {

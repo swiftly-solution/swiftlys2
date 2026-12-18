@@ -17,7 +17,7 @@ internal partial class CAttributeListImpl : SchemaClass, CAttributeList
 {
     public CAttributeListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributesOffset = new(0x1028A18A7E139C14);
+    internal static readonly LazySchema _AttributesOffset = new(0x1028A18A7E139C14);
 
     public ref CUtlVector<CEconItemAttribute> Attributes
     {
@@ -26,7 +26,7 @@ internal partial class CAttributeListImpl : SchemaClass, CAttributeList
             return ref _Handle.AsRef<CUtlVector<CEconItemAttribute>>(_AttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _ManagerOffset = new(0x1028A18AB9A09BE6);
+    internal static readonly LazySchema _ManagerOffset = new(0x1028A18AB9A09BE6);
     private CAttributeManagerImpl? _ManagerInstance;
 
     public CAttributeManager? Manager

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatSpringNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CNmGraphDocFloatSpringNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HertzOffset = new(0x62438CDC310B9C74);
+    internal static readonly LazySchema _HertzOffset = new(0x62438CDC310B9C74);
 
     public ref float Hertz
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatSpringNodeImpl : CNmGraphDocFlowNodeImpl,
             return ref _Handle.AsRef<float>(_HertzOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingRatioOffset = new(0x62438CDCB40C859E);
+    internal static readonly LazySchema _DampingRatioOffset = new(0x62438CDCB40C859E);
 
     public ref float DampingRatio
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatSpringNodeImpl : CNmGraphDocFlowNodeImpl,
             return ref _Handle.AsRef<float>(_DampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _UseStartValueOffset = new(0x62438CDC06DE6089);
+    internal static readonly LazySchema _UseStartValueOffset = new(0x62438CDC06DE6089);
 
     public ref bool UseStartValue
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocFloatSpringNodeImpl : CNmGraphDocFlowNodeImpl,
             return ref _Handle.AsRef<bool>(_UseStartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _StartValueOffset = new(0x62438CDC51C82C2A);
+    internal static readonly LazySchema _StartValueOffset = new(0x62438CDC51C82C2A);
 
     public ref float StartValue
     {

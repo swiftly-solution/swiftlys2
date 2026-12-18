@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToCenterImpl : CParticleFunctionPreEm
 {
     public C_OP_SetControlPointToCenterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP1Offset = new(0xB2CEB7C2D4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0xB2CEB7C2D4B1E579);
 
     public ref int CP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToCenterImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0xB2CEB7C2408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0xB2CEB7C2408288D9);
 
     public ref Vector CP1Pos
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToCenterImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAvgParticlePosOffset = new(0xB2CEB7C2399CEECC);
+    internal static readonly LazySchema _UseAvgParticlePosOffset = new(0xB2CEB7C2399CEECC);
 
     public ref bool UseAvgParticlePos
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToCenterImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<bool>(_UseAvgParticlePosOffset.Value);
         }
     }
-    private static readonly LazySchema _SetParentOffset = new(0xB2CEB7C22D8246B7);
+    internal static readonly LazySchema _SetParentOffset = new(0xB2CEB7C22D8246B7);
 
     public ref ParticleParentSetMode_t SetParent
     {

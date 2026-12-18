@@ -17,7 +17,7 @@ internal partial class PulseGraphInstanceID_tImpl : SchemaClass, PulseGraphInsta
 {
     public PulseGraphInstanceID_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x4291F7FFDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x4291F7FFDCB0894A);
 
     public ref uint Value
     {

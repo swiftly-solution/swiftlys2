@@ -17,7 +17,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
 {
     public CLightComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x15B1C6A5F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x15B1C6A5F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x15B1C6A5D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x15B1C6A5D7D017D8);
 
     public ref Color Color
     {
@@ -35,7 +35,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondaryColorOffset = new(0x15B1C6A549D78994);
+    internal static readonly LazySchema _SecondaryColorOffset = new(0x15B1C6A549D78994);
 
     public ref Color SecondaryColor
     {
@@ -44,7 +44,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Color>(_SecondaryColorOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0x15B1C6A59132D314);
+    internal static readonly LazySchema _BrightnessOffset = new(0x15B1C6A59132D314);
 
     public ref float Brightness
     {
@@ -53,7 +53,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessScaleOffset = new(0x15B1C6A55EFC3AAE);
+    internal static readonly LazySchema _BrightnessScaleOffset = new(0x15B1C6A55EFC3AAE);
 
     public ref float BrightnessScale
     {
@@ -62,7 +62,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessMultOffset = new(0x15B1C6A5EAC09432);
+    internal static readonly LazySchema _BrightnessMultOffset = new(0x15B1C6A5EAC09432);
 
     public ref float BrightnessMult
     {
@@ -71,7 +71,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_BrightnessMultOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0x15B1C6A53FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0x15B1C6A53FC92844);
 
     public ref float Range
     {
@@ -80,7 +80,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _FalloffOffset = new(0x15B1C6A5FA143DCB);
+    internal static readonly LazySchema _FalloffOffset = new(0x15B1C6A5FA143DCB);
 
     public ref float Falloff
     {
@@ -89,7 +89,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_FalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _Attenuation0Offset = new(0x15B1C6A5F1CACD03);
+    internal static readonly LazySchema _Attenuation0Offset = new(0x15B1C6A5F1CACD03);
 
     public ref float Attenuation0
     {
@@ -98,7 +98,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_Attenuation0Offset.Value);
         }
     }
-    private static readonly LazySchema _Attenuation1Offset = new(0x15B1C6A5F0CACB70);
+    internal static readonly LazySchema _Attenuation1Offset = new(0x15B1C6A5F0CACB70);
 
     public ref float Attenuation1
     {
@@ -107,7 +107,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_Attenuation1Offset.Value);
         }
     }
-    private static readonly LazySchema _Attenuation2Offset = new(0x15B1C6A5F3CAD029);
+    internal static readonly LazySchema _Attenuation2Offset = new(0x15B1C6A5F3CAD029);
 
     public ref float Attenuation2
     {
@@ -116,7 +116,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_Attenuation2Offset.Value);
         }
     }
-    private static readonly LazySchema _ThetaOffset = new(0x15B1C6A5F8B2ACC1);
+    internal static readonly LazySchema _ThetaOffset = new(0x15B1C6A5F8B2ACC1);
 
     public ref float Theta
     {
@@ -125,7 +125,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ThetaOffset.Value);
         }
     }
-    private static readonly LazySchema _PhiOffset = new(0x15B1C6A5957450E2);
+    internal static readonly LazySchema _PhiOffset = new(0x15B1C6A5957450E2);
 
     public ref float Phi
     {
@@ -134,7 +134,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_PhiOffset.Value);
         }
     }
-    private static readonly LazySchema _LightCookieOffset = new(0x15B1C6A50609D103);
+    internal static readonly LazySchema _LightCookieOffset = new(0x15B1C6A50609D103);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> LightCookie
     {
@@ -143,7 +143,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_LightCookieOffset.Value);
         }
     }
-    private static readonly LazySchema _CascadesOffset = new(0x15B1C6A567FE3EFE);
+    internal static readonly LazySchema _CascadesOffset = new(0x15B1C6A567FE3EFE);
 
     public ref int Cascades
     {
@@ -152,7 +152,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_CascadesOffset.Value);
         }
     }
-    private static readonly LazySchema _CastShadowsOffset = new(0x15B1C6A551564EBB);
+    internal static readonly LazySchema _CastShadowsOffset = new(0x15B1C6A551564EBB);
 
     public ref int CastShadows
     {
@@ -161,7 +161,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_CastShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowWidthOffset = new(0x15B1C6A5C671948F);
+    internal static readonly LazySchema _ShadowWidthOffset = new(0x15B1C6A5C671948F);
 
     public ref int ShadowWidth
     {
@@ -170,7 +170,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowHeightOffset = new(0x15B1C6A5EC2D0CB2);
+    internal static readonly LazySchema _ShadowHeightOffset = new(0x15B1C6A5EC2D0CB2);
 
     public ref int ShadowHeight
     {
@@ -179,7 +179,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderDiffuseOffset = new(0x15B1C6A5DEDF2F65);
+    internal static readonly LazySchema _RenderDiffuseOffset = new(0x15B1C6A5DEDF2F65);
 
     public ref bool RenderDiffuse
     {
@@ -188,7 +188,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_RenderDiffuseOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderSpecularOffset = new(0x15B1C6A53728DE0C);
+    internal static readonly LazySchema _RenderSpecularOffset = new(0x15B1C6A53728DE0C);
 
     public ref int RenderSpecular
     {
@@ -197,7 +197,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_RenderSpecularOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderTransmissiveOffset = new(0x15B1C6A5186B09E9);
+    internal static readonly LazySchema _RenderTransmissiveOffset = new(0x15B1C6A5186B09E9);
 
     public ref bool RenderTransmissive
     {
@@ -206,7 +206,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_RenderTransmissiveOffset.Value);
         }
     }
-    private static readonly LazySchema _OrthoLightWidthOffset = new(0x15B1C6A53E465C73);
+    internal static readonly LazySchema _OrthoLightWidthOffset = new(0x15B1C6A53E465C73);
 
     public ref float OrthoLightWidth
     {
@@ -215,7 +215,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_OrthoLightWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _OrthoLightHeightOffset = new(0x15B1C6A525F3CD2E);
+    internal static readonly LazySchema _OrthoLightHeightOffset = new(0x15B1C6A525F3CD2E);
 
     public ref float OrthoLightHeight
     {
@@ -224,7 +224,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_OrthoLightHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _StyleOffset = new(0x15B1C6A5F6004492);
+    internal static readonly LazySchema _StyleOffset = new(0x15B1C6A5F6004492);
 
     public ref int Style
     {
@@ -233,7 +233,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_StyleOffset.Value);
         }
     }
-    private static readonly LazySchema _PatternOffset = new(0x15B1C6A52E3F72A9);
+    internal static readonly LazySchema _PatternOffset = new(0x15B1C6A52E3F72A9);
 
     public string Pattern
     {
@@ -246,7 +246,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             Schema.SetCUtlString(_Handle, _PatternOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CascadeRenderStaticObjectsOffset = new(0x15B1C6A51197D9D5);
+    internal static readonly LazySchema _CascadeRenderStaticObjectsOffset = new(0x15B1C6A51197D9D5);
 
     public ref int CascadeRenderStaticObjects
     {
@@ -255,7 +255,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_CascadeRenderStaticObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeCrossFadeOffset = new(0x15B1C6A5AB97244B);
+    internal static readonly LazySchema _ShadowCascadeCrossFadeOffset = new(0x15B1C6A5AB97244B);
 
     public ref float ShadowCascadeCrossFade
     {
@@ -264,7 +264,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeCrossFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistanceFadeOffset = new(0x15B1C6A5FD0BFBEE);
+    internal static readonly LazySchema _ShadowCascadeDistanceFadeOffset = new(0x15B1C6A5FD0BFBEE);
 
     public ref float ShadowCascadeDistanceFade
     {
@@ -273,7 +273,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeDistanceFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance0Offset = new(0x15B1C6A59431AE78);
+    internal static readonly LazySchema _ShadowCascadeDistance0Offset = new(0x15B1C6A59431AE78);
 
     public ref float ShadowCascadeDistance0
     {
@@ -282,7 +282,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance0Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance1Offset = new(0x15B1C6A59531B00B);
+    internal static readonly LazySchema _ShadowCascadeDistance1Offset = new(0x15B1C6A59531B00B);
 
     public ref float ShadowCascadeDistance1
     {
@@ -291,7 +291,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance1Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance2Offset = new(0x15B1C6A59631B19E);
+    internal static readonly LazySchema _ShadowCascadeDistance2Offset = new(0x15B1C6A59631B19E);
 
     public ref float ShadowCascadeDistance2
     {
@@ -300,7 +300,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance2Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance3Offset = new(0x15B1C6A59731B331);
+    internal static readonly LazySchema _ShadowCascadeDistance3Offset = new(0x15B1C6A59731B331);
 
     public ref float ShadowCascadeDistance3
     {
@@ -309,7 +309,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance3Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeResolution0Offset = new(0x15B1C6A58B5CD1AD);
+    internal static readonly LazySchema _ShadowCascadeResolution0Offset = new(0x15B1C6A58B5CD1AD);
 
     public ref int ShadowCascadeResolution0
     {
@@ -318,7 +318,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowCascadeResolution0Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeResolution1Offset = new(0x15B1C6A58A5CD01A);
+    internal static readonly LazySchema _ShadowCascadeResolution1Offset = new(0x15B1C6A58A5CD01A);
 
     public ref int ShadowCascadeResolution1
     {
@@ -327,7 +327,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowCascadeResolution1Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeResolution2Offset = new(0x15B1C6A5895CCE87);
+    internal static readonly LazySchema _ShadowCascadeResolution2Offset = new(0x15B1C6A5895CCE87);
 
     public ref int ShadowCascadeResolution2
     {
@@ -336,7 +336,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowCascadeResolution2Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeResolution3Offset = new(0x15B1C6A5885CCCF4);
+    internal static readonly LazySchema _ShadowCascadeResolution3Offset = new(0x15B1C6A5885CCCF4);
 
     public ref int ShadowCascadeResolution3
     {
@@ -345,7 +345,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowCascadeResolution3Offset.Value);
         }
     }
-    private static readonly LazySchema _UsesBakedShadowingOffset = new(0x15B1C6A523C6D880);
+    internal static readonly LazySchema _UsesBakedShadowingOffset = new(0x15B1C6A523C6D880);
 
     public ref bool UsesBakedShadowing
     {
@@ -354,7 +354,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_UsesBakedShadowingOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowPriorityOffset = new(0x15B1C6A515B296B9);
+    internal static readonly LazySchema _ShadowPriorityOffset = new(0x15B1C6A515B296B9);
 
     public ref int ShadowPriority
     {
@@ -363,7 +363,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_ShadowPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _BakedShadowIndexOffset = new(0x15B1C6A5D4F129E0);
+    internal static readonly LazySchema _BakedShadowIndexOffset = new(0x15B1C6A5D4F129E0);
 
     public ref int BakedShadowIndex
     {
@@ -372,7 +372,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_BakedShadowIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _LightPathUniqueIdOffset = new(0x15B1C6A58626C8FE);
+    internal static readonly LazySchema _LightPathUniqueIdOffset = new(0x15B1C6A58626C8FE);
 
     public ref int LightPathUniqueId
     {
@@ -381,7 +381,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_LightPathUniqueIdOffset.Value);
         }
     }
-    private static readonly LazySchema _LightMapUniqueIdOffset = new(0x15B1C6A58E111BB5);
+    internal static readonly LazySchema _LightMapUniqueIdOffset = new(0x15B1C6A58E111BB5);
 
     public ref int LightMapUniqueId
     {
@@ -390,7 +390,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_LightMapUniqueIdOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderToCubemapsOffset = new(0x15B1C6A58A23364A);
+    internal static readonly LazySchema _RenderToCubemapsOffset = new(0x15B1C6A58A23364A);
 
     public ref bool RenderToCubemaps
     {
@@ -399,7 +399,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_RenderToCubemapsOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowSSTGenerationOffset = new(0x15B1C6A54E93C4FA);
+    internal static readonly LazySchema _AllowSSTGenerationOffset = new(0x15B1C6A54E93C4FA);
 
     public ref bool AllowSSTGeneration
     {
@@ -408,7 +408,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_AllowSSTGenerationOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectLightOffset = new(0x15B1C6A5DEC0AAB4);
+    internal static readonly LazySchema _DirectLightOffset = new(0x15B1C6A5DEC0AAB4);
 
     public ref int DirectLight
     {
@@ -417,7 +417,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_DirectLightOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceLightOffset = new(0x15B1C6A57A8E13D3);
+    internal static readonly LazySchema _BounceLightOffset = new(0x15B1C6A57A8E13D3);
 
     public ref int BounceLight
     {
@@ -426,7 +426,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_BounceLightOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceScaleOffset = new(0x15B1C6A5918AF747);
+    internal static readonly LazySchema _BounceScaleOffset = new(0x15B1C6A5918AF747);
 
     public ref float BounceScale
     {
@@ -435,7 +435,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_BounceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeMinDistOffset = new(0x15B1C6A545D2BAAB);
+    internal static readonly LazySchema _FadeMinDistOffset = new(0x15B1C6A545D2BAAB);
 
     public ref float FadeMinDist
     {
@@ -444,7 +444,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_FadeMinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeMaxDistOffset = new(0x15B1C6A5ACCE9CB9);
+    internal static readonly LazySchema _FadeMaxDistOffset = new(0x15B1C6A5ACCE9CB9);
 
     public ref float FadeMaxDist
     {
@@ -453,7 +453,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_FadeMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowFadeMinDistOffset = new(0x15B1C6A589AB0803);
+    internal static readonly LazySchema _ShadowFadeMinDistOffset = new(0x15B1C6A589AB0803);
 
     public ref float ShadowFadeMinDist
     {
@@ -462,7 +462,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowFadeMinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowFadeMaxDistOffset = new(0x15B1C6A534C66901);
+    internal static readonly LazySchema _ShadowFadeMaxDistOffset = new(0x15B1C6A534C66901);
 
     public ref float ShadowFadeMaxDist
     {
@@ -471,7 +471,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_ShadowFadeMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x15B1C6A56154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x15B1C6A56154EB7E);
 
     public ref bool Enabled
     {
@@ -480,7 +480,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FlickerOffset = new(0x15B1C6A5D679F96F);
+    internal static readonly LazySchema _FlickerOffset = new(0x15B1C6A5D679F96F);
 
     public ref bool Flicker
     {
@@ -489,7 +489,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_FlickerOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedFieldsValidOffset = new(0x15B1C6A591C883D6);
+    internal static readonly LazySchema _PrecomputedFieldsValidOffset = new(0x15B1C6A591C883D6);
 
     public ref bool PrecomputedFieldsValid
     {
@@ -498,7 +498,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_PrecomputedFieldsValidOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedBoundsMinsOffset = new(0x15B1C6A56F3FE3C1);
+    internal static readonly LazySchema _PrecomputedBoundsMinsOffset = new(0x15B1C6A56F3FE3C1);
 
     public ref Vector PrecomputedBoundsMins
     {
@@ -507,7 +507,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Vector>(_PrecomputedBoundsMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedBoundsMaxsOffset = new(0x15B1C6A5C5E5BC03);
+    internal static readonly LazySchema _PrecomputedBoundsMaxsOffset = new(0x15B1C6A5C5E5BC03);
 
     public ref Vector PrecomputedBoundsMaxs
     {
@@ -516,7 +516,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Vector>(_PrecomputedBoundsMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOriginOffset = new(0x15B1C6A5D6D011C8);
+    internal static readonly LazySchema _PrecomputedOBBOriginOffset = new(0x15B1C6A5D6D011C8);
 
     public ref Vector PrecomputedOBBOrigin
     {
@@ -525,7 +525,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAnglesOffset = new(0x15B1C6A589054822);
+    internal static readonly LazySchema _PrecomputedOBBAnglesOffset = new(0x15B1C6A589054822);
 
     public ref QAngle PrecomputedOBBAngles
     {
@@ -534,7 +534,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtentOffset = new(0x15B1C6A585AE2732);
+    internal static readonly LazySchema _PrecomputedOBBExtentOffset = new(0x15B1C6A585AE2732);
 
     public ref Vector PrecomputedOBBExtent
     {
@@ -543,7 +543,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtentOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedMaxRangeOffset = new(0x15B1C6A5ACFF5B3C);
+    internal static readonly LazySchema _PrecomputedMaxRangeOffset = new(0x15B1C6A5ACFF5B3C);
 
     public ref float PrecomputedMaxRange
     {
@@ -552,7 +552,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_PrecomputedMaxRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _FogLightingModeOffset = new(0x15B1C6A568C76B34);
+    internal static readonly LazySchema _FogLightingModeOffset = new(0x15B1C6A568C76B34);
 
     public ref int FogLightingMode
     {
@@ -561,7 +561,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<int>(_FogLightingModeOffset.Value);
         }
     }
-    private static readonly LazySchema _FogContributionStengthOffset = new(0x15B1C6A535236D54);
+    internal static readonly LazySchema _FogContributionStengthOffset = new(0x15B1C6A535236D54);
 
     public ref float FogContributionStength
     {
@@ -570,7 +570,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_FogContributionStengthOffset.Value);
         }
     }
-    private static readonly LazySchema _NearClipPlaneOffset = new(0x15B1C6A562E34A17);
+    internal static readonly LazySchema _NearClipPlaneOffset = new(0x15B1C6A562E34A17);
 
     public ref float NearClipPlane
     {
@@ -579,7 +579,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_NearClipPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyColorOffset = new(0x15B1C6A51DCFBBF9);
+    internal static readonly LazySchema _SkyColorOffset = new(0x15B1C6A51DCFBBF9);
 
     public ref Color SkyColor
     {
@@ -588,7 +588,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Color>(_SkyColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyIntensityOffset = new(0x15B1C6A5C3AB3B4D);
+    internal static readonly LazySchema _SkyIntensityOffset = new(0x15B1C6A5C3AB3B4D);
 
     public ref float SkyIntensity
     {
@@ -597,7 +597,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_SkyIntensityOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyAmbientBounceOffset = new(0x15B1C6A57995A96A);
+    internal static readonly LazySchema _SkyAmbientBounceOffset = new(0x15B1C6A57995A96A);
 
     public ref Color SkyAmbientBounce
     {
@@ -606,7 +606,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<Color>(_SkyAmbientBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _UseSecondaryColorOffset = new(0x15B1C6A5447EF561);
+    internal static readonly LazySchema _UseSecondaryColorOffset = new(0x15B1C6A5447EF561);
 
     public ref bool UseSecondaryColor
     {
@@ -615,7 +615,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_UseSecondaryColorOffset.Value);
         }
     }
-    private static readonly LazySchema _MixedShadowsOffset = new(0x15B1C6A5C557957D);
+    internal static readonly LazySchema _MixedShadowsOffset = new(0x15B1C6A5C557957D);
 
     public ref bool MixedShadows
     {
@@ -624,7 +624,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<bool>(_MixedShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _LightStyleStartTimeOffset = new(0x15B1C6A5A3B159A3);
+    internal static readonly LazySchema _LightStyleStartTimeOffset = new(0x15B1C6A5A3B159A3);
     private GameTime_tImpl? _LightStyleStartTimeInstance;
 
     public GameTime_t LightStyleStartTime
@@ -636,7 +636,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return instance;
         }
     }
-    private static readonly LazySchema _CapsuleLengthOffset = new(0x15B1C6A5F692B376);
+    internal static readonly LazySchema _CapsuleLengthOffset = new(0x15B1C6A5F692B376);
 
     public ref float CapsuleLength
     {
@@ -645,7 +645,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_CapsuleLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRoughnessOffset = new(0x15B1C6A5B3A6FDC9);
+    internal static readonly LazySchema _MinRoughnessOffset = new(0x15B1C6A5B3A6FDC9);
 
     public ref float MinRoughness
     {
@@ -654,7 +654,7 @@ internal partial class CLightComponentImpl : CEntityComponentImpl, CLightCompone
             return ref _Handle.AsRef<float>(_MinRoughnessOffset.Value);
         }
     }
-    private static readonly LazySchema _PvsModifyEntityOffset = new(0x15B1C6A533895595);
+    internal static readonly LazySchema _PvsModifyEntityOffset = new(0x15B1C6A533895595);
 
     public ref bool PvsModifyEntity
     {

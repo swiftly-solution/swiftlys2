@@ -17,7 +17,7 @@ internal partial class CNmGraphDocDataDictionary__IDSet_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocDataDictionary__IDSet_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x7842FBB795066900);
+    internal static readonly LazySchema _IDOffset = new(0x7842FBB795066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocDataDictionary__IDSet_tImpl : SchemaClass, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x7842FBB74D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x7842FBB74D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class CNmGraphDocDataDictionary__IDSet_tImpl : SchemaClass, CNm
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GraphIDsOffset = new(0x7842FBB7BA5A365B);
+    internal static readonly LazySchema _GraphIDsOffset = new(0x7842FBB7BA5A365B);
 
     public ref CUtlVector<CGlobalSymbol> GraphIDs
     {

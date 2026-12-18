@@ -17,7 +17,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
 {
     public C_EconEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlexDelayTimeOffset = new(0xFFEDBA1910A6C796);
+    internal static readonly LazySchema _FlexDelayTimeOffset = new(0xFFEDBA1910A6C796);
 
     public ref float FlexDelayTime
     {
@@ -26,7 +26,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<float>(_FlexDelayTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexDelayedWeightOffset = new(0xFFEDBA191CA2288E);
+    internal static readonly LazySchema _FlexDelayedWeightOffset = new(0xFFEDBA191CA2288E);
 
     public ref float FlexDelayedWeight
     {
@@ -35,7 +35,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.Deref<float>(_FlexDelayedWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributesInitializedOffset = new(0xFFEDBA19F31EBCBA);
+    internal static readonly LazySchema _AttributesInitializedOffset = new(0xFFEDBA19F31EBCBA);
 
     public ref bool AttributesInitialized
     {
@@ -44,7 +44,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<bool>(_AttributesInitializedOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeManagerOffset = new(0xFFEDBA19537B0586);
+    internal static readonly LazySchema _AttributeManagerOffset = new(0xFFEDBA19537B0586);
     private C_AttributeContainerImpl? _AttributeManagerInstance;
 
     public C_AttributeContainer AttributeManager
@@ -56,7 +56,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return instance;
         }
     }
-    private static readonly LazySchema _OriginalOwnerXuidLowOffset = new(0xFFEDBA193C990CE3);
+    internal static readonly LazySchema _OriginalOwnerXuidLowOffset = new(0xFFEDBA193C990CE3);
 
     public ref uint OriginalOwnerXuidLow
     {
@@ -65,7 +65,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<uint>(_OriginalOwnerXuidLowOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalOwnerXuidHighOffset = new(0xFFEDBA192628947F);
+    internal static readonly LazySchema _OriginalOwnerXuidHighOffset = new(0xFFEDBA192628947F);
 
     public ref uint OriginalOwnerXuidHigh
     {
@@ -74,7 +74,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<uint>(_OriginalOwnerXuidHighOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackPaintKitOffset = new(0xFFEDBA190A12D48F);
+    internal static readonly LazySchema _FallbackPaintKitOffset = new(0xFFEDBA190A12D48F);
 
     public ref int FallbackPaintKit
     {
@@ -83,7 +83,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_FallbackPaintKitOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackSeedOffset = new(0xFFEDBA19A1B165B2);
+    internal static readonly LazySchema _FallbackSeedOffset = new(0xFFEDBA19A1B165B2);
 
     public ref int FallbackSeed
     {
@@ -92,7 +92,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_FallbackSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackWearOffset = new(0xFFEDBA1986253266);
+    internal static readonly LazySchema _FallbackWearOffset = new(0xFFEDBA1986253266);
 
     public ref float FallbackWear
     {
@@ -101,7 +101,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<float>(_FallbackWearOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackStatTrakOffset = new(0xFFEDBA1967ECC1E7);
+    internal static readonly LazySchema _FallbackStatTrakOffset = new(0xFFEDBA1967ECC1E7);
 
     public ref int FallbackStatTrak
     {
@@ -110,7 +110,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_FallbackStatTrakOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientsideOffset = new(0xFFEDBA19EB54824D);
+    internal static readonly LazySchema _ClientsideOffset = new(0xFFEDBA19EB54824D);
 
     public ref bool Clientside
     {
@@ -119,7 +119,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<bool>(_ClientsideOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSystemsCreatedOffset = new(0xFFEDBA19FF401821);
+    internal static readonly LazySchema _ParticleSystemsCreatedOffset = new(0xFFEDBA19FF401821);
 
     public ref bool ParticleSystemsCreated
     {
@@ -128,7 +128,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<bool>(_ParticleSystemsCreatedOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedParticlesOffset = new(0xFFEDBA1928391B74);
+    internal static readonly LazySchema _AttachedParticlesOffset = new(0xFFEDBA1928391B74);
 
     public ref CUtlVector<int> AttachedParticles
     {
@@ -137,7 +137,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<CUtlVector<int>>(_AttachedParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewmodelAttachmentOffset = new(0xFFEDBA19DD883C0A);
+    internal static readonly LazySchema _ViewmodelAttachmentOffset = new(0xFFEDBA19DD883C0A);
 
     public ref CHandle<CBaseAnimGraph> ViewmodelAttachment
     {
@@ -146,7 +146,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<CHandle<CBaseAnimGraph>>(_ViewmodelAttachmentOffset.Value);
         }
     }
-    private static readonly LazySchema _OldTeamOffset = new(0xFFEDBA19058C2788);
+    internal static readonly LazySchema _OldTeamOffset = new(0xFFEDBA19058C2788);
 
     public ref int OldTeam
     {
@@ -155,7 +155,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_OldTeamOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentDirtyOffset = new(0xFFEDBA1974D80958);
+    internal static readonly LazySchema _AttachmentDirtyOffset = new(0xFFEDBA1974D80958);
 
     public ref bool AttachmentDirty
     {
@@ -164,7 +164,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<bool>(_AttachmentDirtyOffset.Value);
         }
     }
-    private static readonly LazySchema _UnloadedModelIndexOffset = new(0xFFEDBA1998BFAD40);
+    internal static readonly LazySchema _UnloadedModelIndexOffset = new(0xFFEDBA1998BFAD40);
 
     public ref int UnloadedModelIndex
     {
@@ -173,7 +173,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_UnloadedModelIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _NumOwnerValidationRetriesOffset = new(0xFFEDBA1906542C06);
+    internal static readonly LazySchema _NumOwnerValidationRetriesOffset = new(0xFFEDBA1906542C06);
 
     public ref int NumOwnerValidationRetries
     {
@@ -182,7 +182,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<int>(_NumOwnerValidationRetriesOffset.Value);
         }
     }
-    private static readonly LazySchema _OldProvideeOffset = new(0xFFEDBA19289C89E0);
+    internal static readonly LazySchema _OldProvideeOffset = new(0xFFEDBA19289C89E0);
 
     public ref CHandle<C_BaseEntity> OldProvidee
     {
@@ -191,7 +191,7 @@ internal partial class C_EconEntityImpl : CBaseAnimGraphImpl, C_EconEntity
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_OldProvideeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedModelsOffset = new(0xFFEDBA1988A1619B);
+    internal static readonly LazySchema _AttachedModelsOffset = new(0xFFEDBA1988A1619B);
 
     public ref CUtlVector<C_EconEntity__AttachedModelData_t> AttachedModels
     {

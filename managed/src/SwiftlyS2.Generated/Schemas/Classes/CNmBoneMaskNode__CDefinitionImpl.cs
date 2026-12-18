@@ -17,7 +17,7 @@ internal partial class CNmBoneMaskNode__CDefinitionImpl : CNmBoneMaskValueNode__
 {
     public CNmBoneMaskNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneMaskIDOffset = new(0xC50CAD4B5F09FD66);
+    internal static readonly LazySchema _BoneMaskIDOffset = new(0xC50CAD4B5F09FD66);
 
     public ref CGlobalSymbol BoneMaskID
     {

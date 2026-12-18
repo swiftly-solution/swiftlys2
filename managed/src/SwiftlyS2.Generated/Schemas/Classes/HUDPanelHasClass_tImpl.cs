@@ -17,7 +17,7 @@ internal partial class HUDPanelHasClass_tImpl : SchemaClass, HUDPanelHasClass_t
 {
     public HUDPanelHasClass_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PanelIdIndexOffset = new(0xD075B0170205D770);
+    internal static readonly LazySchema _PanelIdIndexOffset = new(0xD075B0170205D770);
 
     public ref ushort PanelIdIndex
     {
@@ -26,7 +26,7 @@ internal partial class HUDPanelHasClass_tImpl : SchemaClass, HUDPanelHasClass_t
             return ref _Handle.AsRef<ushort>(_PanelIdIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassNameIndexOffset = new(0xD075B0171A3CDF9C);
+    internal static readonly LazySchema _ClassNameIndexOffset = new(0xD075B0171A3CDF9C);
 
     public ref ushort ClassNameIndex
     {
@@ -35,7 +35,7 @@ internal partial class HUDPanelHasClass_tImpl : SchemaClass, HUDPanelHasClass_t
             return ref _Handle.AsRef<ushort>(_ClassNameIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassStatusOffset = new(0xD075B017E81FD25A);
+    internal static readonly LazySchema _ClassStatusOffset = new(0xD075B017E81FD25A);
 
     public ref EHudPanelClassStatus_t ClassStatus
     {

@@ -17,7 +17,7 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
 {
     public CTextureSheetDoc_SequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelModeOffset = new(0xBC4C6EACB92CA87);
+    internal static readonly LazySchema _ChannelModeOffset = new(0xBC4C6EACB92CA87);
 
     public ref SequenceChannelMode_t ChannelMode
     {
@@ -26,7 +26,7 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
             return ref _Handle.AsRef<SequenceChannelMode_t>(_ChannelModeOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopModeOffset = new(0xBC4C6EAB1FCEBF4);
+    internal static readonly LazySchema _LoopModeOffset = new(0xBC4C6EAB1FCEBF4);
 
     public ref SequenceLoopMode_t LoopMode
     {
@@ -35,7 +35,7 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
             return ref _Handle.AsRef<SequenceLoopMode_t>(_LoopModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaCropModeOffset = new(0xBC4C6EA0E168106);
+    internal static readonly LazySchema _AlphaCropModeOffset = new(0xBC4C6EA0E168106);
 
     public ref SequenceAlphaCropMode_t AlphaCropMode
     {
@@ -44,7 +44,7 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
             return ref _Handle.AsRef<SequenceAlphaCropMode_t>(_AlphaCropModeOffset.Value);
         }
     }
-    private static readonly LazySchema _DecalParamsOffset = new(0xBC4C6EA9CDA4054);
+    internal static readonly LazySchema _DecalParamsOffset = new(0xBC4C6EA9CDA4054);
     private CTextureSheetDoc_SequenceDecalParamsImpl? _DecalParamsInstance;
 
     public CTextureSheetDoc_SequenceDecalParams DecalParams
@@ -56,7 +56,7 @@ internal partial class CTextureSheetDoc_SequenceImpl : SchemaClass, CTextureShee
             return instance;
         }
     }
-    private static readonly LazySchema _FramesOffset = new(0xBC4C6EAEA11EACF);
+    internal static readonly LazySchema _FramesOffset = new(0xBC4C6EAEA11EACF);
 
     public ref CUtlVector<CTextureSheetDoc_Frame> Frames
     {

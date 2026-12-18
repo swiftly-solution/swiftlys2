@@ -17,7 +17,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
 {
     public AI_FacingServices_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Npc_positionOffset = new(0x397C35ADFD95A752);
+    internal static readonly LazySchema _Npc_positionOffset = new(0x397C35ADFD95A752);
 
     public ref Vector Npc_position
     {
@@ -26,7 +26,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<Vector>(_Npc_positionOffset.Value);
         }
     }
-    private static readonly LazySchema _Facing_target_sourceOffset = new(0x397C35AD97C4210F);
+    internal static readonly LazySchema _Facing_target_sourceOffset = new(0x397C35AD97C4210F);
 
     public ref CGlobalSymbol Facing_target_source
     {
@@ -35,7 +35,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CGlobalSymbol>(_Facing_target_sourceOffset.Value);
         }
     }
-    private static readonly LazySchema _Facing_targetOffset = new(0x397C35ADC53AE599);
+    internal static readonly LazySchema _Facing_targetOffset = new(0x397C35ADC53AE599);
 
     public ref Vector Facing_target
     {
@@ -44,7 +44,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<Vector>(_Facing_targetOffset.Value);
         }
     }
-    private static readonly LazySchema _Schedule_facing_priorityOffset = new(0x397C35ADF0034084);
+    internal static readonly LazySchema _Schedule_facing_priorityOffset = new(0x397C35ADF0034084);
 
     public ref CGlobalSymbol Schedule_facing_priority
     {
@@ -53,7 +53,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CGlobalSymbol>(_Schedule_facing_priorityOffset.Value);
         }
     }
-    private static readonly LazySchema _Strafing_sourceOffset = new(0x397C35AD37EC77CF);
+    internal static readonly LazySchema _Strafing_sourceOffset = new(0x397C35AD37EC77CF);
 
     public ref CGlobalSymbol Strafing_source
     {
@@ -62,7 +62,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CGlobalSymbol>(_Strafing_sourceOffset.Value);
         }
     }
-    private static readonly LazySchema _Strafing_enabledOffset = new(0x397C35AD31C5187F);
+    internal static readonly LazySchema _Strafing_enabledOffset = new(0x397C35AD31C5187F);
 
     public ref bool Strafing_enabled
     {
@@ -71,7 +71,7 @@ internal partial class AI_FacingServices_DebugSnapshotData_tImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_Strafing_enabledOffset.Value);
         }
     }
-    private static readonly LazySchema _Movement_idOffset = new(0x397C35AD85B83220);
+    internal static readonly LazySchema _Movement_idOffset = new(0x397C35AD85B83220);
 
     public ref CGlobalSymbol Movement_id
     {

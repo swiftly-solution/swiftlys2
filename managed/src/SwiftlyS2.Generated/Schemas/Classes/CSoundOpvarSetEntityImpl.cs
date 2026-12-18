@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
 {
     public CSoundOpvarSetEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StackNameOffset = new(0xAF468F963B3E9CD4);
+    internal static readonly LazySchema _StackNameOffset = new(0xAF468F963B3E9CD4);
 
     public string StackName
     {
@@ -30,7 +30,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorNameOffset = new(0xAF468F96F6140996);
+    internal static readonly LazySchema _OperatorNameOffset = new(0xAF468F96F6140996);
 
     public string OperatorName
     {
@@ -43,7 +43,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             Schema.SetString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarNameOffset = new(0xAF468F962CAEFF3C);
+    internal static readonly LazySchema _OpvarNameOffset = new(0xAF468F962CAEFF3C);
 
     public string OpvarName
     {
@@ -56,7 +56,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             Schema.SetString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarTypeOffset = new(0xAF468F96752C1313);
+    internal static readonly LazySchema _OpvarTypeOffset = new(0xAF468F96752C1313);
 
     public ref int OpvarType
     {
@@ -65,7 +65,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             return ref _Handle.AsRef<int>(_OpvarTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarIndexOffset = new(0xAF468F962482CE01);
+    internal static readonly LazySchema _OpvarIndexOffset = new(0xAF468F962482CE01);
 
     public ref int OpvarIndex
     {
@@ -74,7 +74,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             return ref _Handle.AsRef<int>(_OpvarIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarValueOffset = new(0xAF468F96D0681AAE);
+    internal static readonly LazySchema _OpvarValueOffset = new(0xAF468F96D0681AAE);
 
     public ref float OpvarValue
     {
@@ -83,7 +83,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             return ref _Handle.AsRef<float>(_OpvarValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarValueStringOffset = new(0xAF468F96D2422B1D);
+    internal static readonly LazySchema _OpvarValueStringOffset = new(0xAF468F96D2422B1D);
 
     public string OpvarValueString
     {
@@ -96,7 +96,7 @@ internal partial class CSoundOpvarSetEntityImpl : CBaseEntityImpl, CSoundOpvarSe
             Schema.SetString(_Handle, _OpvarValueStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SetOnSpawnOffset = new(0xAF468F96749B637D);
+    internal static readonly LazySchema _SetOnSpawnOffset = new(0xAF468F96749B637D);
 
     public ref bool SetOnSpawn
     {

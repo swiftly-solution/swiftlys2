@@ -17,7 +17,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
 {
     public CItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnPlayerTouchOffset = new(0x20C89FC926AD34F8);
+    internal static readonly LazySchema _OnPlayerTouchOffset = new(0x20C89FC926AD34F8);
 
     public ref CEntityIOOutput OnPlayerTouch
     {
@@ -26,7 +26,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerPickupOffset = new(0x20C89FC9DE81BF25);
+    internal static readonly LazySchema _OnPlayerPickupOffset = new(0x20C89FC9DE81BF25);
 
     public ref CEntityIOOutput OnPlayerPickup
     {
@@ -35,7 +35,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerPickupOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivateWhenAtRestOffset = new(0x20C89FC982B8CCFF);
+    internal static readonly LazySchema _ActivateWhenAtRestOffset = new(0x20C89FC982B8CCFF);
 
     public ref bool ActivateWhenAtRest
     {
@@ -44,7 +44,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<bool>(_ActivateWhenAtRestOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCacheInteractionOffset = new(0x20C89FC9FB2A1C2A);
+    internal static readonly LazySchema _OnCacheInteractionOffset = new(0x20C89FC9FB2A1C2A);
 
     public ref CEntityIOOutput OnCacheInteraction
     {
@@ -53,7 +53,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCacheInteractionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnGlovePulledOffset = new(0x20C89FC928CF9923);
+    internal static readonly LazySchema _OnGlovePulledOffset = new(0x20C89FC928CF9923);
 
     public ref CEntityIOOutput OnGlovePulled
     {
@@ -62,7 +62,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<CEntityIOOutput>(_OnGlovePulledOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalSpawnOriginOffset = new(0x20C89FC9B6F410AF);
+    internal static readonly LazySchema _OriginalSpawnOriginOffset = new(0x20C89FC9B6F410AF);
 
     public ref Vector OriginalSpawnOrigin
     {
@@ -71,7 +71,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x20C89FC9F7A16BD1);
+    internal static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x20C89FC9F7A16BD1);
 
     public ref QAngle OriginalSpawnAngles
     {
@@ -80,7 +80,7 @@ internal partial class CItemImpl : CBaseAnimGraphImpl, CItem
             return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysStartAsleepOffset = new(0x20C89FC94BB7E9FD);
+    internal static readonly LazySchema _PhysStartAsleepOffset = new(0x20C89FC94BB7E9FD);
 
     public ref bool PhysStartAsleep
     {

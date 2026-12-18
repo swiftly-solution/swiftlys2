@@ -17,7 +17,7 @@ internal partial class CTriggerImpactImpl : CTriggerMultipleImpl, CTriggerImpact
 {
     public CTriggerImpactImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MagnitudeOffset = new(0x2A6A2B48ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x2A6A2B48ED0A1D8B);
 
     public ref float Magnitude
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerImpactImpl : CTriggerMultipleImpl, CTriggerImpact
             return ref _Handle.AsRef<float>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseOffset = new(0x2A6A2B48C0E47FDB);
+    internal static readonly LazySchema _NoiseOffset = new(0x2A6A2B48C0E47FDB);
 
     public ref float Noise
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerImpactImpl : CTriggerMultipleImpl, CTriggerImpact
             return ref _Handle.AsRef<float>(_NoiseOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewkickOffset = new(0x2A6A2B48C8BC3FC4);
+    internal static readonly LazySchema _ViewkickOffset = new(0x2A6A2B48C8BC3FC4);
 
     public ref float Viewkick
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerImpactImpl : CTriggerMultipleImpl, CTriggerImpact
             return ref _Handle.AsRef<float>(_ViewkickOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputForceOffset = new(0x2A6A2B488653AFA9);
+    internal static readonly LazySchema _OutputForceOffset = new(0x2A6A2B488653AFA9);
     private SchemaUntypedField? _OutputForceInstance;
 
     public SchemaUntypedField OutputForce

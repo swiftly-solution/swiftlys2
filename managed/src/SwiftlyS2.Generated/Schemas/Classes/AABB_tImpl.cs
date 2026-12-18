@@ -17,7 +17,7 @@ internal partial class AABB_tImpl : SchemaClass, AABB_t
 {
     public AABB_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinBoundsOffset = new(0xC0D32A84114799FE);
+    internal static readonly LazySchema _MinBoundsOffset = new(0xC0D32A84114799FE);
 
     public ref Vector MinBounds
     {
@@ -26,7 +26,7 @@ internal partial class AABB_tImpl : SchemaClass, AABB_t
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0xC0D32A84C0B4CE60);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0xC0D32A84C0B4CE60);
 
     public ref Vector MaxBounds
     {

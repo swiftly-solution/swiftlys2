@@ -17,7 +17,7 @@ internal partial class CResponseQueueImpl : SchemaClass, CResponseQueue
 {
     public CResponseQueueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpresserTargetsOffset = new(0xBA9C485870CCA05A);
+    internal static readonly LazySchema _ExpresserTargetsOffset = new(0xBA9C485870CCA05A);
 
     public ref CUtlVector<PointerTo<CAI_Expresser>> ExpresserTargets
     {

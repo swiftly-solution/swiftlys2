@@ -17,7 +17,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
 {
     public CBaseCombatCharacterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceServerRagdollOffset = new(0xB47DE3DEC0D0B742);
+    internal static readonly LazySchema _ForceServerRagdollOffset = new(0xB47DE3DEC0D0B742);
 
     public ref bool ForceServerRagdoll
     {
@@ -26,7 +26,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<bool>(_ForceServerRagdollOffset.Value);
         }
     }
-    private static readonly LazySchema _MyWearablesOffset = new(0xB47DE3DE000B8B43);
+    internal static readonly LazySchema _MyWearablesOffset = new(0xB47DE3DE000B8B43);
 
     public ref CUtlVector<CHandle<CEconWearable>> MyWearables
     {
@@ -35,7 +35,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<CUtlVector<CHandle<CEconWearable>>>(_MyWearablesOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpactEnergyScaleOffset = new(0xB47DE3DEC66BAC1B);
+    internal static readonly LazySchema _ImpactEnergyScaleOffset = new(0xB47DE3DEC66BAC1B);
 
     public ref float ImpactEnergyScale
     {
@@ -44,7 +44,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<float>(_ImpactEnergyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyStressDamageOffset = new(0xB47DE3DEC16FF452);
+    internal static readonly LazySchema _ApplyStressDamageOffset = new(0xB47DE3DEC16FF452);
 
     public ref bool ApplyStressDamage
     {
@@ -53,7 +53,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<bool>(_ApplyStressDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _DeathEventsDispatchedOffset = new(0xB47DE3DE8F5C8C9F);
+    internal static readonly LazySchema _DeathEventsDispatchedOffset = new(0xB47DE3DE8F5C8C9F);
 
     public ref bool DeathEventsDispatched
     {
@@ -62,7 +62,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<bool>(_DeathEventsDispatchedOffset.Value);
         }
     }
-    private static readonly LazySchema _RelationshipsOffset = new(0xB47DE3DEF4339A38);
+    internal static readonly LazySchema _RelationshipsOffset = new(0xB47DE3DEF4339A38);
 
     public ref CUtlVector<RelationshipOverride_t> Relationships
     {
@@ -71,7 +71,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<CUtlVector<RelationshipOverride_t>>(_RelationshipsOffset.Value);
         }
     }
-    private static readonly LazySchema _StrRelationshipsOffset = new(0xB47DE3DEF96E2AD7);
+    internal static readonly LazySchema _StrRelationshipsOffset = new(0xB47DE3DEF96E2AD7);
 
     public string StrRelationships
     {
@@ -84,7 +84,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             Schema.SetString(_Handle, _StrRelationshipsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HullOffset = new(0xB47DE3DE20B7E577);
+    internal static readonly LazySchema _HullOffset = new(0xB47DE3DE20B7E577);
 
     public ref Hull_t Hull
     {
@@ -93,7 +93,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<Hull_t>(_HullOffset.Value);
         }
     }
-    private static readonly LazySchema _NavHullIdxOffset = new(0xB47DE3DE90C08DF0);
+    internal static readonly LazySchema _NavHullIdxOffset = new(0xB47DE3DE90C08DF0);
 
     public ref uint NavHullIdx
     {
@@ -102,7 +102,7 @@ internal partial class CBaseCombatCharacterImpl : CBaseAnimGraphImpl, CBaseComba
             return ref _Handle.AsRef<uint>(_NavHullIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _MovementStatsOffset = new(0xB47DE3DE4CF2CCDB);
+    internal static readonly LazySchema _MovementStatsOffset = new(0xB47DE3DE4CF2CCDB);
     private CMovementStatsPropertyImpl? _MovementStatsInstance;
 
     public CMovementStatsProperty MovementStats

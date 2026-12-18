@@ -17,7 +17,7 @@ internal partial class CAnimScriptManagerImpl : SchemaClass, CAnimScriptManager
 {
     public CAnimScriptManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptInfoOffset = new(0x13962EC3119509F2);
+    internal static readonly LazySchema _ScriptInfoOffset = new(0x13962EC3119509F2);
 
     public ref CUtlVector<ScriptInfo_t> ScriptInfo
     {

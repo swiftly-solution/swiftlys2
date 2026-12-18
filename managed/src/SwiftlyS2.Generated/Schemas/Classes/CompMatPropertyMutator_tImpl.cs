@@ -17,7 +17,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
 {
     public CompMatPropertyMutator_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0xEB12CF7E6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xEB12CF7E6154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MutatorCommandTypeOffset = new(0xEB12CF7E628BEC12);
+    internal static readonly LazySchema _MutatorCommandTypeOffset = new(0xEB12CF7E628BEC12);
 
     public ref CompMatPropertyMutatorType_t MutatorCommandType
     {
@@ -35,7 +35,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<CompMatPropertyMutatorType_t>(_MutatorCommandTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrInitWith_ContainerOffset = new(0xEB12CF7EE0E4DD7E);
+    internal static readonly LazySchema _StrInitWith_ContainerOffset = new(0xEB12CF7EE0E4DD7E);
 
     public string StrInitWith_Container
     {
@@ -48,7 +48,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrInitWith_ContainerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyProperty_InputContainerSrcOffset = new(0xEB12CF7E97FFC2E4);
+    internal static readonly LazySchema _StrCopyProperty_InputContainerSrcOffset = new(0xEB12CF7E97FFC2E4);
 
     public string StrCopyProperty_InputContainerSrc
     {
@@ -61,7 +61,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerSrcOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyProperty_InputContainerPropertyOffset = new(0xEB12CF7EAF6A02BB);
+    internal static readonly LazySchema _StrCopyProperty_InputContainerPropertyOffset = new(0xEB12CF7EAF6A02BB);
 
     public string StrCopyProperty_InputContainerProperty
     {
@@ -74,7 +74,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyProperty_InputContainerPropertyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyProperty_TargetPropertyOffset = new(0xEB12CF7E50528D89);
+    internal static readonly LazySchema _StrCopyProperty_TargetPropertyOffset = new(0xEB12CF7E50528D89);
 
     public string StrCopyProperty_TargetProperty
     {
@@ -87,7 +87,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyProperty_TargetPropertyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrRandomRollInputVars_SeedInputVarOffset = new(0xEB12CF7E24701F53);
+    internal static readonly LazySchema _StrRandomRollInputVars_SeedInputVarOffset = new(0xEB12CF7E24701F53);
 
     public string StrRandomRollInputVars_SeedInputVar
     {
@@ -100,7 +100,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrRandomRollInputVars_SeedInputVarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RandomRollInputVars_InputVarsToRollOffset = new(0xEB12CF7E8F96A462);
+    internal static readonly LazySchema _RandomRollInputVars_InputVarsToRollOffset = new(0xEB12CF7E8F96A462);
 
     public ref CUtlVector<CUtlString> RandomRollInputVars_InputVarsToRoll
     {
@@ -109,7 +109,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_RandomRollInputVars_InputVarsToRollOffset.Value);
         }
     }
-    private static readonly LazySchema _StrCopyMatchingKeys_InputContainerSrcOffset = new(0xEB12CF7E758E1692);
+    internal static readonly LazySchema _StrCopyMatchingKeys_InputContainerSrcOffset = new(0xEB12CF7E758E1692);
 
     public string StrCopyMatchingKeys_InputContainerSrc
     {
@@ -122,7 +122,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyMatchingKeys_InputContainerSrcOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyKeysWithSuffix_InputContainerSrcOffset = new(0xEB12CF7ED1F25E0C);
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_InputContainerSrcOffset = new(0xEB12CF7ED1F25E0C);
 
     public string StrCopyKeysWithSuffix_InputContainerSrc
     {
@@ -135,7 +135,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_InputContainerSrcOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyKeysWithSuffix_FindSuffixOffset = new(0xEB12CF7E5C3A67DF);
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_FindSuffixOffset = new(0xEB12CF7E5C3A67DF);
 
     public string StrCopyKeysWithSuffix_FindSuffix
     {
@@ -148,7 +148,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_FindSuffixOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrCopyKeysWithSuffix_ReplaceSuffixOffset = new(0xEB12CF7EE5133506);
+    internal static readonly LazySchema _StrCopyKeysWithSuffix_ReplaceSuffixOffset = new(0xEB12CF7EE5133506);
 
     public string StrCopyKeysWithSuffix_ReplaceSuffix
     {
@@ -161,7 +161,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCopyKeysWithSuffix_ReplaceSuffixOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SetValue_ValueOffset = new(0xEB12CF7E28DF3C36);
+    internal static readonly LazySchema _SetValue_ValueOffset = new(0xEB12CF7E28DF3C36);
     private CompositeMaterialInputLooseVariable_tImpl? _SetValue_ValueInstance;
 
     public CompositeMaterialInputLooseVariable_t SetValue_Value
@@ -173,7 +173,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return instance;
         }
     }
-    private static readonly LazySchema _StrGenerateTexture_TargetParamOffset = new(0xEB12CF7E13621927);
+    internal static readonly LazySchema _StrGenerateTexture_TargetParamOffset = new(0xEB12CF7E13621927);
 
     public string StrGenerateTexture_TargetParam
     {
@@ -186,7 +186,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrGenerateTexture_TargetParamOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrGenerateTexture_InitialContainerOffset = new(0xEB12CF7EDF864C94);
+    internal static readonly LazySchema _StrGenerateTexture_InitialContainerOffset = new(0xEB12CF7EDF864C94);
 
     public string StrGenerateTexture_InitialContainer
     {
@@ -199,7 +199,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrGenerateTexture_InitialContainerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResolutionOffset = new(0xEB12CF7EC1FCE953);
+    internal static readonly LazySchema _ResolutionOffset = new(0xEB12CF7EC1FCE953);
 
     public ref int Resolution
     {
@@ -208,7 +208,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<int>(_ResolutionOffset.Value);
         }
     }
-    private static readonly LazySchema _IsScratchTargetOffset = new(0xEB12CF7EE1E462C8);
+    internal static readonly LazySchema _IsScratchTargetOffset = new(0xEB12CF7EE1E462C8);
 
     public ref bool IsScratchTarget
     {
@@ -217,7 +217,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<bool>(_IsScratchTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _StrCompressionFormatOffset = new(0xEB12CF7E548D5E59);
+    internal static readonly LazySchema _StrCompressionFormatOffset = new(0xEB12CF7E548D5E59);
 
     public string StrCompressionFormat
     {
@@ -230,7 +230,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrCompressionFormatOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SplatDebugInfoOffset = new(0xEB12CF7E722647BA);
+    internal static readonly LazySchema _SplatDebugInfoOffset = new(0xEB12CF7E722647BA);
 
     public ref bool SplatDebugInfo
     {
@@ -239,7 +239,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<bool>(_SplatDebugInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _CaptureInRenderDocOffset = new(0xEB12CF7E230CDE58);
+    internal static readonly LazySchema _CaptureInRenderDocOffset = new(0xEB12CF7E230CDE58);
 
     public ref bool CaptureInRenderDoc
     {
@@ -248,7 +248,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<bool>(_CaptureInRenderDocOffset.Value);
         }
     }
-    private static readonly LazySchema _TexGenInstructionsOffset = new(0xEB12CF7E72FC83A5);
+    internal static readonly LazySchema _TexGenInstructionsOffset = new(0xEB12CF7E72FC83A5);
 
     public ref CUtlVector<CompMatPropertyMutator_t> TexGenInstructions
     {
@@ -257,7 +257,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_TexGenInstructionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConditionalMutatorsOffset = new(0xEB12CF7E924F46D0);
+    internal static readonly LazySchema _ConditionalMutatorsOffset = new(0xEB12CF7E924F46D0);
 
     public ref CUtlVector<CompMatPropertyMutator_t> ConditionalMutators
     {
@@ -266,7 +266,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<CUtlVector<CompMatPropertyMutator_t>>(_ConditionalMutatorsOffset.Value);
         }
     }
-    private static readonly LazySchema _StrPopInputQueue_ContainerOffset = new(0xEB12CF7E185AB388);
+    internal static readonly LazySchema _StrPopInputQueue_ContainerOffset = new(0xEB12CF7E185AB388);
 
     public string StrPopInputQueue_Container
     {
@@ -279,7 +279,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrPopInputQueue_ContainerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrDrawText_InputContainerSrcOffset = new(0xEB12CF7E6BDEAC79);
+    internal static readonly LazySchema _StrDrawText_InputContainerSrcOffset = new(0xEB12CF7E6BDEAC79);
 
     public string StrDrawText_InputContainerSrc
     {
@@ -292,7 +292,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerSrcOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrDrawText_InputContainerPropertyOffset = new(0xEB12CF7E409D0898);
+    internal static readonly LazySchema _StrDrawText_InputContainerPropertyOffset = new(0xEB12CF7E409D0898);
 
     public string StrDrawText_InputContainerProperty
     {
@@ -305,7 +305,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrDrawText_InputContainerPropertyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DrawText_PositionOffset = new(0xEB12CF7E81ED9616);
+    internal static readonly LazySchema _DrawText_PositionOffset = new(0xEB12CF7E81ED9616);
 
     public ref Vector2D DrawText_Position
     {
@@ -314,7 +314,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<Vector2D>(_DrawText_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ColDrawText_ColorOffset = new(0xEB12CF7E685D5088);
+    internal static readonly LazySchema _ColDrawText_ColorOffset = new(0xEB12CF7E685D5088);
 
     public ref Color ColDrawText_Color
     {
@@ -323,7 +323,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             return ref _Handle.AsRef<Color>(_ColDrawText_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _StrDrawText_FontOffset = new(0xEB12CF7E2467A823);
+    internal static readonly LazySchema _StrDrawText_FontOffset = new(0xEB12CF7E2467A823);
 
     public string StrDrawText_Font
     {
@@ -336,7 +336,7 @@ internal partial class CompMatPropertyMutator_tImpl : SchemaClass, CompMatProper
             Schema.SetCUtlString(_Handle, _StrDrawText_FontOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConditionsOffset = new(0xEB12CF7ED6884117);
+    internal static readonly LazySchema _ConditionsOffset = new(0xEB12CF7ED6884117);
 
     public ref CUtlVector<CompMatMutatorCondition_t> Conditions
     {

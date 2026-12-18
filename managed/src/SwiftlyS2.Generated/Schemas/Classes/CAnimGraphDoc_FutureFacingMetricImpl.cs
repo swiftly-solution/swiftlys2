@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FutureFacingMetricImpl : CAnimGraphDoc_Moti
 {
     public CAnimGraphDoc_FutureFacingMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0x7E1E800700DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x7E1E800700DC4A68);
 
     public ref float Distance
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_FutureFacingMetricImpl : CAnimGraphDoc_Moti
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOffset = new(0x7E1E8007C957229E);
+    internal static readonly LazySchema _TimeOffset = new(0x7E1E8007C957229E);
 
     public ref float Time
     {

@@ -17,7 +17,7 @@ internal partial class CAnimationGraphVisualizerPrimitiveBaseImpl : SchemaClass,
 {
     public CAnimationGraphVisualizerPrimitiveBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x5204B0848ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x5204B0848ED6D5CD);
 
     public ref CAnimationGraphVisualizerPrimitiveType Type
     {
@@ -26,19 +26,19 @@ internal partial class CAnimationGraphVisualizerPrimitiveBaseImpl : SchemaClass,
             return ref _Handle.AsRef<CAnimationGraphVisualizerPrimitiveType>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OwningAnimNodePathsOffset = new(0x5204B08461A2E55C);
+    internal static readonly LazySchema _OwningAnimNodePathsOffset = new(0x5204B08461A2E55C);
     private SchemaClassFixedArray<AnimNodeID>? _OwningAnimNodePathsInstance;
 
     public ISchemaClassFixedArray<AnimNodeID> OwningAnimNodePaths
     {
         get
         {
-            var instance = _OwningAnimNodePathsInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 0x5204B08461A2E55C, 11, 4, 4);
+            var instance = _OwningAnimNodePathsInstance ??= new SchemaClassFixedArray<AnimNodeID>(0, 11, 4, 4);
             instance.DangerousSetHandle(_Handle + _OwningAnimNodePathsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _OwningAnimNodePathCountOffset = new(0x5204B0844241A972);
+    internal static readonly LazySchema _OwningAnimNodePathCountOffset = new(0x5204B0844241A972);
 
     public ref int OwningAnimNodePathCount
     {

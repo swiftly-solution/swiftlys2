@@ -17,7 +17,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
 {
     public C_OP_ControlpointLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0x53983694B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x53983694B731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPoint1Offset = new(0x5398369449D73687);
+    internal static readonly LazySchema _ControlPoint1Offset = new(0x5398369449D73687);
 
     public ref int ControlPoint1
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<int>(_ControlPoint1Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPoint2Offset = new(0x539836944AD7381A);
+    internal static readonly LazySchema _ControlPoint2Offset = new(0x539836944AD7381A);
 
     public ref int ControlPoint2
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<int>(_ControlPoint2Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPoint3Offset = new(0x539836944BD739AD);
+    internal static readonly LazySchema _ControlPoint3Offset = new(0x539836944BD739AD);
 
     public ref int ControlPoint3
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<int>(_ControlPoint3Offset.Value);
         }
     }
-    private static readonly LazySchema _ControlPoint4Offset = new(0x5398369444D72EA8);
+    internal static readonly LazySchema _ControlPoint4Offset = new(0x5398369444D72EA8);
 
     public ref int ControlPoint4
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<int>(_ControlPoint4Offset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset1Offset = new(0x53983694EC8B6090);
+    internal static readonly LazySchema _CPOffset1Offset = new(0x53983694EC8B6090);
 
     public ref Vector CPOffset1
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Vector>(_CPOffset1Offset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset2Offset = new(0x53983694EF8B6549);
+    internal static readonly LazySchema _CPOffset2Offset = new(0x53983694EF8B6549);
 
     public ref Vector CPOffset2
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Vector>(_CPOffset2Offset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset3Offset = new(0x53983694EE8B63B6);
+    internal static readonly LazySchema _CPOffset3Offset = new(0x53983694EE8B63B6);
 
     public ref Vector CPOffset3
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Vector>(_CPOffset3Offset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset4Offset = new(0x53983694F18B686F);
+    internal static readonly LazySchema _CPOffset4Offset = new(0x53983694F18B686F);
 
     public ref Vector CPOffset4
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Vector>(_CPOffset4Offset.Value);
         }
     }
-    private static readonly LazySchema _LightFiftyDist1Offset = new(0x539836942E21760A);
+    internal static readonly LazySchema _LightFiftyDist1Offset = new(0x539836942E21760A);
 
     public ref float LightFiftyDist1
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightFiftyDist1Offset.Value);
         }
     }
-    private static readonly LazySchema _LightZeroDist1Offset = new(0x53983694F929281C);
+    internal static readonly LazySchema _LightZeroDist1Offset = new(0x53983694F929281C);
 
     public ref float LightZeroDist1
     {
@@ -116,7 +116,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightZeroDist1Offset.Value);
         }
     }
-    private static readonly LazySchema _LightFiftyDist2Offset = new(0x539836942D217477);
+    internal static readonly LazySchema _LightFiftyDist2Offset = new(0x539836942D217477);
 
     public ref float LightFiftyDist2
     {
@@ -125,7 +125,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightFiftyDist2Offset.Value);
         }
     }
-    private static readonly LazySchema _LightZeroDist2Offset = new(0x53983694FC292CD5);
+    internal static readonly LazySchema _LightZeroDist2Offset = new(0x53983694FC292CD5);
 
     public ref float LightZeroDist2
     {
@@ -134,7 +134,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightZeroDist2Offset.Value);
         }
     }
-    private static readonly LazySchema _LightFiftyDist3Offset = new(0x539836942C2172E4);
+    internal static readonly LazySchema _LightFiftyDist3Offset = new(0x539836942C2172E4);
 
     public ref float LightFiftyDist3
     {
@@ -143,7 +143,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightFiftyDist3Offset.Value);
         }
     }
-    private static readonly LazySchema _LightZeroDist3Offset = new(0x53983694FB292B42);
+    internal static readonly LazySchema _LightZeroDist3Offset = new(0x53983694FB292B42);
 
     public ref float LightZeroDist3
     {
@@ -152,7 +152,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightZeroDist3Offset.Value);
         }
     }
-    private static readonly LazySchema _LightFiftyDist4Offset = new(0x539836942B217151);
+    internal static readonly LazySchema _LightFiftyDist4Offset = new(0x539836942B217151);
 
     public ref float LightFiftyDist4
     {
@@ -161,7 +161,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightFiftyDist4Offset.Value);
         }
     }
-    private static readonly LazySchema _LightZeroDist4Offset = new(0x53983694F6292363);
+    internal static readonly LazySchema _LightZeroDist4Offset = new(0x53983694F6292363);
 
     public ref float LightZeroDist4
     {
@@ -170,7 +170,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<float>(_LightZeroDist4Offset.Value);
         }
     }
-    private static readonly LazySchema _LightColor1Offset = new(0x5398369417353AFD);
+    internal static readonly LazySchema _LightColor1Offset = new(0x5398369417353AFD);
 
     public ref Color LightColor1
     {
@@ -179,7 +179,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Color>(_LightColor1Offset.Value);
         }
     }
-    private static readonly LazySchema _LightColor2Offset = new(0x5398369414353644);
+    internal static readonly LazySchema _LightColor2Offset = new(0x5398369414353644);
 
     public ref Color LightColor2
     {
@@ -188,7 +188,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Color>(_LightColor2Offset.Value);
         }
     }
-    private static readonly LazySchema _LightColor3Offset = new(0x53983694153537D7);
+    internal static readonly LazySchema _LightColor3Offset = new(0x53983694153537D7);
 
     public ref Color LightColor3
     {
@@ -197,7 +197,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Color>(_LightColor3Offset.Value);
         }
     }
-    private static readonly LazySchema _LightColor4Offset = new(0x539836941235331E);
+    internal static readonly LazySchema _LightColor4Offset = new(0x539836941235331E);
 
     public ref Color LightColor4
     {
@@ -206,7 +206,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<Color>(_LightColor4Offset.Value);
         }
     }
-    private static readonly LazySchema _LightType1Offset = new(0x53983694DE9E9CD2);
+    internal static readonly LazySchema _LightType1Offset = new(0x53983694DE9E9CD2);
 
     public ref bool LightType1
     {
@@ -215,7 +215,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightType1Offset.Value);
         }
     }
-    private static readonly LazySchema _LightType2Offset = new(0x53983694DD9E9B3F);
+    internal static readonly LazySchema _LightType2Offset = new(0x53983694DD9E9B3F);
 
     public ref bool LightType2
     {
@@ -224,7 +224,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightType2Offset.Value);
         }
     }
-    private static readonly LazySchema _LightType3Offset = new(0x53983694DC9E99AC);
+    internal static readonly LazySchema _LightType3Offset = new(0x53983694DC9E99AC);
 
     public ref bool LightType3
     {
@@ -233,7 +233,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightType3Offset.Value);
         }
     }
-    private static readonly LazySchema _LightType4Offset = new(0x53983694DB9E9819);
+    internal static readonly LazySchema _LightType4Offset = new(0x53983694DB9E9819);
 
     public ref bool LightType4
     {
@@ -242,7 +242,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightType4Offset.Value);
         }
     }
-    private static readonly LazySchema _LightDynamic1Offset = new(0x53983694B9DD5AAF);
+    internal static readonly LazySchema _LightDynamic1Offset = new(0x53983694B9DD5AAF);
 
     public ref bool LightDynamic1
     {
@@ -251,7 +251,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightDynamic1Offset.Value);
         }
     }
-    private static readonly LazySchema _LightDynamic2Offset = new(0x53983694BADD5C42);
+    internal static readonly LazySchema _LightDynamic2Offset = new(0x53983694BADD5C42);
 
     public ref bool LightDynamic2
     {
@@ -260,7 +260,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightDynamic2Offset.Value);
         }
     }
-    private static readonly LazySchema _LightDynamic3Offset = new(0x53983694BBDD5DD5);
+    internal static readonly LazySchema _LightDynamic3Offset = new(0x53983694BBDD5DD5);
 
     public ref bool LightDynamic3
     {
@@ -269,7 +269,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightDynamic3Offset.Value);
         }
     }
-    private static readonly LazySchema _LightDynamic4Offset = new(0x53983694B4DD52D0);
+    internal static readonly LazySchema _LightDynamic4Offset = new(0x53983694B4DD52D0);
 
     public ref bool LightDynamic4
     {
@@ -278,7 +278,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_LightDynamic4Offset.Value);
         }
     }
-    private static readonly LazySchema _UseNormalOffset = new(0x539836949FA2D197);
+    internal static readonly LazySchema _UseNormalOffset = new(0x539836949FA2D197);
 
     public ref bool UseNormal
     {
@@ -287,7 +287,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_UseNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHLambertOffset = new(0x53983694916889E9);
+    internal static readonly LazySchema _UseHLambertOffset = new(0x53983694916889E9);
 
     public ref bool UseHLambert
     {
@@ -296,7 +296,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_UseHLambertOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampLowerRangeOffset = new(0x539836940F690326);
+    internal static readonly LazySchema _ClampLowerRangeOffset = new(0x539836940F690326);
 
     public ref bool ClampLowerRange
     {
@@ -305,7 +305,7 @@ internal partial class C_OP_ControlpointLightImpl : CParticleFunctionOperatorImp
             return ref _Handle.AsRef<bool>(_ClampLowerRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampUpperRangeOffset = new(0x53983694815873B5);
+    internal static readonly LazySchema _ClampUpperRangeOffset = new(0x53983694815873B5);
 
     public ref bool ClampUpperRange
     {

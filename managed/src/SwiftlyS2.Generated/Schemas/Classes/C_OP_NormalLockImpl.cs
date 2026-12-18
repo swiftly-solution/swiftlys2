@@ -17,7 +17,7 @@ internal partial class C_OP_NormalLockImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_NormalLockImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x8C7847AD3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x8C7847AD3F31A6BD);
 
     public ref int ControlPointNumber
     {

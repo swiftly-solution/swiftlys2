@@ -17,7 +17,7 @@ internal partial class CTriggerRemoveImpl : CBaseTriggerImpl, CTriggerRemove
 {
     public CTriggerRemoveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnRemoveOffset = new(0x97A9D4D67DC268F8);
+    internal static readonly LazySchema _OnRemoveOffset = new(0x97A9D4D67DC268F8);
 
     public ref CEntityIOOutput OnRemove
     {

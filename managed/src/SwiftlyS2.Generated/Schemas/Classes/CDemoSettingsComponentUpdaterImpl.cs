@@ -17,7 +17,7 @@ internal partial class CDemoSettingsComponentUpdaterImpl : CAnimComponentUpdater
 {
     public CDemoSettingsComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SettingsOffset = new(0xD4FC646CB3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0xD4FC646CB3DE33A8);
     private CAnimDemoCaptureSettingsImpl? _SettingsInstance;
 
     public CAnimDemoCaptureSettings Settings

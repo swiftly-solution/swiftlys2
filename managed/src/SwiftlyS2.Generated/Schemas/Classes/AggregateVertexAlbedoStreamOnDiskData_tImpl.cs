@@ -17,7 +17,7 @@ internal partial class AggregateVertexAlbedoStreamOnDiskData_tImpl : SchemaClass
 {
     public AggregateVertexAlbedoStreamOnDiskData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BufferDataOffset = new(0x2C9A1CB4ED884C43);
+    internal static readonly LazySchema _BufferDataOffset = new(0x2C9A1CB4ED884C43);
 
     public ref CUtlBinaryBlock BufferData
     {

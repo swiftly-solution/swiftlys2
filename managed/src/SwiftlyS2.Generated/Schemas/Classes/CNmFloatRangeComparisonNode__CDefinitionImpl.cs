@@ -17,7 +17,7 @@ internal partial class CNmFloatRangeComparisonNode__CDefinitionImpl : CNmBoolVal
 {
     public CNmFloatRangeComparisonNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RangeOffset = new(0x6F364CB3D639CF2);
+    internal static readonly LazySchema _RangeOffset = new(0x6F364CB3D639CF2);
     private SchemaUntypedField? _RangeInstance;
 
     public SchemaUntypedField Range
@@ -29,7 +29,7 @@ internal partial class CNmFloatRangeComparisonNode__CDefinitionImpl : CNmBoolVal
             return instance;
         }
     }
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x6F364CB95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x6F364CB95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -38,7 +38,7 @@ internal partial class CNmFloatRangeComparisonNode__CDefinitionImpl : CNmBoolVal
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsInclusiveCheckOffset = new(0x6F364CBA95FA7C3);
+    internal static readonly LazySchema _IsInclusiveCheckOffset = new(0x6F364CBA95FA7C3);
 
     public ref bool IsInclusiveCheck
     {

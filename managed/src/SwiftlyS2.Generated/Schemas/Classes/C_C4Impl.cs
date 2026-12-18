@@ -17,7 +17,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
 {
     public C_C4Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActiveLightParticleIndexOffset = new(0x75DDC15816B10CD1);
+    internal static readonly LazySchema _ActiveLightParticleIndexOffset = new(0x75DDC15816B10CD1);
     private ParticleIndex_tImpl? _ActiveLightParticleIndexInstance;
 
     public ParticleIndex_t ActiveLightParticleIndex
@@ -29,7 +29,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return instance;
         }
     }
-    private static readonly LazySchema _ActiveLightEffectOffset = new(0x75DDC158D912D523);
+    internal static readonly LazySchema _ActiveLightEffectOffset = new(0x75DDC158D912D523);
 
     public ref C4LightEffect_t ActiveLightEffect
     {
@@ -38,7 +38,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return ref _Handle.AsRef<C4LightEffect_t>(_ActiveLightEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _StartedArmingOffset = new(0x75DDC158BE331CA8);
+    internal static readonly LazySchema _StartedArmingOffset = new(0x75DDC158BE331CA8);
 
     public ref bool StartedArming
     {
@@ -47,7 +47,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return ref _Handle.AsRef<bool>(_StartedArmingOffset.Value);
         }
     }
-    private static readonly LazySchema _ArmedTimeOffset = new(0x75DDC1584C4C86C9);
+    internal static readonly LazySchema _ArmedTimeOffset = new(0x75DDC1584C4C86C9);
     private GameTime_tImpl? _ArmedTimeInstance;
 
     public GameTime_t ArmedTime
@@ -59,7 +59,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return instance;
         }
     }
-    private static readonly LazySchema _BombPlacedAnimationOffset = new(0x75DDC1582F5F9F2A);
+    internal static readonly LazySchema _BombPlacedAnimationOffset = new(0x75DDC1582F5F9F2A);
 
     public ref bool BombPlacedAnimation
     {
@@ -68,7 +68,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return ref _Handle.AsRef<bool>(_BombPlacedAnimationOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPlantingViaUseOffset = new(0x75DDC15866506CF1);
+    internal static readonly LazySchema _IsPlantingViaUseOffset = new(0x75DDC15866506CF1);
 
     public ref bool IsPlantingViaUse
     {
@@ -77,7 +77,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return ref _Handle.AsRef<bool>(_IsPlantingViaUseOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0x75DDC158032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0x75DDC158032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -89,7 +89,7 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return instance;
         }
     }
-    private static readonly LazySchema _SpotRulesOffset = new(0x75DDC158776CCE44);
+    internal static readonly LazySchema _SpotRulesOffset = new(0x75DDC158776CCE44);
 
     public ref int SpotRules
     {
@@ -98,19 +98,19 @@ internal partial class C_C4Impl : C_CSWeaponBaseImpl, C_C4
             return ref _Handle.AsRef<int>(_SpotRulesOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayedArmingBeepsOffset = new(0x75DDC15825D5D369);
+    internal static readonly LazySchema _PlayedArmingBeepsOffset = new(0x75DDC15825D5D369);
     private SchemaFixedArray<bool>? _PlayedArmingBeepsInstance;
 
     public ISchemaFixedArray<bool> PlayedArmingBeeps
     {
         get
         {
-            var instance = _PlayedArmingBeepsInstance ??= new SchemaFixedArray<bool>(0, 0x75DDC15825D5D369, 7, 1, 1);
+            var instance = _PlayedArmingBeepsInstance ??= new SchemaFixedArray<bool>(0, 7, 1, 1);
             instance.DangerousSetHandle(_Handle + _PlayedArmingBeepsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BombPlantedOffset = new(0x75DDC1583C00B55F);
+    internal static readonly LazySchema _BombPlantedOffset = new(0x75DDC1583C00B55F);
 
     public ref bool BombPlanted
     {

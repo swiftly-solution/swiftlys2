@@ -17,7 +17,7 @@ internal partial class CFuncPlatImpl : CBasePlatTrainImpl, CFuncPlat
 {
     public CFuncPlatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedOffset = new(0x57400D65C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x57400D65C631B7EA);
 
     public ref float Speed
     {
@@ -26,7 +26,7 @@ internal partial class CFuncPlatImpl : CBasePlatTrainImpl, CFuncPlat
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseOffset = new(0x57400D651F22B8CC);
+    internal static readonly LazySchema _NoiseOffset = new(0x57400D651F22B8CC);
 
     public string Noise
     {

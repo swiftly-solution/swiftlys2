@@ -17,7 +17,7 @@ internal partial class CSpotlightEndImpl : CBaseModelEntityImpl, CSpotlightEnd
 {
     public CSpotlightEndImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightScaleOffset = new(0x49085AA3E5A1295D);
+    internal static readonly LazySchema _LightScaleOffset = new(0x49085AA3E5A1295D);
 
     public ref float LightScale
     {
@@ -26,7 +26,7 @@ internal partial class CSpotlightEndImpl : CBaseModelEntityImpl, CSpotlightEnd
             return ref _Handle.AsRef<float>(_LightScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x49085AA37C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0x49085AA37C5B0533);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CSpotlightEndImpl : CBaseModelEntityImpl, CSpotlightEnd
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotlightDirOffset = new(0x49085AA3EE68984A);
+    internal static readonly LazySchema _SpotlightDirOffset = new(0x49085AA3EE68984A);
 
     public ref Vector SpotlightDir
     {
@@ -44,7 +44,7 @@ internal partial class CSpotlightEndImpl : CBaseModelEntityImpl, CSpotlightEnd
             return ref _Handle.AsRef<Vector>(_SpotlightDirOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotlightOrgOffset = new(0x49085AA34C84B367);
+    internal static readonly LazySchema _SpotlightOrgOffset = new(0x49085AA34C84B367);
 
     public ref Vector SpotlightOrg
     {

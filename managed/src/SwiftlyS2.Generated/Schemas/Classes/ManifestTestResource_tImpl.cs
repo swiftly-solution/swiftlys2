@@ -17,7 +17,7 @@ internal partial class ManifestTestResource_tImpl : SchemaClass, ManifestTestRes
 {
     public ManifestTestResource_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xFF18C79F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFF18C79F4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class ManifestTestResource_tImpl : SchemaClass, ManifestTestRes
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChildOffset = new(0xFF18C79F2827B07D);
+    internal static readonly LazySchema _ChildOffset = new(0xFF18C79F2827B07D);
 
     public ref CStrongHandle<InfoForResourceTypeManifestTestResource_t> Child
     {

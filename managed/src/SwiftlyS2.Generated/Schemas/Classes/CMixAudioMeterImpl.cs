@@ -17,7 +17,7 @@ internal partial class CMixAudioMeterImpl : CMixPropertyBaseImpl, CMixAudioMeter
 {
     public CMixAudioMeterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LeftLevelOffset = new(0xADC05E4FD25C4CD4);
+    internal static readonly LazySchema _LeftLevelOffset = new(0xADC05E4FD25C4CD4);
 
     public ref float LeftLevel
     {
@@ -26,7 +26,7 @@ internal partial class CMixAudioMeterImpl : CMixPropertyBaseImpl, CMixAudioMeter
             return ref _Handle.AsRef<float>(_LeftLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftPeakOffset = new(0xADC05E4FA68B9225);
+    internal static readonly LazySchema _LeftPeakOffset = new(0xADC05E4FA68B9225);
 
     public ref float LeftPeak
     {
@@ -35,7 +35,7 @@ internal partial class CMixAudioMeterImpl : CMixPropertyBaseImpl, CMixAudioMeter
             return ref _Handle.AsRef<float>(_LeftPeakOffset.Value);
         }
     }
-    private static readonly LazySchema _RightLevelOffset = new(0xADC05E4FA477A0DB);
+    internal static readonly LazySchema _RightLevelOffset = new(0xADC05E4FA477A0DB);
 
     public ref float RightLevel
     {
@@ -44,7 +44,7 @@ internal partial class CMixAudioMeterImpl : CMixPropertyBaseImpl, CMixAudioMeter
             return ref _Handle.AsRef<float>(_RightLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _RightPeakOffset = new(0xADC05E4FFC7F26C4);
+    internal static readonly LazySchema _RightPeakOffset = new(0xADC05E4FFC7F26C4);
 
     public ref float RightPeak
     {

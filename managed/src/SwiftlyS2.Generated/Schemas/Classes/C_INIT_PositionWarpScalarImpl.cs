@@ -17,7 +17,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
 {
     public C_INIT_PositionWarpScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WarpMinOffset = new(0x36E409431B8A7F09);
+    internal static readonly LazySchema _WarpMinOffset = new(0x36E409431B8A7F09);
 
     public ref Vector WarpMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<Vector>(_WarpMinOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpMaxOffset = new(0x36E409430D76E147);
+    internal static readonly LazySchema _WarpMaxOffset = new(0x36E409430D76E147);
 
     public ref Vector WarpMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<Vector>(_WarpMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueOffset = new(0x36E4094334445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x36E4094334445438);
     private CPerParticleFloatInputImpl? _InputValueInstance;
 
     public CPerParticleFloatInput InputValue
@@ -47,7 +47,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0x36E4094346CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0x36E4094346CED122);
 
     public ref float PrevPosScale
     {
@@ -56,7 +56,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointNumberOffset = new(0x36E409439A649261);
+    internal static readonly LazySchema _ScaleControlPointNumberOffset = new(0x36E409439A649261);
 
     public ref int ScaleControlPointNumber
     {
@@ -65,7 +65,7 @@ internal partial class C_INIT_PositionWarpScalarImpl : CParticleFunctionInitiali
             return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x36E409433F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x36E409433F31A6BD);
 
     public ref int ControlPointNumber
     {

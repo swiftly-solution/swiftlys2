@@ -17,7 +17,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
 {
     public CLogicAutoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnMapSpawnOffset = new(0x1FA33DC758EC03E5);
+    internal static readonly LazySchema _OnMapSpawnOffset = new(0x1FA33DC758EC03E5);
 
     public ref CEntityIOOutput OnMapSpawn
     {
@@ -26,7 +26,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMapSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDemoMapSpawnOffset = new(0x1FA33DC7798F0A72);
+    internal static readonly LazySchema _OnDemoMapSpawnOffset = new(0x1FA33DC7798F0A72);
 
     public ref CEntityIOOutput OnDemoMapSpawn
     {
@@ -35,7 +35,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnDemoMapSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _OnNewGameOffset = new(0x1FA33DC7F77845A4);
+    internal static readonly LazySchema _OnNewGameOffset = new(0x1FA33DC7F77845A4);
 
     public ref CEntityIOOutput OnNewGame
     {
@@ -44,7 +44,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnNewGameOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLoadGameOffset = new(0x1FA33DC748F2D9A6);
+    internal static readonly LazySchema _OnLoadGameOffset = new(0x1FA33DC748F2D9A6);
 
     public ref CEntityIOOutput OnLoadGame
     {
@@ -53,7 +53,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLoadGameOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMapTransitionOffset = new(0x1FA33DC7EEE1CA9D);
+    internal static readonly LazySchema _OnMapTransitionOffset = new(0x1FA33DC7EEE1CA9D);
 
     public ref CEntityIOOutput OnMapTransition
     {
@@ -62,7 +62,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMapTransitionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBackgroundMapOffset = new(0x1FA33DC7FD54329A);
+    internal static readonly LazySchema _OnBackgroundMapOffset = new(0x1FA33DC7FD54329A);
 
     public ref CEntityIOOutput OnBackgroundMap
     {
@@ -71,7 +71,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBackgroundMapOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMultiNewMapOffset = new(0x1FA33DC74D5DCA0D);
+    internal static readonly LazySchema _OnMultiNewMapOffset = new(0x1FA33DC74D5DCA0D);
 
     public ref CEntityIOOutput OnMultiNewMap
     {
@@ -80,7 +80,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewMapOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMultiNewRoundOffset = new(0x1FA33DC70D4B293F);
+    internal static readonly LazySchema _OnMultiNewRoundOffset = new(0x1FA33DC70D4B293F);
 
     public ref CEntityIOOutput OnMultiNewRound
     {
@@ -89,7 +89,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMultiNewRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _OnVREnabledOffset = new(0x1FA33DC79A1AB4C1);
+    internal static readonly LazySchema _OnVREnabledOffset = new(0x1FA33DC79A1AB4C1);
 
     public ref CEntityIOOutput OnVREnabled
     {
@@ -98,7 +98,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnVREnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _OnVRNotEnabledOffset = new(0x1FA33DC745E8A1DA);
+    internal static readonly LazySchema _OnVRNotEnabledOffset = new(0x1FA33DC745E8A1DA);
 
     public ref CEntityIOOutput OnVRNotEnabled
     {
@@ -107,7 +107,7 @@ internal partial class CLogicAutoImpl : CBaseEntityImpl, CLogicAuto
             return ref _Handle.AsRef<CEntityIOOutput>(_OnVRNotEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _GlobalstateOffset = new(0x1FA33DC777A86653);
+    internal static readonly LazySchema _GlobalstateOffset = new(0x1FA33DC777A86653);
 
     public string Globalstate
     {

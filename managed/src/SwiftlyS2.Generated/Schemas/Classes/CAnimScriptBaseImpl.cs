@@ -17,7 +17,7 @@ internal partial class CAnimScriptBaseImpl : SchemaClass, CAnimScriptBase
 {
     public CAnimScriptBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsValidOffset = new(0x621CEA890E4A2BC1);
+    internal static readonly LazySchema _IsValidOffset = new(0x621CEA890E4A2BC1);
 
     public ref bool IsValid
     {

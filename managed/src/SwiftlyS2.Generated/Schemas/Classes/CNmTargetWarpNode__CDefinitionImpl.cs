@@ -17,7 +17,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
 {
     public CNmTargetWarpNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0xEA16BCF061EC8947);
+    internal static readonly LazySchema _ClipReferenceNodeIdxOffset = new(0xEA16BCF061EC8947);
 
     public ref short ClipReferenceNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_ClipReferenceNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetValueNodeIdxOffset = new(0xEA16BCF0A040C7E8);
+    internal static readonly LazySchema _TargetValueNodeIdxOffset = new(0xEA16BCF0A040C7E8);
 
     public ref short TargetValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_TargetValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingModeOffset = new(0xEA16BCF0DDB31BE3);
+    internal static readonly LazySchema _SamplingModeOffset = new(0xEA16BCF0DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {
@@ -44,7 +44,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpdateRuleOffset = new(0xEA16BCF03E2C706F);
+    internal static readonly LazySchema _TargetUpdateRuleOffset = new(0xEA16BCF03E2C706F);
 
     public ref CNmTargetWarpNode__TargetUpdateRule_t TargetUpdateRule
     {
@@ -53,7 +53,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<CNmTargetWarpNode__TargetUpdateRule_t>(_TargetUpdateRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignWithTargetAtLastWarpEventOffset = new(0xEA16BCF06D2BBBD0);
+    internal static readonly LazySchema _AlignWithTargetAtLastWarpEventOffset = new(0xEA16BCF06D2BBBD0);
 
     public ref bool AlignWithTargetAtLastWarpEvent
     {
@@ -62,7 +62,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<bool>(_AlignWithTargetAtLastWarpEventOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingPositionErrorThresholdSqOffset = new(0xEA16BCF0C538C7A0);
+    internal static readonly LazySchema _SamplingPositionErrorThresholdSqOffset = new(0xEA16BCF0C538C7A0);
 
     public ref float SamplingPositionErrorThresholdSq
     {
@@ -71,7 +71,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_SamplingPositionErrorThresholdSqOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTangentLengthOffset = new(0xEA16BCF046EAA410);
+    internal static readonly LazySchema _MaxTangentLengthOffset = new(0xEA16BCF046EAA410);
 
     public ref float MaxTangentLength
     {
@@ -80,7 +80,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_MaxTangentLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpFallbackDistanceThresholdOffset = new(0xEA16BCF0BBC41F32);
+    internal static readonly LazySchema _LerpFallbackDistanceThresholdOffset = new(0xEA16BCF0BBC41F32);
 
     public ref float LerpFallbackDistanceThreshold
     {
@@ -89,7 +89,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_LerpFallbackDistanceThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpdateDistanceThresholdOffset = new(0xEA16BCF074F10F17);
+    internal static readonly LazySchema _TargetUpdateDistanceThresholdOffset = new(0xEA16BCF074F10F17);
 
     public ref float TargetUpdateDistanceThreshold
     {
@@ -98,7 +98,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_TargetUpdateDistanceThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpdateAngleThresholdRadiansOffset = new(0xEA16BCF09A1C1D31);
+    internal static readonly LazySchema _TargetUpdateAngleThresholdRadiansOffset = new(0xEA16BCF09A1C1D31);
 
     public ref float TargetUpdateAngleThresholdRadians
     {
@@ -107,7 +107,7 @@ internal partial class CNmTargetWarpNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_TargetUpdateAngleThresholdRadiansOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignmentBoneIDOffset = new(0xEA16BCF0491318B5);
+    internal static readonly LazySchema _AlignmentBoneIDOffset = new(0xEA16BCF0491318B5);
 
     public ref CGlobalSymbol AlignmentBoneID
     {

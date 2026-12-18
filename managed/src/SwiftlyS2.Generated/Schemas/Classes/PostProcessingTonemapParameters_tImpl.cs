@@ -17,7 +17,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
 {
     public PostProcessingTonemapParameters_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExposureBiasOffset = new(0x62C7E951BBF57613);
+    internal static readonly LazySchema _ExposureBiasOffset = new(0x62C7E951BBF57613);
 
     public ref float ExposureBias
     {
@@ -26,7 +26,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ExposureBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _ShoulderStrengthOffset = new(0x62C7E951F177A3EE);
+    internal static readonly LazySchema _ShoulderStrengthOffset = new(0x62C7E951F177A3EE);
 
     public ref float ShoulderStrength
     {
@@ -35,7 +35,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ShoulderStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearStrengthOffset = new(0x62C7E95172E93F83);
+    internal static readonly LazySchema _LinearStrengthOffset = new(0x62C7E95172E93F83);
 
     public ref float LinearStrength
     {
@@ -44,7 +44,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_LinearStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearAngleOffset = new(0x62C7E951C16B14B1);
+    internal static readonly LazySchema _LinearAngleOffset = new(0x62C7E951C16B14B1);
 
     public ref float LinearAngle
     {
@@ -53,7 +53,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_LinearAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ToeStrengthOffset = new(0x62C7E95168B1B908);
+    internal static readonly LazySchema _ToeStrengthOffset = new(0x62C7E95168B1B908);
 
     public ref float ToeStrength
     {
@@ -62,7 +62,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ToeStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ToeNumOffset = new(0x62C7E951DCB0097B);
+    internal static readonly LazySchema _ToeNumOffset = new(0x62C7E951DCB0097B);
 
     public ref float ToeNum
     {
@@ -71,7 +71,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ToeNumOffset.Value);
         }
     }
-    private static readonly LazySchema _ToeDenomOffset = new(0x62C7E951FFD477EC);
+    internal static readonly LazySchema _ToeDenomOffset = new(0x62C7E951FFD477EC);
 
     public ref float ToeDenom
     {
@@ -80,7 +80,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ToeDenomOffset.Value);
         }
     }
-    private static readonly LazySchema _WhitePointOffset = new(0x62C7E9518901AA8E);
+    internal static readonly LazySchema _WhitePointOffset = new(0x62C7E9518901AA8E);
 
     public ref float WhitePoint
     {
@@ -89,7 +89,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_WhitePointOffset.Value);
         }
     }
-    private static readonly LazySchema _LuminanceSourceOffset = new(0x62C7E9517B15A366);
+    internal static readonly LazySchema _LuminanceSourceOffset = new(0x62C7E9517B15A366);
 
     public ref float LuminanceSource
     {
@@ -98,7 +98,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_LuminanceSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureBiasShadowsOffset = new(0x62C7E951958A1C90);
+    internal static readonly LazySchema _ExposureBiasShadowsOffset = new(0x62C7E951958A1C90);
 
     public ref float ExposureBiasShadows
     {
@@ -107,7 +107,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ExposureBiasShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureBiasHighlightsOffset = new(0x62C7E95105E519FE);
+    internal static readonly LazySchema _ExposureBiasHighlightsOffset = new(0x62C7E95105E519FE);
 
     public ref float ExposureBiasHighlights
     {
@@ -116,7 +116,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_ExposureBiasHighlightsOffset.Value);
         }
     }
-    private static readonly LazySchema _MinShadowLumOffset = new(0x62C7E9511E2BE58D);
+    internal static readonly LazySchema _MinShadowLumOffset = new(0x62C7E9511E2BE58D);
 
     public ref float MinShadowLum
     {
@@ -125,7 +125,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_MinShadowLumOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxShadowLumOffset = new(0x62C7E951269F61AB);
+    internal static readonly LazySchema _MaxShadowLumOffset = new(0x62C7E951269F61AB);
 
     public ref float MaxShadowLum
     {
@@ -134,7 +134,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_MaxShadowLumOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHighlightLumOffset = new(0x62C7E951A9EADF4F);
+    internal static readonly LazySchema _MinHighlightLumOffset = new(0x62C7E951A9EADF4F);
 
     public ref float MinHighlightLum
     {
@@ -143,7 +143,7 @@ internal partial class PostProcessingTonemapParameters_tImpl : SchemaClass, Post
             return ref _Handle.AsRef<float>(_MinHighlightLumOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxHighlightLumOffset = new(0x62C7E9516352B9A5);
+    internal static readonly LazySchema _MaxHighlightLumOffset = new(0x62C7E9516352B9A5);
 
     public ref float MaxHighlightLum
     {

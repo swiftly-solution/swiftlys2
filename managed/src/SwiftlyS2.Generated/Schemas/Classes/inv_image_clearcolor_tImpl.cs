@@ -17,7 +17,7 @@ internal partial class inv_image_clearcolor_tImpl : SchemaClass, inv_image_clear
 {
     public inv_image_clearcolor_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0xD5F806D43D7E6258);
+    internal static readonly LazySchema _ColorOffset = new(0xD5F806D43D7E6258);
 
     public ref Vector Color
     {

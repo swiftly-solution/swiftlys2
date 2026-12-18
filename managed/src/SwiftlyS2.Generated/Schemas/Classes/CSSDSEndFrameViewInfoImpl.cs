@@ -17,7 +17,7 @@ internal partial class CSSDSEndFrameViewInfoImpl : SchemaClass, CSSDSEndFrameVie
 {
     public CSSDSEndFrameViewInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewIdOffset = new(0xE2792496AE3CB1A1);
+    internal static readonly LazySchema _ViewIdOffset = new(0xE2792496AE3CB1A1);
 
     public ref ulong ViewId
     {
@@ -26,7 +26,7 @@ internal partial class CSSDSEndFrameViewInfoImpl : SchemaClass, CSSDSEndFrameVie
             return ref _Handle.AsRef<ulong>(_ViewIdOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewNameOffset = new(0xE2792496BA5BBDBB);
+    internal static readonly LazySchema _ViewNameOffset = new(0xE2792496BA5BBDBB);
 
     public string ViewName
     {

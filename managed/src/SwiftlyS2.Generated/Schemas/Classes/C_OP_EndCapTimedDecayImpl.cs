@@ -17,7 +17,7 @@ internal partial class C_OP_EndCapTimedDecayImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_EndCapTimedDecayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecayTimeOffset = new(0x2866C865E94A0656);
+    internal static readonly LazySchema _DecayTimeOffset = new(0x2866C865E94A0656);
     private CParticleCollectionFloatInputImpl? _DecayTimeInstance;
 
     public CParticleCollectionFloatInput DecayTime

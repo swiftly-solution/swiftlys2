@@ -17,7 +17,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
 {
     public CFuncShatterglassImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatPanelTransformOffset = new(0xB755F0FB82550F23);
+    internal static readonly LazySchema _MatPanelTransformOffset = new(0xB755F0FB82550F23);
 
     public ref matrix3x4_t MatPanelTransform
     {
@@ -26,7 +26,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<matrix3x4_t>(_MatPanelTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _MatPanelTransformWsTempOffset = new(0xB755F0FB74E9192F);
+    internal static readonly LazySchema _MatPanelTransformWsTempOffset = new(0xB755F0FB74E9192F);
 
     public ref matrix3x4_t MatPanelTransformWsTemp
     {
@@ -35,7 +35,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<matrix3x4_t>(_MatPanelTransformWsTempOffset.Value);
         }
     }
-    private static readonly LazySchema _ShatterGlassShardsOffset = new(0xB755F0FBCC0BC437);
+    internal static readonly LazySchema _ShatterGlassShardsOffset = new(0xB755F0FBCC0BC437);
 
     public ref CUtlVector<uint> ShatterGlassShards
     {
@@ -44,7 +44,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<CUtlVector<uint>>(_ShatterGlassShardsOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelSizeOffset = new(0xB755F0FBC54D327C);
+    internal static readonly LazySchema _PanelSizeOffset = new(0xB755F0FBC54D327C);
 
     public ref Vector2D PanelSize
     {
@@ -53,7 +53,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<Vector2D>(_PanelSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastShatterSoundEmitTimeOffset = new(0xB755F0FB1708F9B9);
+    internal static readonly LazySchema _LastShatterSoundEmitTimeOffset = new(0xB755F0FB1708F9B9);
     private GameTime_tImpl? _LastShatterSoundEmitTimeInstance;
 
     public GameTime_t LastShatterSoundEmitTime
@@ -65,7 +65,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return instance;
         }
     }
-    private static readonly LazySchema _LastCleanupTimeOffset = new(0xB755F0FBB24E6FB0);
+    internal static readonly LazySchema _LastCleanupTimeOffset = new(0xB755F0FBB24E6FB0);
     private GameTime_tImpl? _LastCleanupTimeInstance;
 
     public GameTime_t LastCleanupTime
@@ -77,7 +77,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return instance;
         }
     }
-    private static readonly LazySchema _InitAtTimeOffset = new(0xB755F0FBBBC7C1A5);
+    internal static readonly LazySchema _InitAtTimeOffset = new(0xB755F0FBBBC7C1A5);
     private GameTime_tImpl? _InitAtTimeInstance;
 
     public GameTime_t InitAtTime
@@ -89,7 +89,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return instance;
         }
     }
-    private static readonly LazySchema _GlassThicknessOffset = new(0xB755F0FB59A7355D);
+    internal static readonly LazySchema _GlassThicknessOffset = new(0xB755F0FB59A7355D);
 
     public ref float GlassThickness
     {
@@ -98,7 +98,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<float>(_GlassThicknessOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnInvulnerabilityOffset = new(0xB755F0FB2B3B17C1);
+    internal static readonly LazySchema _SpawnInvulnerabilityOffset = new(0xB755F0FB2B3B17C1);
 
     public ref float SpawnInvulnerability
     {
@@ -107,7 +107,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<float>(_SpawnInvulnerabilityOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakSilentOffset = new(0xB755F0FB87C0E711);
+    internal static readonly LazySchema _BreakSilentOffset = new(0xB755F0FB87C0E711);
 
     public ref bool BreakSilent
     {
@@ -116,7 +116,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_BreakSilentOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakShardlessOffset = new(0xB755F0FBC509E199);
+    internal static readonly LazySchema _BreakShardlessOffset = new(0xB755F0FBC509E199);
 
     public ref bool BreakShardless
     {
@@ -125,7 +125,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_BreakShardlessOffset.Value);
         }
     }
-    private static readonly LazySchema _BrokenOffset = new(0xB755F0FB06654200);
+    internal static readonly LazySchema _BrokenOffset = new(0xB755F0FB06654200);
 
     public ref bool Broken
     {
@@ -134,7 +134,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_BrokenOffset.Value);
         }
     }
-    private static readonly LazySchema _GlassNavIgnoreOffset = new(0xB755F0FBD9034606);
+    internal static readonly LazySchema _GlassNavIgnoreOffset = new(0xB755F0FBD9034606);
 
     public ref bool GlassNavIgnore
     {
@@ -143,7 +143,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_GlassNavIgnoreOffset.Value);
         }
     }
-    private static readonly LazySchema _GlassInFrameOffset = new(0xB755F0FBEB8CF645);
+    internal static readonly LazySchema _GlassInFrameOffset = new(0xB755F0FBEB8CF645);
 
     public ref bool GlassInFrame
     {
@@ -152,7 +152,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_GlassInFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _StartBrokenOffset = new(0xB755F0FBEA039156);
+    internal static readonly LazySchema _StartBrokenOffset = new(0xB755F0FBEA039156);
 
     public ref bool StartBroken
     {
@@ -161,7 +161,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<bool>(_StartBrokenOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialDamageTypeOffset = new(0xB755F0FBED01D1E1);
+    internal static readonly LazySchema _InitialDamageTypeOffset = new(0xB755F0FBED01D1E1);
 
     public ref byte InitialDamageType
     {
@@ -170,7 +170,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<byte>(_InitialDamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DamagePositioningEntityName01Offset = new(0xB755F0FBADF2770D);
+    internal static readonly LazySchema _DamagePositioningEntityName01Offset = new(0xB755F0FBADF2770D);
 
     public string DamagePositioningEntityName01
     {
@@ -183,7 +183,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             Schema.SetString(_Handle, _DamagePositioningEntityName01Offset.Value, value);
         }
     }
-    private static readonly LazySchema _DamagePositioningEntityName02Offset = new(0xB755F0FBAAF27254);
+    internal static readonly LazySchema _DamagePositioningEntityName02Offset = new(0xB755F0FBAAF27254);
 
     public string DamagePositioningEntityName02
     {
@@ -196,7 +196,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             Schema.SetString(_Handle, _DamagePositioningEntityName02Offset.Value, value);
         }
     }
-    private static readonly LazySchema _DamagePositioningEntityName03Offset = new(0xB755F0FBABF273E7);
+    internal static readonly LazySchema _DamagePositioningEntityName03Offset = new(0xB755F0FBABF273E7);
 
     public string DamagePositioningEntityName03
     {
@@ -209,7 +209,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             Schema.SetString(_Handle, _DamagePositioningEntityName03Offset.Value, value);
         }
     }
-    private static readonly LazySchema _DamagePositioningEntityName04Offset = new(0xB755F0FBA8F26F2E);
+    internal static readonly LazySchema _DamagePositioningEntityName04Offset = new(0xB755F0FBA8F26F2E);
 
     public string DamagePositioningEntityName04
     {
@@ -222,7 +222,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             Schema.SetString(_Handle, _DamagePositioningEntityName04Offset.Value, value);
         }
     }
-    private static readonly LazySchema _InitialDamagePositionsOffset = new(0xB755F0FB6D8C7F56);
+    internal static readonly LazySchema _InitialDamagePositionsOffset = new(0xB755F0FB6D8C7F56);
 
     public ref CUtlVector<Vector> InitialDamagePositions
     {
@@ -231,7 +231,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<CUtlVector<Vector>>(_InitialDamagePositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraDamagePositionsOffset = new(0xB755F0FB94D38DA0);
+    internal static readonly LazySchema _ExtraDamagePositionsOffset = new(0xB755F0FB94D38DA0);
 
     public ref CUtlVector<Vector> ExtraDamagePositions
     {
@@ -240,7 +240,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<CUtlVector<Vector>>(_ExtraDamagePositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialPanelVerticesOffset = new(0xB755F0FB39117F58);
+    internal static readonly LazySchema _InitialPanelVerticesOffset = new(0xB755F0FB39117F58);
 
     public ref CUtlVector<Vector4D> InitialPanelVertices
     {
@@ -249,7 +249,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<CUtlVector<Vector4D>>(_InitialPanelVerticesOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBrokenOffset = new(0xB755F0FB961F60E5);
+    internal static readonly LazySchema _OnBrokenOffset = new(0xB755F0FB961F60E5);
 
     public ref CEntityIOOutput OnBroken
     {
@@ -258,7 +258,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBrokenOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfaceTypeOffset = new(0xB755F0FB3A6DDFE7);
+    internal static readonly LazySchema _SurfaceTypeOffset = new(0xB755F0FB3A6DDFE7);
 
     public ref byte SurfaceType
     {
@@ -267,7 +267,7 @@ internal partial class CFuncShatterglassImpl : CBaseModelEntityImpl, CFuncShatte
             return ref _Handle.AsRef<byte>(_SurfaceTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialDamageBaseOffset = new(0xB755F0FB3000A1C6);
+    internal static readonly LazySchema _MaterialDamageBaseOffset = new(0xB755F0FB3000A1C6);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> MaterialDamageBase
     {

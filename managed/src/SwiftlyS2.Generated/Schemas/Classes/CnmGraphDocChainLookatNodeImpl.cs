@@ -17,7 +17,7 @@ internal partial class CnmGraphDocChainLookatNodeImpl : CNmGraphDocVariationData
 {
     public CnmGraphDocChainLookatNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x30856EF85F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0x30856EF85F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {

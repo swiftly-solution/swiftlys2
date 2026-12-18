@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_CommandImpl : CModelConfigElementImpl
 {
     public CModelConfigElement_CommandImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommandOffset = new(0x89334ED93A5BBC32);
+    internal static readonly LazySchema _CommandOffset = new(0x89334ED93A5BBC32);
 
     public string Command
     {
@@ -30,7 +30,7 @@ internal partial class CModelConfigElement_CommandImpl : CModelConfigElementImpl
             Schema.SetCUtlString(_Handle, _CommandOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ArgsOffset = new(0x89334ED9DAB98BBC);
+    internal static readonly LazySchema _ArgsOffset = new(0x89334ED9DAB98BBC);
     private SchemaUntypedField? _ArgsInstance;
 
     public SchemaUntypedField Args

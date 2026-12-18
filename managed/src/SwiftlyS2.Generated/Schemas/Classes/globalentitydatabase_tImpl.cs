@@ -17,7 +17,7 @@ internal partial class globalentitydatabase_tImpl : SchemaClass, globalentitydat
 {
     public globalentitydatabase_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ListOffset = new(0x89D6E31BCAD81C21);
+    internal static readonly LazySchema _ListOffset = new(0x89D6E31BCAD81C21);
 
     public ref CUtlVector<globalentity_t> List
     {

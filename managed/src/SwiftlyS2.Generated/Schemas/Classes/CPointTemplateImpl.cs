@@ -17,7 +17,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
 {
     public CPointTemplateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldNameOffset = new(0x7085DB4EB1FC5B40);
+    internal static readonly LazySchema _WorldNameOffset = new(0x7085DB4EB1FC5B40);
 
     public string WorldName
     {
@@ -30,7 +30,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             Schema.SetString(_Handle, _WorldNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Source2EntityLumpNameOffset = new(0x7085DB4EC0B648BC);
+    internal static readonly LazySchema _Source2EntityLumpNameOffset = new(0x7085DB4EC0B648BC);
 
     public string Source2EntityLumpName
     {
@@ -43,7 +43,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             Schema.SetString(_Handle, _Source2EntityLumpNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityFilterNameOffset = new(0x7085DB4E3BCB3E97);
+    internal static readonly LazySchema _EntityFilterNameOffset = new(0x7085DB4E3BCB3E97);
 
     public string EntityFilterName
     {
@@ -56,7 +56,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             Schema.SetString(_Handle, _EntityFilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutIntervalOffset = new(0x7085DB4E354D6687);
+    internal static readonly LazySchema _TimeoutIntervalOffset = new(0x7085DB4E354D6687);
 
     public ref float TimeoutInterval
     {
@@ -65,7 +65,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<float>(_TimeoutIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _AsynchronouslySpawnEntitiesOffset = new(0x7085DB4E5371B8CE);
+    internal static readonly LazySchema _AsynchronouslySpawnEntitiesOffset = new(0x7085DB4E5371B8CE);
 
     public ref bool AsynchronouslySpawnEntities
     {
@@ -74,7 +74,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<bool>(_AsynchronouslySpawnEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientOnlyEntityBehaviorOffset = new(0x7085DB4EF26096D5);
+    internal static readonly LazySchema _ClientOnlyEntityBehaviorOffset = new(0x7085DB4EF26096D5);
 
     public ref PointTemplateClientOnlyEntityBehavior_t ClientOnlyEntityBehavior
     {
@@ -83,7 +83,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<PointTemplateClientOnlyEntityBehavior_t>(_ClientOnlyEntityBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerSpawnGroupTypeOffset = new(0x7085DB4EFAC3C132);
+    internal static readonly LazySchema _OwnerSpawnGroupTypeOffset = new(0x7085DB4EFAC3C132);
 
     public ref PointTemplateOwnerSpawnGroupType_t OwnerSpawnGroupType
     {
@@ -92,7 +92,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<PointTemplateOwnerSpawnGroupType_t>(_OwnerSpawnGroupTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CreatedSpawnGroupHandlesOffset = new(0x7085DB4EF66F13E4);
+    internal static readonly LazySchema _CreatedSpawnGroupHandlesOffset = new(0x7085DB4EF66F13E4);
 
     public ref CUtlVector<uint> CreatedSpawnGroupHandles
     {
@@ -101,7 +101,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<CUtlVector<uint>>(_CreatedSpawnGroupHandlesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnedEntityHandlesOffset = new(0x7085DB4EAFF1C191);
+    internal static readonly LazySchema _SpawnedEntityHandlesOffset = new(0x7085DB4EAFF1C191);
 
     public ref CUtlVector<CHandle<CEntityInstance>> SpawnedEntityHandles
     {
@@ -110,7 +110,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<CUtlVector<CHandle<CEntityInstance>>>(_SpawnedEntityHandlesOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptSpawnCallbackOffset = new(0x7085DB4EAD74D892);
+    internal static readonly LazySchema _ScriptSpawnCallbackOffset = new(0x7085DB4EAD74D892);
 
     public ref HSCRIPTHandler ScriptSpawnCallback
     {
@@ -119,7 +119,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptSpawnCallbackOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptCallbackScopeOffset = new(0x7085DB4E3B18B033);
+    internal static readonly LazySchema _ScriptCallbackScopeOffset = new(0x7085DB4E3B18B033);
 
     public ref HSCRIPTHandler ScriptCallbackScope
     {
@@ -128,7 +128,7 @@ internal partial class CPointTemplateImpl : CLogicalEntityImpl, CPointTemplate
             return ref _Handle.AsRef<HSCRIPTHandler>(_ScriptCallbackScopeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEntitySpawnedOffset = new(0x7085DB4EA5F5548F);
+    internal static readonly LazySchema _OnEntitySpawnedOffset = new(0x7085DB4EA5F5548F);
     private SchemaUntypedField? _OnEntitySpawnedInstance;
 
     public SchemaUntypedField OnEntitySpawned

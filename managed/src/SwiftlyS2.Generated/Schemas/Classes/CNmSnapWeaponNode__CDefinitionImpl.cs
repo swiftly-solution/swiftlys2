@@ -17,7 +17,7 @@ internal partial class CNmSnapWeaponNode__CDefinitionImpl : CNmPassthroughNode__
 {
     public CNmSnapWeaponNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlashedAmountNodeIdxOffset = new(0x60733C8950F53E73);
+    internal static readonly LazySchema _FlashedAmountNodeIdxOffset = new(0x60733C8950F53E73);
 
     public ref short FlashedAmountNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmSnapWeaponNode__CDefinitionImpl : CNmPassthroughNode__
             return ref _Handle.AsRef<short>(_FlashedAmountNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponCategoryNodeIdxOffset = new(0x60733C8916D198E4);
+    internal static readonly LazySchema _WeaponCategoryNodeIdxOffset = new(0x60733C8916D198E4);
 
     public ref short WeaponCategoryNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmSnapWeaponNode__CDefinitionImpl : CNmPassthroughNode__
             return ref _Handle.AsRef<short>(_WeaponCategoryNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponTypeNodeIdxOffset = new(0x60733C8947A17C20);
+    internal static readonly LazySchema _WeaponTypeNodeIdxOffset = new(0x60733C8947A17C20);
 
     public ref short WeaponTypeNodeIdx
     {

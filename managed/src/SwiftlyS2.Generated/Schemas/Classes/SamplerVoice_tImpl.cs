@@ -17,7 +17,7 @@ internal partial class SamplerVoice_tImpl : SchemaClass, SamplerVoice_t
 {
     public SamplerVoice_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NoteNumOffset = new(0x406618906990C347);
+    internal static readonly LazySchema _NoteNumOffset = new(0x406618906990C347);
 
     public ref byte NoteNum
     {

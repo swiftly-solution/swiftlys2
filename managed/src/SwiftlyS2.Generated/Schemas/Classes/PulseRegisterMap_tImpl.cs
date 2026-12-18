@@ -17,7 +17,7 @@ internal partial class PulseRegisterMap_tImpl : SchemaClass, PulseRegisterMap_t
 {
     public PulseRegisterMap_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InparamsOffset = new(0x833FEA64B9B18E04);
+    internal static readonly LazySchema _InparamsOffset = new(0x833FEA64B9B18E04);
     private SchemaUntypedField? _InparamsInstance;
 
     public SchemaUntypedField Inparams
@@ -29,7 +29,7 @@ internal partial class PulseRegisterMap_tImpl : SchemaClass, PulseRegisterMap_t
             return instance;
         }
     }
-    private static readonly LazySchema _InparamsWhichCanBeMovedOffset = new(0x833FEA6405245E23);
+    internal static readonly LazySchema _InparamsWhichCanBeMovedOffset = new(0x833FEA6405245E23);
     private SchemaUntypedField? _InparamsWhichCanBeMovedInstance;
 
     public SchemaUntypedField InparamsWhichCanBeMoved
@@ -41,7 +41,7 @@ internal partial class PulseRegisterMap_tImpl : SchemaClass, PulseRegisterMap_t
             return instance;
         }
     }
-    private static readonly LazySchema _OutparamsOffset = new(0x833FEA64798D964D);
+    internal static readonly LazySchema _OutparamsOffset = new(0x833FEA64798D964D);
     private SchemaUntypedField? _OutparamsInstance;
 
     public SchemaUntypedField Outparams

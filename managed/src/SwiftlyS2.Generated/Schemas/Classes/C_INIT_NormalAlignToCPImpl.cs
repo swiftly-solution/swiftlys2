@@ -17,7 +17,7 @@ internal partial class C_INIT_NormalAlignToCPImpl : CParticleFunctionInitializer
 {
     public C_INIT_NormalAlignToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xFA0441643A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0xFA0441643A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_NormalAlignToCPImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointAxisOffset = new(0xFA04416471763CFD);
+    internal static readonly LazySchema _ControlPointAxisOffset = new(0xFA04416471763CFD);
 
     public ref ParticleControlPointAxis_t ControlPointAxis
     {

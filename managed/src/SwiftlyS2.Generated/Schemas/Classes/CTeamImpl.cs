@@ -17,7 +17,7 @@ internal partial class CTeamImpl : CBaseEntityImpl, CTeam
 {
     public CTeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerControllersOffset = new(0xAF5A77E38933E302);
+    internal static readonly LazySchema _PlayerControllersOffset = new(0xAF5A77E38933E302);
 
     public ref CUtlVector<CHandle<CBasePlayerController>> PlayerControllers
     {
@@ -26,7 +26,7 @@ internal partial class CTeamImpl : CBaseEntityImpl, CTeam
             return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerController>>>(_PlayerControllersOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayersOffset = new(0xAF5A77E307285116);
+    internal static readonly LazySchema _PlayersOffset = new(0xAF5A77E307285116);
 
     public ref CUtlVector<CHandle<CBasePlayerPawn>> Players
     {
@@ -35,7 +35,7 @@ internal partial class CTeamImpl : CBaseEntityImpl, CTeam
             return ref _Handle.AsRef<CUtlVector<CHandle<CBasePlayerPawn>>>(_PlayersOffset.Value);
         }
     }
-    private static readonly LazySchema _ScoreOffset = new(0xAF5A77E339E7DEAE);
+    internal static readonly LazySchema _ScoreOffset = new(0xAF5A77E339E7DEAE);
 
     public ref int Score
     {
@@ -44,7 +44,7 @@ internal partial class CTeamImpl : CBaseEntityImpl, CTeam
             return ref _Handle.AsRef<int>(_ScoreOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamnameOffset = new(0xAF5A77E3AA34880A);
+    internal static readonly LazySchema _TeamnameOffset = new(0xAF5A77E3AA34880A);
 
     public string Teamname
     {

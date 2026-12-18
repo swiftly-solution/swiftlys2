@@ -17,7 +17,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
 {
     public CFuncRotatingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnStoppedOffset = new(0x1A29EA94161C44C9);
+    internal static readonly LazySchema _OnStoppedOffset = new(0x1A29EA94161C44C9);
 
     public ref CEntityIOOutput OnStopped
     {
@@ -26,7 +26,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStoppedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartedOffset = new(0x1A29EA94328D617D);
+    internal static readonly LazySchema _OnStartedOffset = new(0x1A29EA94328D617D);
 
     public ref CEntityIOOutput OnStarted
     {
@@ -35,7 +35,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnReachedStartOffset = new(0x1A29EA945C72A242);
+    internal static readonly LazySchema _OnReachedStartOffset = new(0x1A29EA945C72A242);
 
     public ref CEntityIOOutput OnReachedStart
     {
@@ -44,7 +44,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<CEntityIOOutput>(_OnReachedStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalRotationVectorOffset = new(0x1A29EA946ACE06C5);
+    internal static readonly LazySchema _LocalRotationVectorOffset = new(0x1A29EA946ACE06C5);
     private SchemaUntypedField? _LocalRotationVectorInstance;
 
     public SchemaUntypedField LocalRotationVector
@@ -56,7 +56,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x1A29EA94C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x1A29EA94C631B7EA);
 
     public ref float Speed
     {
@@ -65,7 +65,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FanFrictionOffset = new(0x1A29EA9446523D02);
+    internal static readonly LazySchema _FanFrictionOffset = new(0x1A29EA9446523D02);
 
     public ref float FanFriction
     {
@@ -74,7 +74,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_FanFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _AttenuationOffset = new(0x1A29EA94D112ECE1);
+    internal static readonly LazySchema _AttenuationOffset = new(0x1A29EA94D112ECE1);
 
     public ref float Attenuation
     {
@@ -83,7 +83,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_AttenuationOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0x1A29EA947647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x1A29EA947647E0C9);
 
     public ref float Volume
     {
@@ -92,7 +92,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpeedOffset = new(0x1A29EA949C627845);
+    internal static readonly LazySchema _TargetSpeedOffset = new(0x1A29EA949C627845);
 
     public ref float TargetSpeed
     {
@@ -101,7 +101,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSpeedOffset = new(0x1A29EA94EC4C9592);
+    internal static readonly LazySchema _MaxSpeedOffset = new(0x1A29EA94EC4C9592);
 
     public ref float MaxSpeed
     {
@@ -110,7 +110,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_MaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockDamageOffset = new(0x1A29EA94A5348091);
+    internal static readonly LazySchema _BlockDamageOffset = new(0x1A29EA94A5348091);
 
     public ref float BlockDamage
     {
@@ -119,7 +119,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<float>(_BlockDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseRunningOffset = new(0x1A29EA943C33F758);
+    internal static readonly LazySchema _NoiseRunningOffset = new(0x1A29EA943C33F758);
 
     public ref CGameSoundEventName NoiseRunning
     {
@@ -128,7 +128,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<CGameSoundEventName>(_NoiseRunningOffset.Value);
         }
     }
-    private static readonly LazySchema _ReversedOffset = new(0x1A29EA945A005113);
+    internal static readonly LazySchema _ReversedOffset = new(0x1A29EA945A005113);
 
     public ref bool Reversed
     {
@@ -137,7 +137,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<bool>(_ReversedOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelDecelOffset = new(0x1A29EA941765B278);
+    internal static readonly LazySchema _AccelDecelOffset = new(0x1A29EA941765B278);
 
     public ref bool AccelDecel
     {
@@ -146,7 +146,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<bool>(_AccelDecelOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevLocalAnglesOffset = new(0x1A29EA9494C1668B);
+    internal static readonly LazySchema _PrevLocalAnglesOffset = new(0x1A29EA9494C1668B);
 
     public ref QAngle PrevLocalAngles
     {
@@ -155,7 +155,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<QAngle>(_PrevLocalAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x1A29EA947AE5D8A1);
+    internal static readonly LazySchema _StartOffset = new(0x1A29EA947AE5D8A1);
 
     public ref QAngle Start
     {
@@ -164,7 +164,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<QAngle>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _StopAtStartPosOffset = new(0x1A29EA944E6241BE);
+    internal static readonly LazySchema _StopAtStartPosOffset = new(0x1A29EA944E6241BE);
 
     public ref bool StopAtStartPos
     {
@@ -173,7 +173,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<bool>(_StopAtStartPosOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientOriginOffset = new(0x1A29EA9470D96068);
+    internal static readonly LazySchema _ClientOriginOffset = new(0x1A29EA9470D96068);
 
     public ref Vector ClientOrigin
     {
@@ -182,7 +182,7 @@ internal partial class CFuncRotatingImpl : CBaseModelEntityImpl, CFuncRotating
             return ref _Handle.AsRef<Vector>(_ClientOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientAnglesOffset = new(0x1A29EA94F6CF85C2);
+    internal static readonly LazySchema _ClientAnglesOffset = new(0x1A29EA94F6CF85C2);
 
     public ref QAngle ClientAngles
     {

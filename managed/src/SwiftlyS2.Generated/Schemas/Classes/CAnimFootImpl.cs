@@ -17,7 +17,7 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
 {
     public CAnimFootImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x583A05E34D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x583A05E34D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BallOffsetOffset = new(0x583A05E3E3376F1B);
+    internal static readonly LazySchema _BallOffsetOffset = new(0x583A05E3E3376F1B);
 
     public ref Vector BallOffset
     {
@@ -39,7 +39,7 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
             return ref _Handle.AsRef<Vector>(_BallOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _HeelOffsetOffset = new(0x583A05E3306AE608);
+    internal static readonly LazySchema _HeelOffsetOffset = new(0x583A05E3306AE608);
 
     public ref Vector HeelOffset
     {
@@ -48,7 +48,7 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
             return ref _Handle.AsRef<Vector>(_HeelOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AnkleBoneIndexOffset = new(0x583A05E31E89F146);
+    internal static readonly LazySchema _AnkleBoneIndexOffset = new(0x583A05E31E89F146);
 
     public ref int AnkleBoneIndex
     {
@@ -57,7 +57,7 @@ internal partial class CAnimFootImpl : SchemaClass, CAnimFoot
             return ref _Handle.AsRef<int>(_AnkleBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ToeBoneIndexOffset = new(0x583A05E3EEF7CC57);
+    internal static readonly LazySchema _ToeBoneIndexOffset = new(0x583A05E3EEF7CC57);
 
     public ref int ToeBoneIndex
     {

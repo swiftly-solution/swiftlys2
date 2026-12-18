@@ -17,7 +17,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
 {
     public lerpdata_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntOffset = new(0x70C58DAB8BBDB334);
+    internal static readonly LazySchema _EntOffset = new(0x70C58DAB8BBDB334);
 
     public ref CHandle<CBaseEntity> Ent
     {
@@ -26,7 +26,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveTypeOffset = new(0x70C58DAB90BCCC1C);
+    internal static readonly LazySchema _MoveTypeOffset = new(0x70C58DAB90BCCC1C);
 
     public ref MoveType_t MoveType
     {
@@ -35,7 +35,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
             return ref _Handle.AsRef<MoveType_t>(_MoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x70C58DAB67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x70C58DAB67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -47,7 +47,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
             return instance;
         }
     }
-    private static readonly LazySchema _StartOriginOffset = new(0x70C58DAB7C574331);
+    internal static readonly LazySchema _StartOriginOffset = new(0x70C58DAB7C574331);
 
     public ref Vector StartOrigin
     {
@@ -56,7 +56,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
             return ref _Handle.AsRef<Vector>(_StartOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _StartRotOffset = new(0x70C58DAB6246A06D);
+    internal static readonly LazySchema _StartRotOffset = new(0x70C58DAB6246A06D);
 
     public ref Quaternion StartRot
     {
@@ -65,7 +65,7 @@ internal partial class lerpdata_tImpl : SchemaClass, lerpdata_t
             return ref _Handle.AsRef<Quaternion>(_StartRotOffset.Value);
         }
     }
-    private static readonly LazySchema _FXIndexOffset = new(0x70C58DAB1E8452FD);
+    internal static readonly LazySchema _FXIndexOffset = new(0x70C58DAB1E8452FD);
     private ParticleIndex_tImpl? _FXIndexInstance;
 
     public ParticleIndex_t FXIndex

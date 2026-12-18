@@ -17,7 +17,7 @@ internal partial class CMarkupSearch_PathCostAreaFilterImpl : INavPathCostAreaFi
 {
     public CMarkupSearch_PathCostAreaFilterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SearchHelperOffset = new(0x522539E26758A799);
+    internal static readonly LazySchema _SearchHelperOffset = new(0x522539E26758A799);
     private CMarkupSearchHelperImpl? _SearchHelperInstance;
 
     public CMarkupSearchHelper SearchHelper

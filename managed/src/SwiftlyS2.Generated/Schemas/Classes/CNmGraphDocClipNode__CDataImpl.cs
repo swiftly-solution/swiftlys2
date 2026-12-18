@@ -17,7 +17,7 @@ internal partial class CNmGraphDocClipNode__CDataImpl : CNmGraphDocVariationData
 {
     public CNmGraphDocClipNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipOffset = new(0xF8ADC0C10ECBF9B);
+    internal static readonly LazySchema _ClipOffset = new(0xF8ADC0C10ECBF9B);
 
     public string Clip
     {
@@ -30,7 +30,7 @@ internal partial class CNmGraphDocClipNode__CDataImpl : CNmGraphDocVariationData
             Schema.SetCUtlString(_Handle, _ClipOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpeedMultiplierOffset = new(0xF8ADC0C5D5B304D);
+    internal static readonly LazySchema _SpeedMultiplierOffset = new(0xF8ADC0C5D5B304D);
 
     public ref float SpeedMultiplier
     {
@@ -39,7 +39,7 @@ internal partial class CNmGraphDocClipNode__CDataImpl : CNmGraphDocVariationData
             return ref _Handle.AsRef<float>(_SpeedMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _StartSyncEventOffsetOffset = new(0xF8ADC0C8A6F2A97);
+    internal static readonly LazySchema _StartSyncEventOffsetOffset = new(0xF8ADC0C8A6F2A97);
 
     public ref int StartSyncEventOffset
     {

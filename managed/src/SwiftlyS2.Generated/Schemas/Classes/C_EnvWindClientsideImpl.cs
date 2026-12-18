@@ -17,7 +17,7 @@ internal partial class C_EnvWindClientsideImpl : C_BaseEntityImpl, C_EnvWindClie
 {
     public C_EnvWindClientsideImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnvWindSharedOffset = new(0xABF0F17C75DDCB0F);
+    internal static readonly LazySchema _EnvWindSharedOffset = new(0xABF0F17C75DDCB0F);
     private C_EnvWindSharedImpl? _EnvWindSharedInstance;
 
     public C_EnvWindShared EnvWindShared

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
 {
     public CNmGraphDocDataDictionary__Parameter_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x5C25A7CF95066900);
+    internal static readonly LazySchema _IDOffset = new(0x5C25A7CF95066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x5C25A7CF4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x5C25A7CF4D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupNameOffset = new(0x5C25A7CF025FB2C7);
+    internal static readonly LazySchema _GroupNameOffset = new(0x5C25A7CF025FB2C7);
 
     public string GroupName
     {
@@ -55,7 +55,7 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueTypeOffset = new(0x5C25A7CF9230252A);
+    internal static readonly LazySchema _ValueTypeOffset = new(0x5C25A7CF9230252A);
 
     public ref NmGraphValueType_t ValueType
     {
@@ -64,7 +64,7 @@ internal partial class CNmGraphDocDataDictionary__Parameter_tImpl : SchemaClass,
             return ref _Handle.AsRef<NmGraphValueType_t>(_ValueTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ExpectedValuesOffset = new(0x5C25A7CF1808890F);
+    internal static readonly LazySchema _ExpectedValuesOffset = new(0x5C25A7CF1808890F);
 
     public ref CUtlVector<CGlobalSymbol> ExpectedValues
     {

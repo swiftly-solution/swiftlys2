@@ -17,7 +17,7 @@ internal partial class SpawnPointImpl : CServerOnlyPointEntityImpl, SpawnPoint
 {
     public SpawnPointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PriorityOffset = new(0x72527C0E6224A30C);
+    internal static readonly LazySchema _PriorityOffset = new(0x72527C0E6224A30C);
 
     public ref int Priority
     {
@@ -26,7 +26,7 @@ internal partial class SpawnPointImpl : CServerOnlyPointEntityImpl, SpawnPoint
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x72527C0E6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x72527C0E6154EB7E);
 
     public ref bool Enabled
     {
@@ -35,7 +35,7 @@ internal partial class SpawnPointImpl : CServerOnlyPointEntityImpl, SpawnPoint
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x72527C0E18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x72527C0E18853D59);
 
     public ref int Type
     {

@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetPathCornerEntityImpl : CSoundOpvarSetPointE
 {
     public CSoundOpvarSetPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseParentedPathOffset = new(0x368409545340666E);
+    internal static readonly LazySchema _UseParentedPathOffset = new(0x368409545340666E);
 
     public ref bool UseParentedPath
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetPathCornerEntityImpl : CSoundOpvarSetPointE
             return ref _Handle.AsRef<bool>(_UseParentedPathOffset.Value);
         }
     }
-    private static readonly LazySchema _DistMinSqrOffset = new(0x368409543D1989CD);
+    internal static readonly LazySchema _DistMinSqrOffset = new(0x368409543D1989CD);
 
     public ref float DistMinSqr
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetPathCornerEntityImpl : CSoundOpvarSetPointE
             return ref _Handle.AsRef<float>(_DistMinSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _DistMaxSqrOffset = new(0x36840954993EE3BF);
+    internal static readonly LazySchema _DistMaxSqrOffset = new(0x36840954993EE3BF);
 
     public ref float DistMaxSqr
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetPathCornerEntityImpl : CSoundOpvarSetPointE
             return ref _Handle.AsRef<float>(_DistMaxSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _PathCornerEntityNameOffset = new(0x36840954EF6D6403);
+    internal static readonly LazySchema _PathCornerEntityNameOffset = new(0x36840954EF6D6403);
 
     public string PathCornerEntityName
     {

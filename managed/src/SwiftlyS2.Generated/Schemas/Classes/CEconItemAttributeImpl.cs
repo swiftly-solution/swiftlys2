@@ -17,7 +17,7 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
 {
     public CEconItemAttributeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeDefinitionIndexOffset = new(0xBB0F80FC8DAFCD73);
+    internal static readonly LazySchema _AttributeDefinitionIndexOffset = new(0xBB0F80FC8DAFCD73);
 
     public ref ushort AttributeDefinitionIndex
     {
@@ -26,7 +26,7 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
             return ref _Handle.AsRef<ushort>(_AttributeDefinitionIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xBB0F80FC8DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xBB0F80FC8DFCB984);
 
     public ref float Value
     {
@@ -35,7 +35,7 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
             return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialValueOffset = new(0xBB0F80FCE2DBFFF2);
+    internal static readonly LazySchema _InitialValueOffset = new(0xBB0F80FCE2DBFFF2);
 
     public ref float InitialValue
     {
@@ -44,7 +44,7 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
             return ref _Handle.AsRef<float>(_InitialValueOffset.Value);
         }
     }
-    private static readonly LazySchema _RefundableCurrencyOffset = new(0xBB0F80FC1021E694);
+    internal static readonly LazySchema _RefundableCurrencyOffset = new(0xBB0F80FC1021E694);
 
     public ref int RefundableCurrency
     {
@@ -53,7 +53,7 @@ internal partial class CEconItemAttributeImpl : SchemaClass, CEconItemAttribute
             return ref _Handle.AsRef<int>(_RefundableCurrencyOffset.Value);
         }
     }
-    private static readonly LazySchema _SetBonusOffset = new(0xBB0F80FCA5E9EA96);
+    internal static readonly LazySchema _SetBonusOffset = new(0xBB0F80FCA5E9EA96);
 
     public ref bool SetBonus
     {

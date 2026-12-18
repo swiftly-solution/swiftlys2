@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_GraphMotionItemImpl : CAnimGraphDoc_MotionI
 {
     public CAnimGraphDoc_GraphMotionItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xDA3F19474D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xDA3F19474D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_GraphMotionItemImpl : CAnimGraphDoc_MotionI
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NodeManagerOffset = new(0xDA3F1947ADC397E4);
+    internal static readonly LazySchema _NodeManagerOffset = new(0xDA3F1947ADC397E4);
     private CAnimGraphDoc_MotionNodeManagerImpl? _NodeManagerInstance;
 
     public CAnimGraphDoc_MotionNodeManager NodeManager

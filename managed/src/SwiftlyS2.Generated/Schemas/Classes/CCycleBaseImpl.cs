@@ -17,7 +17,7 @@ internal partial class CCycleBaseImpl : SchemaClass, CCycleBase
 {
     public CCycleBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CycleOffset = new(0x8FBE16990C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x8FBE16990C77829F);
 
     public ref float Cycle
     {

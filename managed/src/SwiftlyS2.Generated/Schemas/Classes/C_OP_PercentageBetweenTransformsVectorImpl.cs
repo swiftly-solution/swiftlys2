@@ -17,7 +17,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
 {
     public C_OP_PercentageBetweenTransformsVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x481FA5ADE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x481FA5ADE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x481FA5ADE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x481FA5ADE88A0D0F);
 
     public ref float InputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x481FA5ADD6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x481FA5ADD6766901);
 
     public ref float InputMax
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x481FA5AD2EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x481FA5AD2EFED678);
 
     public ref Vector OutputMin
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x481FA5AD451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x481FA5AD451280D2);
 
     public ref Vector OutputMax
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformStartOffset = new(0x481FA5ADD94FA7F9);
+    internal static readonly LazySchema _TransformStartOffset = new(0x481FA5ADD94FA7F9);
     private CParticleTransformInputImpl? _TransformStartInstance;
 
     public CParticleTransformInput TransformStart
@@ -77,7 +77,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _TransformEndOffset = new(0x481FA5AD0C3277C8);
+    internal static readonly LazySchema _TransformEndOffset = new(0x481FA5AD0C3277C8);
     private CParticleTransformInputImpl? _TransformEndInstance;
 
     public CParticleTransformInput TransformEnd
@@ -89,7 +89,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x481FA5ADFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x481FA5ADFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x481FA5AD3FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x481FA5AD3FA53B84);
 
     public ref bool ActiveRange
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_PercentageBetweenTransformsVectorImpl : CParticleFun
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadialCheckOffset = new(0x481FA5AD496187DE);
+    internal static readonly LazySchema _RadialCheckOffset = new(0x481FA5AD496187DE);
 
     public ref bool RadialCheck
     {

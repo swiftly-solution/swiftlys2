@@ -17,7 +17,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_TeleportBeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPPositionOffset = new(0xD80BE8C1AECEEF2D);
+    internal static readonly LazySchema _CPPositionOffset = new(0xD80BE8C1AECEEF2D);
 
     public ref int CPPosition
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _CPVelocityOffset = new(0xD80BE8C165FA13B9);
+    internal static readonly LazySchema _CPVelocityOffset = new(0xD80BE8C165FA13B9);
 
     public ref int CPVelocity
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _CPMiscOffset = new(0xD80BE8C1466D5C8A);
+    internal static readonly LazySchema _CPMiscOffset = new(0xD80BE8C1466D5C8A);
 
     public ref int CPMisc
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPMiscOffset.Value);
         }
     }
-    private static readonly LazySchema _CPColorOffset = new(0xD80BE8C14B880225);
+    internal static readonly LazySchema _CPColorOffset = new(0xD80BE8C14B880225);
 
     public ref int CPColor
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPColorOffset.Value);
         }
     }
-    private static readonly LazySchema _CPInvalidColorOffset = new(0xD80BE8C1370493BC);
+    internal static readonly LazySchema _CPInvalidColorOffset = new(0xD80BE8C1370493BC);
 
     public ref int CPInvalidColor
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPInvalidColorOffset.Value);
         }
     }
-    private static readonly LazySchema _CPExtraArcDataOffset = new(0xD80BE8C1FE881B08);
+    internal static readonly LazySchema _CPExtraArcDataOffset = new(0xD80BE8C1FE881B08);
 
     public ref int CPExtraArcData
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_CPExtraArcDataOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityOffset = new(0xD80BE8C1A5AE4779);
+    internal static readonly LazySchema _GravityOffset = new(0xD80BE8C1A5AE4779);
 
     public ref Vector Gravity
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<Vector>(_GravityOffset.Value);
         }
     }
-    private static readonly LazySchema _ArcMaxDurationOffset = new(0xD80BE8C150FE58BD);
+    internal static readonly LazySchema _ArcMaxDurationOffset = new(0xD80BE8C150FE58BD);
 
     public ref float ArcMaxDuration
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_ArcMaxDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentBreakOffset = new(0xD80BE8C18DEE8E2F);
+    internal static readonly LazySchema _SegmentBreakOffset = new(0xD80BE8C18DEE8E2F);
 
     public ref float SegmentBreak
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_SegmentBreakOffset.Value);
         }
     }
-    private static readonly LazySchema _ArcSpeedOffset = new(0xD80BE8C14E9BC58C);
+    internal static readonly LazySchema _ArcSpeedOffset = new(0xD80BE8C14E9BC58C);
 
     public ref float ArcSpeed
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_TeleportBeamImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_ArcSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0xD80BE8C1A0DB7DD1);
+    internal static readonly LazySchema _AlphaOffset = new(0xD80BE8C1A0DB7DD1);
 
     public ref float Alpha
     {

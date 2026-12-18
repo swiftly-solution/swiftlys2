@@ -17,7 +17,7 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
 {
     public CSndSeqInstBaseSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0xEEA54D3618853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xEEA54D3618853D59);
 
     public ref SndSeqInstrumentType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
             return ref _Handle.AsRef<SndSeqInstrumentType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StopCurrentEventsOffset = new(0xEEA54D3613A9CEBF);
+    internal static readonly LazySchema _StopCurrentEventsOffset = new(0xEEA54D3613A9CEBF);
 
     public ref bool StopCurrentEvents
     {
@@ -35,7 +35,7 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
             return ref _Handle.AsRef<bool>(_StopCurrentEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _BPMOffset = new(0xEEA54D36E4D810F8);
+    internal static readonly LazySchema _BPMOffset = new(0xEEA54D36E4D810F8);
 
     public ref float BPM
     {
@@ -44,7 +44,7 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
             return ref _Handle.AsRef<float>(_BPMOffset.Value);
         }
     }
-    private static readonly LazySchema _BPMFactorOffset = new(0xEEA54D36DC81506B);
+    internal static readonly LazySchema _BPMFactorOffset = new(0xEEA54D36DC81506B);
 
     public ref float BPMFactor
     {
@@ -53,7 +53,7 @@ internal partial class CSndSeqInstBaseSchemaImpl : SchemaClass, CSndSeqInstBaseS
             return ref _Handle.AsRef<float>(_BPMFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _BPMInvFactorOffset = new(0xEEA54D365569EE9C);
+    internal static readonly LazySchema _BPMInvFactorOffset = new(0xEEA54D365569EE9C);
 
     public ref float BPMInvFactor
     {

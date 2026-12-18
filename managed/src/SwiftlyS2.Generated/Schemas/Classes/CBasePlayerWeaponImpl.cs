@@ -17,7 +17,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
 {
     public CBasePlayerWeaponImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextPrimaryAttackTickOffset = new(0x4174B75E11BA24E3);
+    internal static readonly LazySchema _NextPrimaryAttackTickOffset = new(0x4174B75E11BA24E3);
     private GameTick_tImpl? _NextPrimaryAttackTickInstance;
 
     public GameTick_t NextPrimaryAttackTick
@@ -29,7 +29,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return instance;
         }
     }
-    private static readonly LazySchema _NextPrimaryAttackTickRatioOffset = new(0x4174B75E0D9A9E18);
+    internal static readonly LazySchema _NextPrimaryAttackTickRatioOffset = new(0x4174B75E0D9A9E18);
 
     public ref float NextPrimaryAttackTickRatio
     {
@@ -38,7 +38,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return ref _Handle.AsRef<float>(_NextPrimaryAttackTickRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _NextSecondaryAttackTickOffset = new(0x4174B75EDE66C257);
+    internal static readonly LazySchema _NextSecondaryAttackTickOffset = new(0x4174B75EDE66C257);
     private GameTick_tImpl? _NextSecondaryAttackTickInstance;
 
     public GameTick_t NextSecondaryAttackTick
@@ -50,7 +50,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return instance;
         }
     }
-    private static readonly LazySchema _NextSecondaryAttackTickRatioOffset = new(0x4174B75EF3E6AF88);
+    internal static readonly LazySchema _NextSecondaryAttackTickRatioOffset = new(0x4174B75EF3E6AF88);
 
     public ref float NextSecondaryAttackTickRatio
     {
@@ -59,7 +59,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return ref _Handle.AsRef<float>(_NextSecondaryAttackTickRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _Clip1Offset = new(0x4174B75ED0250969);
+    internal static readonly LazySchema _Clip1Offset = new(0x4174B75ED0250969);
 
     public ref int Clip1
     {
@@ -68,7 +68,7 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return ref _Handle.AsRef<int>(_Clip1Offset.Value);
         }
     }
-    private static readonly LazySchema _Clip2Offset = new(0x4174B75ECD2504B0);
+    internal static readonly LazySchema _Clip2Offset = new(0x4174B75ECD2504B0);
 
     public ref int Clip2
     {
@@ -77,19 +77,19 @@ internal partial class CBasePlayerWeaponImpl : CEconEntityImpl, CBasePlayerWeapo
             return ref _Handle.AsRef<int>(_Clip2Offset.Value);
         }
     }
-    private static readonly LazySchema _ReserveAmmoOffset = new(0x4174B75EB3FEBB0B);
+    internal static readonly LazySchema _ReserveAmmoOffset = new(0x4174B75EB3FEBB0B);
     private SchemaFixedArray<int>? _ReserveAmmoInstance;
 
     public ISchemaFixedArray<int> ReserveAmmo
     {
         get
         {
-            var instance = _ReserveAmmoInstance ??= new SchemaFixedArray<int>(0, 0x4174B75EB3FEBB0B, 2, 4, 4);
+            var instance = _ReserveAmmoInstance ??= new SchemaFixedArray<int>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _ReserveAmmoOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _OnPlayerUseOffset = new(0x4174B75E611C9A14);
+    internal static readonly LazySchema _OnPlayerUseOffset = new(0x4174B75E611C9A14);
 
     public ref CEntityIOOutput OnPlayerUse
     {

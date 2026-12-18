@@ -17,7 +17,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
 {
     public C_ColorCorrectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginOffset = new(0xA95D2742559D81AF);
+    internal static readonly LazySchema _OriginOffset = new(0xA95D2742559D81AF);
 
     public ref Vector Origin
     {
@@ -26,7 +26,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _MinFalloffOffset = new(0xA95D27426628F1F3);
+    internal static readonly LazySchema _MinFalloffOffset = new(0xA95D27426628F1F3);
 
     public ref float MinFalloff
     {
@@ -35,7 +35,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_MinFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFalloffOffset = new(0xA95D27428837D7E1);
+    internal static readonly LazySchema _MaxFalloffOffset = new(0xA95D27428837D7E1);
 
     public ref float MaxFalloff
     {
@@ -44,7 +44,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_MaxFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInDurationOffset = new(0xA95D274201B5EB8E);
+    internal static readonly LazySchema _FadeInDurationOffset = new(0xA95D274201B5EB8E);
 
     public ref float FadeInDuration
     {
@@ -53,7 +53,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_FadeInDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutDurationOffset = new(0xA95D2742543512CF);
+    internal static readonly LazySchema _FadeOutDurationOffset = new(0xA95D2742543512CF);
 
     public ref float FadeOutDuration
     {
@@ -62,7 +62,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_FadeOutDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxWeightOffset = new(0xA95D274255F00F23);
+    internal static readonly LazySchema _MaxWeightOffset = new(0xA95D274255F00F23);
 
     public ref float MaxWeight
     {
@@ -71,7 +71,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_MaxWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _CurWeightOffset = new(0xA95D27422EA7ED7F);
+    internal static readonly LazySchema _CurWeightOffset = new(0xA95D27422EA7ED7F);
 
     public ref float CurWeight
     {
@@ -80,7 +80,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<float>(_CurWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _NetlookupFilenameOffset = new(0xA95D2742543AB1EB);
+    internal static readonly LazySchema _NetlookupFilenameOffset = new(0xA95D2742543AB1EB);
 
     public string NetlookupFilename
     {
@@ -93,7 +93,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             Schema.SetFixedString(_Handle, _NetlookupFilenameOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xA95D27426154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xA95D27426154EB7E);
 
     public ref bool Enabled
     {
@@ -102,7 +102,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0xA95D27425AFF9193);
+    internal static readonly LazySchema _MasterOffset = new(0xA95D27425AFF9193);
 
     public ref bool Master
     {
@@ -111,7 +111,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<bool>(_MasterOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientSideOffset = new(0xA95D27426B28362D);
+    internal static readonly LazySchema _ClientSideOffset = new(0xA95D27426B28362D);
 
     public ref bool ClientSide
     {
@@ -120,7 +120,7 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<bool>(_ClientSideOffset.Value);
         }
     }
-    private static readonly LazySchema _ExclusiveOffset = new(0xA95D2742D84BE6BB);
+    internal static readonly LazySchema _ExclusiveOffset = new(0xA95D2742D84BE6BB);
 
     public ref bool Exclusive
     {
@@ -129,74 +129,74 @@ internal partial class C_ColorCorrectionImpl : C_BaseEntityImpl, C_ColorCorrecti
             return ref _Handle.AsRef<bool>(_ExclusiveOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOnClientOffset = new(0xA95D2742ABBEC018);
+    internal static readonly LazySchema _EnabledOnClientOffset = new(0xA95D2742ABBEC018);
     private SchemaFixedArray<bool>? _EnabledOnClientInstance;
 
     public ISchemaFixedArray<bool> EnabledOnClient
     {
         get
         {
-            var instance = _EnabledOnClientInstance ??= new SchemaFixedArray<bool>(0, 0xA95D2742ABBEC018, 1, 1, 1);
+            var instance = _EnabledOnClientInstance ??= new SchemaFixedArray<bool>(0, 1, 1, 1);
             instance.DangerousSetHandle(_Handle + _EnabledOnClientOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CurWeightOnClientOffset = new(0xA95D27428A251FD9);
+    internal static readonly LazySchema _CurWeightOnClientOffset = new(0xA95D27428A251FD9);
     private SchemaFixedArray<float>? _CurWeightOnClientInstance;
 
     public ISchemaFixedArray<float> CurWeightOnClient
     {
         get
         {
-            var instance = _CurWeightOnClientInstance ??= new SchemaFixedArray<float>(0, 0xA95D27428A251FD9, 1, 4, 4);
+            var instance = _CurWeightOnClientInstance ??= new SchemaFixedArray<float>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _CurWeightOnClientOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FadingInOffset = new(0xA95D2742CB32336B);
+    internal static readonly LazySchema _FadingInOffset = new(0xA95D2742CB32336B);
     private SchemaFixedArray<bool>? _FadingInInstance;
 
     public ISchemaFixedArray<bool> FadingIn
     {
         get
         {
-            var instance = _FadingInInstance ??= new SchemaFixedArray<bool>(0, 0xA95D2742CB32336B, 1, 1, 1);
+            var instance = _FadingInInstance ??= new SchemaFixedArray<bool>(0, 1, 1, 1);
             instance.DangerousSetHandle(_Handle + _FadingInOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FadeStartWeightOffset = new(0xA95D27422A15F9DF);
+    internal static readonly LazySchema _FadeStartWeightOffset = new(0xA95D27422A15F9DF);
     private SchemaFixedArray<float>? _FadeStartWeightInstance;
 
     public ISchemaFixedArray<float> FadeStartWeight
     {
         get
         {
-            var instance = _FadeStartWeightInstance ??= new SchemaFixedArray<float>(0, 0xA95D27422A15F9DF, 1, 4, 4);
+            var instance = _FadeStartWeightInstance ??= new SchemaFixedArray<float>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _FadeStartWeightOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FadeStartTimeOffset = new(0xA95D274286B28BFA);
+    internal static readonly LazySchema _FadeStartTimeOffset = new(0xA95D274286B28BFA);
     private SchemaFixedArray<float>? _FadeStartTimeInstance;
 
     public ISchemaFixedArray<float> FadeStartTime
     {
         get
         {
-            var instance = _FadeStartTimeInstance ??= new SchemaFixedArray<float>(0, 0xA95D274286B28BFA, 1, 4, 4);
+            var instance = _FadeStartTimeInstance ??= new SchemaFixedArray<float>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _FadeStartTimeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FadeDurationOffset = new(0xA95D2742C4E6DEE1);
+    internal static readonly LazySchema _FadeDurationOffset = new(0xA95D2742C4E6DEE1);
     private SchemaFixedArray<float>? _FadeDurationInstance;
 
     public ISchemaFixedArray<float> FadeDuration
     {
         get
         {
-            var instance = _FadeDurationInstance ??= new SchemaFixedArray<float>(0, 0xA95D2742C4E6DEE1, 1, 4, 4);
+            var instance = _FadeDurationInstance ??= new SchemaFixedArray<float>(0, 1, 4, 4);
             instance.DangerousSetHandle(_Handle + _FadeDurationOffset.Value);
             return instance;
         }

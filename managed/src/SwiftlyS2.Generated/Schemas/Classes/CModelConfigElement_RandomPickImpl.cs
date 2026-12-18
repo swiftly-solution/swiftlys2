@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_RandomPickImpl : CModelConfigElementI
 {
     public CModelConfigElement_RandomPickImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChoicesOffset = new(0x31F9AEEA9E9959BF);
+    internal static readonly LazySchema _ChoicesOffset = new(0x31F9AEEA9E9959BF);
 
     public ref CUtlVector<CUtlString> Choices
     {
@@ -26,7 +26,7 @@ internal partial class CModelConfigElement_RandomPickImpl : CModelConfigElementI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ChoicesOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceWeightsOffset = new(0x31F9AEEA379579F7);
+    internal static readonly LazySchema _ChoiceWeightsOffset = new(0x31F9AEEA379579F7);
 
     public ref CUtlVector<float> ChoiceWeights
     {

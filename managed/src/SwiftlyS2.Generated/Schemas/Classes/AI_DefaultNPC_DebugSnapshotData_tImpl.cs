@@ -17,7 +17,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
 {
     public AI_DefaultNPC_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _S_npc_current_abilityOffset = new(0xADB6DBDFA91835E5);
+    internal static readonly LazySchema _S_npc_current_abilityOffset = new(0xADB6DBDFA91835E5);
 
     public ref CGlobalSymbol S_npc_current_ability
     {
@@ -26,7 +26,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return ref _Handle.AsRef<CGlobalSymbol>(_S_npc_current_abilityOffset.Value);
         }
     }
-    private static readonly LazySchema _S_npc_current_held_abilityOffset = new(0xADB6DBDFA90C337B);
+    internal static readonly LazySchema _S_npc_current_held_abilityOffset = new(0xADB6DBDFA90C337B);
 
     public ref CGlobalSymbol S_npc_current_held_ability
     {
@@ -35,7 +35,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return ref _Handle.AsRef<CGlobalSymbol>(_S_npc_current_held_abilityOffset.Value);
         }
     }
-    private static readonly LazySchema _S_npc_tactic_currentOffset = new(0xADB6DBDF4382C35D);
+    internal static readonly LazySchema _S_npc_tactic_currentOffset = new(0xADB6DBDF4382C35D);
 
     public ref CGlobalSymbol S_npc_tactic_current
     {
@@ -44,7 +44,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return ref _Handle.AsRef<CGlobalSymbol>(_S_npc_tactic_currentOffset.Value);
         }
     }
-    private static readonly LazySchema _S_npc_tactic_phaseOffset = new(0xADB6DBDFC96C15CF);
+    internal static readonly LazySchema _S_npc_tactic_phaseOffset = new(0xADB6DBDFC96C15CF);
 
     public ref CGlobalSymbol S_npc_tactic_phase
     {
@@ -53,7 +53,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return ref _Handle.AsRef<CGlobalSymbol>(_S_npc_tactic_phaseOffset.Value);
         }
     }
-    private static readonly LazySchema _Tactic_interrupt_conditionsOffset = new(0xADB6DBDFDC108AB0);
+    internal static readonly LazySchema _Tactic_interrupt_conditionsOffset = new(0xADB6DBDFDC108AB0);
 
     public ref CUtlVector<CGlobalSymbol> Tactic_interrupt_conditions
     {
@@ -62,7 +62,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_Tactic_interrupt_conditionsOffset.Value);
         }
     }
-    private static readonly LazySchema _Path_queryOffset = new(0xADB6DBDF39D1C6D9);
+    internal static readonly LazySchema _Path_queryOffset = new(0xADB6DBDF39D1C6D9);
     private AI_DefaultNPC_DebugSnapshotData_t__PathQuery_tImpl? _Path_queryInstance;
 
     public AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t Path_query
@@ -74,7 +74,7 @@ internal partial class AI_DefaultNPC_DebugSnapshotData_tImpl : DebugSnapshotBase
             return instance;
         }
     }
-    private static readonly LazySchema _Path_queries_speculativeOffset = new(0xADB6DBDF3CB0DFA1);
+    internal static readonly LazySchema _Path_queries_speculativeOffset = new(0xADB6DBDF3CB0DFA1);
 
     public ref CUtlVector<AI_DefaultNPC_DebugSnapshotData_t__PathQuery_t> Path_queries_speculative
     {

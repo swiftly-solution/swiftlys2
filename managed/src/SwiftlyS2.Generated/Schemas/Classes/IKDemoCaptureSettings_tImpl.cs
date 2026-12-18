@@ -17,7 +17,7 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
 {
     public IKDemoCaptureSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentBoneNameOffset = new(0x6D63001A95A4F804);
+    internal static readonly LazySchema _ParentBoneNameOffset = new(0x6D63001A95A4F804);
 
     public string ParentBoneName
     {
@@ -30,7 +30,7 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
             Schema.SetCUtlString(_Handle, _ParentBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x6D63001A1050A633);
+    internal static readonly LazySchema _ModeOffset = new(0x6D63001A1050A633);
 
     public ref IKChannelMode Mode
     {
@@ -39,7 +39,7 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
             return ref _Handle.AsRef<IKChannelMode>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _IkChainNameOffset = new(0x6D63001A50E152ED);
+    internal static readonly LazySchema _IkChainNameOffset = new(0x6D63001A50E152ED);
 
     public string IkChainName
     {
@@ -52,7 +52,7 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
             Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OneBoneStartOffset = new(0x6D63001A95ADD82F);
+    internal static readonly LazySchema _OneBoneStartOffset = new(0x6D63001A95ADD82F);
 
     public string OneBoneStart
     {
@@ -65,7 +65,7 @@ internal partial class IKDemoCaptureSettings_tImpl : SchemaClass, IKDemoCaptureS
             Schema.SetCUtlString(_Handle, _OneBoneStartOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OneBoneEndOffset = new(0x6D63001AE57D0DBA);
+    internal static readonly LazySchema _OneBoneEndOffset = new(0x6D63001AE57D0DBA);
 
     public string OneBoneEnd
     {

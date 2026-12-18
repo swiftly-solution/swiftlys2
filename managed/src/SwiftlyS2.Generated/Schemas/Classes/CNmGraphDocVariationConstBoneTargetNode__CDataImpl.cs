@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVariationConstBoneTargetNode__CDataImpl : CNmG
 {
     public CNmGraphDocVariationConstBoneTargetNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x54CC02FFFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x54CC02FFFDEE0E0C);
 
     public ref CGlobalSymbol BoneName
     {

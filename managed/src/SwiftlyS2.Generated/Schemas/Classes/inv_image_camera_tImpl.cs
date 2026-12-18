@@ -17,7 +17,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
 {
     public inv_image_camera_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AngleOffset = new(0xF6CB536BAD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xF6CB536BAD544418);
 
     public ref QAngle Angle
     {
@@ -26,7 +26,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _Fov_hOffset = new(0xF6CB536B4071FA83);
+    internal static readonly LazySchema _Fov_hOffset = new(0xF6CB536B4071FA83);
 
     public ref float Fov_h
     {
@@ -35,7 +35,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<float>(_Fov_hOffset.Value);
         }
     }
-    private static readonly LazySchema _Fov_vOffset = new(0xF6CB536B3E71F75D);
+    internal static readonly LazySchema _Fov_vOffset = new(0xF6CB536B3E71F75D);
 
     public ref float Fov_v
     {
@@ -44,7 +44,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<float>(_Fov_vOffset.Value);
         }
     }
-    private static readonly LazySchema _ZnearOffset = new(0xF6CB536B091414E7);
+    internal static readonly LazySchema _ZnearOffset = new(0xF6CB536B091414E7);
 
     public ref float Znear
     {
@@ -53,7 +53,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<float>(_ZnearOffset.Value);
         }
     }
-    private static readonly LazySchema _ZfarOffset = new(0xF6CB536BB680A206);
+    internal static readonly LazySchema _ZfarOffset = new(0xF6CB536BB680A206);
 
     public ref float Zfar
     {
@@ -62,7 +62,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<float>(_ZfarOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xF6CB536B32608848);
+    internal static readonly LazySchema _TargetOffset = new(0xF6CB536B32608848);
 
     public ref Vector Target
     {
@@ -71,7 +71,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<Vector>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _Target_nudgeOffset = new(0xF6CB536B2E5A37A8);
+    internal static readonly LazySchema _Target_nudgeOffset = new(0xF6CB536B2E5A37A8);
 
     public ref Vector Target_nudge
     {
@@ -80,7 +80,7 @@ internal partial class inv_image_camera_tImpl : SchemaClass, inv_image_camera_t
             return ref _Handle.AsRef<Vector>(_Target_nudgeOffset.Value);
         }
     }
-    private static readonly LazySchema _Orbit_distanceOffset = new(0xF6CB536BEAD8478B);
+    internal static readonly LazySchema _Orbit_distanceOffset = new(0xF6CB536BEAD8478B);
 
     public ref float Orbit_distance
     {

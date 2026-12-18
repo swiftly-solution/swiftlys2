@@ -17,7 +17,7 @@ internal partial class C_EnvParticleGlowImpl : C_ParticleSystemImpl, C_EnvPartic
 {
     public C_EnvParticleGlowImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AlphaScaleOffset = new(0xBA31B865EC6D3C25);
+    internal static readonly LazySchema _AlphaScaleOffset = new(0xBA31B865EC6D3C25);
 
     public ref float AlphaScale
     {
@@ -26,7 +26,7 @@ internal partial class C_EnvParticleGlowImpl : C_ParticleSystemImpl, C_EnvPartic
             return ref _Handle.AsRef<float>(_AlphaScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0xBA31B865A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xBA31B865A7A20159);
 
     public ref float RadiusScale
     {
@@ -35,7 +35,7 @@ internal partial class C_EnvParticleGlowImpl : C_ParticleSystemImpl, C_EnvPartic
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SelfIllumScaleOffset = new(0xBA31B8650478CE14);
+    internal static readonly LazySchema _SelfIllumScaleOffset = new(0xBA31B8650478CE14);
 
     public ref float SelfIllumScale
     {
@@ -44,7 +44,7 @@ internal partial class C_EnvParticleGlowImpl : C_ParticleSystemImpl, C_EnvPartic
             return ref _Handle.AsRef<float>(_SelfIllumScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTintOffset = new(0xBA31B865D55CDDFD);
+    internal static readonly LazySchema _ColorTintOffset = new(0xBA31B865D55CDDFD);
 
     public ref Color ColorTint
     {
@@ -53,7 +53,7 @@ internal partial class C_EnvParticleGlowImpl : C_ParticleSystemImpl, C_EnvPartic
             return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureOverrideOffset = new(0xBA31B865EC1F5A56);
+    internal static readonly LazySchema _TextureOverrideOffset = new(0xBA31B865EC1F5A56);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureOverride
     {

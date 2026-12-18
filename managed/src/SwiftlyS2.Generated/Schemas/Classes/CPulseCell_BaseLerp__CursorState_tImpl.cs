@@ -17,7 +17,7 @@ internal partial class CPulseCell_BaseLerp__CursorState_tImpl : SchemaClass, CPu
 {
     public CPulseCell_BaseLerp__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x1FAAE76897B5FA8E);
+    internal static readonly LazySchema _StartTimeOffset = new(0x1FAAE76897B5FA8E);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -29,7 +29,7 @@ internal partial class CPulseCell_BaseLerp__CursorState_tImpl : SchemaClass, CPu
             return instance;
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0x1FAAE7687AA8F56B);
+    internal static readonly LazySchema _EndTimeOffset = new(0x1FAAE7687AA8F56B);
     private GameTime_tImpl? _EndTimeInstance;
 
     public GameTime_t EndTime

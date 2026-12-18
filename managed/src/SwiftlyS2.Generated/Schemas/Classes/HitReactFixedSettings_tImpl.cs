@@ -17,7 +17,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
 {
     public HitReactFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListIndexOffset = new(0x49C67E6F30288377);
+    internal static readonly LazySchema _WeightListIndexOffset = new(0x49C67E6F30288377);
 
     public ref int WeightListIndex
     {
@@ -26,7 +26,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectedBoneCountOffset = new(0x49C67E6F5D78F32A);
+    internal static readonly LazySchema _EffectedBoneCountOffset = new(0x49C67E6F5D78F32A);
 
     public ref int EffectedBoneCount
     {
@@ -35,7 +35,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<int>(_EffectedBoneCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxImpactForceOffset = new(0x49C67E6F30F6F9AC);
+    internal static readonly LazySchema _MaxImpactForceOffset = new(0x49C67E6F30F6F9AC);
 
     public ref float MaxImpactForce
     {
@@ -44,7 +44,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_MaxImpactForceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinImpactForceOffset = new(0x49C67E6F0A67F596);
+    internal static readonly LazySchema _MinImpactForceOffset = new(0x49C67E6F0A67F596);
 
     public ref float MinImpactForce
     {
@@ -53,7 +53,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_MinImpactForceOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipImpactScaleOffset = new(0x49C67E6FBE9EBA7B);
+    internal static readonly LazySchema _WhipImpactScaleOffset = new(0x49C67E6FBE9EBA7B);
 
     public ref float WhipImpactScale
     {
@@ -62,7 +62,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_WhipImpactScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CounterRotationScaleOffset = new(0x49C67E6F8F00801B);
+    internal static readonly LazySchema _CounterRotationScaleOffset = new(0x49C67E6F8F00801B);
 
     public ref float CounterRotationScale
     {
@@ -71,7 +71,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_CounterRotationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceFadeScaleOffset = new(0x49C67E6FCE3774BC);
+    internal static readonly LazySchema _DistanceFadeScaleOffset = new(0x49C67E6FCE3774BC);
 
     public ref float DistanceFadeScale
     {
@@ -80,7 +80,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_DistanceFadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PropagationScaleOffset = new(0x49C67E6F5C590343);
+    internal static readonly LazySchema _PropagationScaleOffset = new(0x49C67E6F5C590343);
 
     public ref float PropagationScale
     {
@@ -89,7 +89,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_PropagationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipDelayOffset = new(0x49C67E6F7E59F654);
+    internal static readonly LazySchema _WhipDelayOffset = new(0x49C67E6F7E59F654);
 
     public ref float WhipDelay
     {
@@ -98,7 +98,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_WhipDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringStrengthOffset = new(0x49C67E6F595D254F);
+    internal static readonly LazySchema _SpringStrengthOffset = new(0x49C67E6F595D254F);
 
     public ref float SpringStrength
     {
@@ -107,7 +107,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _WhipSpringStrengthOffset = new(0x49C67E6F149D5369);
+    internal static readonly LazySchema _WhipSpringStrengthOffset = new(0x49C67E6F149D5369);
 
     public ref float WhipSpringStrength
     {
@@ -116,7 +116,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_WhipSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleRadiansOffset = new(0x49C67E6F6654A2A4);
+    internal static readonly LazySchema _MaxAngleRadiansOffset = new(0x49C67E6F6654A2A4);
 
     public ref float MaxAngleRadians
     {
@@ -125,7 +125,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_MaxAngleRadiansOffset.Value);
         }
     }
-    private static readonly LazySchema _HipBoneIndexOffset = new(0x49C67E6F12FFBC70);
+    internal static readonly LazySchema _HipBoneIndexOffset = new(0x49C67E6F12FFBC70);
 
     public ref int HipBoneIndex
     {
@@ -134,7 +134,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<int>(_HipBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _HipBoneTranslationScaleOffset = new(0x49C67E6F604F4D39);
+    internal static readonly LazySchema _HipBoneTranslationScaleOffset = new(0x49C67E6F604F4D39);
 
     public ref float HipBoneTranslationScale
     {
@@ -143,7 +143,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_HipBoneTranslationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipSpringStrengthOffset = new(0x49C67E6F1C148301);
+    internal static readonly LazySchema _HipDipSpringStrengthOffset = new(0x49C67E6F1C148301);
 
     public ref float HipDipSpringStrength
     {
@@ -152,7 +152,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_HipDipSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipImpactScaleOffset = new(0x49C67E6F9856E173);
+    internal static readonly LazySchema _HipDipImpactScaleOffset = new(0x49C67E6F9856E173);
 
     public ref float HipDipImpactScale
     {
@@ -161,7 +161,7 @@ internal partial class HitReactFixedSettings_tImpl : SchemaClass, HitReactFixedS
             return ref _Handle.AsRef<float>(_HipDipImpactScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDipDelayOffset = new(0x49C67E6F8A45177C);
+    internal static readonly LazySchema _HipDipDelayOffset = new(0x49C67E6F8A45177C);
 
     public ref float HipDipDelay
     {

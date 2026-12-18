@@ -17,7 +17,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
 {
     public PhysFeModelDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CtrlHashOffset = new(0x1BA439272E1897A4);
+    internal static readonly LazySchema _CtrlHashOffset = new(0x1BA439272E1897A4);
 
     public ref CUtlVector<uint> CtrlHash
     {
@@ -26,7 +26,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<uint>>(_CtrlHashOffset.Value);
         }
     }
-    private static readonly LazySchema _CtrlNameOffset = new(0x1BA4392720EBC8FF);
+    internal static readonly LazySchema _CtrlNameOffset = new(0x1BA4392720EBC8FF);
 
     public ref CUtlVector<CUtlString> CtrlName
     {
@@ -35,7 +35,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_CtrlNameOffset.Value);
         }
     }
-    private static readonly LazySchema _StaticNodeFlagsOffset = new(0x1BA43927491F024E);
+    internal static readonly LazySchema _StaticNodeFlagsOffset = new(0x1BA43927491F024E);
 
     public ref uint StaticNodeFlags
     {
@@ -44,7 +44,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<uint>(_StaticNodeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicNodeFlagsOffset = new(0x1BA439274F6F7661);
+    internal static readonly LazySchema _DynamicNodeFlagsOffset = new(0x1BA439274F6F7661);
 
     public ref uint DynamicNodeFlags
     {
@@ -53,7 +53,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<uint>(_DynamicNodeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalForceOffset = new(0x1BA439275E779595);
+    internal static readonly LazySchema _LocalForceOffset = new(0x1BA439275E779595);
 
     public ref float LocalForce
     {
@@ -62,7 +62,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_LocalForceOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalRotationOffset = new(0x1BA4392731E3CCB4);
+    internal static readonly LazySchema _LocalRotationOffset = new(0x1BA4392731E3CCB4);
 
     public ref float LocalRotation
     {
@@ -71,7 +71,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_LocalRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeCountOffset = new(0x1BA4392709F73A00);
+    internal static readonly LazySchema _NodeCountOffset = new(0x1BA4392709F73A00);
 
     public ref ushort NodeCount
     {
@@ -80,7 +80,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_NodeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _StaticNodesOffset = new(0x1BA43927A58AC0EC);
+    internal static readonly LazySchema _StaticNodesOffset = new(0x1BA43927A58AC0EC);
 
     public ref ushort StaticNodes
     {
@@ -89,7 +89,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_StaticNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _RotLockStaticNodesOffset = new(0x1BA43927B63C3930);
+    internal static readonly LazySchema _RotLockStaticNodesOffset = new(0x1BA43927B63C3930);
 
     public ref ushort RotLockStaticNodes
     {
@@ -98,7 +98,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_RotLockStaticNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstPositionDrivenNodeOffset = new(0x1BA439272E0F5D4C);
+    internal static readonly LazySchema _FirstPositionDrivenNodeOffset = new(0x1BA439272E0F5D4C);
 
     public ref ushort FirstPositionDrivenNode
     {
@@ -107,7 +107,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_FirstPositionDrivenNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdTriCount1Offset = new(0x1BA439274F73E5EF);
+    internal static readonly LazySchema _SimdTriCount1Offset = new(0x1BA439274F73E5EF);
 
     public ref ushort SimdTriCount1
     {
@@ -116,7 +116,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_SimdTriCount1Offset.Value);
         }
     }
-    private static readonly LazySchema _SimdTriCount2Offset = new(0x1BA439275073E782);
+    internal static readonly LazySchema _SimdTriCount2Offset = new(0x1BA439275073E782);
 
     public ref ushort SimdTriCount2
     {
@@ -125,7 +125,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_SimdTriCount2Offset.Value);
         }
     }
-    private static readonly LazySchema _SimdQuadCount1Offset = new(0x1BA439275BC6C099);
+    internal static readonly LazySchema _SimdQuadCount1Offset = new(0x1BA439275BC6C099);
 
     public ref ushort SimdQuadCount1
     {
@@ -134,7 +134,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_SimdQuadCount1Offset.Value);
         }
     }
-    private static readonly LazySchema _SimdQuadCount2Offset = new(0x1BA4392758C6BBE0);
+    internal static readonly LazySchema _SimdQuadCount2Offset = new(0x1BA4392758C6BBE0);
 
     public ref ushort SimdQuadCount2
     {
@@ -143,7 +143,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_SimdQuadCount2Offset.Value);
         }
     }
-    private static readonly LazySchema _QuadCount1Offset = new(0x1BA439273BC36C10);
+    internal static readonly LazySchema _QuadCount1Offset = new(0x1BA439273BC36C10);
 
     public ref ushort QuadCount1
     {
@@ -152,7 +152,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_QuadCount1Offset.Value);
         }
     }
-    private static readonly LazySchema _QuadCount2Offset = new(0x1BA439273EC370C9);
+    internal static readonly LazySchema _QuadCount2Offset = new(0x1BA439273EC370C9);
 
     public ref ushort QuadCount2
     {
@@ -161,7 +161,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_QuadCount2Offset.Value);
         }
     }
-    private static readonly LazySchema _TreeDepthOffset = new(0x1BA439271295DF6E);
+    internal static readonly LazySchema _TreeDepthOffset = new(0x1BA439271295DF6E);
 
     public ref ushort TreeDepth
     {
@@ -170,7 +170,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_TreeDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeBaseJiggleboneDependsCountOffset = new(0x1BA439277F14AD2C);
+    internal static readonly LazySchema _NodeBaseJiggleboneDependsCountOffset = new(0x1BA439277F14AD2C);
 
     public ref ushort NodeBaseJiggleboneDependsCount
     {
@@ -179,7 +179,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_NodeBaseJiggleboneDependsCountOffset.Value);
         }
     }
-    private static readonly LazySchema _RopeCountOffset = new(0x1BA43927DC972C90);
+    internal static readonly LazySchema _RopeCountOffset = new(0x1BA43927DC972C90);
 
     public ref ushort RopeCount
     {
@@ -188,7 +188,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_RopeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _RopesOffset = new(0x1BA43927245D4F7A);
+    internal static readonly LazySchema _RopesOffset = new(0x1BA43927245D4F7A);
 
     public ref CUtlVector<ushort> Ropes
     {
@@ -197,7 +197,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_RopesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeBasesOffset = new(0x1BA43927D78A7829);
+    internal static readonly LazySchema _NodeBasesOffset = new(0x1BA43927D78A7829);
 
     public ref CUtlVector<FeNodeBase_t> NodeBases
     {
@@ -206,7 +206,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeNodeBase_t>>(_NodeBasesOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdNodeBasesOffset = new(0x1BA439276CEB34CE);
+    internal static readonly LazySchema _SimdNodeBasesOffset = new(0x1BA439276CEB34CE);
 
     public ref CUtlVector<FeSimdNodeBase_t> SimdNodeBases
     {
@@ -215,7 +215,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdNodeBase_t>>(_SimdNodeBasesOffset.Value);
         }
     }
-    private static readonly LazySchema _QuadsOffset = new(0x1BA43927F0B96887);
+    internal static readonly LazySchema _QuadsOffset = new(0x1BA43927F0B96887);
 
     public ref CUtlVector<FeQuad_t> Quads
     {
@@ -224,7 +224,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeQuad_t>>(_QuadsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdQuadsOffset = new(0x1BA439272A528AEC);
+    internal static readonly LazySchema _SimdQuadsOffset = new(0x1BA439272A528AEC);
 
     public ref CUtlVector<FeSimdQuad_t> SimdQuads
     {
@@ -233,7 +233,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdQuad_t>>(_SimdQuadsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdTrisOffset = new(0x1BA4392708B7DB8E);
+    internal static readonly LazySchema _SimdTrisOffset = new(0x1BA4392708B7DB8E);
 
     public ref CUtlVector<SchemaUntypedField> SimdTris
     {
@@ -242,7 +242,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_SimdTrisOffset.Value);
         }
     }
-    private static readonly LazySchema _PrismsOffset = new(0x1BA4392741D1E143);
+    internal static readonly LazySchema _PrismsOffset = new(0x1BA4392741D1E143);
 
     public ref CUtlVector<FePrism_t> Prisms
     {
@@ -251,7 +251,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FePrism_t>>(_PrismsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdPrismsOffset = new(0x1BA439276D93E7D2);
+    internal static readonly LazySchema _SimdPrismsOffset = new(0x1BA439276D93E7D2);
 
     public ref CUtlVector<FeSimdPrism_t> SimdPrisms
     {
@@ -260,7 +260,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdPrism_t>>(_SimdPrismsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdRodsOffset = new(0x1BA4392772C6F02A);
+    internal static readonly LazySchema _SimdRodsOffset = new(0x1BA4392772C6F02A);
 
     public ref CUtlVector<FeSimdRodConstraint_t> SimdRods
     {
@@ -269,7 +269,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdRodConstraint_t>>(_SimdRodsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdRodsAnimOffset = new(0x1BA439272F796453);
+    internal static readonly LazySchema _SimdRodsAnimOffset = new(0x1BA439272F796453);
 
     public ref CUtlVector<FeSimdRodConstraintAnim_t> SimdRodsAnim
     {
@@ -278,7 +278,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdRodConstraintAnim_t>>(_SimdRodsAnimOffset.Value);
         }
     }
-    private static readonly LazySchema _InitPoseOffset = new(0x1BA439275E468732);
+    internal static readonly LazySchema _InitPoseOffset = new(0x1BA439275E468732);
 
     public ref CUtlVector<CTransform> InitPose
     {
@@ -287,7 +287,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_InitPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _RodsOffset = new(0x1BA439276FC1D3D7);
+    internal static readonly LazySchema _RodsOffset = new(0x1BA439276FC1D3D7);
 
     public ref CUtlVector<FeRodConstraint_t> Rods
     {
@@ -296,7 +296,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeRodConstraint_t>>(_RodsOffset.Value);
         }
     }
-    private static readonly LazySchema _TwistsOffset = new(0x1BA439272079B489);
+    internal static readonly LazySchema _TwistsOffset = new(0x1BA439272079B489);
 
     public ref CUtlVector<FeTwistConstraint_t> Twists
     {
@@ -305,7 +305,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeTwistConstraint_t>>(_TwistsOffset.Value);
         }
     }
-    private static readonly LazySchema _HingeLimitsOffset = new(0x1BA43927EDFF16F4);
+    internal static readonly LazySchema _HingeLimitsOffset = new(0x1BA43927EDFF16F4);
 
     public ref CUtlVector<FeHingeLimit_t> HingeLimits
     {
@@ -314,7 +314,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeHingeLimit_t>>(_HingeLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _AntiTunnelBytecodeOffset = new(0x1BA43927FD33DEEC);
+    internal static readonly LazySchema _AntiTunnelBytecodeOffset = new(0x1BA43927FD33DEEC);
 
     public ref CUtlVector<uint> AntiTunnelBytecode
     {
@@ -323,7 +323,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<uint>>(_AntiTunnelBytecodeOffset.Value);
         }
     }
-    private static readonly LazySchema _DynKinLinksOffset = new(0x1BA439271F3CC98B);
+    internal static readonly LazySchema _DynKinLinksOffset = new(0x1BA439271F3CC98B);
 
     public ref CUtlVector<FeDynKinLink_t> DynKinLinks
     {
@@ -332,7 +332,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeDynKinLink_t>>(_DynKinLinksOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMergeLinksOffset = new(0x1BA43927D23781EE);
+    internal static readonly LazySchema _BoneMergeLinksOffset = new(0x1BA43927D23781EE);
 
     public ref CUtlVector<FeBoneMergeLink_t> BoneMergeLinks
     {
@@ -341,7 +341,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeBoneMergeLink_t>>(_BoneMergeLinksOffset.Value);
         }
     }
-    private static readonly LazySchema _AntiTunnelProbesOffset = new(0x1BA43927E34A5328);
+    internal static readonly LazySchema _AntiTunnelProbesOffset = new(0x1BA43927E34A5328);
 
     public ref CUtlVector<FeAntiTunnelProbe_t> AntiTunnelProbes
     {
@@ -350,7 +350,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeAntiTunnelProbe_t>>(_AntiTunnelProbesOffset.Value);
         }
     }
-    private static readonly LazySchema _AntiTunnelTargetNodesOffset = new(0x1BA439275AB2DCE7);
+    internal static readonly LazySchema _AntiTunnelTargetNodesOffset = new(0x1BA439275AB2DCE7);
 
     public ref CUtlVector<ushort> AntiTunnelTargetNodes
     {
@@ -359,7 +359,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_AntiTunnelTargetNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeStrayBoxesOffset = new(0x1BA43927CCED9EB3);
+    internal static readonly LazySchema _NodeStrayBoxesOffset = new(0x1BA43927CCED9EB3);
 
     public ref CUtlVector<FeNodeStrayBox_t> NodeStrayBoxes
     {
@@ -368,7 +368,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeNodeStrayBox_t>>(_NodeStrayBoxesOffset.Value);
         }
     }
-    private static readonly LazySchema _AxialEdgesOffset = new(0x1BA43927DE90F268);
+    internal static readonly LazySchema _AxialEdgesOffset = new(0x1BA43927DE90F268);
 
     public ref CUtlVector<FeAxialEdgeBend_t> AxialEdges
     {
@@ -377,7 +377,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeAxialEdgeBend_t>>(_AxialEdgesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeInvMassesOffset = new(0x1BA439274BC4CE04);
+    internal static readonly LazySchema _NodeInvMassesOffset = new(0x1BA439274BC4CE04);
 
     public ref CUtlVector<float> NodeInvMasses
     {
@@ -386,7 +386,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_NodeInvMassesOffset.Value);
         }
     }
-    private static readonly LazySchema _CtrlOffsetsOffset = new(0x1BA43927C1ACD824);
+    internal static readonly LazySchema _CtrlOffsetsOffset = new(0x1BA43927C1ACD824);
 
     public ref CUtlVector<FeCtrlOffset_t> CtrlOffsets
     {
@@ -395,7 +395,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeCtrlOffset_t>>(_CtrlOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _CtrlOsOffsetsOffset = new(0x1BA43927C7290656);
+    internal static readonly LazySchema _CtrlOsOffsetsOffset = new(0x1BA43927C7290656);
 
     public ref CUtlVector<FeCtrlOsOffset_t> CtrlOsOffsets
     {
@@ -404,7 +404,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeCtrlOsOffset_t>>(_CtrlOsOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowNodesOffset = new(0x1BA43927ECF0783D);
+    internal static readonly LazySchema _FollowNodesOffset = new(0x1BA43927ECF0783D);
 
     public ref CUtlVector<FeFollowNode_t> FollowNodes
     {
@@ -413,7 +413,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeFollowNode_t>>(_FollowNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionPlanesOffset = new(0x1BA43927B367BFCC);
+    internal static readonly LazySchema _CollisionPlanesOffset = new(0x1BA43927B367BFCC);
 
     public ref CUtlVector<FeCollisionPlane_t> CollisionPlanes
     {
@@ -422,7 +422,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeCollisionPlane_t>>(_CollisionPlanesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeIntegratorOffset = new(0x1BA43927940C5E1C);
+    internal static readonly LazySchema _NodeIntegratorOffset = new(0x1BA43927940C5E1C);
 
     public ref CUtlVector<FeNodeIntegrator_t> NodeIntegrator
     {
@@ -431,7 +431,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeNodeIntegrator_t>>(_NodeIntegratorOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringIntegratorOffset = new(0x1BA4392725EF8295);
+    internal static readonly LazySchema _SpringIntegratorOffset = new(0x1BA4392725EF8295);
 
     public ref CUtlVector<FeSpringIntegrator_t> SpringIntegrator
     {
@@ -440,7 +440,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSpringIntegrator_t>>(_SpringIntegratorOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdSpringIntegratorOffset = new(0x1BA439273755280C);
+    internal static readonly LazySchema _SimdSpringIntegratorOffset = new(0x1BA439273755280C);
 
     public ref CUtlVector<FeSimdSpringIntegrator_t> SimdSpringIntegrator
     {
@@ -449,7 +449,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdSpringIntegrator_t>>(_SimdSpringIntegratorOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldCollisionParamsOffset = new(0x1BA43927BF45BE03);
+    internal static readonly LazySchema _WorldCollisionParamsOffset = new(0x1BA43927BF45BE03);
 
     public ref CUtlVector<FeWorldCollisionParams_t> WorldCollisionParams
     {
@@ -458,7 +458,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeWorldCollisionParams_t>>(_WorldCollisionParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyStretchForceOffset = new(0x1BA43927C7AB43F6);
+    internal static readonly LazySchema _LegacyStretchForceOffset = new(0x1BA43927C7AB43F6);
 
     public ref CUtlVector<float> LegacyStretchForce
     {
@@ -467,7 +467,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_LegacyStretchForceOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeCollisionRadiiOffset = new(0x1BA43927CD59A3E0);
+    internal static readonly LazySchema _NodeCollisionRadiiOffset = new(0x1BA43927CD59A3E0);
 
     public ref CUtlVector<float> NodeCollisionRadii
     {
@@ -476,7 +476,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_NodeCollisionRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _DynNodeFrictionOffset = new(0x1BA43927B935608E);
+    internal static readonly LazySchema _DynNodeFrictionOffset = new(0x1BA43927B935608E);
 
     public ref CUtlVector<float> DynNodeFriction
     {
@@ -485,7 +485,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_DynNodeFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalRotation1Offset = new(0x1BA439275A8DBCEE);
+    internal static readonly LazySchema _LocalRotation1Offset = new(0x1BA439275A8DBCEE);
 
     public ref CUtlVector<float> LocalRotation1
     {
@@ -494,7 +494,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_LocalRotation1Offset.Value);
         }
     }
-    private static readonly LazySchema _LocalForce2Offset = new(0x1BA439275274CF1B);
+    internal static readonly LazySchema _LocalForce2Offset = new(0x1BA439275274CF1B);
 
     public ref CUtlVector<float> LocalForce2
     {
@@ -503,7 +503,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<float>>(_LocalForce2Offset.Value);
         }
     }
-    private static readonly LazySchema _TaperedCapsuleStretchesOffset = new(0x1BA439271F019DBC);
+    internal static readonly LazySchema _TaperedCapsuleStretchesOffset = new(0x1BA439271F019DBC);
 
     public ref CUtlVector<FeTaperedCapsuleStretch_t> TaperedCapsuleStretches
     {
@@ -512,7 +512,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeTaperedCapsuleStretch_t>>(_TaperedCapsuleStretchesOffset.Value);
         }
     }
-    private static readonly LazySchema _TaperedCapsuleRigidsOffset = new(0x1BA43927F74D1937);
+    internal static readonly LazySchema _TaperedCapsuleRigidsOffset = new(0x1BA43927F74D1937);
 
     public ref CUtlVector<FeTaperedCapsuleRigid_t> TaperedCapsuleRigids
     {
@@ -521,7 +521,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeTaperedCapsuleRigid_t>>(_TaperedCapsuleRigidsOffset.Value);
         }
     }
-    private static readonly LazySchema _SphereRigidsOffset = new(0x1BA43927BAF34488);
+    internal static readonly LazySchema _SphereRigidsOffset = new(0x1BA43927BAF34488);
 
     public ref CUtlVector<FeSphereRigid_t> SphereRigids
     {
@@ -530,7 +530,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSphereRigid_t>>(_SphereRigidsOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldCollisionNodesOffset = new(0x1BA43927FF7871EA);
+    internal static readonly LazySchema _WorldCollisionNodesOffset = new(0x1BA43927FF7871EA);
 
     public ref CUtlVector<ushort> WorldCollisionNodes
     {
@@ -539,7 +539,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_WorldCollisionNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _TreeParentsOffset = new(0x1BA43927BCB1115A);
+    internal static readonly LazySchema _TreeParentsOffset = new(0x1BA43927BCB1115A);
 
     public ref CUtlVector<ushort> TreeParents
     {
@@ -548,7 +548,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_TreeParentsOffset.Value);
         }
     }
-    private static readonly LazySchema _TreeCollisionMasksOffset = new(0x1BA43927E89C96B8);
+    internal static readonly LazySchema _TreeCollisionMasksOffset = new(0x1BA43927E89C96B8);
 
     public ref CUtlVector<ushort> TreeCollisionMasks
     {
@@ -557,7 +557,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_TreeCollisionMasksOffset.Value);
         }
     }
-    private static readonly LazySchema _TreeChildrenOffset = new(0x1BA43927FE09F5A2);
+    internal static readonly LazySchema _TreeChildrenOffset = new(0x1BA43927FE09F5A2);
 
     public ref CUtlVector<FeTreeChildren_t> TreeChildren
     {
@@ -566,7 +566,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeTreeChildren_t>>(_TreeChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _FreeNodesOffset = new(0x1BA43927DBDC2128);
+    internal static readonly LazySchema _FreeNodesOffset = new(0x1BA43927DBDC2128);
 
     public ref CUtlVector<ushort> FreeNodes
     {
@@ -575,7 +575,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_FreeNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _FitMatricesOffset = new(0x1BA439273EA416A0);
+    internal static readonly LazySchema _FitMatricesOffset = new(0x1BA439273EA416A0);
 
     public ref CUtlVector<FeFitMatrix_t> FitMatrices
     {
@@ -584,7 +584,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeFitMatrix_t>>(_FitMatricesOffset.Value);
         }
     }
-    private static readonly LazySchema _FitWeightsOffset = new(0x1BA43927C7FF749D);
+    internal static readonly LazySchema _FitWeightsOffset = new(0x1BA43927C7FF749D);
 
     public ref CUtlVector<FeFitWeight_t> FitWeights
     {
@@ -593,7 +593,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeFitWeight_t>>(_FitWeightsOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverseOffsetsOffset = new(0x1BA439274F76269B);
+    internal static readonly LazySchema _ReverseOffsetsOffset = new(0x1BA439274F76269B);
 
     public ref CUtlVector<FeNodeReverseOffset_t> ReverseOffsets
     {
@@ -602,7 +602,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeNodeReverseOffset_t>>(_ReverseOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimStrayRadiiOffset = new(0x1BA4392702505672);
+    internal static readonly LazySchema _AnimStrayRadiiOffset = new(0x1BA4392702505672);
 
     public ref CUtlVector<FeAnimStrayRadius_t> AnimStrayRadii
     {
@@ -611,7 +611,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeAnimStrayRadius_t>>(_AnimStrayRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _SimdAnimStrayRadiiOffset = new(0x1BA43927BD404343);
+    internal static readonly LazySchema _SimdAnimStrayRadiiOffset = new(0x1BA43927BD404343);
 
     public ref CUtlVector<FeSimdAnimStrayRadius_t> SimdAnimStrayRadii
     {
@@ -620,7 +620,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSimdAnimStrayRadius_t>>(_SimdAnimStrayRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _KelagerBendsOffset = new(0x1BA439279DE7A8A0);
+    internal static readonly LazySchema _KelagerBendsOffset = new(0x1BA439279DE7A8A0);
 
     public ref CUtlVector<FeKelagerBend2_t> KelagerBends
     {
@@ -629,7 +629,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeKelagerBend2_t>>(_KelagerBendsOffset.Value);
         }
     }
-    private static readonly LazySchema _CtrlSoftOffsetsOffset = new(0x1BA439278C66B564);
+    internal static readonly LazySchema _CtrlSoftOffsetsOffset = new(0x1BA439278C66B564);
 
     public ref CUtlVector<FeCtrlSoftOffset_t> CtrlSoftOffsets
     {
@@ -638,7 +638,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeCtrlSoftOffset_t>>(_CtrlSoftOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _JiggleBonesOffset = new(0x1BA439274F458BCC);
+    internal static readonly LazySchema _JiggleBonesOffset = new(0x1BA439274F458BCC);
 
     public ref CUtlVector<CFeIndexedJiggleBone> JiggleBones
     {
@@ -647,7 +647,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<CFeIndexedJiggleBone>>(_JiggleBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceElemsOffset = new(0x1BA43927CF1C9DB0);
+    internal static readonly LazySchema _SourceElemsOffset = new(0x1BA43927CF1C9DB0);
 
     public ref CUtlVector<ushort> SourceElems
     {
@@ -656,7 +656,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_SourceElemsOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalDampedSpringIntegratorsOffset = new(0x1BA4392770492CEE);
+    internal static readonly LazySchema _GoalDampedSpringIntegratorsOffset = new(0x1BA4392770492CEE);
 
     public ref CUtlVector<uint> GoalDampedSpringIntegrators
     {
@@ -665,7 +665,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<uint>>(_GoalDampedSpringIntegratorsOffset.Value);
         }
     }
-    private static readonly LazySchema _TrisOffset = new(0x1BA43927AD4316D7);
+    internal static readonly LazySchema _TrisOffset = new(0x1BA43927AD4316D7);
 
     public ref CUtlVector<FeTri_t> Tris
     {
@@ -674,7 +674,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeTri_t>>(_TrisOffset.Value);
         }
     }
-    private static readonly LazySchema _TriCount1Offset = new(0x1BA43927DA287160);
+    internal static readonly LazySchema _TriCount1Offset = new(0x1BA43927DA287160);
 
     public ref ushort TriCount1
     {
@@ -683,7 +683,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_TriCount1Offset.Value);
         }
     }
-    private static readonly LazySchema _TriCount2Offset = new(0x1BA43927DD287619);
+    internal static readonly LazySchema _TriCount2Offset = new(0x1BA43927DD287619);
 
     public ref ushort TriCount2
     {
@@ -692,7 +692,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_TriCount2Offset.Value);
         }
     }
-    private static readonly LazySchema _ReservedUint8Offset = new(0x1BA439279DB35207);
+    internal static readonly LazySchema _ReservedUint8Offset = new(0x1BA439279DB35207);
 
     public ref byte ReservedUint8
     {
@@ -701,7 +701,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<byte>(_ReservedUint8Offset.Value);
         }
     }
-    private static readonly LazySchema _ExtraPressureIterationsOffset = new(0x1BA439270749204E);
+    internal static readonly LazySchema _ExtraPressureIterationsOffset = new(0x1BA439270749204E);
 
     public ref byte ExtraPressureIterations
     {
@@ -710,7 +710,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<byte>(_ExtraPressureIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraGoalIterationsOffset = new(0x1BA43927628FA5BA);
+    internal static readonly LazySchema _ExtraGoalIterationsOffset = new(0x1BA43927628FA5BA);
 
     public ref byte ExtraGoalIterations
     {
@@ -719,7 +719,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<byte>(_ExtraGoalIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraIterationsOffset = new(0x1BA4392737B28905);
+    internal static readonly LazySchema _ExtraIterationsOffset = new(0x1BA4392737B28905);
 
     public ref byte ExtraIterations
     {
@@ -728,7 +728,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<byte>(_ExtraIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _SDFRigidsOffset = new(0x1BA43927E4F15C2C);
+    internal static readonly LazySchema _SDFRigidsOffset = new(0x1BA43927E4F15C2C);
 
     public ref CUtlVector<FeSDFRigid_t> SDFRigids
     {
@@ -737,7 +737,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeSDFRigid_t>>(_SDFRigidsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxRigidsOffset = new(0x1BA439273FF6F3EE);
+    internal static readonly LazySchema _BoxRigidsOffset = new(0x1BA439273FF6F3EE);
 
     public ref CUtlVector<FeBoxRigid_t> BoxRigids
     {
@@ -746,7 +746,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeBoxRigid_t>>(_BoxRigidsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynNodeVertexSetOffset = new(0x1BA4392710AF881A);
+    internal static readonly LazySchema _DynNodeVertexSetOffset = new(0x1BA4392710AF881A);
 
     public ref CUtlVector<byte> DynNodeVertexSet
     {
@@ -755,7 +755,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_DynNodeVertexSetOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexSetNamesOffset = new(0x1BA439270B557437);
+    internal static readonly LazySchema _VertexSetNamesOffset = new(0x1BA439270B557437);
 
     public ref CUtlVector<uint> VertexSetNames
     {
@@ -764,7 +764,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<uint>>(_VertexSetNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _RigidColliderPrioritiesOffset = new(0x1BA43927A6818704);
+    internal static readonly LazySchema _RigidColliderPrioritiesOffset = new(0x1BA43927A6818704);
 
     public ref CUtlVector<FeRigidColliderIndices_t> RigidColliderPriorities
     {
@@ -773,7 +773,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeRigidColliderIndices_t>>(_RigidColliderPrioritiesOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphLayersOffset = new(0x1BA439279DF389BF);
+    internal static readonly LazySchema _MorphLayersOffset = new(0x1BA439279DF389BF);
 
     public ref CUtlVector<FeMorphLayerDepr_t> MorphLayers
     {
@@ -782,7 +782,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeMorphLayerDepr_t>>(_MorphLayersOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphSetDataOffset = new(0x1BA43927DA9B396B);
+    internal static readonly LazySchema _MorphSetDataOffset = new(0x1BA43927DA9B396B);
 
     public ref CUtlVector<byte> MorphSetData
     {
@@ -791,7 +791,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_MorphSetDataOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapsOffset = new(0x1BA4392727EEF7FC);
+    internal static readonly LazySchema _VertexMapsOffset = new(0x1BA4392727EEF7FC);
 
     public ref CUtlVector<FeVertexMapDesc_t> VertexMaps
     {
@@ -800,7 +800,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeVertexMapDesc_t>>(_VertexMapsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapValuesOffset = new(0x1BA43927EAF6DABD);
+    internal static readonly LazySchema _VertexMapValuesOffset = new(0x1BA43927EAF6DABD);
 
     public ref CUtlVector<byte> VertexMapValues
     {
@@ -809,7 +809,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_VertexMapValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectsOffset = new(0x1BA43927A60AA5E5);
+    internal static readonly LazySchema _EffectsOffset = new(0x1BA43927A60AA5E5);
 
     public ref CUtlVector<FeEffectDesc_t> Effects
     {
@@ -818,7 +818,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeEffectDesc_t>>(_EffectsOffset.Value);
         }
     }
-    private static readonly LazySchema _LockToParentOffset = new(0x1BA43927CFC56E77);
+    internal static readonly LazySchema _LockToParentOffset = new(0x1BA43927CFC56E77);
 
     public ref CUtlVector<FeCtrlOffset_t> LockToParent
     {
@@ -827,7 +827,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeCtrlOffset_t>>(_LockToParentOffset.Value);
         }
     }
-    private static readonly LazySchema _LockToGoalOffset = new(0x1BA43927EF4703D8);
+    internal static readonly LazySchema _LockToGoalOffset = new(0x1BA43927EF4703D8);
 
     public ref CUtlVector<ushort> LockToGoal
     {
@@ -836,7 +836,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_LockToGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _SkelParentsOffset = new(0x1BA43927D2AAA7FB);
+    internal static readonly LazySchema _SkelParentsOffset = new(0x1BA43927D2AAA7FB);
 
     public ref CUtlVector<short> SkelParents
     {
@@ -845,7 +845,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<short>>(_SkelParentsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynNodeWindBasesOffset = new(0x1BA439271ABAB644);
+    internal static readonly LazySchema _DynNodeWindBasesOffset = new(0x1BA439271ABAB644);
 
     public ref CUtlVector<FeNodeWindBase_t> DynNodeWindBases
     {
@@ -854,7 +854,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeNodeWindBase_t>>(_DynNodeWindBasesOffset.Value);
         }
     }
-    private static readonly LazySchema _SelfCollisionLayersOffset = new(0x1BA43927476C3053);
+    internal static readonly LazySchema _SelfCollisionLayersOffset = new(0x1BA43927476C3053);
 
     public ref CUtlVector<FeModelSelfCollisionLayer_t> SelfCollisionLayers
     {
@@ -863,7 +863,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<CUtlVector<FeModelSelfCollisionLayer_t>>(_SelfCollisionLayersOffset.Value);
         }
     }
-    private static readonly LazySchema _InternalPressureOffset = new(0x1BA43927B3CC4239);
+    internal static readonly LazySchema _InternalPressureOffset = new(0x1BA43927B3CC4239);
 
     public ref float InternalPressure
     {
@@ -872,7 +872,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_InternalPressureOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultTimeDilationOffset = new(0x1BA439271F1E706B);
+    internal static readonly LazySchema _DefaultTimeDilationOffset = new(0x1BA439271F1E706B);
 
     public ref float DefaultTimeDilation
     {
@@ -881,7 +881,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultTimeDilationOffset.Value);
         }
     }
-    private static readonly LazySchema _WindageOffset = new(0x1BA43927606E3F48);
+    internal static readonly LazySchema _WindageOffset = new(0x1BA43927606E3F48);
 
     public ref float Windage
     {
@@ -890,7 +890,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_WindageOffset.Value);
         }
     }
-    private static readonly LazySchema _WindDragOffset = new(0x1BA4392753E238D7);
+    internal static readonly LazySchema _WindDragOffset = new(0x1BA4392753E238D7);
 
     public ref float WindDrag
     {
@@ -899,7 +899,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_WindDragOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultSurfaceStretchOffset = new(0x1BA43927B772D9D0);
+    internal static readonly LazySchema _DefaultSurfaceStretchOffset = new(0x1BA43927B772D9D0);
 
     public ref float DefaultSurfaceStretch
     {
@@ -908,7 +908,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultSurfaceStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultThreadStretchOffset = new(0x1BA439271386FDD5);
+    internal static readonly LazySchema _DefaultThreadStretchOffset = new(0x1BA439271386FDD5);
 
     public ref float DefaultThreadStretch
     {
@@ -917,7 +917,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultThreadStretchOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultGravityScaleOffset = new(0x1BA4392789AD0384);
+    internal static readonly LazySchema _DefaultGravityScaleOffset = new(0x1BA4392789AD0384);
 
     public ref float DefaultGravityScale
     {
@@ -926,7 +926,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultGravityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultVelAirDragOffset = new(0x1BA439271833A0FB);
+    internal static readonly LazySchema _DefaultVelAirDragOffset = new(0x1BA439271833A0FB);
 
     public ref float DefaultVelAirDrag
     {
@@ -935,7 +935,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultVelAirDragOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultExpAirDragOffset = new(0x1BA43927681CCE27);
+    internal static readonly LazySchema _DefaultExpAirDragOffset = new(0x1BA43927681CCE27);
 
     public ref float DefaultExpAirDrag
     {
@@ -944,7 +944,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultExpAirDragOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultVelQuadAirDragOffset = new(0x1BA43927BF28F362);
+    internal static readonly LazySchema _DefaultVelQuadAirDragOffset = new(0x1BA43927BF28F362);
 
     public ref float DefaultVelQuadAirDrag
     {
@@ -953,7 +953,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultVelQuadAirDragOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultExpQuadAirDragOffset = new(0x1BA43927F16B8A2E);
+    internal static readonly LazySchema _DefaultExpQuadAirDragOffset = new(0x1BA43927F16B8A2E);
 
     public ref float DefaultExpQuadAirDrag
     {
@@ -962,7 +962,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultExpQuadAirDragOffset.Value);
         }
     }
-    private static readonly LazySchema _RodVelocitySmoothRateOffset = new(0x1BA439274EDA647F);
+    internal static readonly LazySchema _RodVelocitySmoothRateOffset = new(0x1BA439274EDA647F);
 
     public ref float RodVelocitySmoothRate
     {
@@ -971,7 +971,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_RodVelocitySmoothRateOffset.Value);
         }
     }
-    private static readonly LazySchema _QuadVelocitySmoothRateOffset = new(0x1BA43927A5E06553);
+    internal static readonly LazySchema _QuadVelocitySmoothRateOffset = new(0x1BA43927A5E06553);
 
     public ref float QuadVelocitySmoothRate
     {
@@ -980,7 +980,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_QuadVelocitySmoothRateOffset.Value);
         }
     }
-    private static readonly LazySchema _AddWorldCollisionRadiusOffset = new(0x1BA43927EBFB7154);
+    internal static readonly LazySchema _AddWorldCollisionRadiusOffset = new(0x1BA43927EBFB7154);
 
     public ref float AddWorldCollisionRadius
     {
@@ -989,7 +989,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_AddWorldCollisionRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultVolumetricSolveAmountOffset = new(0x1BA43927D69EF547);
+    internal static readonly LazySchema _DefaultVolumetricSolveAmountOffset = new(0x1BA43927D69EF547);
 
     public ref float DefaultVolumetricSolveAmount
     {
@@ -998,7 +998,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_DefaultVolumetricSolveAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionSmoothCDTOffset = new(0x1BA439279C2571CC);
+    internal static readonly LazySchema _MotionSmoothCDTOffset = new(0x1BA439279C2571CC);
 
     public ref float MotionSmoothCDT
     {
@@ -1007,7 +1007,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_MotionSmoothCDTOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalDrag1Offset = new(0x1BA43927BE849FFB);
+    internal static readonly LazySchema _LocalDrag1Offset = new(0x1BA43927BE849FFB);
 
     public ref float LocalDrag1
     {
@@ -1016,7 +1016,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<float>(_LocalDrag1Offset.Value);
         }
     }
-    private static readonly LazySchema _RodVelocitySmoothIterationsOffset = new(0x1BA439277B5933A3);
+    internal static readonly LazySchema _RodVelocitySmoothIterationsOffset = new(0x1BA439277B5933A3);
 
     public ref ushort RodVelocitySmoothIterations
     {
@@ -1025,7 +1025,7 @@ internal partial class PhysFeModelDesc_tImpl : SchemaClass, PhysFeModelDesc_t
             return ref _Handle.AsRef<ushort>(_RodVelocitySmoothIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _QuadVelocitySmoothIterationsOffset = new(0x1BA4392761612B9B);
+    internal static readonly LazySchema _QuadVelocitySmoothIterationsOffset = new(0x1BA4392761612B9B);
 
     public ref ushort QuadVelocitySmoothIterations
     {

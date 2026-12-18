@@ -17,7 +17,7 @@ internal partial class CLogicLineToEntityImpl : CLogicalEntityImpl, CLogicLineTo
 {
     public CLogicLineToEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LineOffset = new(0x61067DC85589FAA7);
+    internal static readonly LazySchema _LineOffset = new(0x61067DC85589FAA7);
     private SchemaUntypedField? _LineInstance;
 
     public SchemaUntypedField Line
@@ -29,7 +29,7 @@ internal partial class CLogicLineToEntityImpl : CLogicalEntityImpl, CLogicLineTo
             return instance;
         }
     }
-    private static readonly LazySchema _SourceNameOffset = new(0x61067DC82F9BA2DB);
+    internal static readonly LazySchema _SourceNameOffset = new(0x61067DC82F9BA2DB);
 
     public string SourceName
     {
@@ -42,7 +42,7 @@ internal partial class CLogicLineToEntityImpl : CLogicalEntityImpl, CLogicLineTo
             Schema.SetString(_Handle, _SourceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StartEntityOffset = new(0x61067DC8904F2828);
+    internal static readonly LazySchema _StartEntityOffset = new(0x61067DC8904F2828);
 
     public ref CHandle<CBaseEntity> StartEntity
     {
@@ -51,7 +51,7 @@ internal partial class CLogicLineToEntityImpl : CLogicalEntityImpl, CLogicLineTo
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_StartEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEntityOffset = new(0x61067DC89114A219);
+    internal static readonly LazySchema _EndEntityOffset = new(0x61067DC89114A219);
 
     public ref CHandle<CBaseEntity> EndEntity
     {

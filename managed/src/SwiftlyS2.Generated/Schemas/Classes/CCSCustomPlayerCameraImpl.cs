@@ -17,7 +17,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
 {
     public CCSCustomPlayerCameraImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PawnOffset = new(0x61436697C628C1D);
+    internal static readonly LazySchema _PawnOffset = new(0x61436697C628C1D);
 
     public ref CHandle<CCSPlayerPawnBase> Pawn
     {
@@ -26,7 +26,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<CHandle<CCSPlayerPawnBase>>(_PawnOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraModeOffset = new(0x6143669CCE696C1);
+    internal static readonly LazySchema _CameraModeOffset = new(0x6143669CCE696C1);
 
     public ref CustomCameraMode_t CameraMode
     {
@@ -35,7 +35,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<CustomCameraMode_t>(_CameraModeOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowEntityOffset = new(0x614366969846129);
+    internal static readonly LazySchema _FollowEntityOffset = new(0x614366969846129);
 
     public ref CHandle<CBaseEntity> FollowEntity
     {
@@ -44,7 +44,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_FollowEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowEyesOffset = new(0x614366905B573A2);
+    internal static readonly LazySchema _FollowEyesOffset = new(0x614366905B573A2);
 
     public ref bool FollowEyes
     {
@@ -53,7 +53,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<bool>(_FollowEyesOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowOffsetOffset = new(0x61436693EDDAC53);
+    internal static readonly LazySchema _FollowOffsetOffset = new(0x61436693EDDAC53);
 
     public ref Vector FollowOffset
     {
@@ -62,7 +62,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<Vector>(_FollowOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraOffsetOffset = new(0x61436699FFEE839);
+    internal static readonly LazySchema _CameraOffsetOffset = new(0x61436699FFEE839);
 
     public ref Vector CameraOffset
     {
@@ -71,7 +71,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<Vector>(_CameraOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ClipCameraOffsetOffset = new(0x61436693E3771F7);
+    internal static readonly LazySchema _ClipCameraOffsetOffset = new(0x61436693E3771F7);
 
     public ref bool ClipCameraOffset
     {
@@ -80,7 +80,7 @@ internal partial class CCSCustomPlayerCameraImpl : CBaseEntityImpl, CCSCustomPla
             return ref _Handle.AsRef<bool>(_ClipCameraOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraOffsetReturnStrengthOffset = new(0x614366927A7EC44);
+    internal static readonly LazySchema _CameraOffsetReturnStrengthOffset = new(0x614366927A7EC44);
 
     public ref float CameraOffsetReturnStrength
     {

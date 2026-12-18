@@ -17,7 +17,7 @@ internal partial class C_OP_PlayEndCapWhenFinishedImpl : CParticleFunctionPreEmi
 {
     public C_OP_PlayEndCapWhenFinishedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FireOnEmissionEndOffset = new(0xFC89982E01C357B0);
+    internal static readonly LazySchema _FireOnEmissionEndOffset = new(0xFC89982E01C357B0);
 
     public ref bool FireOnEmissionEnd
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_PlayEndCapWhenFinishedImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<bool>(_FireOnEmissionEndOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeChildrenOffset = new(0xFC89982EA7706C80);
+    internal static readonly LazySchema _IncludeChildrenOffset = new(0xFC89982EA7706C80);
 
     public ref bool IncludeChildren
     {

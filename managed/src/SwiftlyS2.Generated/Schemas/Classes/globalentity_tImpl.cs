@@ -17,7 +17,7 @@ internal partial class globalentity_tImpl : SchemaClass, globalentity_t
 {
     public globalentity_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8C8300068D39BDE6);
+    internal static readonly LazySchema _NameOffset = new(0x8C8300068D39BDE6);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
@@ -29,7 +29,7 @@ internal partial class globalentity_tImpl : SchemaClass, globalentity_t
             return instance;
         }
     }
-    private static readonly LazySchema _LevelNameOffset = new(0x8C83000606F640FE);
+    internal static readonly LazySchema _LevelNameOffset = new(0x8C83000606F640FE);
     private SchemaUntypedField? _LevelNameInstance;
 
     public SchemaUntypedField LevelName
@@ -41,7 +41,7 @@ internal partial class globalentity_tImpl : SchemaClass, globalentity_t
             return instance;
         }
     }
-    private static readonly LazySchema _StateOffset = new(0x8C830006783132F6);
+    internal static readonly LazySchema _StateOffset = new(0x8C830006783132F6);
 
     public ref GLOBALESTATE State
     {
@@ -50,7 +50,7 @@ internal partial class globalentity_tImpl : SchemaClass, globalentity_t
             return ref _Handle.AsRef<GLOBALESTATE>(_StateOffset.Value);
         }
     }
-    private static readonly LazySchema _CounterOffset = new(0x8C8300069CACDE23);
+    internal static readonly LazySchema _CounterOffset = new(0x8C8300069CACDE23);
 
     public ref int Counter
     {

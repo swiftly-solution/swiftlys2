@@ -17,7 +17,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
 {
     public CFootCycleDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StancePositionMSOffset = new(0x6D604C9567085F86);
+    internal static readonly LazySchema _StancePositionMSOffset = new(0x6D604C9567085F86);
 
     public ref Vector StancePositionMS
     {
@@ -26,7 +26,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return ref _Handle.AsRef<Vector>(_StancePositionMSOffset.Value);
         }
     }
-    private static readonly LazySchema _MidpointPositionMSOffset = new(0x6D604C9553980B1A);
+    internal static readonly LazySchema _MidpointPositionMSOffset = new(0x6D604C9553980B1A);
 
     public ref Vector MidpointPositionMS
     {
@@ -35,7 +35,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return ref _Handle.AsRef<Vector>(_MidpointPositionMSOffset.Value);
         }
     }
-    private static readonly LazySchema _StanceDirectionMSOffset = new(0x6D604C95848F3868);
+    internal static readonly LazySchema _StanceDirectionMSOffset = new(0x6D604C95848F3868);
 
     public ref float StanceDirectionMS
     {
@@ -44,7 +44,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return ref _Handle.AsRef<float>(_StanceDirectionMSOffset.Value);
         }
     }
-    private static readonly LazySchema _ToStrideStartPosOffset = new(0x6D604C953F2E1417);
+    internal static readonly LazySchema _ToStrideStartPosOffset = new(0x6D604C953F2E1417);
 
     public ref Vector ToStrideStartPos
     {
@@ -53,7 +53,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return ref _Handle.AsRef<Vector>(_ToStrideStartPosOffset.Value);
         }
     }
-    private static readonly LazySchema _StanceCycleOffset = new(0x6D604C954EDCBD91);
+    internal static readonly LazySchema _StanceCycleOffset = new(0x6D604C954EDCBD91);
     private CAnimCycleImpl? _StanceCycleInstance;
 
     public CAnimCycle StanceCycle
@@ -65,7 +65,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return instance;
         }
     }
-    private static readonly LazySchema _FootLiftCycleOffset = new(0x6D604C9553A7B946);
+    internal static readonly LazySchema _FootLiftCycleOffset = new(0x6D604C9553A7B946);
     private CFootCycleImpl? _FootLiftCycleInstance;
 
     public CFootCycle FootLiftCycle
@@ -77,7 +77,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return instance;
         }
     }
-    private static readonly LazySchema _FootOffCycleOffset = new(0x6D604C959AC5AE30);
+    internal static readonly LazySchema _FootOffCycleOffset = new(0x6D604C959AC5AE30);
     private CFootCycleImpl? _FootOffCycleInstance;
 
     public CFootCycle FootOffCycle
@@ -89,7 +89,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return instance;
         }
     }
-    private static readonly LazySchema _FootStrikeCycleOffset = new(0x6D604C95E4D3DC2B);
+    internal static readonly LazySchema _FootStrikeCycleOffset = new(0x6D604C95E4D3DC2B);
     private CFootCycleImpl? _FootStrikeCycleInstance;
 
     public CFootCycle FootStrikeCycle
@@ -101,7 +101,7 @@ internal partial class CFootCycleDefinitionImpl : SchemaClass, CFootCycleDefinit
             return instance;
         }
     }
-    private static readonly LazySchema _FootLandCycleOffset = new(0x6D604C954C100B46);
+    internal static readonly LazySchema _FootLandCycleOffset = new(0x6D604C954C100B46);
     private CFootCycleImpl? _FootLandCycleInstance;
 
     public CFootCycle FootLandCycle

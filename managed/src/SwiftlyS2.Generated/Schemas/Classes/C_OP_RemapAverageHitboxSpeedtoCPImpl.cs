@@ -17,7 +17,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
 {
     public C_OP_RemapAverageHitboxSpeedtoCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InControlPointNumberOffset = new(0xE6055FBCE7CB99DE);
+    internal static readonly LazySchema _InControlPointNumberOffset = new(0xE6055FBCE7CB99DE);
 
     public ref int InControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_InControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0xE6055FBCD021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0xE6055FBCD021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xE6055FBCC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xE6055FBCC257B93B);
 
     public ref int Field
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_FieldOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxDataTypeOffset = new(0xE6055FBCAB1666E3);
+    internal static readonly LazySchema _HitboxDataTypeOffset = new(0xE6055FBCAB1666E3);
 
     public ref ParticleHitboxDataSelection_t HitboxDataType
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<ParticleHitboxDataSelection_t>(_HitboxDataTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xE6055FBCE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xE6055FBCE88A0D0F);
     private CParticleCollectionFloatInputImpl? _InputMinInstance;
 
     public CParticleCollectionFloatInput InputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xE6055FBCD6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xE6055FBCD6766901);
     private CParticleCollectionFloatInputImpl? _InputMaxInstance;
 
     public CParticleCollectionFloatInput InputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xE6055FBC5F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xE6055FBC5F8D7716);
     private CParticleCollectionFloatInputImpl? _OutputMinInstance;
 
     public CParticleCollectionFloatInput OutputMin
@@ -89,7 +89,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xE6055FBC51A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xE6055FBC51A0E8C4);
     private CParticleCollectionFloatInputImpl? _OutputMaxInstance;
 
     public CParticleCollectionFloatInput OutputMax
@@ -101,7 +101,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _HeightControlPointNumberOffset = new(0xE6055FBCF2D4BC82);
+    internal static readonly LazySchema _HeightControlPointNumberOffset = new(0xE6055FBCF2D4BC82);
 
     public ref int HeightControlPointNumber
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_HeightControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonVelocityOffset = new(0xE6055FBC23BF409F);
+    internal static readonly LazySchema _ComparisonVelocityOffset = new(0xE6055FBC23BF409F);
     private CParticleCollectionVecInputImpl? _ComparisonVelocityInstance;
 
     public CParticleCollectionVecInput ComparisonVelocity
@@ -122,7 +122,7 @@ internal partial class C_OP_RemapAverageHitboxSpeedtoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0xE6055FBC6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0xE6055FBC6A21BB0E);
 
     public string HitboxSetName
     {

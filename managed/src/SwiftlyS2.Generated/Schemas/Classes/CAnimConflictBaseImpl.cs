@@ -17,7 +17,7 @@ internal partial class CAnimConflictBaseImpl : SchemaClass, CAnimConflictBase
 {
     public CAnimConflictBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConflictDescOffset = new(0x29013DC31507801);
+    internal static readonly LazySchema _ConflictDescOffset = new(0x29013DC31507801);
 
     public string ConflictDesc
     {
@@ -30,7 +30,7 @@ internal partial class CAnimConflictBaseImpl : SchemaClass, CAnimConflictBase
             Schema.SetCUtlString(_Handle, _ConflictDescOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResolveIdxOffset = new(0x29013DC4E58CCBE);
+    internal static readonly LazySchema _ResolveIdxOffset = new(0x29013DC4E58CCBE);
 
     public ref int ResolveIdx
     {
@@ -39,19 +39,19 @@ internal partial class CAnimConflictBaseImpl : SchemaClass, CAnimConflictBase
             return ref _Handle.AsRef<int>(_ResolveIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ConflictDataOffset = new(0x29013DC8B7AD5D7);
+    internal static readonly LazySchema _ConflictDataOffset = new(0x29013DC8B7AD5D7);
     private SchemaClassFixedArray<CAnimConflictInfo_t>? _ConflictDataInstance;
 
     public ISchemaClassFixedArray<CAnimConflictInfo_t> ConflictData
     {
         get
         {
-            var instance = _ConflictDataInstance ??= new SchemaClassFixedArray<CAnimConflictInfo_t>(0, 0x29013DC8B7AD5D7, 2, 32, 8);
+            var instance = _ConflictDataInstance ??= new SchemaClassFixedArray<CAnimConflictInfo_t>(0, 2, 32, 8);
             instance.DangerousSetHandle(_Handle + _ConflictDataOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ConflictTypeOffset = new(0x29013DCCC569E92);
+    internal static readonly LazySchema _ConflictTypeOffset = new(0x29013DCCC569E92);
 
     public ref AnimConflictType_t ConflictType
     {

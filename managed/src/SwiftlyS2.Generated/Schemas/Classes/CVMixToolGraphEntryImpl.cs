@@ -17,7 +17,7 @@ internal partial class CVMixToolGraphEntryImpl : CVMixToolGraphImpl, CVMixToolGr
 {
     public CVMixToolGraphEntryImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GraphPreviewOffset = new(0x255D829463420151);
+    internal static readonly LazySchema _GraphPreviewOffset = new(0x255D829463420151);
     private CGraphPreviewListImpl? _GraphPreviewInstance;
 
     public CGraphPreviewList GraphPreview
@@ -29,7 +29,7 @@ internal partial class CVMixToolGraphEntryImpl : CVMixToolGraphImpl, CVMixToolGr
             return instance;
         }
     }
-    private static readonly LazySchema _EditorStateOffset = new(0x255D829420CC95FD);
+    internal static readonly LazySchema _EditorStateOffset = new(0x255D829420CC95FD);
     private CGraphEditorStateImpl? _EditorStateInstance;
 
     public CGraphEditorState EditorState

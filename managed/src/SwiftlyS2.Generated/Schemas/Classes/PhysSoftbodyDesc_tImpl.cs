@@ -17,7 +17,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
 {
     public PhysSoftbodyDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticleBoneHashOffset = new(0xD390C8BBCC44F471);
+    internal static readonly LazySchema _ParticleBoneHashOffset = new(0xD390C8BBCC44F471);
 
     public ref CUtlVector<uint> ParticleBoneHash
     {
@@ -26,7 +26,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
             return ref _Handle.AsRef<CUtlVector<uint>>(_ParticleBoneHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticlesOffset = new(0xD390C8BB6C0747A4);
+    internal static readonly LazySchema _ParticlesOffset = new(0xD390C8BB6C0747A4);
 
     public ref CUtlVector<RnSoftbodyParticle_t> Particles
     {
@@ -35,7 +35,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
             return ref _Handle.AsRef<CUtlVector<RnSoftbodyParticle_t>>(_ParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringsOffset = new(0xD390C8BB1AB5EB4D);
+    internal static readonly LazySchema _SpringsOffset = new(0xD390C8BB1AB5EB4D);
 
     public ref CUtlVector<RnSoftbodySpring_t> Springs
     {
@@ -44,7 +44,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
             return ref _Handle.AsRef<CUtlVector<RnSoftbodySpring_t>>(_SpringsOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsulesOffset = new(0xD390C8BBFC27BB2D);
+    internal static readonly LazySchema _CapsulesOffset = new(0xD390C8BBFC27BB2D);
 
     public ref CUtlVector<RnSoftbodyCapsule_t> Capsules
     {
@@ -53,7 +53,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
             return ref _Handle.AsRef<CUtlVector<RnSoftbodyCapsule_t>>(_CapsulesOffset.Value);
         }
     }
-    private static readonly LazySchema _InitPoseOffset = new(0xD390C8BB5E468732);
+    internal static readonly LazySchema _InitPoseOffset = new(0xD390C8BB5E468732);
 
     public ref CUtlVector<CTransform> InitPose
     {
@@ -62,7 +62,7 @@ internal partial class PhysSoftbodyDesc_tImpl : SchemaClass, PhysSoftbodyDesc_t
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_InitPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleBoneNameOffset = new(0xD390C8BB8D321086);
+    internal static readonly LazySchema _ParticleBoneNameOffset = new(0xD390C8BB8D321086);
 
     public ref CUtlVector<CUtlString> ParticleBoneName
     {

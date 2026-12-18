@@ -17,7 +17,7 @@ internal partial class C_OP_RemapVectorToRotationsImpl : CParticleFunctionOperat
 {
     public C_OP_RemapVectorToRotationsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputOffset = new(0x2587C21B1EA0ED5B);
+    internal static readonly LazySchema _InputOffset = new(0x2587C21B1EA0ED5B);
     private CPerParticleVecInputImpl? _InputInstance;
 
     public CPerParticleVecInput Input
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapVectorToRotationsImpl : CParticleFunctionOperat
             return instance;
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0x2587C21B1992E6BF);
+    internal static readonly LazySchema _RotationOffset = new(0x2587C21B1992E6BF);
     private CPerParticleVecInputImpl? _RotationInstance;
 
     public CPerParticleVecInput Rotation

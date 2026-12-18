@@ -17,7 +17,7 @@ internal partial class CNmVirtualParameterBoolNode__CDefinitionImpl : CNmBoolVal
 {
     public CNmVirtualParameterBoolNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0xA28816AF5C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0xA28816AF5C29A73C);
 
     public ref short ChildNodeIdx
     {

@@ -17,7 +17,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
 {
     public CAudioMorphDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimesOffset = new(0xA13726EA86A55CD5);
+    internal static readonly LazySchema _TimesOffset = new(0xA13726EA86A55CD5);
 
     public ref CUtlVector<float> Times
     {
@@ -26,7 +26,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
             return ref _Handle.AsRef<CUtlVector<float>>(_TimesOffset.Value);
         }
     }
-    private static readonly LazySchema _NameHashCodesOffset = new(0xA13726EAC13918BC);
+    internal static readonly LazySchema _NameHashCodesOffset = new(0xA13726EAC13918BC);
 
     public ref CUtlVector<uint> NameHashCodes
     {
@@ -35,7 +35,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
             return ref _Handle.AsRef<CUtlVector<uint>>(_NameHashCodesOffset.Value);
         }
     }
-    private static readonly LazySchema _NameStringsOffset = new(0xA13726EA23776A0C);
+    internal static readonly LazySchema _NameStringsOffset = new(0xA13726EA23776A0C);
 
     public ref CUtlVector<CUtlString> NameStrings
     {
@@ -44,7 +44,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_NameStringsOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplesOffset = new(0xA13726EA364CA9DC);
+    internal static readonly LazySchema _SamplesOffset = new(0xA13726EA364CA9DC);
 
     public ref CUtlVector<CUtlVector<float>> Samples
     {
@@ -53,7 +53,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
             return ref _Handle.AsRef<CUtlVector<CUtlVector<float>>>(_SamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseInOffset = new(0xA13726EA4514C026);
+    internal static readonly LazySchema _EaseInOffset = new(0xA13726EA4514C026);
 
     public ref float EaseIn
     {
@@ -62,7 +62,7 @@ internal partial class CAudioMorphDataImpl : SchemaClass, CAudioMorphData
             return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseOutOffset = new(0xA13726EA46B49C07);
+    internal static readonly LazySchema _EaseOutOffset = new(0xA13726EA46B49C07);
 
     public ref float EaseOut
     {

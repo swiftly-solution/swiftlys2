@@ -17,19 +17,19 @@ internal partial class FeHingeLimitBuild_tImpl : SchemaClass, FeHingeLimitBuild_
 {
     public FeHingeLimitBuild_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x50E120ADCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x50E120ADCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x50E120ADCD6694B9, 6, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 6, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x50E120ADB8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x50E120ADB8D52E48);
 
     public ref uint Flags
     {
@@ -38,7 +38,7 @@ internal partial class FeHingeLimitBuild_tImpl : SchemaClass, FeHingeLimitBuild_
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitCWOffset = new(0x50E120ADC3D20C44);
+    internal static readonly LazySchema _LimitCWOffset = new(0x50E120ADC3D20C44);
 
     public ref float LimitCW
     {
@@ -47,7 +47,7 @@ internal partial class FeHingeLimitBuild_tImpl : SchemaClass, FeHingeLimitBuild_
             return ref _Handle.AsRef<float>(_LimitCWOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitCCWOffset = new(0x50E120ADA6C794ED);
+    internal static readonly LazySchema _LimitCCWOffset = new(0x50E120ADA6C794ED);
 
     public ref float LimitCCW
     {

@@ -17,7 +17,7 @@ internal partial class NavHull_tImpl : SchemaClass, NavHull_t
 {
     public NavHull_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HullIdxOffset = new(0x2A185DAA595B303D);
+    internal static readonly LazySchema _HullIdxOffset = new(0x2A185DAA595B303D);
 
     public ref int HullIdx
     {

@@ -17,7 +17,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
 {
     public CMotionGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamSpansOffset = new(0xA24822FCDAC91553);
+    internal static readonly LazySchema _ParamSpansOffset = new(0xA24822FCDAC91553);
     private CParamSpanUpdaterImpl? _ParamSpansInstance;
 
     public CParamSpanUpdater ParamSpans
@@ -29,7 +29,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return instance;
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0xA24822FCB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xA24822FCB46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
@@ -38,7 +38,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _RootNodeOffset = new(0xA24822FC8BB07023);
+    internal static readonly LazySchema _RootNodeOffset = new(0xA24822FC8BB07023);
     private SchemaUntypedField? _RootNodeInstance;
 
     public SchemaUntypedField RootNode
@@ -50,7 +50,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterCountOffset = new(0xA24822FC3B0EE24B);
+    internal static readonly LazySchema _ParameterCountOffset = new(0xA24822FC3B0EE24B);
 
     public ref int ParameterCount
     {
@@ -59,7 +59,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return ref _Handle.AsRef<int>(_ParameterCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ConfigStartIndexOffset = new(0xA24822FCEB4B0D77);
+    internal static readonly LazySchema _ConfigStartIndexOffset = new(0xA24822FCEB4B0D77);
 
     public ref int ConfigStartIndex
     {
@@ -68,7 +68,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return ref _Handle.AsRef<int>(_ConfigStartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ConfigCountOffset = new(0xA24822FC16549AD2);
+    internal static readonly LazySchema _ConfigCountOffset = new(0xA24822FC16549AD2);
 
     public ref int ConfigCount
     {
@@ -77,7 +77,7 @@ internal partial class CMotionGraphImpl : SchemaClass, CMotionGraph
             return ref _Handle.AsRef<int>(_ConfigCountOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0xA24822FCC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0xA24822FCC668A4CB);
 
     public ref bool Loop
     {

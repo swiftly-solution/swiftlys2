@@ -17,7 +17,7 @@ internal partial class EventServerBeginAsyncPostTickWork_tImpl : SchemaClass, Ev
 {
     public EventServerBeginAsyncPostTickWork_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsOncePerFrameAsyncWorkPhaseOffset = new(0x2113CA2A1908E5C4);
+    internal static readonly LazySchema _IsOncePerFrameAsyncWorkPhaseOffset = new(0x2113CA2A1908E5C4);
 
     public ref bool IsOncePerFrameAsyncWorkPhase
     {

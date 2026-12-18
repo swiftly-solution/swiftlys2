@@ -17,7 +17,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
 {
     public ModelMeshBufferData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlockIndexOffset = new(0xA75611C261BAFD8A);
+    internal static readonly LazySchema _BlockIndexOffset = new(0xA75611C261BAFD8A);
 
     public ref int BlockIndex
     {
@@ -26,7 +26,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<int>(_BlockIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementCountOffset = new(0xA75611C251A2EF12);
+    internal static readonly LazySchema _ElementCountOffset = new(0xA75611C251A2EF12);
 
     public ref uint ElementCount
     {
@@ -35,7 +35,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<uint>(_ElementCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementSizeInBytesOffset = new(0xA75611C2F602975C);
+    internal static readonly LazySchema _ElementSizeInBytesOffset = new(0xA75611C2F602975C);
 
     public ref uint ElementSizeInBytes
     {
@@ -44,7 +44,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<uint>(_ElementSizeInBytesOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshoptCompressedOffset = new(0xA75611C2BED25A2C);
+    internal static readonly LazySchema _MeshoptCompressedOffset = new(0xA75611C2BED25A2C);
 
     public ref bool MeshoptCompressed
     {
@@ -53,7 +53,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_MeshoptCompressedOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshoptIndexSequenceOffset = new(0xA75611C21727BBF2);
+    internal static readonly LazySchema _MeshoptIndexSequenceOffset = new(0xA75611C21727BBF2);
 
     public ref bool MeshoptIndexSequence
     {
@@ -62,7 +62,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_MeshoptIndexSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshoptMeshletEncodeVersionOffset = new(0xA75611C2E9B93041);
+    internal static readonly LazySchema _MeshoptMeshletEncodeVersionOffset = new(0xA75611C2E9B93041);
 
     public ref byte MeshoptMeshletEncodeVersion
     {
@@ -71,7 +71,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<byte>(_MeshoptMeshletEncodeVersionOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedZSTDOffset = new(0xA75611C2AB2B4F3B);
+    internal static readonly LazySchema _CompressedZSTDOffset = new(0xA75611C2AB2B4F3B);
 
     public ref bool CompressedZSTD
     {
@@ -80,7 +80,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_CompressedZSTDOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateBufferSRVOffset = new(0xA75611C2DCF67560);
+    internal static readonly LazySchema _CreateBufferSRVOffset = new(0xA75611C2DCF67560);
 
     public ref bool CreateBufferSRV
     {
@@ -89,7 +89,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_CreateBufferSRVOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateBufferUAVOffset = new(0xA75611C27C3596ED);
+    internal static readonly LazySchema _CreateBufferUAVOffset = new(0xA75611C27C3596ED);
 
     public ref bool CreateBufferUAV
     {
@@ -98,7 +98,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_CreateBufferUAVOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateRawBufferOffset = new(0xA75611C232F79BCF);
+    internal static readonly LazySchema _CreateRawBufferOffset = new(0xA75611C232F79BCF);
 
     public ref bool CreateRawBuffer
     {
@@ -107,7 +107,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_CreateRawBufferOffset.Value);
         }
     }
-    private static readonly LazySchema _CreatePooledBufferOffset = new(0xA75611C2EFB854B4);
+    internal static readonly LazySchema _CreatePooledBufferOffset = new(0xA75611C2EFB854B4);
 
     public ref bool CreatePooledBuffer
     {
@@ -116,7 +116,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<bool>(_CreatePooledBufferOffset.Value);
         }
     }
-    private static readonly LazySchema _BufferUsageOffset = new(0xA75611C2A25EB2A6);
+    internal static readonly LazySchema _BufferUsageOffset = new(0xA75611C2A25EB2A6);
 
     public ref ushort BufferUsage
     {
@@ -125,7 +125,7 @@ internal partial class ModelMeshBufferData_tImpl : SchemaClass, ModelMeshBufferD
             return ref _Handle.AsRef<ushort>(_BufferUsageOffset.Value);
         }
     }
-    private static readonly LazySchema _InputLayoutFieldsOffset = new(0xA75611C2FDECA2D8);
+    internal static readonly LazySchema _InputLayoutFieldsOffset = new(0xA75611C2FDECA2D8);
 
     public ref CUtlVector<RenderInputLayoutField_t> InputLayoutFields
     {

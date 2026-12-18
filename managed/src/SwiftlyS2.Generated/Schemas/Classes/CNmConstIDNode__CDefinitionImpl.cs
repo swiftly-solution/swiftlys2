@@ -17,7 +17,7 @@ internal partial class CNmConstIDNode__CDefinitionImpl : CNmIDValueNode__CDefini
 {
     public CNmConstIDNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xF68AB5F96B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xF68AB5F96B99AEEA);
 
     public ref CGlobalSymbol Value
     {

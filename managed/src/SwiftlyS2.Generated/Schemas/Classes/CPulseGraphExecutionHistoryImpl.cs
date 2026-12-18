@@ -17,7 +17,7 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
 {
     public CPulseGraphExecutionHistoryImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InstanceIDOffset = new(0x2DC54ABB24192813);
+    internal static readonly LazySchema _InstanceIDOffset = new(0x2DC54ABB24192813);
     private PulseGraphInstanceID_tImpl? _InstanceIDInstance;
 
     public PulseGraphInstanceID_t InstanceID
@@ -29,7 +29,7 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
             return instance;
         }
     }
-    private static readonly LazySchema _StrFileNameOffset = new(0x2DC54ABB51B717E5);
+    internal static readonly LazySchema _StrFileNameOffset = new(0x2DC54ABB51B717E5);
 
     public string StrFileName
     {
@@ -42,7 +42,7 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
             Schema.SetCUtlString(_Handle, _StrFileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HistoryOffset = new(0x2DC54ABBCFBC2CBF);
+    internal static readonly LazySchema _HistoryOffset = new(0x2DC54ABBCFBC2CBF);
 
     public ref CUtlVector<PointerTo<PulseGraphExecutionHistoryEntry_t>> History
     {
@@ -51,7 +51,7 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
             return ref _Handle.AsRef<CUtlVector<PointerTo<PulseGraphExecutionHistoryEntry_t>>>(_HistoryOffset.Value);
         }
     }
-    private static readonly LazySchema _MapCellDescOffset = new(0x2DC54ABB7E9FEC74);
+    internal static readonly LazySchema _MapCellDescOffset = new(0x2DC54ABB7E9FEC74);
     private SchemaUntypedField? _MapCellDescInstance;
 
     public SchemaUntypedField MapCellDesc
@@ -63,7 +63,7 @@ internal partial class CPulseGraphExecutionHistoryImpl : SchemaClass, CPulseGrap
             return instance;
         }
     }
-    private static readonly LazySchema _MapCursorDescOffset = new(0x2DC54ABBED035BB6);
+    internal static readonly LazySchema _MapCursorDescOffset = new(0x2DC54ABBED035BB6);
     private SchemaUntypedField? _MapCursorDescInstance;
 
     public SchemaUntypedField MapCursorDesc

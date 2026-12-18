@@ -17,7 +17,7 @@ internal partial class CConstantForceControllerImpl : SchemaClass, CConstantForc
 {
     public CConstantForceControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LinearOffset = new(0x37030A8D6B6D1260);
+    internal static readonly LazySchema _LinearOffset = new(0x37030A8D6B6D1260);
 
     public ref Vector Linear
     {
@@ -26,7 +26,7 @@ internal partial class CConstantForceControllerImpl : SchemaClass, CConstantForc
             return ref _Handle.AsRef<Vector>(_LinearOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularOffset = new(0x37030A8D74E0EB09);
+    internal static readonly LazySchema _AngularOffset = new(0x37030A8D74E0EB09);
     private SchemaUntypedField? _AngularInstance;
 
     public SchemaUntypedField Angular
@@ -38,7 +38,7 @@ internal partial class CConstantForceControllerImpl : SchemaClass, CConstantForc
             return instance;
         }
     }
-    private static readonly LazySchema _LinearSaveOffset = new(0x37030A8D96B9953D);
+    internal static readonly LazySchema _LinearSaveOffset = new(0x37030A8D96B9953D);
 
     public ref Vector LinearSave
     {
@@ -47,7 +47,7 @@ internal partial class CConstantForceControllerImpl : SchemaClass, CConstantForc
             return ref _Handle.AsRef<Vector>(_LinearSaveOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularSaveOffset = new(0x37030A8D8294323C);
+    internal static readonly LazySchema _AngularSaveOffset = new(0x37030A8D8294323C);
     private SchemaUntypedField? _AngularSaveInstance;
 
     public SchemaUntypedField AngularSave

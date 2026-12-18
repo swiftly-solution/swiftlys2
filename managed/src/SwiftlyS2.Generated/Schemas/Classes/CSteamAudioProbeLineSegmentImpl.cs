@@ -17,7 +17,7 @@ internal partial class CSteamAudioProbeLineSegmentImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioProbeLineSegmentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartOffset = new(0x1722F425C222DFCB);
+    internal static readonly LazySchema _StartOffset = new(0x1722F425C222DFCB);
 
     public ref Vector Start
     {
@@ -26,7 +26,7 @@ internal partial class CSteamAudioProbeLineSegmentImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<Vector>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x1722F4256367F18E);
+    internal static readonly LazySchema _EndOffset = new(0x1722F4256367F18E);
 
     public ref Vector End
     {
@@ -35,7 +35,7 @@ internal partial class CSteamAudioProbeLineSegmentImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<Vector>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _IntervalsOffset = new(0x1722F42549264531);
+    internal static readonly LazySchema _IntervalsOffset = new(0x1722F42549264531);
 
     public ref CUtlVector<float> Intervals
     {
@@ -44,7 +44,7 @@ internal partial class CSteamAudioProbeLineSegmentImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<CUtlVector<float>>(_IntervalsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeIndicesOffset = new(0x1722F425C1FEF88E);
+    internal static readonly LazySchema _ProbeIndicesOffset = new(0x1722F425C1FEF88E);
 
     public ref CUtlVector<int> ProbeIndices
     {

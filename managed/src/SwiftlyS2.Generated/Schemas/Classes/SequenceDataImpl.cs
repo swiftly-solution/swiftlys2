@@ -17,7 +17,7 @@ internal partial class SequenceDataImpl : SchemaClass, SequenceData
 {
     public SequenceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0xA5F4EDB0E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0xA5F4EDB0E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -29,7 +29,7 @@ internal partial class SequenceDataImpl : SchemaClass, SequenceData
             return instance;
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0xA5F4EDB0DED42B11);
+    internal static readonly LazySchema _CycleOffset = new(0xA5F4EDB0DED42B11);
     private CNetworkedCycleImpl? _CycleInstance;
 
     public CNetworkedCycle Cycle

@@ -17,7 +17,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
 {
     public CAudioAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClipNameOffset = new(0x785914777D84420);
+    internal static readonly LazySchema _ClipNameOffset = new(0x785914777D84420);
 
     public string ClipName
     {
@@ -30,7 +30,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             Schema.SetCUtlString(_Handle, _ClipNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x7859147295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x7859147295DA9CB);
 
     public string AttachmentName
     {
@@ -43,7 +43,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0x78591477647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x78591477647E0C9);
 
     public ref float Volume
     {
@@ -52,7 +52,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _StopWhenTagEndsOffset = new(0x7859147878BB46D);
+    internal static readonly LazySchema _StopWhenTagEndsOffset = new(0x7859147878BB46D);
 
     public ref bool StopWhenTagEnds
     {
@@ -61,7 +61,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             return ref _Handle.AsRef<bool>(_StopWhenTagEndsOffset.Value);
         }
     }
-    private static readonly LazySchema _StopWhenGraphEndsOffset = new(0x785914705444061);
+    internal static readonly LazySchema _StopWhenGraphEndsOffset = new(0x785914705444061);
 
     public ref bool StopWhenGraphEnds
     {
@@ -70,7 +70,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             return ref _Handle.AsRef<bool>(_StopWhenGraphEndsOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayOnServerOffset = new(0x7859147BAA179F9);
+    internal static readonly LazySchema _PlayOnServerOffset = new(0x7859147BAA179F9);
 
     public ref bool PlayOnServer
     {
@@ -79,7 +79,7 @@ internal partial class CAudioAnimTagImpl : CAnimTagBaseImpl, CAudioAnimTag
             return ref _Handle.AsRef<bool>(_PlayOnServerOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayOnClientOffset = new(0x78591471136791D);
+    internal static readonly LazySchema _PlayOnClientOffset = new(0x78591471136791D);
 
     public ref bool PlayOnClient
     {

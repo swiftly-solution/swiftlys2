@@ -17,7 +17,7 @@ internal partial class CWayPointHelperInstanceDataImpl : SchemaClass, CWayPointH
 {
     public CWayPointHelperInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MovementOffset = new(0x2B35DC8AC72B27FC);
+    internal static readonly LazySchema _MovementOffset = new(0x2B35DC8AC72B27FC);
 
     public ref Vector Movement
     {
@@ -26,7 +26,7 @@ internal partial class CWayPointHelperInstanceDataImpl : SchemaClass, CWayPointH
             return ref _Handle.AsRef<Vector>(_MovementOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffset = new(0x2B35DC8A379AFF0B);
+    internal static readonly LazySchema _RotationOffset = new(0x2B35DC8A379AFF0B);
 
     public ref QAngle Rotation
     {
@@ -35,7 +35,7 @@ internal partial class CWayPointHelperInstanceDataImpl : SchemaClass, CWayPointH
             return ref _Handle.AsRef<QAngle>(_RotationOffset.Value);
         }
     }
-    private static readonly LazySchema _WaypointPosWSOffset = new(0x2B35DC8AE6239AAE);
+    internal static readonly LazySchema _WaypointPosWSOffset = new(0x2B35DC8AE6239AAE);
 
     public ref Vector WaypointPosWS
     {
@@ -44,7 +44,7 @@ internal partial class CWayPointHelperInstanceDataImpl : SchemaClass, CWayPointH
             return ref _Handle.AsRef<Vector>(_WaypointPosWSOffset.Value);
         }
     }
-    private static readonly LazySchema _StopUpdatingWaypointPosOffset = new(0x2B35DC8A6867CCDA);
+    internal static readonly LazySchema _StopUpdatingWaypointPosOffset = new(0x2B35DC8A6867CCDA);
 
     public ref bool StopUpdatingWaypointPos
     {

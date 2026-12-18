@@ -17,7 +17,7 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
 {
     public CMotionAnalysisSettings_FootImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnkleBoneNamesOffset = new(0x7B3A5294A7ABB39E);
+    internal static readonly LazySchema _AnkleBoneNamesOffset = new(0x7B3A5294A7ABB39E);
 
     public ref CUtlVector<CGlobalSymbol> AnkleBoneNames
     {
@@ -26,7 +26,7 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AnkleBoneNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNamesOffset = new(0x7B3A529439BB0AC8);
+    internal static readonly LazySchema _AttachmentNamesOffset = new(0x7B3A529439BB0AC8);
 
     public ref CUtlVector<CGlobalSymbol> AttachmentNames
     {
@@ -35,7 +35,7 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_AttachmentNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugColorOffset = new(0x7B3A52940490974F);
+    internal static readonly LazySchema _DebugColorOffset = new(0x7B3A52940490974F);
 
     public ref Color DebugColor
     {
@@ -44,7 +44,7 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
             return ref _Handle.AsRef<Color>(_DebugColorOffset.Value);
         }
     }
-    private static readonly LazySchema _CreatedEventTypeOffset = new(0x7B3A529430E8F0E1);
+    internal static readonly LazySchema _CreatedEventTypeOffset = new(0x7B3A529430E8F0E1);
 
     public string CreatedEventType
     {
@@ -57,7 +57,7 @@ internal partial class CMotionAnalysisSettings_FootImpl : SchemaClass, CMotionAn
             Schema.SetCUtlString(_Handle, _CreatedEventTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CreatedEventFootValueOffset = new(0x7B3A52946A9D94C2);
+    internal static readonly LazySchema _CreatedEventFootValueOffset = new(0x7B3A52946A9D94C2);
 
     public string CreatedEventFootValue
     {

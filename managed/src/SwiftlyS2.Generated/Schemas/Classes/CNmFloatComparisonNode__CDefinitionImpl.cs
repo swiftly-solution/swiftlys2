@@ -17,7 +17,7 @@ internal partial class CNmFloatComparisonNode__CDefinitionImpl : CNmBoolValueNod
 {
     public CNmFloatComparisonNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x48A96E9A95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x48A96E9A95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatComparisonNode__CDefinitionImpl : CNmBoolValueNod
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparandValueNodeIdxOffset = new(0x48A96E9AF7CFFAF6);
+    internal static readonly LazySchema _ComparandValueNodeIdxOffset = new(0x48A96E9AF7CFFAF6);
 
     public ref short ComparandValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatComparisonNode__CDefinitionImpl : CNmBoolValueNod
             return ref _Handle.AsRef<short>(_ComparandValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonOffset = new(0x48A96E9A897F8DE4);
+    internal static readonly LazySchema _ComparisonOffset = new(0x48A96E9A897F8DE4);
 
     public ref CNmFloatComparisonNode__Comparison_t Comparison
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatComparisonNode__CDefinitionImpl : CNmBoolValueNod
             return ref _Handle.AsRef<CNmFloatComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static readonly LazySchema _EpsilonOffset = new(0x48A96E9A34090A67);
+    internal static readonly LazySchema _EpsilonOffset = new(0x48A96E9A34090A67);
 
     public ref float Epsilon
     {
@@ -53,7 +53,7 @@ internal partial class CNmFloatComparisonNode__CDefinitionImpl : CNmBoolValueNod
             return ref _Handle.AsRef<float>(_EpsilonOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonValueOffset = new(0x48A96E9A4C176B7F);
+    internal static readonly LazySchema _ComparisonValueOffset = new(0x48A96E9A4C176B7F);
 
     public ref float ComparisonValue
     {

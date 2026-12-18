@@ -17,7 +17,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
 {
     public CResourceAssetTypeInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CompilerIdentifierOffset = new(0x52E684CE62A92E77);
+    internal static readonly LazySchema _CompilerIdentifierOffset = new(0x52E684CE62A92E77);
 
     public string CompilerIdentifier
     {
@@ -30,7 +30,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             Schema.SetCUtlString(_Handle, _CompilerIdentifierOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CompileDependsOnResourceTypesOffset = new(0x52E684CEE92763E9);
+    internal static readonly LazySchema _CompileDependsOnResourceTypesOffset = new(0x52E684CEE92763E9);
 
     public ref CUtlVector<CUtlString> CompileDependsOnResourceTypes
     {
@@ -39,7 +39,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_CompileDependsOnResourceTypesOffset.Value);
         }
     }
-    private static readonly LazySchema _BlocksOffset = new(0x52E684CE84AE5A43);
+    internal static readonly LazySchema _BlocksOffset = new(0x52E684CE84AE5A43);
 
     public ref CUtlVector<ResourceBlockTypeInfo_t> Blocks
     {
@@ -48,7 +48,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             return ref _Handle.AsRef<CUtlVector<ResourceBlockTypeInfo_t>>(_BlocksOffset.Value);
         }
     }
-    private static readonly LazySchema _RequiredSpecialDependencyOffset = new(0x52E684CE626234AE);
+    internal static readonly LazySchema _RequiredSpecialDependencyOffset = new(0x52E684CE626234AE);
 
     public string RequiredSpecialDependency
     {
@@ -61,7 +61,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             Schema.SetCUtlString(_Handle, _RequiredSpecialDependencyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PreventDirectCompileOffset = new(0x52E684CE546CB159);
+    internal static readonly LazySchema _PreventDirectCompileOffset = new(0x52E684CE546CB159);
 
     public ref bool PreventDirectCompile
     {
@@ -70,7 +70,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             return ref _Handle.AsRef<bool>(_PreventDirectCompileOffset.Value);
         }
     }
-    private static readonly LazySchema _CannotBeAMultiParentChildCompileOffset = new(0x52E684CE9FFE30B0);
+    internal static readonly LazySchema _CannotBeAMultiParentChildCompileOffset = new(0x52E684CE9FFE30B0);
 
     public ref bool CannotBeAMultiParentChildCompile
     {
@@ -79,7 +79,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             return ref _Handle.AsRef<bool>(_CannotBeAMultiParentChildCompileOffset.Value);
         }
     }
-    private static readonly LazySchema _PrefersIconForThumbnailOffset = new(0x52E684CE36ACCD44);
+    internal static readonly LazySchema _PrefersIconForThumbnailOffset = new(0x52E684CE36ACCD44);
 
     public ref bool PrefersIconForThumbnail
     {
@@ -88,7 +88,7 @@ internal partial class CResourceAssetTypeInfoImpl : CSimpleAssetTypeInfoImpl, CR
             return ref _Handle.AsRef<bool>(_PrefersIconForThumbnailOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowedToCompileInTestModeOffset = new(0x52E684CE8C4711C3);
+    internal static readonly LazySchema _AllowedToCompileInTestModeOffset = new(0x52E684CE8C4711C3);
 
     public ref bool AllowedToCompileInTestMode
     {

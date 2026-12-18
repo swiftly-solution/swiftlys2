@@ -17,7 +17,7 @@ internal partial class C_OP_RemapTransformToVelocityImpl : CParticleFunctionOper
 {
     public C_OP_RemapTransformToVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xC1A2CC64B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xC1A2CC64B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput

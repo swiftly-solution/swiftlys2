@@ -17,7 +17,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
 {
     public CNmParticleEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RelevanceOffset = new(0x441D270F1E3F4008);
+    internal static readonly LazySchema _RelevanceOffset = new(0x441D270F1E3F4008);
 
     public ref CNmEventRelevance_t Relevance
     {
@@ -26,7 +26,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<CNmEventRelevance_t>(_RelevanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x441D270F0F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x441D270F0F04B4ED);
 
     public ref CNmParticleEvent__Type_t Type
     {
@@ -35,7 +35,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<CNmParticleEvent__Type_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x441D270FFA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x441D270FFA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
@@ -44,7 +44,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSystemOffset = new(0x441D270FC9C33AF8);
+    internal static readonly LazySchema _ParticleSystemOffset = new(0x441D270FC9C33AF8);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ParticleSystem
     {
@@ -53,7 +53,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ParticleSystemOffset.Value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0x441D270FB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x441D270FB46C8540);
 
     public string Tags
     {
@@ -66,7 +66,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             Schema.SetCUtlString(_Handle, _TagsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StopImmediatelyOffset = new(0x441D270FB16078E1);
+    internal static readonly LazySchema _StopImmediatelyOffset = new(0x441D270FB16078E1);
 
     public ref bool StopImmediately
     {
@@ -75,7 +75,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<bool>(_StopImmediatelyOffset.Value);
         }
     }
-    private static readonly LazySchema _DetachFromOwnerOffset = new(0x441D270F357F7C69);
+    internal static readonly LazySchema _DetachFromOwnerOffset = new(0x441D270F357F7C69);
 
     public ref bool DetachFromOwner
     {
@@ -84,7 +84,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<bool>(_DetachFromOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayEndCapOffset = new(0x441D270FA7AB4A38);
+    internal static readonly LazySchema _PlayEndCapOffset = new(0x441D270FA7AB4A38);
 
     public ref bool PlayEndCap
     {
@@ -93,7 +93,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<bool>(_PlayEndCapOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPoint0Offset = new(0x441D270FBFDCDF8A);
+    internal static readonly LazySchema _AttachmentPoint0Offset = new(0x441D270FBFDCDF8A);
 
     public string AttachmentPoint0
     {
@@ -106,7 +106,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             Schema.SetCUtlString(_Handle, _AttachmentPoint0Offset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentType0Offset = new(0x441D270F63E9B990);
+    internal static readonly LazySchema _AttachmentType0Offset = new(0x441D270F63E9B990);
 
     public ref ParticleAttachment_t AttachmentType0
     {
@@ -115,7 +115,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentType0Offset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPoint1Offset = new(0x441D270FC0DCE11D);
+    internal static readonly LazySchema _AttachmentPoint1Offset = new(0x441D270FC0DCE11D);
 
     public string AttachmentPoint1
     {
@@ -128,7 +128,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             Schema.SetCUtlString(_Handle, _AttachmentPoint1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentType1Offset = new(0x441D270F64E9BB23);
+    internal static readonly LazySchema _AttachmentType1Offset = new(0x441D270F64E9BB23);
 
     public ref ParticleAttachment_t AttachmentType1
     {
@@ -137,7 +137,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachmentType1Offset.Value);
         }
     }
-    private static readonly LazySchema _ConfigOffset = new(0x441D270FD8B39967);
+    internal static readonly LazySchema _ConfigOffset = new(0x441D270FD8B39967);
 
     public string Config
     {
@@ -150,7 +150,7 @@ internal partial class CNmParticleEventImpl : CNmEventImpl, CNmParticleEvent
             Schema.SetCUtlString(_Handle, _ConfigOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectForConfigOffset = new(0x441D270FA68959D9);
+    internal static readonly LazySchema _EffectForConfigOffset = new(0x441D270FA68959D9);
 
     public string EffectForConfig
     {

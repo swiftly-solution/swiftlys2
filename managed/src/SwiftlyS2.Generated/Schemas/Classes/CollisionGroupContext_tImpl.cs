@@ -17,7 +17,7 @@ internal partial class CollisionGroupContext_tImpl : SchemaClass, CollisionGroup
 {
     public CollisionGroupContext_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CollisionGroupNumberOffset = new(0xF923B00A9115013F);
+    internal static readonly LazySchema _CollisionGroupNumberOffset = new(0xF923B00A9115013F);
 
     public ref int CollisionGroupNumber
     {

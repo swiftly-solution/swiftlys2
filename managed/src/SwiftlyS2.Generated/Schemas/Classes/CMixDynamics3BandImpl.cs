@@ -17,7 +17,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
 {
     public CMixDynamics3BandImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0xC405DD1C5A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0xC405DD1C5A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbOutputGainOffset = new(0xC405DD1C67F97C23);
+    internal static readonly LazySchema _FldbOutputGainOffset = new(0xC405DD1C67F97C23);
 
     public ref float FldbOutputGain
     {
@@ -35,7 +35,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static readonly LazySchema _RMSTimeOffset = new(0xC405DD1C097B7746);
+    internal static readonly LazySchema _RMSTimeOffset = new(0xC405DD1C097B7746);
 
     public ref float RMSTime
     {
@@ -44,7 +44,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_RMSTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0xC405DD1CD3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0xC405DD1CD3AD54E8);
 
     public ref float Depth
     {
@@ -53,7 +53,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _WetMixOffset = new(0xC405DD1CD5453C15);
+    internal static readonly LazySchema _WetMixOffset = new(0xC405DD1CD5453C15);
 
     public ref float WetMix
     {
@@ -62,7 +62,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeScaleOffset = new(0xC405DD1CB49D735C);
+    internal static readonly LazySchema _TimeScaleOffset = new(0xC405DD1CB49D735C);
 
     public ref float TimeScale
     {
@@ -71,7 +71,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbKneeWidthOffset = new(0xC405DD1C35532FF2);
+    internal static readonly LazySchema _FldbKneeWidthOffset = new(0xC405DD1C35532FF2);
 
     public ref float FldbKneeWidth
     {
@@ -80,7 +80,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_FldbKneeWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _LowCutoffFreqOffset = new(0xC405DD1C1E9A1CCC);
+    internal static readonly LazySchema _LowCutoffFreqOffset = new(0xC405DD1C1E9A1CCC);
 
     public ref float LowCutoffFreq
     {
@@ -89,7 +89,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_LowCutoffFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _HighCutoffFreqOffset = new(0xC405DD1C3FE556C8);
+    internal static readonly LazySchema _HighCutoffFreqOffset = new(0xC405DD1C3FE556C8);
 
     public ref float HighCutoffFreq
     {
@@ -98,7 +98,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<float>(_HighCutoffFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakModeOffset = new(0xC405DD1C87DF35F9);
+    internal static readonly LazySchema _PeakModeOffset = new(0xC405DD1C87DF35F9);
 
     public ref bool PeakMode
     {
@@ -107,7 +107,7 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<bool>(_PeakModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectedPageOffset = new(0xC405DD1CAC5A97CB);
+    internal static readonly LazySchema _SelectedPageOffset = new(0xC405DD1CAC5A97CB);
 
     public ref int SelectedPage
     {
@@ -116,14 +116,14 @@ internal partial class CMixDynamics3BandImpl : CMixPropertyBaseImpl, CMixDynamic
             return ref _Handle.AsRef<int>(_SelectedPageOffset.Value);
         }
     }
-    private static readonly LazySchema _BandsOffset = new(0xC405DD1C1C09328F);
+    internal static readonly LazySchema _BandsOffset = new(0xC405DD1C1C09328F);
     private SchemaClassFixedArray<VMixDynamicsBand_t>? _BandsInstance;
 
     public ISchemaClassFixedArray<VMixDynamicsBand_t> Bands
     {
         get
         {
-            var instance = _BandsInstance ??= new SchemaClassFixedArray<VMixDynamicsBand_t>(0, 0xC405DD1C1C09328F, 3, 36, 4);
+            var instance = _BandsInstance ??= new SchemaClassFixedArray<VMixDynamicsBand_t>(0, 3, 36, 4);
             instance.DangerousSetHandle(_Handle + _BandsOffset.Value);
             return instance;
         }

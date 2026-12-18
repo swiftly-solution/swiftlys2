@@ -17,7 +17,7 @@ internal partial class CDestructiblePartsSystemDataImpl : SchemaClass, CDestruct
 {
     public CDestructiblePartsSystemDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PartsDataByHitGroupOffset = new(0xABDCB98361E96220);
+    internal static readonly LazySchema _PartsDataByHitGroupOffset = new(0xABDCB98361E96220);
     private SchemaUntypedField? _PartsDataByHitGroupInstance;
 
     public SchemaUntypedField PartsDataByHitGroup
@@ -29,7 +29,7 @@ internal partial class CDestructiblePartsSystemDataImpl : SchemaClass, CDestruct
             return instance;
         }
     }
-    private static readonly LazySchema _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset = new(0xABDCB9834CA810D8);
+    internal static readonly LazySchema _MinMaxNumberHitGroupsToDestroyWhenGibbingOffset = new(0xABDCB9834CA810D8);
     private CRangeIntImpl? _MinMaxNumberHitGroupsToDestroyWhenGibbingInstance;
 
     public CRangeInt MinMaxNumberHitGroupsToDestroyWhenGibbing

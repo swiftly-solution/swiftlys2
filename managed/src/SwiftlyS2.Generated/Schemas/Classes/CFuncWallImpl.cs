@@ -17,7 +17,7 @@ internal partial class CFuncWallImpl : CBaseModelEntityImpl, CFuncWall
 {
     public CFuncWallImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateOffset = new(0x8F4C70C07C824322);
+    internal static readonly LazySchema _StateOffset = new(0x8F4C70C07C824322);
 
     public ref int State
     {

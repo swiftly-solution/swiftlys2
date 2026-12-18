@@ -17,7 +17,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
 {
     public CPhysicsSpringImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpringJointOffset = new(0x5222EAA0393F1B2);
+    internal static readonly LazySchema _SpringJointOffset = new(0x5222EAA0393F1B2);
     private IPhysicsJointImpl? _SpringJointInstance;
 
     public IPhysicsJoint? SpringJoint
@@ -31,7 +31,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return instance;
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0x5222EAAD2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0x5222EAAD2C16DD7);
 
     public ref float Frequency
     {
@@ -40,7 +40,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingRatioOffset = new(0x5222EAAB40C859E);
+    internal static readonly LazySchema _DampingRatioOffset = new(0x5222EAAB40C859E);
 
     public ref float DampingRatio
     {
@@ -49,7 +49,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return ref _Handle.AsRef<float>(_DampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _RestLengthOffset = new(0x5222EAA93AC4079);
+    internal static readonly LazySchema _RestLengthOffset = new(0x5222EAA93AC4079);
 
     public ref float RestLength
     {
@@ -58,7 +58,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return ref _Handle.AsRef<float>(_RestLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _NameAttachStartOffset = new(0x5222EAAD19CEDD5);
+    internal static readonly LazySchema _NameAttachStartOffset = new(0x5222EAAD19CEDD5);
 
     public string NameAttachStart
     {
@@ -71,7 +71,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             Schema.SetString(_Handle, _NameAttachStartOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameAttachEndOffset = new(0x5222EAACF4DE50C);
+    internal static readonly LazySchema _NameAttachEndOffset = new(0x5222EAACF4DE50C);
 
     public string NameAttachEnd
     {
@@ -84,7 +84,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             Schema.SetString(_Handle, _NameAttachEndOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x5222EAAA539BEFF);
+    internal static readonly LazySchema _StartOffset = new(0x5222EAAA539BEFF);
 
     public ref Vector Start
     {
@@ -93,7 +93,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return ref _Handle.AsRef<Vector>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x5222EAA5B29CFCA);
+    internal static readonly LazySchema _EndOffset = new(0x5222EAA5B29CFCA);
 
     public ref Vector End
     {
@@ -102,7 +102,7 @@ internal partial class CPhysicsSpringImpl : CBaseEntityImpl, CPhysicsSpring
             return ref _Handle.AsRef<Vector>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportTickOffset = new(0x5222EAA027C0C6B);
+    internal static readonly LazySchema _TeleportTickOffset = new(0x5222EAA027C0C6B);
 
     public ref uint TeleportTick
     {

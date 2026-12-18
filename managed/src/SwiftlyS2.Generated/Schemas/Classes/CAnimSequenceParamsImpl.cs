@@ -17,7 +17,7 @@ internal partial class CAnimSequenceParamsImpl : SchemaClass, CAnimSequenceParam
 {
     public CAnimSequenceParamsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeInTimeOffset = new(0x651691F81F0255B3);
+    internal static readonly LazySchema _FadeInTimeOffset = new(0x651691F81F0255B3);
 
     public ref float FadeInTime
     {
@@ -26,7 +26,7 @@ internal partial class CAnimSequenceParamsImpl : SchemaClass, CAnimSequenceParam
             return ref _Handle.AsRef<float>(_FadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutTimeOffset = new(0x651691F8E86D2FC2);
+    internal static readonly LazySchema _FadeOutTimeOffset = new(0x651691F8E86D2FC2);
 
     public ref float FadeOutTime
     {

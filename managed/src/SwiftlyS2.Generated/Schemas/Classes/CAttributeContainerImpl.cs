@@ -17,7 +17,7 @@ internal partial class CAttributeContainerImpl : CAttributeManagerImpl, CAttribu
 {
     public CAttributeContainerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemOffset = new(0x554833CDDCE71866);
+    internal static readonly LazySchema _ItemOffset = new(0x554833CDDCE71866);
     private CEconItemViewImpl? _ItemInstance;
 
     public CEconItemView Item

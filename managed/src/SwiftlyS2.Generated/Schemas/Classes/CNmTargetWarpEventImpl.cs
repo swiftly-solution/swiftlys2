@@ -17,7 +17,7 @@ internal partial class CNmTargetWarpEventImpl : CNmEventImpl, CNmTargetWarpEvent
 {
     public CNmTargetWarpEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RuleOffset = new(0x573F0894BA097173);
+    internal static readonly LazySchema _RuleOffset = new(0x573F0894BA097173);
 
     public ref NmTargetWarpRule_t Rule
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetWarpEventImpl : CNmEventImpl, CNmTargetWarpEvent
             return ref _Handle.AsRef<NmTargetWarpRule_t>(_RuleOffset.Value);
         }
     }
-    private static readonly LazySchema _AlgorithmOffset = new(0x573F0894265CAE8A);
+    internal static readonly LazySchema _AlgorithmOffset = new(0x573F0894265CAE8A);
 
     public ref NmTargetWarpAlgorithm_t Algorithm
     {

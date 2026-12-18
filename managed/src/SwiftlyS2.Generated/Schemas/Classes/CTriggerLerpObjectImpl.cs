@@ -17,7 +17,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
 {
     public CTriggerLerpObjectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LerpTargetOffset = new(0x42FE8EA4853F2479);
+    internal static readonly LazySchema _LerpTargetOffset = new(0x42FE8EA4853F2479);
 
     public string LerpTarget
     {
@@ -30,7 +30,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             Schema.SetString(_Handle, _LerpTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LerpTarget1Offset = new(0x42FE8EA4BAB18AEF);
+    internal static readonly LazySchema _LerpTarget1Offset = new(0x42FE8EA4BAB18AEF);
 
     public ref CHandle<CBaseEntity> LerpTarget1
     {
@@ -39,7 +39,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LerpTarget1Offset.Value);
         }
     }
-    private static readonly LazySchema _LerpTargetAttachmentOffset = new(0x42FE8EA4C1E312BC);
+    internal static readonly LazySchema _LerpTargetAttachmentOffset = new(0x42FE8EA4C1E312BC);
 
     public string LerpTargetAttachment
     {
@@ -52,7 +52,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             Schema.SetString(_Handle, _LerpTargetAttachmentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LerpTargetAttachment2Offset = new(0x42FE8EA4FC3162AA);
+    internal static readonly LazySchema _LerpTargetAttachment2Offset = new(0x42FE8EA4FC3162AA);
     private AttachmentHandle_tImpl? _LerpTargetAttachment2Instance;
 
     public AttachmentHandle_t LerpTargetAttachment2
@@ -64,7 +64,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return instance;
         }
     }
-    private static readonly LazySchema _LerpDurationOffset = new(0x42FE8EA4B5F8D70A);
+    internal static readonly LazySchema _LerpDurationOffset = new(0x42FE8EA4B5F8D70A);
 
     public ref float LerpDuration
     {
@@ -73,7 +73,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<float>(_LerpDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedEntityWasParentedOffset = new(0x42FE8EA4C001B69A);
+    internal static readonly LazySchema _AttachedEntityWasParentedOffset = new(0x42FE8EA4C001B69A);
 
     public ref bool AttachedEntityWasParented
     {
@@ -82,7 +82,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<bool>(_AttachedEntityWasParentedOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpRestoreMoveTypeOffset = new(0x42FE8EA4C501C93F);
+    internal static readonly LazySchema _LerpRestoreMoveTypeOffset = new(0x42FE8EA4C501C93F);
 
     public ref bool LerpRestoreMoveType
     {
@@ -91,7 +91,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<bool>(_LerpRestoreMoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SingleLerpObjectOffset = new(0x42FE8EA4EC72477B);
+    internal static readonly LazySchema _SingleLerpObjectOffset = new(0x42FE8EA4EC72477B);
 
     public ref bool SingleLerpObject
     {
@@ -100,7 +100,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<bool>(_SingleLerpObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpingObjectsOffset = new(0x42FE8EA40128714C);
+    internal static readonly LazySchema _LerpingObjectsOffset = new(0x42FE8EA40128714C);
 
     public ref CUtlVector<lerpdata_t> LerpingObjects
     {
@@ -109,7 +109,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<CUtlVector<lerpdata_t>>(_LerpingObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpEffectOffset = new(0x42FE8EA4EEECF881);
+    internal static readonly LazySchema _LerpEffectOffset = new(0x42FE8EA4EEECF881);
 
     public string LerpEffect
     {
@@ -122,7 +122,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             Schema.SetString(_Handle, _LerpEffectOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LerpSoundOffset = new(0x42FE8EA46CA9EE5F);
+    internal static readonly LazySchema _LerpSoundOffset = new(0x42FE8EA46CA9EE5F);
 
     public string LerpSound
     {
@@ -135,7 +135,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             Schema.SetString(_Handle, _LerpSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachTouchingObjectOffset = new(0x42FE8EA4569C11D2);
+    internal static readonly LazySchema _AttachTouchingObjectOffset = new(0x42FE8EA4569C11D2);
 
     public ref bool AttachTouchingObject
     {
@@ -144,7 +144,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<bool>(_AttachTouchingObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityToWaitForDisconnectOffset = new(0x42FE8EA4E8928591);
+    internal static readonly LazySchema _EntityToWaitForDisconnectOffset = new(0x42FE8EA4E8928591);
 
     public ref CHandle<CBaseEntity> EntityToWaitForDisconnect
     {
@@ -153,7 +153,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityToWaitForDisconnectOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLerpStartedOffset = new(0x42FE8EA4AE5EB5AA);
+    internal static readonly LazySchema _OnLerpStartedOffset = new(0x42FE8EA4AE5EB5AA);
 
     public ref CEntityIOOutput OnLerpStarted
     {
@@ -162,7 +162,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpStartedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLerpFinishedOffset = new(0x42FE8EA4FBCC57F7);
+    internal static readonly LazySchema _OnLerpFinishedOffset = new(0x42FE8EA4FBCC57F7);
 
     public ref CEntityIOOutput OnLerpFinished
     {
@@ -171,7 +171,7 @@ internal partial class CTriggerLerpObjectImpl : CBaseTriggerImpl, CTriggerLerpOb
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDetachedOffset = new(0x42FE8EA465BAE906);
+    internal static readonly LazySchema _OnDetachedOffset = new(0x42FE8EA465BAE906);
 
     public ref CEntityIOOutput OnDetached
     {

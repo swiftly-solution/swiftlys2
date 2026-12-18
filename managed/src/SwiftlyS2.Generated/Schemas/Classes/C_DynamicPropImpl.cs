@@ -17,7 +17,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
 {
     public C_DynamicPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GraphControllerEnabledOffset = new(0xD91E9005D755FF00);
+    internal static readonly LazySchema _GraphControllerEnabledOffset = new(0xD91E9005D755FF00);
 
     public ref bool GraphControllerEnabled
     {
@@ -26,7 +26,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_GraphControllerEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHitboxesForRenderBoxOffset = new(0xD91E9005F0B849FA);
+    internal static readonly LazySchema _UseHitboxesForRenderBoxOffset = new(0xD91E9005F0B849FA);
 
     public ref bool UseHitboxesForRenderBox
     {
@@ -35,7 +35,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_UseHitboxesForRenderBoxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAnimGraphOffset = new(0xD91E900508993DDB);
+    internal static readonly LazySchema _UseAnimGraphOffset = new(0xD91E900508993DDB);
 
     public ref bool UseAnimGraph
     {
@@ -44,7 +44,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_UseAnimGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputAnimBegunOffset = new(0xD91E90058FAC5E08);
+    internal static readonly LazySchema _OutputAnimBegunOffset = new(0xD91E90058FAC5E08);
 
     public ref CEntityIOOutput OutputAnimBegun
     {
@@ -53,7 +53,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OutputAnimBegunOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputAnimOverOffset = new(0xD91E9005EA12DDC9);
+    internal static readonly LazySchema _OutputAnimOverOffset = new(0xD91E9005EA12DDC9);
 
     public ref CEntityIOOutput OutputAnimOver
     {
@@ -62,7 +62,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OutputAnimOverOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputAnimLoopCycleOverOffset = new(0xD91E9005333A0537);
+    internal static readonly LazySchema _OutputAnimLoopCycleOverOffset = new(0xD91E9005333A0537);
 
     public ref CEntityIOOutput OutputAnimLoopCycleOver
     {
@@ -71,7 +71,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OutputAnimLoopCycleOverOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAnimReachedStartOffset = new(0xD91E90052545BE4B);
+    internal static readonly LazySchema _OnAnimReachedStartOffset = new(0xD91E90052545BE4B);
 
     public ref CEntityIOOutput OnAnimReachedStart
     {
@@ -80,7 +80,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAnimReachedStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAnimReachedEndOffset = new(0xD91E9005E4470C0E);
+    internal static readonly LazySchema _OnAnimReachedEndOffset = new(0xD91E9005E4470C0E);
 
     public ref CEntityIOOutput OnAnimReachedEnd
     {
@@ -89,7 +89,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAnimReachedEndOffset.Value);
         }
     }
-    private static readonly LazySchema _IdleAnimOffset = new(0xD91E90052885C0E2);
+    internal static readonly LazySchema _IdleAnimOffset = new(0xD91E90052885C0E2);
 
     public string IdleAnim
     {
@@ -102,7 +102,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             Schema.SetString(_Handle, _IdleAnimOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdleAnimLoopModeOffset = new(0xD91E9005D07822E7);
+    internal static readonly LazySchema _IdleAnimLoopModeOffset = new(0xD91E9005D07822E7);
 
     public ref AnimLoopMode_t IdleAnimLoopMode
     {
@@ -111,7 +111,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<AnimLoopMode_t>(_IdleAnimLoopModeOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomizeCycleOffset = new(0xD91E900547A89442);
+    internal static readonly LazySchema _RandomizeCycleOffset = new(0xD91E900547A89442);
 
     public ref bool RandomizeCycle
     {
@@ -120,7 +120,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_RandomizeCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0xD91E900561ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0xD91E900561ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -129,7 +129,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FiredStartEndOutputOffset = new(0xD91E9005B8178D13);
+    internal static readonly LazySchema _FiredStartEndOutputOffset = new(0xD91E9005B8178D13);
 
     public ref bool FiredStartEndOutput
     {
@@ -138,7 +138,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_FiredStartEndOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNpcExcludeOffset = new(0xD91E90054194963F);
+    internal static readonly LazySchema _ForceNpcExcludeOffset = new(0xD91E90054194963F);
 
     public ref bool ForceNpcExclude
     {
@@ -147,7 +147,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_ForceNpcExcludeOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateMovableSurfaceGraphOffset = new(0xD91E90050BC6AA1C);
+    internal static readonly LazySchema _CreateMovableSurfaceGraphOffset = new(0xD91E90050BC6AA1C);
 
     public ref bool CreateMovableSurfaceGraph
     {
@@ -156,7 +156,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_CreateMovableSurfaceGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateNonSolidOffset = new(0xD91E90055FFEA7EB);
+    internal static readonly LazySchema _CreateNonSolidOffset = new(0xD91E90055FFEA7EB);
 
     public ref bool CreateNonSolid
     {
@@ -165,7 +165,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_CreateNonSolidOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOverridePropOffset = new(0xD91E900543F03A10);
+    internal static readonly LazySchema _IsOverridePropOffset = new(0xD91E900543F03A10);
 
     public ref bool IsOverrideProp
     {
@@ -174,7 +174,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<bool>(_IsOverridePropOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialGlowStateOffset = new(0xD91E90055260376A);
+    internal static readonly LazySchema _InitialGlowStateOffset = new(0xD91E90055260376A);
 
     public ref int InitialGlowState
     {
@@ -183,7 +183,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<int>(_InitialGlowStateOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeOffset = new(0xD91E9005D03F97ED);
+    internal static readonly LazySchema _GlowRangeOffset = new(0xD91E9005D03F97ED);
 
     public ref int GlowRange
     {
@@ -192,7 +192,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<int>(_GlowRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeMinOffset = new(0xD91E9005A28EDB1F);
+    internal static readonly LazySchema _GlowRangeMinOffset = new(0xD91E9005A28EDB1F);
 
     public ref int GlowRangeMin
     {
@@ -201,7 +201,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<int>(_GlowRangeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowColorOffset = new(0xD91E900574A5EE03);
+    internal static readonly LazySchema _GlowColorOffset = new(0xD91E900574A5EE03);
 
     public ref Color GlowColor
     {
@@ -210,7 +210,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<Color>(_GlowColorOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowTeamOffset = new(0xD91E9005E7C1E481);
+    internal static readonly LazySchema _GlowTeamOffset = new(0xD91E9005E7C1E481);
 
     public ref int GlowTeam
     {
@@ -219,7 +219,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<int>(_GlowTeamOffset.Value);
         }
     }
-    private static readonly LazySchema _CachedFrameCountOffset = new(0xD91E90059EC2A1E6);
+    internal static readonly LazySchema _CachedFrameCountOffset = new(0xD91E90059EC2A1E6);
 
     public ref int CachedFrameCount
     {
@@ -228,7 +228,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<int>(_CachedFrameCountOffset.Value);
         }
     }
-    private static readonly LazySchema _CachedRenderMinsOffset = new(0xD91E9005BAF92046);
+    internal static readonly LazySchema _CachedRenderMinsOffset = new(0xD91E9005BAF92046);
 
     public ref Vector CachedRenderMins
     {
@@ -237,7 +237,7 @@ internal partial class C_DynamicPropImpl : C_BreakablePropImpl, C_DynamicProp
             return ref _Handle.AsRef<Vector>(_CachedRenderMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _CachedRenderMaxsOffset = new(0xD91E900539E45C04);
+    internal static readonly LazySchema _CachedRenderMaxsOffset = new(0xD91E900539E45C04);
 
     public ref Vector CachedRenderMaxs
     {

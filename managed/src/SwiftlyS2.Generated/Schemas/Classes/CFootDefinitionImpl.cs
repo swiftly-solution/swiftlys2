@@ -17,7 +17,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
 {
     public CFootDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xAA3BA2A34D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xAA3BA2A34D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AnkleBoneNameOffset = new(0xAA3BA2A3A8A2DEF9);
+    internal static readonly LazySchema _AnkleBoneNameOffset = new(0xAA3BA2A3A8A2DEF9);
 
     public string AnkleBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             Schema.SetCUtlString(_Handle, _AnkleBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ToeBoneNameOffset = new(0xAA3BA2A39C96209A);
+    internal static readonly LazySchema _ToeBoneNameOffset = new(0xAA3BA2A39C96209A);
 
     public string ToeBoneName
     {
@@ -56,7 +56,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             Schema.SetCUtlString(_Handle, _ToeBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BallOffsetOffset = new(0xAA3BA2A3E3376F1B);
+    internal static readonly LazySchema _BallOffsetOffset = new(0xAA3BA2A3E3376F1B);
 
     public ref Vector BallOffset
     {
@@ -65,7 +65,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             return ref _Handle.AsRef<Vector>(_BallOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _HeelOffsetOffset = new(0xAA3BA2A3306AE608);
+    internal static readonly LazySchema _HeelOffsetOffset = new(0xAA3BA2A3306AE608);
 
     public ref Vector HeelOffset
     {
@@ -74,7 +74,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             return ref _Handle.AsRef<Vector>(_HeelOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _FootLengthOffset = new(0xAA3BA2A308C0C9F7);
+    internal static readonly LazySchema _FootLengthOffset = new(0xAA3BA2A308C0C9F7);
 
     public ref float FootLength
     {
@@ -83,7 +83,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             return ref _Handle.AsRef<float>(_FootLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BindPoseDirectionMSOffset = new(0xAA3BA2A34413B862);
+    internal static readonly LazySchema _BindPoseDirectionMSOffset = new(0xAA3BA2A34413B862);
 
     public ref float BindPoseDirectionMS
     {
@@ -92,7 +92,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             return ref _Handle.AsRef<float>(_BindPoseDirectionMSOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceHeightOffset = new(0xAA3BA2A3EFB858CF);
+    internal static readonly LazySchema _TraceHeightOffset = new(0xAA3BA2A3EFB858CF);
 
     public ref float TraceHeight
     {
@@ -101,7 +101,7 @@ internal partial class CFootDefinitionImpl : SchemaClass, CFootDefinition
             return ref _Handle.AsRef<float>(_TraceHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceRadiusOffset = new(0xAA3BA2A39A33E452);
+    internal static readonly LazySchema _TraceRadiusOffset = new(0xAA3BA2A39A33E452);
 
     public ref float TraceRadius
     {

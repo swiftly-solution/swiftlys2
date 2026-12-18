@@ -17,7 +17,7 @@ internal partial class C_OP_RampScalarLinearSimpleImpl : CParticleFunctionOperat
 {
     public C_OP_RampScalarLinearSimpleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RateOffset = new(0xCD04073EEC3280E7);
+    internal static readonly LazySchema _RateOffset = new(0xCD04073EEC3280E7);
 
     public ref float Rate
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RampScalarLinearSimpleImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<float>(_RateOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xCD04073E67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xCD04073E67FE9DC4);
 
     public ref float StartTime
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RampScalarLinearSimpleImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xCD04073E2041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0xCD04073E2041DF9D);
 
     public ref float EndTime
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RampScalarLinearSimpleImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xCD04073EC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xCD04073EC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field

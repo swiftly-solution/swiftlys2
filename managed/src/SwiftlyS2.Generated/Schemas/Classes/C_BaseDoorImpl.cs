@@ -17,7 +17,7 @@ internal partial class C_BaseDoorImpl : C_BaseToggleImpl, C_BaseDoor
 {
     public C_BaseDoorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsUsableOffset = new(0xCD52DD699E20219);
+    internal static readonly LazySchema _IsUsableOffset = new(0xCD52DD699E20219);
 
     public ref bool IsUsable
     {

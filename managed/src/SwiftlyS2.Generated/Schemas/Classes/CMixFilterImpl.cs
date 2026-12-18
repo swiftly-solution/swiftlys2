@@ -17,7 +17,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
 {
     public CMixFilterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterTypeOffset = new(0x8DB3405E7E582F6F);
+    internal static readonly LazySchema _FilterTypeOffset = new(0x8DB3405E7E582F6F);
 
     public string FilterType
     {
@@ -30,7 +30,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
             Schema.SetCUtlString(_Handle, _FilterTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ChannelsOffset = new(0x8DB3405E5A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x8DB3405E5A815AD1);
 
     public ref int Channels
     {
@@ -39,7 +39,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0x8DB3405ED2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0x8DB3405ED2C16DD7);
 
     public ref float Frequency
     {
@@ -48,7 +48,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _QOffset = new(0x8DB3405E96122E3A);
+    internal static readonly LazySchema _QOffset = new(0x8DB3405E96122E3A);
 
     public ref float Q
     {
@@ -57,7 +57,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
             return ref _Handle.AsRef<float>(_QOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbGainOffset = new(0x8DB3405E31BF2DF2);
+    internal static readonly LazySchema _FldbGainOffset = new(0x8DB3405E31BF2DF2);
 
     public ref float FldbGain
     {
@@ -66,7 +66,7 @@ internal partial class CMixFilterImpl : CMixPropertyBaseImpl, CMixFilter
             return ref _Handle.AsRef<float>(_FldbGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterSlopeOffset = new(0x8DB3405E6387D992);
+    internal static readonly LazySchema _FilterSlopeOffset = new(0x8DB3405E6387D992);
 
     public ref VMixFilterSlope_t FilterSlope
     {

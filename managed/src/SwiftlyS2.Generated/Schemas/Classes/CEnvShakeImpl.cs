@@ -17,7 +17,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
 {
     public CEnvShakeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LimitToEntityOffset = new(0x10FEA945E1C029E2);
+    internal static readonly LazySchema _LimitToEntityOffset = new(0x10FEA945E1C029E2);
 
     public string LimitToEntity
     {
@@ -30,7 +30,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             Schema.SetString(_Handle, _LimitToEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0x10FEA945A38BF822);
+    internal static readonly LazySchema _AmplitudeOffset = new(0x10FEA945A38BF822);
 
     public ref float Amplitude
     {
@@ -39,7 +39,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0x10FEA945BCCAA981);
+    internal static readonly LazySchema _FrequencyOffset = new(0x10FEA945BCCAA981);
 
     public ref float Frequency
     {
@@ -48,7 +48,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x10FEA9459879A98D);
+    internal static readonly LazySchema _DurationOffset = new(0x10FEA9459879A98D);
 
     public ref float Duration
     {
@@ -57,7 +57,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x10FEA9457C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0x10FEA9457C5B0533);
 
     public ref float Radius
     {
@@ -66,7 +66,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _StopTimeOffset = new(0x10FEA9456BFFEDC4);
+    internal static readonly LazySchema _StopTimeOffset = new(0x10FEA9456BFFEDC4);
     private GameTime_tImpl? _StopTimeInstance;
 
     public GameTime_t StopTime
@@ -78,7 +78,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return instance;
         }
     }
-    private static readonly LazySchema _NextShakeOffset = new(0x10FEA94563E0833E);
+    internal static readonly LazySchema _NextShakeOffset = new(0x10FEA94563E0833E);
     private GameTime_tImpl? _NextShakeInstance;
 
     public GameTime_t NextShake
@@ -90,7 +90,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentAmpOffset = new(0x10FEA94504EE10FC);
+    internal static readonly LazySchema _CurrentAmpOffset = new(0x10FEA94504EE10FC);
 
     public ref float CurrentAmp
     {
@@ -99,7 +99,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<float>(_CurrentAmpOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxForceOffset = new(0x10FEA945FA9D37B8);
+    internal static readonly LazySchema _MaxForceOffset = new(0x10FEA945FA9D37B8);
 
     public ref Vector MaxForce
     {
@@ -108,7 +108,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return ref _Handle.AsRef<Vector>(_MaxForceOffset.Value);
         }
     }
-    private static readonly LazySchema _ShakeControllerOffset = new(0x10FEA9457B0190A7);
+    internal static readonly LazySchema _ShakeControllerOffset = new(0x10FEA9457B0190A7);
     private IPhysicsMotionControllerImpl? _ShakeControllerInstance;
 
     public IPhysicsMotionController? ShakeController
@@ -122,7 +122,7 @@ internal partial class CEnvShakeImpl : CPointEntityImpl, CEnvShake
             return instance;
         }
     }
-    private static readonly LazySchema _ShakeCallbackOffset = new(0x10FEA945C4E1E076);
+    internal static readonly LazySchema _ShakeCallbackOffset = new(0x10FEA945C4E1E076);
     private CPhysicsShakeImpl? _ShakeCallbackInstance;
 
     public CPhysicsShake ShakeCallback

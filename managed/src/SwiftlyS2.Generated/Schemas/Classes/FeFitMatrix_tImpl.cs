@@ -17,7 +17,7 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
 {
     public FeFitMatrix_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneOffset = new(0xB8804215DB90E18F);
+    internal static readonly LazySchema _BoneOffset = new(0xB8804215DB90E18F);
 
     public ref CTransform Bone
     {
@@ -26,7 +26,7 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
             return ref _Handle.AsRef<CTransform>(_BoneOffset.Value);
         }
     }
-    private static readonly LazySchema _CenterOffset = new(0xB88042157CA60028);
+    internal static readonly LazySchema _CenterOffset = new(0xB88042157CA60028);
 
     public ref Vector Center
     {
@@ -35,7 +35,7 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
             return ref _Handle.AsRef<Vector>(_CenterOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0xB8804215FE4CFBD6);
+    internal static readonly LazySchema _EndOffset = new(0xB8804215FE4CFBD6);
 
     public ref ushort End
     {
@@ -44,7 +44,7 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
             return ref _Handle.AsRef<ushort>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0xB8804215CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xB8804215CD6694B9);
 
     public ref ushort Node
     {
@@ -53,7 +53,7 @@ internal partial class FeFitMatrix_tImpl : SchemaClass, FeFitMatrix_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _BeginDynamicOffset = new(0xB88042153F6B5607);
+    internal static readonly LazySchema _BeginDynamicOffset = new(0xB88042153F6B5607);
 
     public ref ushort BeginDynamic
     {

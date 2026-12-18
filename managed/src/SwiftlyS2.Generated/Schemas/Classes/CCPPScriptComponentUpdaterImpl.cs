@@ -17,7 +17,7 @@ internal partial class CCPPScriptComponentUpdaterImpl : CAnimComponentUpdaterImp
 {
     public CCPPScriptComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptsToRunOffset = new(0x4785DAC8378F3E0F);
+    internal static readonly LazySchema _ScriptsToRunOffset = new(0x4785DAC8378F3E0F);
 
     public ref CUtlVector<CGlobalSymbol> ScriptsToRun
     {

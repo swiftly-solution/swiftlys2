@@ -17,7 +17,7 @@ internal partial class FeSoftParent_tImpl : SchemaClass, FeSoftParent_t
 {
     public FeSoftParent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentOffset = new(0x2404393716640171);
+    internal static readonly LazySchema _ParentOffset = new(0x2404393716640171);
 
     public ref int Parent
     {
@@ -26,7 +26,7 @@ internal partial class FeSoftParent_tImpl : SchemaClass, FeSoftParent_t
             return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0x24043937684C8871);
+    internal static readonly LazySchema _AlphaOffset = new(0x24043937684C8871);
 
     public ref float Alpha
     {

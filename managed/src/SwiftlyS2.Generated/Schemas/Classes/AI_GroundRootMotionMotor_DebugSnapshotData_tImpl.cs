@@ -17,7 +17,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
 {
     public AI_GroundRootMotionMotor_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Desired_movement_gait_setOffset = new(0xE3E5EB79A00E041A);
+    internal static readonly LazySchema _Desired_movement_gait_setOffset = new(0xE3E5EB79A00E041A);
 
     public ref CGlobalSymbol Desired_movement_gait_set
     {
@@ -26,7 +26,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gait_setOffset.Value);
         }
     }
-    private static readonly LazySchema _Desired_movement_gaitOffset = new(0xE3E5EB7923CCEE81);
+    internal static readonly LazySchema _Desired_movement_gaitOffset = new(0xE3E5EB7923CCEE81);
 
     public ref CGlobalSymbol Desired_movement_gait
     {
@@ -35,7 +35,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Desired_movement_gaitOffset.Value);
         }
     }
-    private static readonly LazySchema _Current_movement_gait_setOffset = new(0xE3E5EB79A785FDBD);
+    internal static readonly LazySchema _Current_movement_gait_setOffset = new(0xE3E5EB79A785FDBD);
 
     public ref CGlobalSymbol Current_movement_gait_set
     {
@@ -44,7 +44,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gait_setOffset.Value);
         }
     }
-    private static readonly LazySchema _Current_movement_gaitOffset = new(0xE3E5EB79F92ACAC2);
+    internal static readonly LazySchema _Current_movement_gaitOffset = new(0xE3E5EB79F92ACAC2);
 
     public ref CGlobalSymbol Current_movement_gait
     {
@@ -53,7 +53,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Current_movement_gaitOffset.Value);
         }
     }
-    private static readonly LazySchema _Movement_setting_idOffset = new(0xE3E5EB79E024CE51);
+    internal static readonly LazySchema _Movement_setting_idOffset = new(0xE3E5EB79E024CE51);
 
     public ref CGlobalSymbol Movement_setting_id
     {
@@ -62,7 +62,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Movement_setting_idOffset.Value);
         }
     }
-    private static readonly LazySchema _Gait_switch_blocked_reasonOffset = new(0xE3E5EB7924CD403F);
+    internal static readonly LazySchema _Gait_switch_blocked_reasonOffset = new(0xE3E5EB7924CD403F);
 
     public ref CGlobalSymbol Gait_switch_blocked_reason
     {
@@ -71,7 +71,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Gait_switch_blocked_reasonOffset.Value);
         }
     }
-    private static readonly LazySchema _B_goal_completion_allowedOffset = new(0xE3E5EB79D462DBFB);
+    internal static readonly LazySchema _B_goal_completion_allowedOffset = new(0xE3E5EB79D462DBFB);
 
     public ref bool B_goal_completion_allowed
     {
@@ -80,7 +80,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<bool>(_B_goal_completion_allowedOffset.Value);
         }
     }
-    private static readonly LazySchema _StateOffset = new(0xE3E5EB79783132F6);
+    internal static readonly LazySchema _StateOffset = new(0xE3E5EB79783132F6);
 
     public ref CGlobalSymbol State
     {
@@ -89,7 +89,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_StateOffset.Value);
         }
     }
-    private static readonly LazySchema _N_state_active_tick_countOffset = new(0xE3E5EB798364EEF2);
+    internal static readonly LazySchema _N_state_active_tick_countOffset = new(0xE3E5EB798364EEF2);
 
     public ref int N_state_active_tick_count
     {
@@ -98,7 +98,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<int>(_N_state_active_tick_countOffset.Value);
         }
     }
-    private static readonly LazySchema _B_has_pathOffset = new(0xE3E5EB793D2AEA64);
+    internal static readonly LazySchema _B_has_pathOffset = new(0xE3E5EB793D2AEA64);
 
     public ref bool B_has_path
     {
@@ -107,7 +107,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<bool>(_B_has_pathOffset.Value);
         }
     }
-    private static readonly LazySchema _F_remaining_ground_path_lengthOffset = new(0xE3E5EB7955E02803);
+    internal static readonly LazySchema _F_remaining_ground_path_lengthOffset = new(0xE3E5EB7955E02803);
 
     public ref float F_remaining_ground_path_length
     {
@@ -116,7 +116,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_remaining_ground_path_lengthOffset.Value);
         }
     }
-    private static readonly LazySchema _F_current_speedOffset = new(0xE3E5EB795E56C26F);
+    internal static readonly LazySchema _F_current_speedOffset = new(0xE3E5EB795E56C26F);
 
     public ref float F_current_speed
     {
@@ -125,7 +125,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_current_speedOffset.Value);
         }
     }
-    private static readonly LazySchema _Move_typeOffset = new(0xE3E5EB79108798F9);
+    internal static readonly LazySchema _Move_typeOffset = new(0xE3E5EB79108798F9);
 
     public ref CGlobalSymbol Move_type
     {
@@ -134,7 +134,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<CGlobalSymbol>(_Move_typeOffset.Value);
         }
     }
-    private static readonly LazySchema _F_forward_strafing_angle_actualOffset = new(0xE3E5EB79BB989523);
+    internal static readonly LazySchema _F_forward_strafing_angle_actualOffset = new(0xE3E5EB79BB989523);
 
     public ref float F_forward_strafing_angle_actual
     {
@@ -143,7 +143,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_forward_strafing_angle_actualOffset.Value);
         }
     }
-    private static readonly LazySchema _F_forward_strafing_angle_desiredOffset = new(0xE3E5EB79AFB92611);
+    internal static readonly LazySchema _F_forward_strafing_angle_desiredOffset = new(0xE3E5EB79AFB92611);
 
     public ref float F_forward_strafing_angle_desired
     {
@@ -152,7 +152,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_forward_strafing_angle_desiredOffset.Value);
         }
     }
-    private static readonly LazySchema _F_forward_strafing_angle_committedOffset = new(0xE3E5EB79A42C1A3D);
+    internal static readonly LazySchema _F_forward_strafing_angle_committedOffset = new(0xE3E5EB79A42C1A3D);
 
     public ref float F_forward_strafing_angle_committed
     {
@@ -161,7 +161,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_forward_strafing_angle_committedOffset.Value);
         }
     }
-    private static readonly LazySchema _F_current_leanOffset = new(0xE3E5EB791067BC54);
+    internal static readonly LazySchema _F_current_leanOffset = new(0xE3E5EB791067BC54);
 
     public ref float F_current_lean
     {
@@ -170,7 +170,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_current_leanOffset.Value);
         }
     }
-    private static readonly LazySchema _F_target_leanOffset = new(0xE3E5EB799AB8C214);
+    internal static readonly LazySchema _F_target_leanOffset = new(0xE3E5EB799AB8C214);
 
     public ref float F_target_lean
     {
@@ -179,7 +179,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_tImpl : DebugS
             return ref _Handle.AsRef<float>(_F_target_leanOffset.Value);
         }
     }
-    private static readonly LazySchema _Vec_eventsOffset = new(0xE3E5EB79C197E10B);
+    internal static readonly LazySchema _Vec_eventsOffset = new(0xE3E5EB79C197E10B);
 
     public ref CUtlVector<AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_t> Vec_events
     {

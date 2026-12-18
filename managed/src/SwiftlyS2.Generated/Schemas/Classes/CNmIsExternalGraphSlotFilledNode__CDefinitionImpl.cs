@@ -17,7 +17,7 @@ internal partial class CNmIsExternalGraphSlotFilledNode__CDefinitionImpl : CNmBo
 {
     public CNmIsExternalGraphSlotFilledNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExternalGraphNodeIdxOffset = new(0x973486C85D32D8E5);
+    internal static readonly LazySchema _ExternalGraphNodeIdxOffset = new(0x973486C85D32D8E5);
 
     public ref short ExternalGraphNodeIdx
     {

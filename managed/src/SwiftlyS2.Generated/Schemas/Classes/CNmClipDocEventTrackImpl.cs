@@ -17,7 +17,7 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
 {
     public CNmClipDocEventTrackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventsOffset = new(0xCB9358966ED4D924);
+    internal static readonly LazySchema _EventsOffset = new(0xCB9358966ED4D924);
 
     public ref CUtlVector<PointerTo<CNmClipDocEvent>> Events
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
             return ref _Handle.AsRef<CUtlVector<PointerTo<CNmClipDocEvent>>>(_EventsOffset.Value);
         }
     }
-    private static readonly LazySchema _EventClassNameOffset = new(0xCB935896BD9C8BDA);
+    internal static readonly LazySchema _EventClassNameOffset = new(0xCB935896BD9C8BDA);
 
     public string EventClassName
     {
@@ -39,7 +39,7 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
             Schema.SetCUtlString(_Handle, _EventClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xCB9358960F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0xCB9358960F04B4ED);
 
     public ref CNmClipDocEventTrack__Type_t Type
     {
@@ -48,7 +48,7 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
             return ref _Handle.AsRef<CNmClipDocEventTrack__Type_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSyncTrackOffset = new(0xCB935896CF1AE879);
+    internal static readonly LazySchema _IsSyncTrackOffset = new(0xCB935896CF1AE879);
 
     public ref bool IsSyncTrack
     {
@@ -57,7 +57,7 @@ internal partial class CNmClipDocEventTrackImpl : SchemaClass, CNmClipDocEventTr
             return ref _Handle.AsRef<bool>(_IsSyncTrackOffset.Value);
         }
     }
-    private static readonly LazySchema _IsDisabledOffset = new(0xCB9358961816F6B5);
+    internal static readonly LazySchema _IsDisabledOffset = new(0xCB9358961816F6B5);
 
     public ref bool IsDisabled
     {

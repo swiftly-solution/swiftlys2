@@ -17,7 +17,7 @@ internal partial class CRootMotionImpl : SchemaClass, CRootMotion
 {
     public CRootMotionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DeltaTransformOffset = new(0xC7D44244B5B7D687);
+    internal static readonly LazySchema _DeltaTransformOffset = new(0xC7D44244B5B7D687);
     private SchemaUntypedField? _DeltaTransformInstance;
 
     public SchemaUntypedField DeltaTransform
@@ -29,7 +29,7 @@ internal partial class CRootMotionImpl : SchemaClass, CRootMotion
             return instance;
         }
     }
-    private static readonly LazySchema _VelocityMSOffset = new(0xC7D442445D4CE9AE);
+    internal static readonly LazySchema _VelocityMSOffset = new(0xC7D442445D4CE9AE);
 
     public ref Vector VelocityMS
     {
@@ -38,7 +38,7 @@ internal partial class CRootMotionImpl : SchemaClass, CRootMotion
             return ref _Handle.AsRef<Vector>(_VelocityMSOffset.Value);
         }
     }
-    private static readonly LazySchema _UpOverrideOffset = new(0xC7D4424428D9D8F4);
+    internal static readonly LazySchema _UpOverrideOffset = new(0xC7D4424428D9D8F4);
 
     public ref Vector UpOverride
     {

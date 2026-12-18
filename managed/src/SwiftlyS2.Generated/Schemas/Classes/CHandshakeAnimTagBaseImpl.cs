@@ -17,7 +17,7 @@ internal partial class CHandshakeAnimTagBaseImpl : CAnimTagBaseImpl, CHandshakeA
 {
     public CHandshakeAnimTagBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsDisableTagOffset = new(0x73566C0F04E21131);
+    internal static readonly LazySchema _IsDisableTagOffset = new(0x73566C0F04E21131);
 
     public ref bool IsDisableTag
     {

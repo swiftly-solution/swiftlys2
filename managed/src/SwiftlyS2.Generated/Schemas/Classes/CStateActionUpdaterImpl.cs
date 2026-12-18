@@ -17,7 +17,7 @@ internal partial class CStateActionUpdaterImpl : SchemaClass, CStateActionUpdate
 {
     public CStateActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionOffset = new(0xCA33DCAAE9CB47D5);
+    internal static readonly LazySchema _ActionOffset = new(0xCA33DCAAE9CB47D5);
     private SchemaUntypedField? _ActionInstance;
 
     public SchemaUntypedField Action
@@ -29,7 +29,7 @@ internal partial class CStateActionUpdaterImpl : SchemaClass, CStateActionUpdate
             return instance;
         }
     }
-    private static readonly LazySchema _BehaviorOffset = new(0xCA33DCAA436DB10A);
+    internal static readonly LazySchema _BehaviorOffset = new(0xCA33DCAA436DB10A);
 
     public ref StateActionBehavior Behavior
     {

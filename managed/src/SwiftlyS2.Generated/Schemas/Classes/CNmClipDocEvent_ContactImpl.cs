@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_ContactImpl : CNmClipDocEventImpl, CNmCli
 {
     public CNmClipDocEvent_ContactImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConfigIDOffset = new(0x94CFE9D44305616A);
+    internal static readonly LazySchema _ConfigIDOffset = new(0x94CFE9D44305616A);
 
     public ref CGlobalSymbol ConfigID
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEvent_ContactImpl : CNmClipDocEventImpl, CNmCli
             return ref _Handle.AsRef<CGlobalSymbol>(_ConfigIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeBoneIDOffset = new(0x94CFE9D452A1702E);
+    internal static readonly LazySchema _ProbeBoneIDOffset = new(0x94CFE9D452A1702E);
 
     public ref CGlobalSymbol ProbeBoneID
     {
@@ -35,7 +35,7 @@ internal partial class CNmClipDocEvent_ContactImpl : CNmClipDocEventImpl, CNmCli
             return ref _Handle.AsRef<CGlobalSymbol>(_ProbeBoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneLocalProbeDirOffset = new(0x94CFE9D4063397CB);
+    internal static readonly LazySchema _BoneLocalProbeDirOffset = new(0x94CFE9D4063397CB);
 
     public ref Vector BoneLocalProbeDir
     {
@@ -44,7 +44,7 @@ internal partial class CNmClipDocEvent_ContactImpl : CNmClipDocEventImpl, CNmCli
             return ref _Handle.AsRef<Vector>(_BoneLocalProbeDirOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeMaxDistOffset = new(0x94CFE9D45C5F9033);
+    internal static readonly LazySchema _ProbeMaxDistOffset = new(0x94CFE9D45C5F9033);
 
     public ref float ProbeMaxDist
     {
@@ -53,7 +53,7 @@ internal partial class CNmClipDocEvent_ContactImpl : CNmClipDocEventImpl, CNmCli
             return ref _Handle.AsRef<float>(_ProbeMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _AudioInfoOffset = new(0x94CFE9D49821F741);
+    internal static readonly LazySchema _AudioInfoOffset = new(0x94CFE9D49821F741);
     private NmContactAudioInfo_tImpl? _AudioInfoInstance;
 
     public NmContactAudioInfo_t AudioInfo

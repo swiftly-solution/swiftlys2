@@ -17,7 +17,7 @@ internal partial class CBtNodeConditionInactiveImpl : CBtNodeConditionImpl, CBtN
 {
     public CBtNodeConditionInactiveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RoundStartThresholdSecondsOffset = new(0x1AB44FB08A52CC47);
+    internal static readonly LazySchema _RoundStartThresholdSecondsOffset = new(0x1AB44FB08A52CC47);
 
     public ref float RoundStartThresholdSeconds
     {
@@ -26,7 +26,7 @@ internal partial class CBtNodeConditionInactiveImpl : CBtNodeConditionImpl, CBtN
             return ref _Handle.AsRef<float>(_RoundStartThresholdSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SensorInactivityThresholdSecondsOffset = new(0x1AB44FB07E66A29F);
+    internal static readonly LazySchema _SensorInactivityThresholdSecondsOffset = new(0x1AB44FB07E66A29F);
 
     public ref float SensorInactivityThresholdSeconds
     {
@@ -35,7 +35,7 @@ internal partial class CBtNodeConditionInactiveImpl : CBtNodeConditionImpl, CBtN
             return ref _Handle.AsRef<float>(_SensorInactivityThresholdSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SensorInactivityTimerOffset = new(0x1AB44FB0D921DF72);
+    internal static readonly LazySchema _SensorInactivityTimerOffset = new(0x1AB44FB0D921DF72);
     private CountdownTimerImpl? _SensorInactivityTimerInstance;
 
     public CountdownTimer SensorInactivityTimer

@@ -17,7 +17,7 @@ internal partial class C_INIT_CheckParticleForWaterImpl : CParticleFunctionIniti
 {
     public C_INIT_CheckParticleForWaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x6829046A5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x6829046A5ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
@@ -29,7 +29,7 @@ internal partial class C_INIT_CheckParticleForWaterImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x6829046AE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x6829046AE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_INIT_CheckParticleForWaterImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0x6829046A1239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0x6829046A1239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
@@ -53,7 +53,7 @@ internal partial class C_INIT_CheckParticleForWaterImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x6829046AFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x6829046AFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

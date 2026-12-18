@@ -17,7 +17,7 @@ internal partial class C_SkyCameraImpl : C_BaseEntityImpl, C_SkyCamera
 {
     public C_SkyCameraImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkyboxDataOffset = new(0xA2F1BD13CDA0772B);
+    internal static readonly LazySchema _SkyboxDataOffset = new(0xA2F1BD13CDA0772B);
     private sky3dparams_tImpl? _SkyboxDataInstance;
 
     public sky3dparams_t SkyboxData
@@ -29,7 +29,7 @@ internal partial class C_SkyCameraImpl : C_BaseEntityImpl, C_SkyCamera
             return instance;
         }
     }
-    private static readonly LazySchema _SkyboxSlotTokenOffset = new(0xA2F1BD13413FD3A4);
+    internal static readonly LazySchema _SkyboxSlotTokenOffset = new(0xA2F1BD13413FD3A4);
 
     public ref CUtlStringToken SkyboxSlotToken
     {
@@ -38,7 +38,7 @@ internal partial class C_SkyCameraImpl : C_BaseEntityImpl, C_SkyCamera
             return ref _Handle.AsRef<CUtlStringToken>(_SkyboxSlotTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAnglesOffset = new(0xA2F1BD13434C3DB4);
+    internal static readonly LazySchema _UseAnglesOffset = new(0xA2F1BD13434C3DB4);
 
     public ref bool UseAngles
     {
@@ -47,7 +47,7 @@ internal partial class C_SkyCameraImpl : C_BaseEntityImpl, C_SkyCamera
             return ref _Handle.AsRef<bool>(_UseAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _NextOffset = new(0xA2F1BD1332B11E0E);
+    internal static readonly LazySchema _NextOffset = new(0xA2F1BD1332B11E0E);
     private C_SkyCameraImpl? _NextInstance;
 
     public C_SkyCamera? Next

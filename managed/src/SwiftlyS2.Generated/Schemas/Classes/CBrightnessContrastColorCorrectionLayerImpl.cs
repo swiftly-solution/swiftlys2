@@ -17,7 +17,7 @@ internal partial class CBrightnessContrastColorCorrectionLayerImpl : CColorCorre
 {
     public CBrightnessContrastColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BrightnessOffset = new(0xF125833FA4C26AE6);
+    internal static readonly LazySchema _BrightnessOffset = new(0xF125833FA4C26AE6);
 
     public ref int Brightness
     {
@@ -26,7 +26,7 @@ internal partial class CBrightnessContrastColorCorrectionLayerImpl : CColorCorre
             return ref _Handle.AsRef<int>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _ContrastOffset = new(0xF125833FA270DA5F);
+    internal static readonly LazySchema _ContrastOffset = new(0xF125833FA270DA5F);
 
     public ref int Contrast
     {

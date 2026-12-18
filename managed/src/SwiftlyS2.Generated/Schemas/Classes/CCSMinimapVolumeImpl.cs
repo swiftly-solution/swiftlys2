@@ -17,7 +17,7 @@ internal partial class CCSMinimapVolumeImpl : CBaseTriggerImpl, CCSMinimapVolume
 {
     public CCSMinimapVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrMinimapNameOffset = new(0x282C61996A34881C);
+    internal static readonly LazySchema _StrMinimapNameOffset = new(0x282C61996A34881C);
 
     public string StrMinimapName
     {

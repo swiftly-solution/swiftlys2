@@ -17,7 +17,7 @@ internal partial class CBasePlatTrainImpl : CBaseToggleImpl, CBasePlatTrain
 {
     public CBasePlatTrainImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NoiseMovingOffset = new(0x78773ABC415AB84B);
+    internal static readonly LazySchema _NoiseMovingOffset = new(0x78773ABC415AB84B);
 
     public ref CGameSoundEventName NoiseMoving
     {
@@ -26,7 +26,7 @@ internal partial class CBasePlatTrainImpl : CBaseToggleImpl, CBasePlatTrain
             return ref _Handle.AsRef<CGameSoundEventName>(_NoiseMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseArrivedOffset = new(0x78773ABCD2CDE47A);
+    internal static readonly LazySchema _NoiseArrivedOffset = new(0x78773ABCD2CDE47A);
 
     public ref CGameSoundEventName NoiseArrived
     {
@@ -35,7 +35,7 @@ internal partial class CBasePlatTrainImpl : CBaseToggleImpl, CBasePlatTrain
             return ref _Handle.AsRef<CGameSoundEventName>(_NoiseArrivedOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0x78773ABCE3962F2F);
+    internal static readonly LazySchema _VolumeOffset = new(0x78773ABCE3962F2F);
 
     public ref float Volume
     {
@@ -44,7 +44,7 @@ internal partial class CBasePlatTrainImpl : CBaseToggleImpl, CBasePlatTrain
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _TWidthOffset = new(0x78773ABCADF5A64B);
+    internal static readonly LazySchema _TWidthOffset = new(0x78773ABCADF5A64B);
 
     public ref float TWidth
     {
@@ -53,7 +53,7 @@ internal partial class CBasePlatTrainImpl : CBaseToggleImpl, CBasePlatTrain
             return ref _Handle.AsRef<float>(_TWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _TLengthOffset = new(0x78773ABCA72CEC99);
+    internal static readonly LazySchema _TLengthOffset = new(0x78773ABCA72CEC99);
 
     public ref float TLength
     {

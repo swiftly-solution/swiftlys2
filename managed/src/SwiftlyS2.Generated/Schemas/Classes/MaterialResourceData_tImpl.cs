@@ -17,7 +17,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
 {
     public MaterialResourceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialNameOffset = new(0xA8F70097AF8795A3);
+    internal static readonly LazySchema _MaterialNameOffset = new(0xA8F70097AF8795A3);
 
     public string MaterialName
     {
@@ -30,7 +30,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             Schema.SetCUtlString(_Handle, _MaterialNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ShaderNameOffset = new(0xA8F70097F8B3D7CB);
+    internal static readonly LazySchema _ShaderNameOffset = new(0xA8F70097F8B3D7CB);
 
     public string ShaderName
     {
@@ -43,7 +43,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             Schema.SetCUtlString(_Handle, _ShaderNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IntParamsOffset = new(0xA8F7009783517144);
+    internal static readonly LazySchema _IntParamsOffset = new(0xA8F7009783517144);
 
     public ref CUtlVector<MaterialParamInt_t> IntParams
     {
@@ -52,7 +52,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatParamsOffset = new(0xA8F70097E6B01113);
+    internal static readonly LazySchema _FloatParamsOffset = new(0xA8F70097E6B01113);
 
     public ref CUtlVector<MaterialParamFloat_t> FloatParams
     {
@@ -61,7 +61,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorParamsOffset = new(0xA8F70097FA0211E0);
+    internal static readonly LazySchema _VectorParamsOffset = new(0xA8F70097FA0211E0);
 
     public ref CUtlVector<MaterialParamVector_t> VectorParams
     {
@@ -70,7 +70,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureParamsOffset = new(0xA8F70097E53114F2);
+    internal static readonly LazySchema _TextureParamsOffset = new(0xA8F70097E53114F2);
 
     public ref CUtlVector<MaterialParamTexture_t> TextureParams
     {
@@ -79,7 +79,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicParamsOffset = new(0xA8F70097CC06B734);
+    internal static readonly LazySchema _DynamicParamsOffset = new(0xA8F70097CC06B734);
 
     public ref CUtlVector<MaterialParamBuffer_t> DynamicParams
     {
@@ -88,7 +88,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicTextureParamsOffset = new(0xA8F70097A1DB64A7);
+    internal static readonly LazySchema _DynamicTextureParamsOffset = new(0xA8F70097A1DB64A7);
 
     public ref CUtlVector<MaterialParamBuffer_t> DynamicTextureParams
     {
@@ -97,7 +97,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamBuffer_t>>(_DynamicTextureParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _IntAttributesOffset = new(0xA8F700974510A3FB);
+    internal static readonly LazySchema _IntAttributesOffset = new(0xA8F700974510A3FB);
 
     public ref CUtlVector<MaterialParamInt_t> IntAttributes
     {
@@ -106,7 +106,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamInt_t>>(_IntAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatAttributesOffset = new(0xA8F70097D7D0F554);
+    internal static readonly LazySchema _FloatAttributesOffset = new(0xA8F70097D7D0F554);
 
     public ref CUtlVector<MaterialParamFloat_t> FloatAttributes
     {
@@ -115,7 +115,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamFloat_t>>(_FloatAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorAttributesOffset = new(0xA8F70097FDB43687);
+    internal static readonly LazySchema _VectorAttributesOffset = new(0xA8F70097FDB43687);
 
     public ref CUtlVector<MaterialParamVector_t> VectorAttributes
     {
@@ -124,7 +124,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamVector_t>>(_VectorAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureAttributesOffset = new(0xA8F70097417A5705);
+    internal static readonly LazySchema _TextureAttributesOffset = new(0xA8F70097417A5705);
 
     public ref CUtlVector<MaterialParamTexture_t> TextureAttributes
     {
@@ -133,7 +133,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamTexture_t>>(_TextureAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _StringAttributesOffset = new(0xA8F700973452D511);
+    internal static readonly LazySchema _StringAttributesOffset = new(0xA8F700973452D511);
 
     public ref CUtlVector<MaterialParamString_t> StringAttributes
     {
@@ -142,7 +142,7 @@ internal partial class MaterialResourceData_tImpl : SchemaClass, MaterialResourc
             return ref _Handle.AsRef<CUtlVector<MaterialParamString_t>>(_StringAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderAttributesUsedOffset = new(0xA8F700979CB01DD9);
+    internal static readonly LazySchema _RenderAttributesUsedOffset = new(0xA8F700979CB01DD9);
 
     public ref CUtlVector<CUtlString> RenderAttributesUsed
     {

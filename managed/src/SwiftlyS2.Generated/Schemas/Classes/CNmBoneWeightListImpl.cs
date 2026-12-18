@@ -17,7 +17,7 @@ internal partial class CNmBoneWeightListImpl : SchemaClass, CNmBoneWeightList
 {
     public CNmBoneWeightListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonNameOffset = new(0xA16307391879D68D);
+    internal static readonly LazySchema _SkeletonNameOffset = new(0xA16307391879D68D);
     private SchemaUntypedField? _SkeletonNameInstance;
 
     public SchemaUntypedField SkeletonName
@@ -29,7 +29,7 @@ internal partial class CNmBoneWeightListImpl : SchemaClass, CNmBoneWeightList
             return instance;
         }
     }
-    private static readonly LazySchema _BoneIDsOffset = new(0xA16307390909C443);
+    internal static readonly LazySchema _BoneIDsOffset = new(0xA16307390909C443);
 
     public ref CUtlVector<CGlobalSymbol> BoneIDs
     {
@@ -38,7 +38,7 @@ internal partial class CNmBoneWeightListImpl : SchemaClass, CNmBoneWeightList
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_BoneIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0xA163073977B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0xA163073977B2F91E);
 
     public ref CUtlVector<float> Weights
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ParameterManagerImpl : SchemaClass, CAnimGr
 {
     public CAnimGraphDoc_ParameterManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParametersOffset = new(0x455FF3C4E4B8EF59);
+    internal static readonly LazySchema _ParametersOffset = new(0x455FF3C4E4B8EF59);
 
     public ref CUtlVector<SchemaUntypedField> Parameters
     {

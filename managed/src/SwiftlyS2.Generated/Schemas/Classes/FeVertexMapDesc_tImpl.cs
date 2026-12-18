@@ -17,7 +17,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
 {
     public FeVertexMapDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xD8EDB44626980769);
+    internal static readonly LazySchema _NameOffset = new(0xD8EDB44626980769);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0xD8EDB446BA4B2BDE);
+    internal static readonly LazySchema _NameHashOffset = new(0xD8EDB446BA4B2BDE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0xD8EDB44643AC69B4);
+    internal static readonly LazySchema _ColorOffset = new(0xD8EDB44643AC69B4);
 
     public ref uint Color
     {
@@ -48,7 +48,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<uint>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xD8EDB446B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0xD8EDB446B8D52E48);
 
     public ref uint Flags
     {
@@ -57,7 +57,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexBaseOffset = new(0xD8EDB4462D00367E);
+    internal static readonly LazySchema _VertexBaseOffset = new(0xD8EDB4462D00367E);
 
     public ref ushort VertexBase
     {
@@ -66,7 +66,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<ushort>(_VertexBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexCountOffset = new(0xD8EDB44625B0F972);
+    internal static readonly LazySchema _VertexCountOffset = new(0xD8EDB44625B0F972);
 
     public ref ushort VertexCount
     {
@@ -75,7 +75,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<ushort>(_VertexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MapOffsetOffset = new(0xD8EDB4463B93E882);
+    internal static readonly LazySchema _MapOffsetOffset = new(0xD8EDB4463B93E882);
 
     public ref uint MapOffset
     {
@@ -84,7 +84,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<uint>(_MapOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeListOffsetOffset = new(0xD8EDB44655CAC7CA);
+    internal static readonly LazySchema _NodeListOffsetOffset = new(0xD8EDB44655CAC7CA);
 
     public ref uint NodeListOffset
     {
@@ -93,7 +93,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<uint>(_NodeListOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CenterOfMassOffset = new(0xD8EDB4467DD919BD);
+    internal static readonly LazySchema _CenterOfMassOffset = new(0xD8EDB4467DD919BD);
 
     public ref Vector CenterOfMass
     {
@@ -102,7 +102,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<Vector>(_CenterOfMassOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumetricSolveStrengthOffset = new(0xD8EDB446F787BED7);
+    internal static readonly LazySchema _VolumetricSolveStrengthOffset = new(0xD8EDB446F787BED7);
 
     public ref float VolumetricSolveStrength
     {
@@ -111,7 +111,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<float>(_VolumetricSolveStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleSourceNodeOffset = new(0xD8EDB446052CD004);
+    internal static readonly LazySchema _ScaleSourceNodeOffset = new(0xD8EDB446052CD004);
 
     public ref short ScaleSourceNode
     {
@@ -120,7 +120,7 @@ internal partial class FeVertexMapDesc_tImpl : SchemaClass, FeVertexMapDesc_t
             return ref _Handle.AsRef<short>(_ScaleSourceNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeListCountOffset = new(0xD8EDB446CAB099F4);
+    internal static readonly LazySchema _NodeListCountOffset = new(0xD8EDB446CAB099F4);
 
     public ref ushort NodeListCount
     {

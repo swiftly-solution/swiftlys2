@@ -17,7 +17,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
 {
     public CCSPlayerPawnBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CTouchExpansionComponentOffset = new(0xD8F889768A159531);
+    internal static readonly LazySchema _CTouchExpansionComponentOffset = new(0xD8F889768A159531);
     private CTouchExpansionComponentImpl? _CTouchExpansionComponentInstance;
 
     public CTouchExpansionComponent CTouchExpansionComponent
@@ -29,7 +29,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return instance;
         }
     }
-    private static readonly LazySchema _PingServicesOffset = new(0xD8F889767A1487DF);
+    internal static readonly LazySchema _PingServicesOffset = new(0xD8F889767A1487DF);
     private CCSPlayer_PingServicesImpl? _PingServicesInstance;
 
     public CCSPlayer_PingServices? PingServices
@@ -43,7 +43,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return instance;
         }
     }
-    private static readonly LazySchema _BlindUntilTimeOffset = new(0xD8F889765869ECC5);
+    internal static readonly LazySchema _BlindUntilTimeOffset = new(0xD8F889765869ECC5);
     private GameTime_tImpl? _BlindUntilTimeInstance;
 
     public GameTime_t BlindUntilTime
@@ -55,7 +55,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return instance;
         }
     }
-    private static readonly LazySchema _BlindStartTimeOffset = new(0xD8F88976540D0351);
+    internal static readonly LazySchema _BlindStartTimeOffset = new(0xD8F88976540D0351);
     private GameTime_tImpl? _BlindStartTimeInstance;
 
     public GameTime_t BlindStartTime
@@ -67,7 +67,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerStateOffset = new(0xD8F889769F641BBA);
+    internal static readonly LazySchema _PlayerStateOffset = new(0xD8F889769F641BBA);
 
     public ref CSPlayerState PlayerState
     {
@@ -76,7 +76,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<CSPlayerState>(_PlayerStateOffset.Value);
         }
     }
-    private static readonly LazySchema _RespawningOffset = new(0xD8F889769E9D7B99);
+    internal static readonly LazySchema _RespawningOffset = new(0xD8F889769E9D7B99);
 
     public ref bool Respawning
     {
@@ -85,7 +85,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<bool>(_RespawningOffset.Value);
         }
     }
-    private static readonly LazySchema _HasMovedSinceSpawnOffset = new(0xD8F889763D3B1C13);
+    internal static readonly LazySchema _HasMovedSinceSpawnOffset = new(0xD8F889763D3B1C13);
 
     public ref bool HasMovedSinceSpawn
     {
@@ -94,7 +94,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<bool>(_HasMovedSinceSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _NumSpawnsOffset = new(0xD8F8897605DCE1E8);
+    internal static readonly LazySchema _NumSpawnsOffset = new(0xD8F8897605DCE1E8);
 
     public ref int NumSpawns
     {
@@ -103,7 +103,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<int>(_NumSpawnsOffset.Value);
         }
     }
-    private static readonly LazySchema _IdleTimeSinceLastActionOffset = new(0xD8F8897672DE4B20);
+    internal static readonly LazySchema _IdleTimeSinceLastActionOffset = new(0xD8F8897672DE4B20);
 
     public ref float IdleTimeSinceLastAction
     {
@@ -112,7 +112,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<float>(_IdleTimeSinceLastActionOffset.Value);
         }
     }
-    private static readonly LazySchema _NextRadarUpdateTimeOffset = new(0xD8F889760D6C11B8);
+    internal static readonly LazySchema _NextRadarUpdateTimeOffset = new(0xD8F889760D6C11B8);
 
     public ref float NextRadarUpdateTime
     {
@@ -121,7 +121,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<float>(_NextRadarUpdateTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlashDurationOffset = new(0xD8F88976E5A995FB);
+    internal static readonly LazySchema _FlashDurationOffset = new(0xD8F88976E5A995FB);
 
     public ref float FlashDuration
     {
@@ -130,7 +130,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<float>(_FlashDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _FlashMaxAlphaOffset = new(0xD8F889763DCF0D29);
+    internal static readonly LazySchema _FlashMaxAlphaOffset = new(0xD8F889763DCF0D29);
 
     public ref float FlashMaxAlpha
     {
@@ -139,7 +139,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<float>(_FlashMaxAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _ProgressBarStartTimeOffset = new(0xD8F889768148DE8E);
+    internal static readonly LazySchema _ProgressBarStartTimeOffset = new(0xD8F889768148DE8E);
 
     public ref float ProgressBarStartTime
     {
@@ -148,7 +148,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<float>(_ProgressBarStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ProgressBarDurationOffset = new(0xD8F88976BCF340B0);
+    internal static readonly LazySchema _ProgressBarDurationOffset = new(0xD8F88976BCF340B0);
 
     public ref int ProgressBarDuration
     {
@@ -157,7 +157,7 @@ internal partial class CCSPlayerPawnBaseImpl : CBasePlayerPawnImpl, CCSPlayerPaw
             return ref _Handle.AsRef<int>(_ProgressBarDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalControllerOffset = new(0xD8F88976511FAE4C);
+    internal static readonly LazySchema _OriginalControllerOffset = new(0xD8F88976511FAE4C);
 
     public ref CHandle<CCSPlayerController> OriginalController
     {

@@ -17,7 +17,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
 {
     public CVoiceContainerVsndTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NamespaceOffset = new(0x840EB43E6245CFC0);
+    internal static readonly LazySchema _NamespaceOffset = new(0x840EB43E6245CFC0);
 
     public string Namespace
     {
@@ -30,7 +30,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             Schema.SetCUtlString(_Handle, _NamespaceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Slot1Offset = new(0x840EB43E3B0D1A60);
+    internal static readonly LazySchema _Slot1Offset = new(0x840EB43E3B0D1A60);
     private CVsndTriggerSlotImpl? _Slot1Instance;
 
     public CVsndTriggerSlot Slot1
@@ -42,7 +42,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot2Offset = new(0x840EB43E3E0D1F19);
+    internal static readonly LazySchema _Slot2Offset = new(0x840EB43E3E0D1F19);
     private CVsndTriggerSlotImpl? _Slot2Instance;
 
     public CVsndTriggerSlot Slot2
@@ -54,7 +54,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot3Offset = new(0x840EB43E3D0D1D86);
+    internal static readonly LazySchema _Slot3Offset = new(0x840EB43E3D0D1D86);
     private CVsndTriggerSlotImpl? _Slot3Instance;
 
     public CVsndTriggerSlot Slot3
@@ -66,7 +66,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot4Offset = new(0x840EB43E400D223F);
+    internal static readonly LazySchema _Slot4Offset = new(0x840EB43E400D223F);
     private CVsndTriggerSlotImpl? _Slot4Instance;
 
     public CVsndTriggerSlot Slot4
@@ -78,7 +78,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot5Offset = new(0x840EB43E3F0D20AC);
+    internal static readonly LazySchema _Slot5Offset = new(0x840EB43E3F0D20AC);
     private CVsndTriggerSlotImpl? _Slot5Instance;
 
     public CVsndTriggerSlot Slot5
@@ -90,7 +90,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot6Offset = new(0x840EB43E420D2565);
+    internal static readonly LazySchema _Slot6Offset = new(0x840EB43E420D2565);
     private CVsndTriggerSlotImpl? _Slot6Instance;
 
     public CVsndTriggerSlot Slot6
@@ -102,7 +102,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot7Offset = new(0x840EB43E410D23D2);
+    internal static readonly LazySchema _Slot7Offset = new(0x840EB43E410D23D2);
     private CVsndTriggerSlotImpl? _Slot7Instance;
 
     public CVsndTriggerSlot Slot7
@@ -114,7 +114,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot8Offset = new(0x840EB43E440D288B);
+    internal static readonly LazySchema _Slot8Offset = new(0x840EB43E440D288B);
     private CVsndTriggerSlotImpl? _Slot8Instance;
 
     public CVsndTriggerSlot Slot8
@@ -126,7 +126,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot9Offset = new(0x840EB43E430D26F8);
+    internal static readonly LazySchema _Slot9Offset = new(0x840EB43E430D26F8);
     private CVsndTriggerSlotImpl? _Slot9Instance;
 
     public CVsndTriggerSlot Slot9
@@ -138,7 +138,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot10Offset = new(0x840EB43E45A06BF0);
+    internal static readonly LazySchema _Slot10Offset = new(0x840EB43E45A06BF0);
     private CVsndTriggerSlotImpl? _Slot10Instance;
 
     public CVsndTriggerSlot Slot10
@@ -150,7 +150,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot11Offset = new(0x840EB43E46A06D83);
+    internal static readonly LazySchema _Slot11Offset = new(0x840EB43E46A06D83);
     private CVsndTriggerSlotImpl? _Slot11Instance;
 
     public CVsndTriggerSlot Slot11
@@ -162,7 +162,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot12Offset = new(0x840EB43E47A06F16);
+    internal static readonly LazySchema _Slot12Offset = new(0x840EB43E47A06F16);
     private CVsndTriggerSlotImpl? _Slot12Instance;
 
     public CVsndTriggerSlot Slot12
@@ -174,7 +174,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot13Offset = new(0x840EB43E48A070A9);
+    internal static readonly LazySchema _Slot13Offset = new(0x840EB43E48A070A9);
     private CVsndTriggerSlotImpl? _Slot13Instance;
 
     public CVsndTriggerSlot Slot13
@@ -186,7 +186,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot14Offset = new(0x840EB43E49A0723C);
+    internal static readonly LazySchema _Slot14Offset = new(0x840EB43E49A0723C);
     private CVsndTriggerSlotImpl? _Slot14Instance;
 
     public CVsndTriggerSlot Slot14
@@ -198,7 +198,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot15Offset = new(0x840EB43E4AA073CF);
+    internal static readonly LazySchema _Slot15Offset = new(0x840EB43E4AA073CF);
     private CVsndTriggerSlotImpl? _Slot15Instance;
 
     public CVsndTriggerSlot Slot15
@@ -210,7 +210,7 @@ internal partial class CVoiceContainerVsndTriggerImpl : CVoiceContainerBaseImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _Slot16Offset = new(0x840EB43E4BA07562);
+    internal static readonly LazySchema _Slot16Offset = new(0x840EB43E4BA07562);
     private CVsndTriggerSlotImpl? _Slot16Instance;
 
     public CVsndTriggerSlot Slot16

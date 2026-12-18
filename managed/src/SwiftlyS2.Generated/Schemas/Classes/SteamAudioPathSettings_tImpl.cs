@@ -17,7 +17,7 @@ internal partial class SteamAudioPathSettings_tImpl : SchemaClass, SteamAudioPat
 {
     public SteamAudioPathSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NumVisSamplesOffset = new(0x5A34F40E431E0D0A);
+    internal static readonly LazySchema _NumVisSamplesOffset = new(0x5A34F40E431E0D0A);
 
     public ref int NumVisSamples
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioPathSettings_tImpl : SchemaClass, SteamAudioPat
             return ref _Handle.AsRef<int>(_NumVisSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeVisRadiusOffset = new(0x5A34F40E63BAD7F9);
+    internal static readonly LazySchema _ProbeVisRadiusOffset = new(0x5A34F40E63BAD7F9);
 
     public ref float ProbeVisRadius
     {
@@ -35,7 +35,7 @@ internal partial class SteamAudioPathSettings_tImpl : SchemaClass, SteamAudioPat
             return ref _Handle.AsRef<float>(_ProbeVisRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeVisThresholdOffset = new(0x5A34F40E523FBBD6);
+    internal static readonly LazySchema _ProbeVisThresholdOffset = new(0x5A34F40E523FBBD6);
 
     public ref float ProbeVisThreshold
     {
@@ -44,7 +44,7 @@ internal partial class SteamAudioPathSettings_tImpl : SchemaClass, SteamAudioPat
             return ref _Handle.AsRef<float>(_ProbeVisThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbePathRangeOffset = new(0x5A34F40E0B806101);
+    internal static readonly LazySchema _ProbePathRangeOffset = new(0x5A34F40E0B806101);
 
     public ref float ProbePathRange
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
 {
     public C_INIT_AddVectorToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0xFBD8AC005F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0xFBD8AC005F596B51);
 
     public ref Vector Scale
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<Vector>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xFBD8AC00E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xFBD8AC00E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -38,7 +38,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0xFBD8AC00AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0xFBD8AC00AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -50,7 +50,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetMinOffset = new(0xFBD8AC00ABED1082);
+    internal static readonly LazySchema _OffsetMinOffset = new(0xFBD8AC00ABED1082);
 
     public ref Vector OffsetMin
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetMaxOffset = new(0xFBD8AC0095D96628);
+    internal static readonly LazySchema _OffsetMaxOffset = new(0xFBD8AC0095D96628);
 
     public ref Vector OffsetMax
     {
@@ -68,7 +68,7 @@ internal partial class C_INIT_AddVectorToVectorImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0xFBD8AC007EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0xFBD8AC007EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters

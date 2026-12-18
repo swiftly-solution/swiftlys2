@@ -17,7 +17,7 @@ internal partial class CountdownTimerImpl : SchemaClass, CountdownTimer
 {
     public CountdownTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationOffset = new(0x8A632F13D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0x8A632F13D9FF5AD);
 
     public ref float Duration
     {
@@ -26,7 +26,7 @@ internal partial class CountdownTimerImpl : SchemaClass, CountdownTimer
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TimestampOffset = new(0x8A632F1B6C56F43);
+    internal static readonly LazySchema _TimestampOffset = new(0x8A632F1B6C56F43);
     private GameTime_tImpl? _TimestampInstance;
 
     public GameTime_t Timestamp
@@ -38,7 +38,7 @@ internal partial class CountdownTimerImpl : SchemaClass, CountdownTimer
             return instance;
         }
     }
-    private static readonly LazySchema _TimescaleOffset = new(0x8A632F18A240BBE);
+    internal static readonly LazySchema _TimescaleOffset = new(0x8A632F18A240BBE);
 
     public ref float Timescale
     {
@@ -47,7 +47,7 @@ internal partial class CountdownTimerImpl : SchemaClass, CountdownTimer
             return ref _Handle.AsRef<float>(_TimescaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldGroupIdOffset = new(0x8A632F17414B193);
+    internal static readonly LazySchema _WorldGroupIdOffset = new(0x8A632F17414B193);
 
     public ref uint WorldGroupId
     {

@@ -17,7 +17,7 @@ internal partial class C_SoundEventBoxEntityImpl : C_SoundEventMultiPointEntityI
 {
     public C_SoundEventBoxEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoxHelpersNetworkedOffset = new(0xABAB6FE00010FE06);
+    internal static readonly LazySchema _BoxHelpersNetworkedOffset = new(0xABAB6FE00010FE06);
     private SchemaUntypedField? _BoxHelpersNetworkedInstance;
 
     public SchemaUntypedField BoxHelpersNetworked

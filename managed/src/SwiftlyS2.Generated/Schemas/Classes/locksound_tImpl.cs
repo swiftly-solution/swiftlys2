@@ -17,7 +17,7 @@ internal partial class locksound_tImpl : SchemaClass, locksound_t
 {
     public locksound_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LockedSoundOffset = new(0xDAD0AE229881D7AB);
+    internal static readonly LazySchema _LockedSoundOffset = new(0xDAD0AE229881D7AB);
 
     public ref CGameSoundEventName LockedSound
     {
@@ -26,7 +26,7 @@ internal partial class locksound_tImpl : SchemaClass, locksound_t
             return ref _Handle.AsRef<CGameSoundEventName>(_LockedSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _UnlockedSoundOffset = new(0xDAD0AE227EE88276);
+    internal static readonly LazySchema _UnlockedSoundOffset = new(0xDAD0AE227EE88276);
 
     public ref CGameSoundEventName UnlockedSound
     {
@@ -35,7 +35,7 @@ internal partial class locksound_tImpl : SchemaClass, locksound_t
             return ref _Handle.AsRef<CGameSoundEventName>(_UnlockedSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _FlwaitSoundOffset = new(0xDAD0AE2297A4A845);
+    internal static readonly LazySchema _FlwaitSoundOffset = new(0xDAD0AE2297A4A845);
     private GameTime_tImpl? _FlwaitSoundInstance;
 
     public GameTime_t FlwaitSound

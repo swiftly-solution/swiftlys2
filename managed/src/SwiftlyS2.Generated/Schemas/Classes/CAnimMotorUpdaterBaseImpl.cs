@@ -17,7 +17,7 @@ internal partial class CAnimMotorUpdaterBaseImpl : SchemaClass, CAnimMotorUpdate
 {
     public CAnimMotorUpdaterBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x3FB6E1144D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x3FB6E1144D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimMotorUpdaterBaseImpl : SchemaClass, CAnimMotorUpdate
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DefaultOffset = new(0x3FB6E11485F067BE);
+    internal static readonly LazySchema _DefaultOffset = new(0x3FB6E11485F067BE);
 
     public ref bool Default
     {

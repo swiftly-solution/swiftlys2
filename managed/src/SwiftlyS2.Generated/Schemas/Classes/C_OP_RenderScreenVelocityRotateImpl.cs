@@ -17,7 +17,7 @@ internal partial class C_OP_RenderScreenVelocityRotateImpl : CParticleFunctionRe
 {
     public C_OP_RenderScreenVelocityRotateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RotateRateDegreesOffset = new(0x6288600D11A21BC7);
+    internal static readonly LazySchema _RotateRateDegreesOffset = new(0x6288600D11A21BC7);
 
     public ref float RotateRateDegrees
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderScreenVelocityRotateImpl : CParticleFunctionRe
             return ref _Handle.AsRef<float>(_RotateRateDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardDegreesOffset = new(0x6288600D44D44C45);
+    internal static readonly LazySchema _ForwardDegreesOffset = new(0x6288600D44D44C45);
 
     public ref float ForwardDegrees
     {

@@ -17,7 +17,7 @@ internal partial class C_EconEntity__AttachedModelData_tImpl : SchemaClass, C_Ec
 {
     public C_EconEntity__AttachedModelData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelDisplayFlagsOffset = new(0x95212825980C3760);
+    internal static readonly LazySchema _ModelDisplayFlagsOffset = new(0x95212825980C3760);
 
     public ref int ModelDisplayFlags
     {

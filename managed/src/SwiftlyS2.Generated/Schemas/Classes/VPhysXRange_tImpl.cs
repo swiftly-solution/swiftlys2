@@ -17,7 +17,7 @@ internal partial class VPhysXRange_tImpl : SchemaClass, VPhysXRange_t
 {
     public VPhysXRange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x7A251AB33B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0x7A251AB33B1A5649);
 
     public ref float Min
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXRange_tImpl : SchemaClass, VPhysXRange_t
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x7A251AB32D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0x7A251AB32D06B887);
 
     public ref float Max
     {

@@ -17,7 +17,7 @@ internal partial class ViewAngleServerChange_tImpl : SchemaClass, ViewAngleServe
 {
     public ViewAngleServerChange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x84AFC64BEEF036F9);
+    internal static readonly LazySchema _TypeOffset = new(0x84AFC64BEEF036F9);
 
     public ref FixAngleSet_t Type
     {
@@ -26,7 +26,7 @@ internal partial class ViewAngleServerChange_tImpl : SchemaClass, ViewAngleServe
             return ref _Handle.AsRef<FixAngleSet_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0x84AFC64B64F7DFC7);
+    internal static readonly LazySchema _AngleOffset = new(0x84AFC64B64F7DFC7);
 
     public ref QAngle Angle
     {
@@ -35,7 +35,7 @@ internal partial class ViewAngleServerChange_tImpl : SchemaClass, ViewAngleServe
             return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexOffset = new(0x84AFC64BA1A45087);
+    internal static readonly LazySchema _IndexOffset = new(0x84AFC64BA1A45087);
 
     public ref uint Index
     {

@@ -17,7 +17,7 @@ internal partial class SndBeatTimeSignature_tImpl : SchemaClass, SndBeatTimeSign
 {
     public SndBeatTimeSignature_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NumeratorOffset = new(0xDF5A5DD690CCC408);
+    internal static readonly LazySchema _NumeratorOffset = new(0xDF5A5DD690CCC408);
 
     public ref byte Numerator
     {
@@ -26,7 +26,7 @@ internal partial class SndBeatTimeSignature_tImpl : SchemaClass, SndBeatTimeSign
             return ref _Handle.AsRef<byte>(_NumeratorOffset.Value);
         }
     }
-    private static readonly LazySchema _DenominatorOffset = new(0xDF5A5DD6B3F53217);
+    internal static readonly LazySchema _DenominatorOffset = new(0xDF5A5DD6B3F53217);
 
     public ref byte Denominator
     {

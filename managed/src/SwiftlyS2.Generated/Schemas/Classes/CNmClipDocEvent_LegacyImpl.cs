@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_LegacyImpl : CNmClipDocEventImpl, CNmClip
 {
     public CNmClipDocEvent_LegacyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventClassOffset = new(0x23B652570B93C441);
+    internal static readonly LazySchema _EventClassOffset = new(0x23B652570B93C441);
 
     public string EventClass
     {
@@ -30,7 +30,7 @@ internal partial class CNmClipDocEvent_LegacyImpl : CNmClipDocEventImpl, CNmClip
             Schema.SetCUtlString(_Handle, _EventClassOffset.Value, value);
         }
     }
-    private static readonly LazySchema _KVOffset = new(0x23B65257F70B8074);
+    internal static readonly LazySchema _KVOffset = new(0x23B65257F70B8074);
     private SchemaUntypedField? _KVInstance;
 
     public SchemaUntypedField KV

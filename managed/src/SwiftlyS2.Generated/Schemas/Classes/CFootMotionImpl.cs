@@ -17,7 +17,7 @@ internal partial class CFootMotionImpl : SchemaClass, CFootMotion
 {
     public CFootMotionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StridesOffset = new(0xA4A598B8AE9C97F1);
+    internal static readonly LazySchema _StridesOffset = new(0xA4A598B8AE9C97F1);
 
     public ref CUtlVector<CFootStride> Strides
     {
@@ -26,7 +26,7 @@ internal partial class CFootMotionImpl : SchemaClass, CFootMotion
             return ref _Handle.AsRef<CUtlVector<CFootStride>>(_StridesOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xA4A598B84D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xA4A598B84D8F5786);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CFootMotionImpl : SchemaClass, CFootMotion
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AdditiveOffset = new(0xA4A598B80FA86105);
+    internal static readonly LazySchema _AdditiveOffset = new(0xA4A598B80FA86105);
 
     public ref bool Additive
     {

@@ -17,7 +17,7 @@ internal partial class C_SkyCameraVolumeTargetImpl : C_BaseEntityImpl, C_SkyCame
 {
     public C_SkyCameraVolumeTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkyboxScaleOffset = new(0xE2BE08D0F9F22997);
+    internal static readonly LazySchema _SkyboxScaleOffset = new(0xE2BE08D0F9F22997);
 
     public ref short SkyboxScale
     {
@@ -26,7 +26,7 @@ internal partial class C_SkyCameraVolumeTargetImpl : C_BaseEntityImpl, C_SkyCame
             return ref _Handle.AsRef<short>(_SkyboxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyMaterialOffset = new(0xE2BE08D0C887319D);
+    internal static readonly LazySchema _SkyMaterialOffset = new(0xE2BE08D0C887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestWaitWithCursorStateImpl : CPulseCell_BaseY
 {
     public CPulseCell_TestWaitWithCursorStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WakeResumeOffset = new(0xB1305BB431F86DC2);
+    internal static readonly LazySchema _WakeResumeOffset = new(0xB1305BB431F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume
@@ -29,7 +29,7 @@ internal partial class CPulseCell_TestWaitWithCursorStateImpl : CPulseCell_BaseY
             return instance;
         }
     }
-    private static readonly LazySchema _WakeFailOffset = new(0xB1305BB4BE921FF5);
+    internal static readonly LazySchema _WakeFailOffset = new(0xB1305BB4BE921FF5);
     private CPulse_ResumePointImpl? _WakeFailInstance;
 
     public CPulse_ResumePoint WakeFail

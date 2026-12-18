@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDBasedClipSelectorNodeImpl : CNmGraphDocFlowN
 {
     public CNmGraphDocIDBasedClipSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionLabelsOffset = new(0x729CBAE4D071C433);
+    internal static readonly LazySchema _OptionLabelsOffset = new(0x729CBAE4D071C433);
 
     public ref CUtlVector<CUtlString> OptionLabels
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDBasedClipSelectorNodeImpl : CNmGraphDocFlowN
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OptionLabelsOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0x729CBAE4507C679C);
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0x729CBAE4507C679C);
 
     public ref bool IgnoreInvalidOptions
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVariationDataNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocVariationDataNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultVariationDataOffset = new(0xC41C7EC7E001FD);
+    internal static readonly LazySchema _DefaultVariationDataOffset = new(0xC41C7EC7E001FD);
     private CNmGraphDocVariationDataNode__CDataImpl? _DefaultVariationDataInstance;
 
     public CNmGraphDocVariationDataNode__CData? DefaultVariationData
@@ -31,7 +31,7 @@ internal partial class CNmGraphDocVariationDataNodeImpl : CNmGraphDocFlowNodeImp
             return instance;
         }
     }
-    private static readonly LazySchema _OverridesOffset = new(0xC41C7EEC1C75EA);
+    internal static readonly LazySchema _OverridesOffset = new(0xC41C7EEC1C75EA);
 
     public ref CUtlVector<CNmGraphDocVariationDataNode__OverrideValue_t> Overrides
     {
@@ -40,7 +40,7 @@ internal partial class CNmGraphDocVariationDataNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<CUtlVector<CNmGraphDocVariationDataNode__OverrideValue_t>>(_OverridesOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultResourceNameOffset = new(0xC41C7E5D152705);
+    internal static readonly LazySchema _DefaultResourceNameOffset = new(0xC41C7E5D152705);
     private SchemaUntypedField? _DefaultResourceNameInstance;
 
     public SchemaUntypedField DefaultResourceName

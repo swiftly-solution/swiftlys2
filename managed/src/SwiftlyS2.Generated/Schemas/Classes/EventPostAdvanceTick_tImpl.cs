@@ -17,7 +17,7 @@ internal partial class EventPostAdvanceTick_tImpl : EventSimulate_tImpl, EventPo
 {
     public EventPostAdvanceTick_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentTickOffset = new(0xE5D2DBB33C23687B);
+    internal static readonly LazySchema _CurrentTickOffset = new(0xE5D2DBB33C23687B);
 
     public ref int CurrentTick
     {
@@ -26,7 +26,7 @@ internal partial class EventPostAdvanceTick_tImpl : EventSimulate_tImpl, EventPo
             return ref _Handle.AsRef<int>(_CurrentTickOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentTickThisFrameOffset = new(0xE5D2DBB309CE99F8);
+    internal static readonly LazySchema _CurrentTickThisFrameOffset = new(0xE5D2DBB309CE99F8);
 
     public ref int CurrentTickThisFrame
     {
@@ -35,7 +35,7 @@ internal partial class EventPostAdvanceTick_tImpl : EventSimulate_tImpl, EventPo
             return ref _Handle.AsRef<int>(_CurrentTickThisFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalTicksThisFrameOffset = new(0xE5D2DBB324EA7826);
+    internal static readonly LazySchema _TotalTicksThisFrameOffset = new(0xE5D2DBB324EA7826);
 
     public ref int TotalTicksThisFrame
     {
@@ -44,7 +44,7 @@ internal partial class EventPostAdvanceTick_tImpl : EventSimulate_tImpl, EventPo
             return ref _Handle.AsRef<int>(_TotalTicksThisFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalTicksOffset = new(0xE5D2DBB345397B31);
+    internal static readonly LazySchema _TotalTicksOffset = new(0xE5D2DBB345397B31);
 
     public ref int TotalTicks
     {

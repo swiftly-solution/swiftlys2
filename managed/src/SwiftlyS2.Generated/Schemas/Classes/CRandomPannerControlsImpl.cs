@@ -17,7 +17,7 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
 {
     public CRandomPannerControlsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PanningControlInputNameOffset = new(0x9CE2386363A5643E);
+    internal static readonly LazySchema _PanningControlInputNameOffset = new(0x9CE2386363A5643E);
 
     public string PanningControlInputName
     {
@@ -30,7 +30,7 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
             Schema.SetCUtlString(_Handle, _PanningControlInputNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VolumeControlInputNameOffset = new(0x9CE2386358460F3F);
+    internal static readonly LazySchema _VolumeControlInputNameOffset = new(0x9CE2386358460F3F);
 
     public string VolumeControlInputName
     {
@@ -43,7 +43,7 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
             Schema.SetCUtlString(_Handle, _VolumeControlInputNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MinVolumeOffset = new(0x9CE238632CA4E2A3);
+    internal static readonly LazySchema _MinVolumeOffset = new(0x9CE238632CA4E2A3);
 
     public ref float MinVolume
     {
@@ -52,7 +52,7 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
             return ref _Handle.AsRef<float>(_MinVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxVolumeOffset = new(0x9CE2386325691B11);
+    internal static readonly LazySchema _MaxVolumeOffset = new(0x9CE2386325691B11);
 
     public ref float MaxVolume
     {
@@ -61,7 +61,7 @@ internal partial class CRandomPannerControlsImpl : SchemaClass, CRandomPannerCon
             return ref _Handle.AsRef<float>(_MaxVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrVectorStackParamOffset = new(0x9CE23863361A226E);
+    internal static readonly LazySchema _StrVectorStackParamOffset = new(0x9CE23863361A226E);
 
     public string StrVectorStackParam
     {

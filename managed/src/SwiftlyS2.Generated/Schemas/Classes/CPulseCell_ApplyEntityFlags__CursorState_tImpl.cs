@@ -17,7 +17,7 @@ internal partial class CPulseCell_ApplyEntityFlags__CursorState_tImpl : SchemaCl
 {
     public CPulseCell_ApplyEntityFlags__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x9B655DA66EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x9B655DA66EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_ApplyEntityFlags__CursorState_tImpl : SchemaCl
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x9B655DA6D3B5D863);
+    internal static readonly LazySchema _FlagsOffset = new(0x9B655DA6D3B5D863);
 
     public ref uint Flags
     {

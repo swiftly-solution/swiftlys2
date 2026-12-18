@@ -17,7 +17,7 @@ internal partial class CBodyComponentPointImpl : CBodyComponentImpl, CBodyCompon
 {
     public CBodyComponentPointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneNodeOffset = new(0x21A4C11041577E3);
+    internal static readonly LazySchema _SceneNodeOffset = new(0x21A4C11041577E3);
     private CGameSceneNodeImpl? _SceneNodeInstance;
 
     public CGameSceneNode SceneNode

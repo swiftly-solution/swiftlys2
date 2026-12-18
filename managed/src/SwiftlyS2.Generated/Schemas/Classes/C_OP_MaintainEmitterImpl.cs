@@ -17,7 +17,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
 {
     public C_OP_MaintainEmitterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticlesToMaintainOffset = new(0xAD7D6862537AE378);
+    internal static readonly LazySchema _ParticlesToMaintainOffset = new(0xAD7D6862537AE378);
     private CParticleCollectionFloatInputImpl? _ParticlesToMaintainInstance;
 
     public CParticleCollectionFloatInput ParticlesToMaintain
@@ -29,7 +29,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xAD7D686267FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xAD7D686267FE9DC4);
 
     public ref float StartTime
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissionDurationOffset = new(0xAD7D686290181C90);
+    internal static readonly LazySchema _EmissionDurationOffset = new(0xAD7D686290181C90);
     private CParticleCollectionFloatInputImpl? _EmissionDurationInstance;
 
     public CParticleCollectionFloatInput EmissionDuration
@@ -50,7 +50,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _EmissionRateOffset = new(0xAD7D68620F6F6312);
+    internal static readonly LazySchema _EmissionRateOffset = new(0xAD7D68620F6F6312);
 
     public ref float EmissionRate
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return ref _Handle.AsRef<float>(_EmissionRateOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotControlPointOffset = new(0xAD7D6862192638EC);
+    internal static readonly LazySchema _SnapshotControlPointOffset = new(0xAD7D6862192638EC);
 
     public ref int SnapshotControlPoint
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return ref _Handle.AsRef<int>(_SnapshotControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StrSnapshotSubsetOffset = new(0xAD7D6862BD8A8E5E);
+    internal static readonly LazySchema _StrSnapshotSubsetOffset = new(0xAD7D6862BD8A8E5E);
 
     public string StrSnapshotSubset
     {
@@ -81,7 +81,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             Schema.SetCUtlString(_Handle, _StrSnapshotSubsetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EmitInstantaneouslyOffset = new(0xAD7D686205EFA03B);
+    internal static readonly LazySchema _EmitInstantaneouslyOffset = new(0xAD7D686205EFA03B);
 
     public ref bool EmitInstantaneously
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return ref _Handle.AsRef<bool>(_EmitInstantaneouslyOffset.Value);
         }
     }
-    private static readonly LazySchema _FinalEmitOnStopOffset = new(0xAD7D68626A482A7D);
+    internal static readonly LazySchema _FinalEmitOnStopOffset = new(0xAD7D68626A482A7D);
 
     public ref bool FinalEmitOnStop
     {
@@ -99,7 +99,7 @@ internal partial class C_OP_MaintainEmitterImpl : CParticleFunctionEmitterImpl, 
             return ref _Handle.AsRef<bool>(_FinalEmitOnStopOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xAD7D6862B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xAD7D6862B731A42F);
     private CParticleCollectionFloatInputImpl? _ScaleInstance;
 
     public CParticleCollectionFloatInput Scale

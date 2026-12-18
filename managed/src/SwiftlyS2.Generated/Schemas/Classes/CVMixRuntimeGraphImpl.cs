@@ -17,7 +17,7 @@ internal partial class CVMixRuntimeGraphImpl : CVMixBaseGraphDescriptionImpl, CV
 {
     public CVMixRuntimeGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubmixesOffset = new(0x15AB5F281CC3E3D);
+    internal static readonly LazySchema _SubmixesOffset = new(0x15AB5F281CC3E3D);
 
     public ref CUtlLeanVector<CVMixSubmix, int> Submixes
     {
@@ -26,7 +26,7 @@ internal partial class CVMixRuntimeGraphImpl : CVMixBaseGraphDescriptionImpl, CV
             return ref _Handle.AsRef<CUtlLeanVector<CVMixSubmix, int>>(_SubmixesOffset.Value);
         }
     }
-    private static readonly LazySchema _ImpulseResponseValuesOffset = new(0x15AB5F2C2088359);
+    internal static readonly LazySchema _ImpulseResponseValuesOffset = new(0x15AB5F2C2088359);
 
     public ref CUtlLeanVector<ulong, int> ImpulseResponseValues
     {
@@ -35,7 +35,7 @@ internal partial class CVMixRuntimeGraphImpl : CVMixBaseGraphDescriptionImpl, CV
             return ref _Handle.AsRef<CUtlLeanVector<ulong, int>>(_ImpulseResponseValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _InputDefaultValuesOffset = new(0x15AB5F2758429A2);
+    internal static readonly LazySchema _InputDefaultValuesOffset = new(0x15AB5F2758429A2);
     private SchemaUntypedField? _InputDefaultValuesInstance;
 
     public SchemaUntypedField InputDefaultValues
@@ -47,7 +47,7 @@ internal partial class CVMixRuntimeGraphImpl : CVMixBaseGraphDescriptionImpl, CV
             return instance;
         }
     }
-    private static readonly LazySchema _SourcesOffset = new(0x15AB5F249C9E551);
+    internal static readonly LazySchema _SourcesOffset = new(0x15AB5F249C9E551);
     private SchemaUntypedField? _SourcesInstance;
 
     public SchemaUntypedField Sources
@@ -59,7 +59,7 @@ internal partial class CVMixRuntimeGraphImpl : CVMixBaseGraphDescriptionImpl, CV
             return instance;
         }
     }
-    private static readonly LazySchema _FixupsOffset = new(0x15AB5F29B5C3B62);
+    internal static readonly LazySchema _FixupsOffset = new(0x15AB5F29B5C3B62);
 
     public ref CUtlVector<VMixPointerFixupEntry_t> Fixups
     {

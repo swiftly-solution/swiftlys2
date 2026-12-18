@@ -17,7 +17,7 @@ internal partial class CTriggerSoundscapeImpl : CBaseTriggerImpl, CTriggerSounds
 {
     public CTriggerSoundscapeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundscapeOffset = new(0xA8ED7219EF1F0180);
+    internal static readonly LazySchema _SoundscapeOffset = new(0xA8ED7219EF1F0180);
 
     public ref CHandle<CEnvSoundscapeTriggerable> Soundscape
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerSoundscapeImpl : CBaseTriggerImpl, CTriggerSounds
             return ref _Handle.AsRef<CHandle<CEnvSoundscapeTriggerable>>(_SoundscapeOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundscapeNameOffset = new(0xA8ED7219BDF7AA81);
+    internal static readonly LazySchema _SoundscapeNameOffset = new(0xA8ED7219BDF7AA81);
 
     public string SoundscapeName
     {
@@ -39,7 +39,7 @@ internal partial class CTriggerSoundscapeImpl : CBaseTriggerImpl, CTriggerSounds
             Schema.SetString(_Handle, _SoundscapeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpectatorsOffset = new(0xA8ED7219149EB35B);
+    internal static readonly LazySchema _SpectatorsOffset = new(0xA8ED7219149EB35B);
 
     public ref CUtlVector<CHandle<CBasePlayerPawn>> Spectators
     {

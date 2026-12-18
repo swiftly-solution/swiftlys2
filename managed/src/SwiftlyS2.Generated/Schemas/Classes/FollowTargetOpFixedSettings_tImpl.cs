@@ -17,7 +17,7 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
 {
     public FollowTargetOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexOffset = new(0xF6423DF66AFA4155);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xF6423DF66AFA4155);
 
     public ref int BoneIndex
     {
@@ -26,7 +26,7 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneTargetOffset = new(0xF6423DF60E626FD2);
+    internal static readonly LazySchema _BoneTargetOffset = new(0xF6423DF60E626FD2);
 
     public ref bool BoneTarget
     {
@@ -35,7 +35,7 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
             return ref _Handle.AsRef<bool>(_BoneTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneTargetIndexOffset = new(0xF6423DF62218DF46);
+    internal static readonly LazySchema _BoneTargetIndexOffset = new(0xF6423DF62218DF46);
 
     public ref int BoneTargetIndex
     {
@@ -44,7 +44,7 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
             return ref _Handle.AsRef<int>(_BoneTargetIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldCoodinateTargetOffset = new(0xF6423DF60B5B2B16);
+    internal static readonly LazySchema _WorldCoodinateTargetOffset = new(0xF6423DF60B5B2B16);
 
     public ref bool WorldCoodinateTarget
     {
@@ -53,7 +53,7 @@ internal partial class FollowTargetOpFixedSettings_tImpl : SchemaClass, FollowTa
             return ref _Handle.AsRef<bool>(_WorldCoodinateTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchTargetOrientationOffset = new(0xF6423DF642E0C3DB);
+    internal static readonly LazySchema _MatchTargetOrientationOffset = new(0xF6423DF642E0C3DB);
 
     public ref bool MatchTargetOrientation
     {

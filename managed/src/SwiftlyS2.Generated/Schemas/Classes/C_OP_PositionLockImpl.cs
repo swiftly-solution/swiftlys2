@@ -17,7 +17,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_PositionLockImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xCE90EAD5B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xCE90EAD5B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _StartTime_minOffset = new(0xCE90EAD55AC75BFB);
+    internal static readonly LazySchema _StartTime_minOffset = new(0xCE90EAD55AC75BFB);
 
     public ref float StartTime_min
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_StartTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_maxOffset = new(0xCE90EAD550B23185);
+    internal static readonly LazySchema _StartTime_maxOffset = new(0xCE90EAD550B23185);
 
     public ref float StartTime_max
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_StartTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_expOffset = new(0xCE90EAD5E9B22DE4);
+    internal static readonly LazySchema _StartTime_expOffset = new(0xCE90EAD5E9B22DE4);
 
     public ref float StartTime_exp
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_StartTime_expOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_minOffset = new(0xCE90EAD57B891932);
+    internal static readonly LazySchema _EndTime_minOffset = new(0xCE90EAD57B891932);
 
     public ref float EndTime_min
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_EndTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_maxOffset = new(0xCE90EAD58575A138);
+    internal static readonly LazySchema _EndTime_maxOffset = new(0xCE90EAD58575A138);
 
     public ref float EndTime_max
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_EndTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_expOffset = new(0xCE90EAD51CA4CB99);
+    internal static readonly LazySchema _EndTime_expOffset = new(0xCE90EAD51CA4CB99);
 
     public ref float EndTime_exp
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_EndTime_expOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0xCE90EAD53FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0xCE90EAD53FC92844);
 
     public ref float Range
     {
@@ -92,7 +92,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeBiasOffset = new(0xCE90EAD56BC1F129);
+    internal static readonly LazySchema _RangeBiasOffset = new(0xCE90EAD56BC1F129);
     private CParticleCollectionFloatInputImpl? _RangeBiasInstance;
 
     public CParticleCollectionFloatInput RangeBias
@@ -104,7 +104,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _JumpThresholdOffset = new(0xCE90EAD5B6BB1AD6);
+    internal static readonly LazySchema _JumpThresholdOffset = new(0xCE90EAD5B6BB1AD6);
 
     public ref float JumpThreshold
     {
@@ -113,7 +113,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_JumpThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0xCE90EAD546CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0xCE90EAD546CED122);
 
     public ref float PrevPosScale
     {
@@ -122,7 +122,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LockRotOffset = new(0xCE90EAD5549B459B);
+    internal static readonly LazySchema _LockRotOffset = new(0xCE90EAD5549B459B);
 
     public ref bool LockRot
     {
@@ -131,7 +131,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<bool>(_LockRotOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xCE90EAD55F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0xCE90EAD55F596B51);
     private CParticleCollectionVecInputImpl? _ScaleInstance;
 
     public CParticleCollectionVecInput Scale
@@ -143,7 +143,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xCE90EAD5E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xCE90EAD5E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -155,7 +155,7 @@ internal partial class C_OP_PositionLockImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputPrevOffset = new(0xCE90EAD568D9463B);
+    internal static readonly LazySchema _FieldOutputPrevOffset = new(0xCE90EAD568D9463B);
     private ParticleAttributeIndex_tImpl? _FieldOutputPrevInstance;
 
     public ParticleAttributeIndex_t FieldOutputPrev

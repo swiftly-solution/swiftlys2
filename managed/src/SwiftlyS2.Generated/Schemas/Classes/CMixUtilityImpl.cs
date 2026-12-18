@@ -17,7 +17,7 @@ internal partial class CMixUtilityImpl : CMixPropertyBaseImpl, CMixUtility
 {
     public CMixUtilityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x9E205D7C27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x9E205D7C27917BC0);
     private VMixUtilityDesc_tImpl? _DescInstance;
 
     public VMixUtilityDesc_t Desc

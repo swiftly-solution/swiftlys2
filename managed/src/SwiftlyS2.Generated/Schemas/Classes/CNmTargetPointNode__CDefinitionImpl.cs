@@ -17,7 +17,7 @@ internal partial class CNmTargetPointNode__CDefinitionImpl : CNmVectorValueNode_
 {
     public CNmTargetPointNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0xCF5C70C495E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0xCF5C70C495E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetPointNode__CDefinitionImpl : CNmVectorValueNode_
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xCF5C70C4B81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xCF5C70C4B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {

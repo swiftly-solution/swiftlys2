@@ -17,7 +17,7 @@ internal partial class C_SoundEventOBBEntityImpl : C_SoundEventEntityImpl, C_Sou
 {
     public C_SoundEventOBBEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinsOffset = new(0x34C9E5F8421BB730);
+    internal static readonly LazySchema _MinsOffset = new(0x34C9E5F8421BB730);
 
     public ref Vector Mins
     {
@@ -26,7 +26,7 @@ internal partial class C_SoundEventOBBEntityImpl : C_SoundEventEntityImpl, C_Sou
             return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxsOffset = new(0x34C9E5F8C0C1CE6A);
+    internal static readonly LazySchema _MaxsOffset = new(0x34C9E5F8C0C1CE6A);
 
     public ref Vector Maxs
     {

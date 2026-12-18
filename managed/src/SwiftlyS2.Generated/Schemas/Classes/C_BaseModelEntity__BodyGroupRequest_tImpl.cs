@@ -17,7 +17,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
 {
     public C_BaseModelEntity__BodyGroupRequest_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RequestIDOffset = new(0x2CC25EFF1BC4D364);
+    internal static readonly LazySchema _RequestIDOffset = new(0x2CC25EFF1BC4D364);
 
     public ref uint RequestID
     {
@@ -26,7 +26,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
             return ref _Handle.AsRef<uint>(_RequestIDOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupNameOffset = new(0x2CC25EFFCC5E69CB);
+    internal static readonly LazySchema _GroupNameOffset = new(0x2CC25EFFCC5E69CB);
 
     public ref CUtlStringToken GroupName
     {
@@ -35,7 +35,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CUtlStringToken>(_GroupNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceNameOffset = new(0x2CC25EFFABFD09EA);
+    internal static readonly LazySchema _ChoiceNameOffset = new(0x2CC25EFFABFD09EA);
 
     public ref CGlobalSymbol ChoiceName
     {
@@ -44,7 +44,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
             return ref _Handle.AsRef<CGlobalSymbol>(_ChoiceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupOffset = new(0x2CC25EFF0CD16308);
+    internal static readonly LazySchema _GroupOffset = new(0x2CC25EFF0CD16308);
 
     public ref int Group
     {
@@ -53,7 +53,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
             return ref _Handle.AsRef<int>(_GroupOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceOffset = new(0x2CC25EFF07C3192B);
+    internal static readonly LazySchema _ChoiceOffset = new(0x2CC25EFF07C3192B);
 
     public ref ushort Choice
     {
@@ -62,7 +62,7 @@ internal partial class C_BaseModelEntity__BodyGroupRequest_tImpl : SchemaClass, 
             return ref _Handle.AsRef<ushort>(_ChoiceOffset.Value);
         }
     }
-    private static readonly LazySchema _RefCountOffset = new(0x2CC25EFF07EF0FAC);
+    internal static readonly LazySchema _RefCountOffset = new(0x2CC25EFF07EF0FAC);
 
     public ref ushort RefCount
     {

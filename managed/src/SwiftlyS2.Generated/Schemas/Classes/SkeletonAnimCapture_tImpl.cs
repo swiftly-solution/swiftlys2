@@ -17,7 +17,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
 {
     public SkeletonAnimCapture_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntIndexOffset = new(0x79FB6D7C5558C54A);
+    internal static readonly LazySchema _EntIndexOffset = new(0x79FB6D7C5558C54A);
 
     public ref uint EntIndex
     {
@@ -26,7 +26,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<uint>(_EntIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EntParentOffset = new(0x79FB6D7C7D9203A6);
+    internal static readonly LazySchema _EntParentOffset = new(0x79FB6D7C7D9203A6);
 
     public ref uint EntParent
     {
@@ -35,7 +35,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<uint>(_EntParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ImportedCollisionOffset = new(0x79FB6D7C5A900B2F);
+    internal static readonly LazySchema _ImportedCollisionOffset = new(0x79FB6D7C5A900B2F);
 
     public ref CUtlVector<uint> ImportedCollision
     {
@@ -44,7 +44,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<CUtlVector<uint>>(_ImportedCollisionOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0x79FB6D7CD7A1D881);
+    internal static readonly LazySchema _ModelNameOffset = new(0x79FB6D7CD7A1D881);
 
     public string ModelName
     {
@@ -57,7 +57,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CaptureNameOffset = new(0x79FB6D7CB508C2DA);
+    internal static readonly LazySchema _CaptureNameOffset = new(0x79FB6D7CB508C2DA);
 
     public string CaptureName
     {
@@ -70,7 +70,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             Schema.SetCUtlString(_Handle, _CaptureNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModelBindPoseOffset = new(0x79FB6D7C9960EBF8);
+    internal static readonly LazySchema _ModelBindPoseOffset = new(0x79FB6D7C9960EBF8);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Bone_t> ModelBindPose
     {
@@ -79,7 +79,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_ModelBindPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _FeModelInitPoseOffset = new(0x79FB6D7C0F3CC12E);
+    internal static readonly LazySchema _FeModelInitPoseOffset = new(0x79FB6D7C0F3CC12E);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Bone_t> FeModelInitPose
     {
@@ -88,7 +88,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<CUtlVector<SkeletonAnimCapture_t__Bone_t>>(_FeModelInitPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexControllersOffset = new(0x79FB6D7C024CF17F);
+    internal static readonly LazySchema _FlexControllersOffset = new(0x79FB6D7C024CF17F);
 
     public ref int FlexControllers
     {
@@ -97,7 +97,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<int>(_FlexControllersOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictedOffset = new(0x79FB6D7C419B6D9B);
+    internal static readonly LazySchema _PredictedOffset = new(0x79FB6D7C419B6D9B);
 
     public ref bool Predicted
     {
@@ -106,7 +106,7 @@ internal partial class SkeletonAnimCapture_tImpl : SchemaClass, SkeletonAnimCapt
             return ref _Handle.AsRef<bool>(_PredictedOffset.Value);
         }
     }
-    private static readonly LazySchema _FramesOffset = new(0x79FB6D7CEA11EACF);
+    internal static readonly LazySchema _FramesOffset = new(0x79FB6D7CEA11EACF);
 
     public ref CUtlVector<SkeletonAnimCapture_t__Frame_t> Frames
     {

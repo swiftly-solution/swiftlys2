@@ -17,7 +17,7 @@ internal partial class CMixBlendAudioImpl : CMixPropertyBaseImpl, CMixBlendAudio
 {
     public CMixBlendAudioImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LockAmountOffset = new(0x5D2575AB2127E334);
+    internal static readonly LazySchema _LockAmountOffset = new(0x5D2575AB2127E334);
 
     public ref float LockAmount
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
 {
     public CNmGraphDocFlowGraph__Connection_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xD0AA0FB095066900);
+    internal static readonly LazySchema _IDOffset = new(0xD0AA0FB095066900);
     private SchemaUntypedField? _IDInstance;
 
     public SchemaUntypedField ID
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _FromNodeIDOffset = new(0xD0AA0FB02405D988);
+    internal static readonly LazySchema _FromNodeIDOffset = new(0xD0AA0FB02405D988);
     private SchemaUntypedField? _FromNodeIDInstance;
 
     public SchemaUntypedField FromNodeID
@@ -41,7 +41,7 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _OutputPinIDOffset = new(0xD0AA0FB0ED9B729E);
+    internal static readonly LazySchema _OutputPinIDOffset = new(0xD0AA0FB0ED9B729E);
     private SchemaUntypedField? _OutputPinIDInstance;
 
     public SchemaUntypedField OutputPinID
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _ToNodeIDOffset = new(0xD0AA0FB0794D3FBD);
+    internal static readonly LazySchema _ToNodeIDOffset = new(0xD0AA0FB0794D3FBD);
     private SchemaUntypedField? _ToNodeIDInstance;
 
     public SchemaUntypedField ToNodeID
@@ -65,7 +65,7 @@ internal partial class CNmGraphDocFlowGraph__Connection_tImpl : SchemaClass, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _InputPinIDOffset = new(0xD0AA0FB06E153BBF);
+    internal static readonly LazySchema _InputPinIDOffset = new(0xD0AA0FB06E153BBF);
     private SchemaUntypedField? _InputPinIDInstance;
 
     public SchemaUntypedField InputPinID

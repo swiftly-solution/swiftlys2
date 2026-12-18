@@ -17,7 +17,7 @@ internal partial class ParticleIndex_tImpl : SchemaClass, ParticleIndex_t
 {
     public ParticleIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xA7ED25EEDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xA7ED25EEDCB0894A);
 
     public ref int Value
     {

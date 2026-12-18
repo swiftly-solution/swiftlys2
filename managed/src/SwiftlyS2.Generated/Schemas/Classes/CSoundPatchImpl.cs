@@ -17,7 +17,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
 {
     public CSoundPatchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PitchOffset = new(0xBE66ED3D12AC36D1);
+    internal static readonly LazySchema _PitchOffset = new(0xBE66ED3D12AC36D1);
     private CSoundEnvelopeImpl? _PitchInstance;
 
     public CSoundEnvelope Pitch
@@ -29,7 +29,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return instance;
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0xBE66ED3DE3962F2F);
+    internal static readonly LazySchema _VolumeOffset = new(0xBE66ED3DE3962F2F);
     private CSoundEnvelopeImpl? _VolumeInstance;
 
     public CSoundEnvelope Volume
@@ -41,7 +41,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return instance;
         }
     }
-    private static readonly LazySchema _ShutdownTimeOffset = new(0xBE66ED3DFA135362);
+    internal static readonly LazySchema _ShutdownTimeOffset = new(0xBE66ED3DFA135362);
 
     public ref float ShutdownTime
     {
@@ -50,7 +50,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<float>(_ShutdownTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTimeOffset = new(0xBE66ED3D2E79549E);
+    internal static readonly LazySchema _LastTimeOffset = new(0xBE66ED3D2E79549E);
 
     public ref float LastTime
     {
@@ -59,7 +59,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<float>(_LastTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundScriptNameOffset = new(0xBE66ED3D6486B844);
+    internal static readonly LazySchema _SoundScriptNameOffset = new(0xBE66ED3D6486B844);
 
     public string SoundScriptName
     {
@@ -72,7 +72,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             Schema.SetString(_Handle, _SoundScriptNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntOffset = new(0xBE66ED3D8BBDB334);
+    internal static readonly LazySchema _EntOffset = new(0xBE66ED3D8BBDB334);
 
     public ref CHandle<C_BaseEntity> Ent
     {
@@ -81,7 +81,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundEntityIndexOffset = new(0xBE66ED3DEC098195);
+    internal static readonly LazySchema _SoundEntityIndexOffset = new(0xBE66ED3DEC098195);
 
     public ref uint SoundEntityIndex
     {
@@ -90,7 +90,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<uint>(_SoundEntityIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOriginOffset = new(0xBE66ED3D384D083E);
+    internal static readonly LazySchema _SoundOriginOffset = new(0xBE66ED3D384D083E);
 
     public ref Vector SoundOrigin
     {
@@ -99,7 +99,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<Vector>(_SoundOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPlayingOffset = new(0xBE66ED3D71CADDE5);
+    internal static readonly LazySchema _IsPlayingOffset = new(0xBE66ED3D71CADDE5);
 
     public ref int IsPlaying
     {
@@ -108,7 +108,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<int>(_IsPlayingOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0xBE66ED3D368220F7);
+    internal static readonly LazySchema _FilterOffset = new(0xBE66ED3D368220F7);
     private CCopyRecipientFilterImpl? _FilterInstance;
 
     public CCopyRecipientFilter Filter
@@ -120,7 +120,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return instance;
         }
     }
-    private static readonly LazySchema _CloseCaptionDurationOffset = new(0xBE66ED3D71B7507D);
+    internal static readonly LazySchema _CloseCaptionDurationOffset = new(0xBE66ED3D71B7507D);
 
     public ref float CloseCaptionDuration
     {
@@ -129,7 +129,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<float>(_CloseCaptionDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdatedSoundOriginOffset = new(0xBE66ED3DACCF22F1);
+    internal static readonly LazySchema _UpdatedSoundOriginOffset = new(0xBE66ED3DACCF22F1);
 
     public ref bool UpdatedSoundOrigin
     {
@@ -138,7 +138,7 @@ internal partial class CSoundPatchImpl : SchemaClass, CSoundPatch
             return ref _Handle.AsRef<bool>(_UpdatedSoundOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassNameOffset = new(0xBE66ED3D71BB2314);
+    internal static readonly LazySchema _ClassNameOffset = new(0xBE66ED3D71BB2314);
 
     public string ClassName
     {

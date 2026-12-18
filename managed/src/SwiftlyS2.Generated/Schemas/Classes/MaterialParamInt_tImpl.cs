@@ -17,7 +17,7 @@ internal partial class MaterialParamInt_tImpl : MaterialParam_tImpl, MaterialPar
 {
     public MaterialParamInt_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xD2910839077D337E);
+    internal static readonly LazySchema _ValueOffset = new(0xD2910839077D337E);
 
     public ref int Value
     {

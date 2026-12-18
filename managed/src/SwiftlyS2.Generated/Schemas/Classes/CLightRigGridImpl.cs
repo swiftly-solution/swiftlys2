@@ -17,7 +17,7 @@ internal partial class CLightRigGridImpl : SchemaClass, CLightRigGrid
 {
     public CLightRigGridImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x9518E4486154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x9518E4486154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigGridImpl : SchemaClass, CLightRigGrid
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x9518E448D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x9518E448D7D017D8);
 
     public ref Color Color
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
 {
     public C_OP_ConstrainDistanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDistanceOffset = new(0xDF3E3FA1F016B7AC);
+    internal static readonly LazySchema _MinDistanceOffset = new(0xDF3E3FA1F016B7AC);
     private CParticleCollectionFloatInputImpl? _MinDistanceInstance;
 
     public CParticleCollectionFloatInput MinDistance
@@ -29,7 +29,7 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistanceOffset = new(0xDF3E3FA1844E396A);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xDF3E3FA1844E396A);
     private CParticleCollectionFloatInputImpl? _MaxDistanceInstance;
 
     public CParticleCollectionFloatInput MaxDistance
@@ -41,7 +41,7 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xDF3E3FA13F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xDF3E3FA13F31A6BD);
     private CParticleTransformInputImpl? _ControlPointNumberInstance;
 
     public CParticleTransformInput ControlPointNumber
@@ -53,7 +53,7 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
             return instance;
         }
     }
-    private static readonly LazySchema _CenterOffsetOffset = new(0xDF3E3FA108F7D41F);
+    internal static readonly LazySchema _CenterOffsetOffset = new(0xDF3E3FA108F7D41F);
     private CParticleCollectionVecInputImpl? _CenterOffsetInstance;
 
     public CParticleCollectionVecInput CenterOffset
@@ -65,7 +65,7 @@ internal partial class C_OP_ConstrainDistanceImpl : CParticleFunctionConstraintI
             return instance;
         }
     }
-    private static readonly LazySchema _GlobalCenterOffset = new(0xDF3E3FA1196669C3);
+    internal static readonly LazySchema _GlobalCenterOffset = new(0xDF3E3FA1196669C3);
 
     public ref bool GlobalCenter
     {

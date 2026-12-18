@@ -17,7 +17,7 @@ internal partial class NmVariation_tImpl : SchemaClass, NmVariation_t
 {
     public NmVariation_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xD8E8EDCA95066900);
+    internal static readonly LazySchema _IDOffset = new(0xD8E8EDCA95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class NmVariation_tImpl : SchemaClass, NmVariation_t
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentIDOffset = new(0xD8E8EDCAB3BCD368);
+    internal static readonly LazySchema _ParentIDOffset = new(0xD8E8EDCAB3BCD368);
 
     public ref CGlobalSymbol ParentID
     {
@@ -35,7 +35,7 @@ internal partial class NmVariation_tImpl : SchemaClass, NmVariation_t
             return ref _Handle.AsRef<CGlobalSymbol>(_ParentIDOffset.Value);
         }
     }
-    private static readonly LazySchema _SkeletonOffset = new(0xD8E8EDCAE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0xD8E8EDCAE77F030E);
     private SchemaUntypedField? _SkeletonInstance;
 
     public SchemaUntypedField Skeleton
@@ -47,7 +47,7 @@ internal partial class NmVariation_tImpl : SchemaClass, NmVariation_t
             return instance;
         }
     }
-    private static readonly LazySchema _UserDataOffset = new(0xD8E8EDCABDF39484);
+    internal static readonly LazySchema _UserDataOffset = new(0xD8E8EDCABDF39484);
     private CNmGraphVariationUserDataImpl? _UserDataInstance;
 
     public CNmGraphVariationUserData? UserData

@@ -17,7 +17,7 @@ internal partial class CCSObservableElementImpl : CBaseEntityImpl, CCSObservable
 {
     public CCSObservableElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ObservableModelEntityOffset = new(0xE7DAA353E2DEBFF2);
+    internal static readonly LazySchema _ObservableModelEntityOffset = new(0xE7DAA353E2DEBFF2);
 
     public string ObservableModelEntity
     {
@@ -30,7 +30,7 @@ internal partial class CCSObservableElementImpl : CBaseEntityImpl, CCSObservable
             Schema.SetString(_Handle, _ObservableModelEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ObservableModelEntity1Offset = new(0xE7DAA3531BC96308);
+    internal static readonly LazySchema _ObservableModelEntity1Offset = new(0xE7DAA3531BC96308);
 
     public ref CHandle<CBaseEntity> ObservableModelEntity1
     {
@@ -39,7 +39,7 @@ internal partial class CCSObservableElementImpl : CBaseEntityImpl, CCSObservable
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity1Offset.Value);
         }
     }
-    private static readonly LazySchema _ObservableModelEntity2Offset = new(0xE7DAA353F807344E);
+    internal static readonly LazySchema _ObservableModelEntity2Offset = new(0xE7DAA353F807344E);
 
     public ref CHandle<CBaseEntity> ObservableModelEntity2
     {
@@ -48,7 +48,7 @@ internal partial class CCSObservableElementImpl : CBaseEntityImpl, CCSObservable
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ObservableModelEntity2Offset.Value);
         }
     }
-    private static readonly LazySchema _TeamFilterOffset = new(0xE7DAA353919CFBA2);
+    internal static readonly LazySchema _TeamFilterOffset = new(0xE7DAA353919CFBA2);
 
     public ref uint TeamFilter
     {

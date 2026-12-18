@@ -17,7 +17,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
 {
     public DuplicateAndMirrorAttachmentOpts_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF54F81ACCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xF54F81ACCAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MirrorSpaceOffset = new(0xF54F81ACDD01D08F);
+    internal static readonly LazySchema _MirrorSpaceOffset = new(0xF54F81ACDD01D08F);
 
     public ref MirrorSpace_t MirrorSpace
     {
@@ -39,7 +39,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
             return ref _Handle.AsRef<MirrorSpace_t>(_MirrorSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _SwapLeftRightParentBonesOffset = new(0xF54F81ACEA36EE42);
+    internal static readonly LazySchema _SwapLeftRightParentBonesOffset = new(0xF54F81ACEA36EE42);
 
     public ref bool SwapLeftRightParentBones
     {
@@ -48,7 +48,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
             return ref _Handle.AsRef<bool>(_SwapLeftRightParentBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _MirrorXOffset = new(0xF54F81AC304DF10E);
+    internal static readonly LazySchema _MirrorXOffset = new(0xF54F81AC304DF10E);
 
     public ref bool MirrorX
     {
@@ -57,7 +57,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
             return ref _Handle.AsRef<bool>(_MirrorXOffset.Value);
         }
     }
-    private static readonly LazySchema _MirrorYOffset = new(0xF54F81AC314DF2A1);
+    internal static readonly LazySchema _MirrorYOffset = new(0xF54F81AC314DF2A1);
 
     public ref bool MirrorY
     {
@@ -66,7 +66,7 @@ internal partial class DuplicateAndMirrorAttachmentOpts_tImpl : SchemaClass, Dup
             return ref _Handle.AsRef<bool>(_MirrorYOffset.Value);
         }
     }
-    private static readonly LazySchema _MirrorZOffset = new(0xF54F81AC2E4DEDE8);
+    internal static readonly LazySchema _MirrorZOffset = new(0xF54F81AC2E4DEDE8);
 
     public ref bool MirrorZ
     {

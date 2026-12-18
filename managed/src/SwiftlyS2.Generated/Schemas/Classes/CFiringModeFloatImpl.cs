@@ -17,14 +17,14 @@ internal partial class CFiringModeFloatImpl : SchemaClass, CFiringModeFloat
 {
     public CFiringModeFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValuesOffset = new(0xB6918247BD8BFD5);
+    internal static readonly LazySchema _ValuesOffset = new(0xB6918247BD8BFD5);
     private SchemaFixedArray<float>? _ValuesInstance;
 
     public ISchemaFixedArray<float> Values
     {
         get
         {
-            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 0xB6918247BD8BFD5, 2, 4, 4);
+            var instance = _ValuesInstance ??= new SchemaFixedArray<float>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _ValuesOffset.Value);
             return instance;
         }

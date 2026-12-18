@@ -17,7 +17,7 @@ internal partial class EngineLoopState_tImpl : SchemaClass, EngineLoopState_t
 {
     public EngineLoopState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlatWindowWidthOffset = new(0x8A7EC4513AF18278);
+    internal static readonly LazySchema _PlatWindowWidthOffset = new(0x8A7EC4513AF18278);
 
     public ref int PlatWindowWidth
     {
@@ -26,7 +26,7 @@ internal partial class EngineLoopState_tImpl : SchemaClass, EngineLoopState_t
             return ref _Handle.AsRef<int>(_PlatWindowWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _PlatWindowHeightOffset = new(0x8A7EC45157A7B88F);
+    internal static readonly LazySchema _PlatWindowHeightOffset = new(0x8A7EC45157A7B88F);
 
     public ref int PlatWindowHeight
     {
@@ -35,7 +35,7 @@ internal partial class EngineLoopState_tImpl : SchemaClass, EngineLoopState_t
             return ref _Handle.AsRef<int>(_PlatWindowHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderWidthOffset = new(0x8A7EC45179B0DC63);
+    internal static readonly LazySchema _RenderWidthOffset = new(0x8A7EC45179B0DC63);
 
     public ref int RenderWidth
     {
@@ -44,7 +44,7 @@ internal partial class EngineLoopState_tImpl : SchemaClass, EngineLoopState_t
             return ref _Handle.AsRef<int>(_RenderWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderHeightOffset = new(0x8A7EC451A184E51E);
+    internal static readonly LazySchema _RenderHeightOffset = new(0x8A7EC451A184E51E);
 
     public ref int RenderHeight
     {

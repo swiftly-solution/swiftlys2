@@ -17,7 +17,7 @@ internal partial class C_OP_RemapTransformOrientationToYawImpl : CParticleFuncti
 {
     public C_OP_RemapTransformOrientationToYawImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xA0DF014CB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xA0DF014CB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapTransformOrientationToYawImpl : CParticleFuncti
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xA0DF014CE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xA0DF014CE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_OP_RemapTransformOrientationToYawImpl : CParticleFuncti
             return instance;
         }
     }
-    private static readonly LazySchema _RotOffsetOffset = new(0xA0DF014CD1EA9CDF);
+    internal static readonly LazySchema _RotOffsetOffset = new(0xA0DF014CD1EA9CDF);
 
     public ref float RotOffset
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_RemapTransformOrientationToYawImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_RotOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinStrengthOffset = new(0xA0DF014C12520F26);
+    internal static readonly LazySchema _SpinStrengthOffset = new(0xA0DF014C12520F26);
 
     public ref float SpinStrength
     {

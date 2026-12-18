@@ -17,7 +17,7 @@ internal partial class JiggleBoneSettingsList_tImpl : SchemaClass, JiggleBoneSet
 {
     public JiggleBoneSettingsList_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneSettingsOffset = new(0xD234E39D689AEBE2);
+    internal static readonly LazySchema _BoneSettingsOffset = new(0xD234E39D689AEBE2);
 
     public ref CUtlVector<JiggleBoneSettings_t> BoneSettings
     {

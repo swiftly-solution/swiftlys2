@@ -17,7 +17,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
 {
     public CSceneEventInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LayerOffset = new(0x38A9D25E0EDC14B1);
+    internal static readonly LazySchema _LayerOffset = new(0x38A9D25E0EDC14B1);
 
     public ref int Layer
     {
@@ -26,7 +26,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<int>(_LayerOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x38A9D25E6224A30C);
+    internal static readonly LazySchema _PriorityOffset = new(0x38A9D25E6224A30C);
 
     public ref int Priority
     {
@@ -35,7 +35,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x38A9D25EE0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x38A9D25EE0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -47,7 +47,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return instance;
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x38A9D25E7B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x38A9D25E7B81E7AB);
 
     public ref float Weight
     {
@@ -56,7 +56,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAccumulatedTimeOffset = new(0x38A9D25E8499A7EA);
+    internal static readonly LazySchema _LastAccumulatedTimeOffset = new(0x38A9D25E8499A7EA);
 
     public ref float LastAccumulatedTime
     {
@@ -65,7 +65,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<float>(_LastAccumulatedTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastJumpFromTimeOffset = new(0x38A9D25EF7D98FE6);
+    internal static readonly LazySchema _LastJumpFromTimeOffset = new(0x38A9D25EF7D98FE6);
 
     public ref float LastJumpFromTime
     {
@@ -74,7 +74,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<float>(_LastJumpFromTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastJumpToTimeOffset = new(0x38A9D25EEDA83CAF);
+    internal static readonly LazySchema _LastJumpToTimeOffset = new(0x38A9D25EEDA83CAF);
 
     public ref float LastJumpToTime
     {
@@ -83,7 +83,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<float>(_LastJumpToTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCycleOffset = new(0x38A9D25E414C389F);
+    internal static readonly LazySchema _LastCycleOffset = new(0x38A9D25E414C389F);
 
     public ref float LastCycle
     {
@@ -92,7 +92,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<float>(_LastCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimClipOffset = new(0x38A9D25E42BBBF98);
+    internal static readonly LazySchema _AnimClipOffset = new(0x38A9D25E42BBBF98);
 
     public ref CStrongHandle<InfoForResourceTypeCNmClip> AnimClip
     {
@@ -101,7 +101,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmClip>>(_AnimClipOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimClipSlotOffset = new(0x38A9D25E41485B29);
+    internal static readonly LazySchema _AnimClipSlotOffset = new(0x38A9D25E41485B29);
 
     public ref CGlobalSymbol AnimClipSlot
     {
@@ -110,7 +110,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<CGlobalSymbol>(_AnimClipSlotOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimClipSlotWeightOffset = new(0x38A9D25E9394D7FD);
+    internal static readonly LazySchema _AnimClipSlotWeightOffset = new(0x38A9D25E9394D7FD);
 
     public ref CGlobalSymbol AnimClipSlotWeight
     {
@@ -119,7 +119,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<CGlobalSymbol>(_AnimClipSlotWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _HasArrivedOffset = new(0x38A9D25EB10E5904);
+    internal static readonly LazySchema _HasArrivedOffset = new(0x38A9D25EB10E5904);
 
     public ref bool HasArrived
     {
@@ -128,7 +128,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<bool>(_HasArrivedOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x38A9D25E18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x38A9D25E18853D59);
 
     public ref int Type
     {
@@ -137,7 +137,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NextOffset = new(0x38A9D25E3BE2574E);
+    internal static readonly LazySchema _NextOffset = new(0x38A9D25E3BE2574E);
     private GameTime_tImpl? _NextInstance;
 
     public GameTime_t Next
@@ -149,7 +149,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return instance;
         }
     }
-    private static readonly LazySchema _IsGestureOffset = new(0x38A9D25E4F82B044);
+    internal static readonly LazySchema _IsGestureOffset = new(0x38A9D25E4F82B044);
 
     public ref bool IsGesture
     {
@@ -158,7 +158,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<bool>(_IsGestureOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldRemoveOffset = new(0x38A9D25E3CD02C8E);
+    internal static readonly LazySchema _ShouldRemoveOffset = new(0x38A9D25E3CD02C8E);
 
     public ref bool ShouldRemove
     {
@@ -167,7 +167,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<bool>(_ShouldRemoveOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x38A9D25ECE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x38A9D25ECE35901A);
 
     public ref CHandle<C_BaseEntity> Target
     {
@@ -176,7 +176,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneEventIdOffset = new(0x38A9D25EE76A0188);
+    internal static readonly LazySchema _SceneEventIdOffset = new(0x38A9D25EE76A0188);
     private SceneEventId_tImpl? _SceneEventIdInstance;
 
     public SceneEventId_t SceneEventId
@@ -188,7 +188,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return instance;
         }
     }
-    private static readonly LazySchema _ClientSideOffset = new(0x38A9D25E6B28362D);
+    internal static readonly LazySchema _ClientSideOffset = new(0x38A9D25E6B28362D);
 
     public ref bool ClientSide
     {
@@ -197,7 +197,7 @@ internal partial class CSceneEventInfoImpl : SchemaClass, CSceneEventInfo
             return ref _Handle.AsRef<bool>(_ClientSideOffset.Value);
         }
     }
-    private static readonly LazySchema _StartedOffset = new(0x38A9D25E03CB4C7E);
+    internal static readonly LazySchema _StartedOffset = new(0x38A9D25E03CB4C7E);
 
     public ref bool Started
     {

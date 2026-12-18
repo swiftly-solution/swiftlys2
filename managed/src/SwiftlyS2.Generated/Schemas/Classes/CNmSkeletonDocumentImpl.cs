@@ -17,7 +17,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
 {
     public CNmSkeletonDocumentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceFilenameOffset = new(0x470887F5840BDD4D);
+    internal static readonly LazySchema _SourceFilenameOffset = new(0x470887F5840BDD4D);
 
     public string SourceFilename
     {
@@ -30,7 +30,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             Schema.SetCUtlString(_Handle, _SourceFilenameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RootBoneNameOffset = new(0x470887F555E6A4AC);
+    internal static readonly LazySchema _RootBoneNameOffset = new(0x470887F555E6A4AC);
 
     public string RootBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             Schema.SetCUtlString(_Handle, _RootBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GlobalScaleOffset = new(0x470887F5EF627C6E);
+    internal static readonly LazySchema _GlobalScaleOffset = new(0x470887F5EF627C6E);
 
     public ref float GlobalScale
     {
@@ -52,7 +52,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<float>(_GlobalScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAttachablePropOffset = new(0x470887F55D50C7B5);
+    internal static readonly LazySchema _IsAttachablePropOffset = new(0x470887F55D50C7B5);
 
     public ref bool IsAttachableProp
     {
@@ -61,7 +61,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<bool>(_IsAttachablePropOffset.Value);
         }
     }
-    private static readonly LazySchema _IsCS_HACKOffset = new(0x470887F515FFAAFD);
+    internal static readonly LazySchema _IsCS_HACKOffset = new(0x470887F515FFAAFD);
 
     public ref bool IsCS_HACK
     {
@@ -70,7 +70,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<bool>(_IsCS_HACKOffset.Value);
         }
     }
-    private static readonly LazySchema _ContactConfigsOffset = new(0x470887F527B5F356);
+    internal static readonly LazySchema _ContactConfigsOffset = new(0x470887F527B5F356);
 
     public ref CUtlVector<CNmSkeletonDocument__ContactConfig_t> ContactConfigs
     {
@@ -79,7 +79,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__ContactConfig_t>>(_ContactConfigsOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondarySkeletonsOffset = new(0x470887F5782F396B);
+    internal static readonly LazySchema _SecondarySkeletonsOffset = new(0x470887F5782F396B);
 
     public ref CUtlVector<CNmSkeletonDocument__SecondarySkeleton_t> SecondarySkeletons
     {
@@ -88,7 +88,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<CNmSkeletonDocument__SecondarySkeleton_t>>(_SecondarySkeletonsOffset.Value);
         }
     }
-    private static readonly LazySchema _GameplayRelevantBonesOffset = new(0x470887F5FCB95FAF);
+    internal static readonly LazySchema _GameplayRelevantBonesOffset = new(0x470887F5FCB95FAF);
 
     public ref CUtlVector<CGlobalSymbol> GameplayRelevantBones
     {
@@ -97,7 +97,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_GameplayRelevantBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _HighLODBonesOffset = new(0x470887F5F7E60EA7);
+    internal static readonly LazySchema _HighLODBonesOffset = new(0x470887F5F7E60EA7);
 
     public ref CUtlVector<CGlobalSymbol> HighLODBones
     {
@@ -106,7 +106,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_HighLODBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMaskSetDefinitionsOffset = new(0x470887F5AFBD1C5D);
+    internal static readonly LazySchema _BoneMaskSetDefinitionsOffset = new(0x470887F5AFBD1C5D);
 
     public ref CUtlVector<NmBoneMaskSetDefinition_t> BoneMaskSetDefinitions
     {
@@ -115,7 +115,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<NmBoneMaskSetDefinition_t>>(_BoneMaskSetDefinitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatChannelSetsOffset = new(0x470887F5FE339B8D);
+    internal static readonly LazySchema _FloatChannelSetsOffset = new(0x470887F5FE339B8D);
 
     public ref CUtlVector<CNmFloatChannelSet_t> FloatChannelSets
     {
@@ -124,7 +124,7 @@ internal partial class CNmSkeletonDocumentImpl : CNmAnimDocumentImpl, CNmSkeleto
             return ref _Handle.AsRef<CUtlVector<CNmFloatChannelSet_t>>(_FloatChannelSetsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewModelNameOffset = new(0x470887F5FA4DFF2F);
+    internal static readonly LazySchema _PreviewModelNameOffset = new(0x470887F5FA4DFF2F);
 
     public string PreviewModelName
     {

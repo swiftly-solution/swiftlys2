@@ -17,7 +17,7 @@ internal partial class CNavVolumeVectorImpl : CNavVolumeImpl, CNavVolumeVector
 {
     public CNavVolumeVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HasBeenPreFilteredOffset = new(0x29D8C0A2454B59CD);
+    internal static readonly LazySchema _HasBeenPreFilteredOffset = new(0x29D8C0A2454B59CD);
 
     public ref bool HasBeenPreFiltered
     {

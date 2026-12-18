@@ -17,7 +17,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
 {
     public CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Out1Offset = new(0xB412A25905F293AA);
+    internal static readonly LazySchema _Out1Offset = new(0xB412A25905F293AA);
     private SignatureOutflow_ContinueImpl? _Out1Instance;
 
     public SignatureOutflow_Continue Out1
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
             return instance;
         }
     }
-    private static readonly LazySchema _AsyncChild1Offset = new(0xB412A2592CEBF78A);
+    internal static readonly LazySchema _AsyncChild1Offset = new(0xB412A2592CEBF78A);
     private SignatureOutflow_ContinueImpl? _AsyncChild1Instance;
 
     public SignatureOutflow_Continue AsyncChild1
@@ -41,7 +41,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
             return instance;
         }
     }
-    private static readonly LazySchema _AsyncChild2Offset = new(0xB412A2592BEBF5F7);
+    internal static readonly LazySchema _AsyncChild2Offset = new(0xB412A2592BEBF5F7);
     private SignatureOutflow_ContinueImpl? _AsyncChild2Instance;
 
     public SignatureOutflow_Continue AsyncChild2
@@ -53,7 +53,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
             return instance;
         }
     }
-    private static readonly LazySchema _YieldResume1Offset = new(0xB412A2596063DFA8);
+    internal static readonly LazySchema _YieldResume1Offset = new(0xB412A2596063DFA8);
     private SignatureOutflow_ResumeImpl? _YieldResume1Instance;
 
     public SignatureOutflow_Resume YieldResume1
@@ -65,7 +65,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_YieldingImpl : CP
             return instance;
         }
     }
-    private static readonly LazySchema _YieldResume2Offset = new(0xB412A2596363E461);
+    internal static readonly LazySchema _YieldResume2Offset = new(0xB412A2596363E461);
     private SignatureOutflow_ResumeImpl? _YieldResume2Instance;
 
     public SignatureOutflow_Resume YieldResume2

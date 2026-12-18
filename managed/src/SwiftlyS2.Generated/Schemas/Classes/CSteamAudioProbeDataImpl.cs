@@ -17,7 +17,7 @@ internal partial class CSteamAudioProbeDataImpl : SchemaClass, CSteamAudioProbeD
 {
     public CSteamAudioProbeDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProbeBatchOffset = new(0xFF7D377618576D1D);
+    internal static readonly LazySchema _ProbeBatchOffset = new(0xFF7D377618576D1D);
     private SchemaUntypedField? _ProbeBatchInstance;
 
     public SchemaUntypedField ProbeBatch

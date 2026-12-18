@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
 {
     public CAnimGraphDoc_NodeStateTransitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendDurationOffset = new(0xEC298304BC9B1228);
+    internal static readonly LazySchema _BlendDurationOffset = new(0xEC298304BC9B1228);
     private CFloatAnimValueImpl? _BlendDurationInstance;
 
     public CFloatAnimValue BlendDuration
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
             return instance;
         }
     }
-    private static readonly LazySchema _ResetOffset = new(0xEC298304F99F9AA0);
+    internal static readonly LazySchema _ResetOffset = new(0xEC298304F99F9AA0);
 
     public ref bool Reset
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
             return ref _Handle.AsRef<bool>(_ResetOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetCycleOptionOffset = new(0xEC298304A597A1E3);
+    internal static readonly LazySchema _ResetCycleOptionOffset = new(0xEC298304A597A1E3);
 
     public ref ResetCycleOption ResetCycleOption
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
             return ref _Handle.AsRef<ResetCycleOption>(_ResetCycleOptionOffset.Value);
         }
     }
-    private static readonly LazySchema _FixedCycleValueOffset = new(0xEC29830484BF5B40);
+    internal static readonly LazySchema _FixedCycleValueOffset = new(0xEC29830484BF5B40);
     private CFloatAnimValueImpl? _FixedCycleValueInstance;
 
     public CFloatAnimValue FixedCycleValue
@@ -59,7 +59,7 @@ internal partial class CAnimGraphDoc_NodeStateTransitionImpl : CAnimGraphDoc_Sta
             return instance;
         }
     }
-    private static readonly LazySchema _BlendCurveOffset = new(0xEC29830491978183);
+    internal static readonly LazySchema _BlendCurveOffset = new(0xEC29830491978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve

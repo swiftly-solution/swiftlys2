@@ -17,7 +17,7 @@ internal partial class CNmIDEventNode__CDefinitionImpl : CNmIDValueNode__CDefini
 {
     public CNmIDEventNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x6308800E63F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x6308800E63F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDEventNode__CDefinitionImpl : CNmIDValueNode__CDefini
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EventConditionRulesOffset = new(0x6308800EA904315F);
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0x6308800EA904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
@@ -38,7 +38,7 @@ internal partial class CNmIDEventNode__CDefinitionImpl : CNmIDValueNode__CDefini
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x6308800EBBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x6308800EBBE0341F);
 
     public ref CGlobalSymbol DefaultValue
     {

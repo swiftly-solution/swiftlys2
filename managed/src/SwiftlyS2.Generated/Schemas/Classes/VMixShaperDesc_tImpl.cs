@@ -17,7 +17,7 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
 {
     public VMixShaperDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShapeOffset = new(0x80E2A73621208A02);
+    internal static readonly LazySchema _ShapeOffset = new(0x80E2A73621208A02);
 
     public ref int Shape
     {
@@ -26,7 +26,7 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
             return ref _Handle.AsRef<int>(_ShapeOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbDriveOffset = new(0x80E2A7360E12679B);
+    internal static readonly LazySchema _FldbDriveOffset = new(0x80E2A7360E12679B);
 
     public ref float FldbDrive
     {
@@ -35,7 +35,7 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
             return ref _Handle.AsRef<float>(_FldbDriveOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbOutputGainOffset = new(0x80E2A73667F97C23);
+    internal static readonly LazySchema _FldbOutputGainOffset = new(0x80E2A73667F97C23);
 
     public ref float FldbOutputGain
     {
@@ -44,7 +44,7 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
             return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static readonly LazySchema _WetMixOffset = new(0x80E2A736D5453C15);
+    internal static readonly LazySchema _WetMixOffset = new(0x80E2A736D5453C15);
 
     public ref float WetMix
     {
@@ -53,7 +53,7 @@ internal partial class VMixShaperDesc_tImpl : SchemaClass, VMixShaperDesc_t
             return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static readonly LazySchema _OversampleFactorOffset = new(0x80E2A736142D0AF2);
+    internal static readonly LazySchema _OversampleFactorOffset = new(0x80E2A736142D0AF2);
 
     public ref int OversampleFactor
     {

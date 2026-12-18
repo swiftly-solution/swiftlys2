@@ -17,7 +17,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
 {
     public inv_image_data_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MapOffset = new(0x55B40874DFA2EFB1);
+    internal static readonly LazySchema _MapOffset = new(0x55B40874DFA2EFB1);
     private inv_image_map_tImpl? _MapInstance;
 
     public inv_image_map_t Map
@@ -29,7 +29,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _ItemOffset = new(0x55B408749F3833E6);
+    internal static readonly LazySchema _ItemOffset = new(0x55B408749F3833E6);
     private inv_image_item_tImpl? _ItemInstance;
 
     public inv_image_item_t Item
@@ -41,7 +41,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _CameraOffset = new(0x55B408749EBE984E);
+    internal static readonly LazySchema _CameraOffset = new(0x55B408749EBE984E);
     private inv_image_camera_tImpl? _CameraInstance;
 
     public inv_image_camera_t Camera
@@ -53,7 +53,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _LightsunOffset = new(0x55B40874E66B4EA7);
+    internal static readonly LazySchema _LightsunOffset = new(0x55B40874E66B4EA7);
     private inv_image_light_sun_tImpl? _LightsunInstance;
 
     public inv_image_light_sun_t Lightsun
@@ -65,7 +65,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _LightfillOffset = new(0x55B40874DB27FCD6);
+    internal static readonly LazySchema _LightfillOffset = new(0x55B40874DB27FCD6);
     private inv_image_light_fill_tImpl? _LightfillInstance;
 
     public inv_image_light_fill_t Lightfill
@@ -77,7 +77,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _Light0Offset = new(0x55B40874DC566ACD);
+    internal static readonly LazySchema _Light0Offset = new(0x55B40874DC566ACD);
     private inv_image_light_barn_tImpl? _Light0Instance;
 
     public inv_image_light_barn_t Light0
@@ -89,7 +89,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _Light1Offset = new(0x55B40874DB56693A);
+    internal static readonly LazySchema _Light1Offset = new(0x55B40874DB56693A);
     private inv_image_light_barn_tImpl? _Light1Instance;
 
     public inv_image_light_barn_t Light1
@@ -101,7 +101,7 @@ internal partial class inv_image_data_tImpl : SchemaClass, inv_image_data_t
             return instance;
         }
     }
-    private static readonly LazySchema _ClearcolorOffset = new(0x55B408749A1A92B5);
+    internal static readonly LazySchema _ClearcolorOffset = new(0x55B408749A1A92B5);
     private inv_image_clearcolor_tImpl? _ClearcolorInstance;
 
     public inv_image_clearcolor_t Clearcolor

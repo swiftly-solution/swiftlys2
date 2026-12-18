@@ -17,7 +17,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
 {
     public CBasePropDoorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AutoReturnDelayOffset = new(0x140EA8BE772B0615);
+    internal static readonly LazySchema _AutoReturnDelayOffset = new(0x140EA8BE772B0615);
 
     public ref float AutoReturnDelay
     {
@@ -26,7 +26,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<float>(_AutoReturnDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _DoorListOffset = new(0x140EA8BE1E34E0D7);
+    internal static readonly LazySchema _DoorListOffset = new(0x140EA8BE1E34E0D7);
 
     public ref CUtlVector<CHandle<CBasePropDoor>> DoorList
     {
@@ -35,7 +35,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CUtlVector<CHandle<CBasePropDoor>>>(_DoorListOffset.Value);
         }
     }
-    private static readonly LazySchema _HardwareTypeOffset = new(0x140EA8BEAA155C65);
+    internal static readonly LazySchema _HardwareTypeOffset = new(0x140EA8BEAA155C65);
 
     public ref int HardwareType
     {
@@ -44,7 +44,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<int>(_HardwareTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NeedsHardwareOffset = new(0x140EA8BE4748BCCE);
+    internal static readonly LazySchema _NeedsHardwareOffset = new(0x140EA8BE4748BCCE);
 
     public ref bool NeedsHardware
     {
@@ -53,7 +53,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<bool>(_NeedsHardwareOffset.Value);
         }
     }
-    private static readonly LazySchema _DoorStateOffset = new(0x140EA8BE55D06645);
+    internal static readonly LazySchema _DoorStateOffset = new(0x140EA8BE55D06645);
 
     public ref DoorState_t DoorState
     {
@@ -62,7 +62,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<DoorState_t>(_DoorStateOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedOffset = new(0x140EA8BED08E97F3);
+    internal static readonly LazySchema _LockedOffset = new(0x140EA8BED08E97F3);
 
     public ref bool Locked
     {
@@ -71,7 +71,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<bool>(_LockedOffset.Value);
         }
     }
-    private static readonly LazySchema _NoNPCsOffset = new(0x140EA8BE237405C2);
+    internal static readonly LazySchema _NoNPCsOffset = new(0x140EA8BE237405C2);
 
     public ref bool NoNPCs
     {
@@ -80,7 +80,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<bool>(_NoNPCsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedPositionOffset = new(0x140EA8BEC93C638A);
+    internal static readonly LazySchema _ClosedPositionOffset = new(0x140EA8BEC93C638A);
 
     public ref Vector ClosedPosition
     {
@@ -89,7 +89,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<Vector>(_ClosedPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedAnglesOffset = new(0x140EA8BE53D26DF1);
+    internal static readonly LazySchema _ClosedAnglesOffset = new(0x140EA8BE53D26DF1);
 
     public ref QAngle ClosedAngles
     {
@@ -98,7 +98,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<QAngle>(_ClosedAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockerOffset = new(0x140EA8BE21787A5F);
+    internal static readonly LazySchema _BlockerOffset = new(0x140EA8BE21787A5F);
 
     public ref CHandle<CBaseEntity> Blocker
     {
@@ -107,7 +107,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_BlockerOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstBlockedOffset = new(0x140EA8BEF120E737);
+    internal static readonly LazySchema _FirstBlockedOffset = new(0x140EA8BEF120E737);
 
     public ref bool FirstBlocked
     {
@@ -116,7 +116,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<bool>(_FirstBlockedOffset.Value);
         }
     }
-    private static readonly LazySchema _LsOffset = new(0x140EA8BED3B05E88);
+    internal static readonly LazySchema _LsOffset = new(0x140EA8BED3B05E88);
     private locksound_tImpl? _LsInstance;
 
     public locksound_t Ls
@@ -128,7 +128,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return instance;
         }
     }
-    private static readonly LazySchema _ForceClosedOffset = new(0x140EA8BE397D7E34);
+    internal static readonly LazySchema _ForceClosedOffset = new(0x140EA8BE397D7E34);
 
     public ref bool ForceClosed
     {
@@ -137,7 +137,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<bool>(_ForceClosedOffset.Value);
         }
     }
-    private static readonly LazySchema _LatchWorldPositionOffset = new(0x140EA8BEEBC4A818);
+    internal static readonly LazySchema _LatchWorldPositionOffset = new(0x140EA8BEEBC4A818);
 
     public ref Vector LatchWorldPosition
     {
@@ -146,7 +146,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<Vector>(_LatchWorldPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivatorOffset = new(0x140EA8BEAB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0x140EA8BEAB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
@@ -155,7 +155,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x140EA8BEC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x140EA8BEC631B7EA);
 
     public ref float Speed
     {
@@ -164,7 +164,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundMovingOffset = new(0x140EA8BE096B0232);
+    internal static readonly LazySchema _SoundMovingOffset = new(0x140EA8BE096B0232);
 
     public ref CGameSoundEventName SoundMoving
     {
@@ -173,7 +173,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOpenOffset = new(0x140EA8BE736F2FD4);
+    internal static readonly LazySchema _SoundOpenOffset = new(0x140EA8BE736F2FD4);
 
     public ref CGameSoundEventName SoundOpen
     {
@@ -182,7 +182,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundCloseOffset = new(0x140EA8BE25C06648);
+    internal static readonly LazySchema _SoundCloseOffset = new(0x140EA8BE25C06648);
 
     public ref CGameSoundEventName SoundClose
     {
@@ -191,7 +191,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundCloseOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundLockOffset = new(0x140EA8BE79ED369B);
+    internal static readonly LazySchema _SoundLockOffset = new(0x140EA8BE79ED369B);
 
     public ref CGameSoundEventName SoundLock
     {
@@ -200,7 +200,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundLockOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundUnlockOffset = new(0x140EA8BE784A9850);
+    internal static readonly LazySchema _SoundUnlockOffset = new(0x140EA8BE784A9850);
 
     public ref CGameSoundEventName SoundUnlock
     {
@@ -209,7 +209,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundUnlockOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundLatchOffset = new(0x140EA8BE1128D286);
+    internal static readonly LazySchema _SoundLatchOffset = new(0x140EA8BE1128D286);
 
     public ref CGameSoundEventName SoundLatch
     {
@@ -218,7 +218,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundLatchOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundPoundOffset = new(0x140EA8BE100E3D8E);
+    internal static readonly LazySchema _SoundPoundOffset = new(0x140EA8BE100E3D8E);
 
     public ref CGameSoundEventName SoundPound
     {
@@ -227,7 +227,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundPoundOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundJiggleOffset = new(0x140EA8BEA6C5140C);
+    internal static readonly LazySchema _SoundJiggleOffset = new(0x140EA8BEA6C5140C);
 
     public ref CGameSoundEventName SoundJiggle
     {
@@ -236,7 +236,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundJiggleOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundLockedAnimOffset = new(0x140EA8BEF4D24043);
+    internal static readonly LazySchema _SoundLockedAnimOffset = new(0x140EA8BEF4D24043);
 
     public ref CGameSoundEventName SoundLockedAnim
     {
@@ -245,7 +245,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundLockedAnimOffset.Value);
         }
     }
-    private static readonly LazySchema _NumCloseAttemptsOffset = new(0x140EA8BEEE2FAC03);
+    internal static readonly LazySchema _NumCloseAttemptsOffset = new(0x140EA8BEEE2FAC03);
 
     public ref int NumCloseAttempts
     {
@@ -254,7 +254,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<int>(_NumCloseAttemptsOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsMaterialOffset = new(0x140EA8BEF6A7286B);
+    internal static readonly LazySchema _PhysicsMaterialOffset = new(0x140EA8BEF6A7286B);
 
     public ref CUtlStringToken PhysicsMaterial
     {
@@ -263,7 +263,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CUtlStringToken>(_PhysicsMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _SlaveNameOffset = new(0x140EA8BEAA484A63);
+    internal static readonly LazySchema _SlaveNameOffset = new(0x140EA8BEAA484A63);
 
     public string SlaveName
     {
@@ -276,7 +276,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             Schema.SetString(_Handle, _SlaveNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MasterOffset = new(0x140EA8BEB8DA1B0D);
+    internal static readonly LazySchema _MasterOffset = new(0x140EA8BEB8DA1B0D);
 
     public ref CHandle<CBasePropDoor> Master
     {
@@ -285,7 +285,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CHandle<CBasePropDoor>>(_MasterOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBlockedClosingOffset = new(0x140EA8BEEC8BC45F);
+    internal static readonly LazySchema _OnBlockedClosingOffset = new(0x140EA8BEEC8BC45F);
 
     public ref CEntityIOOutput OnBlockedClosing
     {
@@ -294,7 +294,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBlockedClosingOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBlockedOpeningOffset = new(0x140EA8BEF0BA7AA8);
+    internal static readonly LazySchema _OnBlockedOpeningOffset = new(0x140EA8BEF0BA7AA8);
 
     public ref CEntityIOOutput OnBlockedOpening
     {
@@ -303,7 +303,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnBlockedOpeningOffset.Value);
         }
     }
-    private static readonly LazySchema _OnUnblockedClosingOffset = new(0x140EA8BEB150C15C);
+    internal static readonly LazySchema _OnUnblockedClosingOffset = new(0x140EA8BEB150C15C);
 
     public ref CEntityIOOutput OnUnblockedClosing
     {
@@ -312,7 +312,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUnblockedClosingOffset.Value);
         }
     }
-    private static readonly LazySchema _OnUnblockedOpeningOffset = new(0x140EA8BE1AC8E62F);
+    internal static readonly LazySchema _OnUnblockedOpeningOffset = new(0x140EA8BE1AC8E62F);
 
     public ref CEntityIOOutput OnUnblockedOpening
     {
@@ -321,7 +321,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUnblockedOpeningOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyClosedOffset = new(0x140EA8BE75470294);
+    internal static readonly LazySchema _OnFullyClosedOffset = new(0x140EA8BE75470294);
 
     public ref CEntityIOOutput OnFullyClosed
     {
@@ -330,7 +330,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyClosedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyOpenOffset = new(0x140EA8BE21733AE4);
+    internal static readonly LazySchema _OnFullyOpenOffset = new(0x140EA8BE21733AE4);
 
     public ref CEntityIOOutput OnFullyOpen
     {
@@ -339,7 +339,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCloseOffset = new(0x140EA8BEBE036874);
+    internal static readonly LazySchema _OnCloseOffset = new(0x140EA8BEBE036874);
 
     public ref CEntityIOOutput OnClose
     {
@@ -348,7 +348,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCloseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnOpenOffset = new(0x140EA8BE109A2278);
+    internal static readonly LazySchema _OnOpenOffset = new(0x140EA8BE109A2278);
 
     public ref CEntityIOOutput OnOpen
     {
@@ -357,7 +357,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLockedUseOffset = new(0x140EA8BEFD62B6A1);
+    internal static readonly LazySchema _OnLockedUseOffset = new(0x140EA8BEFD62B6A1);
 
     public ref CEntityIOOutput OnLockedUse
     {
@@ -366,7 +366,7 @@ internal partial class CBasePropDoorImpl : CDynamicPropImpl, CBasePropDoor
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLockedUseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAjarOpenOffset = new(0x140EA8BE70F36224);
+    internal static readonly LazySchema _OnAjarOpenOffset = new(0x140EA8BE70F36224);
 
     public ref CEntityIOOutput OnAjarOpen
     {

@@ -17,7 +17,7 @@ internal partial class INavPathCostImpl : SchemaClass, INavPathCost
 {
     public INavPathCostImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NavHullOffset = new(0xBB03608BCDC085E1);
+    internal static readonly LazySchema _NavHullOffset = new(0xBB03608BCDC085E1);
     private NavHull_tImpl? _NavHullInstance;
 
     public NavHull_t NavHull

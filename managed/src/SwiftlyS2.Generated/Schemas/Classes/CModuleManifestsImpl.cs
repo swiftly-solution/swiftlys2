@@ -17,7 +17,7 @@ internal partial class CModuleManifestsImpl : SchemaClass, CModuleManifests
 {
     public CModuleManifestsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ManifestsOffset = new(0x5FC7277CD523D1B5);
+    internal static readonly LazySchema _ManifestsOffset = new(0x5FC7277CD523D1B5);
 
     public ref CUtlVector<CManifestInfo> Manifests
     {

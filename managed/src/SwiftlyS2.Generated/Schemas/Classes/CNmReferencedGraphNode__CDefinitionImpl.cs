@@ -17,7 +17,7 @@ internal partial class CNmReferencedGraphNode__CDefinitionImpl : CNmPoseNode__CD
 {
     public CNmReferencedGraphNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReferencedGraphIdxOffset = new(0x44045ED427B00199);
+    internal static readonly LazySchema _ReferencedGraphIdxOffset = new(0x44045ED427B00199);
 
     public ref short ReferencedGraphIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmReferencedGraphNode__CDefinitionImpl : CNmPoseNode__CD
             return ref _Handle.AsRef<short>(_ReferencedGraphIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackNodeIdxOffset = new(0x44045ED4AFA8F89E);
+    internal static readonly LazySchema _FallbackNodeIdxOffset = new(0x44045ED4AFA8F89E);
 
     public ref short FallbackNodeIdx
     {

@@ -17,7 +17,7 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
 {
     public C_BaseModelEntity__Emphasized_PhonemeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ClassNameOffset = new(0x18A72D3D01F01439);
+    internal static readonly LazySchema _ClassNameOffset = new(0x18A72D3D01F01439);
 
     public string ClassName
     {
@@ -30,7 +30,7 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
             Schema.SetCUtlString(_Handle, _ClassNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AmountOffset = new(0x18A72D3D187D1B1B);
+    internal static readonly LazySchema _AmountOffset = new(0x18A72D3D187D1B1B);
 
     public ref float Amount
     {
@@ -39,7 +39,7 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
             return ref _Handle.AsRef<float>(_AmountOffset.Value);
         }
     }
-    private static readonly LazySchema _RequiredOffset = new(0x18A72D3D4F039780);
+    internal static readonly LazySchema _RequiredOffset = new(0x18A72D3D4F039780);
 
     public ref bool Required
     {
@@ -48,7 +48,7 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_RequiredOffset.Value);
         }
     }
-    private static readonly LazySchema _BasecheckedOffset = new(0x18A72D3D507FC301);
+    internal static readonly LazySchema _BasecheckedOffset = new(0x18A72D3D507FC301);
 
     public ref bool Basechecked
     {
@@ -57,7 +57,7 @@ internal partial class C_BaseModelEntity__Emphasized_PhonemeImpl : SchemaClass, 
             return ref _Handle.AsRef<bool>(_BasecheckedOffset.Value);
         }
     }
-    private static readonly LazySchema _ValidOffset = new(0x18A72D3D06C73851);
+    internal static readonly LazySchema _ValidOffset = new(0x18A72D3D06C73851);
 
     public ref bool Valid
     {

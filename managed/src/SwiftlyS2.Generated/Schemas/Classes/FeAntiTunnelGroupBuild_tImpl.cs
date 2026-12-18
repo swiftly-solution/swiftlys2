@@ -17,7 +17,7 @@ internal partial class FeAntiTunnelGroupBuild_tImpl : SchemaClass, FeAntiTunnelG
 {
     public FeAntiTunnelGroupBuild_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VertexMapHashOffset = new(0x8189225C06BCA0A3);
+    internal static readonly LazySchema _VertexMapHashOffset = new(0x8189225C06BCA0A3);
 
     public ref uint VertexMapHash
     {
@@ -26,7 +26,7 @@ internal partial class FeAntiTunnelGroupBuild_tImpl : SchemaClass, FeAntiTunnelG
             return ref _Handle.AsRef<uint>(_VertexMapHashOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0x8189225C0CCF1BEF);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0x8189225C0CCF1BEF);
 
     public ref uint CollisionMask
     {

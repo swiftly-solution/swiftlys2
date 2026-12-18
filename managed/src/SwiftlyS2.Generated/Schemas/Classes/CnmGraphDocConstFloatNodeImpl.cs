@@ -17,7 +17,7 @@ internal partial class CnmGraphDocConstFloatNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CnmGraphDocConstFloatNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xC058E0568DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xC058E0568DFCB984);
 
     public ref float Value
     {

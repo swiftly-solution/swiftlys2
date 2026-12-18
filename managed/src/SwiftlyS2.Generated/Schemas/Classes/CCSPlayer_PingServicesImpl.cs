@@ -17,19 +17,19 @@ internal partial class CCSPlayer_PingServicesImpl : CPlayerPawnComponentImpl, CC
 {
     public CCSPlayer_PingServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerPingTokensOffset = new(0xC78D79CA55696280);
+    internal static readonly LazySchema _PlayerPingTokensOffset = new(0xC78D79CA55696280);
     private SchemaClassFixedArray<GameTime_t>? _PlayerPingTokensInstance;
 
     public ISchemaClassFixedArray<GameTime_t> PlayerPingTokens
     {
         get
         {
-            var instance = _PlayerPingTokensInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0xC78D79CA55696280, 5, 4, 4);
+            var instance = _PlayerPingTokensInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 5, 4, 4);
             instance.DangerousSetHandle(_Handle + _PlayerPingTokensOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerPingOffset = new(0xC78D79CA464EEA6E);
+    internal static readonly LazySchema _PlayerPingOffset = new(0xC78D79CA464EEA6E);
 
     public ref CHandle<CPlayerPing> PlayerPing
     {

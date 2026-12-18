@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_DirectPlaybackNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_DirectPlaybackNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x34956BFA1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x34956BFA1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_DirectPlaybackNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _FinishEarlyOffset = new(0x34956BFAC2E75991);
+    internal static readonly LazySchema _FinishEarlyOffset = new(0x34956BFAC2E75991);
 
     public ref bool FinishEarly
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_DirectPlaybackNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_FinishEarlyOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetOnFinishOffset = new(0x34956BFAD5293C96);
+    internal static readonly LazySchema _ResetOnFinishOffset = new(0x34956BFAD5293C96);
 
     public ref bool ResetOnFinish
     {

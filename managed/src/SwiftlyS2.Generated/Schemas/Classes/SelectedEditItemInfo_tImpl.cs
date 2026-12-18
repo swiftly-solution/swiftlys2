@@ -17,7 +17,7 @@ internal partial class SelectedEditItemInfo_tImpl : SchemaClass, SelectedEditIte
 {
     public SelectedEditItemInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EditItemsOffset = new(0xDF4D8E78F11EB01B);
+    internal static readonly LazySchema _EditItemsOffset = new(0xDF4D8E78F11EB01B);
 
     public ref CUtlVector<SosEditItemInfo_t> EditItems
     {

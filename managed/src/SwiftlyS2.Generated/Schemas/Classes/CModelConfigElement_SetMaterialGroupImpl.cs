@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_SetMaterialGroupImpl : CModelConfigEl
 {
     public CModelConfigElement_SetMaterialGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialGroupNameOffset = new(0xFF9AED50C2DD3048);
+    internal static readonly LazySchema _MaterialGroupNameOffset = new(0xFF9AED50C2DD3048);
 
     public string MaterialGroupName
     {

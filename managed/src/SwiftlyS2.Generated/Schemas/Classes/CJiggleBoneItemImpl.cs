@@ -17,7 +17,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
 {
     public CJiggleBoneItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0xC5F91B6FFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0xC5F91B6FFDEE0E0C);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpringStrengthOffset = new(0xC5F91B6F595D254F);
+    internal static readonly LazySchema _SpringStrengthOffset = new(0xC5F91B6F595D254F);
 
     public ref float SpringStrength
     {
@@ -39,7 +39,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _SimRateFPSOffset = new(0xC5F91B6F910E6ECB);
+    internal static readonly LazySchema _SimRateFPSOffset = new(0xC5F91B6F910E6ECB);
 
     public ref float SimRateFPS
     {
@@ -48,7 +48,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             return ref _Handle.AsRef<float>(_SimRateFPSOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xC5F91B6FAAC624EB);
+    internal static readonly LazySchema _DampingOffset = new(0xC5F91B6FAAC624EB);
 
     public ref float Damping
     {
@@ -57,7 +57,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             return ref _Handle.AsRef<float>(_DampingOffset.Value);
         }
     }
-    private static readonly LazySchema _SimSpaceOffset = new(0xC5F91B6F86872533);
+    internal static readonly LazySchema _SimSpaceOffset = new(0xC5F91B6F86872533);
 
     public ref JiggleBoneSimSpace SimSpace
     {
@@ -66,7 +66,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             return ref _Handle.AsRef<JiggleBoneSimSpace>(_SimSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsMaxLSOffset = new(0xC5F91B6FABADA913);
+    internal static readonly LazySchema _BoundsMaxLSOffset = new(0xC5F91B6FABADA913);
 
     public ref Vector BoundsMaxLS
     {
@@ -75,7 +75,7 @@ internal partial class CJiggleBoneItemImpl : SchemaClass, CJiggleBoneItem
             return ref _Handle.AsRef<Vector>(_BoundsMaxLSOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsMinLSOffset = new(0xC5F91B6FFF607855);
+    internal static readonly LazySchema _BoundsMinLSOffset = new(0xC5F91B6FFF607855);
 
     public ref Vector BoundsMinLS
     {

@@ -17,7 +17,7 @@ internal partial class StanceInfo_tImpl : SchemaClass, StanceInfo_t
 {
     public StanceInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x5DBAB98EBD6A6C9E);
+    internal static readonly LazySchema _PositionOffset = new(0x5DBAB98EBD6A6C9E);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class StanceInfo_tImpl : SchemaClass, StanceInfo_t
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOffset = new(0x5DBAB98E28D81988);
+    internal static readonly LazySchema _DirectionOffset = new(0x5DBAB98E28D81988);
 
     public ref float Direction
     {

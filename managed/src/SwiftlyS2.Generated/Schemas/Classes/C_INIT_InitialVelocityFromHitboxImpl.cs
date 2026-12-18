@@ -17,7 +17,7 @@ internal partial class C_INIT_InitialVelocityFromHitboxImpl : CParticleFunctionI
 {
     public C_INIT_InitialVelocityFromHitboxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VelocityMinOffset = new(0x48F25F17FDB3D7E4);
+    internal static readonly LazySchema _VelocityMinOffset = new(0x48F25F17FDB3D7E4);
 
     public ref float VelocityMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitialVelocityFromHitboxImpl : CParticleFunctionI
             return ref _Handle.AsRef<float>(_VelocityMinOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityMaxOffset = new(0x48F25F170BC775A6);
+    internal static readonly LazySchema _VelocityMaxOffset = new(0x48F25F170BC775A6);
 
     public ref float VelocityMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_InitialVelocityFromHitboxImpl : CParticleFunctionI
             return ref _Handle.AsRef<float>(_VelocityMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x48F25F173F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x48F25F173F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_InitialVelocityFromHitboxImpl : CParticleFunctionI
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x48F25F176A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x48F25F176A21BB0E);
 
     public string HitboxSetName
     {
@@ -57,7 +57,7 @@ internal partial class C_INIT_InitialVelocityFromHitboxImpl : CParticleFunctionI
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0x48F25F1710D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0x48F25F1710D1938B);
 
     public ref bool UseBones
     {

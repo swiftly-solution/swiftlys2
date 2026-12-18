@@ -17,7 +17,7 @@ internal partial class CFeNamedJiggleBoneImpl : SchemaClass, CFeNamedJiggleBone
 {
     public CFeNamedJiggleBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrParentBoneOffset = new(0x51055B3A22DD827E);
+    internal static readonly LazySchema _StrParentBoneOffset = new(0x51055B3A22DD827E);
 
     public string StrParentBone
     {
@@ -30,7 +30,7 @@ internal partial class CFeNamedJiggleBoneImpl : SchemaClass, CFeNamedJiggleBone
             Schema.SetCUtlString(_Handle, _StrParentBoneOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TransformOffset = new(0x51055B3A3A9A393B);
+    internal static readonly LazySchema _TransformOffset = new(0x51055B3A3A9A393B);
 
     public ref CTransform Transform
     {
@@ -39,7 +39,7 @@ internal partial class CFeNamedJiggleBoneImpl : SchemaClass, CFeNamedJiggleBone
             return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static readonly LazySchema _JiggleParentOffset = new(0x51055B3A8AABF3B9);
+    internal static readonly LazySchema _JiggleParentOffset = new(0x51055B3A8AABF3B9);
 
     public ref uint JiggleParent
     {
@@ -48,7 +48,7 @@ internal partial class CFeNamedJiggleBoneImpl : SchemaClass, CFeNamedJiggleBone
             return ref _Handle.AsRef<uint>(_JiggleParentOffset.Value);
         }
     }
-    private static readonly LazySchema _JiggleBoneOffset = new(0x51055B3A6038C557);
+    internal static readonly LazySchema _JiggleBoneOffset = new(0x51055B3A6038C557);
     private CFeJiggleBoneImpl? _JiggleBoneInstance;
 
     public CFeJiggleBone JiggleBone

@@ -17,7 +17,7 @@ internal partial class CLocalExposureLayerImpl : CColorCorrectionLayerImpl, CLoc
 {
     public CLocalExposureLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0xF97F5FE1640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0xF97F5FE1640EA8F3);
     private PostProcessingLocalExposureParameters_tImpl? _ParamsInstance;
 
     public PostProcessingLocalExposureParameters_t Params

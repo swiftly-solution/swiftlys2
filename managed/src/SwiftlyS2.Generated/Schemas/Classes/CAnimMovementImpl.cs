@@ -17,7 +17,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
 {
     public CAnimMovementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndframeOffset = new(0xF78C2AA2BD8E2D9B);
+    internal static readonly LazySchema _EndframeOffset = new(0xF78C2AA2BD8E2D9B);
 
     public ref int Endframe
     {
@@ -26,7 +26,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<int>(_EndframeOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionflagsOffset = new(0xF78C2AA22261973E);
+    internal static readonly LazySchema _MotionflagsOffset = new(0xF78C2AA22261973E);
 
     public ref int Motionflags
     {
@@ -35,7 +35,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<int>(_MotionflagsOffset.Value);
         }
     }
-    private static readonly LazySchema _V0Offset = new(0xF78C2AA2954A47FB);
+    internal static readonly LazySchema _V0Offset = new(0xF78C2AA2954A47FB);
 
     public ref float V0
     {
@@ -44,7 +44,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<float>(_V0Offset.Value);
         }
     }
-    private static readonly LazySchema _V1Offset = new(0xF78C2AA2944A4668);
+    internal static readonly LazySchema _V1Offset = new(0xF78C2AA2944A4668);
 
     public ref float V1
     {
@@ -53,7 +53,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<float>(_V1Offset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xF78C2AA2AD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xF78C2AA2AD544418);
 
     public ref float Angle
     {
@@ -62,7 +62,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _VectorOffset = new(0xF78C2AA28F89E802);
+    internal static readonly LazySchema _VectorOffset = new(0xF78C2AA28F89E802);
 
     public ref Vector Vector
     {
@@ -71,7 +71,7 @@ internal partial class CAnimMovementImpl : SchemaClass, CAnimMovement
             return ref _Handle.AsRef<Vector>(_VectorOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xF78C2AA2934F4E0A);
+    internal static readonly LazySchema _PositionOffset = new(0xF78C2AA2934F4E0A);
 
     public ref Vector Position
     {

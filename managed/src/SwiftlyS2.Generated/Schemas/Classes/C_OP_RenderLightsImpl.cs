@@ -17,7 +17,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
 {
     public C_OP_RenderLightsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimationRateOffset = new(0x534FF0BC607083AD);
+    internal static readonly LazySchema _AnimationRateOffset = new(0x534FF0BC607083AD);
 
     public ref float AnimationRate
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<float>(_AnimationRateOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationTypeOffset = new(0x534FF0BCB93FDFD1);
+    internal static readonly LazySchema _AnimationTypeOffset = new(0x534FF0BCB93FDFD1);
 
     public ref AnimationType_t AnimationType
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<AnimationType_t>(_AnimationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimateInFPSOffset = new(0x534FF0BC7C271B16);
+    internal static readonly LazySchema _AnimateInFPSOffset = new(0x534FF0BC7C271B16);
 
     public ref bool AnimateInFPS
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<bool>(_AnimateInFPSOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSizeOffset = new(0x534FF0BCBDC3B198);
+    internal static readonly LazySchema _MinSizeOffset = new(0x534FF0BCBDC3B198);
 
     public ref float MinSize
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<float>(_MinSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSizeOffset = new(0x534FF0BC8CA4E6BE);
+    internal static readonly LazySchema _MaxSizeOffset = new(0x534FF0BC8CA4E6BE);
 
     public ref float MaxSize
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<float>(_MaxSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeSizeOffset = new(0x534FF0BCBA251D92);
+    internal static readonly LazySchema _StartFadeSizeOffset = new(0x534FF0BCBA251D92);
 
     public ref float StartFadeSize
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RenderLightsImpl : C_OP_RenderPointsImpl, C_OP_Rende
             return ref _Handle.AsRef<float>(_StartFadeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeSizeOffset = new(0x534FF0BC2D3FD423);
+    internal static readonly LazySchema _EndFadeSizeOffset = new(0x534FF0BC2D3FD423);
 
     public ref float EndFadeSize
     {

@@ -17,7 +17,7 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
 {
     public CSosGroupActionLimitSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxCountOffset = new(0xE06D795E64BED864);
+    internal static readonly LazySchema _MaxCountOffset = new(0xE06D795E64BED864);
 
     public ref int MaxCount
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
             return ref _Handle.AsRef<int>(_MaxCountOffset.Value);
         }
     }
-    private static readonly LazySchema _StopTypeOffset = new(0xE06D795E13397259);
+    internal static readonly LazySchema _StopTypeOffset = new(0xE06D795E13397259);
 
     public ref SosActionStopType_t StopType
     {
@@ -35,7 +35,7 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
             return ref _Handle.AsRef<SosActionStopType_t>(_StopTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SortTypeOffset = new(0xE06D795E2E0E44B5);
+    internal static readonly LazySchema _SortTypeOffset = new(0xE06D795E2E0E44B5);
 
     public ref SosActionLimitSortType_t SortType
     {
@@ -44,7 +44,7 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
             return ref _Handle.AsRef<SosActionLimitSortType_t>(_SortTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StopImmediateOffset = new(0xE06D795E358D6B9A);
+    internal static readonly LazySchema _StopImmediateOffset = new(0xE06D795E358D6B9A);
 
     public ref bool StopImmediate
     {
@@ -53,7 +53,7 @@ internal partial class CSosGroupActionLimitSchemaImpl : CSosGroupActionSchemaImp
             return ref _Handle.AsRef<bool>(_StopImmediateOffset.Value);
         }
     }
-    private static readonly LazySchema _CountStoppedOffset = new(0xE06D795EF40B23D5);
+    internal static readonly LazySchema _CountStoppedOffset = new(0xE06D795EF40B23D5);
 
     public ref bool CountStopped
     {

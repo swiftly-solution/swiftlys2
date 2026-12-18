@@ -17,7 +17,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
 {
     public CCycleControlClipUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagsOffset = new(0x57FEB5AAB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x57FEB5AAB46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
@@ -26,7 +26,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
             return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x57FEB5AAE0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x57FEB5AAE0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -38,7 +38,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x57FEB5AA3D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0x57FEB5AA3D9FF5AD);
 
     public ref float Duration
     {
@@ -47,7 +47,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueSourceOffset = new(0x57FEB5AAD4D5B6B7);
+    internal static readonly LazySchema _ValueSourceOffset = new(0x57FEB5AAD4D5B6B7);
 
     public ref AnimValueSource ValueSource
     {
@@ -56,7 +56,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
             return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0x57FEB5AA61990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0x57FEB5AA61990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -68,7 +68,7 @@ internal partial class CCycleControlClipUpdateNodeImpl : CLeafUpdateNodeImpl, CC
             return instance;
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x57FEB5AAEED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x57FEB5AAEED48004);
 
     public ref bool LockWhenWaning
     {

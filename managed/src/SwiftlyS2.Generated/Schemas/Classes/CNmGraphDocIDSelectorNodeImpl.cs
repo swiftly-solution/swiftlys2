@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDSelectorNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocIDSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionsOffset = new(0xC9BF5A49DC407EC5);
+    internal static readonly LazySchema _OptionsOffset = new(0xC9BF5A49DC407EC5);
 
     public ref CUtlVector<CGlobalSymbol> Options
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDSelectorNodeImpl : CNmGraphDocFlowNodeImpl, 
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_OptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultIDOffset = new(0xC9BF5A49DDCFE883);
+    internal static readonly LazySchema _DefaultIDOffset = new(0xC9BF5A49DDCFE883);
 
     public ref CGlobalSymbol DefaultID
     {

@@ -17,7 +17,7 @@ internal partial class CRulePointEntityImpl : CRuleEntityImpl, CRulePointEntity
 {
     public CRulePointEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScoreOffset = new(0x9E2258396C814615);
+    internal static readonly LazySchema _ScoreOffset = new(0x9E2258396C814615);
 
     public ref int Score
     {

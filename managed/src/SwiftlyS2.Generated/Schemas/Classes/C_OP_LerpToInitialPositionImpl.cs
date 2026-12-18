@@ -17,7 +17,7 @@ internal partial class C_OP_LerpToInitialPositionImpl : CParticleFunctionOperato
 {
     public C_OP_LerpToInitialPositionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x56175BC3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x56175BC3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LerpToInitialPositionImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x56175BCCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x56175BCCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -38,7 +38,7 @@ internal partial class C_OP_LerpToInitialPositionImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _CacheFieldOffset = new(0x56175BCB3696EEB);
+    internal static readonly LazySchema _CacheFieldOffset = new(0x56175BCB3696EEB);
     private ParticleAttributeIndex_tImpl? _CacheFieldInstance;
 
     public ParticleAttributeIndex_t CacheField
@@ -50,7 +50,7 @@ internal partial class C_OP_LerpToInitialPositionImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x56175BCB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x56175BCB731A42F);
     private CParticleCollectionFloatInputImpl? _ScaleInstance;
 
     public CParticleCollectionFloatInput Scale
@@ -62,7 +62,7 @@ internal partial class C_OP_LerpToInitialPositionImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _Scale1Offset = new(0x56175BC5F596B51);
+    internal static readonly LazySchema _Scale1Offset = new(0x56175BC5F596B51);
     private CParticleCollectionVecInputImpl? _Scale1Instance;
 
     public CParticleCollectionVecInput Scale1

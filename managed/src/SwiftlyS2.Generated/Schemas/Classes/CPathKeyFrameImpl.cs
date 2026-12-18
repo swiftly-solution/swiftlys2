@@ -17,7 +17,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
 {
     public CPathKeyFrameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginOffset = new(0x34025185482052CF);
+    internal static readonly LazySchema _OriginOffset = new(0x34025185482052CF);
 
     public ref Vector Origin
     {
@@ -26,7 +26,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _AnglesOffset = new(0x34025185B5486CF1);
+    internal static readonly LazySchema _AnglesOffset = new(0x34025185B5486CF1);
 
     public ref QAngle Angles
     {
@@ -35,7 +35,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0x34025185CE339C27);
+    internal static readonly LazySchema _AngleOffset = new(0x34025185CE339C27);
 
     public ref Quaternion Angle
     {
@@ -44,7 +44,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<Quaternion>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _NextKeyOffset = new(0x340251858326E814);
+    internal static readonly LazySchema _NextKeyOffset = new(0x340251858326E814);
 
     public string NextKey
     {
@@ -57,7 +57,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             Schema.SetString(_Handle, _NextKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NextTimeOffset = new(0x340251854F129C67);
+    internal static readonly LazySchema _NextTimeOffset = new(0x340251854F129C67);
 
     public ref float NextTime
     {
@@ -66,7 +66,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<float>(_NextTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _NextKey1Offset = new(0x3402518585EE45D5);
+    internal static readonly LazySchema _NextKey1Offset = new(0x3402518585EE45D5);
 
     public ref CHandle<CPathKeyFrame> NextKey1
     {
@@ -75,7 +75,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<CHandle<CPathKeyFrame>>(_NextKey1Offset.Value);
         }
     }
-    private static readonly LazySchema _PrevKeyOffset = new(0x34025185B9327481);
+    internal static readonly LazySchema _PrevKeyOffset = new(0x34025185B9327481);
 
     public ref CHandle<CPathKeyFrame> PrevKey
     {
@@ -84,7 +84,7 @@ internal partial class CPathKeyFrameImpl : CLogicalEntityImpl, CPathKeyFrame
             return ref _Handle.AsRef<CHandle<CPathKeyFrame>>(_PrevKeyOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveSpeedOffset = new(0x3402518566D18279);
+    internal static readonly LazySchema _MoveSpeedOffset = new(0x3402518566D18279);
 
     public ref float MoveSpeed
     {

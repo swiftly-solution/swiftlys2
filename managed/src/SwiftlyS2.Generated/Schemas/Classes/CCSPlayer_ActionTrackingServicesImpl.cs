@@ -17,7 +17,7 @@ internal partial class CCSPlayer_ActionTrackingServicesImpl : CPlayerPawnCompone
 {
     public CCSPlayer_ActionTrackingServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastWeaponBeforeC4AutoSwitchOffset = new(0xC890019D6687BAC0);
+    internal static readonly LazySchema _LastWeaponBeforeC4AutoSwitchOffset = new(0xC890019D6687BAC0);
 
     public ref CHandle<CBasePlayerWeapon> LastWeaponBeforeC4AutoSwitch
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayer_ActionTrackingServicesImpl : CPlayerPawnCompone
             return ref _Handle.AsRef<CHandle<CBasePlayerWeapon>>(_LastWeaponBeforeC4AutoSwitchOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRescuingOffset = new(0xC890019D225BDB2F);
+    internal static readonly LazySchema _IsRescuingOffset = new(0xC890019D225BDB2F);
 
     public ref bool IsRescuing
     {
@@ -35,7 +35,7 @@ internal partial class CCSPlayer_ActionTrackingServicesImpl : CPlayerPawnCompone
             return ref _Handle.AsRef<bool>(_IsRescuingOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponPurchasesThisMatchOffset = new(0xC890019D43F68EE0);
+    internal static readonly LazySchema _WeaponPurchasesThisMatchOffset = new(0xC890019D43F68EE0);
     private WeaponPurchaseTracker_tImpl? _WeaponPurchasesThisMatchInstance;
 
     public WeaponPurchaseTracker_t WeaponPurchasesThisMatch
@@ -47,7 +47,7 @@ internal partial class CCSPlayer_ActionTrackingServicesImpl : CPlayerPawnCompone
             return instance;
         }
     }
-    private static readonly LazySchema _WeaponPurchasesThisRoundOffset = new(0xC890019D7C64F835);
+    internal static readonly LazySchema _WeaponPurchasesThisRoundOffset = new(0xC890019D7C64F835);
     private WeaponPurchaseTracker_tImpl? _WeaponPurchasesThisRoundInstance;
 
     public WeaponPurchaseTracker_t WeaponPurchasesThisRound
@@ -59,7 +59,7 @@ internal partial class CCSPlayer_ActionTrackingServicesImpl : CPlayerPawnCompone
             return instance;
         }
     }
-    private static readonly LazySchema _WeaponCarryOverIntoThisRoundOffset = new(0xC890019D18B5B34C);
+    internal static readonly LazySchema _WeaponCarryOverIntoThisRoundOffset = new(0xC890019D18B5B34C);
     private WeaponPurchaseTracker_tImpl? _WeaponCarryOverIntoThisRoundInstance;
 
     public WeaponPurchaseTracker_t WeaponCarryOverIntoThisRound

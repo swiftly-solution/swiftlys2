@@ -17,7 +17,7 @@ internal partial class SceneViewId_tImpl : SchemaClass, SceneViewId_t
 {
     public SceneViewId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewIdOffset = new(0x66190338AE3CB1A1);
+    internal static readonly LazySchema _ViewIdOffset = new(0x66190338AE3CB1A1);
 
     public ref ulong ViewId
     {
@@ -26,7 +26,7 @@ internal partial class SceneViewId_tImpl : SchemaClass, SceneViewId_t
             return ref _Handle.AsRef<ulong>(_ViewIdOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameCountOffset = new(0x661903381DBCD049);
+    internal static readonly LazySchema _FrameCountOffset = new(0x661903381DBCD049);
 
     public ref ulong FrameCount
     {

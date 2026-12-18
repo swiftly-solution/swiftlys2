@@ -17,7 +17,7 @@ internal partial class CJiggleBoneUpdateNodeImpl : CUnaryUpdateNodeImpl, CJiggle
 {
     public CJiggleBoneUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedDataOffset = new(0x6CA954296960AF8C);
+    internal static readonly LazySchema _OpFixedDataOffset = new(0x6CA954296960AF8C);
     private JiggleBoneSettingsList_tImpl? _OpFixedDataInstance;
 
     public JiggleBoneSettingsList_t OpFixedData

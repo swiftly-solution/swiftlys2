@@ -17,7 +17,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
 {
     public C_BasePlayerPawnImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeaponServicesOffset = new(0x4AB1B57951B23A93);
+    internal static readonly LazySchema _WeaponServicesOffset = new(0x4AB1B57951B23A93);
     private CPlayer_WeaponServicesImpl? _WeaponServicesInstance;
 
     public CPlayer_WeaponServices? WeaponServices
@@ -31,7 +31,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ItemServicesOffset = new(0x4AB1B579AABBB9B8);
+    internal static readonly LazySchema _ItemServicesOffset = new(0x4AB1B579AABBB9B8);
     private CPlayer_ItemServicesImpl? _ItemServicesInstance;
 
     public CPlayer_ItemServices? ItemServices
@@ -45,7 +45,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _AutoaimServicesOffset = new(0x4AB1B57913209115);
+    internal static readonly LazySchema _AutoaimServicesOffset = new(0x4AB1B57913209115);
     private CPlayer_AutoaimServicesImpl? _AutoaimServicesInstance;
 
     public CPlayer_AutoaimServices? AutoaimServices
@@ -59,7 +59,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ObserverServicesOffset = new(0x4AB1B5794ED1A579);
+    internal static readonly LazySchema _ObserverServicesOffset = new(0x4AB1B5794ED1A579);
     private CPlayer_ObserverServicesImpl? _ObserverServicesInstance;
 
     public CPlayer_ObserverServices? ObserverServices
@@ -73,7 +73,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _WaterServicesOffset = new(0x4AB1B579A5653452);
+    internal static readonly LazySchema _WaterServicesOffset = new(0x4AB1B579A5653452);
     private CPlayer_WaterServicesImpl? _WaterServicesInstance;
 
     public CPlayer_WaterServices? WaterServices
@@ -87,7 +87,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _UseServicesOffset = new(0x4AB1B579A87C910A);
+    internal static readonly LazySchema _UseServicesOffset = new(0x4AB1B579A87C910A);
     private CPlayer_UseServicesImpl? _UseServicesInstance;
 
     public CPlayer_UseServices? UseServices
@@ -101,7 +101,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _FlashlightServicesOffset = new(0x4AB1B5796CF76641);
+    internal static readonly LazySchema _FlashlightServicesOffset = new(0x4AB1B5796CF76641);
     private CPlayer_FlashlightServicesImpl? _FlashlightServicesInstance;
 
     public CPlayer_FlashlightServices? FlashlightServices
@@ -115,7 +115,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _CameraServicesOffset = new(0x4AB1B5793B7DFD20);
+    internal static readonly LazySchema _CameraServicesOffset = new(0x4AB1B5793B7DFD20);
     private CPlayer_CameraServicesImpl? _CameraServicesInstance;
 
     public CPlayer_CameraServices? CameraServices
@@ -129,7 +129,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _MovementServicesOffset = new(0x4AB1B579CF73E28A);
+    internal static readonly LazySchema _MovementServicesOffset = new(0x4AB1B579CF73E28A);
     private CPlayer_MovementServicesImpl? _MovementServicesInstance;
 
     public CPlayer_MovementServices? MovementServices
@@ -143,7 +143,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ServerViewAngleChangesOffset = new(0x4AB1B5799182F3B7);
+    internal static readonly LazySchema _ServerViewAngleChangesOffset = new(0x4AB1B5799182F3B7);
     private SchemaUntypedField? _ServerViewAngleChangesInstance;
 
     public SchemaUntypedField ServerViewAngleChanges
@@ -155,7 +155,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _V_angleOffset = new(0x4AB1B57913C45A71);
+    internal static readonly LazySchema _V_angleOffset = new(0x4AB1B57913C45A71);
 
     public ref QAngle V_angle
     {
@@ -164,7 +164,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<QAngle>(_V_angleOffset.Value);
         }
     }
-    private static readonly LazySchema _V_anglePreviousOffset = new(0x4AB1B57906B54DD4);
+    internal static readonly LazySchema _V_anglePreviousOffset = new(0x4AB1B57906B54DD4);
 
     public ref QAngle V_anglePrevious
     {
@@ -173,7 +173,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<QAngle>(_V_anglePreviousOffset.Value);
         }
     }
-    private static readonly LazySchema _HideHUDOffset = new(0x4AB1B5790627E4A5);
+    internal static readonly LazySchema _HideHUDOffset = new(0x4AB1B5790627E4A5);
 
     public ref uint HideHUD
     {
@@ -182,7 +182,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<uint>(_HideHUDOffset.Value);
         }
     }
-    private static readonly LazySchema _Skybox3dOffset = new(0x4AB1B57951DA4DBC);
+    internal static readonly LazySchema _Skybox3dOffset = new(0x4AB1B57951DA4DBC);
     private sky3dparams_tImpl? _Skybox3dInstance;
 
     public sky3dparams_t Skybox3d
@@ -194,7 +194,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _DeathTimeOffset = new(0x4AB1B57907F7A70A);
+    internal static readonly LazySchema _DeathTimeOffset = new(0x4AB1B57907F7A70A);
     private GameTime_tImpl? _DeathTimeInstance;
 
     public GameTime_t DeathTime
@@ -206,7 +206,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _PredictionErrorOffset = new(0x4AB1B57905B093B2);
+    internal static readonly LazySchema _PredictionErrorOffset = new(0x4AB1B57905B093B2);
 
     public ref Vector PredictionError
     {
@@ -215,7 +215,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<Vector>(_PredictionErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictionErrorTimeOffset = new(0x4AB1B579DC02D8B1);
+    internal static readonly LazySchema _PredictionErrorTimeOffset = new(0x4AB1B579DC02D8B1);
     private GameTime_tImpl? _PredictionErrorTimeInstance;
 
     public GameTime_t PredictionErrorTime
@@ -227,7 +227,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _LastCameraSetupLocalOriginOffset = new(0x4AB1B579435B32A8);
+    internal static readonly LazySchema _LastCameraSetupLocalOriginOffset = new(0x4AB1B579435B32A8);
 
     public ref Vector LastCameraSetupLocalOrigin
     {
@@ -236,7 +236,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<Vector>(_LastCameraSetupLocalOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _LastCameraSetupTimeOffset = new(0x4AB1B579E26A419C);
+    internal static readonly LazySchema _LastCameraSetupTimeOffset = new(0x4AB1B579E26A419C);
     private GameTime_tImpl? _LastCameraSetupTimeInstance;
 
     public GameTime_t LastCameraSetupTime
@@ -248,7 +248,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return instance;
         }
     }
-    private static readonly LazySchema _FOVSensitivityAdjustOffset = new(0x4AB1B579741B343E);
+    internal static readonly LazySchema _FOVSensitivityAdjustOffset = new(0x4AB1B579741B343E);
 
     public ref float FOVSensitivityAdjust
     {
@@ -257,7 +257,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<float>(_FOVSensitivityAdjustOffset.Value);
         }
     }
-    private static readonly LazySchema _MouseSensitivityOffset = new(0x4AB1B57902102571);
+    internal static readonly LazySchema _MouseSensitivityOffset = new(0x4AB1B57902102571);
 
     public ref float MouseSensitivity
     {
@@ -266,7 +266,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<float>(_MouseSensitivityOffset.Value);
         }
     }
-    private static readonly LazySchema _OldOriginOffset = new(0x4AB1B5798F45E13C);
+    internal static readonly LazySchema _OldOriginOffset = new(0x4AB1B5798F45E13C);
 
     public ref Vector OldOrigin
     {
@@ -275,7 +275,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<Vector>(_OldOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _OldSimulationTimeOffset = new(0x4AB1B579A8DC421E);
+    internal static readonly LazySchema _OldSimulationTimeOffset = new(0x4AB1B579A8DC421E);
 
     public ref float OldSimulationTime
     {
@@ -284,7 +284,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<float>(_OldSimulationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastExecutedCommandNumberOffset = new(0x4AB1B5795AFE40D8);
+    internal static readonly LazySchema _LastExecutedCommandNumberOffset = new(0x4AB1B5795AFE40D8);
 
     public ref int LastExecutedCommandNumber
     {
@@ -293,7 +293,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<int>(_LastExecutedCommandNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LastExecutedCommandTickOffset = new(0x4AB1B5798A80B5FC);
+    internal static readonly LazySchema _LastExecutedCommandTickOffset = new(0x4AB1B5798A80B5FC);
 
     public ref int LastExecutedCommandTick
     {
@@ -302,7 +302,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<int>(_LastExecutedCommandTickOffset.Value);
         }
     }
-    private static readonly LazySchema _ControllerOffset = new(0x4AB1B57929882A6B);
+    internal static readonly LazySchema _ControllerOffset = new(0x4AB1B57929882A6B);
 
     public ref CHandle<CBasePlayerController> Controller
     {
@@ -311,7 +311,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<CHandle<CBasePlayerController>>(_ControllerOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultControllerOffset = new(0x4AB1B579A623A4A8);
+    internal static readonly LazySchema _DefaultControllerOffset = new(0x4AB1B579A623A4A8);
 
     public ref CHandle<CBasePlayerController> DefaultController
     {
@@ -320,7 +320,7 @@ internal partial class C_BasePlayerPawnImpl : C_BaseCombatCharacterImpl, C_BaseP
             return ref _Handle.AsRef<CHandle<CBasePlayerController>>(_DefaultControllerOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSwappingToPredictableControllerOffset = new(0x4AB1B5795CF209CC);
+    internal static readonly LazySchema _IsSwappingToPredictableControllerOffset = new(0x4AB1B5795CF209CC);
 
     public ref bool IsSwappingToPredictableController
     {

@@ -17,19 +17,19 @@ internal partial class FeKelagerBend2_tImpl : SchemaClass, FeKelagerBend2_t
 {
     public FeKelagerBend2_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightOffset = new(0x702E10E1CFFC66CB);
+    internal static readonly LazySchema _WeightOffset = new(0x702E10E1CFFC66CB);
     private SchemaFixedArray<float>? _WeightInstance;
 
     public ISchemaFixedArray<float> Weight
     {
         get
         {
-            var instance = _WeightInstance ??= new SchemaFixedArray<float>(0, 0x702E10E1CFFC66CB, 3, 4, 4);
+            var instance = _WeightInstance ??= new SchemaFixedArray<float>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _WeightOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _Height0Offset = new(0x702E10E1AA7896A0);
+    internal static readonly LazySchema _Height0Offset = new(0x702E10E1AA7896A0);
 
     public ref float Height0
     {
@@ -38,19 +38,19 @@ internal partial class FeKelagerBend2_tImpl : SchemaClass, FeKelagerBend2_t
             return ref _Handle.AsRef<float>(_Height0Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x702E10E1CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x702E10E1CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x702E10E1CD6694B9, 3, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 3, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ReservedOffset = new(0x702E10E1156749A1);
+    internal static readonly LazySchema _ReservedOffset = new(0x702E10E1156749A1);
 
     public ref ushort Reserved
     {

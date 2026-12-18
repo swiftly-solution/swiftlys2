@@ -17,7 +17,7 @@ internal partial class C_INIT_SequenceFromCPImpl : CParticleFunctionInitializerI
 {
     public C_INIT_SequenceFromCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KillUnusedOffset = new(0xC62FB07C81506527);
+    internal static readonly LazySchema _KillUnusedOffset = new(0xC62FB07C81506527);
 
     public ref bool KillUnused
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_SequenceFromCPImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_KillUnusedOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0xC62FB07CBBCB728B);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xC62FB07CBBCB728B);
 
     public ref bool RadiusScale
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_SequenceFromCPImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<bool>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset = new(0xC62FB07CEB661472);
+    internal static readonly LazySchema _CPOffset = new(0xC62FB07CEB661472);
 
     public ref int CP
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_SequenceFromCPImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xC62FB07CBD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xC62FB07CBD25CC2A);
 
     public ref Vector Offset
     {

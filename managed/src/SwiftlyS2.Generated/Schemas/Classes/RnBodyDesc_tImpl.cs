@@ -17,7 +17,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
 {
     public RnBodyDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DebugNameOffset = new(0xB8BC96379D265F86);
+    internal static readonly LazySchema _DebugNameOffset = new(0xB8BC96379D265F86);
 
     public string DebugName
     {
@@ -30,7 +30,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             Schema.SetCUtlString(_Handle, _DebugNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xB8BC9637BD6A6C9E);
+    internal static readonly LazySchema _PositionOffset = new(0xB8BC9637BD6A6C9E);
 
     public ref Vector Position
     {
@@ -39,7 +39,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationOffset = new(0xB8BC9637B94C5DF6);
+    internal static readonly LazySchema _OrientationOffset = new(0xB8BC9637B94C5DF6);
 
     public ref QuaternionStorage Orientation
     {
@@ -48,7 +48,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<QuaternionStorage>(_OrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearVelocityOffset = new(0xB8BC963756422B27);
+    internal static readonly LazySchema _LinearVelocityOffset = new(0xB8BC963756422B27);
 
     public ref Vector LinearVelocity
     {
@@ -57,7 +57,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_LinearVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularVelocityOffset = new(0xB8BC96378ACE7A12);
+    internal static readonly LazySchema _AngularVelocityOffset = new(0xB8BC96378ACE7A12);
 
     public ref Vector AngularVelocity
     {
@@ -66,7 +66,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_AngularVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalMassCenterOffset = new(0xB8BC9637AFDB4EDD);
+    internal static readonly LazySchema _LocalMassCenterOffset = new(0xB8BC9637AFDB4EDD);
 
     public ref Vector LocalMassCenter
     {
@@ -75,19 +75,19 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_LocalMassCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalInertiaInvOffset = new(0xB8BC9637AF2EEFAD);
+    internal static readonly LazySchema _LocalInertiaInvOffset = new(0xB8BC9637AF2EEFAD);
     private SchemaFixedArray<Vector>? _LocalInertiaInvInstance;
 
     public ISchemaFixedArray<Vector> LocalInertiaInv
     {
         get
         {
-            var instance = _LocalInertiaInvInstance ??= new SchemaFixedArray<Vector>(0, 0xB8BC9637AF2EEFAD, 3, 12, 4);
+            var instance = _LocalInertiaInvInstance ??= new SchemaFixedArray<Vector>(0, 3, 12, 4);
             instance.DangerousSetHandle(_Handle + _LocalInertiaInvOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MassInvOffset = new(0xB8BC96376218E3D2);
+    internal static readonly LazySchema _MassInvOffset = new(0xB8BC96376218E3D2);
 
     public ref float MassInv
     {
@@ -96,7 +96,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_MassInvOffset.Value);
         }
     }
-    private static readonly LazySchema _GameMassOffset = new(0xB8BC96373EB130F1);
+    internal static readonly LazySchema _GameMassOffset = new(0xB8BC96373EB130F1);
 
     public ref float GameMass
     {
@@ -105,7 +105,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_GameMassOffset.Value);
         }
     }
-    private static readonly LazySchema _MassScaleInvOffset = new(0xB8BC9637F3E9CDBA);
+    internal static readonly LazySchema _MassScaleInvOffset = new(0xB8BC9637F3E9CDBA);
 
     public ref float MassScaleInv
     {
@@ -114,7 +114,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_MassScaleInvOffset.Value);
         }
     }
-    private static readonly LazySchema _InertiaScaleInvOffset = new(0xB8BC963772594E66);
+    internal static readonly LazySchema _InertiaScaleInvOffset = new(0xB8BC963772594E66);
 
     public ref float InertiaScaleInv
     {
@@ -123,7 +123,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_InertiaScaleInvOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingOffset = new(0xB8BC96374E6B7F64);
+    internal static readonly LazySchema _LinearDampingOffset = new(0xB8BC96374E6B7F64);
 
     public ref float LinearDamping
     {
@@ -132,7 +132,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_LinearDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingOffset = new(0xB8BC96370E32E897);
+    internal static readonly LazySchema _AngularDampingOffset = new(0xB8BC96370E32E897);
 
     public ref float AngularDamping
     {
@@ -141,7 +141,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_AngularDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDragScaleOffset = new(0xB8BC96373DE1DCF6);
+    internal static readonly LazySchema _LinearDragScaleOffset = new(0xB8BC96373DE1DCF6);
 
     public ref float LinearDragScale
     {
@@ -150,7 +150,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_LinearDragScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDragScaleOffset = new(0xB8BC9637FEDD3A25);
+    internal static readonly LazySchema _AngularDragScaleOffset = new(0xB8BC9637FEDD3A25);
 
     public ref float AngularDragScale
     {
@@ -159,7 +159,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_AngularDragScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFluidDragScaleOffset = new(0xB8BC96370C2698F6);
+    internal static readonly LazySchema _LinearFluidDragScaleOffset = new(0xB8BC96370C2698F6);
 
     public ref float LinearFluidDragScale
     {
@@ -168,7 +168,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_LinearFluidDragScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularFluidDragScaleOffset = new(0xB8BC9637BF9342E7);
+    internal static readonly LazySchema _AngularFluidDragScaleOffset = new(0xB8BC9637BF9342E7);
 
     public ref float AngularFluidDragScale
     {
@@ -177,7 +177,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_AngularFluidDragScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAwakeForceAccumOffset = new(0xB8BC9637BE6733F6);
+    internal static readonly LazySchema _LastAwakeForceAccumOffset = new(0xB8BC9637BE6733F6);
 
     public ref Vector LastAwakeForceAccum
     {
@@ -186,7 +186,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_LastAwakeForceAccumOffset.Value);
         }
     }
-    private static readonly LazySchema _LastAwakeTorqueAccumOffset = new(0xB8BC9637BC86B231);
+    internal static readonly LazySchema _LastAwakeTorqueAccumOffset = new(0xB8BC9637BC86B231);
 
     public ref Vector LastAwakeTorqueAccum
     {
@@ -195,7 +195,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_LastAwakeTorqueAccumOffset.Value);
         }
     }
-    private static readonly LazySchema _BuoyancyScaleOffset = new(0xB8BC963789160299);
+    internal static readonly LazySchema _BuoyancyScaleOffset = new(0xB8BC963789160299);
 
     public ref float BuoyancyScale
     {
@@ -204,7 +204,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_BuoyancyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityScaleOffset = new(0xB8BC9637328A3947);
+    internal static readonly LazySchema _GravityScaleOffset = new(0xB8BC9637328A3947);
 
     public ref float GravityScale
     {
@@ -213,7 +213,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_GravityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeScaleOffset = new(0xB8BC9637B49D735C);
+    internal static readonly LazySchema _TimeScaleOffset = new(0xB8BC9637B49D735C);
 
     public ref float TimeScale
     {
@@ -222,7 +222,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyTypeOffset = new(0xB8BC9637415309A9);
+    internal static readonly LazySchema _BodyTypeOffset = new(0xB8BC9637415309A9);
 
     public ref int BodyType
     {
@@ -231,7 +231,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<int>(_BodyTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _GameIndexOffset = new(0xB8BC963764506BB1);
+    internal static readonly LazySchema _GameIndexOffset = new(0xB8BC963764506BB1);
 
     public ref uint GameIndex
     {
@@ -240,7 +240,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<uint>(_GameIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _GameFlagsOffset = new(0xB8BC96370C8F0212);
+    internal static readonly LazySchema _GameFlagsOffset = new(0xB8BC96370C8F0212);
 
     public ref uint GameFlags
     {
@@ -249,7 +249,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<uint>(_GameFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _MinVelocityIterationsOffset = new(0xB8BC9637F89809A8);
+    internal static readonly LazySchema _MinVelocityIterationsOffset = new(0xB8BC9637F89809A8);
 
     public ref byte MinVelocityIterations
     {
@@ -258,7 +258,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<byte>(_MinVelocityIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _MinPositionIterationsOffset = new(0xB8BC963721060B7C);
+    internal static readonly LazySchema _MinPositionIterationsOffset = new(0xB8BC963721060B7C);
 
     public ref byte MinPositionIterations
     {
@@ -267,7 +267,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<byte>(_MinPositionIterationsOffset.Value);
         }
     }
-    private static readonly LazySchema _MassPriorityOffset = new(0xB8BC96377BA92709);
+    internal static readonly LazySchema _MassPriorityOffset = new(0xB8BC96377BA92709);
 
     public ref byte MassPriority
     {
@@ -276,7 +276,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<byte>(_MassPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xB8BC96376154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xB8BC96376154EB7E);
 
     public ref bool Enabled
     {
@@ -285,7 +285,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SleepingOffset = new(0xB8BC9637024A38E0);
+    internal static readonly LazySchema _SleepingOffset = new(0xB8BC9637024A38E0);
 
     public ref bool Sleeping
     {
@@ -294,7 +294,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_SleepingOffset.Value);
         }
     }
-    private static readonly LazySchema _IsContinuousEnabledOffset = new(0xB8BC9637361FE49F);
+    internal static readonly LazySchema _IsContinuousEnabledOffset = new(0xB8BC9637361FE49F);
 
     public ref bool IsContinuousEnabled
     {
@@ -303,7 +303,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_IsContinuousEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DragEnabledOffset = new(0xB8BC96370FDF5278);
+    internal static readonly LazySchema _DragEnabledOffset = new(0xB8BC96370FDF5278);
 
     public ref bool DragEnabled
     {
@@ -312,7 +312,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_DragEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityOffset = new(0xB8BC9637A5AE4779);
+    internal static readonly LazySchema _GravityOffset = new(0xB8BC9637A5AE4779);
 
     public ref Vector Gravity
     {
@@ -321,7 +321,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<Vector>(_GravityOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeculativeEnabledOffset = new(0xB8BC963753C4B251);
+    internal static readonly LazySchema _SpeculativeEnabledOffset = new(0xB8BC963753C4B251);
 
     public ref bool SpeculativeEnabled
     {
@@ -330,7 +330,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_SpeculativeEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _HasShadowControllerOffset = new(0xB8BC9637FA7D743F);
+    internal static readonly LazySchema _HasShadowControllerOffset = new(0xB8BC9637FA7D743F);
 
     public ref bool HasShadowController
     {
@@ -339,7 +339,7 @@ internal partial class RnBodyDesc_tImpl : SchemaClass, RnBodyDesc_t
             return ref _Handle.AsRef<bool>(_HasShadowControllerOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicContinuousContactBehaviorOffset = new(0xB8BC96374846D0CD);
+    internal static readonly LazySchema _DynamicContinuousContactBehaviorOffset = new(0xB8BC96374846D0CD);
 
     public ref DynamicContinuousContactBehavior_t DynamicContinuousContactBehavior
     {

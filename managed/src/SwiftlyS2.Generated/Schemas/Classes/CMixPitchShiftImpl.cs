@@ -17,7 +17,7 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
 {
     public CMixPitchShiftImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0xAE56A40A5A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0xAE56A40A5A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchScaleOffset = new(0xAE56A40ABBEE57F3);
+    internal static readonly LazySchema _PitchScaleOffset = new(0xAE56A40ABBEE57F3);
 
     public ref float PitchScale
     {
@@ -35,7 +35,7 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
             return ref _Handle.AsRef<float>(_PitchScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _GrainMsOffset = new(0xAE56A40A1D641186);
+    internal static readonly LazySchema _GrainMsOffset = new(0xAE56A40A1D641186);
 
     public ref float GrainMs
     {
@@ -44,7 +44,7 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
             return ref _Handle.AsRef<float>(_GrainMsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProcTypeOffset = new(0xAE56A40AB256235D);
+    internal static readonly LazySchema _ProcTypeOffset = new(0xAE56A40AB256235D);
 
     public ref int ProcType
     {
@@ -53,7 +53,7 @@ internal partial class CMixPitchShiftImpl : CMixPropertyBaseImpl, CMixPitchShift
             return ref _Handle.AsRef<int>(_ProcTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _QualityOffset = new(0xAE56A40A60857B42);
+    internal static readonly LazySchema _QualityOffset = new(0xAE56A40A60857B42);
 
     public ref int Quality
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_PositionWarpImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WarpMinOffset = new(0x15BDD34F1B8A7F09);
+    internal static readonly LazySchema _WarpMinOffset = new(0x15BDD34F1B8A7F09);
     private CParticleCollectionVecInputImpl? _WarpMinInstance;
 
     public CParticleCollectionVecInput WarpMin
@@ -29,7 +29,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _WarpMaxOffset = new(0x15BDD34F0D76E147);
+    internal static readonly LazySchema _WarpMaxOffset = new(0x15BDD34F0D76E147);
     private CParticleCollectionVecInputImpl? _WarpMaxInstance;
 
     public CParticleCollectionVecInput WarpMax
@@ -41,7 +41,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleControlPointNumberOffset = new(0x15BDD34F9A649261);
+    internal static readonly LazySchema _ScaleControlPointNumberOffset = new(0x15BDD34F9A649261);
 
     public ref int ScaleControlPointNumber
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x15BDD34F3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x15BDD34F3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusComponentOffset = new(0x15BDD34FFBFE904A);
+    internal static readonly LazySchema _RadiusComponentOffset = new(0x15BDD34FFBFE904A);
 
     public ref int RadiusComponent
     {
@@ -68,7 +68,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<int>(_RadiusComponentOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpTimeOffset = new(0x15BDD34F34CDAE88);
+    internal static readonly LazySchema _WarpTimeOffset = new(0x15BDD34F34CDAE88);
 
     public ref float WarpTime
     {
@@ -77,7 +77,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_WarpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpStartTimeOffset = new(0x15BDD34F4326267A);
+    internal static readonly LazySchema _WarpStartTimeOffset = new(0x15BDD34F4326267A);
 
     public ref float WarpStartTime
     {
@@ -86,7 +86,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_WarpStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0x15BDD34F46CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0x15BDD34F46CED122);
 
     public ref float PrevPosScale
     {
@@ -95,7 +95,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_PrevPosScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _InvertWarpOffset = new(0x15BDD34F67E23133);
+    internal static readonly LazySchema _InvertWarpOffset = new(0x15BDD34F67E23133);
 
     public ref bool InvertWarp
     {
@@ -104,7 +104,7 @@ internal partial class C_INIT_PositionWarpImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<bool>(_InvertWarpOffset.Value);
         }
     }
-    private static readonly LazySchema _UseCountOffset = new(0x15BDD34F8836B9AB);
+    internal static readonly LazySchema _UseCountOffset = new(0x15BDD34F8836B9AB);
 
     public ref bool UseCount
     {

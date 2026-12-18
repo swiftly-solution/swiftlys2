@@ -17,7 +17,7 @@ internal partial class CUnaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CUnaryUpd
 {
     public CUnaryUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeOffset = new(0x7A35EAF8C0359CFF);
+    internal static readonly LazySchema _ChildNodeOffset = new(0x7A35EAF8C0359CFF);
     private CAnimUpdateNodeRefImpl? _ChildNodeInstance;
 
     public CAnimUpdateNodeRef ChildNode

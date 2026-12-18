@@ -17,7 +17,7 @@ internal partial class C_OP_RenderVRHapticEventImpl : CParticleFunctionRendererI
 {
     public C_OP_RenderVRHapticEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HandOffset = new(0xB83C5242D49ECB4C);
+    internal static readonly LazySchema _HandOffset = new(0xB83C5242D49ECB4C);
 
     public ref ParticleVRHandChoiceList_t Hand
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderVRHapticEventImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<ParticleVRHandChoiceList_t>(_HandOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputHandCPOffset = new(0xB83C52428D35D26A);
+    internal static readonly LazySchema _OutputHandCPOffset = new(0xB83C52428D35D26A);
 
     public ref int OutputHandCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderVRHapticEventImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<int>(_OutputHandCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0xB83C5242324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0xB83C5242324F6F74);
 
     public ref int OutputField
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderVRHapticEventImpl : CParticleFunctionRendererI
             return ref _Handle.AsRef<int>(_OutputFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0xB83C5242B44B0E18);
+    internal static readonly LazySchema _AmplitudeOffset = new(0xB83C5242B44B0E18);
     private CPerParticleFloatInputImpl? _AmplitudeInstance;
 
     public CPerParticleFloatInput Amplitude

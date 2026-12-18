@@ -17,7 +17,7 @@ internal partial class CLogicActiveAutosaveImpl : CLogicAutosaveImpl, CLogicActi
 {
     public CLogicActiveAutosaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TriggerHitPointsOffset = new(0x9BBDEF887D8FAE5B);
+    internal static readonly LazySchema _TriggerHitPointsOffset = new(0x9BBDEF887D8FAE5B);
 
     public ref int TriggerHitPoints
     {
@@ -26,7 +26,7 @@ internal partial class CLogicActiveAutosaveImpl : CLogicAutosaveImpl, CLogicActi
             return ref _Handle.AsRef<int>(_TriggerHitPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToTriggerOffset = new(0x9BBDEF880C3F780D);
+    internal static readonly LazySchema _TimeToTriggerOffset = new(0x9BBDEF880C3F780D);
 
     public ref float TimeToTrigger
     {
@@ -35,7 +35,7 @@ internal partial class CLogicActiveAutosaveImpl : CLogicAutosaveImpl, CLogicActi
             return ref _Handle.AsRef<float>(_TimeToTriggerOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x9BBDEF8867FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x9BBDEF8867FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -47,7 +47,7 @@ internal partial class CLogicActiveAutosaveImpl : CLogicAutosaveImpl, CLogicActi
             return instance;
         }
     }
-    private static readonly LazySchema _DangerousTimeOffset = new(0x9BBDEF8819BC5644);
+    internal static readonly LazySchema _DangerousTimeOffset = new(0x9BBDEF8819BC5644);
 
     public ref float DangerousTime
     {

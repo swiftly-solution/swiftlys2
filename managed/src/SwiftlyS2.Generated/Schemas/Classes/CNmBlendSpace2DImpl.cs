@@ -17,7 +17,7 @@ internal partial class CNmBlendSpace2DImpl : SchemaClass, CNmBlendSpace2D
 {
     public CNmBlendSpace2DImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PointNamesOffset = new(0xA7446D628F9867BB);
+    internal static readonly LazySchema _PointNamesOffset = new(0xA7446D628F9867BB);
 
     public ref CUtlVector<CUtlString> PointNames
     {
@@ -26,7 +26,7 @@ internal partial class CNmBlendSpace2DImpl : SchemaClass, CNmBlendSpace2D
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PointNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _PointsOffset = new(0xA7446D6218915D66);
+    internal static readonly LazySchema _PointsOffset = new(0xA7446D6218915D66);
 
     public ref CUtlVector<Vector2D> Points
     {
@@ -35,7 +35,7 @@ internal partial class CNmBlendSpace2DImpl : SchemaClass, CNmBlendSpace2D
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_PointsOffset.Value);
         }
     }
-    private static readonly LazySchema _IndicesOffset = new(0xA7446D62CF5DEE92);
+    internal static readonly LazySchema _IndicesOffset = new(0xA7446D62CF5DEE92);
 
     public ref CUtlVector<byte> Indices
     {
@@ -44,7 +44,7 @@ internal partial class CNmBlendSpace2DImpl : SchemaClass, CNmBlendSpace2D
             return ref _Handle.AsRef<CUtlVector<byte>>(_IndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _HullIndicesOffset = new(0xA7446D62A014D83B);
+    internal static readonly LazySchema _HullIndicesOffset = new(0xA7446D62A014D83B);
 
     public ref CUtlVector<byte> HullIndices
     {

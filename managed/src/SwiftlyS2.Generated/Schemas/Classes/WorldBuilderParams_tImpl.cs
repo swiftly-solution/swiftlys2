@@ -17,7 +17,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
 {
     public WorldBuilderParams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDrawVolumeSizeOffset = new(0x37270ACBA9648390);
+    internal static readonly LazySchema _MinDrawVolumeSizeOffset = new(0x37270ACBA9648390);
 
     public ref float MinDrawVolumeSize
     {
@@ -26,7 +26,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
             return ref _Handle.AsRef<float>(_MinDrawVolumeSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _BuildBakedLightingOffset = new(0x37270ACBCF369FF6);
+    internal static readonly LazySchema _BuildBakedLightingOffset = new(0x37270ACBCF369FF6);
 
     public ref bool BuildBakedLighting
     {
@@ -35,7 +35,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
             return ref _Handle.AsRef<bool>(_BuildBakedLightingOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateInstanceStreamsOffset = new(0x37270ACB36B2AE78);
+    internal static readonly LazySchema _AggregateInstanceStreamsOffset = new(0x37270ACB36B2AE78);
 
     public ref bool AggregateInstanceStreams
     {
@@ -44,7 +44,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
             return ref _Handle.AsRef<bool>(_AggregateInstanceStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _BakedLightingInfoOffset = new(0x37270ACBC2128E04);
+    internal static readonly LazySchema _BakedLightingInfoOffset = new(0x37270ACBC2128E04);
     private BakedLightingInfo_tImpl? _BakedLightingInfoInstance;
 
     public BakedLightingInfo_t BakedLightingInfo
@@ -56,7 +56,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
             return instance;
         }
     }
-    private static readonly LazySchema _CompileTimestampOffset = new(0x37270ACB1CAADE3A);
+    internal static readonly LazySchema _CompileTimestampOffset = new(0x37270ACB1CAADE3A);
 
     public ref ulong CompileTimestamp
     {
@@ -65,7 +65,7 @@ internal partial class WorldBuilderParams_tImpl : SchemaClass, WorldBuilderParam
             return ref _Handle.AsRef<ulong>(_CompileTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _CompileFingerprintOffset = new(0x37270ACB98F6F58A);
+    internal static readonly LazySchema _CompileFingerprintOffset = new(0x37270ACB98F6F58A);
 
     public ref ulong CompileFingerprint
     {

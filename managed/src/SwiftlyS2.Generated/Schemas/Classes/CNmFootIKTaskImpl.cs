@@ -17,7 +17,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
 {
     public CNmFootIKTaskImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LeftEffectorBoneIdxOffset = new(0xF852CEF64D3294ED);
+    internal static readonly LazySchema _LeftEffectorBoneIdxOffset = new(0xF852CEF64D3294ED);
 
     public ref int LeftEffectorBoneIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<int>(_LeftEffectorBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _RightEffectorBoneIdxOffset = new(0xF852CEF6BF5DD4B6);
+    internal static readonly LazySchema _RightEffectorBoneIdxOffset = new(0xF852CEF6BF5DD4B6);
 
     public ref int RightEffectorBoneIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<int>(_RightEffectorBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftTargetTransformOffset = new(0xF852CEF6C2A19C7F);
+    internal static readonly LazySchema _LeftTargetTransformOffset = new(0xF852CEF6C2A19C7F);
 
     public ref CTransform LeftTargetTransform
     {
@@ -44,7 +44,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<CTransform>(_LeftTargetTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _RightTargetTransformOffset = new(0xF852CEF6DBF73534);
+    internal static readonly LazySchema _RightTargetTransformOffset = new(0xF852CEF6DBF73534);
 
     public ref CTransform RightTargetTransform
     {
@@ -53,7 +53,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<CTransform>(_RightTargetTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftTargetBoneIdxOffset = new(0xF852CEF6C149212E);
+    internal static readonly LazySchema _LeftTargetBoneIdxOffset = new(0xF852CEF6C149212E);
 
     public ref int LeftTargetBoneIdx
     {
@@ -62,7 +62,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<int>(_LeftTargetBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _RightTargetBoneIdxOffset = new(0xF852CEF6D6C4F3F5);
+    internal static readonly LazySchema _RightTargetBoneIdxOffset = new(0xF852CEF6D6C4F3F5);
 
     public ref int RightTargetBoneIdx
     {
@@ -71,7 +71,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<int>(_RightTargetBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftTargetOffset = new(0xF852CEF690AB1D19);
+    internal static readonly LazySchema _LeftTargetOffset = new(0xF852CEF690AB1D19);
     private CNmTargetImpl? _LeftTargetInstance;
 
     public CNmTarget LeftTarget
@@ -83,7 +83,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return instance;
         }
     }
-    private static readonly LazySchema _RightTargetOffset = new(0xF852CEF66A4CA0A8);
+    internal static readonly LazySchema _RightTargetOffset = new(0xF852CEF66A4CA0A8);
     private CNmTargetImpl? _RightTargetInstance;
 
     public CNmTarget RightTarget
@@ -95,7 +95,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return instance;
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0xF852CEF68D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0xF852CEF68D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
@@ -104,7 +104,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightOffset = new(0xF852CEF6E5D6B9CE);
+    internal static readonly LazySchema _BlendWeightOffset = new(0xF852CEF6E5D6B9CE);
 
     public ref float BlendWeight
     {
@@ -113,7 +113,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<float>(_BlendWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xF852CEF65F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xF852CEF65F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
@@ -122,7 +122,7 @@ internal partial class CNmFootIKTaskImpl : CNmPoseTaskImpl, CNmFootIKTask
             return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRunningFromDeserializedDataOffset = new(0xF852CEF64791111D);
+    internal static readonly LazySchema _IsRunningFromDeserializedDataOffset = new(0xF852CEF64791111D);
 
     public ref bool IsRunningFromDeserializedData
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
 {
     public CPulseCell_TestWaitWithCursorState__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WaitValueOffset = new(0x9C2318A48BB02277);
+    internal static readonly LazySchema _WaitValueOffset = new(0x9C2318A48BB02277);
 
     public ref float WaitValue
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
             return ref _Handle.AsRef<float>(_WaitValueOffset.Value);
         }
     }
-    private static readonly LazySchema _FailOffset = new(0x9C2318A497AC176D);
+    internal static readonly LazySchema _FailOffset = new(0x9C2318A497AC176D);
 
     public ref bool Fail
     {
@@ -35,7 +35,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
             return ref _Handle.AsRef<bool>(_FailOffset.Value);
         }
     }
-    private static readonly LazySchema _SelfCursorOffset = new(0x9C2318A405F3C953);
+    internal static readonly LazySchema _SelfCursorOffset = new(0x9C2318A405F3C953);
     private SchemaUntypedField? _SelfCursorInstance;
 
     public SchemaUntypedField SelfCursor
@@ -47,7 +47,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
             return instance;
         }
     }
-    private static readonly LazySchema _SelfCellInstanceUntypedOffset = new(0x9C2318A42AA23A43);
+    internal static readonly LazySchema _SelfCellInstanceUntypedOffset = new(0x9C2318A42AA23A43);
     private SchemaUntypedField? _SelfCellInstanceUntypedInstance;
 
     public SchemaUntypedField SelfCellInstanceUntyped
@@ -59,7 +59,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__CursorState_tImpl : S
             return instance;
         }
     }
-    private static readonly LazySchema _SelfCellInstanceOffset = new(0x9C2318A4F6CABDEE);
+    internal static readonly LazySchema _SelfCellInstanceOffset = new(0x9C2318A4F6CABDEE);
     private SchemaUntypedField? _SelfCellInstanceInstance;
 
     public SchemaUntypedField SelfCellInstance

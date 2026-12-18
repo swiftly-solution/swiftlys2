@@ -17,7 +17,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
 {
     public CPathParticleRopeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartActiveOffset = new(0xBC0C741B953CBC21);
+    internal static readonly LazySchema _StartActiveOffset = new(0xBC0C741B953CBC21);
 
     public ref bool StartActive
     {
@@ -26,7 +26,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<bool>(_StartActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSimulationTimeOffset = new(0xBC0C741B80F036E5);
+    internal static readonly LazySchema _MaxSimulationTimeOffset = new(0xBC0C741B80F036E5);
 
     public ref float MaxSimulationTime
     {
@@ -35,7 +35,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<float>(_MaxSimulationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0xBC0C741B82D2BFC7);
+    internal static readonly LazySchema _EffectNameOffset = new(0xBC0C741B82D2BFC7);
 
     public string EffectName
     {
@@ -48,7 +48,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathNodes_NameOffset = new(0xBC0C741BFFAFA92F);
+    internal static readonly LazySchema _PathNodes_NameOffset = new(0xBC0C741BFFAFA92F);
 
     public ref CUtlVector<SchemaUntypedField> PathNodes_Name
     {
@@ -57,7 +57,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_PathNodes_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSpacingOffset = new(0xBC0C741B66CCF542);
+    internal static readonly LazySchema _ParticleSpacingOffset = new(0xBC0C741B66CCF542);
 
     public ref float ParticleSpacing
     {
@@ -66,7 +66,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<float>(_ParticleSpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _SlackOffset = new(0xBC0C741B183285C9);
+    internal static readonly LazySchema _SlackOffset = new(0xBC0C741B183285C9);
 
     public ref float Slack
     {
@@ -75,7 +75,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<float>(_SlackOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xBC0C741B5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xBC0C741B5ACFC08D);
 
     public ref float Radius
     {
@@ -84,7 +84,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTintOffset = new(0xBC0C741BD55CDDFD);
+    internal static readonly LazySchema _ColorTintOffset = new(0xBC0C741BD55CDDFD);
 
     public ref Color ColorTint
     {
@@ -93,7 +93,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectStateOffset = new(0xBC0C741B4188A2AD);
+    internal static readonly LazySchema _EffectStateOffset = new(0xBC0C741B4188A2AD);
 
     public ref int EffectState
     {
@@ -102,7 +102,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<int>(_EffectStateOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectIndexOffset = new(0xBC0C741B3C93DC73);
+    internal static readonly LazySchema _EffectIndexOffset = new(0xBC0C741B3C93DC73);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> EffectIndex
     {
@@ -111,7 +111,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_PositionOffset = new(0xBC0C741BC84253C7);
+    internal static readonly LazySchema _PathNodes_PositionOffset = new(0xBC0C741BC84253C7);
 
     public ref CUtlVector<Vector> PathNodes_Position
     {
@@ -120,7 +120,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<Vector>>(_PathNodes_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_TangentInOffset = new(0xBC0C741B4CEA7F8E);
+    internal static readonly LazySchema _PathNodes_TangentInOffset = new(0xBC0C741B4CEA7F8E);
 
     public ref CUtlVector<Vector> PathNodes_TangentIn
     {
@@ -129,7 +129,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<Vector>>(_PathNodes_TangentInOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_TangentOutOffset = new(0xBC0C741B218FA6AF);
+    internal static readonly LazySchema _PathNodes_TangentOutOffset = new(0xBC0C741B218FA6AF);
 
     public ref CUtlVector<Vector> PathNodes_TangentOut
     {
@@ -138,7 +138,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<Vector>>(_PathNodes_TangentOutOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_ColorOffset = new(0xBC0C741B6DB8C1DB);
+    internal static readonly LazySchema _PathNodes_ColorOffset = new(0xBC0C741B6DB8C1DB);
 
     public ref CUtlVector<Vector> PathNodes_Color
     {
@@ -147,7 +147,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<Vector>>(_PathNodes_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_PinEnabledOffset = new(0xBC0C741B830E8AD8);
+    internal static readonly LazySchema _PathNodes_PinEnabledOffset = new(0xBC0C741B830E8AD8);
 
     public ref CUtlVector<bool> PathNodes_PinEnabled
     {
@@ -156,7 +156,7 @@ internal partial class CPathParticleRopeImpl : CBaseEntityImpl, CPathParticleRop
             return ref _Handle.AsRef<CUtlVector<bool>>(_PathNodes_PinEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_RadiusScaleOffset = new(0xBC0C741B593CB340);
+    internal static readonly LazySchema _PathNodes_RadiusScaleOffset = new(0xBC0C741B593CB340);
 
     public ref CUtlVector<float> PathNodes_RadiusScale
     {

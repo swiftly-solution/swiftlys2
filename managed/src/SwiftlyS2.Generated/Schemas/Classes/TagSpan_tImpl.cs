@@ -17,7 +17,7 @@ internal partial class TagSpan_tImpl : SchemaClass, TagSpan_t
 {
     public TagSpan_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagIndexOffset = new(0xA2611404D66997C9);
+    internal static readonly LazySchema _TagIndexOffset = new(0xA2611404D66997C9);
 
     public ref int TagIndex
     {
@@ -26,7 +26,7 @@ internal partial class TagSpan_tImpl : SchemaClass, TagSpan_t
             return ref _Handle.AsRef<int>(_TagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _StartCycleOffset = new(0xA26114043A764D4F);
+    internal static readonly LazySchema _StartCycleOffset = new(0xA26114043A764D4F);
 
     public ref float StartCycle
     {
@@ -35,7 +35,7 @@ internal partial class TagSpan_tImpl : SchemaClass, TagSpan_t
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCycleOffset = new(0xA26114040B523694);
+    internal static readonly LazySchema _EndCycleOffset = new(0xA26114040B523694);
 
     public ref float EndCycle
     {

@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_WaitImpl : CPulseCell_BaseYieldingInflo
 {
     public CPulseCell_Inflow_WaitImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WakeResumeOffset = new(0x8A00D13D31F86DC2);
+    internal static readonly LazySchema _WakeResumeOffset = new(0x8A00D13D31F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume

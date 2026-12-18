@@ -17,7 +17,7 @@ internal partial class CMixControlCurveImpl : CMixPropertyBaseImpl, CMixControlC
 {
     public CMixControlCurveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputMinOffset = new(0xD3914A50E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xD3914A50E88A0D0F);
 
     public ref float InputMin
     {
@@ -26,7 +26,7 @@ internal partial class CMixControlCurveImpl : CMixPropertyBaseImpl, CMixControlC
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xD3914A50D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xD3914A50D6766901);
 
     public ref float InputMax
     {
@@ -35,7 +35,7 @@ internal partial class CMixControlCurveImpl : CMixPropertyBaseImpl, CMixControlC
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xD3914A505F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xD3914A505F8D7716);
 
     public ref float OutputMin
     {
@@ -44,7 +44,7 @@ internal partial class CMixControlCurveImpl : CMixPropertyBaseImpl, CMixControlC
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xD3914A5051A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xD3914A5051A0E8C4);
 
     public ref float OutputMax
     {
@@ -53,7 +53,7 @@ internal partial class CMixControlCurveImpl : CMixPropertyBaseImpl, CMixControlC
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0xD3914A50BFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xD3914A50BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

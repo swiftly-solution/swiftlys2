@@ -17,7 +17,7 @@ internal partial class CMixTrackImpl : CMixPropertyBaseImpl, CMixTrack
 {
     public CMixTrackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x27C36335A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x27C36335A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixTrackImpl : CMixPropertyBaseImpl, CMixTrack
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _MixDownOffset = new(0x27C36336EB49BFD);
+    internal static readonly LazySchema _MixDownOffset = new(0x27C36336EB49BFD);
 
     public ref VMixMixDownRule_t MixDown
     {
@@ -35,7 +35,7 @@ internal partial class CMixTrackImpl : CMixPropertyBaseImpl, CMixTrack
             return ref _Handle.AsRef<VMixMixDownRule_t>(_MixDownOffset.Value);
         }
     }
-    private static readonly LazySchema _UpMixRuleOffset = new(0x27C36339572461C);
+    internal static readonly LazySchema _UpMixRuleOffset = new(0x27C36339572461C);
 
     public ref VMixUpMixRule_t UpMixRule
     {
@@ -44,7 +44,7 @@ internal partial class CMixTrackImpl : CMixPropertyBaseImpl, CMixTrack
             return ref _Handle.AsRef<VMixUpMixRule_t>(_UpMixRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _SendOperatorOffset = new(0x27C3633D94DFB03);
+    internal static readonly LazySchema _SendOperatorOffset = new(0x27C3633D94DFB03);
 
     public ref VMixSendOperator_t SendOperator
     {
@@ -53,14 +53,14 @@ internal partial class CMixTrackImpl : CMixPropertyBaseImpl, CMixTrack
             return ref _Handle.AsRef<VMixSendOperator_t>(_SendOperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _SendNamesOffset = new(0x27C363388C8C8ED);
+    internal static readonly LazySchema _SendNamesOffset = new(0x27C363388C8C8ED);
     private SchemaUtlStringFixedArray? _SendNamesInstance;
 
     public ISchemaUtlStringFixedArray SendNames
     {
         get
         {
-            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 0x27C363388C8C8ED, 4, 8, 8);
+            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 4, 8, 8);
             instance.DangerousSetHandle(_Handle + _SendNamesOffset.Value);
             return instance;
         }

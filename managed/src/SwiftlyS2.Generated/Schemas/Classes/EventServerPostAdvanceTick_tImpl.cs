@@ -17,7 +17,7 @@ internal partial class EventServerPostAdvanceTick_tImpl : EventPostAdvanceTick_t
 {
     public EventServerPostAdvanceTick_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastTickBeforeClientUpdateOffset = new(0x78790D061F345D8D);
+    internal static readonly LazySchema _LastTickBeforeClientUpdateOffset = new(0x78790D061F345D8D);
 
     public ref bool LastTickBeforeClientUpdate
     {

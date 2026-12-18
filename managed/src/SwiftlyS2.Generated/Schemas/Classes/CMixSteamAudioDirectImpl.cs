@@ -17,7 +17,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
 {
     public CMixSteamAudioDirectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ApplyDistanceAttenuationOffset = new(0xA0CAA49703424CA4);
+    internal static readonly LazySchema _ApplyDistanceAttenuationOffset = new(0xA0CAA49703424CA4);
 
     public ref bool ApplyDistanceAttenuation
     {
@@ -26,7 +26,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_ApplyDistanceAttenuationOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyAirAbsorptionOffset = new(0xA0CAA4974115A520);
+    internal static readonly LazySchema _ApplyAirAbsorptionOffset = new(0xA0CAA4974115A520);
 
     public ref bool ApplyAirAbsorption
     {
@@ -35,7 +35,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_ApplyAirAbsorptionOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyDirectivityOffset = new(0xA0CAA497A4D49563);
+    internal static readonly LazySchema _ApplyDirectivityOffset = new(0xA0CAA497A4D49563);
 
     public ref bool ApplyDirectivity
     {
@@ -44,7 +44,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_ApplyDirectivityOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyOcclusionOffset = new(0xA0CAA49742E2B03C);
+    internal static readonly LazySchema _ApplyOcclusionOffset = new(0xA0CAA49742E2B03C);
 
     public ref bool ApplyOcclusion
     {
@@ -53,7 +53,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_ApplyOcclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyTransmissionOffset = new(0xA0CAA4976178FCC7);
+    internal static readonly LazySchema _ApplyTransmissionOffset = new(0xA0CAA4976178FCC7);
 
     public ref bool ApplyTransmission
     {
@@ -62,7 +62,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_ApplyTransmissionOffset.Value);
         }
     }
-    private static readonly LazySchema _DipoleWeightOffset = new(0xA0CAA49727FFC152);
+    internal static readonly LazySchema _DipoleWeightOffset = new(0xA0CAA49727FFC152);
 
     public ref float DipoleWeight
     {
@@ -71,7 +71,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_DipoleWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DipolePowerOffset = new(0xA0CAA497674443DB);
+    internal static readonly LazySchema _DipolePowerOffset = new(0xA0CAA497674443DB);
 
     public ref float DipolePower
     {
@@ -80,7 +80,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_DipolePowerOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionOffset = new(0xA0CAA49795CE8530);
+    internal static readonly LazySchema _OcclusionOffset = new(0xA0CAA49795CE8530);
 
     public ref float Occlusion
     {
@@ -89,7 +89,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_OcclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _TransmissionLowOffset = new(0xA0CAA497EBFB7543);
+    internal static readonly LazySchema _TransmissionLowOffset = new(0xA0CAA497EBFB7543);
 
     public ref float TransmissionLow
     {
@@ -98,7 +98,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_TransmissionLowOffset.Value);
         }
     }
-    private static readonly LazySchema _TransmissionMidOffset = new(0xA0CAA4977EBE6917);
+    internal static readonly LazySchema _TransmissionMidOffset = new(0xA0CAA4977EBE6917);
 
     public ref float TransmissionMid
     {
@@ -107,7 +107,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_TransmissionMidOffset.Value);
         }
     }
-    private static readonly LazySchema _TransmissionHighOffset = new(0xA0CAA497F9D8D35F);
+    internal static readonly LazySchema _TransmissionHighOffset = new(0xA0CAA497F9D8D35F);
 
     public ref float TransmissionHigh
     {
@@ -116,7 +116,7 @@ internal partial class CMixSteamAudioDirectImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_TransmissionHighOffset.Value);
         }
     }
-    private static readonly LazySchema _TransmissionOffset = new(0xA0CAA4972C245045);
+    internal static readonly LazySchema _TransmissionOffset = new(0xA0CAA4972C245045);
 
     public ref CUtlVector<float> Transmission
     {

@@ -17,7 +17,7 @@ internal partial class PlayerInputMotorInstanceData_tImpl : SchemaClass, PlayerI
 {
     public PlayerInputMotorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputVectorWSOffset = new(0x6A8D4939041B4416);
+    internal static readonly LazySchema _InputVectorWSOffset = new(0x6A8D4939041B4416);
 
     public ref Vector InputVectorWS
     {
@@ -26,7 +26,7 @@ internal partial class PlayerInputMotorInstanceData_tImpl : SchemaClass, PlayerI
             return ref _Handle.AsRef<Vector>(_InputVectorWSOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityWSOffset = new(0x6A8D49395D3351C8);
+    internal static readonly LazySchema _VelocityWSOffset = new(0x6A8D49395D3351C8);
 
     public ref Vector VelocityWS
     {
@@ -35,7 +35,7 @@ internal partial class PlayerInputMotorInstanceData_tImpl : SchemaClass, PlayerI
             return ref _Handle.AsRef<Vector>(_VelocityWSOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelerationWSOffset = new(0x6A8D4939AA6DC133);
+    internal static readonly LazySchema _AccelerationWSOffset = new(0x6A8D4939AA6DC133);
 
     public ref Vector AccelerationWS
     {

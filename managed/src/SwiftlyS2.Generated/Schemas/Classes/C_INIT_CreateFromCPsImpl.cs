@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateFromCPsImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_CreateFromCPsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IncrementOffset = new(0x2593FF962359F182);
+    internal static readonly LazySchema _IncrementOffset = new(0x2593FF962359F182);
 
     public ref int Increment
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateFromCPsImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<int>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _MinCPOffset = new(0x2593FF9663AFBE98);
+    internal static readonly LazySchema _MinCPOffset = new(0x2593FF9663AFBE98);
 
     public ref int MinCP
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateFromCPsImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<int>(_MinCPOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxCPOffset = new(0x2593FF964C307D96);
+    internal static readonly LazySchema _MaxCPOffset = new(0x2593FF964C307D96);
 
     public ref int MaxCP
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_CreateFromCPsImpl : CParticleFunctionInitializerIm
             return ref _Handle.AsRef<int>(_MaxCPOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicCPCountOffset = new(0x2593FF96DF30CE38);
+    internal static readonly LazySchema _DynamicCPCountOffset = new(0x2593FF96DF30CE38);
     private CParticleCollectionFloatInputImpl? _DynamicCPCountInstance;
 
     public CParticleCollectionFloatInput DynamicCPCount

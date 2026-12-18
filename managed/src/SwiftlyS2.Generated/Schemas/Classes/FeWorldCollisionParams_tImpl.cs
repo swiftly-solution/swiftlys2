@@ -17,7 +17,7 @@ internal partial class FeWorldCollisionParams_tImpl : SchemaClass, FeWorldCollis
 {
     public FeWorldCollisionParams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WorldFrictionOffset = new(0x85D16E65E1266C23);
+    internal static readonly LazySchema _WorldFrictionOffset = new(0x85D16E65E1266C23);
 
     public ref float WorldFriction
     {
@@ -26,7 +26,7 @@ internal partial class FeWorldCollisionParams_tImpl : SchemaClass, FeWorldCollis
             return ref _Handle.AsRef<float>(_WorldFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundFrictionOffset = new(0x85D16E652D394B72);
+    internal static readonly LazySchema _GroundFrictionOffset = new(0x85D16E652D394B72);
 
     public ref float GroundFriction
     {
@@ -35,7 +35,7 @@ internal partial class FeWorldCollisionParams_tImpl : SchemaClass, FeWorldCollis
             return ref _Handle.AsRef<float>(_GroundFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _ListBeginOffset = new(0x85D16E650BA98846);
+    internal static readonly LazySchema _ListBeginOffset = new(0x85D16E650BA98846);
 
     public ref ushort ListBegin
     {
@@ -44,7 +44,7 @@ internal partial class FeWorldCollisionParams_tImpl : SchemaClass, FeWorldCollis
             return ref _Handle.AsRef<ushort>(_ListBeginOffset.Value);
         }
     }
-    private static readonly LazySchema _ListEndOffset = new(0x85D16E658683DD62);
+    internal static readonly LazySchema _ListEndOffset = new(0x85D16E658683DD62);
 
     public ref ushort ListEnd
     {

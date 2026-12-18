@@ -17,7 +17,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
 {
     public CParticleTransformInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x9DF3328C18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x9DF3328C18853D59);
 
     public ref ParticleTransformType_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<ParticleTransformType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NamedValueOffset = new(0x9DF3328CE0618727);
+    internal static readonly LazySchema _NamedValueOffset = new(0x9DF3328CE0618727);
     private SchemaUntypedField? _NamedValueInstance;
 
     public SchemaUntypedField NamedValue
@@ -38,7 +38,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return instance;
         }
     }
-    private static readonly LazySchema _FollowNamedValueOffset = new(0x9DF3328C0F6CBBBA);
+    internal static readonly LazySchema _FollowNamedValueOffset = new(0x9DF3328C0F6CBBBA);
 
     public ref bool FollowNamedValue
     {
@@ -47,7 +47,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<bool>(_FollowNamedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _SupportsDisabledOffset = new(0x9DF3328CCCD6A201);
+    internal static readonly LazySchema _SupportsDisabledOffset = new(0x9DF3328CCCD6A201);
 
     public ref bool SupportsDisabled
     {
@@ -56,7 +56,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<bool>(_SupportsDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _UseOrientationOffset = new(0x9DF3328C8DAE39FE);
+    internal static readonly LazySchema _UseOrientationOffset = new(0x9DF3328C8DAE39FE);
 
     public ref bool UseOrientation
     {
@@ -65,7 +65,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<bool>(_UseOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointOffset = new(0x9DF3328C0D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0x9DF3328C0D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -74,7 +74,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointRangeMaxOffset = new(0x9DF3328CE07DB935);
+    internal static readonly LazySchema _ControlPointRangeMaxOffset = new(0x9DF3328CE07DB935);
 
     public ref int ControlPointRangeMax
     {
@@ -83,7 +83,7 @@ internal partial class CParticleTransformInputImpl : CParticleInputImpl, CPartic
             return ref _Handle.AsRef<int>(_ControlPointRangeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCPGrowthTimeOffset = new(0x9DF3328CC156B981);
+    internal static readonly LazySchema _EndCPGrowthTimeOffset = new(0x9DF3328CC156B981);
 
     public ref float EndCPGrowthTime
     {

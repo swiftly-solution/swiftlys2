@@ -17,7 +17,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
 {
     public VMixBoxverbDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SizeMaxOffset = new(0x70C7542DB9D7F5B8);
+    internal static readonly LazySchema _SizeMaxOffset = new(0x70C7542DB9D7F5B8);
 
     public ref float SizeMax
     {
@@ -26,7 +26,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_SizeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeMinOffset = new(0x70C7542DAFEB6DB2);
+    internal static readonly LazySchema _SizeMinOffset = new(0x70C7542DAFEB6DB2);
 
     public ref float SizeMin
     {
@@ -35,7 +35,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_SizeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ComplexityOffset = new(0x70C7542DF222266B);
+    internal static readonly LazySchema _ComplexityOffset = new(0x70C7542DF222266B);
 
     public ref float Complexity
     {
@@ -44,7 +44,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_ComplexityOffset.Value);
         }
     }
-    private static readonly LazySchema _DiffusionOffset = new(0x70C7542DCDBE8936);
+    internal static readonly LazySchema _DiffusionOffset = new(0x70C7542DCDBE8936);
 
     public ref float Diffusion
     {
@@ -53,7 +53,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_DiffusionOffset.Value);
         }
     }
-    private static readonly LazySchema _ModDepthOffset = new(0x70C7542DF59E0B82);
+    internal static readonly LazySchema _ModDepthOffset = new(0x70C7542DF59E0B82);
 
     public ref float ModDepth
     {
@@ -62,7 +62,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_ModDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _ModRateOffset = new(0x70C7542D0EA039FF);
+    internal static readonly LazySchema _ModRateOffset = new(0x70C7542D0EA039FF);
 
     public ref float ModRate
     {
@@ -71,7 +71,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_ModRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ParallelOffset = new(0x70C7542D8971ED92);
+    internal static readonly LazySchema _ParallelOffset = new(0x70C7542D8971ED92);
 
     public ref bool Parallel
     {
@@ -80,7 +80,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<bool>(_ParallelOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterTypeOffset = new(0x70C7542D7E582F6F);
+    internal static readonly LazySchema _FilterTypeOffset = new(0x70C7542D7E582F6F);
     private VMixFilterDesc_tImpl? _FilterTypeInstance;
 
     public VMixFilterDesc_t FilterType
@@ -92,7 +92,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return instance;
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x70C7542DB91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0x70C7542DB91935E1);
 
     public ref float Width
     {
@@ -101,7 +101,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0x70C7542DEADD7FB0);
+    internal static readonly LazySchema _HeightOffset = new(0x70C7542DEADD7FB0);
 
     public ref float Height
     {
@@ -110,7 +110,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0x70C7542DD3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0x70C7542DD3AD54E8);
 
     public ref float Depth
     {
@@ -119,7 +119,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackScaleOffset = new(0x70C7542D2CE35D6E);
+    internal static readonly LazySchema _FeedbackScaleOffset = new(0x70C7542D2CE35D6E);
 
     public ref float FeedbackScale
     {
@@ -128,7 +128,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_FeedbackScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackWidthOffset = new(0x70C7542D50275950);
+    internal static readonly LazySchema _FeedbackWidthOffset = new(0x70C7542D50275950);
 
     public ref float FeedbackWidth
     {
@@ -137,7 +137,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_FeedbackWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackHeightOffset = new(0x70C7542DFB780A47);
+    internal static readonly LazySchema _FeedbackHeightOffset = new(0x70C7542DFB780A47);
 
     public ref float FeedbackHeight
     {
@@ -146,7 +146,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_FeedbackHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackDepthOffset = new(0x70C7542DB71B2D09);
+    internal static readonly LazySchema _FeedbackDepthOffset = new(0x70C7542DB71B2D09);
 
     public ref float FeedbackDepth
     {
@@ -155,7 +155,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_FeedbackDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputGainOffset = new(0x70C7542D73DB9445);
+    internal static readonly LazySchema _OutputGainOffset = new(0x70C7542D73DB9445);
 
     public ref float OutputGain
     {
@@ -164,7 +164,7 @@ internal partial class VMixBoxverbDesc_tImpl : SchemaClass, VMixBoxverbDesc_t
             return ref _Handle.AsRef<float>(_OutputGainOffset.Value);
         }
     }
-    private static readonly LazySchema _TapsOffset = new(0x70C7542D5C502CB9);
+    internal static readonly LazySchema _TapsOffset = new(0x70C7542D5C502CB9);
 
     public ref float Taps
     {

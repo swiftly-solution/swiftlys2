@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTimeConditionNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocTimeConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparandOffset = new(0x6CA4DF950CF10B48);
+    internal static readonly LazySchema _ComparandOffset = new(0x6CA4DF950CF10B48);
 
     public ref float Comparand
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTimeConditionNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<float>(_ComparandOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x6CA4DF950F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x6CA4DF950F04B4ED);
 
     public ref CNmTimeConditionNode__ComparisonType_t Type
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTimeConditionNodeImpl : CNmGraphDocFlowNodeImp
             return ref _Handle.AsRef<CNmTimeConditionNode__ComparisonType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OperatorOffset = new(0x6CA4DF958ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0x6CA4DF958ABE049D);
 
     public ref CNmTimeConditionNode__Operator_t Operator
     {

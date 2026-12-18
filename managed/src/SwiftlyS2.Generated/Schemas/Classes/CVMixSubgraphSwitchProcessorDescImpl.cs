@@ -17,7 +17,7 @@ internal partial class CVMixSubgraphSwitchProcessorDescImpl : CVMixBaseProcessor
 {
     public CVMixSubgraphSwitchProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x2DD364BD27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x2DD364BD27917BC0);
     private VMixSubgraphSwitchDesc_tImpl? _DescInstance;
 
     public VMixSubgraphSwitchDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixSubgraphSwitchProcessorDescImpl : CVMixBaseProcessor
             return instance;
         }
     }
-    private static readonly LazySchema _ParamEffectNameOffset = new(0x2DD364BDCC86B95C);
+    internal static readonly LazySchema _ParamEffectNameOffset = new(0x2DD364BDCC86B95C);
     private CVMixParameterEffectNameImpl? _ParamEffectNameInstance;
 
     public CVMixParameterEffectName ParamEffectName
@@ -41,7 +41,7 @@ internal partial class CVMixSubgraphSwitchProcessorDescImpl : CVMixBaseProcessor
             return instance;
         }
     }
-    private static readonly LazySchema _ParamSelectionIndexOffset = new(0x2DD364BD04066A40);
+    internal static readonly LazySchema _ParamSelectionIndexOffset = new(0x2DD364BD04066A40);
     private CVMixParameterFloatImpl? _ParamSelectionIndexInstance;
 
     public CVMixParameterFloat ParamSelectionIndex

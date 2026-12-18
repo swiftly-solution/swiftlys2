@@ -17,7 +17,7 @@ internal partial class CCSPlayerController_InventoryServices__NetworkedLoadoutSl
 {
     public CCSPlayerController_InventoryServices__NetworkedLoadoutSlot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemOffset = new(0x16C4EAAC5C1539E8);
+    internal static readonly LazySchema _ItemOffset = new(0x16C4EAAC5C1539E8);
     private CEconItemViewImpl? _ItemInstance;
 
     public CEconItemView? Item
@@ -31,7 +31,7 @@ internal partial class CCSPlayerController_InventoryServices__NetworkedLoadoutSl
             return instance;
         }
     }
-    private static readonly LazySchema _TeamOffset = new(0x16C4EAACA2FD7D0C);
+    internal static readonly LazySchema _TeamOffset = new(0x16C4EAACA2FD7D0C);
 
     public ref ushort Team
     {
@@ -40,7 +40,7 @@ internal partial class CCSPlayerController_InventoryServices__NetworkedLoadoutSl
             return ref _Handle.AsRef<ushort>(_TeamOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotOffset = new(0x16C4EAAC70954771);
+    internal static readonly LazySchema _SlotOffset = new(0x16C4EAAC70954771);
 
     public ref ushort Slot
     {

@@ -17,7 +17,7 @@ internal partial class MotionDBIndexImpl : SchemaClass, MotionDBIndex
 {
     public MotionDBIndexImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x35C035B7B73DBE67);
+    internal static readonly LazySchema _IndexOffset = new(0x35C035B7B73DBE67);
 
     public ref uint Index
     {

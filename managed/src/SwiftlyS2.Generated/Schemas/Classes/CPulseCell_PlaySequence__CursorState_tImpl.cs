@@ -17,7 +17,7 @@ internal partial class CPulseCell_PlaySequence__CursorState_tImpl : SchemaClass,
 {
     public CPulseCell_PlaySequence__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetOffset = new(0x2C22B771CE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x2C22B771CE35901A);
 
     public ref CHandle<CBaseAnimGraph> Target
     {

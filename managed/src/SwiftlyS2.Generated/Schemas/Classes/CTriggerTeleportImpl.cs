@@ -17,7 +17,7 @@ internal partial class CTriggerTeleportImpl : CBaseTriggerImpl, CTriggerTeleport
 {
     public CTriggerTeleportImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LandmarkOffset = new(0xA6381755DF022EC4);
+    internal static readonly LazySchema _LandmarkOffset = new(0xA6381755DF022EC4);
 
     public string Landmark
     {
@@ -30,7 +30,7 @@ internal partial class CTriggerTeleportImpl : CBaseTriggerImpl, CTriggerTeleport
             Schema.SetString(_Handle, _LandmarkOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UseLandmarkAnglesOffset = new(0xA638175528C3B2F4);
+    internal static readonly LazySchema _UseLandmarkAnglesOffset = new(0xA638175528C3B2F4);
 
     public ref bool UseLandmarkAngles
     {
@@ -39,7 +39,7 @@ internal partial class CTriggerTeleportImpl : CBaseTriggerImpl, CTriggerTeleport
             return ref _Handle.AsRef<bool>(_UseLandmarkAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _MirrorPlayerOffset = new(0xA638175563293A1B);
+    internal static readonly LazySchema _MirrorPlayerOffset = new(0xA638175563293A1B);
 
     public ref bool MirrorPlayer
     {
@@ -48,7 +48,7 @@ internal partial class CTriggerTeleportImpl : CBaseTriggerImpl, CTriggerTeleport
             return ref _Handle.AsRef<bool>(_MirrorPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _CheckDestIfClearForPlayerOffset = new(0xA638175514792115);
+    internal static readonly LazySchema _CheckDestIfClearForPlayerOffset = new(0xA638175514792115);
 
     public ref bool CheckDestIfClearForPlayer
     {

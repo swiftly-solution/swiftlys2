@@ -17,7 +17,7 @@ internal partial class CPointGiveAmmoImpl : CPointEntityImpl, CPointGiveAmmo
 {
     public CPointGiveAmmoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActivatorOffset = new(0x2A4FB25F9C480B5A);
+    internal static readonly LazySchema _ActivatorOffset = new(0x2A4FB25F9C480B5A);
 
     public ref CHandle<CBaseEntity> Activator
     {

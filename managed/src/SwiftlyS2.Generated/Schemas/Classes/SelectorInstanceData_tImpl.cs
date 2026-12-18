@@ -17,7 +17,7 @@ internal partial class SelectorInstanceData_tImpl : SchemaClass, SelectorInstanc
 {
     public SelectorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightsOffset = new(0x9F2CBD2C77B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x9F2CBD2C77B2F91E);
     private SchemaUntypedField? _WeightsInstance;
 
     public SchemaUntypedField Weights
@@ -29,7 +29,7 @@ internal partial class SelectorInstanceData_tImpl : SchemaClass, SelectorInstanc
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentIndexStartTimeOffset = new(0x9F2CBD2C31724957);
+    internal static readonly LazySchema _CurrentIndexStartTimeOffset = new(0x9F2CBD2C31724957);
     private SchemaUntypedField? _CurrentIndexStartTimeInstance;
 
     public SchemaUntypedField CurrentIndexStartTime
@@ -41,7 +41,7 @@ internal partial class SelectorInstanceData_tImpl : SchemaClass, SelectorInstanc
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentIndexOffset = new(0x9F2CBD2C883AA9CE);
+    internal static readonly LazySchema _CurrentIndexOffset = new(0x9F2CBD2C883AA9CE);
 
     public ref int CurrentIndex
     {
@@ -50,7 +50,7 @@ internal partial class SelectorInstanceData_tImpl : SchemaClass, SelectorInstanc
             return ref _Handle.AsRef<int>(_CurrentIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousIndexOffset = new(0x9F2CBD2CBF6FC124);
+    internal static readonly LazySchema _PreviousIndexOffset = new(0x9F2CBD2CBF6FC124);
 
     public ref int PreviousIndex
     {

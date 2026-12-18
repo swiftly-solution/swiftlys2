@@ -17,7 +17,7 @@ internal partial class WeaponPurchaseCount_tImpl : SchemaClass, WeaponPurchaseCo
 {
     public WeaponPurchaseCount_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemDefIndexOffset = new(0xF7F0C6E61BF10FB7);
+    internal static readonly LazySchema _ItemDefIndexOffset = new(0xF7F0C6E61BF10FB7);
 
     public ref ushort ItemDefIndex
     {
@@ -26,7 +26,7 @@ internal partial class WeaponPurchaseCount_tImpl : SchemaClass, WeaponPurchaseCo
             return ref _Handle.AsRef<ushort>(_ItemDefIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _CountOffset = new(0xF7F0C6E67D31AC08);
+    internal static readonly LazySchema _CountOffset = new(0xF7F0C6E67D31AC08);
 
     public ref ushort Count
     {

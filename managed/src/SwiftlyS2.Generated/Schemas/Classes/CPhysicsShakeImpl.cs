@@ -17,7 +17,7 @@ internal partial class CPhysicsShakeImpl : SchemaClass, CPhysicsShake
 {
     public CPhysicsShakeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceOffset = new(0x904CE6CFB9B6AFA4);
+    internal static readonly LazySchema _ForceOffset = new(0x904CE6CFB9B6AFA4);
 
     public ref Vector Force
     {

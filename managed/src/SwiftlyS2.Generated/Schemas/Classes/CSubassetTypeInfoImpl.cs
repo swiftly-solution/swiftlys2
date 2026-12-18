@@ -17,7 +17,7 @@ internal partial class CSubassetTypeInfoImpl : SchemaClass, CSubassetTypeInfo
 {
     public CSubassetTypeInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FollowReferencesOffset = new(0x3F92DA146F6EB35A);
+    internal static readonly LazySchema _FollowReferencesOffset = new(0x3F92DA146F6EB35A);
 
     public ref bool FollowReferences
     {
@@ -26,7 +26,7 @@ internal partial class CSubassetTypeInfoImpl : SchemaClass, CSubassetTypeInfo
             return ref _Handle.AsRef<bool>(_FollowReferencesOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowDefinitionsOffset = new(0x3F92DA14C74D6030);
+    internal static readonly LazySchema _AllowDefinitionsOffset = new(0x3F92DA14C74D6030);
 
     public ref bool AllowDefinitions
     {
@@ -35,7 +35,7 @@ internal partial class CSubassetTypeInfoImpl : SchemaClass, CSubassetTypeInfo
             return ref _Handle.AsRef<bool>(_AllowDefinitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowReferencesOffset = new(0x3F92DA149BE87EDC);
+    internal static readonly LazySchema _AllowReferencesOffset = new(0x3F92DA149BE87EDC);
 
     public ref bool AllowReferences
     {

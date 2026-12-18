@@ -17,7 +17,7 @@ internal partial class TargetSelectorInstanceData_tImpl : SchemaClass, TargetSel
 {
     public TargetSelectorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentIndexOffset = new(0xE96408C1883AA9CE);
+    internal static readonly LazySchema _CurrentIndexOffset = new(0xE96408C1883AA9CE);
     private SchemaUntypedField? _CurrentIndexInstance;
 
     public SchemaUntypedField CurrentIndex
@@ -29,7 +29,7 @@ internal partial class TargetSelectorInstanceData_tImpl : SchemaClass, TargetSel
             return instance;
         }
     }
-    private static readonly LazySchema _MSRootMotionAnlyzerTargetOffset = new(0xE96408C1FB915109);
+    internal static readonly LazySchema _MSRootMotionAnlyzerTargetOffset = new(0xE96408C1FB915109);
     private SchemaUntypedField? _MSRootMotionAnlyzerTargetInstance;
 
     public SchemaUntypedField MSRootMotionAnlyzerTarget

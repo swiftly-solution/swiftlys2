@@ -17,7 +17,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
 {
     public C_OP_RenderSoundImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationScaleOffset = new(0xBDBBFDFC776D4203);
+    internal static readonly LazySchema _DurationScaleOffset = new(0xBDBBFDFC776D4203);
 
     public ref float DurationScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<float>(_DurationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SndLvlScaleOffset = new(0xBDBBFDFC19AAA97E);
+    internal static readonly LazySchema _SndLvlScaleOffset = new(0xBDBBFDFC19AAA97E);
 
     public ref float SndLvlScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<float>(_SndLvlScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchScaleOffset = new(0xBDBBFDFCBBEE57F3);
+    internal static readonly LazySchema _PitchScaleOffset = new(0xBDBBFDFCBBEE57F3);
 
     public ref float PitchScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<float>(_PitchScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeScaleOffset = new(0xBDBBFDFCDFBFD5FD);
+    internal static readonly LazySchema _VolumeScaleOffset = new(0xBDBBFDFCDFBFD5FD);
 
     public ref float VolumeScale
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<float>(_VolumeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SndLvlFieldOffset = new(0xBDBBFDFC17E2BD46);
+    internal static readonly LazySchema _SndLvlFieldOffset = new(0xBDBBFDFC17E2BD46);
     private ParticleAttributeIndex_tImpl? _SndLvlFieldInstance;
 
     public ParticleAttributeIndex_t SndLvlField
@@ -65,7 +65,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _DurationFieldOffset = new(0xBDBBFDFCB21EDAAB);
+    internal static readonly LazySchema _DurationFieldOffset = new(0xBDBBFDFCB21EDAAB);
     private ParticleAttributeIndex_tImpl? _DurationFieldInstance;
 
     public ParticleAttributeIndex_t DurationField
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _PitchFieldOffset = new(0xBDBBFDFC6E37791F);
+    internal static readonly LazySchema _PitchFieldOffset = new(0xBDBBFDFC6E37791F);
     private ParticleAttributeIndex_tImpl? _PitchFieldInstance;
 
     public ParticleAttributeIndex_t PitchField
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _VolumeFieldOffset = new(0xBDBBFDFC3F07D465);
+    internal static readonly LazySchema _VolumeFieldOffset = new(0xBDBBFDFC3F07D465);
     private ParticleAttributeIndex_tImpl? _VolumeFieldInstance;
 
     public ParticleAttributeIndex_t VolumeField
@@ -101,7 +101,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _ChannelOffset = new(0xBDBBFDFCC4CD80F8);
+    internal static readonly LazySchema _ChannelOffset = new(0xBDBBFDFCC4CD80F8);
 
     public ref int Channel
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<int>(_ChannelOffset.Value);
         }
     }
-    private static readonly LazySchema _CPReferenceOffset = new(0xBDBBFDFC1349FFE7);
+    internal static readonly LazySchema _CPReferenceOffset = new(0xBDBBFDFC1349FFE7);
 
     public ref int CPReference
     {
@@ -119,7 +119,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             return ref _Handle.AsRef<int>(_CPReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundNameOffset = new(0xBDBBFDFC26D82A1A);
+    internal static readonly LazySchema _SoundNameOffset = new(0xBDBBFDFC26D82A1A);
 
     public string SoundName
     {
@@ -132,7 +132,7 @@ internal partial class C_OP_RenderSoundImpl : CParticleFunctionRendererImpl, C_O
             Schema.SetFixedString(_Handle, _SoundNameOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _SuppressStopSoundEventOffset = new(0xBDBBFDFC76AD7797);
+    internal static readonly LazySchema _SuppressStopSoundEventOffset = new(0xBDBBFDFC76AD7797);
 
     public ref bool SuppressStopSoundEvent
     {

@@ -17,7 +17,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
 {
     public CRagdollPropAttachedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexAttachedOffset = new(0x4601EA84AECB2AA5);
+    internal static readonly LazySchema _BoneIndexAttachedOffset = new(0x4601EA84AECB2AA5);
 
     public ref uint BoneIndexAttached
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
             return ref _Handle.AsRef<uint>(_BoneIndexAttachedOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollAttachedObjectIndexOffset = new(0x4601EA84D09DB439);
+    internal static readonly LazySchema _RagdollAttachedObjectIndexOffset = new(0x4601EA84D09DB439);
 
     public ref uint RagdollAttachedObjectIndex
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
             return ref _Handle.AsRef<uint>(_RagdollAttachedObjectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPointBoneSpaceOffset = new(0x4601EA849ABB7B0E);
+    internal static readonly LazySchema _AttachmentPointBoneSpaceOffset = new(0x4601EA849ABB7B0E);
 
     public ref Vector AttachmentPointBoneSpace
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
             return ref _Handle.AsRef<Vector>(_AttachmentPointBoneSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPointRagdollSpaceOffset = new(0x4601EA84AD8AE911);
+    internal static readonly LazySchema _AttachmentPointRagdollSpaceOffset = new(0x4601EA84AD8AE911);
 
     public ref Vector AttachmentPointRagdollSpace
     {
@@ -53,7 +53,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
             return ref _Handle.AsRef<Vector>(_AttachmentPointRagdollSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDetachOffset = new(0x4601EA84ABADEB5D);
+    internal static readonly LazySchema _ShouldDetachOffset = new(0x4601EA84ABADEB5D);
 
     public ref bool ShouldDetach
     {
@@ -62,7 +62,7 @@ internal partial class CRagdollPropAttachedImpl : CRagdollPropImpl, CRagdollProp
             return ref _Handle.AsRef<bool>(_ShouldDetachOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDeleteAttachedActivationRecordOffset = new(0x4601EA84BCB3F894);
+    internal static readonly LazySchema _ShouldDeleteAttachedActivationRecordOffset = new(0x4601EA84BCB3F894);
 
     public ref bool ShouldDeleteAttachedActivationRecord
     {

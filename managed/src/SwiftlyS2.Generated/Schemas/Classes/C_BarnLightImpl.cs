@@ -17,7 +17,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
 {
     public C_BarnLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x7BEE7BB66154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x7BEE7BB66154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorModeOffset = new(0x7BEE7BB635E5C3F7);
+    internal static readonly LazySchema _ColorModeOffset = new(0x7BEE7BB635E5C3F7);
 
     public ref int ColorMode
     {
@@ -35,7 +35,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_ColorModeOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x7BEE7BB6D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x7BEE7BB6D7D017D8);
 
     public ref Color Color
     {
@@ -44,7 +44,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTemperatureOffset = new(0x7BEE7BB6E9FB4614);
+    internal static readonly LazySchema _ColorTemperatureOffset = new(0x7BEE7BB6E9FB4614);
 
     public ref float ColorTemperature
     {
@@ -53,7 +53,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_ColorTemperatureOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0x7BEE7BB69132D314);
+    internal static readonly LazySchema _BrightnessOffset = new(0x7BEE7BB69132D314);
 
     public ref float Brightness
     {
@@ -62,7 +62,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessScaleOffset = new(0x7BEE7BB65EFC3AAE);
+    internal static readonly LazySchema _BrightnessScaleOffset = new(0x7BEE7BB65EFC3AAE);
 
     public ref float BrightnessScale
     {
@@ -71,7 +71,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_BrightnessScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectLightOffset = new(0x7BEE7BB6DEC0AAB4);
+    internal static readonly LazySchema _DirectLightOffset = new(0x7BEE7BB6DEC0AAB4);
 
     public ref int DirectLight
     {
@@ -80,7 +80,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_DirectLightOffset.Value);
         }
     }
-    private static readonly LazySchema _BakedShadowIndexOffset = new(0x7BEE7BB6D4F129E0);
+    internal static readonly LazySchema _BakedShadowIndexOffset = new(0x7BEE7BB6D4F129E0);
 
     public ref int BakedShadowIndex
     {
@@ -89,7 +89,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_BakedShadowIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _LightPathUniqueIdOffset = new(0x7BEE7BB68626C8FE);
+    internal static readonly LazySchema _LightPathUniqueIdOffset = new(0x7BEE7BB68626C8FE);
 
     public ref int LightPathUniqueId
     {
@@ -98,7 +98,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_LightPathUniqueIdOffset.Value);
         }
     }
-    private static readonly LazySchema _LightMapUniqueIdOffset = new(0x7BEE7BB68E111BB5);
+    internal static readonly LazySchema _LightMapUniqueIdOffset = new(0x7BEE7BB68E111BB5);
 
     public ref int LightMapUniqueId
     {
@@ -107,7 +107,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_LightMapUniqueIdOffset.Value);
         }
     }
-    private static readonly LazySchema _LuminaireShapeOffset = new(0x7BEE7BB6F648BF4A);
+    internal static readonly LazySchema _LuminaireShapeOffset = new(0x7BEE7BB6F648BF4A);
 
     public ref int LuminaireShape
     {
@@ -116,7 +116,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_LuminaireShapeOffset.Value);
         }
     }
-    private static readonly LazySchema _LuminaireSizeOffset = new(0x7BEE7BB685EECB6A);
+    internal static readonly LazySchema _LuminaireSizeOffset = new(0x7BEE7BB685EECB6A);
 
     public ref float LuminaireSize
     {
@@ -125,7 +125,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_LuminaireSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _LuminaireAnisotropyOffset = new(0x7BEE7BB6A50CAFAF);
+    internal static readonly LazySchema _LuminaireAnisotropyOffset = new(0x7BEE7BB6A50CAFAF);
 
     public ref float LuminaireAnisotropy
     {
@@ -134,7 +134,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_LuminaireAnisotropyOffset.Value);
         }
     }
-    private static readonly LazySchema _LightStyleStringOffset = new(0x7BEE7BB635505939);
+    internal static readonly LazySchema _LightStyleStringOffset = new(0x7BEE7BB635505939);
 
     public string LightStyleString
     {
@@ -147,7 +147,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             Schema.SetCUtlString(_Handle, _LightStyleStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LightStyleStartTimeOffset = new(0x7BEE7BB6A3B159A3);
+    internal static readonly LazySchema _LightStyleStartTimeOffset = new(0x7BEE7BB6A3B159A3);
     private GameTime_tImpl? _LightStyleStartTimeInstance;
 
     public GameTime_t LightStyleStartTime
@@ -159,7 +159,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return instance;
         }
     }
-    private static readonly LazySchema _QueuedLightStyleStringsOffset = new(0x7BEE7BB6635061E9);
+    internal static readonly LazySchema _QueuedLightStyleStringsOffset = new(0x7BEE7BB6635061E9);
     private SchemaUntypedField? _QueuedLightStyleStringsInstance;
 
     public SchemaUntypedField QueuedLightStyleStrings
@@ -171,7 +171,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return instance;
         }
     }
-    private static readonly LazySchema _LightStyleEventsOffset = new(0x7BEE7BB65CAA0F51);
+    internal static readonly LazySchema _LightStyleEventsOffset = new(0x7BEE7BB65CAA0F51);
     private SchemaUntypedField? _LightStyleEventsInstance;
 
     public SchemaUntypedField LightStyleEvents
@@ -183,7 +183,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return instance;
         }
     }
-    private static readonly LazySchema _LightStyleTargetsOffset = new(0x7BEE7BB6FA0DC93E);
+    internal static readonly LazySchema _LightStyleTargetsOffset = new(0x7BEE7BB6FA0DC93E);
     private SchemaUntypedField? _LightStyleTargetsInstance;
 
     public SchemaUntypedField LightStyleTargets
@@ -195,19 +195,19 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return instance;
         }
     }
-    private static readonly LazySchema _StyleEventOffset = new(0x7BEE7BB65EEF4062);
+    internal static readonly LazySchema _StyleEventOffset = new(0x7BEE7BB65EEF4062);
     private SchemaFixedArray<CEntityIOOutput>? _StyleEventInstance;
 
     public ISchemaFixedArray<CEntityIOOutput> StyleEvent
     {
         get
         {
-            var instance = _StyleEventInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 0x7BEE7BB65EEF4062, 4, 24, 8);
+            var instance = _StyleEventInstance ??= new SchemaFixedArray<CEntityIOOutput>(0, 4, 24, 8);
             instance.DangerousSetHandle(_Handle + _StyleEventOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _LightCookieOffset = new(0x7BEE7BB60609D103);
+    internal static readonly LazySchema _LightCookieOffset = new(0x7BEE7BB60609D103);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> LightCookie
     {
@@ -216,7 +216,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_LightCookieOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeOffset = new(0x7BEE7BB65DCE07D8);
+    internal static readonly LazySchema _ShapeOffset = new(0x7BEE7BB65DCE07D8);
 
     public ref float Shape
     {
@@ -225,7 +225,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_ShapeOffset.Value);
         }
     }
-    private static readonly LazySchema _SoftXOffset = new(0x7BEE7BB6ED19BFA1);
+    internal static readonly LazySchema _SoftXOffset = new(0x7BEE7BB6ED19BFA1);
 
     public ref float SoftX
     {
@@ -234,7 +234,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_SoftXOffset.Value);
         }
     }
-    private static readonly LazySchema _SoftYOffset = new(0x7BEE7BB6EC19BE0E);
+    internal static readonly LazySchema _SoftYOffset = new(0x7BEE7BB6EC19BE0E);
 
     public ref float SoftY
     {
@@ -243,7 +243,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_SoftYOffset.Value);
         }
     }
-    private static readonly LazySchema _SkirtOffset = new(0x7BEE7BB6EAFB6D2A);
+    internal static readonly LazySchema _SkirtOffset = new(0x7BEE7BB6EAFB6D2A);
 
     public ref float Skirt
     {
@@ -252,7 +252,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_SkirtOffset.Value);
         }
     }
-    private static readonly LazySchema _SkirtNearOffset = new(0x7BEE7BB65CE2A8E4);
+    internal static readonly LazySchema _SkirtNearOffset = new(0x7BEE7BB65CE2A8E4);
 
     public ref float SkirtNear
     {
@@ -261,7 +261,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_SkirtNearOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeParamsOffset = new(0x7BEE7BB687414B4E);
+    internal static readonly LazySchema _SizeParamsOffset = new(0x7BEE7BB687414B4E);
 
     public ref Vector SizeParams
     {
@@ -270,7 +270,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_SizeParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0x7BEE7BB63FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0x7BEE7BB63FC92844);
 
     public ref float Range
     {
@@ -279,7 +279,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_RangeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShearOffset = new(0x7BEE7BB6F044CF2A);
+    internal static readonly LazySchema _ShearOffset = new(0x7BEE7BB6F044CF2A);
 
     public ref Vector Shear
     {
@@ -288,7 +288,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_ShearOffset.Value);
         }
     }
-    private static readonly LazySchema _BakeSpecularToCubemapsOffset = new(0x7BEE7BB672208D6A);
+    internal static readonly LazySchema _BakeSpecularToCubemapsOffset = new(0x7BEE7BB672208D6A);
 
     public ref int BakeSpecularToCubemaps
     {
@@ -297,7 +297,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_BakeSpecularToCubemapsOffset.Value);
         }
     }
-    private static readonly LazySchema _BakeSpecularToCubemapsSizeOffset = new(0x7BEE7BB6A4CF804B);
+    internal static readonly LazySchema _BakeSpecularToCubemapsSizeOffset = new(0x7BEE7BB6A4CF804B);
 
     public ref Vector BakeSpecularToCubemapsSize
     {
@@ -306,7 +306,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_BakeSpecularToCubemapsSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _BakeSpecularToCubemapsScaleOffset = new(0x7BEE7BB69CF21896);
+    internal static readonly LazySchema _BakeSpecularToCubemapsScaleOffset = new(0x7BEE7BB69CF21896);
 
     public ref float BakeSpecularToCubemapsScale
     {
@@ -315,7 +315,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_BakeSpecularToCubemapsScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _CastShadowsOffset = new(0x7BEE7BB651564EBB);
+    internal static readonly LazySchema _CastShadowsOffset = new(0x7BEE7BB651564EBB);
 
     public ref int CastShadows
     {
@@ -324,7 +324,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_CastShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowMapSizeOffset = new(0x7BEE7BB6163F44B0);
+    internal static readonly LazySchema _ShadowMapSizeOffset = new(0x7BEE7BB6163F44B0);
 
     public ref int ShadowMapSize
     {
@@ -333,7 +333,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_ShadowMapSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowPriorityOffset = new(0x7BEE7BB615B296B9);
+    internal static readonly LazySchema _ShadowPriorityOffset = new(0x7BEE7BB615B296B9);
 
     public ref int ShadowPriority
     {
@@ -342,7 +342,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_ShadowPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _ContactShadowOffset = new(0x7BEE7BB63C0922B3);
+    internal static readonly LazySchema _ContactShadowOffset = new(0x7BEE7BB63C0922B3);
 
     public ref bool ContactShadow
     {
@@ -351,7 +351,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<bool>(_ContactShadowOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceShadowsEnabledOffset = new(0x7BEE7BB679F7B762);
+    internal static readonly LazySchema _ForceShadowsEnabledOffset = new(0x7BEE7BB679F7B762);
 
     public ref bool ForceShadowsEnabled
     {
@@ -360,7 +360,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<bool>(_ForceShadowsEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceLightOffset = new(0x7BEE7BB67A8E13D3);
+    internal static readonly LazySchema _BounceLightOffset = new(0x7BEE7BB67A8E13D3);
 
     public ref int BounceLight
     {
@@ -369,7 +369,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_BounceLightOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceScaleOffset = new(0x7BEE7BB6918AF747);
+    internal static readonly LazySchema _BounceScaleOffset = new(0x7BEE7BB6918AF747);
 
     public ref float BounceScale
     {
@@ -378,7 +378,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_BounceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRoughnessOffset = new(0x7BEE7BB6B3A6FDC9);
+    internal static readonly LazySchema _MinRoughnessOffset = new(0x7BEE7BB6B3A6FDC9);
 
     public ref float MinRoughness
     {
@@ -387,7 +387,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_MinRoughnessOffset.Value);
         }
     }
-    private static readonly LazySchema _AlternateColorOffset = new(0x7BEE7BB6A6BAD29C);
+    internal static readonly LazySchema _AlternateColorOffset = new(0x7BEE7BB6A6BAD29C);
 
     public ref Vector AlternateColor
     {
@@ -396,7 +396,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_AlternateColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AlternateColorBrightnessOffset = new(0x7BEE7BB64C877943);
+    internal static readonly LazySchema _AlternateColorBrightnessOffset = new(0x7BEE7BB64C877943);
 
     public ref float AlternateColorBrightness
     {
@@ -405,7 +405,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_AlternateColorBrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _FogOffset = new(0x7BEE7BB6B855CC6B);
+    internal static readonly LazySchema _FogOffset = new(0x7BEE7BB6B855CC6B);
 
     public ref int Fog
     {
@@ -414,7 +414,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_FogOffset.Value);
         }
     }
-    private static readonly LazySchema _FogStrengthOffset = new(0x7BEE7BB62DCA8F14);
+    internal static readonly LazySchema _FogStrengthOffset = new(0x7BEE7BB62DCA8F14);
 
     public ref float FogStrength
     {
@@ -423,7 +423,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_FogStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FogShadowsOffset = new(0x7BEE7BB6D0C53238);
+    internal static readonly LazySchema _FogShadowsOffset = new(0x7BEE7BB6D0C53238);
 
     public ref int FogShadows
     {
@@ -432,7 +432,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_FogShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _FogScaleOffset = new(0x7BEE7BB6CF999E05);
+    internal static readonly LazySchema _FogScaleOffset = new(0x7BEE7BB6CF999E05);
 
     public ref float FogScale
     {
@@ -441,7 +441,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_FogScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeSizeStartOffset = new(0x7BEE7BB67D0D6C9C);
+    internal static readonly LazySchema _FadeSizeStartOffset = new(0x7BEE7BB67D0D6C9C);
 
     public ref float FadeSizeStart
     {
@@ -450,7 +450,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_FadeSizeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeSizeEndOffset = new(0x7BEE7BB64D20D885);
+    internal static readonly LazySchema _FadeSizeEndOffset = new(0x7BEE7BB64D20D885);
 
     public ref float FadeSizeEnd
     {
@@ -459,7 +459,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_FadeSizeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowFadeSizeStartOffset = new(0x7BEE7BB6D2A843D4);
+    internal static readonly LazySchema _ShadowFadeSizeStartOffset = new(0x7BEE7BB6D2A843D4);
 
     public ref float ShadowFadeSizeStart
     {
@@ -468,7 +468,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_ShadowFadeSizeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowFadeSizeEndOffset = new(0x7BEE7BB66A79DE2D);
+    internal static readonly LazySchema _ShadowFadeSizeEndOffset = new(0x7BEE7BB66A79DE2D);
 
     public ref float ShadowFadeSizeEnd
     {
@@ -477,7 +477,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<float>(_ShadowFadeSizeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedFieldsValidOffset = new(0x7BEE7BB691C883D6);
+    internal static readonly LazySchema _PrecomputedFieldsValidOffset = new(0x7BEE7BB691C883D6);
 
     public ref bool PrecomputedFieldsValid
     {
@@ -486,7 +486,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<bool>(_PrecomputedFieldsValidOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedBoundsMinsOffset = new(0x7BEE7BB66F3FE3C1);
+    internal static readonly LazySchema _PrecomputedBoundsMinsOffset = new(0x7BEE7BB66F3FE3C1);
 
     public ref Vector PrecomputedBoundsMins
     {
@@ -495,7 +495,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedBoundsMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedBoundsMaxsOffset = new(0x7BEE7BB6C5E5BC03);
+    internal static readonly LazySchema _PrecomputedBoundsMaxsOffset = new(0x7BEE7BB6C5E5BC03);
 
     public ref Vector PrecomputedBoundsMaxs
     {
@@ -504,7 +504,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedBoundsMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOriginOffset = new(0x7BEE7BB6D6D011C8);
+    internal static readonly LazySchema _PrecomputedOBBOriginOffset = new(0x7BEE7BB6D6D011C8);
 
     public ref Vector PrecomputedOBBOrigin
     {
@@ -513,7 +513,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAnglesOffset = new(0x7BEE7BB689054822);
+    internal static readonly LazySchema _PrecomputedOBBAnglesOffset = new(0x7BEE7BB689054822);
 
     public ref QAngle PrecomputedOBBAngles
     {
@@ -522,7 +522,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtentOffset = new(0x7BEE7BB685AE2732);
+    internal static readonly LazySchema _PrecomputedOBBExtentOffset = new(0x7BEE7BB685AE2732);
 
     public ref Vector PrecomputedOBBExtent
     {
@@ -531,7 +531,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtentOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedSubFrustaOffset = new(0x7BEE7BB6190230CA);
+    internal static readonly LazySchema _PrecomputedSubFrustaOffset = new(0x7BEE7BB6190230CA);
 
     public ref int PrecomputedSubFrusta
     {
@@ -540,7 +540,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<int>(_PrecomputedSubFrustaOffset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin0Offset = new(0x7BEE7BB6218C4968);
+    internal static readonly LazySchema _PrecomputedOBBOrigin0Offset = new(0x7BEE7BB6218C4968);
 
     public ref Vector PrecomputedOBBOrigin0
     {
@@ -549,7 +549,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin0Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles0Offset = new(0x7BEE7BB6C5507456);
+    internal static readonly LazySchema _PrecomputedOBBAngles0Offset = new(0x7BEE7BB6C5507456);
 
     public ref QAngle PrecomputedOBBAngles0
     {
@@ -558,7 +558,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles0Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent0Offset = new(0x7BEE7BB673276826);
+    internal static readonly LazySchema _PrecomputedOBBExtent0Offset = new(0x7BEE7BB673276826);
 
     public ref Vector PrecomputedOBBExtent0
     {
@@ -567,7 +567,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent0Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin1Offset = new(0x7BEE7BB6228C4AFB);
+    internal static readonly LazySchema _PrecomputedOBBOrigin1Offset = new(0x7BEE7BB6228C4AFB);
 
     public ref Vector PrecomputedOBBOrigin1
     {
@@ -576,7 +576,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin1Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles1Offset = new(0x7BEE7BB6C65075E9);
+    internal static readonly LazySchema _PrecomputedOBBAngles1Offset = new(0x7BEE7BB6C65075E9);
 
     public ref QAngle PrecomputedOBBAngles1
     {
@@ -585,7 +585,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles1Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent1Offset = new(0x7BEE7BB6742769B9);
+    internal static readonly LazySchema _PrecomputedOBBExtent1Offset = new(0x7BEE7BB6742769B9);
 
     public ref Vector PrecomputedOBBExtent1
     {
@@ -594,7 +594,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent1Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin2Offset = new(0x7BEE7BB6238C4C8E);
+    internal static readonly LazySchema _PrecomputedOBBOrigin2Offset = new(0x7BEE7BB6238C4C8E);
 
     public ref Vector PrecomputedOBBOrigin2
     {
@@ -603,7 +603,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin2Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles2Offset = new(0x7BEE7BB6C3507130);
+    internal static readonly LazySchema _PrecomputedOBBAngles2Offset = new(0x7BEE7BB6C3507130);
 
     public ref QAngle PrecomputedOBBAngles2
     {
@@ -612,7 +612,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles2Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent2Offset = new(0x7BEE7BB671276500);
+    internal static readonly LazySchema _PrecomputedOBBExtent2Offset = new(0x7BEE7BB671276500);
 
     public ref Vector PrecomputedOBBExtent2
     {
@@ -621,7 +621,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent2Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin3Offset = new(0x7BEE7BB6248C4E21);
+    internal static readonly LazySchema _PrecomputedOBBOrigin3Offset = new(0x7BEE7BB6248C4E21);
 
     public ref Vector PrecomputedOBBOrigin3
     {
@@ -630,7 +630,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin3Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles3Offset = new(0x7BEE7BB6C45072C3);
+    internal static readonly LazySchema _PrecomputedOBBAngles3Offset = new(0x7BEE7BB6C45072C3);
 
     public ref QAngle PrecomputedOBBAngles3
     {
@@ -639,7 +639,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles3Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent3Offset = new(0x7BEE7BB672276693);
+    internal static readonly LazySchema _PrecomputedOBBExtent3Offset = new(0x7BEE7BB672276693);
 
     public ref Vector PrecomputedOBBExtent3
     {
@@ -648,7 +648,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent3Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin4Offset = new(0x7BEE7BB6258C4FB4);
+    internal static readonly LazySchema _PrecomputedOBBOrigin4Offset = new(0x7BEE7BB6258C4FB4);
 
     public ref Vector PrecomputedOBBOrigin4
     {
@@ -657,7 +657,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin4Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles4Offset = new(0x7BEE7BB6C9507AA2);
+    internal static readonly LazySchema _PrecomputedOBBAngles4Offset = new(0x7BEE7BB6C9507AA2);
 
     public ref QAngle PrecomputedOBBAngles4
     {
@@ -666,7 +666,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles4Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent4Offset = new(0x7BEE7BB677276E72);
+    internal static readonly LazySchema _PrecomputedOBBExtent4Offset = new(0x7BEE7BB677276E72);
 
     public ref Vector PrecomputedOBBExtent4
     {
@@ -675,7 +675,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent4Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBOrigin5Offset = new(0x7BEE7BB6268C5147);
+    internal static readonly LazySchema _PrecomputedOBBOrigin5Offset = new(0x7BEE7BB6268C5147);
 
     public ref Vector PrecomputedOBBOrigin5
     {
@@ -684,7 +684,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBOrigin5Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBAngles5Offset = new(0x7BEE7BB6CA507C35);
+    internal static readonly LazySchema _PrecomputedOBBAngles5Offset = new(0x7BEE7BB6CA507C35);
 
     public ref QAngle PrecomputedOBBAngles5
     {
@@ -693,7 +693,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<QAngle>(_PrecomputedOBBAngles5Offset.Value);
         }
     }
-    private static readonly LazySchema _PrecomputedOBBExtent5Offset = new(0x7BEE7BB678277005);
+    internal static readonly LazySchema _PrecomputedOBBExtent5Offset = new(0x7BEE7BB678277005);
 
     public ref Vector PrecomputedOBBExtent5
     {
@@ -702,7 +702,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<Vector>(_PrecomputedOBBExtent5Offset.Value);
         }
     }
-    private static readonly LazySchema _InitialBoneSetupOffset = new(0x7BEE7BB6D88F68A2);
+    internal static readonly LazySchema _InitialBoneSetupOffset = new(0x7BEE7BB6D88F68A2);
 
     public ref bool InitialBoneSetup
     {
@@ -711,7 +711,7 @@ internal partial class C_BarnLightImpl : C_BaseModelEntityImpl, C_BarnLight
             return ref _Handle.AsRef<bool>(_InitialBoneSetupOffset.Value);
         }
     }
-    private static readonly LazySchema _VisClustersOffset = new(0x7BEE7BB69E97C0CE);
+    internal static readonly LazySchema _VisClustersOffset = new(0x7BEE7BB69E97C0CE);
     private SchemaUntypedField? _VisClustersInstance;
 
     public SchemaUntypedField VisClusters

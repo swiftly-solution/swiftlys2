@@ -17,7 +17,7 @@ internal partial class CNmConstBoolNode__CDefinitionImpl : CNmBoolValueNode__CDe
 {
     public CNmConstBoolNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xDEAA315605AAB4AA);
+    internal static readonly LazySchema _ValueOffset = new(0xDEAA315605AAB4AA);
 
     public ref bool Value
     {

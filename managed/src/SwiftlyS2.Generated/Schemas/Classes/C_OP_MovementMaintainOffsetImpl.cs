@@ -17,7 +17,7 @@ internal partial class C_OP_MovementMaintainOffsetImpl : CParticleFunctionOperat
 {
     public C_OP_MovementMaintainOffsetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0xD9B3E796BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xD9B3E796BD25CC2A);
 
     public ref Vector Offset
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MovementMaintainOffsetImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOffset = new(0xD9B3E796EB661472);
+    internal static readonly LazySchema _CPOffset = new(0xD9B3E796EB661472);
 
     public ref int CP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_MovementMaintainOffsetImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<int>(_CPOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0xD9B3E796BBCB728B);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xD9B3E796BBCB728B);
 
     public ref bool RadiusScale
     {

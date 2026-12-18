@@ -17,7 +17,7 @@ internal partial class CCSPlayer_ItemServicesImpl : CPlayer_ItemServicesImpl, CC
 {
     public CCSPlayer_ItemServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HasDefuserOffset = new(0x6BB85EAD5AF87AF5);
+    internal static readonly LazySchema _HasDefuserOffset = new(0x6BB85EAD5AF87AF5);
 
     public ref bool HasDefuser
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayer_ItemServicesImpl : CPlayer_ItemServicesImpl, CC
             return ref _Handle.AsRef<bool>(_HasDefuserOffset.Value);
         }
     }
-    private static readonly LazySchema _HasHelmetOffset = new(0x6BB85EAD4240B6F6);
+    internal static readonly LazySchema _HasHelmetOffset = new(0x6BB85EAD4240B6F6);
 
     public ref bool HasHelmet
     {

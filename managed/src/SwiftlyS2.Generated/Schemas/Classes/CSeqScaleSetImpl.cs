@@ -17,7 +17,7 @@ internal partial class CSeqScaleSetImpl : SchemaClass, CSeqScaleSet
 {
     public CSeqScaleSetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x34C951AB63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x34C951AB63D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSeqScaleSetImpl : SchemaClass, CSeqScaleSet
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _RootOffsetOffset = new(0x34C951ABEE69828A);
+    internal static readonly LazySchema _RootOffsetOffset = new(0x34C951ABEE69828A);
 
     public ref bool RootOffset
     {
@@ -35,7 +35,7 @@ internal partial class CSeqScaleSetImpl : SchemaClass, CSeqScaleSet
             return ref _Handle.AsRef<bool>(_RootOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RootOffset1Offset = new(0x34C951ABA62E010E);
+    internal static readonly LazySchema _RootOffset1Offset = new(0x34C951ABA62E010E);
 
     public ref Vector RootOffset1
     {
@@ -44,7 +44,7 @@ internal partial class CSeqScaleSetImpl : SchemaClass, CSeqScaleSet
             return ref _Handle.AsRef<Vector>(_RootOffset1Offset.Value);
         }
     }
-    private static readonly LazySchema _LocalBoneArrayOffset = new(0x34C951AB0B8EFD6B);
+    internal static readonly LazySchema _LocalBoneArrayOffset = new(0x34C951AB0B8EFD6B);
 
     public ref CUtlVector<short> LocalBoneArray
     {
@@ -53,7 +53,7 @@ internal partial class CSeqScaleSetImpl : SchemaClass, CSeqScaleSet
             return ref _Handle.AsRef<CUtlVector<short>>(_LocalBoneArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneScaleArrayOffset = new(0x34C951ABC4BD868A);
+    internal static readonly LazySchema _BoneScaleArrayOffset = new(0x34C951ABC4BD868A);
 
     public ref CUtlVector<float> BoneScaleArray
     {

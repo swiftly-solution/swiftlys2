@@ -17,7 +17,7 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
 {
     public CMovementComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MotorsOffset = new(0xBDF4A14ED817BF33);
+    internal static readonly LazySchema _MotorsOffset = new(0xBDF4A14ED817BF33);
 
     public ref CUtlVector<SchemaUntypedField> Motors
     {
@@ -26,7 +26,7 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotorsOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkPathOffset = new(0xBDF4A14E86C36FF6);
+    internal static readonly LazySchema _NetworkPathOffset = new(0xBDF4A14E86C36FF6);
 
     public ref bool NetworkPath
     {
@@ -35,7 +35,7 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
             return ref _Handle.AsRef<bool>(_NetworkPathOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingDampingOffset = new(0xBDF4A14E9A430F4B);
+    internal static readonly LazySchema _FacingDampingOffset = new(0xBDF4A14E9A430F4B);
     private CAnimInputDampingImpl? _FacingDampingInstance;
 
     public CAnimInputDamping FacingDamping
@@ -47,7 +47,7 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
             return instance;
         }
     }
-    private static readonly LazySchema _NetworkFacingOffset = new(0xBDF4A14EE3436E8F);
+    internal static readonly LazySchema _NetworkFacingOffset = new(0xBDF4A14EE3436E8F);
 
     public ref bool NetworkFacing
     {
@@ -56,14 +56,14 @@ internal partial class CMovementComponentImpl : CAnimGraphDoc_ComponentImpl, CMo
             return ref _Handle.AsRef<bool>(_NetworkFacingOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIDsOffset = new(0xBDF4A14E56ADE304);
+    internal static readonly LazySchema _ParamIDsOffset = new(0xBDF4A14E56ADE304);
     private SchemaClassFixedArray<AnimParamID>? _ParamIDsInstance;
 
     public ISchemaClassFixedArray<AnimParamID> ParamIDs
     {
         get
         {
-            var instance = _ParamIDsInstance ??= new SchemaClassFixedArray<AnimParamID>(0, 0xBDF4A14E56ADE304, 34, 4, 4);
+            var instance = _ParamIDsInstance ??= new SchemaClassFixedArray<AnimParamID>(0, 34, 4, 4);
             instance.DangerousSetHandle(_Handle + _ParamIDsOffset.Value);
             return instance;
         }

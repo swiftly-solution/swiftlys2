@@ -17,7 +17,7 @@ internal partial class CNmPreviewArchetypeImpl : SchemaClass, CNmPreviewArchetyp
 {
     public CNmPreviewArchetypeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PrimarySkeletonOffset = new(0xE2080984BA712062);
+    internal static readonly LazySchema _PrimarySkeletonOffset = new(0xE2080984BA712062);
 
     public string PrimarySkeleton
     {
@@ -30,7 +30,7 @@ internal partial class CNmPreviewArchetypeImpl : SchemaClass, CNmPreviewArchetyp
             Schema.SetCUtlString(_Handle, _PrimarySkeletonOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PreviewModelOffset = new(0xE2080984BC4FDC14);
+    internal static readonly LazySchema _PreviewModelOffset = new(0xE2080984BC4FDC14);
 
     public string PreviewModel
     {
@@ -43,7 +43,7 @@ internal partial class CNmPreviewArchetypeImpl : SchemaClass, CNmPreviewArchetyp
             Schema.SetCUtlString(_Handle, _PreviewModelOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BodyPartChoiceNameOffset = new(0xE2080984E3E16E6C);
+    internal static readonly LazySchema _BodyPartChoiceNameOffset = new(0xE2080984E3E16E6C);
 
     public string BodyPartChoiceName
     {
@@ -56,7 +56,7 @@ internal partial class CNmPreviewArchetypeImpl : SchemaClass, CNmPreviewArchetyp
             Schema.SetCUtlString(_Handle, _BodyPartChoiceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SecondarySkeletonSettingsOffset = new(0xE2080984B424AE1F);
+    internal static readonly LazySchema _SecondarySkeletonSettingsOffset = new(0xE2080984B424AE1F);
 
     public ref CUtlVector<CNmPreviewArchetype__SecondarySkeleton_t> SecondarySkeletonSettings
     {

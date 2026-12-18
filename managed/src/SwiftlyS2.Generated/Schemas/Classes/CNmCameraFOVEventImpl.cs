@@ -17,7 +17,7 @@ internal partial class CNmCameraFOVEventImpl : CNmEventImpl, CNmCameraFOVEvent
 {
     public CNmCameraFOVEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurveOffset = new(0xE481DC0DBFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xE481DC0DBFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

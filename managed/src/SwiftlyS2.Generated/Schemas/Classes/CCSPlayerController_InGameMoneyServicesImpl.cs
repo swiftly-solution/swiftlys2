@@ -17,7 +17,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
 {
     public CCSPlayerController_InGameMoneyServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReceivesMoneyNextRoundOffset = new(0x6C87CBFDB54DB07C);
+    internal static readonly LazySchema _ReceivesMoneyNextRoundOffset = new(0x6C87CBFDB54DB07C);
 
     public ref bool ReceivesMoneyNextRound
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
             return ref _Handle.AsRef<bool>(_ReceivesMoneyNextRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _MoneyEarnedForNextRoundOffset = new(0x6C87CBFDAB17AAC1);
+    internal static readonly LazySchema _MoneyEarnedForNextRoundOffset = new(0x6C87CBFDAB17AAC1);
 
     public ref int MoneyEarnedForNextRound
     {
@@ -35,7 +35,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
             return ref _Handle.AsRef<int>(_MoneyEarnedForNextRoundOffset.Value);
         }
     }
-    private static readonly LazySchema _AccountOffset = new(0x6C87CBFDF7F4E98B);
+    internal static readonly LazySchema _AccountOffset = new(0x6C87CBFDF7F4E98B);
 
     public ref int Account
     {
@@ -44,7 +44,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
             return ref _Handle.AsRef<int>(_AccountOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAccountOffset = new(0x6C87CBFD6433FAB7);
+    internal static readonly LazySchema _StartAccountOffset = new(0x6C87CBFD6433FAB7);
 
     public ref int StartAccount
     {
@@ -53,7 +53,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
             return ref _Handle.AsRef<int>(_StartAccountOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalCashSpentOffset = new(0x6C87CBFDD4977327);
+    internal static readonly LazySchema _TotalCashSpentOffset = new(0x6C87CBFDD4977327);
 
     public ref int TotalCashSpent
     {
@@ -62,7 +62,7 @@ internal partial class CCSPlayerController_InGameMoneyServicesImpl : CPlayerCont
             return ref _Handle.AsRef<int>(_TotalCashSpentOffset.Value);
         }
     }
-    private static readonly LazySchema _CashSpentThisRoundOffset = new(0x6C87CBFDFB4284AB);
+    internal static readonly LazySchema _CashSpentThisRoundOffset = new(0x6C87CBFDFB4284AB);
 
     public ref int CashSpentThisRound
     {

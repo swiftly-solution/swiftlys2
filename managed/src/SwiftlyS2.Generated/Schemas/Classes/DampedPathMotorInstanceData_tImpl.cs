@@ -17,7 +17,7 @@ internal partial class DampedPathMotorInstanceData_tImpl : SchemaClass, DampedPa
 {
     public DampedPathMotorInstanceData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VelocityOffset = new(0x29D3A01A4344653E);
+    internal static readonly LazySchema _VelocityOffset = new(0x29D3A01A4344653E);
 
     public ref Vector Velocity
     {
@@ -26,7 +26,7 @@ internal partial class DampedPathMotorInstanceData_tImpl : SchemaClass, DampedPa
             return ref _Handle.AsRef<Vector>(_VelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _AccelerationOffset = new(0x29D3A01A18AF3A91);
+    internal static readonly LazySchema _AccelerationOffset = new(0x29D3A01A18AF3A91);
 
     public ref Vector Acceleration
     {
@@ -35,7 +35,7 @@ internal partial class DampedPathMotorInstanceData_tImpl : SchemaClass, DampedPa
             return ref _Handle.AsRef<Vector>(_AccelerationOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppingOffset = new(0x29D3A01AE082F209);
+    internal static readonly LazySchema _StoppingOffset = new(0x29D3A01AE082F209);
 
     public ref bool Stopping
     {

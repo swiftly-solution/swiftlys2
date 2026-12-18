@@ -17,7 +17,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
 {
     public CRenderGroomImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HairsOffset = new(0xC3F698B4E7C4901E);
+    internal static readonly LazySchema _HairsOffset = new(0xC3F698B4E7C4901E);
 
     public ref CUtlVector<RenderHairStrandInfo_t> Hairs
     {
@@ -26,7 +26,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<CUtlVector<RenderHairStrandInfo_t>>(_HairsOffset.Value);
         }
     }
-    private static readonly LazySchema _HairPositionOffsetsOffset = new(0xC3F698B40BA9FF3E);
+    internal static readonly LazySchema _HairPositionOffsetsOffset = new(0xC3F698B40BA9FF3E);
 
     public ref CUtlVector<uint> HairPositionOffsets
     {
@@ -35,7 +35,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<CUtlVector<uint>>(_HairPositionOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _SimParamsMatOffset = new(0xC3F698B4E9EE5886);
+    internal static readonly LazySchema _SimParamsMatOffset = new(0xC3F698B4E9EE5886);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SimParamsMat
     {
@@ -44,7 +44,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SimParamsMatOffset.Value);
         }
     }
-    private static readonly LazySchema _StrandSegmentCountHistOffset = new(0xC3F698B4D2E373B9);
+    internal static readonly LazySchema _StrandSegmentCountHistOffset = new(0xC3F698B4D2E373B9);
 
     public ref CUtlVector<int> StrandSegmentCountHist
     {
@@ -53,7 +53,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<CUtlVector<int>>(_StrandSegmentCountHistOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSegmentsPerHairStrandOffset = new(0xC3F698B43675C4E2);
+    internal static readonly LazySchema _MaxSegmentsPerHairStrandOffset = new(0xC3F698B43675C4E2);
 
     public ref int MaxSegmentsPerHairStrand
     {
@@ -62,7 +62,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_MaxSegmentsPerHairStrandOffset.Value);
         }
     }
-    private static readonly LazySchema _GuideHairCountOffset = new(0xC3F698B41D073EAE);
+    internal static readonly LazySchema _GuideHairCountOffset = new(0xC3F698B41D073EAE);
 
     public ref int GuideHairCount
     {
@@ -71,7 +71,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_GuideHairCountOffset.Value);
         }
     }
-    private static readonly LazySchema _HairCountOffset = new(0xC3F698B498FBF2A4);
+    internal static readonly LazySchema _HairCountOffset = new(0xC3F698B498FBF2A4);
 
     public ref int HairCount
     {
@@ -80,7 +80,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_HairCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalVertexCountOffset = new(0xC3F698B40CA035E2);
+    internal static readonly LazySchema _TotalVertexCountOffset = new(0xC3F698B40CA035E2);
 
     public ref int TotalVertexCount
     {
@@ -89,7 +89,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_TotalVertexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalSegmentCountOffset = new(0xC3F698B4AE009BD1);
+    internal static readonly LazySchema _TotalSegmentCountOffset = new(0xC3F698B4AE009BD1);
 
     public ref int TotalSegmentCount
     {
@@ -98,7 +98,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_TotalSegmentCountOffset.Value);
         }
     }
-    private static readonly LazySchema _GroomGroupIDOffset = new(0xC3F698B4AD482815);
+    internal static readonly LazySchema _GroomGroupIDOffset = new(0xC3F698B4AD482815);
 
     public ref int GroomGroupID
     {
@@ -107,7 +107,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_GroomGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachBoneIdxOffset = new(0xC3F698B4466DE8A1);
+    internal static readonly LazySchema _AttachBoneIdxOffset = new(0xC3F698B4466DE8A1);
 
     public ref int AttachBoneIdx
     {
@@ -116,7 +116,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_AttachBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachMeshIdxOffset = new(0xC3F698B4ABA5B148);
+    internal static readonly LazySchema _AttachMeshIdxOffset = new(0xC3F698B4ABA5B148);
 
     public ref int AttachMeshIdx
     {
@@ -125,7 +125,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_AttachMeshIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachMeshDrawCallIdxOffset = new(0xC3F698B4E3082962);
+    internal static readonly LazySchema _AttachMeshDrawCallIdxOffset = new(0xC3F698B4E3082962);
 
     public ref int AttachMeshDrawCallIdx
     {
@@ -134,7 +134,7 @@ internal partial class CRenderGroomImpl : SchemaClass, CRenderGroom
             return ref _Handle.AsRef<int>(_AttachMeshDrawCallIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSimulationOffset = new(0xC3F698B4AC53FD21);
+    internal static readonly LazySchema _EnableSimulationOffset = new(0xC3F698B4AC53FD21);
 
     public ref bool EnableSimulation
     {

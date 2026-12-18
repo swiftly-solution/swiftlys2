@@ -17,7 +17,7 @@ internal partial class CVoiceContainerSetElementImpl : SchemaClass, CVoiceContai
 {
     public CVoiceContainerSetElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundOffset = new(0x1280027B4E1C4FB4);
+    internal static readonly LazySchema _SoundOffset = new(0x1280027B4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerSetElementImpl : SchemaClass, CVoiceContai
             return instance;
         }
     }
-    private static readonly LazySchema _VolumeDBOffset = new(0x1280027B3197E3EF);
+    internal static readonly LazySchema _VolumeDBOffset = new(0x1280027B3197E3EF);
 
     public ref float VolumeDB
     {

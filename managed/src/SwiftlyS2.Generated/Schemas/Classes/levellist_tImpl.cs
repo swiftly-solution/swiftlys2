@@ -17,7 +17,7 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
 {
     public levellist_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MapNameOffset = new(0xE2DE0512CE11EF47);
+    internal static readonly LazySchema _MapNameOffset = new(0xE2DE0512CE11EF47);
 
     public string MapName
     {
@@ -30,7 +30,7 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
             Schema.SetCUtlString(_Handle, _MapNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LandmarkNameOffset = new(0xE2DE05122DEE941D);
+    internal static readonly LazySchema _LandmarkNameOffset = new(0xE2DE05122DEE941D);
 
     public string LandmarkName
     {
@@ -43,7 +43,7 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
             Schema.SetCUtlString(_Handle, _LandmarkNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntLandmarkOffset = new(0xE2DE0512279EC234);
+    internal static readonly LazySchema _EntLandmarkOffset = new(0xE2DE0512279EC234);
 
     public ref CHandle<CEntityInstance> EntLandmark
     {
@@ -52,7 +52,7 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntLandmarkOffset.Value);
         }
     }
-    private static readonly LazySchema _LandmarkOriginOffset = new(0xE2DE0512F1602B9F);
+    internal static readonly LazySchema _LandmarkOriginOffset = new(0xE2DE0512F1602B9F);
 
     public ref Vector LandmarkOrigin
     {
@@ -61,7 +61,7 @@ internal partial class levellist_tImpl : SchemaClass, levellist_t
             return ref _Handle.AsRef<Vector>(_LandmarkOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _LandmarkAnglesOffset = new(0xE2DE0512D96AD741);
+    internal static readonly LazySchema _LandmarkAnglesOffset = new(0xE2DE0512D96AD741);
 
     public ref QAngle LandmarkAngles
     {

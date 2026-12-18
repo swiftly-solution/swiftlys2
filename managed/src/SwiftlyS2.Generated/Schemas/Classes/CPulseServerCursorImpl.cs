@@ -17,7 +17,7 @@ internal partial class CPulseServerCursorImpl : CPulseExecCursorImpl, CPulseServ
 {
     public CPulseServerCursorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActivatorOffset = new(0x4FFA7BD2AB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0x4FFA7BD2AB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
@@ -26,7 +26,7 @@ internal partial class CPulseServerCursorImpl : CPulseExecCursorImpl, CPulseServ
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _CallerOffset = new(0x4FFA7BD23F9735FC);
+    internal static readonly LazySchema _CallerOffset = new(0x4FFA7BD23F9735FC);
 
     public ref CHandle<CBaseEntity> Caller
     {

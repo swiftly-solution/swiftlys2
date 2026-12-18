@@ -17,7 +17,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
 {
     public CInstancedSceneEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OwnerOffset = new(0x2D9E341EF6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x2D9E341EF6D89572);
 
     public ref CHandle<CBaseEntity> Owner
     {
@@ -26,7 +26,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _HadOwnerOffset = new(0x2D9E341EB77772CD);
+    internal static readonly LazySchema _HadOwnerOffset = new(0x2D9E341EB77772CD);
 
     public ref bool HadOwner
     {
@@ -35,7 +35,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
             return ref _Handle.AsRef<bool>(_HadOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _PostSpeakDelayOffset = new(0x2D9E341E56890308);
+    internal static readonly LazySchema _PostSpeakDelayOffset = new(0x2D9E341E56890308);
 
     public ref float PostSpeakDelay
     {
@@ -44,7 +44,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
             return ref _Handle.AsRef<float>(_PostSpeakDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayOffset = new(0x2D9E341E0C9072B7);
+    internal static readonly LazySchema _PreDelayOffset = new(0x2D9E341E0C9072B7);
 
     public ref float PreDelay
     {
@@ -53,7 +53,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
             return ref _Handle.AsRef<float>(_PreDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBackgroundOffset = new(0x2D9E341E380A60AD);
+    internal static readonly LazySchema _IsBackgroundOffset = new(0x2D9E341E380A60AD);
 
     public ref bool IsBackground
     {
@@ -62,7 +62,7 @@ internal partial class CInstancedSceneEntityImpl : CSceneEntityImpl, CInstancedS
             return ref _Handle.AsRef<bool>(_IsBackgroundOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x2D9E341ECE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x2D9E341ECE35901A);
 
     public ref CHandle<CBaseEntity> Target
     {

@@ -17,7 +17,7 @@ internal partial class AggregateLODSetup_tImpl : SchemaClass, AggregateLODSetup_
 {
     public AggregateLODSetup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LODOriginOffset = new(0xA931690332EC7486);
+    internal static readonly LazySchema _LODOriginOffset = new(0xA931690332EC7486);
 
     public ref Vector LODOrigin
     {
@@ -26,7 +26,7 @@ internal partial class AggregateLODSetup_tImpl : SchemaClass, AggregateLODSetup_
             return ref _Handle.AsRef<Vector>(_LODOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxObjectScaleOffset = new(0xA9316903D0DAF878);
+    internal static readonly LazySchema _MaxObjectScaleOffset = new(0xA9316903D0DAF878);
 
     public ref float MaxObjectScale
     {
@@ -35,7 +35,7 @@ internal partial class AggregateLODSetup_tImpl : SchemaClass, AggregateLODSetup_
             return ref _Handle.AsRef<float>(_MaxObjectScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SwitchDistancesOffset = new(0xA9316903E49F3FC3);
+    internal static readonly LazySchema _SwitchDistancesOffset = new(0xA9316903E49F3FC3);
 
     public ref CUtlVector<float> SwitchDistances
     {

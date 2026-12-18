@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeListImpl : SchemaClass, CAnimGraphDoc_N
 {
     public CAnimGraphDoc_NodeListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodesOffset = new(0xB6E8BD02780F027A);
+    internal static readonly LazySchema _NodesOffset = new(0xB6E8BD02780F027A);
 
     public ref CUtlVector<PointerTo<CAnimGraphDoc_Node>> Nodes
     {

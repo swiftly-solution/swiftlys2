@@ -17,7 +17,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
 {
     public AI_MotorServices_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Active_motorOffset = new(0x2F154F3E555E08D9);
+    internal static readonly LazySchema _Active_motorOffset = new(0x2F154F3E555E08D9);
 
     public ref CGlobalSymbol Active_motor
     {
@@ -26,7 +26,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
             return ref _Handle.AsRef<CGlobalSymbol>(_Active_motorOffset.Value);
         }
     }
-    private static readonly LazySchema _Desired_speedOffset = new(0x2F154F3EA07C2D01);
+    internal static readonly LazySchema _Desired_speedOffset = new(0x2F154F3EA07C2D01);
 
     public ref float Desired_speed
     {
@@ -35,7 +35,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
             return ref _Handle.AsRef<float>(_Desired_speedOffset.Value);
         }
     }
-    private static readonly LazySchema _Motor_velocityOffset = new(0x2F154F3E5078EDD0);
+    internal static readonly LazySchema _Motor_velocityOffset = new(0x2F154F3E5078EDD0);
 
     public ref Vector Motor_velocity
     {
@@ -44,7 +44,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
             return ref _Handle.AsRef<Vector>(_Motor_velocityOffset.Value);
         }
     }
-    private static readonly LazySchema _Motor_pathOffset = new(0x2F154F3E1350FC40);
+    internal static readonly LazySchema _Motor_pathOffset = new(0x2F154F3E1350FC40);
 
     public ref CUtlVector<AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t> Motor_path
     {
@@ -53,7 +53,7 @@ internal partial class AI_MotorServices_DebugSnapshotData_tImpl : SchemaClass, A
             return ref _Handle.AsRef<CUtlVector<AI_MotorServices_DebugSnapshotData_t__MotorPathWaypoint_t>>(_Motor_pathOffset.Value);
         }
     }
-    private static readonly LazySchema _Ground_entity_debug_nameOffset = new(0x2F154F3E67B759BA);
+    internal static readonly LazySchema _Ground_entity_debug_nameOffset = new(0x2F154F3E67B759BA);
 
     public string Ground_entity_debug_name
     {

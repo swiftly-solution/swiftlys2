@@ -17,7 +17,7 @@ internal partial class VertexPositionNormal_tImpl : SchemaClass, VertexPositionN
 {
     public VertexPositionNormal_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x47BDE764BD6A6C9E);
+    internal static readonly LazySchema _PositionOffset = new(0x47BDE764BD6A6C9E);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class VertexPositionNormal_tImpl : SchemaClass, VertexPositionN
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOffset = new(0x47BDE764AFB36E96);
+    internal static readonly LazySchema _NormalOffset = new(0x47BDE764AFB36E96);
 
     public ref Vector Normal
     {

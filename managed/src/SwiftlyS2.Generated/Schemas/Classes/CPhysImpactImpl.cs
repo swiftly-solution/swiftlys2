@@ -17,7 +17,7 @@ internal partial class CPhysImpactImpl : CPointEntityImpl, CPhysImpact
 {
     public CPhysImpactImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DamageOffset = new(0x2C5E7E549C988CE0);
+    internal static readonly LazySchema _DamageOffset = new(0x2C5E7E549C988CE0);
 
     public ref float Damage
     {
@@ -26,7 +26,7 @@ internal partial class CPhysImpactImpl : CPointEntityImpl, CPhysImpact
             return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x2C5E7E543CB20D02);
+    internal static readonly LazySchema _DistanceOffset = new(0x2C5E7E543CB20D02);
 
     public ref float Distance
     {
@@ -35,7 +35,7 @@ internal partial class CPhysImpactImpl : CPointEntityImpl, CPhysImpact
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionEntityNameOffset = new(0x2C5E7E54329C8132);
+    internal static readonly LazySchema _DirectionEntityNameOffset = new(0x2C5E7E54329C8132);
 
     public string DirectionEntityName
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
 {
     public C_INIT_CreateParticleImpulseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputRadiusOffset = new(0x1617EF931F5CA2F9);
+    internal static readonly LazySchema _InputRadiusOffset = new(0x1617EF931F5CA2F9);
     private CPerParticleFloatInputImpl? _InputRadiusInstance;
 
     public CPerParticleFloatInput InputRadius
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _InputMagnitudeOffset = new(0x1617EF938E8975B7);
+    internal static readonly LazySchema _InputMagnitudeOffset = new(0x1617EF938E8975B7);
     private CPerParticleFloatInputImpl? _InputMagnitudeInstance;
 
     public CPerParticleFloatInput InputMagnitude
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _FalloffFunctionOffset = new(0x1617EF93A7D5FD7D);
+    internal static readonly LazySchema _FalloffFunctionOffset = new(0x1617EF93A7D5FD7D);
 
     public ref ParticleFalloffFunction_t FalloffFunction
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
             return ref _Handle.AsRef<ParticleFalloffFunction_t>(_FalloffFunctionOffset.Value);
         }
     }
-    private static readonly LazySchema _InputFalloffExpOffset = new(0x1617EF9356063396);
+    internal static readonly LazySchema _InputFalloffExpOffset = new(0x1617EF9356063396);
     private CPerParticleFloatInputImpl? _InputFalloffExpInstance;
 
     public CPerParticleFloatInput InputFalloffExp
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateParticleImpulseImpl : CParticleFunctionIniti
             return instance;
         }
     }
-    private static readonly LazySchema _ImpulseTypeOffset = new(0x1617EF9309B21020);
+    internal static readonly LazySchema _ImpulseTypeOffset = new(0x1617EF9309B21020);
 
     public ref ParticleImpulseType_t ImpulseType
     {

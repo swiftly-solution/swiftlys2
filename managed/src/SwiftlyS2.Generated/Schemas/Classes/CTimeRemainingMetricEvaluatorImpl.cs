@@ -17,7 +17,7 @@ internal partial class CTimeRemainingMetricEvaluatorImpl : CMotionMetricEvaluato
 {
     public CTimeRemainingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatchByTimeRemainingOffset = new(0xAB802C86BB70462E);
+    internal static readonly LazySchema _MatchByTimeRemainingOffset = new(0xAB802C86BB70462E);
 
     public ref bool MatchByTimeRemaining
     {
@@ -26,7 +26,7 @@ internal partial class CTimeRemainingMetricEvaluatorImpl : CMotionMetricEvaluato
             return ref _Handle.AsRef<bool>(_MatchByTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTimeRemainingOffset = new(0xAB802C8686818AD6);
+    internal static readonly LazySchema _MaxTimeRemainingOffset = new(0xAB802C8686818AD6);
 
     public ref float MaxTimeRemaining
     {
@@ -35,7 +35,7 @@ internal partial class CTimeRemainingMetricEvaluatorImpl : CMotionMetricEvaluato
             return ref _Handle.AsRef<float>(_MaxTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterByTimeRemainingOffset = new(0xAB802C8668E9E5BD);
+    internal static readonly LazySchema _FilterByTimeRemainingOffset = new(0xAB802C8668E9E5BD);
 
     public ref bool FilterByTimeRemaining
     {
@@ -44,7 +44,7 @@ internal partial class CTimeRemainingMetricEvaluatorImpl : CMotionMetricEvaluato
             return ref _Handle.AsRef<bool>(_FilterByTimeRemainingOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTimeRemainingOffset = new(0xAB802C8604DD377C);
+    internal static readonly LazySchema _MinTimeRemainingOffset = new(0xAB802C8604DD377C);
 
     public ref float MinTimeRemaining
     {

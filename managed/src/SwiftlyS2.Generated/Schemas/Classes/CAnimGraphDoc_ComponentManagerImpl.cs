@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ComponentManagerImpl : SchemaClass, CAnimGr
 {
     public CAnimGraphDoc_ComponentManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentsOffset = new(0x36C736D8F87FC409);
+    internal static readonly LazySchema _ComponentsOffset = new(0x36C736D8F87FC409);
 
     public ref CUtlVector<SchemaUntypedField> Components
     {

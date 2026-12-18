@@ -17,7 +17,7 @@ internal partial class CMotionMetricEvaluatorImpl : SchemaClass, CMotionMetricEv
 {
     public CMotionMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MeansOffset = new(0x1C07D08DAB070085);
+    internal static readonly LazySchema _MeansOffset = new(0x1C07D08DAB070085);
 
     public ref CUtlVector<float> Means
     {
@@ -26,7 +26,7 @@ internal partial class CMotionMetricEvaluatorImpl : SchemaClass, CMotionMetricEv
             return ref _Handle.AsRef<CUtlVector<float>>(_MeansOffset.Value);
         }
     }
-    private static readonly LazySchema _StandardDeviationsOffset = new(0x1C07D08D9114EB60);
+    internal static readonly LazySchema _StandardDeviationsOffset = new(0x1C07D08D9114EB60);
 
     public ref CUtlVector<float> StandardDeviations
     {
@@ -35,7 +35,7 @@ internal partial class CMotionMetricEvaluatorImpl : SchemaClass, CMotionMetricEv
             return ref _Handle.AsRef<CUtlVector<float>>(_StandardDeviationsOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x1C07D08D7B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x1C07D08D7B81E7AB);
 
     public ref float Weight
     {
@@ -44,7 +44,7 @@ internal partial class CMotionMetricEvaluatorImpl : SchemaClass, CMotionMetricEv
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DimensionStartIndexOffset = new(0x1C07D08D3448F2E3);
+    internal static readonly LazySchema _DimensionStartIndexOffset = new(0x1C07D08D3448F2E3);
 
     public ref int DimensionStartIndex
     {

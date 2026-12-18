@@ -17,7 +17,7 @@ internal partial class CSingleFrameUpdateNodeImpl : CLeafUpdateNodeImpl, CSingle
 {
     public CSingleFrameUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionsOffset = new(0x5A65D6168D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0x5A65D6168D622684);
 
     public ref CUtlVector<SchemaUntypedField> Actions
     {
@@ -26,7 +26,7 @@ internal partial class CSingleFrameUpdateNodeImpl : CLeafUpdateNodeImpl, CSingle
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ActionsOffset.Value);
         }
     }
-    private static readonly LazySchema _PoseCacheHandleOffset = new(0x5A65D6164719447A);
+    internal static readonly LazySchema _PoseCacheHandleOffset = new(0x5A65D6164719447A);
     private CPoseHandleImpl? _PoseCacheHandleInstance;
 
     public CPoseHandle PoseCacheHandle
@@ -38,7 +38,7 @@ internal partial class CSingleFrameUpdateNodeImpl : CLeafUpdateNodeImpl, CSingle
             return instance;
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x5A65D616E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x5A65D616E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -50,7 +50,7 @@ internal partial class CSingleFrameUpdateNodeImpl : CLeafUpdateNodeImpl, CSingle
             return instance;
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x5A65D6160C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x5A65D6160C77829F);
 
     public ref float Cycle
     {

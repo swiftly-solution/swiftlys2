@@ -17,55 +17,55 @@ internal partial class RenderHairStrandInfo_tImpl : SchemaClass, RenderHairStran
 {
     public RenderHairStrandInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GuideHairIndices_nSurfaceTriIndexOffset = new(0x9037AEC699AC7193);
+    internal static readonly LazySchema _GuideHairIndices_nSurfaceTriIndexOffset = new(0x9037AEC699AC7193);
     private SchemaFixedArray<uint>? _GuideHairIndices_nSurfaceTriIndexInstance;
 
     public ISchemaFixedArray<uint> GuideHairIndices_nSurfaceTriIndex
     {
         get
         {
-            var instance = _GuideHairIndices_nSurfaceTriIndexInstance ??= new SchemaFixedArray<uint>(0, 0x9037AEC699AC7193, 2, 4, 4);
+            var instance = _GuideHairIndices_nSurfaceTriIndexInstance ??= new SchemaFixedArray<uint>(0, 2, 4, 4);
             instance.DangerousSetHandle(_Handle + _GuideHairIndices_nSurfaceTriIndexOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _GuideBary_vBaseBaryOffset = new(0x9037AEC6B3848BF7);
+    internal static readonly LazySchema _GuideBary_vBaseBaryOffset = new(0x9037AEC6B3848BF7);
     private SchemaFixedArray<ushort>? _GuideBary_vBaseBaryInstance;
 
     public ISchemaFixedArray<ushort> GuideBary_vBaseBary
     {
         get
         {
-            var instance = _GuideBary_vBaseBaryInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC6B3848BF7, 4, 2, 2);
+            var instance = _GuideBary_vBaseBaryInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _GuideBary_vBaseBaryOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _RootOffset_flLengthScaleOffset = new(0x9037AEC67324D845);
+    internal static readonly LazySchema _RootOffset_flLengthScaleOffset = new(0x9037AEC67324D845);
     private SchemaFixedArray<ushort>? _RootOffset_flLengthScaleInstance;
 
     public ISchemaFixedArray<ushort> RootOffset_flLengthScale
     {
         get
         {
-            var instance = _RootOffset_flLengthScaleInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC67324D845, 4, 2, 2);
+            var instance = _RootOffset_flLengthScaleInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _RootOffset_flLengthScaleOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PackedBaseUvOffset = new(0x9037AEC6D5457D8B);
+    internal static readonly LazySchema _PackedBaseUvOffset = new(0x9037AEC6D5457D8B);
     private SchemaFixedArray<ushort>? _PackedBaseUvInstance;
 
     public ISchemaFixedArray<ushort> PackedBaseUv
     {
         get
         {
-            var instance = _PackedBaseUvInstance ??= new SchemaFixedArray<ushort>(0, 0x9037AEC6D5457D8B, 2, 2, 2);
+            var instance = _PackedBaseUvInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _PackedBaseUvOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PackedSurfaceNormalOsOffset = new(0x9037AEC605444631);
+    internal static readonly LazySchema _PackedSurfaceNormalOsOffset = new(0x9037AEC605444631);
 
     public ref uint PackedSurfaceNormalOs
     {
@@ -74,7 +74,7 @@ internal partial class RenderHairStrandInfo_tImpl : SchemaClass, RenderHairStran
             return ref _Handle.AsRef<uint>(_PackedSurfaceNormalOsOffset.Value);
         }
     }
-    private static readonly LazySchema _PackedSurfaceTangentOsOffset = new(0x9037AEC6FD9896F7);
+    internal static readonly LazySchema _PackedSurfaceTangentOsOffset = new(0x9037AEC6FD9896F7);
 
     public ref uint PackedSurfaceTangentOs
     {
@@ -83,7 +83,7 @@ internal partial class RenderHairStrandInfo_tImpl : SchemaClass, RenderHairStran
             return ref _Handle.AsRef<uint>(_PackedSurfaceTangentOsOffset.Value);
         }
     }
-    private static readonly LazySchema _DataOffset_SegmentsOffset = new(0x9037AEC6BB31BC1D);
+    internal static readonly LazySchema _DataOffset_SegmentsOffset = new(0x9037AEC6BB31BC1D);
 
     public ref uint DataOffset_Segments
     {

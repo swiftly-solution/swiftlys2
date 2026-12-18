@@ -17,7 +17,7 @@ internal partial class CBasePropImpl : CBaseAnimGraphImpl, CBaseProp
 {
     public CBasePropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOverrodeBlockLOSOffset = new(0x14D39FA24CF7EDF1);
+    internal static readonly LazySchema _ModelOverrodeBlockLOSOffset = new(0x14D39FA24CF7EDF1);
 
     public ref bool ModelOverrodeBlockLOS
     {
@@ -26,7 +26,7 @@ internal partial class CBasePropImpl : CBaseAnimGraphImpl, CBaseProp
             return ref _Handle.AsRef<bool>(_ModelOverrodeBlockLOSOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeTypeOffset = new(0x14D39FA23BE42771);
+    internal static readonly LazySchema _ShapeTypeOffset = new(0x14D39FA23BE42771);
 
     public ref int ShapeType
     {
@@ -35,7 +35,7 @@ internal partial class CBasePropImpl : CBaseAnimGraphImpl, CBaseProp
             return ref _Handle.AsRef<int>(_ShapeTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ConformToCollisionBoundsOffset = new(0x14D39FA2A98E60A1);
+    internal static readonly LazySchema _ConformToCollisionBoundsOffset = new(0x14D39FA2A98E60A1);
 
     public ref bool ConformToCollisionBounds
     {
@@ -44,7 +44,7 @@ internal partial class CBasePropImpl : CBaseAnimGraphImpl, CBaseProp
             return ref _Handle.AsRef<bool>(_ConformToCollisionBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MPreferredCatchTransformOffset = new(0x14D39FA2CC626070);
+    internal static readonly LazySchema _MPreferredCatchTransformOffset = new(0x14D39FA2CC626070);
 
     public ref CTransform MPreferredCatchTransform
     {

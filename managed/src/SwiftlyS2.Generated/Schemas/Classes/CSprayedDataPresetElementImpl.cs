@@ -17,7 +17,7 @@ internal partial class CSprayedDataPresetElementImpl : SchemaClass, CSprayedData
 {
     public CSprayedDataPresetElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AssetNameOffset = new(0xF8BEBF1321E6ED00);
+    internal static readonly LazySchema _AssetNameOffset = new(0xF8BEBF1321E6ED00);
 
     public string AssetName
     {
@@ -30,7 +30,7 @@ internal partial class CSprayedDataPresetElementImpl : SchemaClass, CSprayedData
             Schema.SetCUtlString(_Handle, _AssetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BoundsMinOffset = new(0xF8BEBF1375C1DA80);
+    internal static readonly LazySchema _BoundsMinOffset = new(0xF8BEBF1375C1DA80);
 
     public ref Vector BoundsMin
     {
@@ -39,7 +39,7 @@ internal partial class CSprayedDataPresetElementImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<Vector>(_BoundsMinOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsMaxOffset = new(0xF8BEBF138BAE756A);
+    internal static readonly LazySchema _BoundsMaxOffset = new(0xF8BEBF138BAE756A);
 
     public ref Vector BoundsMax
     {
@@ -48,7 +48,7 @@ internal partial class CSprayedDataPresetElementImpl : SchemaClass, CSprayedData
             return ref _Handle.AsRef<Vector>(_BoundsMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SettingsOffset = new(0xF8BEBF13B3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0xF8BEBF13B3DE33A8);
     private CSprayedDataSettingsBlockImpl? _SettingsInstance;
 
     public CSprayedDataSettingsBlock Settings

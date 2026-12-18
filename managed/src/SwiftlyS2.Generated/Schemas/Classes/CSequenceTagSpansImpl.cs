@@ -17,7 +17,7 @@ internal partial class CSequenceTagSpansImpl : SchemaClass, CSequenceTagSpans
 {
     public CSequenceTagSpansImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0x132BFE6A7462AF30);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x132BFE6A7462AF30);
 
     public ref CGlobalSymbol SequenceName
     {
@@ -26,7 +26,7 @@ internal partial class CSequenceTagSpansImpl : SchemaClass, CSequenceTagSpans
             return ref _Handle.AsRef<CGlobalSymbol>(_SequenceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0x132BFE6AB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x132BFE6AB46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {

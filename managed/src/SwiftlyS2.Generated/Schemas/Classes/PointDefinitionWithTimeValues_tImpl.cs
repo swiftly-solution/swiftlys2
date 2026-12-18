@@ -17,7 +17,7 @@ internal partial class PointDefinitionWithTimeValues_tImpl : PointDefinition_tIm
 {
     public PointDefinitionWithTimeValues_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeDurationOffset = new(0xF2BE4F108B84C052);
+    internal static readonly LazySchema _TimeDurationOffset = new(0xF2BE4F108B84C052);
 
     public ref float TimeDuration
     {

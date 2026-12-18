@@ -17,7 +17,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
 {
     public C_SkyCameraVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoxMinsOffset = new(0x1C86E72DD8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0x1C86E72DD8201373);
 
     public ref Vector BoxMins
     {
@@ -26,7 +26,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0x1C86E72D817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0x1C86E72D817A3B31);
 
     public ref Vector BoxMaxs
     {
@@ -35,7 +35,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x1C86E72DCE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x1C86E72DCE35901A);
 
     public ref CHandle<C_SkyCameraVolumeTarget> Target
     {
@@ -44,7 +44,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<CHandle<C_SkyCameraVolumeTarget>>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x1C86E72DE7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x1C86E72DE7EFB335);
 
     public ref int Priority
     {
@@ -53,7 +53,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _IsEnabledOffset = new(0x1C86E72D5360D70E);
+    internal static readonly LazySchema _IsEnabledOffset = new(0x1C86E72D5360D70E);
 
     public ref bool IsEnabled
     {
@@ -62,7 +62,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<bool>(_IsEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyboxBlurEffectOffset = new(0x1C86E72D12BA6523);
+    internal static readonly LazySchema _SkyboxBlurEffectOffset = new(0x1C86E72D12BA6523);
 
     public ref bool SkyboxBlurEffect
     {
@@ -71,7 +71,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<bool>(_SkyboxBlurEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _BlurOriginOffset = new(0x1C86E72D606F3596);
+    internal static readonly LazySchema _BlurOriginOffset = new(0x1C86E72D606F3596);
 
     public ref Vector BlurOrigin
     {
@@ -80,7 +80,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<Vector>(_BlurOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _SkyboxReceivesWorldCsmOffset = new(0x1C86E72DDDE36058);
+    internal static readonly LazySchema _SkyboxReceivesWorldCsmOffset = new(0x1C86E72DDDE36058);
 
     public ref bool SkyboxReceivesWorldCsm
     {
@@ -89,7 +89,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<bool>(_SkyboxReceivesWorldCsmOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldReceivesSkyboxCsmOffset = new(0x1C86E72D1AEA31A8);
+    internal static readonly LazySchema _WorldReceivesSkyboxCsmOffset = new(0x1C86E72D1AEA31A8);
 
     public ref bool WorldReceivesSkyboxCsm
     {
@@ -98,7 +98,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<bool>(_WorldReceivesSkyboxCsmOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x1C86E72D61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x1C86E72D61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -107,7 +107,7 @@ internal partial class C_SkyCameraVolumeImpl : C_BaseEntityImpl, C_SkyCameraVolu
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetNameOffset = new(0x1C86E72D15772BC3);
+    internal static readonly LazySchema _TargetNameOffset = new(0x1C86E72D15772BC3);
 
     public string TargetName
     {

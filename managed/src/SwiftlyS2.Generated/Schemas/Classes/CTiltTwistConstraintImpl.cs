@@ -17,7 +17,7 @@ internal partial class CTiltTwistConstraintImpl : CBaseConstraintImpl, CTiltTwis
 {
     public CTiltTwistConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetAxisOffset = new(0x4A56E4D341CC84D5);
+    internal static readonly LazySchema _TargetAxisOffset = new(0x4A56E4D341CC84D5);
 
     public ref int TargetAxis
     {
@@ -26,7 +26,7 @@ internal partial class CTiltTwistConstraintImpl : CBaseConstraintImpl, CTiltTwis
             return ref _Handle.AsRef<int>(_TargetAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _SlaveAxisOffset = new(0x4A56E4D3CA99CDBD);
+    internal static readonly LazySchema _SlaveAxisOffset = new(0x4A56E4D3CA99CDBD);
 
     public ref int SlaveAxis
     {

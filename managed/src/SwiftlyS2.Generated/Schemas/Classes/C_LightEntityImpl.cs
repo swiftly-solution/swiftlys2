@@ -17,7 +17,7 @@ internal partial class C_LightEntityImpl : C_BaseModelEntityImpl, C_LightEntity
 {
     public C_LightEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CLightComponentOffset = new(0xDA2793D6104F0185);
+    internal static readonly LazySchema _CLightComponentOffset = new(0xDA2793D6104F0185);
     private CLightComponentImpl? _CLightComponentInstance;
 
     public CLightComponent? CLightComponent

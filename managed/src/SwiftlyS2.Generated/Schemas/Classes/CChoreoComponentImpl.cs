@@ -17,7 +17,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
 {
     public CChoreoComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x1CE3A87F63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x1CE3A87F63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0x1CE3A87F6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x1CE3A87F6D89572);
 
     public ref CHandle<CBaseModelEntity> Owner
     {
@@ -35,7 +35,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
             return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _ExernalChoreoGraphCountOffset = new(0x1CE3A87345F5FE3);
+    internal static readonly LazySchema _ExernalChoreoGraphCountOffset = new(0x1CE3A87345F5FE3);
 
     public ref int ExernalChoreoGraphCount
     {
@@ -44,7 +44,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
             return ref _Handle.AsRef<int>(_ExernalChoreoGraphCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveExternalChoreoGraphSlotIDOffset = new(0x1CE3A879B40121E);
+    internal static readonly LazySchema _ActiveExternalChoreoGraphSlotIDOffset = new(0x1CE3A879B40121E);
 
     public ref CGlobalSymbol ActiveExternalChoreoGraphSlotID
     {
@@ -53,7 +53,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
             return ref _Handle.AsRef<CGlobalSymbol>(_ActiveExternalChoreoGraphSlotIDOffset.Value);
         }
     }
-    private static readonly LazySchema _NextSceneEventIdOffset = new(0x1CE3A873756F461);
+    internal static readonly LazySchema _NextSceneEventIdOffset = new(0x1CE3A873756F461);
     private SceneEventId_tImpl? _NextSceneEventIdInstance;
 
     public SceneEventId_t NextSceneEventId
@@ -65,7 +65,7 @@ internal partial class CChoreoComponentImpl : SchemaClass, CChoreoComponent
             return instance;
         }
     }
-    private static readonly LazySchema _AllowResponsesEndTimeOffset = new(0x1CE3A8758EB0248);
+    internal static readonly LazySchema _AllowResponsesEndTimeOffset = new(0x1CE3A8758EB0248);
     private GameTime_tImpl? _AllowResponsesEndTimeInstance;
 
     public GameTime_t AllowResponsesEndTime

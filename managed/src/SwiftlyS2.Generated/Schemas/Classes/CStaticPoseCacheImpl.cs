@@ -17,7 +17,7 @@ internal partial class CStaticPoseCacheImpl : SchemaClass, CStaticPoseCache
 {
     public CStaticPoseCacheImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PosesOffset = new(0x2223EF1DB851C9F5);
+    internal static readonly LazySchema _PosesOffset = new(0x2223EF1DB851C9F5);
 
     public ref CUtlVector<CCachedPose> Poses
     {
@@ -26,7 +26,7 @@ internal partial class CStaticPoseCacheImpl : SchemaClass, CStaticPoseCache
             return ref _Handle.AsRef<CUtlVector<CCachedPose>>(_PosesOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneCountOffset = new(0x2223EF1D71FE39A2);
+    internal static readonly LazySchema _BoneCountOffset = new(0x2223EF1D71FE39A2);
 
     public ref int BoneCount
     {
@@ -35,7 +35,7 @@ internal partial class CStaticPoseCacheImpl : SchemaClass, CStaticPoseCache
             return ref _Handle.AsRef<int>(_BoneCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphCountOffset = new(0x2223EF1D32C62DD0);
+    internal static readonly LazySchema _MorphCountOffset = new(0x2223EF1D32C62DD0);
 
     public ref int MorphCount
     {

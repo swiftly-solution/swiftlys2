@@ -17,7 +17,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
 {
     public CPathParametersImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartControlPointNumberOffset = new(0xE2D8E825CA0E0087);
+    internal static readonly LazySchema _StartControlPointNumberOffset = new(0xE2D8E825CA0E0087);
 
     public ref int StartControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<int>(_StartControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _MidControlPointNumberOffset = new(0xE2D8E825E842C8D5);
+    internal static readonly LazySchema _MidControlPointNumberOffset = new(0xE2D8E825E842C8D5);
 
     public ref int MidControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<int>(_MidControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _EndControlPointNumberOffset = new(0xE2D8E825A9FAEC22);
+    internal static readonly LazySchema _EndControlPointNumberOffset = new(0xE2D8E825A9FAEC22);
 
     public ref int EndControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<int>(_EndControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _BulgeControlOffset = new(0xE2D8E8257C6B6E5D);
+    internal static readonly LazySchema _BulgeControlOffset = new(0xE2D8E8257C6B6E5D);
 
     public ref int BulgeControl
     {
@@ -53,7 +53,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<int>(_BulgeControlOffset.Value);
         }
     }
-    private static readonly LazySchema _BulgeOffset = new(0xE2D8E825E9AF7E9A);
+    internal static readonly LazySchema _BulgeOffset = new(0xE2D8E825E9AF7E9A);
 
     public ref float Bulge
     {
@@ -62,7 +62,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<float>(_BulgeOffset.Value);
         }
     }
-    private static readonly LazySchema _MidPointOffset = new(0xE2D8E825427785A3);
+    internal static readonly LazySchema _MidPointOffset = new(0xE2D8E825427785A3);
 
     public ref float MidPoint
     {
@@ -71,7 +71,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<float>(_MidPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPointOffsetOffset = new(0xE2D8E82516897120);
+    internal static readonly LazySchema _StartPointOffsetOffset = new(0xE2D8E82516897120);
 
     public ref Vector StartPointOffset
     {
@@ -80,7 +80,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<Vector>(_StartPointOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MidPointOffsetOffset = new(0xE2D8E8252888EB92);
+    internal static readonly LazySchema _MidPointOffsetOffset = new(0xE2D8E8252888EB92);
 
     public ref Vector MidPointOffset
     {
@@ -89,7 +89,7 @@ internal partial class CPathParametersImpl : SchemaClass, CPathParameters
             return ref _Handle.AsRef<Vector>(_MidPointOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffsetOffset = new(0xE2D8E8255BBD1959);
+    internal static readonly LazySchema _EndOffsetOffset = new(0xE2D8E8255BBD1959);
 
     public ref Vector EndOffset
     {

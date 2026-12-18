@@ -17,7 +17,7 @@ internal partial class CAnimMorphDifferenceImpl : SchemaClass, CAnimMorphDiffere
 {
     public CAnimMorphDifferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x57D69D104D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x57D69D104D8F5786);
 
     public ref CBufferString Name
     {

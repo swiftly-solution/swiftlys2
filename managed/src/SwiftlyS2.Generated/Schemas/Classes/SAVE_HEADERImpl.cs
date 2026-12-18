@@ -17,7 +17,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
 {
     public SAVE_HEADERImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SaveIdOffset = new(0xB5CD27F0F8DF1435);
+    internal static readonly LazySchema _SaveIdOffset = new(0xB5CD27F0F8DF1435);
 
     public ref int SaveId
     {
@@ -26,7 +26,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             return ref _Handle.AsRef<int>(_SaveIdOffset.Value);
         }
     }
-    private static readonly LazySchema _VersionOffset = new(0xB5CD27F004D046B7);
+    internal static readonly LazySchema _VersionOffset = new(0xB5CD27F004D046B7);
 
     public ref int Version
     {
@@ -35,7 +35,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionCountOffset = new(0xB5CD27F0B19B756C);
+    internal static readonly LazySchema _ConnectionCountOffset = new(0xB5CD27F0B19B756C);
 
     public ref int ConnectionCount
     {
@@ -44,7 +44,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             return ref _Handle.AsRef<int>(_ConnectionCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MapVersionOffset = new(0xB5CD27F0150AD79F);
+    internal static readonly LazySchema _MapVersionOffset = new(0xB5CD27F0150AD79F);
 
     public ref int MapVersion
     {
@@ -53,7 +53,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             return ref _Handle.AsRef<int>(_MapVersionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnGroupNameOffset = new(0xB5CD27F0B2281EA3);
+    internal static readonly LazySchema _SpawnGroupNameOffset = new(0xB5CD27F0B2281EA3);
 
     public string SpawnGroupName
     {
@@ -66,7 +66,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             Schema.SetCUtlString(_Handle, _SpawnGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WorldOffsetOffset = new(0xB5CD27F083450700);
+    internal static readonly LazySchema _WorldOffsetOffset = new(0xB5CD27F083450700);
 
     public ref matrix3x4_t WorldOffset
     {
@@ -75,7 +75,7 @@ internal partial class SAVE_HEADERImpl : SchemaClass, SAVE_HEADER
             return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveTimeOffset = new(0xB5CD27F00FC8CABB);
+    internal static readonly LazySchema _SaveTimeOffset = new(0xB5CD27F00FC8CABB);
 
     public ref float SaveTime
     {

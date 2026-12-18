@@ -17,7 +17,7 @@ internal partial class CVMixDataOffsetImpl : SchemaClass, CVMixDataOffset
 {
     public CVMixDataOffsetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0xB9FE4DF527734C8E);
+    internal static readonly LazySchema _OffsetOffset = new(0xB9FE4DF527734C8E);
 
     public ref uint Offset
     {

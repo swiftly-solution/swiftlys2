@@ -17,7 +17,7 @@ internal partial class C_OP_SetSimulationRateImpl : CParticleFunctionPreEmission
 {
     public C_OP_SetSimulationRateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SimulationScaleOffset = new(0x6C806DC2994DAEC6);
+    internal static readonly LazySchema _SimulationScaleOffset = new(0x6C806DC2994DAEC6);
     private CParticleCollectionFloatInputImpl? _SimulationScaleInstance;
 
     public CParticleCollectionFloatInput SimulationScale

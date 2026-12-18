@@ -17,7 +17,7 @@ internal partial class C_OP_TwistAroundAxisImpl : CParticleFunctionForceImpl, C_
 {
     public C_OP_TwistAroundAxisImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceAmountOffset = new(0xE1FA036870831A84);
+    internal static readonly LazySchema _ForceAmountOffset = new(0xE1FA036870831A84);
 
     public ref float ForceAmount
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_TwistAroundAxisImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<float>(_ForceAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _TwistAxisOffset = new(0xE1FA0368BEAAB521);
+    internal static readonly LazySchema _TwistAxisOffset = new(0xE1FA0368BEAAB521);
 
     public ref Vector TwistAxis
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_TwistAroundAxisImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<Vector>(_TwistAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0xE1FA036862418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0xE1FA036862418E6E);
 
     public ref bool LocalSpace
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_TwistAroundAxisImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<bool>(_LocalSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xE1FA03683F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xE1FA03683F31A6BD);
 
     public ref int ControlPointNumber
     {

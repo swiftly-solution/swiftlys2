@@ -17,7 +17,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
 {
     public CMixModDelayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhaseInvertOffset = new(0xB97AD64F98B8BD4C);
+    internal static readonly LazySchema _PhaseInvertOffset = new(0xB97AD64F98B8BD4C);
 
     public ref bool PhaseInvert
     {
@@ -26,7 +26,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<bool>(_PhaseInvertOffset.Value);
         }
     }
-    private static readonly LazySchema _GlideTimeOffset = new(0xB97AD64FF7DC34FD);
+    internal static readonly LazySchema _GlideTimeOffset = new(0xB97AD64FF7DC34FD);
 
     public ref float GlideTime
     {
@@ -35,7 +35,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_GlideTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0xB97AD64F7D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0xB97AD64F7D68FD6E);
 
     public ref float Delay
     {
@@ -44,7 +44,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackOffset = new(0xB97AD64FCD5446D4);
+    internal static readonly LazySchema _FeedbackOffset = new(0xB97AD64FCD5446D4);
 
     public ref float Feedback
     {
@@ -53,7 +53,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_FeedbackOffset.Value);
         }
     }
-    private static readonly LazySchema _GainOffset = new(0xB97AD64F7E5A38A8);
+    internal static readonly LazySchema _GainOffset = new(0xB97AD64F7E5A38A8);
 
     public ref float Gain
     {
@@ -62,7 +62,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_GainOffset.Value);
         }
     }
-    private static readonly LazySchema _ModRateOffset = new(0xB97AD64F0EA039FF);
+    internal static readonly LazySchema _ModRateOffset = new(0xB97AD64F0EA039FF);
 
     public ref float ModRate
     {
@@ -71,7 +71,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_ModRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ModDepthOffset = new(0xB97AD64FF59E0B82);
+    internal static readonly LazySchema _ModDepthOffset = new(0xB97AD64FF59E0B82);
 
     public ref float ModDepth
     {
@@ -80,7 +80,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_ModDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterTypeOffset = new(0xB97AD64F7E582F6F);
+    internal static readonly LazySchema _FilterTypeOffset = new(0xB97AD64F7E582F6F);
 
     public ref VMixFilterType_t FilterType
     {
@@ -89,7 +89,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<VMixFilterType_t>(_FilterTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xB97AD64FD2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0xB97AD64FD2C16DD7);
 
     public ref float Frequency
     {
@@ -98,7 +98,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _QOffset = new(0xB97AD64F96122E3A);
+    internal static readonly LazySchema _QOffset = new(0xB97AD64F96122E3A);
 
     public ref float Q
     {
@@ -107,7 +107,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_QOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterGainOffset = new(0xB97AD64F3743D492);
+    internal static readonly LazySchema _FilterGainOffset = new(0xB97AD64F3743D492);
 
     public ref float FilterGain
     {
@@ -116,7 +116,7 @@ internal partial class CMixModDelayImpl : CMixPropertyBaseImpl, CMixModDelay
             return ref _Handle.AsRef<float>(_FilterGainOffset.Value);
         }
     }
-    private static readonly LazySchema _AntialiasingOffset = new(0xB97AD64F68103E09);
+    internal static readonly LazySchema _AntialiasingOffset = new(0xB97AD64F68103E09);
 
     public ref bool Antialiasing
     {

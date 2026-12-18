@@ -17,7 +17,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
 {
     public CConstraintTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x8A562794DB445327);
+    internal static readonly LazySchema _OffsetOffset = new(0x8A562794DB445327);
 
     public ref Quaternion Offset
     {
@@ -26,7 +26,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
             return ref _Handle.AsRef<Quaternion>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _Offset1Offset = new(0x8A562794FE159136);
+    internal static readonly LazySchema _Offset1Offset = new(0x8A562794FE159136);
 
     public ref Vector Offset1
     {
@@ -35,7 +35,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
             return ref _Handle.AsRef<Vector>(_Offset1Offset.Value);
         }
     }
-    private static readonly LazySchema _BoneHashOffset = new(0x8A562794D4010F03);
+    internal static readonly LazySchema _BoneHashOffset = new(0x8A562794D4010F03);
 
     public ref uint BoneHash
     {
@@ -44,7 +44,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
             return ref _Handle.AsRef<uint>(_BoneHashOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x8A56279463D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x8A56279463D22D49);
 
     public string Name
     {
@@ -57,7 +57,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x8A5627947B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x8A5627947B81E7AB);
 
     public ref float Weight
     {
@@ -66,7 +66,7 @@ internal partial class CConstraintTargetImpl : SchemaClass, CConstraintTarget
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAttachmentOffset = new(0x8A562794794BF658);
+    internal static readonly LazySchema _IsAttachmentOffset = new(0x8A562794794BF658);
 
     public ref bool IsAttachment
     {

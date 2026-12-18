@@ -17,7 +17,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
 {
     public C_HostageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0xA2C3D20032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0xA2C3D20032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -29,7 +29,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _LeaderOffset = new(0xA2C3D20658B4E84);
+    internal static readonly LazySchema _LeaderOffset = new(0xA2C3D20658B4E84);
 
     public ref CHandle<C_BaseEntity> Leader
     {
@@ -38,7 +38,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_LeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _ReuseTimerOffset = new(0xA2C3D206D7BFBA8);
+    internal static readonly LazySchema _ReuseTimerOffset = new(0xA2C3D206D7BFBA8);
     private CountdownTimerImpl? _ReuseTimerInstance;
 
     public CountdownTimer ReuseTimer
@@ -50,7 +50,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _VelOffset = new(0xA2C3D2062514398);
+    internal static readonly LazySchema _VelOffset = new(0xA2C3D2062514398);
 
     public ref Vector Vel
     {
@@ -59,7 +59,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<Vector>(_VelOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRescuedOffset = new(0xA2C3D2018E05CC8);
+    internal static readonly LazySchema _IsRescuedOffset = new(0xA2C3D2018E05CC8);
 
     public ref bool IsRescued
     {
@@ -68,7 +68,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<bool>(_IsRescuedOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpedThisFrameOffset = new(0xA2C3D206BF897BD);
+    internal static readonly LazySchema _JumpedThisFrameOffset = new(0xA2C3D206BF897BD);
 
     public ref bool JumpedThisFrame
     {
@@ -77,7 +77,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<bool>(_JumpedThisFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageStateOffset = new(0xA2C3D205B4A8B2F);
+    internal static readonly LazySchema _HostageStateOffset = new(0xA2C3D205B4A8B2F);
 
     public ref int HostageState
     {
@@ -86,7 +86,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<int>(_HostageStateOffset.Value);
         }
     }
-    private static readonly LazySchema _HandsHaveBeenCutOffset = new(0xA2C3D2036E822D3);
+    internal static readonly LazySchema _HandsHaveBeenCutOffset = new(0xA2C3D2036E822D3);
 
     public ref bool HandsHaveBeenCut
     {
@@ -95,7 +95,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<bool>(_HandsHaveBeenCutOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageGrabberOffset = new(0xA2C3D20052DBC9F);
+    internal static readonly LazySchema _HostageGrabberOffset = new(0xA2C3D20052DBC9F);
 
     public ref CHandle<C_CSPlayerPawn> HostageGrabber
     {
@@ -104,7 +104,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_HostageGrabberOffset.Value);
         }
     }
-    private static readonly LazySchema _LastGrabTimeOffset = new(0xA2C3D20CF347506);
+    internal static readonly LazySchema _LastGrabTimeOffset = new(0xA2C3D20CF347506);
     private GameTime_tImpl? _LastGrabTimeInstance;
 
     public GameTime_t LastGrabTime
@@ -116,7 +116,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _GrabbedPosOffset = new(0xA2C3D20BB7B9A0C);
+    internal static readonly LazySchema _GrabbedPosOffset = new(0xA2C3D20BB7B9A0C);
 
     public ref Vector GrabbedPos
     {
@@ -125,7 +125,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<Vector>(_GrabbedPosOffset.Value);
         }
     }
-    private static readonly LazySchema _RescueStartTimeOffset = new(0xA2C3D206085D94B);
+    internal static readonly LazySchema _RescueStartTimeOffset = new(0xA2C3D206085D94B);
     private GameTime_tImpl? _RescueStartTimeInstance;
 
     public GameTime_t RescueStartTime
@@ -137,7 +137,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _GrabSuccessTimeOffset = new(0xA2C3D202EA3F531);
+    internal static readonly LazySchema _GrabSuccessTimeOffset = new(0xA2C3D202EA3F531);
     private GameTime_tImpl? _GrabSuccessTimeInstance;
 
     public GameTime_t GrabSuccessTime
@@ -149,7 +149,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _DropStartTimeOffset = new(0xA2C3D2061FA47CF);
+    internal static readonly LazySchema _DropStartTimeOffset = new(0xA2C3D2061FA47CF);
     private GameTime_tImpl? _DropStartTimeInstance;
 
     public GameTime_t DropStartTime
@@ -161,7 +161,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _BlinkTimerOffset = new(0xA2C3D20D94D0116);
+    internal static readonly LazySchema _BlinkTimerOffset = new(0xA2C3D20D94D0116);
     private CountdownTimerImpl? _BlinkTimerInstance;
 
     public CountdownTimer BlinkTimer
@@ -173,7 +173,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _LookAtOffset = new(0xA2C3D20CCCD04F3);
+    internal static readonly LazySchema _LookAtOffset = new(0xA2C3D20CCCD04F3);
 
     public ref Vector LookAt
     {
@@ -182,7 +182,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<Vector>(_LookAtOffset.Value);
         }
     }
-    private static readonly LazySchema _LookAroundTimerOffset = new(0xA2C3D20E41E1F70);
+    internal static readonly LazySchema _LookAroundTimerOffset = new(0xA2C3D20E41E1F70);
     private CountdownTimerImpl? _LookAroundTimerInstance;
 
     public CountdownTimer LookAroundTimer
@@ -194,7 +194,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _IsInitOffset = new(0xA2C3D20B36563A3);
+    internal static readonly LazySchema _IsInitOffset = new(0xA2C3D20B36563A3);
 
     public ref bool IsInit
     {
@@ -203,7 +203,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return ref _Handle.AsRef<bool>(_IsInitOffset.Value);
         }
     }
-    private static readonly LazySchema _EyeAttachmentOffset = new(0xA2C3D2021764927);
+    internal static readonly LazySchema _EyeAttachmentOffset = new(0xA2C3D2021764927);
     private AttachmentHandle_tImpl? _EyeAttachmentInstance;
 
     public AttachmentHandle_t EyeAttachment
@@ -215,7 +215,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _ChestAttachmentOffset = new(0xA2C3D208395D753);
+    internal static readonly LazySchema _ChestAttachmentOffset = new(0xA2C3D208395D753);
     private AttachmentHandle_tImpl? _ChestAttachmentInstance;
 
     public AttachmentHandle_t ChestAttachment
@@ -227,7 +227,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _PredictionOwnerOffset = new(0xA2C3D20D93A1D31);
+    internal static readonly LazySchema _PredictionOwnerOffset = new(0xA2C3D20D93A1D31);
     private CBasePlayerControllerImpl? _PredictionOwnerInstance;
 
     public CBasePlayerController? PredictionOwner
@@ -241,7 +241,7 @@ internal partial class C_HostageImpl : C_BaseCombatCharacterImpl, C_Hostage
             return instance;
         }
     }
-    private static readonly LazySchema _NewestAlphaThinkTimeOffset = new(0xA2C3D2020D00726);
+    internal static readonly LazySchema _NewestAlphaThinkTimeOffset = new(0xA2C3D2020D00726);
     private GameTime_tImpl? _NewestAlphaThinkTimeInstance;
 
     public GameTime_t NewestAlphaThinkTime

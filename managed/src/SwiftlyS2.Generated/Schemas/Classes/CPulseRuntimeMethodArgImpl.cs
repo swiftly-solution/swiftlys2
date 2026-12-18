@@ -17,7 +17,7 @@ internal partial class CPulseRuntimeMethodArgImpl : SchemaClass, CPulseRuntimeMe
 {
     public CPulseRuntimeMethodArgImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xA8B175BCCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xA8B175BCCAE8A266);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
@@ -29,7 +29,7 @@ internal partial class CPulseRuntimeMethodArgImpl : SchemaClass, CPulseRuntimeMe
             return instance;
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0xA8B175BC678744E9);
+    internal static readonly LazySchema _DescriptionOffset = new(0xA8B175BC678744E9);
 
     public string Description
     {
@@ -42,7 +42,7 @@ internal partial class CPulseRuntimeMethodArgImpl : SchemaClass, CPulseRuntimeMe
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xA8B175BC8ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0xA8B175BC8ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type

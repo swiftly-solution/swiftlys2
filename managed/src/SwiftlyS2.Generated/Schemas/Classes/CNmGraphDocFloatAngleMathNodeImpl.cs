@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatAngleMathNodeImpl : CNmGraphDocFlowNodeIm
 {
     public CNmGraphDocFloatAngleMathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OperationOffset = new(0x80B17B3EAEA59026);
+    internal static readonly LazySchema _OperationOffset = new(0x80B17B3EAEA59026);
 
     public ref CNmFloatAngleMathNode__Operation_t Operation
     {

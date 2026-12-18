@@ -17,7 +17,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
 {
     public AnimationDecodeDebugDumpElement_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityIndexOffset = new(0x4CAFE8F7BDB9BC5A);
+    internal static readonly LazySchema _EntityIndexOffset = new(0x4CAFE8F7BDB9BC5A);
 
     public ref int EntityIndex
     {
@@ -26,7 +26,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
             return ref _Handle.AsRef<int>(_EntityIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0x4CAFE8F75D35B6E1);
+    internal static readonly LazySchema _ModelNameOffset = new(0x4CAFE8F75D35B6E1);
 
     public string ModelName
     {
@@ -39,7 +39,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
             Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PoseParamsOffset = new(0x4CAFE8F7B4A27762);
+    internal static readonly LazySchema _PoseParamsOffset = new(0x4CAFE8F7B4A27762);
 
     public ref CUtlVector<CUtlString> PoseParams
     {
@@ -48,7 +48,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PoseParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _DecodeOpsOffset = new(0x4CAFE8F7D39502F9);
+    internal static readonly LazySchema _DecodeOpsOffset = new(0x4CAFE8F7D39502F9);
 
     public ref CUtlVector<CUtlString> DecodeOps
     {
@@ -57,7 +57,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_DecodeOpsOffset.Value);
         }
     }
-    private static readonly LazySchema _InternalOpsOffset = new(0x4CAFE8F775823E0C);
+    internal static readonly LazySchema _InternalOpsOffset = new(0x4CAFE8F775823E0C);
 
     public ref CUtlVector<CUtlString> InternalOps
     {
@@ -66,7 +66,7 @@ internal partial class AnimationDecodeDebugDumpElement_tImpl : SchemaClass, Anim
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InternalOpsOffset.Value);
         }
     }
-    private static readonly LazySchema _DecodedAnimsOffset = new(0x4CAFE8F7B20FFAAD);
+    internal static readonly LazySchema _DecodedAnimsOffset = new(0x4CAFE8F7B20FFAAD);
 
     public ref CUtlVector<CUtlString> DecodedAnims
     {

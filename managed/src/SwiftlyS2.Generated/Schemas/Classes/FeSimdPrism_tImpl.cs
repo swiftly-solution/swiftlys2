@@ -17,7 +17,7 @@ internal partial class FeSimdPrism_tImpl : SchemaClass, FeSimdPrism_t
 {
     public FeSimdPrism_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xB5845781CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xB5845781CD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
@@ -29,7 +29,7 @@ internal partial class FeSimdPrism_tImpl : SchemaClass, FeSimdPrism_t
             return instance;
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0xB5845781CD3B35E9);
+    internal static readonly LazySchema _VolumeOffset = new(0xB5845781CD3B35E9);
 
     public ref fltx4 Volume
     {

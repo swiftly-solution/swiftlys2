@@ -17,7 +17,7 @@ internal partial class CEnvHudHintImpl : CPointEntityImpl, CEnvHudHint
 {
     public CEnvHudHintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MessageOffset = new(0xD3D49C23CC5243DC);
+    internal static readonly LazySchema _MessageOffset = new(0xD3D49C23CC5243DC);
 
     public string Message
     {

@@ -17,7 +17,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
 {
     public CSprayedDataPresetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CounterMinOffset = new(0xDE33C3715B40FDD9);
+    internal static readonly LazySchema _CounterMinOffset = new(0xDE33C3715B40FDD9);
 
     public ref int CounterMin
     {
@@ -26,7 +26,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<int>(_CounterMinOffset.Value);
         }
     }
-    private static readonly LazySchema _CounterMaxOffset = new(0xDE33C3716D2BFF77);
+    internal static readonly LazySchema _CounterMaxOffset = new(0xDE33C3716D2BFF77);
 
     public ref int CounterMax
     {
@@ -35,7 +35,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<int>(_CounterMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SpacingOffset = new(0xDE33C3712B86F1BC);
+    internal static readonly LazySchema _SpacingOffset = new(0xDE33C3712B86F1BC);
 
     public ref float Spacing
     {
@@ -44,7 +44,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<float>(_SpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xDE33C3715ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xDE33C3715ACFC08D);
 
     public ref float Radius
     {
@@ -53,7 +53,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _EraseAmountOffset = new(0xDE33C3711106ED57);
+    internal static readonly LazySchema _EraseAmountOffset = new(0xDE33C3711106ED57);
 
     public ref float EraseAmount
     {
@@ -62,7 +62,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<float>(_EraseAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantDensityOffset = new(0xDE33C371F35E5CFB);
+    internal static readonly LazySchema _ConstantDensityOffset = new(0xDE33C371F35E5CFB);
 
     public ref bool ConstantDensity
     {
@@ -71,7 +71,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<bool>(_ConstantDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyHitMeshesOffset = new(0xDE33C37106993061);
+    internal static readonly LazySchema _OnlyHitMeshesOffset = new(0xDE33C37106993061);
 
     public ref bool OnlyHitMeshes
     {
@@ -80,7 +80,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<bool>(_OnlyHitMeshesOffset.Value);
         }
     }
-    private static readonly LazySchema _RadialFalloffOffset = new(0xDE33C3714F915238);
+    internal static readonly LazySchema _RadialFalloffOffset = new(0xDE33C3714F915238);
 
     public ref bool RadialFalloff
     {
@@ -89,7 +89,7 @@ internal partial class CSprayedDataPresetImpl : SchemaClass, CSprayedDataPreset
             return ref _Handle.AsRef<bool>(_RadialFalloffOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementsOffset = new(0xDE33C3716B0FA56C);
+    internal static readonly LazySchema _ElementsOffset = new(0xDE33C3716B0FA56C);
 
     public ref CUtlVector<CSprayedDataPresetElement> Elements
     {

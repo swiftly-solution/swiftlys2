@@ -5,7 +5,7 @@ namespace SwiftlyS2.Core.Schemas;
 
 internal abstract class SchemaField : NativeHandle, ISchemaField
 {
-    public SchemaField( nint handle, ulong hash ) : base(handle + Schema.GetOffset(hash))
+    public SchemaField( nint handle ) : base(handle)
     {
     }
 }

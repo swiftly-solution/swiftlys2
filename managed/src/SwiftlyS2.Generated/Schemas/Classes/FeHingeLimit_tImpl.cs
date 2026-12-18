@@ -17,19 +17,19 @@ internal partial class FeHingeLimit_tImpl : SchemaClass, FeHingeLimit_t
 {
     public FeHingeLimit_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x3E7F1FF5CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x3E7F1FF5CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x3E7F1FF5CD6694B9, 6, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 6, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x3E7F1FF5B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x3E7F1FF5B8D52E48);
 
     public ref uint Flags
     {
@@ -38,7 +38,7 @@ internal partial class FeHingeLimit_tImpl : SchemaClass, FeHingeLimit_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _Weight4Offset = new(0x3E7F1FF56956236D);
+    internal static readonly LazySchema _Weight4Offset = new(0x3E7F1FF56956236D);
 
     public ref float Weight4
     {
@@ -47,7 +47,7 @@ internal partial class FeHingeLimit_tImpl : SchemaClass, FeHingeLimit_t
             return ref _Handle.AsRef<float>(_Weight4Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight5Offset = new(0x3E7F1FF5685621DA);
+    internal static readonly LazySchema _Weight5Offset = new(0x3E7F1FF5685621DA);
 
     public ref float Weight5
     {
@@ -56,7 +56,7 @@ internal partial class FeHingeLimit_tImpl : SchemaClass, FeHingeLimit_t
             return ref _Handle.AsRef<float>(_Weight5Offset.Value);
         }
     }
-    private static readonly LazySchema _AngleCenterOffset = new(0x3E7F1FF57BF2D76B);
+    internal static readonly LazySchema _AngleCenterOffset = new(0x3E7F1FF57BF2D76B);
 
     public ref float AngleCenter
     {
@@ -65,7 +65,7 @@ internal partial class FeHingeLimit_tImpl : SchemaClass, FeHingeLimit_t
             return ref _Handle.AsRef<float>(_AngleCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleExtentsOffset = new(0x3E7F1FF59D58EF0B);
+    internal static readonly LazySchema _AngleExtentsOffset = new(0x3E7F1FF59D58EF0B);
 
     public ref float AngleExtents
     {

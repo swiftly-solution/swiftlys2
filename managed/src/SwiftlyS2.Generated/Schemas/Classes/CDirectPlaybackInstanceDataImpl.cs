@@ -17,7 +17,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
 {
     public CDirectPlaybackInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetPositionOffset = new(0x280B3A71F028CBBF);
+    internal static readonly LazySchema _TargetPositionOffset = new(0x280B3A71F028CBBF);
 
     public ref Vector TargetPosition
     {
@@ -26,7 +26,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<Vector>(_TargetPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetFacingOffset = new(0x280B3A71F246190C);
+    internal static readonly LazySchema _TargetFacingOffset = new(0x280B3A71F246190C);
 
     public ref float TargetFacing
     {
@@ -35,7 +35,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<float>(_TargetFacingOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpEndTimeOffset = new(0x280B3A71065C232B);
+    internal static readonly LazySchema _InterpEndTimeOffset = new(0x280B3A71065C232B);
 
     public ref float InterpEndTime
     {
@@ -44,31 +44,31 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<float>(_InterpEndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x280B3A7177B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x280B3A7177B2F91E);
     private SchemaFixedArray<float>? _WeightsInstance;
 
     public ISchemaFixedArray<float> Weights
     {
         get
         {
-            var instance = _WeightsInstance ??= new SchemaFixedArray<float>(0, 0x280B3A7177B2F91E, 4, 4, 4);
+            var instance = _WeightsInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _WeightsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SequencesOffset = new(0x280B3A713992EBA1);
+    internal static readonly LazySchema _SequencesOffset = new(0x280B3A713992EBA1);
     private SchemaClassFixedArray<SequenceData>? _SequencesInstance;
 
     public ISchemaClassFixedArray<SequenceData> Sequences
     {
         get
         {
-            var instance = _SequencesInstance ??= new SchemaClassFixedArray<SequenceData>(0, 0x280B3A713992EBA1, 4, 56, 4);
+            var instance = _SequencesInstance ??= new SchemaClassFixedArray<SequenceData>(0, 4, 56, 4);
             instance.DangerousSetHandle(_Handle + _SequencesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentSequenceIndexOffset = new(0x280B3A7195BCA389);
+    internal static readonly LazySchema _CurrentSequenceIndexOffset = new(0x280B3A7195BCA389);
 
     public ref uint CurrentSequenceIndex
     {
@@ -77,7 +77,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<uint>(_CurrentSequenceIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentSequenceDataOffset = new(0x280B3A71B3502A9B);
+    internal static readonly LazySchema _CurrentSequenceDataOffset = new(0x280B3A71B3502A9B);
     private SchemaUntypedField? _CurrentSequenceDataInstance;
 
     public SchemaUntypedField CurrentSequenceData
@@ -89,7 +89,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return instance;
         }
     }
-    private static readonly LazySchema _FadeInTimeOffset = new(0x280B3A711F0255B3);
+    internal static readonly LazySchema _FadeInTimeOffset = new(0x280B3A711F0255B3);
 
     public ref float FadeInTime
     {
@@ -98,7 +98,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<float>(_FadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutTimeOffset = new(0x280B3A71E86D2FC2);
+    internal static readonly LazySchema _FadeOutTimeOffset = new(0x280B3A71E86D2FC2);
 
     public ref float FadeOutTime
     {
@@ -107,7 +107,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<float>(_FadeOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcedCycleOffset = new(0x280B3A7110FE2984);
+    internal static readonly LazySchema _ForcedCycleOffset = new(0x280B3A7110FE2984);
     private SchemaUntypedField? _ForcedCycleInstance;
 
     public SchemaUntypedField ForcedCycle
@@ -119,7 +119,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return instance;
         }
     }
-    private static readonly LazySchema _ResetPendingOffset = new(0x280B3A71BECAA4AB);
+    internal static readonly LazySchema _ResetPendingOffset = new(0x280B3A71BECAA4AB);
 
     public ref bool ResetPending
     {
@@ -128,7 +128,7 @@ internal partial class CDirectPlaybackInstanceDataImpl : SchemaClass, CDirectPla
             return ref _Handle.AsRef<bool>(_ResetPendingOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceCycleZeroTimeOffset = new(0x280B3A7192A3CA95);
+    internal static readonly LazySchema _SequenceCycleZeroTimeOffset = new(0x280B3A7192A3CA95);
     private SchemaUntypedField? _SequenceCycleZeroTimeInstance;
 
     public SchemaUntypedField SequenceCycleZeroTime

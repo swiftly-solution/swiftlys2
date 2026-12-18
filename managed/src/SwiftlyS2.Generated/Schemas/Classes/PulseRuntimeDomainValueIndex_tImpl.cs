@@ -17,7 +17,7 @@ internal partial class PulseRuntimeDomainValueIndex_tImpl : SchemaClass, PulseRu
 {
     public PulseRuntimeDomainValueIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xCA672082DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xCA672082DCB0894A);
 
     public ref short Value
     {

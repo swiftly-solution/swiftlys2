@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
 {
     public C_OP_SetControlPointToWaterSurfaceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceCPOffset = new(0x5BA6BFAD4C01E3B7);
+    internal static readonly LazySchema _SourceCPOffset = new(0x5BA6BFAD4C01E3B7);
 
     public ref int SourceCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_SourceCPOffset.Value);
         }
     }
-    private static readonly LazySchema _DestCPOffset = new(0x5BA6BFADE27355DA);
+    internal static readonly LazySchema _DestCPOffset = new(0x5BA6BFADE27355DA);
 
     public ref int DestCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_DestCPOffset.Value);
         }
     }
-    private static readonly LazySchema _FlowCPOffset = new(0x5BA6BFADF3D93292);
+    internal static readonly LazySchema _FlowCPOffset = new(0x5BA6BFADF3D93292);
 
     public ref int FlowCP
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_FlowCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveCPOffset = new(0x5BA6BFADA12F97B0);
+    internal static readonly LazySchema _ActiveCPOffset = new(0x5BA6BFADA12F97B0);
 
     public ref int ActiveCP
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_ActiveCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveCPFieldOffset = new(0x5BA6BFAD61A1D27C);
+    internal static readonly LazySchema _ActiveCPFieldOffset = new(0x5BA6BFAD61A1D27C);
 
     public ref int ActiveCPField
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_ActiveCPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _RetestRateOffset = new(0x5BA6BFAD38DA66AC);
+    internal static readonly LazySchema _RetestRateOffset = new(0x5BA6BFAD38DA66AC);
     private CParticleCollectionFloatInputImpl? _RetestRateInstance;
 
     public CParticleCollectionFloatInput RetestRate
@@ -74,7 +74,7 @@ internal partial class C_OP_SetControlPointToWaterSurfaceImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _AdaptiveThresholdOffset = new(0x5BA6BFADE64212D6);
+    internal static readonly LazySchema _AdaptiveThresholdOffset = new(0x5BA6BFADE64212D6);
 
     public ref bool AdaptiveThreshold
     {

@@ -17,7 +17,7 @@ internal partial class VelocitySamplerImpl : SchemaClass, VelocitySampler
 {
     public VelocitySamplerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PrevSampleOffset = new(0x5547216E1BCE7EF2);
+    internal static readonly LazySchema _PrevSampleOffset = new(0x5547216E1BCE7EF2);
 
     public ref Vector PrevSample
     {
@@ -26,7 +26,7 @@ internal partial class VelocitySamplerImpl : SchemaClass, VelocitySampler
             return ref _Handle.AsRef<Vector>(_PrevSampleOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevSampleTimeOffset = new(0x5547216E0D491EE7);
+    internal static readonly LazySchema _PrevSampleTimeOffset = new(0x5547216E0D491EE7);
     private GameTime_tImpl? _PrevSampleTimeInstance;
 
     public GameTime_t PrevSampleTime
@@ -38,7 +38,7 @@ internal partial class VelocitySamplerImpl : SchemaClass, VelocitySampler
             return instance;
         }
     }
-    private static readonly LazySchema _IdealSampleRateOffset = new(0x5547216EF1562586);
+    internal static readonly LazySchema _IdealSampleRateOffset = new(0x5547216EF1562586);
 
     public ref float IdealSampleRate
     {

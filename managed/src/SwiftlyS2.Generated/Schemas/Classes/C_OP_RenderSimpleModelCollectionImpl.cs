@@ -17,7 +17,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
 {
     public C_OP_RenderSimpleModelCollectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterOffsetOffset = new(0xFCE69AE8E2C912BF);
+    internal static readonly LazySchema _CenterOffsetOffset = new(0xFCE69AE8E2C912BF);
 
     public ref bool CenterOffset
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return ref _Handle.AsRef<bool>(_CenterOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelOffset = new(0xFCE69AE8E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0xFCE69AE8E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelInputOffset = new(0xFCE69AE8EB74120E);
+    internal static readonly LazySchema _ModelInputOffset = new(0xFCE69AE8EB74120E);
     private CParticleModelInputImpl? _ModelInputInstance;
 
     public CParticleModelInput ModelInput
@@ -47,7 +47,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return instance;
         }
     }
-    private static readonly LazySchema _SizeCullScaleOffset = new(0xFCE69AE89AB1415E);
+    internal static readonly LazySchema _SizeCullScaleOffset = new(0xFCE69AE89AB1415E);
     private CParticleCollectionFloatInputImpl? _SizeCullScaleInstance;
 
     public CParticleCollectionFloatInput SizeCullScale
@@ -59,7 +59,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return instance;
         }
     }
-    private static readonly LazySchema _DisableShadowsOffset = new(0xFCE69AE8161A1880);
+    internal static readonly LazySchema _DisableShadowsOffset = new(0xFCE69AE8161A1880);
 
     public ref bool DisableShadows
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return ref _Handle.AsRef<bool>(_DisableShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableMotionBlurOffset = new(0xFCE69AE80A3CF924);
+    internal static readonly LazySchema _DisableMotionBlurOffset = new(0xFCE69AE80A3CF924);
 
     public ref bool DisableMotionBlur
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return ref _Handle.AsRef<bool>(_DisableMotionBlurOffset.Value);
         }
     }
-    private static readonly LazySchema _AcceptsDecalsOffset = new(0xFCE69AE83D83AB88);
+    internal static readonly LazySchema _AcceptsDecalsOffset = new(0xFCE69AE83D83AB88);
 
     public ref bool AcceptsDecals
     {
@@ -86,7 +86,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return ref _Handle.AsRef<bool>(_AcceptsDecalsOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawFilterOffset = new(0xFCE69AE8FD854541);
+    internal static readonly LazySchema _DrawFilterOffset = new(0xFCE69AE8FD854541);
     private CPerParticleFloatInputImpl? _DrawFilterInstance;
 
     public CPerParticleFloatInput DrawFilter
@@ -98,7 +98,7 @@ internal partial class C_OP_RenderSimpleModelCollectionImpl : CParticleFunctionR
             return instance;
         }
     }
-    private static readonly LazySchema _AngularVelocityFieldOffset = new(0xFCE69AE81A8493FE);
+    internal static readonly LazySchema _AngularVelocityFieldOffset = new(0xFCE69AE81A8493FE);
     private ParticleAttributeIndex_tImpl? _AngularVelocityFieldInstance;
 
     public ParticleAttributeIndex_t AngularVelocityField

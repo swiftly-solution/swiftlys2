@@ -17,7 +17,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
 {
     public C_OP_LightningSnapshotGeneratorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPSnapshotOffset = new(0xA39272CA86FAC63E);
+    internal static readonly LazySchema _CPSnapshotOffset = new(0xA39272CA86FAC63E);
 
     public ref int CPSnapshot
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<int>(_CPSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _CPStartPntOffset = new(0xA39272CA7731321C);
+    internal static readonly LazySchema _CPStartPntOffset = new(0xA39272CA7731321C);
 
     public ref int CPStartPnt
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<int>(_CPStartPntOffset.Value);
         }
     }
-    private static readonly LazySchema _CPEndPntOffset = new(0xA39272CA3DC6A687);
+    internal static readonly LazySchema _CPEndPntOffset = new(0xA39272CA3DC6A687);
 
     public ref int CPEndPnt
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<int>(_CPEndPntOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentsOffset = new(0xA39272CAE1250039);
+    internal static readonly LazySchema _SegmentsOffset = new(0xA39272CAE1250039);
     private CParticleCollectionFloatInputImpl? _SegmentsInstance;
 
     public CParticleCollectionFloatInput Segments
@@ -56,7 +56,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xA39272CA7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0xA39272CA7F14BA34);
     private CParticleCollectionFloatInputImpl? _OffsetInstance;
 
     public CParticleCollectionFloatInput Offset
@@ -68,7 +68,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetDecayOffset = new(0xA39272CAAFC14FD2);
+    internal static readonly LazySchema _OffsetDecayOffset = new(0xA39272CAAFC14FD2);
     private CParticleCollectionFloatInputImpl? _OffsetDecayInstance;
 
     public CParticleCollectionFloatInput OffsetDecay
@@ -80,7 +80,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _RecalcRateOffset = new(0xA39272CA4DBA63D9);
+    internal static readonly LazySchema _RecalcRateOffset = new(0xA39272CA4DBA63D9);
     private CParticleCollectionFloatInputImpl? _RecalcRateInstance;
 
     public CParticleCollectionFloatInput RecalcRate
@@ -92,7 +92,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _UVScaleOffset = new(0xA39272CA8A5EA9EA);
+    internal static readonly LazySchema _UVScaleOffset = new(0xA39272CA8A5EA9EA);
     private CParticleCollectionFloatInputImpl? _UVScaleInstance;
 
     public CParticleCollectionFloatInput UVScale
@@ -104,7 +104,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _UVOffsetOffset = new(0xA39272CA7AD49A5B);
+    internal static readonly LazySchema _UVOffsetOffset = new(0xA39272CA7AD49A5B);
     private CParticleCollectionFloatInputImpl? _UVOffsetInstance;
 
     public CParticleCollectionFloatInput UVOffset
@@ -116,7 +116,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _SplitRateOffset = new(0xA39272CA39B025CF);
+    internal static readonly LazySchema _SplitRateOffset = new(0xA39272CA39B025CF);
     private CParticleCollectionFloatInputImpl? _SplitRateInstance;
 
     public CParticleCollectionFloatInput SplitRate
@@ -128,7 +128,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _RecursionSplitScaleOffset = new(0xA39272CA97F6E863);
+    internal static readonly LazySchema _RecursionSplitScaleOffset = new(0xA39272CA97F6E863);
     private CParticleCollectionFloatInputImpl? _RecursionSplitScaleInstance;
 
     public CParticleCollectionFloatInput RecursionSplitScale
@@ -140,7 +140,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleBranchDistanceOffset = new(0xA39272CA9C8535D6);
+    internal static readonly LazySchema _ScaleBranchDistanceOffset = new(0xA39272CA9C8535D6);
 
     public ref bool ScaleBranchDistance
     {
@@ -149,7 +149,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<bool>(_ScaleBranchDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _BranchDistanceScaleOffset = new(0xA39272CAAF861DBA);
+    internal static readonly LazySchema _BranchDistanceScaleOffset = new(0xA39272CAAF861DBA);
     private CParticleCollectionFloatInputImpl? _BranchDistanceScaleInstance;
 
     public CParticleCollectionFloatInput BranchDistanceScale
@@ -161,7 +161,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleBranchOffsetOffset = new(0xA39272CAA5D78F66);
+    internal static readonly LazySchema _ScaleBranchOffsetOffset = new(0xA39272CAA5D78F66);
 
     public ref bool ScaleBranchOffset
     {
@@ -170,7 +170,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<bool>(_ScaleBranchOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BranchOffsetScaleOffset = new(0xA39272CA4151B19E);
+    internal static readonly LazySchema _BranchOffsetScaleOffset = new(0xA39272CA4151B19E);
     private CParticleCollectionFloatInputImpl? _BranchOffsetScaleInstance;
 
     public CParticleCollectionFloatInput BranchOffsetScale
@@ -182,7 +182,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _BranchTwistOffset = new(0xA39272CA688D5606);
+    internal static readonly LazySchema _BranchTwistOffset = new(0xA39272CA688D5606);
     private CParticleCollectionFloatInputImpl? _BranchTwistInstance;
 
     public CParticleCollectionFloatInput BranchTwist
@@ -194,7 +194,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _BranchBehaviorOffset = new(0xA39272CA04846BB3);
+    internal static readonly LazySchema _BranchBehaviorOffset = new(0xA39272CA04846BB3);
 
     public ref ParticleLightnintBranchBehavior_t BranchBehavior
     {
@@ -203,7 +203,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return ref _Handle.AsRef<ParticleLightnintBranchBehavior_t>(_BranchBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusStartOffset = new(0xA39272CA113E55B7);
+    internal static readonly LazySchema _RadiusStartOffset = new(0xA39272CA113E55B7);
     private CParticleCollectionFloatInputImpl? _RadiusStartInstance;
 
     public CParticleCollectionFloatInput RadiusStart
@@ -215,7 +215,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusEndOffset = new(0xA39272CADA05AE12);
+    internal static readonly LazySchema _RadiusEndOffset = new(0xA39272CADA05AE12);
     private CParticleCollectionFloatInputImpl? _RadiusEndInstance;
 
     public CParticleCollectionFloatInput RadiusEnd
@@ -227,7 +227,7 @@ internal partial class C_OP_LightningSnapshotGeneratorImpl : CParticleFunctionPr
             return instance;
         }
     }
-    private static readonly LazySchema _DedicatedPoolOffset = new(0xA39272CA86FD95A2);
+    internal static readonly LazySchema _DedicatedPoolOffset = new(0xA39272CA86FD95A2);
     private CParticleCollectionFloatInputImpl? _DedicatedPoolInstance;
 
     public CParticleCollectionFloatInput DedicatedPool

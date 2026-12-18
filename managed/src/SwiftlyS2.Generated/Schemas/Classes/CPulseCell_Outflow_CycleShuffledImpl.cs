@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_CycleShuffledImpl : CPulseCell_BaseFlo
 {
     public CPulseCell_Outflow_CycleShuffledImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutputsOffset = new(0xA7823F26A38A89D5);
+    internal static readonly LazySchema _OutputsOffset = new(0xA7823F26A38A89D5);
 
     public ref CUtlVector<CPulse_OutflowConnection> Outputs
     {

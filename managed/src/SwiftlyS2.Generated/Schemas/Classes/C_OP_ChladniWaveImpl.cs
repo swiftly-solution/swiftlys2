@@ -17,7 +17,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_ChladniWaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x5C575E1BE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5C575E1BE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x5C575E1BE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x5C575E1BE88A0D0F);
     private CPerParticleFloatInputImpl? _InputMinInstance;
 
     public CPerParticleFloatInput InputMin
@@ -41,7 +41,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x5C575E1BD6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x5C575E1BD6766901);
     private CPerParticleFloatInputImpl? _InputMaxInstance;
 
     public CPerParticleFloatInput InputMax
@@ -53,7 +53,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x5C575E1B5F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x5C575E1B5F8D7716);
     private CPerParticleFloatInputImpl? _OutputMinInstance;
 
     public CPerParticleFloatInput OutputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x5C575E1B51A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x5C575E1B51A0E8C4);
     private CPerParticleFloatInputImpl? _OutputMaxInstance;
 
     public CPerParticleFloatInput OutputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _WaveLengthOffset = new(0x5C575E1B33948038);
+    internal static readonly LazySchema _WaveLengthOffset = new(0x5C575E1B33948038);
     private CPerParticleVecInputImpl? _WaveLengthInstance;
 
     public CPerParticleVecInput WaveLength
@@ -89,7 +89,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _HarmonicsOffset = new(0x5C575E1B91D6B17F);
+    internal static readonly LazySchema _HarmonicsOffset = new(0x5C575E1B91D6B17F);
     private CPerParticleVecInputImpl? _HarmonicsInstance;
 
     public CPerParticleVecInput Harmonics
@@ -101,7 +101,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x5C575E1BFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x5C575E1BFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceControlPointOffset = new(0x5C575E1B1656DBF7);
+    internal static readonly LazySchema _LocalSpaceControlPointOffset = new(0x5C575E1B1656DBF7);
 
     public ref int LocalSpaceControlPoint
     {
@@ -119,7 +119,7 @@ internal partial class C_OP_ChladniWaveImpl : CParticleFunctionOperatorImpl, C_O
             return ref _Handle.AsRef<int>(_LocalSpaceControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _B3DOffset = new(0x5C575E1B24E1BE32);
+    internal static readonly LazySchema _B3DOffset = new(0x5C575E1B24E1BE32);
 
     public ref bool B3D
     {

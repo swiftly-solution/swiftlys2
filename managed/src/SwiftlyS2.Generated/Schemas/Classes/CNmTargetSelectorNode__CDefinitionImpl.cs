@@ -17,7 +17,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
 {
     public CNmTargetSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionNodeIndicesOffset = new(0xFEF535E9DA97B15D);
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0xFEF535E9DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return instance;
         }
     }
-    private static readonly LazySchema _OrientationScoreWeightOffset = new(0xFEF535E984AD2F6B);
+    internal static readonly LazySchema _OrientationScoreWeightOffset = new(0xFEF535E984AD2F6B);
 
     public ref float OrientationScoreWeight
     {
@@ -38,7 +38,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return ref _Handle.AsRef<float>(_OrientationScoreWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionScoreWeightOffset = new(0xFEF535E9DD432F1E);
+    internal static readonly LazySchema _PositionScoreWeightOffset = new(0xFEF535E9DD432F1E);
 
     public ref float PositionScoreWeight
     {
@@ -47,7 +47,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return ref _Handle.AsRef<float>(_PositionScoreWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ParameterNodeIdxOffset = new(0xFEF535E966C6F2AB);
+    internal static readonly LazySchema _ParameterNodeIdxOffset = new(0xFEF535E966C6F2AB);
 
     public ref short ParameterNodeIdx
     {
@@ -56,7 +56,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xFEF535E9507C679C);
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xFEF535E9507C679C);
 
     public ref bool IgnoreInvalidOptions
     {
@@ -65,7 +65,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xFEF535E9B81D53F2);
+    internal static readonly LazySchema _IsWorldSpaceTargetOffset = new(0xFEF535E9B81D53F2);
 
     public ref bool IsWorldSpaceTarget
     {
@@ -74,7 +74,7 @@ internal partial class CNmTargetSelectorNode__CDefinitionImpl : CNmClipReference
             return ref _Handle.AsRef<bool>(_IsWorldSpaceTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignmentBoneIDOffset = new(0xFEF535E9491318B5);
+    internal static readonly LazySchema _AlignmentBoneIDOffset = new(0xFEF535E9491318B5);
 
     public ref CGlobalSymbol AlignmentBoneID
     {

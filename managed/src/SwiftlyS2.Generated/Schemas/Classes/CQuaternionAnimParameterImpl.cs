@@ -17,7 +17,7 @@ internal partial class CQuaternionAnimParameterImpl : CConcreteAnimParameterImpl
 {
     public CQuaternionAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0xFAFCCCCABBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xFAFCCCCABBE0341F);
 
     public ref Quaternion DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CQuaternionAnimParameterImpl : CConcreteAnimParameterImpl
             return ref _Handle.AsRef<Quaternion>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolateOffset = new(0xFAFCCCCAF6607650);
+    internal static readonly LazySchema _InterpolateOffset = new(0xFAFCCCCAF6607650);
 
     public ref bool Interpolate
     {

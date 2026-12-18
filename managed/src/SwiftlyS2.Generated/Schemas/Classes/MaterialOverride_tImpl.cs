@@ -17,7 +17,7 @@ internal partial class MaterialOverride_tImpl : BaseSceneObjectOverride_tImpl, M
 {
     public MaterialOverride_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SubSceneObjectOffset = new(0xFB7BFECB55C3CCBC);
+    internal static readonly LazySchema _SubSceneObjectOffset = new(0xFB7BFECB55C3CCBC);
 
     public ref uint SubSceneObject
     {
@@ -26,7 +26,7 @@ internal partial class MaterialOverride_tImpl : BaseSceneObjectOverride_tImpl, M
             return ref _Handle.AsRef<uint>(_SubSceneObjectOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawCallIndexOffset = new(0xFB7BFECBFA5614D5);
+    internal static readonly LazySchema _DrawCallIndexOffset = new(0xFB7BFECBFA5614D5);
 
     public ref uint DrawCallIndex
     {
@@ -35,7 +35,7 @@ internal partial class MaterialOverride_tImpl : BaseSceneObjectOverride_tImpl, M
             return ref _Handle.AsRef<uint>(_DrawCallIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0xFB7BFECB972B1076);
+    internal static readonly LazySchema _MaterialOffset = new(0xFB7BFECB972B1076);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
@@ -44,7 +44,7 @@ internal partial class MaterialOverride_tImpl : BaseSceneObjectOverride_tImpl, M
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearTintColorOffset = new(0xFB7BFECB6901D28C);
+    internal static readonly LazySchema _LinearTintColorOffset = new(0xFB7BFECB6901D28C);
 
     public ref Vector LinearTintColor
     {

@@ -17,7 +17,7 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
 {
     public CFogVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FogNameOffset = new(0x670FE9BC72E45F7C);
+    internal static readonly LazySchema _FogNameOffset = new(0x670FE9BC72E45F7C);
 
     public string FogName
     {
@@ -30,7 +30,7 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
             Schema.SetString(_Handle, _FogNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PostProcessNameOffset = new(0x670FE9BCAA94630F);
+    internal static readonly LazySchema _PostProcessNameOffset = new(0x670FE9BCAA94630F);
 
     public string PostProcessName
     {
@@ -43,7 +43,7 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
             Schema.SetString(_Handle, _PostProcessNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColorCorrectionNameOffset = new(0x670FE9BC0E26708B);
+    internal static readonly LazySchema _ColorCorrectionNameOffset = new(0x670FE9BC0E26708B);
 
     public string ColorCorrectionName
     {
@@ -56,7 +56,7 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
             Schema.SetString(_Handle, _ColorCorrectionNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x670FE9BC3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x670FE9BC3A7C5965);
 
     public ref bool Disabled
     {
@@ -65,7 +65,7 @@ internal partial class CFogVolumeImpl : CServerOnlyModelEntityImpl, CFogVolume
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _InFogVolumesListOffset = new(0x670FE9BC8D7209DD);
+    internal static readonly LazySchema _InFogVolumesListOffset = new(0x670FE9BC8D7209DD);
 
     public ref bool InFogVolumesList
     {

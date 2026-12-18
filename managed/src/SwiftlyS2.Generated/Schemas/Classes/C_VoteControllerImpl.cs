@@ -17,7 +17,7 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
 {
     public C_VoteControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActiveIssueIndexOffset = new(0x8F3361A3D557A463);
+    internal static readonly LazySchema _ActiveIssueIndexOffset = new(0x8F3361A3D557A463);
 
     public ref int ActiveIssueIndex
     {
@@ -26,7 +26,7 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
             return ref _Handle.AsRef<int>(_ActiveIssueIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyTeamToVoteOffset = new(0x8F3361A3C957B8C6);
+    internal static readonly LazySchema _OnlyTeamToVoteOffset = new(0x8F3361A3C957B8C6);
 
     public ref int OnlyTeamToVote
     {
@@ -35,19 +35,19 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
             return ref _Handle.AsRef<int>(_OnlyTeamToVoteOffset.Value);
         }
     }
-    private static readonly LazySchema _VoteOptionCountOffset = new(0x8F3361A314DBD0DF);
+    internal static readonly LazySchema _VoteOptionCountOffset = new(0x8F3361A314DBD0DF);
     private SchemaFixedArray<int>? _VoteOptionCountInstance;
 
     public ISchemaFixedArray<int> VoteOptionCount
     {
         get
         {
-            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 0x8F3361A314DBD0DF, 5, 4, 4);
+            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 5, 4, 4);
             instance.DangerousSetHandle(_Handle + _VoteOptionCountOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PotentialVotesOffset = new(0x8F3361A30198673E);
+    internal static readonly LazySchema _PotentialVotesOffset = new(0x8F3361A30198673E);
 
     public ref int PotentialVotes
     {
@@ -56,7 +56,7 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
             return ref _Handle.AsRef<int>(_PotentialVotesOffset.Value);
         }
     }
-    private static readonly LazySchema _VotesDirtyOffset = new(0x8F3361A38498534A);
+    internal static readonly LazySchema _VotesDirtyOffset = new(0x8F3361A38498534A);
 
     public ref bool VotesDirty
     {
@@ -65,7 +65,7 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
             return ref _Handle.AsRef<bool>(_VotesDirtyOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeDirtyOffset = new(0x8F3361A30E9F6E53);
+    internal static readonly LazySchema _TypeDirtyOffset = new(0x8F3361A30E9F6E53);
 
     public ref bool TypeDirty
     {
@@ -74,7 +74,7 @@ internal partial class C_VoteControllerImpl : C_BaseEntityImpl, C_VoteController
             return ref _Handle.AsRef<bool>(_TypeDirtyOffset.Value);
         }
     }
-    private static readonly LazySchema _IsYesNoVoteOffset = new(0x8F3361A39A553B97);
+    internal static readonly LazySchema _IsYesNoVoteOffset = new(0x8F3361A39A553B97);
 
     public ref bool IsYesNoVote
     {

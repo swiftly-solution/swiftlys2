@@ -17,7 +17,7 @@ internal partial class PathCostImpl : CNavPathCostImpl, PathCost
 {
     public PathCostImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DangerFactorOffset = new(0x650FBFE7D27E8989);
+    internal static readonly LazySchema _DangerFactorOffset = new(0x650FBFE7D27E8989);
 
     public ref float DangerFactor
     {
@@ -26,7 +26,7 @@ internal partial class PathCostImpl : CNavPathCostImpl, PathCost
             return ref _Handle.AsRef<float>(_DangerFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0x650FBFE70A1F5F4D);
+    internal static readonly LazySchema _DamagingAreasPenaltyCostOffset = new(0x650FBFE70A1F5F4D);
 
     public ref float DamagingAreasPenaltyCost
     {
@@ -35,7 +35,7 @@ internal partial class PathCostImpl : CNavPathCostImpl, PathCost
             return ref _Handle.AsRef<float>(_DamagingAreasPenaltyCostOffset.Value);
         }
     }
-    private static readonly LazySchema _AgentMaxClimbOffset = new(0x650FBFE7F9ADF8A3);
+    internal static readonly LazySchema _AgentMaxClimbOffset = new(0x650FBFE7F9ADF8A3);
 
     public ref float AgentMaxClimb
     {

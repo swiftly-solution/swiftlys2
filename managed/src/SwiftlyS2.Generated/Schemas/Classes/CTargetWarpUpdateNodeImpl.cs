@@ -17,7 +17,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
 {
     public CTargetWarpUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AngleModeOffset = new(0xF411CC8D21DC8BC);
+    internal static readonly LazySchema _AngleModeOffset = new(0xF411CC8D21DC8BC);
 
     public ref TargetWarpAngleMode_t AngleMode
     {
@@ -26,7 +26,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<TargetWarpAngleMode_t>(_AngleModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetPositionParameterOffset = new(0xF411CC8A44B9050);
+    internal static readonly LazySchema _TargetPositionParameterOffset = new(0xF411CC8A44B9050);
     private CAnimParamHandleImpl? _TargetPositionParameterInstance;
 
     public CAnimParamHandle TargetPositionParameter
@@ -38,7 +38,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return instance;
         }
     }
-    private static readonly LazySchema _TargetUpVectorParameterOffset = new(0xF411CC85C2D7DCB);
+    internal static readonly LazySchema _TargetUpVectorParameterOffset = new(0xF411CC85C2D7DCB);
     private CAnimParamHandleImpl? _TargetUpVectorParameterInstance;
 
     public CAnimParamHandle TargetUpVectorParameter
@@ -50,7 +50,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return instance;
         }
     }
-    private static readonly LazySchema _TargetFacePositionParameterOffset = new(0xF411CC81102D56F);
+    internal static readonly LazySchema _TargetFacePositionParameterOffset = new(0xF411CC81102D56F);
     private CAnimParamHandleImpl? _TargetFacePositionParameterInstance;
 
     public CAnimParamHandle TargetFacePositionParameter
@@ -62,7 +62,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return instance;
         }
     }
-    private static readonly LazySchema _MoveHeadingParameterOffset = new(0xF411CC83A7267CF);
+    internal static readonly LazySchema _MoveHeadingParameterOffset = new(0xF411CC83A7267CF);
     private CAnimParamHandleImpl? _MoveHeadingParameterInstance;
 
     public CAnimParamHandle MoveHeadingParameter
@@ -74,7 +74,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return instance;
         }
     }
-    private static readonly LazySchema _DesiredMoveHeadingParameterOffset = new(0xF411CC8C6298DFB);
+    internal static readonly LazySchema _DesiredMoveHeadingParameterOffset = new(0xF411CC8C6298DFB);
     private CAnimParamHandleImpl? _DesiredMoveHeadingParameterInstance;
 
     public CAnimParamHandle DesiredMoveHeadingParameter
@@ -86,7 +86,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return instance;
         }
     }
-    private static readonly LazySchema _CorrectionMethodOffset = new(0xF411CC81E19BA51);
+    internal static readonly LazySchema _CorrectionMethodOffset = new(0xF411CC81E19BA51);
 
     public ref TargetWarpCorrectionMethod CorrectionMethod
     {
@@ -95,7 +95,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<TargetWarpCorrectionMethod>(_CorrectionMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetWarpTimingMethodOffset = new(0xF411CC8EC684360);
+    internal static readonly LazySchema _TargetWarpTimingMethodOffset = new(0xF411CC8EC684360);
 
     public ref TargetWarpTimingMethod TargetWarpTimingMethod
     {
@@ -104,7 +104,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<TargetWarpTimingMethod>(_TargetWarpTimingMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0xF411CC8504B4258);
+    internal static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0xF411CC8504B4258);
 
     public ref bool TargetFacePositionIsWorldSpace
     {
@@ -113,7 +113,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0xF411CC8ABCF9ECD);
+    internal static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0xF411CC8ABCF9ECD);
 
     public ref bool TargetPositionIsWorldSpace
     {
@@ -122,7 +122,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyWarpWhenTagIsFoundOffset = new(0xF411CC84B577309);
+    internal static readonly LazySchema _OnlyWarpWhenTagIsFoundOffset = new(0xF411CC84B577309);
 
     public ref bool OnlyWarpWhenTagIsFound
     {
@@ -131,7 +131,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<bool>(_OnlyWarpWhenTagIsFoundOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpOrientationDuringTranslationOffset = new(0xF411CC85672A125);
+    internal static readonly LazySchema _WarpOrientationDuringTranslationOffset = new(0xF411CC85672A125);
 
     public ref bool WarpOrientationDuringTranslation
     {
@@ -140,7 +140,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<bool>(_WarpOrientationDuringTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpAroundCenterOffset = new(0xF411CC8B19C474F);
+    internal static readonly LazySchema _WarpAroundCenterOffset = new(0xF411CC8B19C474F);
 
     public ref bool WarpAroundCenter
     {
@@ -149,7 +149,7 @@ internal partial class CTargetWarpUpdateNodeImpl : CUnaryUpdateNodeImpl, CTarget
             return ref _Handle.AsRef<bool>(_WarpAroundCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleOffset = new(0xF411CC8A4B3D8AE);
+    internal static readonly LazySchema _MaxAngleOffset = new(0xF411CC8A4B3D8AE);
 
     public ref float MaxAngle
     {

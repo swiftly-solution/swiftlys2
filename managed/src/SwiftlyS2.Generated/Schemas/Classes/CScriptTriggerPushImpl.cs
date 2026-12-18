@@ -17,7 +17,7 @@ internal partial class CScriptTriggerPushImpl : CTriggerPushImpl, CScriptTrigger
 {
     public CScriptTriggerPushImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExtentOffset = new(0x22B0DC1B7AB1ED15);
+    internal static readonly LazySchema _ExtentOffset = new(0x22B0DC1B7AB1ED15);
 
     public ref Vector Extent
     {

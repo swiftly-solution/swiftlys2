@@ -17,7 +17,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
 {
     public CSceneEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneFileOffset = new(0x1099B7011ED89EC5);
+    internal static readonly LazySchema _SceneFileOffset = new(0x1099B7011ED89EC5);
 
     public string SceneFile
     {
@@ -30,7 +30,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _SceneFileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Target1Offset = new(0x1099B701FC55D183);
+    internal static readonly LazySchema _Target1Offset = new(0x1099B701FC55D183);
 
     public string Target1
     {
@@ -43,7 +43,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target2Offset = new(0x1099B701FD55D316);
+    internal static readonly LazySchema _Target2Offset = new(0x1099B701FD55D316);
 
     public string Target2
     {
@@ -56,7 +56,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target3Offset = new(0x1099B701FE55D4A9);
+    internal static readonly LazySchema _Target3Offset = new(0x1099B701FE55D4A9);
 
     public string Target3
     {
@@ -69,7 +69,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target3Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target4Offset = new(0x1099B701FF55D63C);
+    internal static readonly LazySchema _Target4Offset = new(0x1099B701FF55D63C);
 
     public string Target4
     {
@@ -82,7 +82,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target4Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target5Offset = new(0x1099B7010055D7CF);
+    internal static readonly LazySchema _Target5Offset = new(0x1099B7010055D7CF);
 
     public string Target5
     {
@@ -95,7 +95,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target5Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target6Offset = new(0x1099B7010155D962);
+    internal static readonly LazySchema _Target6Offset = new(0x1099B7010155D962);
 
     public string Target6
     {
@@ -108,7 +108,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target6Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target7Offset = new(0x1099B7010255DAF5);
+    internal static readonly LazySchema _Target7Offset = new(0x1099B7010255DAF5);
 
     public string Target7
     {
@@ -121,7 +121,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target7Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target8Offset = new(0x1099B7010355DC88);
+    internal static readonly LazySchema _Target8Offset = new(0x1099B7010355DC88);
 
     public string Target8
     {
@@ -134,7 +134,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _Target8Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Target11Offset = new(0x1099B701C951F3B1);
+    internal static readonly LazySchema _Target11Offset = new(0x1099B701C951F3B1);
 
     public ref CHandle<CBaseEntity> Target11
     {
@@ -143,7 +143,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target11Offset.Value);
         }
     }
-    private static readonly LazySchema _Target22Offset = new(0x1099B701C651EEF8);
+    internal static readonly LazySchema _Target22Offset = new(0x1099B701C651EEF8);
 
     public ref CHandle<CBaseEntity> Target22
     {
@@ -152,7 +152,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target22Offset.Value);
         }
     }
-    private static readonly LazySchema _Target33Offset = new(0x1099B701C751F08B);
+    internal static readonly LazySchema _Target33Offset = new(0x1099B701C751F08B);
 
     public ref CHandle<CBaseEntity> Target33
     {
@@ -161,7 +161,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target33Offset.Value);
         }
     }
-    private static readonly LazySchema _Target44Offset = new(0x1099B701CC51F86A);
+    internal static readonly LazySchema _Target44Offset = new(0x1099B701CC51F86A);
 
     public ref CHandle<CBaseEntity> Target44
     {
@@ -170,7 +170,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target44Offset.Value);
         }
     }
-    private static readonly LazySchema _Target55Offset = new(0x1099B701CD51F9FD);
+    internal static readonly LazySchema _Target55Offset = new(0x1099B701CD51F9FD);
 
     public ref CHandle<CBaseEntity> Target55
     {
@@ -179,7 +179,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target55Offset.Value);
         }
     }
-    private static readonly LazySchema _Target66Offset = new(0x1099B701CA51F544);
+    internal static readonly LazySchema _Target66Offset = new(0x1099B701CA51F544);
 
     public ref CHandle<CBaseEntity> Target66
     {
@@ -188,7 +188,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target66Offset.Value);
         }
     }
-    private static readonly LazySchema _Target77Offset = new(0x1099B701CB51F6D7);
+    internal static readonly LazySchema _Target77Offset = new(0x1099B701CB51F6D7);
 
     public ref CHandle<CBaseEntity> Target77
     {
@@ -197,7 +197,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target77Offset.Value);
         }
     }
-    private static readonly LazySchema _Target88Offset = new(0x1099B701C051E586);
+    internal static readonly LazySchema _Target88Offset = new(0x1099B701C051E586);
 
     public ref CHandle<CBaseEntity> Target88
     {
@@ -206,7 +206,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Target88Offset.Value);
         }
     }
-    private static readonly LazySchema _LocatorOriginOffset = new(0x1099B701E21FB6CD);
+    internal static readonly LazySchema _LocatorOriginOffset = new(0x1099B701E21FB6CD);
 
     public ref CHandle<CBaseEntity> LocatorOrigin
     {
@@ -215,7 +215,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LocatorOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetAttachmentOffset = new(0x1099B701FCD6246E);
+    internal static readonly LazySchema _TargetAttachmentOffset = new(0x1099B701FCD6246E);
 
     public string TargetAttachment
     {
@@ -228,7 +228,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _TargetAttachmentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsPlayingBackOffset = new(0x1099B70133D9EB62);
+    internal static readonly LazySchema _IsPlayingBackOffset = new(0x1099B70133D9EB62);
 
     public ref bool IsPlayingBack
     {
@@ -237,7 +237,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_IsPlayingBackOffset.Value);
         }
     }
-    private static readonly LazySchema _PausedOffset = new(0x1099B7016E4C592B);
+    internal static readonly LazySchema _PausedOffset = new(0x1099B7016E4C592B);
 
     public ref bool Paused
     {
@@ -246,7 +246,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_PausedOffset.Value);
         }
     }
-    private static readonly LazySchema _MultiplayerOffset = new(0x1099B70140E33A8B);
+    internal static readonly LazySchema _MultiplayerOffset = new(0x1099B70140E33A8B);
 
     public ref bool Multiplayer
     {
@@ -255,7 +255,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_MultiplayerOffset.Value);
         }
     }
-    private static readonly LazySchema _AutogeneratedOffset = new(0x1099B701CD800D57);
+    internal static readonly LazySchema _AutogeneratedOffset = new(0x1099B701CD800D57);
 
     public ref bool Autogenerated
     {
@@ -264,7 +264,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_AutogeneratedOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceClientTimeOffset = new(0x1099B7010AE43350);
+    internal static readonly LazySchema _ForceClientTimeOffset = new(0x1099B7010AE43350);
 
     public ref float ForceClientTime
     {
@@ -273,7 +273,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_ForceClientTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentTimeOffset = new(0x1099B701C4610999);
+    internal static readonly LazySchema _CurrentTimeOffset = new(0x1099B701C4610999);
 
     public ref float CurrentTime
     {
@@ -282,7 +282,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_CurrentTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameTimeOffset = new(0x1099B701659DF875);
+    internal static readonly LazySchema _FrameTimeOffset = new(0x1099B701659DF875);
 
     public ref float FrameTime
     {
@@ -291,7 +291,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_FrameTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CancelAtNextInterruptOffset = new(0x1099B70136826B5E);
+    internal static readonly LazySchema _CancelAtNextInterruptOffset = new(0x1099B70136826B5E);
 
     public ref bool CancelAtNextInterrupt
     {
@@ -300,7 +300,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_CancelAtNextInterruptOffset.Value);
         }
     }
-    private static readonly LazySchema _RemoveOnCompletionOffset = new(0x1099B70106E2CBD6);
+    internal static readonly LazySchema _RemoveOnCompletionOffset = new(0x1099B70106E2CBD6);
 
     public ref bool RemoveOnCompletion
     {
@@ -309,7 +309,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_RemoveOnCompletionOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchOffset = new(0x1099B701C2997925);
+    internal static readonly LazySchema _PitchOffset = new(0x1099B701C2997925);
 
     public ref float Pitch
     {
@@ -318,7 +318,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_PitchOffset.Value);
         }
     }
-    private static readonly LazySchema _AutomatedOffset = new(0x1099B7012F7E23ED);
+    internal static readonly LazySchema _AutomatedOffset = new(0x1099B7012F7E23ED);
 
     public ref bool Automated
     {
@@ -327,7 +327,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_AutomatedOffset.Value);
         }
     }
-    private static readonly LazySchema _AutomatedActionOffset = new(0x1099B701249A46FB);
+    internal static readonly LazySchema _AutomatedActionOffset = new(0x1099B701249A46FB);
 
     public ref int AutomatedAction
     {
@@ -336,7 +336,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<int>(_AutomatedActionOffset.Value);
         }
     }
-    private static readonly LazySchema _AutomationDelayOffset = new(0x1099B701DBCC1E77);
+    internal static readonly LazySchema _AutomationDelayOffset = new(0x1099B701DBCC1E77);
 
     public ref float AutomationDelay
     {
@@ -345,7 +345,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_AutomationDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _AutomationTimeOffset = new(0x1099B70111D56B91);
+    internal static readonly LazySchema _AutomationTimeOffset = new(0x1099B70111D56B91);
 
     public ref float AutomationTime
     {
@@ -354,7 +354,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<float>(_AutomationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeechPriorityOffset = new(0x1099B701A055E60B);
+    internal static readonly LazySchema _SpeechPriorityOffset = new(0x1099B701A055E60B);
 
     public ref int SpeechPriority
     {
@@ -363,7 +363,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<int>(_SpeechPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _PausedViaInputOffset = new(0x1099B70194DAAEC7);
+    internal static readonly LazySchema _PausedViaInputOffset = new(0x1099B70194DAAEC7);
 
     public ref bool PausedViaInput
     {
@@ -372,7 +372,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_PausedViaInputOffset.Value);
         }
     }
-    private static readonly LazySchema _PauseAtNextInterruptOffset = new(0x1099B7017110D1BC);
+    internal static readonly LazySchema _PauseAtNextInterruptOffset = new(0x1099B7017110D1BC);
 
     public ref bool PauseAtNextInterrupt
     {
@@ -381,7 +381,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_PauseAtNextInterruptOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitingForActorOffset = new(0x1099B701A8A67CC4);
+    internal static readonly LazySchema _WaitingForActorOffset = new(0x1099B701A8A67CC4);
 
     public ref bool WaitingForActor
     {
@@ -390,7 +390,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_WaitingForActorOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitingForInterruptOffset = new(0x1099B7015FF93F72);
+    internal static readonly LazySchema _WaitingForInterruptOffset = new(0x1099B7015FF93F72);
 
     public ref bool WaitingForInterrupt
     {
@@ -399,7 +399,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_WaitingForInterruptOffset.Value);
         }
     }
-    private static readonly LazySchema _InterruptedActorsScenesOffset = new(0x1099B7016CE93DF2);
+    internal static readonly LazySchema _InterruptedActorsScenesOffset = new(0x1099B7016CE93DF2);
 
     public ref bool InterruptedActorsScenes
     {
@@ -408,7 +408,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_InterruptedActorsScenesOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakOnNonIdleOffset = new(0x1099B7012DF0ACFA);
+    internal static readonly LazySchema _BreakOnNonIdleOffset = new(0x1099B7012DF0ACFA);
 
     public ref bool BreakOnNonIdle
     {
@@ -417,7 +417,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_BreakOnNonIdleOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneFinishedOffset = new(0x1099B701B78EE50D);
+    internal static readonly LazySchema _SceneFinishedOffset = new(0x1099B701B78EE50D);
 
     public ref bool SceneFinished
     {
@@ -426,7 +426,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_SceneFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _ActorListOffset = new(0x1099B701ABF34ACC);
+    internal static readonly LazySchema _ActorListOffset = new(0x1099B701ABF34ACC);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> ActorList
     {
@@ -435,7 +435,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_ActorListOffset.Value);
         }
     }
-    private static readonly LazySchema _RemoveActorListOffset = new(0x1099B701C08C1458);
+    internal static readonly LazySchema _RemoveActorListOffset = new(0x1099B701C08C1458);
 
     public ref CUtlVector<CHandle<CBaseEntity>> RemoveActorList
     {
@@ -444,7 +444,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_RemoveActorListOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneStringIndexOffset = new(0x1099B7014B743F7E);
+    internal static readonly LazySchema _SceneStringIndexOffset = new(0x1099B7014B743F7E);
 
     public ref ushort SceneStringIndex
     {
@@ -453,7 +453,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<ushort>(_SceneStringIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartOffset = new(0x1099B701C3FE848C);
+    internal static readonly LazySchema _OnStartOffset = new(0x1099B701C3FE848C);
 
     public ref CEntityIOOutput OnStart
     {
@@ -462,7 +462,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCompletionOffset = new(0x1099B7010EADA43E);
+    internal static readonly LazySchema _OnCompletionOffset = new(0x1099B7010EADA43E);
 
     public ref CEntityIOOutput OnCompletion
     {
@@ -471,7 +471,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCompletionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnCanceledOffset = new(0x1099B701F02162DB);
+    internal static readonly LazySchema _OnCanceledOffset = new(0x1099B701F02162DB);
 
     public ref CEntityIOOutput OnCanceled
     {
@@ -480,7 +480,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCanceledOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPausedOffset = new(0x1099B70191D78012);
+    internal static readonly LazySchema _OnPausedOffset = new(0x1099B70191D78012);
 
     public ref CEntityIOOutput OnPaused
     {
@@ -489,7 +489,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPausedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnResumedOffset = new(0x1099B701CCA87325);
+    internal static readonly LazySchema _OnResumedOffset = new(0x1099B701CCA87325);
 
     public ref CEntityIOOutput OnResumed
     {
@@ -498,7 +498,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnResumedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPulseRequirementOffset = new(0x1099B701EED8E744);
+    internal static readonly LazySchema _OnPulseRequirementOffset = new(0x1099B701EED8E744);
 
     public ref CEntityIOOutput OnPulseRequirement
     {
@@ -507,7 +507,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPulseRequirementOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetNameMapOffset = new(0x1099B7010F72DC1B);
+    internal static readonly LazySchema _TargetNameMapOffset = new(0x1099B7010F72DC1B);
     private SchemaUntypedField? _TargetNameMapInstance;
 
     public SchemaUntypedField TargetNameMap
@@ -519,7 +519,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return instance;
         }
     }
-    private static readonly LazySchema _AnchorNameMapOffset = new(0x1099B701F5CA99AF);
+    internal static readonly LazySchema _AnchorNameMapOffset = new(0x1099B701F5CA99AF);
     private SchemaUntypedField? _AnchorNameMapInstance;
 
     public SchemaUntypedField AnchorNameMap
@@ -531,7 +531,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ActorGraphMapOffset = new(0x1099B70104B03F1C);
+    internal static readonly LazySchema _ActorGraphMapOffset = new(0x1099B70104B03F1C);
     private SchemaUntypedField? _ActorGraphMapInstance;
 
     public SchemaUntypedField ActorGraphMap
@@ -543,7 +543,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ActorClipMapOffset = new(0x1099B70133E4DF12);
+    internal static readonly LazySchema _ActorClipMapOffset = new(0x1099B70133E4DF12);
     private SchemaUntypedField? _ActorClipMapInstance;
 
     public SchemaUntypedField ActorClipMap
@@ -555,7 +555,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return instance;
         }
     }
-    private static readonly LazySchema _ActorMapOffset = new(0x1099B701EAB593C4);
+    internal static readonly LazySchema _ActorMapOffset = new(0x1099B701EAB593C4);
 
     public ref CUtlVector<ActorMapping_t> ActorMap
     {
@@ -564,7 +564,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CUtlVector<ActorMapping_t>>(_ActorMapOffset.Value);
         }
     }
-    private static readonly LazySchema _InterruptSceneOffset = new(0x1099B7019B121B62);
+    internal static readonly LazySchema _InterruptSceneOffset = new(0x1099B7019B121B62);
 
     public ref CHandle<CSceneEntity> InterruptScene
     {
@@ -573,7 +573,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CSceneEntity>>(_InterruptSceneOffset.Value);
         }
     }
-    private static readonly LazySchema _InterruptCountOffset = new(0x1099B70114AAD933);
+    internal static readonly LazySchema _InterruptCountOffset = new(0x1099B70114AAD933);
 
     public ref int InterruptCount
     {
@@ -582,7 +582,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<int>(_InterruptCountOffset.Value);
         }
     }
-    private static readonly LazySchema _ResponseConceptOffset = new(0x1099B701285877E6);
+    internal static readonly LazySchema _ResponseConceptOffset = new(0x1099B701285877E6);
 
     public string ResponseConcept
     {
@@ -595,7 +595,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetCUtlString(_Handle, _ResponseConceptOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResponseCriteriaOffset = new(0x1099B701D6297C7F);
+    internal static readonly LazySchema _ResponseCriteriaOffset = new(0x1099B701D6297C7F);
 
     public string ResponseCriteria
     {
@@ -608,7 +608,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetCUtlString(_Handle, _ResponseCriteriaOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SceneMissingOffset = new(0x1099B7018E7EBF31);
+    internal static readonly LazySchema _SceneMissingOffset = new(0x1099B7018E7EBF31);
 
     public ref bool SceneMissing
     {
@@ -617,7 +617,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_SceneMissingOffset.Value);
         }
     }
-    private static readonly LazySchema _InterruptedOffset = new(0x1099B701ECF7A431);
+    internal static readonly LazySchema _InterruptedOffset = new(0x1099B701ECF7A431);
 
     public ref bool Interrupted
     {
@@ -626,7 +626,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_InterruptedOffset.Value);
         }
     }
-    private static readonly LazySchema _CompletedEarlyOffset = new(0x1099B701DDF4B191);
+    internal static readonly LazySchema _CompletedEarlyOffset = new(0x1099B701DDF4B191);
 
     public ref bool CompletedEarly
     {
@@ -635,7 +635,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_CompletedEarlyOffset.Value);
         }
     }
-    private static readonly LazySchema _InterruptSceneFinishedOffset = new(0x1099B701FA6A4266);
+    internal static readonly LazySchema _InterruptSceneFinishedOffset = new(0x1099B701FA6A4266);
 
     public ref bool InterruptSceneFinished
     {
@@ -644,7 +644,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_InterruptSceneFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _RestoringOffset = new(0x1099B70103F03702);
+    internal static readonly LazySchema _RestoringOffset = new(0x1099B70103F03702);
 
     public ref bool Restoring
     {
@@ -653,7 +653,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<bool>(_RestoringOffset.Value);
         }
     }
-    private static readonly LazySchema _NotifySceneCompletionOffset = new(0x1099B70111F17358);
+    internal static readonly LazySchema _NotifySceneCompletionOffset = new(0x1099B70111F17358);
 
     public ref CUtlVector<CHandle<CSceneEntity>> NotifySceneCompletion
     {
@@ -662,7 +662,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CUtlVector<CHandle<CSceneEntity>>>(_NotifySceneCompletionOffset.Value);
         }
     }
-    private static readonly LazySchema _ListManagersOffset = new(0x1099B701AD7882DF);
+    internal static readonly LazySchema _ListManagersOffset = new(0x1099B701AD7882DF);
 
     public ref CUtlVector<CHandle<CSceneListManager>> ListManagers
     {
@@ -671,7 +671,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CUtlVector<CHandle<CSceneListManager>>>(_ListManagersOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundNameOffset = new(0x1099B701B17EB157);
+    internal static readonly LazySchema _SoundNameOffset = new(0x1099B701B17EB157);
 
     public string SoundName
     {
@@ -684,7 +684,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _SoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x1099B701A55BC593);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x1099B701A55BC593);
 
     public string SequenceName
     {
@@ -697,7 +697,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             Schema.SetString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActorOffset = new(0x1099B701C0FFC404);
+    internal static readonly LazySchema _ActorOffset = new(0x1099B701C0FFC404);
 
     public ref CHandle<CBaseModelEntity> Actor
     {
@@ -706,7 +706,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseModelEntity>>(_ActorOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivatorOffset = new(0x1099B701AB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0x1099B701AB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
@@ -715,7 +715,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _BusyActorOffset = new(0x1099B70124F0E411);
+    internal static readonly LazySchema _BusyActorOffset = new(0x1099B70124F0E411);
 
     public ref int BusyActor
     {
@@ -724,7 +724,7 @@ internal partial class CSceneEntityImpl : CPointEntityImpl, CSceneEntity
             return ref _Handle.AsRef<int>(_BusyActorOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerDeathBehaviorOffset = new(0x1099B701C6ECC93B);
+    internal static readonly LazySchema _PlayerDeathBehaviorOffset = new(0x1099B701C6ECC93B);
 
     public ref SceneOnPlayerDeath_t PlayerDeathBehavior
     {

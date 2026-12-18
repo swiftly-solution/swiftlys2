@@ -17,7 +17,7 @@ internal partial class EventClientOutput_tImpl : SchemaClass, EventClientOutput_
 {
     public EventClientOutput_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0xDC610E16F928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0xDC610E16F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientOutput_tImpl : SchemaClass, EventClientOutput_
             return instance;
         }
     }
-    private static readonly LazySchema _RenderTimeOffset = new(0xDC610E163C2AE65A);
+    internal static readonly LazySchema _RenderTimeOffset = new(0xDC610E163C2AE65A);
 
     public ref float RenderTime
     {
@@ -38,7 +38,7 @@ internal partial class EventClientOutput_tImpl : SchemaClass, EventClientOutput_
             return ref _Handle.AsRef<float>(_RenderTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0xDC610E161168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0xDC610E161168EC02);
 
     public ref float RealTime
     {
@@ -47,7 +47,7 @@ internal partial class EventClientOutput_tImpl : SchemaClass, EventClientOutput_
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0xDC610E16735692FF);
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0xDC610E16735692FF);
 
     public ref float RenderFrameTimeUnbounded
     {
@@ -56,7 +56,7 @@ internal partial class EventClientOutput_tImpl : SchemaClass, EventClientOutput_
             return ref _Handle.AsRef<float>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderOnlyOffset = new(0xDC610E16E274559F);
+    internal static readonly LazySchema _RenderOnlyOffset = new(0xDC610E16E274559F);
 
     public ref bool RenderOnly
     {

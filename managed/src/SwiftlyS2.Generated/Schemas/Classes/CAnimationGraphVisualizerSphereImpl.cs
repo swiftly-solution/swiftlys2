@@ -17,7 +17,7 @@ internal partial class CAnimationGraphVisualizerSphereImpl : CAnimationGraphVisu
 {
     public CAnimationGraphVisualizerSphereImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WsPositionOffset = new(0x85D725BDCA77AB88);
+    internal static readonly LazySchema _WsPositionOffset = new(0x85D725BDCA77AB88);
 
     public ref Vector WsPosition
     {
@@ -26,7 +26,7 @@ internal partial class CAnimationGraphVisualizerSphereImpl : CAnimationGraphVisu
             return ref _Handle.AsRef<Vector>(_WsPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x85D725BD5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x85D725BD5ACFC08D);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CAnimationGraphVisualizerSphereImpl : CAnimationGraphVisu
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x85D725BDD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x85D725BDD7D017D8);
 
     public ref Color Color
     {

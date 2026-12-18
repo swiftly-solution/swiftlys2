@@ -17,7 +17,7 @@ internal partial class CNmCurrentSyncEventNode__CDefinitionImpl : CNmFloatValueN
 {
     public CNmCurrentSyncEventNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x1F6A7BCB63F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x1F6A7BCB63F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmCurrentSyncEventNode__CDefinitionImpl : CNmFloatValueN
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoTypeOffset = new(0x1F6A7BCBCE6BA20D);
+    internal static readonly LazySchema _InfoTypeOffset = new(0x1F6A7BCBCE6BA20D);
 
     public ref CNmCurrentSyncEventNode__InfoType_t InfoType
     {

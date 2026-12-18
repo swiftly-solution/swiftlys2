@@ -17,7 +17,7 @@ internal partial class LookAtBone_tImpl : SchemaClass, LookAtBone_t
 {
     public LookAtBone_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IndexOffset = new(0x25E8B58A491963CB);
+    internal static readonly LazySchema _IndexOffset = new(0x25E8B58A491963CB);
 
     public ref int Index
     {
@@ -26,7 +26,7 @@ internal partial class LookAtBone_tImpl : SchemaClass, LookAtBone_t
             return ref _Handle.AsRef<int>(_IndexOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x25E8B58A07D0CD59);
+    internal static readonly LazySchema _WeightOffset = new(0x25E8B58A07D0CD59);
 
     public ref float Weight
     {

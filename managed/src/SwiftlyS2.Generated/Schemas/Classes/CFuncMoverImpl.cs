@@ -17,7 +17,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
 {
     public CFuncMoverImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathNameOffset = new(0x320E8B6981A419FD);
+    internal static readonly LazySchema _PathNameOffset = new(0x320E8B6981A419FD);
 
     public string PathName
     {
@@ -30,7 +30,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _PathNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathMoverOffset = new(0x320E8B69AFA877CD);
+    internal static readonly LazySchema _PathMoverOffset = new(0x320E8B69AFA877CD);
 
     public ref CHandle<CPathMover> PathMover
     {
@@ -39,7 +39,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPathMoverOffset = new(0x320E8B69FB9DE3C6);
+    internal static readonly LazySchema _PrevPathMoverOffset = new(0x320E8B69FB9DE3C6);
 
     public ref CHandle<CPathMover> PrevPathMover
     {
@@ -48,7 +48,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CPathMover>>(_PrevPathMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodeStartOffset = new(0x320E8B691B0A1252);
+    internal static readonly LazySchema _PathNodeStartOffset = new(0x320E8B691B0A1252);
 
     public string PathNodeStart
     {
@@ -61,7 +61,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _PathNodeStartOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathNodeEndOffset = new(0x320E8B69F1D1AED7);
+    internal static readonly LazySchema _PathNodeEndOffset = new(0x320E8B69F1D1AED7);
 
     public string PathNodeEnd
     {
@@ -74,7 +74,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _PathNodeEndOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IgnoreEndNodeOffset = new(0x320E8B69D7345D9C);
+    internal static readonly LazySchema _IgnoreEndNodeOffset = new(0x320E8B69D7345D9C);
 
     public ref bool IgnoreEndNode
     {
@@ -83,7 +83,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IgnoreEndNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveTypeOffset = new(0x320E8B69E635C185);
+    internal static readonly LazySchema _MoveTypeOffset = new(0x320E8B69E635C185);
 
     public ref CFuncMover__Move_t MoveType
     {
@@ -92,7 +92,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__Move_t>(_MoveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsReversingOffset = new(0x320E8B69899E5BEE);
+    internal static readonly LazySchema _IsReversingOffset = new(0x320E8B69899E5BEE);
 
     public ref bool IsReversing
     {
@@ -101,7 +101,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IsReversingOffset.Value);
         }
     }
-    private static readonly LazySchema _StartSpeedOffset = new(0x320E8B695EAB0EE0);
+    internal static readonly LazySchema _StartSpeedOffset = new(0x320E8B695EAB0EE0);
 
     public ref float StartSpeed
     {
@@ -110,7 +110,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_StartSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _PathLocationOffset = new(0x320E8B694232CFBF);
+    internal static readonly LazySchema _PathLocationOffset = new(0x320E8B694232CFBF);
 
     public ref float PathLocation
     {
@@ -119,7 +119,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_PathLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _TOffset = new(0x320E8B6993122981);
+    internal static readonly LazySchema _TOffset = new(0x320E8B6993122981);
 
     public ref float T
     {
@@ -128,7 +128,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentNodeIndexOffset = new(0x320E8B6948C15E6E);
+    internal static readonly LazySchema _CurrentNodeIndexOffset = new(0x320E8B6948C15E6E);
 
     public ref int CurrentNodeIndex
     {
@@ -137,7 +137,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<int>(_CurrentNodeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviousNodeIndexOffset = new(0x320E8B690BA7740C);
+    internal static readonly LazySchema _PreviousNodeIndexOffset = new(0x320E8B690BA7740C);
 
     public ref int PreviousNodeIndex
     {
@@ -146,7 +146,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<int>(_PreviousNodeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidTypeOffset = new(0x320E8B695B4C380F);
+    internal static readonly LazySchema _SolidTypeOffset = new(0x320E8B695B4C380F);
 
     public ref SolidType_t SolidType
     {
@@ -155,7 +155,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<SolidType_t>(_SolidTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsMovingOffset = new(0x320E8B69874D1717);
+    internal static readonly LazySchema _IsMovingOffset = new(0x320E8B69874D1717);
 
     public ref bool IsMoving
     {
@@ -164,7 +164,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IsMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToReachMaxSpeedOffset = new(0x320E8B699452902F);
+    internal static readonly LazySchema _TimeToReachMaxSpeedOffset = new(0x320E8B699452902F);
 
     public ref float TimeToReachMaxSpeed
     {
@@ -173,7 +173,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TimeToReachMaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceToReachMaxSpeedOffset = new(0x320E8B6907733475);
+    internal static readonly LazySchema _DistanceToReachMaxSpeedOffset = new(0x320E8B6907733475);
 
     public ref float DistanceToReachMaxSpeed
     {
@@ -182,7 +182,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_DistanceToReachMaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToReachZeroSpeedOffset = new(0x320E8B69816228FB);
+    internal static readonly LazySchema _TimeToReachZeroSpeedOffset = new(0x320E8B69816228FB);
 
     public ref float TimeToReachZeroSpeed
     {
@@ -191,7 +191,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TimeToReachZeroSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputedDistanceToReachMaxSpeedOffset = new(0x320E8B69359FD260);
+    internal static readonly LazySchema _ComputedDistanceToReachMaxSpeedOffset = new(0x320E8B69359FD260);
 
     public ref float ComputedDistanceToReachMaxSpeed
     {
@@ -200,7 +200,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_ComputedDistanceToReachMaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputedDistanceToReachZeroSpeedOffset = new(0x320E8B694037DD4A);
+    internal static readonly LazySchema _ComputedDistanceToReachZeroSpeedOffset = new(0x320E8B694037DD4A);
 
     public ref float ComputedDistanceToReachZeroSpeed
     {
@@ -209,7 +209,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_ComputedDistanceToReachZeroSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _StartCurveScaleOffset = new(0x320E8B6933788D4E);
+    internal static readonly LazySchema _StartCurveScaleOffset = new(0x320E8B6933788D4E);
 
     public ref float StartCurveScale
     {
@@ -218,7 +218,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_StartCurveScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StopCurveScaleOffset = new(0x320E8B69507BDED4);
+    internal static readonly LazySchema _StopCurveScaleOffset = new(0x320E8B69507BDED4);
 
     public ref float StopCurveScale
     {
@@ -227,7 +227,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_StopCurveScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceToReachZeroSpeedOffset = new(0x320E8B69354237E9);
+    internal static readonly LazySchema _DistanceToReachZeroSpeedOffset = new(0x320E8B69354237E9);
 
     public ref float DistanceToReachZeroSpeed
     {
@@ -236,7 +236,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_DistanceToReachZeroSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeMovementStartOffset = new(0x320E8B69CD2B8B85);
+    internal static readonly LazySchema _TimeMovementStartOffset = new(0x320E8B69CD2B8B85);
     private GameTime_tImpl? _TimeMovementStartInstance;
 
     public GameTime_t TimeMovementStart
@@ -248,7 +248,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _TimeMovementStopOffset = new(0x320E8B696E9B82D7);
+    internal static readonly LazySchema _TimeMovementStopOffset = new(0x320E8B696E9B82D7);
     private GameTime_tImpl? _TimeMovementStopInstance;
 
     public GameTime_t TimeMovementStop
@@ -260,7 +260,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _StopAtNodeOffset = new(0x320E8B6907744C56);
+    internal static readonly LazySchema _StopAtNodeOffset = new(0x320E8B6907744C56);
 
     public ref CHandle<CMoverPathNode> StopAtNode
     {
@@ -269,7 +269,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CMoverPathNode>>(_StopAtNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _PathLocationToBeginStopOffset = new(0x320E8B69976C5777);
+    internal static readonly LazySchema _PathLocationToBeginStopOffset = new(0x320E8B69976C5777);
 
     public ref float PathLocationToBeginStop
     {
@@ -278,7 +278,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_PathLocationToBeginStopOffset.Value);
         }
     }
-    private static readonly LazySchema _PathLocationStartOffset = new(0x320E8B692C806F55);
+    internal static readonly LazySchema _PathLocationStartOffset = new(0x320E8B692C806F55);
 
     public ref float PathLocationStart
     {
@@ -287,7 +287,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_PathLocationStartOffset.Value);
         }
     }
-    private static readonly LazySchema _BeginStopTOffset = new(0x320E8B69BCC3AE54);
+    internal static readonly LazySchema _BeginStopTOffset = new(0x320E8B69BCC3AE54);
 
     public ref float BeginStopT
     {
@@ -296,7 +296,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_BeginStopTOffset.Value);
         }
     }
-    private static readonly LazySchema _StartForwardSoundOffset = new(0x320E8B69CBDFD56B);
+    internal static readonly LazySchema _StartForwardSoundOffset = new(0x320E8B69CBDFD56B);
 
     public ref CGameSoundEventName StartForwardSound
     {
@@ -305,7 +305,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_StartForwardSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopForwardSoundOffset = new(0x320E8B69C875F2F7);
+    internal static readonly LazySchema _LoopForwardSoundOffset = new(0x320E8B69C875F2F7);
 
     public ref CGameSoundEventName LoopForwardSound
     {
@@ -314,7 +314,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_LoopForwardSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _StopForwardSoundOffset = new(0x320E8B69B72A6EC9);
+    internal static readonly LazySchema _StopForwardSoundOffset = new(0x320E8B69B72A6EC9);
 
     public ref CGameSoundEventName StopForwardSound
     {
@@ -323,7 +323,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_StopForwardSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _StartReverseSoundOffset = new(0x320E8B6927D9C282);
+    internal static readonly LazySchema _StartReverseSoundOffset = new(0x320E8B6927D9C282);
 
     public ref CGameSoundEventName StartReverseSound
     {
@@ -332,7 +332,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_StartReverseSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopReverseSoundOffset = new(0x320E8B69FC2C15CE);
+    internal static readonly LazySchema _LoopReverseSoundOffset = new(0x320E8B69FC2C15CE);
 
     public ref CGameSoundEventName LoopReverseSound
     {
@@ -341,7 +341,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_LoopReverseSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _StopReverseSoundOffset = new(0x320E8B69B0EFF4BC);
+    internal static readonly LazySchema _StopReverseSoundOffset = new(0x320E8B69B0EFF4BC);
 
     public ref CGameSoundEventName StopReverseSound
     {
@@ -350,7 +350,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_StopReverseSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _ArriveAtDestinationSoundOffset = new(0x320E8B696350F6A0);
+    internal static readonly LazySchema _ArriveAtDestinationSoundOffset = new(0x320E8B696350F6A0);
 
     public ref CGameSoundEventName ArriveAtDestinationSound
     {
@@ -359,7 +359,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CGameSoundEventName>(_ArriveAtDestinationSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMovementEndOffset = new(0x320E8B699BD1966A);
+    internal static readonly LazySchema _OnMovementEndOffset = new(0x320E8B699BD1966A);
 
     public ref CEntityIOOutput OnMovementEnd
     {
@@ -368,7 +368,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMovementEndOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAtClosestPointOffset = new(0x320E8B69FBBC7ACD);
+    internal static readonly LazySchema _StartAtClosestPointOffset = new(0x320E8B69FBBC7ACD);
 
     public ref bool StartAtClosestPoint
     {
@@ -377,7 +377,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StartAtClosestPointOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAtEndOffset = new(0x320E8B694B214AF7);
+    internal static readonly LazySchema _StartAtEndOffset = new(0x320E8B694B214AF7);
 
     public ref bool StartAtEnd
     {
@@ -386,7 +386,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StartAtEndOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFollowingClosestMoverOffset = new(0x320E8B69AAD3ACDA);
+    internal static readonly LazySchema _StartFollowingClosestMoverOffset = new(0x320E8B69AAD3ACDA);
 
     public ref bool StartFollowingClosestMover
     {
@@ -395,7 +395,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StartFollowingClosestMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFollowingClosestMoverWhenWithinDistanceOffset = new(0x320E8B695CAB2C78);
+    internal static readonly LazySchema _StartFollowingClosestMoverWhenWithinDistanceOffset = new(0x320E8B695CAB2C78);
 
     public ref float StartFollowingClosestMoverWhenWithinDistance
     {
@@ -404,7 +404,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_StartFollowingClosestMoverWhenWithinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFollowingClosestMoverWhenOutsideDistanceOffset = new(0x320E8B6928A28160);
+    internal static readonly LazySchema _StartFollowingClosestMoverWhenOutsideDistanceOffset = new(0x320E8B6928A28160);
 
     public ref float StartFollowingClosestMoverWhenOutsideDistance
     {
@@ -413,7 +413,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_StartFollowingClosestMoverWhenOutsideDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationUpdateOffset = new(0x320E8B69D0D215E3);
+    internal static readonly LazySchema _OrientationUpdateOffset = new(0x320E8B69D0D215E3);
 
     public ref CFuncMover__OrientationUpdate_t OrientationUpdate
     {
@@ -422,7 +422,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__OrientationUpdate_t>(_OrientationUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeStartOrientationChangeOffset = new(0x320E8B698090B2A8);
+    internal static readonly LazySchema _TimeStartOrientationChangeOffset = new(0x320E8B698090B2A8);
     private GameTime_tImpl? _TimeStartOrientationChangeInstance;
 
     public GameTime_t TimeStartOrientationChange
@@ -434,7 +434,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _TimeToBlendToNewOrientationOffset = new(0x320E8B69F64E85BB);
+    internal static readonly LazySchema _TimeToBlendToNewOrientationOffset = new(0x320E8B69F64E85BB);
 
     public ref float TimeToBlendToNewOrientation
     {
@@ -443,7 +443,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TimeToBlendToNewOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationBlendToNewOrientationRanOffset = new(0x320E8B693B19BF08);
+    internal static readonly LazySchema _DurationBlendToNewOrientationRanOffset = new(0x320E8B693B19BF08);
 
     public ref float DurationBlendToNewOrientationRan
     {
@@ -452,7 +452,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_DurationBlendToNewOrientationRanOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateMovableNavMeshOffset = new(0x320E8B6985442AAF);
+    internal static readonly LazySchema _CreateMovableNavMeshOffset = new(0x320E8B6985442AAF);
 
     public ref bool CreateMovableNavMesh
     {
@@ -461,7 +461,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_CreateMovableNavMeshOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateMovableSurfaceGraphOffset = new(0x320E8B690BC6AA1C);
+    internal static readonly LazySchema _CreateMovableSurfaceGraphOffset = new(0x320E8B690BC6AA1C);
 
     public ref bool CreateMovableSurfaceGraph
     {
@@ -470,7 +470,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_CreateMovableSurfaceGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowMovableNavMeshDockingOnEntireEntityOffset = new(0x320E8B690CC0563A);
+    internal static readonly LazySchema _AllowMovableNavMeshDockingOnEntireEntityOffset = new(0x320E8B690CC0563A);
 
     public ref bool AllowMovableNavMeshDockingOnEntireEntity
     {
@@ -479,7 +479,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_AllowMovableNavMeshDockingOnEntireEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OnNodePassedOffset = new(0x320E8B69709328FC);
+    internal static readonly LazySchema _OnNodePassedOffset = new(0x320E8B69709328FC);
     private SchemaUntypedField? _OnNodePassedInstance;
 
     public SchemaUntypedField OnNodePassed
@@ -491,7 +491,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _OrientationMatchEntityNameOffset = new(0x320E8B69384CF18A);
+    internal static readonly LazySchema _OrientationMatchEntityNameOffset = new(0x320E8B69384CF18A);
 
     public string OrientationMatchEntityName
     {
@@ -504,7 +504,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _OrientationMatchEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OrientationMatchEntityOffset = new(0x320E8B6924A0D317);
+    internal static readonly LazySchema _OrientationMatchEntityOffset = new(0x320E8B6924A0D317);
 
     public ref CHandle<CBaseEntity> OrientationMatchEntity
     {
@@ -513,7 +513,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OrientationMatchEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpToNewPosStartWSOffset = new(0x320E8B69CFB17DD1);
+    internal static readonly LazySchema _LerpToNewPosStartWSOffset = new(0x320E8B69CFB17DD1);
 
     public ref Vector LerpToNewPosStartWS
     {
@@ -522,7 +522,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<Vector>(_LerpToNewPosStartWSOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpToPositionTargetTOffset = new(0x320E8B6958A4294F);
+    internal static readonly LazySchema _LerpToPositionTargetTOffset = new(0x320E8B6958A4294F);
 
     public ref float LerpToPositionTargetT
     {
@@ -531,7 +531,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_LerpToPositionTargetTOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpToPositionTOffset = new(0x320E8B69C191D824);
+    internal static readonly LazySchema _LerpToPositionTOffset = new(0x320E8B69C191D824);
 
     public ref float LerpToPositionT
     {
@@ -540,7 +540,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_LerpToPositionTOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpToPositionDeltaTOffset = new(0x320E8B69A0AFA3BE);
+    internal static readonly LazySchema _LerpToPositionDeltaTOffset = new(0x320E8B69A0AFA3BE);
 
     public ref float LerpToPositionDeltaT
     {
@@ -549,7 +549,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_LerpToPositionDeltaTOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionSourcePathOffset = new(0x320E8B694504DCCE);
+    internal static readonly LazySchema _TransitionSourcePathOffset = new(0x320E8B694504DCCE);
 
     public ref CHandle<CPathMover> TransitionSourcePath
     {
@@ -558,7 +558,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CPathMover>>(_TransitionSourcePathOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionSourceTOffset = new(0x320E8B6980774E43);
+    internal static readonly LazySchema _TransitionSourceTOffset = new(0x320E8B6980774E43);
 
     public ref float TransitionSourceT
     {
@@ -567,7 +567,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TransitionSourceTOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionSourcePathLocationOffset = new(0x320E8B6955E49F5D);
+    internal static readonly LazySchema _TransitionSourcePathLocationOffset = new(0x320E8B6955E49F5D);
 
     public ref float TransitionSourcePathLocation
     {
@@ -576,7 +576,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_TransitionSourcePathLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionSourcePathNodeStartOffset = new(0x320E8B694F6413C0);
+    internal static readonly LazySchema _TransitionSourcePathNodeStartOffset = new(0x320E8B694F6413C0);
 
     public string TransitionSourcePathNodeStart
     {
@@ -589,7 +589,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _TransitionSourcePathNodeStartOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StoppedDuringTransitionOffset = new(0x320E8B69D7C3F948);
+    internal static readonly LazySchema _StoppedDuringTransitionOffset = new(0x320E8B69D7C3F948);
 
     public ref bool StoppedDuringTransition
     {
@@ -598,7 +598,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StoppedDuringTransitionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLerpToPositionCompleteOffset = new(0x320E8B693D72E078);
+    internal static readonly LazySchema _OnLerpToPositionCompleteOffset = new(0x320E8B693D72E078);
 
     public ref CEntityIOOutput OnLerpToPositionComplete
     {
@@ -607,7 +607,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnLerpToPositionCompleteOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPausedOffset = new(0x320E8B690BA146BB);
+    internal static readonly LazySchema _IsPausedOffset = new(0x320E8B690BA146BB);
 
     public ref bool IsPaused
     {
@@ -616,7 +616,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IsPausedOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionedToPathNodeActionOffset = new(0x320E8B696FEE6BBE);
+    internal static readonly LazySchema _TransitionedToPathNodeActionOffset = new(0x320E8B696FEE6BBE);
 
     public ref CFuncMover__TransitionToPathNodeAction_t TransitionedToPathNodeAction
     {
@@ -625,7 +625,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__TransitionToPathNodeAction_t>(_TransitionedToPathNodeActionOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionSourceOrientationOffset = new(0x320E8B695AA3CF34);
+    internal static readonly LazySchema _TransitionSourceOrientationOffset = new(0x320E8B695AA3CF34);
 
     public ref Quaternion TransitionSourceOrientation
     {
@@ -634,7 +634,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<Quaternion>(_TransitionSourceOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayedTeleportToNodeOffset = new(0x320E8B69A71F8CA3);
+    internal static readonly LazySchema _DelayedTeleportToNodeOffset = new(0x320E8B69A71F8CA3);
 
     public ref int DelayedTeleportToNode
     {
@@ -643,7 +643,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<int>(_DelayedTeleportToNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _IsImGuiLoggingOffset = new(0x320E8B690BF8C787);
+    internal static readonly LazySchema _IsImGuiLoggingOffset = new(0x320E8B690BF8C787);
 
     public ref bool IsImGuiLogging
     {
@@ -652,7 +652,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IsImGuiLoggingOffset.Value);
         }
     }
-    private static readonly LazySchema _IsImGuiEntTextLoggingOffset = new(0x320E8B6922F2184D);
+    internal static readonly LazySchema _IsImGuiEntTextLoggingOffset = new(0x320E8B6922F2184D);
 
     public ref bool IsImGuiEntTextLogging
     {
@@ -661,7 +661,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_IsImGuiEntTextLoggingOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x320E8B69C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x320E8B69C631B7EA);
 
     public ref float Speed
     {
@@ -670,7 +670,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowEntityOffset = new(0x320E8B6969846129);
+    internal static readonly LazySchema _FollowEntityOffset = new(0x320E8B6969846129);
 
     public ref CHandle<CBaseEntity> FollowEntity
     {
@@ -679,7 +679,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_FollowEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowDistanceOffset = new(0x320E8B69CF6A55D9);
+    internal static readonly LazySchema _FollowDistanceOffset = new(0x320E8B69CF6A55D9);
 
     public ref float FollowDistance
     {
@@ -688,7 +688,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMinimumSpeedOffset = new(0x320E8B69929585C9);
+    internal static readonly LazySchema _FollowMinimumSpeedOffset = new(0x320E8B69929585C9);
 
     public ref float FollowMinimumSpeed
     {
@@ -697,7 +697,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMinimumSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _CurFollowEntityTOffset = new(0x320E8B6977610EE3);
+    internal static readonly LazySchema _CurFollowEntityTOffset = new(0x320E8B6977610EE3);
 
     public ref float CurFollowEntityT
     {
@@ -706,7 +706,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_CurFollowEntityTOffset.Value);
         }
     }
-    private static readonly LazySchema _CurFollowSpeedOffset = new(0x320E8B6958BEEE69);
+    internal static readonly LazySchema _CurFollowSpeedOffset = new(0x320E8B6958BEEE69);
 
     public ref float CurFollowSpeed
     {
@@ -715,7 +715,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_CurFollowSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _StrOrientationFaceEntityNameOffset = new(0x320E8B694B008CC7);
+    internal static readonly LazySchema _StrOrientationFaceEntityNameOffset = new(0x320E8B694B008CC7);
 
     public string StrOrientationFaceEntityName
     {
@@ -728,7 +728,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _StrOrientationFaceEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OrientationFaceEntityOffset = new(0x320E8B696BA187E1);
+    internal static readonly LazySchema _OrientationFaceEntityOffset = new(0x320E8B696BA187E1);
 
     public ref CHandle<CBaseEntity> OrientationFaceEntity
     {
@@ -737,7 +737,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OrientationFaceEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartOffset = new(0x320E8B69C3FE848C);
+    internal static readonly LazySchema _OnStartOffset = new(0x320E8B69C3FE848C);
 
     public ref CEntityIOOutput OnStart
     {
@@ -746,7 +746,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartForwardOffset = new(0x320E8B69FC63B371);
+    internal static readonly LazySchema _OnStartForwardOffset = new(0x320E8B69FC63B371);
 
     public ref CEntityIOOutput OnStartForward
     {
@@ -755,7 +755,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartReverseOffset = new(0x320E8B693AC2BDEA);
+    internal static readonly LazySchema _OnStartReverseOffset = new(0x320E8B693AC2BDEA);
 
     public ref CEntityIOOutput OnStartReverse
     {
@@ -764,7 +764,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartReverseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStopOffset = new(0x320E8B6915A596E8);
+    internal static readonly LazySchema _OnStopOffset = new(0x320E8B6915A596E8);
 
     public ref CEntityIOOutput OnStop
     {
@@ -773,7 +773,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStopOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStoppedOffset = new(0x320E8B69161C44C9);
+    internal static readonly LazySchema _OnStoppedOffset = new(0x320E8B69161C44C9);
 
     public ref CEntityIOOutput OnStopped
     {
@@ -782,7 +782,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStoppedOffset.Value);
         }
     }
-    private static readonly LazySchema _NextNodeReturnsCurrentOffset = new(0x320E8B69097A17E4);
+    internal static readonly LazySchema _NextNodeReturnsCurrentOffset = new(0x320E8B69097A17E4);
 
     public ref bool NextNodeReturnsCurrent
     {
@@ -791,7 +791,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_NextNodeReturnsCurrentOffset.Value);
         }
     }
-    private static readonly LazySchema _StartedMovingOffset = new(0x320E8B6939B1504C);
+    internal static readonly LazySchema _StartedMovingOffset = new(0x320E8B6939B1504C);
 
     public ref bool StartedMoving
     {
@@ -800,7 +800,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StartedMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowEntityDirectionOffset = new(0x320E8B69E14C9BB7);
+    internal static readonly LazySchema _FollowEntityDirectionOffset = new(0x320E8B69E14C9BB7);
 
     public ref CFuncMover__FollowEntityDirection_t FollowEntityDirection
     {
@@ -809,7 +809,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__FollowEntityDirection_t>(_FollowEntityDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverOffset = new(0x320E8B69F740ACBF);
+    internal static readonly LazySchema _FollowMoverOffset = new(0x320E8B69F740ACBF);
 
     public ref CHandle<CFuncMover> FollowMover
     {
@@ -818,7 +818,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CHandle<CFuncMover>>(_FollowMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowEntityNameOffset = new(0x320E8B69D56EA0F8);
+    internal static readonly LazySchema _FollowEntityNameOffset = new(0x320E8B69D56EA0F8);
 
     public string FollowEntityName
     {
@@ -831,7 +831,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _FollowEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FollowMoverEntityNameOffset = new(0x320E8B69C148B6E1);
+    internal static readonly LazySchema _FollowMoverEntityNameOffset = new(0x320E8B69C148B6E1);
 
     public string FollowMoverEntityName
     {
@@ -844,7 +844,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             Schema.SetString(_Handle, _FollowMoverEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FollowMoverDistanceOffset = new(0x320E8B6997F8FE00);
+    internal static readonly LazySchema _FollowMoverDistanceOffset = new(0x320E8B6997F8FE00);
 
     public ref float FollowMoverDistance
     {
@@ -853,7 +853,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverRatioOffset = new(0x320E8B698AD69AD2);
+    internal static readonly LazySchema _FollowMoverRatioOffset = new(0x320E8B698AD69AD2);
 
     public ref float FollowMoverRatio
     {
@@ -862,7 +862,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverCalculatedDistanceOffset = new(0x320E8B6956A2C074);
+    internal static readonly LazySchema _FollowMoverCalculatedDistanceOffset = new(0x320E8B6956A2C074);
 
     public ref float FollowMoverCalculatedDistance
     {
@@ -871,7 +871,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverCalculatedDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverSpringStrengthOffset = new(0x320E8B695CE8CC87);
+    internal static readonly LazySchema _FollowMoverSpringStrengthOffset = new(0x320E8B695CE8CC87);
 
     public ref float FollowMoverSpringStrength
     {
@@ -880,7 +880,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverConstraintPriorityOffset = new(0x320E8B69E4EFD3C2);
+    internal static readonly LazySchema _FollowMoverConstraintPriorityOffset = new(0x320E8B69E4EFD3C2);
 
     public ref int FollowMoverConstraintPriority
     {
@@ -889,7 +889,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<int>(_FollowMoverConstraintPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverCouplerRangeOffset = new(0x320E8B69D982E782);
+    internal static readonly LazySchema _FollowMoverCouplerRangeOffset = new(0x320E8B69D982E782);
 
     public ref Vector2D FollowMoverCouplerRange
     {
@@ -898,7 +898,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<Vector2D>(_FollowMoverCouplerRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowConstraintsInitializedOffset = new(0x320E8B692E4782E2);
+    internal static readonly LazySchema _FollowConstraintsInitializedOffset = new(0x320E8B692E4782E2);
 
     public ref bool FollowConstraintsInitialized
     {
@@ -907,7 +907,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_FollowConstraintsInitializedOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowConstraintOffset = new(0x320E8B6997B1D7F2);
+    internal static readonly LazySchema _FollowConstraintOffset = new(0x320E8B6997B1D7F2);
 
     public ref CFuncMover__FollowConstraint_t FollowConstraint
     {
@@ -916,7 +916,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__FollowConstraint_t>(_FollowConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverSpeedOffset = new(0x320E8B69C50E41B2);
+    internal static readonly LazySchema _FollowMoverSpeedOffset = new(0x320E8B69C50E41B2);
 
     public ref float FollowMoverSpeed
     {
@@ -925,7 +925,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowMoverVelocityOffset = new(0x320E8B69141496E0);
+    internal static readonly LazySchema _FollowMoverVelocityOffset = new(0x320E8B69141496E0);
 
     public ref float FollowMoverVelocity
     {
@@ -934,7 +934,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<float>(_FollowMoverVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _TickMovementRanOffset = new(0x320E8B694A0C4C8E);
+    internal static readonly LazySchema _TickMovementRanOffset = new(0x320E8B694A0C4C8E);
     private GameTick_tImpl? _TickMovementRanInstance;
 
     public GameTick_t TickMovementRan
@@ -946,7 +946,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _MovementSummaryOffset = new(0x320E8B69C49463D0);
+    internal static readonly LazySchema _MovementSummaryOffset = new(0x320E8B69C49463D0);
     private FuncMoverMovementSummary_tImpl? _MovementSummaryInstance;
 
     public FuncMoverMovementSummary_t MovementSummary
@@ -958,7 +958,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return instance;
         }
     }
-    private static readonly LazySchema _StopFromBeginStopTargetOffset = new(0x320E8B69162F1CD7);
+    internal static readonly LazySchema _StopFromBeginStopTargetOffset = new(0x320E8B69162F1CD7);
 
     public ref bool StopFromBeginStopTarget
     {
@@ -967,7 +967,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_StopFromBeginStopTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _QueueStopOffset = new(0x320E8B69109D47C0);
+    internal static readonly LazySchema _QueueStopOffset = new(0x320E8B69109D47C0);
 
     public ref bool QueueStop
     {
@@ -976,7 +976,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_QueueStopOffset.Value);
         }
     }
-    private static readonly LazySchema _QueueStopMovingOffset = new(0x320E8B690D240066);
+    internal static readonly LazySchema _QueueStopMovingOffset = new(0x320E8B690D240066);
 
     public ref bool QueueStopMoving
     {
@@ -985,7 +985,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_QueueStopMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _QueueSetupPathMoverOffset = new(0x320E8B69E851D603);
+    internal static readonly LazySchema _QueueSetupPathMoverOffset = new(0x320E8B69E851D603);
 
     public ref bool QueueSetupPathMover
     {
@@ -994,7 +994,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_QueueSetupPathMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _PathRebuildStrategyOffset = new(0x320E8B6989C0A69F);
+    internal static readonly LazySchema _PathRebuildStrategyOffset = new(0x320E8B6989C0A69F);
 
     public ref CFuncMover__PathRebuildStrategy_t PathRebuildStrategy
     {
@@ -1003,7 +1003,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__PathRebuildStrategy_t>(_PathRebuildStrategyOffset.Value);
         }
     }
-    private static readonly LazySchema _FindFollowMoverStrategyOffset = new(0x320E8B69634FF43E);
+    internal static readonly LazySchema _FindFollowMoverStrategyOffset = new(0x320E8B69634FF43E);
 
     public ref CFuncMover__FindFollowMoverStrategy_t FindFollowMoverStrategy
     {
@@ -1012,7 +1012,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<CFuncMover__FindFollowMoverStrategy_t>(_FindFollowMoverStrategyOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableDecelerationToStopOffset = new(0x320E8B6905F1F8FD);
+    internal static readonly LazySchema _DisableDecelerationToStopOffset = new(0x320E8B6905F1F8FD);
 
     public ref bool DisableDecelerationToStop
     {
@@ -1021,7 +1021,7 @@ internal partial class CFuncMoverImpl : CBaseModelEntityImpl, CFuncMover
             return ref _Handle.AsRef<bool>(_DisableDecelerationToStopOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetFromPathOffset = new(0x320E8B69C2A33691);
+    internal static readonly LazySchema _OffsetFromPathOffset = new(0x320E8B69C2A33691);
 
     public ref Vector OffsetFromPath
     {

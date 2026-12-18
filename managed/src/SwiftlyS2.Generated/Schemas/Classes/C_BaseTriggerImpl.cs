@@ -17,7 +17,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
 {
     public C_BaseTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnStartTouchOffset = new(0xB3EA085AB4E38193);
+    internal static readonly LazySchema _OnStartTouchOffset = new(0xB3EA085AB4E38193);
 
     public ref CEntityIOOutput OnStartTouch
     {
@@ -26,7 +26,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnStartTouchAllOffset = new(0xB3EA085ABE1133C6);
+    internal static readonly LazySchema _OnStartTouchAllOffset = new(0xB3EA085ABE1133C6);
 
     public ref CEntityIOOutput OnStartTouchAll
     {
@@ -35,7 +35,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnStartTouchAllOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEndTouchOffset = new(0xB3EA085A5D181B48);
+    internal static readonly LazySchema _OnEndTouchOffset = new(0xB3EA085A5D181B48);
 
     public ref CEntityIOOutput OnEndTouch
     {
@@ -44,7 +44,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchOffset.Value);
         }
     }
-    private static readonly LazySchema _OnEndTouchAllOffset = new(0xB3EA085AA5526E0B);
+    internal static readonly LazySchema _OnEndTouchAllOffset = new(0xB3EA085AA5526E0B);
 
     public ref CEntityIOOutput OnEndTouchAll
     {
@@ -53,7 +53,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnEndTouchAllOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTouchingOffset = new(0xB3EA085ACD69EB01);
+    internal static readonly LazySchema _OnTouchingOffset = new(0xB3EA085ACD69EB01);
 
     public ref CEntityIOOutput OnTouching
     {
@@ -62,7 +62,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTouchingEachEntityOffset = new(0xB3EA085ACBC29227);
+    internal static readonly LazySchema _OnTouchingEachEntityOffset = new(0xB3EA085ACBC29227);
 
     public ref CEntityIOOutput OnTouchingEachEntity
     {
@@ -71,7 +71,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingEachEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OnNotTouchingOffset = new(0xB3EA085A9603AF34);
+    internal static readonly LazySchema _OnNotTouchingOffset = new(0xB3EA085A9603AF34);
 
     public ref CEntityIOOutput OnNotTouching
     {
@@ -80,7 +80,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnNotTouchingOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTouchingChangedOffset = new(0xB3EA085AAF544F1F);
+    internal static readonly LazySchema _OnTouchingChangedOffset = new(0xB3EA085AAF544F1F);
 
     public ref CEntityIOOutput OnTouchingChanged
     {
@@ -89,7 +89,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTouchingChangedOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchingEntitiesOffset = new(0xB3EA085A070A5E2D);
+    internal static readonly LazySchema _TouchingEntitiesOffset = new(0xB3EA085A070A5E2D);
 
     public ref CUtlVector<CHandle<C_BaseEntity>> TouchingEntities
     {
@@ -98,7 +98,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CUtlVector<CHandle<C_BaseEntity>>>(_TouchingEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterNameOffset = new(0xB3EA085A09C86445);
+    internal static readonly LazySchema _FilterNameOffset = new(0xB3EA085A09C86445);
 
     public string FilterName
     {
@@ -111,7 +111,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0xB3EA085A45D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0xB3EA085A45D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {
@@ -120,7 +120,7 @@ internal partial class C_BaseTriggerImpl : C_BaseToggleImpl, C_BaseTrigger
             return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0xB3EA085A3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xB3EA085A3A7C5965);
 
     public ref bool Disabled
     {

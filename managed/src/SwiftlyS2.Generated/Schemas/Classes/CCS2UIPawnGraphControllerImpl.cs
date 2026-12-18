@@ -17,7 +17,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
 {
     public CCS2UIPawnGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimationSeedOffset = new(0xEF95E3BE879B25B8);
+    internal static readonly LazySchema _AnimationSeedOffset = new(0xEF95E3BE879B25B8);
 
     public ref CAnimGraph2ParamOptionalRefFloat AnimationSeed
     {
@@ -26,7 +26,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_AnimationSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _CharacterModeOffset = new(0xEF95E3BEDEB157E3);
+    internal static readonly LazySchema _CharacterModeOffset = new(0xEF95E3BEDEB157E3);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol CharacterMode
     {
@@ -35,7 +35,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_CharacterModeOffset.Value);
         }
     }
-    private static readonly LazySchema _CharacterModeResetOffset = new(0xEF95E3BE590D2C02);
+    internal static readonly LazySchema _CharacterModeResetOffset = new(0xEF95E3BE590D2C02);
 
     public ref CAnimGraph2ParamOptionalRefBool CharacterModeReset
     {
@@ -44,7 +44,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_CharacterModeResetOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamPreviewVariantOffset = new(0xEF95E3BE6C008A25);
+    internal static readonly LazySchema _TeamPreviewVariantOffset = new(0xEF95E3BE6C008A25);
 
     public ref CAnimGraph2ParamOptionalRefFloat TeamPreviewVariant
     {
@@ -53,7 +53,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TeamPreviewVariantOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamPreviewRandomOffset = new(0xEF95E3BE1271D5DB);
+    internal static readonly LazySchema _TeamPreviewRandomOffset = new(0xEF95E3BE1271D5DB);
 
     public ref CAnimGraph2ParamOptionalRefFloat TeamPreviewRandom
     {
@@ -62,7 +62,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TeamPreviewRandomOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamPreviewPositionOffset = new(0xEF95E3BE13D476A7);
+    internal static readonly LazySchema _TeamPreviewPositionOffset = new(0xEF95E3BE13D476A7);
 
     public ref CAnimGraph2ParamOptionalRefFloat TeamPreviewPosition
     {
@@ -71,7 +71,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TeamPreviewPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOfMatchCelebrationOffset = new(0xEF95E3BE9569AC00);
+    internal static readonly LazySchema _EndOfMatchCelebrationOffset = new(0xEF95E3BE9569AC00);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol EndOfMatchCelebration
     {
@@ -80,7 +80,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_EndOfMatchCelebrationOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionOffset = new(0xEF95E3BE7918619F);
+    internal static readonly LazySchema _ActionOffset = new(0xEF95E3BE7918619F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Action
     {
@@ -89,7 +89,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset.Value);
         }
     }
-    private static readonly LazySchema _BannerAnimationOffset = new(0xEF95E3BE4CDFDA07);
+    internal static readonly LazySchema _BannerAnimationOffset = new(0xEF95E3BE4CDFDA07);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol BannerAnimation
     {
@@ -98,7 +98,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_BannerAnimationOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponCategoryOffset = new(0xEF95E3BEE2B7A95D);
+    internal static readonly LazySchema _WeaponCategoryOffset = new(0xEF95E3BEE2B7A95D);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponCategory
     {
@@ -107,7 +107,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponCategoryOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponTypeOffset = new(0xEF95E3BE0C0E3309);
+    internal static readonly LazySchema _WeaponTypeOffset = new(0xEF95E3BE0C0E3309);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponType
     {
@@ -116,7 +116,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _WeaponStateOffset = new(0xEF95E3BE8B1FD472);
+    internal static readonly LazySchema _WeaponStateOffset = new(0xEF95E3BE8B1FD472);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol WeaponState
     {
@@ -125,7 +125,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_WeaponStateOffset.Value);
         }
     }
-    private static readonly LazySchema _InspectTurnAngleOffset = new(0xEF95E3BE103CA35F);
+    internal static readonly LazySchema _InspectTurnAngleOffset = new(0xEF95E3BE103CA35F);
 
     public ref CAnimGraph2ParamOptionalRefFloat InspectTurnAngle
     {
@@ -134,7 +134,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_InspectTurnAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ChickSnapshotVariantOffset = new(0xEF95E3BE6042E158);
+    internal static readonly LazySchema _ChickSnapshotVariantOffset = new(0xEF95E3BE6042E158);
 
     public ref CAnimGraph2ParamOptionalRefFloat ChickSnapshotVariant
     {
@@ -143,7 +143,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_ChickSnapshotVariantOffset.Value);
         }
     }
-    private static readonly LazySchema _ChickLifeStageOffset = new(0xEF95E3BE98370D6D);
+    internal static readonly LazySchema _ChickLifeStageOffset = new(0xEF95E3BE98370D6D);
 
     public ref CAnimGraph2ParamOptionalRefFloat ChickLifeStage
     {
@@ -152,7 +152,7 @@ internal partial class CCS2UIPawnGraphControllerImpl : CAnimGraphControllerBaseI
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_ChickLifeStageOffset.Value);
         }
     }
-    private static readonly LazySchema _CTOffset = new(0xEF95E3BE75094B92);
+    internal static readonly LazySchema _CTOffset = new(0xEF95E3BE75094B92);
 
     public ref CAnimGraph2ParamOptionalRefBool CT
     {

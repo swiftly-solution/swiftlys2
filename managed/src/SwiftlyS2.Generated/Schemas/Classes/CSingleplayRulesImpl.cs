@@ -17,7 +17,7 @@ internal partial class CSingleplayRulesImpl : CGameRulesImpl, CSingleplayRules
 {
     public CSingleplayRulesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SinglePlayerGameEndingOffset = new(0x633D071BAD9EAF1D);
+    internal static readonly LazySchema _SinglePlayerGameEndingOffset = new(0x633D071BAD9EAF1D);
 
     public ref bool SinglePlayerGameEnding
     {

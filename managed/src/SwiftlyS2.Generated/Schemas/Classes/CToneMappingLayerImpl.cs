@@ -17,7 +17,7 @@ internal partial class CToneMappingLayerImpl : CColorCorrectionLayerImpl, CToneM
 {
     public CToneMappingLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0x2F5EECE9640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0x2F5EECE9640EA8F3);
     private PostProcessingTonemapParameters_tImpl? _ParamsInstance;
 
     public PostProcessingTonemapParameters_t Params

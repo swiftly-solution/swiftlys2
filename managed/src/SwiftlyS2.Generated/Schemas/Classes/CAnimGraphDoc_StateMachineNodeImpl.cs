@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StateMachineNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_StateMachineNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlockWaningTagsOffset = new(0x7EC18558B6999F75);
+    internal static readonly LazySchema _BlockWaningTagsOffset = new(0x7EC18558B6999F75);
 
     public ref bool BlockWaningTags
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_StateMachineNodeImpl : CAnimGraphDoc_NodeIm
             return ref _Handle.AsRef<bool>(_BlockWaningTagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LockStateWhenWaningOffset = new(0x7EC18558105A8C95);
+    internal static readonly LazySchema _LockStateWhenWaningOffset = new(0x7EC18558105A8C95);
 
     public ref bool LockStateWhenWaning
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_StateMachineNodeImpl : CAnimGraphDoc_NodeIm
             return ref _Handle.AsRef<bool>(_LockStateWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetWhenActivatedOffset = new(0x7EC18558E7055CF7);
+    internal static readonly LazySchema _ResetWhenActivatedOffset = new(0x7EC18558E7055CF7);
 
     public ref bool ResetWhenActivated
     {

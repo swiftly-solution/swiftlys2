@@ -17,7 +17,7 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
 {
     public CNmTimeControlledClipNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0xE851372A1BE16D82);
+    internal static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0xE851372A1BE16D82);
 
     public ref short PlayInReverseValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
             return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleRootMotionOffset = new(0xE851372A9443A5E9);
+    internal static readonly LazySchema _SampleRootMotionOffset = new(0xE851372A9443A5E9);
 
     public ref bool SampleRootMotion
     {
@@ -35,7 +35,7 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
             return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _DataSlotIdxOffset = new(0xE851372AB1C15B68);
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0xE851372AB1C15B68);
 
     public ref short DataSlotIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
             return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeValueNodeIdxOffset = new(0xE851372A097166A4);
+    internal static readonly LazySchema _TimeValueNodeIdxOffset = new(0xE851372A097166A4);
 
     public ref short TimeValueNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmTimeControlledClipNode__CDefinitionImpl : CNmPoseNode_
             return ref _Handle.AsRef<short>(_TimeValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphEventsOffset = new(0xE851372A14A73162);
+    internal static readonly LazySchema _GraphEventsOffset = new(0xE851372A14A73162);
     private SchemaUntypedField? _GraphEventsInstance;
 
     public SchemaUntypedField GraphEvents

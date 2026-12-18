@@ -17,7 +17,7 @@ internal partial class CNmGraphDocGraphEventConditionNodeImpl : CNmGraphDocFlowN
 {
     public CNmGraphDocGraphEventConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OperatorOffset = new(0x73369A0E8ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0x73369A0E8ABE049D);
 
     public ref NmEventConditionOperator_t Operator
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocGraphEventConditionNodeImpl : CNmGraphDocFlowN
             return ref _Handle.AsRef<NmEventConditionOperator_t>(_OperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x73369A0E15D4BD01);
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x73369A0E15D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocGraphEventConditionNodeImpl : CNmGraphDocFlowN
             return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x73369A0E40B77877);
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x73369A0E40B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocGraphEventConditionNodeImpl : CNmGraphDocFlowN
             return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConditionsOffset = new(0x73369A0EEDDF6757);
+    internal static readonly LazySchema _ConditionsOffset = new(0x73369A0EEDDF6757);
 
     public ref CUtlVector<CNmGraphDocGraphEventConditionNode__Condition_t> Conditions
     {

@@ -17,7 +17,7 @@ internal partial class CBoneConstraintPoseSpaceMorph__Input_tImpl : SchemaClass,
 {
     public CBoneConstraintPoseSpaceMorph__Input_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x2DF008994039DA98);
+    internal static readonly LazySchema _InputValueOffset = new(0x2DF008994039DA98);
 
     public ref Vector InputValue
     {
@@ -26,7 +26,7 @@ internal partial class CBoneConstraintPoseSpaceMorph__Input_tImpl : SchemaClass,
             return ref _Handle.AsRef<Vector>(_InputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputWeightListOffset = new(0x2DF00899567B1A1C);
+    internal static readonly LazySchema _OutputWeightListOffset = new(0x2DF00899567B1A1C);
 
     public ref CUtlVector<float> OutputWeightList
     {

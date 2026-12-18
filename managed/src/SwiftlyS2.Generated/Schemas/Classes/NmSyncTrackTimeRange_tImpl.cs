@@ -17,7 +17,7 @@ internal partial class NmSyncTrackTimeRange_tImpl : SchemaClass, NmSyncTrackTime
 {
     public NmSyncTrackTimeRange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xAECBDADF6330E7EE);
+    internal static readonly LazySchema _StartTimeOffset = new(0xAECBDADF6330E7EE);
     private NmSyncTrackTime_tImpl? _StartTimeInstance;
 
     public NmSyncTrackTime_t StartTime
@@ -29,7 +29,7 @@ internal partial class NmSyncTrackTimeRange_tImpl : SchemaClass, NmSyncTrackTime
             return instance;
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xAECBDADFEAD1A94B);
+    internal static readonly LazySchema _EndTimeOffset = new(0xAECBDADFEAD1A94B);
     private NmSyncTrackTime_tImpl? _EndTimeInstance;
 
     public NmSyncTrackTime_t EndTime

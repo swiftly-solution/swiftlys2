@@ -17,7 +17,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
 {
     public CEffectDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginOffset = new(0x15CC7C67F26E589B);
+    internal static readonly LazySchema _OriginOffset = new(0x15CC7C67F26E589B);
 
     public ref Vector Origin
     {
@@ -26,7 +26,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x15CC7C67C222DFCB);
+    internal static readonly LazySchema _StartOffset = new(0x15CC7C67C222DFCB);
 
     public ref Vector Start
     {
@@ -35,7 +35,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<Vector>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOffset = new(0x15CC7C67AFB36E96);
+    internal static readonly LazySchema _NormalOffset = new(0x15CC7C67AFB36E96);
 
     public ref Vector Normal
     {
@@ -44,7 +44,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<Vector>(_NormalOffset.Value);
         }
     }
-    private static readonly LazySchema _AnglesOffset = new(0x15CC7C675658D555);
+    internal static readonly LazySchema _AnglesOffset = new(0x15CC7C675658D555);
 
     public ref QAngle Angles
     {
@@ -53,7 +53,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<QAngle>(_AnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0x15CC7C676EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x15CC7C676EBADCB0);
 
     public ref CHandle<CEntityInstance> Entity
     {
@@ -62,7 +62,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _OtherEntityOffset = new(0x15CC7C671E22FE7C);
+    internal static readonly LazySchema _OtherEntityOffset = new(0x15CC7C671E22FE7C);
 
     public ref CHandle<CEntityInstance> OtherEntity
     {
@@ -71,7 +71,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_OtherEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x15CC7C67B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x15CC7C67B731A42F);
 
     public ref float Scale
     {
@@ -80,7 +80,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x15CC7C67ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x15CC7C67ED0A1D8B);
 
     public ref float Magnitude
     {
@@ -89,7 +89,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<float>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x15CC7C675ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x15CC7C675ACFC08D);
 
     public ref float Radius
     {
@@ -98,7 +98,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropOffset = new(0x15CC7C6765676439);
+    internal static readonly LazySchema _SurfacePropOffset = new(0x15CC7C6765676439);
 
     public ref CUtlStringToken SurfaceProp
     {
@@ -107,7 +107,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<CUtlStringToken>(_SurfacePropOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectIndexOffset = new(0x15CC7C678EBB71E4);
+    internal static readonly LazySchema _EffectIndexOffset = new(0x15CC7C678EBB71E4);
     private SchemaUntypedField? _EffectIndexInstance;
 
     public SchemaUntypedField EffectIndex
@@ -119,7 +119,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return instance;
         }
     }
-    private static readonly LazySchema _DamageTypeOffset = new(0x15CC7C67A9599F54);
+    internal static readonly LazySchema _DamageTypeOffset = new(0x15CC7C67A9599F54);
 
     public ref uint DamageType
     {
@@ -128,7 +128,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<uint>(_DamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PenetrateOffset = new(0x15CC7C673A561927);
+    internal static readonly LazySchema _PenetrateOffset = new(0x15CC7C673A561927);
 
     public ref byte Penetrate
     {
@@ -137,7 +137,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<byte>(_PenetrateOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0x15CC7C67F766BC9C);
+    internal static readonly LazySchema _MaterialOffset = new(0x15CC7C67F766BC9C);
 
     public ref ushort Material
     {
@@ -146,7 +146,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<ushort>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _HitBoxOffset = new(0x15CC7C670B0E1E13);
+    internal static readonly LazySchema _HitBoxOffset = new(0x15CC7C670B0E1E13);
 
     public ref short HitBox
     {
@@ -155,7 +155,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<short>(_HitBoxOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x15CC7C6756C9DB94);
+    internal static readonly LazySchema _ColorOffset = new(0x15CC7C6756C9DB94);
 
     public ref byte Color
     {
@@ -164,7 +164,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<byte>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x15CC7C67A4A37590);
+    internal static readonly LazySchema _FlagsOffset = new(0x15CC7C67A4A37590);
 
     public ref byte Flags
     {
@@ -173,7 +173,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<byte>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentIndexOffset = new(0x15CC7C677A529580);
+    internal static readonly LazySchema _AttachmentIndexOffset = new(0x15CC7C677A529580);
     private AttachmentHandle_tImpl? _AttachmentIndexInstance;
 
     public AttachmentHandle_t AttachmentIndex
@@ -185,7 +185,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return instance;
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x15CC7C677C04923F);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x15CC7C677C04923F);
 
     public ref CUtlStringToken AttachmentName
     {
@@ -194,7 +194,7 @@ internal partial class CEffectDataImpl : SchemaClass, CEffectData
             return ref _Handle.AsRef<CUtlStringToken>(_AttachmentNameOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x15CC7C67B614AEAE);
+    internal static readonly LazySchema _EffectNameOffset = new(0x15CC7C67B614AEAE);
 
     public ref ushort EffectName
     {

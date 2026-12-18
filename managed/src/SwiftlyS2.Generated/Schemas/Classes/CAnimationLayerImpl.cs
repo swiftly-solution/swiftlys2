@@ -17,7 +17,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
 {
     public CAnimationLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0x5FD3D565E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x5FD3D565E0A0598E);
     private SchemaUntypedField? _SequenceInstance;
 
     public SchemaUntypedField Sequence
@@ -29,7 +29,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return instance;
         }
     }
-    private static readonly LazySchema _PrevCycleOffset = new(0x5FD3D565AA0F5CF4);
+    internal static readonly LazySchema _PrevCycleOffset = new(0x5FD3D565AA0F5CF4);
 
     public ref float PrevCycle
     {
@@ -38,7 +38,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<float>(_PrevCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x5FD3D5650C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x5FD3D5650C77829F);
     private SchemaUntypedField? _CycleInstance;
 
     public SchemaUntypedField Cycle
@@ -50,7 +50,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return instance;
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x5FD3D5657B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x5FD3D5657B81E7AB);
     private SchemaUntypedField? _WeightInstance;
 
     public SchemaUntypedField Weight
@@ -62,7 +62,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return instance;
         }
     }
-    private static readonly LazySchema _OrderOffset = new(0x5FD3D5656B8529A3);
+    internal static readonly LazySchema _OrderOffset = new(0x5FD3D5656B8529A3);
     private SchemaUntypedField? _OrderInstance;
 
     public SchemaUntypedField Order
@@ -74,7 +74,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return instance;
         }
     }
-    private static readonly LazySchema _LoopingOffset = new(0x5FD3D56525449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0x5FD3D56525449B0D);
 
     public ref bool Looping
     {
@@ -83,7 +83,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x5FD3D565CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x5FD3D565CE6E9C28);
 
     public ref int Flags
     {
@@ -92,7 +92,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<int>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceFinishedOffset = new(0x5FD3D5655DB8EB16);
+    internal static readonly LazySchema _SequenceFinishedOffset = new(0x5FD3D5655DB8EB16);
 
     public ref bool SequenceFinished
     {
@@ -101,7 +101,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<bool>(_SequenceFinishedOffset.Value);
         }
     }
-    private static readonly LazySchema _KillRateOffset = new(0x5FD3D565ABF77E45);
+    internal static readonly LazySchema _KillRateOffset = new(0x5FD3D565ABF77E45);
 
     public ref float KillRate
     {
@@ -110,7 +110,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<float>(_KillRateOffset.Value);
         }
     }
-    private static readonly LazySchema _KillDelayOffset = new(0x5FD3D565233CFE3E);
+    internal static readonly LazySchema _KillDelayOffset = new(0x5FD3D565233CFE3E);
 
     public ref float KillDelay
     {
@@ -119,7 +119,7 @@ internal partial class CAnimationLayerImpl : SchemaClass, CAnimationLayer
             return ref _Handle.AsRef<float>(_KillDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x5FD3D565E7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x5FD3D565E7EFB335);
 
     public ref int Priority
     {

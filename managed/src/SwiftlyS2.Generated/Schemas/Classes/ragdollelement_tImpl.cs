@@ -17,7 +17,7 @@ internal partial class ragdollelement_tImpl : SchemaClass, ragdollelement_t
 {
     public ragdollelement_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginParentSpaceOffset = new(0x6DFDA0AB476AA8AB);
+    internal static readonly LazySchema _OriginParentSpaceOffset = new(0x6DFDA0AB476AA8AB);
 
     public ref Vector OriginParentSpace
     {
@@ -26,7 +26,7 @@ internal partial class ragdollelement_tImpl : SchemaClass, ragdollelement_t
             return ref _Handle.AsRef<Vector>(_OriginParentSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentIndexOffset = new(0x6DFDA0ABFE49C863);
+    internal static readonly LazySchema _ParentIndexOffset = new(0x6DFDA0ABFE49C863);
 
     public ref int ParentIndex
     {
@@ -35,7 +35,7 @@ internal partial class ragdollelement_tImpl : SchemaClass, ragdollelement_t
             return ref _Handle.AsRef<int>(_ParentIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x6DFDA0AB5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x6DFDA0AB5ACFC08D);
 
     public ref float Radius
     {
@@ -44,7 +44,7 @@ internal partial class ragdollelement_tImpl : SchemaClass, ragdollelement_t
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0x6DFDA0ABCAB61C56);
+    internal static readonly LazySchema _HeightOffset = new(0x6DFDA0ABCAB61C56);
 
     public ref int Height
     {

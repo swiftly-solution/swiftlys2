@@ -17,7 +17,7 @@ internal partial class CSoundEventParameterImpl : CBaseEntityImpl, CSoundEventPa
 {
     public CSoundEventParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamNameOffset = new(0xEFEED49AFF6F4311);
+    internal static readonly LazySchema _ParamNameOffset = new(0xEFEED49AFF6F4311);
 
     public string ParamName
     {
@@ -30,7 +30,7 @@ internal partial class CSoundEventParameterImpl : CBaseEntityImpl, CSoundEventPa
             Schema.SetString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FloatValueOffset = new(0xEFEED49A80BDA558);
+    internal static readonly LazySchema _FloatValueOffset = new(0xEFEED49A80BDA558);
 
     public ref float FloatValue
     {

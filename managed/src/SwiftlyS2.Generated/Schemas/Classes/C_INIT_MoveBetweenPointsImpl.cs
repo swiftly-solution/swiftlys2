@@ -17,7 +17,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
 {
     public C_INIT_MoveBetweenPointsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedMinOffset = new(0xE2F19642B52776BE);
+    internal static readonly LazySchema _SpeedMinOffset = new(0xE2F19642B52776BE);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
@@ -29,7 +29,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMaxOffset = new(0xE2F19642C7140B5C);
+    internal static readonly LazySchema _SpeedMaxOffset = new(0xE2F19642C7140B5C);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
@@ -41,7 +41,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _EndSpreadOffset = new(0xE2F196423D9143DB);
+    internal static readonly LazySchema _EndSpreadOffset = new(0xE2F196423D9143DB);
     private CPerParticleFloatInputImpl? _EndSpreadInstance;
 
     public CPerParticleFloatInput EndSpread
@@ -53,7 +53,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _StartOffsetOffset = new(0xE2F1964269A449AA);
+    internal static readonly LazySchema _StartOffsetOffset = new(0xE2F1964269A449AA);
     private CPerParticleFloatInputImpl? _StartOffsetInstance;
 
     public CPerParticleFloatInput StartOffset
@@ -65,7 +65,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _EndOffsetOffset = new(0xE2F19642C863E027);
+    internal static readonly LazySchema _EndOffsetOffset = new(0xE2F19642C863E027);
     private CPerParticleFloatInputImpl? _EndOffsetInstance;
 
     public CPerParticleFloatInput EndOffset
@@ -77,7 +77,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return instance;
         }
     }
-    private static readonly LazySchema _EndControlPointNumberOffset = new(0xE2F19642A9FAEC22);
+    internal static readonly LazySchema _EndControlPointNumberOffset = new(0xE2F19642A9FAEC22);
 
     public ref int EndControlPointNumber
     {
@@ -86,7 +86,7 @@ internal partial class C_INIT_MoveBetweenPointsImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<int>(_EndControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _TrailBiasOffset = new(0xE2F1964294C9A26A);
+    internal static readonly LazySchema _TrailBiasOffset = new(0xE2F1964294C9A26A);
 
     public ref bool TrailBias
     {

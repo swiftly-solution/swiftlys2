@@ -17,7 +17,7 @@ internal partial class inv_image_item_tImpl : SchemaClass, inv_image_item_t
 {
     public inv_image_item_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0xA62D7FA3934F4E0A);
+    internal static readonly LazySchema _PositionOffset = new(0xA62D7FA3934F4E0A);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class inv_image_item_tImpl : SchemaClass, inv_image_item_t
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xA62D7FA3AD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xA62D7FA3AD544418);
 
     public ref QAngle Angle
     {
@@ -35,7 +35,7 @@ internal partial class inv_image_item_tImpl : SchemaClass, inv_image_item_t
             return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _Pose_sequenceOffset = new(0xA62D7FA3830B192C);
+    internal static readonly LazySchema _Pose_sequenceOffset = new(0xA62D7FA3830B192C);
 
     public string Pose_sequence
     {

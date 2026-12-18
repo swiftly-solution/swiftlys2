@@ -17,7 +17,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
 {
     public CPhysSurfacePropertiesAudioImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReflectivityOffset = new(0x7FD94D2E904671F3);
+    internal static readonly LazySchema _ReflectivityOffset = new(0x7FD94D2E904671F3);
 
     public ref float Reflectivity
     {
@@ -26,7 +26,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_ReflectivityOffset.Value);
         }
     }
-    private static readonly LazySchema _HardnessFactorOffset = new(0x7FD94D2E376CBD68);
+    internal static readonly LazySchema _HardnessFactorOffset = new(0x7FD94D2E376CBD68);
 
     public ref float HardnessFactor
     {
@@ -35,7 +35,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_HardnessFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _RoughnessFactorOffset = new(0x7FD94D2E8F4C4316);
+    internal static readonly LazySchema _RoughnessFactorOffset = new(0x7FD94D2E8F4C4316);
 
     public ref float RoughnessFactor
     {
@@ -44,7 +44,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_RoughnessFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _RoughThresholdOffset = new(0x7FD94D2EEB458AD9);
+    internal static readonly LazySchema _RoughThresholdOffset = new(0x7FD94D2EEB458AD9);
 
     public ref float RoughThreshold
     {
@@ -53,7 +53,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_RoughThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _HardThresholdOffset = new(0x7FD94D2EEE4B563F);
+    internal static readonly LazySchema _HardThresholdOffset = new(0x7FD94D2EEE4B563F);
 
     public ref float HardThreshold
     {
@@ -62,7 +62,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_HardThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _HardVelocityThresholdOffset = new(0x7FD94D2E296B6B62);
+    internal static readonly LazySchema _HardVelocityThresholdOffset = new(0x7FD94D2E296B6B62);
 
     public ref float HardVelocityThreshold
     {
@@ -71,7 +71,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_HardVelocityThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _StaticImpactVolumeOffset = new(0x7FD94D2E04124001);
+    internal static readonly LazySchema _StaticImpactVolumeOffset = new(0x7FD94D2E04124001);
 
     public ref float StaticImpactVolume
     {
@@ -80,7 +80,7 @@ internal partial class CPhysSurfacePropertiesAudioImpl : SchemaClass, CPhysSurfa
             return ref _Handle.AsRef<float>(_StaticImpactVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionFactorOffset = new(0x7FD94D2E2D764853);
+    internal static readonly LazySchema _OcclusionFactorOffset = new(0x7FD94D2E2D764853);
 
     public ref float OcclusionFactor
     {

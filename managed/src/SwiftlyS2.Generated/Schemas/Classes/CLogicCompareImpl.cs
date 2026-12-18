@@ -17,7 +17,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
 {
     public CLogicCompareImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InValueOffset = new(0xCEFDBF2F414AD5ED);
+    internal static readonly LazySchema _InValueOffset = new(0xCEFDBF2F414AD5ED);
 
     public ref float InValue
     {
@@ -26,7 +26,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
             return ref _Handle.AsRef<float>(_InValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CompareValueOffset = new(0xCEFDBF2F42C0882F);
+    internal static readonly LazySchema _CompareValueOffset = new(0xCEFDBF2F42C0882F);
 
     public ref float CompareValue
     {
@@ -35,7 +35,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
             return ref _Handle.AsRef<float>(_CompareValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OnLessThanOffset = new(0xCEFDBF2FB6AC02FE);
+    internal static readonly LazySchema _OnLessThanOffset = new(0xCEFDBF2FB6AC02FE);
     private SchemaUntypedField? _OnLessThanInstance;
 
     public SchemaUntypedField OnLessThan
@@ -47,7 +47,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
             return instance;
         }
     }
-    private static readonly LazySchema _OnEqualToOffset = new(0xCEFDBF2F87EEC581);
+    internal static readonly LazySchema _OnEqualToOffset = new(0xCEFDBF2F87EEC581);
     private SchemaUntypedField? _OnEqualToInstance;
 
     public SchemaUntypedField OnEqualTo
@@ -59,7 +59,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
             return instance;
         }
     }
-    private static readonly LazySchema _OnNotEqualToOffset = new(0xCEFDBF2FDA1680D6);
+    internal static readonly LazySchema _OnNotEqualToOffset = new(0xCEFDBF2FDA1680D6);
     private SchemaUntypedField? _OnNotEqualToInstance;
 
     public SchemaUntypedField OnNotEqualTo
@@ -71,7 +71,7 @@ internal partial class CLogicCompareImpl : CLogicalEntityImpl, CLogicCompare
             return instance;
         }
     }
-    private static readonly LazySchema _OnGreaterThanOffset = new(0xCEFDBF2F50BD472D);
+    internal static readonly LazySchema _OnGreaterThanOffset = new(0xCEFDBF2F50BD472D);
     private SchemaUntypedField? _OnGreaterThanInstance;
 
     public SchemaUntypedField OnGreaterThan

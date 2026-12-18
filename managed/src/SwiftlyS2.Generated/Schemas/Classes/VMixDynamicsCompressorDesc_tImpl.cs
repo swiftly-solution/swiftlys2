@@ -17,7 +17,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
 {
     public VMixDynamicsCompressorDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FldbOutputGainOffset = new(0x4AC2D50067F97C23);
+    internal static readonly LazySchema _FldbOutputGainOffset = new(0x4AC2D50067F97C23);
 
     public ref float FldbOutputGain
     {
@@ -26,7 +26,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_FldbOutputGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbCompressionThresholdOffset = new(0x4AC2D500C45CDA7C);
+    internal static readonly LazySchema _FldbCompressionThresholdOffset = new(0x4AC2D500C45CDA7C);
 
     public ref float FldbCompressionThreshold
     {
@@ -35,7 +35,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_FldbCompressionThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbKneeWidthOffset = new(0x4AC2D50035532FF2);
+    internal static readonly LazySchema _FldbKneeWidthOffset = new(0x4AC2D50035532FF2);
 
     public ref float FldbKneeWidth
     {
@@ -44,7 +44,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_FldbKneeWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressionRatioOffset = new(0x4AC2D5008B1A1E1A);
+    internal static readonly LazySchema _CompressionRatioOffset = new(0x4AC2D5008B1A1E1A);
 
     public ref float CompressionRatio
     {
@@ -53,7 +53,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_CompressionRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTimeMSOffset = new(0x4AC2D500D4A28216);
+    internal static readonly LazySchema _AttackTimeMSOffset = new(0x4AC2D500D4A28216);
 
     public ref float AttackTimeMS
     {
@@ -62,7 +62,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_AttackTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeMSOffset = new(0x4AC2D500EBB62791);
+    internal static readonly LazySchema _ReleaseTimeMSOffset = new(0x4AC2D500EBB62791);
 
     public ref float ReleaseTimeMS
     {
@@ -71,7 +71,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_ReleaseTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _RMSTimeMSOffset = new(0x4AC2D500FB749526);
+    internal static readonly LazySchema _RMSTimeMSOffset = new(0x4AC2D500FB749526);
 
     public ref float RMSTimeMS
     {
@@ -80,7 +80,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_RMSTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _WetMixOffset = new(0x4AC2D500D5453C15);
+    internal static readonly LazySchema _WetMixOffset = new(0x4AC2D500D5453C15);
 
     public ref float WetMix
     {
@@ -89,7 +89,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static readonly LazySchema _SCHighPassFreqOffset = new(0x4AC2D5006B75D8AA);
+    internal static readonly LazySchema _SCHighPassFreqOffset = new(0x4AC2D5006B75D8AA);
 
     public ref float SCHighPassFreq
     {
@@ -98,7 +98,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<float>(_SCHighPassFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakModeOffset = new(0x4AC2D50087DF35F9);
+    internal static readonly LazySchema _PeakModeOffset = new(0x4AC2D50087DF35F9);
 
     public ref bool PeakMode
     {
@@ -107,7 +107,7 @@ internal partial class VMixDynamicsCompressorDesc_tImpl : SchemaClass, VMixDynam
             return ref _Handle.AsRef<bool>(_PeakModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoMakeupGainOffset = new(0x4AC2D500F8A2ECAA);
+    internal static readonly LazySchema _AutoMakeupGainOffset = new(0x4AC2D500F8A2ECAA);
 
     public ref bool AutoMakeupGain
     {

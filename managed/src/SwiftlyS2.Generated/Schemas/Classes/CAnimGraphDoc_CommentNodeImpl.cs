@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_CommentNodeImpl : CAnimGraphDoc_NodeImpl, C
 {
     public CAnimGraphDoc_CommentNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommentTextOffset = new(0x5E644787F83EE73D);
+    internal static readonly LazySchema _CommentTextOffset = new(0x5E644787F83EE73D);
 
     public string CommentText
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_CommentNodeImpl : CAnimGraphDoc_NodeImpl, C
             Schema.SetCUtlString(_Handle, _CommentTextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0x5E644787E3F672FC);
+    internal static readonly LazySchema _SizeOffset = new(0x5E644787E3F672FC);
 
     public ref Vector2D Size
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_CommentNodeImpl : CAnimGraphDoc_NodeImpl, C
             return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x5E6447878005F278);
+    internal static readonly LazySchema _ColorOffset = new(0x5E6447878005F278);
 
     public ref Color Color
     {

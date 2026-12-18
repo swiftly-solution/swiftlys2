@@ -17,7 +17,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
 {
     public CSeqPoseSettingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PoseParameterOffset = new(0x5EC3BE449DD21486);
+    internal static readonly LazySchema _PoseParameterOffset = new(0x5EC3BE449DD21486);
 
     public ref CBufferString PoseParameter
     {
@@ -26,7 +26,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<CBufferString>(_PoseParameterOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentOffset = new(0x5EC3BE4439471F5F);
+    internal static readonly LazySchema _AttachmentOffset = new(0x5EC3BE4439471F5F);
 
     public ref CBufferString Attachment
     {
@@ -35,7 +35,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<CBufferString>(_AttachmentOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferenceSequenceOffset = new(0x5EC3BE44A84D180E);
+    internal static readonly LazySchema _ReferenceSequenceOffset = new(0x5EC3BE44A84D180E);
 
     public ref CBufferString ReferenceSequence
     {
@@ -44,7 +44,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<CBufferString>(_ReferenceSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x5EC3BE448DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0x5EC3BE448DFCB984);
 
     public ref float Value
     {
@@ -53,7 +53,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<float>(_ValueOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0x5EC3BE44B2ABAD67);
+    internal static readonly LazySchema _XOffset = new(0x5EC3BE44B2ABAD67);
 
     public ref bool X
     {
@@ -62,7 +62,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<bool>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x5EC3BE44B1ABABD4);
+    internal static readonly LazySchema _YOffset = new(0x5EC3BE44B1ABABD4);
 
     public ref bool Y
     {
@@ -71,7 +71,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<bool>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0x5EC3BE44B4ABB08D);
+    internal static readonly LazySchema _ZOffset = new(0x5EC3BE44B4ABB08D);
 
     public ref bool Z
     {
@@ -80,7 +80,7 @@ internal partial class CSeqPoseSettingImpl : SchemaClass, CSeqPoseSetting
             return ref _Handle.AsRef<bool>(_ZOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x5EC3BE4421B39888);
+    internal static readonly LazySchema _TypeOffset = new(0x5EC3BE4421B39888);
 
     public ref int Type
     {

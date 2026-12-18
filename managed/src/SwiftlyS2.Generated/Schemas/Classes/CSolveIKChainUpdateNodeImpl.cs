@@ -17,7 +17,7 @@ internal partial class CSolveIKChainUpdateNodeImpl : CUnaryUpdateNodeImpl, CSolv
 {
     public CSolveIKChainUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetHandlesOffset = new(0xE78F1D1F98E248F7);
+    internal static readonly LazySchema _TargetHandlesOffset = new(0xE78F1D1F98E248F7);
 
     public ref CUtlVector<CSolveIKTargetHandle_t> TargetHandles
     {
@@ -26,7 +26,7 @@ internal partial class CSolveIKChainUpdateNodeImpl : CUnaryUpdateNodeImpl, CSolv
             return ref _Handle.AsRef<CUtlVector<CSolveIKTargetHandle_t>>(_TargetHandlesOffset.Value);
         }
     }
-    private static readonly LazySchema _OpFixedDataOffset = new(0xE78F1D1F6960AF8C);
+    internal static readonly LazySchema _OpFixedDataOffset = new(0xE78F1D1F6960AF8C);
     private SolveIKChainPoseOpFixedSettings_tImpl? _OpFixedDataInstance;
 
     public SolveIKChainPoseOpFixedSettings_t OpFixedData

@@ -17,7 +17,7 @@ internal partial class CLogicAchievementImpl : CLogicalEntityImpl, CLogicAchieve
 {
     public CLogicAchievementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xE8C4579F3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xE8C4579F3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CLogicAchievementImpl : CLogicalEntityImpl, CLogicAchieve
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _AchievementEventIDOffset = new(0xE8C4579F12AB7E15);
+    internal static readonly LazySchema _AchievementEventIDOffset = new(0xE8C4579F12AB7E15);
 
     public string AchievementEventID
     {
@@ -39,7 +39,7 @@ internal partial class CLogicAchievementImpl : CLogicalEntityImpl, CLogicAchieve
             Schema.SetString(_Handle, _AchievementEventIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnFiredOffset = new(0xE8C4579F84825730);
+    internal static readonly LazySchema _OnFiredOffset = new(0xE8C4579F84825730);
 
     public ref CEntityIOOutput OnFired
     {

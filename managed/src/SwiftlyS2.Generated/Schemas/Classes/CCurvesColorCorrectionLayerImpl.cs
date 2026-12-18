@@ -17,7 +17,7 @@ internal partial class CCurvesColorCorrectionLayerImpl : CColorCorrectionLayerIm
 {
     public CCurvesColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurvePointsRGBOffset = new(0x134C626A552ED952);
+    internal static readonly LazySchema _CurvePointsRGBOffset = new(0x134C626A552ED952);
 
     public ref CUtlVector<Vector2D> CurvePointsRGB
     {
@@ -26,7 +26,7 @@ internal partial class CCurvesColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_CurvePointsRGBOffset.Value);
         }
     }
-    private static readonly LazySchema _CurvePointsROffset = new(0x134C626AEBE9CE4B);
+    internal static readonly LazySchema _CurvePointsROffset = new(0x134C626AEBE9CE4B);
 
     public ref CUtlVector<Vector2D> CurvePointsR
     {
@@ -35,7 +35,7 @@ internal partial class CCurvesColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_CurvePointsROffset.Value);
         }
     }
-    private static readonly LazySchema _CurvePointsGOffset = new(0x134C626AFEE9EC34);
+    internal static readonly LazySchema _CurvePointsGOffset = new(0x134C626AFEE9EC34);
 
     public ref CUtlVector<Vector2D> CurvePointsG
     {
@@ -44,7 +44,7 @@ internal partial class CCurvesColorCorrectionLayerImpl : CColorCorrectionLayerIm
             return ref _Handle.AsRef<CUtlVector<Vector2D>>(_CurvePointsGOffset.Value);
         }
     }
-    private static readonly LazySchema _CurvePointsBOffset = new(0x134C626AFBE9E77B);
+    internal static readonly LazySchema _CurvePointsBOffset = new(0x134C626AFBE9E77B);
 
     public ref CUtlVector<Vector2D> CurvePointsB
     {

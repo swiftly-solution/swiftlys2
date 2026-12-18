@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlaySceneBaseImpl : CPulseCell_BaseYie
 {
     public CPulseCell_Outflow_PlaySceneBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnFinishedOffset = new(0x647C41D08D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0x647C41D08D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Outflow_PlaySceneBaseImpl : CPulseCell_BaseYie
             return instance;
         }
     }
-    private static readonly LazySchema _TriggersOffset = new(0x647C41D06E7B12D0);
+    internal static readonly LazySchema _TriggersOffset = new(0x647C41D06E7B12D0);
 
     public ref CUtlVector<CPulse_OutflowConnection> Triggers
     {

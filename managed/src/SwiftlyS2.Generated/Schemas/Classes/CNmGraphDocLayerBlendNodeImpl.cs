@@ -17,7 +17,7 @@ internal partial class CNmGraphDocLayerBlendNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CNmGraphDocLayerBlendNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnlySampleBaseRootMotionOffset = new(0xACCC311929BC8CF2);
+    internal static readonly LazySchema _OnlySampleBaseRootMotionOffset = new(0xACCC311929BC8CF2);
 
     public ref bool OnlySampleBaseRootMotion
     {

@@ -17,7 +17,7 @@ internal partial class RelationshipOverride_tImpl : Relationship_tImpl, Relation
 {
     public RelationshipOverride_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0x2EECEBE0D33FF5DA);
+    internal static readonly LazySchema _EntityOffset = new(0x2EECEBE0D33FF5DA);
 
     public ref CHandle<CBaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class RelationshipOverride_tImpl : Relationship_tImpl, Relation
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ClassTypeOffset = new(0x2EECEBE040A47427);
+    internal static readonly LazySchema _ClassTypeOffset = new(0x2EECEBE040A47427);
 
     public ref Class_T ClassType
     {

@@ -17,7 +17,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
 {
     public CMixDelayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x8A44AEBB5A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x8A44AEBB5A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0x8A44AEBB7D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x8A44AEBB7D68FD6E);
 
     public ref float Delay
     {
@@ -35,7 +35,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbDirectGainOffset = new(0x8A44AEBBE0324B8B);
+    internal static readonly LazySchema _FldbDirectGainOffset = new(0x8A44AEBBE0324B8B);
 
     public ref float FldbDirectGain
     {
@@ -44,7 +44,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_FldbDirectGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbDelayGainOffset = new(0x8A44AEBBF83FC2EF);
+    internal static readonly LazySchema _FldbDelayGainOffset = new(0x8A44AEBBF83FC2EF);
 
     public ref float FldbDelayGain
     {
@@ -53,7 +53,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_FldbDelayGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbFeedbackGainOffset = new(0x8A44AEBBA82F8479);
+    internal static readonly LazySchema _FldbFeedbackGainOffset = new(0x8A44AEBBA82F8479);
 
     public ref float FldbFeedbackGain
     {
@@ -62,7 +62,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_FldbFeedbackGainOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x8A44AEBBB91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0x8A44AEBBB91935E1);
 
     public ref float Width
     {
@@ -71,7 +71,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableFilterOffset = new(0x8A44AEBBA12F9BE8);
+    internal static readonly LazySchema _EnableFilterOffset = new(0x8A44AEBBA12F9BE8);
 
     public ref bool EnableFilter
     {
@@ -80,7 +80,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<bool>(_EnableFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterTypeOffset = new(0x8A44AEBB7E582F6F);
+    internal static readonly LazySchema _FilterTypeOffset = new(0x8A44AEBB7E582F6F);
 
     public string FilterType
     {
@@ -93,7 +93,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             Schema.SetCUtlString(_Handle, _FilterTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0x8A44AEBBD2C16DD7);
+    internal static readonly LazySchema _FrequencyOffset = new(0x8A44AEBBD2C16DD7);
 
     public ref float Frequency
     {
@@ -102,7 +102,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _QOffset = new(0x8A44AEBB96122E3A);
+    internal static readonly LazySchema _QOffset = new(0x8A44AEBB96122E3A);
 
     public ref float Q
     {
@@ -111,7 +111,7 @@ internal partial class CMixDelayImpl : CMixPropertyBaseImpl, CMixDelay
             return ref _Handle.AsRef<float>(_QOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbGainOffset = new(0x8A44AEBB31BF2DF2);
+    internal static readonly LazySchema _FldbGainOffset = new(0x8A44AEBB31BF2DF2);
 
     public ref float FldbGain
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SolveIKChainNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_SolveIKChainNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x5574A11A1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x5574A11A1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_SolveIKChainNodeImpl : CAnimGraphDoc_NodeIm
             return instance;
         }
     }
-    private static readonly LazySchema _IkChainsOffset = new(0x5574A11AB3093787);
+    internal static readonly LazySchema _IkChainsOffset = new(0x5574A11AB3093787);
 
     public ref CUtlVector<CSolveIKChainAnimNodeChainData> IkChains
     {

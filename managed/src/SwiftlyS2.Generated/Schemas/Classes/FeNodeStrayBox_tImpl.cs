@@ -17,7 +17,7 @@ internal partial class FeNodeStrayBox_tImpl : SchemaClass, FeNodeStrayBox_t
 {
     public FeNodeStrayBox_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x6809134DFBEAA903);
+    internal static readonly LazySchema _MinOffset = new(0x6809134DFBEAA903);
 
     public ref Vector Min
     {
@@ -26,7 +26,7 @@ internal partial class FeNodeStrayBox_tImpl : SchemaClass, FeNodeStrayBox_t
             return ref _Handle.AsRef<Vector>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x6809134DB8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x6809134DB8D52E48);
 
     public ref uint Flags
     {
@@ -35,7 +35,7 @@ internal partial class FeNodeStrayBox_tImpl : SchemaClass, FeNodeStrayBox_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x6809134DF1FE20FD);
+    internal static readonly LazySchema _MaxOffset = new(0x6809134DF1FE20FD);
 
     public ref Vector Max
     {
@@ -44,14 +44,14 @@ internal partial class FeNodeStrayBox_tImpl : SchemaClass, FeNodeStrayBox_t
             return ref _Handle.AsRef<Vector>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x6809134DCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x6809134DCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x6809134DCD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }

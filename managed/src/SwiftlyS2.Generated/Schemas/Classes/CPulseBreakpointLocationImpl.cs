@@ -17,7 +17,7 @@ internal partial class CPulseBreakpointLocationImpl : SchemaClass, CPulseBreakpo
 {
     public CPulseBreakpointLocationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIDOffset = new(0x985BB7CF66BE98D8);
+    internal static readonly LazySchema _NodeIDOffset = new(0x985BB7CF66BE98D8);
     private PulseDocNodeID_tImpl? _NodeIDInstance;
 
     public PulseDocNodeID_t NodeID
@@ -29,7 +29,7 @@ internal partial class CPulseBreakpointLocationImpl : SchemaClass, CPulseBreakpo
             return instance;
         }
     }
-    private static readonly LazySchema _SequencePointOffset = new(0x985BB7CF9996CEDE);
+    internal static readonly LazySchema _SequencePointOffset = new(0x985BB7CF9996CEDE);
     private SchemaUntypedField? _SequencePointInstance;
 
     public SchemaUntypedField SequencePoint
@@ -41,7 +41,7 @@ internal partial class CPulseBreakpointLocationImpl : SchemaClass, CPulseBreakpo
             return instance;
         }
     }
-    private static readonly LazySchema _PortNameOffset = new(0x985BB7CF07237B65);
+    internal static readonly LazySchema _PortNameOffset = new(0x985BB7CF07237B65);
     private SchemaUntypedField? _PortNameInstance;
 
     public SchemaUntypedField PortName
@@ -53,7 +53,7 @@ internal partial class CPulseBreakpointLocationImpl : SchemaClass, CPulseBreakpo
             return instance;
         }
     }
-    private static readonly LazySchema _DeferBreakOffset = new(0x985BB7CF048AE24E);
+    internal static readonly LazySchema _DeferBreakOffset = new(0x985BB7CF048AE24E);
 
     public ref bool DeferBreak
     {

@@ -17,7 +17,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
 {
     public CCollisionPropertyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CollisionAttributeOffset = new(0x794D87F77E1AEF05);
+    internal static readonly LazySchema _CollisionAttributeOffset = new(0x794D87F77E1AEF05);
     private VPhysicsCollisionAttribute_tImpl? _CollisionAttributeInstance;
 
     public VPhysicsCollisionAttribute_t CollisionAttribute
@@ -29,7 +29,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return instance;
         }
     }
-    private static readonly LazySchema _MinsOffset = new(0x794D87F70E57F80C);
+    internal static readonly LazySchema _MinsOffset = new(0x794D87F70E57F80C);
 
     public ref Vector Mins
     {
@@ -38,7 +38,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxsOffset = new(0x794D87F77D388D3E);
+    internal static readonly LazySchema _MaxsOffset = new(0x794D87F77D388D3E);
 
     public ref Vector Maxs
     {
@@ -47,7 +47,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_MaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidFlagsOffset = new(0x794D87F7B21D0CFB);
+    internal static readonly LazySchema _SolidFlagsOffset = new(0x794D87F7B21D0CFB);
 
     public ref byte SolidFlags
     {
@@ -56,7 +56,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<byte>(_SolidFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidTypeOffset = new(0x794D87F7BE0FC0E8);
+    internal static readonly LazySchema _SolidTypeOffset = new(0x794D87F7BE0FC0E8);
 
     public ref SolidType_t SolidType
     {
@@ -65,7 +65,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<SolidType_t>(_SolidTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerBloatOffset = new(0x794D87F789A6F5C3);
+    internal static readonly LazySchema _TriggerBloatOffset = new(0x794D87F789A6F5C3);
 
     public ref byte TriggerBloat
     {
@@ -74,7 +74,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<byte>(_TriggerBloatOffset.Value);
         }
     }
-    private static readonly LazySchema _SurroundTypeOffset = new(0x794D87F725FA3137);
+    internal static readonly LazySchema _SurroundTypeOffset = new(0x794D87F725FA3137);
 
     public ref SurroundingBoundsType_t SurroundType
     {
@@ -83,7 +83,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<SurroundingBoundsType_t>(_SurroundTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupOffset = new(0x794D87F791BF7016);
+    internal static readonly LazySchema _CollisionGroupOffset = new(0x794D87F791BF7016);
 
     public ref byte CollisionGroup
     {
@@ -92,7 +92,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<byte>(_CollisionGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _EnablePhysicsOffset = new(0x794D87F7BCD6B6BB);
+    internal static readonly LazySchema _EnablePhysicsOffset = new(0x794D87F7BCD6B6BB);
 
     public ref byte EnablePhysics
     {
@@ -101,7 +101,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<byte>(_EnablePhysicsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundingRadiusOffset = new(0x794D87F74C638611);
+    internal static readonly LazySchema _BoundingRadiusOffset = new(0x794D87F74C638611);
 
     public ref float BoundingRadius
     {
@@ -110,7 +110,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<float>(_BoundingRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecifiedSurroundingMinsOffset = new(0x794D87F71406E000);
+    internal static readonly LazySchema _SpecifiedSurroundingMinsOffset = new(0x794D87F71406E000);
 
     public ref Vector SpecifiedSurroundingMins
     {
@@ -119,7 +119,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_SpecifiedSurroundingMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecifiedSurroundingMaxsOffset = new(0x794D87F792FCA91A);
+    internal static readonly LazySchema _SpecifiedSurroundingMaxsOffset = new(0x794D87F792FCA91A);
 
     public ref Vector SpecifiedSurroundingMaxs
     {
@@ -128,7 +128,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_SpecifiedSurroundingMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _SurroundingMaxsOffset = new(0x794D87F7F5AED3D6);
+    internal static readonly LazySchema _SurroundingMaxsOffset = new(0x794D87F7F5AED3D6);
 
     public ref Vector SurroundingMaxs
     {
@@ -137,7 +137,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_SurroundingMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _SurroundingMinsOffset = new(0x794D87F7749A0F94);
+    internal static readonly LazySchema _SurroundingMinsOffset = new(0x794D87F7749A0F94);
 
     public ref Vector SurroundingMins
     {
@@ -146,7 +146,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_SurroundingMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleCenter1Offset = new(0x794D87F7A5E81978);
+    internal static readonly LazySchema _CapsuleCenter1Offset = new(0x794D87F7A5E81978);
 
     public ref Vector CapsuleCenter1
     {
@@ -155,7 +155,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_CapsuleCenter1Offset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleCenter2Offset = new(0x794D87F7A8E81E31);
+    internal static readonly LazySchema _CapsuleCenter2Offset = new(0x794D87F7A8E81E31);
 
     public ref Vector CapsuleCenter2
     {
@@ -164,7 +164,7 @@ internal partial class CCollisionPropertyImpl : SchemaClass, CCollisionProperty
             return ref _Handle.AsRef<Vector>(_CapsuleCenter2Offset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleRadiusOffset = new(0x794D87F7A1A593D0);
+    internal static readonly LazySchema _CapsuleRadiusOffset = new(0x794D87F7A1A593D0);
 
     public ref float CapsuleRadius
     {

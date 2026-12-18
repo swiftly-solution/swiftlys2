@@ -17,7 +17,7 @@ internal partial class CLightRigVMapImpl : SchemaClass, CLightRigVMap
 {
     public CLightRigVMapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MapNameOffset = new(0x84B49E84546CE6CA);
+    internal static readonly LazySchema _MapNameOffset = new(0x84B49E84546CE6CA);
     private SchemaUntypedField? _MapNameInstance;
 
     public SchemaUntypedField MapName
@@ -29,7 +29,7 @@ internal partial class CLightRigVMapImpl : SchemaClass, CLightRigVMap
             return instance;
         }
     }
-    private static readonly LazySchema _Render3DSkyboxOffset = new(0x84B49E842D0FCAAC);
+    internal static readonly LazySchema _Render3DSkyboxOffset = new(0x84B49E842D0FCAAC);
 
     public ref bool Render3DSkybox
     {
@@ -38,7 +38,7 @@ internal partial class CLightRigVMapImpl : SchemaClass, CLightRigVMap
             return ref _Handle.AsRef<bool>(_Render3DSkyboxOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticlesTraceAgainstMapOffset = new(0x84B49E84BA315FE6);
+    internal static readonly LazySchema _ParticlesTraceAgainstMapOffset = new(0x84B49E84BA315FE6);
 
     public ref bool ParticlesTraceAgainstMap
     {

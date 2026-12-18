@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
 {
     public CNmGraphDocTargetControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsSetOffset = new(0x942A86F84307E3B3);
+    internal static readonly LazySchema _IsSetOffset = new(0x942A86F84307E3B3);
 
     public ref bool IsSet
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
             return ref _Handle.AsRef<bool>(_IsSetOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBoneIDOffset = new(0x942A86F8109A89D2);
+    internal static readonly LazySchema _IsBoneIDOffset = new(0x942A86F8109A89D2);
 
     public ref bool IsBoneID
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
             return ref _Handle.AsRef<bool>(_IsBoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOrientationOffset = new(0x942A86F873373E02);
+    internal static readonly LazySchema _TargetOrientationOffset = new(0x942A86F873373E02);
 
     public ref QAngle TargetOrientation
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
             return ref _Handle.AsRef<QAngle>(_TargetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetPositionOffset = new(0x942A86F88026C47B);
+    internal static readonly LazySchema _TargetPositionOffset = new(0x942A86F88026C47B);
 
     public ref Vector TargetPosition
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocTargetControlParameterNodeImpl : CNmGraphDocCo
             return ref _Handle.AsRef<Vector>(_TargetPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewStartBoneIDOffset = new(0x942A86F873BAA76A);
+    internal static readonly LazySchema _PreviewStartBoneIDOffset = new(0x942A86F873BAA76A);
 
     public ref CGlobalSymbol PreviewStartBoneID
     {

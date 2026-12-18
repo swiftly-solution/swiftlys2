@@ -17,7 +17,7 @@ internal partial class CMixGroupBoxImpl : CMixPropertyBaseImpl, CMixGroupBox
 {
     public CMixGroupBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0x93FCA3508005F278);
+    internal static readonly LazySchema _ColorOffset = new(0x93FCA3508005F278);
 
     public ref Color Color
     {
@@ -26,7 +26,7 @@ internal partial class CMixGroupBoxImpl : CMixPropertyBaseImpl, CMixGroupBox
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _MovesNodesOffset = new(0x93FCA350322EE33A);
+    internal static readonly LazySchema _MovesNodesOffset = new(0x93FCA350322EE33A);
 
     public ref bool MovesNodes
     {

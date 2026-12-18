@@ -17,7 +17,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
 {
     public CPointEntityFinderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0xC59CB1336EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0xC59CB1336EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterNameOffset = new(0xC59CB13309C86445);
+    internal static readonly LazySchema _FilterNameOffset = new(0xC59CB13309C86445);
 
     public string FilterName
     {
@@ -39,7 +39,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0xC59CB13345D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0xC59CB13345D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {
@@ -48,7 +48,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             return ref _Handle.AsRef<CHandle<CBaseFilter>>(_FilterOffset.Value);
         }
     }
-    private static readonly LazySchema _RefNameOffset = new(0xC59CB1339640D172);
+    internal static readonly LazySchema _RefNameOffset = new(0xC59CB1339640D172);
 
     public string RefName
     {
@@ -61,7 +61,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             Schema.SetString(_Handle, _RefNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ReferenceOffset = new(0xC59CB1338100A1A4);
+    internal static readonly LazySchema _ReferenceOffset = new(0xC59CB1338100A1A4);
 
     public ref CHandle<CBaseEntity> Reference
     {
@@ -70,7 +70,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _FindMethodOffset = new(0xC59CB1331B37C627);
+    internal static readonly LazySchema _FindMethodOffset = new(0xC59CB1331B37C627);
 
     public ref EntFinderMethod_t FindMethod
     {
@@ -79,7 +79,7 @@ internal partial class CPointEntityFinderImpl : CBaseEntityImpl, CPointEntityFin
             return ref _Handle.AsRef<EntFinderMethod_t>(_FindMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFoundEntityOffset = new(0xC59CB133119B4E6F);
+    internal static readonly LazySchema _OnFoundEntityOffset = new(0xC59CB133119B4E6F);
 
     public ref CEntityIOOutput OnFoundEntity
     {

@@ -17,7 +17,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
 {
     public SkeletonAnimCapture_t__Frame_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeOffset = new(0x413CC2EEC957229E);
+    internal static readonly LazySchema _TimeOffset = new(0x413CC2EEC957229E);
 
     public ref float Time
     {
@@ -26,7 +26,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StampOffset = new(0x413CC2EE11943004);
+    internal static readonly LazySchema _StampOffset = new(0x413CC2EE11943004);
     private SkeletonAnimCapture_t__FrameStamp_tImpl? _StampInstance;
 
     public SkeletonAnimCapture_t__FrameStamp_t Stamp
@@ -38,7 +38,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return instance;
         }
     }
-    private static readonly LazySchema _TransformOffset = new(0x413CC2EE6EC5209B);
+    internal static readonly LazySchema _TransformOffset = new(0x413CC2EE6EC5209B);
 
     public ref CTransform Transform
     {
@@ -47,7 +47,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportOffset = new(0x413CC2EEE663C11E);
+    internal static readonly LazySchema _TeleportOffset = new(0x413CC2EEE663C11E);
 
     public ref bool Teleport
     {
@@ -56,7 +56,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<bool>(_TeleportOffset.Value);
         }
     }
-    private static readonly LazySchema _CompositeBonesOffset = new(0x413CC2EE5F49062B);
+    internal static readonly LazySchema _CompositeBonesOffset = new(0x413CC2EE5F49062B);
 
     public ref CUtlVector<CTransform> CompositeBones
     {
@@ -65,7 +65,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_CompositeBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _SimStateBonesOffset = new(0x413CC2EE5DAE9398);
+    internal static readonly LazySchema _SimStateBonesOffset = new(0x413CC2EE5DAE9398);
 
     public ref CUtlVector<CTransform> SimStateBones
     {
@@ -74,7 +74,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_SimStateBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _FeModelAnimsOffset = new(0x413CC2EE62EC797D);
+    internal static readonly LazySchema _FeModelAnimsOffset = new(0x413CC2EE62EC797D);
 
     public ref CUtlVector<CTransform> FeModelAnims
     {
@@ -83,7 +83,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_FeModelAnimsOffset.Value);
         }
     }
-    private static readonly LazySchema _FeModelPosOffset = new(0x413CC2EECA74E7F5);
+    internal static readonly LazySchema _FeModelPosOffset = new(0x413CC2EECA74E7F5);
 
     public ref CUtlVector<Vector> FeModelPos
     {
@@ -92,7 +92,7 @@ internal partial class SkeletonAnimCapture_t__Frame_tImpl : SchemaClass, Skeleto
             return ref _Handle.AsRef<CUtlVector<Vector>>(_FeModelPosOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexControllerWeightsOffset = new(0x413CC2EECA3D8033);
+    internal static readonly LazySchema _FlexControllerWeightsOffset = new(0x413CC2EECA3D8033);
 
     public ref CUtlVector<float> FlexControllerWeights
     {

@@ -17,7 +17,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
 {
     public CSeqMultiFetchFlagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RealtimeOffset = new(0xE7EB44FCB658139C);
+    internal static readonly LazySchema _RealtimeOffset = new(0xE7EB44FCB658139C);
 
     public ref bool Realtime
     {
@@ -26,7 +26,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
             return ref _Handle.AsRef<bool>(_RealtimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CyleposeOffset = new(0xE7EB44FCCB757B6B);
+    internal static readonly LazySchema _CyleposeOffset = new(0xE7EB44FCCB757B6B);
 
     public ref bool Cylepose
     {
@@ -35,7 +35,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
             return ref _Handle.AsRef<bool>(_CyleposeOffset.Value);
         }
     }
-    private static readonly LazySchema _B0DOffset = new(0xE7EB44FC76DE6DB1);
+    internal static readonly LazySchema _B0DOffset = new(0xE7EB44FC76DE6DB1);
 
     public ref bool B0D
     {
@@ -44,7 +44,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
             return ref _Handle.AsRef<bool>(_B0DOffset.Value);
         }
     }
-    private static readonly LazySchema _B1DOffset = new(0xE7EB44FC50DBF348);
+    internal static readonly LazySchema _B1DOffset = new(0xE7EB44FC50DBF348);
 
     public ref bool B1D
     {
@@ -53,7 +53,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
             return ref _Handle.AsRef<bool>(_B1DOffset.Value);
         }
     }
-    private static readonly LazySchema _B2DOffset = new(0xE7EB44FC42E42C03);
+    internal static readonly LazySchema _B2DOffset = new(0xE7EB44FC42E42C03);
 
     public ref bool B2D
     {
@@ -62,7 +62,7 @@ internal partial class CSeqMultiFetchFlagImpl : SchemaClass, CSeqMultiFetchFlag
             return ref _Handle.AsRef<bool>(_B2DOffset.Value);
         }
     }
-    private static readonly LazySchema _B2D_TRIOffset = new(0xE7EB44FCC9FA6A0D);
+    internal static readonly LazySchema _B2D_TRIOffset = new(0xE7EB44FCC9FA6A0D);
 
     public ref bool B2D_TRI
     {

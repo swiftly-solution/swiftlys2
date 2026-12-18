@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_SelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0x155C5EBF7415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x155C5EBF7415FA72);
 
     public ref CUtlVector<CAnimGraphDoc_NodeConnection> Children
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<CUtlVector<CAnimGraphDoc_NodeConnection>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackChildOffset = new(0x155C5EBF38210DF3);
+    internal static readonly LazySchema _FallbackChildOffset = new(0x155C5EBF38210DF3);
     private CAnimGraphDoc_NodeConnectionImpl? _FallbackChildInstance;
 
     public CAnimGraphDoc_NodeConnection FallbackChild
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0x155C5EBFB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x155C5EBFB46C8540);
 
     public ref CUtlVector<AnimTagID> Tags
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<CUtlVector<AnimTagID>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionSourceOffset = new(0x155C5EBFCE01A088);
+    internal static readonly LazySchema _SelectionSourceOffset = new(0x155C5EBFCE01A088);
 
     public ref SelectionSource_t SelectionSource
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<SelectionSource_t>(_SelectionSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BoolParamNameOffset = new(0x155C5EBFCE26FF11);
+    internal static readonly LazySchema _BoolParamNameOffset = new(0x155C5EBFCE26FF11);
 
     public string BoolParamName
     {
@@ -69,7 +69,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _BoolParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BoolParamIDOffset = new(0x155C5EBFA3993167);
+    internal static readonly LazySchema _BoolParamIDOffset = new(0x155C5EBFA3993167);
     private AnimParamIDImpl? _BoolParamIDInstance;
 
     public AnimParamID BoolParamID
@@ -81,7 +81,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _EnumParamNameOffset = new(0x155C5EBFC29BDD4A);
+    internal static readonly LazySchema _EnumParamNameOffset = new(0x155C5EBFC29BDD4A);
 
     public string EnumParamName
     {
@@ -94,7 +94,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _EnumParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EnumParamIDOffset = new(0x155C5EBFC9896644);
+    internal static readonly LazySchema _EnumParamIDOffset = new(0x155C5EBFC9896644);
     private AnimParamIDImpl? _EnumParamIDInstance;
 
     public AnimParamID EnumParamID
@@ -106,7 +106,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TagIDOffset = new(0x155C5EBF1F65DDFE);
+    internal static readonly LazySchema _TagIDOffset = new(0x155C5EBF1F65DDFE);
     private AnimTagIDImpl? _TagIDInstance;
 
     public AnimTagID TagID
@@ -118,7 +118,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _BlendDurationOffset = new(0x155C5EBFBC9B1228);
+    internal static readonly LazySchema _BlendDurationOffset = new(0x155C5EBFBC9B1228);
     private CFloatAnimValueImpl? _BlendDurationInstance;
 
     public CFloatAnimValue BlendDuration
@@ -130,7 +130,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TagBehaviorOffset = new(0x155C5EBF667DD4B5);
+    internal static readonly LazySchema _TagBehaviorOffset = new(0x155C5EBF667DD4B5);
 
     public ref SelectorTagBehavior_t TagBehavior
     {
@@ -139,7 +139,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<SelectorTagBehavior_t>(_TagBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetOnChangeOffset = new(0x155C5EBFE8AD58E9);
+    internal static readonly LazySchema _ResetOnChangeOffset = new(0x155C5EBFE8AD58E9);
 
     public ref bool ResetOnChange
     {
@@ -148,7 +148,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ResetOnChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncCyclesOnChangeOffset = new(0x155C5EBF5DD67E78);
+    internal static readonly LazySchema _SyncCyclesOnChangeOffset = new(0x155C5EBF5DD67E78);
 
     public ref bool SyncCyclesOnChange
     {
@@ -157,7 +157,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_SyncCyclesOnChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x155C5EBFEED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x155C5EBFEED48004);
 
     public ref bool LockWhenWaning
     {
@@ -166,7 +166,7 @@ internal partial class CAnimGraphDoc_SelectorNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendCurveOffset = new(0x155C5EBF91978183);
+    internal static readonly LazySchema _BlendCurveOffset = new(0x155C5EBF91978183);
     private CBlendCurveImpl? _BlendCurveInstance;
 
     public CBlendCurve BlendCurve

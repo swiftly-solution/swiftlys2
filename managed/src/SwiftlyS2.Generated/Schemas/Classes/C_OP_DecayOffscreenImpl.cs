@@ -17,7 +17,7 @@ internal partial class C_OP_DecayOffscreenImpl : CParticleFunctionOperatorImpl, 
 {
     public C_OP_DecayOffscreenImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffscreenTimeOffset = new(0xA253F9AEB096E1F1);
+    internal static readonly LazySchema _OffscreenTimeOffset = new(0xA253F9AEB096E1F1);
     private CParticleCollectionFloatInputImpl? _OffscreenTimeInstance;
 
     public CParticleCollectionFloatInput OffscreenTime

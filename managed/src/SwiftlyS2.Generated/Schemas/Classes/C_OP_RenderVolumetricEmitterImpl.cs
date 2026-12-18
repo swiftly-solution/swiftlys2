@@ -17,7 +17,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
 {
     public C_OP_RenderVolumetricEmitterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrChannelTypeOffset = new(0x93EEEB29445B3CA3);
+    internal static readonly LazySchema _StrChannelTypeOffset = new(0x93EEEB29445B3CA3);
 
     public string StrChannelType
     {
@@ -30,7 +30,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             Schema.SetCUtlString(_Handle, _StrChannelTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x93EEEB2918853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x93EEEB2918853D59);
 
     public ref ParticleVolumetricSmokeType_t Type
     {
@@ -39,7 +39,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return ref _Handle.AsRef<ParticleVolumetricSmokeType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CreationTypeOffset = new(0x93EEEB29608F8648);
+    internal static readonly LazySchema _CreationTypeOffset = new(0x93EEEB29608F8648);
 
     public ref ParticleVolumetricSmokeCreationType_t CreationType
     {
@@ -48,7 +48,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return ref _Handle.AsRef<ParticleVolumetricSmokeCreationType_t>(_CreationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTypeOffset = new(0x93EEEB29E1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0x93EEEB29E1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {
@@ -57,7 +57,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x93EEEB293B18EB69);
+    internal static readonly LazySchema _PosOffset = new(0x93EEEB293B18EB69);
     private CPerParticleVecInputImpl? _PosInstance;
 
     public CPerParticleVecInput Pos
@@ -69,7 +69,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _VelocityOffset = new(0x93EEEB297CF77892);
+    internal static readonly LazySchema _VelocityOffset = new(0x93EEEB297CF77892);
     private CPerParticleVecInputImpl? _VelocityInstance;
 
     public CPerParticleVecInput Velocity
@@ -81,7 +81,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _PrevPositionOffset = new(0x93EEEB29299B2C27);
+    internal static readonly LazySchema _PrevPositionOffset = new(0x93EEEB29299B2C27);
     private CPerParticleVecInputImpl? _PrevPositionInstance;
 
     public CPerParticleVecInput PrevPosition
@@ -93,7 +93,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x93EEEB29C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x93EEEB29C631B7EA);
     private CPerParticleFloatInputImpl? _SpeedInstance;
 
     public CPerParticleFloatInput Speed
@@ -105,7 +105,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x93EEEB295ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x93EEEB295ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
@@ -117,7 +117,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _DensityOffset = new(0x93EEEB29A7E7CAA1);
+    internal static readonly LazySchema _DensityOffset = new(0x93EEEB29A7E7CAA1);
     private CPerParticleFloatInputImpl? _DensityInstance;
 
     public CPerParticleFloatInput Density
@@ -129,7 +129,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _TemperatureOffset = new(0x93EEEB294EBF15AB);
+    internal static readonly LazySchema _TemperatureOffset = new(0x93EEEB294EBF15AB);
     private CPerParticleFloatInputImpl? _TemperatureInstance;
 
     public CPerParticleFloatInput Temperature
@@ -141,7 +141,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x93EEEB29ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x93EEEB29ED0A1D8B);
     private CPerParticleFloatInputImpl? _MagnitudeInstance;
 
     public CPerParticleFloatInput Magnitude
@@ -153,7 +153,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _KillRadiusOffset = new(0x93EEEB29A0D462BD);
+    internal static readonly LazySchema _KillRadiusOffset = new(0x93EEEB29A0D462BD);
     private CPerParticleFloatInputImpl? _KillRadiusInstance;
 
     public CPerParticleFloatInput KillRadius
@@ -165,7 +165,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _KillDensityScaleOffset = new(0x93EEEB29852F9405);
+    internal static readonly LazySchema _KillDensityScaleOffset = new(0x93EEEB29852F9405);
     private CPerParticleFloatInputImpl? _KillDensityScaleInstance;
 
     public CPerParticleFloatInput KillDensityScale
@@ -177,7 +177,7 @@ internal partial class C_OP_RenderVolumetricEmitterImpl : CParticleFunctionRende
             return instance;
         }
     }
-    private static readonly LazySchema _FalloffOffset = new(0x93EEEB29FA143DCB);
+    internal static readonly LazySchema _FalloffOffset = new(0x93EEEB29FA143DCB);
     private CPerParticleFloatInputImpl? _FalloffInstance;
 
     public CPerParticleFloatInput Falloff

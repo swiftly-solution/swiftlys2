@@ -17,7 +17,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
 {
     public VMixDelayDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FeedbackFilterOffset = new(0x4C891F427C227CDC);
+    internal static readonly LazySchema _FeedbackFilterOffset = new(0x4C891F427C227CDC);
     private VMixFilterDesc_tImpl? _FeedbackFilterInstance;
 
     public VMixFilterDesc_t FeedbackFilter
@@ -29,7 +29,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return instance;
         }
     }
-    private static readonly LazySchema _EnableFilterOffset = new(0x4C891F42A12F9BE8);
+    internal static readonly LazySchema _EnableFilterOffset = new(0x4C891F42A12F9BE8);
 
     public ref bool EnableFilter
     {
@@ -38,7 +38,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return ref _Handle.AsRef<bool>(_EnableFilterOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0x4C891F427D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x4C891F427D68FD6E);
 
     public ref float Delay
     {
@@ -47,7 +47,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectGainOffset = new(0x4C891F42C6ABC039);
+    internal static readonly LazySchema _DirectGainOffset = new(0x4C891F42C6ABC039);
 
     public ref float DirectGain
     {
@@ -56,7 +56,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return ref _Handle.AsRef<float>(_DirectGainOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayGainOffset = new(0x4C891F42708E6A21);
+    internal static readonly LazySchema _DelayGainOffset = new(0x4C891F42708E6A21);
 
     public ref float DelayGain
     {
@@ -65,7 +65,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return ref _Handle.AsRef<float>(_DelayGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackGainOffset = new(0x4C891F427CACF477);
+    internal static readonly LazySchema _FeedbackGainOffset = new(0x4C891F427CACF477);
 
     public ref float FeedbackGain
     {
@@ -74,7 +74,7 @@ internal partial class VMixDelayDesc_tImpl : SchemaClass, VMixDelayDesc_t
             return ref _Handle.AsRef<float>(_FeedbackGainOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x4C891F42B91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0x4C891F42B91935E1);
 
     public ref float Width
     {

@@ -17,7 +17,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
 {
     public CNavPathCostImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AllowLaddersOffset = new(0x2BDEF75106C7F8EB);
+    internal static readonly LazySchema _AllowLaddersOffset = new(0x2BDEF75106C7F8EB);
 
     public ref bool AllowLadders
     {
@@ -26,7 +26,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_AllowLaddersOffset.Value);
         }
     }
-    private static readonly LazySchema _CanFlyOffset = new(0x2BDEF751AADF0602);
+    internal static readonly LazySchema _CanFlyOffset = new(0x2BDEF751AADF0602);
 
     public ref bool CanFly
     {
@@ -35,7 +35,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_CanFlyOffset.Value);
         }
     }
-    private static readonly LazySchema _CanSwimOffset = new(0x2BDEF75125F17AAD);
+    internal static readonly LazySchema _CanSwimOffset = new(0x2BDEF75125F17AAD);
 
     public ref bool CanSwim
     {
@@ -44,7 +44,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_CanSwimOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterToGroundMaxHeightOffset = new(0x2BDEF7515273FD09);
+    internal static readonly LazySchema _WaterToGroundMaxHeightOffset = new(0x2BDEF7515273FD09);
 
     public ref float WaterToGroundMaxHeight
     {
@@ -53,7 +53,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<float>(_WaterToGroundMaxHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundToWaterMaxHeightOffset = new(0x2BDEF7518C4656E1);
+    internal static readonly LazySchema _GroundToWaterMaxHeightOffset = new(0x2BDEF7518C4656E1);
 
     public ref float GroundToWaterMaxHeight
     {
@@ -62,7 +62,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<float>(_GroundToWaterMaxHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundToWaterTransitionDistanceOffset = new(0x2BDEF751EA8FD398);
+    internal static readonly LazySchema _GroundToWaterTransitionDistanceOffset = new(0x2BDEF751EA8FD398);
 
     public ref float GroundToWaterTransitionDistance
     {
@@ -71,7 +71,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<float>(_GroundToWaterTransitionDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterToGroundTransitionDistanceOffset = new(0x2BDEF7512C0330D0);
+    internal static readonly LazySchema _WaterToGroundTransitionDistanceOffset = new(0x2BDEF7512C0330D0);
 
     public ref float WaterToGroundTransitionDistance
     {
@@ -80,7 +80,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<float>(_WaterToGroundTransitionDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FlyingTransitionToleranceOffset = new(0x2BDEF751EA3D127E);
+    internal static readonly LazySchema _FlyingTransitionToleranceOffset = new(0x2BDEF751EA3D127E);
 
     public ref float FlyingTransitionTolerance
     {
@@ -89,7 +89,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<float>(_FlyingTransitionToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _OptimizeFlySpacePathfindsOffset = new(0x2BDEF751407EAEF4);
+    internal static readonly LazySchema _OptimizeFlySpacePathfindsOffset = new(0x2BDEF751407EAEF4);
 
     public ref bool OptimizeFlySpacePathfinds
     {
@@ -98,7 +98,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_OptimizeFlySpacePathfindsOffset.Value);
         }
     }
-    private static readonly LazySchema _StringPullFlySpacePathfindsOffset = new(0x2BDEF7519A681477);
+    internal static readonly LazySchema _StringPullFlySpacePathfindsOffset = new(0x2BDEF7519A681477);
 
     public ref bool StringPullFlySpacePathfinds
     {
@@ -107,7 +107,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_StringPullFlySpacePathfindsOffset.Value);
         }
     }
-    private static readonly LazySchema _SupportsTransitionsOffset = new(0x2BDEF7518357F4DF);
+    internal static readonly LazySchema _SupportsTransitionsOffset = new(0x2BDEF7518357F4DF);
 
     public ref bool SupportsTransitions
     {
@@ -116,7 +116,7 @@ internal partial class CNavPathCostImpl : INavPathCostImpl, CNavPathCost
             return ref _Handle.AsRef<bool>(_SupportsTransitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionPenaltyOffset = new(0x2BDEF751840E6E35);
+    internal static readonly LazySchema _TransitionPenaltyOffset = new(0x2BDEF751840E6E35);
 
     public ref float TransitionPenalty
     {

@@ -17,7 +17,7 @@ internal partial class CVMixToolDocImpl : SchemaClass, CVMixToolDoc
 {
     public CVMixToolDocImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DspPresetsOffset = new(0xBA29AD82F0C71004);
+    internal static readonly LazySchema _DspPresetsOffset = new(0xBA29AD82F0C71004);
     private CVMixToolEffectsListImpl? _DspPresetsInstance;
 
     public CVMixToolEffectsList DspPresets
@@ -29,7 +29,7 @@ internal partial class CVMixToolDocImpl : SchemaClass, CVMixToolDoc
             return instance;
         }
     }
-    private static readonly LazySchema _EffectsPreviewOffset = new(0xBA29AD8242B7ADB7);
+    internal static readonly LazySchema _EffectsPreviewOffset = new(0xBA29AD8242B7ADB7);
     private CEffectsPreviewListImpl? _EffectsPreviewInstance;
 
     public CEffectsPreviewList EffectsPreview
@@ -41,7 +41,7 @@ internal partial class CVMixToolDocImpl : SchemaClass, CVMixToolDoc
             return instance;
         }
     }
-    private static readonly LazySchema _GraphsOffset = new(0xBA29AD82E0A5F67C);
+    internal static readonly LazySchema _GraphsOffset = new(0xBA29AD82E0A5F67C);
 
     public ref CUtlVector<CVMixToolGraphEntry> Graphs
     {
@@ -50,7 +50,7 @@ internal partial class CVMixToolDocImpl : SchemaClass, CVMixToolDoc
             return ref _Handle.AsRef<CUtlVector<CVMixToolGraphEntry>>(_GraphsOffset.Value);
         }
     }
-    private static readonly LazySchema _EditorDataOffset = new(0xBA29AD8245505720);
+    internal static readonly LazySchema _EditorDataOffset = new(0xBA29AD8245505720);
     private CVMixToolEditorDataImpl? _EditorDataInstance;
 
     public CVMixToolEditorData EditorData

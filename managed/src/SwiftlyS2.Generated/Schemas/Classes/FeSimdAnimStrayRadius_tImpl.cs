@@ -17,7 +17,7 @@ internal partial class FeSimdAnimStrayRadius_tImpl : SchemaClass, FeSimdAnimStra
 {
     public FeSimdAnimStrayRadius_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xEEC96A9CCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xEEC96A9CCD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
@@ -29,7 +29,7 @@ internal partial class FeSimdAnimStrayRadius_tImpl : SchemaClass, FeSimdAnimStra
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistOffset = new(0xEEC96A9CC9FFDD57);
+    internal static readonly LazySchema _MaxDistOffset = new(0xEEC96A9CC9FFDD57);
 
     public ref fltx4 MaxDist
     {
@@ -38,7 +38,7 @@ internal partial class FeSimdAnimStrayRadius_tImpl : SchemaClass, FeSimdAnimStra
             return ref _Handle.AsRef<fltx4>(_MaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _RelaxationFactorOffset = new(0xEEC96A9C357F3BFF);
+    internal static readonly LazySchema _RelaxationFactorOffset = new(0xEEC96A9C357F3BFF);
 
     public ref fltx4 RelaxationFactor
     {

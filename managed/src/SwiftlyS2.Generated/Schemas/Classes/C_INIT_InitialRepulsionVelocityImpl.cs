@@ -17,7 +17,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
 {
     public C_INIT_InitialRepulsionVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x562DB6BED58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x562DB6BED58A3195);
 
     public string CollisionGroupName
     {
@@ -30,7 +30,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x562DB6BEBD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x562DB6BEBD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -39,7 +39,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x562DB6BE2EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x562DB6BE2EFED678);
 
     public ref Vector OutputMin
     {
@@ -48,7 +48,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x562DB6BE451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x562DB6BE451280D2);
 
     public ref Vector OutputMax
     {
@@ -57,7 +57,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x562DB6BE3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x562DB6BE3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -66,7 +66,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleOffset = new(0x562DB6BE262A02D6);
+    internal static readonly LazySchema _PerParticleOffset = new(0x562DB6BE262A02D6);
 
     public ref bool PerParticle
     {
@@ -75,7 +75,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<bool>(_PerParticleOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslateOffset = new(0x562DB6BE3EBF32B5);
+    internal static readonly LazySchema _TranslateOffset = new(0x562DB6BE3EBF32B5);
 
     public ref bool Translate
     {
@@ -84,7 +84,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<bool>(_TranslateOffset.Value);
         }
     }
-    private static readonly LazySchema _ProportionalOffset = new(0x562DB6BE891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0x562DB6BE891F328A);
 
     public ref bool Proportional
     {
@@ -93,7 +93,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceLengthOffset = new(0x562DB6BEF5A5DE40);
+    internal static readonly LazySchema _TraceLengthOffset = new(0x562DB6BEF5A5DE40);
 
     public ref float TraceLength
     {
@@ -102,7 +102,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<float>(_TraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _PerParticleTROffset = new(0x562DB6BE4B71761C);
+    internal static readonly LazySchema _PerParticleTROffset = new(0x562DB6BE4B71761C);
 
     public ref bool PerParticleTR
     {
@@ -111,7 +111,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<bool>(_PerParticleTROffset.Value);
         }
     }
-    private static readonly LazySchema _InheritOffset = new(0x562DB6BE286627C0);
+    internal static readonly LazySchema _InheritOffset = new(0x562DB6BE286627C0);
 
     public ref bool Inherit
     {
@@ -120,7 +120,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<bool>(_InheritOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildCPOffset = new(0x562DB6BE982ACC02);
+    internal static readonly LazySchema _ChildCPOffset = new(0x562DB6BE982ACC02);
 
     public ref int ChildCP
     {
@@ -129,7 +129,7 @@ internal partial class C_INIT_InitialRepulsionVelocityImpl : CParticleFunctionIn
             return ref _Handle.AsRef<int>(_ChildCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x562DB6BEE3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x562DB6BEE3F3C965);
 
     public ref int ChildGroupID
     {

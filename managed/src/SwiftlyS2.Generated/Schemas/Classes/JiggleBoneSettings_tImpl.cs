@@ -17,7 +17,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
 {
     public JiggleBoneSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexOffset = new(0xBEFF05219F407B79);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xBEFF05219F407B79);
 
     public ref int BoneIndex
     {
@@ -26,7 +26,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringStrengthOffset = new(0xBEFF0521595D254F);
+    internal static readonly LazySchema _SpringStrengthOffset = new(0xBEFF0521595D254F);
 
     public ref float SpringStrength
     {
@@ -35,7 +35,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<float>(_SpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTimeStepOffset = new(0xBEFF052177D1E0C4);
+    internal static readonly LazySchema _MaxTimeStepOffset = new(0xBEFF052177D1E0C4);
 
     public ref float MaxTimeStep
     {
@@ -44,7 +44,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<float>(_MaxTimeStepOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xBEFF0521AAC624EB);
+    internal static readonly LazySchema _DampingOffset = new(0xBEFF0521AAC624EB);
 
     public ref float Damping
     {
@@ -53,7 +53,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<float>(_DampingOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsMaxLSOffset = new(0xBEFF0521ABADA913);
+    internal static readonly LazySchema _BoundsMaxLSOffset = new(0xBEFF0521ABADA913);
 
     public ref Vector BoundsMaxLS
     {
@@ -62,7 +62,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<Vector>(_BoundsMaxLSOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsMinLSOffset = new(0xBEFF0521FF607855);
+    internal static readonly LazySchema _BoundsMinLSOffset = new(0xBEFF0521FF607855);
 
     public ref Vector BoundsMinLS
     {
@@ -71,7 +71,7 @@ internal partial class JiggleBoneSettings_tImpl : SchemaClass, JiggleBoneSetting
             return ref _Handle.AsRef<Vector>(_BoundsMinLSOffset.Value);
         }
     }
-    private static readonly LazySchema _SimSpaceOffset = new(0xBEFF052186872533);
+    internal static readonly LazySchema _SimSpaceOffset = new(0xBEFF052186872533);
 
     public ref JiggleBoneSimSpace SimSpace
     {

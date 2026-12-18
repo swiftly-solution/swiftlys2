@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateFromPlaneCacheImpl : CParticleFunctionInitia
 {
     public C_INIT_CreateFromPlaneCacheImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetMinOffset = new(0x349002765EE9C8FE);
+    internal static readonly LazySchema _OffsetMinOffset = new(0x349002765EE9C8FE);
 
     public ref Vector OffsetMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateFromPlaneCacheImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetMaxOffset = new(0x3490027670D65D9C);
+    internal static readonly LazySchema _OffsetMaxOffset = new(0x3490027670D65D9C);
 
     public ref Vector OffsetMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateFromPlaneCacheImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseNormalOffset = new(0x349002769FA2D197);
+    internal static readonly LazySchema _UseNormalOffset = new(0x349002769FA2D197);
 
     public ref bool UseNormal
     {

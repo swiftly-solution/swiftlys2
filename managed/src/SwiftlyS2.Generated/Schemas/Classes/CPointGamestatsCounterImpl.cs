@@ -17,7 +17,7 @@ internal partial class CPointGamestatsCounterImpl : CPointEntityImpl, CPointGame
 {
     public CPointGamestatsCounterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrStatisticNameOffset = new(0xDB27C27354212AB1);
+    internal static readonly LazySchema _StrStatisticNameOffset = new(0xDB27C27354212AB1);
 
     public string StrStatisticName
     {
@@ -30,7 +30,7 @@ internal partial class CPointGamestatsCounterImpl : CPointEntityImpl, CPointGame
             Schema.SetString(_Handle, _StrStatisticNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0xDB27C2733A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xDB27C2733A7C5965);
 
     public ref bool Disabled
     {

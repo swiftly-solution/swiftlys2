@@ -17,7 +17,7 @@ internal partial class CVirtualAnimParameterImpl : CAnimParameterBaseImpl, CVirt
 {
     public CVirtualAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionStringOffset = new(0x3D45915B3039426E);
+    internal static readonly LazySchema _ExpressionStringOffset = new(0x3D45915B3039426E);
 
     public string ExpressionString
     {
@@ -30,7 +30,7 @@ internal partial class CVirtualAnimParameterImpl : CAnimParameterBaseImpl, CVirt
             Schema.SetCUtlString(_Handle, _ExpressionStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamTypeOffset = new(0x3D45915BF05DFDD9);
+    internal static readonly LazySchema _ParamTypeOffset = new(0x3D45915BF05DFDD9);
 
     public ref AnimParamType_t ParamType
     {

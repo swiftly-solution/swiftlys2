@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SequenceBlend2DItemImpl : CAnimGraphDoc_Ble
 {
     public CAnimGraphDoc_SequenceBlend2DItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagSpansOffset = new(0x7235A713A56106AC);
+    internal static readonly LazySchema _TagSpansOffset = new(0x7235A713A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_SequenceBlend2DItemImpl : CAnimGraphDoc_Ble
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x7235A7132B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x7235A7132B4A24CB);
 
     public string SequenceName
     {

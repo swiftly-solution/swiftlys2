@@ -17,7 +17,7 @@ internal partial class C_OP_RampCPLinearRandomImpl : CParticleFunctionPreEmissio
 {
     public C_OP_RampCPLinearRandomImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0xF3F4631CD021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0xF3F4631CD021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RampCPLinearRandomImpl : CParticleFunctionPreEmissio
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _RateMinOffset = new(0xF3F4631CB1C06501);
+    internal static readonly LazySchema _RateMinOffset = new(0xF3F4631CB1C06501);
 
     public ref Vector RateMin
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RampCPLinearRandomImpl : CParticleFunctionPreEmissio
             return ref _Handle.AsRef<Vector>(_RateMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RateMaxOffset = new(0xF3F4631CA3D569AF);
+    internal static readonly LazySchema _RateMaxOffset = new(0xF3F4631CA3D569AF);
 
     public ref Vector RateMax
     {

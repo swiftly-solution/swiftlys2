@@ -17,7 +17,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
 {
     public PulseGraphExecutionHistoryCursorDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AncestorCursorIDsOffset = new(0xC94C4C1C39FD1094);
+    internal static readonly LazySchema _AncestorCursorIDsOffset = new(0xC94C4C1C39FD1094);
 
     public ref CUtlVector<PulseCursorID_t> AncestorCursorIDs
     {
@@ -26,7 +26,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
             return ref _Handle.AsRef<CUtlVector<PulseCursorID_t>>(_AncestorCursorIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnNodeIDOffset = new(0xC94C4C1C95FE4E15);
+    internal static readonly LazySchema _SpawnNodeIDOffset = new(0xC94C4C1C95FE4E15);
     private PulseDocNodeID_tImpl? _SpawnNodeIDInstance;
 
     public PulseDocNodeID_t SpawnNodeID
@@ -38,7 +38,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
             return instance;
         }
     }
-    private static readonly LazySchema _RetiredAtNodeIDOffset = new(0xC94C4C1C7FD10E42);
+    internal static readonly LazySchema _RetiredAtNodeIDOffset = new(0xC94C4C1C7FD10E42);
     private PulseDocNodeID_tImpl? _RetiredAtNodeIDInstance;
 
     public PulseDocNodeID_t RetiredAtNodeID
@@ -50,7 +50,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
             return instance;
         }
     }
-    private static readonly LazySchema _LastReferencedOffset = new(0xC94C4C1C22F5B0C8);
+    internal static readonly LazySchema _LastReferencedOffset = new(0xC94C4C1C22F5B0C8);
 
     public ref float LastReferenced
     {
@@ -59,7 +59,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
             return ref _Handle.AsRef<float>(_LastReferencedOffset.Value);
         }
     }
-    private static readonly LazySchema _LastValidEntryIdxOffset = new(0xC94C4C1CBFAF995E);
+    internal static readonly LazySchema _LastValidEntryIdxOffset = new(0xC94C4C1CBFAF995E);
 
     public ref int LastValidEntryIdx
     {
@@ -68,7 +68,7 @@ internal partial class PulseGraphExecutionHistoryCursorDesc_tImpl : SchemaClass,
             return ref _Handle.AsRef<int>(_LastValidEntryIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _WasAnObservableComputationOffset = new(0xC94C4C1C451F142F);
+    internal static readonly LazySchema _WasAnObservableComputationOffset = new(0xC94C4C1C451F142F);
 
     public ref bool WasAnObservableComputation
     {

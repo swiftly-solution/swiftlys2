@@ -17,7 +17,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
 {
     public CFuncConveyorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConveyorModelsOffset = new(0x6E29EBA973AE4DBB);
+    internal static readonly LazySchema _ConveyorModelsOffset = new(0x6E29EBA973AE4DBB);
 
     public string ConveyorModels
     {
@@ -30,7 +30,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             Schema.SetString(_Handle, _ConveyorModelsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TransitionDurationSecondsOffset = new(0x6E29EBA9D5E92B1D);
+    internal static readonly LazySchema _TransitionDurationSecondsOffset = new(0x6E29EBA9D5E92B1D);
 
     public ref float TransitionDurationSeconds
     {
@@ -39,7 +39,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<float>(_TransitionDurationSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0x6E29EBA9C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x6E29EBA9C631B7EA);
 
     public ref float Speed
     {
@@ -48,7 +48,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveEntitySpaceOffset = new(0x6E29EBA9325319F9);
+    internal static readonly LazySchema _MoveEntitySpaceOffset = new(0x6E29EBA9325319F9);
 
     public ref QAngle MoveEntitySpace
     {
@@ -57,7 +57,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<QAngle>(_MoveEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveDirEntitySpaceOffset = new(0x6E29EBA98181512A);
+    internal static readonly LazySchema _MoveDirEntitySpaceOffset = new(0x6E29EBA98181512A);
 
     public ref Vector MoveDirEntitySpace
     {
@@ -66,7 +66,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<Vector>(_MoveDirEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetSpeedOffset = new(0x6E29EBA99C627845);
+    internal static readonly LazySchema _TargetSpeedOffset = new(0x6E29EBA99C627845);
 
     public ref float TargetSpeed
     {
@@ -75,7 +75,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<float>(_TargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionStartTickOffset = new(0x6E29EBA9FB464AF3);
+    internal static readonly LazySchema _TransitionStartTickOffset = new(0x6E29EBA9FB464AF3);
     private GameTick_tImpl? _TransitionStartTickInstance;
 
     public GameTick_t TransitionStartTick
@@ -87,7 +87,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionDurationTicksOffset = new(0x6E29EBA9B99437D4);
+    internal static readonly LazySchema _TransitionDurationTicksOffset = new(0x6E29EBA9B99437D4);
 
     public ref int TransitionDurationTicks
     {
@@ -96,7 +96,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<int>(_TransitionDurationTicksOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionStartSpeedOffset = new(0x6E29EBA97456F6D7);
+    internal static readonly LazySchema _TransitionStartSpeedOffset = new(0x6E29EBA97456F6D7);
 
     public ref float TransitionStartSpeed
     {
@@ -105,7 +105,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<float>(_TransitionStartSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionScaleOffset = new(0x6E29EBA9CB7D1875);
+    internal static readonly LazySchema _FrictionScaleOffset = new(0x6E29EBA9CB7D1875);
 
     public ref float FrictionScale
     {
@@ -114,7 +114,7 @@ internal partial class CFuncConveyorImpl : CBaseModelEntityImpl, CFuncConveyor
             return ref _Handle.AsRef<float>(_FrictionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ConveyorModels1Offset = new(0x6E29EBA9BAB755A8);
+    internal static readonly LazySchema _ConveyorModels1Offset = new(0x6E29EBA9BAB755A8);
 
     public ref CUtlVector<CHandle<CBaseEntity>> ConveyorModels1
     {

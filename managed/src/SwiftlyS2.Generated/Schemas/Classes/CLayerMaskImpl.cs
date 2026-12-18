@@ -17,7 +17,7 @@ internal partial class CLayerMaskImpl : SchemaClass, CLayerMask
 {
     public CLayerMaskImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LumMaskCenterOffset = new(0x9395CC5B91EA0D4C);
+    internal static readonly LazySchema _LumMaskCenterOffset = new(0x9395CC5B91EA0D4C);
 
     public ref int LumMaskCenter
     {
@@ -26,7 +26,7 @@ internal partial class CLayerMaskImpl : SchemaClass, CLayerMask
             return ref _Handle.AsRef<int>(_LumMaskCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _LumMaskWidthOffset = new(0x9395CC5B93CD4C07);
+    internal static readonly LazySchema _LumMaskWidthOffset = new(0x9395CC5B93CD4C07);
 
     public ref int LumMaskWidth
     {
@@ -35,7 +35,7 @@ internal partial class CLayerMaskImpl : SchemaClass, CLayerMask
             return ref _Handle.AsRef<int>(_LumMaskWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _LumMaskShapeOffset = new(0x9395CC5B37D3AB1E);
+    internal static readonly LazySchema _LumMaskShapeOffset = new(0x9395CC5B37D3AB1E);
 
     public ref int LumMaskShape
     {
@@ -44,7 +44,7 @@ internal partial class CLayerMaskImpl : SchemaClass, CLayerMask
             return ref _Handle.AsRef<int>(_LumMaskShapeOffset.Value);
         }
     }
-    private static readonly LazySchema _InvertedOffset = new(0x9395CC5B898FFC98);
+    internal static readonly LazySchema _InvertedOffset = new(0x9395CC5B898FFC98);
 
     public ref bool Inverted
     {

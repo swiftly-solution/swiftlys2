@@ -17,7 +17,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
 {
     public C_OP_DistanceBetweenCPsToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartCPOffset = new(0x379849D82C2FF970);
+    internal static readonly LazySchema _StartCPOffset = new(0x379849D82C2FF970);
 
     public ref int StartCP
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<int>(_StartCPOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCPOffset = new(0x379849D88C9B426D);
+    internal static readonly LazySchema _EndCPOffset = new(0x379849D88C9B426D);
 
     public ref int EndCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<int>(_EndCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0x379849D850DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0x379849D850DF5703);
 
     public ref int OutputCP
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPFieldOffset = new(0x379849D86F275D5D);
+    internal static readonly LazySchema _OutputCPFieldOffset = new(0x379849D86F275D5D);
 
     public ref int OutputCPField
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<int>(_OutputCPFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _SetOnceOffset = new(0x379849D86B261086);
+    internal static readonly LazySchema _SetOnceOffset = new(0x379849D86B261086);
 
     public ref bool SetOnce
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<bool>(_SetOnceOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x379849D8E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x379849D8E88A0D0F);
 
     public ref float InputMin
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x379849D8D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x379849D8D6766901);
 
     public ref float InputMax
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x379849D85F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x379849D85F8D7716);
 
     public ref float OutputMin
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x379849D851A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x379849D851A0E8C4);
 
     public ref float OutputMax
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x379849D8543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x379849D8543C3798);
 
     public ref float MaxTraceLength
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LOSScaleOffset = new(0x379849D8259F6F3B);
+    internal static readonly LazySchema _LOSScaleOffset = new(0x379849D8259F6F3B);
 
     public ref float LOSScale
     {
@@ -116,7 +116,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<float>(_LOSScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LOSOffset = new(0x379849D89C25C2ED);
+    internal static readonly LazySchema _LOSOffset = new(0x379849D89C25C2ED);
 
     public ref bool LOS
     {
@@ -125,7 +125,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<bool>(_LOSOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x379849D8D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x379849D8D58A3195);
 
     public string CollisionGroupName
     {
@@ -138,7 +138,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x379849D8BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x379849D8BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -147,7 +147,7 @@ internal partial class C_OP_DistanceBetweenCPsToCPImpl : CParticleFunctionPreEmi
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _SetParentOffset = new(0x379849D82D8246B7);
+    internal static readonly LazySchema _SetParentOffset = new(0x379849D82D8246B7);
 
     public ref ParticleParentSetMode_t SetParent
     {

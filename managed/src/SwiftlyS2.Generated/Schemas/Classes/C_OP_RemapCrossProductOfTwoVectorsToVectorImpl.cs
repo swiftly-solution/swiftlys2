@@ -17,7 +17,7 @@ internal partial class C_OP_RemapCrossProductOfTwoVectorsToVectorImpl : CParticl
 {
     public C_OP_RemapCrossProductOfTwoVectorsToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputVec1Offset = new(0x4B4531D84584355A);
+    internal static readonly LazySchema _InputVec1Offset = new(0x4B4531D84584355A);
     private CPerParticleVecInputImpl? _InputVec1Instance;
 
     public CPerParticleVecInput InputVec1
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapCrossProductOfTwoVectorsToVectorImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _InputVec2Offset = new(0x4B4531D8448433C7);
+    internal static readonly LazySchema _InputVec2Offset = new(0x4B4531D8448433C7);
     private CPerParticleVecInputImpl? _InputVec2Instance;
 
     public CPerParticleVecInput InputVec2
@@ -41,7 +41,7 @@ internal partial class C_OP_RemapCrossProductOfTwoVectorsToVectorImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x4B4531D8E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4B4531D8E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapCrossProductOfTwoVectorsToVectorImpl : CParticl
             return instance;
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0x4B4531D848BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0x4B4531D848BC424C);
 
     public ref bool Normalize
     {

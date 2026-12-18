@@ -17,7 +17,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
 {
     public CAnimUpdateSharedDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodesOffset = new(0xA294DB47780F027A);
+    internal static readonly LazySchema _NodesOffset = new(0xA294DB47780F027A);
 
     public ref CUtlVector<SchemaUntypedField> Nodes
     {
@@ -26,7 +26,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeIndexMapOffset = new(0xA294DB47D3B3E7A3);
+    internal static readonly LazySchema _NodeIndexMapOffset = new(0xA294DB47D3B3E7A3);
     private SchemaUntypedField? _NodeIndexMapInstance;
 
     public SchemaUntypedField NodeIndexMap
@@ -38,7 +38,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _ComponentsOffset = new(0xA294DB47F87FC409);
+    internal static readonly LazySchema _ComponentsOffset = new(0xA294DB47F87FC409);
 
     public ref CUtlVector<SchemaUntypedField> Components
     {
@@ -47,7 +47,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ComponentsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamListUpdaterOffset = new(0xA294DB4784AA7F15);
+    internal static readonly LazySchema _ParamListUpdaterOffset = new(0xA294DB4784AA7F15);
     private SchemaUntypedField? _ParamListUpdaterInstance;
 
     public SchemaUntypedField ParamListUpdater
@@ -59,7 +59,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _TagManagerUpdaterOffset = new(0xA294DB47432E460D);
+    internal static readonly LazySchema _TagManagerUpdaterOffset = new(0xA294DB47432E460D);
     private SchemaUntypedField? _TagManagerUpdaterInstance;
 
     public SchemaUntypedField TagManagerUpdater
@@ -71,7 +71,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _ScriptManagerOffset = new(0xA294DB47F4257D31);
+    internal static readonly LazySchema _ScriptManagerOffset = new(0xA294DB47F4257D31);
     private SchemaUntypedField? _ScriptManagerInstance;
 
     public SchemaUntypedField ScriptManager
@@ -83,7 +83,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _SettingsOffset = new(0xA294DB47B3DE33A8);
+    internal static readonly LazySchema _SettingsOffset = new(0xA294DB47B3DE33A8);
     private CAnimGraphSettingsManagerImpl? _SettingsInstance;
 
     public CAnimGraphSettingsManager Settings
@@ -95,7 +95,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _StaticPoseCacheOffset = new(0xA294DB475BFC0C1E);
+    internal static readonly LazySchema _StaticPoseCacheOffset = new(0xA294DB475BFC0C1E);
     private SchemaUntypedField? _StaticPoseCacheInstance;
 
     public SchemaUntypedField StaticPoseCache
@@ -107,7 +107,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _SkeletonOffset = new(0xA294DB4744BBF688);
+    internal static readonly LazySchema _SkeletonOffset = new(0xA294DB4744BBF688);
     private SchemaUntypedField? _SkeletonInstance;
 
     public SchemaUntypedField Skeleton
@@ -119,7 +119,7 @@ internal partial class CAnimUpdateSharedDataImpl : SchemaClass, CAnimUpdateShare
             return instance;
         }
     }
-    private static readonly LazySchema _RootNodePathOffset = new(0xA294DB476893B9EE);
+    internal static readonly LazySchema _RootNodePathOffset = new(0xA294DB476893B9EE);
     private CAnimNodePathImpl? _RootNodePathInstance;
 
     public CAnimNodePath RootNodePath

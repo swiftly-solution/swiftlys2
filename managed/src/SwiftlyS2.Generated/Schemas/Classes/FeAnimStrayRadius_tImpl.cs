@@ -17,19 +17,19 @@ internal partial class FeAnimStrayRadius_tImpl : SchemaClass, FeAnimStrayRadius_
 {
     public FeAnimStrayRadius_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xF06BE9BCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xF06BE9BCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xF06BE9BCD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistOffset = new(0xF06BE9BC9FFDD57);
+    internal static readonly LazySchema _MaxDistOffset = new(0xF06BE9BC9FFDD57);
 
     public ref float MaxDist
     {
@@ -38,7 +38,7 @@ internal partial class FeAnimStrayRadius_tImpl : SchemaClass, FeAnimStrayRadius_
             return ref _Handle.AsRef<float>(_MaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _RelaxationFactorOffset = new(0xF06BE9B357F3BFF);
+    internal static readonly LazySchema _RelaxationFactorOffset = new(0xF06BE9B357F3BFF);
 
     public ref float RelaxationFactor
     {

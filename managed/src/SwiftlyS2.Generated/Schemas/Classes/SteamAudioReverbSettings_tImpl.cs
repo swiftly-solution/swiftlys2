@@ -17,7 +17,7 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
 {
     public SteamAudioReverbSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NumRaysOffset = new(0xD2E73E09DE17FAF6);
+    internal static readonly LazySchema _NumRaysOffset = new(0xD2E73E09DE17FAF6);
 
     public ref int NumRays
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
             return ref _Handle.AsRef<int>(_NumRaysOffset.Value);
         }
     }
-    private static readonly LazySchema _NumBouncesOffset = new(0xD2E73E09C867C4AC);
+    internal static readonly LazySchema _NumBouncesOffset = new(0xD2E73E09C867C4AC);
 
     public ref int NumBounces
     {
@@ -35,7 +35,7 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
             return ref _Handle.AsRef<int>(_NumBouncesOffset.Value);
         }
     }
-    private static readonly LazySchema _IRDurationOffset = new(0xD2E73E0939FE45A0);
+    internal static readonly LazySchema _IRDurationOffset = new(0xD2E73E0939FE45A0);
 
     public ref float IRDuration
     {
@@ -44,7 +44,7 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
             return ref _Handle.AsRef<float>(_IRDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbisonicsOrderOffset = new(0xD2E73E09F24DBAC5);
+    internal static readonly LazySchema _AmbisonicsOrderOffset = new(0xD2E73E09F24DBAC5);
 
     public ref int AmbisonicsOrder
     {
@@ -53,7 +53,7 @@ internal partial class SteamAudioReverbSettings_tImpl : SchemaClass, SteamAudioR
             return ref _Handle.AsRef<int>(_AmbisonicsOrderOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportSceneOffset = new(0xD2E73E092D125811);
+    internal static readonly LazySchema _ExportSceneOffset = new(0xD2E73E092D125811);
 
     public ref bool ExportScene
     {

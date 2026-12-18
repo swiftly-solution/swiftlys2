@@ -17,7 +17,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
 {
     public ClutterSceneObject_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoundsOffset = new(0xAE8D1536ABF76288);
+    internal static readonly LazySchema _BoundsOffset = new(0xAE8D1536ABF76288);
     private AABB_tImpl? _BoundsInstance;
 
     public AABB_t Bounds
@@ -29,7 +29,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return instance;
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xAE8D1536DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0xAE8D1536DC74A14C);
 
     public ref ObjectTypeFlags_t Flags
     {
@@ -38,7 +38,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<ObjectTypeFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerOffset = new(0xAE8D1536477C7B2A);
+    internal static readonly LazySchema _LayerOffset = new(0xAE8D1536477C7B2A);
 
     public ref short Layer
     {
@@ -47,7 +47,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<short>(_LayerOffset.Value);
         }
     }
-    private static readonly LazySchema _InstancePositionsOffset = new(0xAE8D15369B4D36BA);
+    internal static readonly LazySchema _InstancePositionsOffset = new(0xAE8D15369B4D36BA);
 
     public ref CUtlVector<Vector> InstancePositions
     {
@@ -56,7 +56,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CUtlVector<Vector>>(_InstancePositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceScalesOffset = new(0xAE8D1536F0D43B61);
+    internal static readonly LazySchema _InstanceScalesOffset = new(0xAE8D1536F0D43B61);
 
     public ref CUtlVector<float> InstanceScales
     {
@@ -65,7 +65,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CUtlVector<float>>(_InstanceScalesOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceTintSrgbOffset = new(0xAE8D15369EE1C08B);
+    internal static readonly LazySchema _InstanceTintSrgbOffset = new(0xAE8D15369EE1C08B);
 
     public ref CUtlVector<Color> InstanceTintSrgb
     {
@@ -74,7 +74,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CUtlVector<Color>>(_InstanceTintSrgbOffset.Value);
         }
     }
-    private static readonly LazySchema _TilesOffset = new(0xAE8D15361FD2CAEE);
+    internal static readonly LazySchema _TilesOffset = new(0xAE8D15361FD2CAEE);
 
     public ref CUtlVector<ClutterTile_t> Tiles
     {
@@ -83,7 +83,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CUtlVector<ClutterTile_t>>(_TilesOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderableModelOffset = new(0xAE8D15362AEEFA82);
+    internal static readonly LazySchema _RenderableModelOffset = new(0xAE8D15362AEEFA82);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> RenderableModel
     {
@@ -92,7 +92,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_RenderableModelOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialGroupOffset = new(0xAE8D15362B778F03);
+    internal static readonly LazySchema _MaterialGroupOffset = new(0xAE8D15362B778F03);
 
     public ref CUtlStringToken MaterialGroup
     {
@@ -101,7 +101,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<CUtlStringToken>(_MaterialGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _BeginCullSizeOffset = new(0xAE8D153680809565);
+    internal static readonly LazySchema _BeginCullSizeOffset = new(0xAE8D153680809565);
 
     public ref float BeginCullSize
     {
@@ -110,7 +110,7 @@ internal partial class ClutterSceneObject_tImpl : SchemaClass, ClutterSceneObjec
             return ref _Handle.AsRef<float>(_BeginCullSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCullSizeOffset = new(0xAE8D153664AC3931);
+    internal static readonly LazySchema _EndCullSizeOffset = new(0xAE8D153664AC3931);
 
     public ref float EndCullSize
     {

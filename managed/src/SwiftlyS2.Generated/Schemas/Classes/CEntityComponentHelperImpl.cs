@@ -17,7 +17,7 @@ internal partial class CEntityComponentHelperImpl : SchemaClass, CEntityComponen
 {
     public CEntityComponentHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x714DB384DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x714DB384DC74A14C);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class CEntityComponentHelperImpl : SchemaClass, CEntityComponen
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _InfoOffset = new(0x714DB3840F0BFD1B);
+    internal static readonly LazySchema _InfoOffset = new(0x714DB3840F0BFD1B);
     private EntComponentInfo_tImpl? _InfoInstance;
 
     public EntComponentInfo_t? Info
@@ -40,7 +40,7 @@ internal partial class CEntityComponentHelperImpl : SchemaClass, CEntityComponen
             return instance;
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x714DB384E7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x714DB384E7EFB335);
 
     public ref int Priority
     {
@@ -49,7 +49,7 @@ internal partial class CEntityComponentHelperImpl : SchemaClass, CEntityComponen
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _NextOffset = new(0x714DB38432B11E0E);
+    internal static readonly LazySchema _NextOffset = new(0x714DB38432B11E0E);
     private CEntityComponentHelperImpl? _NextInstance;
 
     public CEntityComponentHelper? Next

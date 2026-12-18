@@ -17,7 +17,7 @@ internal partial class MaterialParam_tImpl : SchemaClass, MaterialParam_t
 {
     public MaterialParam_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x81EE845A4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x81EE845A4D8F5786);
 
     public string Name
     {

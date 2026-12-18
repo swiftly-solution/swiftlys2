@@ -17,7 +17,7 @@ internal partial class CVMixPresetDSPProcessorDescImpl : CVMixBaseProcessorDescI
 {
     public CVMixPresetDSPProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x9FACEE2127917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x9FACEE2127917BC0);
     private VMixPresetDSPDesc_tImpl? _DescInstance;
 
     public VMixPresetDSPDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixPresetDSPProcessorDescImpl : CVMixBaseProcessorDescI
             return instance;
         }
     }
-    private static readonly LazySchema _ParamEffectNameOffset = new(0x9FACEE21CC86B95C);
+    internal static readonly LazySchema _ParamEffectNameOffset = new(0x9FACEE21CC86B95C);
     private CVMixParameterEffectNameImpl? _ParamEffectNameInstance;
 
     public CVMixParameterEffectName ParamEffectName

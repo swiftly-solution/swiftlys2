@@ -17,7 +17,7 @@ internal partial class CCSGameModeRules_ArmsRaceImpl : CCSGameModeRulesImpl, CCS
 {
     public CCSGameModeRules_ArmsRaceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeaponSequenceOffset = new(0xDFFFC2FB1426444C);
+    internal static readonly LazySchema _WeaponSequenceOffset = new(0xDFFFC2FB1426444C);
 
     public ref CUtlVector<CUtlString> WeaponSequence
     {

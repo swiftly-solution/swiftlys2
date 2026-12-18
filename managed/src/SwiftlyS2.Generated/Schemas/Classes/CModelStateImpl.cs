@@ -17,7 +17,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
 {
     public CModelStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0xC0A51C0E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0xC0A51C0E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelNameOffset = new(0xC0A51C0D7A1D881);
+    internal static readonly LazySchema _ModelNameOffset = new(0xC0A51C0D7A1D881);
 
     public string ModelName
     {
@@ -39,7 +39,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             Schema.SetString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VPhysicsAggregateOffset = new(0xC0A51C089AC0B13);
+    internal static readonly LazySchema _VPhysicsAggregateOffset = new(0xC0A51C089AC0B13);
     private IPhysAggregateInstanceImpl? _VPhysicsAggregateInstance;
 
     public IPhysAggregateInstance? VPhysicsAggregate
@@ -53,7 +53,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return instance;
         }
     }
-    private static readonly LazySchema _RootBoneOffset_xOffset = new(0xC0A51C069BA7A51);
+    internal static readonly LazySchema _RootBoneOffset_xOffset = new(0xC0A51C069BA7A51);
 
     public ref float RootBoneOffset_x
     {
@@ -62,7 +62,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<float>(_RootBoneOffset_xOffset.Value);
         }
     }
-    private static readonly LazySchema _RootBoneOffset_yOffset = new(0xC0A51C068BA78BE);
+    internal static readonly LazySchema _RootBoneOffset_yOffset = new(0xC0A51C068BA78BE);
 
     public ref float RootBoneOffset_y
     {
@@ -71,7 +71,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<float>(_RootBoneOffset_yOffset.Value);
         }
     }
-    private static readonly LazySchema _RootBoneOffset_zOffset = new(0xC0A51C067BA772B);
+    internal static readonly LazySchema _RootBoneOffset_zOffset = new(0xC0A51C067BA772B);
 
     public ref float RootBoneOffset_z
     {
@@ -80,7 +80,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<float>(_RootBoneOffset_zOffset.Value);
         }
     }
-    private static readonly LazySchema _RootBoneOffsetResetSerialNumberOffset = new(0xC0A51C09EC37A1A);
+    internal static readonly LazySchema _RootBoneOffsetResetSerialNumberOffset = new(0xC0A51C09EC37A1A);
 
     public ref byte RootBoneOffsetResetSerialNumber
     {
@@ -89,7 +89,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<byte>(_RootBoneOffsetResetSerialNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientClothCreationSuppressedOffset = new(0xC0A51C0953717E1);
+    internal static readonly LazySchema _ClientClothCreationSuppressedOffset = new(0xC0A51C0953717E1);
 
     public ref bool ClientClothCreationSuppressed
     {
@@ -98,7 +98,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<bool>(_ClientClothCreationSuppressedOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimStateNoInterpSerialNumberOffset = new(0xC0A51C0F0F6D719);
+    internal static readonly LazySchema _AnimStateNoInterpSerialNumberOffset = new(0xC0A51C0F0F6D719);
 
     public ref byte AnimStateNoInterpSerialNumber
     {
@@ -107,7 +107,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<byte>(_AnimStateNoInterpSerialNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshGroupMaskOffset = new(0xC0A51C009C93F2B);
+    internal static readonly LazySchema _MeshGroupMaskOffset = new(0xC0A51C009C93F2B);
 
     public ref ulong MeshGroupMask
     {
@@ -116,7 +116,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<ulong>(_MeshGroupMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupChoicesOffset = new(0xC0A51C02395D0B0);
+    internal static readonly LazySchema _BodyGroupChoicesOffset = new(0xC0A51C02395D0B0);
 
     public ref CUtlVector<int> BodyGroupChoices
     {
@@ -125,7 +125,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<CUtlVector<int>>(_BodyGroupChoicesOffset.Value);
         }
     }
-    private static readonly LazySchema _IdealMotionTypeOffset = new(0xC0A51C00A904E94);
+    internal static readonly LazySchema _IdealMotionTypeOffset = new(0xC0A51C00A904E94);
 
     public ref byte IdealMotionType
     {
@@ -134,7 +134,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<byte>(_IdealMotionTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceLODOffset = new(0xC0A51C091D53D5F);
+    internal static readonly LazySchema _ForceLODOffset = new(0xC0A51C091D53D5F);
 
     public ref byte ForceLOD
     {
@@ -143,7 +143,7 @@ internal partial class CModelStateImpl : SchemaClass, CModelState
             return ref _Handle.AsRef<byte>(_ForceLODOffset.Value);
         }
     }
-    private static readonly LazySchema _ClothUpdateFlagsOffset = new(0xC0A51C0C74A2B81);
+    internal static readonly LazySchema _ClothUpdateFlagsOffset = new(0xC0A51C0C74A2B81);
 
     public ref byte ClothUpdateFlags
     {

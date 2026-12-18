@@ -17,7 +17,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
 {
     public C_OP_ModelDampenMovementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x74BD8BB63F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x74BD8BB63F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundBoxOffset = new(0x74BD8BB6AB65CDDC);
+    internal static readonly LazySchema _BoundBoxOffset = new(0x74BD8BB6AB65CDDC);
 
     public ref bool BoundBox
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_BoundBoxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutsideOffset = new(0x74BD8BB6733FEEA4);
+    internal static readonly LazySchema _OutsideOffset = new(0x74BD8BB6733FEEA4);
 
     public ref bool Outside
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_OutsideOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0x74BD8BB610D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0x74BD8BB610D1938B);
 
     public ref bool UseBones
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x74BD8BB66A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x74BD8BB66A21BB0E);
 
     public string HitboxSetName
     {
@@ -66,7 +66,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _PosOffsetOffset = new(0x74BD8BB655D114B6);
+    internal static readonly LazySchema _PosOffsetOffset = new(0x74BD8BB655D114B6);
     private CPerParticleVecInputImpl? _PosOffsetInstance;
 
     public CPerParticleVecInput PosOffset
@@ -78,7 +78,7 @@ internal partial class C_OP_ModelDampenMovementImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _DragOffset = new(0x74BD8BB650DA6497);
+    internal static readonly LazySchema _DragOffset = new(0x74BD8BB650DA6497);
 
     public ref float Drag
     {

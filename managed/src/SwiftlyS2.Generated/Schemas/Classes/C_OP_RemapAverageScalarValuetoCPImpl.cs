@@ -17,7 +17,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
 {
     public C_OP_RemapAverageScalarValuetoCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionOffset = new(0x98EDCBBC160B2427);
+    internal static readonly LazySchema _ExpressionOffset = new(0x98EDCBBC160B2427);
 
     public ref SetStatisticExpressionType_t Expression
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<SetStatisticExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static readonly LazySchema _DecimalPlacesOffset = new(0x98EDCBBCB314ED06);
+    internal static readonly LazySchema _DecimalPlacesOffset = new(0x98EDCBBCB314ED06);
     private CParticleCollectionFloatInputImpl? _DecimalPlacesInstance;
 
     public CParticleCollectionFloatInput DecimalPlaces
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0x98EDCBBCD021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0x98EDCBBCD021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OutVectorFieldOffset = new(0x98EDCBBCF9041E74);
+    internal static readonly LazySchema _OutVectorFieldOffset = new(0x98EDCBBCF9041E74);
 
     public ref int OutVectorField
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
             return ref _Handle.AsRef<int>(_OutVectorFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0x98EDCBBCC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0x98EDCBBCC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
@@ -68,7 +68,7 @@ internal partial class C_OP_RemapAverageScalarValuetoCPImpl : CParticleFunctionP
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0x98EDCBBC1239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0x98EDCBBC1239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap

@@ -17,7 +17,7 @@ internal partial class CRenderBufferBindingImpl : SchemaClass, CRenderBufferBind
 {
     public CRenderBufferBindingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BufferOffset = new(0xFC8416C144D3898D);
+    internal static readonly LazySchema _BufferOffset = new(0xFC8416C144D3898D);
 
     public ref ulong Buffer
     {
@@ -26,7 +26,7 @@ internal partial class CRenderBufferBindingImpl : SchemaClass, CRenderBufferBind
             return ref _Handle.AsRef<ulong>(_BufferOffset.Value);
         }
     }
-    private static readonly LazySchema _BindOffsetBytesOffset = new(0xFC8416C1AD9A201C);
+    internal static readonly LazySchema _BindOffsetBytesOffset = new(0xFC8416C1AD9A201C);
 
     public ref uint BindOffsetBytes
     {

@@ -17,7 +17,7 @@ internal partial class CPhysicsBodyGameMarkupDataImpl : SchemaClass, CPhysicsBod
 {
     public CPhysicsBodyGameMarkupDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhysicsBodyMarkupByBoneNameOffset = new(0x29262AE188A1FE22);
+    internal static readonly LazySchema _PhysicsBodyMarkupByBoneNameOffset = new(0x29262AE188A1FE22);
     private SchemaUntypedField? _PhysicsBodyMarkupByBoneNameInstance;
 
     public SchemaUntypedField PhysicsBodyMarkupByBoneName

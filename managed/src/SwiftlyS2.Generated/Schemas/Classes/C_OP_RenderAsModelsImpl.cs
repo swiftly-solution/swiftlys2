@@ -17,7 +17,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
 {
     public C_OP_RenderAsModelsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelListOffset = new(0x634E6CCB05FC11B6);
+    internal static readonly LazySchema _ModelListOffset = new(0x634E6CCB05FC11B6);
 
     public ref CUtlVector<ModelReference_t> ModelList
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return ref _Handle.AsRef<CUtlVector<ModelReference_t>>(_ModelListOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelScaleOffset = new(0x634E6CCBD28B2146);
+    internal static readonly LazySchema _ModelScaleOffset = new(0x634E6CCBD28B2146);
 
     public ref float ModelScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return ref _Handle.AsRef<float>(_ModelScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FitToModelSizeOffset = new(0x634E6CCBF444BB23);
+    internal static readonly LazySchema _FitToModelSizeOffset = new(0x634E6CCBF444BB23);
 
     public ref bool FitToModelSize
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return ref _Handle.AsRef<bool>(_FitToModelSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _NonUniformScalingOffset = new(0x634E6CCBC2ADF0D9);
+    internal static readonly LazySchema _NonUniformScalingOffset = new(0x634E6CCBC2ADF0D9);
 
     public ref bool NonUniformScaling
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return ref _Handle.AsRef<bool>(_NonUniformScalingOffset.Value);
         }
     }
-    private static readonly LazySchema _XAxisScalingAttributeOffset = new(0x634E6CCB0E363ADD);
+    internal static readonly LazySchema _XAxisScalingAttributeOffset = new(0x634E6CCB0E363ADD);
     private ParticleAttributeIndex_tImpl? _XAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t XAxisScalingAttribute
@@ -65,7 +65,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _YAxisScalingAttributeOffset = new(0x634E6CCBC293ED92);
+    internal static readonly LazySchema _YAxisScalingAttributeOffset = new(0x634E6CCBC293ED92);
     private ParticleAttributeIndex_tImpl? _YAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t YAxisScalingAttribute
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _ZAxisScalingAttributeOffset = new(0x634E6CCBC34C4EDF);
+    internal static readonly LazySchema _ZAxisScalingAttributeOffset = new(0x634E6CCBC34C4EDF);
     private ParticleAttributeIndex_tImpl? _ZAxisScalingAttributeInstance;
 
     public ParticleAttributeIndex_t ZAxisScalingAttribute
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderAsModelsImpl : CParticleFunctionRendererImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _SizeCullBloatOffset = new(0x634E6CCB5EB61122);
+    internal static readonly LazySchema _SizeCullBloatOffset = new(0x634E6CCB5EB61122);
 
     public ref int SizeCullBloat
     {

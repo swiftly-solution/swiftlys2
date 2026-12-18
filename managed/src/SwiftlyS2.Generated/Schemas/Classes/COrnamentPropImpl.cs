@@ -17,7 +17,7 @@ internal partial class COrnamentPropImpl : CDynamicPropImpl, COrnamentProp
 {
     public COrnamentPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InitialOwnerOffset = new(0x1B8675B7BAA055D6);
+    internal static readonly LazySchema _InitialOwnerOffset = new(0x1B8675B7BAA055D6);
 
     public string InitialOwner
     {

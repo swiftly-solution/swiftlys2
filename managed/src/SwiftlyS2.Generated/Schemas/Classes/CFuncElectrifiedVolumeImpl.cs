@@ -17,7 +17,7 @@ internal partial class CFuncElectrifiedVolumeImpl : CFuncBrushImpl, CFuncElectri
 {
     public CFuncElectrifiedVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectNameOffset = new(0x51A0E59866CD81EF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x51A0E59866CD81EF);
 
     public string EffectName
     {
@@ -30,7 +30,7 @@ internal partial class CFuncElectrifiedVolumeImpl : CFuncBrushImpl, CFuncElectri
             Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectInterpenetrateNameOffset = new(0x51A0E5987691FB19);
+    internal static readonly LazySchema _EffectInterpenetrateNameOffset = new(0x51A0E5987691FB19);
 
     public string EffectInterpenetrateName
     {
@@ -43,7 +43,7 @@ internal partial class CFuncElectrifiedVolumeImpl : CFuncBrushImpl, CFuncElectri
             Schema.SetString(_Handle, _EffectInterpenetrateNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectZapNameOffset = new(0x51A0E598BE142B78);
+    internal static readonly LazySchema _EffectZapNameOffset = new(0x51A0E598BE142B78);
 
     public string EffectZapName
     {
@@ -56,7 +56,7 @@ internal partial class CFuncElectrifiedVolumeImpl : CFuncBrushImpl, CFuncElectri
             Schema.SetString(_Handle, _EffectZapNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectSourceOffset = new(0x51A0E598300F4ED9);
+    internal static readonly LazySchema _EffectSourceOffset = new(0x51A0E598300F4ED9);
 
     public string EffectSource
     {

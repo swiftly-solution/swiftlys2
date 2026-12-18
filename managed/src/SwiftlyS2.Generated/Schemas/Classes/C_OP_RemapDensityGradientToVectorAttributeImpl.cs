@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDensityGradientToVectorAttributeImpl : CParticl
 {
     public C_OP_RemapDensityGradientToVectorAttributeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusScaleOffset = new(0xB9D06F88A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xB9D06F88A7A20159);
 
     public ref float RadiusScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDensityGradientToVectorAttributeImpl : CParticl
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xB9D06F88E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB9D06F88E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

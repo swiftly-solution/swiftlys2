@@ -17,7 +17,7 @@ internal partial class CBaseToolInfoImpl : SchemaClass, CBaseToolInfo
 {
     public CBaseToolInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE239E351CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xE239E351CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CBaseToolInfoImpl : SchemaClass, CBaseToolInfo
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OverrideToolShortcutNameOffset = new(0xE239E3519E56599E);
+    internal static readonly LazySchema _OverrideToolShortcutNameOffset = new(0xE239E3519E56599E);
 
     public string OverrideToolShortcutName
     {
@@ -43,7 +43,7 @@ internal partial class CBaseToolInfoImpl : SchemaClass, CBaseToolInfo
             Schema.SetCUtlString(_Handle, _OverrideToolShortcutNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FriendlyNameOffset = new(0xE239E351112DB23D);
+    internal static readonly LazySchema _FriendlyNameOffset = new(0xE239E351112DB23D);
 
     public string FriendlyName
     {
@@ -56,7 +56,7 @@ internal partial class CBaseToolInfoImpl : SchemaClass, CBaseToolInfo
             Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ToolIconOffset = new(0xE239E35123D79B66);
+    internal static readonly LazySchema _ToolIconOffset = new(0xE239E35123D79B66);
 
     public string ToolIcon
     {

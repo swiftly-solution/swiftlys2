@@ -17,7 +17,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
 {
     public C_CSGO_MapPreviewCameraPathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentPathUniqueIDOffset = new(0xCDE37C02C2958DE1);
+    internal static readonly LazySchema _ParentPathUniqueIDOffset = new(0xCDE37C02C2958DE1);
 
     public string ParentPathUniqueID
     {
@@ -30,7 +30,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             Schema.SetString(_Handle, _ParentPathUniqueIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathIndexOffset = new(0xCDE37C0289292F1E);
+    internal static readonly LazySchema _PathIndexOffset = new(0xCDE37C0289292F1E);
 
     public ref int PathIndex
     {
@@ -39,7 +39,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<int>(_PathIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _InTangentLocalOffset = new(0xCDE37C0246C1388A);
+    internal static readonly LazySchema _InTangentLocalOffset = new(0xCDE37C0246C1388A);
 
     public ref Vector InTangentLocal
     {
@@ -48,7 +48,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<Vector>(_InTangentLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _OutTangentLocalOffset = new(0xCDE37C02788EFFFB);
+    internal static readonly LazySchema _OutTangentLocalOffset = new(0xCDE37C02788EFFFB);
 
     public ref Vector OutTangentLocal
     {
@@ -57,7 +57,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _FOVOffset = new(0xCDE37C024B90D74E);
+    internal static readonly LazySchema _FOVOffset = new(0xCDE37C024B90D74E);
 
     public ref float FOV
     {
@@ -66,7 +66,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<float>(_FOVOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraSpeedOffset = new(0xCDE37C02FC215D0B);
+    internal static readonly LazySchema _CameraSpeedOffset = new(0xCDE37C02FC215D0B);
 
     public ref float CameraSpeed
     {
@@ -75,7 +75,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<float>(_CameraSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseInOffset = new(0xCDE37C024514C026);
+    internal static readonly LazySchema _EaseInOffset = new(0xCDE37C024514C026);
 
     public ref float EaseIn
     {
@@ -84,7 +84,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseOutOffset = new(0xCDE37C0246B49C07);
+    internal static readonly LazySchema _EaseOutOffset = new(0xCDE37C0246B49C07);
 
     public ref float EaseOut
     {
@@ -93,7 +93,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<float>(_EaseOutOffset.Value);
         }
     }
-    private static readonly LazySchema _InTangentWorldOffset = new(0xCDE37C025AFE0691);
+    internal static readonly LazySchema _InTangentWorldOffset = new(0xCDE37C025AFE0691);
 
     public ref Vector InTangentWorld
     {
@@ -102,7 +102,7 @@ internal partial class C_CSGO_MapPreviewCameraPathNodeImpl : C_BaseEntityImpl, C
             return ref _Handle.AsRef<Vector>(_InTangentWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _OutTangentWorldOffset = new(0xCDE37C02281307C4);
+    internal static readonly LazySchema _OutTangentWorldOffset = new(0xCDE37C02281307C4);
 
     public ref Vector OutTangentWorld
     {

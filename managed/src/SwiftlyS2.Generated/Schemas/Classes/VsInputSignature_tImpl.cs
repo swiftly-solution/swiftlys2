@@ -17,7 +17,7 @@ internal partial class VsInputSignature_tImpl : SchemaClass, VsInputSignature_t
 {
     public VsInputSignature_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ElemsOffset = new(0xA7BF24E33F2FC92B);
+    internal static readonly LazySchema _ElemsOffset = new(0xA7BF24E33F2FC92B);
 
     public ref CUtlVector<VsInputSignatureElement_t> Elems
     {
@@ -26,7 +26,7 @@ internal partial class VsInputSignature_tImpl : SchemaClass, VsInputSignature_t
             return ref _Handle.AsRef<CUtlVector<VsInputSignatureElement_t>>(_ElemsOffset.Value);
         }
     }
-    private static readonly LazySchema _Depth_elemsOffset = new(0xA7BF24E3C1AC112D);
+    internal static readonly LazySchema _Depth_elemsOffset = new(0xA7BF24E3C1AC112D);
 
     public ref CUtlVector<VsInputSignatureElement_t> Depth_elems
     {

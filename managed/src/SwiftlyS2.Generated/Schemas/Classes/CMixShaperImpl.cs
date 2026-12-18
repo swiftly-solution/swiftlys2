@@ -17,7 +17,7 @@ internal partial class CMixShaperImpl : CMixPropertyBaseImpl, CMixShaper
 {
     public CMixShaperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x3BE028B927917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x3BE028B927917BC0);
     private VMixShaperDesc_tImpl? _DescInstance;
 
     public VMixShaperDesc_t Desc

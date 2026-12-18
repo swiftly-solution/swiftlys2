@@ -17,7 +17,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
 {
     public FootLockPoseOpFixedSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootInfoOffset = new(0x1246AD6B942F50C1);
+    internal static readonly LazySchema _FootInfoOffset = new(0x1246AD6B942F50C1);
 
     public ref CUtlVector<FootFixedData_t> FootInfo
     {
@@ -26,7 +26,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<CUtlVector<FootFixedData_t>>(_FootInfoOffset.Value);
         }
     }
-    private static readonly LazySchema _HipDampingSettingsOffset = new(0x1246AD6B3453D635);
+    internal static readonly LazySchema _HipDampingSettingsOffset = new(0x1246AD6B3453D635);
     private CAnimInputDampingImpl? _HipDampingSettingsInstance;
 
     public CAnimInputDamping HipDampingSettings
@@ -38,7 +38,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return instance;
         }
     }
-    private static readonly LazySchema _HipBoneIndexOffset = new(0x1246AD6B12FFBC70);
+    internal static readonly LazySchema _HipBoneIndexOffset = new(0x1246AD6B12FFBC70);
 
     public ref int HipBoneIndex
     {
@@ -47,7 +47,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<int>(_HipBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IkSolverTypeOffset = new(0x1246AD6BDD30189E);
+    internal static readonly LazySchema _IkSolverTypeOffset = new(0x1246AD6BDD30189E);
 
     public ref IKSolverType IkSolverType
     {
@@ -56,7 +56,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<IKSolverType>(_IkSolverTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyTiltOffset = new(0x1246AD6B4568146C);
+    internal static readonly LazySchema _ApplyTiltOffset = new(0x1246AD6B4568146C);
 
     public ref bool ApplyTilt
     {
@@ -65,7 +65,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_ApplyTiltOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyHipDropOffset = new(0x1246AD6B3905DD5D);
+    internal static readonly LazySchema _ApplyHipDropOffset = new(0x1246AD6B3905DD5D);
 
     public ref bool ApplyHipDrop
     {
@@ -74,7 +74,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_ApplyHipDropOffset.Value);
         }
     }
-    private static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0x1246AD6B58B8E174);
+    internal static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0x1246AD6B58B8E174);
 
     public ref bool AlwaysUseFallbackHinge
     {
@@ -83,7 +83,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_AlwaysUseFallbackHingeOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0x1246AD6B7C3F5AED);
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0x1246AD6B7C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
@@ -92,7 +92,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0x1246AD6B95B3EE60);
+    internal static readonly LazySchema _ApplyLegTwistLimitsOffset = new(0x1246AD6B95B3EE60);
 
     public ref bool ApplyLegTwistLimits
     {
@@ -101,7 +101,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_ApplyLegTwistLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFootHeightOffset = new(0x1246AD6B42AF5050);
+    internal static readonly LazySchema _MaxFootHeightOffset = new(0x1246AD6B42AF5050);
 
     public ref float MaxFootHeight
     {
@@ -110,7 +110,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_MaxFootHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtensionScaleOffset = new(0x1246AD6B4059BBBA);
+    internal static readonly LazySchema _ExtensionScaleOffset = new(0x1246AD6B4059BBBA);
 
     public ref float ExtensionScale
     {
@@ -119,7 +119,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_ExtensionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxLegTwistOffset = new(0x1246AD6BB79440DC);
+    internal static readonly LazySchema _MaxLegTwistOffset = new(0x1246AD6BB79440DC);
 
     public ref float MaxLegTwist
     {
@@ -128,7 +128,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_MaxLegTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableLockBreakingOffset = new(0x1246AD6BEC9BF16C);
+    internal static readonly LazySchema _EnableLockBreakingOffset = new(0x1246AD6BEC9BF16C);
 
     public ref bool EnableLockBreaking
     {
@@ -137,7 +137,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_EnableLockBreakingOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBreakToleranceOffset = new(0x1246AD6BC7586E26);
+    internal static readonly LazySchema _LockBreakToleranceOffset = new(0x1246AD6BC7586E26);
 
     public ref float LockBreakTolerance
     {
@@ -146,7 +146,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_LockBreakToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBlendTimeOffset = new(0x1246AD6B91AE988A);
+    internal static readonly LazySchema _LockBlendTimeOffset = new(0x1246AD6B91AE988A);
 
     public ref float LockBlendTime
     {
@@ -155,7 +155,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_LockBlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableStretchingOffset = new(0x1246AD6BE2E75A5D);
+    internal static readonly LazySchema _EnableStretchingOffset = new(0x1246AD6BE2E75A5D);
 
     public ref bool EnableStretching
     {
@@ -164,7 +164,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<bool>(_EnableStretchingOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxStretchAmountOffset = new(0x1246AD6B18F00468);
+    internal static readonly LazySchema _MaxStretchAmountOffset = new(0x1246AD6B18F00468);
 
     public ref float MaxStretchAmount
     {
@@ -173,7 +173,7 @@ internal partial class FootLockPoseOpFixedSettingsImpl : SchemaClass, FootLockPo
             return ref _Handle.AsRef<float>(_MaxStretchAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _StretchExtensionScaleOffset = new(0x1246AD6BE711A7A5);
+    internal static readonly LazySchema _StretchExtensionScaleOffset = new(0x1246AD6BE711A7A5);
 
     public ref float StretchExtensionScale
     {

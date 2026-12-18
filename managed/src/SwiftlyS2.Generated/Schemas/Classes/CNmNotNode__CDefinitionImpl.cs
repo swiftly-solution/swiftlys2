@@ -17,7 +17,7 @@ internal partial class CNmNotNode__CDefinitionImpl : CNmBoolValueNode__CDefiniti
 {
     public CNmNotNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x844BE2B095E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x844BE2B095E89F27);
 
     public ref short InputValueNodeIdx
     {

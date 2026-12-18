@@ -17,7 +17,7 @@ internal partial class CHitboxComponentImpl : CEntityComponentImpl, CHitboxCompo
 {
     public CHitboxComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoundsExpandRadiusOffset = new(0x8148DEC366FA148C);
+    internal static readonly LazySchema _BoundsExpandRadiusOffset = new(0x8148DEC366FA148C);
 
     public ref float BoundsExpandRadius
     {

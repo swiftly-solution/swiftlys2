@@ -17,7 +17,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
 {
     public C_OP_RemapParticleCountToScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x4DE6C52E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4DE6C52E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x4DE6C5285E92181);
+    internal static readonly LazySchema _InputMinOffset = new(0x4DE6C5285E92181);
     private CParticleCollectionFloatInputImpl? _InputMinInstance;
 
     public CParticleCollectionFloatInput InputMin
@@ -41,7 +41,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x4DE6C5277FE262F);
+    internal static readonly LazySchema _InputMaxOffset = new(0x4DE6C5277FE262F);
     private CParticleCollectionFloatInputImpl? _InputMaxInstance;
 
     public CParticleCollectionFloatInput InputMax
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x4DE6C525F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x4DE6C525F8D7716);
     private CParticleCollectionFloatInputImpl? _OutputMinInstance;
 
     public CParticleCollectionFloatInput OutputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x4DE6C5251A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x4DE6C5251A0E8C4);
     private CParticleCollectionFloatInputImpl? _OutputMaxInstance;
 
     public CParticleCollectionFloatInput OutputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return instance;
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x4DE6C523FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x4DE6C523FA53B84);
 
     public ref bool ActiveRange
     {
@@ -86,7 +86,7 @@ internal partial class C_OP_RemapParticleCountToScalarImpl : CParticleFunctionOp
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x4DE6C52FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x4DE6C52FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

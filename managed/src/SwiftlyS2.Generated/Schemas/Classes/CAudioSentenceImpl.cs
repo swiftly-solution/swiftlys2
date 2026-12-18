@@ -17,7 +17,7 @@ internal partial class CAudioSentenceImpl : SchemaClass, CAudioSentence
 {
     public CAudioSentenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShouldVoiceDuckOffset = new(0x25F8D719C546CD15);
+    internal static readonly LazySchema _ShouldVoiceDuckOffset = new(0x25F8D719C546CD15);
 
     public ref bool ShouldVoiceDuck
     {
@@ -26,7 +26,7 @@ internal partial class CAudioSentenceImpl : SchemaClass, CAudioSentence
             return ref _Handle.AsRef<bool>(_ShouldVoiceDuckOffset.Value);
         }
     }
-    private static readonly LazySchema _RunTimePhonemesOffset = new(0x25F8D719C0434838);
+    internal static readonly LazySchema _RunTimePhonemesOffset = new(0x25F8D719C0434838);
 
     public ref CUtlVector<CAudioPhonemeTag> RunTimePhonemes
     {
@@ -35,7 +35,7 @@ internal partial class CAudioSentenceImpl : SchemaClass, CAudioSentence
             return ref _Handle.AsRef<CUtlVector<CAudioPhonemeTag>>(_RunTimePhonemesOffset.Value);
         }
     }
-    private static readonly LazySchema _EmphasisSamplesOffset = new(0x25F8D7194EBE8F82);
+    internal static readonly LazySchema _EmphasisSamplesOffset = new(0x25F8D7194EBE8F82);
 
     public ref CUtlVector<CAudioEmphasisSample> EmphasisSamples
     {
@@ -44,7 +44,7 @@ internal partial class CAudioSentenceImpl : SchemaClass, CAudioSentence
             return ref _Handle.AsRef<CUtlVector<CAudioEmphasisSample>>(_EmphasisSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphDataOffset = new(0x25F8D719A8207F65);
+    internal static readonly LazySchema _MorphDataOffset = new(0x25F8D719A8207F65);
     private CAudioMorphDataImpl? _MorphDataInstance;
 
     public CAudioMorphData MorphData

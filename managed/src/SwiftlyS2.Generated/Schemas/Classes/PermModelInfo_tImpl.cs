@@ -17,7 +17,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
 {
     public PermModelInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x1B48585FCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x1B48585FCE6E9C28);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _HullMinOffset = new(0x1B48585FAC1193D6);
+    internal static readonly LazySchema _HullMinOffset = new(0x1B48585FAC1193D6);
 
     public ref Vector HullMin
     {
@@ -35,7 +35,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<Vector>(_HullMinOffset.Value);
         }
     }
-    private static readonly LazySchema _HullMaxOffset = new(0x1B48585F9E269884);
+    internal static readonly LazySchema _HullMaxOffset = new(0x1B48585F9E269884);
 
     public ref Vector HullMax
     {
@@ -44,7 +44,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<Vector>(_HullMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewMinOffset = new(0x1B48585F22A936E8);
+    internal static readonly LazySchema _ViewMinOffset = new(0x1B48585F22A936E8);
 
     public ref Vector ViewMin
     {
@@ -53,7 +53,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<Vector>(_ViewMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewMaxOffset = new(0x1B48585F18BCAEE2);
+    internal static readonly LazySchema _ViewMaxOffset = new(0x1B48585F18BCAEE2);
 
     public ref Vector ViewMax
     {
@@ -62,7 +62,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<Vector>(_ViewMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _MassOffset = new(0x1B48585FCD83D263);
+    internal static readonly LazySchema _MassOffset = new(0x1B48585FCD83D263);
 
     public ref float Mass
     {
@@ -71,7 +71,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<float>(_MassOffset.Value);
         }
     }
-    private static readonly LazySchema _EyePositionOffset = new(0x1B48585FA0F51EB1);
+    internal static readonly LazySchema _EyePositionOffset = new(0x1B48585FA0F51EB1);
 
     public ref Vector EyePosition
     {
@@ -80,7 +80,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<Vector>(_EyePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxEyeDeflectionOffset = new(0x1B48585F1C6CE157);
+    internal static readonly LazySchema _MaxEyeDeflectionOffset = new(0x1B48585F1C6CE157);
 
     public ref float MaxEyeDeflection
     {
@@ -89,7 +89,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             return ref _Handle.AsRef<float>(_MaxEyeDeflectionOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropertyOffset = new(0x1B48585F1A25534C);
+    internal static readonly LazySchema _SurfacePropertyOffset = new(0x1B48585F1A25534C);
 
     public string SurfaceProperty
     {
@@ -102,7 +102,7 @@ internal partial class PermModelInfo_tImpl : SchemaClass, PermModelInfo_t
             Schema.SetCUtlString(_Handle, _SurfacePropertyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _KeyValueTextOffset = new(0x1B48585F2156929E);
+    internal static readonly LazySchema _KeyValueTextOffset = new(0x1B48585F2156929E);
 
     public string KeyValueText
     {

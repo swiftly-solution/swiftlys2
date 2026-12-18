@@ -17,7 +17,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
 {
     public C_BulletHitModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MatLocalOffset = new(0xDAA54AFDA23F2FA0);
+    internal static readonly LazySchema _MatLocalOffset = new(0xDAA54AFDA23F2FA0);
 
     public ref matrix3x4_t MatLocal
     {
@@ -26,7 +26,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
             return ref _Handle.AsRef<matrix3x4_t>(_MatLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0xDAA54AFD2A3ADD7E);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xDAA54AFD2A3ADD7E);
 
     public ref int BoneIndex
     {
@@ -35,7 +35,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerParentOffset = new(0xDAA54AFDD4C41CD6);
+    internal static readonly LazySchema _PlayerParentOffset = new(0xDAA54AFDD4C41CD6);
 
     public ref CHandle<C_BaseEntity> PlayerParent
     {
@@ -44,7 +44,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_PlayerParentOffset.Value);
         }
     }
-    private static readonly LazySchema _IsHitOffset = new(0xDAA54AFD1F0402FA);
+    internal static readonly LazySchema _IsHitOffset = new(0xDAA54AFD1F0402FA);
 
     public ref bool IsHit
     {
@@ -53,7 +53,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
             return ref _Handle.AsRef<bool>(_IsHitOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeCreatedOffset = new(0xDAA54AFD2B85079A);
+    internal static readonly LazySchema _TimeCreatedOffset = new(0xDAA54AFD2B85079A);
 
     public ref float TimeCreated
     {
@@ -62,7 +62,7 @@ internal partial class C_BulletHitModelImpl : CBaseAnimGraphImpl, C_BulletHitMod
             return ref _Handle.AsRef<float>(_TimeCreatedOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPosOffset = new(0xDAA54AFD26654BFF);
+    internal static readonly LazySchema _StartPosOffset = new(0xDAA54AFD26654BFF);
 
     public ref Vector StartPos
     {

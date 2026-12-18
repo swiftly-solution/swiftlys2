@@ -17,7 +17,7 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
 {
     public SosEditItemInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemTypeOffset = new(0x8E29E1C0C91C9136);
+    internal static readonly LazySchema _ItemTypeOffset = new(0x8E29E1C0C91C9136);
 
     public ref SosEditItemType_t ItemType
     {
@@ -26,7 +26,7 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
             return ref _Handle.AsRef<SosEditItemType_t>(_ItemTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemNameOffset = new(0x8E29E1C0575A2B25);
+    internal static readonly LazySchema _ItemNameOffset = new(0x8E29E1C0575A2B25);
 
     public string ItemName
     {
@@ -39,7 +39,7 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
             Schema.SetCUtlString(_Handle, _ItemNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ItemTypeNameOffset = new(0x8E29E1C0B2F8CB75);
+    internal static readonly LazySchema _ItemTypeNameOffset = new(0x8E29E1C0B2F8CB75);
 
     public string ItemTypeName
     {
@@ -52,7 +52,7 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
             Schema.SetCUtlString(_Handle, _ItemTypeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ItemKVStringOffset = new(0x8E29E1C0A0151DD6);
+    internal static readonly LazySchema _ItemKVStringOffset = new(0x8E29E1C0A0151DD6);
 
     public string ItemKVString
     {
@@ -65,7 +65,7 @@ internal partial class SosEditItemInfo_tImpl : SchemaClass, SosEditItemInfo_t
             Schema.SetCUtlString(_Handle, _ItemKVStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ItemPosOffset = new(0x8E29E1C0AB2D0B6C);
+    internal static readonly LazySchema _ItemPosOffset = new(0x8E29E1C0AB2D0B6C);
 
     public ref Vector2D ItemPos
     {

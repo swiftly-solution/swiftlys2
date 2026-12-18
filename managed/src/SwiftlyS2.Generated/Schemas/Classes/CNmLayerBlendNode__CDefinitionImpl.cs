@@ -17,7 +17,7 @@ internal partial class CNmLayerBlendNode__CDefinitionImpl : CNmPoseNode__CDefini
 {
     public CNmLayerBlendNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseNodeIdxOffset = new(0xF9CDDBC5C07C7467);
+    internal static readonly LazySchema _BaseNodeIdxOffset = new(0xF9CDDBC5C07C7467);
 
     public ref short BaseNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmLayerBlendNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_BaseNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlySampleBaseRootMotionOffset = new(0xF9CDDBC5ABE796B2);
+    internal static readonly LazySchema _OnlySampleBaseRootMotionOffset = new(0xF9CDDBC5ABE796B2);
 
     public ref bool OnlySampleBaseRootMotion
     {
@@ -35,7 +35,7 @@ internal partial class CNmLayerBlendNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<bool>(_OnlySampleBaseRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerDefinitionOffset = new(0xF9CDDBC51AE2DAAF);
+    internal static readonly LazySchema _LayerDefinitionOffset = new(0xF9CDDBC51AE2DAAF);
     private SchemaUntypedField? _LayerDefinitionInstance;
 
     public SchemaUntypedField LayerDefinition

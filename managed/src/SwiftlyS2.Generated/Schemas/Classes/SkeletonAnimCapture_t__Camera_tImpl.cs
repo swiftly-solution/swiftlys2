@@ -17,7 +17,7 @@ internal partial class SkeletonAnimCapture_t__Camera_tImpl : SchemaClass, Skelet
 {
     public SkeletonAnimCapture_t__Camera_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TmCameraOffset = new(0xEBD053249D7ED559);
+    internal static readonly LazySchema _TmCameraOffset = new(0xEBD053249D7ED559);
 
     public ref CTransform TmCamera
     {
@@ -26,7 +26,7 @@ internal partial class SkeletonAnimCapture_t__Camera_tImpl : SchemaClass, Skelet
             return ref _Handle.AsRef<CTransform>(_TmCameraOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOffset = new(0xEBD05324C957229E);
+    internal static readonly LazySchema _TimeOffset = new(0xEBD05324C957229E);
 
     public ref float Time
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
 {
     public C_OP_DragRelativeToPlaneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DragAtPlaneOffset = new(0x9D049848176259A2);
+    internal static readonly LazySchema _DragAtPlaneOffset = new(0x9D049848176259A2);
     private CParticleCollectionFloatInputImpl? _DragAtPlaneInstance;
 
     public CParticleCollectionFloatInput DragAtPlane
@@ -29,7 +29,7 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _FalloffOffset = new(0x9D049848FA143DCB);
+    internal static readonly LazySchema _FalloffOffset = new(0x9D049848FA143DCB);
     private CParticleCollectionFloatInputImpl? _FalloffInstance;
 
     public CParticleCollectionFloatInput Falloff
@@ -41,7 +41,7 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _DirectionalOffset = new(0x9D0498484C2A43E7);
+    internal static readonly LazySchema _DirectionalOffset = new(0x9D0498484C2A43E7);
 
     public ref bool Directional
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_DirectionalOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneNormalOffset = new(0x9D04984821103682);
+    internal static readonly LazySchema _PlaneNormalOffset = new(0x9D04984821103682);
     private CParticleCollectionVecInputImpl? _PlaneNormalInstance;
 
     public CParticleCollectionVecInput PlaneNormal
@@ -62,7 +62,7 @@ internal partial class C_OP_DragRelativeToPlaneImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x9D0498483F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x9D0498483F31A6BD);
 
     public ref int ControlPointNumber
     {

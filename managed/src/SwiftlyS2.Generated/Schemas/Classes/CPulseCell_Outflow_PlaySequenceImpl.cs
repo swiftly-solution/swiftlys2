@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlaySequenceImpl : CPulseCell_Outflow_
 {
     public CPulseCell_Outflow_PlaySequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamSequenceNameOffset = new(0x9E1D42661D9365E0);
+    internal static readonly LazySchema _ParamSequenceNameOffset = new(0x9E1D42661D9365E0);
 
     public string ParamSequenceName
     {

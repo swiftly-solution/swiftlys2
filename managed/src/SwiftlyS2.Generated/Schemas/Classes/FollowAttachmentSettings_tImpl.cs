@@ -17,7 +17,7 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
 {
     public FollowAttachmentSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttachmentOffset = new(0x94FFC64B2C5CA308);
+    internal static readonly LazySchema _AttachmentOffset = new(0x94FFC64B2C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
@@ -29,7 +29,7 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
             return instance;
         }
     }
-    private static readonly LazySchema _BoneIndexOffset = new(0x94FFC64B6AFA4155);
+    internal static readonly LazySchema _BoneIndexOffset = new(0x94FFC64B6AFA4155);
 
     public ref int BoneIndex
     {
@@ -38,7 +38,7 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
             return ref _Handle.AsRef<int>(_BoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentHandleOffset = new(0x94FFC64BA203035E);
+    internal static readonly LazySchema _AttachmentHandleOffset = new(0x94FFC64BA203035E);
     private AttachmentHandle_tImpl? _AttachmentHandleInstance;
 
     public AttachmentHandle_t AttachmentHandle
@@ -50,7 +50,7 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
             return instance;
         }
     }
-    private static readonly LazySchema _MatchTranslationOffset = new(0x94FFC64B96FCC779);
+    internal static readonly LazySchema _MatchTranslationOffset = new(0x94FFC64B96FCC779);
 
     public ref bool MatchTranslation
     {
@@ -59,7 +59,7 @@ internal partial class FollowAttachmentSettings_tImpl : SchemaClass, FollowAttac
             return ref _Handle.AsRef<bool>(_MatchTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchRotationOffset = new(0x94FFC64BA4FB561C);
+    internal static readonly LazySchema _MatchRotationOffset = new(0x94FFC64BA4FB561C);
 
     public ref bool MatchRotation
     {

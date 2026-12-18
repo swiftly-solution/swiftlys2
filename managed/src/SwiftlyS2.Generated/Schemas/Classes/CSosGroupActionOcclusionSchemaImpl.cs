@@ -17,7 +17,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
 {
     public CSosGroupActionOcclusionSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CalculationIntervalOffset = new(0x4ED94014C8AEEA3D);
+    internal static readonly LazySchema _CalculationIntervalOffset = new(0x4ED94014C8AEEA3D);
 
     public ref float CalculationInterval
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
             return ref _Handle.AsRef<float>(_CalculationIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x4ED940145ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x4ED940145ACFC08D);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionScaleOffset = new(0x4ED94014FF8BE452);
+    internal static readonly LazySchema _OcclusionScaleOffset = new(0x4ED94014FF8BE452);
 
     public ref float OcclusionScale
     {
@@ -44,7 +44,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
             return ref _Handle.AsRef<float>(_OcclusionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionMinOffset = new(0x4ED9401462E6EDCC);
+    internal static readonly LazySchema _OcclusionMinOffset = new(0x4ED9401462E6EDCC);
 
     public ref float OcclusionMin
     {
@@ -53,7 +53,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
             return ref _Handle.AsRef<float>(_OcclusionMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OcclusionMaxOffset = new(0x4ED9401470D37C1E);
+    internal static readonly LazySchema _OcclusionMaxOffset = new(0x4ED9401470D37C1E);
 
     public ref float OcclusionMax
     {
@@ -62,7 +62,7 @@ internal partial class CSosGroupActionOcclusionSchemaImpl : CSosGroupActionSchem
             return ref _Handle.AsRef<float>(_OcclusionMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TestDepthOffset = new(0x4ED94014DD26B024);
+    internal static readonly LazySchema _TestDepthOffset = new(0x4ED94014DD26B024);
 
     public ref float TestDepth
     {

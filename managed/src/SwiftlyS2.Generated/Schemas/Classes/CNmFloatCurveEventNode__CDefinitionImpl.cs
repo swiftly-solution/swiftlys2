@@ -17,7 +17,7 @@ internal partial class CNmFloatCurveEventNode__CDefinitionImpl : CNmFloatValueNo
 {
     public CNmFloatCurveEventNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventIDOffset = new(0x4512F5A69D798A72);
+    internal static readonly LazySchema _EventIDOffset = new(0x4512F5A69D798A72);
 
     public ref CGlobalSymbol EventID
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatCurveEventNode__CDefinitionImpl : CNmFloatValueNo
             return ref _Handle.AsRef<CGlobalSymbol>(_EventIDOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultNodeIdxOffset = new(0x4512F5A6C14C9521);
+    internal static readonly LazySchema _DefaultNodeIdxOffset = new(0x4512F5A6C14C9521);
 
     public ref short DefaultNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatCurveEventNode__CDefinitionImpl : CNmFloatValueNo
             return ref _Handle.AsRef<short>(_DefaultNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x4512F5A6700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x4512F5A6700AB429);
 
     public ref float DefaultValue
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatCurveEventNode__CDefinitionImpl : CNmFloatValueNo
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EventConditionRulesOffset = new(0x4512F5A6A904315F);
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0x4512F5A6A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules

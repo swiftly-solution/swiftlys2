@@ -17,7 +17,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
 {
     public C_OP_MovementMoveAlongSkinnedCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xBF34A6C93F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xBF34A6C93F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotControlPointNumberOffset = new(0xBF34A6C929D3EEDD);
+    internal static readonly LazySchema _SnapshotControlPointNumberOffset = new(0xBF34A6C929D3EEDD);
 
     public ref int SnapshotControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
             return ref _Handle.AsRef<int>(_SnapshotControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0xBF34A6C9542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0xBF34A6C9542722AC);
 
     public ref bool SetNormal
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _SetRadiusOffset = new(0xBF34A6C9918808D1);
+    internal static readonly LazySchema _SetRadiusOffset = new(0xBF34A6C9918808D1);
 
     public ref bool SetRadius
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
             return ref _Handle.AsRef<bool>(_SetRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0xBF34A6C9CF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0xBF34A6C9CF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -65,7 +65,7 @@ internal partial class C_OP_MovementMoveAlongSkinnedCPSnapshotImpl : CParticleFu
             return instance;
         }
     }
-    private static readonly LazySchema _TValueOffset = new(0xBF34A6C9B4CE908E);
+    internal static readonly LazySchema _TValueOffset = new(0xBF34A6C9B4CE908E);
     private CPerParticleFloatInputImpl? _TValueInstance;
 
     public CPerParticleFloatInput TValue

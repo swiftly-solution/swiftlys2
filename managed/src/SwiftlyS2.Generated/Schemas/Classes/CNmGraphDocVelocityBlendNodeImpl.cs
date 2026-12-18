@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVelocityBlendNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CNmGraphDocVelocityBlendNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AllowLoopingOffset = new(0xC4FCA08DFEB26D98);
+    internal static readonly LazySchema _AllowLoopingOffset = new(0xC4FCA08DFEB26D98);
 
     public ref bool AllowLooping
     {

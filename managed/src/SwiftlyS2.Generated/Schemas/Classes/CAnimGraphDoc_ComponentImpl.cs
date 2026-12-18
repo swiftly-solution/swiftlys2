@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
 {
     public CAnimGraphDoc_ComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupOffset = new(0x3AA5DE799FC645AC);
+    internal static readonly LazySchema _GroupOffset = new(0x3AA5DE799FC645AC);
 
     public string Group
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
             Schema.SetCUtlString(_Handle, _GroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0x3AA5DE79B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x3AA5DE79B4B6E980);
     private AnimComponentIDImpl? _IdInstance;
 
     public AnimComponentID Id
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
             return instance;
         }
     }
-    private static readonly LazySchema _StartEnabledOffset = new(0x3AA5DE79500D5C24);
+    internal static readonly LazySchema _StartEnabledOffset = new(0x3AA5DE79500D5C24);
 
     public ref bool StartEnabled
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
             return ref _Handle.AsRef<bool>(_StartEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0x3AA5DE79E7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x3AA5DE79E7EFB335);
 
     public ref int Priority
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_ComponentImpl : SchemaClass, CAnimGraphDoc_
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkModeOffset = new(0x3AA5DE79E3307112);
+    internal static readonly LazySchema _NetworkModeOffset = new(0x3AA5DE79E3307112);
 
     public ref AnimNodeNetworkMode NetworkMode
     {

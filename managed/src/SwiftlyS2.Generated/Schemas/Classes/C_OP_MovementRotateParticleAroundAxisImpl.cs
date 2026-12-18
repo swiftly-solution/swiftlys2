@@ -17,7 +17,7 @@ internal partial class C_OP_MovementRotateParticleAroundAxisImpl : CParticleFunc
 {
     public C_OP_MovementRotateParticleAroundAxisImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RotAxisOffset = new(0x44C1E1F191872163);
+    internal static readonly LazySchema _RotAxisOffset = new(0x44C1E1F191872163);
     private CParticleCollectionVecInputImpl? _RotAxisInstance;
 
     public CParticleCollectionVecInput RotAxis
@@ -29,7 +29,7 @@ internal partial class C_OP_MovementRotateParticleAroundAxisImpl : CParticleFunc
             return instance;
         }
     }
-    private static readonly LazySchema _RotRateOffset = new(0x44C1E1F16747B556);
+    internal static readonly LazySchema _RotRateOffset = new(0x44C1E1F16747B556);
     private CParticleCollectionFloatInputImpl? _RotRateInstance;
 
     public CParticleCollectionFloatInput RotRate
@@ -41,7 +41,7 @@ internal partial class C_OP_MovementRotateParticleAroundAxisImpl : CParticleFunc
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x44C1E1F1B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x44C1E1F1B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -53,7 +53,7 @@ internal partial class C_OP_MovementRotateParticleAroundAxisImpl : CParticleFunc
             return instance;
         }
     }
-    private static readonly LazySchema _LocalSpaceOffset = new(0x44C1E1F162418E6E);
+    internal static readonly LazySchema _LocalSpaceOffset = new(0x44C1E1F162418E6E);
 
     public ref bool LocalSpace
     {

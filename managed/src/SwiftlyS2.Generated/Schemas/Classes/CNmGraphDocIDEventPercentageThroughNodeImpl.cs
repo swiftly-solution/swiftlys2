@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDEventPercentageThroughNodeImpl : CNmGraphDoc
 {
     public CNmGraphDocIDEventPercentageThroughNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PriorityRuleOffset = new(0x393D0E0516C8898F);
+    internal static readonly LazySchema _PriorityRuleOffset = new(0x393D0E0516C8898F);
 
     public ref NmEventPriorityRule_t PriorityRule
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDEventPercentageThroughNodeImpl : CNmGraphDoc
             return ref _Handle.AsRef<NmEventPriorityRule_t>(_PriorityRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x393D0E0515D4BD01);
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x393D0E0515D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocIDEventPercentageThroughNodeImpl : CNmGraphDoc
             return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x393D0E0540B77877);
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x393D0E0540B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocIDEventPercentageThroughNodeImpl : CNmGraphDoc
             return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _EventIDOffset = new(0x393D0E059D798A72);
+    internal static readonly LazySchema _EventIDOffset = new(0x393D0E059D798A72);
 
     public ref CGlobalSymbol EventID
     {

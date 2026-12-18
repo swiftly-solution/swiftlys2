@@ -17,7 +17,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
 {
     public CAssetWarningCheckImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AssetTypeOffset = new(0xF974B37A8C74FD23);
+    internal static readonly LazySchema _AssetTypeOffset = new(0xF974B37A8C74FD23);
 
     public string AssetType
     {
@@ -30,7 +30,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             Schema.SetCUtlString(_Handle, _AssetTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RequireSearchableIntKeyOffset = new(0xF974B37A144BC088);
+    internal static readonly LazySchema _RequireSearchableIntKeyOffset = new(0xF974B37A144BC088);
 
     public ref CBufferString RequireSearchableIntKey
     {
@@ -39,7 +39,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<CBufferString>(_RequireSearchableIntKeyOffset.Value);
         }
     }
-    private static readonly LazySchema _RequireSearchableIntValueOffset = new(0xF974B37A2D71D52E);
+    internal static readonly LazySchema _RequireSearchableIntValueOffset = new(0xF974B37A2D71D52E);
 
     public ref int RequireSearchableIntValue
     {
@@ -48,7 +48,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<int>(_RequireSearchableIntValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyWarnIfGameFilePresentOffset = new(0xF974B37A73754713);
+    internal static readonly LazySchema _OnlyWarnIfGameFilePresentOffset = new(0xF974B37A73754713);
 
     public ref bool OnlyWarnIfGameFilePresent
     {
@@ -57,7 +57,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<bool>(_OnlyWarnIfGameFilePresentOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyWarnIfContentFilePresentOffset = new(0xF974B37A3E99382E);
+    internal static readonly LazySchema _OnlyWarnIfContentFilePresentOffset = new(0xF974B37A3E99382E);
 
     public ref bool OnlyWarnIfContentFilePresent
     {
@@ -66,7 +66,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<bool>(_OnlyWarnIfContentFilePresentOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyWarnAddonsOffset = new(0xF974B37A118E1348);
+    internal static readonly LazySchema _OnlyWarnAddonsOffset = new(0xF974B37A118E1348);
 
     public ref bool OnlyWarnAddons
     {
@@ -75,7 +75,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<bool>(_OnlyWarnAddonsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludeAddonNamesOffset = new(0xF974B37A42F6C753);
+    internal static readonly LazySchema _ExcludeAddonNamesOffset = new(0xF974B37A42F6C753);
 
     public ref CUtlVector<CUtlString> ExcludeAddonNames
     {
@@ -84,7 +84,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ExcludeAddonNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _FixDescriptionOffset = new(0xF974B37AD5B11952);
+    internal static readonly LazySchema _FixDescriptionOffset = new(0xF974B37AD5B11952);
 
     public string FixDescription
     {
@@ -97,7 +97,7 @@ internal partial class CAssetWarningCheckImpl : SchemaClass, CAssetWarningCheck
             Schema.SetCUtlString(_Handle, _FixDescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FixTypeOffset = new(0xF974B37AA78E5710);
+    internal static readonly LazySchema _FixTypeOffset = new(0xF974B37AA78E5710);
 
     public ref AssetWarningFixType_t FixType
     {

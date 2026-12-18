@@ -17,7 +17,7 @@ internal partial class CBlendNodeChildImpl : SchemaClass, CBlendNodeChild
 {
     public CBlendNodeChildImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x78C8C3611F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x78C8C3611F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CBlendNodeChildImpl : SchemaClass, CBlendNodeChild
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0x78C8C3614D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x78C8C3614D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class CBlendNodeChildImpl : SchemaClass, CBlendNodeChild
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendValueOffset = new(0x78C8C361EB055369);
+    internal static readonly LazySchema _BlendValueOffset = new(0x78C8C361EB055369);
 
     public ref float BlendValue
     {

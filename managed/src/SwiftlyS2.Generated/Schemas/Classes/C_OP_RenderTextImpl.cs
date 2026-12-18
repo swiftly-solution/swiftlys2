@@ -17,7 +17,7 @@ internal partial class C_OP_RenderTextImpl : CParticleFunctionRendererImpl, C_OP
 {
     public C_OP_RenderTextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutlineColorOffset = new(0x376BB2E675B94BB0);
+    internal static readonly LazySchema _OutlineColorOffset = new(0x376BB2E675B94BB0);
 
     public ref Color OutlineColor
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderTextImpl : CParticleFunctionRendererImpl, C_OP
             return ref _Handle.AsRef<Color>(_OutlineColorOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultTextOffset = new(0x376BB2E67556AF5D);
+    internal static readonly LazySchema _DefaultTextOffset = new(0x376BB2E67556AF5D);
 
     public string DefaultText
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_LockPointsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinColOffset = new(0x68C45815E41E1FFB);
+    internal static readonly LazySchema _MinColOffset = new(0x68C45815E41E1FFB);
 
     public ref int MinCol
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_MinColOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxColOffset = new(0x68C45815EC9939A1);
+    internal static readonly LazySchema _MaxColOffset = new(0x68C45815EC9939A1);
 
     public ref int MaxCol
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_MaxColOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRowOffset = new(0x68C45815199E3CF1);
+    internal static readonly LazySchema _MinRowOffset = new(0x68C45815199E3CF1);
 
     public ref int MinRow
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_MinRowOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRowOffset = new(0x68C458157E297EEB);
+    internal static readonly LazySchema _MaxRowOffset = new(0x68C458157E297EEB);
 
     public ref int MaxRow
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_MaxRowOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointOffset = new(0x68C458150D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0x68C458150D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_LockPointsImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendValueOffset = new(0x68C45815E14CD067);
+    internal static readonly LazySchema _BlendValueOffset = new(0x68C45815E14CD067);
 
     public ref float BlendValue
     {

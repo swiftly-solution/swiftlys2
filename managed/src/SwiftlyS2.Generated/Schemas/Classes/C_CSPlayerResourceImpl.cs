@@ -17,43 +17,43 @@ internal partial class C_CSPlayerResourceImpl : C_BaseEntityImpl, C_CSPlayerReso
 {
     public C_CSPlayerResourceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HostageAliveOffset = new(0xF034A77C4C5B2E7F);
+    internal static readonly LazySchema _HostageAliveOffset = new(0xF034A77C4C5B2E7F);
     private SchemaFixedArray<bool>? _HostageAliveInstance;
 
     public ISchemaFixedArray<bool> HostageAlive
     {
         get
         {
-            var instance = _HostageAliveInstance ??= new SchemaFixedArray<bool>(0, 0xF034A77C4C5B2E7F, 12, 1, 1);
+            var instance = _HostageAliveInstance ??= new SchemaFixedArray<bool>(0, 12, 1, 1);
             instance.DangerousSetHandle(_Handle + _HostageAliveOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _IsHostageFollowingSomeoneOffset = new(0xF034A77C3F8AA9BB);
+    internal static readonly LazySchema _IsHostageFollowingSomeoneOffset = new(0xF034A77C3F8AA9BB);
     private SchemaFixedArray<bool>? _IsHostageFollowingSomeoneInstance;
 
     public ISchemaFixedArray<bool> IsHostageFollowingSomeone
     {
         get
         {
-            var instance = _IsHostageFollowingSomeoneInstance ??= new SchemaFixedArray<bool>(0, 0xF034A77C3F8AA9BB, 12, 1, 1);
+            var instance = _IsHostageFollowingSomeoneInstance ??= new SchemaFixedArray<bool>(0, 12, 1, 1);
             instance.DangerousSetHandle(_Handle + _IsHostageFollowingSomeoneOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _HostageEntityIDsOffset = new(0xF034A77C0EEFA350);
+    internal static readonly LazySchema _HostageEntityIDsOffset = new(0xF034A77C0EEFA350);
     private SchemaFixedArray<uint>? _HostageEntityIDsInstance;
 
     public ISchemaFixedArray<uint> HostageEntityIDs
     {
         get
         {
-            var instance = _HostageEntityIDsInstance ??= new SchemaFixedArray<uint>(0, 0xF034A77C0EEFA350, 12, 4, 4);
+            var instance = _HostageEntityIDsInstance ??= new SchemaFixedArray<uint>(0, 12, 4, 4);
             instance.DangerousSetHandle(_Handle + _HostageEntityIDsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BombsiteCenterAOffset = new(0xF034A77CA11A73BA);
+    internal static readonly LazySchema _BombsiteCenterAOffset = new(0xF034A77CA11A73BA);
 
     public ref Vector BombsiteCenterA
     {
@@ -62,7 +62,7 @@ internal partial class C_CSPlayerResourceImpl : C_BaseEntityImpl, C_CSPlayerReso
             return ref _Handle.AsRef<Vector>(_BombsiteCenterAOffset.Value);
         }
     }
-    private static readonly LazySchema _BombsiteCenterBOffset = new(0xF034A77CA01A7227);
+    internal static readonly LazySchema _BombsiteCenterBOffset = new(0xF034A77CA01A7227);
 
     public ref Vector BombsiteCenterB
     {
@@ -71,43 +71,43 @@ internal partial class C_CSPlayerResourceImpl : C_BaseEntityImpl, C_CSPlayerReso
             return ref _Handle.AsRef<Vector>(_BombsiteCenterBOffset.Value);
         }
     }
-    private static readonly LazySchema _HostageRescueXOffset = new(0xF034A77C84FE2109);
+    internal static readonly LazySchema _HostageRescueXOffset = new(0xF034A77C84FE2109);
     private SchemaFixedArray<int>? _HostageRescueXInstance;
 
     public ISchemaFixedArray<int> HostageRescueX
     {
         get
         {
-            var instance = _HostageRescueXInstance ??= new SchemaFixedArray<int>(0, 0xF034A77C84FE2109, 4, 4, 4);
+            var instance = _HostageRescueXInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _HostageRescueXOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _HostageRescueYOffset = new(0xF034A77C83FE1F76);
+    internal static readonly LazySchema _HostageRescueYOffset = new(0xF034A77C83FE1F76);
     private SchemaFixedArray<int>? _HostageRescueYInstance;
 
     public ISchemaFixedArray<int> HostageRescueY
     {
         get
         {
-            var instance = _HostageRescueYInstance ??= new SchemaFixedArray<int>(0, 0xF034A77C83FE1F76, 4, 4, 4);
+            var instance = _HostageRescueYInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _HostageRescueYOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _HostageRescueZOffset = new(0xF034A77C82FE1DE3);
+    internal static readonly LazySchema _HostageRescueZOffset = new(0xF034A77C82FE1DE3);
     private SchemaFixedArray<int>? _HostageRescueZInstance;
 
     public ISchemaFixedArray<int> HostageRescueZ
     {
         get
         {
-            var instance = _HostageRescueZInstance ??= new SchemaFixedArray<int>(0, 0xF034A77C82FE1DE3, 4, 4, 4);
+            var instance = _HostageRescueZInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _HostageRescueZOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _EndMatchNextMapAllVotedOffset = new(0xF034A77CE1946791);
+    internal static readonly LazySchema _EndMatchNextMapAllVotedOffset = new(0xF034A77CE1946791);
 
     public ref bool EndMatchNextMapAllVoted
     {
@@ -116,7 +116,7 @@ internal partial class C_CSPlayerResourceImpl : C_BaseEntityImpl, C_CSPlayerReso
             return ref _Handle.AsRef<bool>(_EndMatchNextMapAllVotedOffset.Value);
         }
     }
-    private static readonly LazySchema _FoundGoalPositionsOffset = new(0xF034A77CA90F0670);
+    internal static readonly LazySchema _FoundGoalPositionsOffset = new(0xF034A77CA90F0670);
 
     public ref bool FoundGoalPositions
     {

@@ -17,7 +17,7 @@ internal partial class CDampedValueComponentImpl : CAnimGraphDoc_ComponentImpl, 
 {
     public CDampedValueComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xFC288A994D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFC288A994D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CDampedValueComponentImpl : CAnimGraphDoc_ComponentImpl, 
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0xFC288A997A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0xFC288A997A87EDAF);
 
     public ref CUtlVector<CDampedValueItem> Items
     {

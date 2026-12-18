@@ -17,7 +17,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
 {
     public CSAdditionalMatchStats_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NumRoundsSurvivedStreakOffset = new(0x22CBC11586C59622);
+    internal static readonly LazySchema _NumRoundsSurvivedStreakOffset = new(0x22CBC11586C59622);
 
     public ref int NumRoundsSurvivedStreak
     {
@@ -26,7 +26,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumRoundsSurvivedStreakOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxNumRoundsSurvivedStreakOffset = new(0x22CBC1153C4DCEFE);
+    internal static readonly LazySchema _MaxNumRoundsSurvivedStreakOffset = new(0x22CBC1153C4DCEFE);
 
     public ref int MaxNumRoundsSurvivedStreak
     {
@@ -35,7 +35,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_MaxNumRoundsSurvivedStreakOffset.Value);
         }
     }
-    private static readonly LazySchema _NumRoundsSurvivedTotalOffset = new(0x22CBC1154AB60BAA);
+    internal static readonly LazySchema _NumRoundsSurvivedTotalOffset = new(0x22CBC1154AB60BAA);
 
     public ref int NumRoundsSurvivedTotal
     {
@@ -44,7 +44,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumRoundsSurvivedTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _RoundsWonWithoutPurchaseOffset = new(0x22CBC115AC7FF6C6);
+    internal static readonly LazySchema _RoundsWonWithoutPurchaseOffset = new(0x22CBC115AC7FF6C6);
 
     public ref int RoundsWonWithoutPurchase
     {
@@ -53,7 +53,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseOffset.Value);
         }
     }
-    private static readonly LazySchema _RoundsWonWithoutPurchaseTotalOffset = new(0x22CBC1153AC9D3C8);
+    internal static readonly LazySchema _RoundsWonWithoutPurchaseTotalOffset = new(0x22CBC1153AC9D3C8);
 
     public ref int RoundsWonWithoutPurchaseTotal
     {
@@ -62,7 +62,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_RoundsWonWithoutPurchaseTotalOffset.Value);
         }
     }
-    private static readonly LazySchema _NumFirstKillsOffset = new(0x22CBC115500366CC);
+    internal static readonly LazySchema _NumFirstKillsOffset = new(0x22CBC115500366CC);
 
     public ref int NumFirstKills
     {
@@ -71,7 +71,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumFirstKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumClutchKillsOffset = new(0x22CBC115875D8493);
+    internal static readonly LazySchema _NumClutchKillsOffset = new(0x22CBC115875D8493);
 
     public ref int NumClutchKills
     {
@@ -80,7 +80,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumClutchKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumPistolKillsOffset = new(0x22CBC115079C10BD);
+    internal static readonly LazySchema _NumPistolKillsOffset = new(0x22CBC115079C10BD);
 
     public ref int NumPistolKills
     {
@@ -89,7 +89,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumPistolKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumSniperKillsOffset = new(0x22CBC115FAE64E21);
+    internal static readonly LazySchema _NumSniperKillsOffset = new(0x22CBC115FAE64E21);
 
     public ref int NumSniperKills
     {
@@ -98,7 +98,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumSniperKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumSuicidesOffset = new(0x22CBC11545F754B9);
+    internal static readonly LazySchema _NumSuicidesOffset = new(0x22CBC11545F754B9);
 
     public ref int NumSuicides
     {
@@ -107,7 +107,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumSuicidesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumTeamKillsOffset = new(0x22CBC115033A4DAE);
+    internal static readonly LazySchema _NumTeamKillsOffset = new(0x22CBC115033A4DAE);
 
     public ref int NumTeamKills
     {
@@ -116,7 +116,7 @@ internal partial class CSAdditionalMatchStats_tImpl : CSAdditionalPerRoundStats_
             return ref _Handle.AsRef<int>(_NumTeamKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamDamageOffset = new(0x22CBC11530150C1B);
+    internal static readonly LazySchema _TeamDamageOffset = new(0x22CBC11530150C1B);
 
     public ref float TeamDamage
     {

@@ -17,7 +17,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
 {
     public CPathMoverEntitySpawnerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TemplateChoiceStrategyOffset = new(0x384C46FFB04862F8);
+    internal static readonly LazySchema _TemplateChoiceStrategyOffset = new(0x384C46FFB04862F8);
 
     public ref CPathMoverEntitySpawner__TemplateChoiceStrategy_t TemplateChoiceStrategy
     {
@@ -26,43 +26,43 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<CPathMoverEntitySpawner__TemplateChoiceStrategy_t>(_TemplateChoiceStrategyOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnTemplatesOffset = new(0x384C46FF10ABEA92);
+    internal static readonly LazySchema _SpawnTemplatesOffset = new(0x384C46FF10ABEA92);
     private SchemaStringFixedArray? _SpawnTemplatesInstance;
 
     public ISchemaStringFixedArray SpawnTemplates
     {
         get
         {
-            var instance = _SpawnTemplatesInstance ??= new SchemaStringFixedArray(0, 0x384C46FF10ABEA92, 4, 8, 8);
+            var instance = _SpawnTemplatesInstance ??= new SchemaStringFixedArray(0, 4, 8, 8);
             instance.DangerousSetHandle(_Handle + _SpawnTemplatesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SpawnTemplateParamsOffset = new(0x384C46FFF3A2F8E3);
+    internal static readonly LazySchema _SpawnTemplateParamsOffset = new(0x384C46FFF3A2F8E3);
     private SchemaFixedArray<int>? _SpawnTemplateParamsInstance;
 
     public ISchemaFixedArray<int> SpawnTemplateParams
     {
         get
         {
-            var instance = _SpawnTemplateParamsInstance ??= new SchemaFixedArray<int>(0, 0x384C46FFF3A2F8E3, 4, 4, 4);
+            var instance = _SpawnTemplateParamsInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _SpawnTemplateParamsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SpawnTemplateCountOffset = new(0x384C46FF72FB2044);
+    internal static readonly LazySchema _SpawnTemplateCountOffset = new(0x384C46FF72FB2044);
     private SchemaFixedArray<int>? _SpawnTemplateCountInstance;
 
     public ISchemaFixedArray<int> SpawnTemplateCount
     {
         get
         {
-            var instance = _SpawnTemplateCountInstance ??= new SchemaFixedArray<int>(0, 0x384C46FF72FB2044, 4, 4, 4);
+            var instance = _SpawnTemplateCountInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _SpawnTemplateCountOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SpawnIndexOffset = new(0x384C46FF8DF7BC68);
+    internal static readonly LazySchema _SpawnIndexOffset = new(0x384C46FF8DF7BC68);
 
     public ref int SpawnIndex
     {
@@ -71,7 +71,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<int>(_SpawnIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PathMoverOffset = new(0x384C46FFAFA877CD);
+    internal static readonly LazySchema _PathMoverOffset = new(0x384C46FFAFA877CD);
 
     public ref CHandle<CPathMover> PathMover
     {
@@ -80,7 +80,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnFrequencySecondsOffset = new(0x384C46FFF890D931);
+    internal static readonly LazySchema _SpawnFrequencySecondsOffset = new(0x384C46FFF890D931);
 
     public ref float SpawnFrequencySeconds
     {
@@ -89,7 +89,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<float>(_SpawnFrequencySecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnFrequencyDistToNearestMoverOffset = new(0x384C46FF91F5EC1E);
+    internal static readonly LazySchema _SpawnFrequencyDistToNearestMoverOffset = new(0x384C46FF91F5EC1E);
 
     public ref float SpawnFrequencyDistToNearestMover
     {
@@ -98,7 +98,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<float>(_SpawnFrequencyDistToNearestMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _MapSpawnedMoverTemplatesOffset = new(0x384C46FF143D8DBD);
+    internal static readonly LazySchema _MapSpawnedMoverTemplatesOffset = new(0x384C46FF143D8DBD);
     private SchemaUntypedField? _MapSpawnedMoverTemplatesInstance;
 
     public SchemaUntypedField MapSpawnedMoverTemplates
@@ -110,7 +110,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return instance;
         }
     }
-    private static readonly LazySchema _MaxActiveOffset = new(0x384C46FF6DE0BAFF);
+    internal static readonly LazySchema _MaxActiveOffset = new(0x384C46FF6DE0BAFF);
 
     public ref int MaxActive
     {
@@ -119,7 +119,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<int>(_MaxActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnNumOffset = new(0x384C46FF59316F2C);
+    internal static readonly LazySchema _SpawnNumOffset = new(0x384C46FF59316F2C);
 
     public ref int SpawnNum
     {
@@ -128,7 +128,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<int>(_SpawnNumOffset.Value);
         }
     }
-    private static readonly LazySchema _LastSpawnTimeOffset = new(0x384C46FFB880B76B);
+    internal static readonly LazySchema _LastSpawnTimeOffset = new(0x384C46FFB880B76B);
     private GameTime_tImpl? _LastSpawnTimeInstance;
 
     public GameTime_t LastSpawnTime
@@ -140,7 +140,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return instance;
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x384C46FF6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x384C46FF6154EB7E);
 
     public ref bool Enabled
     {
@@ -149,7 +149,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DestroyMoverOnArrivedAtEndOffset = new(0x384C46FFD79A547E);
+    internal static readonly LazySchema _DestroyMoverOnArrivedAtEndOffset = new(0x384C46FFD79A547E);
 
     public ref bool DestroyMoverOnArrivedAtEnd
     {
@@ -158,7 +158,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<bool>(_DestroyMoverOnArrivedAtEndOffset.Value);
         }
     }
-    private static readonly LazySchema _QueuedRemovalsOffset = new(0x384C46FF4D2E059D);
+    internal static readonly LazySchema _QueuedRemovalsOffset = new(0x384C46FF4D2E059D);
 
     public ref CUtlVector<CHandle<CFuncMover>> QueuedRemovals
     {
@@ -167,7 +167,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_QueuedRemovalsOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTemplateSpawnedOffset = new(0x384C46FF1B88D298);
+    internal static readonly LazySchema _OnTemplateSpawnedOffset = new(0x384C46FF1B88D298);
 
     public ref CEntityIOOutput OnTemplateSpawned
     {
@@ -176,7 +176,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTemplateGroupSpawnedOffset = new(0x384C46FF68DF3B81);
+    internal static readonly LazySchema _OnTemplateGroupSpawnedOffset = new(0x384C46FF68DF3B81);
 
     public ref CEntityIOOutput OnTemplateGroupSpawned
     {
@@ -185,7 +185,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTemplateGroupSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _PathMoverNameOffset = new(0x384C46FF6D7B04A0);
+    internal static readonly LazySchema _PathMoverNameOffset = new(0x384C46FF6D7B04A0);
 
     public string PathMoverName
     {
@@ -198,7 +198,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             Schema.SetString(_Handle, _PathMoverNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PrepopulateOnSpawnOffset = new(0x384C46FF09787B48);
+    internal static readonly LazySchema _PrepopulateOnSpawnOffset = new(0x384C46FF09787B48);
 
     public ref bool PrepopulateOnSpawn
     {
@@ -207,7 +207,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<bool>(_PrepopulateOnSpawnOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodeStartNameOffset = new(0x384C46FF67888139);
+    internal static readonly LazySchema _PathNodeStartNameOffset = new(0x384C46FF67888139);
 
     public string PathNodeStartName
     {
@@ -220,7 +220,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             Schema.SetString(_Handle, _PathNodeStartNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoverSpawnPosOffset = new(0x384C46FF76FD76F1);
+    internal static readonly LazySchema _MoverSpawnPosOffset = new(0x384C46FF76FD76F1);
 
     public ref Vector MoverSpawnPos
     {
@@ -229,7 +229,7 @@ internal partial class CPathMoverEntitySpawnerImpl : CLogicalEntityImpl, CPathMo
             return ref _Handle.AsRef<Vector>(_MoverSpawnPosOffset.Value);
         }
     }
-    private static readonly LazySchema _RunningDebugThinkOffset = new(0x384C46FF0C788A8D);
+    internal static readonly LazySchema _RunningDebugThinkOffset = new(0x384C46FF0C788A8D);
 
     public ref bool RunningDebugThink
     {

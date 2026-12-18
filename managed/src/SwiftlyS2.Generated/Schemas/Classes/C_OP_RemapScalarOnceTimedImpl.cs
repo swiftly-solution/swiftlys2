@@ -17,7 +17,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
 {
     public C_OP_RemapScalarOnceTimedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProportionalOffset = new(0xF5150932891F328A);
+    internal static readonly LazySchema _ProportionalOffset = new(0xF5150932891F328A);
 
     public ref bool Proportional
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<bool>(_ProportionalOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0xF5150932AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0xF5150932AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xF5150932E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xF5150932E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -50,7 +50,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xF5150932E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xF5150932E88A0D0F);
 
     public ref float InputMin
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xF5150932D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xF5150932D6766901);
 
     public ref float InputMax
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xF51509325F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xF51509325F8D7716);
 
     public ref float OutputMin
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xF515093251A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xF515093251A0E8C4);
 
     public ref float OutputMax
     {
@@ -86,7 +86,7 @@ internal partial class C_OP_RemapScalarOnceTimedImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapTimeOffset = new(0xF5150932F436AC39);
+    internal static readonly LazySchema _RemapTimeOffset = new(0xF5150932F436AC39);
 
     public ref float RemapTime
     {

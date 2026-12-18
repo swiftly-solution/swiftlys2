@@ -17,7 +17,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
 {
     public CFootLockItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootNameOffset = new(0x88F69EFE228316B2);
+    internal static readonly LazySchema _FootNameOffset = new(0x88F69EFE228316B2);
 
     public string FootName
     {
@@ -30,7 +30,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             Schema.SetCUtlString(_Handle, _FootNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetBoneNameOffset = new(0x88F69EFEAF85A2D5);
+    internal static readonly LazySchema _TargetBoneNameOffset = new(0x88F69EFEAF85A2D5);
 
     public string TargetBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             Schema.SetCUtlString(_Handle, _TargetBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IkChainNameOffset = new(0x88F69EFE50E152ED);
+    internal static readonly LazySchema _IkChainNameOffset = new(0x88F69EFE50E152ED);
 
     public string IkChainName
     {
@@ -56,7 +56,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisableTagNameOffset = new(0x88F69EFE853F641A);
+    internal static readonly LazySchema _DisableTagNameOffset = new(0x88F69EFE853F641A);
 
     public ref CGlobalSymbol DisableTagName
     {
@@ -65,7 +65,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             return ref _Handle.AsRef<CGlobalSymbol>(_DisableTagNameOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableTagIDOffset = new(0x88F69EFE13A87E94);
+    internal static readonly LazySchema _DisableTagIDOffset = new(0x88F69EFE13A87E94);
     private AnimTagIDImpl? _DisableTagIDInstance;
 
     public AnimTagID DisableTagID
@@ -77,7 +77,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             return instance;
         }
     }
-    private static readonly LazySchema _MaxRotationLeftOffset = new(0x88F69EFEFA1CDF44);
+    internal static readonly LazySchema _MaxRotationLeftOffset = new(0x88F69EFEFA1CDF44);
 
     public ref float MaxRotationLeft
     {
@@ -86,7 +86,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             return ref _Handle.AsRef<float>(_MaxRotationLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationRightOffset = new(0x88F69EFE8C95FA31);
+    internal static readonly LazySchema _MaxRotationRightOffset = new(0x88F69EFE8C95FA31);
 
     public ref float MaxRotationRight
     {
@@ -95,7 +95,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             return ref _Handle.AsRef<float>(_MaxRotationRightOffset.Value);
         }
     }
-    private static readonly LazySchema _FootstepLandedTagNameOffset = new(0x88F69EFE1DCCB156);
+    internal static readonly LazySchema _FootstepLandedTagNameOffset = new(0x88F69EFE1DCCB156);
 
     public ref CGlobalSymbol FootstepLandedTagName
     {
@@ -104,7 +104,7 @@ internal partial class CFootLockItemImpl : SchemaClass, CFootLockItem
             return ref _Handle.AsRef<CGlobalSymbol>(_FootstepLandedTagNameOffset.Value);
         }
     }
-    private static readonly LazySchema _FootstepLandedTagOffset = new(0x88F69EFE87469215);
+    internal static readonly LazySchema _FootstepLandedTagOffset = new(0x88F69EFE87469215);
     private AnimTagIDImpl? _FootstepLandedTagInstance;
 
     public AnimTagID FootstepLandedTag

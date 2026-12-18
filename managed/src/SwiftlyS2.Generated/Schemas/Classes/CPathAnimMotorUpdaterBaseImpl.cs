@@ -17,7 +17,7 @@ internal partial class CPathAnimMotorUpdaterBaseImpl : CAnimMotorUpdaterBaseImpl
 {
     public CPathAnimMotorUpdaterBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LockToPathOffset = new(0x165EE5771F2F0960);
+    internal static readonly LazySchema _LockToPathOffset = new(0x165EE5771F2F0960);
 
     public ref bool LockToPath
     {

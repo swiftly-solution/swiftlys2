@@ -17,7 +17,7 @@ internal partial class CPulseCell_Test_MultiOutflow_WithParams_Yielding__CursorS
 {
     public CPulseCell_Test_MultiOutflow_WithParams_Yielding__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TestStepOffset = new(0xE579E02F4D61CC93);
+    internal static readonly LazySchema _TestStepOffset = new(0xE579E02F4D61CC93);
 
     public ref int TestStep
     {

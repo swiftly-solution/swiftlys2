@@ -17,7 +17,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
 {
     public CVoteControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActiveIssueIndexOffset = new(0x6F560B06D557A463);
+    internal static readonly LazySchema _ActiveIssueIndexOffset = new(0x6F560B06D557A463);
 
     public ref int ActiveIssueIndex
     {
@@ -26,7 +26,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<int>(_ActiveIssueIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyTeamToVoteOffset = new(0x6F560B06C957B8C6);
+    internal static readonly LazySchema _OnlyTeamToVoteOffset = new(0x6F560B06C957B8C6);
 
     public ref int OnlyTeamToVote
     {
@@ -35,19 +35,19 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<int>(_OnlyTeamToVoteOffset.Value);
         }
     }
-    private static readonly LazySchema _VoteOptionCountOffset = new(0x6F560B0614DBD0DF);
+    internal static readonly LazySchema _VoteOptionCountOffset = new(0x6F560B0614DBD0DF);
     private SchemaFixedArray<int>? _VoteOptionCountInstance;
 
     public ISchemaFixedArray<int> VoteOptionCount
     {
         get
         {
-            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 0x6F560B0614DBD0DF, 5, 4, 4);
+            var instance = _VoteOptionCountInstance ??= new SchemaFixedArray<int>(0, 5, 4, 4);
             instance.DangerousSetHandle(_Handle + _VoteOptionCountOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PotentialVotesOffset = new(0x6F560B060198673E);
+    internal static readonly LazySchema _PotentialVotesOffset = new(0x6F560B060198673E);
 
     public ref int PotentialVotes
     {
@@ -56,7 +56,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<int>(_PotentialVotesOffset.Value);
         }
     }
-    private static readonly LazySchema _IsYesNoVoteOffset = new(0x6F560B069A553B97);
+    internal static readonly LazySchema _IsYesNoVoteOffset = new(0x6F560B069A553B97);
 
     public ref bool IsYesNoVote
     {
@@ -65,7 +65,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<bool>(_IsYesNoVoteOffset.Value);
         }
     }
-    private static readonly LazySchema _AcceptingVotesTimerOffset = new(0x6F560B069E336B15);
+    internal static readonly LazySchema _AcceptingVotesTimerOffset = new(0x6F560B069E336B15);
     private CountdownTimerImpl? _AcceptingVotesTimerInstance;
 
     public CountdownTimer AcceptingVotesTimer
@@ -77,7 +77,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return instance;
         }
     }
-    private static readonly LazySchema _ExecuteCommandTimerOffset = new(0x6F560B06CAF2ECEE);
+    internal static readonly LazySchema _ExecuteCommandTimerOffset = new(0x6F560B06CAF2ECEE);
     private CountdownTimerImpl? _ExecuteCommandTimerInstance;
 
     public CountdownTimer ExecuteCommandTimer
@@ -89,7 +89,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return instance;
         }
     }
-    private static readonly LazySchema _ResetVoteTimerOffset = new(0x6F560B06B54CD305);
+    internal static readonly LazySchema _ResetVoteTimerOffset = new(0x6F560B06B54CD305);
     private CountdownTimerImpl? _ResetVoteTimerInstance;
 
     public CountdownTimer ResetVoteTimer
@@ -101,19 +101,19 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return instance;
         }
     }
-    private static readonly LazySchema _VotesCastOffset = new(0x6F560B060247527D);
+    internal static readonly LazySchema _VotesCastOffset = new(0x6F560B060247527D);
     private SchemaFixedArray<int>? _VotesCastInstance;
 
     public ISchemaFixedArray<int> VotesCast
     {
         get
         {
-            var instance = _VotesCastInstance ??= new SchemaFixedArray<int>(0, 0x6F560B060247527D, 64, 4, 4);
+            var instance = _VotesCastInstance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _VotesCastOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerHoldingVoteOffset = new(0x6F560B06C170B10B);
+    internal static readonly LazySchema _PlayerHoldingVoteOffset = new(0x6F560B06C170B10B);
 
     public ref uint PlayerHoldingVote
     {
@@ -122,7 +122,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<uint>(_PlayerHoldingVoteOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerOverrideForVoteOffset = new(0x6F560B06BF6B0097);
+    internal static readonly LazySchema _PlayerOverrideForVoteOffset = new(0x6F560B06BF6B0097);
 
     public ref uint PlayerOverrideForVote
     {
@@ -131,7 +131,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<uint>(_PlayerOverrideForVoteOffset.Value);
         }
     }
-    private static readonly LazySchema _HighestCountIndexOffset = new(0x6F560B0602AF14EE);
+    internal static readonly LazySchema _HighestCountIndexOffset = new(0x6F560B0602AF14EE);
 
     public ref int HighestCountIndex
     {
@@ -140,7 +140,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<int>(_HighestCountIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PotentialIssuesOffset = new(0x6F560B065742E1F9);
+    internal static readonly LazySchema _PotentialIssuesOffset = new(0x6F560B065742E1F9);
 
     public ref CUtlVector<PointerTo<CBaseIssue>> PotentialIssues
     {
@@ -149,7 +149,7 @@ internal partial class CVoteControllerImpl : CBaseEntityImpl, CVoteController
             return ref _Handle.AsRef<CUtlVector<PointerTo<CBaseIssue>>>(_PotentialIssuesOffset.Value);
         }
     }
-    private static readonly LazySchema _VoteOptionsOffset = new(0x6F560B0604D2BA55);
+    internal static readonly LazySchema _VoteOptionsOffset = new(0x6F560B0604D2BA55);
 
     public ref CUtlVector<CString> VoteOptions
     {

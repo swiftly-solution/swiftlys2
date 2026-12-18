@@ -17,7 +17,7 @@ internal partial class CNmFloatEaseNode__CDefinitionImpl : CNmFloatValueNode__CD
 {
     public CNmFloatEaseNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EaseTimeOffset = new(0x9D7103D0A54FCC);
+    internal static readonly LazySchema _EaseTimeOffset = new(0x9D7103D0A54FCC);
 
     public ref float EaseTime
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatEaseNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<float>(_EaseTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartValueOffset = new(0x9D710351C82C2A);
+    internal static readonly LazySchema _StartValueOffset = new(0x9D710351C82C2A);
 
     public ref float StartValue
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatEaseNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<float>(_StartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x9D710395E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x9D710395E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatEaseNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EasingOpOffset = new(0x9D7103CF457EAF);
+    internal static readonly LazySchema _EasingOpOffset = new(0x9D7103CF457EAF);
 
     public ref NmEasingOperation_t EasingOp
     {
@@ -53,7 +53,7 @@ internal partial class CNmFloatEaseNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOpOffset.Value);
         }
     }
-    private static readonly LazySchema _UseStartValueOffset = new(0x9D710306DE6089);
+    internal static readonly LazySchema _UseStartValueOffset = new(0x9D710306DE6089);
 
     public ref bool UseStartValue
     {

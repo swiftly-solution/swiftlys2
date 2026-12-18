@@ -17,7 +17,7 @@ internal partial class CRenderSkeletonImpl : SchemaClass, CRenderSkeleton
 {
     public CRenderSkeletonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BonesOffset = new(0xBF0A83950FDA60D4);
+    internal static readonly LazySchema _BonesOffset = new(0xBF0A83950FDA60D4);
 
     public ref CUtlVector<RenderSkeletonBone_t> Bones
     {
@@ -26,7 +26,7 @@ internal partial class CRenderSkeletonImpl : SchemaClass, CRenderSkeleton
             return ref _Handle.AsRef<CUtlVector<RenderSkeletonBone_t>>(_BonesOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneParentsOffset = new(0xBF0A839571828F04);
+    internal static readonly LazySchema _BoneParentsOffset = new(0xBF0A839571828F04);
 
     public ref CUtlVector<int> BoneParents
     {
@@ -35,7 +35,7 @@ internal partial class CRenderSkeletonImpl : SchemaClass, CRenderSkeleton
             return ref _Handle.AsRef<CUtlVector<int>>(_BoneParentsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneWeightCountOffset = new(0xBF0A839508029166);
+    internal static readonly LazySchema _BoneWeightCountOffset = new(0xBF0A839508029166);
 
     public ref int BoneWeightCount
     {

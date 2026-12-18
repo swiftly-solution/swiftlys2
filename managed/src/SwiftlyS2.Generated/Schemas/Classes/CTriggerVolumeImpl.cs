@@ -17,7 +17,7 @@ internal partial class CTriggerVolumeImpl : CBaseModelEntityImpl, CTriggerVolume
 {
     public CTriggerVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterNameOffset = new(0x8A35845409C86445);
+    internal static readonly LazySchema _FilterNameOffset = new(0x8A35845409C86445);
 
     public string FilterName
     {
@@ -30,7 +30,7 @@ internal partial class CTriggerVolumeImpl : CBaseModelEntityImpl, CTriggerVolume
             Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0x8A35845445D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0x8A35845445D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {

@@ -17,7 +17,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
 {
     public CBaseCSGrenadeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RedrawOffset = new(0x8680ADED612F4EB2);
+    internal static readonly LazySchema _RedrawOffset = new(0x8680ADED612F4EB2);
 
     public ref bool Redraw
     {
@@ -26,7 +26,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_RedrawOffset.Value);
         }
     }
-    private static readonly LazySchema _IsHeldByPlayerOffset = new(0x8680ADED5FB07B26);
+    internal static readonly LazySchema _IsHeldByPlayerOffset = new(0x8680ADED5FB07B26);
 
     public ref bool IsHeldByPlayer
     {
@@ -35,7 +35,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_IsHeldByPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _PinPulledOffset = new(0x8680ADEDB3D8AABA);
+    internal static readonly LazySchema _PinPulledOffset = new(0x8680ADEDB3D8AABA);
 
     public ref bool PinPulled
     {
@@ -44,7 +44,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_PinPulledOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpThrowOffset = new(0x8680ADED3202A7A7);
+    internal static readonly LazySchema _JumpThrowOffset = new(0x8680ADED3202A7A7);
 
     public ref bool JumpThrow
     {
@@ -53,7 +53,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_JumpThrowOffset.Value);
         }
     }
-    private static readonly LazySchema _ThrowAnimatingOffset = new(0x8680ADEDB2614685);
+    internal static readonly LazySchema _ThrowAnimatingOffset = new(0x8680ADEDB2614685);
 
     public ref bool ThrowAnimating
     {
@@ -62,7 +62,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_ThrowAnimatingOffset.Value);
         }
     }
-    private static readonly LazySchema _ThrowTimeOffset = new(0x8680ADED57C1B8DA);
+    internal static readonly LazySchema _ThrowTimeOffset = new(0x8680ADED57C1B8DA);
     private GameTime_tImpl? _ThrowTimeInstance;
 
     public GameTime_t ThrowTime
@@ -74,7 +74,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _ThrowStrengthOffset = new(0x8680ADEDF4D38CF4);
+    internal static readonly LazySchema _ThrowStrengthOffset = new(0x8680ADEDF4D38CF4);
 
     public ref float ThrowStrength
     {
@@ -83,7 +83,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<float>(_ThrowStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _DropTimeOffset = new(0x8680ADED2DE88B09);
+    internal static readonly LazySchema _DropTimeOffset = new(0x8680ADED2DE88B09);
     private GameTime_tImpl? _DropTimeInstance;
 
     public GameTime_t DropTime
@@ -95,7 +95,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _PinPullTimeOffset = new(0x8680ADEDFCD7B2E6);
+    internal static readonly LazySchema _PinPullTimeOffset = new(0x8680ADEDFCD7B2E6);
     private GameTime_tImpl? _PinPullTimeInstance;
 
     public GameTime_t PinPullTime
@@ -107,7 +107,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _JustPulledPinOffset = new(0x8680ADEDDA12F260);
+    internal static readonly LazySchema _JustPulledPinOffset = new(0x8680ADEDDA12F260);
 
     public ref bool JustPulledPin
     {
@@ -116,7 +116,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<bool>(_JustPulledPinOffset.Value);
         }
     }
-    private static readonly LazySchema _NextHoldTickOffset = new(0x8680ADEDDB254738);
+    internal static readonly LazySchema _NextHoldTickOffset = new(0x8680ADEDDB254738);
     private GameTick_tImpl? _NextHoldTickInstance;
 
     public GameTick_t NextHoldTick
@@ -128,7 +128,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return instance;
         }
     }
-    private static readonly LazySchema _NextHoldFracOffset = new(0x8680ADED09F02BB7);
+    internal static readonly LazySchema _NextHoldFracOffset = new(0x8680ADED09F02BB7);
 
     public ref float NextHoldFrac
     {
@@ -137,7 +137,7 @@ internal partial class CBaseCSGrenadeImpl : CCSWeaponBaseImpl, CBaseCSGrenade
             return ref _Handle.AsRef<float>(_NextHoldFracOffset.Value);
         }
     }
-    private static readonly LazySchema _SwitchToWeaponAfterThrowOffset = new(0x8680ADED72CB2A60);
+    internal static readonly LazySchema _SwitchToWeaponAfterThrowOffset = new(0x8680ADED72CB2A60);
 
     public ref CHandle<CCSWeaponBase> SwitchToWeaponAfterThrow
     {

@@ -17,7 +17,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
 {
     public CEntityFlameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntAttachedOffset = new(0x386F199409F89DF0);
+    internal static readonly LazySchema _EntAttachedOffset = new(0x386F199409F89DF0);
 
     public ref CHandle<CBaseEntity> EntAttached
     {
@@ -26,7 +26,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_EntAttachedOffset.Value);
         }
     }
-    private static readonly LazySchema _CheapEffectOffset = new(0x386F1994DF421B51);
+    internal static readonly LazySchema _CheapEffectOffset = new(0x386F1994DF421B51);
 
     public ref bool CheapEffect
     {
@@ -35,7 +35,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<bool>(_CheapEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0x386F19944CF0EBC6);
+    internal static readonly LazySchema _SizeOffset = new(0x386F19944CF0EBC6);
 
     public ref float Size
     {
@@ -44,7 +44,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHitboxesOffset = new(0x386F19948C5BFEBE);
+    internal static readonly LazySchema _UseHitboxesOffset = new(0x386F19948C5BFEBE);
 
     public ref bool UseHitboxes
     {
@@ -53,7 +53,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<bool>(_UseHitboxesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumHitboxFiresOffset = new(0x386F199457E3580B);
+    internal static readonly LazySchema _NumHitboxFiresOffset = new(0x386F199457E3580B);
 
     public ref int NumHitboxFires
     {
@@ -62,7 +62,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<int>(_NumHitboxFiresOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxFireScaleOffset = new(0x386F19942AD17519);
+    internal static readonly LazySchema _HitboxFireScaleOffset = new(0x386F19942AD17519);
 
     public ref float HitboxFireScale
     {
@@ -71,7 +71,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<float>(_HitboxFireScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LifetimeOffset = new(0x386F199439B35564);
+    internal static readonly LazySchema _LifetimeOffset = new(0x386F199439B35564);
     private GameTime_tImpl? _LifetimeInstance;
 
     public GameTime_t Lifetime
@@ -83,7 +83,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return instance;
         }
     }
-    private static readonly LazySchema _AttackerOffset = new(0x386F199468573D54);
+    internal static readonly LazySchema _AttackerOffset = new(0x386F199468573D54);
 
     public ref CHandle<CBaseEntity> Attacker
     {
@@ -92,7 +92,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_AttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectDamagePerSecondOffset = new(0x386F199482A435AE);
+    internal static readonly LazySchema _DirectDamagePerSecondOffset = new(0x386F199482A435AE);
 
     public ref float DirectDamagePerSecond
     {
@@ -101,7 +101,7 @@ internal partial class CEntityFlameImpl : CBaseEntityImpl, CEntityFlame
             return ref _Handle.AsRef<float>(_DirectDamagePerSecondOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomDamageTypeOffset = new(0x386F1994E0A58F6E);
+    internal static readonly LazySchema _CustomDamageTypeOffset = new(0x386F1994E0A58F6E);
 
     public ref int CustomDamageType
     {

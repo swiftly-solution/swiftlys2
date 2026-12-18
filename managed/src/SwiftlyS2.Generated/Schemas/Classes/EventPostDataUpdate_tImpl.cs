@@ -17,7 +17,7 @@ internal partial class EventPostDataUpdate_tImpl : SchemaClass, EventPostDataUpd
 {
     public EventPostDataUpdate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CountOffset = new(0x109BBB5B7D31AC08);
+    internal static readonly LazySchema _CountOffset = new(0x109BBB5B7D31AC08);
 
     public ref int Count
     {

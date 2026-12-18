@@ -17,7 +17,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
 {
     public C_RagdollPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RagEnabledOffset = new(0xBD7FBD7BCD1FB84A);
+    internal static readonly LazySchema _RagEnabledOffset = new(0xBD7FBD7BCD1FB84A);
     private SchemaUntypedField? _RagEnabledInstance;
 
     public SchemaUntypedField RagEnabled
@@ -29,7 +29,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _RagPosOffset = new(0xBD7FBD7B97C85315);
+    internal static readonly LazySchema _RagPosOffset = new(0xBD7FBD7B97C85315);
     private SchemaUntypedField? _RagPosInstance;
 
     public SchemaUntypedField RagPos
@@ -41,7 +41,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _RagAnglesOffset = new(0xBD7FBD7BFD4E530D);
+    internal static readonly LazySchema _RagAnglesOffset = new(0xBD7FBD7BFD4E530D);
     private SchemaUntypedField? _RagAnglesInstance;
 
     public SchemaUntypedField RagAngles
@@ -53,7 +53,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _BlendWeightOffset = new(0xBD7FBD7BE5D6B9CE);
+    internal static readonly LazySchema _BlendWeightOffset = new(0xBD7FBD7BE5D6B9CE);
 
     public ref float BlendWeight
     {
@@ -62,7 +62,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return ref _Handle.AsRef<float>(_BlendWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollSourceOffset = new(0xBD7FBD7B35E0724F);
+    internal static readonly LazySchema _RagdollSourceOffset = new(0xBD7FBD7B35E0724F);
 
     public ref CHandle<C_BaseEntity> RagdollSource
     {
@@ -71,7 +71,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_RagdollSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _EyeAttachmentOffset = new(0xBD7FBD7BCDE31574);
+    internal static readonly LazySchema _EyeAttachmentOffset = new(0xBD7FBD7BCDE31574);
     private AttachmentHandle_tImpl? _EyeAttachmentInstance;
 
     public AttachmentHandle_t EyeAttachment
@@ -83,7 +83,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return instance;
         }
     }
-    private static readonly LazySchema _BlendWeightCurrentOffset = new(0xBD7FBD7B1A8C88A7);
+    internal static readonly LazySchema _BlendWeightCurrentOffset = new(0xBD7FBD7B1A8C88A7);
 
     public ref float BlendWeightCurrent
     {
@@ -92,7 +92,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return ref _Handle.AsRef<float>(_BlendWeightCurrentOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentPhysicsBoneIndicesOffset = new(0xBD7FBD7B6470E2D9);
+    internal static readonly LazySchema _ParentPhysicsBoneIndicesOffset = new(0xBD7FBD7B6470E2D9);
 
     public ref CUtlVector<int> ParentPhysicsBoneIndices
     {
@@ -101,7 +101,7 @@ internal partial class C_RagdollPropImpl : CBaseAnimGraphImpl, C_RagdollProp
             return ref _Handle.AsRef<CUtlVector<int>>(_ParentPhysicsBoneIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldSpaceBoneComputationOrderOffset = new(0xBD7FBD7BAD07BEA8);
+    internal static readonly LazySchema _WorldSpaceBoneComputationOrderOffset = new(0xBD7FBD7BAD07BEA8);
 
     public ref CUtlVector<int> WorldSpaceBoneComputationOrder
     {

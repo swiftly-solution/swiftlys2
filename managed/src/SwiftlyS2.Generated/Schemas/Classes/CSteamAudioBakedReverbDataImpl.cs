@@ -17,7 +17,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
 {
     public CSteamAudioBakedReverbDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BandsOffset = new(0xEC10C52F04C6EFF3);
+    internal static readonly LazySchema _BandsOffset = new(0xEC10C52F04C6EFF3);
 
     public ref int Bands
     {
@@ -26,7 +26,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return ref _Handle.AsRef<int>(_BandsOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneOffset = new(0xEC10C52F62ECEE33);
+    internal static readonly LazySchema _SceneOffset = new(0xEC10C52F62ECEE33);
     private CSteamAudioSceneDataImpl? _SceneInstance;
 
     public CSteamAudioSceneData Scene
@@ -38,7 +38,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0xEC10C52F49D37E06);
+    internal static readonly LazySchema _ProbesOffset = new(0xEC10C52F49D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
@@ -50,7 +50,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _GridOffset = new(0xEC10C52F6D624B31);
+    internal static readonly LazySchema _GridOffset = new(0xEC10C52F6D624B31);
     private CSteamAudioProbeGridImpl? _GridInstance;
 
     public CSteamAudioProbeGrid Grid
@@ -62,7 +62,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ReverbSettingsOffset = new(0xEC10C52F494B4388);
+    internal static readonly LazySchema _ReverbSettingsOffset = new(0xEC10C52F494B4388);
     private SteamAudioReverbSettings_tImpl? _ReverbSettingsInstance;
 
     public SteamAudioReverbSettings_t ReverbSettings
@@ -74,7 +74,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ReverbClusteringSettingsOffset = new(0xEC10C52F9DEFBBBE);
+    internal static readonly LazySchema _ReverbClusteringSettingsOffset = new(0xEC10C52F9DEFBBBE);
     private SteamAudioReverbClusteringSettings_tImpl? _ReverbClusteringSettingsInstance;
 
     public SteamAudioReverbClusteringSettings_t ReverbClusteringSettings
@@ -86,7 +86,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ReverbCompressionSettingsOffset = new(0xEC10C52F2E90CE98);
+    internal static readonly LazySchema _ReverbCompressionSettingsOffset = new(0xEC10C52F2E90CE98);
     private SteamAudioReverbCompressionSettings_tImpl? _ReverbCompressionSettingsInstance;
 
     public SteamAudioReverbCompressionSettings_t ReverbCompressionSettings
@@ -98,7 +98,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ClusteredProbesOffset = new(0xEC10C52FFCE1309F);
+    internal static readonly LazySchema _ClusteredProbesOffset = new(0xEC10C52FFCE1309F);
     private CSteamAudioProbeDataImpl? _ClusteredProbesInstance;
 
     public CSteamAudioProbeData ClusteredProbes
@@ -110,7 +110,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _ClusterForProbeOffset = new(0xEC10C52F3EF54302);
+    internal static readonly LazySchema _ClusterForProbeOffset = new(0xEC10C52F3EF54302);
 
     public ref CUtlVector<short> ClusterForProbe
     {
@@ -119,7 +119,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return ref _Handle.AsRef<CUtlVector<short>>(_ClusterForProbeOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedDataOffset = new(0xEC10C52FD28B783C);
+    internal static readonly LazySchema _CompressedDataOffset = new(0xEC10C52FD28B783C);
     private CSteamAudioCompressedReverbImpl? _CompressedDataInstance;
 
     public CSteamAudioCompressedReverb CompressedData
@@ -131,7 +131,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _CompressedClusteredDataOffset = new(0xEC10C52FFAC398D7);
+    internal static readonly LazySchema _CompressedClusteredDataOffset = new(0xEC10C52FFAC398D7);
     private CSteamAudioCompressedReverbImpl? _CompressedClusteredDataInstance;
 
     public CSteamAudioCompressedReverb CompressedClusteredData
@@ -143,7 +143,7 @@ internal partial class CSteamAudioBakedReverbDataImpl : SchemaClass, CSteamAudio
             return instance;
         }
     }
-    private static readonly LazySchema _MovablesOffset = new(0xEC10C52FD92B2A8E);
+    internal static readonly LazySchema _MovablesOffset = new(0xEC10C52FD92B2A8E);
     private SchemaUntypedField? _MovablesInstance;
 
     public SchemaUntypedField Movables

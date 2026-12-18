@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomRadiusImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_RandomRadiusImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusMinOffset = new(0xE9419C037AEB467F);
+    internal static readonly LazySchema _RadiusMinOffset = new(0xE9419C037AEB467F);
 
     public ref float RadiusMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomRadiusImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_RadiusMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusMaxOffset = new(0xE9419C0388D641D1);
+    internal static readonly LazySchema _RadiusMaxOffset = new(0xE9419C0388D641D1);
 
     public ref float RadiusMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomRadiusImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<float>(_RadiusMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusRandExponentOffset = new(0xE9419C03D4637A31);
+    internal static readonly LazySchema _RadiusRandExponentOffset = new(0xE9419C03D4637A31);
 
     public ref float RadiusRandExponent
     {

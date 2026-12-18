@@ -17,7 +17,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
 {
     public CVoiceContainerVsndRadioButtonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NamespaceOffset = new(0xFE4E4FC96245CFC0);
+    internal static readonly LazySchema _NamespaceOffset = new(0xFE4E4FC96245CFC0);
 
     public string Namespace
     {
@@ -30,7 +30,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             Schema.SetCUtlString(_Handle, _NamespaceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Slot1Offset = new(0xFE4E4FC93B0D1A60);
+    internal static readonly LazySchema _Slot1Offset = new(0xFE4E4FC93B0D1A60);
     private CVsndRadioButtonSlotImpl? _Slot1Instance;
 
     public CVsndRadioButtonSlot Slot1
@@ -42,7 +42,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot2Offset = new(0xFE4E4FC93E0D1F19);
+    internal static readonly LazySchema _Slot2Offset = new(0xFE4E4FC93E0D1F19);
     private CVsndRadioButtonSlotImpl? _Slot2Instance;
 
     public CVsndRadioButtonSlot Slot2
@@ -54,7 +54,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot3Offset = new(0xFE4E4FC93D0D1D86);
+    internal static readonly LazySchema _Slot3Offset = new(0xFE4E4FC93D0D1D86);
     private CVsndRadioButtonSlotImpl? _Slot3Instance;
 
     public CVsndRadioButtonSlot Slot3
@@ -66,7 +66,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot4Offset = new(0xFE4E4FC9400D223F);
+    internal static readonly LazySchema _Slot4Offset = new(0xFE4E4FC9400D223F);
     private CVsndRadioButtonSlotImpl? _Slot4Instance;
 
     public CVsndRadioButtonSlot Slot4
@@ -78,7 +78,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot5Offset = new(0xFE4E4FC93F0D20AC);
+    internal static readonly LazySchema _Slot5Offset = new(0xFE4E4FC93F0D20AC);
     private CVsndRadioButtonSlotImpl? _Slot5Instance;
 
     public CVsndRadioButtonSlot Slot5
@@ -90,7 +90,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot6Offset = new(0xFE4E4FC9420D2565);
+    internal static readonly LazySchema _Slot6Offset = new(0xFE4E4FC9420D2565);
     private CVsndRadioButtonSlotImpl? _Slot6Instance;
 
     public CVsndRadioButtonSlot Slot6
@@ -102,7 +102,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot7Offset = new(0xFE4E4FC9410D23D2);
+    internal static readonly LazySchema _Slot7Offset = new(0xFE4E4FC9410D23D2);
     private CVsndRadioButtonSlotImpl? _Slot7Instance;
 
     public CVsndRadioButtonSlot Slot7
@@ -114,7 +114,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot8Offset = new(0xFE4E4FC9440D288B);
+    internal static readonly LazySchema _Slot8Offset = new(0xFE4E4FC9440D288B);
     private CVsndRadioButtonSlotImpl? _Slot8Instance;
 
     public CVsndRadioButtonSlot Slot8
@@ -126,7 +126,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot9Offset = new(0xFE4E4FC9430D26F8);
+    internal static readonly LazySchema _Slot9Offset = new(0xFE4E4FC9430D26F8);
     private CVsndRadioButtonSlotImpl? _Slot9Instance;
 
     public CVsndRadioButtonSlot Slot9
@@ -138,7 +138,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot10Offset = new(0xFE4E4FC945A06BF0);
+    internal static readonly LazySchema _Slot10Offset = new(0xFE4E4FC945A06BF0);
     private CVsndRadioButtonSlotImpl? _Slot10Instance;
 
     public CVsndRadioButtonSlot Slot10
@@ -150,7 +150,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot11Offset = new(0xFE4E4FC946A06D83);
+    internal static readonly LazySchema _Slot11Offset = new(0xFE4E4FC946A06D83);
     private CVsndRadioButtonSlotImpl? _Slot11Instance;
 
     public CVsndRadioButtonSlot Slot11
@@ -162,7 +162,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot12Offset = new(0xFE4E4FC947A06F16);
+    internal static readonly LazySchema _Slot12Offset = new(0xFE4E4FC947A06F16);
     private CVsndRadioButtonSlotImpl? _Slot12Instance;
 
     public CVsndRadioButtonSlot Slot12
@@ -174,7 +174,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot13Offset = new(0xFE4E4FC948A070A9);
+    internal static readonly LazySchema _Slot13Offset = new(0xFE4E4FC948A070A9);
     private CVsndRadioButtonSlotImpl? _Slot13Instance;
 
     public CVsndRadioButtonSlot Slot13
@@ -186,7 +186,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot14Offset = new(0xFE4E4FC949A0723C);
+    internal static readonly LazySchema _Slot14Offset = new(0xFE4E4FC949A0723C);
     private CVsndRadioButtonSlotImpl? _Slot14Instance;
 
     public CVsndRadioButtonSlot Slot14
@@ -198,7 +198,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot15Offset = new(0xFE4E4FC94AA073CF);
+    internal static readonly LazySchema _Slot15Offset = new(0xFE4E4FC94AA073CF);
     private CVsndRadioButtonSlotImpl? _Slot15Instance;
 
     public CVsndRadioButtonSlot Slot15
@@ -210,7 +210,7 @@ internal partial class CVoiceContainerVsndRadioButtonImpl : CVoiceContainerBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _Slot16Offset = new(0xFE4E4FC94BA07562);
+    internal static readonly LazySchema _Slot16Offset = new(0xFE4E4FC94BA07562);
     private CVsndRadioButtonSlotImpl? _Slot16Instance;
 
     public CVsndRadioButtonSlot Slot16

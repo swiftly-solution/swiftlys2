@@ -17,7 +17,7 @@ internal partial class CMixControlOutputImpl : CMixPropertyBaseImpl, CMixControl
 {
     public CMixControlOutputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x7EB266E8700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x7EB266E8700AB429);
 
     public ref float DefaultValue
     {

@@ -17,7 +17,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
 {
     public CNmClothEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x169AD3870F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x169AD3870F04B4ED);
 
     public ref CNmClothEvent__Type_t Type
     {
@@ -26,7 +26,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             return ref _Handle.AsRef<CNmClothEvent__Type_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StiffnessOffset = new(0x169AD3874344C684);
+    internal static readonly LazySchema _StiffnessOffset = new(0x169AD3874344C684);
 
     public ref float Stiffness
     {
@@ -35,7 +35,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             return ref _Handle.AsRef<float>(_StiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedInOffset = new(0x169AD387FB2E93D5);
+    internal static readonly LazySchema _SpeedInOffset = new(0x169AD387FB2E93D5);
 
     public ref float SpeedIn
     {
@@ -44,7 +44,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             return ref _Handle.AsRef<float>(_SpeedInOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOutOffset = new(0x169AD387F651B83E);
+    internal static readonly LazySchema _SpeedOutOffset = new(0x169AD387F651B83E);
 
     public ref float SpeedOut
     {
@@ -53,7 +53,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             return ref _Handle.AsRef<float>(_SpeedOutOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthSecondsOffset = new(0x169AD387831D393C);
+    internal static readonly LazySchema _LengthSecondsOffset = new(0x169AD387831D393C);
 
     public ref float LengthSeconds
     {
@@ -62,7 +62,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             return ref _Handle.AsRef<float>(_LengthSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexSetNameOffset = new(0x169AD387955B08DE);
+    internal static readonly LazySchema _VertexSetNameOffset = new(0x169AD387955B08DE);
 
     public string VertexSetName
     {
@@ -75,7 +75,7 @@ internal partial class CNmClothEventImpl : CNmEventImpl, CNmClothEvent
             Schema.SetCUtlString(_Handle, _VertexSetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x169AD3874DF4F5CF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x169AD3874DF4F5CF);
 
     public string EffectName
     {

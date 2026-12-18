@@ -17,7 +17,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CPlayer_MovementServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ImpulseOffset = new(0xD5BDF2892107CA68);
+    internal static readonly LazySchema _ImpulseOffset = new(0xD5BDF2892107CA68);
 
     public ref int Impulse
     {
@@ -26,7 +26,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<int>(_ImpulseOffset.Value);
         }
     }
-    private static readonly LazySchema _ButtonsOffset = new(0xD5BDF28998CCEF82);
+    internal static readonly LazySchema _ButtonsOffset = new(0xD5BDF28998CCEF82);
     private CInButtonStateImpl? _ButtonsInstance;
 
     public CInButtonState Buttons
@@ -38,7 +38,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _QueuedButtonDownMaskOffset = new(0xD5BDF28939CFB260);
+    internal static readonly LazySchema _QueuedButtonDownMaskOffset = new(0xD5BDF28939CFB260);
 
     public ref ulong QueuedButtonDownMask
     {
@@ -47,7 +47,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<ulong>(_QueuedButtonDownMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _QueuedButtonChangeMaskOffset = new(0xD5BDF289FC832F1C);
+    internal static readonly LazySchema _QueuedButtonChangeMaskOffset = new(0xD5BDF289FC832F1C);
 
     public ref ulong QueuedButtonChangeMask
     {
@@ -56,7 +56,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<ulong>(_QueuedButtonChangeMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _ButtonDoublePressedOffset = new(0xD5BDF289E6C8CA6E);
+    internal static readonly LazySchema _ButtonDoublePressedOffset = new(0xD5BDF289E6C8CA6E);
 
     public ref ulong ButtonDoublePressed
     {
@@ -65,19 +65,19 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<ulong>(_ButtonDoublePressedOffset.Value);
         }
     }
-    private static readonly LazySchema _ButtonPressedCmdNumberOffset = new(0xD5BDF289A7854580);
+    internal static readonly LazySchema _ButtonPressedCmdNumberOffset = new(0xD5BDF289A7854580);
     private SchemaFixedArray<uint>? _ButtonPressedCmdNumberInstance;
 
     public ISchemaFixedArray<uint> ButtonPressedCmdNumber
     {
         get
         {
-            var instance = _ButtonPressedCmdNumberInstance ??= new SchemaFixedArray<uint>(0, 0xD5BDF289A7854580, 64, 4, 4);
+            var instance = _ButtonPressedCmdNumberInstance ??= new SchemaFixedArray<uint>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _ButtonPressedCmdNumberOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _LastCommandNumberProcessedOffset = new(0xD5BDF2899927F73D);
+    internal static readonly LazySchema _LastCommandNumberProcessedOffset = new(0xD5BDF2899927F73D);
 
     public ref uint LastCommandNumberProcessed
     {
@@ -86,7 +86,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<uint>(_LastCommandNumberProcessedOffset.Value);
         }
     }
-    private static readonly LazySchema _ToggleButtonDownMaskOffset = new(0xD5BDF28907E86F99);
+    internal static readonly LazySchema _ToggleButtonDownMaskOffset = new(0xD5BDF28907E86F99);
 
     public ref ulong ToggleButtonDownMask
     {
@@ -95,7 +95,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<ulong>(_ToggleButtonDownMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _CmdForwardMoveOffset = new(0xD5BDF2893976C40F);
+    internal static readonly LazySchema _CmdForwardMoveOffset = new(0xD5BDF2893976C40F);
 
     public ref float CmdForwardMove
     {
@@ -104,7 +104,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_CmdForwardMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _CmdLeftMoveOffset = new(0xD5BDF289B20FCC65);
+    internal static readonly LazySchema _CmdLeftMoveOffset = new(0xD5BDF289B20FCC65);
 
     public ref float CmdLeftMove
     {
@@ -113,7 +113,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_CmdLeftMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _CmdUpMoveOffset = new(0xD5BDF289FD400A25);
+    internal static readonly LazySchema _CmdUpMoveOffset = new(0xD5BDF289FD400A25);
 
     public ref float CmdUpMove
     {
@@ -122,7 +122,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_CmdUpMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxspeedOffset = new(0xD5BDF289468F90F2);
+    internal static readonly LazySchema _MaxspeedOffset = new(0xD5BDF289468F90F2);
 
     public ref float Maxspeed
     {
@@ -131,19 +131,19 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_MaxspeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceSubtickMoveWhenOffset = new(0xD5BDF28999115A07);
+    internal static readonly LazySchema _ForceSubtickMoveWhenOffset = new(0xD5BDF28999115A07);
     private SchemaFixedArray<float>? _ForceSubtickMoveWhenInstance;
 
     public ISchemaFixedArray<float> ForceSubtickMoveWhen
     {
         get
         {
-            var instance = _ForceSubtickMoveWhenInstance ??= new SchemaFixedArray<float>(0, 0xD5BDF28999115A07, 4, 4, 4);
+            var instance = _ForceSubtickMoveWhenInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _ForceSubtickMoveWhenOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ForwardMoveOffset = new(0xD5BDF289806C78A9);
+    internal static readonly LazySchema _ForwardMoveOffset = new(0xD5BDF289806C78A9);
 
     public ref float ForwardMove
     {
@@ -152,7 +152,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_ForwardMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftMoveOffset = new(0xD5BDF289C4CF0D13);
+    internal static readonly LazySchema _LeftMoveOffset = new(0xD5BDF289C4CF0D13);
 
     public ref float LeftMove
     {
@@ -161,7 +161,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_LeftMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _UpMoveOffset = new(0xD5BDF289B1E2D2B7);
+    internal static readonly LazySchema _UpMoveOffset = new(0xD5BDF289B1E2D2B7);
 
     public ref float UpMove
     {
@@ -170,7 +170,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<float>(_UpMoveOffset.Value);
         }
     }
-    private static readonly LazySchema _LastMovementImpulsesOffset = new(0xD5BDF2890B87214C);
+    internal static readonly LazySchema _LastMovementImpulsesOffset = new(0xD5BDF2890B87214C);
 
     public ref Vector LastMovementImpulses
     {
@@ -179,7 +179,7 @@ internal partial class CPlayer_MovementServicesImpl : CPlayerPawnComponentImpl, 
             return ref _Handle.AsRef<Vector>(_LastMovementImpulsesOffset.Value);
         }
     }
-    private static readonly LazySchema _OldViewAnglesOffset = new(0xD5BDF28935A27A27);
+    internal static readonly LazySchema _OldViewAnglesOffset = new(0xD5BDF28935A27A27);
 
     public ref QAngle OldViewAngles
     {

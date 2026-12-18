@@ -17,7 +17,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
 {
     public CDestructiblePartImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DebugNameOffset = new(0xD9E4C935CAC1909B);
+    internal static readonly LazySchema _DebugNameOffset = new(0xD9E4C935CAC1909B);
 
     public ref CGlobalSymbol DebugName
     {
@@ -26,7 +26,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<CGlobalSymbol>(_DebugNameOffset.Value);
         }
     }
-    private static readonly LazySchema _HitGroupOffset = new(0xD9E4C9359C854D19);
+    internal static readonly LazySchema _HitGroupOffset = new(0xD9E4C9359C854D19);
 
     public ref HitGroup_t HitGroup
     {
@@ -35,7 +35,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableHitGroupWhenDestroyedOffset = new(0xD9E4C935AA847E82);
+    internal static readonly LazySchema _DisableHitGroupWhenDestroyedOffset = new(0xD9E4C935AA847E82);
 
     public ref bool DisableHitGroupWhenDestroyed
     {
@@ -44,7 +44,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<bool>(_DisableHitGroupWhenDestroyedOffset.Value);
         }
     }
-    private static readonly LazySchema _OtherHitgroupsToDestroyWhenFullyDestructedOffset = new(0xD9E4C9352ECFEA5A);
+    internal static readonly LazySchema _OtherHitgroupsToDestroyWhenFullyDestructedOffset = new(0xD9E4C9352ECFEA5A);
 
     public ref CUtlVector<HitGroup_t> OtherHitgroupsToDestroyWhenFullyDestructed
     {
@@ -53,7 +53,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<CUtlVector<HitGroup_t>>(_OtherHitgroupsToDestroyWhenFullyDestructedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyDestroyWhenGibbingOffset = new(0xD9E4C9350F77EEC1);
+    internal static readonly LazySchema _OnlyDestroyWhenGibbingOffset = new(0xD9E4C9350F77EEC1);
 
     public ref bool OnlyDestroyWhenGibbing
     {
@@ -62,7 +62,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<bool>(_OnlyDestroyWhenGibbingOffset.Value);
         }
     }
-    private static readonly LazySchema _BodyGroupNameOffset = new(0xD9E4C935FFA38852);
+    internal static readonly LazySchema _BodyGroupNameOffset = new(0xD9E4C935FFA38852);
 
     public ref CGlobalSymbol BodyGroupName
     {
@@ -71,7 +71,7 @@ internal partial class CDestructiblePartImpl : SchemaClass, CDestructiblePart
             return ref _Handle.AsRef<CGlobalSymbol>(_BodyGroupNameOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageLevelsOffset = new(0xD9E4C9353B88DC4F);
+    internal static readonly LazySchema _DamageLevelsOffset = new(0xD9E4C9353B88DC4F);
 
     public ref CUtlVector<CDestructiblePart_DamageLevel> DamageLevels
     {

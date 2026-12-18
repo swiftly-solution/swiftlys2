@@ -17,7 +17,7 @@ internal partial class CVignetteLayerImpl : CColorCorrectionLayerImpl, CVignette
 {
     public CVignetteLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0xB240F8E5640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0xB240F8E5640EA8F3);
     private PostProcessingVignetteParameters_tImpl? _ParamsInstance;
 
     public PostProcessingVignetteParameters_t Params

@@ -17,7 +17,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
 {
     public FeMorphLayerDepr_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x5895C19CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x5895C19CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameHashOffset = new(0x5895C19DE15EEFE);
+    internal static readonly LazySchema _NameHashOffset = new(0x5895C19DE15EEFE);
 
     public ref uint NameHash
     {
@@ -39,7 +39,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<uint>(_NameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0x5895C19EBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0x5895C19EBA045DA);
 
     public ref CUtlVector<ushort> Nodes
     {
@@ -48,7 +48,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _InitPosOffset = new(0x5895C198D152323);
+    internal static readonly LazySchema _InitPosOffset = new(0x5895C198D152323);
 
     public ref CUtlVector<Vector> InitPos
     {
@@ -57,7 +57,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<CUtlVector<Vector>>(_InitPosOffset.Value);
         }
     }
-    private static readonly LazySchema _GravityOffset = new(0x5895C19790C70C5);
+    internal static readonly LazySchema _GravityOffset = new(0x5895C19790C70C5);
 
     public ref CUtlVector<float> Gravity
     {
@@ -66,7 +66,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<CUtlVector<float>>(_GravityOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalStrengthOffset = new(0x5895C19686343FF);
+    internal static readonly LazySchema _GoalStrengthOffset = new(0x5895C19686343FF);
 
     public ref CUtlVector<float> GoalStrength
     {
@@ -75,7 +75,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<CUtlVector<float>>(_GoalStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalDampingOffset = new(0x5895C190F3CA820);
+    internal static readonly LazySchema _GoalDampingOffset = new(0x5895C190F3CA820);
 
     public ref CUtlVector<float> GoalDamping
     {
@@ -84,7 +84,7 @@ internal partial class FeMorphLayerDepr_tImpl : SchemaClass, FeMorphLayerDepr_t
             return ref _Handle.AsRef<CUtlVector<float>>(_GoalDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x5895C19CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x5895C19CE6E9C28);
 
     public ref uint Flags
     {

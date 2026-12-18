@@ -17,7 +17,7 @@ internal partial class CMixStereoDelayImpl : CMixPropertyBaseImpl, CMixStereoDel
 {
     public CMixStereoDelayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DelayLeftOffset = new(0xC5DDEB0775AB261B);
+    internal static readonly LazySchema _DelayLeftOffset = new(0xC5DDEB0775AB261B);
 
     public ref float DelayLeft
     {
@@ -26,7 +26,7 @@ internal partial class CMixStereoDelayImpl : CMixPropertyBaseImpl, CMixStereoDel
             return ref _Handle.AsRef<float>(_DelayLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayRightOffset = new(0xC5DDEB07289A7864);
+    internal static readonly LazySchema _DelayRightOffset = new(0xC5DDEB07289A7864);
 
     public ref float DelayRight
     {

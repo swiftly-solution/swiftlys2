@@ -17,7 +17,7 @@ internal partial class CDebugHistoryImpl : CBaseEntityImpl, CDebugHistory
 {
     public CDebugHistoryImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NpcEventsOffset = new(0xD14757AF8F70D3F5);
+    internal static readonly LazySchema _NpcEventsOffset = new(0xD14757AF8F70D3F5);
 
     public ref int NpcEvents
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFlowGraphImpl : CNmGraphDocGraphImpl, CNmGraph
 {
     public CNmGraphDocFlowGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConnectionsOffset = new(0x47E1D81358F33FBE);
+    internal static readonly LazySchema _ConnectionsOffset = new(0x47E1D81358F33FBE);
 
     public ref CUtlVector<CNmGraphDocFlowGraph__Connection_t> Connections
     {

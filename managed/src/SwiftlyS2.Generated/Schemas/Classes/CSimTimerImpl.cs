@@ -17,7 +17,7 @@ internal partial class CSimTimerImpl : CSimpleSimTimerImpl, CSimTimer
 {
     public CSimTimerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IntervalOffset = new(0xB9B19F86320F7B8E);
+    internal static readonly LazySchema _IntervalOffset = new(0xB9B19F86320F7B8E);
 
     public ref float Interval
     {

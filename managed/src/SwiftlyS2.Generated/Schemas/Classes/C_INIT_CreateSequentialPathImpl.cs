@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
 {
     public C_INIT_CreateSequentialPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDistanceOffset = new(0xBCADEDE2844E396A);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xBCADEDE2844E396A);
 
     public ref float MaxDistance
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _NumToAssignOffset = new(0xBCADEDE2F73366BD);
+    internal static readonly LazySchema _NumToAssignOffset = new(0xBCADEDE2F73366BD);
 
     public ref float NumToAssign
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<float>(_NumToAssignOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0xBCADEDE2C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0xBCADEDE2C668A4CB);
 
     public ref bool Loop
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _CPPairsOffset = new(0xBCADEDE2A5D36D0F);
+    internal static readonly LazySchema _CPPairsOffset = new(0xBCADEDE2A5D36D0F);
 
     public ref bool CPPairs
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<bool>(_CPPairsOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveOffsetOffset = new(0xBCADEDE243F64E5B);
+    internal static readonly LazySchema _SaveOffsetOffset = new(0xBCADEDE243F64E5B);
 
     public ref bool SaveOffset
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateSequentialPathImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<bool>(_SaveOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _PathParamsOffset = new(0xBCADEDE23C10092C);
+    internal static readonly LazySchema _PathParamsOffset = new(0xBCADEDE23C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams

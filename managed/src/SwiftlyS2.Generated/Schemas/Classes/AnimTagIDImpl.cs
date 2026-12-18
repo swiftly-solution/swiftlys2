@@ -17,7 +17,7 @@ internal partial class AnimTagIDImpl : SchemaClass, AnimTagID
 {
     public AnimTagIDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0xCEE1E76DB4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xCEE1E76DB4B6E980);
 
     public ref uint Id
     {

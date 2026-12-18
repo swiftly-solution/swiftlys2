@@ -17,7 +17,7 @@ internal partial class DebugDrawBoneTransforms_tImpl : DebugSnapshotBaseStructur
 {
     public DebugDrawBoneTransforms_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BonesOffset = new(0xADDDBF0A41BA18B4);
+    internal static readonly LazySchema _BonesOffset = new(0xADDDBF0A41BA18B4);
     private SchemaUntypedField? _BonesInstance;
 
     public SchemaUntypedField Bones

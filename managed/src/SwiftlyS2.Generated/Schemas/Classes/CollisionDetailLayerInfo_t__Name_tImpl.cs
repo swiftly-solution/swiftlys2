@@ -17,7 +17,7 @@ internal partial class CollisionDetailLayerInfo_t__Name_tImpl : SchemaClass, Col
 {
     public CollisionDetailLayerInfo_t__Name_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameTokenOffset = new(0x1875C420C9D4AD7F);
+    internal static readonly LazySchema _NameTokenOffset = new(0x1875C420C9D4AD7F);
 
     public ref CUtlStringToken NameToken
     {
@@ -26,7 +26,7 @@ internal partial class CollisionDetailLayerInfo_t__Name_tImpl : SchemaClass, Col
             return ref _Handle.AsRef<CUtlStringToken>(_NameTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _NameStringOffset = new(0x1875C4204ED9FF04);
+    internal static readonly LazySchema _NameStringOffset = new(0x1875C4204ED9FF04);
 
     public string NameString
     {

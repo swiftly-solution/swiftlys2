@@ -17,7 +17,7 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
 {
     public C_OP_GameLiquidSpillImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LiquidContentsFieldOffset = new(0xB07185274F9A10CB);
+    internal static readonly LazySchema _LiquidContentsFieldOffset = new(0xB07185274F9A10CB);
     private CParticleCollectionFloatInputImpl? _LiquidContentsFieldInstance;
 
     public CParticleCollectionFloatInput LiquidContentsField
@@ -29,7 +29,7 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ExpirationTimeOffset = new(0xB07185272A34213F);
+    internal static readonly LazySchema _ExpirationTimeOffset = new(0xB07185272A34213F);
     private CParticleCollectionFloatInputImpl? _ExpirationTimeInstance;
 
     public CParticleCollectionFloatInput ExpirationTime
@@ -41,7 +41,7 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xB07185275ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xB07185275ACFC08D);
     private CParticleCollectionFloatInputImpl? _RadiusInstance;
 
     public CParticleCollectionFloatInput Radius
@@ -53,7 +53,7 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _CheckExposedToSkyOffset = new(0xB07185270385F99D);
+    internal static readonly LazySchema _CheckExposedToSkyOffset = new(0xB07185270385F99D);
 
     public ref bool CheckExposedToSky
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_GameLiquidSpillImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<bool>(_CheckExposedToSkyOffset.Value);
         }
     }
-    private static readonly LazySchema _AmountAttributeOffset = new(0xB071852755424147);
+    internal static readonly LazySchema _AmountAttributeOffset = new(0xB071852755424147);
     private ParticleAttributeIndex_tImpl? _AmountAttributeInstance;
 
     public ParticleAttributeIndex_t AmountAttribute

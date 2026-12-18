@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestWaitWithCursorState__InstanceState_tImpl :
 {
     public CPulseCell_TestWaitWithCursorState__InstanceState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DummyOffset = new(0x51C12D87E3251C3F);
+    internal static readonly LazySchema _DummyOffset = new(0x51C12D87E3251C3F);
 
     public ref int Dummy
     {

@@ -17,7 +17,7 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
 {
     public CEnvLaserImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LaserTargetOffset = new(0x83A2D3C8C257F4D);
+    internal static readonly LazySchema _LaserTargetOffset = new(0x83A2D3C8C257F4D);
 
     public string LaserTarget
     {
@@ -30,7 +30,7 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
             Schema.SetString(_Handle, _LaserTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpriteOffset = new(0x83A2D3CEFBFA166);
+    internal static readonly LazySchema _SpriteOffset = new(0x83A2D3CEFBFA166);
 
     public ref CHandle<CSprite> Sprite
     {
@@ -39,7 +39,7 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
             return ref _Handle.AsRef<CHandle<CSprite>>(_SpriteOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteNameOffset = new(0x83A2D3C096530FF);
+    internal static readonly LazySchema _SpriteNameOffset = new(0x83A2D3C096530FF);
 
     public string SpriteName
     {
@@ -52,7 +52,7 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
             Schema.SetString(_Handle, _SpriteNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FirePositionOffset = new(0x83A2D3C2A7C404E);
+    internal static readonly LazySchema _FirePositionOffset = new(0x83A2D3C2A7C404E);
 
     public ref Vector FirePosition
     {
@@ -61,7 +61,7 @@ internal partial class CEnvLaserImpl : CBeamImpl, CEnvLaser
             return ref _Handle.AsRef<Vector>(_FirePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFrameOffset = new(0x83A2D3CB534B906);
+    internal static readonly LazySchema _StartFrameOffset = new(0x83A2D3CB534B906);
 
     public ref float StartFrame
     {

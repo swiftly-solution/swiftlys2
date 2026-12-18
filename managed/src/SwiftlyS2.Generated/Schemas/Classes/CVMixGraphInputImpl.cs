@@ -17,7 +17,7 @@ internal partial class CVMixGraphInputImpl : CVMixInputBaseImpl, CVMixGraphInput
 {
     public CVMixGraphInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x33B159EE27734C8E);
+    internal static readonly LazySchema _OffsetOffset = new(0x33B159EE27734C8E);
     private CVMixDataOffsetImpl? _OffsetInstance;
 
     public CVMixDataOffset Offset

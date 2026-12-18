@@ -17,7 +17,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
 {
     public C_OP_SetCPOrientationToGroundNormalImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InterpRateOffset = new(0x7BC52DA3D3B705A7);
+    internal static readonly LazySchema _InterpRateOffset = new(0x7BC52DA3D3B705A7);
 
     public ref float InterpRate
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_InterpRateOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTraceLengthOffset = new(0x7BC52DA3543C3798);
+    internal static readonly LazySchema _MaxTraceLengthOffset = new(0x7BC52DA3543C3798);
 
     public ref float MaxTraceLength
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_MaxTraceLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ToleranceOffset = new(0x7BC52DA38C29728E);
+    internal static readonly LazySchema _ToleranceOffset = new(0x7BC52DA38C29728E);
 
     public ref float Tolerance
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceOffsetOffset = new(0x7BC52DA37EF6C397);
+    internal static readonly LazySchema _TraceOffsetOffset = new(0x7BC52DA37EF6C397);
 
     public ref float TraceOffset
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_TraceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x7BC52DA3D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x7BC52DA3D58A3195);
 
     public string CollisionGroupName
     {
@@ -66,7 +66,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x7BC52DA3BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x7BC52DA3BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -75,7 +75,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _InputCPOffset = new(0x7BC52DA3F39A3C14);
+    internal static readonly LazySchema _InputCPOffset = new(0x7BC52DA3F39A3C14);
 
     public ref int InputCP
     {
@@ -84,7 +84,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_InputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0x7BC52DA350DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0x7BC52DA350DF5703);
 
     public ref int OutputCP
     {
@@ -93,7 +93,7 @@ internal partial class C_OP_SetCPOrientationToGroundNormalImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0x7BC52DA3EB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0x7BC52DA3EB8D4646);
 
     public ref bool IncludeWater
     {

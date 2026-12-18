@@ -17,7 +17,7 @@ internal partial class CPointChildModifierImpl : CPointEntityImpl, CPointChildMo
 {
     public CPointChildModifierImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OrphanInsteadOfDeletingChildrenOnRemoveOffset = new(0xDA7544AF85891348);
+    internal static readonly LazySchema _OrphanInsteadOfDeletingChildrenOnRemoveOffset = new(0xDA7544AF85891348);
 
     public ref bool OrphanInsteadOfDeletingChildrenOnRemove
     {

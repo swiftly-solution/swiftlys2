@@ -17,7 +17,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
 {
     public CSndSeqInstMidiSamplerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsSoundEventOffset = new(0xF24DD653490F281C);
+    internal static readonly LazySchema _IsSoundEventOffset = new(0xF24DD653490F281C);
 
     public ref bool IsSoundEvent
     {
@@ -26,7 +26,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<bool>(_IsSoundEventOffset.Value);
         }
     }
-    private static readonly LazySchema _StopPreviousOffset = new(0xF24DD653B4A594C8);
+    internal static readonly LazySchema _StopPreviousOffset = new(0xF24DD653B4A594C8);
 
     public ref bool StopPrevious
     {
@@ -35,7 +35,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<bool>(_StopPreviousOffset.Value);
         }
     }
-    private static readonly LazySchema _MinNoteOffset = new(0xF24DD653E43EC4EB);
+    internal static readonly LazySchema _MinNoteOffset = new(0xF24DD653E43EC4EB);
 
     public ref byte MinNote
     {
@@ -44,7 +44,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<byte>(_MinNoteOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxNoteOffset = new(0xF24DD6533D015E2D);
+    internal static readonly LazySchema _MaxNoteOffset = new(0xF24DD6533D015E2D);
 
     public ref byte MaxNote
     {
@@ -53,7 +53,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<byte>(_MaxNoteOffset.Value);
         }
     }
-    private static readonly LazySchema _MinVelocityAttenOffset = new(0xF24DD65350D5C2B2);
+    internal static readonly LazySchema _MinVelocityAttenOffset = new(0xF24DD65350D5C2B2);
 
     public ref float MinVelocityAtten
     {
@@ -62,7 +62,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<float>(_MinVelocityAttenOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxVelocityAttenOffset = new(0xF24DD6536156C9B4);
+    internal static readonly LazySchema _MaxVelocityAttenOffset = new(0xF24DD6536156C9B4);
 
     public ref float MaxVelocityAtten
     {
@@ -71,7 +71,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<float>(_MaxVelocityAttenOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackOffset = new(0xF24DD6530A6A5BE7);
+    internal static readonly LazySchema _AttackOffset = new(0xF24DD6530A6A5BE7);
 
     public ref float Attack
     {
@@ -80,7 +80,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<float>(_AttackOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseOffset = new(0xF24DD65325AF90E4);
+    internal static readonly LazySchema _ReleaseOffset = new(0xF24DD65325AF90E4);
 
     public ref float Release
     {
@@ -89,7 +89,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<float>(_ReleaseOffset.Value);
         }
     }
-    private static readonly LazySchema _BeatEnvelopesOffset = new(0xF24DD653A721F512);
+    internal static readonly LazySchema _BeatEnvelopesOffset = new(0xF24DD653A721F512);
 
     public ref bool BeatEnvelopes
     {
@@ -98,7 +98,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<bool>(_BeatEnvelopesOffset.Value);
         }
     }
-    private static readonly LazySchema _NextVoiceSlotOffset = new(0xF24DD6535AEAA202);
+    internal static readonly LazySchema _NextVoiceSlotOffset = new(0xF24DD6535AEAA202);
 
     public ref byte NextVoiceSlot
     {
@@ -107,7 +107,7 @@ internal partial class CSndSeqInstMidiSamplerImpl : CSndSeqInstBaseSchemaImpl, C
             return ref _Handle.AsRef<byte>(_NextVoiceSlotOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundEventHashOffset = new(0xF24DD6537DC8F8CE);
+    internal static readonly LazySchema _SoundEventHashOffset = new(0xF24DD6537DC8F8CE);
 
     public ref uint SoundEventHash
     {

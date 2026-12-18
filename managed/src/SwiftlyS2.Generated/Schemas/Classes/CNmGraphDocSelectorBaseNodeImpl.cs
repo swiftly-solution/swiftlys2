@@ -17,7 +17,7 @@ internal partial class CNmGraphDocSelectorBaseNodeImpl : CNmGraphDocFlowNodeImpl
 {
     public CNmGraphDocSelectorBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionLabelsOffset = new(0x85888F6DD071C433);
+    internal static readonly LazySchema _OptionLabelsOffset = new(0x85888F6DD071C433);
 
     public ref CUtlVector<CUtlString> OptionLabels
     {

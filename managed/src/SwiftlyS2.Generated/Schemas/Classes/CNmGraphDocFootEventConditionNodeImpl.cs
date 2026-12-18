@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFootEventConditionNodeImpl : CNmGraphDocFlowNo
 {
     public CNmGraphDocFootEventConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhaseConditionOffset = new(0x44F4C4B479D4BD7D);
+    internal static readonly LazySchema _PhaseConditionOffset = new(0x44F4C4B479D4BD7D);
 
     public ref NmFootPhaseCondition_t PhaseCondition
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFootEventConditionNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<NmFootPhaseCondition_t>(_PhaseConditionOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x44F4C4B415D4BD01);
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0x44F4C4B415D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFootEventConditionNodeImpl : CNmGraphDocFlowNo
             return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x44F4C4B440B77877);
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0x44F4C4B440B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {

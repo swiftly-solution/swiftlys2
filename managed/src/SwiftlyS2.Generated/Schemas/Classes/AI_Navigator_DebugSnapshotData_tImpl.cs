@@ -17,7 +17,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
 {
     public AI_Navigator_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _S_movement_idOffset = new(0x48159FC62DEAD6BE);
+    internal static readonly LazySchema _S_movement_idOffset = new(0x48159FC62DEAD6BE);
 
     public ref CGlobalSymbol S_movement_id
     {
@@ -26,7 +26,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             return ref _Handle.AsRef<CGlobalSymbol>(_S_movement_idOffset.Value);
         }
     }
-    private static readonly LazySchema _S_movement_serial_numberOffset = new(0x48159FC6B552A149);
+    internal static readonly LazySchema _S_movement_serial_numberOffset = new(0x48159FC6B552A149);
 
     public ref uint S_movement_serial_number
     {
@@ -35,7 +35,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             return ref _Handle.AsRef<uint>(_S_movement_serial_numberOffset.Value);
         }
     }
-    private static readonly LazySchema _S_goal_source_locationOffset = new(0x48159FC660679B76);
+    internal static readonly LazySchema _S_goal_source_locationOffset = new(0x48159FC660679B76);
 
     public string S_goal_source_location
     {
@@ -48,7 +48,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             Schema.SetCUtlString(_Handle, _S_goal_source_locationOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Last_waypoint_posOffset = new(0x48159FC621F16944);
+    internal static readonly LazySchema _Last_waypoint_posOffset = new(0x48159FC621F16944);
 
     public ref Vector Last_waypoint_pos
     {
@@ -57,7 +57,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             return ref _Handle.AsRef<Vector>(_Last_waypoint_posOffset.Value);
         }
     }
-    private static readonly LazySchema _Goal_locationOffset = new(0x48159FC69DA1E84C);
+    internal static readonly LazySchema _Goal_locationOffset = new(0x48159FC69DA1E84C);
 
     public ref Vector Goal_location
     {
@@ -66,7 +66,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             return ref _Handle.AsRef<Vector>(_Goal_locationOffset.Value);
         }
     }
-    private static readonly LazySchema _WaypointsOffset = new(0x48159FC67A0ABB2B);
+    internal static readonly LazySchema _WaypointsOffset = new(0x48159FC67A0ABB2B);
 
     public ref CUtlVector<AI_Navigator_DebugSnapshotData_t__Waypoint_t> Waypoints
     {
@@ -75,7 +75,7 @@ internal partial class AI_Navigator_DebugSnapshotData_tImpl : SchemaClass, AI_Na
             return ref _Handle.AsRef<CUtlVector<AI_Navigator_DebugSnapshotData_t__Waypoint_t>>(_WaypointsOffset.Value);
         }
     }
-    private static readonly LazySchema _S_arrival_movement_gait_setOffset = new(0x48159FC6F533C81F);
+    internal static readonly LazySchema _S_arrival_movement_gait_setOffset = new(0x48159FC6F533C81F);
 
     public ref CGlobalSymbol S_arrival_movement_gait_set
     {

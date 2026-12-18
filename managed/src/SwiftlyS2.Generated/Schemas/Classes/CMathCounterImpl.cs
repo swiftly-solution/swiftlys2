@@ -17,7 +17,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
 {
     public CMathCounterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinOffset = new(0x516742BC3B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0x516742BC3B1A5649);
 
     public ref float Min
     {
@@ -26,7 +26,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x516742BC2D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0x516742BC2D06B887);
 
     public ref float Max
     {
@@ -35,7 +35,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<float>(_MaxOffset.Value);
         }
     }
-    private static readonly LazySchema _HitMinOffset = new(0x516742BC563A161E);
+    internal static readonly LazySchema _HitMinOffset = new(0x516742BC563A161E);
 
     public ref bool HitMin
     {
@@ -44,7 +44,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<bool>(_HitMinOffset.Value);
         }
     }
-    private static readonly LazySchema _HitMaxOffset = new(0x516742BC6826AABC);
+    internal static readonly LazySchema _HitMaxOffset = new(0x516742BC6826AABC);
 
     public ref bool HitMax
     {
@@ -53,7 +53,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<bool>(_HitMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x516742BC3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x516742BC3A7C5965);
 
     public ref bool Disabled
     {
@@ -62,7 +62,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _OutValueOffset = new(0x516742BCB5358CB4);
+    internal static readonly LazySchema _OutValueOffset = new(0x516742BCB5358CB4);
     private SchemaUntypedField? _OutValueInstance;
 
     public SchemaUntypedField OutValue
@@ -74,7 +74,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnGetValueOffset = new(0x516742BC4246EF45);
+    internal static readonly LazySchema _OnGetValueOffset = new(0x516742BC4246EF45);
     private SchemaUntypedField? _OnGetValueInstance;
 
     public SchemaUntypedField OnGetValue
@@ -86,7 +86,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnHitMinOffset = new(0x516742BCFBD89E37);
+    internal static readonly LazySchema _OnHitMinOffset = new(0x516742BCFBD89E37);
 
     public ref CEntityIOOutput OnHitMin
     {
@@ -95,7 +95,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnHitMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OnHitMaxOffset = new(0x516742BC09EC3BF9);
+    internal static readonly LazySchema _OnHitMaxOffset = new(0x516742BC09EC3BF9);
 
     public ref CEntityIOOutput OnHitMax
     {
@@ -104,7 +104,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnHitMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OnChangedFromMinOffset = new(0x516742BC0DDBD960);
+    internal static readonly LazySchema _OnChangedFromMinOffset = new(0x516742BC0DDBD960);
 
     public ref CEntityIOOutput OnChangedFromMin
     {
@@ -113,7 +113,7 @@ internal partial class CMathCounterImpl : CLogicalEntityImpl, CMathCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnChangedFromMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OnChangedFromMaxOffset = new(0x516742BC23C8744A);
+    internal static readonly LazySchema _OnChangedFromMaxOffset = new(0x516742BC23C8744A);
 
     public ref CEntityIOOutput OnChangedFromMax
     {

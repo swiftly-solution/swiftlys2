@@ -17,7 +17,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
 {
     public CMixPropertyBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF774B5804D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xF774B5804D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0xF774B5800EA935DE);
+    internal static readonly LazySchema _CommentOffset = new(0xF774B5800EA935DE);
 
     public string Comment
     {
@@ -43,7 +43,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0xF774B5808334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0xF774B5808334208F);
 
     public ref bool Active
     {
@@ -52,7 +52,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _SoloOffset = new(0xF774B580CF623EAA);
+    internal static readonly LazySchema _SoloOffset = new(0xF774B580CF623EAA);
 
     public ref bool Solo
     {
@@ -61,7 +61,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
             return ref _Handle.AsRef<bool>(_SoloOffset.Value);
         }
     }
-    private static readonly LazySchema _EditPropertiesOffset = new(0xF774B580D1E0B058);
+    internal static readonly LazySchema _EditPropertiesOffset = new(0xF774B580D1E0B058);
 
     public ref bool EditProperties
     {
@@ -70,7 +70,7 @@ internal partial class CMixPropertyBaseImpl : SchemaClass, CMixPropertyBase
             return ref _Handle.AsRef<bool>(_EditPropertiesOffset.Value);
         }
     }
-    private static readonly LazySchema _GenerationIdOffset = new(0xF774B580C91578D6);
+    internal static readonly LazySchema _GenerationIdOffset = new(0xF774B580C91578D6);
 
     public ref int GenerationId
     {

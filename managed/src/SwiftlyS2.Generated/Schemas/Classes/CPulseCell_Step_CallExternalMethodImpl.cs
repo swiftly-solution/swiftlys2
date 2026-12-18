@@ -17,7 +17,7 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
 {
     public CPulseCell_Step_CallExternalMethodImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MethodNameOffset = new(0x6A5B3EF57D863B13);
+    internal static readonly LazySchema _MethodNameOffset = new(0x6A5B3EF57D863B13);
     private SchemaUntypedField? _MethodNameInstance;
 
     public SchemaUntypedField MethodName
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
             return instance;
         }
     }
-    private static readonly LazySchema _BlackboardIndexOffset = new(0x6A5B3EF5C76B0A2C);
+    internal static readonly LazySchema _BlackboardIndexOffset = new(0x6A5B3EF5C76B0A2C);
     private PulseRuntimeBlackboardReferenceIndex_tImpl? _BlackboardIndexInstance;
 
     public PulseRuntimeBlackboardReferenceIndex_t BlackboardIndex
@@ -41,7 +41,7 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
             return instance;
         }
     }
-    private static readonly LazySchema _ExpectedArgsOffset = new(0x6A5B3EF594EB10E8);
+    internal static readonly LazySchema _ExpectedArgsOffset = new(0x6A5B3EF594EB10E8);
 
     public ref CUtlLeanVector<CPulseRuntimeMethodArg, int> ExpectedArgs
     {
@@ -50,7 +50,7 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
             return ref _Handle.AsRef<CUtlLeanVector<CPulseRuntimeMethodArg, int>>(_ExpectedArgsOffset.Value);
         }
     }
-    private static readonly LazySchema _AsyncCallModeOffset = new(0x6A5B3EF535F27204);
+    internal static readonly LazySchema _AsyncCallModeOffset = new(0x6A5B3EF535F27204);
 
     public ref PulseMethodCallMode_t AsyncCallMode
     {
@@ -59,7 +59,7 @@ internal partial class CPulseCell_Step_CallExternalMethodImpl : CPulseCell_BaseY
             return ref _Handle.AsRef<PulseMethodCallMode_t>(_AsyncCallModeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFinishedOffset = new(0x6A5B3EF58D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0x6A5B3EF58D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished

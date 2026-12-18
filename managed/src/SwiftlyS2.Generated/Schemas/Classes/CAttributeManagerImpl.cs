@@ -17,7 +17,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
 {
     public CAttributeManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProvidersOffset = new(0x7FCB380DA07F345D);
+    internal static readonly LazySchema _ProvidersOffset = new(0x7FCB380DA07F345D);
 
     public ref CUtlVector<CHandle<CBaseEntity>> Providers
     {
@@ -26,7 +26,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ProvidersOffset.Value);
         }
     }
-    private static readonly LazySchema _ReapplyProvisionParityOffset = new(0x7FCB380D2F68110B);
+    internal static readonly LazySchema _ReapplyProvisionParityOffset = new(0x7FCB380D2F68110B);
 
     public ref int ReapplyProvisionParity
     {
@@ -35,7 +35,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
             return ref _Handle.AsRef<int>(_ReapplyProvisionParityOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterOffset = new(0x7FCB380D30AE9FA2);
+    internal static readonly LazySchema _OuterOffset = new(0x7FCB380D30AE9FA2);
 
     public ref CHandle<CBaseEntity> Outer
     {
@@ -44,7 +44,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OuterOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventLoopbackOffset = new(0x7FCB380D2CE71CA4);
+    internal static readonly LazySchema _PreventLoopbackOffset = new(0x7FCB380D2CE71CA4);
 
     public ref bool PreventLoopback
     {
@@ -53,7 +53,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
             return ref _Handle.AsRef<bool>(_PreventLoopbackOffset.Value);
         }
     }
-    private static readonly LazySchema _ProviderTypeOffset = new(0x7FCB380DD5677CB4);
+    internal static readonly LazySchema _ProviderTypeOffset = new(0x7FCB380DD5677CB4);
 
     public ref attributeprovidertypes_t ProviderType
     {
@@ -62,7 +62,7 @@ internal partial class CAttributeManagerImpl : SchemaClass, CAttributeManager
             return ref _Handle.AsRef<attributeprovidertypes_t>(_ProviderTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CachedResultsOffset = new(0x7FCB380D3CD4B7CB);
+    internal static readonly LazySchema _CachedResultsOffset = new(0x7FCB380D3CD4B7CB);
 
     public ref CUtlVector<CAttributeManager__cached_attribute_float_t> CachedResults
     {

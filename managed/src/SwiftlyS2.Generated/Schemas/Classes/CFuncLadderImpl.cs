@@ -17,7 +17,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
 {
     public CFuncLadderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LadderDirOffset = new(0xD85E0238BEE3D218);
+    internal static readonly LazySchema _LadderDirOffset = new(0xD85E0238BEE3D218);
 
     public ref Vector LadderDir
     {
@@ -26,7 +26,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<Vector>(_LadderDirOffset.Value);
         }
     }
-    private static readonly LazySchema _DismountsOffset = new(0xD85E0238E1BF2F19);
+    internal static readonly LazySchema _DismountsOffset = new(0xD85E0238E1BF2F19);
 
     public ref CUtlVector<CHandle<CInfoLadderDismount>> Dismounts
     {
@@ -35,7 +35,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<CUtlVector<CHandle<CInfoLadderDismount>>>(_DismountsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalTopOffset = new(0xD85E0238A709E4E3);
+    internal static readonly LazySchema _LocalTopOffset = new(0xD85E0238A709E4E3);
 
     public ref Vector LocalTop
     {
@@ -44,7 +44,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<Vector>(_LocalTopOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerMountPositionTopOffset = new(0xD85E02383DC07685);
+    internal static readonly LazySchema _PlayerMountPositionTopOffset = new(0xD85E02383DC07685);
 
     public ref Vector PlayerMountPositionTop
     {
@@ -53,7 +53,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<Vector>(_PlayerMountPositionTopOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerMountPositionBottomOffset = new(0xD85E02387AC961B1);
+    internal static readonly LazySchema _PlayerMountPositionBottomOffset = new(0xD85E02387AC961B1);
 
     public ref Vector PlayerMountPositionBottom
     {
@@ -62,7 +62,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<Vector>(_PlayerMountPositionBottomOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoRideSpeedOffset = new(0xD85E0238B5C8CE19);
+    internal static readonly LazySchema _AutoRideSpeedOffset = new(0xD85E0238B5C8CE19);
 
     public ref float AutoRideSpeed
     {
@@ -71,7 +71,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<float>(_AutoRideSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0xD85E02383A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xD85E02383A7C5965);
 
     public ref bool Disabled
     {
@@ -80,7 +80,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FakeLadderOffset = new(0xD85E023887708598);
+    internal static readonly LazySchema _FakeLadderOffset = new(0xD85E023887708598);
 
     public ref bool FakeLadder
     {
@@ -89,7 +89,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<bool>(_FakeLadderOffset.Value);
         }
     }
-    private static readonly LazySchema _HasSlackOffset = new(0xD85E02381745DB1D);
+    internal static readonly LazySchema _HasSlackOffset = new(0xD85E02381745DB1D);
 
     public ref bool HasSlack
     {
@@ -98,7 +98,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<bool>(_HasSlackOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropNameOffset = new(0xD85E0238749EACC6);
+    internal static readonly LazySchema _SurfacePropNameOffset = new(0xD85E0238749EACC6);
 
     public string SurfacePropName
     {
@@ -111,7 +111,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             Schema.SetString(_Handle, _SurfacePropNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OnPlayerGotOnLadderOffset = new(0xD85E02381B2BA3FC);
+    internal static readonly LazySchema _OnPlayerGotOnLadderOffset = new(0xD85E02381B2BA3FC);
 
     public ref CEntityIOOutput OnPlayerGotOnLadder
     {
@@ -120,7 +120,7 @@ internal partial class CFuncLadderImpl : CBaseModelEntityImpl, CFuncLadder
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerGotOnLadderOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerGotOffLadderOffset = new(0xD85E02388AD8997A);
+    internal static readonly LazySchema _OnPlayerGotOffLadderOffset = new(0xD85E02388AD8997A);
 
     public ref CEntityIOOutput OnPlayerGotOffLadder
     {

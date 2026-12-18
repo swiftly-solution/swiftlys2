@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotorImpl : SchemaClass, CAnimGraphDoc_Moto
 {
     public CAnimGraphDoc_MotorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x549255734D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x549255734D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_MotorImpl : SchemaClass, CAnimGraphDoc_Moto
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DefaultOffset = new(0x5492557385F067BE);
+    internal static readonly LazySchema _DefaultOffset = new(0x5492557385F067BE);
 
     public ref bool Default
     {

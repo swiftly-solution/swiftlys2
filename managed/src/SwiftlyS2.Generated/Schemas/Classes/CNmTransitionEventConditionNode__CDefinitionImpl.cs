@@ -17,7 +17,7 @@ internal partial class CNmTransitionEventConditionNode__CDefinitionImpl : CNmBoo
 {
     public CNmTransitionEventConditionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RequireRuleIDOffset = new(0x874AC07F75BFD237);
+    internal static readonly LazySchema _RequireRuleIDOffset = new(0x874AC07F75BFD237);
 
     public ref CGlobalSymbol RequireRuleID
     {
@@ -26,7 +26,7 @@ internal partial class CNmTransitionEventConditionNode__CDefinitionImpl : CNmBoo
             return ref _Handle.AsRef<CGlobalSymbol>(_RequireRuleIDOffset.Value);
         }
     }
-    private static readonly LazySchema _EventConditionRulesOffset = new(0x874AC07FA904315F);
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0x874AC07FA904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
@@ -38,7 +38,7 @@ internal partial class CNmTransitionEventConditionNode__CDefinitionImpl : CNmBoo
             return instance;
         }
     }
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x874AC07F63F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x874AC07F63F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -47,7 +47,7 @@ internal partial class CNmTransitionEventConditionNode__CDefinitionImpl : CNmBoo
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _RuleConditionOffset = new(0x874AC07FE5B98074);
+    internal static readonly LazySchema _RuleConditionOffset = new(0x874AC07FE5B98074);
 
     public ref NmTransitionRuleCondition_t RuleCondition
     {

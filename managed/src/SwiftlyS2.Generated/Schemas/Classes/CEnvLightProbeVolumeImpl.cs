@@ -17,7 +17,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
 {
     public CEnvLightProbeVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Entity_hLightProbeTexture_AmbientCubeOffset = new(0xA8F87EA5148FA944);
+    internal static readonly LazySchema _Entity_hLightProbeTexture_AmbientCubeOffset = new(0xA8F87EA5148FA944);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_AmbientCube
     {
@@ -26,7 +26,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_AmbientCubeOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeTexture_SDFOffset = new(0xA8F87EA5B0D8BE62);
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SDFOffset = new(0xA8F87EA5B0D8BE62);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SDF
     {
@@ -35,7 +35,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SDFOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeTexture_SH2_DCOffset = new(0xA8F87EA5C9357F5E);
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SH2_DCOffset = new(0xA8F87EA5C9357F5E);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SH2_DC
     {
@@ -44,7 +44,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_DCOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeTexture_SH2_L1Offset = new(0xA8F87EA5E7493650);
+    internal static readonly LazySchema _Entity_hLightProbeTexture_SH2_L1Offset = new(0xA8F87EA5E7493650);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeTexture_SH2_L1
     {
@@ -53,7 +53,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeTexture_SH2_L1Offset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeDirectLightIndicesTextureOffset = new(0xA8F87EA52251ACF2);
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightIndicesTextureOffset = new(0xA8F87EA52251ACF2);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightIndicesTexture
     {
@@ -62,7 +62,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightIndicesTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeDirectLightScalarsTextureOffset = new(0xA8F87EA5A463880E);
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightScalarsTextureOffset = new(0xA8F87EA5A463880E);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightScalarsTexture
     {
@@ -71,7 +71,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightScalarsTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_hLightProbeDirectLightShadowsTextureOffset = new(0xA8F87EA594B00D56);
+    internal static readonly LazySchema _Entity_hLightProbeDirectLightShadowsTextureOffset = new(0xA8F87EA594B00D56);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> Entity_hLightProbeDirectLightShadowsTexture
     {
@@ -80,7 +80,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_Entity_hLightProbeDirectLightShadowsTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_vBoxMinsOffset = new(0xA8F87EA5D35AD599);
+    internal static readonly LazySchema _Entity_vBoxMinsOffset = new(0xA8F87EA5D35AD599);
 
     public ref Vector Entity_vBoxMins
     {
@@ -89,7 +89,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<Vector>(_Entity_vBoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_vBoxMaxsOffset = new(0xA8F87EA57C83608B);
+    internal static readonly LazySchema _Entity_vBoxMaxsOffset = new(0xA8F87EA57C83608B);
 
     public ref Vector Entity_vBoxMaxs
     {
@@ -98,7 +98,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<Vector>(_Entity_vBoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bMoveableOffset = new(0xA8F87EA554059592);
+    internal static readonly LazySchema _Entity_bMoveableOffset = new(0xA8F87EA554059592);
 
     public ref bool Entity_bMoveable
     {
@@ -107,7 +107,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<bool>(_Entity_bMoveableOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nHandshakeOffset = new(0xA8F87EA5069A2774);
+    internal static readonly LazySchema _Entity_nHandshakeOffset = new(0xA8F87EA5069A2774);
 
     public ref int Entity_nHandshake
     {
@@ -116,7 +116,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nPriorityOffset = new(0xA8F87EA5BAACBFAB);
+    internal static readonly LazySchema _Entity_nPriorityOffset = new(0xA8F87EA5BAACBFAB);
 
     public ref int Entity_nPriority
     {
@@ -125,7 +125,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nPriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bStartDisabledOffset = new(0xA8F87EA5D04F520D);
+    internal static readonly LazySchema _Entity_bStartDisabledOffset = new(0xA8F87EA5D04F520D);
 
     public ref bool Entity_bStartDisabled
     {
@@ -134,7 +134,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<bool>(_Entity_bStartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeSizeXOffset = new(0xA8F87EA59A840E10);
+    internal static readonly LazySchema _Entity_nLightProbeSizeXOffset = new(0xA8F87EA59A840E10);
 
     public ref int Entity_nLightProbeSizeX
     {
@@ -143,7 +143,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeXOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeSizeYOffset = new(0xA8F87EA59B840FA3);
+    internal static readonly LazySchema _Entity_nLightProbeSizeYOffset = new(0xA8F87EA59B840FA3);
 
     public ref int Entity_nLightProbeSizeY
     {
@@ -152,7 +152,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeYOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeSizeZOffset = new(0xA8F87EA59C841136);
+    internal static readonly LazySchema _Entity_nLightProbeSizeZOffset = new(0xA8F87EA59C841136);
 
     public ref int Entity_nLightProbeSizeZ
     {
@@ -161,7 +161,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeSizeZOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeAtlasXOffset = new(0xA8F87EA553C9E610);
+    internal static readonly LazySchema _Entity_nLightProbeAtlasXOffset = new(0xA8F87EA553C9E610);
 
     public ref int Entity_nLightProbeAtlasX
     {
@@ -170,7 +170,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasXOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeAtlasYOffset = new(0xA8F87EA554C9E7A3);
+    internal static readonly LazySchema _Entity_nLightProbeAtlasYOffset = new(0xA8F87EA554C9E7A3);
 
     public ref int Entity_nLightProbeAtlasY
     {
@@ -179,7 +179,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasYOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_nLightProbeAtlasZOffset = new(0xA8F87EA555C9E936);
+    internal static readonly LazySchema _Entity_nLightProbeAtlasZOffset = new(0xA8F87EA555C9E936);
 
     public ref int Entity_nLightProbeAtlasZ
     {
@@ -188,7 +188,7 @@ internal partial class CEnvLightProbeVolumeImpl : CBaseEntityImpl, CEnvLightProb
             return ref _Handle.AsRef<int>(_Entity_nLightProbeAtlasZOffset.Value);
         }
     }
-    private static readonly LazySchema _Entity_bEnabledOffset = new(0xA8F87EA5453FD9DC);
+    internal static readonly LazySchema _Entity_bEnabledOffset = new(0xA8F87EA5453FD9DC);
 
     public ref bool Entity_bEnabled
     {

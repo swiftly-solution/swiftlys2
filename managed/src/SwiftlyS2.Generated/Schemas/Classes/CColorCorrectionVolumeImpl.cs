@@ -17,7 +17,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
 {
     public CColorCorrectionVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxWeightOffset = new(0x78A9E01BEE8A2F2D);
+    internal static readonly LazySchema _MaxWeightOffset = new(0x78A9E01BEE8A2F2D);
 
     public ref float MaxWeight
     {
@@ -26,7 +26,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return ref _Handle.AsRef<float>(_MaxWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeDurationOffset = new(0x78A9E01B46550027);
+    internal static readonly LazySchema _FadeDurationOffset = new(0x78A9E01B46550027);
 
     public ref float FadeDuration
     {
@@ -35,7 +35,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return ref _Handle.AsRef<float>(_FadeDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x78A9E01BBF415739);
+    internal static readonly LazySchema _WeightOffset = new(0x78A9E01BBF415739);
 
     public ref float Weight
     {
@@ -44,7 +44,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _LookupFilenameOffset = new(0x78A9E01B2611A2C6);
+    internal static readonly LazySchema _LookupFilenameOffset = new(0x78A9E01B2611A2C6);
 
     public string LookupFilename
     {
@@ -57,7 +57,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             Schema.SetFixedString(_Handle, _LookupFilenameOffset.Value, value, 512);
         }
     }
-    private static readonly LazySchema _LastEnterWeightOffset = new(0x78A9E01B2F53D64D);
+    internal static readonly LazySchema _LastEnterWeightOffset = new(0x78A9E01B2F53D64D);
 
     public ref float LastEnterWeight
     {
@@ -66,7 +66,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return ref _Handle.AsRef<float>(_LastEnterWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _LastEnterTimeOffset = new(0x78A9E01B01977F10);
+    internal static readonly LazySchema _LastEnterTimeOffset = new(0x78A9E01B01977F10);
     private GameTime_tImpl? _LastEnterTimeInstance;
 
     public GameTime_t LastEnterTime
@@ -78,7 +78,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return instance;
         }
     }
-    private static readonly LazySchema _LastExitWeightOffset = new(0x78A9E01B59C9642D);
+    internal static readonly LazySchema _LastExitWeightOffset = new(0x78A9E01B59C9642D);
 
     public ref float LastExitWeight
     {
@@ -87,7 +87,7 @@ internal partial class CColorCorrectionVolumeImpl : CBaseTriggerImpl, CColorCorr
             return ref _Handle.AsRef<float>(_LastExitWeightOffset.Value);
         }
     }
-    private static readonly LazySchema _LastExitTimeOffset = new(0x78A9E01B183C8DF0);
+    internal static readonly LazySchema _LastExitTimeOffset = new(0x78A9E01B183C8DF0);
     private GameTime_tImpl? _LastExitTimeInstance;
 
     public GameTime_t LastExitTime

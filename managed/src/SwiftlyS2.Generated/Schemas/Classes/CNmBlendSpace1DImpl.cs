@@ -17,7 +17,7 @@ internal partial class CNmBlendSpace1DImpl : SchemaClass, CNmBlendSpace1D
 {
     public CNmBlendSpace1DImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PointsOffset = new(0xF9411CE118915D66);
+    internal static readonly LazySchema _PointsOffset = new(0xF9411CE118915D66);
 
     public ref CUtlVector<CNmBlendSpace1D__Point_t> Points
     {

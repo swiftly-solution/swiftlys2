@@ -17,7 +17,7 @@ internal partial class CEnumAnimParameterImpl : CConcreteAnimParameterImpl, CEnu
 {
     public CEnumAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0xCCD4BF1DBBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0xCCD4BF1DBBE0341F);
 
     public ref byte DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CEnumAnimParameterImpl : CConcreteAnimParameterImpl, CEnu
             return ref _Handle.AsRef<byte>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EnumOptionsOffset = new(0xCCD4BF1D5A08D71E);
+    internal static readonly LazySchema _EnumOptionsOffset = new(0xCCD4BF1D5A08D71E);
 
     public ref CUtlVector<CUtlString> EnumOptions
     {
@@ -35,7 +35,7 @@ internal partial class CEnumAnimParameterImpl : CConcreteAnimParameterImpl, CEnu
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_EnumOptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnumReferencedOffset = new(0xCCD4BF1D5C66779B);
+    internal static readonly LazySchema _EnumReferencedOffset = new(0xCCD4BF1D5C66779B);
 
     public ref CUtlVector<ulong> EnumReferenced
     {

@@ -17,7 +17,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
 {
     public CEnvVolumetricFogControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScatteringOffset = new(0x2A8A520FE243F9E5);
+    internal static readonly LazySchema _ScatteringOffset = new(0x2A8A520FE243F9E5);
 
     public ref float Scattering
     {
@@ -26,7 +26,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_ScatteringOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0x2A8A520FAF2613F3);
+    internal static readonly LazySchema _TintColorOffset = new(0x2A8A520FAF2613F3);
 
     public ref Color TintColor
     {
@@ -35,7 +35,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<Color>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AnisotropyOffset = new(0x2A8A520FE7F1A723);
+    internal static readonly LazySchema _AnisotropyOffset = new(0x2A8A520FE7F1A723);
 
     public ref float Anisotropy
     {
@@ -44,7 +44,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_AnisotropyOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeSpeedOffset = new(0x2A8A520FC041A38C);
+    internal static readonly LazySchema _FadeSpeedOffset = new(0x2A8A520FC041A38C);
 
     public ref float FadeSpeed
     {
@@ -53,7 +53,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_FadeSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawDistanceOffset = new(0x2A8A520F57522D4A);
+    internal static readonly LazySchema _DrawDistanceOffset = new(0x2A8A520F57522D4A);
 
     public ref float DrawDistance
     {
@@ -62,7 +62,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_DrawDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInStartOffset = new(0x2A8A520FF5AD2D6A);
+    internal static readonly LazySchema _FadeInStartOffset = new(0x2A8A520FF5AD2D6A);
 
     public ref float FadeInStart
     {
@@ -71,7 +71,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_FadeInStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInEndOffset = new(0x2A8A520FE2C847BF);
+    internal static readonly LazySchema _FadeInEndOffset = new(0x2A8A520FE2C847BF);
 
     public ref float FadeInEnd
     {
@@ -80,7 +80,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_FadeInEndOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectStrengthOffset = new(0x2A8A520F559AA198);
+    internal static readonly LazySchema _IndirectStrengthOffset = new(0x2A8A520F559AA198);
 
     public ref float IndirectStrength
     {
@@ -89,7 +89,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_IndirectStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeDepthOffset = new(0x2A8A520F2276C184);
+    internal static readonly LazySchema _VolumeDepthOffset = new(0x2A8A520F2276C184);
 
     public ref int VolumeDepth
     {
@@ -98,7 +98,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<int>(_VolumeDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstVolumeSliceThicknessOffset = new(0x2A8A520FCB8BF49F);
+    internal static readonly LazySchema _FirstVolumeSliceThicknessOffset = new(0x2A8A520FCB8BF49F);
 
     public ref float FirstVolumeSliceThickness
     {
@@ -107,7 +107,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_FirstVolumeSliceThicknessOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectTextureDimXOffset = new(0x2A8A520F885076D4);
+    internal static readonly LazySchema _IndirectTextureDimXOffset = new(0x2A8A520F885076D4);
 
     public ref int IndirectTextureDimX
     {
@@ -116,7 +116,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<int>(_IndirectTextureDimXOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectTextureDimYOffset = new(0x2A8A520F89507867);
+    internal static readonly LazySchema _IndirectTextureDimYOffset = new(0x2A8A520F89507867);
 
     public ref int IndirectTextureDimY
     {
@@ -125,7 +125,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<int>(_IndirectTextureDimYOffset.Value);
         }
     }
-    private static readonly LazySchema _IndirectTextureDimZOffset = new(0x2A8A520F8A5079FA);
+    internal static readonly LazySchema _IndirectTextureDimZOffset = new(0x2A8A520F8A5079FA);
 
     public ref int IndirectTextureDimZ
     {
@@ -134,7 +134,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<int>(_IndirectTextureDimZOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMinsOffset = new(0x2A8A520FD8201373);
+    internal static readonly LazySchema _BoxMinsOffset = new(0x2A8A520FD8201373);
 
     public ref Vector BoxMins
     {
@@ -143,7 +143,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<Vector>(_BoxMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxMaxsOffset = new(0x2A8A520F817A3B31);
+    internal static readonly LazySchema _BoxMaxsOffset = new(0x2A8A520F817A3B31);
 
     public ref Vector BoxMaxs
     {
@@ -152,7 +152,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<Vector>(_BoxMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x2A8A520F8334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x2A8A520F8334208F);
 
     public ref bool Active
     {
@@ -161,7 +161,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _StartAnisoTimeOffset = new(0x2A8A520F84853AEE);
+    internal static readonly LazySchema _StartAnisoTimeOffset = new(0x2A8A520F84853AEE);
     private GameTime_tImpl? _StartAnisoTimeInstance;
 
     public GameTime_t StartAnisoTime
@@ -173,7 +173,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return instance;
         }
     }
-    private static readonly LazySchema _StartScatterTimeOffset = new(0x2A8A520F550791B8);
+    internal static readonly LazySchema _StartScatterTimeOffset = new(0x2A8A520F550791B8);
     private GameTime_tImpl? _StartScatterTimeInstance;
 
     public GameTime_t StartScatterTime
@@ -185,7 +185,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return instance;
         }
     }
-    private static readonly LazySchema _StartDrawDistanceTimeOffset = new(0x2A8A520F0108704D);
+    internal static readonly LazySchema _StartDrawDistanceTimeOffset = new(0x2A8A520F0108704D);
     private GameTime_tImpl? _StartDrawDistanceTimeInstance;
 
     public GameTime_t StartDrawDistanceTime
@@ -197,7 +197,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return instance;
         }
     }
-    private static readonly LazySchema _StartAnisotropyOffset = new(0x2A8A520FCFF4A7DD);
+    internal static readonly LazySchema _StartAnisotropyOffset = new(0x2A8A520FCFF4A7DD);
 
     public ref float StartAnisotropy
     {
@@ -206,7 +206,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_StartAnisotropyOffset.Value);
         }
     }
-    private static readonly LazySchema _StartScatteringOffset = new(0x2A8A520F134FA97F);
+    internal static readonly LazySchema _StartScatteringOffset = new(0x2A8A520F134FA97F);
 
     public ref float StartScattering
     {
@@ -215,7 +215,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_StartScatteringOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDrawDistanceOffset = new(0x2A8A520FCF179D0C);
+    internal static readonly LazySchema _StartDrawDistanceOffset = new(0x2A8A520FCF179D0C);
 
     public ref float StartDrawDistance
     {
@@ -224,7 +224,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_StartDrawDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultAnisotropyOffset = new(0x2A8A520FB9484338);
+    internal static readonly LazySchema _DefaultAnisotropyOffset = new(0x2A8A520FB9484338);
 
     public ref float DefaultAnisotropy
     {
@@ -233,7 +233,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_DefaultAnisotropyOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultScatteringOffset = new(0x2A8A520F3F2D053A);
+    internal static readonly LazySchema _DefaultScatteringOffset = new(0x2A8A520F3F2D053A);
 
     public ref float DefaultScattering
     {
@@ -242,7 +242,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_DefaultScatteringOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultDrawDistanceOffset = new(0x2A8A520FCCADC381);
+    internal static readonly LazySchema _DefaultDrawDistanceOffset = new(0x2A8A520FCCADC381);
 
     public ref float DefaultDrawDistance
     {
@@ -251,7 +251,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_DefaultDrawDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0x2A8A520F61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0x2A8A520F61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -260,7 +260,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableIndirectOffset = new(0x2A8A520FD9682660);
+    internal static readonly LazySchema _EnableIndirectOffset = new(0x2A8A520FD9682660);
 
     public ref bool EnableIndirect
     {
@@ -269,7 +269,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<bool>(_EnableIndirectOffset.Value);
         }
     }
-    private static readonly LazySchema _IsMasterOffset = new(0x2A8A520FDE5719A3);
+    internal static readonly LazySchema _IsMasterOffset = new(0x2A8A520FDE5719A3);
 
     public ref bool IsMaster
     {
@@ -278,7 +278,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<bool>(_IsMasterOffset.Value);
         }
     }
-    private static readonly LazySchema _FogIndirectTextureOffset = new(0x2A8A520FD42D635A);
+    internal static readonly LazySchema _FogIndirectTextureOffset = new(0x2A8A520FD42D635A);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> FogIndirectTexture
     {
@@ -287,7 +287,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_FogIndirectTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceRefreshCountOffset = new(0x2A8A520F77E98C4A);
+    internal static readonly LazySchema _ForceRefreshCountOffset = new(0x2A8A520F77E98C4A);
 
     public ref int ForceRefreshCount
     {
@@ -296,7 +296,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<int>(_ForceRefreshCountOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseSpeedOffset = new(0x2A8A520F5C5BB620);
+    internal static readonly LazySchema _NoiseSpeedOffset = new(0x2A8A520F5C5BB620);
 
     public ref float NoiseSpeed
     {
@@ -305,7 +305,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_NoiseSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseStrengthOffset = new(0x2A8A520F556ED5D0);
+    internal static readonly LazySchema _NoiseStrengthOffset = new(0x2A8A520F556ED5D0);
 
     public ref float NoiseStrength
     {
@@ -314,7 +314,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_NoiseStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0x2A8A520F420F9B01);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x2A8A520F420F9B01);
 
     public ref Vector NoiseScale
     {
@@ -323,7 +323,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<Vector>(_NoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WindSpeedOffset = new(0x2A8A520F37AADB3E);
+    internal static readonly LazySchema _WindSpeedOffset = new(0x2A8A520F37AADB3E);
 
     public ref float WindSpeed
     {
@@ -332,7 +332,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<float>(_WindSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _WindDirectionOffset = new(0x2A8A520FED0F7D3C);
+    internal static readonly LazySchema _WindDirectionOffset = new(0x2A8A520FED0F7D3C);
 
     public ref Vector WindDirection
     {
@@ -341,7 +341,7 @@ internal partial class CEnvVolumetricFogControllerImpl : CBaseEntityImpl, CEnvVo
             return ref _Handle.AsRef<Vector>(_WindDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstTimeOffset = new(0x2A8A520FD23C3138);
+    internal static readonly LazySchema _FirstTimeOffset = new(0x2A8A520FD23C3138);
 
     public ref bool FirstTime
     {

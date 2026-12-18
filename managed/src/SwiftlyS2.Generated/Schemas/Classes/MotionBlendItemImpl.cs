@@ -17,7 +17,7 @@ internal partial class MotionBlendItemImpl : SchemaClass, MotionBlendItem
 {
     public MotionBlendItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildOffset = new(0x6AF18B8D4A0B773F);
+    internal static readonly LazySchema _ChildOffset = new(0x6AF18B8D4A0B773F);
     private SchemaUntypedField? _ChildInstance;
 
     public SchemaUntypedField Child
@@ -29,7 +29,7 @@ internal partial class MotionBlendItemImpl : SchemaClass, MotionBlendItem
             return instance;
         }
     }
-    private static readonly LazySchema _KeyValueOffset = new(0x6AF18B8D039CE1D7);
+    internal static readonly LazySchema _KeyValueOffset = new(0x6AF18B8D039CE1D7);
 
     public ref float KeyValue
     {

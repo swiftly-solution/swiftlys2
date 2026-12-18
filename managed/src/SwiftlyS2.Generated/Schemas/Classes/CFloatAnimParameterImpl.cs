@@ -17,7 +17,7 @@ internal partial class CFloatAnimParameterImpl : CConcreteAnimParameterImpl, CFl
 {
     public CFloatAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x6CE7934089D370B3);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x6CE7934089D370B3);
 
     public ref float DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CFloatAnimParameterImpl : CConcreteAnimParameterImpl, CFl
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinValueOffset = new(0x6CE79340AD86BD50);
+    internal static readonly LazySchema _MinValueOffset = new(0x6CE79340AD86BD50);
 
     public ref float MinValue
     {
@@ -35,7 +35,7 @@ internal partial class CFloatAnimParameterImpl : CConcreteAnimParameterImpl, CFl
             return ref _Handle.AsRef<float>(_MinValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxValueOffset = new(0x6CE79340DB7358B2);
+    internal static readonly LazySchema _MaxValueOffset = new(0x6CE79340DB7358B2);
 
     public ref float MaxValue
     {
@@ -44,7 +44,7 @@ internal partial class CFloatAnimParameterImpl : CConcreteAnimParameterImpl, CFl
             return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolateOffset = new(0x6CE79340F6607650);
+    internal static readonly LazySchema _InterpolateOffset = new(0x6CE79340F6607650);
 
     public ref bool Interpolate
     {

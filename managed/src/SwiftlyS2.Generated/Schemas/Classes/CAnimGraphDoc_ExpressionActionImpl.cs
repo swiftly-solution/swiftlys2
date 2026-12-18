@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ExpressionActionImpl : CAnimGraphDoc_Action
 {
     public CAnimGraphDoc_ExpressionActionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamNameOffset = new(0x4BB4EF32E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x4BB4EF32E87A9639);
 
     public string ParamName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_ExpressionActionImpl : CAnimGraphDoc_Action
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x4BB4EF32BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x4BB4EF32BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_ExpressionActionImpl : CAnimGraphDoc_Action
             return instance;
         }
     }
-    private static readonly LazySchema _ExpressionOffset = new(0x4BB4EF3287957D8B);
+    internal static readonly LazySchema _ExpressionOffset = new(0x4BB4EF3287957D8B);
 
     public string Expression
     {

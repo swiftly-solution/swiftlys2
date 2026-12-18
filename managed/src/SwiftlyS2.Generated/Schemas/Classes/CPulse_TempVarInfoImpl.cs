@@ -17,7 +17,7 @@ internal partial class CPulse_TempVarInfoImpl : SchemaClass, CPulse_TempVarInfo
 {
     public CPulse_TempVarInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE24B177BCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xE24B177BCAE8A266);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
@@ -29,7 +29,7 @@ internal partial class CPulse_TempVarInfoImpl : SchemaClass, CPulse_TempVarInfo
             return instance;
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xE24B177B8ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0xE24B177B8ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
@@ -41,7 +41,7 @@ internal partial class CPulse_TempVarInfoImpl : SchemaClass, CPulse_TempVarInfo
             return instance;
         }
     }
-    private static readonly LazySchema _EditorNodeIDOffset = new(0xE24B177B8D964CBD);
+    internal static readonly LazySchema _EditorNodeIDOffset = new(0xE24B177B8D964CBD);
     private PulseDocNodeID_tImpl? _EditorNodeIDInstance;
 
     public PulseDocNodeID_t EditorNodeID
@@ -53,7 +53,7 @@ internal partial class CPulse_TempVarInfoImpl : SchemaClass, CPulse_TempVarInfo
             return instance;
         }
     }
-    private static readonly LazySchema _IsObservableOffset = new(0xE24B177B60684D58);
+    internal static readonly LazySchema _IsObservableOffset = new(0xE24B177B60684D58);
 
     public ref bool IsObservable
     {

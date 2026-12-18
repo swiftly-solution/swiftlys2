@@ -17,7 +17,7 @@ internal partial class CMathColorBlendImpl : CLogicalEntityImpl, CMathColorBlend
 {
     public CMathColorBlendImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InMinOffset = new(0xCC5E3EF67506C6C8);
+    internal static readonly LazySchema _InMinOffset = new(0xCC5E3EF67506C6C8);
 
     public ref float InMin
     {
@@ -26,7 +26,7 @@ internal partial class CMathColorBlendImpl : CLogicalEntityImpl, CMathColorBlend
             return ref _Handle.AsRef<float>(_InMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InMaxOffset = new(0xCC5E3EF66B1BD1C2);
+    internal static readonly LazySchema _InMaxOffset = new(0xCC5E3EF66B1BD1C2);
 
     public ref float InMax
     {
@@ -35,7 +35,7 @@ internal partial class CMathColorBlendImpl : CLogicalEntityImpl, CMathColorBlend
             return ref _Handle.AsRef<float>(_InMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutColor1Offset = new(0xCC5E3EF639D7D5AD);
+    internal static readonly LazySchema _OutColor1Offset = new(0xCC5E3EF639D7D5AD);
 
     public ref Color OutColor1
     {
@@ -44,7 +44,7 @@ internal partial class CMathColorBlendImpl : CLogicalEntityImpl, CMathColorBlend
             return ref _Handle.AsRef<Color>(_OutColor1Offset.Value);
         }
     }
-    private static readonly LazySchema _OutColor2Offset = new(0xCC5E3EF636D7D0F4);
+    internal static readonly LazySchema _OutColor2Offset = new(0xCC5E3EF636D7D0F4);
 
     public ref Color OutColor2
     {
@@ -53,7 +53,7 @@ internal partial class CMathColorBlendImpl : CLogicalEntityImpl, CMathColorBlend
             return ref _Handle.AsRef<Color>(_OutColor2Offset.Value);
         }
     }
-    private static readonly LazySchema _OutValueOffset = new(0xCC5E3EF6B5358CB4);
+    internal static readonly LazySchema _OutValueOffset = new(0xCC5E3EF6B5358CB4);
     private SchemaUntypedField? _OutValueInstance;
 
     public SchemaUntypedField OutValue

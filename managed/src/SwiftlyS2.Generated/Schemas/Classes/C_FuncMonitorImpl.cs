@@ -17,7 +17,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
 {
     public C_FuncMonitorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetCameraOffset = new(0x4AC911D9DE5A6027);
+    internal static readonly LazySchema _TargetCameraOffset = new(0x4AC911D9DE5A6027);
 
     public string TargetCamera
     {
@@ -30,7 +30,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             Schema.SetCUtlString(_Handle, _TargetCameraOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ResolutionEnumOffset = new(0x4AC911D97A397BAA);
+    internal static readonly LazySchema _ResolutionEnumOffset = new(0x4AC911D97A397BAA);
 
     public ref int ResolutionEnum
     {
@@ -39,7 +39,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             return ref _Handle.AsRef<int>(_ResolutionEnumOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderShadowsOffset = new(0x4AC911D9B664410E);
+    internal static readonly LazySchema _RenderShadowsOffset = new(0x4AC911D9B664410E);
 
     public ref bool RenderShadows
     {
@@ -48,7 +48,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             return ref _Handle.AsRef<bool>(_RenderShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _UseUniqueColorTargetOffset = new(0x4AC911D953B28E5B);
+    internal static readonly LazySchema _UseUniqueColorTargetOffset = new(0x4AC911D953B28E5B);
 
     public ref bool UseUniqueColorTarget
     {
@@ -57,7 +57,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             return ref _Handle.AsRef<bool>(_UseUniqueColorTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _BrushModelNameOffset = new(0x4AC911D985323213);
+    internal static readonly LazySchema _BrushModelNameOffset = new(0x4AC911D985323213);
 
     public string BrushModelName
     {
@@ -70,7 +70,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             Schema.SetCUtlString(_Handle, _BrushModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetCamera1Offset = new(0x4AC911D9CC7D5969);
+    internal static readonly LazySchema _TargetCamera1Offset = new(0x4AC911D9CC7D5969);
 
     public ref CHandle<C_BaseEntity> TargetCamera1
     {
@@ -79,7 +79,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_TargetCamera1Offset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x4AC911D96154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x4AC911D96154EB7E);
 
     public ref bool Enabled
     {
@@ -88,7 +88,7 @@ internal partial class C_FuncMonitorImpl : C_FuncBrushImpl, C_FuncMonitor
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _Draw3DSkyboxOffset = new(0x4AC911D9A37E21FE);
+    internal static readonly LazySchema _Draw3DSkyboxOffset = new(0x4AC911D9A37E21FE);
 
     public ref bool Draw3DSkybox
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_SetCPtoVectorImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_SetCPtoVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInputOffset = new(0x799E4536FB805736);
+    internal static readonly LazySchema _CPInputOffset = new(0x799E4536FB805736);
 
     public ref int CPInput
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetCPtoVectorImpl : CParticleFunctionOperatorImpl, C
             return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x799E4536E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x799E4536E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

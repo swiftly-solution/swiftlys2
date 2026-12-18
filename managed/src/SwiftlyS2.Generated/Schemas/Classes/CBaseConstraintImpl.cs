@@ -17,7 +17,7 @@ internal partial class CBaseConstraintImpl : CBoneConstraintBaseImpl, CBaseConst
 {
     public CBaseConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE972C2844D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xE972C2844D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CBaseConstraintImpl : CBoneConstraintBaseImpl, CBaseConst
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UpVectorOffset = new(0xE972C28487645F1B);
+    internal static readonly LazySchema _UpVectorOffset = new(0xE972C28487645F1B);
 
     public ref Vector UpVector
     {
@@ -39,7 +39,7 @@ internal partial class CBaseConstraintImpl : CBoneConstraintBaseImpl, CBaseConst
             return ref _Handle.AsRef<Vector>(_UpVectorOffset.Value);
         }
     }
-    private static readonly LazySchema _SlavesOffset = new(0xE972C284A62BA9E9);
+    internal static readonly LazySchema _SlavesOffset = new(0xE972C284A62BA9E9);
 
     public ref CUtlLeanVector<CConstraintSlave, int> Slaves
     {
@@ -48,7 +48,7 @@ internal partial class CBaseConstraintImpl : CBoneConstraintBaseImpl, CBaseConst
             return ref _Handle.AsRef<CUtlLeanVector<CConstraintSlave, int>>(_SlavesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetsOffset = new(0xE972C28436A2FF01);
+    internal static readonly LazySchema _TargetsOffset = new(0xE972C28436A2FF01);
 
     public ref CUtlVector<CConstraintTarget> Targets
     {

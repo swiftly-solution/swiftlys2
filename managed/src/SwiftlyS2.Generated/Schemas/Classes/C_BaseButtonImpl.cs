@@ -17,7 +17,7 @@ internal partial class C_BaseButtonImpl : C_BaseToggleImpl, C_BaseButton
 {
     public C_BaseButtonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GlowEntityOffset = new(0xCD6BF32235C883E7);
+    internal static readonly LazySchema _GlowEntityOffset = new(0xCD6BF32235C883E7);
 
     public ref CHandle<C_BaseModelEntity> GlowEntity
     {
@@ -26,7 +26,7 @@ internal partial class C_BaseButtonImpl : C_BaseToggleImpl, C_BaseButton
             return ref _Handle.AsRef<CHandle<C_BaseModelEntity>>(_GlowEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _UsableOffset = new(0xCD6BF32244B8E369);
+    internal static readonly LazySchema _UsableOffset = new(0xCD6BF32244B8E369);
 
     public ref bool Usable
     {
@@ -35,7 +35,7 @@ internal partial class C_BaseButtonImpl : C_BaseToggleImpl, C_BaseButton
             return ref _Handle.AsRef<bool>(_UsableOffset.Value);
         }
     }
-    private static readonly LazySchema _DisplayTextOffset = new(0xCD6BF322DE5320C5);
+    internal static readonly LazySchema _DisplayTextOffset = new(0xCD6BF322DE5320C5);
 
     public string DisplayText
     {

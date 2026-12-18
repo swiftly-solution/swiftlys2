@@ -17,7 +17,7 @@ internal partial class SndBeatEventKeyedMidiNotes_tImpl : SndBeatEventKeys_tImpl
 {
     public SndBeatEventKeyedMidiNotes_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StatusOffset = new(0x31F224C351E75613);
+    internal static readonly LazySchema _StatusOffset = new(0x31F224C351E75613);
 
     public ref byte Status
     {
@@ -26,7 +26,7 @@ internal partial class SndBeatEventKeyedMidiNotes_tImpl : SndBeatEventKeys_tImpl
             return ref _Handle.AsRef<byte>(_StatusOffset.Value);
         }
     }
-    private static readonly LazySchema _NoteOffset = new(0x31F224C31722DCE9);
+    internal static readonly LazySchema _NoteOffset = new(0x31F224C31722DCE9);
 
     public ref byte Note
     {
@@ -35,7 +35,7 @@ internal partial class SndBeatEventKeyedMidiNotes_tImpl : SndBeatEventKeys_tImpl
             return ref _Handle.AsRef<byte>(_NoteOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityOffset = new(0x31F224C39921E566);
+    internal static readonly LazySchema _VelocityOffset = new(0x31F224C39921E566);
 
     public ref byte Velocity
     {

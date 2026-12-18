@@ -17,7 +17,7 @@ internal partial class CPulseCell_Value_CurveImpl : CPulseCell_BaseValueImpl, CP
 {
     public CPulseCell_Value_CurveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurveOffset = new(0x63C5632D3389BB94);
+    internal static readonly LazySchema _CurveOffset = new(0x63C5632D3389BB94);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

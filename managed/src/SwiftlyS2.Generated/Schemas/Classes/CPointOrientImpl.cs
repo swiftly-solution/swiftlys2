@@ -17,7 +17,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
 {
     public CPointOrientImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpawnTargetNameOffset = new(0x31E4EBC561780472);
+    internal static readonly LazySchema _SpawnTargetNameOffset = new(0x31E4EBC561780472);
 
     public string SpawnTargetName
     {
@@ -30,7 +30,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             Schema.SetString(_Handle, _SpawnTargetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x31E4EBC5CE35901A);
+    internal static readonly LazySchema _TargetOffset = new(0x31E4EBC5CE35901A);
 
     public ref CHandle<CBaseEntity> Target
     {
@@ -39,7 +39,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x31E4EBC58334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x31E4EBC58334208F);
 
     public ref bool Active
     {
@@ -48,7 +48,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalDirectionOffset = new(0x31E4EBC5EF8D5D0F);
+    internal static readonly LazySchema _GoalDirectionOffset = new(0x31E4EBC5EF8D5D0F);
 
     public ref PointOrientGoalDirectionType_t GoalDirection
     {
@@ -57,7 +57,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             return ref _Handle.AsRef<PointOrientGoalDirectionType_t>(_GoalDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstraintOffset = new(0x31E4EBC5A20016CE);
+    internal static readonly LazySchema _ConstraintOffset = new(0x31E4EBC5A20016CE);
 
     public ref PointOrientConstraint_t Constraint
     {
@@ -66,7 +66,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             return ref _Handle.AsRef<PointOrientConstraint_t>(_ConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTurnRateOffset = new(0x31E4EBC5860DD1C6);
+    internal static readonly LazySchema _MaxTurnRateOffset = new(0x31E4EBC5860DD1C6);
 
     public ref float MaxTurnRate
     {
@@ -75,7 +75,7 @@ internal partial class CPointOrientImpl : CBaseEntityImpl, CPointOrient
             return ref _Handle.AsRef<float>(_MaxTurnRateOffset.Value);
         }
     }
-    private static readonly LazySchema _LastGameTimeOffset = new(0x31E4EBC591D10404);
+    internal static readonly LazySchema _LastGameTimeOffset = new(0x31E4EBC591D10404);
     private GameTime_tImpl? _LastGameTimeInstance;
 
     public GameTime_t LastGameTime

@@ -17,7 +17,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
 {
     public CFootPinningItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootNameOffset = new(0xD2617F9C228316B2);
+    internal static readonly LazySchema _FootNameOffset = new(0xD2617F9C228316B2);
 
     public string FootName
     {
@@ -30,7 +30,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             Schema.SetCUtlString(_Handle, _FootNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetBoneNameOffset = new(0xD2617F9CAF85A2D5);
+    internal static readonly LazySchema _TargetBoneNameOffset = new(0xD2617F9CAF85A2D5);
 
     public string TargetBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             Schema.SetCUtlString(_Handle, _TargetBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IkChainNameOffset = new(0xD2617F9C50E152ED);
+    internal static readonly LazySchema _IkChainNameOffset = new(0xD2617F9C50E152ED);
 
     public string IkChainName
     {
@@ -56,7 +56,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagOffset = new(0xD2617F9C8419ADB3);
+    internal static readonly LazySchema _TagOffset = new(0xD2617F9C8419ADB3);
     private AnimTagIDImpl? _TagInstance;
 
     public AnimTagID Tag
@@ -68,7 +68,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             return instance;
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xD2617F9CE87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xD2617F9CE87A9639);
 
     public string ParamName
     {
@@ -81,7 +81,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0xD2617F9CBCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0xD2617F9CBCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -93,7 +93,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             return instance;
         }
     }
-    private static readonly LazySchema _MaxRotationLeftOffset = new(0xD2617F9CFA1CDF44);
+    internal static readonly LazySchema _MaxRotationLeftOffset = new(0xD2617F9CFA1CDF44);
 
     public ref float MaxRotationLeft
     {
@@ -102,7 +102,7 @@ internal partial class CFootPinningItemImpl : SchemaClass, CFootPinningItem
             return ref _Handle.AsRef<float>(_MaxRotationLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationRightOffset = new(0xD2617F9C8C95FA31);
+    internal static readonly LazySchema _MaxRotationRightOffset = new(0xD2617F9C8C95FA31);
 
     public ref float MaxRotationRight
     {

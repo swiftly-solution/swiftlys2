@@ -17,7 +17,7 @@ internal partial class CSpeedScaleUpdateNodeImpl : CUnaryUpdateNodeImpl, CSpeedS
 {
     public CSpeedScaleUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamIndexOffset = new(0xD43012BC61990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xD43012BC61990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex

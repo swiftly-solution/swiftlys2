@@ -17,7 +17,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
 {
     public CInfoOffscreenPanoramaTextureImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x584660AF3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x584660AF3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableMipGenOffset = new(0x584660AF87DE47EA);
+    internal static readonly LazySchema _EnableMipGenOffset = new(0x584660AF87DE47EA);
 
     public ref bool EnableMipGen
     {
@@ -35,7 +35,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<bool>(_EnableMipGenOffset.Value);
         }
     }
-    private static readonly LazySchema _ResolutionXOffset = new(0x584660AF6C22DC51);
+    internal static readonly LazySchema _ResolutionXOffset = new(0x584660AF6C22DC51);
 
     public ref int ResolutionX
     {
@@ -44,7 +44,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<int>(_ResolutionXOffset.Value);
         }
     }
-    private static readonly LazySchema _ResolutionYOffset = new(0x584660AF6B22DABE);
+    internal static readonly LazySchema _ResolutionYOffset = new(0x584660AF6B22DABE);
 
     public ref int ResolutionY
     {
@@ -53,7 +53,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<int>(_ResolutionYOffset.Value);
         }
     }
-    private static readonly LazySchema _PanelTypeOffset = new(0x584660AFE57D8536);
+    internal static readonly LazySchema _PanelTypeOffset = new(0x584660AFE57D8536);
 
     public string PanelType
     {
@@ -66,7 +66,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             Schema.SetString(_Handle, _PanelTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LayoutFileNameOffset = new(0x584660AF5D1172FB);
+    internal static readonly LazySchema _LayoutFileNameOffset = new(0x584660AF5D1172FB);
 
     public string LayoutFileName
     {
@@ -79,7 +79,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             Schema.SetString(_Handle, _LayoutFileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RenderAttrNameOffset = new(0x584660AFE624CDC1);
+    internal static readonly LazySchema _RenderAttrNameOffset = new(0x584660AFE624CDC1);
 
     public string RenderAttrName
     {
@@ -92,7 +92,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             Schema.SetString(_Handle, _RenderAttrNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetEntitiesOffset = new(0x584660AFA0100A93);
+    internal static readonly LazySchema _TargetEntitiesOffset = new(0x584660AFA0100A93);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> TargetEntities
     {
@@ -101,7 +101,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseModelEntity>>>(_TargetEntitiesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetChangeCountOffset = new(0x584660AF309CAEAB);
+    internal static readonly LazySchema _TargetChangeCountOffset = new(0x584660AF309CAEAB);
 
     public ref int TargetChangeCount
     {
@@ -110,7 +110,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<int>(_TargetChangeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _CSSClassesOffset = new(0x584660AFCB74D1DC);
+    internal static readonly LazySchema _CSSClassesOffset = new(0x584660AFCB74D1DC);
 
     public ref CUtlVector<SchemaUntypedField> CSSClasses
     {
@@ -119,7 +119,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_CSSClassesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetsNameOffset = new(0x584660AF82C9ED45);
+    internal static readonly LazySchema _TargetsNameOffset = new(0x584660AF82C9ED45);
 
     public string TargetsName
     {
@@ -132,7 +132,7 @@ internal partial class CInfoOffscreenPanoramaTextureImpl : CPointEntityImpl, CIn
             Schema.SetString(_Handle, _TargetsNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AdditionalTargetEntitiesOffset = new(0x584660AFD38E792A);
+    internal static readonly LazySchema _AdditionalTargetEntitiesOffset = new(0x584660AFD38E792A);
 
     public ref CUtlVector<CHandle<CBaseModelEntity>> AdditionalTargetEntities
     {

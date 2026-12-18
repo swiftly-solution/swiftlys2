@@ -17,7 +17,7 @@ internal partial class C_OmniLightImpl : C_BarnLightImpl, C_OmniLight
 {
     public C_OmniLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InnerAngleOffset = new(0xF6CFC362142C32F4);
+    internal static readonly LazySchema _InnerAngleOffset = new(0xF6CFC362142C32F4);
 
     public ref float InnerAngle
     {
@@ -26,7 +26,7 @@ internal partial class C_OmniLightImpl : C_BarnLightImpl, C_OmniLight
             return ref _Handle.AsRef<float>(_InnerAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterAngleOffset = new(0xF6CFC362ECB8B519);
+    internal static readonly LazySchema _OuterAngleOffset = new(0xF6CFC362ECB8B519);
 
     public ref float OuterAngle
     {
@@ -35,7 +35,7 @@ internal partial class C_OmniLightImpl : C_BarnLightImpl, C_OmniLight
             return ref _Handle.AsRef<float>(_OuterAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowLightOffset = new(0xF6CFC362D67BC720);
+    internal static readonly LazySchema _ShowLightOffset = new(0xF6CFC362D67BC720);
 
     public ref bool ShowLight
     {

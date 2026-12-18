@@ -17,7 +17,7 @@ internal partial class CNmScaleNode__CDefinitionImpl : CNmPassthroughNode__CDefi
 {
     public CNmScaleNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaskNodeIdxOffset = new(0x5902F6B1216FA578);
+    internal static readonly LazySchema _MaskNodeIdxOffset = new(0x5902F6B1216FA578);
 
     public ref short MaskNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmScaleNode__CDefinitionImpl : CNmPassthroughNode__CDefi
             return ref _Handle.AsRef<short>(_MaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableNodeIdxOffset = new(0x5902F6B10C9DD729);
+    internal static readonly LazySchema _EnableNodeIdxOffset = new(0x5902F6B10C9DD729);
 
     public ref short EnableNodeIdx
     {

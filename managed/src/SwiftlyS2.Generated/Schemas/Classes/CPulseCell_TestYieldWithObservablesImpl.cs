@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
 {
     public CPulseCell_TestYieldWithObservablesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WatchForFloatValueOffset = new(0x918E5C15B27DB1D2);
+    internal static readonly LazySchema _WatchForFloatValueOffset = new(0x918E5C15B27DB1D2);
 
     public ref float WatchForFloatValue
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
             return ref _Handle.AsRef<float>(_WatchForFloatValueOffset.Value);
         }
     }
-    private static readonly LazySchema _LiveFloatValueOffset = new(0x918E5C15AE6334B8);
+    internal static readonly LazySchema _LiveFloatValueOffset = new(0x918E5C15AE6334B8);
     private SchemaUntypedField? _LiveFloatValueInstance;
 
     public SchemaUntypedField LiveFloatValue
@@ -38,7 +38,7 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
             return instance;
         }
     }
-    private static readonly LazySchema _WatchForStringValueOffset = new(0x918E5C154ABCECCB);
+    internal static readonly LazySchema _WatchForStringValueOffset = new(0x918E5C154ABCECCB);
 
     public string WatchForStringValue
     {
@@ -51,7 +51,7 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
             Schema.SetCUtlString(_Handle, _WatchForStringValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LiveStringValueOffset = new(0x918E5C1560EA3A03);
+    internal static readonly LazySchema _LiveStringValueOffset = new(0x918E5C1560EA3A03);
     private SchemaUntypedField? _LiveStringValueInstance;
 
     public SchemaUntypedField LiveStringValue
@@ -63,7 +63,7 @@ internal partial class CPulseCell_TestYieldWithObservablesImpl : CPulseCell_Base
             return instance;
         }
     }
-    private static readonly LazySchema _WakeResumeOffset = new(0x918E5C1531F86DC2);
+    internal static readonly LazySchema _WakeResumeOffset = new(0x918E5C1531F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume

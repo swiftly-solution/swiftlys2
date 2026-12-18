@@ -17,7 +17,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
 {
     public CPulse_VariableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x598DEA5CCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x598DEA5CCAE8A266);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
@@ -29,7 +29,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return instance;
         }
     }
-    private static readonly LazySchema _DescriptionOffset = new(0x598DEA5C678744E9);
+    internal static readonly LazySchema _DescriptionOffset = new(0x598DEA5C678744E9);
 
     public string Description
     {
@@ -42,7 +42,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x598DEA5C8ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x598DEA5C8ED6D5CD);
     private SchemaUntypedField? _TypeInstance;
 
     public SchemaUntypedField Type
@@ -54,7 +54,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x598DEA5CC6E9593F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x598DEA5CC6E9593F);
     private SchemaUntypedField? _DefaultValueInstance;
 
     public SchemaUntypedField DefaultValue
@@ -66,7 +66,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return instance;
         }
     }
-    private static readonly LazySchema _KeysSourceOffset = new(0x598DEA5CE4356F4C);
+    internal static readonly LazySchema _KeysSourceOffset = new(0x598DEA5CE4356F4C);
 
     public ref PulseVariableKeysSource_t KeysSource
     {
@@ -75,7 +75,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return ref _Handle.AsRef<PulseVariableKeysSource_t>(_KeysSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPublicBlackboardVariableOffset = new(0x598DEA5C9CD44561);
+    internal static readonly LazySchema _IsPublicBlackboardVariableOffset = new(0x598DEA5C9CD44561);
 
     public ref bool IsPublicBlackboardVariable
     {
@@ -84,7 +84,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return ref _Handle.AsRef<bool>(_IsPublicBlackboardVariableOffset.Value);
         }
     }
-    private static readonly LazySchema _IsObservableOffset = new(0x598DEA5C60684D58);
+    internal static readonly LazySchema _IsObservableOffset = new(0x598DEA5C60684D58);
 
     public ref bool IsObservable
     {
@@ -93,7 +93,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return ref _Handle.AsRef<bool>(_IsObservableOffset.Value);
         }
     }
-    private static readonly LazySchema _EditorNodeIDOffset = new(0x598DEA5C8D964CBD);
+    internal static readonly LazySchema _EditorNodeIDOffset = new(0x598DEA5C8D964CBD);
     private PulseDocNodeID_tImpl? _EditorNodeIDInstance;
 
     public PulseDocNodeID_t EditorNodeID
@@ -105,7 +105,7 @@ internal partial class CPulse_VariableImpl : SchemaClass, CPulse_Variable
             return instance;
         }
     }
-    private static readonly LazySchema _MetadataOffset = new(0x598DEA5CCEFAFFC0);
+    internal static readonly LazySchema _MetadataOffset = new(0x598DEA5CCEFAFFC0);
     private SchemaUntypedField? _MetadataInstance;
 
     public SchemaUntypedField Metadata

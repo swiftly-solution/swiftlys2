@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_RigidBodyWeightListImpl : SchemaClass, CAni
 {
     public CAnimGraphDoc_RigidBodyWeightListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7B1257E14D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x7B1257E14D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_RigidBodyWeightListImpl : SchemaClass, CAni
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x7B1257E177B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x7B1257E177B2F91E);
 
     public ref CUtlVector<CRigidBodyWeight> Weights
     {

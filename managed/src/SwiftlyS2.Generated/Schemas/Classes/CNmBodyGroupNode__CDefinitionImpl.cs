@@ -17,7 +17,7 @@ internal partial class CNmBodyGroupNode__CDefinitionImpl : CNmPassthroughNode__C
 {
     public CNmBodyGroupNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledNodeIdxOffset = new(0xC3380A36F7CDF5E9);
+    internal static readonly LazySchema _EnabledNodeIdxOffset = new(0xC3380A36F7CDF5E9);
 
     public ref short EnabledNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmBodyGroupNode__CDefinitionImpl : CNmPassthroughNode__C
             return ref _Handle.AsRef<short>(_EnabledNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EventOffset = new(0xC3380A366A7D08BF);
+    internal static readonly LazySchema _EventOffset = new(0xC3380A366A7D08BF);
     private CNmBodyGroupEventImpl? _EventInstance;
 
     public CNmBodyGroupEvent Event

@@ -17,7 +17,7 @@ internal partial class CAnimationGraphVisualizerPieImpl : CAnimationGraphVisuali
 {
     public CAnimationGraphVisualizerPieImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WsCenterOffset = new(0x152844C290A3905E);
+    internal static readonly LazySchema _WsCenterOffset = new(0x152844C290A3905E);
 
     public ref Vector WsCenter
     {
@@ -26,7 +26,7 @@ internal partial class CAnimationGraphVisualizerPieImpl : CAnimationGraphVisuali
             return ref _Handle.AsRef<Vector>(_WsCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _WsStartOffset = new(0x152844C2EFF42149);
+    internal static readonly LazySchema _WsStartOffset = new(0x152844C2EFF42149);
 
     public ref Vector WsStart
     {
@@ -35,7 +35,7 @@ internal partial class CAnimationGraphVisualizerPieImpl : CAnimationGraphVisuali
             return ref _Handle.AsRef<Vector>(_WsStartOffset.Value);
         }
     }
-    private static readonly LazySchema _WsEndOffset = new(0x152844C280C1EC98);
+    internal static readonly LazySchema _WsEndOffset = new(0x152844C280C1EC98);
 
     public ref Vector WsEnd
     {
@@ -44,7 +44,7 @@ internal partial class CAnimationGraphVisualizerPieImpl : CAnimationGraphVisuali
             return ref _Handle.AsRef<Vector>(_WsEndOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x152844C2D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x152844C2D7D017D8);
 
     public ref Color Color
     {

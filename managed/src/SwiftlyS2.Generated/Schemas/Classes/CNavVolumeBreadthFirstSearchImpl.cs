@@ -17,7 +17,7 @@ internal partial class CNavVolumeBreadthFirstSearchImpl : CNavVolumeCalculatedVe
 {
     public CNavVolumeBreadthFirstSearchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartPosOffset = new(0x7C16FC090FE14C1B);
+    internal static readonly LazySchema _StartPosOffset = new(0x7C16FC090FE14C1B);
 
     public ref Vector StartPos
     {
@@ -26,7 +26,7 @@ internal partial class CNavVolumeBreadthFirstSearchImpl : CNavVolumeCalculatedVe
             return ref _Handle.AsRef<Vector>(_StartPosOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchDistOffset = new(0x7C16FC098227285F);
+    internal static readonly LazySchema _SearchDistOffset = new(0x7C16FC098227285F);
 
     public ref float SearchDist
     {

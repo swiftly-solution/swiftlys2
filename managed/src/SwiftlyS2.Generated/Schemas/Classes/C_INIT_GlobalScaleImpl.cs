@@ -17,7 +17,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
 {
     public C_INIT_GlobalScaleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScaleOffset = new(0xE0588671B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xE0588671B731A42F);
 
     public ref float Scale
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointNumberOffset = new(0xE05886719A649261);
+    internal static readonly LazySchema _ScaleControlPointNumberOffset = new(0xE05886719A649261);
 
     public ref int ScaleControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<int>(_ScaleControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xE05886713F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xE05886713F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleRadiusOffset = new(0xE0588671714DF6EF);
+    internal static readonly LazySchema _ScaleRadiusOffset = new(0xE0588671714DF6EF);
 
     public ref bool ScaleRadius
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<bool>(_ScaleRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ScalePositionOffset = new(0xE05886713AD08CD6);
+    internal static readonly LazySchema _ScalePositionOffset = new(0xE05886713AD08CD6);
 
     public ref bool ScalePosition
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_GlobalScaleImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<bool>(_ScalePositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleVelocityOffset = new(0xE058867117A59666);
+    internal static readonly LazySchema _ScaleVelocityOffset = new(0xE058867117A59666);
 
     public ref bool ScaleVelocity
     {

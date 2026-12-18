@@ -17,7 +17,7 @@ internal partial class CCSPlaceImpl : CServerOnlyModelEntityImpl, CCSPlace
 {
     public CCSPlaceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x7AF35BE34D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x7AF35BE34D8F5786);
 
     public string Name
     {

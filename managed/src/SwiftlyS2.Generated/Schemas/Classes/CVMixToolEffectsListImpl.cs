@@ -17,7 +17,7 @@ internal partial class CVMixToolEffectsListImpl : SchemaClass, CVMixToolEffectsL
 {
     public CVMixToolEffectsListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsAutomaticDSPOffset = new(0xE053AACE97360A4B);
+    internal static readonly LazySchema _IsAutomaticDSPOffset = new(0xE053AACE97360A4B);
 
     public ref bool IsAutomaticDSP
     {
@@ -26,7 +26,7 @@ internal partial class CVMixToolEffectsListImpl : SchemaClass, CVMixToolEffectsL
             return ref _Handle.AsRef<bool>(_IsAutomaticDSPOffset.Value);
         }
     }
-    private static readonly LazySchema _ListOffset = new(0xE053AACECAD81C21);
+    internal static readonly LazySchema _ListOffset = new(0xE053AACECAD81C21);
 
     public ref CUtlVector<SchemaUntypedField> List
     {

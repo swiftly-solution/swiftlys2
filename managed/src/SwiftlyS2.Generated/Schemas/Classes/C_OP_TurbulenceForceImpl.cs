@@ -17,7 +17,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
 {
     public C_OP_TurbulenceForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NoiseCoordScale0Offset = new(0xCAE57FA75C19EC96);
+    internal static readonly LazySchema _NoiseCoordScale0Offset = new(0xCAE57FA75C19EC96);
 
     public ref float NoiseCoordScale0
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<float>(_NoiseCoordScale0Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseCoordScale1Offset = new(0xCAE57FA75D19EE29);
+    internal static readonly LazySchema _NoiseCoordScale1Offset = new(0xCAE57FA75D19EE29);
 
     public ref float NoiseCoordScale1
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<float>(_NoiseCoordScale1Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseCoordScale2Offset = new(0xCAE57FA75A19E970);
+    internal static readonly LazySchema _NoiseCoordScale2Offset = new(0xCAE57FA75A19E970);
 
     public ref float NoiseCoordScale2
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<float>(_NoiseCoordScale2Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseCoordScale3Offset = new(0xCAE57FA75B19EB03);
+    internal static readonly LazySchema _NoiseCoordScale3Offset = new(0xCAE57FA75B19EB03);
 
     public ref float NoiseCoordScale3
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<float>(_NoiseCoordScale3Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAmount0Offset = new(0xCAE57FA767BF95F7);
+    internal static readonly LazySchema _NoiseAmount0Offset = new(0xCAE57FA767BF95F7);
 
     public ref Vector NoiseAmount0
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<Vector>(_NoiseAmount0Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAmount1Offset = new(0xCAE57FA766BF9464);
+    internal static readonly LazySchema _NoiseAmount1Offset = new(0xCAE57FA766BF9464);
 
     public ref Vector NoiseAmount1
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<Vector>(_NoiseAmount1Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAmount2Offset = new(0xCAE57FA769BF991D);
+    internal static readonly LazySchema _NoiseAmount2Offset = new(0xCAE57FA769BF991D);
 
     public ref Vector NoiseAmount2
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_TurbulenceForceImpl : CParticleFunctionForceImpl, C_
             return ref _Handle.AsRef<Vector>(_NoiseAmount2Offset.Value);
         }
     }
-    private static readonly LazySchema _NoiseAmount3Offset = new(0xCAE57FA768BF978A);
+    internal static readonly LazySchema _NoiseAmount3Offset = new(0xCAE57FA768BF978A);
 
     public ref Vector NoiseAmount3
     {

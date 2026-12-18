@@ -17,7 +17,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
 {
     public C_InfernoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NfxFireDamageEffectOffset = new(0x41A8368E284578CF);
+    internal static readonly LazySchema _NfxFireDamageEffectOffset = new(0x41A8368E284578CF);
     private ParticleIndex_tImpl? _NfxFireDamageEffectInstance;
 
     public ParticleIndex_t NfxFireDamageEffect
@@ -29,7 +29,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return instance;
         }
     }
-    private static readonly LazySchema _InfernoPointsSnapshotOffset = new(0x41A8368ECD943D19);
+    internal static readonly LazySchema _InfernoPointsSnapshotOffset = new(0x41A8368ECD943D19);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> InfernoPointsSnapshot
     {
@@ -38,7 +38,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_InfernoPointsSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _InfernoFillerPointsSnapshotOffset = new(0x41A8368EED184F07);
+    internal static readonly LazySchema _InfernoFillerPointsSnapshotOffset = new(0x41A8368EED184F07);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> InfernoFillerPointsSnapshot
     {
@@ -47,7 +47,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_InfernoFillerPointsSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _InfernoOutlinePointsSnapshotOffset = new(0x41A8368EA5106807);
+    internal static readonly LazySchema _InfernoOutlinePointsSnapshotOffset = new(0x41A8368EA5106807);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> InfernoOutlinePointsSnapshot
     {
@@ -56,7 +56,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_InfernoOutlinePointsSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _InfernoClimbingOutlinePointsSnapshotOffset = new(0x41A8368EB2BF6496);
+    internal static readonly LazySchema _InfernoClimbingOutlinePointsSnapshotOffset = new(0x41A8368EB2BF6496);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> InfernoClimbingOutlinePointsSnapshot
     {
@@ -65,7 +65,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_InfernoClimbingOutlinePointsSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _InfernoDecalsSnapshotOffset = new(0x41A8368EAF46582C);
+    internal static readonly LazySchema _InfernoDecalsSnapshotOffset = new(0x41A8368EAF46582C);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> InfernoDecalsSnapshot
     {
@@ -74,55 +74,55 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_InfernoDecalsSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _FirePositionsOffset = new(0x41A8368E1E992007);
+    internal static readonly LazySchema _FirePositionsOffset = new(0x41A8368E1E992007);
     private SchemaFixedArray<Vector>? _FirePositionsInstance;
 
     public ISchemaFixedArray<Vector> FirePositions
     {
         get
         {
-            var instance = _FirePositionsInstance ??= new SchemaFixedArray<Vector>(0, 0x41A8368E1E992007, 64, 12, 4);
+            var instance = _FirePositionsInstance ??= new SchemaFixedArray<Vector>(0, 64, 12, 4);
             instance.DangerousSetHandle(_Handle + _FirePositionsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FireParentPositionsOffset = new(0x41A8368EA58B35D7);
+    internal static readonly LazySchema _FireParentPositionsOffset = new(0x41A8368EA58B35D7);
     private SchemaFixedArray<Vector>? _FireParentPositionsInstance;
 
     public ISchemaFixedArray<Vector> FireParentPositions
     {
         get
         {
-            var instance = _FireParentPositionsInstance ??= new SchemaFixedArray<Vector>(0, 0x41A8368EA58B35D7, 64, 12, 4);
+            var instance = _FireParentPositionsInstance ??= new SchemaFixedArray<Vector>(0, 64, 12, 4);
             instance.DangerousSetHandle(_Handle + _FireParentPositionsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FireIsBurningOffset = new(0x41A8368EE5CD906C);
+    internal static readonly LazySchema _FireIsBurningOffset = new(0x41A8368EE5CD906C);
     private SchemaFixedArray<bool>? _FireIsBurningInstance;
 
     public ISchemaFixedArray<bool> FireIsBurning
     {
         get
         {
-            var instance = _FireIsBurningInstance ??= new SchemaFixedArray<bool>(0, 0x41A8368EE5CD906C, 64, 1, 1);
+            var instance = _FireIsBurningInstance ??= new SchemaFixedArray<bool>(0, 64, 1, 1);
             instance.DangerousSetHandle(_Handle + _FireIsBurningOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BurnNormalOffset = new(0x41A8368E382663DB);
+    internal static readonly LazySchema _BurnNormalOffset = new(0x41A8368E382663DB);
     private SchemaFixedArray<Vector>? _BurnNormalInstance;
 
     public ISchemaFixedArray<Vector> BurnNormal
     {
         get
         {
-            var instance = _BurnNormalInstance ??= new SchemaFixedArray<Vector>(0, 0x41A8368E382663DB, 64, 12, 4);
+            var instance = _BurnNormalInstance ??= new SchemaFixedArray<Vector>(0, 64, 12, 4);
             instance.DangerousSetHandle(_Handle + _BurnNormalOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FireCountOffset = new(0x41A8368E820942A0);
+    internal static readonly LazySchema _FireCountOffset = new(0x41A8368E820942A0);
 
     public ref int FireCount
     {
@@ -131,7 +131,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_FireCountOffset.Value);
         }
     }
-    private static readonly LazySchema _InfernoTypeOffset = new(0x41A8368E03C628B8);
+    internal static readonly LazySchema _InfernoTypeOffset = new(0x41A8368E03C628B8);
 
     public ref int InfernoType
     {
@@ -140,7 +140,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_InfernoTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FireLifetimeOffset = new(0x41A8368EB2E34E7E);
+    internal static readonly LazySchema _FireLifetimeOffset = new(0x41A8368EB2E34E7E);
 
     public ref float FireLifetime
     {
@@ -149,7 +149,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<float>(_FireLifetimeOffset.Value);
         }
     }
-    private static readonly LazySchema _InPostEffectTimeOffset = new(0x41A8368E63E4F6B8);
+    internal static readonly LazySchema _InPostEffectTimeOffset = new(0x41A8368E63E4F6B8);
 
     public ref bool InPostEffectTime
     {
@@ -158,7 +158,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<bool>(_InPostEffectTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _LastFireCountOffset = new(0x41A8368E8E9ECC2C);
+    internal static readonly LazySchema _LastFireCountOffset = new(0x41A8368E8E9ECC2C);
 
     public ref int LastFireCount
     {
@@ -167,7 +167,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_LastFireCountOffset.Value);
         }
     }
-    private static readonly LazySchema _FireEffectTickBeginOffset = new(0x41A8368E89EB57F2);
+    internal static readonly LazySchema _FireEffectTickBeginOffset = new(0x41A8368E89EB57F2);
 
     public ref int FireEffectTickBegin
     {
@@ -176,7 +176,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_FireEffectTickBeginOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawableCountOffset = new(0x41A8368EF350D436);
+    internal static readonly LazySchema _DrawableCountOffset = new(0x41A8368EF350D436);
 
     public ref int DrawableCount
     {
@@ -185,7 +185,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_DrawableCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BlosCheckOffset = new(0x41A8368E8C9826BF);
+    internal static readonly LazySchema _BlosCheckOffset = new(0x41A8368E8C9826BF);
 
     public ref bool BlosCheck
     {
@@ -194,7 +194,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<bool>(_BlosCheckOffset.Value);
         }
     }
-    private static readonly LazySchema _NlosperiodOffset = new(0x41A8368EF38A0968);
+    internal static readonly LazySchema _NlosperiodOffset = new(0x41A8368EF38A0968);
 
     public ref int Nlosperiod
     {
@@ -203,7 +203,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<int>(_NlosperiodOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFireHalfWidthOffset = new(0x41A8368E01F43D58);
+    internal static readonly LazySchema _MaxFireHalfWidthOffset = new(0x41A8368E01F43D58);
 
     public ref float MaxFireHalfWidth
     {
@@ -212,7 +212,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<float>(_MaxFireHalfWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFireHeightOffset = new(0x41A8368EAFB007FA);
+    internal static readonly LazySchema _MaxFireHeightOffset = new(0x41A8368EAFB007FA);
 
     public ref float MaxFireHeight
     {
@@ -221,7 +221,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<float>(_MaxFireHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _MinBoundsOffset = new(0x41A8368ED24E6A12);
+    internal static readonly LazySchema _MinBoundsOffset = new(0x41A8368ED24E6A12);
 
     public ref Vector MinBounds
     {
@@ -230,7 +230,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0x41A8368E352312BC);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0x41A8368E352312BC);
 
     public ref Vector MaxBounds
     {
@@ -239,7 +239,7 @@ internal partial class C_InfernoImpl : C_BaseModelEntityImpl, C_Inferno
             return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _LastGrassBurnThinkOffset = new(0x41A8368E183BBF7E);
+    internal static readonly LazySchema _LastGrassBurnThinkOffset = new(0x41A8368E183BBF7E);
 
     public ref float LastGrassBurnThink
     {

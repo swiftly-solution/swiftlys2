@@ -17,7 +17,7 @@ internal partial class CNmFloatCurveEventImpl : CNmEventImpl, CNmFloatCurveEvent
 {
     public CNmFloatCurveEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x79BEBEA95066900);
+    internal static readonly LazySchema _IDOffset = new(0x79BEBEA95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatCurveEventImpl : CNmEventImpl, CNmFloatCurveEvent
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0x79BEBEABFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0x79BEBEABFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve

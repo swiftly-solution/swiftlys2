@@ -17,7 +17,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
 {
     public CTestPulseIOImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnVariantVoidOffset = new(0x3CAD66134B0C5D73);
+    internal static readonly LazySchema _OnVariantVoidOffset = new(0x3CAD66134B0C5D73);
 
     public ref CEntityIOOutput OnVariantVoid
     {
@@ -26,7 +26,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return ref _Handle.AsRef<CEntityIOOutput>(_OnVariantVoidOffset.Value);
         }
     }
-    private static readonly LazySchema _OnVariantBoolOffset = new(0x3CAD66138350E481);
+    internal static readonly LazySchema _OnVariantBoolOffset = new(0x3CAD66138350E481);
     private SchemaUntypedField? _OnVariantBoolInstance;
 
     public SchemaUntypedField OnVariantBool
@@ -38,7 +38,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnVariantIntOffset = new(0x3CAD66131C6BA682);
+    internal static readonly LazySchema _OnVariantIntOffset = new(0x3CAD66131C6BA682);
     private SchemaUntypedField? _OnVariantIntInstance;
 
     public SchemaUntypedField OnVariantInt
@@ -50,7 +50,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnVariantFloatOffset = new(0x3CAD661378E46379);
+    internal static readonly LazySchema _OnVariantFloatOffset = new(0x3CAD661378E46379);
     private SchemaUntypedField? _OnVariantFloatInstance;
 
     public SchemaUntypedField OnVariantFloat
@@ -62,7 +62,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnVariantStringOffset = new(0x3CAD6613DE2E3E5C);
+    internal static readonly LazySchema _OnVariantStringOffset = new(0x3CAD6613DE2E3E5C);
     private SchemaUntypedField? _OnVariantStringInstance;
 
     public SchemaUntypedField OnVariantString
@@ -74,7 +74,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnVariantColorOffset = new(0x3CAD66139A1362C4);
+    internal static readonly LazySchema _OnVariantColorOffset = new(0x3CAD66139A1362C4);
     private SchemaUntypedField? _OnVariantColorInstance;
 
     public SchemaUntypedField OnVariantColor
@@ -86,7 +86,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnVariantVectorOffset = new(0x3CAD6613A6D8BE1E);
+    internal static readonly LazySchema _OnVariantVectorOffset = new(0x3CAD6613A6D8BE1E);
     private SchemaUntypedField? _OnVariantVectorInstance;
 
     public SchemaUntypedField OnVariantVector
@@ -98,7 +98,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _AllowEmptyInputsOffset = new(0x3CAD661342A93BD2);
+    internal static readonly LazySchema _AllowEmptyInputsOffset = new(0x3CAD661342A93BD2);
 
     public ref bool AllowEmptyInputs
     {
@@ -107,7 +107,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return ref _Handle.AsRef<bool>(_AllowEmptyInputsOffset.Value);
         }
     }
-    private static readonly LazySchema _TestComponentOffset = new(0x3CAD6613AF129060);
+    internal static readonly LazySchema _TestComponentOffset = new(0x3CAD6613AF129060);
     private CTestPulseIOComponent_DerivedImpl? _TestComponentInstance;
 
     public CTestPulseIOComponent_Derived TestComponent
@@ -119,7 +119,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestVoidOffset = new(0x3CAD6613B078D95B);
+    internal static readonly LazySchema _OnInternalTestVoidOffset = new(0x3CAD6613B078D95B);
 
     public ref CEntityIOOutput OnInternalTestVoid
     {
@@ -128,7 +128,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return ref _Handle.AsRef<CEntityIOOutput>(_OnInternalTestVoidOffset.Value);
         }
     }
-    private static readonly LazySchema _OnInternalTestBoolOffset = new(0x3CAD66133681FCB9);
+    internal static readonly LazySchema _OnInternalTestBoolOffset = new(0x3CAD66133681FCB9);
     private SchemaUntypedField? _OnInternalTestBoolInstance;
 
     public SchemaUntypedField OnInternalTestBool
@@ -140,7 +140,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestIntOffset = new(0x3CAD66131F6C7CBA);
+    internal static readonly LazySchema _OnInternalTestIntOffset = new(0x3CAD66131F6C7CBA);
     private SchemaUntypedField? _OnInternalTestIntInstance;
 
     public SchemaUntypedField OnInternalTestInt
@@ -152,7 +152,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestFloatOffset = new(0x3CAD66131D74C971);
+    internal static readonly LazySchema _OnInternalTestFloatOffset = new(0x3CAD66131D74C971);
     private SchemaUntypedField? _OnInternalTestFloatInstance;
 
     public SchemaUntypedField OnInternalTestFloat
@@ -164,7 +164,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestStringOffset = new(0x3CAD6613E4A7C6C4);
+    internal static readonly LazySchema _OnInternalTestStringOffset = new(0x3CAD6613E4A7C6C4);
     private SchemaUntypedField? _OnInternalTestStringInstance;
 
     public SchemaUntypedField OnInternalTestString
@@ -176,7 +176,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestColorOffset = new(0x3CAD66131C9FEEAC);
+    internal static readonly LazySchema _OnInternalTestColorOffset = new(0x3CAD66131C9FEEAC);
     private SchemaUntypedField? _OnInternalTestColorInstance;
 
     public SchemaUntypedField OnInternalTestColor
@@ -188,7 +188,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestVectorOffset = new(0x3CAD66139609BE76);
+    internal static readonly LazySchema _OnInternalTestVectorOffset = new(0x3CAD66139609BE76);
     private SchemaUntypedField? _OnInternalTestVectorInstance;
 
     public SchemaUntypedField OnInternalTestVector
@@ -200,7 +200,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestEntityNameOffset = new(0x3CAD66135389CD5D);
+    internal static readonly LazySchema _OnInternalTestEntityNameOffset = new(0x3CAD66135389CD5D);
     private SchemaUntypedField? _OnInternalTestEntityNameInstance;
 
     public SchemaUntypedField OnInternalTestEntityName
@@ -212,7 +212,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestEntityHandleOffset = new(0x3CAD6613FCA25D88);
+    internal static readonly LazySchema _OnInternalTestEntityHandleOffset = new(0x3CAD6613FCA25D88);
     private SchemaUntypedField? _OnInternalTestEntityHandleInstance;
 
     public SchemaUntypedField OnInternalTestEntityHandle
@@ -224,7 +224,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestSchemaEnumOffset = new(0x3CAD66132FD6717B);
+    internal static readonly LazySchema _OnInternalTestSchemaEnumOffset = new(0x3CAD66132FD6717B);
     private SchemaUntypedField? _OnInternalTestSchemaEnumInstance;
 
     public SchemaUntypedField OnInternalTestSchemaEnum
@@ -236,7 +236,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestFloatStringOffset = new(0x3CAD661327D7846C);
+    internal static readonly LazySchema _OnInternalTestFloatStringOffset = new(0x3CAD661327D7846C);
     private SchemaUntypedField? _OnInternalTestFloatStringInstance;
 
     public SchemaUntypedField OnInternalTestFloatString
@@ -248,7 +248,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestEntityNameStringOffset = new(0x3CAD6613B4A64210);
+    internal static readonly LazySchema _OnInternalTestEntityNameStringOffset = new(0x3CAD6613B4A64210);
     private SchemaUntypedField? _OnInternalTestEntityNameStringInstance;
 
     public SchemaUntypedField OnInternalTestEntityNameString
@@ -260,7 +260,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestEntityHandleIntOffset = new(0x3CAD6613AC4F8F89);
+    internal static readonly LazySchema _OnInternalTestEntityHandleIntOffset = new(0x3CAD6613AC4F8F89);
     private SchemaUntypedField? _OnInternalTestEntityHandleIntInstance;
 
     public SchemaUntypedField OnInternalTestEntityHandleInt
@@ -272,7 +272,7 @@ internal partial class CTestPulseIOImpl : CLogicalEntityImpl, CTestPulseIO
             return instance;
         }
     }
-    private static readonly LazySchema _OnInternalTestStringStringStringOffset = new(0x3CAD66132576EBF8);
+    internal static readonly LazySchema _OnInternalTestStringStringStringOffset = new(0x3CAD66132576EBF8);
     private SchemaUntypedField? _OnInternalTestStringStringStringInstance;
 
     public SchemaUntypedField OnInternalTestStringStringString

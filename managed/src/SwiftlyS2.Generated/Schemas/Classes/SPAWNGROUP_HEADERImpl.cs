@@ -17,7 +17,7 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
 {
     public SPAWNGROUP_HEADERImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNameOffset = new(0x2E01B7B958F7B716);
+    internal static readonly LazySchema _GroupNameOffset = new(0x2E01B7B958F7B716);
 
     public string GroupName
     {
@@ -30,7 +30,7 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityLumpNameOffset = new(0x2E01B7B9DE736A98);
+    internal static readonly LazySchema _EntityLumpNameOffset = new(0x2E01B7B9DE736A98);
 
     public string EntityLumpName
     {
@@ -43,7 +43,7 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
             Schema.SetCUtlString(_Handle, _EntityLumpNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WorldOffsetOffset = new(0x2E01B7B983450700);
+    internal static readonly LazySchema _WorldOffsetOffset = new(0x2E01B7B983450700);
 
     public ref matrix3x4_t WorldOffset
     {
@@ -52,7 +52,7 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
             return ref _Handle.AsRef<matrix3x4_t>(_WorldOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ClientSpawnGroupOffset = new(0x2E01B7B9E83030E4);
+    internal static readonly LazySchema _ClientSpawnGroupOffset = new(0x2E01B7B9E83030E4);
 
     public ref bool ClientSpawnGroup
     {
@@ -61,7 +61,7 @@ internal partial class SPAWNGROUP_HEADERImpl : SchemaClass, SPAWNGROUP_HEADER
             return ref _Handle.AsRef<bool>(_ClientSpawnGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _SuppressAllEntitiesOffset = new(0x2E01B7B93755331A);
+    internal static readonly LazySchema _SuppressAllEntitiesOffset = new(0x2E01B7B93755331A);
 
     public ref bool SuppressAllEntities
     {

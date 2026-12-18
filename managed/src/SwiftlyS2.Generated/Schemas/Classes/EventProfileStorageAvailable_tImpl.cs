@@ -17,7 +17,7 @@ internal partial class EventProfileStorageAvailable_tImpl : SchemaClass, EventPr
 {
     public EventProfileStorageAvailable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SplitScreenSlotOffset = new(0x871602F7DB96ED47);
+    internal static readonly LazySchema _SplitScreenSlotOffset = new(0x871602F7DB96ED47);
 
     public ref uint SplitScreenSlot
     {

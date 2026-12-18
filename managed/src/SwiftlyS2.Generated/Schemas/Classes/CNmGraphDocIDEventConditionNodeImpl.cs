@@ -17,7 +17,7 @@ internal partial class CNmGraphDocIDEventConditionNodeImpl : CNmGraphDocFlowNode
 {
     public CNmGraphDocIDEventConditionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OperatorOffset = new(0xE48D19118ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0xE48D19118ABE049D);
 
     public ref NmEventConditionOperator_t Operator
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocIDEventConditionNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<NmEventConditionOperator_t>(_OperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _SearchRuleOffset = new(0xE48D19112ADF3C6F);
+    internal static readonly LazySchema _SearchRuleOffset = new(0xE48D19112ADF3C6F);
 
     public ref CNmGraphDocIDEventConditionNode__SearchRule_t SearchRule
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocIDEventConditionNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<CNmGraphDocIDEventConditionNode__SearchRule_t>(_SearchRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitSearchToSourceStateOffset = new(0xE48D191115D4BD01);
+    internal static readonly LazySchema _LimitSearchToSourceStateOffset = new(0xE48D191115D4BD01);
 
     public ref bool LimitSearchToSourceState
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocIDEventConditionNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<bool>(_LimitSearchToSourceStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0xE48D191140B77877);
+    internal static readonly LazySchema _IgnoreInactiveBranchEventsOffset = new(0xE48D191140B77877);
 
     public ref bool IgnoreInactiveBranchEvents
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocIDEventConditionNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<bool>(_IgnoreInactiveBranchEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _EventIDsOffset = new(0xE48D1911E7543F93);
+    internal static readonly LazySchema _EventIDsOffset = new(0xE48D1911E7543F93);
 
     public ref CUtlVector<CGlobalSymbol> EventIDs
     {

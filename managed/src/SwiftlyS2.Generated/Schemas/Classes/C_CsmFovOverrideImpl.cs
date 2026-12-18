@@ -17,7 +17,7 @@ internal partial class C_CsmFovOverrideImpl : C_BaseEntityImpl, C_CsmFovOverride
 {
     public C_CsmFovOverrideImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CameraNameOffset = new(0x3E65115B6461442D);
+    internal static readonly LazySchema _CameraNameOffset = new(0x3E65115B6461442D);
 
     public string CameraName
     {
@@ -30,7 +30,7 @@ internal partial class C_CsmFovOverrideImpl : C_BaseEntityImpl, C_CsmFovOverride
             Schema.SetCUtlString(_Handle, _CameraNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CsmFovOverrideValueOffset = new(0x3E65115BE5932D70);
+    internal static readonly LazySchema _CsmFovOverrideValueOffset = new(0x3E65115BE5932D70);
 
     public ref float CsmFovOverrideValue
     {

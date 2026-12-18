@@ -17,7 +17,7 @@ internal partial class CNmSyncTrack__EventMarker_tImpl : SchemaClass, CNmSyncTra
 {
     public CNmSyncTrack__EventMarker_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x1BCC69006330E7EE);
+    internal static readonly LazySchema _StartTimeOffset = new(0x1BCC69006330E7EE);
     private NmPercent_tImpl? _StartTimeInstance;
 
     public NmPercent_t StartTime
@@ -29,7 +29,7 @@ internal partial class CNmSyncTrack__EventMarker_tImpl : SchemaClass, CNmSyncTra
             return instance;
         }
     }
-    private static readonly LazySchema _IDOffset = new(0x1BCC690095066900);
+    internal static readonly LazySchema _IDOffset = new(0x1BCC690095066900);
 
     public ref CGlobalSymbol ID
     {

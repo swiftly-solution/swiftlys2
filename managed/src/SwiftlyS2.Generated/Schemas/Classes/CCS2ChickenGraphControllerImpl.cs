@@ -17,7 +17,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
 {
     public CCS2ChickenGraphControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActionOffset = new(0xC887F1577918619F);
+    internal static readonly LazySchema _ActionOffset = new(0xC887F1577918619F);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Action
     {
@@ -26,7 +26,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ActionOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionResetOffset = new(0xC887F157580F422E);
+    internal static readonly LazySchema _ActionResetOffset = new(0xC887F157580F422E);
     private SchemaUntypedField? _ActionResetInstance;
 
     public SchemaUntypedField ActionReset
@@ -38,7 +38,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return instance;
         }
     }
-    private static readonly LazySchema _ActionVariationOffset = new(0xC887F15766ADE45C);
+    internal static readonly LazySchema _ActionVariationOffset = new(0xC887F15766ADE45C);
 
     public ref CAnimGraph2ParamOptionalRefFloat ActionVariation
     {
@@ -47,7 +47,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_ActionVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _InWaterOffset = new(0xC887F157E47F9BA9);
+    internal static readonly LazySchema _InWaterOffset = new(0xC887F157E47F9BA9);
 
     public ref CAnimGraph2ParamOptionalRefBool InWater
     {
@@ -56,7 +56,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_InWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0xC887F15790FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0xC887F15790FD5BB2);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol Mode
     {
@@ -65,7 +65,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeStageOffset = new(0xC887F1570C64458B);
+    internal static readonly LazySchema _LifeStageOffset = new(0xC887F1570C64458B);
 
     public ref CAnimGraph2ParamOptionalRefCGlobalSymbol LifeStage
     {
@@ -74,7 +74,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefCGlobalSymbol>(_LifeStageOffset.Value);
         }
     }
-    private static readonly LazySchema _IdlePhaseOffset = new(0xC887F157DC9A63DE);
+    internal static readonly LazySchema _IdlePhaseOffset = new(0xC887F157DC9A63DE);
 
     public ref CAnimGraph2ParamOptionalRefFloat IdlePhase
     {
@@ -83,7 +83,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_IdlePhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnAngleOffset = new(0xC887F157A2008A79);
+    internal static readonly LazySchema _TurnAngleOffset = new(0xC887F157A2008A79);
 
     public ref CAnimGraph2ParamOptionalRefFloat TurnAngle
     {
@@ -92,7 +92,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_TurnAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _HasLookatTargetOffset = new(0xC887F157636503F8);
+    internal static readonly LazySchema _HasLookatTargetOffset = new(0xC887F157636503F8);
 
     public ref CAnimGraph2ParamOptionalRefBool HasLookatTarget
     {
@@ -101,7 +101,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_HasLookatTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _LookatTargetOffset = new(0xC887F157BD59D4D6);
+    internal static readonly LazySchema _LookatTargetOffset = new(0xC887F157BD59D4D6);
     private SchemaUntypedField? _LookatTargetInstance;
 
     public SchemaUntypedField LookatTarget
@@ -113,7 +113,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return instance;
         }
     }
-    private static readonly LazySchema _FlinchOffset = new(0xC887F157E8E04CA7);
+    internal static readonly LazySchema _FlinchOffset = new(0xC887F157E8E04CA7);
 
     public ref CAnimGraph2ParamOptionalRefBool Flinch
     {
@@ -122,7 +122,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefBool>(_FlinchOffset.Value);
         }
     }
-    private static readonly LazySchema _FlinchVariationOffset = new(0xC887F1577DB92C14);
+    internal static readonly LazySchema _FlinchVariationOffset = new(0xC887F1577DB92C14);
 
     public ref CAnimGraph2ParamOptionalRefFloat FlinchVariation
     {
@@ -131,7 +131,7 @@ internal partial class CCS2ChickenGraphControllerImpl : CAnimGraphControllerBase
             return ref _Handle.AsRef<CAnimGraph2ParamOptionalRefFloat>(_FlinchVariationOffset.Value);
         }
     }
-    private static readonly LazySchema _HasActionCompletedEventOffset = new(0xC887F157CD4A37EA);
+    internal static readonly LazySchema _HasActionCompletedEventOffset = new(0xC887F157CD4A37EA);
 
     public ref bool HasActionCompletedEvent
     {

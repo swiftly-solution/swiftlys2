@@ -17,7 +17,7 @@ internal partial class C_OP_ScreenSpaceDistanceToEdgeImpl : CParticleFunctionOpe
 {
     public C_OP_ScreenSpaceDistanceToEdgeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x5525036EE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5525036EE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_ScreenSpaceDistanceToEdgeImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistFromEdgeOffset = new(0x5525036E3E73EC16);
+    internal static readonly LazySchema _MaxDistFromEdgeOffset = new(0x5525036E3E73EC16);
     private CPerParticleFloatInputImpl? _MaxDistFromEdgeInstance;
 
     public CPerParticleFloatInput MaxDistFromEdge
@@ -41,7 +41,7 @@ internal partial class C_OP_ScreenSpaceDistanceToEdgeImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRemapOffset = new(0x5525036E1239396F);
+    internal static readonly LazySchema _OutputRemapOffset = new(0x5525036E1239396F);
     private CParticleRemapFloatInputImpl? _OutputRemapInstance;
 
     public CParticleRemapFloatInput OutputRemap
@@ -53,7 +53,7 @@ internal partial class C_OP_ScreenSpaceDistanceToEdgeImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x5525036EFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x5525036EFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {

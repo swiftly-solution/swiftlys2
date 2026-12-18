@@ -17,7 +17,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
 {
     public CEnvWindSharedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x4E8F86FE67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x4E8F86FE67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -29,7 +29,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return instance;
         }
     }
-    private static readonly LazySchema _WindSeedOffset = new(0x4E8F86FE2F7E304B);
+    internal static readonly LazySchema _WindSeedOffset = new(0x4E8F86FE2F7E304B);
 
     public ref uint WindSeed
     {
@@ -38,7 +38,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<uint>(_WindSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MinWindOffset = new(0x4E8F86FE19B7F0B6);
+    internal static readonly LazySchema _MinWindOffset = new(0x4E8F86FE19B7F0B6);
 
     public ref ushort MinWind
     {
@@ -47,7 +47,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_MinWindOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxWindOffset = new(0x4E8F86FE427465A0);
+    internal static readonly LazySchema _MaxWindOffset = new(0x4E8F86FE427465A0);
 
     public ref ushort MaxWind
     {
@@ -56,7 +56,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_MaxWindOffset.Value);
         }
     }
-    private static readonly LazySchema _WindRadiusOffset = new(0x4E8F86FED57577F5);
+    internal static readonly LazySchema _WindRadiusOffset = new(0x4E8F86FED57577F5);
 
     public ref int WindRadius
     {
@@ -65,7 +65,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<int>(_WindRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MinGustOffset = new(0x4E8F86FEA1FFC04F);
+    internal static readonly LazySchema _MinGustOffset = new(0x4E8F86FEA1FFC04F);
 
     public ref ushort MinGust
     {
@@ -74,7 +74,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_MinGustOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxGustOffset = new(0x4E8F86FEF0A3B1C9);
+    internal static readonly LazySchema _MaxGustOffset = new(0x4E8F86FEF0A3B1C9);
 
     public ref ushort MaxGust
     {
@@ -83,7 +83,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_MaxGustOffset.Value);
         }
     }
-    private static readonly LazySchema _MinGustDelayOffset = new(0x4E8F86FE2A8BCB2D);
+    internal static readonly LazySchema _MinGustDelayOffset = new(0x4E8F86FE2A8BCB2D);
 
     public ref float MinGustDelay
     {
@@ -92,7 +92,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<float>(_MinGustDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxGustDelayOffset = new(0x4E8F86FE53D781CF);
+    internal static readonly LazySchema _MaxGustDelayOffset = new(0x4E8F86FE53D781CF);
 
     public ref float MaxGustDelay
     {
@@ -101,7 +101,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<float>(_MaxGustDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _GustDurationOffset = new(0x4E8F86FE1FD88D18);
+    internal static readonly LazySchema _GustDurationOffset = new(0x4E8F86FE1FD88D18);
 
     public ref float GustDuration
     {
@@ -110,7 +110,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<float>(_GustDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _GustDirChangeOffset = new(0x4E8F86FE945BF5C6);
+    internal static readonly LazySchema _GustDirChangeOffset = new(0x4E8F86FE945BF5C6);
 
     public ref ushort GustDirChange
     {
@@ -119,7 +119,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_GustDirChangeOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialWindDirOffset = new(0x4E8F86FE84BFDBBD);
+    internal static readonly LazySchema _InitialWindDirOffset = new(0x4E8F86FE84BFDBBD);
 
     public ref ushort InitialWindDir
     {
@@ -128,7 +128,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<ushort>(_InitialWindDirOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialWindSpeedOffset = new(0x4E8F86FE1670F5CA);
+    internal static readonly LazySchema _InitialWindSpeedOffset = new(0x4E8F86FE1670F5CA);
 
     public ref float InitialWindSpeed
     {
@@ -137,7 +137,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<float>(_InitialWindSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LocationOffset = new(0x4E8F86FEC4993A46);
+    internal static readonly LazySchema _LocationOffset = new(0x4E8F86FEC4993A46);
 
     public ref Vector Location
     {
@@ -146,7 +146,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<Vector>(_LocationOffset.Value);
         }
     }
-    private static readonly LazySchema _OnGustStartOffset = new(0x4E8F86FE2832424D);
+    internal static readonly LazySchema _OnGustStartOffset = new(0x4E8F86FE2832424D);
 
     public ref CEntityIOOutput OnGustStart
     {
@@ -155,7 +155,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<CEntityIOOutput>(_OnGustStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OnGustEndOffset = new(0x4E8F86FE82E285B4);
+    internal static readonly LazySchema _OnGustEndOffset = new(0x4E8F86FE82E285B4);
 
     public ref CEntityIOOutput OnGustEnd
     {
@@ -164,7 +164,7 @@ internal partial class CEnvWindSharedImpl : SchemaClass, CEnvWindShared
             return ref _Handle.AsRef<CEntityIOOutput>(_OnGustEndOffset.Value);
         }
     }
-    private static readonly LazySchema _EntOwnerOffset = new(0x4E8F86FED837CB33);
+    internal static readonly LazySchema _EntOwnerOffset = new(0x4E8F86FED837CB33);
 
     public ref CHandle<CBaseEntity> EntOwner
     {

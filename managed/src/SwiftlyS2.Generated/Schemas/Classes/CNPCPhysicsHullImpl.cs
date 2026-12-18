@@ -17,7 +17,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
 {
     public CNPCPhysicsHullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x6C27881963D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x6C27881963D22D49);
 
     public ref CGlobalSymbol Name
     {
@@ -26,7 +26,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x6C27881921B39888);
+    internal static readonly LazySchema _TypeOffset = new(0x6C27881921B39888);
 
     public ref NPCPhysicsHullType_t Type
     {
@@ -35,7 +35,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<NPCPhysicsHullType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleHeightOffset = new(0x6C278819043CF691);
+    internal static readonly LazySchema _CapsuleHeightOffset = new(0x6C278819043CF691);
 
     public ref float CapsuleHeight
     {
@@ -44,7 +44,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<float>(_CapsuleHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleRadiusOffset = new(0x6C278819A1A593D0);
+    internal static readonly LazySchema _CapsuleRadiusOffset = new(0x6C278819A1A593D0);
 
     public ref float CapsuleRadius
     {
@@ -53,7 +53,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<float>(_CapsuleRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleCenter1Offset = new(0x6C278819A5E81978);
+    internal static readonly LazySchema _CapsuleCenter1Offset = new(0x6C278819A5E81978);
 
     public ref Vector CapsuleCenter1
     {
@@ -62,7 +62,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<Vector>(_CapsuleCenter1Offset.Value);
         }
     }
-    private static readonly LazySchema _CapsuleCenter2Offset = new(0x6C278819A8E81E31);
+    internal static readonly LazySchema _CapsuleCenter2Offset = new(0x6C278819A8E81E31);
 
     public ref Vector CapsuleCenter2
     {
@@ -71,7 +71,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<Vector>(_CapsuleCenter2Offset.Value);
         }
     }
-    private static readonly LazySchema _GroundBoxHeightOffset = new(0x6C2788195B2D099E);
+    internal static readonly LazySchema _GroundBoxHeightOffset = new(0x6C2788195B2D099E);
 
     public ref float GroundBoxHeight
     {
@@ -80,7 +80,7 @@ internal partial class CNPCPhysicsHullImpl : SchemaClass, CNPCPhysicsHull
             return ref _Handle.AsRef<float>(_GroundBoxHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundBoxWidthOffset = new(0x6C2788194A30F5E3);
+    internal static readonly LazySchema _GroundBoxWidthOffset = new(0x6C2788194A30F5E3);
 
     public ref float GroundBoxWidth
     {

@@ -17,7 +17,7 @@ internal partial class sndopvarlatchdata_tImpl : SchemaClass, sndopvarlatchdata_
 {
     public sndopvarlatchdata_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StackOffset = new(0x8347C0D511ACB037);
+    internal static readonly LazySchema _StackOffset = new(0x8347C0D511ACB037);
 
     public string Stack
     {
@@ -30,7 +30,7 @@ internal partial class sndopvarlatchdata_tImpl : SchemaClass, sndopvarlatchdata_
             Schema.SetString(_Handle, _StackOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorOffset = new(0x8347C0D55D107B55);
+    internal static readonly LazySchema _OperatorOffset = new(0x8347C0D55D107B55);
 
     public string Operator
     {
@@ -43,7 +43,7 @@ internal partial class sndopvarlatchdata_tImpl : SchemaClass, sndopvarlatchdata_
             Schema.SetString(_Handle, _OperatorOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarOffset = new(0x8347C0D508A9F41F);
+    internal static readonly LazySchema _OpvarOffset = new(0x8347C0D508A9F41F);
 
     public string Opvar
     {
@@ -56,7 +56,7 @@ internal partial class sndopvarlatchdata_tImpl : SchemaClass, sndopvarlatchdata_
             Schema.SetString(_Handle, _OpvarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValOffset = new(0x8347C0D5E31D0C86);
+    internal static readonly LazySchema _ValOffset = new(0x8347C0D5E31D0C86);
 
     public ref float Val
     {
@@ -65,7 +65,7 @@ internal partial class sndopvarlatchdata_tImpl : SchemaClass, sndopvarlatchdata_
             return ref _Handle.AsRef<float>(_ValOffset.Value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x8347C0D5DE9CFC5D);
+    internal static readonly LazySchema _PosOffset = new(0x8347C0D5DE9CFC5D);
 
     public ref Vector Pos
     {

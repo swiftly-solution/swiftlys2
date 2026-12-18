@@ -17,7 +17,7 @@ internal partial class CBloomLayerImpl : CColorCorrectionLayerImpl, CBloomLayer
 {
     public CBloomLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0xA5E6A3D6640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0xA5E6A3D6640EA8F3);
     private PostProcessingBloomParameters_tImpl? _ParamsInstance;
 
     public PostProcessingBloomParameters_t Params

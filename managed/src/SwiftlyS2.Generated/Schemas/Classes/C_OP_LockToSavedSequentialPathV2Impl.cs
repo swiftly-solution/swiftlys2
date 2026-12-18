@@ -17,7 +17,7 @@ internal partial class C_OP_LockToSavedSequentialPathV2Impl : CParticleFunctionO
 {
     public C_OP_LockToSavedSequentialPathV2Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeStartOffset = new(0x817A0CEE1A81343);
+    internal static readonly LazySchema _FadeStartOffset = new(0x817A0CEE1A81343);
 
     public ref float FadeStart
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_LockToSavedSequentialPathV2Impl : CParticleFunctionO
             return ref _Handle.AsRef<float>(_FadeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndOffset = new(0x817A0CEBE7F4636);
+    internal static readonly LazySchema _FadeEndOffset = new(0x817A0CEBE7F4636);
 
     public ref float FadeEnd
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_LockToSavedSequentialPathV2Impl : CParticleFunctionO
             return ref _Handle.AsRef<float>(_FadeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _CPPairsOffset = new(0x817A0CEA5D36D0F);
+    internal static readonly LazySchema _CPPairsOffset = new(0x817A0CEA5D36D0F);
 
     public ref bool CPPairs
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_LockToSavedSequentialPathV2Impl : CParticleFunctionO
             return ref _Handle.AsRef<bool>(_CPPairsOffset.Value);
         }
     }
-    private static readonly LazySchema _PathParamsOffset = new(0x817A0CE3C10092C);
+    internal static readonly LazySchema _PathParamsOffset = new(0x817A0CE3C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams

@@ -17,7 +17,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
 {
     public SceneObject_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ObjectIDOffset = new(0xD71D99937D1B0793);
+    internal static readonly LazySchema _ObjectIDOffset = new(0xD71D99937D1B0793);
 
     public ref uint ObjectID
     {
@@ -26,19 +26,19 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<uint>(_ObjectIDOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformOffset = new(0xD71D9993EAAE256F);
+    internal static readonly LazySchema _TransformOffset = new(0xD71D9993EAAE256F);
     private SchemaFixedArray<Vector4D>? _TransformInstance;
 
     public ISchemaFixedArray<Vector4D> Transform
     {
         get
         {
-            var instance = _TransformInstance ??= new SchemaFixedArray<Vector4D>(0, 0xD71D9993EAAE256F, 3, 16, 4);
+            var instance = _TransformInstance ??= new SchemaFixedArray<Vector4D>(0, 3, 16, 4);
             instance.DangerousSetHandle(_Handle + _TransformOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FadeStartDistanceOffset = new(0xD71D99931AE7B71C);
+    internal static readonly LazySchema _FadeStartDistanceOffset = new(0xD71D99931AE7B71C);
 
     public ref float FadeStartDistance
     {
@@ -47,7 +47,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<float>(_FadeStartDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndDistanceOffset = new(0xD71D999328802B3D);
+    internal static readonly LazySchema _FadeEndDistanceOffset = new(0xD71D999328802B3D);
 
     public ref float FadeEndDistance
     {
@@ -56,7 +56,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<float>(_FadeEndDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0xD71D999350AFF21F);
+    internal static readonly LazySchema _TintColorOffset = new(0xD71D999350AFF21F);
 
     public ref Vector4D TintColor
     {
@@ -65,7 +65,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<Vector4D>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _SkinOffset = new(0xD71D9993F1469658);
+    internal static readonly LazySchema _SkinOffset = new(0xD71D9993F1469658);
 
     public string Skin
     {
@@ -78,7 +78,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             Schema.SetCUtlString(_Handle, _SkinOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ObjectTypeFlagsOffset = new(0xD71D9993D9506A69);
+    internal static readonly LazySchema _ObjectTypeFlagsOffset = new(0xD71D9993D9506A69);
 
     public ref ObjectTypeFlags_t ObjectTypeFlags
     {
@@ -87,7 +87,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<ObjectTypeFlags_t>(_ObjectTypeFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LightingOriginOffset = new(0xD71D9993384A57CF);
+    internal static readonly LazySchema _LightingOriginOffset = new(0xD71D9993384A57CF);
 
     public ref Vector LightingOrigin
     {
@@ -96,7 +96,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<Vector>(_LightingOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _OverlayRenderOrderOffset = new(0xD71D99935F955EED);
+    internal static readonly LazySchema _OverlayRenderOrderOffset = new(0xD71D99935F955EED);
 
     public ref short OverlayRenderOrder
     {
@@ -105,7 +105,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<short>(_OverlayRenderOrderOffset.Value);
         }
     }
-    private static readonly LazySchema _LODOverrideOffset = new(0xD71D999301DBC0FC);
+    internal static readonly LazySchema _LODOverrideOffset = new(0xD71D999301DBC0FC);
 
     public ref short LODOverride
     {
@@ -114,7 +114,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<short>(_LODOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _CubeMapPrecomputedHandshakeOffset = new(0xD71D99939B8535E1);
+    internal static readonly LazySchema _CubeMapPrecomputedHandshakeOffset = new(0xD71D99939B8535E1);
 
     public ref int CubeMapPrecomputedHandshake
     {
@@ -123,7 +123,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<int>(_CubeMapPrecomputedHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _LightProbeVolumePrecomputedHandshakeOffset = new(0xD71D9993C6233022);
+    internal static readonly LazySchema _LightProbeVolumePrecomputedHandshakeOffset = new(0xD71D9993C6233022);
 
     public ref int LightProbeVolumePrecomputedHandshake
     {
@@ -132,7 +132,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<int>(_LightProbeVolumePrecomputedHandshakeOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissiveLightingBoostOffset = new(0xD71D9993266F487B);
+    internal static readonly LazySchema _EmissiveLightingBoostOffset = new(0xD71D9993266F487B);
 
     public ref float EmissiveLightingBoost
     {
@@ -141,7 +141,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<float>(_EmissiveLightingBoostOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderableModelOffset = new(0xD71D99932AEEFA82);
+    internal static readonly LazySchema _RenderableModelOffset = new(0xD71D99932AEEFA82);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> RenderableModel
     {
@@ -150,7 +150,7 @@ internal partial class SceneObject_tImpl : SchemaClass, SceneObject_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_RenderableModelOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderableOffset = new(0xD71D9993972EF84D);
+    internal static readonly LazySchema _RenderableOffset = new(0xD71D9993972EF84D);
 
     public ref CStrongHandle<InfoForResourceTypeCRenderMesh> Renderable
     {

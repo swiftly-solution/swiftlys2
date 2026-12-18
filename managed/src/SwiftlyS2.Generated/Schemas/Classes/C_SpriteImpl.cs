@@ -17,7 +17,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
 {
     public C_SpriteImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpriteMaterialOffset = new(0xCC4AB0FE78793443);
+    internal static readonly LazySchema _SpriteMaterialOffset = new(0xCC4AB0FE78793443);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SpriteMaterial
     {
@@ -26,7 +26,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_SpriteMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedToEntityOffset = new(0xCC4AB0FEFDEAA64D);
+    internal static readonly LazySchema _AttachedToEntityOffset = new(0xCC4AB0FEFDEAA64D);
 
     public ref CHandle<C_BaseEntity> AttachedToEntity
     {
@@ -35,7 +35,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_AttachedToEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentOffset = new(0xCC4AB0FEE3BF4024);
+    internal static readonly LazySchema _AttachmentOffset = new(0xCC4AB0FEE3BF4024);
     private AttachmentHandle_tImpl? _AttachmentInstance;
 
     public AttachmentHandle_t Attachment
@@ -47,7 +47,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return instance;
         }
     }
-    private static readonly LazySchema _SpriteFramerateOffset = new(0xCC4AB0FEE156249D);
+    internal static readonly LazySchema _SpriteFramerateOffset = new(0xCC4AB0FEE156249D);
 
     public ref float SpriteFramerate
     {
@@ -56,7 +56,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_SpriteFramerateOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameOffset = new(0xCC4AB0FEF836C9F4);
+    internal static readonly LazySchema _FrameOffset = new(0xCC4AB0FEF836C9F4);
 
     public ref float Frame
     {
@@ -65,7 +65,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_FrameOffset.Value);
         }
     }
-    private static readonly LazySchema _DieTimeOffset = new(0xCC4AB0FE61B33206);
+    internal static readonly LazySchema _DieTimeOffset = new(0xCC4AB0FE61B33206);
     private GameTime_tImpl? _DieTimeInstance;
 
     public GameTime_t DieTime
@@ -77,7 +77,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return instance;
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0xCC4AB0FEA4C26AE6);
+    internal static readonly LazySchema _BrightnessOffset = new(0xCC4AB0FEA4C26AE6);
 
     public ref uint Brightness
     {
@@ -86,7 +86,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<uint>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessDurationOffset = new(0xCC4AB0FE6700BD7C);
+    internal static readonly LazySchema _BrightnessDurationOffset = new(0xCC4AB0FE6700BD7C);
 
     public ref float BrightnessDuration
     {
@@ -95,7 +95,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_BrightnessDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteScaleOffset = new(0xCC4AB0FEE39D2B84);
+    internal static readonly LazySchema _SpriteScaleOffset = new(0xCC4AB0FEE39D2B84);
 
     public ref float SpriteScale
     {
@@ -104,7 +104,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_SpriteScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleDurationOffset = new(0xCC4AB0FE5F21994B);
+    internal static readonly LazySchema _ScaleDurationOffset = new(0xCC4AB0FE5F21994B);
 
     public ref float ScaleDuration
     {
@@ -113,7 +113,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_ScaleDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldSpaceScaleOffset = new(0xCC4AB0FE7E045A3F);
+    internal static readonly LazySchema _WorldSpaceScaleOffset = new(0xCC4AB0FE7E045A3F);
 
     public ref bool WorldSpaceScale
     {
@@ -122,7 +122,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<bool>(_WorldSpaceScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowProxySizeOffset = new(0xCC4AB0FEC4210897);
+    internal static readonly LazySchema _GlowProxySizeOffset = new(0xCC4AB0FEC4210897);
 
     public ref float GlowProxySize
     {
@@ -131,7 +131,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_GlowProxySizeOffset.Value);
         }
     }
-    private static readonly LazySchema _HDRColorScaleOffset = new(0xCC4AB0FEC930B3E8);
+    internal static readonly LazySchema _HDRColorScaleOffset = new(0xCC4AB0FEC930B3E8);
 
     public ref float HDRColorScale
     {
@@ -140,7 +140,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_HDRColorScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LastTimeOffset = new(0xCC4AB0FE2E79549E);
+    internal static readonly LazySchema _LastTimeOffset = new(0xCC4AB0FE2E79549E);
     private GameTime_tImpl? _LastTimeInstance;
 
     public GameTime_t LastTime
@@ -152,7 +152,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return instance;
         }
     }
-    private static readonly LazySchema _MaxFrameOffset = new(0xCC4AB0FE97F185CC);
+    internal static readonly LazySchema _MaxFrameOffset = new(0xCC4AB0FE97F185CC);
 
     public ref float MaxFrame
     {
@@ -161,7 +161,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_MaxFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _StartScaleOffset = new(0xCC4AB0FE634567D1);
+    internal static readonly LazySchema _StartScaleOffset = new(0xCC4AB0FE634567D1);
 
     public ref float StartScale
     {
@@ -170,7 +170,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_StartScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DestScaleOffset = new(0xCC4AB0FE41A20F83);
+    internal static readonly LazySchema _DestScaleOffset = new(0xCC4AB0FE41A20F83);
 
     public ref float DestScale
     {
@@ -179,7 +179,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<float>(_DestScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleTimeStartOffset = new(0xCC4AB0FE03EA4A2E);
+    internal static readonly LazySchema _ScaleTimeStartOffset = new(0xCC4AB0FE03EA4A2E);
     private GameTime_tImpl? _ScaleTimeStartInstance;
 
     public GameTime_t ScaleTimeStart
@@ -191,7 +191,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return instance;
         }
     }
-    private static readonly LazySchema _StartBrightnessOffset = new(0xCC4AB0FEA9C01268);
+    internal static readonly LazySchema _StartBrightnessOffset = new(0xCC4AB0FEA9C01268);
 
     public ref int StartBrightness
     {
@@ -200,7 +200,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<int>(_StartBrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _DestBrightnessOffset = new(0xCC4AB0FE8627AE5E);
+    internal static readonly LazySchema _DestBrightnessOffset = new(0xCC4AB0FE8627AE5E);
 
     public ref int DestBrightness
     {
@@ -209,7 +209,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<int>(_DestBrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessTimeStartOffset = new(0xCC4AB0FE478AFDAF);
+    internal static readonly LazySchema _BrightnessTimeStartOffset = new(0xCC4AB0FE478AFDAF);
     private GameTime_tImpl? _BrightnessTimeStartInstance;
 
     public GameTime_t BrightnessTimeStart
@@ -221,7 +221,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return instance;
         }
     }
-    private static readonly LazySchema _SpriteWidthOffset = new(0xCC4AB0FEF10EC104);
+    internal static readonly LazySchema _SpriteWidthOffset = new(0xCC4AB0FEF10EC104);
 
     public ref int SpriteWidth
     {
@@ -230,7 +230,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<int>(_SpriteWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _SpriteHeightOffset = new(0xCC4AB0FE6BAED033);
+    internal static readonly LazySchema _SpriteHeightOffset = new(0xCC4AB0FE6BAED033);
 
     public ref int SpriteHeight
     {
@@ -239,7 +239,7 @@ internal partial class C_SpriteImpl : C_BaseModelEntityImpl, C_Sprite
             return ref _Handle.AsRef<int>(_SpriteHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xCC4AB0FEC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xCC4AB0FEC631B7EA);
 
     public ref float Speed
     {

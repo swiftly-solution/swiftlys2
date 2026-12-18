@@ -17,7 +17,7 @@ internal partial class CFlexRuleImpl : SchemaClass, CFlexRule
 {
     public CFlexRuleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlexOffset = new(0xA92320A3D3DC2E86);
+    internal static readonly LazySchema _FlexOffset = new(0xA92320A3D3DC2E86);
 
     public ref int Flex
     {
@@ -26,7 +26,7 @@ internal partial class CFlexRuleImpl : SchemaClass, CFlexRule
             return ref _Handle.AsRef<int>(_FlexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexOpsOffset = new(0xA92320A3F3F4D8D2);
+    internal static readonly LazySchema _FlexOpsOffset = new(0xA92320A3F3F4D8D2);
 
     public ref CUtlVector<CFlexOp> FlexOps
     {

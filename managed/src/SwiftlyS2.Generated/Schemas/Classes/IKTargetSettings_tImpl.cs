@@ -17,7 +17,7 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
 {
     public IKTargetSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetSourceOffset = new(0xE4055546D23809BD);
+    internal static readonly LazySchema _TargetSourceOffset = new(0xE4055546D23809BD);
 
     public ref IKTargetSource TargetSource
     {
@@ -26,7 +26,7 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
             return ref _Handle.AsRef<IKTargetSource>(_TargetSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneOffset = new(0xE4055546193FC60F);
+    internal static readonly LazySchema _BoneOffset = new(0xE4055546193FC60F);
     private IKBoneNameAndIndex_tImpl? _BoneInstance;
 
     public IKBoneNameAndIndex_t Bone
@@ -38,7 +38,7 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
             return instance;
         }
     }
-    private static readonly LazySchema _AnimgraphParameterNamePositionOffset = new(0xE4055546D9047CE3);
+    internal static readonly LazySchema _AnimgraphParameterNamePositionOffset = new(0xE4055546D9047CE3);
     private AnimParamIDImpl? _AnimgraphParameterNamePositionInstance;
 
     public AnimParamID AnimgraphParameterNamePosition
@@ -50,7 +50,7 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
             return instance;
         }
     }
-    private static readonly LazySchema _AnimgraphParameterNameOrientationOffset = new(0xE4055546C162E1CA);
+    internal static readonly LazySchema _AnimgraphParameterNameOrientationOffset = new(0xE4055546C162E1CA);
     private AnimParamIDImpl? _AnimgraphParameterNameOrientationInstance;
 
     public AnimParamID AnimgraphParameterNameOrientation
@@ -62,7 +62,7 @@ internal partial class IKTargetSettings_tImpl : SchemaClass, IKTargetSettings_t
             return instance;
         }
     }
-    private static readonly LazySchema _TargetCoordSystemOffset = new(0xE40555469BF14938);
+    internal static readonly LazySchema _TargetCoordSystemOffset = new(0xE40555469BF14938);
 
     public ref IKTargetCoordinateSystem TargetCoordSystem
     {

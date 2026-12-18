@@ -17,7 +17,7 @@ internal partial class CTriggerBuoyancyImpl : CBaseTriggerImpl, CTriggerBuoyancy
 {
     public CTriggerBuoyancyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BuoyancyHelperOffset = new(0xE9698D106BAFFEA7);
+    internal static readonly LazySchema _BuoyancyHelperOffset = new(0xE9698D106BAFFEA7);
     private CBuoyancyHelperImpl? _BuoyancyHelperInstance;
 
     public CBuoyancyHelper BuoyancyHelper
@@ -29,7 +29,7 @@ internal partial class CTriggerBuoyancyImpl : CBaseTriggerImpl, CTriggerBuoyancy
             return instance;
         }
     }
-    private static readonly LazySchema _FluidDensityOffset = new(0xE9698D10DABBC5A3);
+    internal static readonly LazySchema _FluidDensityOffset = new(0xE9698D10DABBC5A3);
 
     public ref float FluidDensity
     {

@@ -17,7 +17,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
 {
     public VPhysXJoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x336EF6EE18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x336EF6EE18853D59);
 
     public ref ushort Type
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<ushort>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _Body1Offset = new(0x336EF6EEAFA36950);
+    internal static readonly LazySchema _Body1Offset = new(0x336EF6EEAFA36950);
 
     public ref ushort Body1
     {
@@ -35,7 +35,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<ushort>(_Body1Offset.Value);
         }
     }
-    private static readonly LazySchema _Body2Offset = new(0x336EF6EEB2A36E09);
+    internal static readonly LazySchema _Body2Offset = new(0x336EF6EEB2A36E09);
 
     public ref ushort Body2
     {
@@ -44,7 +44,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<ushort>(_Body2Offset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x336EF6EECE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x336EF6EECE6E9C28);
 
     public ref ushort Flags
     {
@@ -53,7 +53,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<ushort>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _Frame1Offset = new(0x336EF6EEAC118935);
+    internal static readonly LazySchema _Frame1Offset = new(0x336EF6EEAC118935);
 
     public ref CTransform Frame1
     {
@@ -62,7 +62,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<CTransform>(_Frame1Offset.Value);
         }
     }
-    private static readonly LazySchema _Frame2Offset = new(0x336EF6EEA911847C);
+    internal static readonly LazySchema _Frame2Offset = new(0x336EF6EEA911847C);
 
     public ref CTransform Frame2
     {
@@ -71,7 +71,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<CTransform>(_Frame2Offset.Value);
         }
     }
-    private static readonly LazySchema _EnableCollisionOffset = new(0x336EF6EE1E5412CE);
+    internal static readonly LazySchema _EnableCollisionOffset = new(0x336EF6EE1E5412CE);
 
     public ref bool EnableCollision
     {
@@ -80,7 +80,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableCollisionOffset.Value);
         }
     }
-    private static readonly LazySchema _IsLinearConstraintDisabledOffset = new(0x336EF6EE83052497);
+    internal static readonly LazySchema _IsLinearConstraintDisabledOffset = new(0x336EF6EE83052497);
 
     public ref bool IsLinearConstraintDisabled
     {
@@ -89,7 +89,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_IsLinearConstraintDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAngularConstraintDisabledOffset = new(0x336EF6EE9A8810AE);
+    internal static readonly LazySchema _IsAngularConstraintDisabledOffset = new(0x336EF6EE9A8810AE);
 
     public ref bool IsAngularConstraintDisabled
     {
@@ -98,7 +98,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_IsAngularConstraintDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableLinearLimitOffset = new(0x336EF6EE706DAE52);
+    internal static readonly LazySchema _EnableLinearLimitOffset = new(0x336EF6EE706DAE52);
 
     public ref bool EnableLinearLimit
     {
@@ -107,7 +107,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableLinearLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearLimitOffset = new(0x336EF6EE6B07DCE3);
+    internal static readonly LazySchema _LinearLimitOffset = new(0x336EF6EE6B07DCE3);
     private VPhysXRange_tImpl? _LinearLimitInstance;
 
     public VPhysXRange_t LinearLimit
@@ -119,7 +119,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return instance;
         }
     }
-    private static readonly LazySchema _EnableLinearMotorOffset = new(0x336EF6EE97738F64);
+    internal static readonly LazySchema _EnableLinearMotorOffset = new(0x336EF6EE97738F64);
 
     public ref bool EnableLinearMotor
     {
@@ -128,7 +128,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableLinearMotorOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearTargetVelocityOffset = new(0x336EF6EE73CF8AE2);
+    internal static readonly LazySchema _LinearTargetVelocityOffset = new(0x336EF6EE73CF8AE2);
 
     public ref Vector LinearTargetVelocity
     {
@@ -137,7 +137,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<Vector>(_LinearTargetVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxForceOffset = new(0x336EF6EEB637FDD2);
+    internal static readonly LazySchema _MaxForceOffset = new(0x336EF6EEB637FDD2);
 
     public ref float MaxForce
     {
@@ -146,7 +146,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_MaxForceOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSwingLimitOffset = new(0x336EF6EEDADAC14B);
+    internal static readonly LazySchema _EnableSwingLimitOffset = new(0x336EF6EEDADAC14B);
 
     public ref bool EnableSwingLimit
     {
@@ -155,7 +155,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableSwingLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _SwingLimitOffset = new(0x336EF6EEB5B3FDD8);
+    internal static readonly LazySchema _SwingLimitOffset = new(0x336EF6EEB5B3FDD8);
     private VPhysXRange_tImpl? _SwingLimitInstance;
 
     public VPhysXRange_t SwingLimit
@@ -167,7 +167,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return instance;
         }
     }
-    private static readonly LazySchema _EnableTwistLimitOffset = new(0x336EF6EE7DBEA570);
+    internal static readonly LazySchema _EnableTwistLimitOffset = new(0x336EF6EE7DBEA570);
 
     public ref bool EnableTwistLimit
     {
@@ -176,7 +176,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableTwistLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _TwistLimitOffset = new(0x336EF6EE42713723);
+    internal static readonly LazySchema _TwistLimitOffset = new(0x336EF6EE42713723);
     private VPhysXRange_tImpl? _TwistLimitInstance;
 
     public VPhysXRange_t TwistLimit
@@ -188,7 +188,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return instance;
         }
     }
-    private static readonly LazySchema _EnableAngularMotorOffset = new(0x336EF6EEA68A4ADD);
+    internal static readonly LazySchema _EnableAngularMotorOffset = new(0x336EF6EEA68A4ADD);
 
     public ref bool EnableAngularMotor
     {
@@ -197,7 +197,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<bool>(_EnableAngularMotorOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularTargetVelocityOffset = new(0x336EF6EE9FAD55DB);
+    internal static readonly LazySchema _AngularTargetVelocityOffset = new(0x336EF6EE9FAD55DB);
 
     public ref Vector AngularTargetVelocity
     {
@@ -206,7 +206,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<Vector>(_AngularTargetVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTorqueOffset = new(0x336EF6EE45444085);
+    internal static readonly LazySchema _MaxTorqueOffset = new(0x336EF6EE45444085);
 
     public ref float MaxTorque
     {
@@ -215,7 +215,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_MaxTorqueOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearFrequencyOffset = new(0x336EF6EE2FE6B034);
+    internal static readonly LazySchema _LinearFrequencyOffset = new(0x336EF6EE2FE6B034);
 
     public ref float LinearFrequency
     {
@@ -224,7 +224,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_LinearFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearDampingRatioOffset = new(0x336EF6EE82438FAF);
+    internal static readonly LazySchema _LinearDampingRatioOffset = new(0x336EF6EE82438FAF);
 
     public ref float LinearDampingRatio
     {
@@ -233,7 +233,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_LinearDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularFrequencyOffset = new(0x336EF6EE36D56C7B);
+    internal static readonly LazySchema _AngularFrequencyOffset = new(0x336EF6EE36D56C7B);
 
     public ref float AngularFrequency
     {
@@ -242,7 +242,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_AngularFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularDampingRatioOffset = new(0x336EF6EE689E74E2);
+    internal static readonly LazySchema _AngularDampingRatioOffset = new(0x336EF6EE689E74E2);
 
     public ref float AngularDampingRatio
     {
@@ -251,7 +251,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_AngularDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionOffset = new(0x336EF6EE6F5FEBA1);
+    internal static readonly LazySchema _FrictionOffset = new(0x336EF6EE6F5FEBA1);
 
     public ref float Friction
     {
@@ -260,7 +260,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_FrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _ElasticityOffset = new(0x336EF6EE4EC38DF6);
+    internal static readonly LazySchema _ElasticityOffset = new(0x336EF6EE4EC38DF6);
 
     public ref float Elasticity
     {
@@ -269,7 +269,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_ElasticityOffset.Value);
         }
     }
-    private static readonly LazySchema _ElasticDampingOffset = new(0x336EF6EE66E6B750);
+    internal static readonly LazySchema _ElasticDampingOffset = new(0x336EF6EE66E6B750);
 
     public ref float ElasticDamping
     {
@@ -278,7 +278,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_ElasticDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _PlasticityOffset = new(0x336EF6EE5843D1D7);
+    internal static readonly LazySchema _PlasticityOffset = new(0x336EF6EE5843D1D7);
 
     public ref float Plasticity
     {
@@ -287,7 +287,7 @@ internal partial class VPhysXJoint_tImpl : SchemaClass, VPhysXJoint_t
             return ref _Handle.AsRef<float>(_PlasticityOffset.Value);
         }
     }
-    private static readonly LazySchema _TagOffset = new(0x336EF6EE218D8313);
+    internal static readonly LazySchema _TagOffset = new(0x336EF6EE218D8313);
 
     public string Tag
     {

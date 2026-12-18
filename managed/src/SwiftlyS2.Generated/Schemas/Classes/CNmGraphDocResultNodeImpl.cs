@@ -17,7 +17,7 @@ internal partial class CNmGraphDocResultNodeImpl : CNmGraphDocFlowNodeImpl, CNmG
 {
     public CNmGraphDocResultNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ResultTypeOffset = new(0x34CD998C4BA37EEC);
+    internal static readonly LazySchema _ResultTypeOffset = new(0x34CD998C4BA37EEC);
 
     public ref NmGraphValueType_t ResultType
     {

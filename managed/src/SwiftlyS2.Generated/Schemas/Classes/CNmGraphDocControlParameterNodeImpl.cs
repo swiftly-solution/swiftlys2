@@ -17,7 +17,7 @@ internal partial class CNmGraphDocControlParameterNodeImpl : CNmGraphDocParamete
 {
     public CNmGraphDocControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DictionaryParameterBindingOffset = new(0x50C60E55C301A001);
+    internal static readonly LazySchema _DictionaryParameterBindingOffset = new(0x50C60E55C301A001);
     private SchemaUntypedField? _DictionaryParameterBindingInstance;
 
     public SchemaUntypedField DictionaryParameterBinding

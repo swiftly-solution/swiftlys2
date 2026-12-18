@@ -17,7 +17,7 @@ internal partial class WeaponPurchaseTracker_tImpl : SchemaClass, WeaponPurchase
 {
     public WeaponPurchaseTracker_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeaponPurchasesOffset = new(0xD558F475988247C7);
+    internal static readonly LazySchema _WeaponPurchasesOffset = new(0xD558F475988247C7);
 
     public ref CUtlVector<WeaponPurchaseCount_t> WeaponPurchases
     {

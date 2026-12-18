@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_PairedSequenceNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_PairedSequenceNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PairedRoleOffset = new(0x52598BC60E4E5107);
+    internal static readonly LazySchema _PairedRoleOffset = new(0x52598BC60E4E5107);
 
     public ref CGlobalSymbol PairedRole
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_PairedSequenceNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<CGlobalSymbol>(_PairedRoleOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewSequenceNameOffset = new(0x52598BC6CBB2B10D);
+    internal static readonly LazySchema _PreviewSequenceNameOffset = new(0x52598BC6CBB2B10D);
 
     public string PreviewSequenceName
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_PairedSequenceNodeImpl : CAnimGraphDoc_Node
             Schema.SetCUtlString(_Handle, _PreviewSequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0x52598BC6FA2B402D);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x52598BC6FA2B402D);
 
     public ref float PlaybackSpeed
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_PairedSequenceNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x52598BC6C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x52598BC6C668A4CB);
 
     public ref bool Loop
     {

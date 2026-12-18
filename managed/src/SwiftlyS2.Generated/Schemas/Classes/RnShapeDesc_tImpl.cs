@@ -17,7 +17,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
 {
     public RnShapeDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CollisionAttributeIndexOffset = new(0xA24D7D10C7B64DF7);
+    internal static readonly LazySchema _CollisionAttributeIndexOffset = new(0xA24D7D10C7B64DF7);
 
     public ref uint CollisionAttributeIndex
     {
@@ -26,7 +26,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
             return ref _Handle.AsRef<uint>(_CollisionAttributeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfacePropertyIndexOffset = new(0xA24D7D106DED6187);
+    internal static readonly LazySchema _SurfacePropertyIndexOffset = new(0xA24D7D106DED6187);
 
     public ref uint SurfacePropertyIndex
     {
@@ -35,7 +35,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
             return ref _Handle.AsRef<uint>(_SurfacePropertyIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _UserFriendlyNameOffset = new(0xA24D7D1000D4523E);
+    internal static readonly LazySchema _UserFriendlyNameOffset = new(0xA24D7D1000D4523E);
 
     public string UserFriendlyName
     {
@@ -48,7 +48,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
             Schema.SetCUtlString(_Handle, _UserFriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UserFriendlyNameSealedOffset = new(0xA24D7D1076DBAE3A);
+    internal static readonly LazySchema _UserFriendlyNameSealedOffset = new(0xA24D7D1076DBAE3A);
 
     public ref bool UserFriendlyNameSealed
     {
@@ -57,7 +57,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
             return ref _Handle.AsRef<bool>(_UserFriendlyNameSealedOffset.Value);
         }
     }
-    private static readonly LazySchema _UserFriendlyNameLongOffset = new(0xA24D7D10F02591B8);
+    internal static readonly LazySchema _UserFriendlyNameLongOffset = new(0xA24D7D10F02591B8);
 
     public ref bool UserFriendlyNameLong
     {
@@ -66,7 +66,7 @@ internal partial class RnShapeDesc_tImpl : SchemaClass, RnShapeDesc_t
             return ref _Handle.AsRef<bool>(_UserFriendlyNameLongOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolMaterialHashOffset = new(0xA24D7D105C3E2DDE);
+    internal static readonly LazySchema _ToolMaterialHashOffset = new(0xA24D7D105C3E2DDE);
 
     public ref uint ToolMaterialHash
     {

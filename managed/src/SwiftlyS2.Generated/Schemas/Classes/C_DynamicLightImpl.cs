@@ -17,7 +17,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
 {
     public C_DynamicLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x23F1DA2036B92FAC);
+    internal static readonly LazySchema _FlagsOffset = new(0x23F1DA2036B92FAC);
 
     public ref byte Flags
     {
@@ -26,7 +26,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<byte>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LightStyleOffset = new(0x23F1DA2065232F30);
+    internal static readonly LazySchema _LightStyleOffset = new(0x23F1DA2065232F30);
 
     public ref byte LightStyle
     {
@@ -35,7 +35,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<byte>(_LightStyleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x23F1DA207C5B0533);
+    internal static readonly LazySchema _RadiusOffset = new(0x23F1DA207C5B0533);
 
     public ref float Radius
     {
@@ -44,7 +44,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ExponentOffset = new(0x23F1DA209BCA80C6);
+    internal static readonly LazySchema _ExponentOffset = new(0x23F1DA209BCA80C6);
 
     public ref int Exponent
     {
@@ -53,7 +53,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<int>(_ExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerAngleOffset = new(0x23F1DA201D12DC0E);
+    internal static readonly LazySchema _InnerAngleOffset = new(0x23F1DA201D12DC0E);
 
     public ref float InnerAngle
     {
@@ -62,7 +62,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<float>(_InnerAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterAngleOffset = new(0x23F1DA20328680EF);
+    internal static readonly LazySchema _OuterAngleOffset = new(0x23F1DA20328680EF);
 
     public ref float OuterAngle
     {
@@ -71,7 +71,7 @@ internal partial class C_DynamicLightImpl : C_BaseModelEntityImpl, C_DynamicLigh
             return ref _Handle.AsRef<float>(_OuterAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotRadiusOffset = new(0x23F1DA2093FBE5BB);
+    internal static readonly LazySchema _SpotRadiusOffset = new(0x23F1DA2093FBE5BB);
 
     public ref float SpotRadius
     {

@@ -17,7 +17,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
 {
     public CTargetSelectorUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AngleModeOffset = new(0x37AB6CCBD21DC8BC);
+    internal static readonly LazySchema _AngleModeOffset = new(0x37AB6CCBD21DC8BC);
 
     public ref TargetSelectorAngleMode_t AngleMode
     {
@@ -26,7 +26,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return ref _Handle.AsRef<TargetSelectorAngleMode_t>(_AngleModeOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildrenOffset = new(0x37AB6CCB7415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x37AB6CCB7415FA72);
 
     public ref CUtlVector<CAnimUpdateNodeRef> Children
     {
@@ -35,7 +35,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return ref _Handle.AsRef<CUtlVector<CAnimUpdateNodeRef>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetPositionOffset = new(0x37AB6CCBD1F40125);
+    internal static readonly LazySchema _TargetPositionOffset = new(0x37AB6CCBD1F40125);
     private CAnimParamHandleImpl? _TargetPositionInstance;
 
     public CAnimParamHandle TargetPosition
@@ -47,7 +47,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TargetFacePositionParameterOffset = new(0x37AB6CCB1102D56F);
+    internal static readonly LazySchema _TargetFacePositionParameterOffset = new(0x37AB6CCB1102D56F);
     private CAnimParamHandleImpl? _TargetFacePositionParameterInstance;
 
     public CAnimParamHandle TargetFacePositionParameter
@@ -59,7 +59,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _MoveHeadingParameterOffset = new(0x37AB6CCB3A7267CF);
+    internal static readonly LazySchema _MoveHeadingParameterOffset = new(0x37AB6CCB3A7267CF);
     private CAnimParamHandleImpl? _MoveHeadingParameterInstance;
 
     public CAnimParamHandle MoveHeadingParameter
@@ -71,7 +71,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _DesiredMoveHeadingParameterOffset = new(0x37AB6CCBC6298DFB);
+    internal static readonly LazySchema _DesiredMoveHeadingParameterOffset = new(0x37AB6CCBC6298DFB);
     private CAnimParamHandleImpl? _DesiredMoveHeadingParameterInstance;
 
     public CAnimParamHandle DesiredMoveHeadingParameter
@@ -83,7 +83,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0x37AB6CCBABCF9ECD);
+    internal static readonly LazySchema _TargetPositionIsWorldSpaceOffset = new(0x37AB6CCBABCF9ECD);
 
     public ref bool TargetPositionIsWorldSpace
     {
@@ -92,7 +92,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return ref _Handle.AsRef<bool>(_TargetPositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0x37AB6CCB504B4258);
+    internal static readonly LazySchema _TargetFacePositionIsWorldSpaceOffset = new(0x37AB6CCB504B4258);
 
     public ref bool TargetFacePositionIsWorldSpace
     {
@@ -101,7 +101,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return ref _Handle.AsRef<bool>(_TargetFacePositionIsWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _EnablePhaseMatchingOffset = new(0x37AB6CCB6BC1372A);
+    internal static readonly LazySchema _EnablePhaseMatchingOffset = new(0x37AB6CCB6BC1372A);
 
     public ref bool EnablePhaseMatching
     {
@@ -110,7 +110,7 @@ internal partial class CTargetSelectorUpdateNodeImpl : CAnimUpdateNodeBaseImpl, 
             return ref _Handle.AsRef<bool>(_EnablePhaseMatchingOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseMatchingMaxRootMotionSkipOffset = new(0x37AB6CCB547A4008);
+    internal static readonly LazySchema _PhaseMatchingMaxRootMotionSkipOffset = new(0x37AB6CCB547A4008);
 
     public ref float PhaseMatchingMaxRootMotionSkip
     {

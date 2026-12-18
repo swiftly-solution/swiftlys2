@@ -17,7 +17,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
 {
     public EventSetTime_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x260F6EEFF928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x260F6EEFF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return instance;
         }
     }
-    private static readonly LazySchema _ClientOutputFramesOffset = new(0x260F6EEF19578919);
+    internal static readonly LazySchema _ClientOutputFramesOffset = new(0x260F6EEF19578919);
 
     public ref int ClientOutputFrames
     {
@@ -38,7 +38,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<int>(_ClientOutputFramesOffset.Value);
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x260F6EEF1168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x260F6EEF1168EC02);
 
     public ref double RealTime
     {
@@ -47,7 +47,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<double>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderTimeOffset = new(0x260F6EEF3C2AE65A);
+    internal static readonly LazySchema _RenderTimeOffset = new(0x260F6EEF3C2AE65A);
 
     public ref double RenderTime
     {
@@ -56,7 +56,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<double>(_RenderTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeOffset = new(0x260F6EEFF2FB2D81);
+    internal static readonly LazySchema _RenderFrameTimeOffset = new(0x260F6EEFF2FB2D81);
 
     public ref double RenderFrameTime
     {
@@ -65,7 +65,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<double>(_RenderFrameTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x260F6EEF735692FF);
+    internal static readonly LazySchema _RenderFrameTimeUnboundedOffset = new(0x260F6EEF735692FF);
 
     public ref double RenderFrameTimeUnbounded
     {
@@ -74,7 +74,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<double>(_RenderFrameTimeUnboundedOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFrameTimeUnscaledOffset = new(0x260F6EEFCCC75750);
+    internal static readonly LazySchema _RenderFrameTimeUnscaledOffset = new(0x260F6EEFCCC75750);
 
     public ref double RenderFrameTimeUnscaled
     {
@@ -83,7 +83,7 @@ internal partial class EventSetTime_tImpl : SchemaClass, EventSetTime_t
             return ref _Handle.AsRef<double>(_RenderFrameTimeUnscaledOffset.Value);
         }
     }
-    private static readonly LazySchema _TickRemainderOffset = new(0x260F6EEF330ED365);
+    internal static readonly LazySchema _TickRemainderOffset = new(0x260F6EEF330ED365);
 
     public ref double TickRemainder
     {

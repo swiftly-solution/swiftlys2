@@ -17,7 +17,7 @@ internal partial class CVoiceContainerBlenderImpl : CVoiceContainerBaseImpl, CVo
 {
     public CVoiceContainerBlenderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstSoundOffset = new(0xB05752DD666B0138);
+    internal static readonly LazySchema _FirstSoundOffset = new(0xB05752DD666B0138);
     private CSoundContainerReferenceImpl? _FirstSoundInstance;
 
     public CSoundContainerReference FirstSound
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerBlenderImpl : CVoiceContainerBaseImpl, CVo
             return instance;
         }
     }
-    private static readonly LazySchema _SecondSoundOffset = new(0xB05752DDA2BC3E5C);
+    internal static readonly LazySchema _SecondSoundOffset = new(0xB05752DDA2BC3E5C);
     private CSoundContainerReferenceImpl? _SecondSoundInstance;
 
     public CSoundContainerReference SecondSound
@@ -41,7 +41,7 @@ internal partial class CVoiceContainerBlenderImpl : CVoiceContainerBaseImpl, CVo
             return instance;
         }
     }
-    private static readonly LazySchema _BlendFactorOffset = new(0xB05752DDFF4DA451);
+    internal static readonly LazySchema _BlendFactorOffset = new(0xB05752DDFF4DA451);
 
     public ref float BlendFactor
     {

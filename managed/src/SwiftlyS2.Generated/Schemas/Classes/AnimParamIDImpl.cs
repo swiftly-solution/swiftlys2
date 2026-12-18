@@ -17,7 +17,7 @@ internal partial class AnimParamIDImpl : SchemaClass, AnimParamID
 {
     public AnimParamIDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0xFD66F334B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xFD66F334B4B6E980);
 
     public ref uint Id
     {

@@ -17,7 +17,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
 {
     public ParticlePreviewState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewModelOffset = new(0x31FB1901BC4FDC14);
+    internal static readonly LazySchema _PreviewModelOffset = new(0x31FB1901BC4FDC14);
 
     public string PreviewModel
     {
@@ -30,7 +30,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             Schema.SetCUtlString(_Handle, _PreviewModelOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModSpecificDataOffset = new(0x31FB19011580A6CB);
+    internal static readonly LazySchema _ModSpecificDataOffset = new(0x31FB19011580A6CB);
 
     public ref uint ModSpecificData
     {
@@ -39,7 +39,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<uint>(_ModSpecificDataOffset.Value);
         }
     }
-    private static readonly LazySchema _GroundTypeOffset = new(0x31FB190132DE357E);
+    internal static readonly LazySchema _GroundTypeOffset = new(0x31FB190132DE357E);
 
     public ref PetGroundType_t GroundType
     {
@@ -48,7 +48,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<PetGroundType_t>(_GroundTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x31FB19012B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x31FB19012B4A24CB);
 
     public string SequenceName
     {
@@ -61,7 +61,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FireParticleOnSequenceFrameOffset = new(0x31FB19014432CB48);
+    internal static readonly LazySchema _FireParticleOnSequenceFrameOffset = new(0x31FB19014432CB48);
 
     public ref int FireParticleOnSequenceFrame
     {
@@ -70,7 +70,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<int>(_FireParticleOnSequenceFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x31FB19011ACA1CAE);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x31FB19011ACA1CAE);
 
     public string HitboxSetName
     {
@@ -83,7 +83,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             Schema.SetCUtlString(_Handle, _HitboxSetNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MaterialGroupNameOffset = new(0x31FB1901A6930C68);
+    internal static readonly LazySchema _MaterialGroupNameOffset = new(0x31FB1901A6930C68);
 
     public string MaterialGroupName
     {
@@ -96,7 +96,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             Schema.SetCUtlString(_Handle, _MaterialGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BodyGroupsOffset = new(0x31FB1901893FA01D);
+    internal static readonly LazySchema _BodyGroupsOffset = new(0x31FB1901893FA01D);
 
     public ref CUtlVector<ParticlePreviewBodyGroup_t> BodyGroups
     {
@@ -105,7 +105,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<CUtlVector<ParticlePreviewBodyGroup_t>>(_BodyGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0x31FB1901FA2B402D);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x31FB1901FA2B402D);
 
     public ref float PlaybackSpeed
     {
@@ -114,7 +114,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSimulationRateOffset = new(0x31FB1901F9FAF9E0);
+    internal static readonly LazySchema _ParticleSimulationRateOffset = new(0x31FB1901F9FAF9E0);
 
     public ref float ParticleSimulationRate
     {
@@ -123,7 +123,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<float>(_ParticleSimulationRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDrawHitboxesOffset = new(0x31FB19016D95117E);
+    internal static readonly LazySchema _ShouldDrawHitboxesOffset = new(0x31FB19016D95117E);
 
     public ref bool ShouldDrawHitboxes
     {
@@ -132,7 +132,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_ShouldDrawHitboxesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDrawAttachmentsOffset = new(0x31FB19014EC43A36);
+    internal static readonly LazySchema _ShouldDrawAttachmentsOffset = new(0x31FB19014EC43A36);
 
     public ref bool ShouldDrawAttachments
     {
@@ -141,7 +141,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_ShouldDrawAttachmentsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDrawAttachmentNamesOffset = new(0x31FB1901177CB28B);
+    internal static readonly LazySchema _ShouldDrawAttachmentNamesOffset = new(0x31FB1901177CB28B);
 
     public ref bool ShouldDrawAttachmentNames
     {
@@ -150,7 +150,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_ShouldDrawAttachmentNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldDrawControlPointAxesOffset = new(0x31FB1901A6A34D38);
+    internal static readonly LazySchema _ShouldDrawControlPointAxesOffset = new(0x31FB1901A6A34D38);
 
     public ref bool ShouldDrawControlPointAxes
     {
@@ -159,7 +159,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_ShouldDrawControlPointAxesOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationNonLoopingOffset = new(0x31FB1901F0071FD6);
+    internal static readonly LazySchema _AnimationNonLoopingOffset = new(0x31FB1901F0071FD6);
 
     public ref bool AnimationNonLooping
     {
@@ -168,7 +168,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_AnimationNonLoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameIsAnimClipPathOffset = new(0x31FB19013BFE81C7);
+    internal static readonly LazySchema _SequenceNameIsAnimClipPathOffset = new(0x31FB19013BFE81C7);
 
     public ref bool SequenceNameIsAnimClipPath
     {
@@ -177,7 +177,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<bool>(_SequenceNameIsAnimClipPathOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewGravityOffset = new(0x31FB1901A6B7913F);
+    internal static readonly LazySchema _PreviewGravityOffset = new(0x31FB1901A6B7913F);
 
     public ref Vector PreviewGravity
     {
@@ -186,7 +186,7 @@ internal partial class ParticlePreviewState_tImpl : SchemaClass, ParticlePreview
             return ref _Handle.AsRef<Vector>(_PreviewGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewWindOffset = new(0x31FB1901B95A8AE1);
+    internal static readonly LazySchema _PreviewWindOffset = new(0x31FB1901B95A8AE1);
 
     public ref Vector PreviewWind
     {

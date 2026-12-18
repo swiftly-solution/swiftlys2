@@ -17,7 +17,7 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
 {
     public CAnimEncodedFramesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FileNameOffset = new(0x63992F5DC8D68508);
+    internal static readonly LazySchema _FileNameOffset = new(0x63992F5DC8D68508);
 
     public ref CBufferString FileName
     {
@@ -26,7 +26,7 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
             return ref _Handle.AsRef<CBufferString>(_FileNameOffset.Value);
         }
     }
-    private static readonly LazySchema _FramesOffset = new(0x63992F5DD2101EE3);
+    internal static readonly LazySchema _FramesOffset = new(0x63992F5DD2101EE3);
 
     public ref int Frames
     {
@@ -35,7 +35,7 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
             return ref _Handle.AsRef<int>(_FramesOffset.Value);
         }
     }
-    private static readonly LazySchema _FramesPerBlockOffset = new(0x63992F5DFFC5A547);
+    internal static readonly LazySchema _FramesPerBlockOffset = new(0x63992F5DFFC5A547);
 
     public ref int FramesPerBlock
     {
@@ -44,7 +44,7 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
             return ref _Handle.AsRef<int>(_FramesPerBlockOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameblockArrayOffset = new(0x63992F5D2805E598);
+    internal static readonly LazySchema _FrameblockArrayOffset = new(0x63992F5D2805E598);
 
     public ref CUtlVector<CAnimFrameBlockAnim> FrameblockArray
     {
@@ -53,7 +53,7 @@ internal partial class CAnimEncodedFramesImpl : SchemaClass, CAnimEncodedFrames
             return ref _Handle.AsRef<CUtlVector<CAnimFrameBlockAnim>>(_FrameblockArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _UsageDifferencesOffset = new(0x63992F5D27B13638);
+    internal static readonly LazySchema _UsageDifferencesOffset = new(0x63992F5D27B13638);
     private CAnimEncodeDifferenceImpl? _UsageDifferencesInstance;
 
     public CAnimEncodeDifference UsageDifferences

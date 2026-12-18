@@ -17,7 +17,7 @@ internal partial class CPulseCell_LerpCameraSettingsImpl : CPulseCell_BaseLerpIm
 {
     public CPulseCell_LerpCameraSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SecondsOffset = new(0xA4A5850773C6938C);
+    internal static readonly LazySchema _SecondsOffset = new(0xA4A5850773C6938C);
 
     public ref float Seconds
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_LerpCameraSettingsImpl : CPulseCell_BaseLerpIm
             return ref _Handle.AsRef<float>(_SecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0xA4A58507FF7CBA5F);
+    internal static readonly LazySchema _StartOffset = new(0xA4A58507FF7CBA5F);
     private PointCameraSettings_tImpl? _StartInstance;
 
     public PointCameraSettings_t Start
@@ -38,7 +38,7 @@ internal partial class CPulseCell_LerpCameraSettingsImpl : CPulseCell_BaseLerpIm
             return instance;
         }
     }
-    private static readonly LazySchema _EndOffset = new(0xA4A58507F624CF2A);
+    internal static readonly LazySchema _EndOffset = new(0xA4A58507F624CF2A);
     private PointCameraSettings_tImpl? _EndInstance;
 
     public PointCameraSettings_t End

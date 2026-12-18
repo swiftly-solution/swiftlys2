@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_RandomColorImpl : CModelConfigElement
 {
     public CModelConfigElement_RandomColorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GradientOffset = new(0x375CC66605C95F25);
+    internal static readonly LazySchema _GradientOffset = new(0x375CC66605C95F25);
     private SchemaUntypedField? _GradientInstance;
 
     public SchemaUntypedField Gradient

@@ -17,7 +17,7 @@ internal partial class CPointProximitySensorImpl : CPointEntityImpl, CPointProxi
 {
     public CPointProximitySensorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x769A8B133A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x769A8B133A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CPointProximitySensorImpl : CPointEntityImpl, CPointProxi
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetEntityOffset = new(0x769A8B1325D042A9);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x769A8B1325D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
@@ -35,7 +35,7 @@ internal partial class CPointProximitySensorImpl : CPointEntityImpl, CPointProxi
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x769A8B13978BC0E2);
+    internal static readonly LazySchema _DistanceOffset = new(0x769A8B13978BC0E2);
     private SchemaUntypedField? _DistanceInstance;
 
     public SchemaUntypedField Distance

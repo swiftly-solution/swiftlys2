@@ -17,7 +17,7 @@ internal partial class CPlayerPawnComponentImpl : SchemaClass, CPlayerPawnCompon
 {
     public CPlayerPawnComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema ___m_pChainEntityOffset = new(0x8B6AC9BCF63F0E7D);
+    internal static readonly LazySchema ___m_pChainEntityOffset = new(0x8B6AC9BCF63F0E7D);
 
     public ref CNetworkVarChainer __m_pChainEntity
     {
@@ -26,7 +26,7 @@ internal partial class CPlayerPawnComponentImpl : SchemaClass, CPlayerPawnCompon
             return ref _Handle.AsRef<CNetworkVarChainer>(___m_pChainEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _ComponentGraphControllerOffset = new(0x8B6AC9BCA605975A);
+    internal static readonly LazySchema _ComponentGraphControllerOffset = new(0x8B6AC9BCA605975A);
     private CAnimGraphControllerPtrImpl? _ComponentGraphControllerInstance;
 
     public CAnimGraphControllerPtr ComponentGraphController

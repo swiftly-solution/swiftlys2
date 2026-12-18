@@ -17,7 +17,7 @@ internal partial class CPreviewListImpl : SchemaClass, CPreviewList
 {
     public CPreviewListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundsOffset = new(0x3CA457FABD919645);
+    internal static readonly LazySchema _SoundsOffset = new(0x3CA457FABD919645);
 
     public ref CUtlVector<CPreviewEntry> Sounds
     {
@@ -26,7 +26,7 @@ internal partial class CPreviewListImpl : SchemaClass, CPreviewList
             return ref _Handle.AsRef<CUtlVector<CPreviewEntry>>(_SoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewInGameOffset = new(0x3CA457FAB664CB16);
+    internal static readonly LazySchema _PreviewInGameOffset = new(0x3CA457FAB664CB16);
 
     public ref bool PreviewInGame
     {

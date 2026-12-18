@@ -17,7 +17,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
 {
     public CSlopeComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TraceDistanceOffset = new(0xC0FC4829B2F3B0F7);
+    internal static readonly LazySchema _TraceDistanceOffset = new(0xC0FC4829B2F3B0F7);
 
     public ref float TraceDistance
     {
@@ -26,7 +26,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return ref _Handle.AsRef<float>(_TraceDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _SlopeAngleOffset = new(0xC0FC4829ED49556D);
+    internal static readonly LazySchema _SlopeAngleOffset = new(0xC0FC4829ED49556D);
     private CAnimParamHandleImpl? _SlopeAngleInstance;
 
     public CAnimParamHandle SlopeAngle
@@ -38,7 +38,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeAngleFrontOffset = new(0xC0FC48291ED54070);
+    internal static readonly LazySchema _SlopeAngleFrontOffset = new(0xC0FC48291ED54070);
     private CAnimParamHandleImpl? _SlopeAngleFrontInstance;
 
     public CAnimParamHandle SlopeAngleFront
@@ -50,7 +50,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeAngleSideOffset = new(0xC0FC4829E6ADA076);
+    internal static readonly LazySchema _SlopeAngleSideOffset = new(0xC0FC4829E6ADA076);
     private CAnimParamHandleImpl? _SlopeAngleSideInstance;
 
     public CAnimParamHandle SlopeAngleSide
@@ -62,7 +62,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeHeadingOffset = new(0xC0FC482945A85028);
+    internal static readonly LazySchema _SlopeHeadingOffset = new(0xC0FC482945A85028);
     private CAnimParamHandleImpl? _SlopeHeadingInstance;
 
     public CAnimParamHandle SlopeHeading
@@ -74,7 +74,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeNormalOffset = new(0xC0FC48292A185DE5);
+    internal static readonly LazySchema _SlopeNormalOffset = new(0xC0FC48292A185DE5);
     private CAnimParamHandleImpl? _SlopeNormalInstance;
 
     public CAnimParamHandle SlopeNormal
@@ -86,7 +86,7 @@ internal partial class CSlopeComponentUpdaterImpl : CAnimComponentUpdaterImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeNormal_WorldSpaceOffset = new(0xC0FC48290CCD648C);
+    internal static readonly LazySchema _SlopeNormal_WorldSpaceOffset = new(0xC0FC48290CCD648C);
     private CAnimParamHandleImpl? _SlopeNormal_WorldSpaceInstance;
 
     public CAnimParamHandle SlopeNormal_WorldSpace

@@ -17,7 +17,7 @@ internal partial class C_OP_DistanceCullImpl : CParticleFunctionOperatorImpl, C_
 {
     public C_OP_DistanceCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0x7252AA520D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0x7252AA520D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DistanceCullImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _PointOffsetOffset = new(0x7252AA52300E046E);
+    internal static readonly LazySchema _PointOffsetOffset = new(0x7252AA52300E046E);
 
     public ref Vector PointOffset
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_DistanceCullImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<Vector>(_PointOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x7252AA5200DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x7252AA5200DC4A68);
     private CParticleCollectionFloatInputImpl? _DistanceInstance;
 
     public CParticleCollectionFloatInput Distance
@@ -47,7 +47,7 @@ internal partial class C_OP_DistanceCullImpl : CParticleFunctionOperatorImpl, C_
             return instance;
         }
     }
-    private static readonly LazySchema _CullInsideOffset = new(0x7252AA52293E00AD);
+    internal static readonly LazySchema _CullInsideOffset = new(0x7252AA52293E00AD);
 
     public ref bool CullInside
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_DistanceCullImpl : CParticleFunctionOperatorImpl, C_
             return ref _Handle.AsRef<bool>(_CullInsideOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeOffset = new(0x7252AA527FE8DE0B);
+    internal static readonly LazySchema _AttributeOffset = new(0x7252AA527FE8DE0B);
     private ParticleAttributeIndex_tImpl? _AttributeInstance;
 
     public ParticleAttributeIndex_t Attribute

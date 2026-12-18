@@ -17,7 +17,7 @@ internal partial class CStanceScaleUpdateNodeImpl : CUnaryUpdateNodeImpl, CStanc
 {
     public CStanceScaleUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamOffset = new(0xA2CC6975679286A4);
+    internal static readonly LazySchema _ParamOffset = new(0xA2CC6975679286A4);
     private CAnimParamHandleImpl? _ParamInstance;
 
     public CAnimParamHandle Param

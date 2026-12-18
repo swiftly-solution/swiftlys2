@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ToggleComponentActionImpl : CAnimGraphDoc_A
 {
     public CAnimGraphDoc_ToggleComponentActionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComponentIDOffset = new(0xADB55163C1B9267D);
+    internal static readonly LazySchema _ComponentIDOffset = new(0xADB55163C1B9267D);
     private AnimComponentIDImpl? _ComponentIDInstance;
 
     public AnimComponentID ComponentID
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_ToggleComponentActionImpl : CAnimGraphDoc_A
             return instance;
         }
     }
-    private static readonly LazySchema _SetEnabledOffset = new(0xADB55163BC6294B8);
+    internal static readonly LazySchema _SetEnabledOffset = new(0xADB55163BC6294B8);
 
     public ref bool SetEnabled
     {

@@ -17,19 +17,19 @@ internal partial class FeRodConstraint_tImpl : SchemaClass, FeRodConstraint_t
 {
     public FeRodConstraint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xC672146DCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xC672146DCD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0xC672146DCD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistOffset = new(0xC672146DC9FFDD57);
+    internal static readonly LazySchema _MaxDistOffset = new(0xC672146DC9FFDD57);
 
     public ref float MaxDist
     {
@@ -38,7 +38,7 @@ internal partial class FeRodConstraint_tImpl : SchemaClass, FeRodConstraint_t
             return ref _Handle.AsRef<float>(_MaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _MinDistOffset = new(0xC672146D2C1C02AD);
+    internal static readonly LazySchema _MinDistOffset = new(0xC672146D2C1C02AD);
 
     public ref float MinDist
     {
@@ -47,7 +47,7 @@ internal partial class FeRodConstraint_tImpl : SchemaClass, FeRodConstraint_t
             return ref _Handle.AsRef<float>(_MinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _Weight0Offset = new(0xC672146D65561D21);
+    internal static readonly LazySchema _Weight0Offset = new(0xC672146D65561D21);
 
     public ref float Weight0
     {
@@ -56,7 +56,7 @@ internal partial class FeRodConstraint_tImpl : SchemaClass, FeRodConstraint_t
             return ref _Handle.AsRef<float>(_Weight0Offset.Value);
         }
     }
-    private static readonly LazySchema _RelaxationFactorOffset = new(0xC672146D357F3BFF);
+    internal static readonly LazySchema _RelaxationFactorOffset = new(0xC672146D357F3BFF);
 
     public ref float RelaxationFactor
     {

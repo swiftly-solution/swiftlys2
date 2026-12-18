@@ -17,7 +17,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
 {
     public CFootLockUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedSettingsOffset = new(0xA8F37E8E533AB09);
+    internal static readonly LazySchema _OpFixedSettingsOffset = new(0xA8F37E8E533AB09);
     private FootLockPoseOpFixedSettingsImpl? _OpFixedSettingsInstance;
 
     public FootLockPoseOpFixedSettings OpFixedSettings
@@ -29,7 +29,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return instance;
         }
     }
-    private static readonly LazySchema _FootSettingsOffset = new(0xA8F37E8A7F2ADE4);
+    internal static readonly LazySchema _FootSettingsOffset = new(0xA8F37E8A7F2ADE4);
 
     public ref CUtlVector<FootFixedSettings> FootSettings
     {
@@ -38,7 +38,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<CUtlVector<FootFixedSettings>>(_FootSettingsOffset.Value);
         }
     }
-    private static readonly LazySchema _HipShiftDampingOffset = new(0xA8F37E80EA57628);
+    internal static readonly LazySchema _HipShiftDampingOffset = new(0xA8F37E80EA57628);
     private CAnimInputDampingImpl? _HipShiftDampingInstance;
 
     public CAnimInputDamping HipShiftDamping
@@ -50,7 +50,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return instance;
         }
     }
-    private static readonly LazySchema _RootHeightDampingOffset = new(0xA8F37E84DE10164);
+    internal static readonly LazySchema _RootHeightDampingOffset = new(0xA8F37E84DE10164);
     private CAnimInputDampingImpl? _RootHeightDampingInstance;
 
     public CAnimInputDamping RootHeightDamping
@@ -62,7 +62,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return instance;
         }
     }
-    private static readonly LazySchema _StrideCurveScaleOffset = new(0xA8F37E824E250E9);
+    internal static readonly LazySchema _StrideCurveScaleOffset = new(0xA8F37E824E250E9);
 
     public ref float StrideCurveScale
     {
@@ -71,7 +71,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_StrideCurveScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StrideCurveLimitScaleOffset = new(0xA8F37E8BE5E55F6);
+    internal static readonly LazySchema _StrideCurveLimitScaleOffset = new(0xA8F37E8BE5E55F6);
 
     public ref float StrideCurveLimitScale
     {
@@ -80,7 +80,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_StrideCurveLimitScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightIncreaseScaleOffset = new(0xA8F37E8AEFDE950);
+    internal static readonly LazySchema _StepHeightIncreaseScaleOffset = new(0xA8F37E8AEFDE950);
 
     public ref float StepHeightIncreaseScale
     {
@@ -89,7 +89,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_StepHeightIncreaseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _StepHeightDecreaseScaleOffset = new(0xA8F37E882893258);
+    internal static readonly LazySchema _StepHeightDecreaseScaleOffset = new(0xA8F37E882893258);
 
     public ref float StepHeightDecreaseScale
     {
@@ -98,7 +98,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_StepHeightDecreaseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _HipShiftScaleOffset = new(0xA8F37E847C1BE5A);
+    internal static readonly LazySchema _HipShiftScaleOffset = new(0xA8F37E847C1BE5A);
 
     public ref float HipShiftScale
     {
@@ -107,7 +107,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_HipShiftScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0xA8F37E8A6206E9F);
+    internal static readonly LazySchema _BlendTimeOffset = new(0xA8F37E8A6206E9F);
 
     public ref float BlendTime
     {
@@ -116,7 +116,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRootHeightOffsetOffset = new(0xA8F37E8C33AC7DF);
+    internal static readonly LazySchema _MaxRootHeightOffsetOffset = new(0xA8F37E8C33AC7DF);
 
     public ref float MaxRootHeightOffset
     {
@@ -125,7 +125,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_MaxRootHeightOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRootHeightOffsetOffset = new(0xA8F37E8D9B970B1);
+    internal static readonly LazySchema _MinRootHeightOffsetOffset = new(0xA8F37E8D9B970B1);
 
     public ref float MinRootHeightOffset
     {
@@ -134,7 +134,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_MinRootHeightOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TiltPlanePitchSpringStrengthOffset = new(0xA8F37E864893350);
+    internal static readonly LazySchema _TiltPlanePitchSpringStrengthOffset = new(0xA8F37E864893350);
 
     public ref float TiltPlanePitchSpringStrength
     {
@@ -143,7 +143,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_TiltPlanePitchSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TiltPlaneRollSpringStrengthOffset = new(0xA8F37E8AD412E55);
+    internal static readonly LazySchema _TiltPlaneRollSpringStrengthOffset = new(0xA8F37E8AD412E55);
 
     public ref float TiltPlaneRollSpringStrength
     {
@@ -152,7 +152,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<float>(_TiltPlaneRollSpringStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xA8F37E87C3F5AED);
+    internal static readonly LazySchema _ApplyFootRotationLimitsOffset = new(0xA8F37E87C3F5AED);
 
     public ref bool ApplyFootRotationLimits
     {
@@ -161,7 +161,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<bool>(_ApplyFootRotationLimitsOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyHipShiftOffset = new(0xA8F37E8DE90F994);
+    internal static readonly LazySchema _ApplyHipShiftOffset = new(0xA8F37E8DE90F994);
 
     public ref bool ApplyHipShift
     {
@@ -170,7 +170,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<bool>(_ApplyHipShiftOffset.Value);
         }
     }
-    private static readonly LazySchema _ModulateStepHeightOffset = new(0xA8F37E82412FFBF);
+    internal static readonly LazySchema _ModulateStepHeightOffset = new(0xA8F37E82412FFBF);
 
     public ref bool ModulateStepHeight
     {
@@ -179,7 +179,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<bool>(_ModulateStepHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0xA8F37E865CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0xA8F37E865CC88B6);
 
     public ref bool ResetChild
     {
@@ -188,7 +188,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableVerticalCurvedPathsOffset = new(0xA8F37E80A18A0EB);
+    internal static readonly LazySchema _EnableVerticalCurvedPathsOffset = new(0xA8F37E80A18A0EB);
 
     public ref bool EnableVerticalCurvedPaths
     {
@@ -197,7 +197,7 @@ internal partial class CFootLockUpdateNodeImpl : CUnaryUpdateNodeImpl, CFootLock
             return ref _Handle.AsRef<bool>(_EnableVerticalCurvedPathsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableRootHeightDampingOffset = new(0xA8F37E802F42911);
+    internal static readonly LazySchema _EnableRootHeightDampingOffset = new(0xA8F37E802F42911);
 
     public ref bool EnableRootHeightDamping
     {

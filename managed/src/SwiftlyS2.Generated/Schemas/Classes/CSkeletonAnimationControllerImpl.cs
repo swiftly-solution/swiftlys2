@@ -17,7 +17,7 @@ internal partial class CSkeletonAnimationControllerImpl : ISkeletonAnimationCont
 {
     public CSkeletonAnimationControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonInstanceOffset = new(0x47164D01F28853);
+    internal static readonly LazySchema _SkeletonInstanceOffset = new(0x47164D01F28853);
     private CSkeletonInstanceImpl? _SkeletonInstanceInstance;
 
     public CSkeletonInstance? SkeletonInstance

@@ -17,7 +17,7 @@ internal partial class C_CSGO_PreviewPlayerImpl : C_CSPlayerPawnImpl, C_CSGO_Pre
 {
     public C_CSGO_PreviewPlayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimgraphCharacterModeStringOffset = new(0x9E22D435A3B1C545);
+    internal static readonly LazySchema _AnimgraphCharacterModeStringOffset = new(0x9E22D435A3B1C545);
 
     public ref CGlobalSymbol AnimgraphCharacterModeString
     {
@@ -26,7 +26,7 @@ internal partial class C_CSGO_PreviewPlayerImpl : C_CSPlayerPawnImpl, C_CSGO_Pre
             return ref _Handle.AsRef<CGlobalSymbol>(_AnimgraphCharacterModeStringOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialModelScaleOffset = new(0x9E22D43529183C78);
+    internal static readonly LazySchema _InitialModelScaleOffset = new(0x9E22D43529183C78);
 
     public ref float InitialModelScale
     {

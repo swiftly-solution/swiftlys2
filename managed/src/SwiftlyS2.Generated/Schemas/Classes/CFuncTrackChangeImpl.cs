@@ -17,7 +17,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
 {
     public CFuncTrackChangeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TrackTopOffset = new(0x25A8A26FF7C2CCBF);
+    internal static readonly LazySchema _TrackTopOffset = new(0x25A8A26FF7C2CCBF);
 
     public ref CHandle<CPathTrack> TrackTop
     {
@@ -26,7 +26,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_TrackTopOffset.Value);
         }
     }
-    private static readonly LazySchema _TrackBottomOffset = new(0x25A8A26F37EC7637);
+    internal static readonly LazySchema _TrackBottomOffset = new(0x25A8A26F37EC7637);
 
     public ref CHandle<CPathTrack> TrackBottom
     {
@@ -35,7 +35,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_TrackBottomOffset.Value);
         }
     }
-    private static readonly LazySchema _TrainOffset = new(0x25A8A26FB8642689);
+    internal static readonly LazySchema _TrainOffset = new(0x25A8A26FB8642689);
 
     public ref CHandle<CFuncTrackTrain> Train
     {
@@ -44,7 +44,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             return ref _Handle.AsRef<CHandle<CFuncTrackTrain>>(_TrainOffset.Value);
         }
     }
-    private static readonly LazySchema _TrackTopNameOffset = new(0x25A8A26FF9BD489C);
+    internal static readonly LazySchema _TrackTopNameOffset = new(0x25A8A26FF9BD489C);
 
     public string TrackTopName
     {
@@ -57,7 +57,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             Schema.SetString(_Handle, _TrackTopNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TrackBottomNameOffset = new(0x25A8A26F7F34C2D4);
+    internal static readonly LazySchema _TrackBottomNameOffset = new(0x25A8A26F7F34C2D4);
 
     public string TrackBottomName
     {
@@ -70,7 +70,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             Schema.SetString(_Handle, _TrackBottomNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TrainNameOffset = new(0x25A8A26FA3DC4C82);
+    internal static readonly LazySchema _TrainNameOffset = new(0x25A8A26FA3DC4C82);
 
     public string TrainName
     {
@@ -83,7 +83,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             Schema.SetString(_Handle, _TrainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _CodeOffset = new(0x25A8A26FB70C9D94);
+    internal static readonly LazySchema _CodeOffset = new(0x25A8A26FB70C9D94);
 
     public ref TRAIN_CODE Code
     {
@@ -92,7 +92,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             return ref _Handle.AsRef<TRAIN_CODE>(_CodeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetStateOffset = new(0x25A8A26F9EA3444D);
+    internal static readonly LazySchema _TargetStateOffset = new(0x25A8A26F9EA3444D);
 
     public ref int TargetState
     {
@@ -101,7 +101,7 @@ internal partial class CFuncTrackChangeImpl : CFuncPlatRotImpl, CFuncTrackChange
             return ref _Handle.AsRef<int>(_TargetStateOffset.Value);
         }
     }
-    private static readonly LazySchema _UseOffset = new(0x25A8A26F45B2B614);
+    internal static readonly LazySchema _UseOffset = new(0x25A8A26F45B2B614);
 
     public ref int Use
     {

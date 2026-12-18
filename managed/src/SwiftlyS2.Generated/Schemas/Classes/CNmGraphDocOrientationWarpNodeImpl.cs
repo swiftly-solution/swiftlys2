@@ -17,7 +17,7 @@ internal partial class CNmGraphDocOrientationWarpNodeImpl : CNmGraphDocFlowNodeI
 {
     public CNmGraphDocOrientationWarpNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetTypeOffset = new(0x57FC67B782288EAA);
+    internal static readonly LazySchema _OffsetTypeOffset = new(0x57FC67B782288EAA);
 
     public ref CNmGraphDocOrientationWarpNode__OffsetType_t OffsetType
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocOrientationWarpNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<CNmGraphDocOrientationWarpNode__OffsetType_t>(_OffsetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingModeOffset = new(0x57FC67B7DDB31BE3);
+    internal static readonly LazySchema _SamplingModeOffset = new(0x57FC67B7DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocOrientationWarpNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignmentModeOffset = new(0x57FC67B7A76010A5);
+    internal static readonly LazySchema _AlignmentModeOffset = new(0x57FC67B7A76010A5);
 
     public ref CNmOrientationWarpNode__AlignmentMode_t AlignmentMode
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocOrientationWarpNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<CNmOrientationWarpNode__AlignmentMode_t>(_AlignmentModeOffset.Value);
         }
     }
-    private static readonly LazySchema _WarpTranslationOffset = new(0x57FC67B7AF94D4C6);
+    internal static readonly LazySchema _WarpTranslationOffset = new(0x57FC67B7AF94D4C6);
 
     public ref bool WarpTranslation
     {

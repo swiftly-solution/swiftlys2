@@ -17,7 +17,7 @@ internal partial class CParticleVariableRefImpl : SchemaClass, CParticleVariable
 {
     public CParticleVariableRefImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariableNameOffset = new(0x4FB747D9D3D609A6);
+    internal static readonly LazySchema _VariableNameOffset = new(0x4FB747D9D3D609A6);
     private SchemaUntypedField? _VariableNameInstance;
 
     public SchemaUntypedField VariableName
@@ -29,7 +29,7 @@ internal partial class CParticleVariableRefImpl : SchemaClass, CParticleVariable
             return instance;
         }
     }
-    private static readonly LazySchema _VariableTypeOffset = new(0x4FB747D9954B670D);
+    internal static readonly LazySchema _VariableTypeOffset = new(0x4FB747D9954B670D);
     private SchemaUntypedField? _VariableTypeInstance;
 
     public SchemaUntypedField VariableType

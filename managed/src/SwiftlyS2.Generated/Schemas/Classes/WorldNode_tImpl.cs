@@ -17,7 +17,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
 {
     public WorldNode_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneObjectsOffset = new(0xFC310480332235A1);
+    internal static readonly LazySchema _SceneObjectsOffset = new(0xFC310480332235A1);
 
     public ref CUtlVector<SceneObject_t> SceneObjects
     {
@@ -26,7 +26,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<SceneObject_t>>(_SceneObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _VisClusterMembershipOffset = new(0xFC310480F2C828CD);
+    internal static readonly LazySchema _VisClusterMembershipOffset = new(0xFC310480F2C828CD);
 
     public ref CUtlVector<ushort> VisClusterMembership
     {
@@ -35,7 +35,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_VisClusterMembershipOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateSceneObjectsOffset = new(0xFC31048072C832FC);
+    internal static readonly LazySchema _AggregateSceneObjectsOffset = new(0xFC31048072C832FC);
 
     public ref CUtlVector<AggregateSceneObject_t> AggregateSceneObjects
     {
@@ -44,7 +44,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<AggregateSceneObject_t>>(_AggregateSceneObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _ClutterSceneObjectsOffset = new(0xFC310480CB15C9CA);
+    internal static readonly LazySchema _ClutterSceneObjectsOffset = new(0xFC310480CB15C9CA);
 
     public ref CUtlVector<ClutterSceneObject_t> ClutterSceneObjects
     {
@@ -53,7 +53,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<ClutterSceneObject_t>>(_ClutterSceneObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _RtProxiesOffset = new(0xFC310480EC4824A1);
+    internal static readonly LazySchema _RtProxiesOffset = new(0xFC310480EC4824A1);
 
     public ref CUtlVector<AggregateRTProxySceneObject_t> RtProxies
     {
@@ -62,7 +62,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<AggregateRTProxySceneObject_t>>(_RtProxiesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraVertexStreamOverridesOffset = new(0xFC310480E2732A38);
+    internal static readonly LazySchema _ExtraVertexStreamOverridesOffset = new(0xFC310480E2732A38);
 
     public ref CUtlVector<ExtraVertexStreamOverride_t> ExtraVertexStreamOverrides
     {
@@ -71,7 +71,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<ExtraVertexStreamOverride_t>>(_ExtraVertexStreamOverridesOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOverridesOffset = new(0xFC3104809D810D99);
+    internal static readonly LazySchema _MaterialOverridesOffset = new(0xFC3104809D810D99);
 
     public ref CUtlVector<MaterialOverride_t> MaterialOverrides
     {
@@ -80,7 +80,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<MaterialOverride_t>>(_MaterialOverridesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtraVertexStreamsOffset = new(0xFC310480544F1AA0);
+    internal static readonly LazySchema _ExtraVertexStreamsOffset = new(0xFC310480544F1AA0);
 
     public ref CUtlVector<WorldNodeOnDiskBufferData_t> ExtraVertexStreams
     {
@@ -89,7 +89,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<WorldNodeOnDiskBufferData_t>>(_ExtraVertexStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateInstanceStreamsOffset = new(0xFC31048038CAE4B8);
+    internal static readonly LazySchema _AggregateInstanceStreamsOffset = new(0xFC31048038CAE4B8);
 
     public ref CUtlVector<AggregateInstanceStreamOnDiskData_t> AggregateInstanceStreams
     {
@@ -98,7 +98,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<AggregateInstanceStreamOnDiskData_t>>(_AggregateInstanceStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexAlbedoStreamsOffset = new(0xFC3104803DD793DB);
+    internal static readonly LazySchema _VertexAlbedoStreamsOffset = new(0xFC3104803DD793DB);
 
     public ref CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t> VertexAlbedoStreams
     {
@@ -107,7 +107,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<AggregateVertexAlbedoStreamOnDiskData_t>>(_VertexAlbedoStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexEmissiveStreamsOffset = new(0xFC31048013723AA5);
+    internal static readonly LazySchema _VertexEmissiveStreamsOffset = new(0xFC31048013723AA5);
 
     public ref CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t> VertexEmissiveStreams
     {
@@ -116,7 +116,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<AggregateVertexEmissiveStreamOnDiskData_t>>(_VertexEmissiveStreamsOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerNamesOffset = new(0xFC3104806E877012);
+    internal static readonly LazySchema _LayerNamesOffset = new(0xFC3104806E877012);
 
     public ref CUtlVector<CUtlString> LayerNames
     {
@@ -125,7 +125,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_LayerNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _SceneObjectLayerIndicesOffset = new(0xFC310480F769C8CA);
+    internal static readonly LazySchema _SceneObjectLayerIndicesOffset = new(0xFC310480F769C8CA);
 
     public ref CUtlVector<byte> SceneObjectLayerIndices
     {
@@ -134,7 +134,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_SceneObjectLayerIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _GrassFileNameOffset = new(0xFC310480FDDFCFE0);
+    internal static readonly LazySchema _GrassFileNameOffset = new(0xFC310480FDDFCFE0);
 
     public string GrassFileName
     {
@@ -147,7 +147,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             Schema.SetCUtlString(_Handle, _GrassFileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NodeLightingInfoOffset = new(0xFC3104800E25D839);
+    internal static readonly LazySchema _NodeLightingInfoOffset = new(0xFC3104800E25D839);
     private BakedLightingInfo_tImpl? _NodeLightingInfoInstance;
 
     public BakedLightingInfo_t NodeLightingInfo
@@ -159,7 +159,7 @@ internal partial class WorldNode_tImpl : SchemaClass, WorldNode_t
             return instance;
         }
     }
-    private static readonly LazySchema _HasBakedGeometryFlagOffset = new(0xFC310480943F4594);
+    internal static readonly LazySchema _HasBakedGeometryFlagOffset = new(0xFC310480943F4594);
 
     public ref bool HasBakedGeometryFlag
     {

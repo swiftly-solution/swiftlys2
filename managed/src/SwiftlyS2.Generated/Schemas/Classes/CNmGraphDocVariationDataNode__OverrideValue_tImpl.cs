@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVariationDataNode__OverrideValue_tImpl : Schem
 {
     public CNmGraphDocVariationDataNode__OverrideValue_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariationIDOffset = new(0x832EC9A08B90A5E3);
+    internal static readonly LazySchema _VariationIDOffset = new(0x832EC9A08B90A5E3);
 
     public ref CGlobalSymbol VariationID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocVariationDataNode__OverrideValue_tImpl : Schem
             return ref _Handle.AsRef<CGlobalSymbol>(_VariationIDOffset.Value);
         }
     }
-    private static readonly LazySchema _DataOffset = new(0x832EC9A027938BB7);
+    internal static readonly LazySchema _DataOffset = new(0x832EC9A027938BB7);
     private CNmGraphDocVariationDataNode__CDataImpl? _DataInstance;
 
     public CNmGraphDocVariationDataNode__CData? Data

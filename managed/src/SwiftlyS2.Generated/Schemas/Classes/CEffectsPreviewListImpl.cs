@@ -17,7 +17,7 @@ internal partial class CEffectsPreviewListImpl : SchemaClass, CEffectsPreviewLis
 {
     public CEffectsPreviewListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewGraphInputOffset = new(0x1A06D1E820074D3B);
+    internal static readonly LazySchema _PreviewGraphInputOffset = new(0x1A06D1E820074D3B);
 
     public string PreviewGraphInput
     {
@@ -30,7 +30,7 @@ internal partial class CEffectsPreviewListImpl : SchemaClass, CEffectsPreviewLis
             Schema.SetCUtlString(_Handle, _PreviewGraphInputOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MixOffset = new(0x1A06D1E82D1A403F);
+    internal static readonly LazySchema _MixOffset = new(0x1A06D1E82D1A403F);
 
     public ref float Mix
     {
@@ -39,7 +39,7 @@ internal partial class CEffectsPreviewListImpl : SchemaClass, CEffectsPreviewLis
             return ref _Handle.AsRef<float>(_MixOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewListOffset = new(0x1A06D1E87035D7DF);
+    internal static readonly LazySchema _PreviewListOffset = new(0x1A06D1E87035D7DF);
     private CPreviewListImpl? _PreviewListInstance;
 
     public CPreviewList PreviewList

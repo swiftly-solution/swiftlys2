@@ -17,7 +17,7 @@ internal partial class CSeqTransitionImpl : SchemaClass, CSeqTransition
 {
     public CSeqTransitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeInTimeOffset = new(0xF641804E1F0255B3);
+    internal static readonly LazySchema _FadeInTimeOffset = new(0xF641804E1F0255B3);
 
     public ref float FadeInTime
     {
@@ -26,7 +26,7 @@ internal partial class CSeqTransitionImpl : SchemaClass, CSeqTransition
             return ref _Handle.AsRef<float>(_FadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutTimeOffset = new(0xF641804EE86D2FC2);
+    internal static readonly LazySchema _FadeOutTimeOffset = new(0xF641804EE86D2FC2);
 
     public ref float FadeOutTime
     {

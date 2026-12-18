@@ -17,7 +17,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
 {
     public C_INIT_CreatePhyllotaxisImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x81F1ABBB3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x81F1ABBB3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleCPOffset = new(0x81F1ABBBDE3CC5E6);
+    internal static readonly LazySchema _ScaleCPOffset = new(0x81F1ABBBDE3CC5E6);
 
     public ref int ScaleCP
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static readonly LazySchema _ComponentOffset = new(0x81F1ABBBBFD0952C);
+    internal static readonly LazySchema _ComponentOffset = new(0x81F1ABBBBFD0952C);
 
     public ref int Component
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<int>(_ComponentOffset.Value);
         }
     }
-    private static readonly LazySchema _RadCentCoreOffset = new(0x81F1ABBBFED9B635);
+    internal static readonly LazySchema _RadCentCoreOffset = new(0x81F1ABBBFED9B635);
 
     public ref float RadCentCore
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_RadCentCoreOffset.Value);
         }
     }
-    private static readonly LazySchema _RadPerPointOffset = new(0x81F1ABBBEA5B2E9B);
+    internal static readonly LazySchema _RadPerPointOffset = new(0x81F1ABBBEA5B2E9B);
 
     public ref float RadPerPoint
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_RadPerPointOffset.Value);
         }
     }
-    private static readonly LazySchema _RadPerPointToOffset = new(0x81F1ABBB80529536);
+    internal static readonly LazySchema _RadPerPointToOffset = new(0x81F1ABBB80529536);
 
     public ref float RadPerPointTo
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_RadPerPointToOffset.Value);
         }
     }
-    private static readonly LazySchema _FpointAngleOffset = new(0x81F1ABBB762CD2A8);
+    internal static readonly LazySchema _FpointAngleOffset = new(0x81F1ABBB762CD2A8);
 
     public ref float FpointAngle
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_FpointAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _FsizeOverallOffset = new(0x81F1ABBB0AF1CD99);
+    internal static readonly LazySchema _FsizeOverallOffset = new(0x81F1ABBB0AF1CD99);
 
     public ref float FsizeOverall
     {
@@ -89,7 +89,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_FsizeOverallOffset.Value);
         }
     }
-    private static readonly LazySchema _RadBiasOffset = new(0x81F1ABBB402F6151);
+    internal static readonly LazySchema _RadBiasOffset = new(0x81F1ABBB402F6151);
 
     public ref float RadBias
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_RadBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRadOffset = new(0x81F1ABBB5B44DED6);
+    internal static readonly LazySchema _MinRadOffset = new(0x81F1ABBB5B44DED6);
 
     public ref float MinRad
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_MinRadOffset.Value);
         }
     }
-    private static readonly LazySchema _DistBiasOffset = new(0x81F1ABBB66C2666C);
+    internal static readonly LazySchema _DistBiasOffset = new(0x81F1ABBB66C2666C);
 
     public ref float DistBias
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<float>(_DistBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _UseLocalCoordsOffset = new(0x81F1ABBB8AB11575);
+    internal static readonly LazySchema _UseLocalCoordsOffset = new(0x81F1ABBB8AB11575);
 
     public ref bool UseLocalCoords
     {
@@ -125,7 +125,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _UseWithContEmitOffset = new(0x81F1ABBB0A3190F7);
+    internal static readonly LazySchema _UseWithContEmitOffset = new(0x81F1ABBB0A3190F7);
 
     public ref bool UseWithContEmit
     {
@@ -134,7 +134,7 @@ internal partial class C_INIT_CreatePhyllotaxisImpl : CParticleFunctionInitializ
             return ref _Handle.AsRef<bool>(_UseWithContEmitOffset.Value);
         }
     }
-    private static readonly LazySchema _UseOrigRadiusOffset = new(0x81F1ABBB3FB513D3);
+    internal static readonly LazySchema _UseOrigRadiusOffset = new(0x81F1ABBB3FB513D3);
 
     public ref bool UseOrigRadius
     {

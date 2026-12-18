@@ -17,7 +17,7 @@ internal partial class PermModelExtPart_tImpl : SchemaClass, PermModelExtPart_t
 {
     public PermModelExtPart_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformOffset = new(0xCA30851D6EC5209B);
+    internal static readonly LazySchema _TransformOffset = new(0xCA30851D6EC5209B);
 
     public ref CTransform Transform
     {
@@ -26,7 +26,7 @@ internal partial class PermModelExtPart_tImpl : SchemaClass, PermModelExtPart_t
             return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xCA30851DCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xCA30851DCAE8A266);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class PermModelExtPart_tImpl : SchemaClass, PermModelExtPart_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0xCA30851D0AABB9D1);
+    internal static readonly LazySchema _ParentOffset = new(0xCA30851D0AABB9D1);
 
     public ref int Parent
     {
@@ -48,7 +48,7 @@ internal partial class PermModelExtPart_tImpl : SchemaClass, PermModelExtPart_t
             return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _RefModelOffset = new(0xCA30851D63E6E3DF);
+    internal static readonly LazySchema _RefModelOffset = new(0xCA30851D63E6E3DF);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> RefModel
     {

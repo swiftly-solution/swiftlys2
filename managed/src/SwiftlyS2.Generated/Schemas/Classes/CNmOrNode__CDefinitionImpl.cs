@@ -17,7 +17,7 @@ internal partial class CNmOrNode__CDefinitionImpl : CNmBoolValueNode__CDefinitio
 {
     public CNmOrNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionNodeIndicesOffset = new(0x9BF82E864A144D0F);
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0x9BF82E864A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices

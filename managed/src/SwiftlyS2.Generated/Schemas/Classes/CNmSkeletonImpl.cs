@@ -17,7 +17,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
 {
     public CNmSkeletonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0xC923251495066900);
+    internal static readonly LazySchema _IDOffset = new(0xC923251495066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIDsOffset = new(0xC92325140909C443);
+    internal static readonly LazySchema _BoneIDsOffset = new(0xC92325140909C443);
 
     public ref CUtlLeanVector<CGlobalSymbol, int> BoneIDs
     {
@@ -35,7 +35,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlLeanVector<CGlobalSymbol, int>>(_BoneIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentIndicesOffset = new(0xC923251480CFB2AA);
+    internal static readonly LazySchema _ParentIndicesOffset = new(0xC923251480CFB2AA);
 
     public ref CUtlVector<int> ParentIndices
     {
@@ -44,7 +44,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlVector<int>>(_ParentIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentSpaceReferencePoseOffset = new(0xC92325145BF1EDE7);
+    internal static readonly LazySchema _ParentSpaceReferencePoseOffset = new(0xC92325145BF1EDE7);
 
     public ref CUtlVector<CTransform> ParentSpaceReferencePose
     {
@@ -53,7 +53,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_ParentSpaceReferencePoseOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelSpaceReferencePoseOffset = new(0xC92325147B025328);
+    internal static readonly LazySchema _ModelSpaceReferencePoseOffset = new(0xC92325147B025328);
 
     public ref CUtlVector<CTransform> ModelSpaceReferencePose
     {
@@ -62,7 +62,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_ModelSpaceReferencePoseOffset.Value);
         }
     }
-    private static readonly LazySchema _NumBonesToSampleAtLowLODOffset = new(0xC9232514813C419D);
+    internal static readonly LazySchema _NumBonesToSampleAtLowLODOffset = new(0xC9232514813C419D);
 
     public ref int NumBonesToSampleAtLowLOD
     {
@@ -71,7 +71,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<int>(_NumBonesToSampleAtLowLODOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPropSkeletonOffset = new(0xC9232514FD7D351F);
+    internal static readonly LazySchema _IsPropSkeletonOffset = new(0xC9232514FD7D351F);
 
     public ref bool IsPropSkeleton
     {
@@ -80,7 +80,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<bool>(_IsPropSkeletonOffset.Value);
         }
     }
-    private static readonly LazySchema _MaskDefinitionsOffset = new(0xC92325147196574D);
+    internal static readonly LazySchema _MaskDefinitionsOffset = new(0xC92325147196574D);
 
     public ref CUtlLeanVector<NmBoneMaskSetDefinition_t, int> MaskDefinitions
     {
@@ -89,7 +89,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlLeanVector<NmBoneMaskSetDefinition_t, int>>(_MaskDefinitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondarySkeletonsOffset = new(0xC9232514782F396B);
+    internal static readonly LazySchema _SecondarySkeletonsOffset = new(0xC9232514782F396B);
 
     public ref CUtlLeanVector<CNmSkeleton__SecondarySkeleton_t, int> SecondarySkeletons
     {
@@ -98,7 +98,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlLeanVector<CNmSkeleton__SecondarySkeleton_t, int>>(_SecondarySkeletonsOffset.Value);
         }
     }
-    private static readonly LazySchema _FloatChannelSetsOffset = new(0xC9232514FE339B8D);
+    internal static readonly LazySchema _FloatChannelSetsOffset = new(0xC9232514FE339B8D);
 
     public ref CUtlLeanVector<CNmFloatChannelSet_t, int> FloatChannelSets
     {
@@ -107,7 +107,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlLeanVector<CNmFloatChannelSet_t, int>>(_FloatChannelSetsOffset.Value);
         }
     }
-    private static readonly LazySchema _ContactConfigsOffset = new(0xC923251427B5F356);
+    internal static readonly LazySchema _ContactConfigsOffset = new(0xC923251427B5F356);
 
     public ref CUtlVector<CNmSkeleton__ContactConfig_t> ContactConfigs
     {
@@ -116,7 +116,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlVector<CNmSkeleton__ContactConfig_t>>(_ContactConfigsOffset.Value);
         }
     }
-    private static readonly LazySchema _GameplayRelevantBoneIndicesOffset = new(0xC9232514930C946B);
+    internal static readonly LazySchema _GameplayRelevantBoneIndicesOffset = new(0xC9232514930C946B);
 
     public ref CUtlVector<int> GameplayRelevantBoneIndices
     {
@@ -125,7 +125,7 @@ internal partial class CNmSkeletonImpl : SchemaClass, CNmSkeleton
             return ref _Handle.AsRef<CUtlVector<int>>(_GameplayRelevantBoneIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecialDependencyHashOffset = new(0xC923251449DA09A9);
+    internal static readonly LazySchema _SpecialDependencyHashOffset = new(0xC923251449DA09A9);
 
     public ref long SpecialDependencyHash
     {

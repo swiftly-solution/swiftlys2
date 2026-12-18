@@ -17,7 +17,7 @@ internal partial class CBoneConstraintRbfImpl : CBoneConstraintBaseImpl, CBoneCo
 {
     public CBoneConstraintRbfImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputBonesOffset = new(0x45CB33BF83336B6E);
+    internal static readonly LazySchema _InputBonesOffset = new(0x45CB33BF83336B6E);
 
     public ref CUtlVector<SchemaUntypedField> InputBones
     {
@@ -26,7 +26,7 @@ internal partial class CBoneConstraintRbfImpl : CBoneConstraintBaseImpl, CBoneCo
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_InputBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputBonesOffset = new(0x45CB33BF84D3A41B);
+    internal static readonly LazySchema _OutputBonesOffset = new(0x45CB33BF84D3A41B);
 
     public ref CUtlVector<SchemaUntypedField> OutputBones
     {

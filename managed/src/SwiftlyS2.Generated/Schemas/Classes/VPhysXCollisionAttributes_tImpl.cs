@@ -17,7 +17,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
 {
     public VPhysXCollisionAttributes_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IncludeDetailLayerCountOffset = new(0xBD3263AF3D5E4EA6);
+    internal static readonly LazySchema _IncludeDetailLayerCountOffset = new(0xBD3263AF3D5E4EA6);
 
     public ref int IncludeDetailLayerCount
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<int>(_IncludeDetailLayerCountOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupOffset = new(0xBD3263AF91BF7016);
+    internal static readonly LazySchema _CollisionGroupOffset = new(0xBD3263AF91BF7016);
 
     public ref uint CollisionGroup
     {
@@ -35,7 +35,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<uint>(_CollisionGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractAsOffset = new(0xBD3263AF4FBB627B);
+    internal static readonly LazySchema _InteractAsOffset = new(0xBD3263AF4FBB627B);
 
     public ref CUtlVector<uint> InteractAs
     {
@@ -44,7 +44,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<uint>>(_InteractAsOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractWithOffset = new(0xBD3263AFAD426A97);
+    internal static readonly LazySchema _InteractWithOffset = new(0xBD3263AFAD426A97);
 
     public ref CUtlVector<uint> InteractWith
     {
@@ -53,7 +53,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<uint>>(_InteractWithOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractExcludeOffset = new(0xBD3263AFC5ECE843);
+    internal static readonly LazySchema _InteractExcludeOffset = new(0xBD3263AFC5ECE843);
 
     public ref CUtlVector<uint> InteractExclude
     {
@@ -62,7 +62,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<uint>>(_InteractExcludeOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailLayersOffset = new(0xBD3263AF91DFEF36);
+    internal static readonly LazySchema _DetailLayersOffset = new(0xBD3263AF91DFEF36);
 
     public ref CUtlVector<uint> DetailLayers
     {
@@ -71,7 +71,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<uint>>(_DetailLayersOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupStringOffset = new(0xBD3263AFCF0517E7);
+    internal static readonly LazySchema _CollisionGroupStringOffset = new(0xBD3263AFCF0517E7);
 
     public string CollisionGroupString
     {
@@ -84,7 +84,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             Schema.SetCUtlString(_Handle, _CollisionGroupStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractAsStringsOffset = new(0xBD3263AF7A4D07B7);
+    internal static readonly LazySchema _InteractAsStringsOffset = new(0xBD3263AF7A4D07B7);
 
     public ref CUtlVector<CUtlString> InteractAsStrings
     {
@@ -93,7 +93,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractAsStringsOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractWithStringsOffset = new(0xBD3263AF691AB483);
+    internal static readonly LazySchema _InteractWithStringsOffset = new(0xBD3263AF691AB483);
 
     public ref CUtlVector<CUtlString> InteractWithStrings
     {
@@ -102,7 +102,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractWithStringsOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractExcludeStringsOffset = new(0xBD3263AF97DC23CF);
+    internal static readonly LazySchema _InteractExcludeStringsOffset = new(0xBD3263AF97DC23CF);
 
     public ref CUtlVector<CUtlString> InteractExcludeStrings
     {
@@ -111,7 +111,7 @@ internal partial class VPhysXCollisionAttributes_tImpl : SchemaClass, VPhysXColl
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InteractExcludeStringsOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailLayerStringsOffset = new(0xBD3263AF9B970BFD);
+    internal static readonly LazySchema _DetailLayerStringsOffset = new(0xBD3263AF9B970BFD);
 
     public ref CUtlVector<CUtlString> DetailLayerStrings
     {

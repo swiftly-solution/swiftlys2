@@ -17,7 +17,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
 {
     public C_INIT_SetHitboxToModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x7129E7BA3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x7129E7BA3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceInModelOffset = new(0x7129E7BAA3C747AC);
+    internal static readonly LazySchema _ForceInModelOffset = new(0x7129E7BAA3C747AC);
 
     public ref int ForceInModel
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<int>(_ForceInModelOffset.Value);
         }
     }
-    private static readonly LazySchema _EvenDistributionOffset = new(0x7129E7BA84932067);
+    internal static readonly LazySchema _EvenDistributionOffset = new(0x7129E7BA84932067);
 
     public ref bool EvenDistribution
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_EvenDistributionOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredHitboxOffset = new(0x7129E7BAFD09531B);
+    internal static readonly LazySchema _DesiredHitboxOffset = new(0x7129E7BAFD09531B);
 
     public ref int DesiredHitbox
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<int>(_DesiredHitboxOffset.Value);
         }
     }
-    private static readonly LazySchema _HitBoxScaleOffset = new(0x7129E7BA58EE3FB7);
+    internal static readonly LazySchema _HitBoxScaleOffset = new(0x7129E7BA58EE3FB7);
     private CParticleCollectionVecInputImpl? _HitBoxScaleInstance;
 
     public CParticleCollectionVecInput HitBoxScale
@@ -65,7 +65,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _DirectionBiasOffset = new(0x7129E7BA5A1697CF);
+    internal static readonly LazySchema _DirectionBiasOffset = new(0x7129E7BA5A1697CF);
 
     public ref Vector DirectionBias
     {
@@ -74,7 +74,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<Vector>(_DirectionBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _MaintainHitboxOffset = new(0x7129E7BAF2061926);
+    internal static readonly LazySchema _MaintainHitboxOffset = new(0x7129E7BAF2061926);
 
     public ref bool MaintainHitbox
     {
@@ -83,7 +83,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_MaintainHitboxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0x7129E7BA10D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0x7129E7BA10D1938B);
 
     public ref bool UseBones
     {
@@ -92,7 +92,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x7129E7BA6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x7129E7BA6A21BB0E);
 
     public string HitboxSetName
     {
@@ -105,7 +105,7 @@ internal partial class C_INIT_SetHitboxToModelImpl : CParticleFunctionInitialize
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _ShellSizeOffset = new(0x7129E7BA04D01B22);
+    internal static readonly LazySchema _ShellSizeOffset = new(0x7129E7BA04D01B22);
     private CParticleCollectionFloatInputImpl? _ShellSizeInstance;
 
     public CParticleCollectionFloatInput ShellSize

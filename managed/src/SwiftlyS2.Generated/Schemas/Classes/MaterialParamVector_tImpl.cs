@@ -17,7 +17,7 @@ internal partial class MaterialParamVector_tImpl : MaterialParam_tImpl, Material
 {
     public MaterialParamVector_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xC82210956B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xC82210956B99AEEA);
 
     public ref Vector4D Value
     {

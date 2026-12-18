@@ -17,7 +17,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
 {
     public PermModelData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x3E367D0B4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x3E367D0B4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModelInfoOffset = new(0x3E367D0B506D8FE2);
+    internal static readonly LazySchema _ModelInfoOffset = new(0x3E367D0B506D8FE2);
     private PermModelInfo_tImpl? _ModelInfoInstance;
 
     public PermModelInfo_t ModelInfo
@@ -42,7 +42,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return instance;
         }
     }
-    private static readonly LazySchema _ExtPartsOffset = new(0x3E367D0B8564C2A6);
+    internal static readonly LazySchema _ExtPartsOffset = new(0x3E367D0B8564C2A6);
 
     public ref CUtlVector<PermModelExtPart_t> ExtParts
     {
@@ -51,7 +51,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<PermModelExtPart_t>>(_ExtPartsOffset.Value);
         }
     }
-    private static readonly LazySchema _RefMeshesOffset = new(0x3E367D0B9FB3727B);
+    internal static readonly LazySchema _RefMeshesOffset = new(0x3E367D0B9FB3727B);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCRenderMesh>> RefMeshes
     {
@@ -60,7 +60,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCRenderMesh>>>(_RefMeshesOffset.Value);
         }
     }
-    private static readonly LazySchema _RefMeshGroupMasksOffset = new(0x3E367D0BDC56A19B);
+    internal static readonly LazySchema _RefMeshGroupMasksOffset = new(0x3E367D0BDC56A19B);
 
     public ref CUtlVector<ulong> RefMeshGroupMasks
     {
@@ -69,7 +69,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<ulong>>(_RefMeshGroupMasksOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPhysGroupMasksOffset = new(0x3E367D0B902CAAFA);
+    internal static readonly LazySchema _RefPhysGroupMasksOffset = new(0x3E367D0B902CAAFA);
 
     public ref CUtlVector<ulong> RefPhysGroupMasks
     {
@@ -78,7 +78,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<ulong>>(_RefPhysGroupMasksOffset.Value);
         }
     }
-    private static readonly LazySchema _RefLODGroupMasksOffset = new(0x3E367D0B0FCE2099);
+    internal static readonly LazySchema _RefLODGroupMasksOffset = new(0x3E367D0B0FCE2099);
 
     public ref CUtlVector<byte> RefLODGroupMasks
     {
@@ -87,7 +87,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<byte>>(_RefLODGroupMasksOffset.Value);
         }
     }
-    private static readonly LazySchema _LodGroupSwitchDistancesOffset = new(0x3E367D0B52CCDE75);
+    internal static readonly LazySchema _LodGroupSwitchDistancesOffset = new(0x3E367D0B52CCDE75);
 
     public ref CUtlVector<float> LodGroupSwitchDistances
     {
@@ -96,7 +96,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<float>>(_LodGroupSwitchDistancesOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPhysicsDataOffset = new(0x3E367D0BF18951CB);
+    internal static readonly LazySchema _RefPhysicsDataOffset = new(0x3E367D0BF18951CB);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCPhysAggregateData>> RefPhysicsData
     {
@@ -105,7 +105,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCPhysAggregateData>>>(_RefPhysicsDataOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPhysicsHitboxDataOffset = new(0x3E367D0B26C451DD);
+    internal static readonly LazySchema _RefPhysicsHitboxDataOffset = new(0x3E367D0B26C451DD);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCPhysAggregateData>> RefPhysicsHitboxData
     {
@@ -114,7 +114,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCPhysAggregateData>>>(_RefPhysicsHitboxDataOffset.Value);
         }
     }
-    private static readonly LazySchema _RefAnimGroupsOffset = new(0x3E367D0BDC24F793);
+    internal static readonly LazySchema _RefAnimGroupsOffset = new(0x3E367D0BDC24F793);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>> RefAnimGroups
     {
@@ -123,7 +123,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCAnimationGroup>>>(_RefAnimGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _RefSequenceGroupsOffset = new(0x3E367D0B823AD8A3);
+    internal static readonly LazySchema _RefSequenceGroupsOffset = new(0x3E367D0B823AD8A3);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCSequenceGroupData>> RefSequenceGroups
     {
@@ -132,7 +132,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCSequenceGroupData>>>(_RefSequenceGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshGroupsOffset = new(0x3E367D0B3EF7CCF4);
+    internal static readonly LazySchema _MeshGroupsOffset = new(0x3E367D0B3EF7CCF4);
 
     public ref CUtlVector<CUtlString> MeshGroups
     {
@@ -141,7 +141,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_MeshGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialGroupsOffset = new(0x3E367D0BDD36CD50);
+    internal static readonly LazySchema _MaterialGroupsOffset = new(0x3E367D0BDD36CD50);
 
     public ref CUtlVector<MaterialGroup_t> MaterialGroups
     {
@@ -150,7 +150,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<MaterialGroup_t>>(_MaterialGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultMeshGroupMaskOffset = new(0x3E367D0B7320202A);
+    internal static readonly LazySchema _DefaultMeshGroupMaskOffset = new(0x3E367D0B7320202A);
 
     public ref ulong DefaultMeshGroupMask
     {
@@ -159,7 +159,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<ulong>(_DefaultMeshGroupMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelSkeletonOffset = new(0x3E367D0BAFF3E579);
+    internal static readonly LazySchema _ModelSkeletonOffset = new(0x3E367D0BAFF3E579);
     private ModelSkeletonData_tImpl? _ModelSkeletonInstance;
 
     public ModelSkeletonData_t ModelSkeleton
@@ -171,7 +171,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return instance;
         }
     }
-    private static readonly LazySchema _RemappingTableOffset = new(0x3E367D0B2AA12BB2);
+    internal static readonly LazySchema _RemappingTableOffset = new(0x3E367D0B2AA12BB2);
 
     public ref CUtlVector<short> RemappingTable
     {
@@ -180,7 +180,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<short>>(_RemappingTableOffset.Value);
         }
     }
-    private static readonly LazySchema _RemappingTableStartsOffset = new(0x3E367D0BE4304DFB);
+    internal static readonly LazySchema _RemappingTableStartsOffset = new(0x3E367D0BE4304DFB);
 
     public ref CUtlVector<ushort> RemappingTableStarts
     {
@@ -189,7 +189,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<ushort>>(_RemappingTableStartsOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneFlexDriversOffset = new(0x3E367D0B3670337F);
+    internal static readonly LazySchema _BoneFlexDriversOffset = new(0x3E367D0B3670337F);
 
     public ref CUtlVector<ModelBoneFlexDriver_t> BoneFlexDrivers
     {
@@ -198,7 +198,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<ModelBoneFlexDriver_t>>(_BoneFlexDriversOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelConfigListOffset = new(0x3E367D0B99085156);
+    internal static readonly LazySchema _ModelConfigListOffset = new(0x3E367D0B99085156);
     private CModelConfigListImpl? _ModelConfigListInstance;
 
     public CModelConfigList? ModelConfigList
@@ -212,7 +212,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return instance;
         }
     }
-    private static readonly LazySchema _BodyGroupsHiddenInToolsOffset = new(0x3E367D0BE312FA8D);
+    internal static readonly LazySchema _BodyGroupsHiddenInToolsOffset = new(0x3E367D0BE312FA8D);
 
     public ref CUtlVector<CUtlString> BodyGroupsHiddenInTools
     {
@@ -221,7 +221,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_BodyGroupsHiddenInToolsOffset.Value);
         }
     }
-    private static readonly LazySchema _RefAnimIncludeModelsOffset = new(0x3E367D0BD99121D7);
+    internal static readonly LazySchema _RefAnimIncludeModelsOffset = new(0x3E367D0BD99121D7);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCModel>> RefAnimIncludeModels
     {
@@ -230,7 +230,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<CStrongHandle<InfoForResourceTypeCModel>>>(_RefAnimIncludeModelsOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimatedMaterialAttributesOffset = new(0x3E367D0BC29D5124);
+    internal static readonly LazySchema _AnimatedMaterialAttributesOffset = new(0x3E367D0BC29D5124);
 
     public ref CUtlVector<PermModelDataAnimatedMaterialAttribute_t> AnimatedMaterialAttributes
     {
@@ -239,7 +239,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<PermModelDataAnimatedMaterialAttribute_t>>(_AnimatedMaterialAttributesOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimGraph2RefsOffset = new(0x3E367D0BE5400138);
+    internal static readonly LazySchema _AnimGraph2RefsOffset = new(0x3E367D0BE5400138);
 
     public ref CUtlVector<ModelAnimGraph2Ref_t> AnimGraph2Refs
     {
@@ -248,7 +248,7 @@ internal partial class PermModelData_tImpl : SchemaClass, PermModelData_t
             return ref _Handle.AsRef<CUtlVector<ModelAnimGraph2Ref_t>>(_AnimGraph2RefsOffset.Value);
         }
     }
-    private static readonly LazySchema _NmSkeletonRefsOffset = new(0x3E367D0BC058F8C5);
+    internal static readonly LazySchema _NmSkeletonRefsOffset = new(0x3E367D0BC058F8C5);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCNmSkeleton>> NmSkeletonRefs
     {

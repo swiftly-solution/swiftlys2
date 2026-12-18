@@ -17,7 +17,7 @@ internal partial class FeBuildBoxRigid_tImpl : FeBoxRigid_tImpl, FeBuildBoxRigid
 {
     public FeBuildBoxRigid_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PriorityOffset = new(0x9E8528AFE7EFB335);
+    internal static readonly LazySchema _PriorityOffset = new(0x9E8528AFE7EFB335);
 
     public ref int Priority
     {
@@ -26,7 +26,7 @@ internal partial class FeBuildBoxRigid_tImpl : FeBoxRigid_tImpl, FeBuildBoxRigid
             return ref _Handle.AsRef<int>(_PriorityOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapHashOffset = new(0x9E8528AF06BCA0A3);
+    internal static readonly LazySchema _VertexMapHashOffset = new(0x9E8528AF06BCA0A3);
 
     public ref uint VertexMapHash
     {
@@ -35,7 +35,7 @@ internal partial class FeBuildBoxRigid_tImpl : FeBoxRigid_tImpl, FeBuildBoxRigid
             return ref _Handle.AsRef<uint>(_VertexMapHashOffset.Value);
         }
     }
-    private static readonly LazySchema _AntitunnelGroupBitsOffset = new(0x9E8528AFA5C6E91A);
+    internal static readonly LazySchema _AntitunnelGroupBitsOffset = new(0x9E8528AFA5C6E91A);
 
     public ref uint AntitunnelGroupBits
     {

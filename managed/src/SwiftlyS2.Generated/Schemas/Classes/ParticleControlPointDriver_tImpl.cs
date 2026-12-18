@@ -17,7 +17,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
 {
     public ParticleControlPointDriver_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0xB7C66843E9EC8FF5);
+    internal static readonly LazySchema _ControlPointOffset = new(0xB7C66843E9EC8FF5);
     private SchemaUntypedField? _ControlPointInstance;
 
     public SchemaUntypedField ControlPoint
@@ -29,7 +29,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
             return instance;
         }
     }
-    private static readonly LazySchema _AttachTypeOffset = new(0xB7C66843432E8381);
+    internal static readonly LazySchema _AttachTypeOffset = new(0xB7C66843432E8381);
 
     public ref ParticleAttachment_t AttachType
     {
@@ -38,7 +38,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0xB7C66843295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0xB7C66843295DA9CB);
 
     public string AttachmentName
     {
@@ -51,7 +51,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xB7C66843BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xB7C66843BD25CC2A);
 
     public ref Vector Offset
     {
@@ -60,7 +60,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _Offset1Offset = new(0xB7C6684346F6B3C0);
+    internal static readonly LazySchema _Offset1Offset = new(0xB7C6684346F6B3C0);
 
     public ref QAngle Offset1
     {
@@ -69,7 +69,7 @@ internal partial class ParticleControlPointDriver_tImpl : SchemaClass, ParticleC
             return ref _Handle.AsRef<QAngle>(_Offset1Offset.Value);
         }
     }
-    private static readonly LazySchema _EntityNameOffset = new(0xB7C6684380D1D3E1);
+    internal static readonly LazySchema _EntityNameOffset = new(0xB7C6684380D1D3E1);
 
     public string EntityName
     {

@@ -17,7 +17,7 @@ internal partial class CVibranceColorCorrectionLayerImpl : CColorCorrectionLayer
 {
     public CVibranceColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VibranceOffset = new(0xB8E9FDD0555BA1AB);
+    internal static readonly LazySchema _VibranceOffset = new(0xB8E9FDD0555BA1AB);
 
     public ref int Vibrance
     {
@@ -26,7 +26,7 @@ internal partial class CVibranceColorCorrectionLayerImpl : CColorCorrectionLayer
             return ref _Handle.AsRef<int>(_VibranceOffset.Value);
         }
     }
-    private static readonly LazySchema _SaturationOffset = new(0xB8E9FDD05BA84D3D);
+    internal static readonly LazySchema _SaturationOffset = new(0xB8E9FDD05BA84D3D);
 
     public ref int Saturation
     {

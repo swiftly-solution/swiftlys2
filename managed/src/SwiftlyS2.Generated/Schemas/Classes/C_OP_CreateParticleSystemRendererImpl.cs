@@ -17,7 +17,7 @@ internal partial class C_OP_CreateParticleSystemRendererImpl : CParticleFunction
 {
     public C_OP_CreateParticleSystemRendererImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectOffset = new(0xB86C827DC5CEB052);
+    internal static readonly LazySchema _EffectOffset = new(0xB86C827DC5CEB052);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> Effect
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CreateParticleSystemRendererImpl : CParticleFunction
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTypeOffset = new(0xB86C827DE1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0xB86C827DE1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_CreateParticleSystemRendererImpl : CParticleFunction
             return ref _Handle.AsRef<EventTypeSelection_t>(_EventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CPsOffset = new(0xB86C827DE280356F);
+    internal static readonly LazySchema _CPsOffset = new(0xB86C827DE280356F);
 
     public ref CUtlLeanVector<CPAssignment_t, int> CPs
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_CreateParticleSystemRendererImpl : CParticleFunction
             return ref _Handle.AsRef<CUtlLeanVector<CPAssignment_t, int>>(_CPsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleConfigOffset = new(0xB86C827D467A5C4C);
+    internal static readonly LazySchema _ParticleConfigOffset = new(0xB86C827D467A5C4C);
 
     public string ParticleConfig
     {
@@ -57,7 +57,7 @@ internal partial class C_OP_CreateParticleSystemRendererImpl : CParticleFunction
             Schema.SetCUtlString(_Handle, _ParticleConfigOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AggregationPosOffset = new(0xB86C827D49456289);
+    internal static readonly LazySchema _AggregationPosOffset = new(0xB86C827D49456289);
     private CPerParticleVecInputImpl? _AggregationPosInstance;
 
     public CPerParticleVecInput AggregationPos

@@ -17,7 +17,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tImpl
 {
     public AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescriptionOffset = new(0x6C81D7B0346F3B69);
+    internal static readonly LazySchema _DescriptionOffset = new(0x6C81D7B0346F3B69);
 
     public string Description
     {
@@ -30,7 +30,7 @@ internal partial class AI_GroundRootMotionMotor_DebugSnapshotData_t__Event_tImpl
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LocationOffset = new(0x6C81D7B00BF5A9A6);
+    internal static readonly LazySchema _LocationOffset = new(0x6C81D7B00BF5A9A6);
 
     public ref Vector Location
     {

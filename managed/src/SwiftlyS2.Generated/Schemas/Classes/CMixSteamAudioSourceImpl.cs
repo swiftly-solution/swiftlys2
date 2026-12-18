@@ -17,7 +17,7 @@ internal partial class CMixSteamAudioSourceImpl : CMixPropertyBaseImpl, CMixStea
 {
     public CMixSteamAudioSourceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InterpolationOffset = new(0x1F9AFBC33A7AEC91);
+    internal static readonly LazySchema _InterpolationOffset = new(0x1F9AFBC33A7AEC91);
 
     public ref SteamAudioHRTFInterpolationType_t Interpolation
     {
@@ -26,7 +26,7 @@ internal partial class CMixSteamAudioSourceImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<SteamAudioHRTFInterpolationType_t>(_InterpolationOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectMixLevelOffset = new(0x1F9AFBC3A98E34F6);
+    internal static readonly LazySchema _DirectMixLevelOffset = new(0x1F9AFBC3A98E34F6);
 
     public ref float DirectMixLevel
     {
@@ -35,7 +35,7 @@ internal partial class CMixSteamAudioSourceImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<float>(_DirectMixLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _EnablePerspectiveCorrectionOffset = new(0x1F9AFBC380120F14);
+    internal static readonly LazySchema _EnablePerspectiveCorrectionOffset = new(0x1F9AFBC380120F14);
 
     public ref bool EnablePerspectiveCorrection
     {
@@ -44,7 +44,7 @@ internal partial class CMixSteamAudioSourceImpl : CMixPropertyBaseImpl, CMixStea
             return ref _Handle.AsRef<bool>(_EnablePerspectiveCorrectionOffset.Value);
         }
     }
-    private static readonly LazySchema _RelativePositionOffset = new(0x1F9AFBC3A2E186D2);
+    internal static readonly LazySchema _RelativePositionOffset = new(0x1F9AFBC3A2E186D2);
 
     public ref bool RelativePosition
     {

@@ -17,7 +17,7 @@ internal partial class CConstraintAnchorImpl : CBaseAnimGraphImpl, CConstraintAn
 {
     public CConstraintAnchorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MassScaleOffset = new(0xD8ABF41001B9E905);
+    internal static readonly LazySchema _MassScaleOffset = new(0xD8ABF41001B9E905);
 
     public ref float MassScale
     {

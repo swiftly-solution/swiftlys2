@@ -17,7 +17,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
 {
     public CFishPoolImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FishCountOffset = new(0x1B71368A31165D02);
+    internal static readonly LazySchema _FishCountOffset = new(0x1B71368A31165D02);
 
     public ref int FishCount
     {
@@ -26,7 +26,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<int>(_FishCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRangeOffset = new(0x1B71368A560879E6);
+    internal static readonly LazySchema _MaxRangeOffset = new(0x1B71368A560879E6);
 
     public ref float MaxRange
     {
@@ -35,7 +35,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<float>(_MaxRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _SwimDepthOffset = new(0x1B71368AA94321F2);
+    internal static readonly LazySchema _SwimDepthOffset = new(0x1B71368AA94321F2);
 
     public ref float SwimDepth
     {
@@ -44,7 +44,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<float>(_SwimDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterLevelOffset = new(0x1B71368AE63A21D6);
+    internal static readonly LazySchema _WaterLevelOffset = new(0x1B71368AE63A21D6);
 
     public ref float WaterLevel
     {
@@ -53,7 +53,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<float>(_WaterLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _IsDormantOffset = new(0x1B71368A1D7D906E);
+    internal static readonly LazySchema _IsDormantOffset = new(0x1B71368A1D7D906E);
 
     public ref bool IsDormant
     {
@@ -62,7 +62,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<bool>(_IsDormantOffset.Value);
         }
     }
-    private static readonly LazySchema _FishesOffset = new(0x1B71368AFDB58C33);
+    internal static readonly LazySchema _FishesOffset = new(0x1B71368AFDB58C33);
 
     public ref CUtlVector<CHandle<CFish>> Fishes
     {
@@ -71,7 +71,7 @@ internal partial class CFishPoolImpl : CBaseEntityImpl, CFishPool
             return ref _Handle.AsRef<CUtlVector<CHandle<CFish>>>(_FishesOffset.Value);
         }
     }
-    private static readonly LazySchema _VisTimerOffset = new(0x1B71368AC8E45FB6);
+    internal static readonly LazySchema _VisTimerOffset = new(0x1B71368AC8E45FB6);
     private CountdownTimerImpl? _VisTimerInstance;
 
     public CountdownTimer VisTimer

@@ -17,7 +17,7 @@ internal partial class EventBugBugComplete_tImpl : SchemaClass, EventBugBugCompl
 {
     public EventBugBugComplete_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PayloadOffset = new(0x55D3BCF778E9157F);
+    internal static readonly LazySchema _PayloadOffset = new(0x55D3BCF778E9157F);
     private EventBugBug_tImpl? _PayloadInstance;
 
     public EventBugBug_t? Payload

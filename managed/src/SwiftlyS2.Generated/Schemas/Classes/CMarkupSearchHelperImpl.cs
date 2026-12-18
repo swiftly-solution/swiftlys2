@@ -17,7 +17,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
 {
     public CMarkupSearchHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NavHullOffset = new(0x5F5CEF8ACDC085E1);
+    internal static readonly LazySchema _NavHullOffset = new(0x5F5CEF8ACDC085E1);
     private NavHull_tImpl? _NavHullInstance;
 
     public NavHull_t NavHull
@@ -29,7 +29,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             return instance;
         }
     }
-    private static readonly LazySchema _TagStringOffset = new(0x5F5CEF8AB8F7ACB6);
+    internal static readonly LazySchema _TagStringOffset = new(0x5F5CEF8AB8F7ACB6);
 
     public string TagString
     {
@@ -42,7 +42,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             Schema.SetCUtlString(_Handle, _TagStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NameStringOffset = new(0x5F5CEF8A4CC86537);
+    internal static readonly LazySchema _NameStringOffset = new(0x5F5CEF8A4CC86537);
 
     public string NameString
     {
@@ -55,7 +55,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             Schema.SetCUtlString(_Handle, _NameStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RefPosOffset = new(0x5F5CEF8A664EC524);
+    internal static readonly LazySchema _RefPosOffset = new(0x5F5CEF8A664EC524);
 
     public ref Vector RefPos
     {
@@ -64,7 +64,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             return ref _Handle.AsRef<Vector>(_RefPosOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPosSetOffset = new(0x5F5CEF8ABD2C2518);
+    internal static readonly LazySchema _RefPosSetOffset = new(0x5F5CEF8ABD2C2518);
 
     public ref bool RefPosSet
     {
@@ -73,7 +73,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             return ref _Handle.AsRef<bool>(_RefPosSetOffset.Value);
         }
     }
-    private static readonly LazySchema _UseStepHeightOffset = new(0x5F5CEF8AAA398A8D);
+    internal static readonly LazySchema _UseStepHeightOffset = new(0x5F5CEF8AAA398A8D);
 
     public ref bool UseStepHeight
     {
@@ -82,7 +82,7 @@ internal partial class CMarkupSearchHelperImpl : SchemaClass, CMarkupSearchHelpe
             return ref _Handle.AsRef<bool>(_UseStepHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x5F5CEF8A8334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x5F5CEF8A8334208F);
 
     public ref bool Active
     {

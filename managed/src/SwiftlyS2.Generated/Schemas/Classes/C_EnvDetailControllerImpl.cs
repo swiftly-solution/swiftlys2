@@ -17,7 +17,7 @@ internal partial class C_EnvDetailControllerImpl : C_BaseEntityImpl, C_EnvDetail
 {
     public C_EnvDetailControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeStartDistOffset = new(0xE20E08A7FBFACAF3);
+    internal static readonly LazySchema _FadeStartDistOffset = new(0xE20E08A7FBFACAF3);
 
     public ref float FadeStartDist
     {
@@ -26,7 +26,7 @@ internal partial class C_EnvDetailControllerImpl : C_BaseEntityImpl, C_EnvDetail
             return ref _Handle.AsRef<float>(_FadeStartDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndDistOffset = new(0xE20E08A76DD6252A);
+    internal static readonly LazySchema _FadeEndDistOffset = new(0xE20E08A76DD6252A);
 
     public ref float FadeEndDist
     {

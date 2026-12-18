@@ -17,7 +17,7 @@ internal partial class PhysicsRagdollPose_tImpl : SchemaClass, PhysicsRagdollPos
 {
     public PhysicsRagdollPose_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RelativeTransformsOffset = new(0x54A98BF925B7C80);
+    internal static readonly LazySchema _RelativeTransformsOffset = new(0x54A98BF925B7C80);
 
     public ref CUtlVector<CTransform> RelativeTransforms
     {
@@ -26,7 +26,7 @@ internal partial class PhysicsRagdollPose_tImpl : SchemaClass, PhysicsRagdollPos
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_RelativeTransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0x54A98BFF6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x54A98BFF6D89572);
 
     public ref CHandle<CBaseEntity> Owner
     {
@@ -35,7 +35,7 @@ internal partial class PhysicsRagdollPose_tImpl : SchemaClass, PhysicsRagdollPos
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _SetFromDebugHistoryOffset = new(0x54A98BF136013F6);
+    internal static readonly LazySchema _SetFromDebugHistoryOffset = new(0x54A98BF136013F6);
 
     public ref bool SetFromDebugHistory
     {

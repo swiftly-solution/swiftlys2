@@ -17,7 +17,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
 {
     public CSeqCmdSeqDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8619E10F63D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x8619E10F63D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x8619E10FDC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x8619E10FDC74A14C);
     private CSeqSeqDescFlagImpl? _FlagsInstance;
 
     public CSeqSeqDescFlag Flags
@@ -38,7 +38,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionOffset = new(0x8619E10F82B0A282);
+    internal static readonly LazySchema _TransitionOffset = new(0x8619E10F82B0A282);
     private CSeqTransitionImpl? _TransitionInstance;
 
     public CSeqTransition Transition
@@ -50,7 +50,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return instance;
         }
     }
-    private static readonly LazySchema _FrameRangeSequenceOffset = new(0x8619E10FAE2B7FB6);
+    internal static readonly LazySchema _FrameRangeSequenceOffset = new(0x8619E10FAE2B7FB6);
 
     public ref short FrameRangeSequence
     {
@@ -59,7 +59,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<short>(_FrameRangeSequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameCountOffset = new(0x8619E10F1DBCD049);
+    internal static readonly LazySchema _FrameCountOffset = new(0x8619E10F1DBCD049);
 
     public ref short FrameCount
     {
@@ -68,7 +68,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<short>(_FrameCountOffset.Value);
         }
     }
-    private static readonly LazySchema _FPSOffset = new(0x8619E10F38CAA4F6);
+    internal static readonly LazySchema _FPSOffset = new(0x8619E10F38CAA4F6);
 
     public ref float FPS
     {
@@ -77,7 +77,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<float>(_FPSOffset.Value);
         }
     }
-    private static readonly LazySchema _SubCyclesOffset = new(0x8619E10FBA8C5B82);
+    internal static readonly LazySchema _SubCyclesOffset = new(0x8619E10FBA8C5B82);
 
     public ref short SubCycles
     {
@@ -86,7 +86,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<short>(_SubCyclesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumLocalResultsOffset = new(0x8619E10FC4396DD8);
+    internal static readonly LazySchema _NumLocalResultsOffset = new(0x8619E10FC4396DD8);
 
     public ref short NumLocalResults
     {
@@ -95,7 +95,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<short>(_NumLocalResultsOffset.Value);
         }
     }
-    private static readonly LazySchema _CmdLayerArrayOffset = new(0x8619E10FA7272079);
+    internal static readonly LazySchema _CmdLayerArrayOffset = new(0x8619E10FA7272079);
 
     public ref CUtlVector<CSeqCmdLayer> CmdLayerArray
     {
@@ -104,7 +104,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<CUtlVector<CSeqCmdLayer>>(_CmdLayerArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _EventArrayOffset = new(0x8619E10FB9FB599C);
+    internal static readonly LazySchema _EventArrayOffset = new(0x8619E10FB9FB599C);
 
     public ref CUtlVector<CAnimEventDefinition> EventArray
     {
@@ -113,7 +113,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityArrayOffset = new(0x8619E10F38F0ACE1);
+    internal static readonly LazySchema _ActivityArrayOffset = new(0x8619E10F38F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {
@@ -122,7 +122,7 @@ internal partial class CSeqCmdSeqDescImpl : SchemaClass, CSeqCmdSeqDesc
             return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _PoseSettingArrayOffset = new(0x8619E10FD257125D);
+    internal static readonly LazySchema _PoseSettingArrayOffset = new(0x8619E10FD257125D);
 
     public ref CUtlVector<CSeqPoseSetting> PoseSettingArray
     {

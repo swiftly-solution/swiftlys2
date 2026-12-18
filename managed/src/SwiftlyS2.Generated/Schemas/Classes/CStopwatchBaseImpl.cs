@@ -17,7 +17,7 @@ internal partial class CStopwatchBaseImpl : CSimpleSimTimerImpl, CStopwatchBase
 {
     public CStopwatchBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsRunningOffset = new(0x80DA66DC45EC173C);
+    internal static readonly LazySchema _IsRunningOffset = new(0x80DA66DC45EC173C);
 
     public ref bool IsRunning
     {

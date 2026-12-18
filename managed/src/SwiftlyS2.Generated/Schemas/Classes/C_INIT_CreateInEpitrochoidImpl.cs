@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
 {
     public C_INIT_CreateInEpitrochoidImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Component1Offset = new(0x3B16C41F125ABCA7);
+    internal static readonly LazySchema _Component1Offset = new(0x3B16C41F125ABCA7);
 
     public ref int Component1
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<int>(_Component1Offset.Value);
         }
     }
-    private static readonly LazySchema _Component2Offset = new(0x3B16C41F135ABE3A);
+    internal static readonly LazySchema _Component2Offset = new(0x3B16C41F135ABE3A);
 
     public ref int Component2
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<int>(_Component2Offset.Value);
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x3B16C41FB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x3B16C41FB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -47,7 +47,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _ParticleDensityOffset = new(0x3B16C41FF720B9EF);
+    internal static readonly LazySchema _ParticleDensityOffset = new(0x3B16C41FF720B9EF);
     private CPerParticleFloatInputImpl? _ParticleDensityInstance;
 
     public CPerParticleFloatInput ParticleDensity
@@ -59,7 +59,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x3B16C41F7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x3B16C41F7F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
@@ -71,7 +71,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _Radius1Offset = new(0x3B16C41FB10C67F4);
+    internal static readonly LazySchema _Radius1Offset = new(0x3B16C41FB10C67F4);
     private CPerParticleFloatInputImpl? _Radius1Instance;
 
     public CPerParticleFloatInput Radius1
@@ -83,7 +83,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _Radius2Offset = new(0x3B16C41FB40C6CAD);
+    internal static readonly LazySchema _Radius2Offset = new(0x3B16C41FB40C6CAD);
     private CPerParticleFloatInputImpl? _Radius2Instance;
 
     public CPerParticleFloatInput Radius2
@@ -95,7 +95,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return instance;
         }
     }
-    private static readonly LazySchema _UseCountOffset = new(0x3B16C41F8836B9AB);
+    internal static readonly LazySchema _UseCountOffset = new(0x3B16C41F8836B9AB);
 
     public ref bool UseCount
     {
@@ -104,7 +104,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<bool>(_UseCountOffset.Value);
         }
     }
-    private static readonly LazySchema _UseLocalCoordsOffset = new(0x3B16C41F8AB11575);
+    internal static readonly LazySchema _UseLocalCoordsOffset = new(0x3B16C41F8AB11575);
 
     public ref bool UseLocalCoords
     {
@@ -113,7 +113,7 @@ internal partial class C_INIT_CreateInEpitrochoidImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<bool>(_UseLocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetExistingPosOffset = new(0x3B16C41F79DD329B);
+    internal static readonly LazySchema _OffsetExistingPosOffset = new(0x3B16C41F79DD329B);
 
     public ref bool OffsetExistingPos
     {

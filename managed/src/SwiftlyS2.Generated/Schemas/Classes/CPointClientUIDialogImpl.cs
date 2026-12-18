@@ -17,7 +17,7 @@ internal partial class CPointClientUIDialogImpl : CBaseClientUIEntityImpl, CPoin
 {
     public CPointClientUIDialogImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActivatorOffset = new(0x1136C185AB093BB2);
+    internal static readonly LazySchema _ActivatorOffset = new(0x1136C185AB093BB2);
 
     public ref CHandle<CBaseEntity> Activator
     {
@@ -26,7 +26,7 @@ internal partial class CPointClientUIDialogImpl : CBaseClientUIEntityImpl, CPoin
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ActivatorOffset.Value);
         }
     }
-    private static readonly LazySchema _StartEnabledOffset = new(0x1136C185500D5C24);
+    internal static readonly LazySchema _StartEnabledOffset = new(0x1136C185500D5C24);
 
     public ref bool StartEnabled
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_AlphaDecayImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_AlphaDecayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinAlphaOffset = new(0x26EE2FFBEC24C4FF);
+    internal static readonly LazySchema _MinAlphaOffset = new(0x26EE2FFBEC24C4FF);
 
     public ref float MinAlpha
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
 {
     public CAnimGraphDoc_CycleControlClipNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagSpansOffset = new(0x47BB8057A56106AC);
+    internal static readonly LazySchema _TagSpansOffset = new(0x47BB8057A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x47BB80572B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x47BB80572B4A24CB);
 
     public string SequenceName
     {
@@ -39,7 +39,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueSourceOffset = new(0x47BB8057D4D5B6B7);
+    internal static readonly LazySchema _ValueSourceOffset = new(0x47BB8057D4D5B6B7);
 
     public ref AnimValueSource ValueSource
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
             return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x47BB8057E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x47BB8057E87A9639);
 
     public string ParamName
     {
@@ -61,7 +61,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x47BB8057BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x47BB8057BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -73,7 +73,7 @@ internal partial class CAnimGraphDoc_CycleControlClipNodeImpl : CAnimGraphDoc_No
             return instance;
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x47BB8057EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x47BB8057EED48004);
 
     public ref bool LockWhenWaning
     {

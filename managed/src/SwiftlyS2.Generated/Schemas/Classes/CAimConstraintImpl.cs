@@ -17,7 +17,7 @@ internal partial class CAimConstraintImpl : CBaseConstraintImpl, CAimConstraint
 {
     public CAimConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AimOffsetOffset = new(0x6C67AB6C43737FEA);
+    internal static readonly LazySchema _AimOffsetOffset = new(0x6C67AB6C43737FEA);
 
     public ref Quaternion AimOffset
     {
@@ -26,7 +26,7 @@ internal partial class CAimConstraintImpl : CBaseConstraintImpl, CAimConstraint
             return ref _Handle.AsRef<Quaternion>(_AimOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _UpTypeOffset = new(0x6C67AB6C038EA2BC);
+    internal static readonly LazySchema _UpTypeOffset = new(0x6C67AB6C038EA2BC);
 
     public ref uint UpType
     {

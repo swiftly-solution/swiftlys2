@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatComparisonNodeImpl : CNmGraphDocFlowNodeI
 {
     public CNmGraphDocFloatComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ComparisonOffset = new(0x87AEC354897F8DE4);
+    internal static readonly LazySchema _ComparisonOffset = new(0x87AEC354897F8DE4);
 
     public ref CNmFloatComparisonNode__Comparison_t Comparison
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatComparisonNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<CNmFloatComparisonNode__Comparison_t>(_ComparisonOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonValueOffset = new(0x87AEC3544C176B7F);
+    internal static readonly LazySchema _ComparisonValueOffset = new(0x87AEC3544C176B7F);
 
     public ref float ComparisonValue
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatComparisonNodeImpl : CNmGraphDocFlowNodeI
             return ref _Handle.AsRef<float>(_ComparisonValueOffset.Value);
         }
     }
-    private static readonly LazySchema _EpsilonOffset = new(0x87AEC35434090A67);
+    internal static readonly LazySchema _EpsilonOffset = new(0x87AEC35434090A67);
 
     public ref float Epsilon
     {

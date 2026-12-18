@@ -17,7 +17,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
 {
     public CPathTrackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PnextOffset = new(0xF86750E8B008D5EE);
+    internal static readonly LazySchema _PnextOffset = new(0xF86750E8B008D5EE);
 
     public ref CHandle<CPathTrack> Pnext
     {
@@ -26,7 +26,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_PnextOffset.Value);
         }
     }
-    private static readonly LazySchema _PpreviousOffset = new(0xF86750E8BD38AFD2);
+    internal static readonly LazySchema _PpreviousOffset = new(0xF86750E8BD38AFD2);
 
     public ref CHandle<CPathTrack> Pprevious
     {
@@ -35,7 +35,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_PpreviousOffset.Value);
         }
     }
-    private static readonly LazySchema _PaltpathOffset = new(0xF86750E868D10551);
+    internal static readonly LazySchema _PaltpathOffset = new(0xF86750E868D10551);
 
     public ref CHandle<CPathTrack> Paltpath
     {
@@ -44,7 +44,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<CHandle<CPathTrack>>(_PaltpathOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xF86750E8C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xF86750E8C631B7EA);
 
     public ref float Speed
     {
@@ -53,7 +53,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xF86750E85ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xF86750E85ACFC08D);
 
     public ref float Radius
     {
@@ -62,7 +62,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthOffset = new(0xF86750E83AFED1B5);
+    internal static readonly LazySchema _LengthOffset = new(0xF86750E83AFED1B5);
 
     public ref float Length
     {
@@ -71,7 +71,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static readonly LazySchema _AltNameOffset = new(0xF86750E8501CA457);
+    internal static readonly LazySchema _AltNameOffset = new(0xF86750E8501CA457);
 
     public string AltName
     {
@@ -84,7 +84,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             Schema.SetString(_Handle, _AltNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IterValOffset = new(0xF86750E808061552);
+    internal static readonly LazySchema _IterValOffset = new(0xF86750E808061552);
 
     public ref int IterVal
     {
@@ -93,7 +93,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<int>(_IterValOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationTypeOffset = new(0xF86750E8468ECE0A);
+    internal static readonly LazySchema _OrientationTypeOffset = new(0xF86750E8468ECE0A);
 
     public ref TrackOrientationType_t OrientationType
     {
@@ -102,7 +102,7 @@ internal partial class CPathTrackImpl : CPointEntityImpl, CPathTrack
             return ref _Handle.AsRef<TrackOrientationType_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPassOffset = new(0xF86750E89B527249);
+    internal static readonly LazySchema _OnPassOffset = new(0xF86750E89B527249);
 
     public ref CEntityIOOutput OnPass
     {

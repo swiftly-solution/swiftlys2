@@ -17,7 +17,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
 {
     public CNmClipImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonOffset = new(0x3FC883BDE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0x3FC883BDE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
-    private static readonly LazySchema _NumFramesOffset = new(0x3FC883BDF764C355);
+    internal static readonly LazySchema _NumFramesOffset = new(0x3FC883BDF764C355);
 
     public ref uint NumFrames
     {
@@ -35,7 +35,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<uint>(_NumFramesOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x3FC883BDBC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x3FC883BDBC5E3BAB);
 
     public ref float Duration
     {
@@ -44,7 +44,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedPoseDataOffset = new(0x3FC883BDDD916D11);
+    internal static readonly LazySchema _CompressedPoseDataOffset = new(0x3FC883BDDD916D11);
 
     public ref CUtlBinaryBlock CompressedPoseData
     {
@@ -53,7 +53,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<CUtlBinaryBlock>(_CompressedPoseDataOffset.Value);
         }
     }
-    private static readonly LazySchema _TrackCompressionSettingsOffset = new(0x3FC883BD94A50263);
+    internal static readonly LazySchema _TrackCompressionSettingsOffset = new(0x3FC883BD94A50263);
 
     public ref CUtlVector<NmCompressionSettings_t> TrackCompressionSettings
     {
@@ -62,7 +62,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<CUtlVector<NmCompressionSettings_t>>(_TrackCompressionSettingsOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedPoseOffsetsOffset = new(0x3FC883BD4B1ECAF7);
+    internal static readonly LazySchema _CompressedPoseOffsetsOffset = new(0x3FC883BD4B1ECAF7);
 
     public ref CUtlVector<uint> CompressedPoseOffsets
     {
@@ -71,7 +71,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<CUtlVector<uint>>(_CompressedPoseOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondaryAnimationsOffset = new(0x3FC883BD9A6B439E);
+    internal static readonly LazySchema _SecondaryAnimationsOffset = new(0x3FC883BD9A6B439E);
     private SchemaUntypedField? _SecondaryAnimationsInstance;
 
     public SchemaUntypedField SecondaryAnimations
@@ -83,7 +83,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return instance;
         }
     }
-    private static readonly LazySchema _FloatChannelDataOffset = new(0x3FC883BD03D8C18C);
+    internal static readonly LazySchema _FloatChannelDataOffset = new(0x3FC883BD03D8C18C);
     private SchemaUntypedField? _FloatChannelDataInstance;
 
     public SchemaUntypedField FloatChannelData
@@ -95,7 +95,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return instance;
         }
     }
-    private static readonly LazySchema _SyncTrackOffset = new(0x3FC883BDB268BEE9);
+    internal static readonly LazySchema _SyncTrackOffset = new(0x3FC883BDB268BEE9);
     private CNmSyncTrackImpl? _SyncTrackInstance;
 
     public CNmSyncTrack SyncTrack
@@ -107,7 +107,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return instance;
         }
     }
-    private static readonly LazySchema _RootMotionOffset = new(0x3FC883BD664A3F27);
+    internal static readonly LazySchema _RootMotionOffset = new(0x3FC883BD664A3F27);
     private CNmRootMotionDataImpl? _RootMotionInstance;
 
     public CNmRootMotionData RootMotion
@@ -119,7 +119,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return instance;
         }
     }
-    private static readonly LazySchema _IsAdditiveOffset = new(0x3FC883BD4146EEF5);
+    internal static readonly LazySchema _IsAdditiveOffset = new(0x3FC883BD4146EEF5);
 
     public ref bool IsAdditive
     {
@@ -128,7 +128,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<bool>(_IsAdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelSpaceSamplingChainOffset = new(0x3FC883BD54666BDA);
+    internal static readonly LazySchema _ModelSpaceSamplingChainOffset = new(0x3FC883BD54666BDA);
 
     public ref CUtlVector<CNmClip__ModelSpaceSamplingChainLink_t> ModelSpaceSamplingChain
     {
@@ -137,7 +137,7 @@ internal partial class CNmClipImpl : SchemaClass, CNmClip
             return ref _Handle.AsRef<CUtlVector<CNmClip__ModelSpaceSamplingChainLink_t>>(_ModelSpaceSamplingChainOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelSpaceBoneSamplingIndicesOffset = new(0x3FC883BD197B4A28);
+    internal static readonly LazySchema _ModelSpaceBoneSamplingIndicesOffset = new(0x3FC883BD197B4A28);
 
     public ref CUtlVector<int> ModelSpaceBoneSamplingIndices
     {

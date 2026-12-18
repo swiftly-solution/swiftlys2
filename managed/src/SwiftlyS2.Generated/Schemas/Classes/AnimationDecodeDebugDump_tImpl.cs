@@ -17,7 +17,7 @@ internal partial class AnimationDecodeDebugDump_tImpl : SchemaClass, AnimationDe
 {
     public AnimationDecodeDebugDump_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProcessingTypeOffset = new(0xA584797F5F059FB6);
+    internal static readonly LazySchema _ProcessingTypeOffset = new(0xA584797F5F059FB6);
 
     public ref AnimationProcessingType_t ProcessingType
     {
@@ -26,7 +26,7 @@ internal partial class AnimationDecodeDebugDump_tImpl : SchemaClass, AnimationDe
             return ref _Handle.AsRef<AnimationProcessingType_t>(_ProcessingTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ElemsOffset = new(0xA584797F3F2FC92B);
+    internal static readonly LazySchema _ElemsOffset = new(0xA584797F3F2FC92B);
 
     public ref CUtlVector<AnimationDecodeDebugDumpElement_t> Elems
     {

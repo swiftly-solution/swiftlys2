@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
 {
     public CAnimGraphDoc_WayPointHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x68FC746D1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x68FC746D1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
             return instance;
         }
     }
-    private static readonly LazySchema _StartCycleOffset = new(0x68FC746DABB46051);
+    internal static readonly LazySchema _StartCycleOffset = new(0x68FC746DABB46051);
 
     public ref float StartCycle
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCycleOffset = new(0x68FC746D176E8F62);
+    internal static readonly LazySchema _EndCycleOffset = new(0x68FC746D176E8F62);
 
     public ref float EndCycle
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<float>(_EndCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyGoalsOffset = new(0x68FC746D3526BA11);
+    internal static readonly LazySchema _OnlyGoalsOffset = new(0x68FC746D3526BA11);
 
     public ref bool OnlyGoals
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_OnlyGoalsOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventOvershootOffset = new(0x68FC746DB161EADA);
+    internal static readonly LazySchema _PreventOvershootOffset = new(0x68FC746DB161EADA);
 
     public ref bool PreventOvershoot
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_WayPointHelperNodeImpl : CAnimGraphDoc_Node
             return ref _Handle.AsRef<bool>(_PreventOvershootOffset.Value);
         }
     }
-    private static readonly LazySchema _PreventUndershootOffset = new(0x68FC746DC22276F8);
+    internal static readonly LazySchema _PreventUndershootOffset = new(0x68FC746DC22276F8);
 
     public ref bool PreventUndershoot
     {

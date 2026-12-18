@@ -17,7 +17,7 @@ internal partial class C_INIT_OffsetVectorToVectorImpl : CParticleFunctionInitia
 {
     public C_INIT_OffsetVectorToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldInputOffset = new(0x36502BDCAE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0x36502BDCAE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_OffsetVectorToVectorImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x36502BDCE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x36502BDCE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -41,7 +41,7 @@ internal partial class C_INIT_OffsetVectorToVectorImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x36502BDC2EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x36502BDC2EFED678);
 
     public ref Vector OutputMin
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_OffsetVectorToVectorImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x36502BDC451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x36502BDC451280D2);
 
     public ref Vector OutputMax
     {
@@ -59,7 +59,7 @@ internal partial class C_INIT_OffsetVectorToVectorImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0x36502BDC7EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0x36502BDC7EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters

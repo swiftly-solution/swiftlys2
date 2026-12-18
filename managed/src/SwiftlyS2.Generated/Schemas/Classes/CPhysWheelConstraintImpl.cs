@@ -17,7 +17,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
 {
     public CPhysWheelConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SuspensionFrequencyOffset = new(0x597D72C29D467E68);
+    internal static readonly LazySchema _SuspensionFrequencyOffset = new(0x597D72C29D467E68);
 
     public ref float SuspensionFrequency
     {
@@ -26,7 +26,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_SuspensionFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _SuspensionDampingRatioOffset = new(0x597D72C2C2F8EAE3);
+    internal static readonly LazySchema _SuspensionDampingRatioOffset = new(0x597D72C2C2F8EAE3);
 
     public ref float SuspensionDampingRatio
     {
@@ -35,7 +35,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_SuspensionDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _SuspensionHeightOffsetOffset = new(0x597D72C2B6CA3042);
+    internal static readonly LazySchema _SuspensionHeightOffsetOffset = new(0x597D72C2B6CA3042);
 
     public ref float SuspensionHeightOffset
     {
@@ -44,7 +44,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_SuspensionHeightOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSuspensionLimitOffset = new(0x597D72C2B8A9BDC2);
+    internal static readonly LazySchema _EnableSuspensionLimitOffset = new(0x597D72C2B8A9BDC2);
 
     public ref bool EnableSuspensionLimit
     {
@@ -53,7 +53,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<bool>(_EnableSuspensionLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSuspensionOffsetOffset = new(0x597D72C2B94341AB);
+    internal static readonly LazySchema _MinSuspensionOffsetOffset = new(0x597D72C2B94341AB);
 
     public ref float MinSuspensionOffset
     {
@@ -62,7 +62,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_MinSuspensionOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSuspensionOffsetOffset = new(0x597D72C22EABFDE9);
+    internal static readonly LazySchema _MaxSuspensionOffsetOffset = new(0x597D72C22EABFDE9);
 
     public ref float MaxSuspensionOffset
     {
@@ -71,7 +71,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_MaxSuspensionOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSteeringLimitOffset = new(0x597D72C25B75B454);
+    internal static readonly LazySchema _EnableSteeringLimitOffset = new(0x597D72C25B75B454);
 
     public ref bool EnableSteeringLimit
     {
@@ -80,7 +80,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<bool>(_EnableSteeringLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinSteeringAngleOffset = new(0x597D72C230EFC46D);
+    internal static readonly LazySchema _MinSteeringAngleOffset = new(0x597D72C230EFC46D);
 
     public ref float MinSteeringAngle
     {
@@ -89,7 +89,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_MinSteeringAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSteeringAngleOffset = new(0x597D72C2BA43F487);
+    internal static readonly LazySchema _MaxSteeringAngleOffset = new(0x597D72C2BA43F487);
 
     public ref float MaxSteeringAngle
     {
@@ -98,7 +98,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_MaxSteeringAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SteeringAxisFrictionOffset = new(0x597D72C24D13EF6B);
+    internal static readonly LazySchema _SteeringAxisFrictionOffset = new(0x597D72C24D13EF6B);
 
     public ref float SteeringAxisFriction
     {
@@ -107,7 +107,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_SteeringAxisFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinAxisFrictionOffset = new(0x597D72C266B468FC);
+    internal static readonly LazySchema _SpinAxisFrictionOffset = new(0x597D72C266B468FC);
 
     public ref float SpinAxisFriction
     {
@@ -116,7 +116,7 @@ internal partial class CPhysWheelConstraintImpl : CPhysConstraintImpl, CPhysWhee
             return ref _Handle.AsRef<float>(_SpinAxisFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _SteeringMimicsEntityOffset = new(0x597D72C2CD5E886D);
+    internal static readonly LazySchema _SteeringMimicsEntityOffset = new(0x597D72C2CD5E886D);
 
     public ref CHandle<CBaseEntity> SteeringMimicsEntity
     {

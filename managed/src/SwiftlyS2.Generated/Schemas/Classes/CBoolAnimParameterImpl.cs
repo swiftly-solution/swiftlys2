@@ -17,7 +17,7 @@ internal partial class CBoolAnimParameterImpl : CConcreteAnimParameterImpl, CBoo
 {
     public CBoolAnimParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x3BF60C6A26126DF);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x3BF60C6A26126DF);
 
     public ref bool DefaultValue
     {

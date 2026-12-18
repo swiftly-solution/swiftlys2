@@ -17,7 +17,7 @@ internal partial class CRevertSavedImpl : CModelPointEntityImpl, CRevertSaved
 {
     public CRevertSavedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoadTimeOffset = new(0x8E0EAC0F9925A540);
+    internal static readonly LazySchema _LoadTimeOffset = new(0x8E0EAC0F9925A540);
 
     public ref float LoadTime
     {
@@ -26,7 +26,7 @@ internal partial class CRevertSavedImpl : CModelPointEntityImpl, CRevertSaved
             return ref _Handle.AsRef<float>(_LoadTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x8E0EAC0F9879A98D);
+    internal static readonly LazySchema _DurationOffset = new(0x8E0EAC0F9879A98D);
 
     public ref float Duration
     {
@@ -35,7 +35,7 @@ internal partial class CRevertSavedImpl : CModelPointEntityImpl, CRevertSaved
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _HoldTimeOffset = new(0x8E0EAC0F105A1BF1);
+    internal static readonly LazySchema _HoldTimeOffset = new(0x8E0EAC0F105A1BF1);
 
     public ref float HoldTime
     {

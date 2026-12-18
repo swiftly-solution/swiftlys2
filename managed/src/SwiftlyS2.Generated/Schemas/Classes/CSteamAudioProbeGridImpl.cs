@@ -17,7 +17,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
 {
     public CSteamAudioProbeGridImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AabbOffset = new(0xE225FCCE21C443F7);
+    internal static readonly LazySchema _AabbOffset = new(0xE225FCCE21C443F7);
     private AABB_tImpl? _AabbInstance;
 
     public AABB_t Aabb
@@ -29,7 +29,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return instance;
         }
     }
-    private static readonly LazySchema _SpacingOffset = new(0xE225FCCE2B86F1BC);
+    internal static readonly LazySchema _SpacingOffset = new(0xE225FCCE2B86F1BC);
 
     public ref float Spacing
     {
@@ -38,7 +38,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return ref _Handle.AsRef<float>(_SpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _NxOffset = new(0xE225FCCECAB4CD8B);
+    internal static readonly LazySchema _NxOffset = new(0xE225FCCECAB4CD8B);
 
     public ref int Nx
     {
@@ -47,7 +47,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return ref _Handle.AsRef<int>(_NxOffset.Value);
         }
     }
-    private static readonly LazySchema _NyOffset = new(0xE225FCCEC9B4CBF8);
+    internal static readonly LazySchema _NyOffset = new(0xE225FCCEC9B4CBF8);
 
     public ref int Ny
     {
@@ -56,7 +56,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return ref _Handle.AsRef<int>(_NyOffset.Value);
         }
     }
-    private static readonly LazySchema _NzOffset = new(0xE225FCCECCB4D0B1);
+    internal static readonly LazySchema _NzOffset = new(0xE225FCCECCB4D0B1);
 
     public ref int Nz
     {
@@ -65,7 +65,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return ref _Handle.AsRef<int>(_NzOffset.Value);
         }
     }
-    private static readonly LazySchema _LineSegmentsOffset = new(0xE225FCCE95532CD1);
+    internal static readonly LazySchema _LineSegmentsOffset = new(0xE225FCCE95532CD1);
 
     public ref CUtlVector<CSteamAudioProbeLineSegment> LineSegments
     {
@@ -74,7 +74,7 @@ internal partial class CSteamAudioProbeGridImpl : SchemaClass, CSteamAudioProbeG
             return ref _Handle.AsRef<CUtlVector<CSteamAudioProbeLineSegment>>(_LineSegmentsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0xE225FCCE242F8EC6);
+    internal static readonly LazySchema _ProbesOffset = new(0xE225FCCE242F8EC6);
 
     public ref CUtlVector<Vector> Probes
     {

@@ -17,7 +17,7 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
 {
     public CNmRootMotionDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformsOffset = new(0x2E2BC46D88C82C58);
+    internal static readonly LazySchema _TransformsOffset = new(0x2E2BC46D88C82C58);
 
     public ref CUtlVector<CTransform> Transforms
     {
@@ -26,7 +26,7 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_TransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumFramesOffset = new(0x2E2BC46DF764C355);
+    internal static readonly LazySchema _NumFramesOffset = new(0x2E2BC46DF764C355);
 
     public ref int NumFrames
     {
@@ -35,7 +35,7 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
             return ref _Handle.AsRef<int>(_NumFramesOffset.Value);
         }
     }
-    private static readonly LazySchema _AverageLinearVelocityOffset = new(0x2E2BC46D497EE0D4);
+    internal static readonly LazySchema _AverageLinearVelocityOffset = new(0x2E2BC46D497EE0D4);
 
     public ref float AverageLinearVelocity
     {
@@ -44,7 +44,7 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
             return ref _Handle.AsRef<float>(_AverageLinearVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _AverageAngularVelocityRadiansOffset = new(0x2E2BC46D11C83D0F);
+    internal static readonly LazySchema _AverageAngularVelocityRadiansOffset = new(0x2E2BC46D11C83D0F);
 
     public ref float AverageAngularVelocityRadians
     {
@@ -53,7 +53,7 @@ internal partial class CNmRootMotionDataImpl : SchemaClass, CNmRootMotionData
             return ref _Handle.AsRef<float>(_AverageAngularVelocityRadiansOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalDeltaOffset = new(0x2E2BC46D71CA0F99);
+    internal static readonly LazySchema _TotalDeltaOffset = new(0x2E2BC46D71CA0F99);
 
     public ref CTransform TotalDelta
     {

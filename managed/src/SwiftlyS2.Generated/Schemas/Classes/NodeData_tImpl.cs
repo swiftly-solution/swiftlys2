@@ -17,7 +17,7 @@ internal partial class NodeData_tImpl : SchemaClass, NodeData_t
 {
     public NodeData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginOffset = new(0xB09FAAA6F26E589B);
+    internal static readonly LazySchema _OriginOffset = new(0xB09FAAA6F26E589B);
 
     public ref Vector Origin
     {
@@ -26,7 +26,7 @@ internal partial class NodeData_tImpl : SchemaClass, NodeData_t
             return ref _Handle.AsRef<Vector>(_OriginOffset.Value);
         }
     }
-    private static readonly LazySchema _MinBoundsOffset = new(0xB09FAAA6114799FE);
+    internal static readonly LazySchema _MinBoundsOffset = new(0xB09FAAA6114799FE);
 
     public ref Vector MinBounds
     {
@@ -35,7 +35,7 @@ internal partial class NodeData_tImpl : SchemaClass, NodeData_t
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0xB09FAAA6C0B4CE60);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0xB09FAAA6C0B4CE60);
 
     public ref Vector MaxBounds
     {
@@ -44,7 +44,7 @@ internal partial class NodeData_tImpl : SchemaClass, NodeData_t
             return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldNodePrefixOffset = new(0xB09FAAA662126457);
+    internal static readonly LazySchema _WorldNodePrefixOffset = new(0xB09FAAA662126457);
 
     public string WorldNodePrefix
     {

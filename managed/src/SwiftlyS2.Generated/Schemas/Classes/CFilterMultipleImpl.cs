@@ -17,7 +17,7 @@ internal partial class CFilterMultipleImpl : CBaseFilterImpl, CFilterMultiple
 {
     public CFilterMultipleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterTypeOffset = new(0x6EA0578071861EDB);
+    internal static readonly LazySchema _FilterTypeOffset = new(0x6EA0578071861EDB);
 
     public ref filter_t FilterType
     {
@@ -26,26 +26,26 @@ internal partial class CFilterMultipleImpl : CBaseFilterImpl, CFilterMultiple
             return ref _Handle.AsRef<filter_t>(_FilterTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterNameOffset = new(0x6EA0578009C86445);
+    internal static readonly LazySchema _FilterNameOffset = new(0x6EA0578009C86445);
     private SchemaStringFixedArray? _FilterNameInstance;
 
     public ISchemaStringFixedArray FilterName
     {
         get
         {
-            var instance = _FilterNameInstance ??= new SchemaStringFixedArray(0, 0x6EA0578009C86445, 10, 8, 8);
+            var instance = _FilterNameInstance ??= new SchemaStringFixedArray(0, 10, 8, 8);
             instance.DangerousSetHandle(_Handle + _FilterNameOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0x6EA0578045D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0x6EA0578045D9E0B1);
     private SchemaFixedArray<CHandle<CBaseEntity>>? _FilterInstance;
 
     public ISchemaFixedArray<CHandle<CBaseEntity>> Filter
     {
         get
         {
-            var instance = _FilterInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 0x6EA0578045D9E0B1, 10, 4, 4);
+            var instance = _FilterInstance ??= new SchemaFixedArray<CHandle<CBaseEntity>>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _FilterOffset.Value);
             return instance;
         }

@@ -17,7 +17,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
 {
     public CC4Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastValidPlayerHeldPositionOffset = new(0x1D49B0B580F67DBC);
+    internal static readonly LazySchema _LastValidPlayerHeldPositionOffset = new(0x1D49B0B580F67DBC);
 
     public ref Vector LastValidPlayerHeldPosition
     {
@@ -26,7 +26,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<Vector>(_LastValidPlayerHeldPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _LastValidDroppedPositionOffset = new(0x1D49B0B552BFA49A);
+    internal static readonly LazySchema _LastValidDroppedPositionOffset = new(0x1D49B0B552BFA49A);
 
     public ref Vector LastValidDroppedPosition
     {
@@ -35,7 +35,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<Vector>(_LastValidDroppedPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _DoValidDroppedPositionCheckOffset = new(0x1D49B0B586C3166D);
+    internal static readonly LazySchema _DoValidDroppedPositionCheckOffset = new(0x1D49B0B586C3166D);
 
     public ref bool DoValidDroppedPositionCheck
     {
@@ -44,7 +44,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<bool>(_DoValidDroppedPositionCheckOffset.Value);
         }
     }
-    private static readonly LazySchema _StartedArmingOffset = new(0x1D49B0B5BE331CA8);
+    internal static readonly LazySchema _StartedArmingOffset = new(0x1D49B0B5BE331CA8);
 
     public ref bool StartedArming
     {
@@ -53,7 +53,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<bool>(_StartedArmingOffset.Value);
         }
     }
-    private static readonly LazySchema _ArmedTimeOffset = new(0x1D49B0B54C4C86C9);
+    internal static readonly LazySchema _ArmedTimeOffset = new(0x1D49B0B54C4C86C9);
     private GameTime_tImpl? _ArmedTimeInstance;
 
     public GameTime_t ArmedTime
@@ -65,7 +65,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return instance;
         }
     }
-    private static readonly LazySchema _BombPlacedAnimationOffset = new(0x1D49B0B52F5F9F2A);
+    internal static readonly LazySchema _BombPlacedAnimationOffset = new(0x1D49B0B52F5F9F2A);
 
     public ref bool BombPlacedAnimation
     {
@@ -74,7 +74,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<bool>(_BombPlacedAnimationOffset.Value);
         }
     }
-    private static readonly LazySchema _IsPlantingViaUseOffset = new(0x1D49B0B566506CF1);
+    internal static readonly LazySchema _IsPlantingViaUseOffset = new(0x1D49B0B566506CF1);
 
     public ref bool IsPlantingViaUse
     {
@@ -83,7 +83,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<bool>(_IsPlantingViaUseOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0x1D49B0B5032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0x1D49B0B5032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -95,7 +95,7 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return instance;
         }
     }
-    private static readonly LazySchema _SpotRulesOffset = new(0x1D49B0B5776CCE44);
+    internal static readonly LazySchema _SpotRulesOffset = new(0x1D49B0B5776CCE44);
 
     public ref int SpotRules
     {
@@ -104,19 +104,19 @@ internal partial class CC4Impl : CCSWeaponBaseImpl, CC4
             return ref _Handle.AsRef<int>(_SpotRulesOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayedArmingBeepsOffset = new(0x1D49B0B525D5D369);
+    internal static readonly LazySchema _PlayedArmingBeepsOffset = new(0x1D49B0B525D5D369);
     private SchemaFixedArray<bool>? _PlayedArmingBeepsInstance;
 
     public ISchemaFixedArray<bool> PlayedArmingBeeps
     {
         get
         {
-            var instance = _PlayedArmingBeepsInstance ??= new SchemaFixedArray<bool>(0, 0x1D49B0B525D5D369, 7, 1, 1);
+            var instance = _PlayedArmingBeepsInstance ??= new SchemaFixedArray<bool>(0, 7, 1, 1);
             instance.DangerousSetHandle(_Handle + _PlayedArmingBeepsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BombPlantedOffset = new(0x1D49B0B53C00B55F);
+    internal static readonly LazySchema _BombPlantedOffset = new(0x1D49B0B53C00B55F);
 
     public ref bool BombPlanted
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StateMachineImpl : SchemaClass, CAnimGraphD
 {
     public CAnimGraphDoc_StateMachineImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StatesOffset = new(0xB5CB1B3C6F284CFF);
+    internal static readonly LazySchema _StatesOffset = new(0xB5CB1B3C6F284CFF);
 
     public ref CUtlVector<SchemaUntypedField> States
     {

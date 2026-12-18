@@ -17,7 +17,7 @@ internal partial class CGrenadeTracerImpl : C_BaseModelEntityImpl, CGrenadeTrace
 {
     public CGrenadeTracerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TracerDurationOffset = new(0x39CF3C792388BF66);
+    internal static readonly LazySchema _TracerDurationOffset = new(0x39CF3C792388BF66);
 
     public ref float TracerDuration
     {
@@ -26,7 +26,7 @@ internal partial class CGrenadeTracerImpl : C_BaseModelEntityImpl, CGrenadeTrace
             return ref _Handle.AsRef<float>(_TracerDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x39CF3C7918853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x39CF3C7918853D59);
 
     public ref GrenadeType_t Type
     {

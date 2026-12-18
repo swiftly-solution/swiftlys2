@@ -17,7 +17,7 @@ internal partial class C_SceneEntity__QueuedEvents_tImpl : SchemaClass, C_SceneE
 {
     public C_SceneEntity__QueuedEvents_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StarttimeOffset = new(0xA0CC44B98A708DEE);
+    internal static readonly LazySchema _StarttimeOffset = new(0xA0CC44B98A708DEE);
 
     public ref float Starttime
     {

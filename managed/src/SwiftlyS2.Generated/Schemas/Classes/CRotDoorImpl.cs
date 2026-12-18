@@ -17,7 +17,7 @@ internal partial class CRotDoorImpl : CBaseDoorImpl, CRotDoor
 {
     public CRotDoorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SolidBspOffset = new(0x175D110BA50CEC89);
+    internal static readonly LazySchema _SolidBspOffset = new(0x175D110BA50CEC89);
 
     public ref bool SolidBsp
     {

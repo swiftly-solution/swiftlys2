@@ -17,7 +17,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
 {
     public CNmTransitionNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetStateNodeIdxOffset = new(0x23B71EF8DE6A1B64);
+    internal static readonly LazySchema _TargetStateNodeIdxOffset = new(0x23B71EF8DE6A1B64);
 
     public ref short TargetStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_TargetStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOverrideNodeIdxOffset = new(0x23B71EF8435EE64C);
+    internal static readonly LazySchema _DurationOverrideNodeIdxOffset = new(0x23B71EF8435EE64C);
 
     public ref short DurationOverrideNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_DurationOverrideNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOffsetOverrideNodeIdxOffset = new(0x23B71EF87B4CE92E);
+    internal static readonly LazySchema _TimeOffsetOverrideNodeIdxOffset = new(0x23B71EF87B4CE92E);
 
     public ref short TimeOffsetOverrideNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_TimeOffsetOverrideNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _StartBoneMaskNodeIdxOffset = new(0x23B71EF8EF270494);
+    internal static readonly LazySchema _StartBoneMaskNodeIdxOffset = new(0x23B71EF8EF270494);
 
     public ref short StartBoneMaskNodeIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_StartBoneMaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x23B71EF8BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x23B71EF8BC5E3BAB);
 
     public ref float Duration
     {
@@ -62,7 +62,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x23B71EF83CBCEB24);
+    internal static readonly LazySchema _BoneMaskBlendInTimePercentageOffset = new(0x23B71EF83CBCEB24);
     private NmPercent_tImpl? _BoneMaskBlendInTimePercentageInstance;
 
     public NmPercent_t BoneMaskBlendInTimePercentage
@@ -74,7 +74,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return instance;
         }
     }
-    private static readonly LazySchema _TimeOffsetOffset = new(0x23B71EF86F4EE629);
+    internal static readonly LazySchema _TimeOffsetOffset = new(0x23B71EF86F4EE629);
 
     public ref float TimeOffset
     {
@@ -83,7 +83,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<float>(_TimeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionOptionsOffset = new(0x23B71EF8875C9EAC);
+    internal static readonly LazySchema _TransitionOptionsOffset = new(0x23B71EF8875C9EAC);
     private CNmBitFlagsImpl? _TransitionOptionsInstance;
 
     public CNmBitFlags TransitionOptions
@@ -95,7 +95,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return instance;
         }
     }
-    private static readonly LazySchema _TargetSyncIDNodeIdxOffset = new(0x23B71EF8A952D9BD);
+    internal static readonly LazySchema _TargetSyncIDNodeIdxOffset = new(0x23B71EF8A952D9BD);
 
     public ref short TargetSyncIDNodeIdx
     {
@@ -104,7 +104,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<short>(_TargetSyncIDNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendWeightEasingOffset = new(0x23B71EF8E7454DC5);
+    internal static readonly LazySchema _BlendWeightEasingOffset = new(0x23B71EF8E7454DC5);
 
     public ref NmEasingOperation_t BlendWeightEasing
     {
@@ -113,7 +113,7 @@ internal partial class CNmTransitionNode__CDefinitionImpl : CNmPoseNode__CDefini
             return ref _Handle.AsRef<NmEasingOperation_t>(_BlendWeightEasingOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionBlendOffset = new(0x23B71EF88DADB2AE);
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x23B71EF88DADB2AE);
 
     public ref NmRootMotionBlendMode_t RootMotionBlend
     {

@@ -17,7 +17,7 @@ internal partial class CSoundEnvelopeImpl : SchemaClass, CSoundEnvelope
 {
     public CSoundEnvelopeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentOffset = new(0xDF974C315AD334FA);
+    internal static readonly LazySchema _CurrentOffset = new(0xDF974C315AD334FA);
 
     public ref float Current
     {
@@ -26,7 +26,7 @@ internal partial class CSoundEnvelopeImpl : SchemaClass, CSoundEnvelope
             return ref _Handle.AsRef<float>(_CurrentOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xDF974C31FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0xDF974C31FA08A9E8);
 
     public ref float Target
     {
@@ -35,7 +35,7 @@ internal partial class CSoundEnvelopeImpl : SchemaClass, CSoundEnvelope
             return ref _Handle.AsRef<float>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _RateOffset = new(0xDF974C316C5ECD07);
+    internal static readonly LazySchema _RateOffset = new(0xDF974C316C5ECD07);
 
     public ref float Rate
     {
@@ -44,7 +44,7 @@ internal partial class CSoundEnvelopeImpl : SchemaClass, CSoundEnvelope
             return ref _Handle.AsRef<float>(_RateOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceupdateOffset = new(0xDF974C3131B01C25);
+    internal static readonly LazySchema _ForceupdateOffset = new(0xDF974C3131B01C25);
 
     public ref bool Forceupdate
     {

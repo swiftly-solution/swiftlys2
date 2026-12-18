@@ -17,7 +17,7 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
 {
     public CMixEnvelopeTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseValueOffset = new(0xB6C7429CB5B71A9B);
+    internal static readonly LazySchema _BaseValueOffset = new(0xB6C7429CB5B71A9B);
 
     public ref float BaseValue
     {
@@ -26,7 +26,7 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
             return ref _Handle.AsRef<float>(_BaseValueOffset.Value);
         }
     }
-    private static readonly LazySchema _DestinationValueOffset = new(0xB6C7429C05945C0A);
+    internal static readonly LazySchema _DestinationValueOffset = new(0xB6C7429C05945C0A);
 
     public ref float DestinationValue
     {
@@ -35,7 +35,7 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
             return ref _Handle.AsRef<float>(_DestinationValueOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTimeOffset = new(0xB6C7429CC5A41DD6);
+    internal static readonly LazySchema _AttackTimeOffset = new(0xB6C7429CC5A41DD6);
 
     public ref float AttackTime
     {
@@ -44,7 +44,7 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
             return ref _Handle.AsRef<float>(_AttackTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _HoldTimeOffset = new(0xB6C7429C0A26F66F);
+    internal static readonly LazySchema _HoldTimeOffset = new(0xB6C7429C0A26F66F);
 
     public ref float HoldTime
     {
@@ -53,7 +53,7 @@ internal partial class CMixEnvelopeTriggerImpl : CMixPropertyBaseImpl, CMixEnvel
             return ref _Handle.AsRef<float>(_HoldTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeOffset = new(0xB6C7429C86296445);
+    internal static readonly LazySchema _ReleaseTimeOffset = new(0xB6C7429C86296445);
 
     public ref float ReleaseTime
     {

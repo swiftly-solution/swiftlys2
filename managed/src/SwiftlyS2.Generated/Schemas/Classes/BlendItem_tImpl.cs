@@ -17,7 +17,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
 {
     public BlendItem_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagsOffset = new(0x8FC3054B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0x8FC3054B46C8540);
 
     public ref CUtlVector<TagSpan_t> Tags
     {
@@ -26,7 +26,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
             return ref _Handle.AsRef<CUtlVector<TagSpan_t>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildOffset = new(0x8FC30544A0B773F);
+    internal static readonly LazySchema _ChildOffset = new(0x8FC30544A0B773F);
     private CAnimUpdateNodeRefImpl? _ChildInstance;
 
     public CAnimUpdateNodeRef Child
@@ -38,7 +38,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
             return instance;
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x8FC3054E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x8FC3054E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -50,7 +50,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
             return instance;
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x8FC3054DE9CFC5D);
+    internal static readonly LazySchema _PosOffset = new(0x8FC3054DE9CFC5D);
 
     public ref Vector2D Pos
     {
@@ -59,7 +59,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
             return ref _Handle.AsRef<Vector2D>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x8FC3054BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x8FC3054BC5E3BAB);
 
     public ref float Duration
     {
@@ -68,7 +68,7 @@ internal partial class BlendItem_tImpl : SchemaClass, BlendItem_t
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _UseCustomDurationOffset = new(0x8FC3054F9BF05AB);
+    internal static readonly LazySchema _UseCustomDurationOffset = new(0x8FC3054F9BF05AB);
 
     public ref bool UseCustomDuration
     {

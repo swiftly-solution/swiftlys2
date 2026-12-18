@@ -17,7 +17,7 @@ internal partial class C_OP_SetSingleControlPointPositionImpl : CParticleFunctio
 {
     public C_OP_SetSingleControlPointPositionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SetOnceOffset = new(0xFE0B7A4D6B261086);
+    internal static readonly LazySchema _SetOnceOffset = new(0xFE0B7A4D6B261086);
 
     public ref bool SetOnce
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetSingleControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_SetOnceOffset.Value);
         }
     }
-    private static readonly LazySchema _CP1Offset = new(0xFE0B7A4DD4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0xFE0B7A4DD4B1E579);
 
     public ref int CP1
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetSingleControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0xFE0B7A4D408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0xFE0B7A4D408288D9);
     private CParticleCollectionVecInputImpl? _CP1PosInstance;
 
     public CParticleCollectionVecInput CP1Pos
@@ -47,7 +47,7 @@ internal partial class C_OP_SetSingleControlPointPositionImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0xFE0B7A4D3A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0xFE0B7A4D3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput

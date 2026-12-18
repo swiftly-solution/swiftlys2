@@ -17,7 +17,7 @@ internal partial class CNmClipDocEventImpl : SchemaClass, CNmClipDocEvent
 {
     public CNmClipDocEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x114E858767FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x114E858767FE9DC4);
 
     public ref float StartTime
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEventImpl : SchemaClass, CNmClipDocEvent
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x114E8587BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x114E8587BC5E3BAB);
 
     public ref float Duration
     {

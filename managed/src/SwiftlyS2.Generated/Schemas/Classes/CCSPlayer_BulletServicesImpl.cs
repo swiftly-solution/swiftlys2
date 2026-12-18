@@ -17,7 +17,7 @@ internal partial class CCSPlayer_BulletServicesImpl : CPlayerPawnComponentImpl, 
 {
     public CCSPlayer_BulletServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TotalHitsOnServerOffset = new(0x39B0E99E8006CF29);
+    internal static readonly LazySchema _TotalHitsOnServerOffset = new(0x39B0E99E8006CF29);
 
     public ref int TotalHitsOnServer
     {

@@ -17,7 +17,7 @@ internal partial class CLogicNPCCounterAABBImpl : CLogicNPCCounterImpl, CLogicNP
 {
     public CLogicNPCCounterAABBImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOuterMinsOffset = new(0x264C2C4B185EC6F4);
+    internal static readonly LazySchema _DistanceOuterMinsOffset = new(0x264C2C4B185EC6F4);
 
     public ref Vector DistanceOuterMins
     {
@@ -26,7 +26,7 @@ internal partial class CLogicNPCCounterAABBImpl : CLogicNPCCounterImpl, CLogicNP
             return ref _Handle.AsRef<Vector>(_DistanceOuterMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOuterMaxsOffset = new(0x264C2C4B99738B36);
+    internal static readonly LazySchema _DistanceOuterMaxsOffset = new(0x264C2C4B99738B36);
 
     public ref Vector DistanceOuterMaxs
     {
@@ -35,7 +35,7 @@ internal partial class CLogicNPCCounterAABBImpl : CLogicNPCCounterImpl, CLogicNP
             return ref _Handle.AsRef<Vector>(_DistanceOuterMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterMinsOffset = new(0x264C2C4B30928F3D);
+    internal static readonly LazySchema _OuterMinsOffset = new(0x264C2C4B30928F3D);
 
     public ref Vector OuterMins
     {
@@ -44,7 +44,7 @@ internal partial class CLogicNPCCounterAABBImpl : CLogicNPCCounterImpl, CLogicNP
             return ref _Handle.AsRef<Vector>(_OuterMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _OuterMaxsOffset = new(0x264C2C4BC9A77947);
+    internal static readonly LazySchema _OuterMaxsOffset = new(0x264C2C4BC9A77947);
 
     public ref Vector OuterMaxs
     {

@@ -17,7 +17,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
 {
     public CPhysicsPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MotionEnabledOffset = new(0xC3FD37FE8956B83C);
+    internal static readonly LazySchema _MotionEnabledOffset = new(0xC3FD37FE8956B83C);
 
     public ref CEntityIOOutput MotionEnabled
     {
@@ -26,7 +26,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_MotionEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAwakenedOffset = new(0xC3FD37FE03EDBB66);
+    internal static readonly LazySchema _OnAwakenedOffset = new(0xC3FD37FE03EDBB66);
 
     public ref CEntityIOOutput OnAwakened
     {
@@ -35,7 +35,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAwakenedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAwakeOffset = new(0xC3FD37FEE3FE59B3);
+    internal static readonly LazySchema _OnAwakeOffset = new(0xC3FD37FEE3FE59B3);
 
     public ref CEntityIOOutput OnAwake
     {
@@ -44,7 +44,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAwakeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnAsleepOffset = new(0xC3FD37FE8CFD4346);
+    internal static readonly LazySchema _OnAsleepOffset = new(0xC3FD37FE8CFD4346);
 
     public ref CEntityIOOutput OnAsleep
     {
@@ -53,7 +53,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnAsleepOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerUseOffset = new(0xC3FD37FE611C9A14);
+    internal static readonly LazySchema _OnPlayerUseOffset = new(0xC3FD37FE611C9A14);
 
     public ref CEntityIOOutput OnPlayerUse
     {
@@ -62,7 +62,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerUseOffset.Value);
         }
     }
-    private static readonly LazySchema _OnOutOfWorldOffset = new(0xC3FD37FE3016DC53);
+    internal static readonly LazySchema _OnOutOfWorldOffset = new(0xC3FD37FE3016DC53);
 
     public ref CEntityIOOutput OnOutOfWorld
     {
@@ -71,7 +71,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnOutOfWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPlayerPickupOffset = new(0xC3FD37FEDE81BF25);
+    internal static readonly LazySchema _OnPlayerPickupOffset = new(0xC3FD37FEDE81BF25);
 
     public ref CEntityIOOutput OnPlayerPickup
     {
@@ -80,7 +80,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayerPickupOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNavIgnoreOffset = new(0xC3FD37FE5A6B880F);
+    internal static readonly LazySchema _ForceNavIgnoreOffset = new(0xC3FD37FE5A6B880F);
 
     public ref bool ForceNavIgnore
     {
@@ -89,7 +89,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_ForceNavIgnoreOffset.Value);
         }
     }
-    private static readonly LazySchema _NoNavmeshBlockerOffset = new(0xC3FD37FEED423D60);
+    internal static readonly LazySchema _NoNavmeshBlockerOffset = new(0xC3FD37FEED423D60);
 
     public ref bool NoNavmeshBlocker
     {
@@ -98,7 +98,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_NoNavmeshBlockerOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNpcExcludeOffset = new(0xC3FD37FE4194963F);
+    internal static readonly LazySchema _ForceNpcExcludeOffset = new(0xC3FD37FE4194963F);
 
     public ref bool ForceNpcExclude
     {
@@ -107,7 +107,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_ForceNpcExcludeOffset.Value);
         }
     }
-    private static readonly LazySchema _MassScaleOffset = new(0xC3FD37FE01B9E905);
+    internal static readonly LazySchema _MassScaleOffset = new(0xC3FD37FE01B9E905);
 
     public ref float MassScale
     {
@@ -116,7 +116,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<float>(_MassScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BuoyancyScaleOffset = new(0xC3FD37FE296C36AB);
+    internal static readonly LazySchema _BuoyancyScaleOffset = new(0xC3FD37FE296C36AB);
 
     public ref float BuoyancyScale
     {
@@ -125,7 +125,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<float>(_BuoyancyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageTypeOffset = new(0xC3FD37FE17488B28);
+    internal static readonly LazySchema _DamageTypeOffset = new(0xC3FD37FE17488B28);
 
     public ref int DamageType
     {
@@ -134,7 +134,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<int>(_DamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageToEnableMotionOffset = new(0xC3FD37FE6A217278);
+    internal static readonly LazySchema _DamageToEnableMotionOffset = new(0xC3FD37FE6A217278);
 
     public ref int DamageToEnableMotion
     {
@@ -143,7 +143,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<int>(_DamageToEnableMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceToEnableMotionOffset = new(0xC3FD37FE95BEED1A);
+    internal static readonly LazySchema _ForceToEnableMotionOffset = new(0xC3FD37FE95BEED1A);
 
     public ref float ForceToEnableMotion
     {
@@ -152,7 +152,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<float>(_ForceToEnableMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _DroppedByPlayerOffset = new(0xC3FD37FEAE58B7C9);
+    internal static readonly LazySchema _DroppedByPlayerOffset = new(0xC3FD37FEAE58B7C9);
 
     public ref bool DroppedByPlayer
     {
@@ -161,7 +161,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_DroppedByPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _TouchedByPlayerOffset = new(0xC3FD37FE3D91E55D);
+    internal static readonly LazySchema _TouchedByPlayerOffset = new(0xC3FD37FE3D91E55D);
 
     public ref bool TouchedByPlayer
     {
@@ -170,7 +170,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_TouchedByPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstCollisionAfterLaunchOffset = new(0xC3FD37FEC9D93EAC);
+    internal static readonly LazySchema _FirstCollisionAfterLaunchOffset = new(0xC3FD37FEC9D93EAC);
 
     public ref bool FirstCollisionAfterLaunch
     {
@@ -179,7 +179,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_FirstCollisionAfterLaunchOffset.Value);
         }
     }
-    private static readonly LazySchema _HasBeenAwakenedOffset = new(0xC3FD37FE93DAAC9B);
+    internal static readonly LazySchema _HasBeenAwakenedOffset = new(0xC3FD37FE93DAAC9B);
 
     public ref bool HasBeenAwakened
     {
@@ -188,7 +188,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_HasBeenAwakenedOffset.Value);
         }
     }
-    private static readonly LazySchema _IsOverridePropOffset = new(0xC3FD37FE43F03A10);
+    internal static readonly LazySchema _IsOverridePropOffset = new(0xC3FD37FE43F03A10);
 
     public ref bool IsOverrideProp
     {
@@ -197,7 +197,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_IsOverridePropOffset.Value);
         }
     }
-    private static readonly LazySchema _LastBurnOffset = new(0xC3FD37FE7EF64B16);
+    internal static readonly LazySchema _LastBurnOffset = new(0xC3FD37FE7EF64B16);
     private GameTime_tImpl? _LastBurnInstance;
 
     public GameTime_t LastBurn
@@ -209,7 +209,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return instance;
         }
     }
-    private static readonly LazySchema _DynamicContinuousContactBehaviorOffset = new(0xC3FD37FE4846D0CD);
+    internal static readonly LazySchema _DynamicContinuousContactBehaviorOffset = new(0xC3FD37FE4846D0CD);
 
     public ref DynamicContinuousContactBehavior_t DynamicContinuousContactBehavior
     {
@@ -218,7 +218,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<DynamicContinuousContactBehavior_t>(_DynamicContinuousContactBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _NextCheckDisableMotionContactsTimeOffset = new(0xC3FD37FE50052C1A);
+    internal static readonly LazySchema _NextCheckDisableMotionContactsTimeOffset = new(0xC3FD37FE50052C1A);
     private GameTime_tImpl? _NextCheckDisableMotionContactsTimeInstance;
 
     public GameTime_t NextCheckDisableMotionContactsTime
@@ -230,7 +230,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return instance;
         }
     }
-    private static readonly LazySchema _InitialGlowStateOffset = new(0xC3FD37FE5260376A);
+    internal static readonly LazySchema _InitialGlowStateOffset = new(0xC3FD37FE5260376A);
 
     public ref int InitialGlowState
     {
@@ -239,7 +239,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<int>(_InitialGlowStateOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeOffset = new(0xC3FD37FED03F97ED);
+    internal static readonly LazySchema _GlowRangeOffset = new(0xC3FD37FED03F97ED);
 
     public ref int GlowRange
     {
@@ -248,7 +248,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<int>(_GlowRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeMinOffset = new(0xC3FD37FEA28EDB1F);
+    internal static readonly LazySchema _GlowRangeMinOffset = new(0xC3FD37FEA28EDB1F);
 
     public ref int GlowRangeMin
     {
@@ -257,7 +257,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<int>(_GlowRangeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowColorOffset = new(0xC3FD37FE74A5EE03);
+    internal static readonly LazySchema _GlowColorOffset = new(0xC3FD37FE74A5EE03);
 
     public ref Color GlowColor
     {
@@ -266,7 +266,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<Color>(_GlowColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldAutoConvertBackFromDebrisOffset = new(0xC3FD37FE456AC920);
+    internal static readonly LazySchema _ShouldAutoConvertBackFromDebrisOffset = new(0xC3FD37FE456AC920);
 
     public ref bool ShouldAutoConvertBackFromDebris
     {
@@ -275,7 +275,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_ShouldAutoConvertBackFromDebrisOffset.Value);
         }
     }
-    private static readonly LazySchema _MuteImpactEffectsOffset = new(0xC3FD37FE8D5DDE78);
+    internal static readonly LazySchema _MuteImpactEffectsOffset = new(0xC3FD37FE8D5DDE78);
 
     public ref bool MuteImpactEffects
     {
@@ -284,7 +284,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_MuteImpactEffectsOffset.Value);
         }
     }
-    private static readonly LazySchema _NavObstacleTypeOffset = new(0xC3FD37FE81B09A2F);
+    internal static readonly LazySchema _NavObstacleTypeOffset = new(0xC3FD37FE81B09A2F);
 
     public ref INavObstacle__NavObstacleType_t NavObstacleType
     {
@@ -293,7 +293,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<INavObstacle__NavObstacleType_t>(_NavObstacleTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateNavWhenMovingOffset = new(0xC3FD37FEBD48B1CF);
+    internal static readonly LazySchema _UpdateNavWhenMovingOffset = new(0xC3FD37FEBD48B1CF);
 
     public ref bool UpdateNavWhenMoving
     {
@@ -302,7 +302,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_UpdateNavWhenMovingOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceNavObstacleCutOffset = new(0xC3FD37FE56F775A0);
+    internal static readonly LazySchema _ForceNavObstacleCutOffset = new(0xC3FD37FE56F775A0);
 
     public ref bool ForceNavObstacleCut
     {
@@ -311,7 +311,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_ForceNavObstacleCutOffset.Value);
         }
     }
-    private static readonly LazySchema _AcceptDamageFromHeldObjectsOffset = new(0xC3FD37FE6B4982E1);
+    internal static readonly LazySchema _AcceptDamageFromHeldObjectsOffset = new(0xC3FD37FE6B4982E1);
 
     public ref bool AcceptDamageFromHeldObjects
     {
@@ -320,7 +320,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_AcceptDamageFromHeldObjectsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableUseOutputOffset = new(0xC3FD37FE2426C360);
+    internal static readonly LazySchema _EnableUseOutputOffset = new(0xC3FD37FE2426C360);
 
     public ref bool EnableUseOutput
     {
@@ -329,7 +329,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_EnableUseOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _CrateTypeOffset = new(0xC3FD37FE5B05CA48);
+    internal static readonly LazySchema _CrateTypeOffset = new(0xC3FD37FE5B05CA48);
 
     public ref CPhysicsProp__CrateType_t CrateType
     {
@@ -338,31 +338,31 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<CPhysicsProp__CrateType_t>(_CrateTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrItemClassOffset = new(0xC3FD37FE35D963A1);
+    internal static readonly LazySchema _StrItemClassOffset = new(0xC3FD37FE35D963A1);
     private SchemaStringFixedArray? _StrItemClassInstance;
 
     public ISchemaStringFixedArray StrItemClass
     {
         get
         {
-            var instance = _StrItemClassInstance ??= new SchemaStringFixedArray(0, 0xC3FD37FE35D963A1, 4, 8, 8);
+            var instance = _StrItemClassInstance ??= new SchemaStringFixedArray(0, 4, 8, 8);
             instance.DangerousSetHandle(_Handle + _StrItemClassOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ItemCountOffset = new(0xC3FD37FEA5886501);
+    internal static readonly LazySchema _ItemCountOffset = new(0xC3FD37FEA5886501);
     private SchemaFixedArray<int>? _ItemCountInstance;
 
     public ISchemaFixedArray<int> ItemCount
     {
         get
         {
-            var instance = _ItemCountInstance ??= new SchemaFixedArray<int>(0, 0xC3FD37FEA5886501, 4, 4, 4);
+            var instance = _ItemCountInstance ??= new SchemaFixedArray<int>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _ItemCountOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _RemovableForAmmoBalancingOffset = new(0xC3FD37FEF629CF16);
+    internal static readonly LazySchema _RemovableForAmmoBalancingOffset = new(0xC3FD37FEF629CF16);
 
     public ref bool RemovableForAmmoBalancing
     {
@@ -371,7 +371,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_RemovableForAmmoBalancingOffset.Value);
         }
     }
-    private static readonly LazySchema _AwakeOffset = new(0xC3FD37FE9A5C15BC);
+    internal static readonly LazySchema _AwakeOffset = new(0xC3FD37FE9A5C15BC);
 
     public ref bool Awake
     {
@@ -380,7 +380,7 @@ internal partial class CPhysicsPropImpl : CBreakablePropImpl, CPhysicsProp
             return ref _Handle.AsRef<bool>(_AwakeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachedToReferenceFrameOffset = new(0xC3FD37FED2A5449A);
+    internal static readonly LazySchema _AttachedToReferenceFrameOffset = new(0xC3FD37FED2A5449A);
 
     public ref bool AttachedToReferenceFrame
     {

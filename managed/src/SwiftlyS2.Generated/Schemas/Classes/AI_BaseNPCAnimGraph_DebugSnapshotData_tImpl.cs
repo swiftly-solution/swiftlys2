@@ -17,7 +17,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
 {
     public AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Ag2_update_idOffset = new(0xC191B83C8397CF91);
+    internal static readonly LazySchema _Ag2_update_idOffset = new(0xC191B83C8397CF91);
 
     public ref int Ag2_update_id
     {
@@ -26,7 +26,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<int>(_Ag2_update_idOffset.Value);
         }
     }
-    private static readonly LazySchema _E_action_desiredOffset = new(0xC191B83C18A816AA);
+    internal static readonly LazySchema _E_action_desiredOffset = new(0xC191B83C18A816AA);
 
     public ref CGlobalSymbol E_action_desired
     {
@@ -35,7 +35,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_action_desiredOffset.Value);
         }
     }
-    private static readonly LazySchema _E_action_handshake_restartOffset = new(0xC191B83C1708CA55);
+    internal static readonly LazySchema _E_action_handshake_restartOffset = new(0xC191B83C1708CA55);
 
     public ref CGlobalSymbol E_action_handshake_restart
     {
@@ -44,7 +44,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_restartOffset.Value);
         }
     }
-    private static readonly LazySchema _E_action_handshake_body_authority_currentOffset = new(0xC191B83CECA167D2);
+    internal static readonly LazySchema _E_action_handshake_body_authority_currentOffset = new(0xC191B83CECA167D2);
 
     public ref CGlobalSymbol E_action_handshake_body_authority_current
     {
@@ -53,7 +53,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_currentOffset.Value);
         }
     }
-    private static readonly LazySchema _E_action_handshake_body_authority_desiredOffset = new(0xC191B83C26FDC22D);
+    internal static readonly LazySchema _E_action_handshake_body_authority_desiredOffset = new(0xC191B83C26FDC22D);
 
     public ref CGlobalSymbol E_action_handshake_body_authority_desired
     {
@@ -62,7 +62,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_action_handshake_body_authority_desiredOffset.Value);
         }
     }
-    private static readonly LazySchema _E_movement_type_desiredOffset = new(0xC191B83C3F404754);
+    internal static readonly LazySchema _E_movement_type_desiredOffset = new(0xC191B83C3F404754);
 
     public ref CGlobalSymbol E_movement_type_desired
     {
@@ -71,7 +71,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_type_desiredOffset.Value);
         }
     }
-    private static readonly LazySchema _E_movement_handshake_restartOffset = new(0xC191B83C628A4C1A);
+    internal static readonly LazySchema _E_movement_handshake_restartOffset = new(0xC191B83C628A4C1A);
 
     public ref CGlobalSymbol E_movement_handshake_restart
     {
@@ -80,7 +80,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_restartOffset.Value);
         }
     }
-    private static readonly LazySchema _E_movement_handshake_body_authority_currentOffset = new(0xC191B83C2FC6C293);
+    internal static readonly LazySchema _E_movement_handshake_body_authority_currentOffset = new(0xC191B83C2FC6C293);
 
     public ref CGlobalSymbol E_movement_handshake_body_authority_current
     {
@@ -89,7 +89,7 @@ internal partial class AI_BaseNPCAnimGraph_DebugSnapshotData_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_E_movement_handshake_body_authority_currentOffset.Value);
         }
     }
-    private static readonly LazySchema _E_movement_handshake_body_authority_desiredOffset = new(0xC191B83C981EDC70);
+    internal static readonly LazySchema _E_movement_handshake_body_authority_desiredOffset = new(0xC191B83C981EDC70);
 
     public ref CGlobalSymbol E_movement_handshake_body_authority_desired
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_RandomForceImpl : CParticleFunctionForceImpl, C_OP_R
 {
     public C_OP_RandomForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinForceOffset = new(0x4BB81519FA8D2AE2);
+    internal static readonly LazySchema _MinForceOffset = new(0x4BB81519FA8D2AE2);
 
     public ref Vector MinForce
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RandomForceImpl : CParticleFunctionForceImpl, C_OP_R
             return ref _Handle.AsRef<Vector>(_MinForceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxForceOffset = new(0x4BB815192324D8D8);
+    internal static readonly LazySchema _MaxForceOffset = new(0x4BB815192324D8D8);
 
     public ref Vector MaxForce
     {

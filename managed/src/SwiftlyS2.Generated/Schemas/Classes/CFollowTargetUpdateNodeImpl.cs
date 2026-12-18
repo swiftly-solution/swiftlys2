@@ -17,7 +17,7 @@ internal partial class CFollowTargetUpdateNodeImpl : CUnaryUpdateNodeImpl, CFoll
 {
     public CFollowTargetUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedDataOffset = new(0x2A45E9CB6960AF8C);
+    internal static readonly LazySchema _OpFixedDataOffset = new(0x2A45E9CB6960AF8C);
     private FollowTargetOpFixedSettings_tImpl? _OpFixedDataInstance;
 
     public FollowTargetOpFixedSettings_t OpFixedData
@@ -29,7 +29,7 @@ internal partial class CFollowTargetUpdateNodeImpl : CUnaryUpdateNodeImpl, CFoll
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterPositionOffset = new(0x2A45E9CBDA71CD41);
+    internal static readonly LazySchema _ParameterPositionOffset = new(0x2A45E9CBDA71CD41);
     private CAnimParamHandleImpl? _ParameterPositionInstance;
 
     public CAnimParamHandle ParameterPosition
@@ -41,7 +41,7 @@ internal partial class CFollowTargetUpdateNodeImpl : CUnaryUpdateNodeImpl, CFoll
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterOrientationOffset = new(0x2A45E9CB1320E9C8);
+    internal static readonly LazySchema _ParameterOrientationOffset = new(0x2A45E9CB1320E9C8);
     private CAnimParamHandleImpl? _ParameterOrientationInstance;
 
     public CAnimParamHandle ParameterOrientation

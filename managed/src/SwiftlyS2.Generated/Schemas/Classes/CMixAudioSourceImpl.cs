@@ -17,7 +17,7 @@ internal partial class CMixAudioSourceImpl : CMixPropertyBaseImpl, CMixAudioSour
 {
     public CMixAudioSourceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KvContainerOffset = new(0x7573D7ABE436AC5B);
+    internal static readonly LazySchema _KvContainerOffset = new(0x7573D7ABE436AC5B);
     private SchemaUntypedField? _KvContainerInstance;
 
     public SchemaUntypedField KvContainer

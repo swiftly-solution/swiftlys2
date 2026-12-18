@@ -17,7 +17,7 @@ internal partial class C_OP_RemapBoundingVolumetoCPImpl : CParticleFunctionPreEm
 {
     public C_OP_RemapBoundingVolumetoCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutControlPointNumberOffset = new(0xBFFF451ED021D73F);
+    internal static readonly LazySchema _OutControlPointNumberOffset = new(0xBFFF451ED021D73F);
 
     public ref int OutControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapBoundingVolumetoCPImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<int>(_OutControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xBFFF451EE88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xBFFF451EE88A0D0F);
 
     public ref float InputMin
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapBoundingVolumetoCPImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xBFFF451ED6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xBFFF451ED6766901);
 
     public ref float InputMax
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapBoundingVolumetoCPImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xBFFF451E5F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xBFFF451E5F8D7716);
 
     public ref float OutputMin
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapBoundingVolumetoCPImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xBFFF451E51A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xBFFF451E51A0E8C4);
 
     public ref float OutputMax
     {

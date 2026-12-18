@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_BoneVelocityMetricImpl : CAnimGraphDoc_Moti
 {
     public CAnimGraphDoc_BoneVelocityMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x68CC189BFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x68CC189BFDEE0E0C);
 
     public string BoneName
     {

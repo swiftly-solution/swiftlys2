@@ -17,7 +17,7 @@ internal partial class C_OP_RemapControlPointDirectionToVectorImpl : CParticleFu
 {
     public C_OP_RemapControlPointDirectionToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xB5467A62E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB5467A62E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapControlPointDirectionToVectorImpl : CParticleFu
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xB5467A62B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xB5467A62B731A42F);
 
     public ref float Scale
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_RemapControlPointDirectionToVectorImpl : CParticleFu
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xB5467A623F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xB5467A623F31A6BD);
 
     public ref int ControlPointNumber
     {

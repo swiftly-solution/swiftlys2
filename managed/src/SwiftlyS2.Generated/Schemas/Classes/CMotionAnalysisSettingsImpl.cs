@@ -17,7 +17,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
 {
     public CMotionAnalysisSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescriptionOffset = new(0xC14D070F678744E9);
+    internal static readonly LazySchema _DescriptionOffset = new(0xC14D070F678744E9);
 
     public string Description
     {
@@ -30,7 +30,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
             Schema.SetCUtlString(_Handle, _DescriptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LinearThresholdSlowOffset = new(0xC14D070FC0566A80);
+    internal static readonly LazySchema _LinearThresholdSlowOffset = new(0xC14D070FC0566A80);
 
     public ref float LinearThresholdSlow
     {
@@ -39,7 +39,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
             return ref _Handle.AsRef<float>(_LinearThresholdSlowOffset.Value);
         }
     }
-    private static readonly LazySchema _LinearThresholdStoppedOffset = new(0xC14D070FEB2E8716);
+    internal static readonly LazySchema _LinearThresholdStoppedOffset = new(0xC14D070FEB2E8716);
 
     public ref float LinearThresholdStopped
     {
@@ -48,7 +48,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
             return ref _Handle.AsRef<float>(_LinearThresholdStoppedOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularThresholdSlowOffset = new(0xC14D070FF184D287);
+    internal static readonly LazySchema _AngularThresholdSlowOffset = new(0xC14D070FF184D287);
 
     public ref float AngularThresholdSlow
     {
@@ -57,7 +57,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
             return ref _Handle.AsRef<float>(_AngularThresholdSlowOffset.Value);
         }
     }
-    private static readonly LazySchema _AngularThresholdStoppedOffset = new(0xC14D070FF5DD6983);
+    internal static readonly LazySchema _AngularThresholdStoppedOffset = new(0xC14D070FF5DD6983);
 
     public ref float AngularThresholdStopped
     {
@@ -66,7 +66,7 @@ internal partial class CMotionAnalysisSettingsImpl : SchemaClass, CMotionAnalysi
             return ref _Handle.AsRef<float>(_AngularThresholdStoppedOffset.Value);
         }
     }
-    private static readonly LazySchema _FeetOffset = new(0xC14D070FF8E463D5);
+    internal static readonly LazySchema _FeetOffset = new(0xC14D070FF8E463D5);
     private SchemaUntypedField? _FeetInstance;
 
     public SchemaUntypedField Feet

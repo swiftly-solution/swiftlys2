@@ -17,7 +17,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
 {
     public CDebugSnapshotData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TextOffset = new(0x9C6DA567BC311DE);
+    internal static readonly LazySchema _TextOffset = new(0x9C6DA567BC311DE);
 
     public string Text
     {
@@ -30,7 +30,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             Schema.SetCUtlString(_Handle, _TextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DataTypeOffset = new(0x9C6DA56ECE618ED);
+    internal static readonly LazySchema _DataTypeOffset = new(0x9C6DA56ECE618ED);
 
     public ref uint DataType
     {
@@ -39,7 +39,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<uint>(_DataTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _UserFlagsOffset = new(0x9C6DA56EC5A358D);
+    internal static readonly LazySchema _UserFlagsOffset = new(0x9C6DA56EC5A358D);
 
     public ref uint UserFlags
     {
@@ -48,7 +48,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<uint>(_UserFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _UserDataOffset = new(0x9C6DA5693973262);
+    internal static readonly LazySchema _UserDataOffset = new(0x9C6DA5693973262);
 
     public ref uint UserData
     {
@@ -57,7 +57,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<uint>(_UserDataOffset.Value);
         }
     }
-    private static readonly LazySchema _UserVectorOffset = new(0x9C6DA56E6F5E499);
+    internal static readonly LazySchema _UserVectorOffset = new(0x9C6DA56E6F5E499);
 
     public ref Vector UserVector
     {
@@ -66,7 +66,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<Vector>(_UserVectorOffset.Value);
         }
     }
-    private static readonly LazySchema _UserTransformOffset = new(0x9C6DA56ACEA073A);
+    internal static readonly LazySchema _UserTransformOffset = new(0x9C6DA56ACEA073A);
 
     public ref CTransform UserTransform
     {
@@ -75,7 +75,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<CTransform>(_UserTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _UserShapeOffset = new(0x9C6DA5655E98A6F);
+    internal static readonly LazySchema _UserShapeOffset = new(0x9C6DA5655E98A6F);
     private CGenericShapeProxyImpl? _UserShapeInstance;
 
     public CGenericShapeProxy UserShape
@@ -87,7 +87,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return instance;
         }
     }
-    private static readonly LazySchema _DrawColorOffset = new(0x9C6DA56CA92F1F2);
+    internal static readonly LazySchema _DrawColorOffset = new(0x9C6DA56CA92F1F2);
 
     public ref Color DrawColor
     {
@@ -96,7 +96,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<Color>(_DrawColorOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugOverlayDataOffset = new(0x9C6DA563966F410);
+    internal static readonly LazySchema _DebugOverlayDataOffset = new(0x9C6DA563966F410);
 
     public ref CUtlVector<PointerTo<CDebugDrawHistoryData>> DebugOverlayData
     {
@@ -105,7 +105,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<CUtlVector<PointerTo<CDebugDrawHistoryData>>>(_DebugOverlayDataOffset.Value);
         }
     }
-    private static readonly LazySchema _StructuredDataOffset = new(0x9C6DA5642C5A5E8);
+    internal static readonly LazySchema _StructuredDataOffset = new(0x9C6DA5642C5A5E8);
     private DebugSnapshotBaseStructuredData_tImpl? _StructuredDataInstance;
 
     public DebugSnapshotBaseStructuredData_t? StructuredData
@@ -119,7 +119,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return instance;
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0x9C6DA566EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x9C6DA566EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -128,7 +128,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityNameOffset = new(0x9C6DA56D1F0769A);
+    internal static readonly LazySchema _EntityNameOffset = new(0x9C6DA56D1F0769A);
 
     public string EntityName
     {
@@ -141,7 +141,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             Schema.SetCUtlString(_Handle, _EntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityIndexOffset = new(0x9C6DA56BDB9BC5A);
+    internal static readonly LazySchema _EntityIndexOffset = new(0x9C6DA56BDB9BC5A);
 
     public ref uint EntityIndex
     {
@@ -150,7 +150,7 @@ internal partial class CDebugSnapshotData_tImpl : SchemaClass, CDebugSnapshotDat
             return ref _Handle.AsRef<uint>(_EntityIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildrenOffset = new(0x9C6DA567415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x9C6DA567415FA72);
 
     public ref CUtlLeanVector<CDebugSnapshotData_t, int> Children
     {

@@ -17,7 +17,7 @@ internal partial class CSetParameterActionUpdaterImpl : CAnimActionUpdaterImpl, 
 {
     public CSetParameterActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamOffset = new(0x2CC56544679286A4);
+    internal static readonly LazySchema _ParamOffset = new(0x2CC56544679286A4);
     private CAnimParamHandleImpl? _ParamInstance;
 
     public CAnimParamHandle Param
@@ -29,7 +29,7 @@ internal partial class CSetParameterActionUpdaterImpl : CAnimActionUpdaterImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x2CC565446B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x2CC565446B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value

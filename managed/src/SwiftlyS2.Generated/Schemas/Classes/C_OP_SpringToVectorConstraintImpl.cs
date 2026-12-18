@@ -17,7 +17,7 @@ internal partial class C_OP_SpringToVectorConstraintImpl : CParticleFunctionCons
 {
     public C_OP_SpringToVectorConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RestLengthOffset = new(0xF442244193AC4079);
+    internal static readonly LazySchema _RestLengthOffset = new(0xF442244193AC4079);
     private CPerParticleFloatInputImpl? _RestLengthInstance;
 
     public CPerParticleFloatInput RestLength
@@ -29,7 +29,7 @@ internal partial class C_OP_SpringToVectorConstraintImpl : CParticleFunctionCons
             return instance;
         }
     }
-    private static readonly LazySchema _MinDistanceOffset = new(0xF442244192BCAD06);
+    internal static readonly LazySchema _MinDistanceOffset = new(0xF442244192BCAD06);
     private CPerParticleFloatInputImpl? _MinDistanceInstance;
 
     public CPerParticleFloatInput MinDistance
@@ -41,7 +41,7 @@ internal partial class C_OP_SpringToVectorConstraintImpl : CParticleFunctionCons
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistanceOffset = new(0xF442244198893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xF442244198893360);
     private CPerParticleFloatInputImpl? _MaxDistanceInstance;
 
     public CPerParticleFloatInput MaxDistance
@@ -53,7 +53,7 @@ internal partial class C_OP_SpringToVectorConstraintImpl : CParticleFunctionCons
             return instance;
         }
     }
-    private static readonly LazySchema _RestingLengthOffset = new(0xF4422441BB988EAF);
+    internal static readonly LazySchema _RestingLengthOffset = new(0xF4422441BB988EAF);
     private CPerParticleFloatInputImpl? _RestingLengthInstance;
 
     public CPerParticleFloatInput RestingLength
@@ -65,7 +65,7 @@ internal partial class C_OP_SpringToVectorConstraintImpl : CParticleFunctionCons
             return instance;
         }
     }
-    private static readonly LazySchema _AnchorVectorOffset = new(0xF442244180D613F3);
+    internal static readonly LazySchema _AnchorVectorOffset = new(0xF442244180D613F3);
     private CPerParticleVecInputImpl? _AnchorVectorInstance;
 
     public CPerParticleVecInput AnchorVector

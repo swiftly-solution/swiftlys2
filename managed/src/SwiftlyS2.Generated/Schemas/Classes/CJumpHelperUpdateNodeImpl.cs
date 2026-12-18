@@ -17,7 +17,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
 {
     public CJumpHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetParamOffset = new(0xB5EA3127D85B45EB);
+    internal static readonly LazySchema _TargetParamOffset = new(0xB5EA3127D85B45EB);
     private CAnimParamHandleImpl? _TargetParamInstance;
 
     public CAnimParamHandle TargetParam
@@ -29,7 +29,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return instance;
         }
     }
-    private static readonly LazySchema _OriginalJumpMovementOffset = new(0xB5EA31277E064DE5);
+    internal static readonly LazySchema _OriginalJumpMovementOffset = new(0xB5EA31277E064DE5);
 
     public ref Vector OriginalJumpMovement
     {
@@ -38,7 +38,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return ref _Handle.AsRef<Vector>(_OriginalJumpMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalJumpDurationOffset = new(0xB5EA3127DC8F3370);
+    internal static readonly LazySchema _OriginalJumpDurationOffset = new(0xB5EA3127DC8F3370);
 
     public ref float OriginalJumpDuration
     {
@@ -47,7 +47,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return ref _Handle.AsRef<float>(_OriginalJumpDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpStartCycleOffset = new(0xB5EA31275B46CD7D);
+    internal static readonly LazySchema _JumpStartCycleOffset = new(0xB5EA31275B46CD7D);
 
     public ref float JumpStartCycle
     {
@@ -56,7 +56,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return ref _Handle.AsRef<float>(_JumpStartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpEndCycleOffset = new(0xB5EA3127FDF5C656);
+    internal static readonly LazySchema _JumpEndCycleOffset = new(0xB5EA3127FDF5C656);
 
     public ref float JumpEndCycle
     {
@@ -65,7 +65,7 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return ref _Handle.AsRef<float>(_JumpEndCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _CorrectionMethodOffset = new(0xB5EA31271E19BA51);
+    internal static readonly LazySchema _CorrectionMethodOffset = new(0xB5EA31271E19BA51);
 
     public ref JumpCorrectionMethod CorrectionMethod
     {
@@ -74,19 +74,19 @@ internal partial class CJumpHelperUpdateNodeImpl : CSequenceUpdateNodeImpl, CJum
             return ref _Handle.AsRef<JumpCorrectionMethod>(_CorrectionMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslationAxisOffset = new(0xB5EA3127F062387D);
+    internal static readonly LazySchema _TranslationAxisOffset = new(0xB5EA3127F062387D);
     private SchemaFixedArray<bool>? _TranslationAxisInstance;
 
     public ISchemaFixedArray<bool> TranslationAxis
     {
         get
         {
-            var instance = _TranslationAxisInstance ??= new SchemaFixedArray<bool>(0, 0xB5EA3127F062387D, 3, 1, 1);
+            var instance = _TranslationAxisInstance ??= new SchemaFixedArray<bool>(0, 3, 1, 1);
             instance.DangerousSetHandle(_Handle + _TranslationAxisOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleSpeedOffset = new(0xB5EA31272776330C);
+    internal static readonly LazySchema _ScaleSpeedOffset = new(0xB5EA31272776330C);
 
     public ref bool ScaleSpeed
     {

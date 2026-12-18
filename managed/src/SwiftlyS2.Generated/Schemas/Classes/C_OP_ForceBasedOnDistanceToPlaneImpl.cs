@@ -17,7 +17,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
 {
     public C_OP_ForceBasedOnDistanceToPlaneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDistOffset = new(0x41A5EAC25219494D);
+    internal static readonly LazySchema _MinDistOffset = new(0x41A5EAC25219494D);
 
     public ref float MinDist
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<float>(_MinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceAtMinDistOffset = new(0x41A5EAC23BD9C5EB);
+    internal static readonly LazySchema _ForceAtMinDistOffset = new(0x41A5EAC23BD9C5EB);
 
     public ref Vector ForceAtMinDist
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<Vector>(_ForceAtMinDistOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistOffset = new(0x41A5EAC2EFFD23F7);
+    internal static readonly LazySchema _MaxDistOffset = new(0x41A5EAC2EFFD23F7);
 
     public ref float MaxDist
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<float>(_MaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceAtMaxDistOffset = new(0x41A5EAC24119AAF9);
+    internal static readonly LazySchema _ForceAtMaxDistOffset = new(0x41A5EAC24119AAF9);
 
     public ref Vector ForceAtMaxDist
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<Vector>(_ForceAtMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneNormalOffset = new(0x41A5EAC221103682);
+    internal static readonly LazySchema _PlaneNormalOffset = new(0x41A5EAC221103682);
 
     public ref Vector PlaneNormal
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<Vector>(_PlaneNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x41A5EAC23F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x41A5EAC23F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_ForceBasedOnDistanceToPlaneImpl : CParticleFunctionF
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ExponentOffset = new(0x41A5EAC220A7BCBC);
+    internal static readonly LazySchema _ExponentOffset = new(0x41A5EAC220A7BCBC);
 
     public ref float Exponent
     {

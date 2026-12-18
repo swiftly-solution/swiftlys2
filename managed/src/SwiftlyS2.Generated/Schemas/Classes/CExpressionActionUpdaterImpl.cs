@@ -17,7 +17,7 @@ internal partial class CExpressionActionUpdaterImpl : CAnimActionUpdaterImpl, CE
 {
     public CExpressionActionUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamOffset = new(0x3B8502F3679286A4);
+    internal static readonly LazySchema _ParamOffset = new(0x3B8502F3679286A4);
     private CAnimParamHandleImpl? _ParamInstance;
 
     public CAnimParamHandle Param
@@ -29,7 +29,7 @@ internal partial class CExpressionActionUpdaterImpl : CAnimActionUpdaterImpl, CE
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTypeOffset = new(0x3B8502F3F05DFDD9);
+    internal static readonly LazySchema _ParamTypeOffset = new(0x3B8502F3F05DFDD9);
 
     public ref AnimParamType_t ParamType
     {
@@ -38,7 +38,7 @@ internal partial class CExpressionActionUpdaterImpl : CAnimActionUpdaterImpl, CE
             return ref _Handle.AsRef<AnimParamType_t>(_ParamTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptOffset = new(0x3B8502F329D70FB0);
+    internal static readonly LazySchema _ScriptOffset = new(0x3B8502F329D70FB0);
     private AnimScriptHandleImpl? _ScriptInstance;
 
     public AnimScriptHandle Script

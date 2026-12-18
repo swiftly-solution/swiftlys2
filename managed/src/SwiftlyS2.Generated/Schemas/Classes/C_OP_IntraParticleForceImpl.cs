@@ -17,7 +17,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
 {
     public C_OP_IntraParticleForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttractionMinDistanceOffset = new(0x784412D0CEAEE62D);
+    internal static readonly LazySchema _AttractionMinDistanceOffset = new(0x784412D0CEAEE62D);
 
     public ref float AttractionMinDistance
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_AttractionMinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AttractionMaxDistanceOffset = new(0x784412D04052F81F);
+    internal static readonly LazySchema _AttractionMaxDistanceOffset = new(0x784412D04052F81F);
 
     public ref float AttractionMaxDistance
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_AttractionMaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AttractionMaxStrengthOffset = new(0x784412D09FE72EFD);
+    internal static readonly LazySchema _AttractionMaxStrengthOffset = new(0x784412D09FE72EFD);
 
     public ref float AttractionMaxStrength
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_AttractionMaxStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _RepulsionMinDistanceOffset = new(0x784412D018F9EFB1);
+    internal static readonly LazySchema _RepulsionMinDistanceOffset = new(0x784412D018F9EFB1);
 
     public ref float RepulsionMinDistance
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_RepulsionMinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _RepulsionMaxDistanceOffset = new(0x784412D05B7D269B);
+    internal static readonly LazySchema _RepulsionMaxDistanceOffset = new(0x784412D05B7D269B);
 
     public ref float RepulsionMaxDistance
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_RepulsionMaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _RepulsionMaxStrengthOffset = new(0x784412D0B9401C21);
+    internal static readonly LazySchema _RepulsionMaxStrengthOffset = new(0x784412D0B9401C21);
 
     public ref float RepulsionMaxStrength
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_IntraParticleForceImpl : CParticleFunctionForceImpl,
             return ref _Handle.AsRef<float>(_RepulsionMaxStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAABBOffset = new(0x784412D029AAFF2E);
+    internal static readonly LazySchema _UseAABBOffset = new(0x784412D029AAFF2E);
 
     public ref bool UseAABB
     {

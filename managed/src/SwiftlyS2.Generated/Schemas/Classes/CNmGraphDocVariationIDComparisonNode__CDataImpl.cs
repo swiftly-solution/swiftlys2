@@ -17,7 +17,7 @@ internal partial class CNmGraphDocVariationIDComparisonNode__CDataImpl : CNmGrap
 {
     public CNmGraphDocVariationIDComparisonNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValuesOffset = new(0x20ED835FFBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0x20ED835FFBEDDADB);
 
     public ref CUtlVector<CGlobalSymbol> Values
     {

@@ -17,7 +17,7 @@ internal partial class GameAmmoTypeInfo_tImpl : AmmoTypeInfo_tImpl, GameAmmoType
 {
     public GameAmmoTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BuySizeOffset = new(0x64034C7E8E17434E);
+    internal static readonly LazySchema _BuySizeOffset = new(0x64034C7E8E17434E);
 
     public ref int BuySize
     {
@@ -26,7 +26,7 @@ internal partial class GameAmmoTypeInfo_tImpl : AmmoTypeInfo_tImpl, GameAmmoType
             return ref _Handle.AsRef<int>(_BuySizeOffset.Value);
         }
     }
-    private static readonly LazySchema _CostOffset = new(0x64034C7E919660C4);
+    internal static readonly LazySchema _CostOffset = new(0x64034C7E919660C4);
 
     public ref int Cost
     {

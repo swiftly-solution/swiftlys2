@@ -17,7 +17,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
 {
     public CBoneMaskUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListIndexOffset = new(0x213CBA4D30288377);
+    internal static readonly LazySchema _WeightListIndexOffset = new(0x213CBA4D30288377);
 
     public ref int WeightListIndex
     {
@@ -26,7 +26,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<int>(_WeightListIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionBlendOffset = new(0x213CBA4DAF24631C);
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x213CBA4DAF24631C);
 
     public ref float RootMotionBlend
     {
@@ -35,7 +35,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<float>(_RootMotionBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendSpaceOffset = new(0x213CBA4D9DCBC41E);
+    internal static readonly LazySchema _BlendSpaceOffset = new(0x213CBA4D9DCBC41E);
 
     public ref BoneMaskBlendSpace BlendSpace
     {
@@ -44,7 +44,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _FootMotionTimingOffset = new(0x213CBA4DBB17F13D);
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x213CBA4DBB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
@@ -53,7 +53,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBlendScaleOffset = new(0x213CBA4DF5B40057);
+    internal static readonly LazySchema _UseBlendScaleOffset = new(0x213CBA4DF5B40057);
 
     public ref bool UseBlendScale
     {
@@ -62,7 +62,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<bool>(_UseBlendScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendValueSourceOffset = new(0x213CBA4D7AB7C374);
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0x213CBA4D7AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
@@ -71,7 +71,7 @@ internal partial class CBoneMaskUpdateNodeImpl : CBinaryUpdateNodeImpl, CBoneMas
             return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendParameterOffset = new(0x213CBA4D40990659);
+    internal static readonly LazySchema _BlendParameterOffset = new(0x213CBA4D40990659);
     private CAnimParamHandleImpl? _BlendParameterInstance;
 
     public CAnimParamHandle BlendParameter

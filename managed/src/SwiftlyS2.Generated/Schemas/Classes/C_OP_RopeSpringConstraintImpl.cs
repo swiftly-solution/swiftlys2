@@ -17,7 +17,7 @@ internal partial class C_OP_RopeSpringConstraintImpl : CParticleFunctionConstrai
 {
     public C_OP_RopeSpringConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RestLengthOffset = new(0x2CF6156393AC4079);
+    internal static readonly LazySchema _RestLengthOffset = new(0x2CF6156393AC4079);
     private CParticleCollectionFloatInputImpl? _RestLengthInstance;
 
     public CParticleCollectionFloatInput RestLength
@@ -29,7 +29,7 @@ internal partial class C_OP_RopeSpringConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _MinDistanceOffset = new(0x2CF6156392BCAD06);
+    internal static readonly LazySchema _MinDistanceOffset = new(0x2CF6156392BCAD06);
     private CParticleCollectionFloatInputImpl? _MinDistanceInstance;
 
     public CParticleCollectionFloatInput MinDistance
@@ -41,7 +41,7 @@ internal partial class C_OP_RopeSpringConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _MaxDistanceOffset = new(0x2CF6156398893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0x2CF6156398893360);
     private CParticleCollectionFloatInputImpl? _MaxDistanceInstance;
 
     public CParticleCollectionFloatInput MaxDistance
@@ -53,7 +53,7 @@ internal partial class C_OP_RopeSpringConstraintImpl : CParticleFunctionConstrai
             return instance;
         }
     }
-    private static readonly LazySchema _AdjustmentScaleOffset = new(0x2CF61563A29D34AE);
+    internal static readonly LazySchema _AdjustmentScaleOffset = new(0x2CF61563A29D34AE);
 
     public ref float AdjustmentScale
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RopeSpringConstraintImpl : CParticleFunctionConstrai
             return ref _Handle.AsRef<float>(_AdjustmentScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialRestingLengthOffset = new(0x2CF61563FE9273C1);
+    internal static readonly LazySchema _InitialRestingLengthOffset = new(0x2CF61563FE9273C1);
     private CParticleCollectionFloatInputImpl? _InitialRestingLengthInstance;
 
     public CParticleCollectionFloatInput InitialRestingLength

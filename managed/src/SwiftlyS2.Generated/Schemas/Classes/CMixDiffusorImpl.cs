@@ -17,7 +17,7 @@ internal partial class CMixDiffusorImpl : CMixPropertyBaseImpl, CMixDiffusor
 {
     public CMixDiffusorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SizeOffset = new(0x54D720BA4CF0EBC6);
+    internal static readonly LazySchema _SizeOffset = new(0x54D720BA4CF0EBC6);
 
     public ref float Size
     {
@@ -26,7 +26,7 @@ internal partial class CMixDiffusorImpl : CMixPropertyBaseImpl, CMixDiffusor
             return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ComplexityOffset = new(0x54D720BAF222266B);
+    internal static readonly LazySchema _ComplexityOffset = new(0x54D720BAF222266B);
 
     public ref float Complexity
     {
@@ -35,7 +35,7 @@ internal partial class CMixDiffusorImpl : CMixPropertyBaseImpl, CMixDiffusor
             return ref _Handle.AsRef<float>(_ComplexityOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackOffset = new(0x54D720BACD5446D4);
+    internal static readonly LazySchema _FeedbackOffset = new(0x54D720BACD5446D4);
 
     public ref float Feedback
     {
@@ -44,7 +44,7 @@ internal partial class CMixDiffusorImpl : CMixPropertyBaseImpl, CMixDiffusor
             return ref _Handle.AsRef<float>(_FeedbackOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputGainOffset = new(0x54D720BA73DB9445);
+    internal static readonly LazySchema _OutputGainOffset = new(0x54D720BA73DB9445);
 
     public ref float OutputGain
     {

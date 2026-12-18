@@ -17,7 +17,7 @@ internal partial class CVMixToolEditorDataImpl : SchemaClass, CVMixToolEditorDat
 {
     public CVMixToolEditorDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SelectedGraphOffset = new(0x39ED1DC54697C664);
+    internal static readonly LazySchema _SelectedGraphOffset = new(0x39ED1DC54697C664);
 
     public ref int SelectedGraph
     {
@@ -26,7 +26,7 @@ internal partial class CVMixToolEditorDataImpl : SchemaClass, CVMixToolEditorDat
             return ref _Handle.AsRef<int>(_SelectedGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectedEffectPresetOffset = new(0x39ED1DC55BFB1792);
+    internal static readonly LazySchema _SelectedEffectPresetOffset = new(0x39ED1DC55BFB1792);
 
     public ref int SelectedEffectPreset
     {

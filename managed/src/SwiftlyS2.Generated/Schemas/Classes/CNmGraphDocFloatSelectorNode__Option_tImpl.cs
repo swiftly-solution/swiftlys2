@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatSelectorNode__Option_tImpl : SchemaClass,
 {
     public CNmGraphDocFloatSelectorNode__Option_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x18FD86F24D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x18FD86F24D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CNmGraphDocFloatSelectorNode__Option_tImpl : SchemaClass,
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0x18FD86F28DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0x18FD86F28DFCB984);
 
     public ref float Value
     {

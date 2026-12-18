@@ -17,7 +17,7 @@ internal partial class CVMixStereoDelayProcessorDescImpl : CVMixBaseProcessorDes
 {
     public CVMixStereoDelayProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamDelayLeftOffset = new(0x3CD586E23068EDF0);
+    internal static readonly LazySchema _ParamDelayLeftOffset = new(0x3CD586E23068EDF0);
     private CVMixParameterFloatImpl? _ParamDelayLeftInstance;
 
     public CVMixParameterFloat ParamDelayLeft
@@ -29,7 +29,7 @@ internal partial class CVMixStereoDelayProcessorDescImpl : CVMixBaseProcessorDes
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDelayRightOffset = new(0x3CD586E2621F8A65);
+    internal static readonly LazySchema _ParamDelayRightOffset = new(0x3CD586E2621F8A65);
     private CVMixParameterFloatImpl? _ParamDelayRightInstance;
 
     public CVMixParameterFloat ParamDelayRight

@@ -17,7 +17,7 @@ internal partial class C_OP_DecayClampCountImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_DecayClampCountImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CountOffset = new(0xBBD38E0B7D31AC08);
+    internal static readonly LazySchema _CountOffset = new(0xBBD38E0B7D31AC08);
     private CParticleCollectionFloatInputImpl? _CountInstance;
 
     public CParticleCollectionFloatInput Count

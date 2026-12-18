@@ -17,7 +17,7 @@ internal partial class CPulseCell_Inflow_EntOutputHandlerImpl : CPulseCell_Inflo
 {
     public CPulseCell_Inflow_EntOutputHandlerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceEntityOffset = new(0x8C9310C4AD2DB063);
+    internal static readonly LazySchema _SourceEntityOffset = new(0x8C9310C4AD2DB063);
     private SchemaUntypedField? _SourceEntityInstance;
 
     public SchemaUntypedField SourceEntity
@@ -29,7 +29,7 @@ internal partial class CPulseCell_Inflow_EntOutputHandlerImpl : CPulseCell_Inflo
             return instance;
         }
     }
-    private static readonly LazySchema _SourceOutputOffset = new(0x8C9310C42D46D7F5);
+    internal static readonly LazySchema _SourceOutputOffset = new(0x8C9310C42D46D7F5);
     private SchemaUntypedField? _SourceOutputInstance;
 
     public SchemaUntypedField SourceOutput
@@ -41,7 +41,7 @@ internal partial class CPulseCell_Inflow_EntOutputHandlerImpl : CPulseCell_Inflo
             return instance;
         }
     }
-    private static readonly LazySchema _ExpectedParamTypeOffset = new(0x8C9310C41C1CB8A6);
+    internal static readonly LazySchema _ExpectedParamTypeOffset = new(0x8C9310C41C1CB8A6);
     private SchemaUntypedField? _ExpectedParamTypeInstance;
 
     public SchemaUntypedField ExpectedParamType

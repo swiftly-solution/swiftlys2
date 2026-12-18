@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBoneMaskSelectorNodeImpl : CNmGraphDocFlowNode
 {
     public CNmGraphDocBoneMaskSelectorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SwitchDynamicallyOffset = new(0xC9F568BA461869F8);
+    internal static readonly LazySchema _SwitchDynamicallyOffset = new(0xC9F568BA461869F8);
 
     public ref bool SwitchDynamically
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocBoneMaskSelectorNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset.Value);
         }
     }
-    private static readonly LazySchema _OptionsOffset = new(0xC9F568BADC407EC5);
+    internal static readonly LazySchema _OptionsOffset = new(0xC9F568BADC407EC5);
 
     public ref CUtlVector<CGlobalSymbol> Options
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocBoneMaskSelectorNodeImpl : CNmGraphDocFlowNode
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_OptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xC9F568BA6D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xC9F568BA6D3A08FC);
 
     public ref float BlendTimeSeconds
     {

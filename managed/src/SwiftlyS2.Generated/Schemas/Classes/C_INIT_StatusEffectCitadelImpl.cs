@@ -17,7 +17,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
 {
     public C_INIT_StatusEffectCitadelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SFXColorWarpAmountOffset = new(0x6420071B7AE5DF43);
+    internal static readonly LazySchema _SFXColorWarpAmountOffset = new(0x6420071B7AE5DF43);
 
     public ref float SFXColorWarpAmount
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXColorWarpAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXNormalAmountOffset = new(0x6420071BACB8EED5);
+    internal static readonly LazySchema _SFXNormalAmountOffset = new(0x6420071BACB8EED5);
 
     public ref float SFXNormalAmount
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXNormalAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXMetalnessAmountOffset = new(0x6420071B02A1BB5A);
+    internal static readonly LazySchema _SFXMetalnessAmountOffset = new(0x6420071B02A1BB5A);
 
     public ref float SFXMetalnessAmount
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXMetalnessAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXRoughnessAmountOffset = new(0x6420071BC6E86EA4);
+    internal static readonly LazySchema _SFXRoughnessAmountOffset = new(0x6420071BC6E86EA4);
 
     public ref float SFXRoughnessAmount
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXRoughnessAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSelfIllumAmountOffset = new(0x6420071B7BD60AE5);
+    internal static readonly LazySchema _SFXSelfIllumAmountOffset = new(0x6420071B7BD60AE5);
 
     public ref float SFXSelfIllumAmount
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSelfIllumAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSScaleOffset = new(0x6420071BCA52F1F3);
+    internal static readonly LazySchema _SFXSScaleOffset = new(0x6420071BCA52F1F3);
 
     public ref float SFXSScale
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSScrollXOffset = new(0x6420071BF8557E0E);
+    internal static readonly LazySchema _SFXSScrollXOffset = new(0x6420071BF8557E0E);
 
     public ref float SFXSScrollX
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSScrollXOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSScrollYOffset = new(0x6420071BF9557FA1);
+    internal static readonly LazySchema _SFXSScrollYOffset = new(0x6420071BF9557FA1);
 
     public ref float SFXSScrollY
     {
@@ -89,7 +89,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSScrollYOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSScrollZOffset = new(0x6420071BF6557AE8);
+    internal static readonly LazySchema _SFXSScrollZOffset = new(0x6420071BF6557AE8);
 
     public ref float SFXSScrollZ
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSScrollZOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSOffsetXOffset = new(0x6420071BFA92D3C0);
+    internal static readonly LazySchema _SFXSOffsetXOffset = new(0x6420071BFA92D3C0);
 
     public ref float SFXSOffsetX
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSOffsetXOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSOffsetYOffset = new(0x6420071BFB92D553);
+    internal static readonly LazySchema _SFXSOffsetYOffset = new(0x6420071BFB92D553);
 
     public ref float SFXSOffsetY
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSOffsetYOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSOffsetZOffset = new(0x6420071BFC92D6E6);
+    internal static readonly LazySchema _SFXSOffsetZOffset = new(0x6420071BFC92D6E6);
 
     public ref float SFXSOffsetZ
     {
@@ -125,7 +125,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSOffsetZOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailComboOffset = new(0x6420071B928C6606);
+    internal static readonly LazySchema _DetailComboOffset = new(0x6420071B928C6606);
 
     public ref DetailCombo_t DetailCombo
     {
@@ -134,7 +134,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<DetailCombo_t>(_DetailComboOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSDetailAmountOffset = new(0x6420071B5B8C7946);
+    internal static readonly LazySchema _SFXSDetailAmountOffset = new(0x6420071B5B8C7946);
 
     public ref float SFXSDetailAmount
     {
@@ -143,7 +143,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSDetailAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSDetailScaleOffset = new(0x6420071BCC4A4840);
+    internal static readonly LazySchema _SFXSDetailScaleOffset = new(0x6420071BCC4A4840);
 
     public ref float SFXSDetailScale
     {
@@ -152,7 +152,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSDetailScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSDetailScrollXOffset = new(0x6420071BF45EED31);
+    internal static readonly LazySchema _SFXSDetailScrollXOffset = new(0x6420071BF45EED31);
 
     public ref float SFXSDetailScrollX
     {
@@ -161,7 +161,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSDetailScrollXOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSDetailScrollYOffset = new(0x6420071BF35EEB9E);
+    internal static readonly LazySchema _SFXSDetailScrollYOffset = new(0x6420071BF35EEB9E);
 
     public ref float SFXSDetailScrollY
     {
@@ -170,7 +170,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSDetailScrollYOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSDetailScrollZOffset = new(0x6420071BF25EEA0B);
+    internal static readonly LazySchema _SFXSDetailScrollZOffset = new(0x6420071BF25EEA0B);
 
     public ref float SFXSDetailScrollZ
     {
@@ -179,7 +179,7 @@ internal partial class C_INIT_StatusEffectCitadelImpl : CParticleFunctionInitial
             return ref _Handle.AsRef<float>(_SFXSDetailScrollZOffset.Value);
         }
     }
-    private static readonly LazySchema _SFXSUseModelUVsOffset = new(0x6420071B8F106179);
+    internal static readonly LazySchema _SFXSUseModelUVsOffset = new(0x6420071B8F106179);
 
     public ref float SFXSUseModelUVs
     {

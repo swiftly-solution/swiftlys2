@@ -17,7 +17,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
 {
     public CPathMoverImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoversOffset = new(0x459CE4C65C9C4C93);
+    internal static readonly LazySchema _MoversOffset = new(0x459CE4C65C9C4C93);
 
     public ref CUtlVector<CHandle<CFuncMover>> Movers
     {
@@ -26,7 +26,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
             return ref _Handle.AsRef<CUtlVector<CHandle<CFuncMover>>>(_MoversOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnersOffset = new(0x459CE4C66B28B874);
+    internal static readonly LazySchema _SpawnersOffset = new(0x459CE4C66B28B874);
 
     public ref CUtlVector<CHandle<CPathMoverEntitySpawner>> Spawners
     {
@@ -35,7 +35,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
             return ref _Handle.AsRef<CUtlVector<CHandle<CPathMoverEntitySpawner>>>(_SpawnersOffset.Value);
         }
     }
-    private static readonly LazySchema _MoverSpawnerNameOffset = new(0x459CE4C65C6B2861);
+    internal static readonly LazySchema _MoverSpawnerNameOffset = new(0x459CE4C65C6B2861);
 
     public string MoverSpawnerName
     {
@@ -48,7 +48,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
             Schema.SetString(_Handle, _MoverSpawnerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoverRouterOffset = new(0x459CE4C6BC5064D1);
+    internal static readonly LazySchema _MoverRouterOffset = new(0x459CE4C6BC5064D1);
 
     public ref CHandle<CFuncMoverRouter> MoverRouter
     {
@@ -57,7 +57,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
             return ref _Handle.AsRef<CHandle<CFuncMoverRouter>>(_MoverRouterOffset.Value);
         }
     }
-    private static readonly LazySchema _MoverRouterNameOffset = new(0x459CE4C68D3E59D0);
+    internal static readonly LazySchema _MoverRouterNameOffset = new(0x459CE4C68D3E59D0);
 
     public string MoverRouterName
     {
@@ -70,7 +70,7 @@ internal partial class CPathMoverImpl : CPathWithDynamicNodesImpl, CPathMover
             Schema.SetString(_Handle, _MoverRouterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SampleSpacingOffset = new(0x459CE4C6F46CEE26);
+    internal static readonly LazySchema _SampleSpacingOffset = new(0x459CE4C6F46CEE26);
 
     public ref float SampleSpacing
     {

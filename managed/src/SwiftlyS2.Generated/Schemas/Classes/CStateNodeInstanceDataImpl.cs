@@ -17,7 +17,7 @@ internal partial class CStateNodeInstanceDataImpl : SchemaClass, CStateNodeInsta
 {
     public CStateNodeInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateWeightsOffset = new(0x6EAD9ECCC8386A37);
+    internal static readonly LazySchema _StateWeightsOffset = new(0x6EAD9ECCC8386A37);
     private SchemaUntypedField? _StateWeightsInstance;
 
     public SchemaUntypedField StateWeights
@@ -29,7 +29,7 @@ internal partial class CStateNodeInstanceDataImpl : SchemaClass, CStateNodeInsta
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionVelocityDeltaWSOffset = new(0x6EAD9ECCFFF02B9B);
+    internal static readonly LazySchema _TransitionVelocityDeltaWSOffset = new(0x6EAD9ECCFFF02B9B);
 
     public ref Vector TransitionVelocityDeltaWS
     {
@@ -38,7 +38,7 @@ internal partial class CStateNodeInstanceDataImpl : SchemaClass, CStateNodeInsta
             return ref _Handle.AsRef<Vector>(_TransitionVelocityDeltaWSOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentStateStartTimeOffset = new(0x6EAD9ECCEE295544);
+    internal static readonly LazySchema _CurrentStateStartTimeOffset = new(0x6EAD9ECCEE295544);
     private SchemaUntypedField? _CurrentStateStartTimeInstance;
 
     public SchemaUntypedField CurrentStateStartTime
@@ -50,7 +50,7 @@ internal partial class CStateNodeInstanceDataImpl : SchemaClass, CStateNodeInsta
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCountOffset = new(0x6EAD9ECC89B18BCF);
+    internal static readonly LazySchema _ResetCountOffset = new(0x6EAD9ECC89B18BCF);
     private SchemaUntypedField? _ResetCountInstance;
 
     public SchemaUntypedField ResetCount

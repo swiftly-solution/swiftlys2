@@ -17,79 +17,79 @@ internal partial class FeSimdNodeBase_tImpl : SchemaClass, FeSimdNodeBase_t
 {
     public FeSimdNodeBase_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x8B863723CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x8B863723CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x8B863723CD6694B9, 4, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeX0Offset = new(0x8B86372381C7FEB9);
+    internal static readonly LazySchema _NodeX0Offset = new(0x8B86372381C7FEB9);
     private SchemaFixedArray<ushort>? _NodeX0Instance;
 
     public ISchemaFixedArray<ushort> NodeX0
     {
         get
         {
-            var instance = _NodeX0Instance ??= new SchemaFixedArray<ushort>(0, 0x8B86372381C7FEB9, 4, 2, 2);
+            var instance = _NodeX0Instance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeX0Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeX1Offset = new(0x8B86372380C7FD26);
+    internal static readonly LazySchema _NodeX1Offset = new(0x8B86372380C7FD26);
     private SchemaFixedArray<ushort>? _NodeX1Instance;
 
     public ISchemaFixedArray<ushort> NodeX1
     {
         get
         {
-            var instance = _NodeX1Instance ??= new SchemaFixedArray<ushort>(0, 0x8B86372380C7FD26, 4, 2, 2);
+            var instance = _NodeX1Instance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeX1Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeY0Offset = new(0x8B8637237BC5B6B0);
+    internal static readonly LazySchema _NodeY0Offset = new(0x8B8637237BC5B6B0);
     private SchemaFixedArray<ushort>? _NodeY0Instance;
 
     public ISchemaFixedArray<ushort> NodeY0
     {
         get
         {
-            var instance = _NodeY0Instance ??= new SchemaFixedArray<ushort>(0, 0x8B8637237BC5B6B0, 4, 2, 2);
+            var instance = _NodeY0Instance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeY0Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _NodeY1Offset = new(0x8B8637237CC5B843);
+    internal static readonly LazySchema _NodeY1Offset = new(0x8B8637237CC5B843);
     private SchemaFixedArray<ushort>? _NodeY1Instance;
 
     public ISchemaFixedArray<ushort> NodeY1
     {
         get
         {
-            var instance = _NodeY1Instance ??= new SchemaFixedArray<ushort>(0, 0x8B8637237CC5B843, 4, 2, 2);
+            var instance = _NodeY1Instance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeY1Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _DummyOffset = new(0x8B863723CD8BAE5F);
+    internal static readonly LazySchema _DummyOffset = new(0x8B863723CD8BAE5F);
     private SchemaFixedArray<ushort>? _DummyInstance;
 
     public ISchemaFixedArray<ushort> Dummy
     {
         get
         {
-            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 0x8B863723CD8BAE5F, 4, 2, 2);
+            var instance = _DummyInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _DummyOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AdjustOffset = new(0x8B8637230F6C0983);
+    internal static readonly LazySchema _AdjustOffset = new(0x8B8637230F6C0983);
     private FourQuaternionsImpl? _AdjustInstance;
 
     public FourQuaternions Adjust

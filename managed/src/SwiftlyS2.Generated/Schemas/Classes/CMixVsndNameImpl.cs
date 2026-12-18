@@ -17,7 +17,7 @@ internal partial class CMixVsndNameImpl : CMixPropertyBaseImpl, CMixVsndName
 {
     public CMixVsndNameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x1A01E70EBBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x1A01E70EBBE0341F);
 
     public string DefaultValue
     {

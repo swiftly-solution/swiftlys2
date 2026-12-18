@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointPositionToTimeOfDayValueImpl : CParti
 {
     public C_OP_SetControlPointPositionToTimeOfDayValueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x976831CB3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x976831CB3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointPositionToTimeOfDayValueImpl : CParti
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOfDayParameterOffset = new(0x976831CB5B5E9DD3);
+    internal static readonly LazySchema _TimeOfDayParameterOffset = new(0x976831CB5B5E9DD3);
 
     public string TimeOfDayParameter
     {
@@ -39,7 +39,7 @@ internal partial class C_OP_SetControlPointPositionToTimeOfDayValueImpl : CParti
             Schema.SetFixedString(_Handle, _TimeOfDayParameterOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x976831CB0A18BFDF);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x976831CB0A18BFDF);
 
     public ref Vector DefaultValue
     {

@@ -17,7 +17,7 @@ internal partial class CTriggerDetectExplosionImpl : CBaseTriggerImpl, CTriggerD
 {
     public CTriggerDetectExplosionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnDetectedExplosionOffset = new(0xEDC17DD03CDD7F71);
+    internal static readonly LazySchema _OnDetectedExplosionOffset = new(0xEDC17DD03CDD7F71);
 
     public ref CEntityIOOutput OnDetectedExplosion
     {

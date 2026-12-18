@@ -17,7 +17,7 @@ internal partial class RnPlane_tImpl : SchemaClass, RnPlane_t
 {
     public RnPlane_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NormalOffset = new(0xEAF5B7BAAFB36E96);
+    internal static readonly LazySchema _NormalOffset = new(0xEAF5B7BAAFB36E96);
 
     public ref Vector Normal
     {
@@ -26,7 +26,7 @@ internal partial class RnPlane_tImpl : SchemaClass, RnPlane_t
             return ref _Handle.AsRef<Vector>(_NormalOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xEAF5B7BA7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0xEAF5B7BA7F14BA34);
 
     public ref float Offset
     {

@@ -17,7 +17,7 @@ internal partial class FeCollisionPlane_tImpl : SchemaClass, FeCollisionPlane_t
 {
     public FeCollisionPlane_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CtrlParentOffset = new(0xF8EBA99555049230);
+    internal static readonly LazySchema _CtrlParentOffset = new(0xF8EBA99555049230);
 
     public ref ushort CtrlParent
     {
@@ -26,7 +26,7 @@ internal partial class FeCollisionPlane_tImpl : SchemaClass, FeCollisionPlane_t
             return ref _Handle.AsRef<ushort>(_CtrlParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildNodeOffset = new(0xF8EBA99592A8E0E9);
+    internal static readonly LazySchema _ChildNodeOffset = new(0xF8EBA99592A8E0E9);
 
     public ref ushort ChildNode
     {
@@ -35,7 +35,7 @@ internal partial class FeCollisionPlane_tImpl : SchemaClass, FeCollisionPlane_t
             return ref _Handle.AsRef<ushort>(_ChildNodeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaneOffset = new(0xF8EBA995671CB5D5);
+    internal static readonly LazySchema _PlaneOffset = new(0xF8EBA995671CB5D5);
     private RnPlane_tImpl? _PlaneInstance;
 
     public RnPlane_t Plane
@@ -47,7 +47,7 @@ internal partial class FeCollisionPlane_tImpl : SchemaClass, FeCollisionPlane_t
             return instance;
         }
     }
-    private static readonly LazySchema _StrengthOffset = new(0xF8EBA995AFA3323A);
+    internal static readonly LazySchema _StrengthOffset = new(0xF8EBA995AFA3323A);
 
     public ref float Strength
     {

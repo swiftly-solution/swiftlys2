@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomLifeTimeImpl : CParticleFunctionInitializerI
 {
     public C_INIT_RandomLifeTimeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LifetimeMinOffset = new(0xC413CA5E5D0684A6);
+    internal static readonly LazySchema _LifetimeMinOffset = new(0xC413CA5E5D0684A6);
 
     public ref float LifetimeMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomLifeTimeImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<float>(_LifetimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _LifetimeMaxOffset = new(0xC413CA5E6F1BBBB4);
+    internal static readonly LazySchema _LifetimeMaxOffset = new(0xC413CA5E6F1BBBB4);
 
     public ref float LifetimeMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomLifeTimeImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<float>(_LifetimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _LifetimeRandExponentOffset = new(0xC413CA5E9B83919A);
+    internal static readonly LazySchema _LifetimeRandExponentOffset = new(0xC413CA5E9B83919A);
 
     public ref float LifetimeRandExponent
     {

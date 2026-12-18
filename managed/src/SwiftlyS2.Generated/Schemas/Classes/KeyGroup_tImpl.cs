@@ -17,7 +17,7 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
 {
     public KeyGroup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterNoteOffset = new(0xE9753CBC85B57A1C);
+    internal static readonly LazySchema _CenterNoteOffset = new(0xE9753CBC85B57A1C);
 
     public ref byte CenterNote
     {
@@ -26,7 +26,7 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
             return ref _Handle.AsRef<byte>(_CenterNoteOffset.Value);
         }
     }
-    private static readonly LazySchema _MinNoteOffset = new(0xE9753CBC268911CB);
+    internal static readonly LazySchema _MinNoteOffset = new(0xE9753CBC268911CB);
 
     public ref byte MinNote
     {
@@ -35,7 +35,7 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
             return ref _Handle.AsRef<byte>(_MinNoteOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxNoteOffset = new(0xE9753CBC79A4158D);
+    internal static readonly LazySchema _MaxNoteOffset = new(0xE9753CBC79A4158D);
 
     public ref byte MaxNote
     {
@@ -44,7 +44,7 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
             return ref _Handle.AsRef<byte>(_MaxNoteOffset.Value);
         }
     }
-    private static readonly LazySchema _NumVelocityZonesOffset = new(0xE9753CBC47D13CE7);
+    internal static readonly LazySchema _NumVelocityZonesOffset = new(0xE9753CBC47D13CE7);
 
     public ref byte NumVelocityZones
     {
@@ -53,7 +53,7 @@ internal partial class KeyGroup_tImpl : SchemaClass, KeyGroup_t
             return ref _Handle.AsRef<byte>(_NumVelocityZonesOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityZonesOffset = new(0xE9753CBCCDE38D17);
+    internal static readonly LazySchema _VelocityZonesOffset = new(0xE9753CBCCDE38D17);
     private VelocityZone_tImpl? _VelocityZonesInstance;
 
     public VelocityZone_t? VelocityZones

@@ -17,7 +17,7 @@ internal partial class inv_image_map_tImpl : SchemaClass, inv_image_map_t
 {
     public inv_image_map_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Map_nameOffset = new(0x3733F21C2BC80471);
+    internal static readonly LazySchema _Map_nameOffset = new(0x3733F21C2BC80471);
 
     public string Map_name
     {
@@ -30,7 +30,7 @@ internal partial class inv_image_map_tImpl : SchemaClass, inv_image_map_t
             Schema.SetCUtlString(_Handle, _Map_nameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Map_rotationOffset = new(0x3733F21CBEE35778);
+    internal static readonly LazySchema _Map_rotationOffset = new(0x3733F21CBEE35778);
 
     public ref float Map_rotation
     {

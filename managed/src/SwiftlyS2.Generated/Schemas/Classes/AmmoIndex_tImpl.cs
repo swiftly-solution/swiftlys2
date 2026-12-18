@@ -17,7 +17,7 @@ internal partial class AmmoIndex_tImpl : SchemaClass, AmmoIndex_t
 {
     public AmmoIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x47E6281EDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x47E6281EDCB0894A);
 
     public ref byte Value
     {

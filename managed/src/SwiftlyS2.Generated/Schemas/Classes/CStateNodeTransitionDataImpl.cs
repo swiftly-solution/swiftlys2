@@ -17,7 +17,7 @@ internal partial class CStateNodeTransitionDataImpl : SchemaClass, CStateNodeTra
 {
     public CStateNodeTransitionDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurveOffset = new(0xFC9FD460BFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xFC9FD460BFFA0B34);
     private CBlendCurveImpl? _CurveInstance;
 
     public CBlendCurve Curve
@@ -29,7 +29,7 @@ internal partial class CStateNodeTransitionDataImpl : SchemaClass, CStateNodeTra
             return instance;
         }
     }
-    private static readonly LazySchema _BlendDurationOffset = new(0xFC9FD460BC9B1228);
+    internal static readonly LazySchema _BlendDurationOffset = new(0xFC9FD460BC9B1228);
     private SchemaUntypedField? _BlendDurationInstance;
 
     public SchemaUntypedField BlendDuration
@@ -41,7 +41,7 @@ internal partial class CStateNodeTransitionDataImpl : SchemaClass, CStateNodeTra
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCycleValueOffset = new(0xFC9FD4609897AC3F);
+    internal static readonly LazySchema _ResetCycleValueOffset = new(0xFC9FD4609897AC3F);
     private SchemaUntypedField? _ResetCycleValueInstance;
 
     public SchemaUntypedField ResetCycleValue
@@ -53,7 +53,7 @@ internal partial class CStateNodeTransitionDataImpl : SchemaClass, CStateNodeTra
             return instance;
         }
     }
-    private static readonly LazySchema _ResetOffset = new(0xFC9FD460F99F9AA0);
+    internal static readonly LazySchema _ResetOffset = new(0xFC9FD460F99F9AA0);
     private SchemaUntypedField? _ResetInstance;
 
     public SchemaUntypedField Reset
@@ -65,7 +65,7 @@ internal partial class CStateNodeTransitionDataImpl : SchemaClass, CStateNodeTra
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCycleOptionOffset = new(0xFC9FD460A597A1E3);
+    internal static readonly LazySchema _ResetCycleOptionOffset = new(0xFC9FD460A597A1E3);
     private SchemaUntypedField? _ResetCycleOptionInstance;
 
     public SchemaUntypedField ResetCycleOption

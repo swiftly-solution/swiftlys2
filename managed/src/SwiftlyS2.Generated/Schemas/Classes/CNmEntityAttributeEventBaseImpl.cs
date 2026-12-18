@@ -17,7 +17,7 @@ internal partial class CNmEntityAttributeEventBaseImpl : CNmEventImpl, CNmEntity
 {
     public CNmEntityAttributeEventBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetOffset = new(0x92D29AE9FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x92D29AE9FA08A9E8);
 
     public ref CNmEventTargetEntity_t Target
     {
@@ -26,7 +26,7 @@ internal partial class CNmEntityAttributeEventBaseImpl : CNmEventImpl, CNmEntity
             return ref _Handle.AsRef<CNmEventTargetEntity_t>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeNameOffset = new(0x92D29AE99168F02C);
+    internal static readonly LazySchema _AttributeNameOffset = new(0x92D29AE99168F02C);
 
     public string AttributeName
     {

@@ -17,7 +17,7 @@ internal partial class CNmParameterizedBlendNode__Parameterization_tImpl : Schem
 {
     public CNmParameterizedBlendNode__Parameterization_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendRangesOffset = new(0xD342D3196DA1C61A);
+    internal static readonly LazySchema _BlendRangesOffset = new(0xD342D3196DA1C61A);
     private SchemaUntypedField? _BlendRangesInstance;
 
     public SchemaUntypedField BlendRanges
@@ -29,7 +29,7 @@ internal partial class CNmParameterizedBlendNode__Parameterization_tImpl : Schem
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterRangeOffset = new(0xD342D319E7E71E25);
+    internal static readonly LazySchema _ParameterRangeOffset = new(0xD342D319E7E71E25);
     private SchemaUntypedField? _ParameterRangeInstance;
 
     public SchemaUntypedField ParameterRange

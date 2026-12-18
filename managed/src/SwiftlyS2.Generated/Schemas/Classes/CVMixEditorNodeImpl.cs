@@ -17,7 +17,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
 {
     public CVMixEditorNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x817455434D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x817455434D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FriendlyNameOffset = new(0x8174554383B9719D);
+    internal static readonly LazySchema _FriendlyNameOffset = new(0x8174554383B9719D);
 
     public string FriendlyName
     {
@@ -43,7 +43,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
             Schema.SetCUtlString(_Handle, _FriendlyNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x817455430F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x817455430F04B4ED);
 
     public string Type
     {
@@ -56,7 +56,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
             Schema.SetCUtlString(_Handle, _TypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x81745543DE9CFC5D);
+    internal static readonly LazySchema _PosOffset = new(0x81745543DE9CFC5D);
 
     public ref Vector2D Pos
     {
@@ -65,7 +65,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
             return ref _Handle.AsRef<Vector2D>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0x8174554308C3E9F8);
+    internal static readonly LazySchema _SizeOffset = new(0x8174554308C3E9F8);
 
     public ref Vector2D Size
     {
@@ -74,7 +74,7 @@ internal partial class CVMixEditorNodeImpl : SchemaClass, CVMixEditorNode
             return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _PropertiesOffset = new(0x817455431DDBCA7C);
+    internal static readonly LazySchema _PropertiesOffset = new(0x817455431DDBCA7C);
     private SchemaUntypedField? _PropertiesInstance;
 
     public SchemaUntypedField Properties

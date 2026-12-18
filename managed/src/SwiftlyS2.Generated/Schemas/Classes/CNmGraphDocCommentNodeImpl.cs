@@ -17,7 +17,7 @@ internal partial class CNmGraphDocCommentNodeImpl : CNmGraphDocNodeImpl, CNmGrap
 {
     public CNmGraphDocCommentNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SizeOffset = new(0x1961982EE3F672FC);
+    internal static readonly LazySchema _SizeOffset = new(0x1961982EE3F672FC);
 
     public ref Vector2D Size
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocCommentNodeImpl : CNmGraphDocNodeImpl, CNmGrap
             return ref _Handle.AsRef<Vector2D>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0x1961982E3F52117E);
+    internal static readonly LazySchema _CommentOffset = new(0x1961982E3F52117E);
 
     public string Comment
     {
@@ -39,7 +39,7 @@ internal partial class CNmGraphDocCommentNodeImpl : CNmGraphDocNodeImpl, CNmGrap
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NodeColorOffset = new(0x1961982ED74C1AA0);
+    internal static readonly LazySchema _NodeColorOffset = new(0x1961982ED74C1AA0);
 
     public ref Color NodeColor
     {

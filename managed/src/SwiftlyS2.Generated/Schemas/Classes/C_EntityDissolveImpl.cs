@@ -17,7 +17,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
 {
     public C_EntityDissolveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xABF0F1FF67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xABF0F1FF67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -29,7 +29,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return instance;
         }
     }
-    private static readonly LazySchema _FadeInStartOffset = new(0xABF0F1FFF5AD2D6A);
+    internal static readonly LazySchema _FadeInStartOffset = new(0xABF0F1FFF5AD2D6A);
 
     public ref float FadeInStart
     {
@@ -38,7 +38,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeInStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInLengthOffset = new(0xABF0F1FF74538EE6);
+    internal static readonly LazySchema _FadeInLengthOffset = new(0xABF0F1FF74538EE6);
 
     public ref float FadeInLength
     {
@@ -47,7 +47,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeInLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutModelStartOffset = new(0xABF0F1FF9C8AC6F4);
+    internal static readonly LazySchema _FadeOutModelStartOffset = new(0xABF0F1FF9C8AC6F4);
 
     public ref float FadeOutModelStart
     {
@@ -56,7 +56,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeOutModelStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutModelLengthOffset = new(0xABF0F1FF6FC0EC34);
+    internal static readonly LazySchema _FadeOutModelLengthOffset = new(0xABF0F1FF6FC0EC34);
 
     public ref float FadeOutModelLength
     {
@@ -65,7 +65,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeOutModelLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutStartOffset = new(0xABF0F1FF3F5B2209);
+    internal static readonly LazySchema _FadeOutStartOffset = new(0xABF0F1FF3F5B2209);
 
     public ref float FadeOutStart
     {
@@ -74,7 +74,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeOutStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutLengthOffset = new(0xABF0F1FF9D0749A3);
+    internal static readonly LazySchema _FadeOutLengthOffset = new(0xABF0F1FF9D0749A3);
 
     public ref float FadeOutLength
     {
@@ -83,7 +83,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<float>(_FadeOutLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _DissolveTypeOffset = new(0xABF0F1FF79AB525E);
+    internal static readonly LazySchema _DissolveTypeOffset = new(0xABF0F1FF79AB525E);
 
     public ref EntityDissolveType_t DissolveType
     {
@@ -92,7 +92,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<EntityDissolveType_t>(_DissolveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0xABF0F1FF0C71BDF1);
+    internal static readonly LazySchema _MagnitudeOffset = new(0xABF0F1FF0C71BDF1);
 
     public ref uint Magnitude
     {
@@ -101,7 +101,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<uint>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _DissolverOriginOffset = new(0xABF0F1FF34A16EE6);
+    internal static readonly LazySchema _DissolverOriginOffset = new(0xABF0F1FF34A16EE6);
 
     public ref Vector DissolverOrigin
     {
@@ -110,7 +110,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<Vector>(_DissolverOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _NextSparkTimeOffset = new(0xABF0F1FF19A6208A);
+    internal static readonly LazySchema _NextSparkTimeOffset = new(0xABF0F1FF19A6208A);
     private GameTime_tImpl? _NextSparkTimeInstance;
 
     public GameTime_t NextSparkTime
@@ -122,7 +122,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return instance;
         }
     }
-    private static readonly LazySchema _CoreExplodeOffset = new(0xABF0F1FF032D0F23);
+    internal static readonly LazySchema _CoreExplodeOffset = new(0xABF0F1FF032D0F23);
 
     public ref bool CoreExplode
     {
@@ -131,7 +131,7 @@ internal partial class C_EntityDissolveImpl : C_BaseModelEntityImpl, C_EntityDis
             return ref _Handle.AsRef<bool>(_CoreExplodeOffset.Value);
         }
     }
-    private static readonly LazySchema _LinkedToServerEntOffset = new(0xABF0F1FFCD7EFC5B);
+    internal static readonly LazySchema _LinkedToServerEntOffset = new(0xABF0F1FFCD7EFC5B);
 
     public ref bool LinkedToServerEnt
     {

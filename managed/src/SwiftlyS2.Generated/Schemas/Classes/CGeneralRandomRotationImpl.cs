@@ -17,7 +17,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
 {
     public CGeneralRandomRotationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xB15F344FE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB15F344FE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
             return instance;
         }
     }
-    private static readonly LazySchema _DegreesOffset = new(0xB15F344FB2A877A0);
+    internal static readonly LazySchema _DegreesOffset = new(0xB15F344FB2A877A0);
 
     public ref float Degrees
     {
@@ -38,7 +38,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<float>(_DegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _DegreesMinOffset = new(0xB15F344F6D22DDDC);
+    internal static readonly LazySchema _DegreesMinOffset = new(0xB15F344F6D22DDDC);
 
     public ref float DegreesMin
     {
@@ -47,7 +47,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<float>(_DegreesMinOffset.Value);
         }
     }
-    private static readonly LazySchema _DegreesMaxOffset = new(0xB15F344F5B0F39CE);
+    internal static readonly LazySchema _DegreesMaxOffset = new(0xB15F344F5B0F39CE);
 
     public ref float DegreesMax
     {
@@ -56,7 +56,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<float>(_DegreesMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationRandExponentOffset = new(0xB15F344F348610D5);
+    internal static readonly LazySchema _RotationRandExponentOffset = new(0xB15F344F348610D5);
 
     public ref float RotationRandExponent
     {
@@ -65,7 +65,7 @@ internal partial class CGeneralRandomRotationImpl : CParticleFunctionInitializer
             return ref _Handle.AsRef<float>(_RotationRandExponentOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomlyFlipDirectionOffset = new(0xB15F344F26D0F2EF);
+    internal static readonly LazySchema _RandomlyFlipDirectionOffset = new(0xB15F344F26D0F2EF);
 
     public ref bool RandomlyFlipDirection
     {

@@ -17,7 +17,7 @@ internal partial class C_PhysicsPropImpl : C_BreakablePropImpl, C_PhysicsProp
 {
     public C_PhysicsPropImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AwakeOffset = new(0xAD839A2D9A5C15BC);
+    internal static readonly LazySchema _AwakeOffset = new(0xAD839A2D9A5C15BC);
 
     public ref bool Awake
     {

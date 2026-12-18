@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
 {
     public CAnimGraphDoc_StopAtGoalNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x744814641F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x744814641F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
             return instance;
         }
     }
-    private static readonly LazySchema _OuterRadiusOffset = new(0x744814647B66A818);
+    internal static readonly LazySchema _OuterRadiusOffset = new(0x744814647B66A818);
 
     public ref float OuterRadius
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_OuterRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerRadiusOffset = new(0x7448146432121407);
+    internal static readonly LazySchema _InnerRadiusOffset = new(0x7448146432121407);
 
     public ref float InnerRadius
     {
@@ -47,7 +47,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxScaleOffset = new(0x74481464FF4EC8E7);
+    internal static readonly LazySchema _MaxScaleOffset = new(0x74481464FF4EC8E7);
 
     public ref float MaxScale
     {
@@ -56,7 +56,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_MaxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinScaleOffset = new(0x74481464D125D67D);
+    internal static readonly LazySchema _MinScaleOffset = new(0x74481464D125D67D);
 
     public ref float MinScale
     {
@@ -65,7 +65,7 @@ internal partial class CAnimGraphDoc_StopAtGoalNodeImpl : CAnimGraphDoc_NodeImpl
             return ref _Handle.AsRef<float>(_MinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x7448146415440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x7448146415440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

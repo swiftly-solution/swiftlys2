@@ -17,7 +17,7 @@ internal partial class C_OP_PointVectorAtNextParticleImpl : CParticleFunctionOpe
 {
     public C_OP_PointVectorAtNextParticleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xC209094CE5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xC209094CE5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_PointVectorAtNextParticleImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0xC209094CCF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0xC209094CCF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -41,7 +41,7 @@ internal partial class C_OP_PointVectorAtNextParticleImpl : CParticleFunctionOpe
             return instance;
         }
     }
-    private static readonly LazySchema _PreviousOffset = new(0xC209094C14318488);
+    internal static readonly LazySchema _PreviousOffset = new(0xC209094C14318488);
 
     public ref bool Previous
     {

@@ -17,7 +17,7 @@ internal partial class MotionMatchingInstanceDataImpl : SchemaClass, MotionMatch
 {
     public MotionMatchingInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentSelectionOffset = new(0xC5ACB19BBD40401C);
+    internal static readonly LazySchema _CurrentSelectionOffset = new(0xC5ACB19BBD40401C);
     private MotionSelectionImpl? _CurrentSelectionInstance;
 
     public MotionSelection CurrentSelection
@@ -29,7 +29,7 @@ internal partial class MotionMatchingInstanceDataImpl : SchemaClass, MotionMatch
             return instance;
         }
     }
-    private static readonly LazySchema _PreviousSelectionOffset = new(0xC5ACB19B363DEA86);
+    internal static readonly LazySchema _PreviousSelectionOffset = new(0xC5ACB19B363DEA86);
     private MotionSelectionImpl? _PreviousSelectionInstance;
 
     public MotionSelection PreviousSelection

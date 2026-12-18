@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_CycleControlNodeImpl : CAnimGraphDoc_NodeIm
 {
     public CAnimGraphDoc_CycleControlNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xB78518E11F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xB78518E11F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_CycleControlNodeImpl : CAnimGraphDoc_NodeIm
             return instance;
         }
     }
-    private static readonly LazySchema _ValueSourceOffset = new(0xB78518E1D4D5B6B7);
+    internal static readonly LazySchema _ValueSourceOffset = new(0xB78518E1D4D5B6B7);
 
     public ref AnimValueSource ValueSource
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_CycleControlNodeImpl : CAnimGraphDoc_NodeIm
             return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xB78518E1E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xB78518E1E87A9639);
 
     public string ParamName
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_CycleControlNodeImpl : CAnimGraphDoc_NodeIm
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0xB78518E1BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0xB78518E1BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_CycleControlNodeImpl : CAnimGraphDoc_NodeIm
             return instance;
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0xB78518E1EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xB78518E1EED48004);
 
     public ref bool LockWhenWaning
     {

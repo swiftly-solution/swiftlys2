@@ -17,7 +17,7 @@ internal partial class RsDepthStencilStateDesc_tImpl : SchemaClass, RsDepthStenc
 {
     public RsDepthStencilStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DepthTestEnableOffset = new(0x9026AFA806421799);
+    internal static readonly LazySchema _DepthTestEnableOffset = new(0x9026AFA806421799);
     private SchemaUntypedField? _DepthTestEnableInstance;
 
     public SchemaUntypedField DepthTestEnable
@@ -29,7 +29,7 @@ internal partial class RsDepthStencilStateDesc_tImpl : SchemaClass, RsDepthStenc
             return instance;
         }
     }
-    private static readonly LazySchema _DepthWriteEnableOffset = new(0x9026AFA88D8085FE);
+    internal static readonly LazySchema _DepthWriteEnableOffset = new(0x9026AFA88D8085FE);
     private SchemaUntypedField? _DepthWriteEnableInstance;
 
     public SchemaUntypedField DepthWriteEnable
@@ -41,7 +41,7 @@ internal partial class RsDepthStencilStateDesc_tImpl : SchemaClass, RsDepthStenc
             return instance;
         }
     }
-    private static readonly LazySchema _DepthFuncOffset = new(0x9026AFA8B47FC61C);
+    internal static readonly LazySchema _DepthFuncOffset = new(0x9026AFA8B47FC61C);
     private SchemaUntypedField? _DepthFuncInstance;
 
     public SchemaUntypedField DepthFunc
@@ -53,7 +53,7 @@ internal partial class RsDepthStencilStateDesc_tImpl : SchemaClass, RsDepthStenc
             return instance;
         }
     }
-    private static readonly LazySchema _StencilStateOffset = new(0x9026AFA828EA33C4);
+    internal static readonly LazySchema _StencilStateOffset = new(0x9026AFA828EA33C4);
     private RsStencilStateDesc_tImpl? _StencilStateInstance;
 
     public RsStencilStateDesc_t StencilState

@@ -17,7 +17,7 @@ internal partial class PhysicsParticleId_tImpl : SchemaClass, PhysicsParticleId_
 {
     public PhysicsParticleId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xADF050DADCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xADF050DADCB0894A);
 
     public ref uint Value
     {

@@ -17,7 +17,7 @@ internal partial class CMarkupVolumeTagged_NavGameImpl : CMarkupVolumeWithRefImp
 {
     public CMarkupVolumeTagged_NavGameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScopesOffset = new(0xFB4AC8A49E6C8A44);
+    internal static readonly LazySchema _ScopesOffset = new(0xFB4AC8A49E6C8A44);
 
     public ref NavScopeFlags_t Scopes
     {
@@ -26,7 +26,7 @@ internal partial class CMarkupVolumeTagged_NavGameImpl : CMarkupVolumeWithRefImp
             return ref _Handle.AsRef<NavScopeFlags_t>(_ScopesOffset.Value);
         }
     }
-    private static readonly LazySchema _FloodFillAttributeOffset = new(0xFB4AC8A4ECF24446);
+    internal static readonly LazySchema _FloodFillAttributeOffset = new(0xFB4AC8A4ECF24446);
 
     public ref bool FloodFillAttribute
     {
@@ -35,7 +35,7 @@ internal partial class CMarkupVolumeTagged_NavGameImpl : CMarkupVolumeWithRefImp
             return ref _Handle.AsRef<bool>(_FloodFillAttributeOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitNavSpaceOffset = new(0xFB4AC8A438B16FC2);
+    internal static readonly LazySchema _SplitNavSpaceOffset = new(0xFB4AC8A438B16FC2);
 
     public ref bool SplitNavSpace
     {

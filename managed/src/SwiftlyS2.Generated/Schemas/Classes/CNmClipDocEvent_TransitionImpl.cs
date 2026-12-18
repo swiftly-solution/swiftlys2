@@ -17,7 +17,7 @@ internal partial class CNmClipDocEvent_TransitionImpl : CNmClipDocEventImpl, CNm
 {
     public CNmClipDocEvent_TransitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RuleOffset = new(0xD7DD9F9BBA097173);
+    internal static readonly LazySchema _RuleOffset = new(0xD7DD9F9BBA097173);
 
     public ref NmTransitionRule_t Rule
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipDocEvent_TransitionImpl : CNmClipDocEventImpl, CNm
             return ref _Handle.AsRef<NmTransitionRule_t>(_RuleOffset.Value);
         }
     }
-    private static readonly LazySchema _OptionalIDOffset = new(0xD7DD9F9BBBD372DC);
+    internal static readonly LazySchema _OptionalIDOffset = new(0xD7DD9F9BBBD372DC);
 
     public string OptionalID
     {

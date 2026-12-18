@@ -17,7 +17,7 @@ internal partial class CPairedSequenceUpdateNodeImpl : CSequenceUpdateNodeBaseIm
 {
     public CPairedSequenceUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PairedSequenceRoleOffset = new(0xB2B6F0EB4A4CFB12);
+    internal static readonly LazySchema _PairedSequenceRoleOffset = new(0xB2B6F0EB4A4CFB12);
 
     public ref CGlobalSymbol PairedSequenceRole
     {

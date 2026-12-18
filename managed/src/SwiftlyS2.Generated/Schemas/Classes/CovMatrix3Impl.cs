@@ -17,7 +17,7 @@ internal partial class CovMatrix3Impl : SchemaClass, CovMatrix3
 {
     public CovMatrix3Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DiagOffset = new(0xA222FA6F7CC0D332);
+    internal static readonly LazySchema _DiagOffset = new(0xA222FA6F7CC0D332);
 
     public ref Vector Diag
     {
@@ -26,7 +26,7 @@ internal partial class CovMatrix3Impl : SchemaClass, CovMatrix3
             return ref _Handle.AsRef<Vector>(_DiagOffset.Value);
         }
     }
-    private static readonly LazySchema _XYOffset = new(0xA222FA6FA58DC304);
+    internal static readonly LazySchema _XYOffset = new(0xA222FA6FA58DC304);
 
     public ref float XY
     {
@@ -35,7 +35,7 @@ internal partial class CovMatrix3Impl : SchemaClass, CovMatrix3
             return ref _Handle.AsRef<float>(_XYOffset.Value);
         }
     }
-    private static readonly LazySchema _XZOffset = new(0xA222FA6FA88DC7BD);
+    internal static readonly LazySchema _XZOffset = new(0xA222FA6FA88DC7BD);
 
     public ref float XZ
     {
@@ -44,7 +44,7 @@ internal partial class CovMatrix3Impl : SchemaClass, CovMatrix3
             return ref _Handle.AsRef<float>(_XZOffset.Value);
         }
     }
-    private static readonly LazySchema _YZOffset = new(0xA222FA6F9E8B7968);
+    internal static readonly LazySchema _YZOffset = new(0xA222FA6F9E8B7968);
 
     public ref float YZ
     {

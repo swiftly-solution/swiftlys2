@@ -17,7 +17,7 @@ internal partial class CNavFlagsImpl : SchemaClass, CNavFlags
 {
     public CNavFlagsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0xB01A6A7236B92FAC);
+    internal static readonly LazySchema _FlagsOffset = new(0xB01A6A7236B92FAC);
 
     public ref ulong Flags
     {

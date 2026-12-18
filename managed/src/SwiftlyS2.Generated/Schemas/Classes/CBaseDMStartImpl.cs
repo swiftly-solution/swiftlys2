@@ -17,7 +17,7 @@ internal partial class CBaseDMStartImpl : CPointEntityImpl, CBaseDMStart
 {
     public CBaseDMStartImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MasterOffset = new(0x4182FA98392E77B3);
+    internal static readonly LazySchema _MasterOffset = new(0x4182FA98392E77B3);
 
     public string Master
     {

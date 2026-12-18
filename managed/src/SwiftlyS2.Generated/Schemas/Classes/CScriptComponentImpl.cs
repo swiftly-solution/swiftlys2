@@ -17,7 +17,7 @@ internal partial class CScriptComponentImpl : CEntityComponentImpl, CScriptCompo
 {
     public CScriptComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ScriptClassNameOffset = new(0xC922CE544F9B6681);
+    internal static readonly LazySchema _ScriptClassNameOffset = new(0xC922CE544F9B6681);
 
     public string ScriptClassName
     {

@@ -17,7 +17,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
 {
     public CPulseEditorSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColCanvasBackgroundOffset = new(0x9780840327EE6C85);
+    internal static readonly LazySchema _ColCanvasBackgroundOffset = new(0x9780840327EE6C85);
 
     public ref Color ColCanvasBackground
     {
@@ -26,7 +26,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCanvasBackgroundOffset.Value);
         }
     }
-    private static readonly LazySchema _ColCanvasBackgroundWhenDebuggingOffset = new(0x97808403696CB877);
+    internal static readonly LazySchema _ColCanvasBackgroundWhenDebuggingOffset = new(0x97808403696CB877);
 
     public ref Color ColCanvasBackgroundWhenDebugging
     {
@@ -35,7 +35,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCanvasBackgroundWhenDebuggingOffset.Value);
         }
     }
-    private static readonly LazySchema _ColCanvasBackgroundStaleCompileOffset = new(0x978084034A663CBF);
+    internal static readonly LazySchema _ColCanvasBackgroundStaleCompileOffset = new(0x978084034A663CBF);
 
     public ref Color ColCanvasBackgroundStaleCompile
     {
@@ -44,7 +44,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCanvasBackgroundStaleCompileOffset.Value);
         }
     }
-    private static readonly LazySchema _ColCanvasBorderStaleCompileOffset = new(0x978084036AEFD27D);
+    internal static readonly LazySchema _ColCanvasBorderStaleCompileOffset = new(0x978084036AEFD27D);
 
     public ref Color ColCanvasBorderStaleCompile
     {
@@ -53,7 +53,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCanvasBorderStaleCompileOffset.Value);
         }
     }
-    private static readonly LazySchema _ColCanvasBorderDebuggerDetachedOffset = new(0x9780840345BF141E);
+    internal static readonly LazySchema _ColCanvasBorderDebuggerDetachedOffset = new(0x9780840345BF141E);
 
     public ref Color ColCanvasBorderDebuggerDetached
     {
@@ -62,7 +62,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCanvasBorderDebuggerDetachedOffset.Value);
         }
     }
-    private static readonly LazySchema _GridSnapV2Offset = new(0x978084034593C987);
+    internal static readonly LazySchema _GridSnapV2Offset = new(0x978084034593C987);
 
     public ref float GridSnapV2
     {
@@ -71,7 +71,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_GridSnapV2Offset.Value);
         }
     }
-    private static readonly LazySchema _SnapAbsToGridOffset = new(0x978084037D927AB6);
+    internal static readonly LazySchema _SnapAbsToGridOffset = new(0x978084037D927AB6);
 
     public ref bool SnapAbsToGrid
     {
@@ -80,7 +80,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_SnapAbsToGridOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapSizeToGridOffset = new(0x97808403992563F9);
+    internal static readonly LazySchema _SnapSizeToGridOffset = new(0x97808403992563F9);
 
     public ref bool SnapSizeToGrid
     {
@@ -89,7 +89,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_SnapSizeToGridOffset.Value);
         }
     }
-    private static readonly LazySchema _GridMinorPointsOffset = new(0x978084038A74288D);
+    internal static readonly LazySchema _GridMinorPointsOffset = new(0x978084038A74288D);
 
     public ref bool GridMinorPoints
     {
@@ -98,7 +98,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_GridMinorPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _GridMinorSpacingV2Offset = new(0x9780840319A65589);
+    internal static readonly LazySchema _GridMinorSpacingV2Offset = new(0x9780840319A65589);
 
     public ref float GridMinorSpacingV2
     {
@@ -107,7 +107,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_GridMinorSpacingV2Offset.Value);
         }
     }
-    private static readonly LazySchema _SuppressMinorGridFurtherThanOffset = new(0x978084033FCF0C6E);
+    internal static readonly LazySchema _SuppressMinorGridFurtherThanOffset = new(0x978084033FCF0C6E);
 
     public ref float SuppressMinorGridFurtherThan
     {
@@ -116,7 +116,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_SuppressMinorGridFurtherThanOffset.Value);
         }
     }
-    private static readonly LazySchema _ColGridMinorColorOffset = new(0x97808403BC085409);
+    internal static readonly LazySchema _ColGridMinorColorOffset = new(0x97808403BC085409);
 
     public ref Color ColGridMinorColor
     {
@@ -125,7 +125,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColGridMinorColorOffset.Value);
         }
     }
-    private static readonly LazySchema _GridMinorWidthOffset = new(0x97808403CF867F10);
+    internal static readonly LazySchema _GridMinorWidthOffset = new(0x97808403CF867F10);
 
     public ref float GridMinorWidth
     {
@@ -134,7 +134,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_GridMinorWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _GridMajorMultipleOffset = new(0x978084032047FBD6);
+    internal static readonly LazySchema _GridMajorMultipleOffset = new(0x978084032047FBD6);
 
     public ref int GridMajorMultiple
     {
@@ -143,7 +143,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<int>(_GridMajorMultipleOffset.Value);
         }
     }
-    private static readonly LazySchema _ColGridMajorColorOffset = new(0x978084034277353D);
+    internal static readonly LazySchema _ColGridMajorColorOffset = new(0x978084034277353D);
 
     public ref Color ColGridMajorColor
     {
@@ -152,7 +152,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColGridMajorColorOffset.Value);
         }
     }
-    private static readonly LazySchema _GridMajorWidthOffset = new(0x97808403D4547DA4);
+    internal static readonly LazySchema _GridMajorWidthOffset = new(0x97808403D4547DA4);
 
     public ref float GridMajorWidth
     {
@@ -161,7 +161,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_GridMajorWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _ColGridOriginColorOffset = new(0x978084039732B7E6);
+    internal static readonly LazySchema _ColGridOriginColorOffset = new(0x978084039732B7E6);
 
     public ref Color ColGridOriginColor
     {
@@ -170,7 +170,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColGridOriginColorOffset.Value);
         }
     }
-    private static readonly LazySchema _GridOriginWidthOffset = new(0x978084032F9D5CB7);
+    internal static readonly LazySchema _GridOriginWidthOffset = new(0x978084032F9D5CB7);
 
     public ref float GridOriginWidth
     {
@@ -179,7 +179,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_GridOriginWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FlowTooltipBoxMarginOffset = new(0x9780840311AC2C0B);
+    internal static readonly LazySchema _FlowTooltipBoxMarginOffset = new(0x9780840311AC2C0B);
 
     public ref float FlowTooltipBoxMargin
     {
@@ -188,7 +188,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_FlowTooltipBoxMarginOffset.Value);
         }
     }
-    private static readonly LazySchema _FontSequencePointOffset = new(0x9780840390C18BB9);
+    internal static readonly LazySchema _FontSequencePointOffset = new(0x9780840390C18BB9);
 
     public string FontSequencePoint
     {
@@ -201,7 +201,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontSequencePointOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SequencePointRadiusOffset = new(0x97808403FCCBCD5E);
+    internal static readonly LazySchema _SequencePointRadiusOffset = new(0x97808403FCCBCD5E);
 
     public ref float SequencePointRadius
     {
@@ -210,7 +210,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_SequencePointRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SequencePointLinkWidthOffset = new(0x97808403ADE78854);
+    internal static readonly LazySchema _SequencePointLinkWidthOffset = new(0x97808403ADE78854);
 
     public ref float SequencePointLinkWidth
     {
@@ -219,7 +219,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_SequencePointLinkWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointFadeOverlayOffset = new(0x97808403654957FC);
+    internal static readonly LazySchema _ColSequencePointFadeOverlayOffset = new(0x97808403654957FC);
 
     public ref Color ColSequencePointFadeOverlay
     {
@@ -228,7 +228,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointFadeOverlayOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointSpontaneousOffset = new(0x978084030C5B213B);
+    internal static readonly LazySchema _ColSequencePointSpontaneousOffset = new(0x978084030C5B213B);
 
     public ref Color ColSequencePointSpontaneous
     {
@@ -237,7 +237,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointSpontaneousOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointYieldOffset = new(0x97808403ADCAD4FF);
+    internal static readonly LazySchema _ColSequencePointYieldOffset = new(0x97808403ADCAD4FF);
 
     public ref Color ColSequencePointYield
     {
@@ -246,7 +246,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointYieldOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointOffset = new(0x97808403FD3F9912);
+    internal static readonly LazySchema _ColSequencePointOffset = new(0x97808403FD3F9912);
 
     public ref Color ColSequencePoint
     {
@@ -255,7 +255,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointLinkOffset = new(0x97808403C15AF72A);
+    internal static readonly LazySchema _ColSequencePointLinkOffset = new(0x97808403C15AF72A);
 
     public ref Color ColSequencePointLink
     {
@@ -264,7 +264,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointLinkOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointLinkYieldOffset = new(0x9780840394228217);
+    internal static readonly LazySchema _ColSequencePointLinkYieldOffset = new(0x9780840394228217);
 
     public ref Color ColSequencePointLinkYield
     {
@@ -273,7 +273,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointLinkYieldOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSequencePointNameOffset = new(0x97808403E3C92BF9);
+    internal static readonly LazySchema _ColSequencePointNameOffset = new(0x97808403E3C92BF9);
 
     public ref Color ColSequencePointName
     {
@@ -282,7 +282,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSequencePointNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ColFlowTooltipBorderOffset = new(0x97808403DB496BF2);
+    internal static readonly LazySchema _ColFlowTooltipBorderOffset = new(0x97808403DB496BF2);
 
     public ref Color ColFlowTooltipBorder
     {
@@ -291,7 +291,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColFlowTooltipBorderOffset.Value);
         }
     }
-    private static readonly LazySchema _ColFlowTooltipBackgroundOffset = new(0x978084039A2D88E8);
+    internal static readonly LazySchema _ColFlowTooltipBackgroundOffset = new(0x978084039A2D88E8);
 
     public ref Color ColFlowTooltipBackground
     {
@@ -300,7 +300,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColFlowTooltipBackgroundOffset.Value);
         }
     }
-    private static readonly LazySchema _ColFlowTooltipForegroundOffset = new(0x9780840314FACB5D);
+    internal static readonly LazySchema _ColFlowTooltipForegroundOffset = new(0x9780840314FACB5D);
 
     public ref Color ColFlowTooltipForeground
     {
@@ -309,7 +309,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColFlowTooltipForegroundOffset.Value);
         }
     }
-    private static readonly LazySchema _PortDragOffCreateThresholdOffset = new(0x978084034DC96E0A);
+    internal static readonly LazySchema _PortDragOffCreateThresholdOffset = new(0x978084034DC96E0A);
 
     public ref float PortDragOffCreateThreshold
     {
@@ -318,7 +318,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_PortDragOffCreateThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _ColBoolOffset = new(0x97808403051A5E51);
+    internal static readonly LazySchema _ColBoolOffset = new(0x97808403051A5E51);
 
     public ref Color ColBool
     {
@@ -327,7 +327,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColBoolOffset.Value);
         }
     }
-    private static readonly LazySchema _ColNumberOffset = new(0x97808403FEFFD0DC);
+    internal static readonly LazySchema _ColNumberOffset = new(0x97808403FEFFD0DC);
 
     public ref Color ColNumber
     {
@@ -336,7 +336,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ColStringOffset = new(0x97808403E700CCCC);
+    internal static readonly LazySchema _ColStringOffset = new(0x97808403E700CCCC);
 
     public ref Color ColString
     {
@@ -345,7 +345,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColStringOffset.Value);
         }
     }
-    private static readonly LazySchema _ColOtherOffset = new(0x9780840352201571);
+    internal static readonly LazySchema _ColOtherOffset = new(0x9780840352201571);
 
     public ref Color ColOther
     {
@@ -354,7 +354,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColOtherOffset.Value);
         }
     }
-    private static readonly LazySchema _ColCursorFlowOffset = new(0x97808403C34AE717);
+    internal static readonly LazySchema _ColCursorFlowOffset = new(0x97808403C34AE717);
 
     public ref Color ColCursorFlow
     {
@@ -363,7 +363,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCursorFlowOffset.Value);
         }
     }
-    private static readonly LazySchema _FontFlowTooltipOffset = new(0x9780840350C0B6D3);
+    internal static readonly LazySchema _FontFlowTooltipOffset = new(0x9780840350C0B6D3);
 
     public string FontFlowTooltip
     {
@@ -376,7 +376,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontFlowTooltipOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FontLiteralOffset = new(0x97808403A6DC8F2F);
+    internal static readonly LazySchema _FontLiteralOffset = new(0x97808403A6DC8F2F);
 
     public string FontLiteral
     {
@@ -389,7 +389,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontLiteralOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FontDomainNameOffset = new(0x978084035A6041F7);
+    internal static readonly LazySchema _FontDomainNameOffset = new(0x978084035A6041F7);
 
     public string FontDomainName
     {
@@ -402,7 +402,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontDomainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DomainNameOffsetPXOffset = new(0x97808403B52267A1);
+    internal static readonly LazySchema _DomainNameOffsetPXOffset = new(0x97808403B52267A1);
 
     public ref Vector2D DomainNameOffsetPX
     {
@@ -411,7 +411,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Vector2D>(_DomainNameOffsetPXOffset.Value);
         }
     }
-    private static readonly LazySchema _ColDomainNameOffset = new(0x9780840360EBBF4E);
+    internal static readonly LazySchema _ColDomainNameOffset = new(0x9780840360EBBF4E);
 
     public ref Color ColDomainName
     {
@@ -420,7 +420,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColDomainNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ColDomainNameWhenDebuggingOffset = new(0x9780840319666936);
+    internal static readonly LazySchema _ColDomainNameWhenDebuggingOffset = new(0x9780840319666936);
 
     public ref Color ColDomainNameWhenDebugging
     {
@@ -429,7 +429,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColDomainNameWhenDebuggingOffset.Value);
         }
     }
-    private static readonly LazySchema _FontParentAssetsOffset = new(0x978084037B6BD0C9);
+    internal static readonly LazySchema _FontParentAssetsOffset = new(0x978084037B6BD0C9);
 
     public string FontParentAssets
     {
@@ -442,7 +442,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontParentAssetsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColParentAssetsOffset = new(0x97808403E3E2F454);
+    internal static readonly LazySchema _ColParentAssetsOffset = new(0x97808403E3E2F454);
 
     public ref Color ColParentAssets
     {
@@ -451,7 +451,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColParentAssetsOffset.Value);
         }
     }
-    private static readonly LazySchema _ColParentAssetsBrokenOffset = new(0x978084037735FB21);
+    internal static readonly LazySchema _ColParentAssetsBrokenOffset = new(0x978084037735FB21);
 
     public ref Color ColParentAssetsBroken
     {
@@ -460,7 +460,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColParentAssetsBrokenOffset.Value);
         }
     }
-    private static readonly LazySchema _FontCompileStatusOffset = new(0x97808403521B691F);
+    internal static readonly LazySchema _FontCompileStatusOffset = new(0x97808403521B691F);
 
     public string FontCompileStatus
     {
@@ -473,7 +473,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontCompileStatusOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColCompileStatusOffset = new(0x9780840359297D8C);
+    internal static readonly LazySchema _ColCompileStatusOffset = new(0x9780840359297D8C);
 
     public ref Color ColCompileStatus
     {
@@ -482,7 +482,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColCompileStatusOffset.Value);
         }
     }
-    private static readonly LazySchema _LiteralLabelSpacingOffset = new(0x9780840365C956F5);
+    internal static readonly LazySchema _LiteralLabelSpacingOffset = new(0x9780840365C956F5);
 
     public ref float LiteralLabelSpacing
     {
@@ -491,7 +491,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_LiteralLabelSpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _ColDebuggerBrokenBorderOffset = new(0x978084036C1D44BD);
+    internal static readonly LazySchema _ColDebuggerBrokenBorderOffset = new(0x978084036C1D44BD);
 
     public ref Color ColDebuggerBrokenBorder
     {
@@ -500,7 +500,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColDebuggerBrokenBorderOffset.Value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenImgOffset = new(0x97808403672F5B86);
+    internal static readonly LazySchema _DebuggerBrokenImgOffset = new(0x97808403672F5B86);
 
     public string DebuggerBrokenImg
     {
@@ -513,7 +513,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBrokenImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenOtherImgOffset = new(0x97808403534CFADA);
+    internal static readonly LazySchema _DebuggerBrokenOtherImgOffset = new(0x97808403534CFADA);
 
     public string DebuggerBrokenOtherImg
     {
@@ -526,7 +526,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBrokenOtherImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenStackImgOffset = new(0x97808403FA5B37A0);
+    internal static readonly LazySchema _DebuggerBrokenStackImgOffset = new(0x97808403FA5B37A0);
 
     public string DebuggerBrokenStackImg
     {
@@ -539,7 +539,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBrokenStackImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenStackOtherImgOffset = new(0x97808403B0FE92B0);
+    internal static readonly LazySchema _DebuggerBrokenStackOtherImgOffset = new(0x97808403B0FE92B0);
 
     public string DebuggerBrokenStackOtherImg
     {
@@ -552,7 +552,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBrokenStackOtherImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenMarkerOffsetOffset = new(0x97808403867C6FE4);
+    internal static readonly LazySchema _DebuggerBrokenMarkerOffsetOffset = new(0x97808403867C6FE4);
 
     public ref float DebuggerBrokenMarkerOffset
     {
@@ -561,7 +561,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_DebuggerBrokenMarkerOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _DebuggerBrokenMarkerSizeOffset = new(0x9780840393AC0C76);
+    internal static readonly LazySchema _DebuggerBrokenMarkerSizeOffset = new(0x9780840393AC0C76);
 
     public ref float DebuggerBrokenMarkerSize
     {
@@ -570,7 +570,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_DebuggerBrokenMarkerSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _DebuggerBreakpointImgOffset = new(0x97808403B91A3458);
+    internal static readonly LazySchema _DebuggerBreakpointImgOffset = new(0x97808403B91A3458);
 
     public string DebuggerBreakpointImg
     {
@@ -583,7 +583,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBreakpointImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebuggerBreakpointDisabledImgOffset = new(0x97808403B21E4378);
+    internal static readonly LazySchema _DebuggerBreakpointDisabledImgOffset = new(0x97808403B21E4378);
 
     public string DebuggerBreakpointDisabledImg
     {
@@ -596,7 +596,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _DebuggerBreakpointDisabledImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _YieldedCursorStackOffsetOffset = new(0x9780840373D74086);
+    internal static readonly LazySchema _YieldedCursorStackOffsetOffset = new(0x9780840373D74086);
 
     public ref float YieldedCursorStackOffset
     {
@@ -605,7 +605,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_YieldedCursorStackOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphInstanceImgOffset = new(0x978084034939407B);
+    internal static readonly LazySchema _GraphInstanceImgOffset = new(0x978084034939407B);
 
     public string GraphInstanceImg
     {
@@ -618,7 +618,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _GraphInstanceImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RecentExecTimeoutSecOffset = new(0x97808403990EBB4D);
+    internal static readonly LazySchema _RecentExecTimeoutSecOffset = new(0x97808403990EBB4D);
 
     public ref float RecentExecTimeoutSec
     {
@@ -627,7 +627,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_RecentExecTimeoutSecOffset.Value);
         }
     }
-    private static readonly LazySchema _RecentExecStartOffsetOffset = new(0x9780840395DEE0D4);
+    internal static readonly LazySchema _RecentExecStartOffsetOffset = new(0x9780840395DEE0D4);
 
     public ref float RecentExecStartOffset
     {
@@ -636,7 +636,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_RecentExecStartOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RecentExecEndOffsetOffset = new(0x97808403C7C7146D);
+    internal static readonly LazySchema _RecentExecEndOffsetOffset = new(0x97808403C7C7146D);
 
     public ref float RecentExecEndOffset
     {
@@ -645,7 +645,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_RecentExecEndOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RecentExecLineWidthOffset = new(0x97808403B1A36039);
+    internal static readonly LazySchema _RecentExecLineWidthOffset = new(0x97808403B1A36039);
 
     public ref float RecentExecLineWidth
     {
@@ -654,7 +654,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_RecentExecLineWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _ColRecentExecStartColorOffset = new(0x9780840354B2BB70);
+    internal static readonly LazySchema _ColRecentExecStartColorOffset = new(0x9780840354B2BB70);
 
     public ref Color ColRecentExecStartColor
     {
@@ -663,7 +663,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColRecentExecStartColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ColRecentExecEndColorOffset = new(0x9780840302F8026B);
+    internal static readonly LazySchema _ColRecentExecEndColorOffset = new(0x9780840302F8026B);
 
     public ref Color ColRecentExecEndColor
     {
@@ -672,7 +672,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColRecentExecEndColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ColRecentExecRequirementFailStartColorOffset = new(0x97808403A5325F1D);
+    internal static readonly LazySchema _ColRecentExecRequirementFailStartColorOffset = new(0x97808403A5325F1D);
 
     public ref Color ColRecentExecRequirementFailStartColor
     {
@@ -681,7 +681,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColRecentExecRequirementFailStartColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ColRecentExecRequirementFailEndColorOffset = new(0x9780840311FE5D6E);
+    internal static readonly LazySchema _ColRecentExecRequirementFailEndColorOffset = new(0x9780840311FE5D6E);
 
     public ref Color ColRecentExecRequirementFailEndColor
     {
@@ -690,7 +690,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColRecentExecRequirementFailEndColorOffset.Value);
         }
     }
-    private static readonly LazySchema _RecentExecConnectionIndicatorSizeOffset = new(0x9780840303F41143);
+    internal static readonly LazySchema _RecentExecConnectionIndicatorSizeOffset = new(0x9780840303F41143);
 
     public ref float RecentExecConnectionIndicatorSize
     {
@@ -699,7 +699,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_RecentExecConnectionIndicatorSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _RecentExecConnectionIndicatorImgOffset = new(0x97808403B3AB62FF);
+    internal static readonly LazySchema _RecentExecConnectionIndicatorImgOffset = new(0x97808403B3AB62FF);
 
     public string RecentExecConnectionIndicatorImg
     {
@@ -712,7 +712,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _RecentExecConnectionIndicatorImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BreakOnExceptionsOffset = new(0x97808403B7A7F473);
+    internal static readonly LazySchema _BreakOnExceptionsOffset = new(0x97808403B7A7F473);
 
     public ref bool BreakOnExceptions
     {
@@ -721,7 +721,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_BreakOnExceptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowExecutionHistoryOffset = new(0x978084034A7034FA);
+    internal static readonly LazySchema _ShowExecutionHistoryOffset = new(0x978084034A7034FA);
 
     public ref bool ShowExecutionHistory
     {
@@ -730,7 +730,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_ShowExecutionHistoryOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxSelectRequiresFullyContainedOffset = new(0x978084030F1A99E3);
+    internal static readonly LazySchema _BoxSelectRequiresFullyContainedOffset = new(0x978084030F1A99E3);
 
     public ref bool BoxSelectRequiresFullyContained
     {
@@ -739,7 +739,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_BoxSelectRequiresFullyContainedOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowFullContextLoggingOffset = new(0x978084031D189FF1);
+    internal static readonly LazySchema _ShowFullContextLoggingOffset = new(0x978084031D189FF1);
 
     public ref bool ShowFullContextLogging
     {
@@ -748,7 +748,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_ShowFullContextLoggingOffset.Value);
         }
     }
-    private static readonly LazySchema _FollowCursorDuringDebugStepsOffset = new(0x9780840358B95CF9);
+    internal static readonly LazySchema _FollowCursorDuringDebugStepsOffset = new(0x9780840358B95CF9);
 
     public ref bool FollowCursorDuringDebugSteps
     {
@@ -757,7 +757,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<bool>(_FollowCursorDuringDebugStepsOffset.Value);
         }
     }
-    private static readonly LazySchema _FlowMinWidthOffset = new(0x97808403B1E3CC67);
+    internal static readonly LazySchema _FlowMinWidthOffset = new(0x97808403B1E3CC67);
 
     public ref float FlowMinWidth
     {
@@ -766,7 +766,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_FlowMinWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _ColSelectedBorderOffset = new(0x978084037361FFFE);
+    internal static readonly LazySchema _ColSelectedBorderOffset = new(0x978084037361FFFE);
 
     public ref Color ColSelectedBorder
     {
@@ -775,7 +775,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColSelectedBorderOffset.Value);
         }
     }
-    private static readonly LazySchema _AppendButtonSizeOffset = new(0x97808403E2C0024E);
+    internal static readonly LazySchema _AppendButtonSizeOffset = new(0x97808403E2C0024E);
 
     public ref float AppendButtonSize
     {
@@ -784,7 +784,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_AppendButtonSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ColAppendHoverOffset = new(0x97808403EA6BE33D);
+    internal static readonly LazySchema _ColAppendHoverOffset = new(0x97808403EA6BE33D);
 
     public ref Color ColAppendHover
     {
@@ -793,7 +793,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColAppendHoverOffset.Value);
         }
     }
-    private static readonly LazySchema _AppendImgOffset = new(0x978084038B678238);
+    internal static readonly LazySchema _AppendImgOffset = new(0x978084038B678238);
 
     public string AppendImg
     {
@@ -806,7 +806,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _AppendImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoveChildArrowOffsetOffset = new(0x978084034CC203CA);
+    internal static readonly LazySchema _MoveChildArrowOffsetOffset = new(0x978084034CC203CA);
 
     public ref float MoveChildArrowOffset
     {
@@ -815,7 +815,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_MoveChildArrowOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveChildArrowSizeOffset = new(0x97808403A4CA895C);
+    internal static readonly LazySchema _MoveChildArrowSizeOffset = new(0x97808403A4CA895C);
 
     public ref float MoveChildArrowSize
     {
@@ -824,7 +824,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_MoveChildArrowSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveChildArrowImgOffset = new(0x978084033F16F8FE);
+    internal static readonly LazySchema _MoveChildArrowImgOffset = new(0x978084033F16F8FE);
 
     public string MoveChildArrowImg
     {
@@ -837,7 +837,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _MoveChildArrowImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColMoveChildArrowOffset = new(0x9780840313BD5F4B);
+    internal static readonly LazySchema _ColMoveChildArrowOffset = new(0x9780840313BD5F4B);
 
     public ref Color ColMoveChildArrow
     {
@@ -846,7 +846,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColMoveChildArrowOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionTangentStrengthOffset = new(0x978084038320B545);
+    internal static readonly LazySchema _ConnectionTangentStrengthOffset = new(0x978084038320B545);
 
     public ref float ConnectionTangentStrength
     {
@@ -855,7 +855,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionTangentStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionCurveSpacingOffset = new(0x978084036A0B531B);
+    internal static readonly LazySchema _ConnectionCurveSpacingOffset = new(0x978084036A0B531B);
 
     public ref float ConnectionCurveSpacing
     {
@@ -864,7 +864,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionCurveSpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionDeltaLimitScaleOffset = new(0x978084035C008A10);
+    internal static readonly LazySchema _ConnectionDeltaLimitScaleOffset = new(0x978084035C008A10);
 
     public ref float ConnectionDeltaLimitScale
     {
@@ -873,7 +873,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionDeltaLimitScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BrokenConnectionOffsetOffset = new(0x978084032AD86565);
+    internal static readonly LazySchema _BrokenConnectionOffsetOffset = new(0x978084032AD86565);
 
     public ref float BrokenConnectionOffset
     {
@@ -882,7 +882,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_BrokenConnectionOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionInflowOffsetOffset = new(0x978084030028CABF);
+    internal static readonly LazySchema _ConnectionInflowOffsetOffset = new(0x978084030028CABF);
 
     public ref float ConnectionInflowOffset
     {
@@ -891,7 +891,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionInflowOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionInparamOffsetOffset = new(0x9780840365E78C62);
+    internal static readonly LazySchema _ConnectionInparamOffsetOffset = new(0x9780840365E78C62);
 
     public ref float ConnectionInparamOffset
     {
@@ -900,7 +900,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionInparamOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionInparamOffsetArrayOffset = new(0x978084037E6B14E3);
+    internal static readonly LazySchema _ConnectionInparamOffsetArrayOffset = new(0x978084037E6B14E3);
 
     public ref float ConnectionInparamOffsetArray
     {
@@ -909,7 +909,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionInparamOffsetArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionCapBrokenSizeOffset = new(0x978084037ECCBD91);
+    internal static readonly LazySchema _ConnectionCapBrokenSizeOffset = new(0x978084037ECCBD91);
 
     public ref float ConnectionCapBrokenSize
     {
@@ -918,7 +918,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionCapBrokenSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionCapBrokenImgOffset = new(0x978084037B7D1A1D);
+    internal static readonly LazySchema _ConnectionCapBrokenImgOffset = new(0x978084037B7D1A1D);
 
     public string ConnectionCapBrokenImg
     {
@@ -931,7 +931,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _ConnectionCapBrokenImgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConnectionColorLerpPercentageStartOffset = new(0x97808403F66271F1);
+    internal static readonly LazySchema _ConnectionColorLerpPercentageStartOffset = new(0x97808403F66271F1);
 
     public ref float ConnectionColorLerpPercentageStart
     {
@@ -940,7 +940,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_ConnectionColorLerpPercentageStartOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockCommentDefaultSizeOffset = new(0x9780840307524E39);
+    internal static readonly LazySchema _BlockCommentDefaultSizeOffset = new(0x9780840307524E39);
 
     public ref Vector2D BlockCommentDefaultSize
     {
@@ -949,7 +949,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Vector2D>(_BlockCommentDefaultSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockCommentMinSizeOffset = new(0x978084036ADF76A8);
+    internal static readonly LazySchema _BlockCommentMinSizeOffset = new(0x978084036ADF76A8);
 
     public ref Vector2D BlockCommentMinSize
     {
@@ -958,7 +958,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Vector2D>(_BlockCommentMinSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _ColBlockCommentDefaultOffset = new(0x978084036A92F07C);
+    internal static readonly LazySchema _ColBlockCommentDefaultOffset = new(0x978084036A92F07C);
 
     public ref Color ColBlockCommentDefault
     {
@@ -967,7 +967,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColBlockCommentDefaultOffset.Value);
         }
     }
-    private static readonly LazySchema _ColBlockCommentTextLightOffset = new(0x97808403438E2D20);
+    internal static readonly LazySchema _ColBlockCommentTextLightOffset = new(0x97808403438E2D20);
 
     public ref Color ColBlockCommentTextLight
     {
@@ -976,7 +976,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColBlockCommentTextLightOffset.Value);
         }
     }
-    private static readonly LazySchema _ColBlockCommentTextDarkOffset = new(0x97808403DCE58B70);
+    internal static readonly LazySchema _ColBlockCommentTextDarkOffset = new(0x97808403DCE58B70);
 
     public ref Color ColBlockCommentTextDark
     {
@@ -985,7 +985,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColBlockCommentTextDarkOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockCommentRegionAlphaOffset = new(0x978084038E9D5273);
+    internal static readonly LazySchema _BlockCommentRegionAlphaOffset = new(0x978084038E9D5273);
 
     public ref float BlockCommentRegionAlpha
     {
@@ -994,7 +994,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_BlockCommentRegionAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelineSeekBarHeightOffset = new(0x97808403D02283DE);
+    internal static readonly LazySchema _TimelineSeekBarHeightOffset = new(0x97808403D02283DE);
 
     public ref float TimelineSeekBarHeight
     {
@@ -1003,7 +1003,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_TimelineSeekBarHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelinePauseIconSizeOffset = new(0x9780840366F6DBDA);
+    internal static readonly LazySchema _TimelinePauseIconSizeOffset = new(0x9780840366F6DBDA);
 
     public ref float TimelinePauseIconSize
     {
@@ -1012,7 +1012,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_TimelinePauseIconSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelineCallModeIconSizeOffset = new(0x9780840384170FD7);
+    internal static readonly LazySchema _TimelineCallModeIconSizeOffset = new(0x9780840384170FD7);
 
     public ref float TimelineCallModeIconSize
     {
@@ -1021,7 +1021,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_TimelineCallModeIconSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _FontTimelineTimeOffset = new(0x978084033A2982AA);
+    internal static readonly LazySchema _FontTimelineTimeOffset = new(0x978084033A2982AA);
 
     public string FontTimelineTime
     {
@@ -1034,7 +1034,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             Schema.SetCUtlString(_Handle, _FontTimelineTimeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ColTimelineLabelOffset = new(0x97808403048801E8);
+    internal static readonly LazySchema _ColTimelineLabelOffset = new(0x97808403048801E8);
 
     public ref Color ColTimelineLabel
     {
@@ -1043,7 +1043,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Color>(_ColTimelineLabelOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelineIconFromPortOffset = new(0x97808403C0B8F868);
+    internal static readonly LazySchema _TimelineIconFromPortOffset = new(0x97808403C0B8F868);
 
     public ref Vector2D TimelineIconFromPort
     {
@@ -1052,7 +1052,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Vector2D>(_TimelineIconFromPortOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelinePauseIconOffsetOffset = new(0x978084033E1AE4BE);
+    internal static readonly LazySchema _TimelinePauseIconOffsetOffset = new(0x978084033E1AE4BE);
 
     public ref Vector2D TimelinePauseIconOffset
     {
@@ -1061,7 +1061,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<Vector2D>(_TimelinePauseIconOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelineCursorHeightOffset = new(0x9780840325D79C0D);
+    internal static readonly LazySchema _TimelineCursorHeightOffset = new(0x9780840325D79C0D);
 
     public ref float TimelineCursorHeight
     {
@@ -1070,7 +1070,7 @@ internal partial class CPulseEditorSettingsImpl : SchemaClass, CPulseEditorSetti
             return ref _Handle.AsRef<float>(_TimelineCursorHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _TimelineCursorTextHeightOffset = new(0x97808403EB767B52);
+    internal static readonly LazySchema _TimelineCursorTextHeightOffset = new(0x97808403EB767B52);
 
     public ref float TimelineCursorTextHeight
     {

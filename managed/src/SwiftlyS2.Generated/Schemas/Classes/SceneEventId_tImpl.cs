@@ -17,7 +17,7 @@ internal partial class SceneEventId_tImpl : SchemaClass, SceneEventId_t
 {
     public SceneEventId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x73B0927FDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x73B0927FDCB0894A);
 
     public ref uint Value
     {

@@ -17,7 +17,7 @@ internal partial class CFuncMoverRouterImpl : CLogicalEntityImpl, CFuncMoverRout
 {
     public CFuncMoverRouterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MoverIndexOffset = new(0x1F14B0384C029FEA);
+    internal static readonly LazySchema _MoverIndexOffset = new(0x1F14B0384C029FEA);
 
     public ref int MoverIndex
     {
@@ -26,7 +26,7 @@ internal partial class CFuncMoverRouterImpl : CLogicalEntityImpl, CFuncMoverRout
             return ref _Handle.AsRef<int>(_MoverIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _RouteToAllMoversOffset = new(0x1F14B038EDE788F0);
+    internal static readonly LazySchema _RouteToAllMoversOffset = new(0x1F14B038EDE788F0);
 
     public ref bool RouteToAllMovers
     {
@@ -35,7 +35,7 @@ internal partial class CFuncMoverRouterImpl : CLogicalEntityImpl, CFuncMoverRout
             return ref _Handle.AsRef<bool>(_RouteToAllMoversOffset.Value);
         }
     }
-    private static readonly LazySchema _PathMoverOffset = new(0x1F14B038AFA877CD);
+    internal static readonly LazySchema _PathMoverOffset = new(0x1F14B038AFA877CD);
 
     public ref CHandle<CPathMover> PathMover
     {
@@ -44,7 +44,7 @@ internal partial class CFuncMoverRouterImpl : CLogicalEntityImpl, CFuncMoverRout
             return ref _Handle.AsRef<CHandle<CPathMover>>(_PathMoverOffset.Value);
         }
     }
-    private static readonly LazySchema _PathMoverNameOffset = new(0x1F14B0386D7B04A0);
+    internal static readonly LazySchema _PathMoverNameOffset = new(0x1F14B0386D7B04A0);
 
     public string PathMoverName
     {

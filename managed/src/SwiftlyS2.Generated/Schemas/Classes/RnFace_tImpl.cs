@@ -17,7 +17,7 @@ internal partial class RnFace_tImpl : SchemaClass, RnFace_t
 {
     public RnFace_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EdgeOffset = new(0xE71D75B3E2949FC8);
+    internal static readonly LazySchema _EdgeOffset = new(0xE71D75B3E2949FC8);
 
     public ref byte Edge
     {

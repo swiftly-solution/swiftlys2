@@ -17,7 +17,7 @@ internal partial class CDspPresetModifierListImpl : SchemaClass, CDspPresetModif
 {
     public CDspPresetModifierListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DspNameOffset = new(0x68EE16FD7E9A0D3);
+    internal static readonly LazySchema _DspNameOffset = new(0x68EE16FD7E9A0D3);
 
     public string DspName
     {
@@ -30,7 +30,7 @@ internal partial class CDspPresetModifierListImpl : SchemaClass, CDspPresetModif
             Schema.SetCUtlString(_Handle, _DspNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModifiersOffset = new(0x68EE16F541F1439);
+    internal static readonly LazySchema _ModifiersOffset = new(0x68EE16F541F1439);
 
     public ref CUtlVector<CDSPMixgroupModifier> Modifiers
     {

@@ -17,7 +17,7 @@ internal partial class SoundCommand_tImpl : SchemaClass, SoundCommand_t
 {
     public SoundCommand_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeOffset = new(0xD141C5B61D93C884);
+    internal static readonly LazySchema _TimeOffset = new(0xD141C5B61D93C884);
 
     public ref float Time
     {
@@ -26,7 +26,7 @@ internal partial class SoundCommand_tImpl : SchemaClass, SoundCommand_t
             return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DeltaTimeOffset = new(0xD141C5B6198A8E98);
+    internal static readonly LazySchema _DeltaTimeOffset = new(0xD141C5B6198A8E98);
 
     public ref float DeltaTime
     {
@@ -35,7 +35,7 @@ internal partial class SoundCommand_tImpl : SchemaClass, SoundCommand_t
             return ref _Handle.AsRef<float>(_DeltaTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CommandOffset = new(0xD141C5B66D7F00D2);
+    internal static readonly LazySchema _CommandOffset = new(0xD141C5B66D7F00D2);
 
     public ref soundcommands_t Command
     {
@@ -44,7 +44,7 @@ internal partial class SoundCommand_tImpl : SchemaClass, SoundCommand_t
             return ref _Handle.AsRef<soundcommands_t>(_CommandOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xD141C5B66B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xD141C5B66B99AEEA);
 
     public ref float Value
     {

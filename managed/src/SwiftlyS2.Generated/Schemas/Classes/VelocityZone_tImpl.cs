@@ -17,7 +17,7 @@ internal partial class VelocityZone_tImpl : SchemaClass, VelocityZone_t
 {
     public VelocityZone_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxVelOffset = new(0xEA1490275CA763E8);
+    internal static readonly LazySchema _MaxVelOffset = new(0xEA1490275CA763E8);
 
     public ref byte MaxVel
     {
@@ -26,7 +26,7 @@ internal partial class VelocityZone_tImpl : SchemaClass, VelocityZone_t
             return ref _Handle.AsRef<byte>(_MaxVelOffset.Value);
         }
     }
-    private static readonly LazySchema _NextSelectionOffset = new(0xEA149027333B01B2);
+    internal static readonly LazySchema _NextSelectionOffset = new(0xEA149027333B01B2);
 
     public ref byte NextSelection
     {
@@ -35,7 +35,7 @@ internal partial class VelocityZone_tImpl : SchemaClass, VelocityZone_t
             return ref _Handle.AsRef<byte>(_NextSelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _NumSamplesOffset = new(0xEA149027D602013A);
+    internal static readonly LazySchema _NumSamplesOffset = new(0xEA149027D602013A);
 
     public ref byte NumSamples
     {
@@ -44,14 +44,14 @@ internal partial class VelocityZone_tImpl : SchemaClass, VelocityZone_t
             return ref _Handle.AsRef<byte>(_NumSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplesOffset = new(0xEA149027730A51EA);
+    internal static readonly LazySchema _SamplesOffset = new(0xEA149027730A51EA);
     private SchemaFixedArray<uint>? _SamplesInstance;
 
     public ISchemaFixedArray<uint> Samples
     {
         get
         {
-            var instance = _SamplesInstance ??= new SchemaFixedArray<uint>(0, 0xEA149027730A51EA, 4, 4, 4);
+            var instance = _SamplesInstance ??= new SchemaFixedArray<uint>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _SamplesOffset.Value);
             return instance;
         }

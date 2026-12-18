@@ -17,7 +17,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
 {
     public C_FuncLadderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LadderDirOffset = new(0x7C3D9669BEE3D218);
+    internal static readonly LazySchema _LadderDirOffset = new(0x7C3D9669BEE3D218);
 
     public ref Vector LadderDir
     {
@@ -26,7 +26,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<Vector>(_LadderDirOffset.Value);
         }
     }
-    private static readonly LazySchema _DismountsOffset = new(0x7C3D9669E1BF2F19);
+    internal static readonly LazySchema _DismountsOffset = new(0x7C3D9669E1BF2F19);
 
     public ref CUtlVector<CHandle<C_InfoLadderDismount>> Dismounts
     {
@@ -35,7 +35,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<CUtlVector<CHandle<C_InfoLadderDismount>>>(_DismountsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalTopOffset = new(0x7C3D9669A709E4E3);
+    internal static readonly LazySchema _LocalTopOffset = new(0x7C3D9669A709E4E3);
 
     public ref Vector LocalTop
     {
@@ -44,7 +44,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<Vector>(_LocalTopOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerMountPositionTopOffset = new(0x7C3D96693DC07685);
+    internal static readonly LazySchema _PlayerMountPositionTopOffset = new(0x7C3D96693DC07685);
 
     public ref Vector PlayerMountPositionTop
     {
@@ -53,7 +53,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<Vector>(_PlayerMountPositionTopOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerMountPositionBottomOffset = new(0x7C3D96697AC961B1);
+    internal static readonly LazySchema _PlayerMountPositionBottomOffset = new(0x7C3D96697AC961B1);
 
     public ref Vector PlayerMountPositionBottom
     {
@@ -62,7 +62,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<Vector>(_PlayerMountPositionBottomOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoRideSpeedOffset = new(0x7C3D9669B5C8CE19);
+    internal static readonly LazySchema _AutoRideSpeedOffset = new(0x7C3D9669B5C8CE19);
 
     public ref float AutoRideSpeed
     {
@@ -71,7 +71,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<float>(_AutoRideSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x7C3D96693A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x7C3D96693A7C5965);
 
     public ref bool Disabled
     {
@@ -80,7 +80,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _FakeLadderOffset = new(0x7C3D966987708598);
+    internal static readonly LazySchema _FakeLadderOffset = new(0x7C3D966987708598);
 
     public ref bool FakeLadder
     {
@@ -89,7 +89,7 @@ internal partial class C_FuncLadderImpl : C_BaseModelEntityImpl, C_FuncLadder
             return ref _Handle.AsRef<bool>(_FakeLadderOffset.Value);
         }
     }
-    private static readonly LazySchema _HasSlackOffset = new(0x7C3D96691745DB1D);
+    internal static readonly LazySchema _HasSlackOffset = new(0x7C3D96691745DB1D);
 
     public ref bool HasSlack
     {

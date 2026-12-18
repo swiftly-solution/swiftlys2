@@ -17,7 +17,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
 {
     public CVoiceContainerStaticAdditiveSynth__CHarmonicImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WaveformOffset = new(0xC47956E906E0A8DE);
+    internal static readonly LazySchema _WaveformOffset = new(0xC47956E906E0A8DE);
 
     public ref EWaveform Waveform
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return ref _Handle.AsRef<EWaveform>(_WaveformOffset.Value);
         }
     }
-    private static readonly LazySchema _FundamentalOffset = new(0xC47956E9C45D876C);
+    internal static readonly LazySchema _FundamentalOffset = new(0xC47956E9C45D876C);
 
     public ref EMidiNote Fundamental
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return ref _Handle.AsRef<EMidiNote>(_FundamentalOffset.Value);
         }
     }
-    private static readonly LazySchema _OctaveOffset = new(0xC47956E937F03859);
+    internal static readonly LazySchema _OctaveOffset = new(0xC47956E937F03859);
 
     public ref int Octave
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return ref _Handle.AsRef<int>(_OctaveOffset.Value);
         }
     }
-    private static readonly LazySchema _CentsOffset = new(0xC47956E98E027DCE);
+    internal static readonly LazySchema _CentsOffset = new(0xC47956E98E027DCE);
 
     public ref float Cents
     {
@@ -53,7 +53,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return ref _Handle.AsRef<float>(_CentsOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseOffset = new(0xC47956E93C22A9CA);
+    internal static readonly LazySchema _PhaseOffset = new(0xC47956E93C22A9CA);
 
     public ref float Phase
     {
@@ -62,7 +62,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return ref _Handle.AsRef<float>(_PhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _CurveOffset = new(0xC47956E9BFFA0B34);
+    internal static readonly LazySchema _CurveOffset = new(0xC47956E9BFFA0B34);
     private SchemaUntypedField? _CurveInstance;
 
     public SchemaUntypedField Curve
@@ -74,7 +74,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CHarmonicImpl : Schem
             return instance;
         }
     }
-    private static readonly LazySchema _VolumeScalingOffset = new(0xC47956E9820320D8);
+    internal static readonly LazySchema _VolumeScalingOffset = new(0xC47956E9820320D8);
     private CVoiceContainerStaticAdditiveSynth__CGainScalePerInstanceImpl? _VolumeScalingInstance;
 
     public CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance VolumeScaling

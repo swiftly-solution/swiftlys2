@@ -17,7 +17,7 @@ internal partial class CSeqPoseParamDescImpl : SchemaClass, CSeqPoseParamDesc
 {
     public CSeqPoseParamDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x9276634463D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x9276634463D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSeqPoseParamDescImpl : SchemaClass, CSeqPoseParamDesc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x9276634405A20B85);
+    internal static readonly LazySchema _StartOffset = new(0x9276634405A20B85);
 
     public ref float Start
     {
@@ -35,7 +35,7 @@ internal partial class CSeqPoseParamDescImpl : SchemaClass, CSeqPoseParamDesc
             return ref _Handle.AsRef<float>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x927663449616A27C);
+    internal static readonly LazySchema _EndOffset = new(0x927663449616A27C);
 
     public ref float End
     {
@@ -44,7 +44,7 @@ internal partial class CSeqPoseParamDescImpl : SchemaClass, CSeqPoseParamDesc
             return ref _Handle.AsRef<float>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x92766344DE666C85);
+    internal static readonly LazySchema _LoopOffset = new(0x92766344DE666C85);
 
     public ref float Loop
     {
@@ -53,7 +53,7 @@ internal partial class CSeqPoseParamDescImpl : SchemaClass, CSeqPoseParamDesc
             return ref _Handle.AsRef<float>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopingOffset = new(0x9276634425449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0x9276634425449B0D);
 
     public ref bool Looping
     {

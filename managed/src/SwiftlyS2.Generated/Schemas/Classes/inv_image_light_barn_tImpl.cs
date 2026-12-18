@@ -17,7 +17,7 @@ internal partial class inv_image_light_barn_tImpl : SchemaClass, inv_image_light
 {
     public inv_image_light_barn_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0xF4E4DF643D7E6258);
+    internal static readonly LazySchema _ColorOffset = new(0xF4E4DF643D7E6258);
 
     public ref Vector Color
     {
@@ -26,7 +26,7 @@ internal partial class inv_image_light_barn_tImpl : SchemaClass, inv_image_light
             return ref _Handle.AsRef<Vector>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xF4E4DF64AD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xF4E4DF64AD544418);
 
     public ref QAngle Angle
     {
@@ -35,7 +35,7 @@ internal partial class inv_image_light_barn_tImpl : SchemaClass, inv_image_light
             return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0xF4E4DF6434D0622A);
+    internal static readonly LazySchema _BrightnessOffset = new(0xF4E4DF6434D0622A);
 
     public ref float Brightness
     {
@@ -44,7 +44,7 @@ internal partial class inv_image_light_barn_tImpl : SchemaClass, inv_image_light
             return ref _Handle.AsRef<float>(_BrightnessOffset.Value);
         }
     }
-    private static readonly LazySchema _Orbit_distanceOffset = new(0xF4E4DF64EAD8478B);
+    internal static readonly LazySchema _Orbit_distanceOffset = new(0xF4E4DF64EAD8478B);
 
     public ref float Orbit_distance
     {

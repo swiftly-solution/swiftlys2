@@ -17,7 +17,7 @@ internal partial class C_PlayerPingImpl : C_BaseEntityImpl, C_PlayerPing
 {
     public C_PlayerPingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerOffset = new(0x240E174E68856C16);
+    internal static readonly LazySchema _PlayerOffset = new(0x240E174E68856C16);
 
     public ref CHandle<C_CSPlayerPawn> Player
     {
@@ -26,7 +26,7 @@ internal partial class C_PlayerPingImpl : C_BaseEntityImpl, C_PlayerPing
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_PlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _PingedEntityOffset = new(0x240E174E35D9D429);
+    internal static readonly LazySchema _PingedEntityOffset = new(0x240E174E35D9D429);
 
     public ref CHandle<C_BaseEntity> PingedEntity
     {
@@ -35,7 +35,7 @@ internal partial class C_PlayerPingImpl : C_BaseEntityImpl, C_PlayerPing
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_PingedEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x240E174EC932D7CC);
+    internal static readonly LazySchema _TypeOffset = new(0x240E174EC932D7CC);
 
     public ref int Type
     {
@@ -44,7 +44,7 @@ internal partial class C_PlayerPingImpl : C_BaseEntityImpl, C_PlayerPing
             return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _UrgentOffset = new(0x240E174E4F5EE9D0);
+    internal static readonly LazySchema _UrgentOffset = new(0x240E174E4F5EE9D0);
 
     public ref bool Urgent
     {
@@ -53,7 +53,7 @@ internal partial class C_PlayerPingImpl : C_BaseEntityImpl, C_PlayerPing
             return ref _Handle.AsRef<bool>(_UrgentOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaceNameOffset = new(0x240E174E6039F660);
+    internal static readonly LazySchema _PlaceNameOffset = new(0x240E174E6039F660);
 
     public string PlaceName
     {

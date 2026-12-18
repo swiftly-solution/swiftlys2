@@ -17,7 +17,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
 {
     public CLogicNPCCounterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnMinCountAllOffset = new(0x485D88795307A826);
+    internal static readonly LazySchema _OnMinCountAllOffset = new(0x485D88795307A826);
 
     public ref CEntityIOOutput OnMinCountAll
     {
@@ -26,7 +26,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMinCountAllOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMaxCountAllOffset = new(0x485D8879DDCC356C);
+    internal static readonly LazySchema _OnMaxCountAllOffset = new(0x485D8879DDCC356C);
 
     public ref CEntityIOOutput OnMaxCountAll
     {
@@ -35,7 +35,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMaxCountAllOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFactorAllOffset = new(0x485D8879E34F3A26);
+    internal static readonly LazySchema _OnFactorAllOffset = new(0x485D8879E34F3A26);
     private SchemaUntypedField? _OnFactorAllInstance;
 
     public SchemaUntypedField OnFactorAll
@@ -47,7 +47,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinPlayerDistAllOffset = new(0x485D887936FA93F4);
+    internal static readonly LazySchema _OnMinPlayerDistAllOffset = new(0x485D887936FA93F4);
     private SchemaUntypedField? _OnMinPlayerDistAllInstance;
 
     public SchemaUntypedField OnMinPlayerDistAll
@@ -59,7 +59,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinCount_1Offset = new(0x485D88794C66E6EF);
+    internal static readonly LazySchema _OnMinCount_1Offset = new(0x485D88794C66E6EF);
 
     public ref CEntityIOOutput OnMinCount_1
     {
@@ -68,7 +68,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMinCount_1Offset.Value);
         }
     }
-    private static readonly LazySchema _OnMaxCount_1Offset = new(0x485D8879A364ADD5);
+    internal static readonly LazySchema _OnMaxCount_1Offset = new(0x485D8879A364ADD5);
 
     public ref CEntityIOOutput OnMaxCount_1
     {
@@ -77,7 +77,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMaxCount_1Offset.Value);
         }
     }
-    private static readonly LazySchema _OnFactor_1Offset = new(0x485D8879A2844CEF);
+    internal static readonly LazySchema _OnFactor_1Offset = new(0x485D8879A2844CEF);
     private SchemaUntypedField? _OnFactor_1Instance;
 
     public SchemaUntypedField OnFactor_1
@@ -89,7 +89,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinPlayerDist_1Offset = new(0x485D8879C69B333D);
+    internal static readonly LazySchema _OnMinPlayerDist_1Offset = new(0x485D8879C69B333D);
     private SchemaUntypedField? _OnMinPlayerDist_1Instance;
 
     public SchemaUntypedField OnMinPlayerDist_1
@@ -101,7 +101,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinCount_2Offset = new(0x485D88794D66E882);
+    internal static readonly LazySchema _OnMinCount_2Offset = new(0x485D88794D66E882);
 
     public ref CEntityIOOutput OnMinCount_2
     {
@@ -110,7 +110,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMinCount_2Offset.Value);
         }
     }
-    private static readonly LazySchema _OnMaxCount_2Offset = new(0x485D8879A064A91C);
+    internal static readonly LazySchema _OnMaxCount_2Offset = new(0x485D8879A064A91C);
 
     public ref CEntityIOOutput OnMaxCount_2
     {
@@ -119,7 +119,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMaxCount_2Offset.Value);
         }
     }
-    private static readonly LazySchema _OnFactor_2Offset = new(0x485D8879A3844E82);
+    internal static readonly LazySchema _OnFactor_2Offset = new(0x485D8879A3844E82);
     private SchemaUntypedField? _OnFactor_2Instance;
 
     public SchemaUntypedField OnFactor_2
@@ -131,7 +131,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinPlayerDist_2Offset = new(0x485D8879C39B2E84);
+    internal static readonly LazySchema _OnMinPlayerDist_2Offset = new(0x485D8879C39B2E84);
     private SchemaUntypedField? _OnMinPlayerDist_2Instance;
 
     public SchemaUntypedField OnMinPlayerDist_2
@@ -143,7 +143,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinCount_3Offset = new(0x485D88794E66EA15);
+    internal static readonly LazySchema _OnMinCount_3Offset = new(0x485D88794E66EA15);
 
     public ref CEntityIOOutput OnMinCount_3
     {
@@ -152,7 +152,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMinCount_3Offset.Value);
         }
     }
-    private static readonly LazySchema _OnMaxCount_3Offset = new(0x485D8879A164AAAF);
+    internal static readonly LazySchema _OnMaxCount_3Offset = new(0x485D8879A164AAAF);
 
     public ref CEntityIOOutput OnMaxCount_3
     {
@@ -161,7 +161,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMaxCount_3Offset.Value);
         }
     }
-    private static readonly LazySchema _OnFactor_3Offset = new(0x485D8879A4845015);
+    internal static readonly LazySchema _OnFactor_3Offset = new(0x485D8879A4845015);
     private SchemaUntypedField? _OnFactor_3Instance;
 
     public SchemaUntypedField OnFactor_3
@@ -173,7 +173,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _OnMinPlayerDist_3Offset = new(0x485D8879C49B3017);
+    internal static readonly LazySchema _OnMinPlayerDist_3Offset = new(0x485D8879C49B3017);
     private SchemaUntypedField? _OnMinPlayerDist_3Instance;
 
     public SchemaUntypedField OnMinPlayerDist_3
@@ -185,7 +185,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return instance;
         }
     }
-    private static readonly LazySchema _SourceOffset = new(0x485D887933D3CD82);
+    internal static readonly LazySchema _SourceOffset = new(0x485D887933D3CD82);
 
     public ref CHandle<CEntityInstance> Source
     {
@@ -194,7 +194,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_SourceOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceEntityNameOffset = new(0x485D88796C1387C0);
+    internal static readonly LazySchema _SourceEntityNameOffset = new(0x485D88796C1387C0);
 
     public string SourceEntityName
     {
@@ -207,7 +207,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             Schema.SetString(_Handle, _SourceEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DistanceMaxOffset = new(0x485D8879FDEBADA6);
+    internal static readonly LazySchema _DistanceMaxOffset = new(0x485D8879FDEBADA6);
 
     public ref float DistanceMax
     {
@@ -216,7 +216,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<float>(_DistanceMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x485D88793A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x485D88793A7C5965);
 
     public ref bool Disabled
     {
@@ -225,7 +225,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MinCountAllOffset = new(0x485D8879CC867BE1);
+    internal static readonly LazySchema _MinCountAllOffset = new(0x485D8879CC867BE1);
 
     public ref int MinCountAll
     {
@@ -234,7 +234,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinCountAllOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxCountAllOffset = new(0x485D8879307AEE1F);
+    internal static readonly LazySchema _MaxCountAllOffset = new(0x485D8879307AEE1F);
 
     public ref int MaxCountAll
     {
@@ -243,7 +243,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxCountAllOffset.Value);
         }
     }
-    private static readonly LazySchema _MinFactorAllOffset = new(0x485D887945AC8C1F);
+    internal static readonly LazySchema _MinFactorAllOffset = new(0x485D887945AC8C1F);
 
     public ref int MinFactorAll
     {
@@ -252,7 +252,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinFactorAllOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFactorAllOffset = new(0x485D88793E95FEF5);
+    internal static readonly LazySchema _MaxFactorAllOffset = new(0x485D88793E95FEF5);
 
     public ref int MaxFactorAll
     {
@@ -261,7 +261,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxFactorAllOffset.Value);
         }
     }
-    private static readonly LazySchema _NPCClassname_1Offset = new(0x485D8879DF49E85F);
+    internal static readonly LazySchema _NPCClassname_1Offset = new(0x485D8879DF49E85F);
 
     public string NPCClassname_1
     {
@@ -274,7 +274,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             Schema.SetString(_Handle, _NPCClassname_1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NPCState_1Offset = new(0x485D887959CDEB41);
+    internal static readonly LazySchema _NPCState_1Offset = new(0x485D887959CDEB41);
 
     public ref int NPCState_1
     {
@@ -283,7 +283,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_NPCState_1Offset.Value);
         }
     }
-    private static readonly LazySchema _InvertState_1Offset = new(0x485D88796F698432);
+    internal static readonly LazySchema _InvertState_1Offset = new(0x485D88796F698432);
 
     public ref bool InvertState_1
     {
@@ -292,7 +292,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<bool>(_InvertState_1Offset.Value);
         }
     }
-    private static readonly LazySchema _MinCount_1Offset = new(0x485D88797F3A776A);
+    internal static readonly LazySchema _MinCount_1Offset = new(0x485D88797F3A776A);
 
     public ref int MinCount_1
     {
@@ -301,7 +301,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinCount_1Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxCount_1Offset = new(0x485D8879A6C8B370);
+    internal static readonly LazySchema _MaxCount_1Offset = new(0x485D8879A6C8B370);
 
     public ref int MaxCount_1
     {
@@ -310,7 +310,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxCount_1Offset.Value);
         }
     }
-    private static readonly LazySchema _MinFactor_1Offset = new(0x485D8879F1CB5D70);
+    internal static readonly LazySchema _MinFactor_1Offset = new(0x485D8879F1CB5D70);
 
     public ref int MinFactor_1
     {
@@ -319,7 +319,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinFactor_1Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxFactor_1Offset = new(0x485D887909B4368E);
+    internal static readonly LazySchema _MaxFactor_1Offset = new(0x485D887909B4368E);
 
     public ref int MaxFactor_1
     {
@@ -328,7 +328,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxFactor_1Offset.Value);
         }
     }
-    private static readonly LazySchema _DefaultDist_1Offset = new(0x485D88793E54B91C);
+    internal static readonly LazySchema _DefaultDist_1Offset = new(0x485D88793E54B91C);
 
     public ref float DefaultDist_1
     {
@@ -337,7 +337,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<float>(_DefaultDist_1Offset.Value);
         }
     }
-    private static readonly LazySchema _NPCClassname_2Offset = new(0x485D8879E049E9F2);
+    internal static readonly LazySchema _NPCClassname_2Offset = new(0x485D8879E049E9F2);
 
     public string NPCClassname_2
     {
@@ -350,7 +350,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             Schema.SetString(_Handle, _NPCClassname_2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NPCState_2Offset = new(0x485D887956CDE688);
+    internal static readonly LazySchema _NPCState_2Offset = new(0x485D887956CDE688);
 
     public ref int NPCState_2
     {
@@ -359,7 +359,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_NPCState_2Offset.Value);
         }
     }
-    private static readonly LazySchema _InvertState_2Offset = new(0x485D88796E69829F);
+    internal static readonly LazySchema _InvertState_2Offset = new(0x485D88796E69829F);
 
     public ref bool InvertState_2
     {
@@ -368,7 +368,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<bool>(_InvertState_2Offset.Value);
         }
     }
-    private static readonly LazySchema _MinCount_2Offset = new(0x485D88797E3A75D7);
+    internal static readonly LazySchema _MinCount_2Offset = new(0x485D88797E3A75D7);
 
     public ref int MinCount_2
     {
@@ -377,7 +377,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinCount_2Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxCount_2Offset = new(0x485D8879A9C8B829);
+    internal static readonly LazySchema _MaxCount_2Offset = new(0x485D8879A9C8B829);
 
     public ref int MaxCount_2
     {
@@ -386,7 +386,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxCount_2Offset.Value);
         }
     }
-    private static readonly LazySchema _MinFactor_2Offset = new(0x485D8879F4CB6229);
+    internal static readonly LazySchema _MinFactor_2Offset = new(0x485D8879F4CB6229);
 
     public ref int MinFactor_2
     {
@@ -395,7 +395,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinFactor_2Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxFactor_2Offset = new(0x485D887908B434FB);
+    internal static readonly LazySchema _MaxFactor_2Offset = new(0x485D887908B434FB);
 
     public ref int MaxFactor_2
     {
@@ -404,7 +404,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxFactor_2Offset.Value);
         }
     }
-    private static readonly LazySchema _DefaultDist_2Offset = new(0x485D88794154BDD5);
+    internal static readonly LazySchema _DefaultDist_2Offset = new(0x485D88794154BDD5);
 
     public ref float DefaultDist_2
     {
@@ -413,7 +413,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<float>(_DefaultDist_2Offset.Value);
         }
     }
-    private static readonly LazySchema _NPCClassname_3Offset = new(0x485D8879E149EB85);
+    internal static readonly LazySchema _NPCClassname_3Offset = new(0x485D8879E149EB85);
 
     public string NPCClassname_3
     {
@@ -426,7 +426,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             Schema.SetString(_Handle, _NPCClassname_3Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NPCState_3Offset = new(0x485D887957CDE81B);
+    internal static readonly LazySchema _NPCState_3Offset = new(0x485D887957CDE81B);
 
     public ref int NPCState_3
     {
@@ -435,7 +435,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_NPCState_3Offset.Value);
         }
     }
-    private static readonly LazySchema _InvertState_3Offset = new(0x485D88796D69810C);
+    internal static readonly LazySchema _InvertState_3Offset = new(0x485D88796D69810C);
 
     public ref bool InvertState_3
     {
@@ -444,7 +444,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<bool>(_InvertState_3Offset.Value);
         }
     }
-    private static readonly LazySchema _MinCount_3Offset = new(0x485D88797D3A7444);
+    internal static readonly LazySchema _MinCount_3Offset = new(0x485D88797D3A7444);
 
     public ref int MinCount_3
     {
@@ -453,7 +453,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinCount_3Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxCount_3Offset = new(0x485D8879A8C8B696);
+    internal static readonly LazySchema _MaxCount_3Offset = new(0x485D8879A8C8B696);
 
     public ref int MaxCount_3
     {
@@ -462,7 +462,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxCount_3Offset.Value);
         }
     }
-    private static readonly LazySchema _MinFactor_3Offset = new(0x485D8879F3CB6096);
+    internal static readonly LazySchema _MinFactor_3Offset = new(0x485D8879F3CB6096);
 
     public ref int MinFactor_3
     {
@@ -471,7 +471,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MinFactor_3Offset.Value);
         }
     }
-    private static readonly LazySchema _MaxFactor_3Offset = new(0x485D887907B43368);
+    internal static readonly LazySchema _MaxFactor_3Offset = new(0x485D887907B43368);
 
     public ref int MaxFactor_3
     {
@@ -480,7 +480,7 @@ internal partial class CLogicNPCCounterImpl : CBaseEntityImpl, CLogicNPCCounter
             return ref _Handle.AsRef<int>(_MaxFactor_3Offset.Value);
         }
     }
-    private static readonly LazySchema _DefaultDist_3Offset = new(0x485D88794054BC42);
+    internal static readonly LazySchema _DefaultDist_3Offset = new(0x485D88794054BC42);
 
     public ref float DefaultDist_3
     {

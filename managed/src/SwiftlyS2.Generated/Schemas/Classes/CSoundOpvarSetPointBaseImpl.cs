@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
 {
     public CSoundOpvarSetPointBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x6C95A3E03A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x6C95A3E03A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceOffset = new(0x6C95A3E033D3CD82);
+    internal static readonly LazySchema _SourceOffset = new(0x6C95A3E033D3CD82);
 
     public ref CHandle<CEntityInstance> Source
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<CHandle<CEntityInstance>>(_SourceOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceEntityNameOffset = new(0x6C95A3E06C1387C0);
+    internal static readonly LazySchema _SourceEntityNameOffset = new(0x6C95A3E06C1387C0);
 
     public string SourceEntityName
     {
@@ -48,7 +48,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             Schema.SetString(_Handle, _SourceEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LastPositionOffset = new(0x6C95A3E0A5B68002);
+    internal static readonly LazySchema _LastPositionOffset = new(0x6C95A3E0A5B68002);
 
     public ref Vector LastPosition
     {
@@ -57,7 +57,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<Vector>(_LastPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _RefreshTimeOffset = new(0x6C95A3E09B6FB413);
+    internal static readonly LazySchema _RefreshTimeOffset = new(0x6C95A3E09B6FB413);
 
     public ref float RefreshTime
     {
@@ -66,7 +66,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<float>(_RefreshTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StackNameOffset = new(0x6C95A3E03B3E9CD4);
+    internal static readonly LazySchema _StackNameOffset = new(0x6C95A3E03B3E9CD4);
 
     public string StackName
     {
@@ -79,7 +79,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorNameOffset = new(0x6C95A3E0F6140996);
+    internal static readonly LazySchema _OperatorNameOffset = new(0x6C95A3E0F6140996);
 
     public string OperatorName
     {
@@ -92,7 +92,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             Schema.SetString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarNameOffset = new(0x6C95A3E02CAEFF3C);
+    internal static readonly LazySchema _OpvarNameOffset = new(0x6C95A3E02CAEFF3C);
 
     public string OpvarName
     {
@@ -105,7 +105,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             Schema.SetString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OpvarIndexOffset = new(0x6C95A3E0BC170C34);
+    internal static readonly LazySchema _OpvarIndexOffset = new(0x6C95A3E0BC170C34);
 
     public ref int OpvarIndex
     {
@@ -114,7 +114,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<int>(_OpvarIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAutoCompareOffset = new(0x6C95A3E0E8C88ED2);
+    internal static readonly LazySchema _UseAutoCompareOffset = new(0x6C95A3E0E8C88ED2);
 
     public ref bool UseAutoCompare
     {
@@ -123,7 +123,7 @@ internal partial class CSoundOpvarSetPointBaseImpl : CBaseEntityImpl, CSoundOpva
             return ref _Handle.AsRef<bool>(_UseAutoCompareOffset.Value);
         }
     }
-    private static readonly LazySchema _FastRefreshOffset = new(0x6C95A3E02C26B032);
+    internal static readonly LazySchema _FastRefreshOffset = new(0x6C95A3E02C26B032);
 
     public ref bool FastRefresh
     {

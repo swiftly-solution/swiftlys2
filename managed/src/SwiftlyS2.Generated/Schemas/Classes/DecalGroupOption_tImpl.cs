@@ -17,7 +17,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
 {
     public DecalGroupOption_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialOffset = new(0x9F3DB78B888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x9F3DB78B888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {
@@ -26,7 +26,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_MaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x9F3DB78B7462AF30);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x9F3DB78B7462AF30);
 
     public ref CGlobalSymbol SequenceName
     {
@@ -35,7 +35,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
             return ref _Handle.AsRef<CGlobalSymbol>(_SequenceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbabilityOffset = new(0x9F3DB78B9ABB533A);
+    internal static readonly LazySchema _ProbabilityOffset = new(0x9F3DB78B9ABB533A);
 
     public ref float Probability
     {
@@ -44,7 +44,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
             return ref _Handle.AsRef<float>(_ProbabilityOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableAngleBetweenNormalAndGravityRangeOffset = new(0x9F3DB78B5C382DAE);
+    internal static readonly LazySchema _EnableAngleBetweenNormalAndGravityRangeOffset = new(0x9F3DB78B5C382DAE);
 
     public ref bool EnableAngleBetweenNormalAndGravityRange
     {
@@ -53,7 +53,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
             return ref _Handle.AsRef<bool>(_EnableAngleBetweenNormalAndGravityRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _MinAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B8EB6C526);
+    internal static readonly LazySchema _MinAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B8EB6C526);
 
     public ref float MinAngleBetweenNormalAndGravity
     {
@@ -62,7 +62,7 @@ internal partial class DecalGroupOption_tImpl : SchemaClass, DecalGroupOption_t
             return ref _Handle.AsRef<float>(_MinAngleBetweenNormalAndGravityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B44368314);
+    internal static readonly LazySchema _MaxAngleBetweenNormalAndGravityOffset = new(0x9F3DB78B44368314);
 
     public ref float MaxAngleBetweenNormalAndGravity
     {

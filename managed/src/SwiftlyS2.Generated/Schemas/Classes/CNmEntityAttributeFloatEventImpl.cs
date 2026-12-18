@@ -17,7 +17,7 @@ internal partial class CNmEntityAttributeFloatEventImpl : CNmEntityAttributeEven
 {
     public CNmEntityAttributeFloatEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FloatValueOffset = new(0x3ADB66C2ADBE62AA);
+    internal static readonly LazySchema _FloatValueOffset = new(0x3ADB66C2ADBE62AA);
     private SchemaUntypedField? _FloatValueInstance;
 
     public SchemaUntypedField FloatValue

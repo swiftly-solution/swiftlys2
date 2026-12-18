@@ -17,7 +17,7 @@ internal partial class C_PointCameraVFOVImpl : C_PointCameraImpl, C_PointCameraV
 {
     public C_PointCameraVFOVImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VerticalFOVOffset = new(0x74800AFD910A1908);
+    internal static readonly LazySchema _VerticalFOVOffset = new(0x74800AFD910A1908);
 
     public ref float VerticalFOV
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocEntryStateOverrideConditionsNodeImpl : CNmGrap
 {
     public CNmGraphDocEntryStateOverrideConditionsNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PinToStateMappingOffset = new(0x4DF3126E43C459F0);
+    internal static readonly LazySchema _PinToStateMappingOffset = new(0x4DF3126E43C459F0);
 
     public ref CUtlVector<SchemaUntypedField> PinToStateMapping
     {

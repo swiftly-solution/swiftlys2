@@ -17,7 +17,7 @@ internal partial class CTurnHelperInstanceDataImpl : SchemaClass, CTurnHelperIns
 {
     public CTurnHelperInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TurnAmountOffset = new(0xA71FC88E6FAE7436);
+    internal static readonly LazySchema _TurnAmountOffset = new(0xA71FC88E6FAE7436);
 
     public ref float TurnAmount
     {
@@ -26,7 +26,7 @@ internal partial class CTurnHelperInstanceDataImpl : SchemaClass, CTurnHelperIns
             return ref _Handle.AsRef<float>(_TurnAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnStartTimeOffset = new(0xA71FC88E75897B83);
+    internal static readonly LazySchema _TurnStartTimeOffset = new(0xA71FC88E75897B83);
 
     public ref float TurnStartTime
     {
@@ -35,7 +35,7 @@ internal partial class CTurnHelperInstanceDataImpl : SchemaClass, CTurnHelperIns
             return ref _Handle.AsRef<float>(_TurnStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xA71FC88E3D9FF5AD);
+    internal static readonly LazySchema _DurationOffset = new(0xA71FC88E3D9FF5AD);
 
     public ref float Duration
     {

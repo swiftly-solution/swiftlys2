@@ -17,7 +17,7 @@ internal partial class CGunTargetImpl : CBaseToggleImpl, CGunTarget
 {
     public CGunTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedOffset = new(0x4CB42969C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0x4CB42969C631B7EA);
 
     public ref float Speed
     {
@@ -26,7 +26,7 @@ internal partial class CGunTargetImpl : CBaseToggleImpl, CGunTarget
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnOffset = new(0x4CB42969DEB2AE70);
+    internal static readonly LazySchema _OnOffset = new(0x4CB42969DEB2AE70);
 
     public ref bool On
     {
@@ -35,7 +35,7 @@ internal partial class CGunTargetImpl : CBaseToggleImpl, CGunTarget
             return ref _Handle.AsRef<bool>(_OnOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetEntOffset = new(0x4CB429692DD292D7);
+    internal static readonly LazySchema _TargetEntOffset = new(0x4CB429692DD292D7);
 
     public ref CHandle<CBaseEntity> TargetEnt
     {
@@ -44,7 +44,7 @@ internal partial class CGunTargetImpl : CBaseToggleImpl, CGunTarget
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntOffset.Value);
         }
     }
-    private static readonly LazySchema _OnDeathOffset = new(0x4CB429696F756BD2);
+    internal static readonly LazySchema _OnDeathOffset = new(0x4CB429696F756BD2);
 
     public ref CEntityIOOutput OnDeath
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_ForceControlPointStubImpl : CParticleFunctionPreEmis
 {
     public C_OP_ForceControlPointStubImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointOffset = new(0xE0FD255D5EDF730);
+    internal static readonly LazySchema _ControlPointOffset = new(0xE0FD255D5EDF730);
 
     public ref int ControlPoint
     {

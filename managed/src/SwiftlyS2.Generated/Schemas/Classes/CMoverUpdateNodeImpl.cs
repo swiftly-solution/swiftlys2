@@ -17,7 +17,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
 {
     public CMoverUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampingOffset = new(0x42BA18A215440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x42BA18A215440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -29,7 +29,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return instance;
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x42BA18A2ED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x42BA18A2ED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -38,7 +38,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveVecParamOffset = new(0x42BA18A22C2934BD);
+    internal static readonly LazySchema _MoveVecParamOffset = new(0x42BA18A22C2934BD);
     private CAnimParamHandleImpl? _MoveVecParamInstance;
 
     public CAnimParamHandle MoveVecParam
@@ -50,7 +50,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return instance;
         }
     }
-    private static readonly LazySchema _MoveHeadingParamOffset = new(0x42BA18A283A456D1);
+    internal static readonly LazySchema _MoveHeadingParamOffset = new(0x42BA18A283A456D1);
     private CAnimParamHandleImpl? _MoveHeadingParamInstance;
 
     public CAnimParamHandle MoveHeadingParam
@@ -62,7 +62,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return instance;
         }
     }
-    private static readonly LazySchema _TurnToFaceParamOffset = new(0x42BA18A275778205);
+    internal static readonly LazySchema _TurnToFaceParamOffset = new(0x42BA18A275778205);
     private CAnimParamHandleImpl? _TurnToFaceParamInstance;
 
     public CAnimParamHandle TurnToFaceParam
@@ -74,7 +74,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return instance;
         }
     }
-    private static readonly LazySchema _TurnToFaceOffsetOffset = new(0x42BA18A2359F1A87);
+    internal static readonly LazySchema _TurnToFaceOffsetOffset = new(0x42BA18A2359F1A87);
 
     public ref float TurnToFaceOffset
     {
@@ -83,7 +83,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<float>(_TurnToFaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceLimitOffset = new(0x42BA18A22A27B7DF);
+    internal static readonly LazySchema _TurnToFaceLimitOffset = new(0x42BA18A22A27B7DF);
 
     public ref float TurnToFaceLimit
     {
@@ -92,7 +92,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<float>(_TurnToFaceLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _AdditiveOffset = new(0x42BA18A20FA86105);
+    internal static readonly LazySchema _AdditiveOffset = new(0x42BA18A20FA86105);
 
     public ref bool Additive
     {
@@ -101,7 +101,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyMovementOffset = new(0x42BA18A240CF2252);
+    internal static readonly LazySchema _ApplyMovementOffset = new(0x42BA18A240CF2252);
 
     public ref bool ApplyMovement
     {
@@ -110,7 +110,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<bool>(_ApplyMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientMovementOffset = new(0x42BA18A2E957E789);
+    internal static readonly LazySchema _OrientMovementOffset = new(0x42BA18A2E957E789);
 
     public ref bool OrientMovement
     {
@@ -119,7 +119,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<bool>(_OrientMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyRotationOffset = new(0x42BA18A25B6A1835);
+    internal static readonly LazySchema _ApplyRotationOffset = new(0x42BA18A25B6A1835);
 
     public ref bool ApplyRotation
     {
@@ -128,7 +128,7 @@ internal partial class CMoverUpdateNodeImpl : CUnaryUpdateNodeImpl, CMoverUpdate
             return ref _Handle.AsRef<bool>(_ApplyRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _LimitOnlyOffset = new(0x42BA18A2D127934E);
+    internal static readonly LazySchema _LimitOnlyOffset = new(0x42BA18A2D127934E);
 
     public ref bool LimitOnly
     {

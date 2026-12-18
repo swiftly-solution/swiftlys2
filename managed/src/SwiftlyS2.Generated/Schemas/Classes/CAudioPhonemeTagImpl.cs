@@ -17,7 +17,7 @@ internal partial class CAudioPhonemeTagImpl : SchemaClass, CAudioPhonemeTag
 {
     public CAudioPhonemeTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0xBE68CF3E67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xBE68CF3E67FE9DC4);
 
     public ref float StartTime
     {
@@ -26,7 +26,7 @@ internal partial class CAudioPhonemeTagImpl : SchemaClass, CAudioPhonemeTag
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xBE68CF3E2041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0xBE68CF3E2041DF9D);
 
     public ref float EndTime
     {
@@ -35,7 +35,7 @@ internal partial class CAudioPhonemeTagImpl : SchemaClass, CAudioPhonemeTag
             return ref _Handle.AsRef<float>(_EndTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PhonemeCodeOffset = new(0xBE68CF3EBFB1B4C4);
+    internal static readonly LazySchema _PhonemeCodeOffset = new(0xBE68CF3EBFB1B4C4);
 
     public ref int PhonemeCode
     {

@@ -17,7 +17,7 @@ internal partial class CCSPlayer_BuyServicesImpl : CPlayerPawnComponentImpl, CCS
 {
     public CCSPlayer_BuyServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SellbackPurchaseEntriesOffset = new(0xF0C2C12231D8CF7F);
+    internal static readonly LazySchema _SellbackPurchaseEntriesOffset = new(0xF0C2C12231D8CF7F);
 
     public ref CUtlVector<SellbackPurchaseEntry_t> SellbackPurchaseEntries
     {

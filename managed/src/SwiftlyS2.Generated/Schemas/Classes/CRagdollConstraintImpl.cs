@@ -17,7 +17,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
 {
     public CRagdollConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XminOffset = new(0xF36946DA76E67DC1);
+    internal static readonly LazySchema _XminOffset = new(0xF36946DA76E67DC1);
 
     public ref float Xmin
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_XminOffset.Value);
         }
     }
-    private static readonly LazySchema _XmaxOffset = new(0xF36946DA68F9EF6F);
+    internal static readonly LazySchema _XmaxOffset = new(0xF36946DA68F9EF6F);
 
     public ref float Xmax
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_XmaxOffset.Value);
         }
     }
-    private static readonly LazySchema _YminOffset = new(0xF36946DACE2F1828);
+    internal static readonly LazySchema _YminOffset = new(0xF36946DACE2F1828);
 
     public ref float Ymin
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_YminOffset.Value);
         }
     }
-    private static readonly LazySchema _YmaxOffset = new(0xF36946DAC4429022);
+    internal static readonly LazySchema _YmaxOffset = new(0xF36946DAC4429022);
 
     public ref float Ymax
     {
@@ -53,7 +53,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_YmaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ZminOffset = new(0xF36946DAC34E881F);
+    internal static readonly LazySchema _ZminOffset = new(0xF36946DAC34E881F);
 
     public ref float Zmin
     {
@@ -62,7 +62,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_ZminOffset.Value);
         }
     }
-    private static readonly LazySchema _ZmaxOffset = new(0xF36946DAD13B1671);
+    internal static readonly LazySchema _ZmaxOffset = new(0xF36946DAD13B1671);
 
     public ref float Zmax
     {
@@ -71,7 +71,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_ZmaxOffset.Value);
         }
     }
-    private static readonly LazySchema _XfrictionOffset = new(0xF36946DA08758E19);
+    internal static readonly LazySchema _XfrictionOffset = new(0xF36946DA08758E19);
 
     public ref float Xfriction
     {
@@ -80,7 +80,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_XfrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _YfrictionOffset = new(0xF36946DAEFC8C6C6);
+    internal static readonly LazySchema _YfrictionOffset = new(0xF36946DAEFC8C6C6);
 
     public ref float Yfriction
     {
@@ -89,7 +89,7 @@ internal partial class CRagdollConstraintImpl : CPhysConstraintImpl, CRagdollCon
             return ref _Handle.AsRef<float>(_YfrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _ZfrictionOffset = new(0xF36946DA5587BDC3);
+    internal static readonly LazySchema _ZfrictionOffset = new(0xF36946DA5587BDC3);
 
     public ref float Zfriction
     {

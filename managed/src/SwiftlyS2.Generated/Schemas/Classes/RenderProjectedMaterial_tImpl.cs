@@ -17,7 +17,7 @@ internal partial class RenderProjectedMaterial_tImpl : SchemaClass, RenderProjec
 {
     public RenderProjectedMaterial_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialOffset = new(0x62AF09D5888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x62AF09D5888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
 {
     public CAnimGraphDoc_BlendNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0x1A2094A97415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0x1A2094A97415FA72);
 
     public ref CUtlVector<CBlendNodeChild> Children
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<CUtlVector<CBlendNodeChild>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendValueSourceOffset = new(0x1A2094A97AB7C374);
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0x1A2094A97AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x1A2094A9E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x1A2094A9E87A9639);
 
     public string ParamName
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x1A2094A9BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x1A2094A9BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _BlendKeyTypeOffset = new(0x1A2094A9CD00B87F);
+    internal static readonly LazySchema _BlendKeyTypeOffset = new(0x1A2094A9CD00B87F);
 
     public ref BlendKeyType BlendKeyType
     {
@@ -69,7 +69,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<BlendKeyType>(_BlendKeyTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _LockBlendOnResetOffset = new(0x1A2094A976334223);
+    internal static readonly LazySchema _LockBlendOnResetOffset = new(0x1A2094A976334223);
 
     public ref bool LockBlendOnReset
     {
@@ -78,7 +78,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_LockBlendOnResetOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncCyclesOffset = new(0x1A2094A9EFFB5395);
+    internal static readonly LazySchema _SyncCyclesOffset = new(0x1A2094A9EFFB5395);
 
     public ref bool SyncCycles
     {
@@ -87,7 +87,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_SyncCyclesOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x1A2094A9C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x1A2094A9C668A4CB);
 
     public ref bool Loop
     {
@@ -96,7 +96,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x1A2094A9EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x1A2094A9EED48004);
 
     public ref bool LockWhenWaning
     {
@@ -105,7 +105,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAngleOffset = new(0x1A2094A9DE976A88);
+    internal static readonly LazySchema _IsAngleOffset = new(0x1A2094A9DE976A88);
 
     public ref bool IsAngle
     {
@@ -114,7 +114,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_IsAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x1A2094A915440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x1A2094A915440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -126,7 +126,7 @@ internal partial class CAnimGraphDoc_BlendNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _LinearRootMotionBlendModeOffset = new(0x1A2094A9580BA151);
+    internal static readonly LazySchema _LinearRootMotionBlendModeOffset = new(0x1A2094A9580BA151);
 
     public ref LinearRootMotionBlendMode_t LinearRootMotionBlendMode
     {

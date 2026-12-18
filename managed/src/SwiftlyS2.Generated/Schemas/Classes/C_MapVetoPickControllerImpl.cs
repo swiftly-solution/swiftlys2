@@ -17,7 +17,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
 {
     public C_MapVetoPickControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DraftTypeOffset = new(0x37DA15D26BFCF590);
+    internal static readonly LazySchema _DraftTypeOffset = new(0x37DA15D26BFCF590);
 
     public ref int DraftType
     {
@@ -26,7 +26,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_DraftTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamWinningCoinTossOffset = new(0x37DA15D245B5B5A2);
+    internal static readonly LazySchema _TeamWinningCoinTossOffset = new(0x37DA15D245B5B5A2);
 
     public ref int TeamWinningCoinToss
     {
@@ -35,127 +35,127 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_TeamWinningCoinTossOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamWithFirstChoiceOffset = new(0x37DA15D28887D005);
+    internal static readonly LazySchema _TeamWithFirstChoiceOffset = new(0x37DA15D28887D005);
     private SchemaFixedArray<int>? _TeamWithFirstChoiceInstance;
 
     public ISchemaFixedArray<int> TeamWithFirstChoice
     {
         get
         {
-            var instance = _TeamWithFirstChoiceInstance ??= new SchemaFixedArray<int>(0, 0x37DA15D28887D005, 64, 4, 4);
+            var instance = _TeamWithFirstChoiceInstance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _TeamWithFirstChoiceOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _VoteMapIdsListOffset = new(0x37DA15D2E64EA3ED);
+    internal static readonly LazySchema _VoteMapIdsListOffset = new(0x37DA15D2E64EA3ED);
     private SchemaFixedArray<int>? _VoteMapIdsListInstance;
 
     public ISchemaFixedArray<int> VoteMapIdsList
     {
         get
         {
-            var instance = _VoteMapIdsListInstance ??= new SchemaFixedArray<int>(0, 0x37DA15D2E64EA3ED, 7, 4, 4);
+            var instance = _VoteMapIdsListInstance ??= new SchemaFixedArray<int>(0, 7, 4, 4);
             instance.DangerousSetHandle(_Handle + _VoteMapIdsListOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AccountIDsOffset = new(0x37DA15D22F303A1A);
+    internal static readonly LazySchema _AccountIDsOffset = new(0x37DA15D22F303A1A);
     private SchemaFixedArray<int>? _AccountIDsInstance;
 
     public ISchemaFixedArray<int> AccountIDs
     {
         get
         {
-            var instance = _AccountIDsInstance ??= new SchemaFixedArray<int>(0, 0x37DA15D22F303A1A, 64, 4, 4);
+            var instance = _AccountIDsInstance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _AccountIDsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId0Offset = new(0x37DA15D29E2BC198);
+    internal static readonly LazySchema _MapId0Offset = new(0x37DA15D29E2BC198);
     private SchemaFixedArray<int>? _MapId0Instance;
 
     public ISchemaFixedArray<int> MapId0
     {
         get
         {
-            var instance = _MapId0Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D29E2BC198, 64, 4, 4);
+            var instance = _MapId0Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId0Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId1Offset = new(0x37DA15D29F2BC32B);
+    internal static readonly LazySchema _MapId1Offset = new(0x37DA15D29F2BC32B);
     private SchemaFixedArray<int>? _MapId1Instance;
 
     public ISchemaFixedArray<int> MapId1
     {
         get
         {
-            var instance = _MapId1Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D29F2BC32B, 64, 4, 4);
+            var instance = _MapId1Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId1Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId2Offset = new(0x37DA15D2A02BC4BE);
+    internal static readonly LazySchema _MapId2Offset = new(0x37DA15D2A02BC4BE);
     private SchemaFixedArray<int>? _MapId2Instance;
 
     public ISchemaFixedArray<int> MapId2
     {
         get
         {
-            var instance = _MapId2Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D2A02BC4BE, 64, 4, 4);
+            var instance = _MapId2Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId2Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId3Offset = new(0x37DA15D2A12BC651);
+    internal static readonly LazySchema _MapId3Offset = new(0x37DA15D2A12BC651);
     private SchemaFixedArray<int>? _MapId3Instance;
 
     public ISchemaFixedArray<int> MapId3
     {
         get
         {
-            var instance = _MapId3Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D2A12BC651, 64, 4, 4);
+            var instance = _MapId3Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId3Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId4Offset = new(0x37DA15D2A22BC7E4);
+    internal static readonly LazySchema _MapId4Offset = new(0x37DA15D2A22BC7E4);
     private SchemaFixedArray<int>? _MapId4Instance;
 
     public ISchemaFixedArray<int> MapId4
     {
         get
         {
-            var instance = _MapId4Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D2A22BC7E4, 64, 4, 4);
+            var instance = _MapId4Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId4Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _MapId5Offset = new(0x37DA15D2A32BC977);
+    internal static readonly LazySchema _MapId5Offset = new(0x37DA15D2A32BC977);
     private SchemaFixedArray<int>? _MapId5Instance;
 
     public ISchemaFixedArray<int> MapId5
     {
         get
         {
-            var instance = _MapId5Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D2A32BC977, 64, 4, 4);
+            var instance = _MapId5Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _MapId5Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _StartingSide0Offset = new(0x37DA15D2DAE5D5BA);
+    internal static readonly LazySchema _StartingSide0Offset = new(0x37DA15D2DAE5D5BA);
     private SchemaFixedArray<int>? _StartingSide0Instance;
 
     public ISchemaFixedArray<int> StartingSide0
     {
         get
         {
-            var instance = _StartingSide0Instance ??= new SchemaFixedArray<int>(0, 0x37DA15D2DAE5D5BA, 64, 4, 4);
+            var instance = _StartingSide0Instance ??= new SchemaFixedArray<int>(0, 64, 4, 4);
             instance.DangerousSetHandle(_Handle + _StartingSide0Offset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentPhaseOffset = new(0x37DA15D2A6D9FE15);
+    internal static readonly LazySchema _CurrentPhaseOffset = new(0x37DA15D2A6D9FE15);
 
     public ref int CurrentPhase
     {
@@ -164,7 +164,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_CurrentPhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseStartTickOffset = new(0x37DA15D2D6F24225);
+    internal static readonly LazySchema _PhaseStartTickOffset = new(0x37DA15D2D6F24225);
 
     public ref int PhaseStartTick
     {
@@ -173,7 +173,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_PhaseStartTickOffset.Value);
         }
     }
-    private static readonly LazySchema _PhaseDurationTicksOffset = new(0x37DA15D277B8F176);
+    internal static readonly LazySchema _PhaseDurationTicksOffset = new(0x37DA15D277B8F176);
 
     public ref int PhaseDurationTicks
     {
@@ -182,7 +182,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_PhaseDurationTicksOffset.Value);
         }
     }
-    private static readonly LazySchema _PostDataUpdateTickOffset = new(0x37DA15D24002BECF);
+    internal static readonly LazySchema _PostDataUpdateTickOffset = new(0x37DA15D24002BECF);
 
     public ref int PostDataUpdateTick
     {
@@ -191,7 +191,7 @@ internal partial class C_MapVetoPickControllerImpl : C_BaseEntityImpl, C_MapVeto
             return ref _Handle.AsRef<int>(_PostDataUpdateTickOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledHudOffset = new(0x37DA15D296B3D046);
+    internal static readonly LazySchema _DisabledHudOffset = new(0x37DA15D296B3D046);
 
     public ref bool DisabledHud
     {

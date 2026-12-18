@@ -17,7 +17,7 @@ internal partial class CAI_ChangeHintGroupImpl : CBaseEntityImpl, CAI_ChangeHint
 {
     public CAI_ChangeHintGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SearchTypeOffset = new(0xE2F9617B09088830);
+    internal static readonly LazySchema _SearchTypeOffset = new(0xE2F9617B09088830);
 
     public ref int SearchType
     {
@@ -26,7 +26,7 @@ internal partial class CAI_ChangeHintGroupImpl : CBaseEntityImpl, CAI_ChangeHint
             return ref _Handle.AsRef<int>(_SearchTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrSearchNameOffset = new(0xE2F9617B8A77B967);
+    internal static readonly LazySchema _StrSearchNameOffset = new(0xE2F9617B8A77B967);
 
     public string StrSearchName
     {
@@ -39,7 +39,7 @@ internal partial class CAI_ChangeHintGroupImpl : CBaseEntityImpl, CAI_ChangeHint
             Schema.SetString(_Handle, _StrSearchNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrNewHintGroupOffset = new(0xE2F9617BD4585F62);
+    internal static readonly LazySchema _StrNewHintGroupOffset = new(0xE2F9617BD4585F62);
 
     public string StrNewHintGroup
     {
@@ -52,7 +52,7 @@ internal partial class CAI_ChangeHintGroupImpl : CBaseEntityImpl, CAI_ChangeHint
             Schema.SetString(_Handle, _StrNewHintGroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xE2F9617B5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xE2F9617B5ACFC08D);
 
     public ref float Radius
     {

@@ -17,14 +17,14 @@ internal partial class PairedSequenceDataImpl : SchemaClass, PairedSequenceData
 {
     public PairedSequenceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PairedSequencesOffset = new(0x8EAA5275E703C552);
+    internal static readonly LazySchema _PairedSequencesOffset = new(0x8EAA5275E703C552);
     private SchemaClassFixedArray<PairedSequence_t>? _PairedSequencesInstance;
 
     public ISchemaClassFixedArray<PairedSequence_t> PairedSequences
     {
         get
         {
-            var instance = _PairedSequencesInstance ??= new SchemaClassFixedArray<PairedSequence_t>(0, 0x8EAA5275E703C552, 8, 32, 8);
+            var instance = _PairedSequencesInstance ??= new SchemaClassFixedArray<PairedSequence_t>(0, 8, 32, 8);
             instance.DangerousSetHandle(_Handle + _PairedSequencesOffset.Value);
             return instance;
         }

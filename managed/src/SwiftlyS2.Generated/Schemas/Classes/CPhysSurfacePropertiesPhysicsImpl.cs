@@ -17,7 +17,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
 {
     public CPhysSurfacePropertiesPhysicsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrictionOffset = new(0xF44ED88D5DBDE05B);
+    internal static readonly LazySchema _FrictionOffset = new(0xF44ED88D5DBDE05B);
 
     public ref float Friction
     {
@@ -26,7 +26,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_FrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _ElasticityOffset = new(0xF44ED88DEFAD1ED4);
+    internal static readonly LazySchema _ElasticityOffset = new(0xF44ED88DEFAD1ED4);
 
     public ref float Elasticity
     {
@@ -35,7 +35,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_ElasticityOffset.Value);
         }
     }
-    private static readonly LazySchema _DensityOffset = new(0xF44ED88D870F96BB);
+    internal static readonly LazySchema _DensityOffset = new(0xF44ED88D870F96BB);
 
     public ref float Density
     {
@@ -44,7 +44,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_DensityOffset.Value);
         }
     }
-    private static readonly LazySchema _ThicknessOffset = new(0xF44ED88D5B5FCC35);
+    internal static readonly LazySchema _ThicknessOffset = new(0xF44ED88D5B5FCC35);
 
     public ref float Thickness
     {
@@ -53,7 +53,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_ThicknessOffset.Value);
         }
     }
-    private static readonly LazySchema _SoftContactFrequencyOffset = new(0xF44ED88D2103A65B);
+    internal static readonly LazySchema _SoftContactFrequencyOffset = new(0xF44ED88D2103A65B);
 
     public ref float SoftContactFrequency
     {
@@ -62,7 +62,7 @@ internal partial class CPhysSurfacePropertiesPhysicsImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_SoftContactFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _SoftContactDampingRatioOffset = new(0xF44ED88D1FD70102);
+    internal static readonly LazySchema _SoftContactDampingRatioOffset = new(0xF44ED88D1FD70102);
 
     public ref float SoftContactDampingRatio
     {

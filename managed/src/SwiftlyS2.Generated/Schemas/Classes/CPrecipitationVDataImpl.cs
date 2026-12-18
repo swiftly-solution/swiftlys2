@@ -17,7 +17,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
 {
     public CPrecipitationVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticlePrecipitationEffectOffset = new(0x4F75C25D9E8770E0);
+    internal static readonly LazySchema _ParticlePrecipitationEffectOffset = new(0x4F75C25D9E8770E0);
     private SchemaUntypedField? _ParticlePrecipitationEffectInstance;
 
     public SchemaUntypedField ParticlePrecipitationEffect
@@ -29,7 +29,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParticlePrecipitationPuddleEffectOffset = new(0x4F75C25D63135904);
+    internal static readonly LazySchema _ParticlePrecipitationPuddleEffectOffset = new(0x4F75C25D63135904);
     private SchemaUntypedField? _ParticlePrecipitationPuddleEffectInstance;
 
     public SchemaUntypedField ParticlePrecipitationPuddleEffect
@@ -41,7 +41,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParticlePrecipitationPostEffectOffset = new(0x4F75C25DAA7F13AE);
+    internal static readonly LazySchema _ParticlePrecipitationPostEffectOffset = new(0x4F75C25DAA7F13AE);
     private SchemaUntypedField? _ParticlePrecipitationPostEffectInstance;
 
     public SchemaUntypedField ParticlePrecipitationPostEffect
@@ -53,7 +53,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _InnerDistanceOffset = new(0x4F75C25D29845276);
+    internal static readonly LazySchema _InnerDistanceOffset = new(0x4F75C25D29845276);
 
     public ref float InnerDistance
     {
@@ -62,7 +62,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<float>(_InnerDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachTypeOffset = new(0x4F75C25DC8613038);
+    internal static readonly LazySchema _AttachTypeOffset = new(0x4F75C25DC8613038);
 
     public ref ParticleAttachment_t AttachType
     {
@@ -71,7 +71,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<ParticleAttachment_t>(_AttachTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BatchSameVolumeTypeOffset = new(0x4F75C25DDE7F21F7);
+    internal static readonly LazySchema _BatchSameVolumeTypeOffset = new(0x4F75C25DDE7F21F7);
 
     public ref bool BatchSameVolumeType
     {
@@ -80,7 +80,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<bool>(_BatchSameVolumeTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RTEnvCPOffset = new(0x4F75C25D01881731);
+    internal static readonly LazySchema _RTEnvCPOffset = new(0x4F75C25D01881731);
 
     public ref int RTEnvCP
     {
@@ -89,7 +89,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<int>(_RTEnvCPOffset.Value);
         }
     }
-    private static readonly LazySchema _RTEnvCPComponentOffset = new(0x4F75C25D968B054C);
+    internal static readonly LazySchema _RTEnvCPComponentOffset = new(0x4F75C25D968B054C);
 
     public ref int RTEnvCPComponent
     {
@@ -98,7 +98,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<int>(_RTEnvCPComponentOffset.Value);
         }
     }
-    private static readonly LazySchema _ModifierOffset = new(0x4F75C25D2742E611);
+    internal static readonly LazySchema _ModifierOffset = new(0x4F75C25D2742E611);
 
     public string Modifier
     {
@@ -111,7 +111,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             Schema.SetCUtlString(_Handle, _ModifierOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UseSnapshotFromSurfaceGraphOffset = new(0x4F75C25D5137D2ED);
+    internal static readonly LazySchema _UseSnapshotFromSurfaceGraphOffset = new(0x4F75C25D5137D2ED);
 
     public ref int UseSnapshotFromSurfaceGraph
     {
@@ -120,7 +120,7 @@ internal partial class CPrecipitationVDataImpl : CEntitySubclassVDataBaseImpl, C
             return ref _Handle.AsRef<int>(_UseSnapshotFromSurfaceGraphOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotFilterOffset = new(0x4F75C25DE6E146FF);
+    internal static readonly LazySchema _SnapshotFilterOffset = new(0x4F75C25DE6E146FF);
     private PrecipitationFilter_tImpl? _SnapshotFilterInstance;
 
     public PrecipitationFilter_t SnapshotFilter

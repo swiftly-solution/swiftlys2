@@ -17,7 +17,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
 {
     public CPlayer_CameraServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CsViewPunchAngleOffset = new(0xCF1076771108E39);
+    internal static readonly LazySchema _CsViewPunchAngleOffset = new(0xCF1076771108E39);
 
     public ref QAngle CsViewPunchAngle
     {
@@ -26,7 +26,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<QAngle>(_CsViewPunchAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _CsViewPunchAngleTickOffset = new(0xCF10767832A08EC);
+    internal static readonly LazySchema _CsViewPunchAngleTickOffset = new(0xCF10767832A08EC);
     private GameTick_tImpl? _CsViewPunchAngleTickInstance;
 
     public GameTick_t CsViewPunchAngleTick
@@ -38,7 +38,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return instance;
         }
     }
-    private static readonly LazySchema _CsViewPunchAngleTickRatioOffset = new(0xCF1076709BF7629);
+    internal static readonly LazySchema _CsViewPunchAngleTickRatioOffset = new(0xCF1076709BF7629);
 
     public ref float CsViewPunchAngleTickRatio
     {
@@ -47,7 +47,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<float>(_CsViewPunchAngleTickRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerFogOffset = new(0xCF1076781FBA280);
+    internal static readonly LazySchema _PlayerFogOffset = new(0xCF1076781FBA280);
     private fogplayerparams_tImpl? _PlayerFogInstance;
 
     public fogplayerparams_t PlayerFog
@@ -59,7 +59,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return instance;
         }
     }
-    private static readonly LazySchema _ColorCorrectionCtrlOffset = new(0xCF1076724DC833B);
+    internal static readonly LazySchema _ColorCorrectionCtrlOffset = new(0xCF1076724DC833B);
 
     public ref CHandle<CColorCorrection> ColorCorrectionCtrl
     {
@@ -68,7 +68,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CHandle<CColorCorrection>>(_ColorCorrectionCtrlOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewEntityOffset = new(0xCF107677FD940D1);
+    internal static readonly LazySchema _ViewEntityOffset = new(0xCF107677FD940D1);
 
     public ref CHandle<CBaseEntity> ViewEntity
     {
@@ -77,7 +77,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ViewEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _TonemapControllerOffset = new(0xCF10767F5E1A34F);
+    internal static readonly LazySchema _TonemapControllerOffset = new(0xCF10767F5E1A34F);
 
     public ref CHandle<CTonemapController2> TonemapController
     {
@@ -86,7 +86,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CHandle<CTonemapController2>>(_TonemapControllerOffset.Value);
         }
     }
-    private static readonly LazySchema _AudioOffset = new(0xCF1076722E8C9B9);
+    internal static readonly LazySchema _AudioOffset = new(0xCF1076722E8C9B9);
     private audioparams_tImpl? _AudioInstance;
 
     public audioparams_t Audio
@@ -98,7 +98,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return instance;
         }
     }
-    private static readonly LazySchema _PostProcessingVolumesOffset = new(0xCF107674BEE60DF);
+    internal static readonly LazySchema _PostProcessingVolumesOffset = new(0xCF107674BEE60DF);
 
     public ref CUtlVector<CHandle<CPostProcessingVolume>> PostProcessingVolumes
     {
@@ -107,7 +107,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<CUtlVector<CHandle<CPostProcessingVolume>>>(_PostProcessingVolumesOffset.Value);
         }
     }
-    private static readonly LazySchema _OldPlayerZOffset = new(0xCF107677A9E373D);
+    internal static readonly LazySchema _OldPlayerZOffset = new(0xCF107677A9E373D);
 
     public ref float OldPlayerZ
     {
@@ -116,7 +116,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<float>(_OldPlayerZOffset.Value);
         }
     }
-    private static readonly LazySchema _OldPlayerViewOffsetZOffset = new(0xCF10767CA126E73);
+    internal static readonly LazySchema _OldPlayerViewOffsetZOffset = new(0xCF10767CA126E73);
 
     public ref float OldPlayerViewOffsetZ
     {
@@ -125,7 +125,7 @@ internal partial class CPlayer_CameraServicesImpl : CPlayerPawnComponentImpl, CP
             return ref _Handle.AsRef<float>(_OldPlayerViewOffsetZOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerSoundscapeListOffset = new(0xCF10767F74D6272);
+    internal static readonly LazySchema _TriggerSoundscapeListOffset = new(0xCF10767F74D6272);
 
     public ref CUtlVector<CHandle<CEnvSoundscapeTriggerable>> TriggerSoundscapeList
     {

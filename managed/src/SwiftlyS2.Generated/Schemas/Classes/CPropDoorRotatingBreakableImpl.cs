@@ -17,7 +17,7 @@ internal partial class CPropDoorRotatingBreakableImpl : CPropDoorRotatingImpl, C
 {
     public CPropDoorRotatingBreakableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BreakableOffset = new(0xCB925ACA549B5310);
+    internal static readonly LazySchema _BreakableOffset = new(0xCB925ACA549B5310);
 
     public ref bool Breakable
     {
@@ -26,7 +26,7 @@ internal partial class CPropDoorRotatingBreakableImpl : CPropDoorRotatingImpl, C
             return ref _Handle.AsRef<bool>(_BreakableOffset.Value);
         }
     }
-    private static readonly LazySchema _IsAbleToCloseAreaPortalsOffset = new(0xCB925ACAAC381C84);
+    internal static readonly LazySchema _IsAbleToCloseAreaPortalsOffset = new(0xCB925ACAAC381C84);
 
     public ref bool IsAbleToCloseAreaPortals
     {
@@ -35,7 +35,7 @@ internal partial class CPropDoorRotatingBreakableImpl : CPropDoorRotatingImpl, C
             return ref _Handle.AsRef<bool>(_IsAbleToCloseAreaPortalsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentDamageStateOffset = new(0xCB925ACA29591458);
+    internal static readonly LazySchema _CurrentDamageStateOffset = new(0xCB925ACA29591458);
 
     public ref int CurrentDamageState
     {
@@ -44,7 +44,7 @@ internal partial class CPropDoorRotatingBreakableImpl : CPropDoorRotatingImpl, C
             return ref _Handle.AsRef<int>(_CurrentDamageStateOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageStatesOffset = new(0xCB925ACA4FD16F52);
+    internal static readonly LazySchema _DamageStatesOffset = new(0xCB925ACA4FD16F52);
 
     public ref CUtlVector<SchemaUntypedField> DamageStates
     {

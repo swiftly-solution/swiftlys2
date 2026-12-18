@@ -17,7 +17,7 @@ internal partial class CInfoPlayerStartImpl : CPointEntityImpl, CInfoPlayerStart
 {
     public CInfoPlayerStartImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xE0799D713A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xE0799D713A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CInfoPlayerStartImpl : CPointEntityImpl, CInfoPlayerStart
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _IsMasterOffset = new(0xE0799D71DE5719A3);
+    internal static readonly LazySchema _IsMasterOffset = new(0xE0799D71DE5719A3);
 
     public ref bool IsMaster
     {
@@ -35,7 +35,7 @@ internal partial class CInfoPlayerStartImpl : CPointEntityImpl, CInfoPlayerStart
             return ref _Handle.AsRef<bool>(_IsMasterOffset.Value);
         }
     }
-    private static readonly LazySchema _PawnSubclassOffset = new(0xE0799D7190AFB5EF);
+    internal static readonly LazySchema _PawnSubclassOffset = new(0xE0799D7190AFB5EF);
 
     public ref CGlobalSymbol PawnSubclass
     {

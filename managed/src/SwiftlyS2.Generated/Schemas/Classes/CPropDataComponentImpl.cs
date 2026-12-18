@@ -17,7 +17,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
 {
     public CPropDataComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DmgModBulletOffset = new(0x1CFE413EBB77495F);
+    internal static readonly LazySchema _DmgModBulletOffset = new(0x1CFE413EBB77495F);
 
     public ref float DmgModBullet
     {
@@ -26,7 +26,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<float>(_DmgModBulletOffset.Value);
         }
     }
-    private static readonly LazySchema _DmgModClubOffset = new(0x1CFE413E1C404FB7);
+    internal static readonly LazySchema _DmgModClubOffset = new(0x1CFE413E1C404FB7);
 
     public ref float DmgModClub
     {
@@ -35,7 +35,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<float>(_DmgModClubOffset.Value);
         }
     }
-    private static readonly LazySchema _DmgModExplosiveOffset = new(0x1CFE413E0E90F97E);
+    internal static readonly LazySchema _DmgModExplosiveOffset = new(0x1CFE413E0E90F97E);
 
     public ref float DmgModExplosive
     {
@@ -44,7 +44,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<float>(_DmgModExplosiveOffset.Value);
         }
     }
-    private static readonly LazySchema _DmgModFireOffset = new(0x1CFE413E7E842D23);
+    internal static readonly LazySchema _DmgModFireOffset = new(0x1CFE413E7E842D23);
 
     public ref float DmgModFire
     {
@@ -53,7 +53,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<float>(_DmgModFireOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsDamageTableNameOffset = new(0x1CFE413E7A45F0E2);
+    internal static readonly LazySchema _PhysicsDamageTableNameOffset = new(0x1CFE413E7A45F0E2);
 
     public string PhysicsDamageTableName
     {
@@ -66,7 +66,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             Schema.SetString(_Handle, _PhysicsDamageTableNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BasePropDataOffset = new(0x1CFE413EBF60E2A1);
+    internal static readonly LazySchema _BasePropDataOffset = new(0x1CFE413EBF60E2A1);
 
     public string BasePropData
     {
@@ -79,7 +79,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             Schema.SetString(_Handle, _BasePropDataOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractionsOffset = new(0x1CFE413EE8050E44);
+    internal static readonly LazySchema _InteractionsOffset = new(0x1CFE413EE8050E44);
 
     public ref int Interactions
     {
@@ -88,7 +88,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<int>(_InteractionsOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnMotionDisabledOffset = new(0x1CFE413E87EB2E82);
+    internal static readonly LazySchema _SpawnMotionDisabledOffset = new(0x1CFE413E87EB2E82);
 
     public ref bool SpawnMotionDisabled
     {
@@ -97,7 +97,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<bool>(_SpawnMotionDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableTakePhysicsDamageSpawnFlagOffset = new(0x1CFE413E5D3DCAE1);
+    internal static readonly LazySchema _DisableTakePhysicsDamageSpawnFlagOffset = new(0x1CFE413E5D3DCAE1);
 
     public ref int DisableTakePhysicsDamageSpawnFlag
     {
@@ -106,7 +106,7 @@ internal partial class CPropDataComponentImpl : CEntityComponentImpl, CPropDataC
             return ref _Handle.AsRef<int>(_DisableTakePhysicsDamageSpawnFlagOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionDisabledSpawnFlagOffset = new(0x1CFE413ECBDEA450);
+    internal static readonly LazySchema _MotionDisabledSpawnFlagOffset = new(0x1CFE413ECBDEA450);
 
     public ref int MotionDisabledSpawnFlag
     {

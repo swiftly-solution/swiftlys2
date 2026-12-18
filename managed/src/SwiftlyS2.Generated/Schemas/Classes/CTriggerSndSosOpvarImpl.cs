@@ -17,7 +17,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
 {
     public CTriggerSndSosOpvarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TouchingPlayersOffset = new(0xD4B7BEBCD365BA28);
+    internal static readonly LazySchema _TouchingPlayersOffset = new(0xD4B7BEBCD365BA28);
 
     public ref CUtlVector<CHandle<CBaseEntity>> TouchingPlayers
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_TouchingPlayersOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xD4B7BEBC4142D14C);
+    internal static readonly LazySchema _PositionOffset = new(0xD4B7BEBC4142D14C);
 
     public ref Vector Position
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _CenterSizeOffset = new(0xD4B7BEBC253C84EB);
+    internal static readonly LazySchema _CenterSizeOffset = new(0xD4B7BEBC253C84EB);
 
     public ref float CenterSize
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<float>(_CenterSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _MinValOffset = new(0xD4B7BEBC9A76F478);
+    internal static readonly LazySchema _MinValOffset = new(0xD4B7BEBC9A76F478);
 
     public ref float MinVal
     {
@@ -53,7 +53,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<float>(_MinValOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxValOffset = new(0xD4B7BEBC8CE3891E);
+    internal static readonly LazySchema _MaxValOffset = new(0xD4B7BEBC8CE3891E);
 
     public ref float MaxVal
     {
@@ -62,7 +62,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<float>(_MaxValOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarNameOffset = new(0xD4B7BEBC4ECBF7E4);
+    internal static readonly LazySchema _OpvarNameOffset = new(0xD4B7BEBC4ECBF7E4);
 
     public string OpvarName
     {
@@ -75,7 +75,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetString(_Handle, _OpvarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StackNameOffset = new(0xD4B7BEBCC6D6063C);
+    internal static readonly LazySchema _StackNameOffset = new(0xD4B7BEBCC6D6063C);
 
     public string StackName
     {
@@ -88,7 +88,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetString(_Handle, _StackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OperatorNameOffset = new(0xD4B7BEBCC4AA99BE);
+    internal static readonly LazySchema _OperatorNameOffset = new(0xD4B7BEBCC4AA99BE);
 
     public string OperatorName
     {
@@ -101,7 +101,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetString(_Handle, _OperatorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VolIs2DOffset = new(0xD4B7BEBC384D3350);
+    internal static readonly LazySchema _VolIs2DOffset = new(0xD4B7BEBC384D3350);
 
     public ref bool VolIs2D
     {
@@ -110,7 +110,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<bool>(_VolIs2DOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarNameCharOffset = new(0xD4B7BEBC55F3CFF0);
+    internal static readonly LazySchema _OpvarNameCharOffset = new(0xD4B7BEBC55F3CFF0);
 
     public string OpvarNameChar
     {
@@ -123,7 +123,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetFixedString(_Handle, _OpvarNameCharOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _StackNameCharOffset = new(0xD4B7BEBC87998C38);
+    internal static readonly LazySchema _StackNameCharOffset = new(0xD4B7BEBC87998C38);
 
     public string StackNameChar
     {
@@ -136,7 +136,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetFixedString(_Handle, _StackNameCharOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _OperatorNameCharOffset = new(0xD4B7BEBC9824CD12);
+    internal static readonly LazySchema _OperatorNameCharOffset = new(0xD4B7BEBC9824CD12);
 
     public string OperatorNameChar
     {
@@ -149,7 +149,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             Schema.SetFixedString(_Handle, _OperatorNameCharOffset.Value, value, 256);
         }
     }
-    private static readonly LazySchema _VecNormPosOffset = new(0xD4B7BEBC66F7FECF);
+    internal static readonly LazySchema _VecNormPosOffset = new(0xD4B7BEBC66F7FECF);
 
     public ref Vector VecNormPos
     {
@@ -158,7 +158,7 @@ internal partial class CTriggerSndSosOpvarImpl : CBaseTriggerImpl, CTriggerSndSo
             return ref _Handle.AsRef<Vector>(_VecNormPosOffset.Value);
         }
     }
-    private static readonly LazySchema _NormCenterSizeOffset = new(0xD4B7BEBC3245C335);
+    internal static readonly LazySchema _NormCenterSizeOffset = new(0xD4B7BEBC3245C335);
 
     public ref float NormCenterSize
     {

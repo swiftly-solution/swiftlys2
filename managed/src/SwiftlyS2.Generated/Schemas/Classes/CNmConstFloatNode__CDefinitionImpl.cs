@@ -17,7 +17,7 @@ internal partial class CNmConstFloatNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmConstFloatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xCB1D2D708DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xCB1D2D708DFCB984);
 
     public ref float Value
     {

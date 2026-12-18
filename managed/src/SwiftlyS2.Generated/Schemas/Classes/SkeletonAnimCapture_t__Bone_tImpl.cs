@@ -17,7 +17,7 @@ internal partial class SkeletonAnimCapture_t__Bone_tImpl : SchemaClass, Skeleton
 {
     public SkeletonAnimCapture_t__Bone_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x30D396FDCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x30D396FDCAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class SkeletonAnimCapture_t__Bone_tImpl : SchemaClass, Skeleton
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BindPoseOffset = new(0x30D396FDE664FE63);
+    internal static readonly LazySchema _BindPoseOffset = new(0x30D396FDE664FE63);
 
     public ref CTransform BindPose
     {
@@ -39,7 +39,7 @@ internal partial class SkeletonAnimCapture_t__Bone_tImpl : SchemaClass, Skeleton
             return ref _Handle.AsRef<CTransform>(_BindPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0x30D396FD0AABB9D1);
+    internal static readonly LazySchema _ParentOffset = new(0x30D396FD0AABB9D1);
 
     public ref int Parent
     {

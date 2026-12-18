@@ -17,7 +17,7 @@ internal partial class MaterialGroup_tImpl : SchemaClass, MaterialGroup_t
 {
     public MaterialGroup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x702431604D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x702431604D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class MaterialGroup_tImpl : SchemaClass, MaterialGroup_t
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MaterialsOffset = new(0x7024316060E46909);
+    internal static readonly LazySchema _MaterialsOffset = new(0x7024316060E46909);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeIMaterial2>> Materials
     {

@@ -17,7 +17,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
 {
     public C_PlayerSprayDecalImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UniqueIDOffset = new(0xBF17DA80C7F9595F);
+    internal static readonly LazySchema _UniqueIDOffset = new(0xBF17DA80C7F9595F);
 
     public ref int UniqueID
     {
@@ -26,7 +26,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<int>(_UniqueIDOffset.Value);
         }
     }
-    private static readonly LazySchema _AccountIDOffset = new(0xBF17DA805D6DC0F0);
+    internal static readonly LazySchema _AccountIDOffset = new(0xBF17DA805D6DC0F0);
 
     public ref uint AccountID
     {
@@ -35,7 +35,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<uint>(_AccountIDOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceIDOffset = new(0xBF17DA80D326AF6A);
+    internal static readonly LazySchema _TraceIDOffset = new(0xBF17DA80D326AF6A);
 
     public ref uint TraceID
     {
@@ -44,7 +44,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<uint>(_TraceIDOffset.Value);
         }
     }
-    private static readonly LazySchema _RtGcTimeOffset = new(0xBF17DA80F2BA46AC);
+    internal static readonly LazySchema _RtGcTimeOffset = new(0xBF17DA80F2BA46AC);
 
     public ref uint RtGcTime
     {
@@ -53,7 +53,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<uint>(_RtGcTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndPosOffset = new(0xBF17DA808DD24760);
+    internal static readonly LazySchema _EndPosOffset = new(0xBF17DA808DD24760);
 
     public ref Vector EndPos
     {
@@ -62,7 +62,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<Vector>(_EndPosOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0xBF17DA8041EEE6BF);
+    internal static readonly LazySchema _StartOffset = new(0xBF17DA8041EEE6BF);
 
     public ref Vector Start
     {
@@ -71,7 +71,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<Vector>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftOffset = new(0xBF17DA80C965C1D0);
+    internal static readonly LazySchema _LeftOffset = new(0xBF17DA80C965C1D0);
 
     public ref Vector Left
     {
@@ -80,7 +80,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<Vector>(_LeftOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOffset = new(0xBF17DA80363057B2);
+    internal static readonly LazySchema _NormalOffset = new(0xBF17DA80363057B2);
 
     public ref Vector Normal
     {
@@ -89,7 +89,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<Vector>(_NormalOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerOffset = new(0xBF17DA80E30D6DFC);
+    internal static readonly LazySchema _PlayerOffset = new(0xBF17DA80E30D6DFC);
 
     public ref int Player
     {
@@ -98,7 +98,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<int>(_PlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0xBF17DA80A2D5FAD6);
+    internal static readonly LazySchema _EntityOffset = new(0xBF17DA80A2D5FAD6);
 
     public ref int Entity
     {
@@ -107,7 +107,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<int>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxOffset = new(0xBF17DA806D9A48B3);
+    internal static readonly LazySchema _HitboxOffset = new(0xBF17DA806D9A48B3);
 
     public ref int Hitbox
     {
@@ -116,7 +116,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<int>(_HitboxOffset.Value);
         }
     }
-    private static readonly LazySchema _CreationTimeOffset = new(0xBF17DA80525557E7);
+    internal static readonly LazySchema _CreationTimeOffset = new(0xBF17DA80525557E7);
 
     public ref float CreationTime
     {
@@ -125,7 +125,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<float>(_CreationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TintIDOffset = new(0xBF17DA802CA2D64D);
+    internal static readonly LazySchema _TintIDOffset = new(0xBF17DA802CA2D64D);
 
     public ref int TintID
     {
@@ -134,7 +134,7 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<int>(_TintIDOffset.Value);
         }
     }
-    private static readonly LazySchema _VersionOffset = new(0xBF17DA80B0AB8B1B);
+    internal static readonly LazySchema _VersionOffset = new(0xBF17DA80B0AB8B1B);
 
     public ref byte Version
     {
@@ -143,19 +143,19 @@ internal partial class C_PlayerSprayDecalImpl : C_ModelPointEntityImpl, C_Player
             return ref _Handle.AsRef<byte>(_VersionOffset.Value);
         }
     }
-    private static readonly LazySchema _SignatureOffset = new(0xBF17DA8033A8D6DC);
+    internal static readonly LazySchema _SignatureOffset = new(0xBF17DA8033A8D6DC);
     private SchemaFixedArray<byte>? _SignatureInstance;
 
     public ISchemaFixedArray<byte> Signature
     {
         get
         {
-            var instance = _SignatureInstance ??= new SchemaFixedArray<byte>(0, 0xBF17DA8033A8D6DC, 128, 1, 1);
+            var instance = _SignatureInstance ??= new SchemaFixedArray<byte>(0, 128, 1, 1);
             instance.DangerousSetHandle(_Handle + _SignatureOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SprayRenderHelperOffset = new(0xBF17DA808169875A);
+    internal static readonly LazySchema _SprayRenderHelperOffset = new(0xBF17DA808169875A);
     private CPlayerSprayDecalRenderHelperImpl? _SprayRenderHelperInstance;
 
     public CPlayerSprayDecalRenderHelper SprayRenderHelper

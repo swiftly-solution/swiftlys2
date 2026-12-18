@@ -17,7 +17,7 @@ internal partial class View2DOptionsEditableData_tImpl : SchemaClass, View2DOpti
 {
     public View2DOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NudgeOffset = new(0x8F6FE90F9F1088B8);
+    internal static readonly LazySchema _NudgeOffset = new(0x8F6FE90F9F1088B8);
 
     public ref bool Nudge
     {
@@ -26,7 +26,7 @@ internal partial class View2DOptionsEditableData_tImpl : SchemaClass, View2DOpti
             return ref _Handle.AsRef<bool>(_NudgeOffset.Value);
         }
     }
-    private static readonly LazySchema _UsegroupcolorsOffset = new(0x8F6FE90F225A42FF);
+    internal static readonly LazySchema _UsegroupcolorsOffset = new(0x8F6FE90F225A42FF);
 
     public ref bool Usegroupcolors
     {
@@ -35,7 +35,7 @@ internal partial class View2DOptionsEditableData_tImpl : SchemaClass, View2DOpti
             return ref _Handle.AsRef<bool>(_UsegroupcolorsOffset.Value);
         }
     }
-    private static readonly LazySchema _GridIntensityOffset = new(0x8F6FE90F42AE0495);
+    internal static readonly LazySchema _GridIntensityOffset = new(0x8F6FE90F42AE0495);
 
     public ref int GridIntensity
     {
@@ -44,7 +44,7 @@ internal partial class View2DOptionsEditableData_tImpl : SchemaClass, View2DOpti
             return ref _Handle.AsRef<int>(_GridIntensityOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowEntityNamesOffset = new(0x8F6FE90F142BF375);
+    internal static readonly LazySchema _ShowEntityNamesOffset = new(0x8F6FE90F142BF375);
 
     public ref bool ShowEntityNames
     {

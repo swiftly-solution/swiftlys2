@@ -17,7 +17,7 @@ internal partial class CPathWithDynamicNodesImpl : CPathSimpleImpl, CPathWithDyn
 {
     public CPathWithDynamicNodesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PathNodesOffset = new(0x53A12A6BFD746CE3);
+    internal static readonly LazySchema _PathNodesOffset = new(0x53A12A6BFD746CE3);
 
     public ref CUtlVector<CHandle<CPathNode>> PathNodes
     {
@@ -26,7 +26,7 @@ internal partial class CPathWithDynamicNodesImpl : CPathSimpleImpl, CPathWithDyn
             return ref _Handle.AsRef<CUtlVector<CHandle<CPathNode>>>(_PathNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _XInitialPathWorldToLocalOffset = new(0x53A12A6BFE5D385E);
+    internal static readonly LazySchema _XInitialPathWorldToLocalOffset = new(0x53A12A6BFE5D385E);
 
     public ref CTransform XInitialPathWorldToLocal
     {
@@ -35,7 +35,7 @@ internal partial class CPathWithDynamicNodesImpl : CPathSimpleImpl, CPathWithDyn
             return ref _Handle.AsRef<CTransform>(_XInitialPathWorldToLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredDirectionOffset = new(0x53A12A6BBBB84547);
+    internal static readonly LazySchema _DesiredDirectionOffset = new(0x53A12A6BBBB84547);
 
     public ref DirectionAlongSimplePath_t DesiredDirection
     {
@@ -44,7 +44,7 @@ internal partial class CPathWithDynamicNodesImpl : CPathSimpleImpl, CPathWithDyn
             return ref _Handle.AsRef<DirectionAlongSimplePath_t>(_DesiredDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreParentRotationOffset = new(0x53A12A6B49795B65);
+    internal static readonly LazySchema _IgnoreParentRotationOffset = new(0x53A12A6B49795B65);
 
     public ref bool IgnoreParentRotation
     {

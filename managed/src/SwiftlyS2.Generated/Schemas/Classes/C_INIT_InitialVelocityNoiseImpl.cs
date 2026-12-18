@@ -17,7 +17,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
 {
     public C_INIT_InitialVelocityNoiseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AbsValOffset = new(0x4F8B7A615311700A);
+    internal static readonly LazySchema _AbsValOffset = new(0x4F8B7A615311700A);
 
     public ref Vector AbsVal
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_AbsValOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsValInvOffset = new(0x4F8B7A611ED9F679);
+    internal static readonly LazySchema _AbsValInvOffset = new(0x4F8B7A611ED9F679);
 
     public ref Vector AbsValInv
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_AbsValInvOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetLocOffset = new(0x4F8B7A61EFAB26AC);
+    internal static readonly LazySchema _OffsetLocOffset = new(0x4F8B7A61EFAB26AC);
     private CPerParticleVecInputImpl? _OffsetLocInstance;
 
     public CPerParticleVecInput OffsetLoc
@@ -47,7 +47,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x4F8B7A617F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x4F8B7A617F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
@@ -59,7 +59,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x4F8B7A612EFED678);
+    internal static readonly LazySchema _OutputMinOffset = new(0x4F8B7A612EFED678);
     private CPerParticleVecInputImpl? _OutputMinInstance;
 
     public CPerParticleVecInput OutputMin
@@ -71,7 +71,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x4F8B7A61451280D2);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x4F8B7A61451280D2);
     private CPerParticleVecInputImpl? _OutputMaxInstance;
 
     public CPerParticleVecInput OutputMax
@@ -83,7 +83,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0x4F8B7A6132FE2EF3);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x4F8B7A6132FE2EF3);
     private CPerParticleFloatInputImpl? _NoiseScaleInstance;
 
     public CPerParticleFloatInput NoiseScale
@@ -95,7 +95,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _NoiseScaleLocOffset = new(0x4F8B7A61A9F4B0DF);
+    internal static readonly LazySchema _NoiseScaleLocOffset = new(0x4F8B7A61A9F4B0DF);
     private CPerParticleFloatInputImpl? _NoiseScaleLocInstance;
 
     public CPerParticleFloatInput NoiseScaleLoc
@@ -107,7 +107,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x4F8B7A61B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x4F8B7A61B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -119,7 +119,7 @@ internal partial class C_INIT_InitialVelocityNoiseImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _IgnoreDtOffset = new(0x4F8B7A61330C0603);
+    internal static readonly LazySchema _IgnoreDtOffset = new(0x4F8B7A61330C0603);
 
     public ref bool IgnoreDt
     {

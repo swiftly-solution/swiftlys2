@@ -17,7 +17,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
 {
     public LookAtOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttachmentOffset = new(0xF114BD602C5CA308);
+    internal static readonly LazySchema _AttachmentOffset = new(0xF114BD602C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
@@ -29,7 +29,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return instance;
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xF114BD6015440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xF114BD6015440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -41,7 +41,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return instance;
         }
     }
-    private static readonly LazySchema _BonesOffset = new(0xF114BD600FDA60D4);
+    internal static readonly LazySchema _BonesOffset = new(0xF114BD600FDA60D4);
 
     public ref CUtlVector<LookAtBone_t> Bones
     {
@@ -50,7 +50,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<CUtlVector<LookAtBone_t>>(_BonesOffset.Value);
         }
     }
-    private static readonly LazySchema _YawLimitOffset = new(0xF114BD60C8DE6E19);
+    internal static readonly LazySchema _YawLimitOffset = new(0xF114BD60C8DE6E19);
 
     public ref float YawLimit
     {
@@ -59,7 +59,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<float>(_YawLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchLimitOffset = new(0xF114BD60A68363C6);
+    internal static readonly LazySchema _PitchLimitOffset = new(0xF114BD60A68363C6);
 
     public ref float PitchLimit
     {
@@ -68,7 +68,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<float>(_PitchLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _HysteresisInnerAngleOffset = new(0xF114BD6097B2D677);
+    internal static readonly LazySchema _HysteresisInnerAngleOffset = new(0xF114BD6097B2D677);
 
     public ref float HysteresisInnerAngle
     {
@@ -77,7 +77,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<float>(_HysteresisInnerAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _HysteresisOuterAngleOffset = new(0xF114BD60F67403AE);
+    internal static readonly LazySchema _HysteresisOuterAngleOffset = new(0xF114BD60F67403AE);
 
     public ref float HysteresisOuterAngle
     {
@@ -86,7 +86,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<float>(_HysteresisOuterAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _RotateYawForwardOffset = new(0xF114BD6058C8E372);
+    internal static readonly LazySchema _RotateYawForwardOffset = new(0xF114BD6058C8E372);
 
     public ref bool RotateYawForward
     {
@@ -95,7 +95,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<bool>(_RotateYawForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _MaintainUpDirectionOffset = new(0xF114BD601F5BE57E);
+    internal static readonly LazySchema _MaintainUpDirectionOffset = new(0xF114BD601F5BE57E);
 
     public ref bool MaintainUpDirection
     {
@@ -104,7 +104,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<bool>(_MaintainUpDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetIsPositionOffset = new(0xF114BD6014C34163);
+    internal static readonly LazySchema _TargetIsPositionOffset = new(0xF114BD6014C34163);
 
     public ref bool TargetIsPosition
     {
@@ -113,7 +113,7 @@ internal partial class LookAtOpFixedSettings_tImpl : SchemaClass, LookAtOpFixedS
             return ref _Handle.AsRef<bool>(_TargetIsPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHysteresisOffset = new(0xF114BD60A1B392FB);
+    internal static readonly LazySchema _UseHysteresisOffset = new(0xF114BD60A1B392FB);
 
     public ref bool UseHysteresis
     {

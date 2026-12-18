@@ -17,7 +17,7 @@ internal partial class RenderSkeletonBone_tImpl : SchemaClass, RenderSkeletonBon
 {
     public RenderSkeletonBone_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x6A3BCC9BFDEE0E0C);
+    internal static readonly LazySchema _BoneNameOffset = new(0x6A3BCC9BFDEE0E0C);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class RenderSkeletonBone_tImpl : SchemaClass, RenderSkeletonBon
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParentNameOffset = new(0x6A3BCC9BC45C5BBE);
+    internal static readonly LazySchema _ParentNameOffset = new(0x6A3BCC9BC45C5BBE);
 
     public string ParentName
     {
@@ -43,7 +43,7 @@ internal partial class RenderSkeletonBone_tImpl : SchemaClass, RenderSkeletonBon
             Schema.SetCUtlString(_Handle, _ParentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InvBindPoseOffset = new(0x6A3BCC9B265CACBE);
+    internal static readonly LazySchema _InvBindPoseOffset = new(0x6A3BCC9B265CACBE);
 
     public ref matrix3x4_t InvBindPose
     {
@@ -52,7 +52,7 @@ internal partial class RenderSkeletonBone_tImpl : SchemaClass, RenderSkeletonBon
             return ref _Handle.AsRef<matrix3x4_t>(_InvBindPoseOffset.Value);
         }
     }
-    private static readonly LazySchema _BboxOffset = new(0x6A3BCC9B39392A72);
+    internal static readonly LazySchema _BboxOffset = new(0x6A3BCC9B39392A72);
     private SkeletonBoneBounds_tImpl? _BboxInstance;
 
     public SkeletonBoneBounds_t Bbox
@@ -64,7 +64,7 @@ internal partial class RenderSkeletonBone_tImpl : SchemaClass, RenderSkeletonBon
             return instance;
         }
     }
-    private static readonly LazySchema _SphereRadiusOffset = new(0x6A3BCC9B7AF55658);
+    internal static readonly LazySchema _SphereRadiusOffset = new(0x6A3BCC9B7AF55658);
 
     public ref float SphereRadius
     {

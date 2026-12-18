@@ -17,7 +17,7 @@ internal partial class CAnimGraphControllerPtrImpl : SchemaClass, CAnimGraphCont
 {
     public CAnimGraphControllerPtrImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllerOffset = new(0xCC326F418F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0xCC326F418F2DD553);
     private CAnimGraphControllerBaseImpl? _ControllerInstance;
 
     public CAnimGraphControllerBase? Controller

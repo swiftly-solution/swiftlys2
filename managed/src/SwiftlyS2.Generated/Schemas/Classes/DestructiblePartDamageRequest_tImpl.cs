@@ -17,7 +17,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
 {
     public DestructiblePartDamageRequest_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HitGroupOffset = new(0x5336DA079C854D19);
+    internal static readonly LazySchema _HitGroupOffset = new(0x5336DA079C854D19);
 
     public ref HitGroup_t HitGroup
     {
@@ -26,7 +26,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<HitGroup_t>(_HitGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageLevelOffset = new(0x5336DA07864ED662);
+    internal static readonly LazySchema _DamageLevelOffset = new(0x5336DA07864ED662);
 
     public ref int DamageLevel
     {
@@ -35,7 +35,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<int>(_DamageLevelOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredHealthOffset = new(0x5336DA07CEA03A9B);
+    internal static readonly LazySchema _DesiredHealthOffset = new(0x5336DA07CEA03A9B);
 
     public ref ushort DesiredHealth
     {
@@ -44,7 +44,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<ushort>(_DesiredHealthOffset.Value);
         }
     }
-    private static readonly LazySchema _DestroyFlagsOffset = new(0x5336DA07F89DCF50);
+    internal static readonly LazySchema _DestroyFlagsOffset = new(0x5336DA07F89DCF50);
 
     public ref EDestructibleParts_DestroyParameterFlags DestroyFlags
     {
@@ -53,7 +53,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<EDestructibleParts_DestroyParameterFlags>(_DestroyFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageTypeOffset = new(0x5336DA07A9599F54);
+    internal static readonly LazySchema _DamageTypeOffset = new(0x5336DA07A9599F54);
 
     public ref DamageTypes_t DamageType
     {
@@ -62,7 +62,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<DamageTypes_t>(_DamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakDamageOffset = new(0x5336DA07021CFDCF);
+    internal static readonly LazySchema _BreakDamageOffset = new(0x5336DA07021CFDCF);
 
     public ref float BreakDamage
     {
@@ -71,7 +71,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<float>(_BreakDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakDamageRadiusOffset = new(0x5336DA07C0AA950D);
+    internal static readonly LazySchema _BreakDamageRadiusOffset = new(0x5336DA07C0AA950D);
 
     public ref float BreakDamageRadius
     {
@@ -80,7 +80,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<float>(_BreakDamageRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackerOffset = new(0x5336DA0768573D54);
+    internal static readonly LazySchema _AttackerOffset = new(0x5336DA0768573D54);
 
     public ref CHandle<C_BaseEntity> Attacker
     {
@@ -89,7 +89,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_AttackerOffset.Value);
         }
     }
-    private static readonly LazySchema _WsBreakDamageOriginOffset = new(0x5336DA07F20E5215);
+    internal static readonly LazySchema _WsBreakDamageOriginOffset = new(0x5336DA07F20E5215);
 
     public ref Vector WsBreakDamageOrigin
     {
@@ -98,7 +98,7 @@ internal partial class DestructiblePartDamageRequest_tImpl : SchemaClass, Destru
             return ref _Handle.AsRef<Vector>(_WsBreakDamageOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _WsBreakDamageForceOffset = new(0x5336DA074F35F496);
+    internal static readonly LazySchema _WsBreakDamageForceOffset = new(0x5336DA074F35F496);
 
     public ref Vector WsBreakDamageForce
     {

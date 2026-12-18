@@ -17,7 +17,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
 {
     public CAimMatrixUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedSettingsOffset = new(0xB3687A53E533AB09);
+    internal static readonly LazySchema _OpFixedSettingsOffset = new(0xB3687A53E533AB09);
     private AimMatrixOpFixedSettings_tImpl? _OpFixedSettingsInstance;
 
     public AimMatrixOpFixedSettings_t OpFixedSettings
@@ -29,7 +29,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xB3687A53FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0xB3687A53FA08A9E8);
 
     public ref AnimVectorSource Target
     {
@@ -38,7 +38,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
             return ref _Handle.AsRef<AnimVectorSource>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xB3687A5361990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xB3687A5361990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -50,7 +50,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
             return instance;
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0xB3687A53E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0xB3687A53E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -62,7 +62,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
             return instance;
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0xB3687A5365CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0xB3687A5365CC88B6);
 
     public ref bool ResetChild
     {
@@ -71,7 +71,7 @@ internal partial class CAimMatrixUpdateNodeImpl : CUnaryUpdateNodeImpl, CAimMatr
             return ref _Handle.AsRef<bool>(_ResetChildOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0xB3687A53EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xB3687A53EED48004);
 
     public ref bool LockWhenWaning
     {

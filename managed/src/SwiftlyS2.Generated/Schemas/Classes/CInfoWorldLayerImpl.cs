@@ -17,7 +17,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
 {
     public CInfoWorldLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutputOnEntitiesSpawnedOffset = new(0x74C9C61B31420D1E);
+    internal static readonly LazySchema _OutputOnEntitiesSpawnedOffset = new(0x74C9C61B31420D1E);
 
     public ref CEntityIOOutput OutputOnEntitiesSpawned
     {
@@ -26,7 +26,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnEntitiesSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldNameOffset = new(0x74C9C61B29890DD8);
+    internal static readonly LazySchema _WorldNameOffset = new(0x74C9C61B29890DD8);
 
     public string WorldName
     {
@@ -39,7 +39,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             Schema.SetString(_Handle, _WorldNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LayerNameOffset = new(0x74C9C61BEABDA295);
+    internal static readonly LazySchema _LayerNameOffset = new(0x74C9C61BEABDA295);
 
     public string LayerName
     {
@@ -52,7 +52,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             Schema.SetString(_Handle, _LayerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WorldLayerVisibleOffset = new(0x74C9C61BA9B3715E);
+    internal static readonly LazySchema _WorldLayerVisibleOffset = new(0x74C9C61BA9B3715E);
 
     public ref bool WorldLayerVisible
     {
@@ -61,7 +61,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             return ref _Handle.AsRef<bool>(_WorldLayerVisibleOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitiesSpawnedOffset = new(0x74C9C61BAEF9D6C8);
+    internal static readonly LazySchema _EntitiesSpawnedOffset = new(0x74C9C61BAEF9D6C8);
 
     public ref bool EntitiesSpawned
     {
@@ -70,7 +70,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             return ref _Handle.AsRef<bool>(_EntitiesSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateAsChildSpawnGroupOffset = new(0x74C9C61B6D553CD3);
+    internal static readonly LazySchema _CreateAsChildSpawnGroupOffset = new(0x74C9C61B6D553CD3);
 
     public ref bool CreateAsChildSpawnGroup
     {
@@ -79,7 +79,7 @@ internal partial class CInfoWorldLayerImpl : CBaseEntityImpl, CInfoWorldLayer
             return ref _Handle.AsRef<bool>(_CreateAsChildSpawnGroupOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerSpawnGroupOffset = new(0x74C9C61B56D4B70E);
+    internal static readonly LazySchema _LayerSpawnGroupOffset = new(0x74C9C61B56D4B70E);
 
     public ref uint LayerSpawnGroup
     {

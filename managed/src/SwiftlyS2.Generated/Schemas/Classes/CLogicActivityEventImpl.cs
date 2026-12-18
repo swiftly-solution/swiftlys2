@@ -17,7 +17,7 @@ internal partial class CLogicActivityEventImpl : CLogicalEntityImpl, CLogicActiv
 {
     public CLogicActivityEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventTypeOffset = new(0xB778F4F7E1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0xB778F4F7E1F9AA93);
 
     public ref int EventType
     {
@@ -26,7 +26,7 @@ internal partial class CLogicActivityEventImpl : CLogicalEntityImpl, CLogicActiv
             return ref _Handle.AsRef<int>(_EventTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xB778F4F7BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0xB778F4F7BC5E3BAB);
 
     public ref float Duration
     {
@@ -35,7 +35,7 @@ internal partial class CLogicActivityEventImpl : CLogicalEntityImpl, CLogicActiv
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceEntityNameOffset = new(0xB778F4F76C1387C0);
+    internal static readonly LazySchema _SourceEntityNameOffset = new(0xB778F4F76C1387C0);
 
     public string SourceEntityName
     {
@@ -48,7 +48,7 @@ internal partial class CLogicActivityEventImpl : CLogicalEntityImpl, CLogicActiv
             Schema.SetString(_Handle, _SourceEntityNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SourceOffset = new(0xB778F4F733D3CD82);
+    internal static readonly LazySchema _SourceOffset = new(0xB778F4F733D3CD82);
 
     public ref CHandle<CEntityInstance> Source
     {

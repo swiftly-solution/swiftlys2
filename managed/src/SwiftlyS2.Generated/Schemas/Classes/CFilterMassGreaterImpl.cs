@@ -17,7 +17,7 @@ internal partial class CFilterMassGreaterImpl : CBaseFilterImpl, CFilterMassGrea
 {
     public CFilterMassGreaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterMassOffset = new(0xBF74FA22FF3F08E7);
+    internal static readonly LazySchema _FilterMassOffset = new(0xBF74FA22FF3F08E7);
 
     public ref float FilterMass
     {

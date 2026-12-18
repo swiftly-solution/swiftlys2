@@ -17,19 +17,19 @@ internal partial class CPhysLengthImpl : CPhysConstraintImpl, CPhysLength
 {
     public CPhysLengthImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetOffset = new(0x9203A50AF836806A);
+    internal static readonly LazySchema _OffsetOffset = new(0x9203A50AF836806A);
     private SchemaFixedArray<Vector>? _OffsetInstance;
 
     public ISchemaFixedArray<Vector> Offset
     {
         get
         {
-            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 0x9203A50AF836806A, 2, 12, 4);
+            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AttachOffset = new(0x9203A50A4CAEA9A4);
+    internal static readonly LazySchema _AttachOffset = new(0x9203A50A4CAEA9A4);
 
     public ref Vector Attach
     {
@@ -38,7 +38,7 @@ internal partial class CPhysLengthImpl : CPhysConstraintImpl, CPhysLength
             return ref _Handle.AsRef<Vector>(_AttachOffset.Value);
         }
     }
-    private static readonly LazySchema _AddLengthOffset = new(0x9203A50AA30AA6D8);
+    internal static readonly LazySchema _AddLengthOffset = new(0x9203A50AA30AA6D8);
 
     public ref float AddLength
     {
@@ -47,7 +47,7 @@ internal partial class CPhysLengthImpl : CPhysConstraintImpl, CPhysLength
             return ref _Handle.AsRef<float>(_AddLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MinLengthOffset = new(0x9203A50A8FD988D7);
+    internal static readonly LazySchema _MinLengthOffset = new(0x9203A50A8FD988D7);
 
     public ref float MinLength
     {
@@ -56,7 +56,7 @@ internal partial class CPhysLengthImpl : CPhysConstraintImpl, CPhysLength
             return ref _Handle.AsRef<float>(_MinLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalLengthOffset = new(0x9203A50A6825671D);
+    internal static readonly LazySchema _TotalLengthOffset = new(0x9203A50A6825671D);
 
     public ref float TotalLength
     {

@@ -17,7 +17,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
 {
     public View3DOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ReverseYOffset = new(0x30BD08C867EC24D4);
+    internal static readonly LazySchema _ReverseYOffset = new(0x30BD08C867EC24D4);
 
     public ref bool ReverseY
     {
@@ -26,7 +26,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<bool>(_ReverseYOffset.Value);
         }
     }
-    private static readonly LazySchema _PanSpeedOffset = new(0x30BD08C8DAE20D41);
+    internal static readonly LazySchema _PanSpeedOffset = new(0x30BD08C8DAE20D41);
 
     public ref float PanSpeed
     {
@@ -35,7 +35,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_PanSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationScaleOffset = new(0x30BD08C83A11A8E5);
+    internal static readonly LazySchema _RotationScaleOffset = new(0x30BD08C83A11A8E5);
 
     public ref float RotationScale
     {
@@ -44,7 +44,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_RotationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardSpeedMaxOffset = new(0x30BD08C8A8808605);
+    internal static readonly LazySchema _ForwardSpeedMaxOffset = new(0x30BD08C8A8808605);
 
     public ref int ForwardSpeedMax
     {
@@ -53,7 +53,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_ForwardSpeedMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeToMaxSpeedOffset = new(0x30BD08C830F80300);
+    internal static readonly LazySchema _TimeToMaxSpeedOffset = new(0x30BD08C830F80300);
 
     public ref int TimeToMaxSpeed
     {
@@ -62,7 +62,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_TimeToMaxSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _FOVOffset = new(0x30BD08C803544F6E);
+    internal static readonly LazySchema _FOVOffset = new(0x30BD08C803544F6E);
 
     public ref int FOV
     {
@@ -71,7 +71,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_FOVOffset.Value);
         }
     }
-    private static readonly LazySchema _ResolutionGateOffset = new(0x30BD08C84823B475);
+    internal static readonly LazySchema _ResolutionGateOffset = new(0x30BD08C84823B475);
 
     public string ResolutionGate
     {
@@ -84,7 +84,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             Schema.SetCUtlString(_Handle, _ResolutionGateOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BackPlaneOffset = new(0x30BD08C8F8A86E37);
+    internal static readonly LazySchema _BackPlaneOffset = new(0x30BD08C8F8A86E37);
 
     public ref int BackPlane
     {
@@ -93,7 +93,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_BackPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _NearPlaneOffset = new(0x30BD08C84375A481);
+    internal static readonly LazySchema _NearPlaneOffset = new(0x30BD08C84375A481);
 
     public ref float NearPlane
     {
@@ -102,7 +102,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_NearPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowFarPlaneOffset = new(0x30BD08C8C5FB52DE);
+    internal static readonly LazySchema _ShadowFarPlaneOffset = new(0x30BD08C8C5FB52DE);
 
     public ref float ShadowFarPlane
     {
@@ -111,7 +111,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_ShadowFarPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _MouseWheelControlsFarPlaneOffset = new(0x30BD08C846794FE8);
+    internal static readonly LazySchema _MouseWheelControlsFarPlaneOffset = new(0x30BD08C846794FE8);
 
     public ref bool MouseWheelControlsFarPlane
     {
@@ -120,7 +120,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<bool>(_MouseWheelControlsFarPlaneOffset.Value);
         }
     }
-    private static readonly LazySchema _MouseMoveZoomSensitivityOffset = new(0x30BD08C8F147CB49);
+    internal static readonly LazySchema _MouseMoveZoomSensitivityOffset = new(0x30BD08C8F147CB49);
 
     public ref int MouseMoveZoomSensitivity
     {
@@ -129,7 +129,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_MouseMoveZoomSensitivityOffset.Value);
         }
     }
-    private static readonly LazySchema _MouseWheelZoomSensitivityOffset = new(0x30BD08C8D982E83B);
+    internal static readonly LazySchema _MouseWheelZoomSensitivityOffset = new(0x30BD08C8D982E83B);
 
     public ref int MouseWheelZoomSensitivity
     {
@@ -138,7 +138,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_MouseWheelZoomSensitivityOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraTargetDistOffset = new(0x30BD08C891F061FB);
+    internal static readonly LazySchema _CameraTargetDistOffset = new(0x30BD08C891F061FB);
 
     public ref int CameraTargetDist
     {
@@ -147,7 +147,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_CameraTargetDistOffset.Value);
         }
     }
-    private static readonly LazySchema _GridIntensityOffset = new(0x30BD08C842AE0495);
+    internal static readonly LazySchema _GridIntensityOffset = new(0x30BD08C842AE0495);
 
     public ref int GridIntensity
     {
@@ -156,7 +156,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<int>(_GridIntensityOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionOverlayAlphaOffset = new(0x30BD08C834FCCB49);
+    internal static readonly LazySchema _SelectionOverlayAlphaOffset = new(0x30BD08C834FCCB49);
 
     public ref float SelectionOverlayAlpha
     {
@@ -165,7 +165,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_SelectionOverlayAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowSelectionOutlineOffset = new(0x30BD08C82FD381EC);
+    internal static readonly LazySchema _ShowSelectionOutlineOffset = new(0x30BD08C82FD381EC);
 
     public ref bool ShowSelectionOutline
     {
@@ -174,7 +174,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<bool>(_ShowSelectionOutlineOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionOutlineDepthOffset = new(0x30BD08C85AC37012);
+    internal static readonly LazySchema _SelectionOutlineDepthOffset = new(0x30BD08C85AC37012);
 
     public ref bool SelectionOutlineDepth
     {
@@ -183,7 +183,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<bool>(_SelectionOutlineDepthOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolsVisSSAORadiusScaleOffset = new(0x30BD08C8DDAECB4C);
+    internal static readonly LazySchema _ToolsVisSSAORadiusScaleOffset = new(0x30BD08C8DDAECB4C);
 
     public ref float ToolsVisSSAORadiusScale
     {
@@ -192,7 +192,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_ToolsVisSSAORadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolsVisSSAOPowerScaleOffset = new(0x30BD08C84D40D545);
+    internal static readonly LazySchema _ToolsVisSSAOPowerScaleOffset = new(0x30BD08C84D40D545);
 
     public ref float ToolsVisSSAOPowerScale
     {
@@ -201,7 +201,7 @@ internal partial class View3DOptionsEditableData_tImpl : SchemaClass, View3DOpti
             return ref _Handle.AsRef<float>(_ToolsVisSSAOPowerScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _PostProcessingEnabledOffset = new(0x30BD08C89AA2E2A5);
+    internal static readonly LazySchema _PostProcessingEnabledOffset = new(0x30BD08C89AA2E2A5);
 
     public ref bool PostProcessingEnabled
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFixedWeightBoneMaskNodeImpl : CNmGraphDocFlowN
 {
     public CNmGraphDocFixedWeightBoneMaskNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneWeightOffset = new(0x68FB63EF63DE76E9);
+    internal static readonly LazySchema _BoneWeightOffset = new(0x68FB63EF63DE76E9);
 
     public ref float BoneWeight
     {

@@ -17,7 +17,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
 {
     public SequenceHistory_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0x8B1B0C2BE0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x8B1B0C2BE0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -29,7 +29,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
             return instance;
         }
     }
-    private static readonly LazySchema _SeqStartTimeOffset = new(0x8B1B0C2B9120356F);
+    internal static readonly LazySchema _SeqStartTimeOffset = new(0x8B1B0C2B9120356F);
     private GameTime_tImpl? _SeqStartTimeInstance;
 
     public GameTime_t SeqStartTime
@@ -41,7 +41,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
             return instance;
         }
     }
-    private static readonly LazySchema _SeqFixedCycleOffset = new(0x8B1B0C2B77103EAE);
+    internal static readonly LazySchema _SeqFixedCycleOffset = new(0x8B1B0C2B77103EAE);
 
     public ref float SeqFixedCycle
     {
@@ -50,7 +50,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
             return ref _Handle.AsRef<float>(_SeqFixedCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _SeqLoopModeOffset = new(0x8B1B0C2BB011340D);
+    internal static readonly LazySchema _SeqLoopModeOffset = new(0x8B1B0C2BB011340D);
 
     public ref AnimLoopMode_t SeqLoopMode
     {
@@ -59,7 +59,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
             return ref _Handle.AsRef<AnimLoopMode_t>(_SeqLoopModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackRateOffset = new(0x8B1B0C2BC396F9D8);
+    internal static readonly LazySchema _PlaybackRateOffset = new(0x8B1B0C2BC396F9D8);
 
     public ref float PlaybackRate
     {
@@ -68,7 +68,7 @@ internal partial class SequenceHistory_tImpl : SchemaClass, SequenceHistory_t
             return ref _Handle.AsRef<float>(_PlaybackRateOffset.Value);
         }
     }
-    private static readonly LazySchema _CyclesPerSecondOffset = new(0x8B1B0C2B44417193);
+    internal static readonly LazySchema _CyclesPerSecondOffset = new(0x8B1B0C2B44417193);
 
     public ref float CyclesPerSecond
     {

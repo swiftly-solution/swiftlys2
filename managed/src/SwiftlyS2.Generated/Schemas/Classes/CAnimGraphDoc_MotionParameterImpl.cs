@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MotionParameterImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_MotionParameterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE96237F4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xE96237F4D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_MotionParameterImpl : SchemaClass, CAnimGra
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0xE96237FB4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xE96237FB4B6E980);
     private AnimParamIDImpl? _IdInstance;
 
     public AnimParamID Id
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_MotionParameterImpl : SchemaClass, CAnimGra
             return instance;
         }
     }
-    private static readonly LazySchema _MinValueOffset = new(0xE96237F7C31AC56);
+    internal static readonly LazySchema _MinValueOffset = new(0xE96237F7C31AC56);
 
     public ref float MinValue
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_MotionParameterImpl : SchemaClass, CAnimGra
             return ref _Handle.AsRef<float>(_MinValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxValueOffset = new(0xE96237FD0A5C87C);
+    internal static readonly LazySchema _MaxValueOffset = new(0xE96237FD0A5C87C);
 
     public ref float MaxValue
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_MotionParameterImpl : SchemaClass, CAnimGra
             return ref _Handle.AsRef<float>(_MaxValueOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplesOffset = new(0xE96237F1FE74F98);
+    internal static readonly LazySchema _SamplesOffset = new(0xE96237F1FE74F98);
 
     public ref int Samples
     {

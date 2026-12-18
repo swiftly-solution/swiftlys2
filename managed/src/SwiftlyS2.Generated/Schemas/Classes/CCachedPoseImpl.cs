@@ -17,7 +17,7 @@ internal partial class CCachedPoseImpl : SchemaClass, CCachedPose
 {
     public CCachedPoseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformsOffset = new(0x4B6C235988C82C58);
+    internal static readonly LazySchema _TransformsOffset = new(0x4B6C235988C82C58);
 
     public ref CUtlVector<CTransform> Transforms
     {
@@ -26,7 +26,7 @@ internal partial class CCachedPoseImpl : SchemaClass, CCachedPose
             return ref _Handle.AsRef<CUtlVector<CTransform>>(_TransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphWeightsOffset = new(0x4B6C23596B6689BE);
+    internal static readonly LazySchema _MorphWeightsOffset = new(0x4B6C23596B6689BE);
 
     public ref CUtlVector<float> MorphWeights
     {
@@ -35,7 +35,7 @@ internal partial class CCachedPoseImpl : SchemaClass, CCachedPose
             return ref _Handle.AsRef<CUtlVector<float>>(_MorphWeightsOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x4B6C2359E0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x4B6C2359E0A0598E);
     private HSequenceImpl? _SequenceInstance;
 
     public HSequence Sequence
@@ -47,7 +47,7 @@ internal partial class CCachedPoseImpl : SchemaClass, CCachedPose
             return instance;
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x4B6C23590C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x4B6C23590C77829F);
 
     public ref float Cycle
     {

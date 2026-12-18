@@ -17,7 +17,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
 {
     public CSeqCmdLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CmdOffset = new(0xFD1F978E4B3490B);
+    internal static readonly LazySchema _CmdOffset = new(0xFD1F978E4B3490B);
 
     public ref short Cmd
     {
@@ -26,7 +26,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<short>(_CmdOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalReferenceOffset = new(0xFD1F978C8D571D9);
+    internal static readonly LazySchema _LocalReferenceOffset = new(0xFD1F978C8D571D9);
 
     public ref short LocalReference
     {
@@ -35,7 +35,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<short>(_LocalReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBonemaskOffset = new(0xFD1F9782B0E5CB2);
+    internal static readonly LazySchema _LocalBonemaskOffset = new(0xFD1F9782B0E5CB2);
 
     public ref short LocalBonemask
     {
@@ -44,7 +44,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<short>(_LocalBonemaskOffset.Value);
         }
     }
-    private static readonly LazySchema _DstResultOffset = new(0xFD1F978EC2D9DB9);
+    internal static readonly LazySchema _DstResultOffset = new(0xFD1F978EC2D9DB9);
 
     public ref short DstResult
     {
@@ -53,7 +53,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<short>(_DstResultOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcResultOffset = new(0xFD1F9782B5F4F1C);
+    internal static readonly LazySchema _SrcResultOffset = new(0xFD1F9782B5F4F1C);
 
     public ref short SrcResult
     {
@@ -62,7 +62,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<short>(_SrcResultOffset.Value);
         }
     }
-    private static readonly LazySchema _SplineOffset = new(0xFD1F9782F9204DC);
+    internal static readonly LazySchema _SplineOffset = new(0xFD1F9782F9204DC);
 
     public ref bool Spline
     {
@@ -71,7 +71,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<bool>(_SplineOffset.Value);
         }
     }
-    private static readonly LazySchema _Var1Offset = new(0xFD1F978B9FADB9F);
+    internal static readonly LazySchema _Var1Offset = new(0xFD1F978B9FADB9F);
 
     public ref float Var1
     {
@@ -80,7 +80,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<float>(_Var1Offset.Value);
         }
     }
-    private static readonly LazySchema _Var2Offset = new(0xFD1F978BAFADD32);
+    internal static readonly LazySchema _Var2Offset = new(0xFD1F978BAFADD32);
 
     public ref float Var2
     {
@@ -89,7 +89,7 @@ internal partial class CSeqCmdLayerImpl : SchemaClass, CSeqCmdLayer
             return ref _Handle.AsRef<float>(_Var2Offset.Value);
         }
     }
-    private static readonly LazySchema _LineNumberOffset = new(0xFD1F978AD012A6A);
+    internal static readonly LazySchema _LineNumberOffset = new(0xFD1F978AD012A6A);
 
     public ref short LineNumber
     {

@@ -17,7 +17,7 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
 {
     public CSoundEventMultiPointEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CountMaxOffset = new(0x7F09B5996A1AD493);
+    internal static readonly LazySchema _CountMaxOffset = new(0x7F09B5996A1AD493);
 
     public ref int CountMax
     {
@@ -26,7 +26,7 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
             return ref _Handle.AsRef<int>(_CountMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMaxOffset = new(0x7F09B599FDEBADA6);
+    internal static readonly LazySchema _DistanceMaxOffset = new(0x7F09B599FDEBADA6);
 
     public ref float DistanceMax
     {
@@ -35,7 +35,7 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
             return ref _Handle.AsRef<float>(_DistanceMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DistMaxSqrOffset = new(0x7F09B599993EE3BF);
+    internal static readonly LazySchema _DistMaxSqrOffset = new(0x7F09B599993EE3BF);
 
     public ref float DistMaxSqr
     {
@@ -44,7 +44,7 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
             return ref _Handle.AsRef<float>(_DistMaxSqrOffset.Value);
         }
     }
-    private static readonly LazySchema _DotProductMaxOffset = new(0x7F09B599F9DEDD1D);
+    internal static readonly LazySchema _DotProductMaxOffset = new(0x7F09B599F9DEDD1D);
 
     public ref float DotProductMax
     {
@@ -53,7 +53,7 @@ internal partial class CSoundEventMultiPointEntityImpl : CSoundEventEntityImpl, 
             return ref _Handle.AsRef<float>(_DotProductMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayingOffset = new(0x7F09B5994B594215);
+    internal static readonly LazySchema _PlayingOffset = new(0x7F09B5994B594215);
 
     public ref bool Playing
     {

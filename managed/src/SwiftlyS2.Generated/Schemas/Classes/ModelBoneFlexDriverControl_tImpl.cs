@@ -17,7 +17,7 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
 {
     public ModelBoneFlexDriverControl_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneComponentOffset = new(0x7DDCB3413C2E9E9E);
+    internal static readonly LazySchema _BoneComponentOffset = new(0x7DDCB3413C2E9E9E);
 
     public ref ModelBoneFlexComponent_t BoneComponent
     {
@@ -26,7 +26,7 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
             return ref _Handle.AsRef<ModelBoneFlexComponent_t>(_BoneComponentOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexControllerOffset = new(0x7DDCB341EDF88AAA);
+    internal static readonly LazySchema _FlexControllerOffset = new(0x7DDCB341EDF88AAA);
 
     public string FlexController
     {
@@ -39,7 +39,7 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
             Schema.SetCUtlString(_Handle, _FlexControllerOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FlexControllerTokenOffset = new(0x7DDCB341996814FF);
+    internal static readonly LazySchema _FlexControllerTokenOffset = new(0x7DDCB341996814FF);
 
     public ref uint FlexControllerToken
     {
@@ -48,7 +48,7 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
             return ref _Handle.AsRef<uint>(_FlexControllerTokenOffset.Value);
         }
     }
-    private static readonly LazySchema _MinOffset = new(0x7DDCB3413B1A5649);
+    internal static readonly LazySchema _MinOffset = new(0x7DDCB3413B1A5649);
 
     public ref float Min
     {
@@ -57,7 +57,7 @@ internal partial class ModelBoneFlexDriverControl_tImpl : SchemaClass, ModelBone
             return ref _Handle.AsRef<float>(_MinOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxOffset = new(0x7DDCB3412D06B887);
+    internal static readonly LazySchema _MaxOffset = new(0x7DDCB3412D06B887);
 
     public ref float Max
     {

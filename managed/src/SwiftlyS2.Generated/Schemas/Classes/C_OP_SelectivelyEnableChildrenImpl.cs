@@ -17,7 +17,7 @@ internal partial class C_OP_SelectivelyEnableChildrenImpl : CParticleFunctionPre
 {
     public C_OP_SelectivelyEnableChildrenImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x73804886E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x73804886E3F3C965);
     private CParticleCollectionFloatInputImpl? _ChildGroupIDInstance;
 
     public CParticleCollectionFloatInput ChildGroupID
@@ -29,7 +29,7 @@ internal partial class C_OP_SelectivelyEnableChildrenImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _FirstChildOffset = new(0x738048862DF4A8BD);
+    internal static readonly LazySchema _FirstChildOffset = new(0x738048862DF4A8BD);
     private CParticleCollectionFloatInputImpl? _FirstChildInstance;
 
     public CParticleCollectionFloatInput FirstChild
@@ -41,7 +41,7 @@ internal partial class C_OP_SelectivelyEnableChildrenImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _NumChildrenToEnableOffset = new(0x738048868039247A);
+    internal static readonly LazySchema _NumChildrenToEnableOffset = new(0x738048868039247A);
     private CParticleCollectionFloatInputImpl? _NumChildrenToEnableInstance;
 
     public CParticleCollectionFloatInput NumChildrenToEnable
@@ -53,7 +53,7 @@ internal partial class C_OP_SelectivelyEnableChildrenImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _PlayEndcapOnStopOffset = new(0x73804886CEC82FA1);
+    internal static readonly LazySchema _PlayEndcapOnStopOffset = new(0x73804886CEC82FA1);
 
     public ref bool PlayEndcapOnStop
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SelectivelyEnableChildrenImpl : CParticleFunctionPre
             return ref _Handle.AsRef<bool>(_PlayEndcapOnStopOffset.Value);
         }
     }
-    private static readonly LazySchema _DestroyImmediatelyOffset = new(0x7380488675F43101);
+    internal static readonly LazySchema _DestroyImmediatelyOffset = new(0x7380488675F43101);
 
     public ref bool DestroyImmediately
     {

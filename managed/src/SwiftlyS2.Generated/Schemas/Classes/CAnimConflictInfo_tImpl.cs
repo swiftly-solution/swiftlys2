@@ -17,7 +17,7 @@ internal partial class CAnimConflictInfo_tImpl : SchemaClass, CAnimConflictInfo_
 {
     public CAnimConflictInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xC971E2824D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xC971E2824D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CAnimConflictInfo_tImpl : SchemaClass, CAnimConflictInfo_
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupNameOffset = new(0xC971E282025FB2C7);
+    internal static readonly LazySchema _GroupNameOffset = new(0xC971E282025FB2C7);
 
     public string GroupName
     {
@@ -43,7 +43,7 @@ internal partial class CAnimConflictInfo_tImpl : SchemaClass, CAnimConflictInfo_
             Schema.SetCUtlString(_Handle, _GroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SubgraphNameOffset = new(0xC971E282DB801374);
+    internal static readonly LazySchema _SubgraphNameOffset = new(0xC971E282DB801374);
 
     public string SubgraphName
     {
@@ -56,7 +56,7 @@ internal partial class CAnimConflictInfo_tImpl : SchemaClass, CAnimConflictInfo_
             Schema.SetCUtlString(_Handle, _SubgraphNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0xC971E282B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xC971E282B4B6E980);
 
     public ref uint Id
     {

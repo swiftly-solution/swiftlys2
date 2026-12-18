@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StanceScaleNodeImpl : CAnimGraphDoc_NodeImp
 {
     public CAnimGraphDoc_StanceScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xF0D2CFA01F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xF0D2CFA01F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_StanceScaleNodeImpl : CAnimGraphDoc_NodeImp
             return instance;
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xF0D2CFA0E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xF0D2CFA0E87A9639);
 
     public string ParamName
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_StanceScaleNodeImpl : CAnimGraphDoc_NodeImp
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0xF0D2CFA0BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0xF0D2CFA0BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param

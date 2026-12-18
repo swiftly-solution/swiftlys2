@@ -17,7 +17,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
 {
     public C_OP_MaintainSequentialPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDistanceOffset = new(0x3F7004B8844E396A);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0x3F7004B8844E396A);
     private CParticleCollectionFloatInputImpl? _MaxDistanceInstance;
 
     public CParticleCollectionFloatInput MaxDistance
@@ -29,7 +29,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return instance;
         }
     }
-    private static readonly LazySchema _NumToAssignOffset = new(0x3F7004B8F73366BD);
+    internal static readonly LazySchema _NumToAssignOffset = new(0x3F7004B8F73366BD);
     private CParticleCollectionFloatInputImpl? _NumToAssignInstance;
 
     public CParticleCollectionFloatInput NumToAssign
@@ -41,7 +41,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return instance;
         }
     }
-    private static readonly LazySchema _CohesionStrengthOffset = new(0x3F7004B8A5A506EA);
+    internal static readonly LazySchema _CohesionStrengthOffset = new(0x3F7004B8A5A506EA);
     private CParticleCollectionFloatInputImpl? _CohesionStrengthInstance;
 
     public CParticleCollectionFloatInput CohesionStrength
@@ -53,7 +53,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return instance;
         }
     }
-    private static readonly LazySchema _ToleranceOffset = new(0x3F7004B88C29728E);
+    internal static readonly LazySchema _ToleranceOffset = new(0x3F7004B88C29728E);
 
     public ref float Tolerance
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x3F7004B8C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x3F7004B8C668A4CB);
 
     public ref bool Loop
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _UseParticleCountOffset = new(0x3F7004B8D4DA0515);
+    internal static readonly LazySchema _UseParticleCountOffset = new(0x3F7004B8D4DA0515);
 
     public ref bool UseParticleCount
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_MaintainSequentialPathImpl : CParticleFunctionOperat
             return ref _Handle.AsRef<bool>(_UseParticleCountOffset.Value);
         }
     }
-    private static readonly LazySchema _PathParamsOffset = new(0x3F7004B83C10092C);
+    internal static readonly LazySchema _PathParamsOffset = new(0x3F7004B83C10092C);
     private CPathParametersImpl? _PathParamsInstance;
 
     public CPathParameters PathParams

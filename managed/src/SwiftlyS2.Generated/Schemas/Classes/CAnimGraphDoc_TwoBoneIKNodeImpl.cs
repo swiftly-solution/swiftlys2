@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
 {
     public CAnimGraphDoc_TwoBoneIKNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xFC2D3A7E1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xFC2D3A7E1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _IkChainNameOffset = new(0xFC2D3A7E50E152ED);
+    internal static readonly LazySchema _IkChainNameOffset = new(0xFC2D3A7E50E152ED);
 
     public string IkChainName
     {
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _IkChainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AutoDetectHingeAxisOffset = new(0xFC2D3A7E1393C829);
+    internal static readonly LazySchema _AutoDetectHingeAxisOffset = new(0xFC2D3A7E1393C829);
 
     public ref bool AutoDetectHingeAxis
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return ref _Handle.AsRef<bool>(_AutoDetectHingeAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorTypeOffset = new(0xFC2D3A7E687CB4CE);
+    internal static readonly LazySchema _EndEffectorTypeOffset = new(0xFC2D3A7E687CB4CE);
 
     public ref IkEndEffectorType EndEffectorType
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return ref _Handle.AsRef<IkEndEffectorType>(_EndEffectorTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorAttachmentNameOffset = new(0xFC2D3A7EFDA52480);
+    internal static readonly LazySchema _EndEffectorAttachmentNameOffset = new(0xFC2D3A7EFDA52480);
 
     public string EndEffectorAttachmentName
     {
@@ -73,7 +73,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _EndEffectorAttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetTypeOffset = new(0xFC2D3A7E13C167A0);
+    internal static readonly LazySchema _TargetTypeOffset = new(0xFC2D3A7E13C167A0);
 
     public ref IkTargetType TargetType
     {
@@ -82,7 +82,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return ref _Handle.AsRef<IkTargetType>(_TargetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0xFC2D3A7E295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0xFC2D3A7E295DA9CB);
 
     public string AttachmentName
     {
@@ -95,7 +95,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetBoneNameOffset = new(0xFC2D3A7EAF85A2D5);
+    internal static readonly LazySchema _TargetBoneNameOffset = new(0xFC2D3A7EAF85A2D5);
 
     public string TargetBoneName
     {
@@ -108,7 +108,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _TargetBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetParamNameOffset = new(0xFC2D3A7EBF8E8ED2);
+    internal static readonly LazySchema _TargetParamNameOffset = new(0xFC2D3A7EBF8E8ED2);
 
     public string TargetParamName
     {
@@ -121,7 +121,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _TargetParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetParamOffset = new(0xFC2D3A7E012FF719);
+    internal static readonly LazySchema _TargetParamOffset = new(0xFC2D3A7E012FF719);
     private AnimParamIDImpl? _TargetParamInstance;
 
     public AnimParamID TargetParam
@@ -133,7 +133,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _MatchTargetOrientationOffset = new(0xFC2D3A7E42E0C3DB);
+    internal static readonly LazySchema _MatchTargetOrientationOffset = new(0xFC2D3A7E42E0C3DB);
 
     public ref bool MatchTargetOrientation
     {
@@ -142,7 +142,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationParamNameOffset = new(0xFC2D3A7E6A009A07);
+    internal static readonly LazySchema _RotationParamNameOffset = new(0xFC2D3A7E6A009A07);
 
     public string RotationParamName
     {
@@ -155,7 +155,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             Schema.SetCUtlString(_Handle, _RotationParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RotationParamOffset = new(0xFC2D3A7E489D30EC);
+    internal static readonly LazySchema _RotationParamOffset = new(0xFC2D3A7E489D30EC);
     private AnimParamIDImpl? _RotationParamInstance;
 
     public AnimParamID RotationParam
@@ -167,7 +167,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ConstrainTwistOffset = new(0xFC2D3A7EDB3DB7ED);
+    internal static readonly LazySchema _ConstrainTwistOffset = new(0xFC2D3A7EDB3DB7ED);
 
     public ref bool ConstrainTwist
     {
@@ -176,7 +176,7 @@ internal partial class CAnimGraphDoc_TwoBoneIKNodeImpl : CAnimGraphDoc_NodeImpl,
             return ref _Handle.AsRef<bool>(_ConstrainTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTwistOffset = new(0xFC2D3A7EA898EE6E);
+    internal static readonly LazySchema _MaxTwistOffset = new(0xFC2D3A7EA898EE6E);
 
     public ref float MaxTwist
     {

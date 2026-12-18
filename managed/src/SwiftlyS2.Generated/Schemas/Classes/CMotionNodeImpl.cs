@@ -17,7 +17,7 @@ internal partial class CMotionNodeImpl : SchemaClass, CMotionNode
 {
     public CMotionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xB29D04644D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xB29D04644D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CMotionNodeImpl : SchemaClass, CMotionNode
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0xB29D0464B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0xB29D0464B4B6E980);
     private AnimNodeIDImpl? _IdInstance;
 
     public AnimNodeID Id

@@ -17,7 +17,7 @@ internal partial class EventSimpleLoopFrameUpdate_tImpl : SchemaClass, EventSimp
 {
     public EventSimpleLoopFrameUpdate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x2C7358DAF928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x2C7358DAF928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventSimpleLoopFrameUpdate_tImpl : SchemaClass, EventSimp
             return instance;
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x2C7358DA1168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x2C7358DA1168EC02);
 
     public ref float RealTime
     {
@@ -38,7 +38,7 @@ internal partial class EventSimpleLoopFrameUpdate_tImpl : SchemaClass, EventSimp
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameTimeOffset = new(0x2C7358DA659DF875);
+    internal static readonly LazySchema _FrameTimeOffset = new(0x2C7358DA659DF875);
 
     public ref float FrameTime
     {

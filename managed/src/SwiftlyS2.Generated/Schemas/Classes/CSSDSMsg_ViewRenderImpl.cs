@@ -17,7 +17,7 @@ internal partial class CSSDSMsg_ViewRenderImpl : SchemaClass, CSSDSMsg_ViewRende
 {
     public CSSDSMsg_ViewRenderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewIdOffset = new(0x2CD48EEEE976CB25);
+    internal static readonly LazySchema _ViewIdOffset = new(0x2CD48EEEE976CB25);
     private SceneViewId_tImpl? _ViewIdInstance;
 
     public SceneViewId_t ViewId
@@ -29,7 +29,7 @@ internal partial class CSSDSMsg_ViewRenderImpl : SchemaClass, CSSDSMsg_ViewRende
             return instance;
         }
     }
-    private static readonly LazySchema _ViewNameOffset = new(0x2CD48EEEBA5BBDBB);
+    internal static readonly LazySchema _ViewNameOffset = new(0x2CD48EEEBA5BBDBB);
 
     public string ViewName
     {

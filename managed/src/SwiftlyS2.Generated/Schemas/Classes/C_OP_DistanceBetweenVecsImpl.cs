@@ -17,7 +17,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
 {
     public C_OP_DistanceBetweenVecsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xA94A9A29E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xA94A9A29E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _Point1Offset = new(0xA94A9A2904AD2BC0);
+    internal static readonly LazySchema _Point1Offset = new(0xA94A9A2904AD2BC0);
     private CPerParticleVecInputImpl? _Point1Instance;
 
     public CPerParticleVecInput Point1
@@ -41,7 +41,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _Point2Offset = new(0xA94A9A2907AD3079);
+    internal static readonly LazySchema _Point2Offset = new(0xA94A9A2907AD3079);
     private CPerParticleVecInputImpl? _Point2Instance;
 
     public CPerParticleVecInput Point2
@@ -53,7 +53,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xA94A9A29E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0xA94A9A29E88A0D0F);
     private CPerParticleFloatInputImpl? _InputMinInstance;
 
     public CPerParticleFloatInput InputMin
@@ -65,7 +65,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xA94A9A29D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0xA94A9A29D6766901);
     private CPerParticleFloatInputImpl? _InputMaxInstance;
 
     public CPerParticleFloatInput InputMax
@@ -77,7 +77,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xA94A9A295F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xA94A9A295F8D7716);
     private CPerParticleFloatInputImpl? _OutputMinInstance;
 
     public CPerParticleFloatInput OutputMin
@@ -89,7 +89,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xA94A9A2951A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xA94A9A2951A0E8C4);
     private CPerParticleFloatInputImpl? _OutputMaxInstance;
 
     public CPerParticleFloatInput OutputMax
@@ -101,7 +101,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0xA94A9A29FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0xA94A9A29FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_DistanceBetweenVecsImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _DeltaTimeOffset = new(0xA94A9A29464DB858);
+    internal static readonly LazySchema _DeltaTimeOffset = new(0xA94A9A29464DB858);
 
     public ref bool DeltaTime
     {

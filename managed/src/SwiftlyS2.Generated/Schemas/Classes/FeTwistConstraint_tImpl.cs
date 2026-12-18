@@ -17,7 +17,7 @@ internal partial class FeTwistConstraint_tImpl : SchemaClass, FeTwistConstraint_
 {
     public FeTwistConstraint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOrientOffset = new(0x4BD7707B59026ED8);
+    internal static readonly LazySchema _NodeOrientOffset = new(0x4BD7707B59026ED8);
 
     public ref ushort NodeOrient
     {
@@ -26,7 +26,7 @@ internal partial class FeTwistConstraint_tImpl : SchemaClass, FeTwistConstraint_
             return ref _Handle.AsRef<ushort>(_NodeOrientOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeEndOffset = new(0x4BD7707B8A00317E);
+    internal static readonly LazySchema _NodeEndOffset = new(0x4BD7707B8A00317E);
 
     public ref ushort NodeEnd
     {
@@ -35,7 +35,7 @@ internal partial class FeTwistConstraint_tImpl : SchemaClass, FeTwistConstraint_
             return ref _Handle.AsRef<ushort>(_NodeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _TwistRelaxOffset = new(0x4BD7707B9E4510FC);
+    internal static readonly LazySchema _TwistRelaxOffset = new(0x4BD7707B9E4510FC);
 
     public ref float TwistRelax
     {
@@ -44,7 +44,7 @@ internal partial class FeTwistConstraint_tImpl : SchemaClass, FeTwistConstraint_
             return ref _Handle.AsRef<float>(_TwistRelaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SwingRelaxOffset = new(0x4BD7707BE4722697);
+    internal static readonly LazySchema _SwingRelaxOffset = new(0x4BD7707BE4722697);
 
     public ref float SwingRelax
     {

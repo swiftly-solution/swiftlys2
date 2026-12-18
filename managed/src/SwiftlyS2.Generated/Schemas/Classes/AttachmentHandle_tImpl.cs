@@ -17,7 +17,7 @@ internal partial class AttachmentHandle_tImpl : SchemaClass, AttachmentHandle_t
 {
     public AttachmentHandle_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x7F31E925DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x7F31E925DCB0894A);
 
     public ref byte Value
     {

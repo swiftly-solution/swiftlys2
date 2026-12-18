@@ -17,7 +17,7 @@ internal partial class CFloatAnimValueImpl : SchemaClass, CFloatAnimValue
 {
     public CFloatAnimValueImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConstValueOffset = new(0xEBD7567A15B55ED3);
+    internal static readonly LazySchema _ConstValueOffset = new(0xEBD7567A15B55ED3);
 
     public ref float ConstValue
     {
@@ -26,7 +26,7 @@ internal partial class CFloatAnimValueImpl : SchemaClass, CFloatAnimValue
             return ref _Handle.AsRef<float>(_ConstValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xEBD7567AE87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xEBD7567AE87A9639);
 
     public string ParamName
     {
@@ -39,7 +39,7 @@ internal partial class CFloatAnimValueImpl : SchemaClass, CFloatAnimValue
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamIDOffset = new(0xEBD7567AD605831F);
+    internal static readonly LazySchema _ParamIDOffset = new(0xEBD7567AD605831F);
     private AnimParamIDImpl? _ParamIDInstance;
 
     public AnimParamID ParamID
@@ -51,7 +51,7 @@ internal partial class CFloatAnimValueImpl : SchemaClass, CFloatAnimValue
             return instance;
         }
     }
-    private static readonly LazySchema _SourceOffset = new(0xEBD7567A11F0FA65);
+    internal static readonly LazySchema _SourceOffset = new(0xEBD7567A11F0FA65);
 
     public ref EAnimValueSource Source
     {

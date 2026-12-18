@@ -17,7 +17,7 @@ internal partial class RnSphereDesc_tImpl : RnShapeDesc_tImpl, RnSphereDesc_t
 {
     public RnSphereDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SphereOffset = new(0x6187F5E1E7A3D98);
+    internal static readonly LazySchema _SphereOffset = new(0x6187F5E1E7A3D98);
 
     public ref RnSphere_t Sphere
     {

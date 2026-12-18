@@ -17,7 +17,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
 {
     public VMixVocoderDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BandCountOffset = new(0xFBAB3A2972E16EF9);
+    internal static readonly LazySchema _BandCountOffset = new(0xFBAB3A2972E16EF9);
 
     public ref int BandCount
     {
@@ -26,7 +26,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<int>(_BandCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BandwidthOffset = new(0xFBAB3A29BB43932C);
+    internal static readonly LazySchema _BandwidthOffset = new(0xFBAB3A29BB43932C);
 
     public ref float Bandwidth
     {
@@ -35,7 +35,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_BandwidthOffset.Value);
         }
     }
-    private static readonly LazySchema _FldBModGainOffset = new(0xFBAB3A291EEAC180);
+    internal static readonly LazySchema _FldBModGainOffset = new(0xFBAB3A291EEAC180);
 
     public ref float FldBModGain
     {
@@ -44,7 +44,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_FldBModGainOffset.Value);
         }
     }
-    private static readonly LazySchema _FreqRangeStartOffset = new(0xFBAB3A29B4752A4E);
+    internal static readonly LazySchema _FreqRangeStartOffset = new(0xFBAB3A29B4752A4E);
 
     public ref float FreqRangeStart
     {
@@ -53,7 +53,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_FreqRangeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FreqRangeEndOffset = new(0xFBAB3A29884ECF5B);
+    internal static readonly LazySchema _FreqRangeEndOffset = new(0xFBAB3A29884ECF5B);
 
     public ref float FreqRangeEnd
     {
@@ -62,7 +62,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_FreqRangeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _FldBUnvoicedGainOffset = new(0xFBAB3A29B45A3DEF);
+    internal static readonly LazySchema _FldBUnvoicedGainOffset = new(0xFBAB3A29B45A3DEF);
 
     public ref float FldBUnvoicedGain
     {
@@ -71,7 +71,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_FldBUnvoicedGainOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackTimeMSOffset = new(0xFBAB3A29D4A28216);
+    internal static readonly LazySchema _AttackTimeMSOffset = new(0xFBAB3A29D4A28216);
 
     public ref float AttackTimeMS
     {
@@ -80,7 +80,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_AttackTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeMSOffset = new(0xFBAB3A29EBB62791);
+    internal static readonly LazySchema _ReleaseTimeMSOffset = new(0xFBAB3A29EBB62791);
 
     public ref float ReleaseTimeMS
     {
@@ -89,7 +89,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<float>(_ReleaseTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugBandOffset = new(0xFBAB3A296E77C31B);
+    internal static readonly LazySchema _DebugBandOffset = new(0xFBAB3A296E77C31B);
 
     public ref int DebugBand
     {
@@ -98,7 +98,7 @@ internal partial class VMixVocoderDesc_tImpl : SchemaClass, VMixVocoderDesc_t
             return ref _Handle.AsRef<int>(_DebugBandOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakModeOffset = new(0xFBAB3A2987DF35F9);
+    internal static readonly LazySchema _PeakModeOffset = new(0xFBAB3A2987DF35F9);
 
     public ref bool PeakMode
     {

@@ -17,7 +17,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
 {
     public CFuncMoveLinearImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AuthoredPositionOffset = new(0xDC0EE8941BF65B84);
+    internal static readonly LazySchema _AuthoredPositionOffset = new(0xDC0EE8941BF65B84);
 
     public ref MoveLinearAuthoredPos_t AuthoredPosition
     {
@@ -26,7 +26,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<MoveLinearAuthoredPos_t>(_AuthoredPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveEntitySpaceOffset = new(0xDC0EE894325319F9);
+    internal static readonly LazySchema _MoveEntitySpaceOffset = new(0xDC0EE894325319F9);
 
     public ref QAngle MoveEntitySpace
     {
@@ -35,7 +35,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<QAngle>(_MoveEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveDirParentSpaceOffset = new(0xDC0EE894EC2120EF);
+    internal static readonly LazySchema _MoveDirParentSpaceOffset = new(0xDC0EE894EC2120EF);
 
     public ref Vector MoveDirParentSpace
     {
@@ -44,7 +44,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<Vector>(_MoveDirParentSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundStartOffset = new(0xDC0EE894E2756078);
+    internal static readonly LazySchema _SoundStartOffset = new(0xDC0EE894E2756078);
 
     public ref CGameSoundEventName SoundStart
     {
@@ -53,7 +53,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundStartOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundStopOffset = new(0xDC0EE894E9EADD9C);
+    internal static readonly LazySchema _SoundStopOffset = new(0xDC0EE894E9EADD9C);
 
     public ref CGameSoundEventName SoundStop
     {
@@ -62,7 +62,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundStopOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentSoundOffset = new(0xDC0EE894C4F1FE51);
+    internal static readonly LazySchema _CurrentSoundOffset = new(0xDC0EE894C4F1FE51);
 
     public string CurrentSound
     {
@@ -75,7 +75,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             Schema.SetString(_Handle, _CurrentSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlockDamageOffset = new(0xDC0EE894A5348091);
+    internal static readonly LazySchema _BlockDamageOffset = new(0xDC0EE894A5348091);
 
     public ref float BlockDamage
     {
@@ -84,7 +84,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<float>(_BlockDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPositionOffset = new(0xDC0EE894E34367EA);
+    internal static readonly LazySchema _StartPositionOffset = new(0xDC0EE894E34367EA);
 
     public ref float StartPosition
     {
@@ -93,7 +93,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<float>(_StartPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyOpenOffset = new(0xDC0EE89421733AE4);
+    internal static readonly LazySchema _OnFullyOpenOffset = new(0xDC0EE89421733AE4);
 
     public ref CEntityIOOutput OnFullyOpen
     {
@@ -102,7 +102,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyClosedOffset = new(0xDC0EE89475470294);
+    internal static readonly LazySchema _OnFullyClosedOffset = new(0xDC0EE89475470294);
 
     public ref CEntityIOOutput OnFullyClosed
     {
@@ -111,7 +111,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyClosedOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xDC0EE894C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xDC0EE894C631B7EA);
 
     public ref float Speed
     {
@@ -120,7 +120,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateMovableNavMeshOffset = new(0xDC0EE89485442AAF);
+    internal static readonly LazySchema _CreateMovableNavMeshOffset = new(0xDC0EE89485442AAF);
 
     public ref bool CreateMovableNavMesh
     {
@@ -129,7 +129,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<bool>(_CreateMovableNavMeshOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowMovableNavMeshDockingOnEntireEntityOffset = new(0xDC0EE8940CC0563A);
+    internal static readonly LazySchema _AllowMovableNavMeshDockingOnEntireEntityOffset = new(0xDC0EE8940CC0563A);
 
     public ref bool AllowMovableNavMeshDockingOnEntireEntity
     {
@@ -138,7 +138,7 @@ internal partial class CFuncMoveLinearImpl : CBaseToggleImpl, CFuncMoveLinear
             return ref _Handle.AsRef<bool>(_AllowMovableNavMeshDockingOnEntireEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _CreateNavObstacleOffset = new(0xDC0EE8941849970B);
+    internal static readonly LazySchema _CreateNavObstacleOffset = new(0xDC0EE8941849970B);
 
     public ref bool CreateNavObstacle
     {

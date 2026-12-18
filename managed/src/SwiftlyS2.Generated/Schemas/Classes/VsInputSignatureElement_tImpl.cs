@@ -17,7 +17,7 @@ internal partial class VsInputSignatureElement_tImpl : SchemaClass, VsInputSigna
 {
     public VsInputSignatureElement_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xFD3BBE5B5B47C92C);
+    internal static readonly LazySchema _NameOffset = new(0xFD3BBE5B5B47C92C);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class VsInputSignatureElement_tImpl : SchemaClass, VsInputSigna
             Schema.SetFixedString(_Handle, _NameOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _SemanticOffset = new(0xFD3BBE5B14684E6F);
+    internal static readonly LazySchema _SemanticOffset = new(0xFD3BBE5B14684E6F);
 
     public string Semantic
     {
@@ -43,7 +43,7 @@ internal partial class VsInputSignatureElement_tImpl : SchemaClass, VsInputSigna
             Schema.SetFixedString(_Handle, _SemanticOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _D3DSemanticNameOffset = new(0xFD3BBE5B66524995);
+    internal static readonly LazySchema _D3DSemanticNameOffset = new(0xFD3BBE5B66524995);
 
     public string D3DSemanticName
     {
@@ -56,7 +56,7 @@ internal partial class VsInputSignatureElement_tImpl : SchemaClass, VsInputSigna
             Schema.SetFixedString(_Handle, _D3DSemanticNameOffset.Value, value, 64);
         }
     }
-    private static readonly LazySchema _D3DSemanticIndexOffset = new(0xFD3BBE5B67F2BA80);
+    internal static readonly LazySchema _D3DSemanticIndexOffset = new(0xFD3BBE5B67F2BA80);
 
     public ref int D3DSemanticIndex
     {

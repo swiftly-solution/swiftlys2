@@ -17,7 +17,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
 {
     public C_OP_OscillateVectorSimpleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RateOffset = new(0xB4CA468EC3280E7);
+    internal static readonly LazySchema _RateOffset = new(0xB4CA468EC3280E7);
 
     public ref Vector Rate
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<Vector>(_RateOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xB4CA468BCCAA981);
+    internal static readonly LazySchema _FrequencyOffset = new(0xB4CA468BCCAA981);
 
     public ref Vector Frequency
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<Vector>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xB4CA468C257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xB4CA468C257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
@@ -47,7 +47,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
             return instance;
         }
     }
-    private static readonly LazySchema _OscMultOffset = new(0xB4CA46816278E94);
+    internal static readonly LazySchema _OscMultOffset = new(0xB4CA46816278E94);
 
     public ref float OscMult
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_OscMultOffset.Value);
         }
     }
-    private static readonly LazySchema _OscAddOffset = new(0xB4CA4687B38A63D);
+    internal static readonly LazySchema _OscAddOffset = new(0xB4CA4687B38A63D);
 
     public ref float OscAdd
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_OscillateVectorSimpleImpl : CParticleFunctionOperato
             return ref _Handle.AsRef<float>(_OscAddOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xB4CA46817412B2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xB4CA46817412B2A);
 
     public ref bool Offset
     {

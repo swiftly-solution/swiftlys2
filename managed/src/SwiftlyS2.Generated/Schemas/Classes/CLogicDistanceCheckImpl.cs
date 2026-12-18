@@ -17,7 +17,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
 {
     public CLogicDistanceCheckImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityAOffset = new(0x523E7E6D07823CB9);
+    internal static readonly LazySchema _EntityAOffset = new(0x523E7E6D07823CB9);
 
     public string EntityA
     {
@@ -30,7 +30,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             Schema.SetString(_Handle, _EntityAOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityBOffset = new(0x523E7E6D04823800);
+    internal static readonly LazySchema _EntityBOffset = new(0x523E7E6D04823800);
 
     public string EntityB
     {
@@ -43,7 +43,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             Schema.SetString(_Handle, _EntityBOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Zone1DistanceOffset = new(0x523E7E6DFF385A8F);
+    internal static readonly LazySchema _Zone1DistanceOffset = new(0x523E7E6DFF385A8F);
 
     public ref float Zone1Distance
     {
@@ -52,7 +52,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             return ref _Handle.AsRef<float>(_Zone1DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _Zone2DistanceOffset = new(0x523E7E6DE1734A1A);
+    internal static readonly LazySchema _Zone2DistanceOffset = new(0x523E7E6DE1734A1A);
 
     public ref float Zone2Distance
     {
@@ -61,7 +61,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             return ref _Handle.AsRef<float>(_Zone2DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _InZone1Offset = new(0x523E7E6D25378DB3);
+    internal static readonly LazySchema _InZone1Offset = new(0x523E7E6D25378DB3);
 
     public ref CEntityIOOutput InZone1
     {
@@ -70,7 +70,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             return ref _Handle.AsRef<CEntityIOOutput>(_InZone1Offset.Value);
         }
     }
-    private static readonly LazySchema _InZone2Offset = new(0x523E7E6D26378F46);
+    internal static readonly LazySchema _InZone2Offset = new(0x523E7E6D26378F46);
 
     public ref CEntityIOOutput InZone2
     {
@@ -79,7 +79,7 @@ internal partial class CLogicDistanceCheckImpl : CLogicalEntityImpl, CLogicDista
             return ref _Handle.AsRef<CEntityIOOutput>(_InZone2Offset.Value);
         }
     }
-    private static readonly LazySchema _InZone3Offset = new(0x523E7E6D273790D9);
+    internal static readonly LazySchema _InZone3Offset = new(0x523E7E6D273790D9);
 
     public ref CEntityIOOutput InZone3
     {

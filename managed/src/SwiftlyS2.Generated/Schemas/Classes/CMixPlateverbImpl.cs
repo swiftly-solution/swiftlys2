@@ -17,7 +17,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
 {
     public CMixPlateverbImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PrefilterOffset = new(0xFCC7DD5DFAF1E06A);
+    internal static readonly LazySchema _PrefilterOffset = new(0xFCC7DD5DFAF1E06A);
 
     public ref float Prefilter
     {
@@ -26,7 +26,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_PrefilterOffset.Value);
         }
     }
-    private static readonly LazySchema _InputDiffusion1Offset = new(0xFCC7DD5D39884B67);
+    internal static readonly LazySchema _InputDiffusion1Offset = new(0xFCC7DD5D39884B67);
 
     public ref float InputDiffusion1
     {
@@ -35,7 +35,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_InputDiffusion1Offset.Value);
         }
     }
-    private static readonly LazySchema _InputDiffusion2Offset = new(0xFCC7DD5D3A884CFA);
+    internal static readonly LazySchema _InputDiffusion2Offset = new(0xFCC7DD5D3A884CFA);
 
     public ref float InputDiffusion2
     {
@@ -44,7 +44,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_InputDiffusion2Offset.Value);
         }
     }
-    private static readonly LazySchema _DecayOffset = new(0xFCC7DD5DE24ABC67);
+    internal static readonly LazySchema _DecayOffset = new(0xFCC7DD5DE24ABC67);
 
     public ref float Decay
     {
@@ -53,7 +53,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_DecayOffset.Value);
         }
     }
-    private static readonly LazySchema _DampOffset = new(0xFCC7DD5D51CA5395);
+    internal static readonly LazySchema _DampOffset = new(0xFCC7DD5D51CA5395);
 
     public ref float Damp
     {
@@ -62,7 +62,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_DampOffset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackDiffusion1Offset = new(0xFCC7DD5DA53A60E2);
+    internal static readonly LazySchema _FeedbackDiffusion1Offset = new(0xFCC7DD5DA53A60E2);
 
     public ref float FeedbackDiffusion1
     {
@@ -71,7 +71,7 @@ internal partial class CMixPlateverbImpl : CMixPropertyBaseImpl, CMixPlateverb
             return ref _Handle.AsRef<float>(_FeedbackDiffusion1Offset.Value);
         }
     }
-    private static readonly LazySchema _FeedbackDiffusion2Offset = new(0xFCC7DD5DA43A5F4F);
+    internal static readonly LazySchema _FeedbackDiffusion2Offset = new(0xFCC7DD5DA43A5F4F);
 
     public ref float FeedbackDiffusion2
     {

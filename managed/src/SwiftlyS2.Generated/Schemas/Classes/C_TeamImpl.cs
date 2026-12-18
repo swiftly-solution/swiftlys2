@@ -17,7 +17,7 @@ internal partial class C_TeamImpl : C_BaseEntityImpl, C_Team
 {
     public C_TeamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerControllersOffset = new(0x9EF17D268933E302);
+    internal static readonly LazySchema _PlayerControllersOffset = new(0x9EF17D268933E302);
     private SchemaUntypedField? _PlayerControllersInstance;
 
     public SchemaUntypedField PlayerControllers
@@ -29,7 +29,7 @@ internal partial class C_TeamImpl : C_BaseEntityImpl, C_Team
             return instance;
         }
     }
-    private static readonly LazySchema _PlayersOffset = new(0x9EF17D2607285116);
+    internal static readonly LazySchema _PlayersOffset = new(0x9EF17D2607285116);
     private SchemaUntypedField? _PlayersInstance;
 
     public SchemaUntypedField Players
@@ -41,7 +41,7 @@ internal partial class C_TeamImpl : C_BaseEntityImpl, C_Team
             return instance;
         }
     }
-    private static readonly LazySchema _ScoreOffset = new(0x9EF17D2639E7DEAE);
+    internal static readonly LazySchema _ScoreOffset = new(0x9EF17D2639E7DEAE);
 
     public ref int Score
     {
@@ -50,7 +50,7 @@ internal partial class C_TeamImpl : C_BaseEntityImpl, C_Team
             return ref _Handle.AsRef<int>(_ScoreOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamnameOffset = new(0x9EF17D26AA34880A);
+    internal static readonly LazySchema _TeamnameOffset = new(0x9EF17D26AA34880A);
 
     public string Teamname
     {

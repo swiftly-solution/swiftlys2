@@ -17,7 +17,7 @@ internal partial class CColorLookupColorCorrectionLayerImpl : CColorCorrectionLa
 {
     public CColorLookupColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FileNameOffset = new(0xC72ADB43C8D68508);
+    internal static readonly LazySchema _FileNameOffset = new(0xC72ADB43C8D68508);
 
     public string FileName
     {
@@ -30,7 +30,7 @@ internal partial class CColorLookupColorCorrectionLayerImpl : CColorCorrectionLa
             Schema.SetCUtlString(_Handle, _FileNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LutOffset = new(0xC72ADB433EB3048A);
+    internal static readonly LazySchema _LutOffset = new(0xC72ADB433EB3048A);
 
     public ref CUtlVector<float> Lut
     {
@@ -39,7 +39,7 @@ internal partial class CColorLookupColorCorrectionLayerImpl : CColorCorrectionLa
             return ref _Handle.AsRef<CUtlVector<float>>(_LutOffset.Value);
         }
     }
-    private static readonly LazySchema _DimOffset = new(0xC72ADB43F904CF6D);
+    internal static readonly LazySchema _DimOffset = new(0xC72ADB43F904CF6D);
 
     public ref int Dim
     {

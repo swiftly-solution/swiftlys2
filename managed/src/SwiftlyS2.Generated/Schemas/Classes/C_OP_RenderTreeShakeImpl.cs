@@ -17,7 +17,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
 {
     public C_OP_RenderTreeShakeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PeakStrengthOffset = new(0x8EB4A28DA6BB3CD1);
+    internal static readonly LazySchema _PeakStrengthOffset = new(0x8EB4A28DA6BB3CD1);
 
     public ref float PeakStrength
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_PeakStrengthOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakStrengthFieldOverrideOffset = new(0x8EB4A28D78E18331);
+    internal static readonly LazySchema _PeakStrengthFieldOverrideOffset = new(0x8EB4A28D78E18331);
     private ParticleAttributeIndex_tImpl? _PeakStrengthFieldOverrideInstance;
 
     public ParticleAttributeIndex_t PeakStrengthFieldOverride
@@ -38,7 +38,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x8EB4A28D5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x8EB4A28D5ACFC08D);
 
     public ref float Radius
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusFieldOverrideOffset = new(0x8EB4A28D53B0BAA1);
+    internal static readonly LazySchema _RadiusFieldOverrideOffset = new(0x8EB4A28D53B0BAA1);
     private ParticleAttributeIndex_tImpl? _RadiusFieldOverrideInstance;
 
     public ParticleAttributeIndex_t RadiusFieldOverride
@@ -59,7 +59,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ShakeDurationOffset = new(0x8EB4A28D941D986F);
+    internal static readonly LazySchema _ShakeDurationOffset = new(0x8EB4A28D941D986F);
 
     public ref float ShakeDuration
     {
@@ -68,7 +68,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_ShakeDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionTimeOffset = new(0x8EB4A28D8D4BFC39);
+    internal static readonly LazySchema _TransitionTimeOffset = new(0x8EB4A28D8D4BFC39);
 
     public ref float TransitionTime
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TwistAmountOffset = new(0x8EB4A28DB299B9CA);
+    internal static readonly LazySchema _TwistAmountOffset = new(0x8EB4A28DB299B9CA);
 
     public ref float TwistAmount
     {
@@ -86,7 +86,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_TwistAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _RadialAmountOffset = new(0x8EB4A28DA8611998);
+    internal static readonly LazySchema _RadialAmountOffset = new(0x8EB4A28DA8611998);
 
     public ref float RadialAmount
     {
@@ -95,7 +95,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_RadialAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointOrientationAmountOffset = new(0x8EB4A28D3D28AFF4);
+    internal static readonly LazySchema _ControlPointOrientationAmountOffset = new(0x8EB4A28D3D28AFF4);
 
     public ref float ControlPointOrientationAmount
     {
@@ -104,7 +104,7 @@ internal partial class C_OP_RenderTreeShakeImpl : CParticleFunctionRendererImpl,
             return ref _Handle.AsRef<float>(_ControlPointOrientationAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointForLinearDirectionOffset = new(0x8EB4A28D80958783);
+    internal static readonly LazySchema _ControlPointForLinearDirectionOffset = new(0x8EB4A28D80958783);
 
     public ref int ControlPointForLinearDirection
     {

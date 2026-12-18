@@ -17,7 +17,7 @@ internal partial class CCreditsImpl : CPointEntityImpl, CCredits
 {
     public CCreditsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnCreditsDoneOffset = new(0xF1224C0488A2DA7A);
+    internal static readonly LazySchema _OnCreditsDoneOffset = new(0xF1224C0488A2DA7A);
 
     public ref CEntityIOOutput OnCreditsDone
     {
@@ -26,7 +26,7 @@ internal partial class CCreditsImpl : CPointEntityImpl, CCredits
             return ref _Handle.AsRef<CEntityIOOutput>(_OnCreditsDoneOffset.Value);
         }
     }
-    private static readonly LazySchema _RolledOutroCreditsOffset = new(0xF1224C048E1511D4);
+    internal static readonly LazySchema _RolledOutroCreditsOffset = new(0xF1224C048E1511D4);
 
     public ref bool RolledOutroCredits
     {
@@ -35,7 +35,7 @@ internal partial class CCreditsImpl : CPointEntityImpl, CCredits
             return ref _Handle.AsRef<bool>(_RolledOutroCreditsOffset.Value);
         }
     }
-    private static readonly LazySchema _LogoLengthOffset = new(0xF1224C04D283492C);
+    internal static readonly LazySchema _LogoLengthOffset = new(0xF1224C04D283492C);
 
     public ref float LogoLength
     {

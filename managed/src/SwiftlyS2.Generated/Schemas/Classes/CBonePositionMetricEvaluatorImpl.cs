@@ -17,7 +17,7 @@ internal partial class CBonePositionMetricEvaluatorImpl : CMotionMetricEvaluator
 {
     public CBonePositionMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexOffset = new(0xB36923389F407B79);
+    internal static readonly LazySchema _BoneIndexOffset = new(0xB36923389F407B79);
 
     public ref int BoneIndex
     {

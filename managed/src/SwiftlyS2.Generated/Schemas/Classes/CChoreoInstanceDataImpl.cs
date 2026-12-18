@@ -17,14 +17,14 @@ internal partial class CChoreoInstanceDataImpl : SchemaClass, CChoreoInstanceDat
 {
     public CChoreoInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AnimOverlayOffset = new(0xD3B066AB24E8AAA0);
+    internal static readonly LazySchema _AnimOverlayOffset = new(0xD3B066AB24E8AAA0);
     private SchemaClassFixedArray<CAnimationLayer>? _AnimOverlayInstance;
 
     public ISchemaClassFixedArray<CAnimationLayer> AnimOverlay
     {
         get
         {
-            var instance = _AnimOverlayInstance ??= new SchemaClassFixedArray<CAnimationLayer>(0, 0xD3B066AB24E8AAA0, 12, 76, 4);
+            var instance = _AnimOverlayInstance ??= new SchemaClassFixedArray<CAnimationLayer>(0, 12, 76, 4);
             instance.DangerousSetHandle(_Handle + _AnimOverlayOffset.Value);
             return instance;
         }

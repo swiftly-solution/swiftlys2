@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatSwitchNodeImpl : CNmGraphDocFlowNodeImpl,
 {
     public CNmGraphDocFloatSwitchNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FalseValueOffset = new(0xAA6AADFD5C87DE2F);
+    internal static readonly LazySchema _FalseValueOffset = new(0xAA6AADFD5C87DE2F);
 
     public ref float FalseValue
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatSwitchNodeImpl : CNmGraphDocFlowNodeImpl,
             return ref _Handle.AsRef<float>(_FalseValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueOffset = new(0xAA6AADFD28CBA8A0);
+    internal static readonly LazySchema _TrueValueOffset = new(0xAA6AADFD28CBA8A0);
 
     public ref float TrueValue
     {

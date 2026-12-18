@@ -17,7 +17,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
 {
     public C_INIT_InitSkinnedPositionFromCPSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SnapshotControlPointNumberOffset = new(0xD1B6E41429D3EEDD);
+    internal static readonly LazySchema _SnapshotControlPointNumberOffset = new(0xD1B6E41429D3EEDD);
 
     public ref int SnapshotControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<int>(_SnapshotControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xD1B6E4143F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xD1B6E4143F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomOffset = new(0xD1B6E414D13B9DC2);
+    internal static readonly LazySchema _RandomOffset = new(0xD1B6E414D13B9DC2);
 
     public ref bool Random
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_RandomOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0xD1B6E4146388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0xD1B6E4146388F067);
 
     public ref int RandomSeed
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _RigidOffset = new(0xD1B6E414F9ED9C8C);
+    internal static readonly LazySchema _RigidOffset = new(0xD1B6E414F9ED9C8C);
 
     public ref bool Rigid
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_RigidOffset.Value);
         }
     }
-    private static readonly LazySchema _SetNormalOffset = new(0xD1B6E414542722AC);
+    internal static readonly LazySchema _SetNormalOffset = new(0xD1B6E414542722AC);
 
     public ref bool SetNormal
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_SetNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreDtOffset = new(0xD1B6E414330C0603);
+    internal static readonly LazySchema _IgnoreDtOffset = new(0xD1B6E414330C0603);
 
     public ref bool IgnoreDt
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_IgnoreDtOffset.Value);
         }
     }
-    private static readonly LazySchema _MinNormalVelocityOffset = new(0xD1B6E414C1D5AB05);
+    internal static readonly LazySchema _MinNormalVelocityOffset = new(0xD1B6E414C1D5AB05);
 
     public ref float MinNormalVelocity
     {
@@ -89,7 +89,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<float>(_MinNormalVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxNormalVelocityOffset = new(0xD1B6E4147D5C16C3);
+    internal static readonly LazySchema _MaxNormalVelocityOffset = new(0xD1B6E4147D5C16C3);
 
     public ref float MaxNormalVelocity
     {
@@ -98,7 +98,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<float>(_MaxNormalVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexTypeOffset = new(0xD1B6E414DEEB271F);
+    internal static readonly LazySchema _IndexTypeOffset = new(0xD1B6E414DEEB271F);
 
     public ref SnapshotIndexType_t IndexType
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<SnapshotIndexType_t>(_IndexTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ReadIndexOffset = new(0xD1B6E4147E9602C9);
+    internal static readonly LazySchema _ReadIndexOffset = new(0xD1B6E4147E9602C9);
     private CPerParticleFloatInputImpl? _ReadIndexInstance;
 
     public CPerParticleFloatInput ReadIndex
@@ -119,7 +119,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return instance;
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0xD1B6E414B3721674);
+    internal static readonly LazySchema _IncrementOffset = new(0xD1B6E414B3721674);
 
     public ref float Increment
     {
@@ -128,7 +128,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<float>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _FullLoopIncrementOffset = new(0xD1B6E414278D3497);
+    internal static readonly LazySchema _FullLoopIncrementOffset = new(0xD1B6E414278D3497);
 
     public ref int FullLoopIncrement
     {
@@ -137,7 +137,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<int>(_FullLoopIncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapShotStartPointOffset = new(0xD1B6E414A7DF116B);
+    internal static readonly LazySchema _SnapShotStartPointOffset = new(0xD1B6E414A7DF116B);
 
     public ref int SnapShotStartPoint
     {
@@ -146,7 +146,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<int>(_SnapShotStartPointOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneVelocityOffset = new(0xD1B6E414B06BD382);
+    internal static readonly LazySchema _BoneVelocityOffset = new(0xD1B6E414B06BD382);
 
     public ref float BoneVelocity
     {
@@ -155,7 +155,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<float>(_BoneVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneVelocityMaxOffset = new(0xD1B6E41434585F64);
+    internal static readonly LazySchema _BoneVelocityMaxOffset = new(0xD1B6E41434585F64);
 
     public ref float BoneVelocityMax
     {
@@ -164,7 +164,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<float>(_BoneVelocityMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _CopyColorOffset = new(0xD1B6E41429F0EAEB);
+    internal static readonly LazySchema _CopyColorOffset = new(0xD1B6E41429F0EAEB);
 
     public ref bool CopyColor
     {
@@ -173,7 +173,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_CopyColorOffset.Value);
         }
     }
-    private static readonly LazySchema _CopyAlphaOffset = new(0xD1B6E41443B2B278);
+    internal static readonly LazySchema _CopyAlphaOffset = new(0xD1B6E41443B2B278);
 
     public ref bool CopyAlpha
     {
@@ -182,7 +182,7 @@ internal partial class C_INIT_InitSkinnedPositionFromCPSnapshotImpl : CParticleF
             return ref _Handle.AsRef<bool>(_CopyAlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _SetRadiusOffset = new(0xD1B6E414918808D1);
+    internal static readonly LazySchema _SetRadiusOffset = new(0xD1B6E414918808D1);
 
     public ref bool SetRadius
     {

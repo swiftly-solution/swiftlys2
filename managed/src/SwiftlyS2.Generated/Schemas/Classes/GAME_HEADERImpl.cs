@@ -17,7 +17,7 @@ internal partial class GAME_HEADERImpl : SchemaClass, GAME_HEADER
 {
     public GAME_HEADERImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CommentOffset = new(0xA43EA28D88A0B4DF);
+    internal static readonly LazySchema _CommentOffset = new(0xA43EA28D88A0B4DF);
 
     public string Comment
     {
@@ -30,7 +30,7 @@ internal partial class GAME_HEADERImpl : SchemaClass, GAME_HEADER
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SpawnGroupCountOffset = new(0xA43EA28D0187B706);
+    internal static readonly LazySchema _SpawnGroupCountOffset = new(0xA43EA28D0187B706);
 
     public ref int SpawnGroupCount
     {
@@ -39,7 +39,7 @@ internal partial class GAME_HEADERImpl : SchemaClass, GAME_HEADER
             return ref _Handle.AsRef<int>(_SpawnGroupCountOffset.Value);
         }
     }
-    private static readonly LazySchema _LandmarkOffset = new(0xA43EA28D6B06E99E);
+    internal static readonly LazySchema _LandmarkOffset = new(0xA43EA28D6B06E99E);
 
     public string Landmark
     {
@@ -52,7 +52,7 @@ internal partial class GAME_HEADERImpl : SchemaClass, GAME_HEADER
             Schema.SetCUtlString(_Handle, _LandmarkOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RequiredAddonsOffset = new(0xA43EA28D4178A27C);
+    internal static readonly LazySchema _RequiredAddonsOffset = new(0xA43EA28D4178A27C);
 
     public string RequiredAddons
     {

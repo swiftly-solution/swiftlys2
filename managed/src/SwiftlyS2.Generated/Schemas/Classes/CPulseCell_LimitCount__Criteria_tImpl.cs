@@ -17,7 +17,7 @@ internal partial class CPulseCell_LimitCount__Criteria_tImpl : SchemaClass, CPul
 {
     public CPulseCell_LimitCount__Criteria_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LimitCountPassesOffset = new(0x3B47B1B460A35826);
+    internal static readonly LazySchema _LimitCountPassesOffset = new(0x3B47B1B460A35826);
 
     public ref bool LimitCountPasses
     {

@@ -17,7 +17,7 @@ internal partial class CSubtractUpdateNodeImpl : CBinaryUpdateNodeImpl, CSubtrac
 {
     public CSubtractUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootMotionTimingOffset = new(0x108B5B3FBB17F13D);
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x108B5B3FBB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
@@ -26,7 +26,7 @@ internal partial class CSubtractUpdateNodeImpl : CBinaryUpdateNodeImpl, CSubtrac
             return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyToFootMotionOffset = new(0x108B5B3F3D831E94);
+    internal static readonly LazySchema _ApplyToFootMotionOffset = new(0x108B5B3F3D831E94);
 
     public ref bool ApplyToFootMotion
     {
@@ -35,7 +35,7 @@ internal partial class CSubtractUpdateNodeImpl : CBinaryUpdateNodeImpl, CSubtrac
             return ref _Handle.AsRef<bool>(_ApplyToFootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0x108B5B3FFF2DBB45);
+    internal static readonly LazySchema _ApplyChannelsSeparatelyOffset = new(0x108B5B3FFF2DBB45);
 
     public ref bool ApplyChannelsSeparately
     {
@@ -44,7 +44,7 @@ internal partial class CSubtractUpdateNodeImpl : CBinaryUpdateNodeImpl, CSubtrac
             return ref _Handle.AsRef<bool>(_ApplyChannelsSeparatelyOffset.Value);
         }
     }
-    private static readonly LazySchema _UseModelSpaceOffset = new(0x108B5B3F48863521);
+    internal static readonly LazySchema _UseModelSpaceOffset = new(0x108B5B3F48863521);
 
     public ref bool UseModelSpace
     {

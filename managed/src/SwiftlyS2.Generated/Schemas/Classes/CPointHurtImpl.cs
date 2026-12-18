@@ -17,7 +17,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
 {
     public CPointHurtImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DamageOffset = new(0x4FEAE151C56D69C);
+    internal static readonly LazySchema _DamageOffset = new(0x4FEAE151C56D69C);
 
     public ref int Damage
     {
@@ -26,7 +26,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
             return ref _Handle.AsRef<int>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _BitsDamageTypeOffset = new(0x4FEAE15EEAC35FC);
+    internal static readonly LazySchema _BitsDamageTypeOffset = new(0x4FEAE15EEAC35FC);
 
     public ref DamageTypes_t BitsDamageType
     {
@@ -35,7 +35,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
             return ref _Handle.AsRef<DamageTypes_t>(_BitsDamageTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x4FEAE155ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x4FEAE155ACFC08D);
 
     public ref float Radius
     {
@@ -44,7 +44,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0x4FEAE157D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x4FEAE157D68FD6E);
 
     public ref float Delay
     {
@@ -53,7 +53,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _StrTargetOffset = new(0x4FEAE15B8F64879);
+    internal static readonly LazySchema _StrTargetOffset = new(0x4FEAE15B8F64879);
 
     public string StrTarget
     {
@@ -66,7 +66,7 @@ internal partial class CPointHurtImpl : CPointEntityImpl, CPointHurt
             Schema.SetString(_Handle, _StrTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActivatorOffset = new(0x4FEAE159C480B5A);
+    internal static readonly LazySchema _ActivatorOffset = new(0x4FEAE159C480B5A);
 
     public ref CHandle<CBaseEntity> Activator
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_BoneMaskNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WeightListNameOffset = new(0x231D728C4E07306);
+    internal static readonly LazySchema _WeightListNameOffset = new(0x231D728C4E07306);
 
     public string WeightListName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _WeightListNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InputConnection1Offset = new(0x231D728845C748E);
+    internal static readonly LazySchema _InputConnection1Offset = new(0x231D728845C748E);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnection1Instance;
 
     public CAnimGraphDoc_NodeConnection InputConnection1
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _InputConnection2Offset = new(0x231D728835C72FB);
+    internal static readonly LazySchema _InputConnection2Offset = new(0x231D728835C72FB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnection2Instance;
 
     public CAnimGraphDoc_NodeConnection InputConnection2
@@ -54,7 +54,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _BlendSpaceOffset = new(0x231D7289DCBC41E);
+    internal static readonly LazySchema _BlendSpaceOffset = new(0x231D7289DCBC41E);
 
     public ref BoneMaskBlendSpace BlendSpace
     {
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<BoneMaskBlendSpace>(_BlendSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBlendScaleOffset = new(0x231D728F5B40057);
+    internal static readonly LazySchema _UseBlendScaleOffset = new(0x231D728F5B40057);
 
     public ref bool UseBlendScale
     {
@@ -72,7 +72,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_UseBlendScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendValueSourceOffset = new(0x231D7287AB7C374);
+    internal static readonly LazySchema _BlendValueSourceOffset = new(0x231D7287AB7C374);
 
     public ref AnimValueSource BlendValueSource
     {
@@ -81,7 +81,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<AnimValueSource>(_BlendValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendParameterNameOffset = new(0x231D728D68332C4);
+    internal static readonly LazySchema _BlendParameterNameOffset = new(0x231D728D68332C4);
 
     public string BlendParameterName
     {
@@ -94,7 +94,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _BlendParameterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BlendParameterOffset = new(0x231D728F5B975E7);
+    internal static readonly LazySchema _BlendParameterOffset = new(0x231D728F5B975E7);
     private AnimParamIDImpl? _BlendParameterInstance;
 
     public AnimParamID BlendParameter
@@ -106,7 +106,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TimingBehaviorOffset = new(0x231D728F9A9BA01);
+    internal static readonly LazySchema _TimingBehaviorOffset = new(0x231D728F9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
@@ -115,7 +115,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _TimingBlendOffset = new(0x231D728884E1874);
+    internal static readonly LazySchema _TimingBlendOffset = new(0x231D728884E1874);
 
     public ref float TimingBlend
     {
@@ -124,7 +124,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionBlendOffset = new(0x231D728AF24631C);
+    internal static readonly LazySchema _RootMotionBlendOffset = new(0x231D728AF24631C);
 
     public ref float RootMotionBlend
     {
@@ -133,7 +133,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_RootMotionBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _FootMotionTimingOffset = new(0x231D728BB17F13D);
+    internal static readonly LazySchema _FootMotionTimingOffset = new(0x231D728BB17F13D);
 
     public ref BinaryNodeChildOption FootMotionTiming
     {
@@ -142,7 +142,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<BinaryNodeChildOption>(_FootMotionTimingOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChild1Offset = new(0x231D728C7FAEC85);
+    internal static readonly LazySchema _ResetChild1Offset = new(0x231D728C7FAEC85);
 
     public ref bool ResetChild1
     {
@@ -151,7 +151,7 @@ internal partial class CAnimGraphDoc_BoneMaskNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<bool>(_ResetChild1Offset.Value);
         }
     }
-    private static readonly LazySchema _ResetChild2Offset = new(0x231D728C4FAE7CC);
+    internal static readonly LazySchema _ResetChild2Offset = new(0x231D728C4FAE7CC);
 
     public ref bool ResetChild2
     {

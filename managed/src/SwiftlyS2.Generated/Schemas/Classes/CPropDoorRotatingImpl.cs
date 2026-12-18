@@ -17,7 +17,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
 {
     public CPropDoorRotatingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AxisOffset = new(0x289EB6130AF9CE54);
+    internal static readonly LazySchema _AxisOffset = new(0x289EB6130AF9CE54);
 
     public ref Vector Axis
     {
@@ -26,7 +26,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceOffset = new(0x289EB61300DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x289EB61300DC4A68);
 
     public ref float Distance
     {
@@ -35,7 +35,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _SpawnPositionOffset = new(0x289EB613F5AD878C);
+    internal static readonly LazySchema _SpawnPositionOffset = new(0x289EB613F5AD878C);
 
     public ref PropDoorRotatingSpawnPos_t SpawnPosition
     {
@@ -44,7 +44,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<PropDoorRotatingSpawnPos_t>(_SpawnPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _OpenDirectionOffset = new(0x289EB6134BC74739);
+    internal static readonly LazySchema _OpenDirectionOffset = new(0x289EB6134BC74739);
 
     public ref PropDoorRotatingOpenDirection_e OpenDirection
     {
@@ -53,7 +53,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_OpenDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentOpenDirectionOffset = new(0x289EB6132BAD86EE);
+    internal static readonly LazySchema _CurrentOpenDirectionOffset = new(0x289EB6132BAD86EE);
 
     public ref PropDoorRotatingOpenDirection_e CurrentOpenDirection
     {
@@ -62,7 +62,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<PropDoorRotatingOpenDirection_e>(_CurrentOpenDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultCheckDirectionOffset = new(0x289EB6134191E768);
+    internal static readonly LazySchema _DefaultCheckDirectionOffset = new(0x289EB6134191E768);
 
     public ref doorCheck_e DefaultCheckDirection
     {
@@ -71,7 +71,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<doorCheck_e>(_DefaultCheckDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _AjarAngleOffset = new(0x289EB613CD456612);
+    internal static readonly LazySchema _AjarAngleOffset = new(0x289EB613CD456612);
 
     public ref float AjarAngle
     {
@@ -80,7 +80,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<float>(_AjarAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationAjarDeprecatedOffset = new(0x289EB6136AD5E768);
+    internal static readonly LazySchema _RotationAjarDeprecatedOffset = new(0x289EB6136AD5E768);
 
     public ref QAngle RotationAjarDeprecated
     {
@@ -89,7 +89,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<QAngle>(_RotationAjarDeprecatedOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationClosedOffset = new(0x289EB6132A6472ED);
+    internal static readonly LazySchema _RotationClosedOffset = new(0x289EB6132A6472ED);
 
     public ref QAngle RotationClosed
     {
@@ -98,7 +98,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<QAngle>(_RotationClosedOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOpenForwardOffset = new(0x289EB6138F861A3E);
+    internal static readonly LazySchema _RotationOpenForwardOffset = new(0x289EB6138F861A3E);
 
     public ref QAngle RotationOpenForward
     {
@@ -107,7 +107,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<QAngle>(_RotationOpenForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOpenBackOffset = new(0x289EB61329E9297E);
+    internal static readonly LazySchema _RotationOpenBackOffset = new(0x289EB61329E9297E);
 
     public ref QAngle RotationOpenBack
     {
@@ -116,7 +116,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<QAngle>(_RotationOpenBackOffset.Value);
         }
     }
-    private static readonly LazySchema _GoalOffset = new(0x289EB6134D6AB03C);
+    internal static readonly LazySchema _GoalOffset = new(0x289EB6134D6AB03C);
 
     public ref QAngle Goal
     {
@@ -125,7 +125,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<QAngle>(_GoalOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardBoundsMinOffset = new(0x289EB6138A35433D);
+    internal static readonly LazySchema _ForwardBoundsMinOffset = new(0x289EB6138A35433D);
 
     public ref Vector ForwardBoundsMin
     {
@@ -134,7 +134,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<Vector>(_ForwardBoundsMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardBoundsMaxOffset = new(0x289EB61394203843);
+    internal static readonly LazySchema _ForwardBoundsMaxOffset = new(0x289EB61394203843);
 
     public ref Vector ForwardBoundsMax
     {
@@ -143,7 +143,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<Vector>(_ForwardBoundsMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BackBoundsMinOffset = new(0x289EB6136FC138A5);
+    internal static readonly LazySchema _BackBoundsMinOffset = new(0x289EB6136FC138A5);
 
     public ref Vector BackBoundsMin
     {
@@ -152,7 +152,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<Vector>(_BackBoundsMinOffset.Value);
         }
     }
-    private static readonly LazySchema _BackBoundsMaxOffset = new(0x289EB61379D4D01B);
+    internal static readonly LazySchema _BackBoundsMaxOffset = new(0x289EB61379D4D01B);
 
     public ref Vector BackBoundsMax
     {
@@ -161,7 +161,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<Vector>(_BackBoundsMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _AjarDoorShouldntAlwaysOpenOffset = new(0x289EB6138B1717E1);
+    internal static readonly LazySchema _AjarDoorShouldntAlwaysOpenOffset = new(0x289EB6138B1717E1);
 
     public ref bool AjarDoorShouldntAlwaysOpen
     {
@@ -170,7 +170,7 @@ internal partial class CPropDoorRotatingImpl : CBasePropDoorImpl, CPropDoorRotat
             return ref _Handle.AsRef<bool>(_AjarDoorShouldntAlwaysOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityBlockerOffset = new(0x289EB6139318939A);
+    internal static readonly LazySchema _EntityBlockerOffset = new(0x289EB6139318939A);
 
     public ref CHandle<CEntityBlocker> EntityBlocker
     {

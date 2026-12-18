@@ -17,7 +17,7 @@ internal partial class CLogicBranchImpl : CLogicalEntityImpl, CLogicBranch
 {
     public CLogicBranchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InValueOffset = new(0x5B700E1052400A1F);
+    internal static readonly LazySchema _InValueOffset = new(0x5B700E1052400A1F);
 
     public ref bool InValue
     {
@@ -26,7 +26,7 @@ internal partial class CLogicBranchImpl : CLogicalEntityImpl, CLogicBranch
             return ref _Handle.AsRef<bool>(_InValueOffset.Value);
         }
     }
-    private static readonly LazySchema _ListenersOffset = new(0x5B700E10E4AECE86);
+    internal static readonly LazySchema _ListenersOffset = new(0x5B700E10E4AECE86);
 
     public ref CUtlVector<CHandle<CBaseEntity>> Listeners
     {
@@ -35,7 +35,7 @@ internal partial class CLogicBranchImpl : CLogicalEntityImpl, CLogicBranch
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_ListenersOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTrueOffset = new(0x5B700E106EAE5D88);
+    internal static readonly LazySchema _OnTrueOffset = new(0x5B700E106EAE5D88);
 
     public ref CEntityIOOutput OnTrue
     {
@@ -44,7 +44,7 @@ internal partial class CLogicBranchImpl : CLogicalEntityImpl, CLogicBranch
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTrueOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFalseOffset = new(0x5B700E104973AF03);
+    internal static readonly LazySchema _OnFalseOffset = new(0x5B700E104973AF03);
 
     public ref CEntityIOOutput OnFalse
     {

@@ -17,7 +17,7 @@ internal partial class CNmAnimDocumentImpl : SchemaClass, CNmAnimDocument
 {
     public CNmAnimDocumentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VersionOffset = new(0x501F08EFB0AB8B1B);
+    internal static readonly LazySchema _VersionOffset = new(0x501F08EFB0AB8B1B);
 
     public ref int Version
     {

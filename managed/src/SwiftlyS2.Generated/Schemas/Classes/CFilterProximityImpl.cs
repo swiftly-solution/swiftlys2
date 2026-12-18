@@ -17,7 +17,7 @@ internal partial class CFilterProximityImpl : CBaseFilterImpl, CFilterProximity
 {
     public CFilterProximityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0xE1C36A555ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xE1C36A555ACFC08D);
 
     public ref float Radius
     {

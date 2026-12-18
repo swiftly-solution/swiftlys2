@@ -17,7 +17,7 @@ internal partial class CNmSkeletonDocument__ContactConfig_tImpl : SchemaClass, C
 {
     public CNmSkeletonDocument__ContactConfig_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x3F4F004A95066900);
+    internal static readonly LazySchema _IDOffset = new(0x3F4F004A95066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmSkeletonDocument__ContactConfig_tImpl : SchemaClass, C
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIDOffset = new(0x3F4F004A88DFA0E2);
+    internal static readonly LazySchema _BoneIDOffset = new(0x3F4F004A88DFA0E2);
 
     public ref CGlobalSymbol BoneID
     {
@@ -35,7 +35,7 @@ internal partial class CNmSkeletonDocument__ContactConfig_tImpl : SchemaClass, C
             return ref _Handle.AsRef<CGlobalSymbol>(_BoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneLocalProbeDirOffset = new(0x3F4F004A063397CB);
+    internal static readonly LazySchema _BoneLocalProbeDirOffset = new(0x3F4F004A063397CB);
 
     public ref Vector BoneLocalProbeDir
     {
@@ -44,7 +44,7 @@ internal partial class CNmSkeletonDocument__ContactConfig_tImpl : SchemaClass, C
             return ref _Handle.AsRef<Vector>(_BoneLocalProbeDirOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbeMaxDistOffset = new(0x3F4F004A5C5F9033);
+    internal static readonly LazySchema _ProbeMaxDistOffset = new(0x3F4F004A5C5F9033);
 
     public ref float ProbeMaxDist
     {
@@ -53,7 +53,7 @@ internal partial class CNmSkeletonDocument__ContactConfig_tImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_ProbeMaxDistOffset.Value);
         }
     }
-    private static readonly LazySchema _AudioInfoOffset = new(0x3F4F004A9821F741);
+    internal static readonly LazySchema _AudioInfoOffset = new(0x3F4F004A9821F741);
     private NmContactAudioInfo_tImpl? _AudioInfoInstance;
 
     public NmContactAudioInfo_t AudioInfo

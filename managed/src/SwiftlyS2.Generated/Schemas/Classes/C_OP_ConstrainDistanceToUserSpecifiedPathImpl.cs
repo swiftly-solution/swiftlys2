@@ -17,7 +17,7 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
 {
     public C_OP_ConstrainDistanceToUserSpecifiedPathImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinDistanceOffset = new(0x42F2CE28F016B7AC);
+    internal static readonly LazySchema _MinDistanceOffset = new(0x42F2CE28F016B7AC);
 
     public ref float MinDistance
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
             return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDistanceOffset = new(0x42F2CE2898893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0x42F2CE2898893360);
 
     public ref float MaxDistance
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
             return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeScaleOffset = new(0x42F2CE28B49D735C);
+    internal static readonly LazySchema _TimeScaleOffset = new(0x42F2CE28B49D735C);
 
     public ref float TimeScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
             return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopedPathOffset = new(0x42F2CE284D64C459);
+    internal static readonly LazySchema _LoopedPathOffset = new(0x42F2CE284D64C459);
 
     public ref bool LoopedPath
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_ConstrainDistanceToUserSpecifiedPathImpl : CParticle
             return ref _Handle.AsRef<bool>(_LoopedPathOffset.Value);
         }
     }
-    private static readonly LazySchema _PointListOffset = new(0x42F2CE28976AB4FD);
+    internal static readonly LazySchema _PointListOffset = new(0x42F2CE28976AB4FD);
 
     public ref CUtlVector<PointDefinitionWithTimeValues_t> PointList
     {

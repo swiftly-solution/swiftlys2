@@ -17,7 +17,7 @@ internal partial class CPulseCell_IsRequirementValid__Criteria_tImpl : SchemaCla
 {
     public CPulseCell_IsRequirementValid__Criteria_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsValidOffset = new(0x4D71FFB90E4A2BC1);
+    internal static readonly LazySchema _IsValidOffset = new(0x4D71FFB90E4A2BC1);
 
     public ref bool IsValid
     {

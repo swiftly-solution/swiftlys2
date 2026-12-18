@@ -17,7 +17,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
 {
     public C_OP_RenderTrailsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnableFadingAndClampingOffset = new(0xD6B804481BC56ADD);
+    internal static readonly LazySchema _EnableFadingAndClampingOffset = new(0xD6B804481BC56ADD);
 
     public ref bool EnableFadingAndClamping
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<bool>(_EnableFadingAndClampingOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeDotOffset = new(0xD6B80448A5D81E0E);
+    internal static readonly LazySchema _StartFadeDotOffset = new(0xD6B80448A5D81E0E);
 
     public ref float StartFadeDot
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_StartFadeDotOffset.Value);
         }
     }
-    private static readonly LazySchema _EndFadeDotOffset = new(0xD6B80448D549B121);
+    internal static readonly LazySchema _EndFadeDotOffset = new(0xD6B80448D549B121);
 
     public ref float EndFadeDot
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_EndFadeDotOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPntSourceOffset = new(0xD6B80448E1E5B3D3);
+    internal static readonly LazySchema _PrevPntSourceOffset = new(0xD6B80448E1E5B3D3);
     private ParticleAttributeIndex_tImpl? _PrevPntSourceInstance;
 
     public ParticleAttributeIndex_t PrevPntSource
@@ -56,7 +56,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _MaxLengthOffset = new(0xD6B8044887A8B4C7);
+    internal static readonly LazySchema _MaxLengthOffset = new(0xD6B8044887A8B4C7);
 
     public ref float MaxLength
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_MaxLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MinLengthOffset = new(0xD6B8044895FB8E51);
+    internal static readonly LazySchema _MinLengthOffset = new(0xD6B8044895FB8E51);
 
     public ref float MinLength
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_MinLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreDTOffset = new(0xD6B80448530C3863);
+    internal static readonly LazySchema _IgnoreDTOffset = new(0xD6B80448530C3863);
 
     public ref bool IgnoreDT
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<bool>(_IgnoreDTOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstrainRadiusToLengthRatioOffset = new(0xD6B8044892B0E52E);
+    internal static readonly LazySchema _ConstrainRadiusToLengthRatioOffset = new(0xD6B8044892B0E52E);
 
     public ref float ConstrainRadiusToLengthRatio
     {
@@ -92,7 +92,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_ConstrainRadiusToLengthRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthScaleOffset = new(0xD6B80448E312BAFF);
+    internal static readonly LazySchema _LengthScaleOffset = new(0xD6B80448E312BAFF);
 
     public ref float LengthScale
     {
@@ -101,7 +101,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_LengthScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthFadeInTimeOffset = new(0xD6B80448F2585C63);
+    internal static readonly LazySchema _LengthFadeInTimeOffset = new(0xD6B80448F2585C63);
 
     public ref float LengthFadeInTime
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_LengthFadeInTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusHeadTaperOffset = new(0xD6B80448FA8DD87B);
+    internal static readonly LazySchema _RadiusHeadTaperOffset = new(0xD6B80448FA8DD87B);
     private CPerParticleFloatInputImpl? _RadiusHeadTaperInstance;
 
     public CPerParticleFloatInput RadiusHeadTaper
@@ -122,7 +122,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _HeadColorScaleOffset = new(0xD6B80448C40BF2F8);
+    internal static readonly LazySchema _HeadColorScaleOffset = new(0xD6B80448C40BF2F8);
     private CParticleCollectionVecInputImpl? _HeadColorScaleInstance;
 
     public CParticleCollectionVecInput HeadColorScale
@@ -134,7 +134,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _HeadAlphaScaleOffset = new(0xD6B80448225B27B3);
+    internal static readonly LazySchema _HeadAlphaScaleOffset = new(0xD6B80448225B27B3);
     private CPerParticleFloatInputImpl? _HeadAlphaScaleInstance;
 
     public CPerParticleFloatInput HeadAlphaScale
@@ -146,7 +146,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusTaperOffset = new(0xD6B804486362520D);
+    internal static readonly LazySchema _RadiusTaperOffset = new(0xD6B804486362520D);
     private CPerParticleFloatInputImpl? _RadiusTaperInstance;
 
     public CPerParticleFloatInput RadiusTaper
@@ -158,7 +158,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _TailColorScaleOffset = new(0xD6B80448CA576A18);
+    internal static readonly LazySchema _TailColorScaleOffset = new(0xD6B80448CA576A18);
     private CParticleCollectionVecInputImpl? _TailColorScaleInstance;
 
     public CParticleCollectionVecInput TailColorScale
@@ -170,7 +170,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _TailAlphaScaleOffset = new(0xD6B80448E64193A3);
+    internal static readonly LazySchema _TailAlphaScaleOffset = new(0xD6B80448E64193A3);
     private CPerParticleFloatInputImpl? _TailAlphaScaleInstance;
 
     public CPerParticleFloatInput TailAlphaScale
@@ -182,7 +182,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _HorizCropFieldOffset = new(0xD6B8044824C3C3FD);
+    internal static readonly LazySchema _HorizCropFieldOffset = new(0xD6B8044824C3C3FD);
     private ParticleAttributeIndex_tImpl? _HorizCropFieldInstance;
 
     public ParticleAttributeIndex_t HorizCropField
@@ -194,7 +194,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _VertCropFieldOffset = new(0xD6B804488C72C684);
+    internal static readonly LazySchema _VertCropFieldOffset = new(0xD6B804488C72C684);
     private ParticleAttributeIndex_tImpl? _VertCropFieldInstance;
 
     public ParticleAttributeIndex_t VertCropField
@@ -206,7 +206,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return instance;
         }
     }
-    private static readonly LazySchema _ForwardShiftOffset = new(0xD6B80448E6A1E8D8);
+    internal static readonly LazySchema _ForwardShiftOffset = new(0xD6B80448E6A1E8D8);
 
     public ref float ForwardShift
     {
@@ -215,7 +215,7 @@ internal partial class C_OP_RenderTrailsImpl : CBaseTrailRendererImpl, C_OP_Rend
             return ref _Handle.AsRef<float>(_ForwardShiftOffset.Value);
         }
     }
-    private static readonly LazySchema _FlipUVBasedOnPitchYawOffset = new(0xD6B8044861C3ACF4);
+    internal static readonly LazySchema _FlipUVBasedOnPitchYawOffset = new(0xD6B8044861C3ACF4);
 
     public ref bool FlipUVBasedOnPitchYaw
     {

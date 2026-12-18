@@ -17,7 +17,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
 {
     public screenshake_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndtimeOffset = new(0xD95F8A7A53D2D00B);
+    internal static readonly LazySchema _EndtimeOffset = new(0xD95F8A7A53D2D00B);
     private GameTime_tImpl? _EndtimeInstance;
 
     public GameTime_t Endtime
@@ -29,7 +29,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return instance;
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0xD95F8A7A2FA0FD0D);
+    internal static readonly LazySchema _DurationOffset = new(0xD95F8A7A2FA0FD0D);
 
     public ref float Duration
     {
@@ -38,7 +38,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeOffset = new(0xD95F8A7A16746AA2);
+    internal static readonly LazySchema _AmplitudeOffset = new(0xD95F8A7A16746AA2);
 
     public ref float Amplitude
     {
@@ -47,7 +47,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<float>(_AmplitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyOffset = new(0xD95F8A7A2FB31C01);
+    internal static readonly LazySchema _FrequencyOffset = new(0xD95F8A7A2FB31C01);
 
     public ref float Frequency
     {
@@ -56,7 +56,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<float>(_FrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _NextShakeOffset = new(0xD95F8A7AAA1034DE);
+    internal static readonly LazySchema _NextShakeOffset = new(0xD95F8A7AAA1034DE);
     private GameTime_tImpl? _NextShakeInstance;
 
     public GameTime_t NextShake
@@ -68,7 +68,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xD95F8A7A14C8D3CA);
+    internal static readonly LazySchema _OffsetOffset = new(0xD95F8A7A14C8D3CA);
 
     public ref Vector Offset
     {
@@ -77,7 +77,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xD95F8A7AAD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xD95F8A7AAD544418);
 
     public ref float Angle
     {
@@ -86,7 +86,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<float>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOffset = new(0xD95F8A7ADF6DC76A);
+    internal static readonly LazySchema _DirectionOffset = new(0xD95F8A7ADF6DC76A);
 
     public ref Vector Direction
     {
@@ -95,7 +95,7 @@ internal partial class screenshake_tImpl : SchemaClass, screenshake_t
             return ref _Handle.AsRef<Vector>(_DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ShakeTypeOffset = new(0xD95F8A7A29E56679);
+    internal static readonly LazySchema _ShakeTypeOffset = new(0xD95F8A7A29E56679);
 
     public ref byte ShakeType
     {

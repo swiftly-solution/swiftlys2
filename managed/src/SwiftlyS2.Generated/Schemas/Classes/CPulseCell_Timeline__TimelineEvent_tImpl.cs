@@ -17,7 +17,7 @@ internal partial class CPulseCell_Timeline__TimelineEvent_tImpl : SchemaClass, C
 {
     public CPulseCell_Timeline__TimelineEvent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeFromPreviousOffset = new(0x1CEAA89BD23FC4AF);
+    internal static readonly LazySchema _TimeFromPreviousOffset = new(0x1CEAA89BD23FC4AF);
 
     public ref float TimeFromPrevious
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_Timeline__TimelineEvent_tImpl : SchemaClass, C
             return ref _Handle.AsRef<float>(_TimeFromPreviousOffset.Value);
         }
     }
-    private static readonly LazySchema _EventOutflowOffset = new(0x1CEAA89BC72D3231);
+    internal static readonly LazySchema _EventOutflowOffset = new(0x1CEAA89BC72D3231);
     private CPulse_OutflowConnectionImpl? _EventOutflowInstance;
 
     public CPulse_OutflowConnection EventOutflow

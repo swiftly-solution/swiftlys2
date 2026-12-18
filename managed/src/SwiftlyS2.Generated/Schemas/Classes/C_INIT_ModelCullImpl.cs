@@ -17,7 +17,7 @@ internal partial class C_INIT_ModelCullImpl : CParticleFunctionInitializerImpl, 
 {
     public C_INIT_ModelCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xE9ECCC6B3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xE9ECCC6B3F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_ModelCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundBoxOffset = new(0xE9ECCC6BAB65CDDC);
+    internal static readonly LazySchema _BoundBoxOffset = new(0xE9ECCC6BAB65CDDC);
 
     public ref bool BoundBox
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_ModelCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_BoundBoxOffset.Value);
         }
     }
-    private static readonly LazySchema _CullOutsideOffset = new(0xE9ECCC6BA6EF9E04);
+    internal static readonly LazySchema _CullOutsideOffset = new(0xE9ECCC6BA6EF9E04);
 
     public ref bool CullOutside
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_ModelCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_CullOutsideOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBonesOffset = new(0xE9ECCC6B10D1938B);
+    internal static readonly LazySchema _UseBonesOffset = new(0xE9ECCC6B10D1938B);
 
     public ref bool UseBones
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_ModelCullImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_UseBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _HitboxSetNameOffset = new(0xE9ECCC6B6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0xE9ECCC6B6A21BB0E);
 
     public string HitboxSetName
     {

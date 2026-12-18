@@ -17,7 +17,7 @@ internal partial class CMotionSearchDBImpl : SchemaClass, CMotionSearchDB
 {
     public CMotionSearchDBImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RootNodeOffset = new(0x5F49286C3D5FF0D);
+    internal static readonly LazySchema _RootNodeOffset = new(0x5F49286C3D5FF0D);
     private CMotionSearchNodeImpl? _RootNodeInstance;
 
     public CMotionSearchNode RootNode
@@ -29,7 +29,7 @@ internal partial class CMotionSearchDBImpl : SchemaClass, CMotionSearchDB
             return instance;
         }
     }
-    private static readonly LazySchema _ResidualQuantizerOffset = new(0x5F49286A3EDA009);
+    internal static readonly LazySchema _ResidualQuantizerOffset = new(0x5F49286A3EDA009);
     private CProductQuantizerImpl? _ResidualQuantizerInstance;
 
     public CProductQuantizer ResidualQuantizer
@@ -41,7 +41,7 @@ internal partial class CMotionSearchDBImpl : SchemaClass, CMotionSearchDB
             return instance;
         }
     }
-    private static readonly LazySchema _CodeIndicesOffset = new(0x5F49286767A76B1);
+    internal static readonly LazySchema _CodeIndicesOffset = new(0x5F49286767A76B1);
 
     public ref CUtlVector<MotionDBIndex> CodeIndices
     {

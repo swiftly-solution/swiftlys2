@@ -17,7 +17,7 @@ internal partial class CTestPulseIO__FloatStringArgs_tImpl : SchemaClass, CTestP
 {
     public CTestPulseIO__FloatStringArgs_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutFloatOffset = new(0xA77E2E5078AD32D9);
+    internal static readonly LazySchema _OutFloatOffset = new(0xA77E2E5078AD32D9);
 
     public ref float OutFloat
     {
@@ -26,7 +26,7 @@ internal partial class CTestPulseIO__FloatStringArgs_tImpl : SchemaClass, CTestP
             return ref _Handle.AsRef<float>(_OutFloatOffset.Value);
         }
     }
-    private static readonly LazySchema _StrOutStringOffset = new(0xA77E2E5098D585D5);
+    internal static readonly LazySchema _StrOutStringOffset = new(0xA77E2E5098D585D5);
 
     public string StrOutString
     {

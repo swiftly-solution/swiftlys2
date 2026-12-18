@@ -17,7 +17,7 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
 {
     public CMessageEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x893EADCEA921CA53);
+    internal static readonly LazySchema _RadiusOffset = new(0x893EADCEA921CA53);
 
     public ref int Radius
     {
@@ -26,7 +26,7 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
             return ref _Handle.AsRef<int>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MessageTextOffset = new(0x893EADCEBA6E5D73);
+    internal static readonly LazySchema _MessageTextOffset = new(0x893EADCEBA6E5D73);
 
     public string MessageText
     {
@@ -39,7 +39,7 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
             Schema.SetString(_Handle, _MessageTextOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DrawTextOffset = new(0x893EADCE598871D4);
+    internal static readonly LazySchema _DrawTextOffset = new(0x893EADCE598871D4);
 
     public ref bool DrawText
     {
@@ -48,7 +48,7 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
             return ref _Handle.AsRef<bool>(_DrawTextOffset.Value);
         }
     }
-    private static readonly LazySchema _DeveloperOnlyOffset = new(0x893EADCE981A6E5F);
+    internal static readonly LazySchema _DeveloperOnlyOffset = new(0x893EADCE981A6E5F);
 
     public ref bool DeveloperOnly
     {
@@ -57,7 +57,7 @@ internal partial class CMessageEntityImpl : CPointEntityImpl, CMessageEntity
             return ref _Handle.AsRef<bool>(_DeveloperOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x893EADCE6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x893EADCE6154EB7E);
 
     public ref bool Enabled
     {

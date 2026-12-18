@@ -17,7 +17,7 @@ internal partial class C_OP_LerpEndCapVectorImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_LerpEndCapVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x4847E160E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x4847E160E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_LerpEndCapVectorImpl : CParticleFunctionOperatorImpl
             return instance;
         }
     }
-    private static readonly LazySchema _OutputOffset = new(0x4847E16008B7FF64);
+    internal static readonly LazySchema _OutputOffset = new(0x4847E16008B7FF64);
 
     public ref Vector Output
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_LerpEndCapVectorImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<Vector>(_OutputOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpTimeOffset = new(0x4847E16054FD987F);
+    internal static readonly LazySchema _LerpTimeOffset = new(0x4847E16054FD987F);
 
     public ref float LerpTime
     {

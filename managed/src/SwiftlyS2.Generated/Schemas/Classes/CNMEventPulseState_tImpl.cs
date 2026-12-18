@@ -17,7 +17,7 @@ internal partial class CNMEventPulseState_tImpl : SchemaClass, CNMEventPulseStat
 {
     public CNMEventPulseState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventIDOffset = new(0x9FAE77F49D798A72);
+    internal static readonly LazySchema _EventIDOffset = new(0x9FAE77F49D798A72);
 
     public ref CGlobalSymbol EventID
     {

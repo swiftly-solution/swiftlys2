@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeStateImpl : CAnimGraphDoc_StateImpl, CA
 {
     public CAnimGraphDoc_NodeStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x95A5AB0B1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x95A5AB0B1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_NodeStateImpl : CAnimGraphDoc_StateImpl, CA
             return instance;
         }
     }
-    private static readonly LazySchema _IsRootMotionExclusiveOffset = new(0x95A5AB0BDEDFCAB5);
+    internal static readonly LazySchema _IsRootMotionExclusiveOffset = new(0x95A5AB0BDEDFCAB5);
 
     public ref bool IsRootMotionExclusive
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_NodeStateImpl : CAnimGraphDoc_StateImpl, CA
             return ref _Handle.AsRef<bool>(_IsRootMotionExclusiveOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRootMotionExclusiveFirstFrameOffset = new(0x95A5AB0BCF575F02);
+    internal static readonly LazySchema _IsRootMotionExclusiveFirstFrameOffset = new(0x95A5AB0BCF575F02);
 
     public ref bool IsRootMotionExclusiveFirstFrame
     {

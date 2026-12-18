@@ -17,7 +17,7 @@ internal partial class CSosGroupActionTimeBlockLimitSchemaImpl : CSosGroupAction
 {
     public CSosGroupActionTimeBlockLimitSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxCountOffset = new(0x79E8A1AC64BED864);
+    internal static readonly LazySchema _MaxCountOffset = new(0x79E8A1AC64BED864);
 
     public ref int MaxCount
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionTimeBlockLimitSchemaImpl : CSosGroupAction
             return ref _Handle.AsRef<int>(_MaxCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDurationOffset = new(0x79E8A1AC39BAF9F3);
+    internal static readonly LazySchema _MaxDurationOffset = new(0x79E8A1AC39BAF9F3);
 
     public ref float MaxDuration
     {

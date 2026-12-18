@@ -17,7 +17,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
 {
     public dynpitchvol_base_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PresetOffset = new(0x43D191DAF510291E);
+    internal static readonly LazySchema _PresetOffset = new(0x43D191DAF510291E);
 
     public ref int Preset
     {
@@ -26,7 +26,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_PresetOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchrunOffset = new(0x43D191DA742593BE);
+    internal static readonly LazySchema _PitchrunOffset = new(0x43D191DA742593BE);
 
     public ref int Pitchrun
     {
@@ -35,7 +35,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_PitchrunOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchstartOffset = new(0x43D191DA4CEFD303);
+    internal static readonly LazySchema _PitchstartOffset = new(0x43D191DA4CEFD303);
 
     public ref int Pitchstart
     {
@@ -44,7 +44,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_PitchstartOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinupOffset = new(0x43D191DAD188EC9C);
+    internal static readonly LazySchema _SpinupOffset = new(0x43D191DAD188EC9C);
 
     public ref int Spinup
     {
@@ -53,7 +53,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_SpinupOffset.Value);
         }
     }
-    private static readonly LazySchema _SpindownOffset = new(0x43D191DA2231BF89);
+    internal static readonly LazySchema _SpindownOffset = new(0x43D191DA2231BF89);
 
     public ref int Spindown
     {
@@ -62,7 +62,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_SpindownOffset.Value);
         }
     }
-    private static readonly LazySchema _VolrunOffset = new(0x43D191DA3F973C1B);
+    internal static readonly LazySchema _VolrunOffset = new(0x43D191DA3F973C1B);
 
     public ref int Volrun
     {
@@ -71,7 +71,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_VolrunOffset.Value);
         }
     }
-    private static readonly LazySchema _VolstartOffset = new(0x43D191DAF69D02A2);
+    internal static readonly LazySchema _VolstartOffset = new(0x43D191DAF69D02A2);
 
     public ref int Volstart
     {
@@ -80,7 +80,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_VolstartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeinOffset = new(0x43D191DAAE01FB20);
+    internal static readonly LazySchema _FadeinOffset = new(0x43D191DAAE01FB20);
 
     public ref int Fadein
     {
@@ -89,7 +89,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_FadeinOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeoutOffset = new(0x43D191DA20407665);
+    internal static readonly LazySchema _FadeoutOffset = new(0x43D191DA20407665);
 
     public ref int Fadeout
     {
@@ -98,7 +98,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_FadeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _LfotypeOffset = new(0x43D191DAF7F77640);
+    internal static readonly LazySchema _LfotypeOffset = new(0x43D191DAF7F77640);
 
     public ref int Lfotype
     {
@@ -107,7 +107,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_LfotypeOffset.Value);
         }
     }
-    private static readonly LazySchema _LforateOffset = new(0x43D191DA51C3D86A);
+    internal static readonly LazySchema _LforateOffset = new(0x43D191DA51C3D86A);
 
     public ref int Lforate
     {
@@ -116,7 +116,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_LforateOffset.Value);
         }
     }
-    private static readonly LazySchema _LfomodpitchOffset = new(0x43D191DAA31EEA52);
+    internal static readonly LazySchema _LfomodpitchOffset = new(0x43D191DAA31EEA52);
 
     public ref int Lfomodpitch
     {
@@ -125,7 +125,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_LfomodpitchOffset.Value);
         }
     }
-    private static readonly LazySchema _LfomodvolOffset = new(0x43D191DA23BDFF5D);
+    internal static readonly LazySchema _LfomodvolOffset = new(0x43D191DA23BDFF5D);
 
     public ref int Lfomodvol
     {
@@ -134,7 +134,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_LfomodvolOffset.Value);
         }
     }
-    private static readonly LazySchema _CspinupOffset = new(0x43D191DAB6785957);
+    internal static readonly LazySchema _CspinupOffset = new(0x43D191DAB6785957);
 
     public ref int Cspinup
     {
@@ -143,7 +143,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_CspinupOffset.Value);
         }
     }
-    private static readonly LazySchema _CspincountOffset = new(0x43D191DAEF206411);
+    internal static readonly LazySchema _CspincountOffset = new(0x43D191DAEF206411);
 
     public ref int Cspincount
     {
@@ -152,7 +152,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_CspincountOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchOffset = new(0x43D191DABD324AB1);
+    internal static readonly LazySchema _PitchOffset = new(0x43D191DABD324AB1);
 
     public ref int Pitch
     {
@@ -161,7 +161,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_PitchOffset.Value);
         }
     }
-    private static readonly LazySchema _SpinupsavOffset = new(0x43D191DA49CF0B06);
+    internal static readonly LazySchema _SpinupsavOffset = new(0x43D191DA49CF0B06);
 
     public ref int Spinupsav
     {
@@ -170,7 +170,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_SpinupsavOffset.Value);
         }
     }
-    private static readonly LazySchema _SpindownsavOffset = new(0x43D191DA495B8411);
+    internal static readonly LazySchema _SpindownsavOffset = new(0x43D191DA495B8411);
 
     public ref int Spindownsav
     {
@@ -179,7 +179,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_SpindownsavOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchfracOffset = new(0x43D191DAB47FB19D);
+    internal static readonly LazySchema _PitchfracOffset = new(0x43D191DAB47FB19D);
 
     public ref int Pitchfrac
     {
@@ -188,7 +188,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_PitchfracOffset.Value);
         }
     }
-    private static readonly LazySchema _VolOffset = new(0x43D191DA9821809A);
+    internal static readonly LazySchema _VolOffset = new(0x43D191DA9821809A);
 
     public ref int Vol
     {
@@ -197,7 +197,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_VolOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeinsavOffset = new(0x43D191DAB42E3AEA);
+    internal static readonly LazySchema _FadeinsavOffset = new(0x43D191DAB42E3AEA);
 
     public ref int Fadeinsav
     {
@@ -206,7 +206,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_FadeinsavOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeoutsavOffset = new(0x43D191DA6D891B1D);
+    internal static readonly LazySchema _FadeoutsavOffset = new(0x43D191DA6D891B1D);
 
     public ref int Fadeoutsav
     {
@@ -215,7 +215,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_FadeoutsavOffset.Value);
         }
     }
-    private static readonly LazySchema _VolfracOffset = new(0x43D191DAB7D22B7E);
+    internal static readonly LazySchema _VolfracOffset = new(0x43D191DAB7D22B7E);
 
     public ref int Volfrac
     {
@@ -224,7 +224,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_VolfracOffset.Value);
         }
     }
-    private static readonly LazySchema _LfofracOffset = new(0x43D191DAC4C70DD8);
+    internal static readonly LazySchema _LfofracOffset = new(0x43D191DAC4C70DD8);
 
     public ref int Lfofrac
     {
@@ -233,7 +233,7 @@ internal partial class dynpitchvol_base_tImpl : SchemaClass, dynpitchvol_base_t
             return ref _Handle.AsRef<int>(_LfofracOffset.Value);
         }
     }
-    private static readonly LazySchema _LfomultOffset = new(0x43D191DAE90F60A6);
+    internal static readonly LazySchema _LfomultOffset = new(0x43D191DAE90F60A6);
 
     public ref int Lfomult
     {

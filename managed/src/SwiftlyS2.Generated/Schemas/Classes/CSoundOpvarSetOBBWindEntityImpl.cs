@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
 {
     public CSoundOpvarSetOBBWindEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinsOffset = new(0xEC8310EF421BB730);
+    internal static readonly LazySchema _MinsOffset = new(0xEC8310EF421BB730);
 
     public ref Vector Mins
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxsOffset = new(0xEC8310EFC0C1CE6A);
+    internal static readonly LazySchema _MaxsOffset = new(0xEC8310EFC0C1CE6A);
 
     public ref Vector Maxs
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<Vector>(_MaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMinsOffset = new(0xEC8310EF84189833);
+    internal static readonly LazySchema _DistanceMinsOffset = new(0xEC8310EF84189833);
 
     public ref Vector DistanceMins
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<Vector>(_DistanceMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _DistanceMaxsOffset = new(0xEC8310EF2AF856F1);
+    internal static readonly LazySchema _DistanceMaxsOffset = new(0xEC8310EF2AF856F1);
 
     public ref Vector DistanceMaxs
     {
@@ -53,7 +53,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<Vector>(_DistanceMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _WindMinOffset = new(0xEC8310EF24871B93);
+    internal static readonly LazySchema _WindMinOffset = new(0xEC8310EF24871B93);
 
     public ref float WindMin
     {
@@ -62,7 +62,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<float>(_WindMinOffset.Value);
         }
     }
-    private static readonly LazySchema _WindMaxOffset = new(0xEC8310EF3A9C58ED);
+    internal static readonly LazySchema _WindMaxOffset = new(0xEC8310EF3A9C58ED);
 
     public ref float WindMax
     {
@@ -71,7 +71,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<float>(_WindMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _WindMapMinOffset = new(0xEC8310EF2A2DE5A7);
+    internal static readonly LazySchema _WindMapMinOffset = new(0xEC8310EF2A2DE5A7);
 
     public ref float WindMapMin
     {
@@ -80,7 +80,7 @@ internal partial class CSoundOpvarSetOBBWindEntityImpl : CSoundOpvarSetPointBase
             return ref _Handle.AsRef<float>(_WindMapMinOffset.Value);
         }
     }
-    private static readonly LazySchema _WindMapMaxOffset = new(0xEC8310EF1842E409);
+    internal static readonly LazySchema _WindMapMaxOffset = new(0xEC8310EF1842E409);
 
     public ref float WindMapMax
     {

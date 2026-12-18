@@ -17,7 +17,7 @@ internal partial class CPulse_OutflowConnectionImpl : SchemaClass, CPulse_Outflo
 {
     public CPulse_OutflowConnectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceOutflowNameOffset = new(0x58023C685EA2FFCF);
+    internal static readonly LazySchema _SourceOutflowNameOffset = new(0x58023C685EA2FFCF);
     private SchemaUntypedField? _SourceOutflowNameInstance;
 
     public SchemaUntypedField SourceOutflowName
@@ -29,7 +29,7 @@ internal partial class CPulse_OutflowConnectionImpl : SchemaClass, CPulse_Outflo
             return instance;
         }
     }
-    private static readonly LazySchema _DestChunkOffset = new(0x58023C68D6AC502E);
+    internal static readonly LazySchema _DestChunkOffset = new(0x58023C68D6AC502E);
     private PulseRuntimeChunkIndex_tImpl? _DestChunkInstance;
 
     public PulseRuntimeChunkIndex_t DestChunk
@@ -41,7 +41,7 @@ internal partial class CPulse_OutflowConnectionImpl : SchemaClass, CPulse_Outflo
             return instance;
         }
     }
-    private static readonly LazySchema _InstructionOffset = new(0x58023C6890E63133);
+    internal static readonly LazySchema _InstructionOffset = new(0x58023C6890E63133);
 
     public ref int Instruction
     {
@@ -50,7 +50,7 @@ internal partial class CPulse_OutflowConnectionImpl : SchemaClass, CPulse_Outflo
             return ref _Handle.AsRef<int>(_InstructionOffset.Value);
         }
     }
-    private static readonly LazySchema _OutflowRegisterMapOffset = new(0x58023C68F89A90F8);
+    internal static readonly LazySchema _OutflowRegisterMapOffset = new(0x58023C68F89A90F8);
     private PulseRegisterMap_tImpl? _OutflowRegisterMapInstance;
 
     public PulseRegisterMap_t OutflowRegisterMap

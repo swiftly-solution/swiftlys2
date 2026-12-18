@@ -17,7 +17,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
 {
     public CPulseGraphDefImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DomainIdentifierOffset = new(0x2A792CD89A57EDFA);
+    internal static readonly LazySchema _DomainIdentifierOffset = new(0x2A792CD89A57EDFA);
     private SchemaUntypedField? _DomainIdentifierInstance;
 
     public SchemaUntypedField DomainIdentifier
@@ -29,7 +29,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return instance;
         }
     }
-    private static readonly LazySchema _DomainSubTypeOffset = new(0x2A792CD83A580FB9);
+    internal static readonly LazySchema _DomainSubTypeOffset = new(0x2A792CD83A580FB9);
     private SchemaUntypedField? _DomainSubTypeInstance;
 
     public SchemaUntypedField DomainSubType
@@ -41,7 +41,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return instance;
         }
     }
-    private static readonly LazySchema _ParentMapNameOffset = new(0x2A792CD8A9A81AA2);
+    internal static readonly LazySchema _ParentMapNameOffset = new(0x2A792CD8A9A81AA2);
     private SchemaUntypedField? _ParentMapNameInstance;
 
     public SchemaUntypedField ParentMapName
@@ -53,7 +53,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return instance;
         }
     }
-    private static readonly LazySchema _ParentXmlNameOffset = new(0x2A792CD80689878D);
+    internal static readonly LazySchema _ParentXmlNameOffset = new(0x2A792CD80689878D);
     private SchemaUntypedField? _ParentXmlNameInstance;
 
     public SchemaUntypedField ParentXmlName
@@ -65,7 +65,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return instance;
         }
     }
-    private static readonly LazySchema _ChunksOffset = new(0x2A792CD8CCAED623);
+    internal static readonly LazySchema _ChunksOffset = new(0x2A792CD8CCAED623);
 
     public ref CUtlVector<PointerTo<CPulse_Chunk>> Chunks
     {
@@ -74,7 +74,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_Chunk>>>(_ChunksOffset.Value);
         }
     }
-    private static readonly LazySchema _CellsOffset = new(0x2A792CD8739C8132);
+    internal static readonly LazySchema _CellsOffset = new(0x2A792CD8739C8132);
 
     public ref CUtlVector<PointerTo<CPulseCell_Base>> Cells
     {
@@ -83,7 +83,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<PointerTo<CPulseCell_Base>>>(_CellsOffset.Value);
         }
     }
-    private static readonly LazySchema _VarsOffset = new(0x2A792CD8845ACC37);
+    internal static readonly LazySchema _VarsOffset = new(0x2A792CD8845ACC37);
 
     public ref CUtlVector<CPulse_Variable> Vars
     {
@@ -92,7 +92,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<CPulse_Variable>>(_VarsOffset.Value);
         }
     }
-    private static readonly LazySchema _TempVarBanksOffset = new(0x2A792CD8D2759DC3);
+    internal static readonly LazySchema _TempVarBanksOffset = new(0x2A792CD8D2759DC3);
 
     public ref CUtlVector<PointerTo<CPulse_TempVarBankDefinition>> TempVarBanks
     {
@@ -101,7 +101,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_TempVarBankDefinition>>>(_TempVarBanksOffset.Value);
         }
     }
-    private static readonly LazySchema _PublicOutputsOffset = new(0x2A792CD8F0A9E7DA);
+    internal static readonly LazySchema _PublicOutputsOffset = new(0x2A792CD8F0A9E7DA);
 
     public ref CUtlVector<CPulse_PublicOutput> PublicOutputs
     {
@@ -110,7 +110,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<CPulse_PublicOutput>>(_PublicOutputsOffset.Value);
         }
     }
-    private static readonly LazySchema _InvokeBindingsOffset = new(0x2A792CD8828E222B);
+    internal static readonly LazySchema _InvokeBindingsOffset = new(0x2A792CD8828E222B);
 
     public ref CUtlVector<PointerTo<CPulse_InvokeBinding>> InvokeBindings
     {
@@ -119,7 +119,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_InvokeBinding>>>(_InvokeBindingsOffset.Value);
         }
     }
-    private static readonly LazySchema _CallInfosOffset = new(0x2A792CD8EBB65CE6);
+    internal static readonly LazySchema _CallInfosOffset = new(0x2A792CD8EBB65CE6);
 
     public ref CUtlVector<PointerTo<CPulse_CallInfo>> CallInfos
     {
@@ -128,7 +128,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<PointerTo<CPulse_CallInfo>>>(_CallInfosOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantsOffset = new(0x2A792CD83ACB72E2);
+    internal static readonly LazySchema _ConstantsOffset = new(0x2A792CD83ACB72E2);
 
     public ref CUtlVector<CPulse_Constant> Constants
     {
@@ -137,7 +137,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<CPulse_Constant>>(_ConstantsOffset.Value);
         }
     }
-    private static readonly LazySchema _DomainValuesOffset = new(0x2A792CD8AA783E57);
+    internal static readonly LazySchema _DomainValuesOffset = new(0x2A792CD8AA783E57);
 
     public ref CUtlVector<CPulse_DomainValue> DomainValues
     {
@@ -146,7 +146,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<CPulse_DomainValue>>(_DomainValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _BlackboardReferencesOffset = new(0x2A792CD8AC9DF456);
+    internal static readonly LazySchema _BlackboardReferencesOffset = new(0x2A792CD8AC9DF456);
 
     public ref CUtlVector<CPulse_BlackboardReference> BlackboardReferences
     {
@@ -155,7 +155,7 @@ internal partial class CPulseGraphDefImpl : SchemaClass, CPulseGraphDef
             return ref _Handle.AsRef<CUtlVector<CPulse_BlackboardReference>>(_BlackboardReferencesOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputConnectionsOffset = new(0x2A792CD843CD6C85);
+    internal static readonly LazySchema _OutputConnectionsOffset = new(0x2A792CD843CD6C85);
 
     public ref CUtlVector<PointerTo<CPulse_OutputConnection>> OutputConnections
     {

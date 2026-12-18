@@ -17,7 +17,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
 {
     public CPathCornerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TriggerLocomotionStopOffset = new(0xF74EA4544F62817A);
+    internal static readonly LazySchema _TriggerLocomotionStopOffset = new(0xF74EA4544F62817A);
 
     public ref bool TriggerLocomotionStop
     {
@@ -26,7 +26,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<bool>(_TriggerLocomotionStopOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothArrivalOffset = new(0xF74EA454C4BE6A7C);
+    internal static readonly LazySchema _SmoothArrivalOffset = new(0xF74EA454C4BE6A7C);
 
     public ref bool SmoothArrival
     {
@@ -35,7 +35,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<bool>(_SmoothArrivalOffset.Value);
         }
     }
-    private static readonly LazySchema _ExactPositioningOffset = new(0xF74EA454F8EBCDA1);
+    internal static readonly LazySchema _ExactPositioningOffset = new(0xF74EA454F8EBCDA1);
 
     public ref bool ExactPositioning
     {
@@ -44,7 +44,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<bool>(_ExactPositioningOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitOffset = new(0xF74EA45499A062B6);
+    internal static readonly LazySchema _WaitOffset = new(0xF74EA45499A062B6);
 
     public ref float Wait
     {
@@ -53,7 +53,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_WaitOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xF74EA4545ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xF74EA4545ACFC08D);
 
     public ref float Radius
     {
@@ -62,7 +62,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _WaypointSuccessRadiusWhenBlockedOffset = new(0xF74EA4547B6A8423);
+    internal static readonly LazySchema _WaypointSuccessRadiusWhenBlockedOffset = new(0xF74EA4547B6A8423);
 
     public ref float WaypointSuccessRadiusWhenBlocked
     {
@@ -71,7 +71,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_WaypointSuccessRadiusWhenBlockedOffset.Value);
         }
     }
-    private static readonly LazySchema _WaypointSuccessRadiusOffset = new(0xF74EA45411CF02F9);
+    internal static readonly LazySchema _WaypointSuccessRadiusOffset = new(0xF74EA45411CF02F9);
 
     public ref float WaypointSuccessRadius
     {
@@ -80,7 +80,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_WaypointSuccessRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _PathEndDistanceFromGoalOffset = new(0xF74EA4547B5B4901);
+    internal static readonly LazySchema _PathEndDistanceFromGoalOffset = new(0xF74EA4547B5B4901);
 
     public ref float PathEndDistanceFromGoal
     {
@@ -89,7 +89,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_PathEndDistanceFromGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xF74EA454C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xF74EA454C631B7EA);
 
     public ref float Speed
     {
@@ -98,7 +98,7 @@ internal partial class CPathCornerImpl : CPointEntityImpl, CPathCorner
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPassOffset = new(0xF74EA4549B527249);
+    internal static readonly LazySchema _OnPassOffset = new(0xF74EA4549B527249);
 
     public ref CEntityIOOutput OnPass
     {

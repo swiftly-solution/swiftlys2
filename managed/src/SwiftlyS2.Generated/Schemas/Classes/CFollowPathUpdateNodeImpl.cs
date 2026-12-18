@@ -17,7 +17,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
 {
     public CFollowPathUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendOutTimeOffset = new(0x20514621EAA5AD2B);
+    internal static readonly LazySchema _BlendOutTimeOffset = new(0x20514621EAA5AD2B);
 
     public ref float BlendOutTime
     {
@@ -26,7 +26,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_BlendOutTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockNonPathMovementOffset = new(0x20514621C6CE607F);
+    internal static readonly LazySchema _BlockNonPathMovementOffset = new(0x20514621C6CE607F);
 
     public ref bool BlockNonPathMovement
     {
@@ -35,7 +35,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<bool>(_BlockNonPathMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _StopFeetAtGoalOffset = new(0x20514621D5900E4B);
+    internal static readonly LazySchema _StopFeetAtGoalOffset = new(0x20514621D5900E4B);
 
     public ref bool StopFeetAtGoal
     {
@@ -44,7 +44,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<bool>(_StopFeetAtGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleSpeedOffset = new(0x205146212776330C);
+    internal static readonly LazySchema _ScaleSpeedOffset = new(0x205146212776330C);
 
     public ref bool ScaleSpeed
     {
@@ -53,7 +53,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<bool>(_ScaleSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x20514621B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x20514621B731A42F);
 
     public ref float Scale
     {
@@ -62,7 +62,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinAngleOffset = new(0x205146210D726024);
+    internal static readonly LazySchema _MinAngleOffset = new(0x205146210D726024);
 
     public ref float MinAngle
     {
@@ -71,7 +71,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_MinAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngleOffset = new(0x20514621A4B3D8AE);
+    internal static readonly LazySchema _MaxAngleOffset = new(0x20514621A4B3D8AE);
 
     public ref float MaxAngle
     {
@@ -80,7 +80,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_MaxAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedScaleBlendingOffset = new(0x205146216C96A1BD);
+    internal static readonly LazySchema _SpeedScaleBlendingOffset = new(0x205146216C96A1BD);
 
     public ref float SpeedScaleBlending
     {
@@ -89,7 +89,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_SpeedScaleBlendingOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnDampingOffset = new(0x20514621822D585C);
+    internal static readonly LazySchema _TurnDampingOffset = new(0x20514621822D585C);
     private CAnimInputDampingImpl? _TurnDampingInstance;
 
     public CAnimInputDamping TurnDamping
@@ -101,7 +101,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return instance;
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0x20514621ED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0x20514621ED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -110,7 +110,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x20514621679286A4);
+    internal static readonly LazySchema _ParamOffset = new(0x20514621679286A4);
     private CAnimParamHandleImpl? _ParamInstance;
 
     public CAnimParamHandle Param
@@ -122,7 +122,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return instance;
         }
     }
-    private static readonly LazySchema _TurnToFaceOffsetOffset = new(0x20514621359F1A87);
+    internal static readonly LazySchema _TurnToFaceOffsetOffset = new(0x20514621359F1A87);
 
     public ref float TurnToFaceOffset
     {
@@ -131,7 +131,7 @@ internal partial class CFollowPathUpdateNodeImpl : CUnaryUpdateNodeImpl, CFollow
             return ref _Handle.AsRef<float>(_TurnToFaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceOffset = new(0x20514621BB363416);
+    internal static readonly LazySchema _TurnToFaceOffset = new(0x20514621BB363416);
 
     public ref bool TurnToFace
     {

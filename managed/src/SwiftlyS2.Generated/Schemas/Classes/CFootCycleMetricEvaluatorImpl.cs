@@ -17,7 +17,7 @@ internal partial class CFootCycleMetricEvaluatorImpl : CMotionMetricEvaluatorImp
 {
     public CFootCycleMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootIndicesOffset = new(0x1773C1814C840316);
+    internal static readonly LazySchema _FootIndicesOffset = new(0x1773C1814C840316);
 
     public ref CUtlVector<int> FootIndices
     {

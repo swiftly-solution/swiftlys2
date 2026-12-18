@@ -17,7 +17,7 @@ internal partial class C_CommandContextImpl : SchemaClass, C_CommandContext
 {
     public C_CommandContextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NeedsprocessingOffset = new(0x3A6A8A875B2C2AD1);
+    internal static readonly LazySchema _NeedsprocessingOffset = new(0x3A6A8A875B2C2AD1);
 
     public ref bool Needsprocessing
     {
@@ -26,7 +26,7 @@ internal partial class C_CommandContextImpl : SchemaClass, C_CommandContext
             return ref _Handle.AsRef<bool>(_NeedsprocessingOffset.Value);
         }
     }
-    private static readonly LazySchema _Command_numberOffset = new(0x3A6A8A87C6348ED6);
+    internal static readonly LazySchema _Command_numberOffset = new(0x3A6A8A87C6348ED6);
 
     public ref int Command_number
     {

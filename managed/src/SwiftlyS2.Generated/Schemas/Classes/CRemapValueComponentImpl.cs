@@ -17,7 +17,7 @@ internal partial class CRemapValueComponentImpl : CAnimGraphDoc_ComponentImpl, C
 {
     public CRemapValueComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x402F83134D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x402F83134D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CRemapValueComponentImpl : CAnimGraphDoc_ComponentImpl, C
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0x402F83137A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0x402F83137A87EDAF);
 
     public ref CUtlVector<CRemapValueItem> Items
     {

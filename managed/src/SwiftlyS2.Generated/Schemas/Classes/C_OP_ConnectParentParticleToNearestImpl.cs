@@ -17,7 +17,7 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
 {
     public C_OP_ConnectParentParticleToNearestImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstControlPointOffset = new(0x9C608BD072117650);
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x9C608BD072117650);
 
     public ref int FirstControlPoint
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _SecondControlPointOffset = new(0x9C608BD04D8D2B44);
+    internal static readonly LazySchema _SecondControlPointOffset = new(0x9C608BD04D8D2B44);
 
     public ref int SecondControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_SecondControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _UseRadiusOffset = new(0x9C608BD0B7D98E6A);
+    internal static readonly LazySchema _UseRadiusOffset = new(0x9C608BD0B7D98E6A);
 
     public ref bool UseRadius
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
             return ref _Handle.AsRef<bool>(_UseRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x9C608BD0A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x9C608BD0A7A20159);
     private CParticleCollectionFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionFloatInput RadiusScale
@@ -56,7 +56,7 @@ internal partial class C_OP_ConnectParentParticleToNearestImpl : CParticleFuncti
             return instance;
         }
     }
-    private static readonly LazySchema _ParentRadiusScaleOffset = new(0x9C608BD0CD77EF69);
+    internal static readonly LazySchema _ParentRadiusScaleOffset = new(0x9C608BD0CD77EF69);
     private CParticleCollectionFloatInputImpl? _ParentRadiusScaleInstance;
 
     public CParticleCollectionFloatInput ParentRadiusScale

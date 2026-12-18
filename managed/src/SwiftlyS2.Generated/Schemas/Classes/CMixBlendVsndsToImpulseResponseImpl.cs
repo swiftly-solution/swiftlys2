@@ -17,7 +17,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
 {
     public CMixBlendVsndsToImpulseResponseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Weight0Offset = new(0x1826A262087F9901);
+    internal static readonly LazySchema _Weight0Offset = new(0x1826A262087F9901);
 
     public ref float Weight0
     {
@@ -26,7 +26,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight0Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight1Offset = new(0x1826A262077F976E);
+    internal static readonly LazySchema _Weight1Offset = new(0x1826A262077F976E);
 
     public ref float Weight1
     {
@@ -35,7 +35,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight1Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight2Offset = new(0x1826A262067F95DB);
+    internal static readonly LazySchema _Weight2Offset = new(0x1826A262067F95DB);
 
     public ref float Weight2
     {
@@ -44,7 +44,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight2Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight3Offset = new(0x1826A262057F9448);
+    internal static readonly LazySchema _Weight3Offset = new(0x1826A262057F9448);
 
     public ref float Weight3
     {
@@ -53,7 +53,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight3Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight4Offset = new(0x1826A2620C7F9F4D);
+    internal static readonly LazySchema _Weight4Offset = new(0x1826A2620C7F9F4D);
 
     public ref float Weight4
     {
@@ -62,7 +62,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight4Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight5Offset = new(0x1826A2620B7F9DBA);
+    internal static readonly LazySchema _Weight5Offset = new(0x1826A2620B7F9DBA);
 
     public ref float Weight5
     {
@@ -71,7 +71,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight5Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight6Offset = new(0x1826A2620A7F9C27);
+    internal static readonly LazySchema _Weight6Offset = new(0x1826A2620A7F9C27);
 
     public ref float Weight6
     {
@@ -80,7 +80,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight6Offset.Value);
         }
     }
-    private static readonly LazySchema _Weight7Offset = new(0x1826A262097F9A94);
+    internal static readonly LazySchema _Weight7Offset = new(0x1826A262097F9A94);
 
     public ref float Weight7
     {
@@ -89,7 +89,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_Weight7Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS0Offset = new(0x1826A26232162A75);
+    internal static readonly LazySchema _PreDelayMS0Offset = new(0x1826A26232162A75);
 
     public ref float PreDelayMS0
     {
@@ -98,7 +98,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS0Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS1Offset = new(0x1826A262311628E2);
+    internal static readonly LazySchema _PreDelayMS1Offset = new(0x1826A262311628E2);
 
     public ref float PreDelayMS1
     {
@@ -107,7 +107,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS1Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS2Offset = new(0x1826A2623016274F);
+    internal static readonly LazySchema _PreDelayMS2Offset = new(0x1826A2623016274F);
 
     public ref float PreDelayMS2
     {
@@ -116,7 +116,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS2Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS3Offset = new(0x1826A2622F1625BC);
+    internal static readonly LazySchema _PreDelayMS3Offset = new(0x1826A2622F1625BC);
 
     public ref float PreDelayMS3
     {
@@ -125,7 +125,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS3Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS4Offset = new(0x1826A2622E162429);
+    internal static readonly LazySchema _PreDelayMS4Offset = new(0x1826A2622E162429);
 
     public ref float PreDelayMS4
     {
@@ -134,7 +134,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS4Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS5Offset = new(0x1826A2622D162296);
+    internal static readonly LazySchema _PreDelayMS5Offset = new(0x1826A2622D162296);
 
     public ref float PreDelayMS5
     {
@@ -143,7 +143,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS5Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS6Offset = new(0x1826A2622C162103);
+    internal static readonly LazySchema _PreDelayMS6Offset = new(0x1826A2622C162103);
 
     public ref float PreDelayMS6
     {
@@ -152,7 +152,7 @@ internal partial class CMixBlendVsndsToImpulseResponseImpl : CMixPropertyBaseImp
             return ref _Handle.AsRef<float>(_PreDelayMS6Offset.Value);
         }
     }
-    private static readonly LazySchema _PreDelayMS7Offset = new(0x1826A2622B161F70);
+    internal static readonly LazySchema _PreDelayMS7Offset = new(0x1826A2622B161F70);
 
     public ref float PreDelayMS7
     {

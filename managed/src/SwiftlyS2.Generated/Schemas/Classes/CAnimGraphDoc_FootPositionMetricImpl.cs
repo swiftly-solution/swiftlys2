@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FootPositionMetricImpl : CAnimGraphDoc_Moti
 {
     public CAnimGraphDoc_FootPositionMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FeetOffset = new(0xB937D9417910AFF5);
+    internal static readonly LazySchema _FeetOffset = new(0xB937D9417910AFF5);
 
     public ref CUtlVector<CUtlString> Feet
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_FootPositionMetricImpl : CAnimGraphDoc_Moti
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_FeetOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreSlopeOffset = new(0xB937D941541E43F2);
+    internal static readonly LazySchema _IgnoreSlopeOffset = new(0xB937D941541E43F2);
 
     public ref bool IgnoreSlope
     {

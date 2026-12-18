@@ -17,7 +17,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
 {
     public CMaterialDrawDescriptorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UvDensityOffset = new(0xE7C21000A7661B68);
+    internal static readonly LazySchema _UvDensityOffset = new(0xE7C21000A7661B68);
 
     public ref float UvDensity
     {
@@ -26,7 +26,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<float>(_UvDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0xE7C2100050AFF21F);
+    internal static readonly LazySchema _TintColorOffset = new(0xE7C2100050AFF21F);
 
     public ref Vector TintColor
     {
@@ -35,7 +35,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<Vector>(_TintColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0xE7C21000A0DB7DD1);
+    internal static readonly LazySchema _AlphaOffset = new(0xE7C21000A0DB7DD1);
 
     public ref float Alpha
     {
@@ -44,7 +44,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<float>(_AlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _NumMeshletsOffset = new(0xE7C21000A56D0338);
+    internal static readonly LazySchema _NumMeshletsOffset = new(0xE7C21000A56D0338);
 
     public ref uint NumMeshlets
     {
@@ -53,7 +53,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<uint>(_NumMeshletsOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstMeshletOffset = new(0xE7C210006DA99901);
+    internal static readonly LazySchema _FirstMeshletOffset = new(0xE7C210006DA99901);
 
     public ref uint FirstMeshlet
     {
@@ -62,7 +62,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<uint>(_FirstMeshletOffset.Value);
         }
     }
-    private static readonly LazySchema _AppliedIndexOffsetOffset = new(0xE7C21000A24FA35D);
+    internal static readonly LazySchema _AppliedIndexOffsetOffset = new(0xE7C21000A24FA35D);
 
     public ref uint AppliedIndexOffset
     {
@@ -71,7 +71,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<uint>(_AppliedIndexOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissivePrimitiveCountOffset = new(0xE7C210009D70E2EE);
+    internal static readonly LazySchema _EmissivePrimitiveCountOffset = new(0xE7C210009D70E2EE);
 
     public ref int EmissivePrimitiveCount
     {
@@ -80,7 +80,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<int>(_EmissivePrimitiveCountOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthVertexBufferIndexOffset = new(0xE7C2100049292FE2);
+    internal static readonly LazySchema _DepthVertexBufferIndexOffset = new(0xE7C2100049292FE2);
 
     public ref byte DepthVertexBufferIndex
     {
@@ -89,7 +89,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<byte>(_DepthVertexBufferIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshletPackedIVBIndexOffset = new(0xE7C21000A98C8BAC);
+    internal static readonly LazySchema _MeshletPackedIVBIndexOffset = new(0xE7C21000A98C8BAC);
 
     public ref byte MeshletPackedIVBIndex
     {
@@ -98,7 +98,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<byte>(_MeshletPackedIVBIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _RigidMeshPartsOffset = new(0xE7C2100062848C01);
+    internal static readonly LazySchema _RigidMeshPartsOffset = new(0xE7C2100062848C01);
 
     public ref CUtlLeanVector<CMaterialDrawDescriptor__RigidMeshPart_t, int> RigidMeshParts
     {
@@ -107,7 +107,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<CUtlLeanVector<CMaterialDrawDescriptor__RigidMeshPart_t, int>>(_RigidMeshPartsOffset.Value);
         }
     }
-    private static readonly LazySchema _RootBvhNodesOffset = new(0xE7C21000147870D0);
+    internal static readonly LazySchema _RootBvhNodesOffset = new(0xE7C21000147870D0);
 
     public ref CUtlLeanVector<ushort, int> RootBvhNodes
     {
@@ -116,7 +116,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<CUtlLeanVector<ushort, int>>(_RootBvhNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _PrimitiveTypeOffset = new(0xE7C2100041517C4A);
+    internal static readonly LazySchema _PrimitiveTypeOffset = new(0xE7C2100041517C4A);
 
     public ref RenderPrimitiveType_t PrimitiveType
     {
@@ -125,7 +125,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<RenderPrimitiveType_t>(_PrimitiveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseVertexOffset = new(0xE7C2100048F55CFA);
+    internal static readonly LazySchema _BaseVertexOffset = new(0xE7C2100048F55CFA);
 
     public ref int BaseVertex
     {
@@ -134,7 +134,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<int>(_BaseVertexOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexCountOffset = new(0xE7C2100012923E12);
+    internal static readonly LazySchema _VertexCountOffset = new(0xE7C2100012923E12);
 
     public ref int VertexCount
     {
@@ -143,7 +143,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<int>(_VertexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _StartIndexOffset = new(0xE7C210008A0ACD99);
+    internal static readonly LazySchema _StartIndexOffset = new(0xE7C210008A0ACD99);
 
     public ref int StartIndex
     {
@@ -152,7 +152,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<int>(_StartIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexCountOffset = new(0xE7C21000B0202EFE);
+    internal static readonly LazySchema _IndexCountOffset = new(0xE7C21000B0202EFE);
 
     public ref int IndexCount
     {
@@ -161,7 +161,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return ref _Handle.AsRef<int>(_IndexCountOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexBufferOffset = new(0xE7C210003C0C2701);
+    internal static readonly LazySchema _IndexBufferOffset = new(0xE7C210003C0C2701);
     private CRenderBufferBindingImpl? _IndexBufferInstance;
 
     public CRenderBufferBinding IndexBuffer
@@ -173,7 +173,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return instance;
         }
     }
-    private static readonly LazySchema _MeshletPackedIVBOffset = new(0xE7C21000015D34E4);
+    internal static readonly LazySchema _MeshletPackedIVBOffset = new(0xE7C21000015D34E4);
     private CRenderBufferBindingImpl? _MeshletPackedIVBInstance;
 
     public CRenderBufferBinding MeshletPackedIVB
@@ -185,7 +185,7 @@ internal partial class CMaterialDrawDescriptorImpl : SchemaClass, CMaterialDrawD
             return instance;
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0xE7C2100034ADFC00);
+    internal static readonly LazySchema _MaterialOffset = new(0xE7C2100034ADFC00);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {

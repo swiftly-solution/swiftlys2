@@ -17,7 +17,7 @@ internal partial class CLODComponentUpdaterImpl : CAnimComponentUpdaterImpl, CLO
 {
     public CLODComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ServerLODOffset = new(0xDE1020D244E2C75);
+    internal static readonly LazySchema _ServerLODOffset = new(0xDE1020D244E2C75);
 
     public ref int ServerLOD
     {

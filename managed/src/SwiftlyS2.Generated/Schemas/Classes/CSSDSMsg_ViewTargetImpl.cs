@@ -17,7 +17,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
 {
     public CSSDSMsg_ViewTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x4F31099BCAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x4F31099BCAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TextureIdOffset = new(0x4F31099B67AB25D9);
+    internal static readonly LazySchema _TextureIdOffset = new(0x4F31099B67AB25D9);
 
     public ref ulong TextureId
     {
@@ -39,7 +39,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<ulong>(_TextureIdOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0x4F31099B119108BB);
+    internal static readonly LazySchema _WidthOffset = new(0x4F31099B119108BB);
 
     public ref int Width
     {
@@ -48,7 +48,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0x4F31099BCAB61C56);
+    internal static readonly LazySchema _HeightOffset = new(0x4F31099BCAB61C56);
 
     public ref int Height
     {
@@ -57,7 +57,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _RequestedWidthOffset = new(0x4F31099BCCA175E9);
+    internal static readonly LazySchema _RequestedWidthOffset = new(0x4F31099BCCA175E9);
 
     public ref int RequestedWidth
     {
@@ -66,7 +66,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_RequestedWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _RequestedHeightOffset = new(0x4F31099B145278D8);
+    internal static readonly LazySchema _RequestedHeightOffset = new(0x4F31099B145278D8);
 
     public ref int RequestedHeight
     {
@@ -75,7 +75,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_RequestedHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _NumMipLevelsOffset = new(0x4F31099BD64413AC);
+    internal static readonly LazySchema _NumMipLevelsOffset = new(0x4F31099BD64413AC);
 
     public ref int NumMipLevels
     {
@@ -84,7 +84,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_NumMipLevelsOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0x4F31099BB725DB96);
+    internal static readonly LazySchema _DepthOffset = new(0x4F31099BB725DB96);
 
     public ref int Depth
     {
@@ -93,7 +93,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _MultisampleNumSamplesOffset = new(0x4F31099B1B468317);
+    internal static readonly LazySchema _MultisampleNumSamplesOffset = new(0x4F31099B1B468317);
 
     public ref int MultisampleNumSamples
     {
@@ -102,7 +102,7 @@ internal partial class CSSDSMsg_ViewTargetImpl : SchemaClass, CSSDSMsg_ViewTarge
             return ref _Handle.AsRef<int>(_MultisampleNumSamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _FormatOffset = new(0x4F31099BA87491AE);
+    internal static readonly LazySchema _FormatOffset = new(0x4F31099BA87491AE);
 
     public ref int Format
     {

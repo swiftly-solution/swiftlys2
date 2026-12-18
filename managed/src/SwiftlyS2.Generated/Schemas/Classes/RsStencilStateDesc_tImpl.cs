@@ -17,7 +17,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
 {
     public RsStencilStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrontStencilFuncOffset = new(0xA65B7AC581FBEC02);
+    internal static readonly LazySchema _FrontStencilFuncOffset = new(0xA65B7AC581FBEC02);
     private SchemaUntypedField? _FrontStencilFuncInstance;
 
     public SchemaUntypedField FrontStencilFunc
@@ -29,7 +29,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _BackStencilFuncOffset = new(0xA65B7AC520B49048);
+    internal static readonly LazySchema _BackStencilFuncOffset = new(0xA65B7AC520B49048);
     private SchemaUntypedField? _BackStencilFuncInstance;
 
     public SchemaUntypedField BackStencilFunc
@@ -41,7 +41,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _StencilEnableOffset = new(0xA65B7AC54518B5FC);
+    internal static readonly LazySchema _StencilEnableOffset = new(0xA65B7AC54518B5FC);
     private SchemaUntypedField? _StencilEnableInstance;
 
     public SchemaUntypedField StencilEnable
@@ -53,7 +53,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _FrontStencilFailOpOffset = new(0xA65B7AC59A6D86EF);
+    internal static readonly LazySchema _FrontStencilFailOpOffset = new(0xA65B7AC59A6D86EF);
     private SchemaUntypedField? _FrontStencilFailOpInstance;
 
     public SchemaUntypedField FrontStencilFailOp
@@ -65,7 +65,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _FrontStencilDepthFailOpOffset = new(0xA65B7AC5E8761D3E);
+    internal static readonly LazySchema _FrontStencilDepthFailOpOffset = new(0xA65B7AC5E8761D3E);
     private SchemaUntypedField? _FrontStencilDepthFailOpInstance;
 
     public SchemaUntypedField FrontStencilDepthFailOp
@@ -77,7 +77,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _FrontStencilPassOpOffset = new(0xA65B7AC586875BA2);
+    internal static readonly LazySchema _FrontStencilPassOpOffset = new(0xA65B7AC586875BA2);
     private SchemaUntypedField? _FrontStencilPassOpInstance;
 
     public SchemaUntypedField FrontStencilPassOp
@@ -89,7 +89,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _BackStencilFailOpOffset = new(0xA65B7AC557603E59);
+    internal static readonly LazySchema _BackStencilFailOpOffset = new(0xA65B7AC557603E59);
     private SchemaUntypedField? _BackStencilFailOpInstance;
 
     public SchemaUntypedField BackStencilFailOp
@@ -101,7 +101,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _BackStencilDepthFailOpOffset = new(0xA65B7AC5EA6F7BAC);
+    internal static readonly LazySchema _BackStencilDepthFailOpOffset = new(0xA65B7AC5EA6F7BAC);
     private SchemaUntypedField? _BackStencilDepthFailOpInstance;
 
     public SchemaUntypedField BackStencilDepthFailOp
@@ -113,7 +113,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _BackStencilPassOpOffset = new(0xA65B7AC51276F800);
+    internal static readonly LazySchema _BackStencilPassOpOffset = new(0xA65B7AC51276F800);
     private SchemaUntypedField? _BackStencilPassOpInstance;
 
     public SchemaUntypedField BackStencilPassOp
@@ -125,7 +125,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return instance;
         }
     }
-    private static readonly LazySchema _StencilReadMaskOffset = new(0xA65B7AC5C9D7494F);
+    internal static readonly LazySchema _StencilReadMaskOffset = new(0xA65B7AC5C9D7494F);
 
     public ref byte StencilReadMask
     {
@@ -134,7 +134,7 @@ internal partial class RsStencilStateDesc_tImpl : SchemaClass, RsStencilStateDes
             return ref _Handle.AsRef<byte>(_StencilReadMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _StencilWriteMaskOffset = new(0xA65B7AC5E50288E2);
+    internal static readonly LazySchema _StencilWriteMaskOffset = new(0xA65B7AC5E50288E2);
 
     public ref byte StencilWriteMask
     {

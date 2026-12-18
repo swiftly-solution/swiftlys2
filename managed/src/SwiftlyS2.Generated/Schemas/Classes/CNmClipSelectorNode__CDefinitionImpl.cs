@@ -17,7 +17,7 @@ internal partial class CNmClipSelectorNode__CDefinitionImpl : CNmClipReferenceNo
 {
     public CNmClipSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionNodeIndicesOffset = new(0xCF32AC18DA97B15D);
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0xCF32AC18DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmClipSelectorNode__CDefinitionImpl : CNmClipReferenceNo
             return instance;
         }
     }
-    private static readonly LazySchema _ConditionNodeIndicesOffset = new(0xCF32AC184A144D0F);
+    internal static readonly LazySchema _ConditionNodeIndicesOffset = new(0xCF32AC184A144D0F);
     private SchemaUntypedField? _ConditionNodeIndicesInstance;
 
     public SchemaUntypedField ConditionNodeIndices

@@ -17,7 +17,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
 {
     public CClientAlphaPropertyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistFadeStartOffset = new(0x5BDC1A3677D2A3A1);
+    internal static readonly LazySchema _DistFadeStartOffset = new(0x5BDC1A3677D2A3A1);
 
     public ref ushort DistFadeStart
     {
@@ -26,7 +26,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return ref _Handle.AsRef<ushort>(_DistFadeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _DistFadeEndOffset = new(0x5BDC1A3650F630E0);
+    internal static readonly LazySchema _DistFadeEndOffset = new(0x5BDC1A3650F630E0);
 
     public ref ushort DistFadeEnd
     {
@@ -35,7 +35,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return ref _Handle.AsRef<ushort>(_DistFadeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _DesyncOffsetOffset = new(0x5BDC1A368238B992);
+    internal static readonly LazySchema _DesyncOffsetOffset = new(0x5BDC1A368238B992);
     private SchemaUntypedField? _DesyncOffsetInstance;
 
     public SchemaUntypedField DesyncOffset
@@ -47,7 +47,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaOverrideOffset = new(0x5BDC1A3658938693);
+    internal static readonly LazySchema _AlphaOverrideOffset = new(0x5BDC1A3658938693);
     private SchemaUntypedField? _AlphaOverrideInstance;
 
     public SchemaUntypedField AlphaOverride
@@ -59,7 +59,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _ShadowAlphaOverrideOffset = new(0x5BDC1A3693F459F7);
+    internal static readonly LazySchema _ShadowAlphaOverrideOffset = new(0x5BDC1A3693F459F7);
     private SchemaUntypedField? _ShadowAlphaOverrideInstance;
 
     public SchemaUntypedField ShadowAlphaOverride
@@ -71,7 +71,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _RenderModeOffset = new(0x5BDC1A36679967A6);
+    internal static readonly LazySchema _RenderModeOffset = new(0x5BDC1A36679967A6);
     private SchemaUntypedField? _RenderModeInstance;
 
     public SchemaUntypedField RenderMode
@@ -83,7 +83,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _RenderFXOffset = new(0x5BDC1A36E510717F);
+    internal static readonly LazySchema _RenderFXOffset = new(0x5BDC1A36E510717F);
     private SchemaUntypedField? _RenderFXInstance;
 
     public SchemaUntypedField RenderFX
@@ -95,7 +95,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _AlphaOffset = new(0x5BDC1A36BFBA2497);
+    internal static readonly LazySchema _AlphaOffset = new(0x5BDC1A36BFBA2497);
 
     public ref byte Alpha
     {
@@ -104,7 +104,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return ref _Handle.AsRef<byte>(_AlphaOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeScaleOffset = new(0x5BDC1A3686B56425);
+    internal static readonly LazySchema _FadeScaleOffset = new(0x5BDC1A3686B56425);
 
     public ref float FadeScale
     {
@@ -113,7 +113,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return ref _Handle.AsRef<float>(_FadeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderFxStartTimeOffset = new(0x5BDC1A363AF1AAEE);
+    internal static readonly LazySchema _RenderFxStartTimeOffset = new(0x5BDC1A363AF1AAEE);
     private GameTime_tImpl? _RenderFxStartTimeInstance;
 
     public GameTime_t RenderFxStartTime
@@ -125,7 +125,7 @@ internal partial class CClientAlphaPropertyImpl : IClientAlphaPropertyImpl, CCli
             return instance;
         }
     }
-    private static readonly LazySchema _RenderFxDurationOffset = new(0x5BDC1A36E72206AD);
+    internal static readonly LazySchema _RenderFxDurationOffset = new(0x5BDC1A36E72206AD);
 
     public ref float RenderFxDuration
     {

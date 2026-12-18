@@ -17,7 +17,7 @@ internal partial class CParticleFunctionPreEmissionImpl : CParticleFunctionOpera
 {
     public CParticleFunctionPreEmissionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RunOnceOffset = new(0x60FF68618CD905F);
+    internal static readonly LazySchema _RunOnceOffset = new(0x60FF68618CD905F);
 
     public ref bool RunOnce
     {

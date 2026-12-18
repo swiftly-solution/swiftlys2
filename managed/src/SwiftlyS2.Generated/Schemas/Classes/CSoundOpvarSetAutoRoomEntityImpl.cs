@@ -17,7 +17,7 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
 {
     public CSoundOpvarSetAutoRoomEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TraceResultsOffset = new(0x13ABD76E24ADC8DC);
+    internal static readonly LazySchema _TraceResultsOffset = new(0x13ABD76E24ADC8DC);
 
     public ref CUtlVector<SoundOpvarTraceResult_t> TraceResults
     {
@@ -26,7 +26,7 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
             return ref _Handle.AsRef<CUtlVector<SoundOpvarTraceResult_t>>(_TraceResultsOffset.Value);
         }
     }
-    private static readonly LazySchema _DoorwayPairsOffset = new(0x13ABD76EFAD6453D);
+    internal static readonly LazySchema _DoorwayPairsOffset = new(0x13ABD76EFAD6453D);
 
     public ref CUtlVector<AutoRoomDoorwayPairs_t> DoorwayPairs
     {
@@ -35,7 +35,7 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
             return ref _Handle.AsRef<CUtlVector<AutoRoomDoorwayPairs_t>>(_DoorwayPairsOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0x13ABD76E4CF0EBC6);
+    internal static readonly LazySchema _SizeOffset = new(0x13ABD76E4CF0EBC6);
 
     public ref float Size
     {
@@ -44,7 +44,7 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
             return ref _Handle.AsRef<float>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightToleranceOffset = new(0x13ABD76EB388225F);
+    internal static readonly LazySchema _HeightToleranceOffset = new(0x13ABD76EB388225F);
 
     public ref float HeightTolerance
     {
@@ -53,7 +53,7 @@ internal partial class CSoundOpvarSetAutoRoomEntityImpl : CSoundOpvarSetPointEnt
             return ref _Handle.AsRef<float>(_HeightToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeSqrOffset = new(0x13ABD76E063EF878);
+    internal static readonly LazySchema _SizeSqrOffset = new(0x13ABD76E063EF878);
 
     public ref float SizeSqr
     {

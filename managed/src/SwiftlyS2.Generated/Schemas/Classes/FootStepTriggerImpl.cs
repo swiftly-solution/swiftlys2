@@ -17,7 +17,7 @@ internal partial class FootStepTriggerImpl : SchemaClass, FootStepTrigger
 {
     public FootStepTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagsOffset = new(0xD1D326CDB46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xD1D326CDB46C8540);
 
     public ref CUtlVector<int> Tags
     {
@@ -26,7 +26,7 @@ internal partial class FootStepTriggerImpl : SchemaClass, FootStepTrigger
             return ref _Handle.AsRef<CUtlVector<int>>(_TagsOffset.Value);
         }
     }
-    private static readonly LazySchema _FootIndexOffset = new(0xD1D326CD67D56BAB);
+    internal static readonly LazySchema _FootIndexOffset = new(0xD1D326CD67D56BAB);
 
     public ref int FootIndex
     {
@@ -35,7 +35,7 @@ internal partial class FootStepTriggerImpl : SchemaClass, FootStepTrigger
             return ref _Handle.AsRef<int>(_FootIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerPhaseOffset = new(0xD1D326CD486B84EE);
+    internal static readonly LazySchema _TriggerPhaseOffset = new(0xD1D326CD486B84EE);
 
     public ref StepPhase TriggerPhase
     {

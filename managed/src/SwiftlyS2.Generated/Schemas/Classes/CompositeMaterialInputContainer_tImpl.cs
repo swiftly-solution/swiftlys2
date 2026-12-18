@@ -17,7 +17,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
 {
     public CompositeMaterialInputContainer_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x6B247F56154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x6B247F56154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _CompositeMaterialInputContainerSourceTypeOffset = new(0x6B247F5999ADAAF);
+    internal static readonly LazySchema _CompositeMaterialInputContainerSourceTypeOffset = new(0x6B247F5999ADAAF);
 
     public ref CompositeMaterialInputContainerSourceType_t CompositeMaterialInputContainerSourceType
     {
@@ -35,7 +35,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             return ref _Handle.AsRef<CompositeMaterialInputContainerSourceType_t>(_CompositeMaterialInputContainerSourceTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrSpecificContainerMaterialOffset = new(0x6B247F5EA588AF6);
+    internal static readonly LazySchema _StrSpecificContainerMaterialOffset = new(0x6B247F5EA588AF6);
     private SchemaUntypedField? _StrSpecificContainerMaterialInstance;
 
     public SchemaUntypedField StrSpecificContainerMaterial
@@ -47,7 +47,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             return instance;
         }
     }
-    private static readonly LazySchema _StrAttrNameOffset = new(0x6B247F53B064C18);
+    internal static readonly LazySchema _StrAttrNameOffset = new(0x6B247F53B064C18);
 
     public string StrAttrName
     {
@@ -60,7 +60,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             Schema.SetCUtlString(_Handle, _StrAttrNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrAliasOffset = new(0x6B247F503F2D55C);
+    internal static readonly LazySchema _StrAliasOffset = new(0x6B247F503F2D55C);
 
     public string StrAlias
     {
@@ -73,7 +73,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             Schema.SetCUtlString(_Handle, _StrAliasOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LooseVariablesOffset = new(0x6B247F59ED0926E);
+    internal static readonly LazySchema _LooseVariablesOffset = new(0x6B247F59ED0926E);
 
     public ref CUtlVector<CompositeMaterialInputLooseVariable_t> LooseVariables
     {
@@ -82,7 +82,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             return ref _Handle.AsRef<CUtlVector<CompositeMaterialInputLooseVariable_t>>(_LooseVariablesOffset.Value);
         }
     }
-    private static readonly LazySchema _StrAttrNameForVarOffset = new(0x6B247F5360DD69C);
+    internal static readonly LazySchema _StrAttrNameForVarOffset = new(0x6B247F5360DD69C);
 
     public string StrAttrNameForVar
     {
@@ -95,7 +95,7 @@ internal partial class CompositeMaterialInputContainer_tImpl : SchemaClass, Comp
             Schema.SetCUtlString(_Handle, _StrAttrNameForVarOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ExposeExternallyOffset = new(0x6B247F552CA5AD1);
+    internal static readonly LazySchema _ExposeExternallyOffset = new(0x6B247F552CA5AD1);
 
     public ref bool ExposeExternally
     {

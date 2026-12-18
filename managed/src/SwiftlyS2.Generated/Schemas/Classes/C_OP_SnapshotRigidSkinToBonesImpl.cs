@@ -17,7 +17,7 @@ internal partial class C_OP_SnapshotRigidSkinToBonesImpl : CParticleFunctionOper
 {
     public C_OP_SnapshotRigidSkinToBonesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformNormalsOffset = new(0x208C05EB3C6BFD75);
+    internal static readonly LazySchema _TransformNormalsOffset = new(0x208C05EB3C6BFD75);
 
     public ref bool TransformNormals
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SnapshotRigidSkinToBonesImpl : CParticleFunctionOper
             return ref _Handle.AsRef<bool>(_TransformNormalsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformRadiiOffset = new(0x208C05EB8183F664);
+    internal static readonly LazySchema _TransformRadiiOffset = new(0x208C05EB8183F664);
 
     public ref bool TransformRadii
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SnapshotRigidSkinToBonesImpl : CParticleFunctionOper
             return ref _Handle.AsRef<bool>(_TransformRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x208C05EB3F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x208C05EB3F31A6BD);
 
     public ref int ControlPointNumber
     {

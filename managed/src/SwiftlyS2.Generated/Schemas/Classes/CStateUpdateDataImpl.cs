@@ -17,7 +17,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
 {
     public CStateUpdateDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xD984C8C64D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xD984C8C64D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ScriptOffset = new(0xD984C8C629D70FB0);
+    internal static readonly LazySchema _ScriptOffset = new(0xD984C8C629D70FB0);
     private AnimScriptHandleImpl? _ScriptInstance;
 
     public AnimScriptHandle Script
@@ -42,7 +42,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _TransitionIndicesOffset = new(0xD984C8C689E40507);
+    internal static readonly LazySchema _TransitionIndicesOffset = new(0xD984C8C689E40507);
 
     public ref CUtlVector<int> TransitionIndices
     {
@@ -51,7 +51,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return ref _Handle.AsRef<CUtlVector<int>>(_TransitionIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _ActionsOffset = new(0xD984C8C68D622684);
+    internal static readonly LazySchema _ActionsOffset = new(0xD984C8C68D622684);
 
     public ref CUtlVector<CStateActionUpdater> Actions
     {
@@ -60,7 +60,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return ref _Handle.AsRef<CUtlVector<CStateActionUpdater>>(_ActionsOffset.Value);
         }
     }
-    private static readonly LazySchema _StateIDOffset = new(0xD984C8C65362B56B);
+    internal static readonly LazySchema _StateIDOffset = new(0xD984C8C65362B56B);
     private AnimStateIDImpl? _StateIDInstance;
 
     public AnimStateID StateID
@@ -72,7 +72,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _IsStartStateOffset = new(0xD984C8C6B4CEE040);
+    internal static readonly LazySchema _IsStartStateOffset = new(0xD984C8C6B4CEE040);
     private SchemaUntypedField? _IsStartStateInstance;
 
     public SchemaUntypedField IsStartState
@@ -84,7 +84,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _IsEndStateOffset = new(0xD984C8C65C2338AF);
+    internal static readonly LazySchema _IsEndStateOffset = new(0xD984C8C65C2338AF);
     private SchemaUntypedField? _IsEndStateInstance;
 
     public SchemaUntypedField IsEndState
@@ -96,7 +96,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _IsPassthroughOffset = new(0xD984C8C6F0AD9431);
+    internal static readonly LazySchema _IsPassthroughOffset = new(0xD984C8C6F0AD9431);
     private SchemaUntypedField? _IsPassthroughInstance;
 
     public SchemaUntypedField IsPassthrough
@@ -108,7 +108,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xD984C8C64B319C83);
+    internal static readonly LazySchema _IsPassthroughRootMotionOffset = new(0xD984C8C64B319C83);
     private SchemaUntypedField? _IsPassthroughRootMotionInstance;
 
     public SchemaUntypedField IsPassthroughRootMotion
@@ -120,7 +120,7 @@ internal partial class CStateUpdateDataImpl : SchemaClass, CStateUpdateData
             return instance;
         }
     }
-    private static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xD984C8C60DFCB92D);
+    internal static readonly LazySchema _PreEvaluatePassthroughTransitionPathOffset = new(0xD984C8C60DFCB92D);
     private SchemaUntypedField? _PreEvaluatePassthroughTransitionPathInstance;
 
     public SchemaUntypedField PreEvaluatePassthroughTransitionPath

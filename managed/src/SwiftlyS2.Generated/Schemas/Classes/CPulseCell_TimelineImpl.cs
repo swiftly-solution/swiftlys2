@@ -17,7 +17,7 @@ internal partial class CPulseCell_TimelineImpl : CPulseCell_BaseYieldingInflowIm
 {
     public CPulseCell_TimelineImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimelineEventsOffset = new(0xF1185F93C91CDDC3);
+    internal static readonly LazySchema _TimelineEventsOffset = new(0xF1185F93C91CDDC3);
 
     public ref CUtlVector<CPulseCell_Timeline__TimelineEvent_t> TimelineEvents
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_TimelineImpl : CPulseCell_BaseYieldingInflowIm
             return ref _Handle.AsRef<CUtlVector<CPulseCell_Timeline__TimelineEvent_t>>(_TimelineEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitForChildOutflowsOffset = new(0xF1185F933F8E29C6);
+    internal static readonly LazySchema _WaitForChildOutflowsOffset = new(0xF1185F933F8E29C6);
 
     public ref bool WaitForChildOutflows
     {
@@ -35,7 +35,7 @@ internal partial class CPulseCell_TimelineImpl : CPulseCell_BaseYieldingInflowIm
             return ref _Handle.AsRef<bool>(_WaitForChildOutflowsOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFinishedOffset = new(0xF1185F938D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0xF1185F938D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished

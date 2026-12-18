@@ -17,7 +17,7 @@ internal partial class ParamSpan_tImpl : SchemaClass, ParamSpan_t
 {
     public ParamSpan_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SamplesOffset = new(0x5EE209D9364CA9DC);
+    internal static readonly LazySchema _SamplesOffset = new(0x5EE209D9364CA9DC);
 
     public ref CUtlVector<ParamSpanSample_t> Samples
     {
@@ -26,7 +26,7 @@ internal partial class ParamSpan_tImpl : SchemaClass, ParamSpan_t
             return ref _Handle.AsRef<CUtlVector<ParamSpanSample_t>>(_SamplesOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x5EE209D9679286A4);
+    internal static readonly LazySchema _ParamOffset = new(0x5EE209D9679286A4);
     private CAnimParamHandleImpl? _ParamInstance;
 
     public CAnimParamHandle Param
@@ -38,7 +38,7 @@ internal partial class ParamSpan_tImpl : SchemaClass, ParamSpan_t
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTypeOffset = new(0x5EE209D9F05DFDD9);
+    internal static readonly LazySchema _ParamTypeOffset = new(0x5EE209D9F05DFDD9);
 
     public ref AnimParamType_t ParamType
     {
@@ -47,7 +47,7 @@ internal partial class ParamSpan_tImpl : SchemaClass, ParamSpan_t
             return ref _Handle.AsRef<AnimParamType_t>(_ParamTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartCycleOffset = new(0x5EE209D9ABB46051);
+    internal static readonly LazySchema _StartCycleOffset = new(0x5EE209D9ABB46051);
 
     public ref float StartCycle
     {
@@ -56,7 +56,7 @@ internal partial class ParamSpan_tImpl : SchemaClass, ParamSpan_t
             return ref _Handle.AsRef<float>(_StartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCycleOffset = new(0x5EE209D9176E8F62);
+    internal static readonly LazySchema _EndCycleOffset = new(0x5EE209D9176E8F62);
 
     public ref float EndCycle
     {

@@ -17,7 +17,7 @@ internal partial class ResourceId_tImpl : SchemaClass, ResourceId_t
 {
     public ResourceId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x21F7998BDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x21F7998BDCB0894A);
 
     public ref ulong Value
     {

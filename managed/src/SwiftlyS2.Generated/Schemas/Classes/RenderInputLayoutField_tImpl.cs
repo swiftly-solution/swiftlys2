@@ -17,7 +17,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
 {
     public RenderInputLayoutField_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SemanticNameOffset = new(0x752C88F08F25E44C);
+    internal static readonly LazySchema _SemanticNameOffset = new(0x752C88F08F25E44C);
 
     public string SemanticName
     {
@@ -30,7 +30,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
             Schema.SetFixedString(_Handle, _SemanticNameOffset.Value, value, 32);
         }
     }
-    private static readonly LazySchema _SemanticIndexOffset = new(0x752C88F0AAC99783);
+    internal static readonly LazySchema _SemanticIndexOffset = new(0x752C88F0AAC99783);
 
     public ref byte SemanticIndex
     {
@@ -39,7 +39,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
             return ref _Handle.AsRef<byte>(_SemanticIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x752C88F027734C8E);
+    internal static readonly LazySchema _OffsetOffset = new(0x752C88F027734C8E);
 
     public ref short Offset
     {
@@ -48,7 +48,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
             return ref _Handle.AsRef<short>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotOffset = new(0x752C88F08A37D215);
+    internal static readonly LazySchema _SlotOffset = new(0x752C88F08A37D215);
 
     public ref byte Slot
     {
@@ -57,7 +57,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
             return ref _Handle.AsRef<byte>(_SlotOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotTypeOffset = new(0x752C88F05072B95D);
+    internal static readonly LazySchema _SlotTypeOffset = new(0x752C88F05072B95D);
 
     public ref RenderSlotType_t SlotType
     {
@@ -66,7 +66,7 @@ internal partial class RenderInputLayoutField_tImpl : SchemaClass, RenderInputLa
             return ref _Handle.AsRef<RenderSlotType_t>(_SlotTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ShaderSemanticOffset = new(0x752C88F0897CAA95);
+    internal static readonly LazySchema _ShaderSemanticOffset = new(0x752C88F0897CAA95);
 
     public string ShaderSemantic
     {

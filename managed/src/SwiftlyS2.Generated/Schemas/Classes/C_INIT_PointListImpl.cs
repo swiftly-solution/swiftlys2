@@ -17,7 +17,7 @@ internal partial class C_INIT_PointListImpl : CParticleFunctionInitializerImpl, 
 {
     public C_INIT_PointListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x5E193E54E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x5E193E54E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_PointListImpl : CParticleFunctionInitializerImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _PointListOffset = new(0x5E193E54976AB4FD);
+    internal static readonly LazySchema _PointListOffset = new(0x5E193E54976AB4FD);
 
     public ref CUtlVector<PointDefinition_t> PointList
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_PointListImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<CUtlVector<PointDefinition_t>>(_PointListOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaceAlongPathOffset = new(0x5E193E5481CF2E1A);
+    internal static readonly LazySchema _PlaceAlongPathOffset = new(0x5E193E5481CF2E1A);
 
     public ref bool PlaceAlongPath
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_PointListImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_PlaceAlongPathOffset.Value);
         }
     }
-    private static readonly LazySchema _ClosedLoopOffset = new(0x5E193E547C20D1AB);
+    internal static readonly LazySchema _ClosedLoopOffset = new(0x5E193E547C20D1AB);
 
     public ref bool ClosedLoop
     {
@@ -56,7 +56,7 @@ internal partial class C_INIT_PointListImpl : CParticleFunctionInitializerImpl, 
             return ref _Handle.AsRef<bool>(_ClosedLoopOffset.Value);
         }
     }
-    private static readonly LazySchema _NumPointsAlongPathOffset = new(0x5E193E54ACB5FC8A);
+    internal static readonly LazySchema _NumPointsAlongPathOffset = new(0x5E193E54ACB5FC8A);
 
     public ref int NumPointsAlongPath
     {

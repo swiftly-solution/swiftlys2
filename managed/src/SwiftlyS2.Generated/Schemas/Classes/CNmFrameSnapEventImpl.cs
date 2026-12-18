@@ -17,7 +17,7 @@ internal partial class CNmFrameSnapEventImpl : CNmEventImpl, CNmFrameSnapEvent
 {
     public CNmFrameSnapEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FrameSnapModeOffset = new(0x948CA66C6C68AC59);
+    internal static readonly LazySchema _FrameSnapModeOffset = new(0x948CA66C6C68AC59);
 
     public ref NmFrameSnapEventMode_t FrameSnapMode
     {

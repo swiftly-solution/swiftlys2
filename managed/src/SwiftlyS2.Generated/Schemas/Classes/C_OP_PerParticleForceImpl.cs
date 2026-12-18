@@ -17,7 +17,7 @@ internal partial class C_OP_PerParticleForceImpl : CParticleFunctionForceImpl, C
 {
     public C_OP_PerParticleForceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceScaleOffset = new(0x70EFAEAD4817F390);
+    internal static readonly LazySchema _ForceScaleOffset = new(0x70EFAEAD4817F390);
     private CPerParticleFloatInputImpl? _ForceScaleInstance;
 
     public CPerParticleFloatInput ForceScale
@@ -29,7 +29,7 @@ internal partial class C_OP_PerParticleForceImpl : CParticleFunctionForceImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ForceOffset = new(0x70EFAEADE530B0A8);
+    internal static readonly LazySchema _ForceOffset = new(0x70EFAEADE530B0A8);
     private CPerParticleVecInputImpl? _ForceInstance;
 
     public CPerParticleVecInput Force
@@ -41,7 +41,7 @@ internal partial class C_OP_PerParticleForceImpl : CParticleFunctionForceImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _CPOffset = new(0x70EFAEADEB661472);
+    internal static readonly LazySchema _CPOffset = new(0x70EFAEADEB661472);
 
     public ref int CP
     {

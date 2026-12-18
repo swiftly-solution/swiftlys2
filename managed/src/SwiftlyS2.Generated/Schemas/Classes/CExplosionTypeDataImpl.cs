@@ -17,7 +17,7 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
 {
     public CExplosionTypeDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundNameOffset = new(0x53BD97FD87A55E2F);
+    internal static readonly LazySchema _SoundNameOffset = new(0x53BD97FD87A55E2F);
     private SchemaUntypedField? _SoundNameInstance;
 
     public SchemaUntypedField SoundName
@@ -29,7 +29,7 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
             return instance;
         }
     }
-    private static readonly LazySchema _ParticleEffectOffset = new(0x53BD97FDB4EA2DBA);
+    internal static readonly LazySchema _ParticleEffectOffset = new(0x53BD97FDB4EA2DBA);
     private SchemaUntypedField? _ParticleEffectInstance;
 
     public SchemaUntypedField ParticleEffect
@@ -41,7 +41,7 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
             return instance;
         }
     }
-    private static readonly LazySchema _IsIncindiaryOffset = new(0x53BD97FDB9614A8F);
+    internal static readonly LazySchema _IsIncindiaryOffset = new(0x53BD97FDB9614A8F);
 
     public ref bool IsIncindiary
     {
@@ -50,7 +50,7 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
             return ref _Handle.AsRef<bool>(_IsIncindiaryOffset.Value);
         }
     }
-    private static readonly LazySchema _HasForcesOffset = new(0x53BD97FD35E7AC67);
+    internal static readonly LazySchema _HasForcesOffset = new(0x53BD97FD35E7AC67);
 
     public ref bool HasForces
     {
@@ -59,7 +59,7 @@ internal partial class CExplosionTypeDataImpl : SchemaClass, CExplosionTypeData
             return ref _Handle.AsRef<bool>(_HasForcesOffset.Value);
         }
     }
-    private static readonly LazySchema _DecalTypeOffset = new(0x53BD97FD0E753AAE);
+    internal static readonly LazySchema _DecalTypeOffset = new(0x53BD97FD0E753AAE);
 
     public ref CGlobalSymbol DecalType
     {

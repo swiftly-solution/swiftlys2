@@ -17,7 +17,7 @@ internal partial class CPhysSurfacePropertiesVehicleImpl : SchemaClass, CPhysSur
 {
     public CPhysSurfacePropertiesVehicleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WheelDragOffset = new(0x5B1104DCC04986AE);
+    internal static readonly LazySchema _WheelDragOffset = new(0x5B1104DCC04986AE);
 
     public ref float WheelDrag
     {
@@ -26,7 +26,7 @@ internal partial class CPhysSurfacePropertiesVehicleImpl : SchemaClass, CPhysSur
             return ref _Handle.AsRef<float>(_WheelDragOffset.Value);
         }
     }
-    private static readonly LazySchema _WheelFrictionScaleOffset = new(0x5B1104DC7A6D9A4C);
+    internal static readonly LazySchema _WheelFrictionScaleOffset = new(0x5B1104DC7A6D9A4C);
 
     public ref float WheelFrictionScale
     {

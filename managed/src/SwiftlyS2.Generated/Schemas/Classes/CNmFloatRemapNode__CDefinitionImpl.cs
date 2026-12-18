@@ -17,7 +17,7 @@ internal partial class CNmFloatRemapNode__CDefinitionImpl : CNmFloatValueNode__C
 {
     public CNmFloatRemapNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x5169293495E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x5169293495E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatRemapNode__CDefinitionImpl : CNmFloatValueNode__C
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputRangeOffset = new(0x51692934096AEBF0);
+    internal static readonly LazySchema _InputRangeOffset = new(0x51692934096AEBF0);
     private CNmFloatRemapNode__RemapRange_tImpl? _InputRangeInstance;
 
     public CNmFloatRemapNode__RemapRange_t InputRange
@@ -38,7 +38,7 @@ internal partial class CNmFloatRemapNode__CDefinitionImpl : CNmFloatValueNode__C
             return instance;
         }
     }
-    private static readonly LazySchema _OutputRangeOffset = new(0x5169293437E0CA29);
+    internal static readonly LazySchema _OutputRangeOffset = new(0x5169293437E0CA29);
     private CNmFloatRemapNode__RemapRange_tImpl? _OutputRangeInstance;
 
     public CNmFloatRemapNode__RemapRange_t OutputRange

@@ -17,7 +17,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
 {
     public CDSPMixgroupModifierImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MixgroupOffset = new(0xDF83C91D89577218);
+    internal static readonly LazySchema _MixgroupOffset = new(0xDF83C91D89577218);
 
     public string Mixgroup
     {
@@ -30,7 +30,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
             Schema.SetCUtlString(_Handle, _MixgroupOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ModifierOffset = new(0xDF83C91D55620FB6);
+    internal static readonly LazySchema _ModifierOffset = new(0xDF83C91D55620FB6);
 
     public ref float Modifier
     {
@@ -39,7 +39,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
             return ref _Handle.AsRef<float>(_ModifierOffset.Value);
         }
     }
-    private static readonly LazySchema _ModifierMinOffset = new(0xDF83C91D62C9A002);
+    internal static readonly LazySchema _ModifierMinOffset = new(0xDF83C91D62C9A002);
 
     public ref float ModifierMin
     {
@@ -48,7 +48,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
             return ref _Handle.AsRef<float>(_ModifierMinOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceModifierOffset = new(0xDF83C91D64BF2A67);
+    internal static readonly LazySchema _SourceModifierOffset = new(0xDF83C91D64BF2A67);
 
     public ref float SourceModifier
     {
@@ -57,7 +57,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
             return ref _Handle.AsRef<float>(_SourceModifierOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceModifierMinOffset = new(0xDF83C91D59151DE1);
+    internal static readonly LazySchema _SourceModifierMinOffset = new(0xDF83C91D59151DE1);
 
     public ref float SourceModifierMin
     {
@@ -66,7 +66,7 @@ internal partial class CDSPMixgroupModifierImpl : SchemaClass, CDSPMixgroupModif
             return ref _Handle.AsRef<float>(_SourceModifierMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ListenerReverbModifierWhenSourceReverbIsActiveOffset = new(0xDF83C91DC98A5029);
+    internal static readonly LazySchema _ListenerReverbModifierWhenSourceReverbIsActiveOffset = new(0xDF83C91DC98A5029);
 
     public ref float ListenerReverbModifierWhenSourceReverbIsActive
     {

@@ -17,14 +17,14 @@ internal partial class FeSourceEdge_tImpl : SchemaClass, FeSourceEdge_t
 {
     public FeSourceEdge_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x88268BD3CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x88268BD3CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x88268BD3CD6694B9, 2, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }

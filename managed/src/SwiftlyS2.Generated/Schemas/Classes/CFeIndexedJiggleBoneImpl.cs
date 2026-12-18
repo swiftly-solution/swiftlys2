@@ -17,7 +17,7 @@ internal partial class CFeIndexedJiggleBoneImpl : SchemaClass, CFeIndexedJiggleB
 {
     public CFeIndexedJiggleBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x1DD153AEF6FB9B19);
+    internal static readonly LazySchema _NodeOffset = new(0x1DD153AEF6FB9B19);
 
     public ref uint Node
     {
@@ -26,7 +26,7 @@ internal partial class CFeIndexedJiggleBoneImpl : SchemaClass, CFeIndexedJiggleB
             return ref _Handle.AsRef<uint>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _JiggleParentOffset = new(0x1DD153AE8AABF3B9);
+    internal static readonly LazySchema _JiggleParentOffset = new(0x1DD153AE8AABF3B9);
 
     public ref uint JiggleParent
     {
@@ -35,7 +35,7 @@ internal partial class CFeIndexedJiggleBoneImpl : SchemaClass, CFeIndexedJiggleB
             return ref _Handle.AsRef<uint>(_JiggleParentOffset.Value);
         }
     }
-    private static readonly LazySchema _JiggleBoneOffset = new(0x1DD153AE6038C557);
+    internal static readonly LazySchema _JiggleBoneOffset = new(0x1DD153AE6038C557);
     private CFeJiggleBoneImpl? _JiggleBoneInstance;
 
     public CFeJiggleBone JiggleBone

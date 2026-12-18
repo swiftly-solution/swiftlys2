@@ -17,7 +17,7 @@ internal partial class CPhysPulleyImpl : CPhysConstraintImpl, CPhysPulley
 {
     public CPhysPulleyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Position2Offset = new(0xDCB3A22333568F48);
+    internal static readonly LazySchema _Position2Offset = new(0xDCB3A22333568F48);
 
     public ref Vector Position2
     {
@@ -26,19 +26,19 @@ internal partial class CPhysPulleyImpl : CPhysConstraintImpl, CPhysPulley
             return ref _Handle.AsRef<Vector>(_Position2Offset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xDCB3A223F836806A);
+    internal static readonly LazySchema _OffsetOffset = new(0xDCB3A223F836806A);
     private SchemaFixedArray<Vector>? _OffsetInstance;
 
     public ISchemaFixedArray<Vector> Offset
     {
         get
         {
-            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 0xDCB3A223F836806A, 2, 12, 4);
+            var instance = _OffsetInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _OffsetOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _AddLengthOffset = new(0xDCB3A223A30AA6D8);
+    internal static readonly LazySchema _AddLengthOffset = new(0xDCB3A223A30AA6D8);
 
     public ref float AddLength
     {
@@ -47,7 +47,7 @@ internal partial class CPhysPulleyImpl : CPhysConstraintImpl, CPhysPulley
             return ref _Handle.AsRef<float>(_AddLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _GearRatioOffset = new(0xDCB3A223DF6EB135);
+    internal static readonly LazySchema _GearRatioOffset = new(0xDCB3A223DF6EB135);
 
     public ref float GearRatio
     {

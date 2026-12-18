@@ -17,7 +17,7 @@ internal partial class CNmIDToFloatNode__CDefinitionImpl : CNmFloatValueNode__CD
 {
     public CNmIDToFloatNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x9F6F687D95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x9F6F687D95E89F27);
 
     public ref short InputValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDToFloatNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<short>(_InputValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultValueOffset = new(0x9F6F687DBBE0341F);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x9F6F687DBBE0341F);
 
     public ref float DefaultValue
     {
@@ -35,7 +35,7 @@ internal partial class CNmIDToFloatNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _IDsOffset = new(0x9F6F687D0C180009);
+    internal static readonly LazySchema _IDsOffset = new(0x9F6F687D0C180009);
     private SchemaUntypedField? _IDsInstance;
 
     public SchemaUntypedField IDs
@@ -47,7 +47,7 @@ internal partial class CNmIDToFloatNode__CDefinitionImpl : CNmFloatValueNode__CD
             return instance;
         }
     }
-    private static readonly LazySchema _ValuesOffset = new(0x9F6F687DFBEDDADB);
+    internal static readonly LazySchema _ValuesOffset = new(0x9F6F687DFBEDDADB);
     private SchemaUntypedField? _ValuesInstance;
 
     public SchemaUntypedField Values

@@ -17,7 +17,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
 {
     public CInfoChoreoAnchorPositionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginLSOffset = new(0xFA471256524669D2);
+    internal static readonly LazySchema _OriginLSOffset = new(0xFA471256524669D2);
 
     public ref Vector OriginLS
     {
@@ -26,7 +26,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<Vector>(_OriginLSOffset.Value);
         }
     }
-    private static readonly LazySchema _AnglesLSOffset = new(0xFA471256B665ECB9);
+    internal static readonly LazySchema _AnglesLSOffset = new(0xFA471256B665ECB9);
 
     public ref Quaternion AnglesLS
     {
@@ -35,7 +35,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<Quaternion>(_AnglesLSOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtentsMinOffset = new(0xFA47125608FFBE26);
+    internal static readonly LazySchema _ExtentsMinOffset = new(0xFA47125608FFBE26);
 
     public ref Vector ExtentsMin
     {
@@ -44,7 +44,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<Vector>(_ExtentsMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ExtentsMaxOffset = new(0xFA4712561B14F534);
+    internal static readonly LazySchema _ExtentsMaxOffset = new(0xFA4712561B14F534);
 
     public ref Vector ExtentsMax
     {
@@ -53,7 +53,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<Vector>(_ExtentsMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xFA4712565ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xFA4712565ACFC08D);
 
     public ref float Radius
     {
@@ -62,7 +62,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyWarpPositionOffset = new(0xFA471256277706AE);
+    internal static readonly LazySchema _OnlyWarpPositionOffset = new(0xFA471256277706AE);
 
     public ref bool OnlyWarpPosition
     {
@@ -71,7 +71,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<bool>(_OnlyWarpPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0xFA4712569FD3A1B7);
+    internal static readonly LazySchema _ParentOffset = new(0xFA4712569FD3A1B7);
 
     public ref CHandle<CBaseEntity> Parent
     {
@@ -80,7 +80,7 @@ internal partial class CInfoChoreoAnchorPositionImpl : SchemaClass, CInfoChoreoA
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeTypeOffset = new(0xFA471256AE159B72);
+    internal static readonly LazySchema _ShapeTypeOffset = new(0xFA471256AE159B72);
 
     public ref CInfoChoreoLocatorShapeType_t ShapeType
     {

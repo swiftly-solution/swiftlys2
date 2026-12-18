@@ -17,7 +17,7 @@ internal partial class CStateNodeStateDataImpl : SchemaClass, CStateNodeStateDat
 {
     public CStateNodeStateDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildOffset = new(0x6AB991A04A0B773F);
+    internal static readonly LazySchema _ChildOffset = new(0x6AB991A04A0B773F);
     private CAnimUpdateNodeRefImpl? _ChildInstance;
 
     public CAnimUpdateNodeRef Child
@@ -29,7 +29,7 @@ internal partial class CStateNodeStateDataImpl : SchemaClass, CStateNodeStateDat
             return instance;
         }
     }
-    private static readonly LazySchema _ExclusiveRootMotionOffset = new(0x6AB991A019C8014D);
+    internal static readonly LazySchema _ExclusiveRootMotionOffset = new(0x6AB991A019C8014D);
     private SchemaUntypedField? _ExclusiveRootMotionInstance;
 
     public SchemaUntypedField ExclusiveRootMotion
@@ -41,7 +41,7 @@ internal partial class CStateNodeStateDataImpl : SchemaClass, CStateNodeStateDat
             return instance;
         }
     }
-    private static readonly LazySchema _ExclusiveRootMotionFirstFrameOffset = new(0x6AB991A0220BA45A);
+    internal static readonly LazySchema _ExclusiveRootMotionFirstFrameOffset = new(0x6AB991A0220BA45A);
     private SchemaUntypedField? _ExclusiveRootMotionFirstFrameInstance;
 
     public SchemaUntypedField ExclusiveRootMotionFirstFrame

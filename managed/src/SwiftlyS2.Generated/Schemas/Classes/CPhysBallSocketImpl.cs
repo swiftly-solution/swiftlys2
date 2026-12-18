@@ -17,7 +17,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
 {
     public CPhysBallSocketImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _JointFrictionOffset = new(0xDE2408965CA9FD47);
+    internal static readonly LazySchema _JointFrictionOffset = new(0xDE2408965CA9FD47);
 
     public ref float JointFriction
     {
@@ -26,7 +26,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
             return ref _Handle.AsRef<float>(_JointFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSwingLimitOffset = new(0xDE240896DADAC14B);
+    internal static readonly LazySchema _EnableSwingLimitOffset = new(0xDE240896DADAC14B);
 
     public ref bool EnableSwingLimit
     {
@@ -35,7 +35,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
             return ref _Handle.AsRef<bool>(_EnableSwingLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _SwingLimitOffset = new(0xDE240896279A44C2);
+    internal static readonly LazySchema _SwingLimitOffset = new(0xDE240896279A44C2);
 
     public ref float SwingLimit
     {
@@ -44,7 +44,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
             return ref _Handle.AsRef<float>(_SwingLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableTwistLimitOffset = new(0xDE2408967DBEA570);
+    internal static readonly LazySchema _EnableTwistLimitOffset = new(0xDE2408967DBEA570);
 
     public ref bool EnableTwistLimit
     {
@@ -53,7 +53,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
             return ref _Handle.AsRef<bool>(_EnableTwistLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTwistAngleOffset = new(0xDE240896B6E6BB7F);
+    internal static readonly LazySchema _MinTwistAngleOffset = new(0xDE240896B6E6BB7F);
 
     public ref float MinTwistAngle
     {
@@ -62,7 +62,7 @@ internal partial class CPhysBallSocketImpl : CPhysConstraintImpl, CPhysBallSocke
             return ref _Handle.AsRef<float>(_MinTwistAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTwistAngleOffset = new(0xDE24089690C63AD5);
+    internal static readonly LazySchema _MaxTwistAngleOffset = new(0xDE24089690C63AD5);
 
     public ref float MaxTwistAngle
     {

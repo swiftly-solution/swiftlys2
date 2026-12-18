@@ -17,7 +17,7 @@ internal partial class CSteamAudioBakedPathingDataImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioBakedPathingDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BandsOffset = new(0x8B98B2B004C6EFF3);
+    internal static readonly LazySchema _BandsOffset = new(0x8B98B2B004C6EFF3);
 
     public ref int Bands
     {
@@ -26,7 +26,7 @@ internal partial class CSteamAudioBakedPathingDataImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<int>(_BandsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0x8B98B2B049D37E06);
+    internal static readonly LazySchema _ProbesOffset = new(0x8B98B2B049D37E06);
     private CSteamAudioProbeDataImpl? _ProbesInstance;
 
     public CSteamAudioProbeData Probes
@@ -38,7 +38,7 @@ internal partial class CSteamAudioBakedPathingDataImpl : SchemaClass, CSteamAudi
             return instance;
         }
     }
-    private static readonly LazySchema _MovablesOffset = new(0x8B98B2B0D92B2A8E);
+    internal static readonly LazySchema _MovablesOffset = new(0x8B98B2B0D92B2A8E);
     private SchemaUntypedField? _MovablesInstance;
 
     public SchemaUntypedField Movables

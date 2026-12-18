@@ -17,7 +17,7 @@ internal partial class CCSCustomHudLayoutStateImpl : SchemaClass, CCSCustomHudLa
 {
     public CCSCustomHudLayoutStateImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayerSlotOffset = new(0xC8CB4BDBD54E4C0C);
+    internal static readonly LazySchema _PlayerSlotOffset = new(0xC8CB4BDBD54E4C0C);
 
     public ref uint PlayerSlot
     {
@@ -26,7 +26,7 @@ internal partial class CCSCustomHudLayoutStateImpl : SchemaClass, CCSCustomHudLa
             return ref _Handle.AsRef<uint>(_PlayerSlotOffset.Value);
         }
     }
-    private static readonly LazySchema _InputCaptureEnabledOffset = new(0xC8CB4BDBF80CC158);
+    internal static readonly LazySchema _InputCaptureEnabledOffset = new(0xC8CB4BDBF80CC158);
 
     public ref bool InputCaptureEnabled
     {
@@ -35,7 +35,7 @@ internal partial class CCSCustomHudLayoutStateImpl : SchemaClass, CCSCustomHudLa
             return ref _Handle.AsRef<bool>(_InputCaptureEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _HasClassesOffset = new(0xC8CB4BDB7B9A58B9);
+    internal static readonly LazySchema _HasClassesOffset = new(0xC8CB4BDB7B9A58B9);
 
     public ref CUtlVector<HUDPanelHasClass_t> HasClasses
     {
@@ -44,7 +44,7 @@ internal partial class CCSCustomHudLayoutStateImpl : SchemaClass, CCSCustomHudLa
             return ref _Handle.AsRef<CUtlVector<HUDPanelHasClass_t>>(_HasClassesOffset.Value);
         }
     }
-    private static readonly LazySchema _DialogVariableStringsOffset = new(0xC8CB4BDB3A14E7FD);
+    internal static readonly LazySchema _DialogVariableStringsOffset = new(0xC8CB4BDB3A14E7FD);
 
     public ref CUtlVector<HUDPanelDialogVariableString_t> DialogVariableStrings
     {

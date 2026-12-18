@@ -17,7 +17,7 @@ internal partial class CMolotovProjectileImpl : CBaseCSGrenadeProjectileImpl, CM
 {
     public CMolotovProjectileImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsIncGrenadeOffset = new(0xA239EA8F9D1C12B7);
+    internal static readonly LazySchema _IsIncGrenadeOffset = new(0xA239EA8F9D1C12B7);
 
     public ref bool IsIncGrenade
     {
@@ -26,7 +26,7 @@ internal partial class CMolotovProjectileImpl : CBaseCSGrenadeProjectileImpl, CM
             return ref _Handle.AsRef<bool>(_IsIncGrenadeOffset.Value);
         }
     }
-    private static readonly LazySchema _DetonatedOffset = new(0xA239EA8F97D602AF);
+    internal static readonly LazySchema _DetonatedOffset = new(0xA239EA8F97D602AF);
 
     public ref bool Detonated
     {
@@ -35,7 +35,7 @@ internal partial class CMolotovProjectileImpl : CBaseCSGrenadeProjectileImpl, CM
             return ref _Handle.AsRef<bool>(_DetonatedOffset.Value);
         }
     }
-    private static readonly LazySchema _StillTimerOffset = new(0xA239EA8F2772246E);
+    internal static readonly LazySchema _StillTimerOffset = new(0xA239EA8F2772246E);
     private IntervalTimerImpl? _StillTimerInstance;
 
     public IntervalTimer StillTimer

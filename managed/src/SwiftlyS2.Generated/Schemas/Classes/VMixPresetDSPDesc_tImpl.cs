@@ -17,7 +17,7 @@ internal partial class VMixPresetDSPDesc_tImpl : SchemaClass, VMixPresetDSPDesc_
 {
     public VMixPresetDSPDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectNameOffset = new(0xE2659D0B4DF4F5CF);
+    internal static readonly LazySchema _EffectNameOffset = new(0xE2659D0B4DF4F5CF);
 
     public string EffectName
     {

@@ -17,7 +17,7 @@ internal partial class CPulseGraphInstance_TestDomain_DerivedImpl : CPulseGraphI
 {
     public CPulseGraphInstance_TestDomain_DerivedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InstanceValueXOffset = new(0x439D00CDD2DC0135);
+    internal static readonly LazySchema _InstanceValueXOffset = new(0x439D00CDD2DC0135);
 
     public ref int InstanceValueX
     {

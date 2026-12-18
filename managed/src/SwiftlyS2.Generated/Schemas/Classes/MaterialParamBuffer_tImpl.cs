@@ -17,7 +17,7 @@ internal partial class MaterialParamBuffer_tImpl : MaterialParam_tImpl, Material
 {
     public MaterialParamBuffer_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x90FFBDB46B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x90FFBDB46B99AEEA);
 
     public ref CUtlBinaryBlock Value
     {

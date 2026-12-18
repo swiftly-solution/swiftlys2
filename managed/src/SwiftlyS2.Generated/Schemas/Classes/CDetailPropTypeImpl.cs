@@ -17,7 +17,7 @@ internal partial class CDetailPropTypeImpl : SchemaClass, CDetailPropType
 {
     public CDetailPropTypeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DensityOffset = new(0xFDA9002EA7E7CAA1);
+    internal static readonly LazySchema _DensityOffset = new(0xFDA9002EA7E7CAA1);
 
     public ref float Density
     {
@@ -26,7 +26,7 @@ internal partial class CDetailPropTypeImpl : SchemaClass, CDetailPropType
             return ref _Handle.AsRef<float>(_DensityOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelsOffset = new(0xFDA9002E83128B0B);
+    internal static readonly LazySchema _ModelsOffset = new(0xFDA9002E83128B0B);
 
     public ref CUtlVector<CDetailPropModel> Models
     {

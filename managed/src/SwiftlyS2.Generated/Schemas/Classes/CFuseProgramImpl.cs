@@ -17,7 +17,7 @@ internal partial class CFuseProgramImpl : SchemaClass, CFuseProgram
 {
     public CFuseProgramImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProgramBufferOffset = new(0x81E69119349962E1);
+    internal static readonly LazySchema _ProgramBufferOffset = new(0x81E69119349962E1);
 
     public ref CUtlVector<byte> ProgramBuffer
     {
@@ -26,7 +26,7 @@ internal partial class CFuseProgramImpl : SchemaClass, CFuseProgram
             return ref _Handle.AsRef<CUtlVector<byte>>(_ProgramBufferOffset.Value);
         }
     }
-    private static readonly LazySchema _VariablesReadOffset = new(0x81E691194C160BEA);
+    internal static readonly LazySchema _VariablesReadOffset = new(0x81E691194C160BEA);
 
     public ref CUtlVector<FuseVariableIndex_t> VariablesRead
     {
@@ -35,7 +35,7 @@ internal partial class CFuseProgramImpl : SchemaClass, CFuseProgram
             return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesReadOffset.Value);
         }
     }
-    private static readonly LazySchema _VariablesWrittenOffset = new(0x81E69119E9491C49);
+    internal static readonly LazySchema _VariablesWrittenOffset = new(0x81E69119E9491C49);
 
     public ref CUtlVector<FuseVariableIndex_t> VariablesWritten
     {
@@ -44,7 +44,7 @@ internal partial class CFuseProgramImpl : SchemaClass, CFuseProgram
             return ref _Handle.AsRef<CUtlVector<FuseVariableIndex_t>>(_VariablesWrittenOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTempVarsUsedOffset = new(0x81E69119981A1518);
+    internal static readonly LazySchema _MaxTempVarsUsedOffset = new(0x81E69119981A1518);
 
     public ref int MaxTempVarsUsed
     {

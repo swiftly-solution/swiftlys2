@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FootStepTriggerNodeImpl : CAnimGraphDoc_Nod
 {
     public CAnimGraphDoc_FootStepTriggerNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x1B16D3D01F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x1B16D3D01F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_FootStepTriggerNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _ToleranceOffset = new(0x1B16D3D08C29728E);
+    internal static readonly LazySchema _ToleranceOffset = new(0x1B16D3D08C29728E);
 
     public ref float Tolerance
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_FootStepTriggerNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<float>(_ToleranceOffset.Value);
         }
     }
-    private static readonly LazySchema _ItemsOffset = new(0x1B16D3D07A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0x1B16D3D07A87EDAF);
 
     public ref CUtlVector<CFootStepTriggerItem> Items
     {

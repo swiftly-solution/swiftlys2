@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
 {
     public C_OP_SetControlPointToImpactPointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPOutOffset = new(0x5ED2C481BAE50826);
+    internal static readonly LazySchema _CPOutOffset = new(0x5ED2C481BAE50826);
 
     public ref int CPOut
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_CPOutOffset.Value);
         }
     }
-    private static readonly LazySchema _CPInOffset = new(0x5ED2C481CAF7E91D);
+    internal static readonly LazySchema _CPInOffset = new(0x5ED2C481CAF7E91D);
 
     public ref int CPIn
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_CPInOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateRateOffset = new(0x5ED2C4812701581C);
+    internal static readonly LazySchema _UpdateRateOffset = new(0x5ED2C4812701581C);
 
     public ref float UpdateRate
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_UpdateRateOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceLengthOffset = new(0x5ED2C481F5A5DE40);
+    internal static readonly LazySchema _TraceLengthOffset = new(0x5ED2C481F5A5DE40);
     private CParticleCollectionFloatInputImpl? _TraceLengthInstance;
 
     public CParticleCollectionFloatInput TraceLength
@@ -56,7 +56,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return instance;
         }
     }
-    private static readonly LazySchema _StartOffsetOffset = new(0x5ED2C48169A449AA);
+    internal static readonly LazySchema _StartOffsetOffset = new(0x5ED2C48169A449AA);
 
     public ref float StartOffset
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_StartOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x5ED2C4817F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x5ED2C4817F14BA34);
 
     public ref float Offset
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceDirOffset = new(0x5ED2C481B3F09745);
+    internal static readonly LazySchema _TraceDirOffset = new(0x5ED2C481B3F09745);
 
     public ref Vector TraceDir
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<Vector>(_TraceDirOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionGroupNameOffset = new(0x5ED2C481D58A3195);
+    internal static readonly LazySchema _CollisionGroupNameOffset = new(0x5ED2C481D58A3195);
 
     public string CollisionGroupName
     {
@@ -96,7 +96,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             Schema.SetFixedString(_Handle, _CollisionGroupNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _TraceSetOffset = new(0x5ED2C481BD26C5B2);
+    internal static readonly LazySchema _TraceSetOffset = new(0x5ED2C481BD26C5B2);
 
     public ref ParticleTraceSet_t TraceSet
     {
@@ -105,7 +105,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<ParticleTraceSet_t>(_TraceSetOffset.Value);
         }
     }
-    private static readonly LazySchema _SetToEndpointOffset = new(0x5ED2C481B96F6E13);
+    internal static readonly LazySchema _SetToEndpointOffset = new(0x5ED2C481B96F6E13);
 
     public ref bool SetToEndpoint
     {
@@ -114,7 +114,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_SetToEndpointOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceToClosestSurfaceOffset = new(0x5ED2C4816BEE8BDD);
+    internal static readonly LazySchema _TraceToClosestSurfaceOffset = new(0x5ED2C4816BEE8BDD);
 
     public ref bool TraceToClosestSurface
     {
@@ -123,7 +123,7 @@ internal partial class C_OP_SetControlPointToImpactPointImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_TraceToClosestSurfaceOffset.Value);
         }
     }
-    private static readonly LazySchema _IncludeWaterOffset = new(0x5ED2C481EB8D4646);
+    internal static readonly LazySchema _IncludeWaterOffset = new(0x5ED2C481EB8D4646);
 
     public ref bool IncludeWater
     {

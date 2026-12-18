@@ -17,7 +17,7 @@ internal partial class CNmGraphDefinition__ExternalPoseSlot_tImpl : SchemaClass,
 {
     public CNmGraphDefinition__ExternalPoseSlot_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIdxOffset = new(0xBF645B81124AB5CC);
+    internal static readonly LazySchema _NodeIdxOffset = new(0xBF645B81124AB5CC);
 
     public ref short NodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDefinition__ExternalPoseSlot_tImpl : SchemaClass,
             return ref _Handle.AsRef<short>(_NodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SlotIDOffset = new(0xBF645B81EA2BB724);
+    internal static readonly LazySchema _SlotIDOffset = new(0xBF645B81EA2BB724);
 
     public ref CGlobalSymbol SlotID
     {

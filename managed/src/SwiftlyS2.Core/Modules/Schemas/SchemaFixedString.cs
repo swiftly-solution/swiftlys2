@@ -8,7 +8,7 @@ namespace SwiftlyS2.Core.Schemas;
 internal class SchemaFixedString : SchemaFixedArray<byte>, ISchemaFixedString, IFormattable
 {
 
-    public SchemaFixedString( nint handle, ulong hash, int elementCount, int elementSize, int elementAlignment ) : base(handle, hash, elementCount, elementSize, elementAlignment)
+    public SchemaFixedString( nint handle, int elementCount, int elementSize, int elementAlignment ) : base(handle, elementCount, elementSize, elementAlignment)
     {
     }
 

@@ -17,7 +17,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
 {
     public CPlayerInputAnimMotorUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SampleTimesOffset = new(0xA117CC02471975DF);
+    internal static readonly LazySchema _SampleTimesOffset = new(0xA117CC02471975DF);
 
     public ref CUtlVector<float> SampleTimes
     {
@@ -26,7 +26,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
             return ref _Handle.AsRef<CUtlVector<float>>(_SampleTimesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringConstantOffset = new(0xA117CC02CE2260BE);
+    internal static readonly LazySchema _SpringConstantOffset = new(0xA117CC02CE2260BE);
 
     public ref float SpringConstant
     {
@@ -35,7 +35,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
             return ref _Handle.AsRef<float>(_SpringConstantOffset.Value);
         }
     }
-    private static readonly LazySchema _AnticipationDistanceOffset = new(0xA117CC0264273401);
+    internal static readonly LazySchema _AnticipationDistanceOffset = new(0xA117CC0264273401);
 
     public ref float AnticipationDistance
     {
@@ -44,7 +44,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
             return ref _Handle.AsRef<float>(_AnticipationDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AnticipationPosParamOffset = new(0xA117CC0286389829);
+    internal static readonly LazySchema _AnticipationPosParamOffset = new(0xA117CC0286389829);
     private CAnimParamHandleImpl? _AnticipationPosParamInstance;
 
     public CAnimParamHandle AnticipationPosParam
@@ -56,7 +56,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _AnticipationHeadingParamOffset = new(0xA117CC02095DAB6D);
+    internal static readonly LazySchema _AnticipationHeadingParamOffset = new(0xA117CC02095DAB6D);
     private CAnimParamHandleImpl? _AnticipationHeadingParamInstance;
 
     public CAnimParamHandle AnticipationHeadingParam
@@ -68,7 +68,7 @@ internal partial class CPlayerInputAnimMotorUpdaterImpl : CAnimMotorUpdaterBaseI
             return instance;
         }
     }
-    private static readonly LazySchema _UseAccelerationOffset = new(0xA117CC02254F8B08);
+    internal static readonly LazySchema _UseAccelerationOffset = new(0xA117CC02254F8B08);
 
     public ref bool UseAcceleration
     {

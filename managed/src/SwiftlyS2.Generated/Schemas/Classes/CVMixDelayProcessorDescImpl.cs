@@ -17,7 +17,7 @@ internal partial class CVMixDelayProcessorDescImpl : CVMixBaseProcessorDescImpl,
 {
     public CVMixDelayProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xDFF6E06227917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xDFF6E06227917BC0);
     private VMixDelayDesc_tImpl? _DescInstance;
 
     public VMixDelayDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixDelayProcessorDescImpl : CVMixBaseProcessorDescImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParamCutoffFrequencyOffset = new(0xDFF6E06212AFDCC7);
+    internal static readonly LazySchema _ParamCutoffFrequencyOffset = new(0xDFF6E06212AFDCC7);
     private CVMixParameterFloatImpl? _ParamCutoffFrequencyInstance;
 
     public CVMixParameterFloat ParamCutoffFrequency
@@ -41,7 +41,7 @@ internal partial class CVMixDelayProcessorDescImpl : CVMixBaseProcessorDescImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDelayOffset = new(0xDFF6E062CA358765);
+    internal static readonly LazySchema _ParamDelayOffset = new(0xDFF6E062CA358765);
     private CVMixParameterFloatImpl? _ParamDelayInstance;
 
     public CVMixParameterFloat ParamDelay

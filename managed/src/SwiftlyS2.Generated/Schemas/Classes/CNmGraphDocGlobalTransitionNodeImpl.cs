@@ -17,7 +17,7 @@ internal partial class CNmGraphDocGlobalTransitionNodeImpl : CNmGraphDocTransiti
 {
     public CNmGraphDocGlobalTransitionNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StateIDOffset = new(0xD714DAC15362B56B);
+    internal static readonly LazySchema _StateIDOffset = new(0xD714DAC15362B56B);
     private SchemaUntypedField? _StateIDInstance;
 
     public SchemaUntypedField StateID

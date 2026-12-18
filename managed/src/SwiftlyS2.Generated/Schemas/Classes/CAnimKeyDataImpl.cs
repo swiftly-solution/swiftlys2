@@ -17,7 +17,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
 {
     public CAnimKeyDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x790610E24D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x790610E24D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneArrayOffset = new(0x790610E280273F0C);
+    internal static readonly LazySchema _BoneArrayOffset = new(0x790610E280273F0C);
 
     public ref CUtlVector<CAnimBone> BoneArray
     {
@@ -35,7 +35,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
             return ref _Handle.AsRef<CUtlVector<CAnimBone>>(_BoneArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _UserArrayOffset = new(0x790610E2FBDB0C13);
+    internal static readonly LazySchema _UserArrayOffset = new(0x790610E2FBDB0C13);
 
     public ref CUtlVector<CAnimUser> UserArray
     {
@@ -44,7 +44,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
             return ref _Handle.AsRef<CUtlVector<CAnimUser>>(_UserArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _MorphArrayOffset = new(0x790610E28C6827E6);
+    internal static readonly LazySchema _MorphArrayOffset = new(0x790610E28C6827E6);
 
     public ref CUtlVector<CBufferString> MorphArray
     {
@@ -53,7 +53,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
             return ref _Handle.AsRef<CUtlVector<CBufferString>>(_MorphArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelElementsOffset = new(0x790610E20D1DA989);
+    internal static readonly LazySchema _ChannelElementsOffset = new(0x790610E20D1DA989);
 
     public ref int ChannelElements
     {
@@ -62,7 +62,7 @@ internal partial class CAnimKeyDataImpl : SchemaClass, CAnimKeyData
             return ref _Handle.AsRef<int>(_ChannelElementsOffset.Value);
         }
     }
-    private static readonly LazySchema _DataChannelArrayOffset = new(0x790610E2D1641EB9);
+    internal static readonly LazySchema _DataChannelArrayOffset = new(0x790610E2D1641EB9);
 
     public ref CUtlVector<CAnimDataChannelDesc> DataChannelArray
     {

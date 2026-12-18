@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBlend1DNodeImpl : CNmGraphDocFlowNodeImpl, CNm
 {
     public CNmGraphDocBlend1DNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendSpaceOffset = new(0x8FC237E19DCBC41E);
+    internal static readonly LazySchema _BlendSpaceOffset = new(0x8FC237E19DCBC41E);
     private CNmBlendSpace1DImpl? _BlendSpaceInstance;
 
     public CNmBlendSpace1D BlendSpace
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocBlend1DNodeImpl : CNmGraphDocFlowNodeImpl, CNm
             return instance;
         }
     }
-    private static readonly LazySchema _AllowLoopingOffset = new(0x8FC237E1FEB26D98);
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x8FC237E1FEB26D98);
 
     public ref bool AllowLooping
     {

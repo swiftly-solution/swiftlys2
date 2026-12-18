@@ -17,7 +17,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
 {
     public C_OP_SetVariableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariableReferenceOffset = new(0x9BAC801F3731E65A);
+    internal static readonly LazySchema _VariableReferenceOffset = new(0x9BAC801F3731E65A);
     private CParticleVariableRefImpl? _VariableReferenceInstance;
 
     public CParticleVariableRef VariableReference
@@ -29,7 +29,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x9BAC801F3A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0x9BAC801F3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -41,7 +41,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _PositionOffsetOffset = new(0x9BAC801FC9C9DB1D);
+    internal static readonly LazySchema _PositionOffsetOffset = new(0x9BAC801FC9C9DB1D);
 
     public ref Vector PositionOffset
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
             return ref _Handle.AsRef<Vector>(_PositionOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationOffsetOffset = new(0x9BAC801FD70314A4);
+    internal static readonly LazySchema _RotationOffsetOffset = new(0x9BAC801FD70314A4);
 
     public ref QAngle RotationOffset
     {
@@ -59,7 +59,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
             return ref _Handle.AsRef<QAngle>(_RotationOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _InputOffset = new(0x9BAC801F1EA0ED5B);
+    internal static readonly LazySchema _InputOffset = new(0x9BAC801F1EA0ED5B);
     private CParticleCollectionVecInputImpl? _InputInstance;
 
     public CParticleCollectionVecInput Input
@@ -71,7 +71,7 @@ internal partial class C_OP_SetVariableImpl : CParticleFunctionPreEmissionImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _FloatInputOffset = new(0x9BAC801F7107333B);
+    internal static readonly LazySchema _FloatInputOffset = new(0x9BAC801F7107333B);
     private CParticleCollectionFloatInputImpl? _FloatInputInstance;
 
     public CParticleCollectionFloatInput FloatInput

@@ -17,7 +17,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
 {
     public CPhysConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _JointOffset = new(0xB172254547B64E59);
+    internal static readonly LazySchema _JointOffset = new(0xB172254547B64E59);
     private IPhysicsJointImpl? _JointInstance;
 
     public IPhysicsJoint? Joint
@@ -31,7 +31,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return instance;
         }
     }
-    private static readonly LazySchema _NameAttach1Offset = new(0xB17225456776530A);
+    internal static readonly LazySchema _NameAttach1Offset = new(0xB17225456776530A);
 
     public string NameAttach1
     {
@@ -44,7 +44,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             Schema.SetString(_Handle, _NameAttach1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NameAttach2Offset = new(0xB172254566765177);
+    internal static readonly LazySchema _NameAttach2Offset = new(0xB172254566765177);
 
     public string NameAttach2
     {
@@ -57,7 +57,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             Schema.SetString(_Handle, _NameAttach2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _Attach1Offset = new(0xB1722545384EDC59);
+    internal static readonly LazySchema _Attach1Offset = new(0xB1722545384EDC59);
 
     public ref CHandle<CBaseEntity> Attach1
     {
@@ -66,7 +66,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Attach1Offset.Value);
         }
     }
-    private static readonly LazySchema _Attach2Offset = new(0xB1722545354ED7A0);
+    internal static readonly LazySchema _Attach2Offset = new(0xB1722545354ED7A0);
 
     public ref CHandle<CBaseEntity> Attach2
     {
@@ -75,7 +75,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_Attach2Offset.Value);
         }
     }
-    private static readonly LazySchema _NameAttachment1Offset = new(0xB172254517A81C36);
+    internal static readonly LazySchema _NameAttachment1Offset = new(0xB172254517A81C36);
 
     public string NameAttachment1
     {
@@ -88,7 +88,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             Schema.SetString(_Handle, _NameAttachment1Offset.Value, value);
         }
     }
-    private static readonly LazySchema _NameAttachment2Offset = new(0xB172254516A81AA3);
+    internal static readonly LazySchema _NameAttachment2Offset = new(0xB172254516A81AA3);
 
     public string NameAttachment2
     {
@@ -101,7 +101,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             Schema.SetString(_Handle, _NameAttachment2Offset.Value, value);
         }
     }
-    private static readonly LazySchema _BreakSoundOffset = new(0xB17225456CFE49F7);
+    internal static readonly LazySchema _BreakSoundOffset = new(0xB17225456CFE49F7);
 
     public ref CGameSoundEventName BreakSound
     {
@@ -110,7 +110,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<CGameSoundEventName>(_BreakSoundOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceLimitOffset = new(0xB1722545BA45B8F7);
+    internal static readonly LazySchema _ForceLimitOffset = new(0xB1722545BA45B8F7);
 
     public ref float ForceLimit
     {
@@ -119,7 +119,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<float>(_ForceLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _TorqueLimitOffset = new(0xB17225456D51FE3E);
+    internal static readonly LazySchema _TorqueLimitOffset = new(0xB17225456D51FE3E);
 
     public ref float TorqueLimit
     {
@@ -128,7 +128,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<float>(_TorqueLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinTeleportDistanceOffset = new(0xB172254512C704EB);
+    internal static readonly LazySchema _MinTeleportDistanceOffset = new(0xB172254512C704EB);
 
     public ref float MinTeleportDistance
     {
@@ -137,7 +137,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<float>(_MinTeleportDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapObjectPositionsOffset = new(0xB172254570EDFC5A);
+    internal static readonly LazySchema _SnapObjectPositionsOffset = new(0xB172254570EDFC5A);
 
     public ref bool SnapObjectPositions
     {
@@ -146,7 +146,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<bool>(_SnapObjectPositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TreatEntity1AsInfiniteMassOffset = new(0xB1722545216BB1E7);
+    internal static readonly LazySchema _TreatEntity1AsInfiniteMassOffset = new(0xB1722545216BB1E7);
 
     public ref bool TreatEntity1AsInfiniteMass
     {
@@ -155,7 +155,7 @@ internal partial class CPhysConstraintImpl : CLogicalEntityImpl, CPhysConstraint
             return ref _Handle.AsRef<bool>(_TreatEntity1AsInfiniteMassOffset.Value);
         }
     }
-    private static readonly LazySchema _OnBreakOffset = new(0xB172254546BFEC4F);
+    internal static readonly LazySchema _OnBreakOffset = new(0xB172254546BFEC4F);
 
     public ref CEntityIOOutput OnBreak
     {

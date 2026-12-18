@@ -17,7 +17,7 @@ internal partial class CPulse_TempVarBankDefinitionImpl : SchemaClass, CPulse_Te
 {
     public CPulse_TempVarBankDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TempVarsOffset = new(0xE88327F8C815133D);
+    internal static readonly LazySchema _TempVarsOffset = new(0xE88327F8C815133D);
 
     public ref CUtlVector<CPulse_TempVarInfo> TempVars
     {

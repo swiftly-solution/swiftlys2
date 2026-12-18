@@ -17,7 +17,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
 {
     public C_OP_RampScalarLinearImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RateMinOffset = new(0xEE7E510C645AF561);
+    internal static readonly LazySchema _RateMinOffset = new(0xEE7E510C645AF561);
 
     public ref float RateMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_RateMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RateMaxOffset = new(0xEE7E510C566E670F);
+    internal static readonly LazySchema _RateMaxOffset = new(0xEE7E510C566E670F);
 
     public ref float RateMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_RateMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_minOffset = new(0xEE7E510C5AC75BFB);
+    internal static readonly LazySchema _StartTime_minOffset = new(0xEE7E510C5AC75BFB);
 
     public ref float StartTime_min
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_StartTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTime_maxOffset = new(0xEE7E510C50B23185);
+    internal static readonly LazySchema _StartTime_maxOffset = new(0xEE7E510C50B23185);
 
     public ref float StartTime_max
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_StartTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_minOffset = new(0xEE7E510C7B891932);
+    internal static readonly LazySchema _EndTime_minOffset = new(0xEE7E510C7B891932);
 
     public ref float EndTime_min
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_EndTime_minOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTime_maxOffset = new(0xEE7E510C8575A138);
+    internal static readonly LazySchema _EndTime_maxOffset = new(0xEE7E510C8575A138);
 
     public ref float EndTime_max
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return ref _Handle.AsRef<float>(_EndTime_maxOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOffset = new(0xEE7E510CC257B93B);
+    internal static readonly LazySchema _FieldOffset = new(0xEE7E510CC257B93B);
     private ParticleAttributeIndex_tImpl? _FieldInstance;
 
     public ParticleAttributeIndex_t Field
@@ -83,7 +83,7 @@ internal partial class C_OP_RampScalarLinearImpl : CParticleFunctionOperatorImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ProportionalOpOffset = new(0xEE7E510C0F8832BD);
+    internal static readonly LazySchema _ProportionalOpOffset = new(0xEE7E510C0F8832BD);
 
     public ref bool ProportionalOp
     {

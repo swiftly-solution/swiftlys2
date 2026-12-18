@@ -17,7 +17,7 @@ internal partial class EventServerEndSimulate_tImpl : SchemaClass, EventServerEn
 {
     public EventServerEndSimulate_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastTickOffset = new(0xDDD446A81704CC30);
+    internal static readonly LazySchema _LastTickOffset = new(0xDDD446A81704CC30);
 
     public ref bool LastTick
     {

@@ -17,7 +17,7 @@ internal partial class CCSPlayer_RadioServicesImpl : CPlayerPawnComponentImpl, C
 {
     public CCSPlayer_RadioServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GotHostageTalkTimerOffset = new(0x8E7F7B35729FE1A3);
+    internal static readonly LazySchema _GotHostageTalkTimerOffset = new(0x8E7F7B35729FE1A3);
     private GameTime_tImpl? _GotHostageTalkTimerInstance;
 
     public GameTime_t GotHostageTalkTimer
@@ -29,7 +29,7 @@ internal partial class CCSPlayer_RadioServicesImpl : CPlayerPawnComponentImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _DefusingTalkTimerOffset = new(0x8E7F7B355AF7F835);
+    internal static readonly LazySchema _DefusingTalkTimerOffset = new(0x8E7F7B355AF7F835);
     private GameTime_tImpl? _DefusingTalkTimerInstance;
 
     public GameTime_t DefusingTalkTimer
@@ -41,7 +41,7 @@ internal partial class CCSPlayer_RadioServicesImpl : CPlayerPawnComponentImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _C4PlantTalkTimerOffset = new(0x8E7F7B35CE58ABD4);
+    internal static readonly LazySchema _C4PlantTalkTimerOffset = new(0x8E7F7B35CE58ABD4);
     private GameTime_tImpl? _C4PlantTalkTimerInstance;
 
     public GameTime_t C4PlantTalkTimer
@@ -53,19 +53,19 @@ internal partial class CCSPlayer_RadioServicesImpl : CPlayerPawnComponentImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _RadioTokenSlotsOffset = new(0x8E7F7B356FB722D0);
+    internal static readonly LazySchema _RadioTokenSlotsOffset = new(0x8E7F7B356FB722D0);
     private SchemaClassFixedArray<GameTime_t>? _RadioTokenSlotsInstance;
 
     public ISchemaClassFixedArray<GameTime_t> RadioTokenSlots
     {
         get
         {
-            var instance = _RadioTokenSlotsInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0x8E7F7B356FB722D0, 3, 4, 4);
+            var instance = _RadioTokenSlotsInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 3, 4, 4);
             instance.DangerousSetHandle(_Handle + _RadioTokenSlotsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _IgnoreRadioOffset = new(0x8E7F7B3562FA7576);
+    internal static readonly LazySchema _IgnoreRadioOffset = new(0x8E7F7B3562FA7576);
 
     public ref bool IgnoreRadio
     {

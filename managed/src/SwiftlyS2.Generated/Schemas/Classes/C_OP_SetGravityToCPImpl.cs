@@ -17,7 +17,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
 {
     public C_OP_SetGravityToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CPInputOffset = new(0xBA369CBDFB805736);
+    internal static readonly LazySchema _CPInputOffset = new(0xBA369CBDFB805736);
 
     public ref int CPInput
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<int>(_CPInputOffset.Value);
         }
     }
-    private static readonly LazySchema _CPOutputOffset = new(0xBA369CBD2077C953);
+    internal static readonly LazySchema _CPOutputOffset = new(0xBA369CBD2077C953);
 
     public ref int CPOutput
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<int>(_CPOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xBA369CBDB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xBA369CBDB731A42F);
     private CParticleCollectionFloatInputImpl? _ScaleInstance;
 
     public CParticleCollectionFloatInput Scale
@@ -47,7 +47,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
             return instance;
         }
     }
-    private static readonly LazySchema _SetPositionOffset = new(0xBA369CBDD2968690);
+    internal static readonly LazySchema _SetPositionOffset = new(0xBA369CBDD2968690);
 
     public ref bool SetPosition
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<bool>(_SetPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _SetOrientationOffset = new(0xBA369CBDE1390E37);
+    internal static readonly LazySchema _SetOrientationOffset = new(0xBA369CBDE1390E37);
 
     public ref bool SetOrientation
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_SetGravityToCPImpl : CParticleFunctionPreEmissionImp
             return ref _Handle.AsRef<bool>(_SetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _SetZDownOffset = new(0xBA369CBDE2673E97);
+    internal static readonly LazySchema _SetZDownOffset = new(0xBA369CBDE2673E97);
 
     public ref bool SetZDown
     {

@@ -17,7 +17,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
 {
     public CPointVelocitySensorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetEntityOffset = new(0x96CA232125D042A9);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x96CA232125D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
@@ -26,7 +26,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisOffset = new(0x96CA23210AF9CE54);
+    internal static readonly LazySchema _AxisOffset = new(0x96CA23210AF9CE54);
 
     public ref Vector Axis
     {
@@ -35,7 +35,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
             return ref _Handle.AsRef<Vector>(_AxisOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0x96CA23216154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x96CA23216154EB7E);
 
     public ref bool Enabled
     {
@@ -44,7 +44,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevVelocityOffset = new(0x96CA23211F9ACE5F);
+    internal static readonly LazySchema _PrevVelocityOffset = new(0x96CA23211F9ACE5F);
 
     public ref float PrevVelocity
     {
@@ -53,7 +53,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
             return ref _Handle.AsRef<float>(_PrevVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _AvgIntervalOffset = new(0x96CA2321D6693004);
+    internal static readonly LazySchema _AvgIntervalOffset = new(0x96CA2321D6693004);
 
     public ref float AvgInterval
     {
@@ -62,7 +62,7 @@ internal partial class CPointVelocitySensorImpl : CPointEntityImpl, CPointVeloci
             return ref _Handle.AsRef<float>(_AvgIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _VelocityOffset = new(0x96CA23219B4CC8B2);
+    internal static readonly LazySchema _VelocityOffset = new(0x96CA23219B4CC8B2);
     private SchemaUntypedField? _VelocityInstance;
 
     public SchemaUntypedField Velocity

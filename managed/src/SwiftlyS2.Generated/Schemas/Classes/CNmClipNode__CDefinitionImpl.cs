@@ -17,7 +17,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
 {
     public CNmClipNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0x9BA44A131BE16D82);
+    internal static readonly LazySchema _PlayInReverseValueNodeIdxOffset = new(0x9BA44A131BE16D82);
 
     public ref short PlayInReverseValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<short>(_PlayInReverseValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SampleRootMotionOffset = new(0x9BA44A139443A5E9);
+    internal static readonly LazySchema _SampleRootMotionOffset = new(0x9BA44A139443A5E9);
 
     public ref bool SampleRootMotion
     {
@@ -35,7 +35,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<bool>(_SampleRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowLoopingOffset = new(0x9BA44A13FEB26D98);
+    internal static readonly LazySchema _AllowLoopingOffset = new(0x9BA44A13FEB26D98);
 
     public ref bool AllowLooping
     {
@@ -44,7 +44,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<bool>(_AllowLoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _DataSlotIdxOffset = new(0x9BA44A13B1C15B68);
+    internal static readonly LazySchema _DataSlotIdxOffset = new(0x9BA44A13B1C15B68);
 
     public ref short DataSlotIdx
     {
@@ -53,7 +53,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<short>(_DataSlotIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetTimeValueNodeIdxOffset = new(0x9BA44A13698930E1);
+    internal static readonly LazySchema _ResetTimeValueNodeIdxOffset = new(0x9BA44A13698930E1);
 
     public ref short ResetTimeValueNodeIdx
     {
@@ -62,7 +62,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<short>(_ResetTimeValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _GraphEventsOffset = new(0x9BA44A1314A73162);
+    internal static readonly LazySchema _GraphEventsOffset = new(0x9BA44A1314A73162);
     private SchemaUntypedField? _GraphEventsInstance;
 
     public SchemaUntypedField GraphEvents
@@ -74,7 +74,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMultiplierOffset = new(0x9BA44A135D5B304D);
+    internal static readonly LazySchema _SpeedMultiplierOffset = new(0x9BA44A135D5B304D);
 
     public ref float SpeedMultiplier
     {
@@ -83,7 +83,7 @@ internal partial class CNmClipNode__CDefinitionImpl : CNmClipReferenceNode__CDef
             return ref _Handle.AsRef<float>(_SpeedMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _StartSyncEventOffsetOffset = new(0x9BA44A138A6F2A97);
+    internal static readonly LazySchema _StartSyncEventOffsetOffset = new(0x9BA44A138A6F2A97);
 
     public ref int StartSyncEventOffset
     {

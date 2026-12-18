@@ -17,7 +17,7 @@ internal partial class CAssetWarningImpl : SchemaClass, CAssetWarning
 {
     public CAssetWarningImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TitleOffset = new(0xC93C4FEA32B76A89);
+    internal static readonly LazySchema _TitleOffset = new(0xC93C4FEA32B76A89);
 
     public ref CBufferString Title
     {
@@ -26,7 +26,7 @@ internal partial class CAssetWarningImpl : SchemaClass, CAssetWarning
             return ref _Handle.AsRef<CBufferString>(_TitleOffset.Value);
         }
     }
-    private static readonly LazySchema _MessageOffset = new(0xC93C4FEACBF47A64);
+    internal static readonly LazySchema _MessageOffset = new(0xC93C4FEACBF47A64);
 
     public ref CBufferString Message
     {
@@ -35,7 +35,7 @@ internal partial class CAssetWarningImpl : SchemaClass, CAssetWarning
             return ref _Handle.AsRef<CBufferString>(_MessageOffset.Value);
         }
     }
-    private static readonly LazySchema _ChecksOffset = new(0xC93C4FEA1DB01E5C);
+    internal static readonly LazySchema _ChecksOffset = new(0xC93C4FEA1DB01E5C);
 
     public ref CUtlVector<CAssetWarningCheck> Checks
     {

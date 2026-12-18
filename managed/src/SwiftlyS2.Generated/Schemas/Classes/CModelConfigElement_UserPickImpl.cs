@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_UserPickImpl : CModelConfigElementImp
 {
     public CModelConfigElement_UserPickImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChoicesOffset = new(0x9AB617A69E9959BF);
+    internal static readonly LazySchema _ChoicesOffset = new(0x9AB617A69E9959BF);
 
     public ref CUtlVector<CUtlString> Choices
     {

@@ -17,7 +17,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
 {
     public CEnvInstructorVRHintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x75F3B61F74FF65FE);
+    internal static readonly LazySchema _NameOffset = new(0x75F3B61F74FF65FE);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             Schema.SetString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _HintTargetEntityOffset = new(0x75F3B61F0024C1BE);
+    internal static readonly LazySchema _HintTargetEntityOffset = new(0x75F3B61F0024C1BE);
 
     public string HintTargetEntity
     {
@@ -43,7 +43,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             Schema.SetString(_Handle, _HintTargetEntityOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TimeoutOffset = new(0x75F3B61F2EC6CDDF);
+    internal static readonly LazySchema _TimeoutOffset = new(0x75F3B61F2EC6CDDF);
 
     public ref int Timeout
     {
@@ -52,7 +52,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             return ref _Handle.AsRef<int>(_TimeoutOffset.Value);
         }
     }
-    private static readonly LazySchema _CaptionOffset = new(0x75F3B61FBE8E34DD);
+    internal static readonly LazySchema _CaptionOffset = new(0x75F3B61FBE8E34DD);
 
     public string Caption
     {
@@ -65,7 +65,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             Schema.SetString(_Handle, _CaptionOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StartSoundOffset = new(0x75F3B61FF9B2297E);
+    internal static readonly LazySchema _StartSoundOffset = new(0x75F3B61FF9B2297E);
 
     public string StartSound
     {
@@ -78,7 +78,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             Schema.SetString(_Handle, _StartSoundOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LayoutFileTypeOffset = new(0x75F3B61FAB45B364);
+    internal static readonly LazySchema _LayoutFileTypeOffset = new(0x75F3B61FAB45B364);
 
     public ref int LayoutFileType
     {
@@ -87,7 +87,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             return ref _Handle.AsRef<int>(_LayoutFileTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _CustomLayoutFileOffset = new(0x75F3B61F60A92CB6);
+    internal static readonly LazySchema _CustomLayoutFileOffset = new(0x75F3B61F60A92CB6);
 
     public string CustomLayoutFile
     {
@@ -100,7 +100,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             Schema.SetString(_Handle, _CustomLayoutFileOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachTypeOffset = new(0x75F3B61F432E8381);
+    internal static readonly LazySchema _AttachTypeOffset = new(0x75F3B61F432E8381);
 
     public ref int AttachType
     {
@@ -109,7 +109,7 @@ internal partial class CEnvInstructorVRHintImpl : CPointEntityImpl, CEnvInstruct
             return ref _Handle.AsRef<int>(_AttachTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffsetOffset = new(0x75F3B61F2D0C5BF3);
+    internal static readonly LazySchema _HeightOffsetOffset = new(0x75F3B61F2D0C5BF3);
 
     public ref float HeightOffset
     {

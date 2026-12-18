@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_NodeConnectionImpl : SchemaClass, CAnimGrap
 {
     public CAnimGraphDoc_NodeConnectionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeIDOffset = new(0x403BD7219AF5978);
+    internal static readonly LazySchema _NodeIDOffset = new(0x403BD7219AF5978);
     private AnimNodeIDImpl? _NodeIDInstance;
 
     public AnimNodeID NodeID
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_NodeConnectionImpl : SchemaClass, CAnimGrap
             return instance;
         }
     }
-    private static readonly LazySchema _OutputIDOffset = new(0x403BD728456A4A9);
+    internal static readonly LazySchema _OutputIDOffset = new(0x403BD728456A4A9);
     private AnimNodeOutputIDImpl? _OutputIDInstance;
 
     public AnimNodeOutputID OutputID

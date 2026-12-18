@@ -17,7 +17,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
 {
     public C_OP_RemapDotProductToScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputCP1Offset = new(0x56A85935A0CCAE3F);
+    internal static readonly LazySchema _InputCP1Offset = new(0x56A85935A0CCAE3F);
 
     public ref int InputCP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_InputCP1Offset.Value);
         }
     }
-    private static readonly LazySchema _InputCP2Offset = new(0x56A85935A1CCAFD2);
+    internal static readonly LazySchema _InputCP2Offset = new(0x56A85935A1CCAFD2);
 
     public ref int InputCP2
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<int>(_InputCP2Offset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x56A85935E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x56A85935E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -47,7 +47,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x56A85935E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x56A85935E88A0D0F);
 
     public ref float InputMin
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x56A85935D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x56A85935D6766901);
 
     public ref float InputMax
     {
@@ -65,7 +65,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x56A859355F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x56A859355F8D7716);
 
     public ref float OutputMin
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x56A8593551A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x56A8593551A0E8C4);
 
     public ref float OutputMax
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _UseParticleVelocityOffset = new(0x56A85935412A8335);
+    internal static readonly LazySchema _UseParticleVelocityOffset = new(0x56A85935412A8335);
 
     public ref bool UseParticleVelocity
     {
@@ -92,7 +92,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<bool>(_UseParticleVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x56A85935FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x56A85935FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -101,7 +101,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x56A859353FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x56A859353FA53B84);
 
     public ref bool ActiveRange
     {
@@ -110,7 +110,7 @@ internal partial class C_OP_RemapDotProductToScalarImpl : CParticleFunctionOpera
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseParticleNormalOffset = new(0x56A859353FBCD9B5);
+    internal static readonly LazySchema _UseParticleNormalOffset = new(0x56A859353FBCD9B5);
 
     public ref bool UseParticleNormal
     {

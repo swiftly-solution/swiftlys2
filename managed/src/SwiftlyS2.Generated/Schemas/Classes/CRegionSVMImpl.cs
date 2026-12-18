@@ -17,7 +17,7 @@ internal partial class CRegionSVMImpl : SchemaClass, CRegionSVM
 {
     public CRegionSVMImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PlanesOffset = new(0xFC5717CAF831F452);
+    internal static readonly LazySchema _PlanesOffset = new(0xFC5717CAF831F452);
 
     public ref CUtlVector<RnPlane_t> Planes
     {
@@ -26,7 +26,7 @@ internal partial class CRegionSVMImpl : SchemaClass, CRegionSVM
             return ref _Handle.AsRef<CUtlVector<RnPlane_t>>(_PlanesOffset.Value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0xFC5717CAEBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0xFC5717CAEBA045DA);
 
     public ref CUtlVector<uint> Nodes
     {

@@ -17,7 +17,7 @@ internal partial class CnmGraphDocFollowBoneNodeImpl : CNmGraphDocVariationDataN
 {
     public CnmGraphDocFollowBoneNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModeOffset = new(0x2C56403E90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0x2C56403E90FD5BB2);
 
     public ref NmFollowBoneMode_t Mode
     {

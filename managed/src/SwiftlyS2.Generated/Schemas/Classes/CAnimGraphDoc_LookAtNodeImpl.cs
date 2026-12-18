@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
 {
     public CAnimGraphDoc_LookAtNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x75D64CF01F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x75D64CF01F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0x75D64CF0FA08A9E8);
+    internal static readonly LazySchema _TargetOffset = new(0x75D64CF0FA08A9E8);
 
     public ref AnimVectorSource Target
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<AnimVectorSource>(_TargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0x75D64CF0E87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0x75D64CF0E87A9639);
 
     public string ParamName
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0x75D64CF0BCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0x75D64CF0BCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return instance;
         }
     }
-    private static readonly LazySchema _IsPositionOffset = new(0x75D64CF02779A63A);
+    internal static readonly LazySchema _IsPositionOffset = new(0x75D64CF02779A63A);
 
     public ref bool IsPosition
     {
@@ -72,7 +72,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_IsPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightParamNameOffset = new(0x75D64CF04508B6F5);
+    internal static readonly LazySchema _WeightParamNameOffset = new(0x75D64CF04508B6F5);
 
     public string WeightParamName
     {
@@ -85,7 +85,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             Schema.SetCUtlString(_Handle, _WeightParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightParamOffset = new(0x75D64CF07E7CC4B6);
+    internal static readonly LazySchema _WeightParamOffset = new(0x75D64CF07E7CC4B6);
     private AnimParamIDImpl? _WeightParamInstance;
 
     public AnimParamID WeightParam
@@ -97,7 +97,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return instance;
         }
     }
-    private static readonly LazySchema _LookatChainNameOffset = new(0x75D64CF06A65C0BB);
+    internal static readonly LazySchema _LookatChainNameOffset = new(0x75D64CF06A65C0BB);
 
     public string LookatChainName
     {
@@ -110,7 +110,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             Schema.SetCUtlString(_Handle, _LookatChainNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x75D64CF0295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x75D64CF0295DA9CB);
 
     public string AttachmentName
     {
@@ -123,7 +123,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RotateYawForwardOffset = new(0x75D64CF058C8E372);
+    internal static readonly LazySchema _RotateYawForwardOffset = new(0x75D64CF058C8E372);
 
     public ref bool RotateYawForward
     {
@@ -132,7 +132,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_RotateYawForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _YawLimitOffset = new(0x75D64CF0C8DE6E19);
+    internal static readonly LazySchema _YawLimitOffset = new(0x75D64CF0C8DE6E19);
 
     public ref float YawLimit
     {
@@ -141,7 +141,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<float>(_YawLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchLimitOffset = new(0x75D64CF0A68363C6);
+    internal static readonly LazySchema _PitchLimitOffset = new(0x75D64CF0A68363C6);
 
     public ref float PitchLimit
     {
@@ -150,7 +150,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<float>(_PitchLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MaintainUpDirectionOffset = new(0x75D64CF01F5BE57E);
+    internal static readonly LazySchema _MaintainUpDirectionOffset = new(0x75D64CF01F5BE57E);
 
     public ref bool MaintainUpDirection
     {
@@ -159,7 +159,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_MaintainUpDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetBaseOffset = new(0x75D64CF0E5DBA4C5);
+    internal static readonly LazySchema _ResetBaseOffset = new(0x75D64CF0E5DBA4C5);
 
     public ref bool ResetBase
     {
@@ -168,7 +168,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_ResetBaseOffset.Value);
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0x75D64CF0EED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0x75D64CF0EED48004);
 
     public ref bool LockWhenWaning
     {
@@ -177,7 +177,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_LockWhenWaningOffset.Value);
         }
     }
-    private static readonly LazySchema _UseHysteresisOffset = new(0x75D64CF0A1B392FB);
+    internal static readonly LazySchema _UseHysteresisOffset = new(0x75D64CF0A1B392FB);
 
     public ref bool UseHysteresis
     {
@@ -186,7 +186,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_UseHysteresisOffset.Value);
         }
     }
-    private static readonly LazySchema _HysteresisInnerAngleOffset = new(0x75D64CF097B2D677);
+    internal static readonly LazySchema _HysteresisInnerAngleOffset = new(0x75D64CF097B2D677);
 
     public ref float HysteresisInnerAngle
     {
@@ -195,7 +195,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<float>(_HysteresisInnerAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _HysteresisOuterAngleOffset = new(0x75D64CF0F67403AE);
+    internal static readonly LazySchema _HysteresisOuterAngleOffset = new(0x75D64CF0F67403AE);
 
     public ref float HysteresisOuterAngle
     {
@@ -204,7 +204,7 @@ internal partial class CAnimGraphDoc_LookAtNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<float>(_HysteresisOuterAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x75D64CF015440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x75D64CF015440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

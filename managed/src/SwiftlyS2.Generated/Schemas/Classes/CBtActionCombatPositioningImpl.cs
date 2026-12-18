@@ -17,7 +17,7 @@ internal partial class CBtActionCombatPositioningImpl : CBtNodeImpl, CBtActionCo
 {
     public CBtActionCombatPositioningImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SensorInputKeyOffset = new(0x3FB29123D2B0D4C1);
+    internal static readonly LazySchema _SensorInputKeyOffset = new(0x3FB29123D2B0D4C1);
 
     public string SensorInputKey
     {
@@ -30,7 +30,7 @@ internal partial class CBtActionCombatPositioningImpl : CBtNodeImpl, CBtActionCo
             Schema.SetCUtlString(_Handle, _SensorInputKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsAttackingKeyOffset = new(0x3FB29123BFC6462B);
+    internal static readonly LazySchema _IsAttackingKeyOffset = new(0x3FB29123BFC6462B);
 
     public string IsAttackingKey
     {
@@ -43,7 +43,7 @@ internal partial class CBtActionCombatPositioningImpl : CBtNodeImpl, CBtActionCo
             Schema.SetCUtlString(_Handle, _IsAttackingKeyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActionTimerOffset = new(0x3FB291238777F414);
+    internal static readonly LazySchema _ActionTimerOffset = new(0x3FB291238777F414);
     private CountdownTimerImpl? _ActionTimerInstance;
 
     public CountdownTimer ActionTimer
@@ -55,7 +55,7 @@ internal partial class CBtActionCombatPositioningImpl : CBtNodeImpl, CBtActionCo
             return instance;
         }
     }
-    private static readonly LazySchema _CrouchingOffset = new(0x3FB291232DA51BAD);
+    internal static readonly LazySchema _CrouchingOffset = new(0x3FB291232DA51BAD);
 
     public ref bool Crouching
     {

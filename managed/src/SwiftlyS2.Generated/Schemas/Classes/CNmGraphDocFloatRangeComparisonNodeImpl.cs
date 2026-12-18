@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatRangeComparisonNodeImpl : CNmGraphDocFlow
 {
     public CNmGraphDocFloatRangeComparisonNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RangeOffset = new(0xEC9B7F873D639CF2);
+    internal static readonly LazySchema _RangeOffset = new(0xEC9B7F873D639CF2);
     private SchemaUntypedField? _RangeInstance;
 
     public SchemaUntypedField Range
@@ -29,7 +29,7 @@ internal partial class CNmGraphDocFloatRangeComparisonNodeImpl : CNmGraphDocFlow
             return instance;
         }
     }
-    private static readonly LazySchema _IsInclusiveCheckOffset = new(0xEC9B7F875FC3DE03);
+    internal static readonly LazySchema _IsInclusiveCheckOffset = new(0xEC9B7F875FC3DE03);
 
     public ref bool IsInclusiveCheck
     {

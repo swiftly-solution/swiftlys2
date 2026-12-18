@@ -17,7 +17,7 @@ internal partial class C_OP_RenderPointsImpl : CParticleFunctionRendererImpl, C_
 {
     public C_OP_RenderPointsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaterialOffset = new(0x9B246DAE888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0x9B246DAE888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {

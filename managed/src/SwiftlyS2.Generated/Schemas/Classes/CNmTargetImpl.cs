@@ -17,7 +17,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
 {
     public CNmTargetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformOffset = new(0xA3F5A45E3A9A393B);
+    internal static readonly LazySchema _TransformOffset = new(0xA3F5A45E3A9A393B);
 
     public ref CTransform Transform
     {
@@ -26,7 +26,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
             return ref _Handle.AsRef<CTransform>(_TransformOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneIDOffset = new(0xA3F5A45E88DFA0E2);
+    internal static readonly LazySchema _BoneIDOffset = new(0xA3F5A45E88DFA0E2);
 
     public ref CGlobalSymbol BoneID
     {
@@ -35,7 +35,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
             return ref _Handle.AsRef<CGlobalSymbol>(_BoneIDOffset.Value);
         }
     }
-    private static readonly LazySchema _IsBoneTargetOffset = new(0xA3F5A45E3C414BA2);
+    internal static readonly LazySchema _IsBoneTargetOffset = new(0xA3F5A45E3C414BA2);
 
     public ref bool IsBoneTarget
     {
@@ -44,7 +44,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
             return ref _Handle.AsRef<bool>(_IsBoneTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _IsUsingBoneSpaceOffsetsOffset = new(0xA3F5A45EA6050C83);
+    internal static readonly LazySchema _IsUsingBoneSpaceOffsetsOffset = new(0xA3F5A45EA6050C83);
 
     public ref bool IsUsingBoneSpaceOffsets
     {
@@ -53,7 +53,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
             return ref _Handle.AsRef<bool>(_IsUsingBoneSpaceOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _HasOffsetsOffset = new(0xA3F5A45ED8AA05D9);
+    internal static readonly LazySchema _HasOffsetsOffset = new(0xA3F5A45ED8AA05D9);
 
     public ref bool HasOffsets
     {
@@ -62,7 +62,7 @@ internal partial class CNmTargetImpl : SchemaClass, CNmTarget
             return ref _Handle.AsRef<bool>(_HasOffsetsOffset.Value);
         }
     }
-    private static readonly LazySchema _IsSetOffset = new(0xA3F5A45E4307E3B3);
+    internal static readonly LazySchema _IsSetOffset = new(0xA3F5A45E4307E3B3);
 
     public ref bool IsSet
     {

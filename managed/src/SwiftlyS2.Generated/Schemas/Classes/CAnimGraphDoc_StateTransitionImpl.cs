@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_StateTransitionImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_StateTransitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConditionListOffset = new(0x3D739A808EF31D0A);
+    internal static readonly LazySchema _ConditionListOffset = new(0x3D739A808EF31D0A);
     private CAnimGraphDoc_ConditionContainerImpl? _ConditionListInstance;
 
     public CAnimGraphDoc_ConditionContainer ConditionList
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_StateTransitionImpl : SchemaClass, CAnimGra
             return instance;
         }
     }
-    private static readonly LazySchema _SrcStateOffset = new(0x3D739A80ABBB35CA);
+    internal static readonly LazySchema _SrcStateOffset = new(0x3D739A80ABBB35CA);
     private AnimStateIDImpl? _SrcStateInstance;
 
     public AnimStateID SrcState
@@ -41,7 +41,7 @@ internal partial class CAnimGraphDoc_StateTransitionImpl : SchemaClass, CAnimGra
             return instance;
         }
     }
-    private static readonly LazySchema _DestStateOffset = new(0x3D739A80C2D5EAC6);
+    internal static readonly LazySchema _DestStateOffset = new(0x3D739A80C2D5EAC6);
     private AnimStateIDImpl? _DestStateInstance;
 
     public AnimStateID DestState
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_StateTransitionImpl : SchemaClass, CAnimGra
             return instance;
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0x3D739A8088A0B4DF);
+    internal static readonly LazySchema _CommentOffset = new(0x3D739A8088A0B4DF);
 
     public string Comment
     {
@@ -66,7 +66,7 @@ internal partial class CAnimGraphDoc_StateTransitionImpl : SchemaClass, CAnimGra
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x3D739A803A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x3D739A803A7C5965);
 
     public ref bool Disabled
     {

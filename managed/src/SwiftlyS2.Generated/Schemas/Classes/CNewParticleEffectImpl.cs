@@ -17,7 +17,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
 {
     public CNewParticleEffectImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NextOffset = new(0x80246F2332B11E0E);
+    internal static readonly LazySchema _NextOffset = new(0x80246F2332B11E0E);
     private CNewParticleEffectImpl? _NextInstance;
 
     public CNewParticleEffect? Next
@@ -31,7 +31,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _PrevOffset = new(0x80246F23D49AD9AA);
+    internal static readonly LazySchema _PrevOffset = new(0x80246F23D49AD9AA);
     private CNewParticleEffectImpl? _PrevInstance;
 
     public CNewParticleEffect? Prev
@@ -45,7 +45,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ParticlesOffset = new(0x80246F230264D666);
+    internal static readonly LazySchema _ParticlesOffset = new(0x80246F230264D666);
     private IParticleCollectionImpl? _ParticlesInstance;
 
     public IParticleCollection? Particles
@@ -59,7 +59,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _DebugNameOffset = new(0x80246F23831E1E2D);
+    internal static readonly LazySchema _DebugNameOffset = new(0x80246F23831E1E2D);
 
     public string DebugName
     {
@@ -72,7 +72,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             Schema.SetString(_Handle, _DebugNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DontRemoveOffset = new(0x80246F2318B469AA);
+    internal static readonly LazySchema _DontRemoveOffset = new(0x80246F2318B469AA);
     private SchemaUntypedField? _DontRemoveInstance;
 
     public SchemaUntypedField DontRemove
@@ -84,7 +84,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _RemoveOffset = new(0x80246F23DE0A6D5D);
+    internal static readonly LazySchema _RemoveOffset = new(0x80246F23DE0A6D5D);
     private SchemaUntypedField? _RemoveInstance;
 
     public SchemaUntypedField Remove
@@ -96,7 +96,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _NeedsBBoxUpdateOffset = new(0x80246F235AEEC4C0);
+    internal static readonly LazySchema _NeedsBBoxUpdateOffset = new(0x80246F235AEEC4C0);
     private SchemaUntypedField? _NeedsBBoxUpdateInstance;
 
     public SchemaUntypedField NeedsBBoxUpdate
@@ -108,7 +108,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _IsFirstFrameOffset = new(0x80246F238B55CEC2);
+    internal static readonly LazySchema _IsFirstFrameOffset = new(0x80246F238B55CEC2);
     private SchemaUntypedField? _IsFirstFrameInstance;
 
     public SchemaUntypedField IsFirstFrame
@@ -120,7 +120,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _AutoUpdateBBoxOffset = new(0x80246F2326B4EA98);
+    internal static readonly LazySchema _AutoUpdateBBoxOffset = new(0x80246F2326B4EA98);
     private SchemaUntypedField? _AutoUpdateBBoxInstance;
 
     public SchemaUntypedField AutoUpdateBBox
@@ -132,7 +132,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _AllocatedOffset = new(0x80246F23BD9EA512);
+    internal static readonly LazySchema _AllocatedOffset = new(0x80246F23BD9EA512);
     private SchemaUntypedField? _AllocatedInstance;
 
     public SchemaUntypedField Allocated
@@ -144,7 +144,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _SimulateOffset = new(0x80246F234268FC4F);
+    internal static readonly LazySchema _SimulateOffset = new(0x80246F234268FC4F);
     private SchemaUntypedField? _SimulateInstance;
 
     public SchemaUntypedField Simulate
@@ -156,7 +156,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ShouldPerformCullCheckOffset = new(0x80246F235AE4A4A1);
+    internal static readonly LazySchema _ShouldPerformCullCheckOffset = new(0x80246F235AE4A4A1);
     private SchemaUntypedField? _ShouldPerformCullCheckInstance;
 
     public SchemaUntypedField ShouldPerformCullCheck
@@ -168,7 +168,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ForceNoDrawOffset = new(0x80246F23B481F091);
+    internal static readonly LazySchema _ForceNoDrawOffset = new(0x80246F23B481F091);
     private SchemaUntypedField? _ForceNoDrawInstance;
 
     public SchemaUntypedField ForceNoDraw
@@ -180,7 +180,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _SuppressScreenSpaceEffectOffset = new(0x80246F237FA21D5D);
+    internal static readonly LazySchema _SuppressScreenSpaceEffectOffset = new(0x80246F237FA21D5D);
     private SchemaUntypedField? _SuppressScreenSpaceEffectInstance;
 
     public SchemaUntypedField SuppressScreenSpaceEffect
@@ -192,7 +192,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ShouldSaveOffset = new(0x80246F23574A1977);
+    internal static readonly LazySchema _ShouldSaveOffset = new(0x80246F23574A1977);
     private SchemaUntypedField? _ShouldSaveInstance;
 
     public SchemaUntypedField ShouldSave
@@ -204,7 +204,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ShouldSimulateDuringGamePausedOffset = new(0x80246F233E7DF411);
+    internal static readonly LazySchema _ShouldSimulateDuringGamePausedOffset = new(0x80246F233E7DF411);
     private SchemaUntypedField? _ShouldSimulateDuringGamePausedInstance;
 
     public SchemaUntypedField ShouldSimulateDuringGamePaused
@@ -216,7 +216,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _ShouldCheckFoWOffset = new(0x80246F237B2493C2);
+    internal static readonly LazySchema _ShouldCheckFoWOffset = new(0x80246F237B2493C2);
     private SchemaUntypedField? _ShouldCheckFoWInstance;
 
     public SchemaUntypedField ShouldCheckFoW
@@ -228,7 +228,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _IsAsyncCreateOffset = new(0x80246F2325222507);
+    internal static readonly LazySchema _IsAsyncCreateOffset = new(0x80246F2325222507);
     private SchemaUntypedField? _IsAsyncCreateInstance;
 
     public SchemaUntypedField IsAsyncCreate
@@ -240,7 +240,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _FreezeTransitionActiveOffset = new(0x80246F23DE61FB43);
+    internal static readonly LazySchema _FreezeTransitionActiveOffset = new(0x80246F23DE61FB43);
     private SchemaUntypedField? _FreezeTransitionActiveInstance;
 
     public SchemaUntypedField FreezeTransitionActive
@@ -252,7 +252,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _FreezeTargetStateOffset = new(0x80246F235ACCAFF4);
+    internal static readonly LazySchema _FreezeTargetStateOffset = new(0x80246F235ACCAFF4);
     private SchemaUntypedField? _FreezeTargetStateInstance;
 
     public SchemaUntypedField FreezeTargetState
@@ -264,7 +264,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _CanFreezeOffset = new(0x80246F2314DD4F42);
+    internal static readonly LazySchema _CanFreezeOffset = new(0x80246F2314DD4F42);
     private SchemaUntypedField? _CanFreezeInstance;
 
     public SchemaUntypedField CanFreeze
@@ -276,7 +276,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _SortOriginOffset = new(0x80246F23E2F1590F);
+    internal static readonly LazySchema _SortOriginOffset = new(0x80246F23E2F1590F);
 
     public ref Vector SortOrigin
     {
@@ -285,7 +285,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<Vector>(_SortOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x80246F23B731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0x80246F23B731A42F);
 
     public ref float Scale
     {
@@ -294,7 +294,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0x80246F23F6D89572);
+    internal static readonly LazySchema _OwnerOffset = new(0x80246F23F6D89572);
     private PARTICLE_EHANDLE__Impl? _OwnerInstance;
 
     public PARTICLE_EHANDLE__? Owner
@@ -308,7 +308,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _OwningParticlePropertyOffset = new(0x80246F2374DD533C);
+    internal static readonly LazySchema _OwningParticlePropertyOffset = new(0x80246F2374DD533C);
     private CParticlePropertyImpl? _OwningParticlePropertyInstance;
 
     public CParticleProperty? OwningParticleProperty
@@ -322,7 +322,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return instance;
         }
     }
-    private static readonly LazySchema _FreezeTransitionStartOffset = new(0x80246F233AB5D201);
+    internal static readonly LazySchema _FreezeTransitionStartOffset = new(0x80246F233AB5D201);
 
     public ref float FreezeTransitionStart
     {
@@ -331,7 +331,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<float>(_FreezeTransitionStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FreezeTransitionDurationOffset = new(0x80246F239CE29C67);
+    internal static readonly LazySchema _FreezeTransitionDurationOffset = new(0x80246F239CE29C67);
 
     public ref float FreezeTransitionDuration
     {
@@ -340,7 +340,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<float>(_FreezeTransitionDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _FreezeTransitionOverrideOffset = new(0x80246F23A55719DB);
+    internal static readonly LazySchema _FreezeTransitionOverrideOffset = new(0x80246F23A55719DB);
 
     public ref float FreezeTransitionOverride
     {
@@ -349,7 +349,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<float>(_FreezeTransitionOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _LastMinOffset = new(0x80246F23102539F3);
+    internal static readonly LazySchema _LastMinOffset = new(0x80246F23102539F3);
 
     public ref Vector LastMin
     {
@@ -358,7 +358,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<Vector>(_LastMinOffset.Value);
         }
     }
-    private static readonly LazySchema _LastMaxOffset = new(0x80246F232638E44D);
+    internal static readonly LazySchema _LastMaxOffset = new(0x80246F232638E44D);
 
     public ref Vector LastMax
     {
@@ -367,7 +367,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<Vector>(_LastMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SplitScreenUserOffset = new(0x80246F23480103D8);
+    internal static readonly LazySchema _SplitScreenUserOffset = new(0x80246F23480103D8);
 
     public ref uint SplitScreenUser
     {
@@ -376,7 +376,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<uint>(_SplitScreenUserOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregationCenterOffset = new(0x80246F23094BDF24);
+    internal static readonly LazySchema _AggregationCenterOffset = new(0x80246F23094BDF24);
 
     public ref Vector AggregationCenter
     {
@@ -385,7 +385,7 @@ internal partial class CNewParticleEffectImpl : IParticleEffectImpl, CNewParticl
             return ref _Handle.AsRef<Vector>(_AggregationCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _RefCountOffset = new(0x80246F237998CBC9);
+    internal static readonly LazySchema _RefCountOffset = new(0x80246F237998CBC9);
 
     public ref int RefCount
     {

@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
 {
     public CAnimGraphDoc_JumpHelperNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetParamNameOffset = new(0x5A3C2252BF8E8ED2);
+    internal static readonly LazySchema _TargetParamNameOffset = new(0x5A3C2252BF8E8ED2);
 
     public string TargetParamName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             Schema.SetCUtlString(_Handle, _TargetParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetParamIDOffset = new(0x5A3C2252EB28315C);
+    internal static readonly LazySchema _TargetParamIDOffset = new(0x5A3C2252EB28315C);
     private AnimParamIDImpl? _TargetParamIDInstance;
 
     public AnimParamID TargetParamID
@@ -42,7 +42,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return instance;
         }
     }
-    private static readonly LazySchema _JumpStartCycleOffset = new(0x5A3C22525B46CD7D);
+    internal static readonly LazySchema _JumpStartCycleOffset = new(0x5A3C22525B46CD7D);
 
     public ref float JumpStartCycle
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<float>(_JumpStartCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpDurationOffset = new(0x5A3C2252960FA25F);
+    internal static readonly LazySchema _JumpDurationOffset = new(0x5A3C2252960FA25F);
 
     public ref float JumpDuration
     {
@@ -60,7 +60,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<float>(_JumpDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslateXOffset = new(0x5A3C2252B3FD2B17);
+    internal static readonly LazySchema _TranslateXOffset = new(0x5A3C2252B3FD2B17);
 
     public ref bool TranslateX
     {
@@ -69,7 +69,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<bool>(_TranslateXOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslateYOffset = new(0x5A3C2252B2FD2984);
+    internal static readonly LazySchema _TranslateYOffset = new(0x5A3C2252B2FD2984);
 
     public ref bool TranslateY
     {
@@ -78,7 +78,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<bool>(_TranslateYOffset.Value);
         }
     }
-    private static readonly LazySchema _TranslateZOffset = new(0x5A3C2252B5FD2E3D);
+    internal static readonly LazySchema _TranslateZOffset = new(0x5A3C2252B5FD2E3D);
 
     public ref bool TranslateZ
     {
@@ -87,7 +87,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<bool>(_TranslateZOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleSpeedOffset = new(0x5A3C22522776330C);
+    internal static readonly LazySchema _ScaleSpeedOffset = new(0x5A3C22522776330C);
 
     public ref bool ScaleSpeed
     {
@@ -96,7 +96,7 @@ internal partial class CAnimGraphDoc_JumpHelperNodeImpl : CAnimGraphDoc_Sequence
             return ref _Handle.AsRef<bool>(_ScaleSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _CorrectionMethodOffset = new(0x5A3C22521E19BA51);
+    internal static readonly LazySchema _CorrectionMethodOffset = new(0x5A3C22521E19BA51);
 
     public ref JumpCorrectionMethod CorrectionMethod
     {

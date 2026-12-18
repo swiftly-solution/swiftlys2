@@ -17,7 +17,7 @@ internal partial class CNmIsTargetSetNode__CDefinitionImpl : CNmBoolValueNode__C
 {
     public CNmIsTargetSetNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0x27C85C3E95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0x27C85C3E95E89F27);
 
     public ref short InputValueNodeIdx
     {

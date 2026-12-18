@@ -17,7 +17,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
 {
     public CSosGroupActionMemberCountEnvelopeSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseCountOffset = new(0x5C85206CE09342E3);
+    internal static readonly LazySchema _BaseCountOffset = new(0x5C85206CE09342E3);
 
     public ref int BaseCount
     {
@@ -26,7 +26,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<int>(_BaseCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetCountOffset = new(0x5C85206CFEA8571B);
+    internal static readonly LazySchema _TargetCountOffset = new(0x5C85206CFEA8571B);
 
     public ref int TargetCount
     {
@@ -35,7 +35,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<int>(_TargetCountOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseValueOffset = new(0x5C85206CB5B71A9B);
+    internal static readonly LazySchema _BaseValueOffset = new(0x5C85206CB5B71A9B);
 
     public ref float BaseValue
     {
@@ -44,7 +44,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<float>(_BaseValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetValueOffset = new(0x5C85206C1584D0BB);
+    internal static readonly LazySchema _TargetValueOffset = new(0x5C85206C1584D0BB);
 
     public ref float TargetValue
     {
@@ -53,7 +53,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<float>(_TargetValueOffset.Value);
         }
     }
-    private static readonly LazySchema _AttackOffset = new(0x5C85206C0A6A5BE7);
+    internal static readonly LazySchema _AttackOffset = new(0x5C85206C0A6A5BE7);
 
     public ref float Attack
     {
@@ -62,7 +62,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<float>(_AttackOffset.Value);
         }
     }
-    private static readonly LazySchema _DecayOffset = new(0x5C85206CE24ABC67);
+    internal static readonly LazySchema _DecayOffset = new(0x5C85206CE24ABC67);
 
     public ref float Decay
     {
@@ -71,7 +71,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             return ref _Handle.AsRef<float>(_DecayOffset.Value);
         }
     }
-    private static readonly LazySchema _ResultVarNameOffset = new(0x5C85206CF566E926);
+    internal static readonly LazySchema _ResultVarNameOffset = new(0x5C85206CF566E926);
 
     public string ResultVarName
     {
@@ -84,7 +84,7 @@ internal partial class CSosGroupActionMemberCountEnvelopeSchemaImpl : CSosGroupA
             Schema.SetCUtlString(_Handle, _ResultVarNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SaveToGroupOffset = new(0x5C85206C6ED720F8);
+    internal static readonly LazySchema _SaveToGroupOffset = new(0x5C85206C6ED720F8);
 
     public ref bool SaveToGroup
     {

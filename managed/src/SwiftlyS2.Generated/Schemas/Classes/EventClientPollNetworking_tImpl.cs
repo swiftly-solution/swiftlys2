@@ -17,7 +17,7 @@ internal partial class EventClientPollNetworking_tImpl : SchemaClass, EventClien
 {
     public EventClientPollNetworking_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TickCountOffset = new(0xE9C02F00E25E6B27);
+    internal static readonly LazySchema _TickCountOffset = new(0xE9C02F00E25E6B27);
 
     public ref int TickCount
     {
@@ -26,7 +26,7 @@ internal partial class EventClientPollNetworking_tImpl : SchemaClass, EventClien
             return ref _Handle.AsRef<int>(_TickCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalTicksOffset = new(0xE9C02F0045397B31);
+    internal static readonly LazySchema _TotalTicksOffset = new(0xE9C02F0045397B31);
 
     public ref int TotalTicks
     {

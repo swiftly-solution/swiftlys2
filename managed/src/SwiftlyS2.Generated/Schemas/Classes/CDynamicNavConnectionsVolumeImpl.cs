@@ -17,7 +17,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
 {
     public CDynamicNavConnectionsVolumeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConnectionTargetOffset = new(0xA03D49DB1120FFE4);
+    internal static readonly LazySchema _ConnectionTargetOffset = new(0xA03D49DB1120FFE4);
 
     public string ConnectionTarget
     {
@@ -30,7 +30,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             Schema.SetString(_Handle, _ConnectionTargetOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ConnectionsOffset = new(0xA03D49DB11986B7E);
+    internal static readonly LazySchema _ConnectionsOffset = new(0xA03D49DB11986B7E);
 
     public ref CUtlVector<DynamicVolumeDef_t> Connections
     {
@@ -39,7 +39,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             return ref _Handle.AsRef<CUtlVector<DynamicVolumeDef_t>>(_ConnectionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionTypeOffset = new(0xA03D49DB68D65FB9);
+    internal static readonly LazySchema _TransitionTypeOffset = new(0xA03D49DB68D65FB9);
 
     public ref CGlobalSymbol TransitionType
     {
@@ -48,7 +48,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             return ref _Handle.AsRef<CGlobalSymbol>(_TransitionTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ConnectionsEnabledOffset = new(0xA03D49DB4C10BC9B);
+    internal static readonly LazySchema _ConnectionsEnabledOffset = new(0xA03D49DB4C10BC9B);
 
     public ref bool ConnectionsEnabled
     {
@@ -57,7 +57,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             return ref _Handle.AsRef<bool>(_ConnectionsEnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetAreaSearchRadiusOffset = new(0xA03D49DBACD0EEE5);
+    internal static readonly LazySchema _TargetAreaSearchRadiusOffset = new(0xA03D49DBACD0EEE5);
 
     public ref float TargetAreaSearchRadius
     {
@@ -66,7 +66,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             return ref _Handle.AsRef<float>(_TargetAreaSearchRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateDistanceOffset = new(0xA03D49DB46AB2045);
+    internal static readonly LazySchema _UpdateDistanceOffset = new(0xA03D49DB46AB2045);
 
     public ref float UpdateDistance
     {
@@ -75,7 +75,7 @@ internal partial class CDynamicNavConnectionsVolumeImpl : CTriggerMultipleImpl, 
             return ref _Handle.AsRef<float>(_UpdateDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxConnectionDistanceOffset = new(0xA03D49DB7590E3B8);
+    internal static readonly LazySchema _MaxConnectionDistanceOffset = new(0xA03D49DB7590E3B8);
 
     public ref float MaxConnectionDistance
     {

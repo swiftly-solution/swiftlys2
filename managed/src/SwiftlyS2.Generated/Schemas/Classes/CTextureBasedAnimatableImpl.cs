@@ -17,7 +17,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
 {
     public CTextureBasedAnimatableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopOffset = new(0xDB45ABACC668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0xDB45ABACC668A4CB);
 
     public ref bool Loop
     {
@@ -26,7 +26,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<bool>(_LoopOffset.Value);
         }
     }
-    private static readonly LazySchema _FPSOffset = new(0xDB45ABAC38CAA4F6);
+    internal static readonly LazySchema _FPSOffset = new(0xDB45ABAC38CAA4F6);
 
     public ref float FPS
     {
@@ -35,7 +35,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<float>(_FPSOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionKeysOffset = new(0xDB45ABACE6515850);
+    internal static readonly LazySchema _PositionKeysOffset = new(0xDB45ABACE6515850);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> PositionKeys
     {
@@ -44,7 +44,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_PositionKeysOffset.Value);
         }
     }
-    private static readonly LazySchema _RotationKeysOffset = new(0xDB45ABACDAC30C39);
+    internal static readonly LazySchema _RotationKeysOffset = new(0xDB45ABACDAC30C39);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> RotationKeys
     {
@@ -53,7 +53,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_RotationKeysOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationBoundsMinOffset = new(0xDB45ABAC8BDB4B58);
+    internal static readonly LazySchema _AnimationBoundsMinOffset = new(0xDB45ABAC8BDB4B58);
 
     public ref Vector AnimationBoundsMin
     {
@@ -62,7 +62,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<Vector>(_AnimationBoundsMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimationBoundsMaxOffset = new(0xDB45ABACA1EEF5B2);
+    internal static readonly LazySchema _AnimationBoundsMaxOffset = new(0xDB45ABACA1EEF5B2);
 
     public ref Vector AnimationBoundsMax
     {
@@ -71,7 +71,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<Vector>(_AnimationBoundsMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xDB45ABAC67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xDB45ABAC67FE9DC4);
 
     public ref float StartTime
     {
@@ -80,7 +80,7 @@ internal partial class CTextureBasedAnimatableImpl : CBaseModelEntityImpl, CText
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFrameOffset = new(0xDB45ABACB534B906);
+    internal static readonly LazySchema _StartFrameOffset = new(0xDB45ABACB534B906);
 
     public ref float StartFrame
     {

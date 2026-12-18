@@ -17,7 +17,7 @@ internal partial class CBodyComponentSkeletonInstanceImpl : CBodyComponentImpl, 
 {
     public CBodyComponentSkeletonInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonInstanceOffset = new(0x4581C459228537B9);
+    internal static readonly LazySchema _SkeletonInstanceOffset = new(0x4581C459228537B9);
     private CSkeletonInstanceImpl? _SkeletonInstanceInstance;
 
     public CSkeletonInstance SkeletonInstance

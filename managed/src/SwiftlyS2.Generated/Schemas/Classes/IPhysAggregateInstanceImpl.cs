@@ -17,7 +17,7 @@ internal partial class IPhysAggregateInstanceImpl : IPhysicsBodyListImpl, IPhysA
 {
     public IPhysAggregateInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonOffset = new(0xF10205DC44BBF688);
+    internal static readonly LazySchema _SkeletonOffset = new(0xF10205DC44BBF688);
     private SchemaUntypedField? _SkeletonInstance;
 
     public SchemaUntypedField? Skeleton
@@ -31,7 +31,7 @@ internal partial class IPhysAggregateInstanceImpl : IPhysicsBodyListImpl, IPhysA
             return instance;
         }
     }
-    private static readonly LazySchema _IsAxisAlignedOffset = new(0xF10205DC24D04088);
+    internal static readonly LazySchema _IsAxisAlignedOffset = new(0xF10205DC24D04088);
 
     public ref bool IsAxisAligned
     {

@@ -17,7 +17,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
 {
     public RsRasterizerStateDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FillModeOffset = new(0x9C50E9DEFBCF0B4F);
+    internal static readonly LazySchema _FillModeOffset = new(0x9C50E9DEFBCF0B4F);
 
     public ref RsFillMode_t FillMode
     {
@@ -26,7 +26,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<RsFillMode_t>(_FillModeOffset.Value);
         }
     }
-    private static readonly LazySchema _CullModeOffset = new(0x9C50E9DE9B5ACDB6);
+    internal static readonly LazySchema _CullModeOffset = new(0x9C50E9DE9B5ACDB6);
 
     public ref RsCullMode_t CullMode
     {
@@ -35,7 +35,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<RsCullMode_t>(_CullModeOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthClipEnableOffset = new(0x9C50E9DED003B21B);
+    internal static readonly LazySchema _DepthClipEnableOffset = new(0x9C50E9DED003B21B);
 
     public ref bool DepthClipEnable
     {
@@ -44,7 +44,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<bool>(_DepthClipEnableOffset.Value);
         }
     }
-    private static readonly LazySchema _MultisampleEnableOffset = new(0x9C50E9DEA3D615E7);
+    internal static readonly LazySchema _MultisampleEnableOffset = new(0x9C50E9DEA3D615E7);
 
     public ref bool MultisampleEnable
     {
@@ -53,7 +53,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<bool>(_MultisampleEnableOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthBiasOffset = new(0x9C50E9DE7042005B);
+    internal static readonly LazySchema _DepthBiasOffset = new(0x9C50E9DE7042005B);
 
     public ref int DepthBias
     {
@@ -62,7 +62,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<int>(_DepthBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthBiasClampOffset = new(0x9C50E9DEA541A904);
+    internal static readonly LazySchema _DepthBiasClampOffset = new(0x9C50E9DEA541A904);
 
     public ref float DepthBiasClamp
     {
@@ -71,7 +71,7 @@ internal partial class RsRasterizerStateDesc_tImpl : SchemaClass, RsRasterizerSt
             return ref _Handle.AsRef<float>(_DepthBiasClampOffset.Value);
         }
     }
-    private static readonly LazySchema _SlopeScaledDepthBiasOffset = new(0x9C50E9DE4E34B6FC);
+    internal static readonly LazySchema _SlopeScaledDepthBiasOffset = new(0x9C50E9DE4E34B6FC);
 
     public ref float SlopeScaledDepthBias
     {

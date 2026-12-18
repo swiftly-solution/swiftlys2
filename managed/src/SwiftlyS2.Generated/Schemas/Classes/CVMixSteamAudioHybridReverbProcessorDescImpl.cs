@@ -17,7 +17,7 @@ internal partial class CVMixSteamAudioHybridReverbProcessorDescImpl : CVMixBaseP
 {
     public CVMixSteamAudioHybridReverbProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamReverbTimeLowOffset = new(0xAA1FEEABEA372107);
+    internal static readonly LazySchema _ParamReverbTimeLowOffset = new(0xAA1FEEABEA372107);
     private CVMixParameterFloatImpl? _ParamReverbTimeLowInstance;
 
     public CVMixParameterFloat ParamReverbTimeLow
@@ -29,7 +29,7 @@ internal partial class CVMixSteamAudioHybridReverbProcessorDescImpl : CVMixBaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ParamReverbTimeMidOffset = new(0xAA1FEEAB5CBDB853);
+    internal static readonly LazySchema _ParamReverbTimeMidOffset = new(0xAA1FEEAB5CBDB853);
     private CVMixParameterFloatImpl? _ParamReverbTimeMidInstance;
 
     public CVMixParameterFloat ParamReverbTimeMid
@@ -41,7 +41,7 @@ internal partial class CVMixSteamAudioHybridReverbProcessorDescImpl : CVMixBaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ParamReverbTimeHighOffset = new(0xAA1FEEAB511B9B1B);
+    internal static readonly LazySchema _ParamReverbTimeHighOffset = new(0xAA1FEEAB511B9B1B);
     private CVMixParameterFloatImpl? _ParamReverbTimeHighInstance;
 
     public CVMixParameterFloat ParamReverbTimeHigh
@@ -53,7 +53,7 @@ internal partial class CVMixSteamAudioHybridReverbProcessorDescImpl : CVMixBaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ParamBandOffset = new(0xAA1FEEAB16939509);
+    internal static readonly LazySchema _ParamBandOffset = new(0xAA1FEEAB16939509);
     private CVMixParameterFloatImpl? _ParamBandInstance;
 
     public CVMixParameterFloat ParamBand
@@ -65,7 +65,7 @@ internal partial class CVMixSteamAudioHybridReverbProcessorDescImpl : CVMixBaseP
             return instance;
         }
     }
-    private static readonly LazySchema _ParamReverbTimeOffset = new(0xAA1FEEABAF8B2437);
+    internal static readonly LazySchema _ParamReverbTimeOffset = new(0xAA1FEEABAF8B2437);
     private CVMixDataOffsetImpl? _ParamReverbTimeInstance;
 
     public CVMixDataOffset ParamReverbTime

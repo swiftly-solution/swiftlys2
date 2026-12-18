@@ -17,7 +17,7 @@ internal partial class CPulseCell_TestWaitWithAutoTracepointsImpl : CPulseCell_B
 {
     public CPulseCell_TestWaitWithAutoTracepointsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TracePrefixOffset = new(0x3624544CB2D78C02);
+    internal static readonly LazySchema _TracePrefixOffset = new(0x3624544CB2D78C02);
 
     public string TracePrefix
     {
@@ -30,7 +30,7 @@ internal partial class CPulseCell_TestWaitWithAutoTracepointsImpl : CPulseCell_B
             Schema.SetCUtlString(_Handle, _TracePrefixOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WakeResumeOffset = new(0x3624544C31F86DC2);
+    internal static readonly LazySchema _WakeResumeOffset = new(0x3624544C31F86DC2);
     private CPulse_ResumePointImpl? _WakeResumeInstance;
 
     public CPulse_ResumePoint WakeResume

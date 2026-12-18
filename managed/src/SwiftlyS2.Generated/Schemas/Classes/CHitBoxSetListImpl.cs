@@ -17,7 +17,7 @@ internal partial class CHitBoxSetListImpl : SchemaClass, CHitBoxSetList
 {
     public CHitBoxSetListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HitBoxSetsOffset = new(0x2FE1303444ABBA1A);
+    internal static readonly LazySchema _HitBoxSetsOffset = new(0x2FE1303444ABBA1A);
 
     public ref CUtlVector<CHitBoxSet> HitBoxSets
     {

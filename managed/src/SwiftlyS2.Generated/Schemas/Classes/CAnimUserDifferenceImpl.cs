@@ -17,7 +17,7 @@ internal partial class CAnimUserDifferenceImpl : SchemaClass, CAnimUserDifferenc
 {
     public CAnimUserDifferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8F174EDB4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x8F174EDB4D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimUserDifferenceImpl : SchemaClass, CAnimUserDifferenc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x8F174EDB18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x8F174EDB18853D59);
 
     public ref int Type
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatControlParameterNodeImpl : CNmGraphDocCon
 {
     public CNmGraphDocFloatControlParameterNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PreviewStartValueOffset = new(0xB7657A5D3A841402);
+    internal static readonly LazySchema _PreviewStartValueOffset = new(0xB7657A5D3A841402);
 
     public ref float PreviewStartValue
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatControlParameterNodeImpl : CNmGraphDocCon
             return ref _Handle.AsRef<float>(_PreviewStartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewMinOffset = new(0xB7657A5D75691551);
+    internal static readonly LazySchema _PreviewMinOffset = new(0xB7657A5D75691551);
 
     public ref float PreviewMin
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatControlParameterNodeImpl : CNmGraphDocCon
             return ref _Handle.AsRef<float>(_PreviewMinOffset.Value);
         }
     }
-    private static readonly LazySchema _PreviewMaxOffset = new(0xB7657A5D877CB95F);
+    internal static readonly LazySchema _PreviewMaxOffset = new(0xB7657A5D877CB95F);
 
     public ref float PreviewMax
     {

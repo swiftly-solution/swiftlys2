@@ -17,7 +17,7 @@ internal partial class CCSGameModeRules_DeathmatchImpl : CCSGameModeRulesImpl, C
 {
     public CCSGameModeRules_DeathmatchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DMBonusStartTimeOffset = new(0x77BC0D42870B2CD0);
+    internal static readonly LazySchema _DMBonusStartTimeOffset = new(0x77BC0D42870B2CD0);
     private GameTime_tImpl? _DMBonusStartTimeInstance;
 
     public GameTime_t DMBonusStartTime
@@ -29,7 +29,7 @@ internal partial class CCSGameModeRules_DeathmatchImpl : CCSGameModeRulesImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _DMBonusTimeLengthOffset = new(0x77BC0D42C4F13CC6);
+    internal static readonly LazySchema _DMBonusTimeLengthOffset = new(0x77BC0D42C4F13CC6);
 
     public ref float DMBonusTimeLength
     {
@@ -38,7 +38,7 @@ internal partial class CCSGameModeRules_DeathmatchImpl : CCSGameModeRulesImpl, C
             return ref _Handle.AsRef<float>(_DMBonusTimeLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _DMBonusWeaponOffset = new(0x77BC0D42A33FC260);
+    internal static readonly LazySchema _DMBonusWeaponOffset = new(0x77BC0D42A33FC260);
 
     public string DMBonusWeapon
     {

@@ -17,7 +17,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
 {
     public VMixDynamics3BandDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FldbGainOutputOffset = new(0xA4A1000DFC3C16D3);
+    internal static readonly LazySchema _FldbGainOutputOffset = new(0xA4A1000DFC3C16D3);
 
     public ref float FldbGainOutput
     {
@@ -26,7 +26,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_FldbGainOutputOffset.Value);
         }
     }
-    private static readonly LazySchema _RMSTimeMSOffset = new(0xA4A1000DFB749526);
+    internal static readonly LazySchema _RMSTimeMSOffset = new(0xA4A1000DFB749526);
 
     public ref float RMSTimeMS
     {
@@ -35,7 +35,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_RMSTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _FldbKneeWidthOffset = new(0xA4A1000D35532FF2);
+    internal static readonly LazySchema _FldbKneeWidthOffset = new(0xA4A1000D35532FF2);
 
     public ref float FldbKneeWidth
     {
@@ -44,7 +44,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_FldbKneeWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0xA4A1000DD3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0xA4A1000DD3AD54E8);
 
     public ref float Depth
     {
@@ -53,7 +53,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _WetMixOffset = new(0xA4A1000DD5453C15);
+    internal static readonly LazySchema _WetMixOffset = new(0xA4A1000DD5453C15);
 
     public ref float WetMix
     {
@@ -62,7 +62,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_WetMixOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeScaleOffset = new(0xA4A1000DB49D735C);
+    internal static readonly LazySchema _TimeScaleOffset = new(0xA4A1000DB49D735C);
 
     public ref float TimeScale
     {
@@ -71,7 +71,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_TimeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LowCutoffFreqOffset = new(0xA4A1000D1E9A1CCC);
+    internal static readonly LazySchema _LowCutoffFreqOffset = new(0xA4A1000D1E9A1CCC);
 
     public ref float LowCutoffFreq
     {
@@ -80,7 +80,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_LowCutoffFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _HighCutoffFreqOffset = new(0xA4A1000D3FE556C8);
+    internal static readonly LazySchema _HighCutoffFreqOffset = new(0xA4A1000D3FE556C8);
 
     public ref float HighCutoffFreq
     {
@@ -89,7 +89,7 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<float>(_HighCutoffFreqOffset.Value);
         }
     }
-    private static readonly LazySchema _PeakModeOffset = new(0xA4A1000D87DF35F9);
+    internal static readonly LazySchema _PeakModeOffset = new(0xA4A1000D87DF35F9);
 
     public ref bool PeakMode
     {
@@ -98,14 +98,14 @@ internal partial class VMixDynamics3BandDesc_tImpl : SchemaClass, VMixDynamics3B
             return ref _Handle.AsRef<bool>(_PeakModeOffset.Value);
         }
     }
-    private static readonly LazySchema _BandDescOffset = new(0xA4A1000D04203F47);
+    internal static readonly LazySchema _BandDescOffset = new(0xA4A1000D04203F47);
     private SchemaClassFixedArray<VMixDynamicsBand_t>? _BandDescInstance;
 
     public ISchemaClassFixedArray<VMixDynamicsBand_t> BandDesc
     {
         get
         {
-            var instance = _BandDescInstance ??= new SchemaClassFixedArray<VMixDynamicsBand_t>(0, 0xA4A1000D04203F47, 3, 36, 4);
+            var instance = _BandDescInstance ??= new SchemaClassFixedArray<VMixDynamicsBand_t>(0, 3, 36, 4);
             instance.DangerousSetHandle(_Handle + _BandDescOffset.Value);
             return instance;
         }

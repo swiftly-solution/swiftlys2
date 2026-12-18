@@ -17,7 +17,7 @@ internal partial class CWeaponTaserImpl : CCSWeaponBaseGunImpl, CWeaponTaser
 {
     public CWeaponTaserImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FireTimeOffset = new(0xA91A6CB965DBC00C);
+    internal static readonly LazySchema _FireTimeOffset = new(0xA91A6CB965DBC00C);
     private GameTime_tImpl? _FireTimeInstance;
 
     public GameTime_t FireTime
@@ -29,7 +29,7 @@ internal partial class CWeaponTaserImpl : CCSWeaponBaseGunImpl, CWeaponTaser
             return instance;
         }
     }
-    private static readonly LazySchema _LastAttackTickOffset = new(0xA91A6CB90BCAAD3C);
+    internal static readonly LazySchema _LastAttackTickOffset = new(0xA91A6CB90BCAAD3C);
 
     public ref int LastAttackTick
     {

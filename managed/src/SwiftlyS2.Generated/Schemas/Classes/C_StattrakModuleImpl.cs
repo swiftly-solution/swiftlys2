@@ -17,7 +17,7 @@ internal partial class C_StattrakModuleImpl : C_CS2WeaponModuleBaseImpl, C_Statt
 {
     public C_StattrakModuleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _KnifeOffset = new(0xDB379D9B34CE44BA);
+    internal static readonly LazySchema _KnifeOffset = new(0xDB379D9B34CE44BA);
 
     public ref bool Knife
     {

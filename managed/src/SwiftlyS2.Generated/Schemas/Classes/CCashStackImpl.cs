@@ -17,7 +17,7 @@ internal partial class CCashStackImpl : CBaseModelEntityImpl, CCashStack
 {
     public CCashStackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CashStackValueOffset = new(0x2BB7B63FABAA051F);
+    internal static readonly LazySchema _CashStackValueOffset = new(0x2BB7B63FABAA051F);
 
     public ref int CashStackValue
     {

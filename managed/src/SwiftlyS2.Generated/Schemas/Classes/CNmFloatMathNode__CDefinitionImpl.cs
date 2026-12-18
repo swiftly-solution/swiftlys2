@@ -17,7 +17,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
 {
     public CNmFloatMathNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxAOffset = new(0x8A1F4F076332ED92);
+    internal static readonly LazySchema _InputValueNodeIdxAOffset = new(0x8A1F4F076332ED92);
 
     public ref short InputValueNodeIdxA
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<short>(_InputValueNodeIdxAOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueNodeIdxBOffset = new(0x8A1F4F076232EBFF);
+    internal static readonly LazySchema _InputValueNodeIdxBOffset = new(0x8A1F4F076232EBFF);
 
     public ref short InputValueNodeIdxB
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<short>(_InputValueNodeIdxBOffset.Value);
         }
     }
-    private static readonly LazySchema _ReturnAbsoluteResultOffset = new(0x8A1F4F07065EA6EB);
+    internal static readonly LazySchema _ReturnAbsoluteResultOffset = new(0x8A1F4F07065EA6EB);
 
     public ref bool ReturnAbsoluteResult
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<bool>(_ReturnAbsoluteResultOffset.Value);
         }
     }
-    private static readonly LazySchema _ReturnNegatedResultOffset = new(0x8A1F4F07535A6CA2);
+    internal static readonly LazySchema _ReturnNegatedResultOffset = new(0x8A1F4F07535A6CA2);
 
     public ref bool ReturnNegatedResult
     {
@@ -53,7 +53,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<bool>(_ReturnNegatedResultOffset.Value);
         }
     }
-    private static readonly LazySchema _OperatorOffset = new(0x8A1F4F078ABE049D);
+    internal static readonly LazySchema _OperatorOffset = new(0x8A1F4F078ABE049D);
 
     public ref CNmFloatMathNode__Operator_t Operator
     {
@@ -62,7 +62,7 @@ internal partial class CNmFloatMathNode__CDefinitionImpl : CNmFloatValueNode__CD
             return ref _Handle.AsRef<CNmFloatMathNode__Operator_t>(_OperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _ValueBOffset = new(0x8A1F4F074AD872B2);
+    internal static readonly LazySchema _ValueBOffset = new(0x8A1F4F074AD872B2);
 
     public ref float ValueB
     {

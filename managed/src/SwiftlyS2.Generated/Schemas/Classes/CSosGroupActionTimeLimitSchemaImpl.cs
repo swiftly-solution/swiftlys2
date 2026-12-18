@@ -17,7 +17,7 @@ internal partial class CSosGroupActionTimeLimitSchemaImpl : CSosGroupActionSchem
 {
     public CSosGroupActionTimeLimitSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDurationOffset = new(0xB90F1DFD39BAF9F3);
+    internal static readonly LazySchema _MaxDurationOffset = new(0xB90F1DFD39BAF9F3);
 
     public ref float MaxDuration
     {

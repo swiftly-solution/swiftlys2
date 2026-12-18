@@ -17,7 +17,7 @@ internal partial class C_INIT_InitFromVectorFieldSnapshotImpl : CParticleFunctio
 {
     public C_INIT_InitFromVectorFieldSnapshotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x1F4AA8713F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x1F4AA8713F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_InitFromVectorFieldSnapshotImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSpaceCPOffset = new(0x1F4AA871C8E9CB31);
+    internal static readonly LazySchema _LocalSpaceCPOffset = new(0x1F4AA871C8E9CB31);
 
     public ref int LocalSpaceCP
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_InitFromVectorFieldSnapshotImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_LocalSpaceCPOffset.Value);
         }
     }
-    private static readonly LazySchema _WeightUpdateCPOffset = new(0x1F4AA8712CCDE17F);
+    internal static readonly LazySchema _WeightUpdateCPOffset = new(0x1F4AA8712CCDE17F);
 
     public ref int WeightUpdateCP
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_InitFromVectorFieldSnapshotImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_WeightUpdateCPOffset.Value);
         }
     }
-    private static readonly LazySchema _UseVerticalVelocityOffset = new(0x1F4AA8713C99C6FD);
+    internal static readonly LazySchema _UseVerticalVelocityOffset = new(0x1F4AA8713C99C6FD);
 
     public ref bool UseVerticalVelocity
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_InitFromVectorFieldSnapshotImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_UseVerticalVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x1F4AA8715F596B51);
+    internal static readonly LazySchema _ScaleOffset = new(0x1F4AA8715F596B51);
     private CPerParticleVecInputImpl? _ScaleInstance;
 
     public CPerParticleVecInput Scale

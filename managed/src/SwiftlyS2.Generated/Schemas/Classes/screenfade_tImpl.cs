@@ -17,7 +17,7 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
 {
     public screenfade_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpeedOffset = new(0x613989A40A6B8020);
+    internal static readonly LazySchema _SpeedOffset = new(0x613989A40A6B8020);
 
     public ref float Speed
     {
@@ -26,7 +26,7 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
             return ref _Handle.AsRef<float>(_SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x613989A4CF93764A);
+    internal static readonly LazySchema _EndOffset = new(0x613989A4CF93764A);
 
     public ref float End
     {
@@ -35,7 +35,7 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
             return ref _Handle.AsRef<float>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetOffset = new(0x613989A40AC8A560);
+    internal static readonly LazySchema _ResetOffset = new(0x613989A40AC8A560);
 
     public ref float Reset
     {
@@ -44,7 +44,7 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
             return ref _Handle.AsRef<float>(_ResetOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x613989A4D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x613989A4D7D017D8);
 
     public ref Color Color
     {
@@ -53,7 +53,7 @@ internal partial class screenfade_tImpl : SchemaClass, screenfade_t
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x613989A44222EBCC);
+    internal static readonly LazySchema _FlagsOffset = new(0x613989A44222EBCC);
 
     public ref int Flags
     {

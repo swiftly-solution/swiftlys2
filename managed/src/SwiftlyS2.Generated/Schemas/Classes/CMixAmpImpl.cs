@@ -17,7 +17,7 @@ internal partial class CMixAmpImpl : CMixPropertyBaseImpl, CMixAmp
 {
     public CMixAmpImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VolumeOffset = new(0x44B66C4A7647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x44B66C4A7647E0C9);
 
     public ref float Volume
     {

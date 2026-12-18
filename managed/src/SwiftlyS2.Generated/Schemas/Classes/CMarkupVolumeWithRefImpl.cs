@@ -17,7 +17,7 @@ internal partial class CMarkupVolumeWithRefImpl : CMarkupVolumeTaggedImpl, CMark
 {
     public CMarkupVolumeWithRefImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseRefOffset = new(0x12AA97857F572B29);
+    internal static readonly LazySchema _UseRefOffset = new(0x12AA97857F572B29);
 
     public ref bool UseRef
     {
@@ -26,7 +26,7 @@ internal partial class CMarkupVolumeWithRefImpl : CMarkupVolumeTaggedImpl, CMark
             return ref _Handle.AsRef<bool>(_UseRefOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPosEntitySpaceOffset = new(0x12AA978532BBDFAB);
+    internal static readonly LazySchema _RefPosEntitySpaceOffset = new(0x12AA978532BBDFAB);
 
     public ref Vector RefPosEntitySpace
     {
@@ -35,7 +35,7 @@ internal partial class CMarkupVolumeWithRefImpl : CMarkupVolumeTaggedImpl, CMark
             return ref _Handle.AsRef<Vector>(_RefPosEntitySpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _RefPosWorldSpaceOffset = new(0x12AA97856139C236);
+    internal static readonly LazySchema _RefPosWorldSpaceOffset = new(0x12AA97856139C236);
 
     public ref Vector RefPosWorldSpace
     {
@@ -44,7 +44,7 @@ internal partial class CMarkupVolumeWithRefImpl : CMarkupVolumeTaggedImpl, CMark
             return ref _Handle.AsRef<Vector>(_RefPosWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _RefDotOffset = new(0x12AA9785584DB957);
+    internal static readonly LazySchema _RefDotOffset = new(0x12AA9785584DB957);
 
     public ref float RefDot
     {

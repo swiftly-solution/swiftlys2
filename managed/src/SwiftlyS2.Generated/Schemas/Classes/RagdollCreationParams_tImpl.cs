@@ -17,7 +17,7 @@ internal partial class RagdollCreationParams_tImpl : SchemaClass, RagdollCreatio
 {
     public RagdollCreationParams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceOffset = new(0xAF0FCC44E530B0A8);
+    internal static readonly LazySchema _ForceOffset = new(0xAF0FCC44E530B0A8);
 
     public ref Vector Force
     {
@@ -26,7 +26,7 @@ internal partial class RagdollCreationParams_tImpl : SchemaClass, RagdollCreatio
             return ref _Handle.AsRef<Vector>(_ForceOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceBoneOffset = new(0xAF0FCC44DDAC019E);
+    internal static readonly LazySchema _ForceBoneOffset = new(0xAF0FCC44DDAC019E);
 
     public ref int ForceBone
     {
@@ -35,7 +35,7 @@ internal partial class RagdollCreationParams_tImpl : SchemaClass, RagdollCreatio
             return ref _Handle.AsRef<int>(_ForceBoneOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceCurrentWorldTransformOffset = new(0xAF0FCC443FC20379);
+    internal static readonly LazySchema _ForceCurrentWorldTransformOffset = new(0xAF0FCC443FC20379);
 
     public ref bool ForceCurrentWorldTransform
     {
@@ -44,7 +44,7 @@ internal partial class RagdollCreationParams_tImpl : SchemaClass, RagdollCreatio
             return ref _Handle.AsRef<bool>(_ForceCurrentWorldTransformOffset.Value);
         }
     }
-    private static readonly LazySchema _HealthToGrantOffset = new(0xAF0FCC4414E28C5C);
+    internal static readonly LazySchema _HealthToGrantOffset = new(0xAF0FCC4414E28C5C);
 
     public ref int HealthToGrant
     {

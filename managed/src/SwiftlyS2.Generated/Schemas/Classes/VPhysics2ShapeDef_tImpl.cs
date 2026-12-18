@@ -17,7 +17,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
 {
     public VPhysics2ShapeDef_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpheresOffset = new(0xB5A68CEBBFDA8091);
+    internal static readonly LazySchema _SpheresOffset = new(0xB5A68CEBBFDA8091);
 
     public ref CUtlLeanVector<RnSphereDesc_t, int> Spheres
     {
@@ -26,7 +26,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
             return ref _Handle.AsRef<CUtlLeanVector<RnSphereDesc_t, int>>(_SpheresOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsulesOffset = new(0xB5A68CEBF8737C4D);
+    internal static readonly LazySchema _CapsulesOffset = new(0xB5A68CEBF8737C4D);
 
     public ref CUtlLeanVector<RnCapsuleDesc_t, int> Capsules
     {
@@ -35,7 +35,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
             return ref _Handle.AsRef<CUtlLeanVector<RnCapsuleDesc_t, int>>(_CapsulesOffset.Value);
         }
     }
-    private static readonly LazySchema _HullsOffset = new(0xB5A68CEB31F7453F);
+    internal static readonly LazySchema _HullsOffset = new(0xB5A68CEB31F7453F);
 
     public ref CUtlLeanVector<RnHullDesc_t, int> Hulls
     {
@@ -44,7 +44,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
             return ref _Handle.AsRef<CUtlLeanVector<RnHullDesc_t, int>>(_HullsOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshesOffset = new(0xB5A68CEBC0F01FD8);
+    internal static readonly LazySchema _MeshesOffset = new(0xB5A68CEBC0F01FD8);
 
     public ref CUtlLeanVector<RnMeshDesc_t, int> Meshes
     {
@@ -53,7 +53,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
             return ref _Handle.AsRef<CUtlLeanVector<RnMeshDesc_t, int>>(_MeshesOffset.Value);
         }
     }
-    private static readonly LazySchema _CompoundsOffset = new(0xB5A68CEBB561D89D);
+    internal static readonly LazySchema _CompoundsOffset = new(0xB5A68CEBB561D89D);
 
     public ref CUtlLeanVector<RnCompoundDesc_t, int> Compounds
     {
@@ -62,7 +62,7 @@ internal partial class VPhysics2ShapeDef_tImpl : SchemaClass, VPhysics2ShapeDef_
             return ref _Handle.AsRef<CUtlLeanVector<RnCompoundDesc_t, int>>(_CompoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionAttributeIndicesOffset = new(0xB5A68CEB86453EB2);
+    internal static readonly LazySchema _CollisionAttributeIndicesOffset = new(0xB5A68CEB86453EB2);
 
     public ref CUtlVector<ushort> CollisionAttributeIndices
     {

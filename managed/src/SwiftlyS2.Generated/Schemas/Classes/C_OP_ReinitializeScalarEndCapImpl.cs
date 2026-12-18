@@ -17,7 +17,7 @@ internal partial class C_OP_ReinitializeScalarEndCapImpl : CParticleFunctionOper
 {
     public C_OP_ReinitializeScalarEndCapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xC52E8D41E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xC52E8D41E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_ReinitializeScalarEndCapImpl : CParticleFunctionOper
             return instance;
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xC52E8D415F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xC52E8D415F8D7716);
 
     public ref float OutputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_ReinitializeScalarEndCapImpl : CParticleFunctionOper
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xC52E8D4151A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xC52E8D4151A0E8C4);
 
     public ref float OutputMax
     {

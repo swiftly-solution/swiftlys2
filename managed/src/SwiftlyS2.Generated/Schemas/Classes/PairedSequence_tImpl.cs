@@ -17,7 +17,7 @@ internal partial class PairedSequence_tImpl : SchemaClass, PairedSequence_t
 {
     public PairedSequence_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RoleOffset = new(0x6B47213ECF070A82);
+    internal static readonly LazySchema _RoleOffset = new(0x6B47213ECF070A82);
 
     public ref CGlobalSymbol Role
     {
@@ -26,7 +26,7 @@ internal partial class PairedSequence_tImpl : SchemaClass, PairedSequence_t
             return ref _Handle.AsRef<CGlobalSymbol>(_RoleOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x6B47213E7462AF30);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x6B47213E7462AF30);
 
     public ref CGlobalSymbol SequenceName
     {
@@ -35,7 +35,7 @@ internal partial class PairedSequence_tImpl : SchemaClass, PairedSequence_t
             return ref _Handle.AsRef<CGlobalSymbol>(_SequenceNameOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceOffset = new(0x6B47213EE0A0598E);
+    internal static readonly LazySchema _SequenceOffset = new(0x6B47213EE0A0598E);
     private SchemaUntypedField? _SequenceInstance;
 
     public SchemaUntypedField Sequence

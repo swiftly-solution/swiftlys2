@@ -17,7 +17,7 @@ internal partial class FeSimdSpringIntegrator_tImpl : SchemaClass, FeSimdSpringI
 {
     public FeSimdSpringIntegrator_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0xF9413B96CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0xF9413B96CD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
@@ -29,7 +29,7 @@ internal partial class FeSimdSpringIntegrator_tImpl : SchemaClass, FeSimdSpringI
             return instance;
         }
     }
-    private static readonly LazySchema _SpringRestLengthOffset = new(0xF9413B9628C609E8);
+    internal static readonly LazySchema _SpringRestLengthOffset = new(0xF9413B9628C609E8);
 
     public ref fltx4 SpringRestLength
     {
@@ -38,7 +38,7 @@ internal partial class FeSimdSpringIntegrator_tImpl : SchemaClass, FeSimdSpringI
             return ref _Handle.AsRef<fltx4>(_SpringRestLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringConstantOffset = new(0xF9413B969346E79E);
+    internal static readonly LazySchema _SpringConstantOffset = new(0xF9413B969346E79E);
 
     public ref fltx4 SpringConstant
     {
@@ -47,7 +47,7 @@ internal partial class FeSimdSpringIntegrator_tImpl : SchemaClass, FeSimdSpringI
             return ref _Handle.AsRef<fltx4>(_SpringConstantOffset.Value);
         }
     }
-    private static readonly LazySchema _SpringDampingOffset = new(0xF9413B9620E775D0);
+    internal static readonly LazySchema _SpringDampingOffset = new(0xF9413B9620E775D0);
 
     public ref fltx4 SpringDamping
     {
@@ -56,7 +56,7 @@ internal partial class FeSimdSpringIntegrator_tImpl : SchemaClass, FeSimdSpringI
             return ref _Handle.AsRef<fltx4>(_SpringDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _NodeWeight0Offset = new(0xF9413B966E62FEA1);
+    internal static readonly LazySchema _NodeWeight0Offset = new(0xF9413B966E62FEA1);
 
     public ref fltx4 NodeWeight0
     {

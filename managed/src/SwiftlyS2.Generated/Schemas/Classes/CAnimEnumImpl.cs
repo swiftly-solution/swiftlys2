@@ -17,7 +17,7 @@ internal partial class CAnimEnumImpl : SchemaClass, CAnimEnum
 {
     public CAnimEnumImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xFB67C2A26B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xFB67C2A26B99AEEA);
 
     public ref byte Value
     {

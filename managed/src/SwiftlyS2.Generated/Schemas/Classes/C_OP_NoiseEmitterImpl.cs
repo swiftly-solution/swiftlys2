@@ -17,7 +17,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
 {
     public C_OP_NoiseEmitterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EmissionDurationOffset = new(0x42B1C7990181C90);
+    internal static readonly LazySchema _EmissionDurationOffset = new(0x42B1C7990181C90);
 
     public ref float EmissionDuration
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_EmissionDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x42B1C7967FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x42B1C7967FE9DC4);
 
     public ref float StartTime
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EmissionScaleOffset = new(0x42B1C7953003112);
+    internal static readonly LazySchema _EmissionScaleOffset = new(0x42B1C7953003112);
 
     public ref float EmissionScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_EmissionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointOffset = new(0x42B1C79B0577A70);
+    internal static readonly LazySchema _ScaleControlPointOffset = new(0x42B1C79B0577A70);
 
     public ref int ScaleControlPoint
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<int>(_ScaleControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointFieldOffset = new(0x42B1C79360C613C);
+    internal static readonly LazySchema _ScaleControlPointFieldOffset = new(0x42B1C79360C613C);
 
     public ref int ScaleControlPointField
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<int>(_ScaleControlPointFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldNoisePointOffset = new(0x42B1C79BE38A15B);
+    internal static readonly LazySchema _WorldNoisePointOffset = new(0x42B1C79BE38A15B);
 
     public ref int WorldNoisePoint
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<int>(_WorldNoisePointOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsValOffset = new(0x42B1C79AD2CCF0A);
+    internal static readonly LazySchema _AbsValOffset = new(0x42B1C79AD2CCF0A);
 
     public ref bool AbsVal
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<bool>(_AbsValOffset.Value);
         }
     }
-    private static readonly LazySchema _AbsValInvOffset = new(0x42B1C79024BCB79);
+    internal static readonly LazySchema _AbsValInvOffset = new(0x42B1C79024BCB79);
 
     public ref bool AbsValInv
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<bool>(_AbsValInvOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x42B1C797F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0x42B1C797F14BA34);
 
     public ref float Offset
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0x42B1C795F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0x42B1C795F8D7716);
 
     public ref float OutputMin
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0x42B1C7951A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0x42B1C7951A0E8C4);
 
     public ref float OutputMax
     {
@@ -116,7 +116,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseScaleOffset = new(0x42B1C7932FE2EF3);
+    internal static readonly LazySchema _NoiseScaleOffset = new(0x42B1C7932FE2EF3);
 
     public ref float NoiseScale
     {
@@ -125,7 +125,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_NoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldNoiseScaleOffset = new(0x42B1C79A5AC912D);
+    internal static readonly LazySchema _WorldNoiseScaleOffset = new(0x42B1C79A5AC912D);
 
     public ref float WorldNoiseScale
     {
@@ -134,7 +134,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<float>(_WorldNoiseScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetLocOffset = new(0x42B1C79EFAB26AC);
+    internal static readonly LazySchema _OffsetLocOffset = new(0x42B1C79EFAB26AC);
 
     public ref Vector OffsetLoc
     {
@@ -143,7 +143,7 @@ internal partial class C_OP_NoiseEmitterImpl : CParticleFunctionEmitterImpl, C_O
             return ref _Handle.AsRef<Vector>(_OffsetLocOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldTimeScaleOffset = new(0x42B1C79314F4986);
+    internal static readonly LazySchema _WorldTimeScaleOffset = new(0x42B1C79314F4986);
 
     public ref float WorldTimeScale
     {

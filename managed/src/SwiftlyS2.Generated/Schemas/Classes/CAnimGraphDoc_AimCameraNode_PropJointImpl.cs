@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_AimCameraNode_PropJointImpl : SchemaClass, 
 {
     public CAnimGraphDoc_AimCameraNode_PropJointImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _JointNameOffset = new(0xD8DA23E0D6967874);
+    internal static readonly LazySchema _JointNameOffset = new(0xD8DA23E0D6967874);
 
     public string JointName
     {

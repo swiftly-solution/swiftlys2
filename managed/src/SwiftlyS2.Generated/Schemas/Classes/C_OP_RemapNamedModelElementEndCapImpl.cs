@@ -17,7 +17,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
 {
     public C_OP_RemapNamedModelElementEndCapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0xC434ECD3E100C814);
+    internal static readonly LazySchema _ModelOffset = new(0xC434ECD3E100C814);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _InNamesOffset = new(0xC434ECD3C6BEF30A);
+    internal static readonly LazySchema _InNamesOffset = new(0xC434ECD3C6BEF30A);
 
     public ref CUtlVector<CUtlString> InNames
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_InNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _OutNamesOffset = new(0xC434ECD34AEE2CFD);
+    internal static readonly LazySchema _OutNamesOffset = new(0xC434ECD34AEE2CFD);
 
     public ref CUtlVector<CUtlString> OutNames
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_OutNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackNamesOffset = new(0xC434ECD35C686169);
+    internal static readonly LazySchema _FallbackNamesOffset = new(0xC434ECD35C686169);
 
     public ref CUtlVector<CUtlString> FallbackNames
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_FallbackNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelFromRendererOffset = new(0xC434ECD3AEBA1F25);
+    internal static readonly LazySchema _ModelFromRendererOffset = new(0xC434ECD3AEBA1F25);
 
     public ref bool ModelFromRenderer
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_ModelFromRendererOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldInputOffset = new(0xC434ECD3AE775669);
+    internal static readonly LazySchema _FieldInputOffset = new(0xC434ECD3AE775669);
     private ParticleAttributeIndex_tImpl? _FieldInputInstance;
 
     public ParticleAttributeIndex_t FieldInput
@@ -74,7 +74,7 @@ internal partial class C_OP_RemapNamedModelElementEndCapImpl : CParticleFunction
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0xC434ECD3E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xC434ECD3E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput

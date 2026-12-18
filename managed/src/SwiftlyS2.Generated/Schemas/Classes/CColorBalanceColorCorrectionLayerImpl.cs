@@ -17,7 +17,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
 {
     public CColorBalanceColorCorrectionLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RedCyanBalSOffset = new(0x1652EE63BC5C0833);
+    internal static readonly LazySchema _RedCyanBalSOffset = new(0x1652EE63BC5C0833);
 
     public ref int RedCyanBalS
     {
@@ -26,7 +26,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_RedCyanBalSOffset.Value);
         }
     }
-    private static readonly LazySchema _RedCyanBalMOffset = new(0x1652EE63DA5C376D);
+    internal static readonly LazySchema _RedCyanBalMOffset = new(0x1652EE63DA5C376D);
 
     public ref int RedCyanBalM
     {
@@ -35,7 +35,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_RedCyanBalMOffset.Value);
         }
     }
-    private static readonly LazySchema _RedCyanBalHOffset = new(0x1652EE63D55C2F8E);
+    internal static readonly LazySchema _RedCyanBalHOffset = new(0x1652EE63D55C2F8E);
 
     public ref int RedCyanBalH
     {
@@ -44,7 +44,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_RedCyanBalHOffset.Value);
         }
     }
-    private static readonly LazySchema _GreenMagentaBalSOffset = new(0x1652EE63605EE2D3);
+    internal static readonly LazySchema _GreenMagentaBalSOffset = new(0x1652EE63605EE2D3);
 
     public ref int GreenMagentaBalS
     {
@@ -53,7 +53,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_GreenMagentaBalSOffset.Value);
         }
     }
-    private static readonly LazySchema _GreenMagentaBalMOffset = new(0x1652EE637E5F120D);
+    internal static readonly LazySchema _GreenMagentaBalMOffset = new(0x1652EE637E5F120D);
 
     public ref int GreenMagentaBalM
     {
@@ -62,7 +62,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_GreenMagentaBalMOffset.Value);
         }
     }
-    private static readonly LazySchema _GreenMagentaBalHOffset = new(0x1652EE63795F0A2E);
+    internal static readonly LazySchema _GreenMagentaBalHOffset = new(0x1652EE63795F0A2E);
 
     public ref int GreenMagentaBalH
     {
@@ -71,7 +71,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_GreenMagentaBalHOffset.Value);
         }
     }
-    private static readonly LazySchema _BlueYellowBalSOffset = new(0x1652EE633E482141);
+    internal static readonly LazySchema _BlueYellowBalSOffset = new(0x1652EE633E482141);
 
     public ref int BlueYellowBalS
     {
@@ -80,7 +80,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_BlueYellowBalSOffset.Value);
         }
     }
-    private static readonly LazySchema _BlueYellowBalMOffset = new(0x1652EE632847FE9F);
+    internal static readonly LazySchema _BlueYellowBalMOffset = new(0x1652EE632847FE9F);
 
     public ref int BlueYellowBalM
     {
@@ -89,7 +89,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_BlueYellowBalMOffset.Value);
         }
     }
-    private static readonly LazySchema _BlueYellowBalHOffset = new(0x1652EE632347F6C0);
+    internal static readonly LazySchema _BlueYellowBalHOffset = new(0x1652EE632347F6C0);
 
     public ref int BlueYellowBalH
     {
@@ -98,7 +98,7 @@ internal partial class CColorBalanceColorCorrectionLayerImpl : CColorCorrectionL
             return ref _Handle.AsRef<int>(_BlueYellowBalHOffset.Value);
         }
     }
-    private static readonly LazySchema _PreserveLuminosityOffset = new(0x1652EE63D25D30C0);
+    internal static readonly LazySchema _PreserveLuminosityOffset = new(0x1652EE63D25D30C0);
 
     public ref bool PreserveLuminosity
     {

@@ -17,7 +17,7 @@ internal partial class CAnimDataImpl : SchemaClass, CAnimData
 {
     public CAnimDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xA4868F934D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xA4868F934D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDataImpl : SchemaClass, CAnimData
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _AnimArrayOffset = new(0xA4868F939FE8AF0D);
+    internal static readonly LazySchema _AnimArrayOffset = new(0xA4868F939FE8AF0D);
 
     public ref CUtlVector<CAnimDesc> AnimArray
     {
@@ -35,7 +35,7 @@ internal partial class CAnimDataImpl : SchemaClass, CAnimData
             return ref _Handle.AsRef<CUtlVector<CAnimDesc>>(_AnimArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _DecoderArrayOffset = new(0xA4868F93AB12D6C4);
+    internal static readonly LazySchema _DecoderArrayOffset = new(0xA4868F93AB12D6C4);
 
     public ref CUtlVector<CAnimDecoder> DecoderArray
     {
@@ -44,7 +44,7 @@ internal partial class CAnimDataImpl : SchemaClass, CAnimData
             return ref _Handle.AsRef<CUtlVector<CAnimDecoder>>(_DecoderArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxUniqueFrameIndexOffset = new(0xA4868F938FB0EA0D);
+    internal static readonly LazySchema _MaxUniqueFrameIndexOffset = new(0xA4868F938FB0EA0D);
 
     public ref int MaxUniqueFrameIndex
     {
@@ -53,7 +53,7 @@ internal partial class CAnimDataImpl : SchemaClass, CAnimData
             return ref _Handle.AsRef<int>(_MaxUniqueFrameIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SegmentArrayOffset = new(0xA4868F933714FD2F);
+    internal static readonly LazySchema _SegmentArrayOffset = new(0xA4868F933714FD2F);
 
     public ref CUtlVector<CAnimFrameSegment> SegmentArray
     {

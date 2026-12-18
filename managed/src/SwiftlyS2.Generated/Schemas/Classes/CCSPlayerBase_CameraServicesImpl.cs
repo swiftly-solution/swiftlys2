@@ -17,7 +17,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
 {
     public CCSPlayerBase_CameraServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FOVOffset = new(0x5B25D9023C965687);
+    internal static readonly LazySchema _FOVOffset = new(0x5B25D9023C965687);
 
     public ref uint FOV
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return ref _Handle.AsRef<uint>(_FOVOffset.Value);
         }
     }
-    private static readonly LazySchema _FOVStartOffset = new(0x5B25D902612A684D);
+    internal static readonly LazySchema _FOVStartOffset = new(0x5B25D902612A684D);
 
     public ref uint FOVStart
     {
@@ -35,7 +35,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return ref _Handle.AsRef<uint>(_FOVStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FOVTimeOffset = new(0x5B25D9024B291C67);
+    internal static readonly LazySchema _FOVTimeOffset = new(0x5B25D9024B291C67);
     private GameTime_tImpl? _FOVTimeInstance;
 
     public GameTime_t FOVTime
@@ -47,7 +47,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return instance;
         }
     }
-    private static readonly LazySchema _FOVRateOffset = new(0x5B25D902A334F8AC);
+    internal static readonly LazySchema _FOVRateOffset = new(0x5B25D902A334F8AC);
 
     public ref float FOVRate
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return ref _Handle.AsRef<float>(_FOVRateOffset.Value);
         }
     }
-    private static readonly LazySchema _ZoomOwnerOffset = new(0x5B25D902CA6018CF);
+    internal static readonly LazySchema _ZoomOwnerOffset = new(0x5B25D902CA6018CF);
 
     public ref CHandle<CBaseEntity> ZoomOwner
     {
@@ -65,7 +65,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_ZoomOwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerFogListOffset = new(0x5B25D902AAF6ED5B);
+    internal static readonly LazySchema _TriggerFogListOffset = new(0x5B25D902AAF6ED5B);
 
     public ref CUtlVector<CHandle<CBaseEntity>> TriggerFogList
     {
@@ -74,7 +74,7 @@ internal partial class CCSPlayerBase_CameraServicesImpl : CPlayer_CameraServices
             return ref _Handle.AsRef<CUtlVector<CHandle<CBaseEntity>>>(_TriggerFogListOffset.Value);
         }
     }
-    private static readonly LazySchema _LastFogTriggerOffset = new(0x5B25D90218A86E0F);
+    internal static readonly LazySchema _LastFogTriggerOffset = new(0x5B25D90218A86E0F);
 
     public ref CHandle<CBaseEntity> LastFogTrigger
     {

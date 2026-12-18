@@ -17,7 +17,7 @@ internal partial class SoundOpvarTraceResult_tImpl : SchemaClass, SoundOpvarTrac
 {
     public SoundOpvarTraceResult_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PosOffset = new(0xF93EB0CBE5D6FAFD);
+    internal static readonly LazySchema _PosOffset = new(0xF93EB0CBE5D6FAFD);
 
     public ref Vector Pos
     {
@@ -26,7 +26,7 @@ internal partial class SoundOpvarTraceResult_tImpl : SchemaClass, SoundOpvarTrac
             return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _DidHitOffset = new(0xF93EB0CBA8217B9F);
+    internal static readonly LazySchema _DidHitOffset = new(0xF93EB0CBA8217B9F);
 
     public ref bool DidHit
     {
@@ -35,7 +35,7 @@ internal partial class SoundOpvarTraceResult_tImpl : SchemaClass, SoundOpvarTrac
             return ref _Handle.AsRef<bool>(_DidHitOffset.Value);
         }
     }
-    private static readonly LazySchema _DistSqrToCenterOffset = new(0xF93EB0CB96618227);
+    internal static readonly LazySchema _DistSqrToCenterOffset = new(0xF93EB0CB96618227);
 
     public ref float DistSqrToCenter
     {

@@ -17,7 +17,7 @@ internal partial class PulseDocNodeID_tImpl : SchemaClass, PulseDocNodeID_t
 {
     public PulseDocNodeID_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xAD1381DADCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xAD1381DADCB0894A);
 
     public ref int Value
     {

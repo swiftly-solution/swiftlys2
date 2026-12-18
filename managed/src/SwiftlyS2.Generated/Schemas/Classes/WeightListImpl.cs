@@ -17,7 +17,7 @@ internal partial class WeightListImpl : SchemaClass, WeightList
 {
     public WeightListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x4A08DD454D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x4A08DD454D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class WeightListImpl : SchemaClass, WeightList
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightsOffset = new(0x4A08DD4577B2F91E);
+    internal static readonly LazySchema _WeightsOffset = new(0x4A08DD4577B2F91E);
 
     public ref CUtlVector<float> Weights
     {

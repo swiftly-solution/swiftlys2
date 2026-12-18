@@ -17,7 +17,7 @@ internal partial class CCycleControlUpdateNodeImpl : CUnaryUpdateNodeImpl, CCycl
 {
     public CCycleControlUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueSourceOffset = new(0xB811C15CD4D5B6B7);
+    internal static readonly LazySchema _ValueSourceOffset = new(0xB811C15CD4D5B6B7);
 
     public ref AnimValueSource ValueSource
     {
@@ -26,7 +26,7 @@ internal partial class CCycleControlUpdateNodeImpl : CUnaryUpdateNodeImpl, CCycl
             return ref _Handle.AsRef<AnimValueSource>(_ValueSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamIndexOffset = new(0xB811C15C61990A86);
+    internal static readonly LazySchema _ParamIndexOffset = new(0xB811C15C61990A86);
     private CAnimParamHandleImpl? _ParamIndexInstance;
 
     public CAnimParamHandle ParamIndex
@@ -38,7 +38,7 @@ internal partial class CCycleControlUpdateNodeImpl : CUnaryUpdateNodeImpl, CCycl
             return instance;
         }
     }
-    private static readonly LazySchema _LockWhenWaningOffset = new(0xB811C15CEED48004);
+    internal static readonly LazySchema _LockWhenWaningOffset = new(0xB811C15CEED48004);
 
     public ref bool LockWhenWaning
     {

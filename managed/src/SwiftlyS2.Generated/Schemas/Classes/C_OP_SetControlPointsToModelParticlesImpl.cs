@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
 {
     public C_OP_SetControlPointsToModelParticlesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HitboxSetNameOffset = new(0x8850EF6A6A21BB0E);
+    internal static readonly LazySchema _HitboxSetNameOffset = new(0x8850EF6A6A21BB0E);
 
     public string HitboxSetName
     {
@@ -30,7 +30,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             Schema.SetFixedString(_Handle, _HitboxSetNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0x8850EF6A9CFCA76B);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0x8850EF6A9CFCA76B);
 
     public string AttachmentName
     {
@@ -43,7 +43,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             Schema.SetFixedString(_Handle, _AttachmentNameOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _FirstControlPointOffset = new(0x8850EF6A72117650);
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x8850EF6A72117650);
 
     public ref int FirstControlPoint
     {
@@ -52,7 +52,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _NumControlPointsOffset = new(0x8850EF6A551EBC4F);
+    internal static readonly LazySchema _NumControlPointsOffset = new(0x8850EF6A551EBC4F);
 
     public ref int NumControlPoints
     {
@@ -61,7 +61,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstSourcePointOffset = new(0x8850EF6A9D7DC18E);
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0x8850EF6A9D7DC18E);
 
     public ref int FirstSourcePoint
     {
@@ -70,7 +70,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static readonly LazySchema _SkinOffset = new(0x8850EF6A1BE32F18);
+    internal static readonly LazySchema _SkinOffset = new(0x8850EF6A1BE32F18);
 
     public ref bool Skin
     {
@@ -79,7 +79,7 @@ internal partial class C_OP_SetControlPointsToModelParticlesImpl : CParticleFunc
             return ref _Handle.AsRef<bool>(_SkinOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentOffset = new(0x8850EF6A4D2F6EC8);
+    internal static readonly LazySchema _AttachmentOffset = new(0x8850EF6A4D2F6EC8);
 
     public ref bool Attachment
     {

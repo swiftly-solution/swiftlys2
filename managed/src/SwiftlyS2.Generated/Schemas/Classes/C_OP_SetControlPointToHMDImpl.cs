@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToHMDImpl : CParticleFunctionPreEmiss
 {
     public C_OP_SetControlPointToHMDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP1Offset = new(0x58898D54D4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0x58898D54D4B1E579);
 
     public ref int CP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToHMDImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0x58898D54408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0x58898D54408288D9);
 
     public ref Vector CP1Pos
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToHMDImpl : CParticleFunctionPreEmiss
             return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientToHMDOffset = new(0x58898D54F3E0D0A6);
+    internal static readonly LazySchema _OrientToHMDOffset = new(0x58898D54F3E0D0A6);
 
     public ref bool OrientToHMD
     {

@@ -17,7 +17,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
 {
     public CSosSoundEventGroupSchemaImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupTypeOffset = new(0x25BA87001A8E5A00);
+    internal static readonly LazySchema _GroupTypeOffset = new(0x25BA87001A8E5A00);
 
     public ref SosGroupType_t GroupType
     {
@@ -26,7 +26,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<SosGroupType_t>(_GroupTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BlocksEventsOffset = new(0x25BA8700E3632026);
+    internal static readonly LazySchema _BlocksEventsOffset = new(0x25BA8700E3632026);
 
     public ref bool BlocksEvents
     {
@@ -35,7 +35,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<bool>(_BlocksEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockMaxCountOffset = new(0x25BA8700282E91F7);
+    internal static readonly LazySchema _BlockMaxCountOffset = new(0x25BA8700282E91F7);
 
     public ref int BlockMaxCount
     {
@@ -44,7 +44,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<int>(_BlockMaxCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MemberLifespanTimeOffset = new(0x25BA8700C47B4DBA);
+    internal static readonly LazySchema _MemberLifespanTimeOffset = new(0x25BA8700C47B4DBA);
 
     public ref float MemberLifespanTime
     {
@@ -53,7 +53,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<float>(_MemberLifespanTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _InvertMatchOffset = new(0x25BA87003C3CF99A);
+    internal static readonly LazySchema _InvertMatchOffset = new(0x25BA87003C3CF99A);
 
     public ref bool InvertMatch
     {
@@ -62,7 +62,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<bool>(_InvertMatchOffset.Value);
         }
     }
-    private static readonly LazySchema _Behavior_EventNameOffset = new(0x25BA870029F15E53);
+    internal static readonly LazySchema _Behavior_EventNameOffset = new(0x25BA870029F15E53);
 
     public ref SosGroupFieldBehavior_t Behavior_EventName
     {
@@ -71,7 +71,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<SosGroupFieldBehavior_t>(_Behavior_EventNameOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchSoundEventNameOffset = new(0x25BA87005E75165C);
+    internal static readonly LazySchema _MatchSoundEventNameOffset = new(0x25BA87005E75165C);
 
     public string MatchSoundEventName
     {
@@ -84,7 +84,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             Schema.SetCUtlString(_Handle, _MatchSoundEventNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MatchEventSubStringOffset = new(0x25BA87001C020689);
+    internal static readonly LazySchema _MatchEventSubStringOffset = new(0x25BA87001C020689);
 
     public ref bool MatchEventSubString
     {
@@ -93,7 +93,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<bool>(_MatchEventSubStringOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchSoundEventSubStringOffset = new(0x25BA87002FBB6296);
+    internal static readonly LazySchema _MatchSoundEventSubStringOffset = new(0x25BA87002FBB6296);
 
     public string MatchSoundEventSubString
     {
@@ -106,7 +106,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             Schema.SetCUtlString(_Handle, _MatchSoundEventSubStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Behavior_EntIndexOffset = new(0x25BA8700139C6983);
+    internal static readonly LazySchema _Behavior_EntIndexOffset = new(0x25BA8700139C6983);
 
     public ref SosGroupFieldBehavior_t Behavior_EntIndex
     {
@@ -115,7 +115,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<SosGroupFieldBehavior_t>(_Behavior_EntIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EntIndexOffset = new(0x25BA8700CD8F80C8);
+    internal static readonly LazySchema _EntIndexOffset = new(0x25BA8700CD8F80C8);
 
     public ref float EntIndex
     {
@@ -124,7 +124,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<float>(_EntIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _Behavior_OpvarOffset = new(0x25BA8700C2EFBF94);
+    internal static readonly LazySchema _Behavior_OpvarOffset = new(0x25BA8700C2EFBF94);
 
     public ref SosGroupFieldBehavior_t Behavior_Opvar
     {
@@ -133,7 +133,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<SosGroupFieldBehavior_t>(_Behavior_OpvarOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarOffset = new(0x25BA870054283361);
+    internal static readonly LazySchema _OpvarOffset = new(0x25BA870054283361);
 
     public ref float Opvar
     {
@@ -142,7 +142,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<float>(_OpvarOffset.Value);
         }
     }
-    private static readonly LazySchema _Behavior_StringOffset = new(0x25BA87001D20B9B1);
+    internal static readonly LazySchema _Behavior_StringOffset = new(0x25BA87001D20B9B1);
 
     public ref SosGroupFieldBehavior_t Behavior_String
     {
@@ -151,7 +151,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             return ref _Handle.AsRef<SosGroupFieldBehavior_t>(_Behavior_StringOffset.Value);
         }
     }
-    private static readonly LazySchema _OpvarStringOffset = new(0x25BA8700528828B2);
+    internal static readonly LazySchema _OpvarStringOffset = new(0x25BA8700528828B2);
 
     public string OpvarString
     {
@@ -164,7 +164,7 @@ internal partial class CSosSoundEventGroupSchemaImpl : SchemaClass, CSosSoundEve
             Schema.SetCUtlString(_Handle, _OpvarStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ActionsOffset = new(0x25BA8700D36B7908);
+    internal static readonly LazySchema _ActionsOffset = new(0x25BA8700D36B7908);
 
     public ref CUtlVector<PointerTo<CSosGroupActionSchema>> Actions
     {

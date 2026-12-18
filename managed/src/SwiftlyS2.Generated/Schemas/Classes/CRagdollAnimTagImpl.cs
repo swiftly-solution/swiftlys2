@@ -17,7 +17,7 @@ internal partial class CRagdollAnimTagImpl : CAnimTagBaseImpl, CRagdollAnimTag
 {
     public CRagdollAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ProfileNameOffset = new(0xC5917190285D878D);
+    internal static readonly LazySchema _ProfileNameOffset = new(0xC5917190285D878D);
 
     public ref CGlobalSymbol ProfileName
     {

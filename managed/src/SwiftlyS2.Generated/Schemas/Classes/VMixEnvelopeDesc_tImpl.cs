@@ -17,7 +17,7 @@ internal partial class VMixEnvelopeDesc_tImpl : SchemaClass, VMixEnvelopeDesc_t
 {
     public VMixEnvelopeDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttackTimeMSOffset = new(0xEF93602BD4A28216);
+    internal static readonly LazySchema _AttackTimeMSOffset = new(0xEF93602BD4A28216);
 
     public ref float AttackTimeMS
     {
@@ -26,7 +26,7 @@ internal partial class VMixEnvelopeDesc_tImpl : SchemaClass, VMixEnvelopeDesc_t
             return ref _Handle.AsRef<float>(_AttackTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _HoldTimeMSOffset = new(0xEF93602B028BA44F);
+    internal static readonly LazySchema _HoldTimeMSOffset = new(0xEF93602B028BA44F);
 
     public ref float HoldTimeMS
     {
@@ -35,7 +35,7 @@ internal partial class VMixEnvelopeDesc_tImpl : SchemaClass, VMixEnvelopeDesc_t
             return ref _Handle.AsRef<float>(_HoldTimeMSOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseTimeMSOffset = new(0xEF93602BEBB62791);
+    internal static readonly LazySchema _ReleaseTimeMSOffset = new(0xEF93602BEBB62791);
 
     public ref float ReleaseTimeMS
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
 {
     public C_OP_CPOffsetToPercentageBetweenCPsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputMinOffset = new(0x93039DC8E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x93039DC8E88A0D0F);
 
     public ref float InputMin
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x93039DC8D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x93039DC8D6766901);
 
     public ref float InputMax
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputBiasOffset = new(0x93039DC885F2736C);
+    internal static readonly LazySchema _InputBiasOffset = new(0x93039DC885F2736C);
 
     public ref float InputBias
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<float>(_InputBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _StartCPOffset = new(0x93039DC82C2FF970);
+    internal static readonly LazySchema _StartCPOffset = new(0x93039DC82C2FF970);
 
     public ref int StartCP
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_StartCPOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCPOffset = new(0x93039DC88C9B426D);
+    internal static readonly LazySchema _EndCPOffset = new(0x93039DC88C9B426D);
 
     public ref int EndCP
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_EndCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetCPOffset = new(0x93039DC8587E7DA5);
+    internal static readonly LazySchema _OffsetCPOffset = new(0x93039DC8587E7DA5);
 
     public ref int OffsetCP
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_OffsetCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OuputCPOffset = new(0x93039DC8FCE2222D);
+    internal static readonly LazySchema _OuputCPOffset = new(0x93039DC8FCE2222D);
 
     public ref int OuputCP
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_OuputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _InputCPOffset = new(0x93039DC8F39A3C14);
+    internal static readonly LazySchema _InputCPOffset = new(0x93039DC8F39A3C14);
 
     public ref int InputCP
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<int>(_InputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _RadialCheckOffset = new(0x93039DC8496187DE);
+    internal static readonly LazySchema _RadialCheckOffset = new(0x93039DC8496187DE);
 
     public ref bool RadialCheck
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<bool>(_RadialCheckOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffsetOffset = new(0x93039DC8AB39558E);
+    internal static readonly LazySchema _ScaleOffsetOffset = new(0x93039DC8AB39558E);
 
     public ref bool ScaleOffset
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_CPOffsetToPercentageBetweenCPsImpl : CParticleFuncti
             return ref _Handle.AsRef<bool>(_ScaleOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x93039DC8BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0x93039DC8BD25CC2A);
 
     public ref Vector Offset
     {

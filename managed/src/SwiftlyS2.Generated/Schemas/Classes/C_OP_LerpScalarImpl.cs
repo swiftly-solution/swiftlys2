@@ -17,7 +17,7 @@ internal partial class C_OP_LerpScalarImpl : CParticleFunctionOperatorImpl, C_OP
 {
     public C_OP_LerpScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xB2C648D4E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xB2C648D4E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_LerpScalarImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _OutputOffset = new(0xB2C648D4368F96A2);
+    internal static readonly LazySchema _OutputOffset = new(0xB2C648D4368F96A2);
     private CPerParticleFloatInputImpl? _OutputInstance;
 
     public CPerParticleFloatInput Output
@@ -41,7 +41,7 @@ internal partial class C_OP_LerpScalarImpl : CParticleFunctionOperatorImpl, C_OP
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xB2C648D467FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xB2C648D467FE9DC4);
 
     public ref float StartTime
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_LerpScalarImpl : CParticleFunctionOperatorImpl, C_OP
             return ref _Handle.AsRef<float>(_StartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0xB2C648D42041DF9D);
+    internal static readonly LazySchema _EndTimeOffset = new(0xB2C648D42041DF9D);
 
     public ref float EndTime
     {

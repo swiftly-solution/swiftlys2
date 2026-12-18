@@ -17,7 +17,7 @@ internal partial class CNmGraphDocumentImpl : CNmAnimDocumentImpl, CNmGraphDocum
 {
     public CNmGraphDocumentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RootGraphOffset = new(0xCBDD50904EF94581);
+    internal static readonly LazySchema _RootGraphOffset = new(0xCBDD50904EF94581);
     private CNmGraphDocFlowGraphImpl? _RootGraphInstance;
 
     public CNmGraphDocFlowGraph? RootGraph
@@ -31,7 +31,7 @@ internal partial class CNmGraphDocumentImpl : CNmAnimDocumentImpl, CNmGraphDocum
             return instance;
         }
     }
-    private static readonly LazySchema _VariationHierarchyOffset = new(0xCBDD509018422BB1);
+    internal static readonly LazySchema _VariationHierarchyOffset = new(0xCBDD509018422BB1);
     private CNmVariationHierarchyImpl? _VariationHierarchyInstance;
 
     public CNmVariationHierarchy VariationHierarchy
@@ -43,7 +43,7 @@ internal partial class CNmGraphDocumentImpl : CNmAnimDocumentImpl, CNmGraphDocum
             return instance;
         }
     }
-    private static readonly LazySchema _DebugParameterSetsOffset = new(0xCBDD50902DB9FEAA);
+    internal static readonly LazySchema _DebugParameterSetsOffset = new(0xCBDD50902DB9FEAA);
 
     public ref CUtlLeanVector<CNmGraphDocument__DebugParameterSet_t, int> DebugParameterSets
     {
@@ -52,7 +52,7 @@ internal partial class CNmGraphDocumentImpl : CNmAnimDocumentImpl, CNmGraphDocum
             return ref _Handle.AsRef<CUtlLeanVector<CNmGraphDocument__DebugParameterSet_t, int>>(_DebugParameterSetsOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugBoneFilterSetsOffset = new(0xCBDD5090F9904B39);
+    internal static readonly LazySchema _DebugBoneFilterSetsOffset = new(0xCBDD5090F9904B39);
 
     public ref CUtlLeanVector<CNmGraphDocument__DebugBoneFilterSet_t, int> DebugBoneFilterSets
     {
@@ -61,7 +61,7 @@ internal partial class CNmGraphDocumentImpl : CNmAnimDocumentImpl, CNmGraphDocum
             return ref _Handle.AsRef<CUtlLeanVector<CNmGraphDocument__DebugBoneFilterSet_t, int>>(_DebugBoneFilterSetsOffset.Value);
         }
     }
-    private static readonly LazySchema _DictionaryIDSetIDsOffset = new(0xCBDD5090D35A94CA);
+    internal static readonly LazySchema _DictionaryIDSetIDsOffset = new(0xCBDD5090D35A94CA);
 
     public ref CUtlVector<SchemaUntypedField> DictionaryIDSetIDs
     {

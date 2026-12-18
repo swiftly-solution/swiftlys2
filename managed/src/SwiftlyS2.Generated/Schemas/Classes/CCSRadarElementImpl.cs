@@ -17,7 +17,7 @@ internal partial class CCSRadarElementImpl : CBaseEntityImpl, CCSRadarElement
 {
     public CCSRadarElementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ElementTypeOffset = new(0x6619A9743991D36B);
+    internal static readonly LazySchema _ElementTypeOffset = new(0x6619A9743991D36B);
 
     public ref uint ElementType
     {
@@ -26,7 +26,7 @@ internal partial class CCSRadarElementImpl : CBaseEntityImpl, CCSRadarElement
             return ref _Handle.AsRef<uint>(_ElementTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ElementColorOffset = new(0x6619A97489C5AFF2);
+    internal static readonly LazySchema _ElementColorOffset = new(0x6619A97489C5AFF2);
 
     public ref uint ElementColor
     {
@@ -35,7 +35,7 @@ internal partial class CCSRadarElementImpl : CBaseEntityImpl, CCSRadarElement
             return ref _Handle.AsRef<uint>(_ElementColorOffset.Value);
         }
     }
-    private static readonly LazySchema _TeamFilterOffset = new(0x6619A974919CFBA2);
+    internal static readonly LazySchema _TeamFilterOffset = new(0x6619A974919CFBA2);
 
     public ref uint TeamFilter
     {

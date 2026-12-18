@@ -17,7 +17,7 @@ internal partial class OutflowWithRequirements_tImpl : SchemaClass, OutflowWithR
 {
     public OutflowWithRequirements_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConnectionOffset = new(0x5BFC4DD4D4CD5F59);
+    internal static readonly LazySchema _ConnectionOffset = new(0x5BFC4DD4D4CD5F59);
     private CPulse_OutflowConnectionImpl? _ConnectionInstance;
 
     public CPulse_OutflowConnection Connection
@@ -29,7 +29,7 @@ internal partial class OutflowWithRequirements_tImpl : SchemaClass, OutflowWithR
             return instance;
         }
     }
-    private static readonly LazySchema _DestinationFlowNodeIDOffset = new(0x5BFC4DD4C986A186);
+    internal static readonly LazySchema _DestinationFlowNodeIDOffset = new(0x5BFC4DD4C986A186);
     private PulseDocNodeID_tImpl? _DestinationFlowNodeIDInstance;
 
     public PulseDocNodeID_t DestinationFlowNodeID
@@ -41,7 +41,7 @@ internal partial class OutflowWithRequirements_tImpl : SchemaClass, OutflowWithR
             return instance;
         }
     }
-    private static readonly LazySchema _RequirementNodeIDsOffset = new(0x5BFC4DD47DAC9EFE);
+    internal static readonly LazySchema _RequirementNodeIDsOffset = new(0x5BFC4DD47DAC9EFE);
 
     public ref CUtlVector<PulseDocNodeID_t> RequirementNodeIDs
     {
@@ -50,7 +50,7 @@ internal partial class OutflowWithRequirements_tImpl : SchemaClass, OutflowWithR
             return ref _Handle.AsRef<CUtlVector<PulseDocNodeID_t>>(_RequirementNodeIDsOffset.Value);
         }
     }
-    private static readonly LazySchema _CursorStateBlockIndexOffset = new(0x5BFC4DD46CECC07B);
+    internal static readonly LazySchema _CursorStateBlockIndexOffset = new(0x5BFC4DD46CECC07B);
 
     public ref CUtlVector<int> CursorStateBlockIndex
     {

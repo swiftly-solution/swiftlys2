@@ -17,7 +17,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
 {
     public SkeletonAnimCapture_t__FrameStamp_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeOffset = new(0x4ECAEB4FC957229E);
+    internal static readonly LazySchema _TimeOffset = new(0x4ECAEB4FC957229E);
 
     public ref float Time
     {
@@ -26,7 +26,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<float>(_TimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitySimTimeOffset = new(0x4ECAEB4FAE2BAB2E);
+    internal static readonly LazySchema _EntitySimTimeOffset = new(0x4ECAEB4FAE2BAB2E);
 
     public ref float EntitySimTime
     {
@@ -35,7 +35,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<float>(_EntitySimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportTickOffset = new(0x4ECAEB4F7068242B);
+    internal static readonly LazySchema _TeleportTickOffset = new(0x4ECAEB4F7068242B);
 
     public ref bool TeleportTick
     {
@@ -44,7 +44,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<bool>(_TeleportTickOffset.Value);
         }
     }
-    private static readonly LazySchema _PredictedOffset = new(0x4ECAEB4F419B6D9B);
+    internal static readonly LazySchema _PredictedOffset = new(0x4ECAEB4F419B6D9B);
 
     public ref bool Predicted
     {
@@ -53,7 +53,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<bool>(_PredictedOffset.Value);
         }
     }
-    private static readonly LazySchema _CurTimeOffset = new(0x4ECAEB4F08036F9A);
+    internal static readonly LazySchema _CurTimeOffset = new(0x4ECAEB4F08036F9A);
 
     public ref float CurTime
     {
@@ -62,7 +62,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<float>(_CurTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x4ECAEB4F1168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x4ECAEB4F1168EC02);
 
     public ref float RealTime
     {
@@ -71,7 +71,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _FrameCountOffset = new(0x4ECAEB4F1DBCD049);
+    internal static readonly LazySchema _FrameCountOffset = new(0x4ECAEB4F1DBCD049);
 
     public ref int FrameCount
     {
@@ -80,7 +80,7 @@ internal partial class SkeletonAnimCapture_t__FrameStamp_tImpl : SchemaClass, Sk
             return ref _Handle.AsRef<int>(_FrameCountOffset.Value);
         }
     }
-    private static readonly LazySchema _TickCountOffset = new(0x4ECAEB4FE25E6B27);
+    internal static readonly LazySchema _TickCountOffset = new(0x4ECAEB4FE25E6B27);
 
     public ref int TickCount
     {

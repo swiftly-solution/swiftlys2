@@ -17,7 +17,7 @@ internal partial class CEnvDetailControllerImpl : CBaseEntityImpl, CEnvDetailCon
 {
     public CEnvDetailControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeStartDistOffset = new(0x585A7964FBFACAF3);
+    internal static readonly LazySchema _FadeStartDistOffset = new(0x585A7964FBFACAF3);
 
     public ref float FadeStartDist
     {
@@ -26,7 +26,7 @@ internal partial class CEnvDetailControllerImpl : CBaseEntityImpl, CEnvDetailCon
             return ref _Handle.AsRef<float>(_FadeStartDistOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeEndDistOffset = new(0x585A79646DD6252A);
+    internal static readonly LazySchema _FadeEndDistOffset = new(0x585A79646DD6252A);
 
     public ref float FadeEndDist
     {

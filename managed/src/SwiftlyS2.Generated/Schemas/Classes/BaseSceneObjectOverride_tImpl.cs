@@ -17,7 +17,7 @@ internal partial class BaseSceneObjectOverride_tImpl : SchemaClass, BaseSceneObj
 {
     public BaseSceneObjectOverride_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneObjectIndexOffset = new(0xDC119FF44026A3B8);
+    internal static readonly LazySchema _SceneObjectIndexOffset = new(0xDC119FF44026A3B8);
 
     public ref uint SceneObjectIndex
     {

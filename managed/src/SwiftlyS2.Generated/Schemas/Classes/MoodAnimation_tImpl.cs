@@ -17,7 +17,7 @@ internal partial class MoodAnimation_tImpl : SchemaClass, MoodAnimation_t
 {
     public MoodAnimation_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8982458763D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x8982458763D22D49);
     private SchemaUntypedField? _NameInstance;
 
     public SchemaUntypedField Name
@@ -29,7 +29,7 @@ internal partial class MoodAnimation_tImpl : SchemaClass, MoodAnimation_t
             return instance;
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0x898245877B81E7AB);
+    internal static readonly LazySchema _WeightOffset = new(0x898245877B81E7AB);
 
     public ref float Weight
     {

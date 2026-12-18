@@ -17,7 +17,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
 {
     public C_PlantedC4Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BombTickingOffset = new(0xF9C281CACA7488E0);
+    internal static readonly LazySchema _BombTickingOffset = new(0xF9C281CACA7488E0);
 
     public ref bool BombTicking
     {
@@ -26,7 +26,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_BombTickingOffset.Value);
         }
     }
-    private static readonly LazySchema _BombSiteOffset = new(0xF9C281CAE027AC16);
+    internal static readonly LazySchema _BombSiteOffset = new(0xF9C281CAE027AC16);
 
     public ref int BombSite
     {
@@ -35,7 +35,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<int>(_BombSiteOffset.Value);
         }
     }
-    private static readonly LazySchema _SourceSoundscapeHashOffset = new(0xF9C281CA85EE0527);
+    internal static readonly LazySchema _SourceSoundscapeHashOffset = new(0xF9C281CA85EE0527);
 
     public ref int SourceSoundscapeHash
     {
@@ -44,7 +44,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<int>(_SourceSoundscapeHashOffset.Value);
         }
     }
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0xF9C281CA032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0xF9C281CA032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -56,7 +56,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _NextGlowOffset = new(0xF9C281CA9CF827CB);
+    internal static readonly LazySchema _NextGlowOffset = new(0xF9C281CA9CF827CB);
     private GameTime_tImpl? _NextGlowInstance;
 
     public GameTime_t NextGlow
@@ -68,7 +68,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _NextBeepOffset = new(0xF9C281CAB341A336);
+    internal static readonly LazySchema _NextBeepOffset = new(0xF9C281CAB341A336);
     private GameTime_tImpl? _NextBeepInstance;
 
     public GameTime_t NextBeep
@@ -80,7 +80,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _C4BlowOffset = new(0xF9C281CA2C4CFDAC);
+    internal static readonly LazySchema _C4BlowOffset = new(0xF9C281CA2C4CFDAC);
     private GameTime_tImpl? _C4BlowInstance;
 
     public GameTime_t C4Blow
@@ -92,7 +92,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _CannotBeDefusedOffset = new(0xF9C281CAAF7C9CFF);
+    internal static readonly LazySchema _CannotBeDefusedOffset = new(0xF9C281CAAF7C9CFF);
 
     public ref bool CannotBeDefused
     {
@@ -101,7 +101,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_CannotBeDefusedOffset.Value);
         }
     }
-    private static readonly LazySchema _HasExplodedOffset = new(0xF9C281CA4F35E7B0);
+    internal static readonly LazySchema _HasExplodedOffset = new(0xF9C281CA4F35E7B0);
 
     public ref bool HasExploded
     {
@@ -110,7 +110,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_HasExplodedOffset.Value);
         }
     }
-    private static readonly LazySchema _TimerLengthOffset = new(0xF9C281CA5758DBE8);
+    internal static readonly LazySchema _TimerLengthOffset = new(0xF9C281CA5758DBE8);
 
     public ref float TimerLength
     {
@@ -119,7 +119,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<float>(_TimerLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BeingDefusedOffset = new(0xF9C281CAE52E1146);
+    internal static readonly LazySchema _BeingDefusedOffset = new(0xF9C281CAE52E1146);
 
     public ref bool BeingDefused
     {
@@ -128,7 +128,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_BeingDefusedOffset.Value);
         }
     }
-    private static readonly LazySchema _TriggerWarningOffset = new(0xF9C281CAA5988405);
+    internal static readonly LazySchema _TriggerWarningOffset = new(0xF9C281CAA5988405);
 
     public ref float TriggerWarning
     {
@@ -137,7 +137,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<float>(_TriggerWarningOffset.Value);
         }
     }
-    private static readonly LazySchema _ExplodeWarningOffset = new(0xF9C281CAC21A51FA);
+    internal static readonly LazySchema _ExplodeWarningOffset = new(0xF9C281CAC21A51FA);
 
     public ref float ExplodeWarning
     {
@@ -146,7 +146,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<float>(_ExplodeWarningOffset.Value);
         }
     }
-    private static readonly LazySchema _C4ActivatedOffset = new(0xF9C281CA72FF3EC5);
+    internal static readonly LazySchema _C4ActivatedOffset = new(0xF9C281CA72FF3EC5);
 
     public ref bool C4Activated
     {
@@ -155,7 +155,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_C4ActivatedOffset.Value);
         }
     }
-    private static readonly LazySchema _TenSecWarningOffset = new(0xF9C281CA7B53A68B);
+    internal static readonly LazySchema _TenSecWarningOffset = new(0xF9C281CA7B53A68B);
 
     public ref bool TenSecWarning
     {
@@ -164,7 +164,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_TenSecWarningOffset.Value);
         }
     }
-    private static readonly LazySchema _DefuseLengthOffset = new(0xF9C281CA64CC4751);
+    internal static readonly LazySchema _DefuseLengthOffset = new(0xF9C281CA64CC4751);
 
     public ref float DefuseLength
     {
@@ -173,7 +173,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<float>(_DefuseLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _DefuseCountDownOffset = new(0xF9C281CABCF3DB7C);
+    internal static readonly LazySchema _DefuseCountDownOffset = new(0xF9C281CABCF3DB7C);
     private GameTime_tImpl? _DefuseCountDownInstance;
 
     public GameTime_t DefuseCountDown
@@ -185,7 +185,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _BombDefusedOffset = new(0xF9C281CACA9F868D);
+    internal static readonly LazySchema _BombDefusedOffset = new(0xF9C281CACA9F868D);
 
     public ref bool BombDefused
     {
@@ -194,7 +194,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_BombDefusedOffset.Value);
         }
     }
-    private static readonly LazySchema _BombDefuserOffset = new(0xF9C281CA74E01381);
+    internal static readonly LazySchema _BombDefuserOffset = new(0xF9C281CA74E01381);
 
     public ref CHandle<C_CSPlayerPawn> BombDefuser
     {
@@ -203,7 +203,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_BombDefuserOffset.Value);
         }
     }
-    private static readonly LazySchema _AttributeManagerOffset = new(0xF9C281CA537B0586);
+    internal static readonly LazySchema _AttributeManagerOffset = new(0xF9C281CA537B0586);
     private C_AttributeContainerImpl? _AttributeManagerInstance;
 
     public C_AttributeContainer AttributeManager
@@ -215,7 +215,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _DefuserMultimeterOffset = new(0xF9C281CA0F25ABA7);
+    internal static readonly LazySchema _DefuserMultimeterOffset = new(0xF9C281CA0F25ABA7);
 
     public ref CHandle<C_Multimeter> DefuserMultimeter
     {
@@ -224,7 +224,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<CHandle<C_Multimeter>>(_DefuserMultimeterOffset.Value);
         }
     }
-    private static readonly LazySchema _NextRadarFlashTimeOffset = new(0xF9C281CAFCD1D685);
+    internal static readonly LazySchema _NextRadarFlashTimeOffset = new(0xF9C281CAFCD1D685);
     private GameTime_tImpl? _NextRadarFlashTimeInstance;
 
     public GameTime_t NextRadarFlashTime
@@ -236,7 +236,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _RadarFlashOffset = new(0xF9C281CA1D562B43);
+    internal static readonly LazySchema _RadarFlashOffset = new(0xF9C281CA1D562B43);
 
     public ref bool RadarFlash
     {
@@ -245,7 +245,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<bool>(_RadarFlashOffset.Value);
         }
     }
-    private static readonly LazySchema _BombDefuser1Offset = new(0xF9C281CAD75240E9);
+    internal static readonly LazySchema _BombDefuser1Offset = new(0xF9C281CAD75240E9);
 
     public ref CHandle<C_CSPlayerPawn> BombDefuser1
     {
@@ -254,7 +254,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<CHandle<C_CSPlayerPawn>>(_BombDefuser1Offset.Value);
         }
     }
-    private static readonly LazySchema _LastDefuseTimeOffset = new(0xF9C281CAF3BD810E);
+    internal static readonly LazySchema _LastDefuseTimeOffset = new(0xF9C281CAF3BD810E);
     private GameTime_tImpl? _LastDefuseTimeInstance;
 
     public GameTime_t LastDefuseTime
@@ -266,7 +266,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _PredictionOwnerOffset = new(0xF9C281CAD93A1D31);
+    internal static readonly LazySchema _PredictionOwnerOffset = new(0xF9C281CAD93A1D31);
     private CBasePlayerControllerImpl? _PredictionOwnerInstance;
 
     public CBasePlayerController? PredictionOwner
@@ -280,7 +280,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return instance;
         }
     }
-    private static readonly LazySchema _C4ExplodeSpectatePosOffset = new(0xF9C281CA808F937E);
+    internal static readonly LazySchema _C4ExplodeSpectatePosOffset = new(0xF9C281CA808F937E);
 
     public ref Vector C4ExplodeSpectatePos
     {
@@ -289,7 +289,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<Vector>(_C4ExplodeSpectatePosOffset.Value);
         }
     }
-    private static readonly LazySchema _C4ExplodeSpectateAngOffset = new(0xF9C281CAC112005C);
+    internal static readonly LazySchema _C4ExplodeSpectateAngOffset = new(0xF9C281CAC112005C);
 
     public ref QAngle C4ExplodeSpectateAng
     {
@@ -298,7 +298,7 @@ internal partial class C_PlantedC4Impl : CBaseAnimGraphImpl, C_PlantedC4
             return ref _Handle.AsRef<QAngle>(_C4ExplodeSpectateAngOffset.Value);
         }
     }
-    private static readonly LazySchema _C4ExplodeSpectateDurationOffset = new(0xF9C281CA40840C66);
+    internal static readonly LazySchema _C4ExplodeSpectateDurationOffset = new(0xF9C281CA40840C66);
 
     public ref float C4ExplodeSpectateDuration
     {

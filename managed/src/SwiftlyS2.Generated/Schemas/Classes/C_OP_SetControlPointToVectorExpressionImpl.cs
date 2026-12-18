@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
 {
     public C_OP_SetControlPointToVectorExpressionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExpressionOffset = new(0x67E9EFDE160B2427);
+    internal static readonly LazySchema _ExpressionOffset = new(0x67E9EFDE160B2427);
 
     public ref VectorExpressionType_t Expression
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
             return ref _Handle.AsRef<VectorExpressionType_t>(_ExpressionOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputCPOffset = new(0x67E9EFDE50DF5703);
+    internal static readonly LazySchema _OutputCPOffset = new(0x67E9EFDE50DF5703);
 
     public ref int OutputCP
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
             return ref _Handle.AsRef<int>(_OutputCPOffset.Value);
         }
     }
-    private static readonly LazySchema _Input1Offset = new(0x67E9EFDEE17F27DA);
+    internal static readonly LazySchema _Input1Offset = new(0x67E9EFDEE17F27DA);
     private CParticleCollectionVecInputImpl? _Input1Instance;
 
     public CParticleCollectionVecInput Input1
@@ -47,7 +47,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _Input2Offset = new(0x67E9EFDEE07F2647);
+    internal static readonly LazySchema _Input2Offset = new(0x67E9EFDEE07F2647);
     private CParticleCollectionVecInputImpl? _Input2Instance;
 
     public CParticleCollectionVecInput Input2
@@ -59,7 +59,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _LerpOffset = new(0x67E9EFDE622FAB06);
+    internal static readonly LazySchema _LerpOffset = new(0x67E9EFDE622FAB06);
     private CPerParticleFloatInputImpl? _LerpInstance;
 
     public CPerParticleFloatInput Lerp
@@ -71,7 +71,7 @@ internal partial class C_OP_SetControlPointToVectorExpressionImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _NormalizedOutputOffset = new(0x67E9EFDE0AA98C55);
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x67E9EFDE0AA98C55);
 
     public ref bool NormalizedOutput
     {

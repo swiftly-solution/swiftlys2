@@ -17,7 +17,7 @@ internal partial class CAnimationGraphVisualizerTextImpl : CAnimationGraphVisual
 {
     public CAnimationGraphVisualizerTextImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _WsPositionOffset = new(0x123E08CFCA77AB88);
+    internal static readonly LazySchema _WsPositionOffset = new(0x123E08CFCA77AB88);
 
     public ref Vector WsPosition
     {
@@ -26,7 +26,7 @@ internal partial class CAnimationGraphVisualizerTextImpl : CAnimationGraphVisual
             return ref _Handle.AsRef<Vector>(_WsPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x123E08CFD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x123E08CFD7D017D8);
 
     public ref Color Color
     {
@@ -35,7 +35,7 @@ internal partial class CAnimationGraphVisualizerTextImpl : CAnimationGraphVisual
             return ref _Handle.AsRef<Color>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _TextOffset = new(0x123E08CFFB9532BE);
+    internal static readonly LazySchema _TextOffset = new(0x123E08CFFB9532BE);
 
     public string Text
     {

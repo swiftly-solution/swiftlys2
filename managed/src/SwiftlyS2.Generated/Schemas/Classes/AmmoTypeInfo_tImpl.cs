@@ -17,7 +17,7 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
 {
     public AmmoTypeInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxCarryOffset = new(0xFC774B09B708280);
+    internal static readonly LazySchema _MaxCarryOffset = new(0xFC774B09B708280);
 
     public ref int MaxCarry
     {
@@ -26,7 +26,7 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
             return ref _Handle.AsRef<int>(_MaxCarryOffset.Value);
         }
     }
-    private static readonly LazySchema _SplashSizeOffset = new(0xFC774B045E320D3);
+    internal static readonly LazySchema _SplashSizeOffset = new(0xFC774B045E320D3);
     private CRangeIntImpl? _SplashSizeInstance;
 
     public CRangeInt SplashSize
@@ -38,7 +38,7 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
             return instance;
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xFC774B0CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xFC774B0CE6E9C28);
 
     public ref AmmoFlags_t Flags
     {
@@ -47,7 +47,7 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
             return ref _Handle.AsRef<AmmoFlags_t>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _MassOffset = new(0xFC774B0CD83D263);
+    internal static readonly LazySchema _MassOffset = new(0xFC774B0CD83D263);
 
     public ref float Mass
     {
@@ -56,7 +56,7 @@ internal partial class AmmoTypeInfo_tImpl : SchemaClass, AmmoTypeInfo_t
             return ref _Handle.AsRef<float>(_MassOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xFC774B0C631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xFC774B0C631B7EA);
     private CRangeFloatImpl? _SpeedInstance;
 
     public CRangeFloat Speed

@@ -17,7 +17,7 @@ internal partial class C_OP_BasicMovementImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_BasicMovementImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GravityOffset = new(0xC8273B20790C70C5);
+    internal static readonly LazySchema _GravityOffset = new(0xC8273B20790C70C5);
     private CParticleCollectionVecInputImpl? _GravityInstance;
 
     public CParticleCollectionVecInput Gravity
@@ -29,7 +29,7 @@ internal partial class C_OP_BasicMovementImpl : CParticleFunctionOperatorImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _DragOffset = new(0xC8273B2050DA6497);
+    internal static readonly LazySchema _DragOffset = new(0xC8273B2050DA6497);
     private CParticleCollectionFloatInputImpl? _DragInstance;
 
     public CParticleCollectionFloatInput Drag
@@ -41,7 +41,7 @@ internal partial class C_OP_BasicMovementImpl : CParticleFunctionOperatorImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _MassControlsOffset = new(0xC8273B2039CBEACB);
+    internal static readonly LazySchema _MassControlsOffset = new(0xC8273B2039CBEACB);
     private CParticleMassCalculationParametersImpl? _MassControlsInstance;
 
     public CParticleMassCalculationParameters MassControls
@@ -53,7 +53,7 @@ internal partial class C_OP_BasicMovementImpl : CParticleFunctionOperatorImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _MaxConstraintPassesOffset = new(0xC8273B20D83D0CAB);
+    internal static readonly LazySchema _MaxConstraintPassesOffset = new(0xC8273B20D83D0CAB);
 
     public ref int MaxConstraintPasses
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_BasicMovementImpl : CParticleFunctionOperatorImpl, C
             return ref _Handle.AsRef<int>(_MaxConstraintPassesOffset.Value);
         }
     }
-    private static readonly LazySchema _UseNewCodeOffset = new(0xC8273B207C6D1CDF);
+    internal static readonly LazySchema _UseNewCodeOffset = new(0xC8273B207C6D1CDF);
 
     public ref bool UseNewCode
     {

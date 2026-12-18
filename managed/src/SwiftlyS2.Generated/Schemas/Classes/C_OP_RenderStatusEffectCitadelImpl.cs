@@ -17,7 +17,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
 {
     public C_OP_RenderStatusEffectCitadelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TextureColorWarpOffset = new(0x3A3089C2C99DEE43);
+    internal static readonly LazySchema _TextureColorWarpOffset = new(0x3A3089C2C99DEE43);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureColorWarp
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureColorWarpOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureNormalOffset = new(0x3A3089C298E8363D);
+    internal static readonly LazySchema _TextureNormalOffset = new(0x3A3089C298E8363D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureNormal
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureMetalnessOffset = new(0x3A3089C25ABD9B42);
+    internal static readonly LazySchema _TextureMetalnessOffset = new(0x3A3089C25ABD9B42);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureMetalness
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureMetalnessOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureRoughnessOffset = new(0x3A3089C2BD0AD95C);
+    internal static readonly LazySchema _TextureRoughnessOffset = new(0x3A3089C2BD0AD95C);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureRoughness
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureRoughnessOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureSelfIllumOffset = new(0x3A3089C2D815240D);
+    internal static readonly LazySchema _TextureSelfIllumOffset = new(0x3A3089C2D815240D);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureSelfIllum
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_RenderStatusEffectCitadelImpl : CParticleFunctionRen
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_TextureSelfIllumOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureDetailOffset = new(0x3A3089C28D414A8F);
+    internal static readonly LazySchema _TextureDetailOffset = new(0x3A3089C28D414A8F);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> TextureDetail
     {

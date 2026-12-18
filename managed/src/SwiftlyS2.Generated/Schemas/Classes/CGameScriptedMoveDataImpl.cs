@@ -17,7 +17,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
 {
     public CGameScriptedMoveDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AccumulatedRootMotionOffset = new(0x6F78B5E783C65B7B);
+    internal static readonly LazySchema _AccumulatedRootMotionOffset = new(0x6F78B5E783C65B7B);
 
     public ref Vector AccumulatedRootMotion
     {
@@ -26,7 +26,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<Vector>(_AccumulatedRootMotionOffset.Value);
         }
     }
-    private static readonly LazySchema _AccumulatedRootMotionRotationOffset = new(0x6F78B5E750D6BEEB);
+    internal static readonly LazySchema _AccumulatedRootMotionRotationOffset = new(0x6F78B5E750D6BEEB);
 
     public ref QAngle AccumulatedRootMotionRotation
     {
@@ -35,7 +35,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<QAngle>(_AccumulatedRootMotionRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _SrcOffset = new(0x6F78B5E74B186FB5);
+    internal static readonly LazySchema _SrcOffset = new(0x6F78B5E74B186FB5);
 
     public ref Vector Src
     {
@@ -44,7 +44,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<Vector>(_SrcOffset.Value);
         }
     }
-    private static readonly LazySchema _Src1Offset = new(0x6F78B5E79E96F12F);
+    internal static readonly LazySchema _Src1Offset = new(0x6F78B5E79E96F12F);
 
     public ref QAngle Src1
     {
@@ -53,7 +53,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<QAngle>(_Src1Offset.Value);
         }
     }
-    private static readonly LazySchema _CurrentOffset = new(0x6F78B5E72FDA50BC);
+    internal static readonly LazySchema _CurrentOffset = new(0x6F78B5E72FDA50BC);
 
     public ref QAngle Current
     {
@@ -62,7 +62,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<QAngle>(_CurrentOffset.Value);
         }
     }
-    private static readonly LazySchema _LockedSpeedOffset = new(0x6F78B5E71AD453B4);
+    internal static readonly LazySchema _LockedSpeedOffset = new(0x6F78B5E71AD453B4);
 
     public ref float LockedSpeed
     {
@@ -71,7 +71,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<float>(_LockedSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _AngRateOffset = new(0x6F78B5E725A03D83);
+    internal static readonly LazySchema _AngRateOffset = new(0x6F78B5E725A03D83);
 
     public ref float AngRate
     {
@@ -80,7 +80,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<float>(_AngRateOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationOffset = new(0x6F78B5E7BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0x6F78B5E7BC5E3BAB);
 
     public ref float Duration
     {
@@ -89,7 +89,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<float>(_DurationOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x6F78B5E767FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x6F78B5E767FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -101,7 +101,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return instance;
         }
     }
-    private static readonly LazySchema _ActiveOffset = new(0x6F78B5E78334208F);
+    internal static readonly LazySchema _ActiveOffset = new(0x6F78B5E78334208F);
 
     public ref bool Active
     {
@@ -110,7 +110,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<bool>(_ActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _TeleportOnEndOffset = new(0x6F78B5E74CE07264);
+    internal static readonly LazySchema _TeleportOnEndOffset = new(0x6F78B5E74CE07264);
 
     public ref bool TeleportOnEnd
     {
@@ -119,7 +119,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<bool>(_TeleportOnEndOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreRotationOffset = new(0x6F78B5E7C7A0F33D);
+    internal static readonly LazySchema _IgnoreRotationOffset = new(0x6F78B5E7C7A0F33D);
 
     public ref bool IgnoreRotation
     {
@@ -128,7 +128,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<bool>(_IgnoreRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _SuccessOffset = new(0x6F78B5E7BDD1AFF0);
+    internal static readonly LazySchema _SuccessOffset = new(0x6F78B5E7BDD1AFF0);
 
     public ref bool Success
     {
@@ -137,7 +137,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<bool>(_SuccessOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcedCrouchStateOffset = new(0x6F78B5E771B1ABC7);
+    internal static readonly LazySchema _ForcedCrouchStateOffset = new(0x6F78B5E771B1ABC7);
 
     public ref ForcedCrouchState_t ForcedCrouchState
     {
@@ -146,7 +146,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<ForcedCrouchState_t>(_ForcedCrouchStateOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreCollisionsOffset = new(0x6F78B5E7B31AABC2);
+    internal static readonly LazySchema _IgnoreCollisionsOffset = new(0x6F78B5E7B31AABC2);
 
     public ref bool IgnoreCollisions
     {
@@ -155,7 +155,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<bool>(_IgnoreCollisionsOffset.Value);
         }
     }
-    private static readonly LazySchema _DestOffset = new(0x6F78B5E784257371);
+    internal static readonly LazySchema _DestOffset = new(0x6F78B5E784257371);
 
     public ref Vector Dest
     {
@@ -164,7 +164,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<Vector>(_DestOffset.Value);
         }
     }
-    private static readonly LazySchema _DstOffset = new(0x6F78B5E7535FD052);
+    internal static readonly LazySchema _DstOffset = new(0x6F78B5E7535FD052);
 
     public ref QAngle Dst
     {
@@ -173,7 +173,7 @@ internal partial class CGameScriptedMoveDataImpl : SchemaClass, CGameScriptedMov
             return ref _Handle.AsRef<QAngle>(_DstOffset.Value);
         }
     }
-    private static readonly LazySchema _DestEntityOffset = new(0x6F78B5E7A1CF74EC);
+    internal static readonly LazySchema _DestEntityOffset = new(0x6F78B5E7A1CF74EC);
 
     public ref CHandle<CBaseEntity> DestEntity
     {

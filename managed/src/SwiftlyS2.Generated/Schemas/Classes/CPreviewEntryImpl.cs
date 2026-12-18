@@ -17,7 +17,7 @@ internal partial class CPreviewEntryImpl : SchemaClass, CPreviewEntry
 {
     public CPreviewEntryImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundNameOffset = new(0x55F6D97653204B8F);
+    internal static readonly LazySchema _SoundNameOffset = new(0x55F6D97653204B8F);
 
     public string SoundName
     {
@@ -30,7 +30,7 @@ internal partial class CPreviewEntryImpl : SchemaClass, CPreviewEntry
             Schema.SetCUtlString(_Handle, _SoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TrackNameOffset = new(0x55F6D9766B424377);
+    internal static readonly LazySchema _TrackNameOffset = new(0x55F6D9766B424377);
 
     public string TrackName
     {
@@ -43,7 +43,7 @@ internal partial class CPreviewEntryImpl : SchemaClass, CPreviewEntry
             Schema.SetCUtlString(_Handle, _TrackNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _IsSoundEventOffset = new(0x55F6D976490F281C);
+    internal static readonly LazySchema _IsSoundEventOffset = new(0x55F6D976490F281C);
 
     public ref bool IsSoundEvent
     {

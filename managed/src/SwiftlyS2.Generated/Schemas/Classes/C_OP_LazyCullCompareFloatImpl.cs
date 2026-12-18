@@ -17,7 +17,7 @@ internal partial class C_OP_LazyCullCompareFloatImpl : CParticleFunctionOperator
 {
     public C_OP_LazyCullCompareFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Comparsion1Offset = new(0x9D0DCAD079865299);
+    internal static readonly LazySchema _Comparsion1Offset = new(0x9D0DCAD079865299);
     private CPerParticleFloatInputImpl? _Comparsion1Instance;
 
     public CPerParticleFloatInput Comparsion1
@@ -29,7 +29,7 @@ internal partial class C_OP_LazyCullCompareFloatImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _Comparsion2Offset = new(0x9D0DCAD076864DE0);
+    internal static readonly LazySchema _Comparsion2Offset = new(0x9D0DCAD076864DE0);
     private CPerParticleFloatInputImpl? _Comparsion2Instance;
 
     public CPerParticleFloatInput Comparsion2
@@ -41,7 +41,7 @@ internal partial class C_OP_LazyCullCompareFloatImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _CullTimeOffset = new(0x9D0DCAD0AE2A76FA);
+    internal static readonly LazySchema _CullTimeOffset = new(0x9D0DCAD0AE2A76FA);
     private CPerParticleFloatInputImpl? _CullTimeInstance;
 
     public CPerParticleFloatInput CullTime

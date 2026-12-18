@@ -17,19 +17,19 @@ internal partial class FeQuad_tImpl : SchemaClass, FeQuad_t
 {
     public FeQuad_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x22A47BB8CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x22A47BB8CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x22A47BB8CD6694B9, 4, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 4, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SlackOffset = new(0x22A47BB8C6554869);
+    internal static readonly LazySchema _SlackOffset = new(0x22A47BB8C6554869);
 
     public ref float Slack
     {
@@ -38,14 +38,14 @@ internal partial class FeQuad_tImpl : SchemaClass, FeQuad_t
             return ref _Handle.AsRef<float>(_SlackOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeOffset = new(0x22A47BB8E159551A);
+    internal static readonly LazySchema _ShapeOffset = new(0x22A47BB8E159551A);
     private SchemaFixedArray<Vector4D>? _ShapeInstance;
 
     public ISchemaFixedArray<Vector4D> Shape
     {
         get
         {
-            var instance = _ShapeInstance ??= new SchemaFixedArray<Vector4D>(0, 0x22A47BB8E159551A, 4, 16, 4);
+            var instance = _ShapeInstance ??= new SchemaFixedArray<Vector4D>(0, 4, 16, 4);
             instance.DangerousSetHandle(_Handle + _ShapeOffset.Value);
             return instance;
         }

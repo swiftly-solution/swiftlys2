@@ -17,7 +17,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
 {
     public CNmBoneMaskSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultMaskNodeIdxOffset = new(0xA90158701E92549D);
+    internal static readonly LazySchema _DefaultMaskNodeIdxOffset = new(0xA90158701E92549D);
 
     public ref short DefaultMaskNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
             return ref _Handle.AsRef<short>(_DefaultMaskNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _ParameterValueNodeIdxOffset = new(0xA90158702696FA7C);
+    internal static readonly LazySchema _ParameterValueNodeIdxOffset = new(0xA90158702696FA7C);
 
     public ref short ParameterValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
             return ref _Handle.AsRef<short>(_ParameterValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _SwitchDynamicallyOffset = new(0xA901587046047CB8);
+    internal static readonly LazySchema _SwitchDynamicallyOffset = new(0xA901587046047CB8);
 
     public ref bool SwitchDynamically
     {
@@ -44,7 +44,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
             return ref _Handle.AsRef<bool>(_SwitchDynamicallyOffset.Value);
         }
     }
-    private static readonly LazySchema _MaskNodeIndicesOffset = new(0xA90158703326692E);
+    internal static readonly LazySchema _MaskNodeIndicesOffset = new(0xA90158703326692E);
     private SchemaUntypedField? _MaskNodeIndicesInstance;
 
     public SchemaUntypedField MaskNodeIndices
@@ -56,7 +56,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterValuesOffset = new(0xA90158709D777E36);
+    internal static readonly LazySchema _ParameterValuesOffset = new(0xA90158709D777E36);
     private SchemaUntypedField? _ParameterValuesInstance;
 
     public SchemaUntypedField ParameterValues
@@ -68,7 +68,7 @@ internal partial class CNmBoneMaskSelectorNode__CDefinitionImpl : CNmBoneMaskVal
             return instance;
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xA90158706D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xA90158706D3A08FC);
 
     public ref float BlendTimeSeconds
     {

@@ -17,7 +17,7 @@ internal partial class CGameMoneyImpl : CRulePointEntityImpl, CGameMoney
 {
     public CGameMoneyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnMoneySpentOffset = new(0xED17C684B6CD990C);
+    internal static readonly LazySchema _OnMoneySpentOffset = new(0xED17C684B6CD990C);
 
     public ref CEntityIOOutput OnMoneySpent
     {
@@ -26,7 +26,7 @@ internal partial class CGameMoneyImpl : CRulePointEntityImpl, CGameMoney
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMoneySpentOffset.Value);
         }
     }
-    private static readonly LazySchema _OnMoneySpentFailOffset = new(0xED17C684DB165FC0);
+    internal static readonly LazySchema _OnMoneySpentFailOffset = new(0xED17C684DB165FC0);
 
     public ref CEntityIOOutput OnMoneySpentFail
     {
@@ -35,7 +35,7 @@ internal partial class CGameMoneyImpl : CRulePointEntityImpl, CGameMoney
             return ref _Handle.AsRef<CEntityIOOutput>(_OnMoneySpentFailOffset.Value);
         }
     }
-    private static readonly LazySchema _MoneyOffset = new(0xED17C6845BE25D03);
+    internal static readonly LazySchema _MoneyOffset = new(0xED17C6845BE25D03);
 
     public ref int Money
     {
@@ -44,7 +44,7 @@ internal partial class CGameMoneyImpl : CRulePointEntityImpl, CGameMoney
             return ref _Handle.AsRef<int>(_MoneyOffset.Value);
         }
     }
-    private static readonly LazySchema _StrAwardTextOffset = new(0xED17C684B48AB662);
+    internal static readonly LazySchema _StrAwardTextOffset = new(0xED17C684B48AB662);
 
     public string StrAwardText
     {

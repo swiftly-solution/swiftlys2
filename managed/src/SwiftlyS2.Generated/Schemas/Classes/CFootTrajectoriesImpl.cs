@@ -17,7 +17,7 @@ internal partial class CFootTrajectoriesImpl : SchemaClass, CFootTrajectories
 {
     public CFootTrajectoriesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TrajectoriesOffset = new(0x5D019D277964C78C);
+    internal static readonly LazySchema _TrajectoriesOffset = new(0x5D019D277964C78C);
 
     public ref CUtlVector<CFootTrajectory> Trajectories
     {

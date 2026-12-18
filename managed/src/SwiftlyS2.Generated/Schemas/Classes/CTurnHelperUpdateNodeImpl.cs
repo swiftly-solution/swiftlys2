@@ -17,7 +17,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
 {
     public CTurnHelperUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FacingTargetOffset = new(0xDEC0FADCED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0xDEC0FADCED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -26,7 +26,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnStartTimeOffsetOffset = new(0xDEC0FADC9A7910D0);
+    internal static readonly LazySchema _TurnStartTimeOffsetOffset = new(0xDEC0FADC9A7910D0);
 
     public ref float TurnStartTimeOffset
     {
@@ -35,7 +35,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
             return ref _Handle.AsRef<float>(_TurnStartTimeOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnDurationOffset = new(0xDEC0FADC879BD946);
+    internal static readonly LazySchema _TurnDurationOffset = new(0xDEC0FADC879BD946);
 
     public ref float TurnDuration
     {
@@ -44,7 +44,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
             return ref _Handle.AsRef<float>(_TurnDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchChildDurationOffset = new(0xDEC0FADC6B6788BC);
+    internal static readonly LazySchema _MatchChildDurationOffset = new(0xDEC0FADC6B6788BC);
 
     public ref bool MatchChildDuration
     {
@@ -53,7 +53,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
             return ref _Handle.AsRef<bool>(_MatchChildDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _ManualTurnOffsetOffset = new(0xDEC0FADC61F53BBB);
+    internal static readonly LazySchema _ManualTurnOffsetOffset = new(0xDEC0FADC61F53BBB);
 
     public ref float ManualTurnOffset
     {
@@ -62,7 +62,7 @@ internal partial class CTurnHelperUpdateNodeImpl : CUnaryUpdateNodeImpl, CTurnHe
             return ref _Handle.AsRef<float>(_ManualTurnOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _UseManualTurnOffsetOffset = new(0xDEC0FADC9290C2BE);
+    internal static readonly LazySchema _UseManualTurnOffsetOffset = new(0xDEC0FADC9290C2BE);
 
     public ref bool UseManualTurnOffset
     {

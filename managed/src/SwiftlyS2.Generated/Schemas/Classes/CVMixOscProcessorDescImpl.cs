@@ -17,7 +17,7 @@ internal partial class CVMixOscProcessorDescImpl : CVMixBaseProcessorDescImpl, C
 {
     public CVMixOscProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x18D0F65A27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x18D0F65A27917BC0);
     private VMixOscDesc_tImpl? _DescInstance;
 
     public VMixOscDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixOscProcessorDescImpl : CVMixBaseProcessorDescImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParamFrequencyOffset = new(0x18D0F65A8137D364);
+    internal static readonly LazySchema _ParamFrequencyOffset = new(0x18D0F65A8137D364);
     private CVMixParameterFloatImpl? _ParamFrequencyInstance;
 
     public CVMixParameterFloat ParamFrequency
@@ -41,7 +41,7 @@ internal partial class CVMixOscProcessorDescImpl : CVMixBaseProcessorDescImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ParamPhaseOffset = new(0x18D0F65AB832FE39);
+    internal static readonly LazySchema _ParamPhaseOffset = new(0x18D0F65AB832FE39);
     private CVMixParameterFloatImpl? _ParamPhaseInstance;
 
     public CVMixParameterFloat ParamPhase

@@ -17,7 +17,7 @@ internal partial class ParticlePreviewBodyGroup_tImpl : SchemaClass, ParticlePre
 {
     public ParticlePreviewBodyGroup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BodyGroupNameOffset = new(0xB53436EB1E953217);
+    internal static readonly LazySchema _BodyGroupNameOffset = new(0xB53436EB1E953217);
 
     public string BodyGroupName
     {
@@ -30,7 +30,7 @@ internal partial class ParticlePreviewBodyGroup_tImpl : SchemaClass, ParticlePre
             Schema.SetCUtlString(_Handle, _BodyGroupNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ValueOffset = new(0xB53436EB077D337E);
+    internal static readonly LazySchema _ValueOffset = new(0xB53436EB077D337E);
 
     public ref int Value
     {

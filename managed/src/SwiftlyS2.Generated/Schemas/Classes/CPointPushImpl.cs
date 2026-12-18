@@ -17,7 +17,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
 {
     public CPointPushImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x282695C06154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x282695C06154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x282695C0ED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x282695C0ED0A1D8B);
 
     public ref float Magnitude
     {
@@ -35,7 +35,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             return ref _Handle.AsRef<float>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x282695C05ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x282695C05ACFC08D);
 
     public ref float Radius
     {
@@ -44,7 +44,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerRadiusOffset = new(0x282695C032121407);
+    internal static readonly LazySchema _InnerRadiusOffset = new(0x282695C032121407);
 
     public ref float InnerRadius
     {
@@ -53,7 +53,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ConeOfInfluenceOffset = new(0x282695C02EA47D9C);
+    internal static readonly LazySchema _ConeOfInfluenceOffset = new(0x282695C02EA47D9C);
 
     public ref float ConeOfInfluence
     {
@@ -62,7 +62,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             return ref _Handle.AsRef<float>(_ConeOfInfluenceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterNameOffset = new(0x282695C042E1968C);
+    internal static readonly LazySchema _FilterNameOffset = new(0x282695C042E1968C);
 
     public string FilterName
     {
@@ -75,7 +75,7 @@ internal partial class CPointPushImpl : CPointEntityImpl, CPointPush
             Schema.SetString(_Handle, _FilterNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FilterOffset = new(0x282695C045D9E0B1);
+    internal static readonly LazySchema _FilterOffset = new(0x282695C045D9E0B1);
 
     public ref CHandle<CBaseFilter> Filter
     {

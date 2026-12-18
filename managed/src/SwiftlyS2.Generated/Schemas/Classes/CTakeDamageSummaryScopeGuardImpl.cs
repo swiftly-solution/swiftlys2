@@ -17,7 +17,7 @@ internal partial class CTakeDamageSummaryScopeGuardImpl : SchemaClass, CTakeDama
 {
     public CTakeDamageSummaryScopeGuardImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SummariesOffset = new(0x1CAF012DD0AD2A53);
+    internal static readonly LazySchema _SummariesOffset = new(0x1CAF012DD0AD2A53);
 
     public ref CUtlVector<PointerTo<SummaryTakeDamageInfo_t>> Summaries
     {

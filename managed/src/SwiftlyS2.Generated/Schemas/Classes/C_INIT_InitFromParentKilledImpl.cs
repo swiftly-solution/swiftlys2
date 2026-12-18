@@ -17,7 +17,7 @@ internal partial class C_INIT_InitFromParentKilledImpl : CParticleFunctionInitia
 {
     public C_INIT_InitFromParentKilledImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeToCopyOffset = new(0x4CE3F9811953739B);
+    internal static readonly LazySchema _AttributeToCopyOffset = new(0x4CE3F9811953739B);
     private ParticleAttributeIndex_tImpl? _AttributeToCopyInstance;
 
     public ParticleAttributeIndex_t AttributeToCopy
@@ -29,7 +29,7 @@ internal partial class C_INIT_InitFromParentKilledImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _EventTypeOffset = new(0x4CE3F981E1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0x4CE3F981E1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {

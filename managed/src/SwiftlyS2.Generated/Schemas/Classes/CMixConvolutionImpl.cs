@@ -17,7 +17,7 @@ internal partial class CMixConvolutionImpl : CMixPropertyBaseImpl, CMixConvoluti
 {
     public CMixConvolutionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x7EF6830627917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x7EF6830627917BC0);
     private VMixConvolutionDesc_tImpl? _DescInstance;
 
     public VMixConvolutionDesc_t Desc

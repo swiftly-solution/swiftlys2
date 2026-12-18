@@ -17,7 +17,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
 {
     public CTriggerHurtImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginalDamageOffset = new(0x8D02278785B50515);
+    internal static readonly LazySchema _OriginalDamageOffset = new(0x8D02278785B50515);
 
     public ref float OriginalDamage
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<float>(_OriginalDamageOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageOffset = new(0x8D022787DC60E53E);
+    internal static readonly LazySchema _DamageOffset = new(0x8D022787DC60E53E);
 
     public ref float Damage
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<float>(_DamageOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageCapOffset = new(0x8D022787AED58F86);
+    internal static readonly LazySchema _DamageCapOffset = new(0x8D022787AED58F86);
 
     public ref float DamageCap
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<float>(_DamageCapOffset.Value);
         }
     }
-    private static readonly LazySchema _LastDmgTimeOffset = new(0x8D022787BF3F1360);
+    internal static readonly LazySchema _LastDmgTimeOffset = new(0x8D022787BF3F1360);
     private GameTime_tImpl? _LastDmgTimeInstance;
 
     public GameTime_t LastDmgTime
@@ -56,7 +56,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return instance;
         }
     }
-    private static readonly LazySchema _ForgivenessDelayOffset = new(0x8D022787112B0E13);
+    internal static readonly LazySchema _ForgivenessDelayOffset = new(0x8D022787112B0E13);
 
     public ref float ForgivenessDelay
     {
@@ -65,7 +65,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<float>(_ForgivenessDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _BitsDamageInflictOffset = new(0x8D0227876F0ADA0F);
+    internal static readonly LazySchema _BitsDamageInflictOffset = new(0x8D0227876F0ADA0F);
 
     public ref DamageTypes_t BitsDamageInflict
     {
@@ -74,7 +74,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<DamageTypes_t>(_BitsDamageInflictOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageModelOffset = new(0x8D022787076F74AD);
+    internal static readonly LazySchema _DamageModelOffset = new(0x8D022787076F74AD);
 
     public ref int DamageModel
     {
@@ -83,7 +83,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<int>(_DamageModelOffset.Value);
         }
     }
-    private static readonly LazySchema _NoDmgForceOffset = new(0x8D0227878236F03D);
+    internal static readonly LazySchema _NoDmgForceOffset = new(0x8D0227878236F03D);
 
     public ref bool NoDmgForce
     {
@@ -92,7 +92,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<bool>(_NoDmgForceOffset.Value);
         }
     }
-    private static readonly LazySchema _DamageForceOffset = new(0x8D022787B66401B7);
+    internal static readonly LazySchema _DamageForceOffset = new(0x8D022787B66401B7);
 
     public ref Vector DamageForce
     {
@@ -101,7 +101,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<Vector>(_DamageForceOffset.Value);
         }
     }
-    private static readonly LazySchema _ThinkAlwaysOffset = new(0x8D02278776BDBDDA);
+    internal static readonly LazySchema _ThinkAlwaysOffset = new(0x8D02278776BDBDDA);
 
     public ref bool ThinkAlways
     {
@@ -110,7 +110,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<bool>(_ThinkAlwaysOffset.Value);
         }
     }
-    private static readonly LazySchema _HurtThinkPeriodOffset = new(0x8D022787C98165F1);
+    internal static readonly LazySchema _HurtThinkPeriodOffset = new(0x8D022787C98165F1);
 
     public ref float HurtThinkPeriod
     {
@@ -119,7 +119,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<float>(_HurtThinkPeriodOffset.Value);
         }
     }
-    private static readonly LazySchema _OnHurtOffset = new(0x8D022787361573C1);
+    internal static readonly LazySchema _OnHurtOffset = new(0x8D022787361573C1);
 
     public ref CEntityIOOutput OnHurt
     {
@@ -128,7 +128,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<CEntityIOOutput>(_OnHurtOffset.Value);
         }
     }
-    private static readonly LazySchema _OnHurtPlayerOffset = new(0x8D02278771C2F34C);
+    internal static readonly LazySchema _OnHurtPlayerOffset = new(0x8D02278771C2F34C);
 
     public ref CEntityIOOutput OnHurtPlayer
     {
@@ -137,7 +137,7 @@ internal partial class CTriggerHurtImpl : CBaseTriggerImpl, CTriggerHurt
             return ref _Handle.AsRef<CEntityIOOutput>(_OnHurtPlayerOffset.Value);
         }
     }
-    private static readonly LazySchema _HurtEntitiesOffset = new(0x8D0227874E045AC3);
+    internal static readonly LazySchema _HurtEntitiesOffset = new(0x8D0227874E045AC3);
 
     public ref CUtlVector<CHandle<CBaseEntity>> HurtEntities
     {

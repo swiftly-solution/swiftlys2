@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
 {
     public C_INIT_CreateFromParentParticlesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VelocityScaleOffset = new(0x4AEA47CDE161DDAA);
+    internal static readonly LazySchema _VelocityScaleOffset = new(0x4AEA47CDE161DDAA);
 
     public ref float VelocityScale
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
             return ref _Handle.AsRef<float>(_VelocityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IncrementOffset = new(0x4AEA47CDB3721674);
+    internal static readonly LazySchema _IncrementOffset = new(0x4AEA47CDB3721674);
 
     public ref float Increment
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
             return ref _Handle.AsRef<float>(_IncrementOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomDistributionOffset = new(0x4AEA47CD830F6B38);
+    internal static readonly LazySchema _RandomDistributionOffset = new(0x4AEA47CD830F6B38);
 
     public ref bool RandomDistribution
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
             return ref _Handle.AsRef<bool>(_RandomDistributionOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomSeedOffset = new(0x4AEA47CD6388F067);
+    internal static readonly LazySchema _RandomSeedOffset = new(0x4AEA47CD6388F067);
 
     public ref int RandomSeed
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
             return ref _Handle.AsRef<int>(_RandomSeedOffset.Value);
         }
     }
-    private static readonly LazySchema _SubFrameOffset = new(0x4AEA47CD1BAEEAF6);
+    internal static readonly LazySchema _SubFrameOffset = new(0x4AEA47CD1BAEEAF6);
 
     public ref bool SubFrame
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateFromParentParticlesImpl : CParticleFunctionI
             return ref _Handle.AsRef<bool>(_SubFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _SetRopeSegmentIDOffset = new(0x4AEA47CDAEFC2399);
+    internal static readonly LazySchema _SetRopeSegmentIDOffset = new(0x4AEA47CDAEFC2399);
 
     public ref bool SetRopeSegmentID
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_EndCapTimedFreezeImpl : CParticleFunctionOperatorImp
 {
     public C_OP_EndCapTimedFreezeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FreezeTimeOffset = new(0xE8E243ACEAB1B29);
+    internal static readonly LazySchema _FreezeTimeOffset = new(0xE8E243ACEAB1B29);
     private CParticleCollectionFloatInputImpl? _FreezeTimeInstance;
 
     public CParticleCollectionFloatInput FreezeTime

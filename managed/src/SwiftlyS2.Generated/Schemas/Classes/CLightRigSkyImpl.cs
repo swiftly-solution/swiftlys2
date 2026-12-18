@@ -17,7 +17,7 @@ internal partial class CLightRigSkyImpl : SchemaClass, CLightRigSky
 {
     public CLightRigSkyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkyMaterialOffset = new(0xF59FD725C887319D);
+    internal static readonly LazySchema _SkyMaterialOffset = new(0xF59FD725C887319D);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> SkyMaterial
     {

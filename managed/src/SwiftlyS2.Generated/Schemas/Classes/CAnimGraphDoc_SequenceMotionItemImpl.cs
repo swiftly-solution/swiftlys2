@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SequenceMotionItemImpl : CAnimGraphDoc_Moti
 {
     public CAnimGraphDoc_SequenceMotionItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0xD313A61A2B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0xD313A61A2B4A24CB);
 
     public string SequenceName
     {

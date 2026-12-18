@@ -17,7 +17,7 @@ internal partial class CNavVolumeSphereImpl : CNavVolumeImpl, CNavVolumeSphere
 {
     public CNavVolumeSphereImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterOffset = new(0x8FB5B6B8C82A5908);
+    internal static readonly LazySchema _CenterOffset = new(0x8FB5B6B8C82A5908);
 
     public ref Vector Center
     {
@@ -26,7 +26,7 @@ internal partial class CNavVolumeSphereImpl : CNavVolumeImpl, CNavVolumeSphere
             return ref _Handle.AsRef<Vector>(_CenterOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x8FB5B6B85ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x8FB5B6B85ACFC08D);
 
     public ref float Radius
     {

@@ -17,7 +17,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
 {
     public C_RagdollPropAttachedImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneIndexAttachedOffset = new(0x96221417AECB2AA5);
+    internal static readonly LazySchema _BoneIndexAttachedOffset = new(0x96221417AECB2AA5);
 
     public ref uint BoneIndexAttached
     {
@@ -26,7 +26,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<uint>(_BoneIndexAttachedOffset.Value);
         }
     }
-    private static readonly LazySchema _RagdollAttachedObjectIndexOffset = new(0x96221417D09DB439);
+    internal static readonly LazySchema _RagdollAttachedObjectIndexOffset = new(0x96221417D09DB439);
 
     public ref uint RagdollAttachedObjectIndex
     {
@@ -35,7 +35,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<uint>(_RagdollAttachedObjectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPointBoneSpaceOffset = new(0x962214179ABB7B0E);
+    internal static readonly LazySchema _AttachmentPointBoneSpaceOffset = new(0x962214179ABB7B0E);
 
     public ref Vector AttachmentPointBoneSpace
     {
@@ -44,7 +44,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<Vector>(_AttachmentPointBoneSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentPointRagdollSpaceOffset = new(0x96221417AD8AE911);
+    internal static readonly LazySchema _AttachmentPointRagdollSpaceOffset = new(0x96221417AD8AE911);
 
     public ref Vector AttachmentPointRagdollSpace
     {
@@ -53,7 +53,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<Vector>(_AttachmentPointRagdollSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0x96221417BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0x96221417BD25CC2A);
 
     public ref Vector Offset
     {
@@ -62,7 +62,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<Vector>(_OffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentTimeOffset = new(0x96221417B0C64D9C);
+    internal static readonly LazySchema _ParentTimeOffset = new(0x96221417B0C64D9C);
 
     public ref float ParentTime
     {
@@ -71,7 +71,7 @@ internal partial class C_RagdollPropAttachedImpl : C_RagdollPropImpl, C_RagdollP
             return ref _Handle.AsRef<float>(_ParentTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _HasParentOffset = new(0x96221417A613E04B);
+    internal static readonly LazySchema _HasParentOffset = new(0x96221417A613E04B);
 
     public ref bool HasParent
     {

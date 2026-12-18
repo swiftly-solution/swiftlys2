@@ -17,7 +17,7 @@ internal partial class MotionIndexImpl : SchemaClass, MotionIndex
 {
     public MotionIndexImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupOffset = new(0x5914302D0CD16308);
+    internal static readonly LazySchema _GroupOffset = new(0x5914302D0CD16308);
 
     public ref ushort Group
     {
@@ -26,7 +26,7 @@ internal partial class MotionIndexImpl : SchemaClass, MotionIndex
             return ref _Handle.AsRef<ushort>(_GroupOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionOffset = new(0x5914302DBB2E0DCB);
+    internal static readonly LazySchema _MotionOffset = new(0x5914302DBB2E0DCB);
 
     public ref ushort Motion
     {

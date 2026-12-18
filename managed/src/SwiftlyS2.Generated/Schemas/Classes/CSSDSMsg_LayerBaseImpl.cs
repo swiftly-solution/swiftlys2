@@ -17,7 +17,7 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
 {
     public CSSDSMsg_LayerBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewIdOffset = new(0x9F18C5E5E976CB25);
+    internal static readonly LazySchema _ViewIdOffset = new(0x9F18C5E5E976CB25);
     private SceneViewId_tImpl? _ViewIdInstance;
 
     public SceneViewId_t ViewId
@@ -29,7 +29,7 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
             return instance;
         }
     }
-    private static readonly LazySchema _ViewNameOffset = new(0x9F18C5E5BA5BBDBB);
+    internal static readonly LazySchema _ViewNameOffset = new(0x9F18C5E5BA5BBDBB);
 
     public string ViewName
     {
@@ -42,7 +42,7 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
             Schema.SetCUtlString(_Handle, _ViewNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LayerIdOffset = new(0x9F18C5E531A19D87);
+    internal static readonly LazySchema _LayerIdOffset = new(0x9F18C5E531A19D87);
 
     public ref ulong LayerId
     {
@@ -51,7 +51,7 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
             return ref _Handle.AsRef<ulong>(_LayerIdOffset.Value);
         }
     }
-    private static readonly LazySchema _LayerNameOffset = new(0x9F18C5E55A7163B5);
+    internal static readonly LazySchema _LayerNameOffset = new(0x9F18C5E55A7163B5);
 
     public string LayerName
     {
@@ -64,7 +64,7 @@ internal partial class CSSDSMsg_LayerBaseImpl : SchemaClass, CSSDSMsg_LayerBase
             Schema.SetCUtlString(_Handle, _LayerNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisplayTextOffset = new(0x9F18C5E5F59D71EE);
+    internal static readonly LazySchema _DisplayTextOffset = new(0x9F18C5E5F59D71EE);
 
     public string DisplayText
     {

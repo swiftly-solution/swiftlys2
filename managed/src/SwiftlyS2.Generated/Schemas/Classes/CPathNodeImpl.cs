@@ -17,7 +17,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
 {
     public CPathNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InTangentLocalOffset = new(0x14F50D7946C1388A);
+    internal static readonly LazySchema _InTangentLocalOffset = new(0x14F50D7946C1388A);
 
     public ref Vector InTangentLocal
     {
@@ -26,7 +26,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
             return ref _Handle.AsRef<Vector>(_InTangentLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _OutTangentLocalOffset = new(0x14F50D79788EFFFB);
+    internal static readonly LazySchema _OutTangentLocalOffset = new(0x14F50D79788EFFFB);
 
     public ref Vector OutTangentLocal
     {
@@ -35,7 +35,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
             return ref _Handle.AsRef<Vector>(_OutTangentLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _StrParentPathUniqueIDOffset = new(0x14F50D79A24D6799);
+    internal static readonly LazySchema _StrParentPathUniqueIDOffset = new(0x14F50D79A24D6799);
 
     public string StrParentPathUniqueID
     {
@@ -48,7 +48,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
             Schema.SetCUtlString(_Handle, _StrParentPathUniqueIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrPathNodeParameterOffset = new(0x14F50D79D2ECB156);
+    internal static readonly LazySchema _StrPathNodeParameterOffset = new(0x14F50D79D2ECB156);
 
     public string StrPathNodeParameter
     {
@@ -61,7 +61,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
             Schema.SetCUtlString(_Handle, _StrPathNodeParameterOffset.Value, value);
         }
     }
-    private static readonly LazySchema _XWSPrevParentOffset = new(0x14F50D792AEC980C);
+    internal static readonly LazySchema _XWSPrevParentOffset = new(0x14F50D792AEC980C);
 
     public ref CTransform XWSPrevParent
     {
@@ -70,7 +70,7 @@ internal partial class CPathNodeImpl : CPointEntityImpl, CPathNode
             return ref _Handle.AsRef<CTransform>(_XWSPrevParentOffset.Value);
         }
     }
-    private static readonly LazySchema _PathOffset = new(0x14F50D79745BC3C0);
+    internal static readonly LazySchema _PathOffset = new(0x14F50D79745BC3C0);
 
     public ref CHandle<CPathWithDynamicNodes> Path
     {

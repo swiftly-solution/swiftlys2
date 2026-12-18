@@ -17,7 +17,7 @@ internal partial class CCSPlayerController_ActionTrackingServicesImpl : CPlayerC
 {
     public CCSPlayerController_ActionTrackingServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PerRoundStatsOffset = new(0x96DF63C17C8AAE9F);
+    internal static readonly LazySchema _PerRoundStatsOffset = new(0x96DF63C17C8AAE9F);
 
     public ref CUtlVector<CSPerRoundStats_t> PerRoundStats
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayerController_ActionTrackingServicesImpl : CPlayerC
             return ref _Handle.AsRef<CUtlVector<CSPerRoundStats_t>>(_PerRoundStatsOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchStatsOffset = new(0x96DF63C11729A24D);
+    internal static readonly LazySchema _MatchStatsOffset = new(0x96DF63C11729A24D);
     private CSMatchStats_tImpl? _MatchStatsInstance;
 
     public CSMatchStats_t MatchStats
@@ -38,7 +38,7 @@ internal partial class CCSPlayerController_ActionTrackingServicesImpl : CPlayerC
             return instance;
         }
     }
-    private static readonly LazySchema _NumRoundKillsOffset = new(0x96DF63C1C6B90825);
+    internal static readonly LazySchema _NumRoundKillsOffset = new(0x96DF63C1C6B90825);
 
     public ref int NumRoundKills
     {
@@ -47,7 +47,7 @@ internal partial class CCSPlayerController_ActionTrackingServicesImpl : CPlayerC
             return ref _Handle.AsRef<int>(_NumRoundKillsOffset.Value);
         }
     }
-    private static readonly LazySchema _NumRoundKillsHeadshotsOffset = new(0x96DF63C196C53F70);
+    internal static readonly LazySchema _NumRoundKillsHeadshotsOffset = new(0x96DF63C196C53F70);
 
     public ref int NumRoundKillsHeadshots
     {
@@ -56,7 +56,7 @@ internal partial class CCSPlayerController_ActionTrackingServicesImpl : CPlayerC
             return ref _Handle.AsRef<int>(_NumRoundKillsHeadshotsOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalRoundDamageDealtOffset = new(0x96DF63C19CF13FA6);
+    internal static readonly LazySchema _TotalRoundDamageDealtOffset = new(0x96DF63C19CF13FA6);
 
     public ref float TotalRoundDamageDealt
     {

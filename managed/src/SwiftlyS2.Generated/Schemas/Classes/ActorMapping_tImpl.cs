@@ -17,7 +17,7 @@ internal partial class ActorMapping_tImpl : SchemaClass, ActorMapping_t
 {
     public ActorMapping_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ActorNameOffset = new(0x8CCE1717B76E7478);
+    internal static readonly LazySchema _ActorNameOffset = new(0x8CCE1717B76E7478);
 
     public string ActorName
     {
@@ -30,7 +30,7 @@ internal partial class ActorMapping_tImpl : SchemaClass, ActorMapping_t
             Schema.SetCUtlString(_Handle, _ActorNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EntityOffset = new(0x8CCE17176EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0x8CCE17176EBADCB0);
 
     public ref CHandle<CBaseEntity> Entity
     {

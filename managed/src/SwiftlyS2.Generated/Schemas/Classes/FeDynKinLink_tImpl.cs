@@ -17,7 +17,7 @@ internal partial class FeDynKinLink_tImpl : SchemaClass, FeDynKinLink_t
 {
     public FeDynKinLink_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParentOffset = new(0xA0FBF6C40AABB9D1);
+    internal static readonly LazySchema _ParentOffset = new(0xA0FBF6C40AABB9D1);
 
     public ref ushort Parent
     {
@@ -26,7 +26,7 @@ internal partial class FeDynKinLink_tImpl : SchemaClass, FeDynKinLink_t
             return ref _Handle.AsRef<ushort>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildOffset = new(0xA0FBF6C4FE653481);
+    internal static readonly LazySchema _ChildOffset = new(0xA0FBF6C4FE653481);
 
     public ref ushort Child
     {

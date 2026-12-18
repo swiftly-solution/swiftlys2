@@ -17,7 +17,7 @@ internal partial class CNmGraphDocStateNode__TimedStateEvent_tImpl : SchemaClass
 {
     public CNmGraphDocStateNode__TimedStateEvent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IDOffset = new(0x4825D24995066900);
+    internal static readonly LazySchema _IDOffset = new(0x4825D24995066900);
 
     public ref CGlobalSymbol ID
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocStateNode__TimedStateEvent_tImpl : SchemaClass
             return ref _Handle.AsRef<CGlobalSymbol>(_IDOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x4825D2490F04B4ED);
+    internal static readonly LazySchema _TypeOffset = new(0x4825D2490F04B4ED);
 
     public ref CNmGraphDocStateNode__TimedStateEventType_t Type
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocStateNode__TimedStateEvent_tImpl : SchemaClass
             return ref _Handle.AsRef<CNmGraphDocStateNode__TimedStateEventType_t>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ComparisonOperatorOffset = new(0x4825D24923E70A14);
+    internal static readonly LazySchema _ComparisonOperatorOffset = new(0x4825D24923E70A14);
 
     public ref CNmStateNode__TimedEvent_t__Comparison_t ComparisonOperator
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocStateNode__TimedStateEvent_tImpl : SchemaClass
             return ref _Handle.AsRef<CNmStateNode__TimedEvent_t__Comparison_t>(_ComparisonOperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeValueSecondsOffset = new(0x4825D2493B175F1C);
+    internal static readonly LazySchema _TimeValueSecondsOffset = new(0x4825D2493B175F1C);
 
     public ref float TimeValueSeconds
     {

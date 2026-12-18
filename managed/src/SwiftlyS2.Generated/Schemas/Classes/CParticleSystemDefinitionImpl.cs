@@ -17,7 +17,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
 {
     public CParticleSystemDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BehaviorVersionOffset = new(0xDA4320E001EEB9D5);
+    internal static readonly LazySchema _BehaviorVersionOffset = new(0xDA4320E001EEB9D5);
 
     public ref int BehaviorVersion
     {
@@ -26,7 +26,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_BehaviorVersionOffset.Value);
         }
     }
-    private static readonly LazySchema _PreEmissionOperatorsOffset = new(0xDA4320E0805AFF22);
+    internal static readonly LazySchema _PreEmissionOperatorsOffset = new(0xDA4320E0805AFF22);
 
     public ref CUtlVector<PointerTo<CParticleFunctionPreEmission>> PreEmissionOperators
     {
@@ -35,7 +35,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionPreEmission>>>(_PreEmissionOperatorsOffset.Value);
         }
     }
-    private static readonly LazySchema _EmittersOffset = new(0xDA4320E0C459029A);
+    internal static readonly LazySchema _EmittersOffset = new(0xDA4320E0C459029A);
 
     public ref CUtlVector<PointerTo<CParticleFunctionEmitter>> Emitters
     {
@@ -44,7 +44,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionEmitter>>>(_EmittersOffset.Value);
         }
     }
-    private static readonly LazySchema _InitializersOffset = new(0xDA4320E033FFD058);
+    internal static readonly LazySchema _InitializersOffset = new(0xDA4320E033FFD058);
 
     public ref CUtlVector<PointerTo<CParticleFunctionInitializer>> Initializers
     {
@@ -53,7 +53,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionInitializer>>>(_InitializersOffset.Value);
         }
     }
-    private static readonly LazySchema _OperatorsOffset = new(0xDA4320E08B4B170A);
+    internal static readonly LazySchema _OperatorsOffset = new(0xDA4320E08B4B170A);
 
     public ref CUtlVector<PointerTo<CParticleFunctionOperator>> Operators
     {
@@ -62,7 +62,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionOperator>>>(_OperatorsOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceGeneratorsOffset = new(0xDA4320E00EBFE04E);
+    internal static readonly LazySchema _ForceGeneratorsOffset = new(0xDA4320E00EBFE04E);
 
     public ref CUtlVector<PointerTo<CParticleFunctionForce>> ForceGenerators
     {
@@ -71,7 +71,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionForce>>>(_ForceGeneratorsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstraintsOffset = new(0xDA4320E03B02100B);
+    internal static readonly LazySchema _ConstraintsOffset = new(0xDA4320E03B02100B);
 
     public ref CUtlVector<PointerTo<CParticleFunctionConstraint>> Constraints
     {
@@ -80,7 +80,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionConstraint>>>(_ConstraintsOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderersOffset = new(0xDA4320E065610B77);
+    internal static readonly LazySchema _RenderersOffset = new(0xDA4320E065610B77);
 
     public ref CUtlVector<PointerTo<CParticleFunctionRenderer>> Renderers
     {
@@ -89,7 +89,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<CParticleFunctionRenderer>>>(_RenderersOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildrenOffset = new(0xDA4320E0D0827652);
+    internal static readonly LazySchema _ChildrenOffset = new(0xDA4320E0D0827652);
 
     public ref CUtlVector<ParticleChildrenInfo_t> Children
     {
@@ -98,7 +98,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<ParticleChildrenInfo_t>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstMultipleOverride_BackwardCompatOffset = new(0xDA4320E070B95011);
+    internal static readonly LazySchema _FirstMultipleOverride_BackwardCompatOffset = new(0xDA4320E070B95011);
 
     public ref int FirstMultipleOverride_BackwardCompat
     {
@@ -107,7 +107,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_FirstMultipleOverride_BackwardCompatOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialParticlesOffset = new(0xDA4320E0AFBEAE36);
+    internal static readonly LazySchema _InitialParticlesOffset = new(0xDA4320E0AFBEAE36);
 
     public ref int InitialParticles
     {
@@ -116,7 +116,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_InitialParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxParticlesOffset = new(0xDA4320E01D53BB94);
+    internal static readonly LazySchema _MaxParticlesOffset = new(0xDA4320E01D53BB94);
 
     public ref int MaxParticles
     {
@@ -125,7 +125,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_MaxParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _GroupIDOffset = new(0xDA4320E03BB05135);
+    internal static readonly LazySchema _GroupIDOffset = new(0xDA4320E03BB05135);
 
     public ref int GroupID
     {
@@ -134,7 +134,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_GroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundingBoxMinOffset = new(0xDA4320E06B6E213E);
+    internal static readonly LazySchema _BoundingBoxMinOffset = new(0xDA4320E06B6E213E);
 
     public ref Vector BoundingBoxMin
     {
@@ -143,7 +143,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<Vector>(_BoundingBoxMinOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundingBoxMaxOffset = new(0xDA4320E07D5AB5DC);
+    internal static readonly LazySchema _BoundingBoxMaxOffset = new(0xDA4320E07D5AB5DC);
 
     public ref Vector BoundingBoxMax
     {
@@ -152,7 +152,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<Vector>(_BoundingBoxMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthSortBiasOffset = new(0xDA4320E0D8EE79D9);
+    internal static readonly LazySchema _DepthSortBiasOffset = new(0xDA4320E0D8EE79D9);
 
     public ref float DepthSortBias
     {
@@ -161,7 +161,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_DepthSortBiasOffset.Value);
         }
     }
-    private static readonly LazySchema _SortOverridePositionCPOffset = new(0xDA4320E0384CD411);
+    internal static readonly LazySchema _SortOverridePositionCPOffset = new(0xDA4320E0384CD411);
 
     public ref int SortOverridePositionCP
     {
@@ -170,7 +170,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_SortOverridePositionCPOffset.Value);
         }
     }
-    private static readonly LazySchema _InfiniteBoundsOffset = new(0xDA4320E0ABC153F0);
+    internal static readonly LazySchema _InfiniteBoundsOffset = new(0xDA4320E0ABC153F0);
 
     public ref bool InfiniteBounds
     {
@@ -179,7 +179,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_InfiniteBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableNamedValuesOffset = new(0xDA4320E050DBA721);
+    internal static readonly LazySchema _EnableNamedValuesOffset = new(0xDA4320E050DBA721);
 
     public ref bool EnableNamedValues
     {
@@ -188,7 +188,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_EnableNamedValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _NamedValueDomainOffset = new(0xDA4320E0D00B8FCB);
+    internal static readonly LazySchema _NamedValueDomainOffset = new(0xDA4320E0D00B8FCB);
 
     public string NamedValueDomain
     {
@@ -201,7 +201,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             Schema.SetCUtlString(_Handle, _NamedValueDomainOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NamedValueLocalsOffset = new(0xDA4320E02F97EB6F);
+    internal static readonly LazySchema _NamedValueLocalsOffset = new(0xDA4320E02F97EB6F);
 
     public ref CUtlVector<PointerTo<ParticleNamedValueSource_t>> NamedValueLocals
     {
@@ -210,7 +210,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CUtlVector<PointerTo<ParticleNamedValueSource_t>>>(_NamedValueLocalsOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantColorOffset = new(0xDA4320E09FC64C18);
+    internal static readonly LazySchema _ConstantColorOffset = new(0xDA4320E09FC64C18);
 
     public ref Color ConstantColor
     {
@@ -219,7 +219,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<Color>(_ConstantColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantNormalOffset = new(0xDA4320E07C056212);
+    internal static readonly LazySchema _ConstantNormalOffset = new(0xDA4320E07C056212);
 
     public ref Vector ConstantNormal
     {
@@ -228,7 +228,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<Vector>(_ConstantNormalOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantRadiusOffset = new(0xDA4320E0C9ED3339);
+    internal static readonly LazySchema _ConstantRadiusOffset = new(0xDA4320E0C9ED3339);
 
     public ref float ConstantRadius
     {
@@ -237,7 +237,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_ConstantRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantRotationOffset = new(0xDA4320E0628B0815);
+    internal static readonly LazySchema _ConstantRotationOffset = new(0xDA4320E0628B0815);
 
     public ref float ConstantRotation
     {
@@ -246,7 +246,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_ConstantRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantRotationSpeedOffset = new(0xDA4320E0E6BFD610);
+    internal static readonly LazySchema _ConstantRotationSpeedOffset = new(0xDA4320E0E6BFD610);
 
     public ref float ConstantRotationSpeed
     {
@@ -255,7 +255,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_ConstantRotationSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantLifespanOffset = new(0xDA4320E03B07FD5D);
+    internal static readonly LazySchema _ConstantLifespanOffset = new(0xDA4320E03B07FD5D);
 
     public ref float ConstantLifespan
     {
@@ -264,7 +264,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_ConstantLifespanOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantSequenceNumberOffset = new(0xDA4320E0EC8561B5);
+    internal static readonly LazySchema _ConstantSequenceNumberOffset = new(0xDA4320E0EC8561B5);
 
     public ref int ConstantSequenceNumber
     {
@@ -273,7 +273,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_ConstantSequenceNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstantSequenceNumber1Offset = new(0xDA4320E0D9F882CC);
+    internal static readonly LazySchema _ConstantSequenceNumber1Offset = new(0xDA4320E0D9F882CC);
 
     public ref int ConstantSequenceNumber1
     {
@@ -282,7 +282,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_ConstantSequenceNumber1Offset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotControlPointOffset = new(0xDA4320E0192638EC);
+    internal static readonly LazySchema _SnapshotControlPointOffset = new(0xDA4320E0192638EC);
 
     public ref int SnapshotControlPoint
     {
@@ -291,7 +291,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_SnapshotControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotOffset = new(0xDA4320E0FB69CF2F);
+    internal static readonly LazySchema _SnapshotOffset = new(0xDA4320E0FB69CF2F);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSnapshot> Snapshot
     {
@@ -300,7 +300,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSnapshot>>(_SnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _CullReplacementNameOffset = new(0xDA4320E0F766ED25);
+    internal static readonly LazySchema _CullReplacementNameOffset = new(0xDA4320E0F766ED25);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> CullReplacementName
     {
@@ -309,7 +309,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_CullReplacementNameOffset.Value);
         }
     }
-    private static readonly LazySchema _CullRadiusOffset = new(0xDA4320E0E52D3471);
+    internal static readonly LazySchema _CullRadiusOffset = new(0xDA4320E0E52D3471);
 
     public ref float CullRadius
     {
@@ -318,7 +318,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_CullRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _CullFillCostOffset = new(0xDA4320E0C60C53D3);
+    internal static readonly LazySchema _CullFillCostOffset = new(0xDA4320E0C60C53D3);
 
     public ref float CullFillCost
     {
@@ -327,7 +327,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_CullFillCostOffset.Value);
         }
     }
-    private static readonly LazySchema _CullControlPointOffset = new(0xDA4320E0E0BBD6A4);
+    internal static readonly LazySchema _CullControlPointOffset = new(0xDA4320E0E0BBD6A4);
 
     public ref int CullControlPoint
     {
@@ -336,7 +336,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_CullControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackOffset = new(0xDA4320E0E0481D45);
+    internal static readonly LazySchema _FallbackOffset = new(0xDA4320E0E0481D45);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> Fallback
     {
@@ -345,7 +345,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_FallbackOffset.Value);
         }
     }
-    private static readonly LazySchema _FallbackMaxCountOffset = new(0xDA4320E097AF336E);
+    internal static readonly LazySchema _FallbackMaxCountOffset = new(0xDA4320E097AF336E);
 
     public ref int FallbackMaxCount
     {
@@ -354,7 +354,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_FallbackMaxCountOffset.Value);
         }
     }
-    private static readonly LazySchema _LowViolenceDefOffset = new(0xDA4320E012A2B819);
+    internal static readonly LazySchema _LowViolenceDefOffset = new(0xDA4320E012A2B819);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> LowViolenceDef
     {
@@ -363,7 +363,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_LowViolenceDefOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferenceReplacementOffset = new(0xDA4320E0676869A0);
+    internal static readonly LazySchema _ReferenceReplacementOffset = new(0xDA4320E0676869A0);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ReferenceReplacement
     {
@@ -372,7 +372,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ReferenceReplacementOffset.Value);
         }
     }
-    private static readonly LazySchema _PreSimulationTimeOffset = new(0xDA4320E0353642D6);
+    internal static readonly LazySchema _PreSimulationTimeOffset = new(0xDA4320E0353642D6);
 
     public ref float PreSimulationTime
     {
@@ -381,7 +381,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_PreSimulationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _StopSimulationAfterTimeOffset = new(0xDA4320E0154D0AB7);
+    internal static readonly LazySchema _StopSimulationAfterTimeOffset = new(0xDA4320E0154D0AB7);
 
     public ref float StopSimulationAfterTime
     {
@@ -390,7 +390,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_StopSimulationAfterTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaximumTimeStepOffset = new(0xDA4320E09D495584);
+    internal static readonly LazySchema _MaximumTimeStepOffset = new(0xDA4320E09D495584);
 
     public ref float MaximumTimeStep
     {
@@ -399,7 +399,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MaximumTimeStepOffset.Value);
         }
     }
-    private static readonly LazySchema _MaximumSimTimeOffset = new(0xDA4320E02A2FD0BF);
+    internal static readonly LazySchema _MaximumSimTimeOffset = new(0xDA4320E02A2FD0BF);
 
     public ref float MaximumSimTime
     {
@@ -408,7 +408,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MaximumSimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MinimumSimTimeOffset = new(0xDA4320E0C8BEDB09);
+    internal static readonly LazySchema _MinimumSimTimeOffset = new(0xDA4320E0C8BEDB09);
 
     public ref float MinimumSimTime
     {
@@ -417,7 +417,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MinimumSimTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MinimumTimeStepOffset = new(0xDA4320E0FEC1858A);
+    internal static readonly LazySchema _MinimumTimeStepOffset = new(0xDA4320E0FEC1858A);
 
     public ref float MinimumTimeStep
     {
@@ -426,7 +426,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MinimumTimeStepOffset.Value);
         }
     }
-    private static readonly LazySchema _MinimumFramesOffset = new(0xDA4320E0C0B1A451);
+    internal static readonly LazySchema _MinimumFramesOffset = new(0xDA4320E0C0B1A451);
 
     public ref int MinimumFrames
     {
@@ -435,7 +435,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_MinimumFramesOffset.Value);
         }
     }
-    private static readonly LazySchema _IsGPUParticleSystemOffset = new(0xDA4320E0FF296C5E);
+    internal static readonly LazySchema _IsGPUParticleSystemOffset = new(0xDA4320E0FF296C5E);
 
     public ref bool IsGPUParticleSystem
     {
@@ -444,7 +444,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_IsGPUParticleSystemOffset.Value);
         }
     }
-    private static readonly LazySchema _MinCPULevelOffset = new(0xDA4320E0E99C0DA7);
+    internal static readonly LazySchema _MinCPULevelOffset = new(0xDA4320E0E99C0DA7);
 
     public ref int MinCPULevel
     {
@@ -453,7 +453,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_MinCPULevelOffset.Value);
         }
     }
-    private static readonly LazySchema _MinGPULevelOffset = new(0xDA4320E02F78732B);
+    internal static readonly LazySchema _MinGPULevelOffset = new(0xDA4320E02F78732B);
 
     public ref int MinGPULevel
     {
@@ -462,7 +462,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_MinGPULevelOffset.Value);
         }
     }
-    private static readonly LazySchema _NoDrawTimeToGoToSleepOffset = new(0xDA4320E02ACD5184);
+    internal static readonly LazySchema _NoDrawTimeToGoToSleepOffset = new(0xDA4320E02ACD5184);
 
     public ref float NoDrawTimeToGoToSleep
     {
@@ -471,7 +471,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_NoDrawTimeToGoToSleepOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxDrawDistanceOffset = new(0xDA4320E08E4CDFA2);
+    internal static readonly LazySchema _MaxDrawDistanceOffset = new(0xDA4320E08E4CDFA2);
 
     public ref float MaxDrawDistance
     {
@@ -480,7 +480,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MaxDrawDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartFadeDistanceOffset = new(0xDA4320E04F680B0C);
+    internal static readonly LazySchema _StartFadeDistanceOffset = new(0xDA4320E04F680B0C);
 
     public ref float StartFadeDistance
     {
@@ -489,7 +489,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_StartFadeDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxCreationDistanceOffset = new(0xDA4320E0E978F3BD);
+    internal static readonly LazySchema _MaxCreationDistanceOffset = new(0xDA4320E0E978F3BD);
 
     public ref float MaxCreationDistance
     {
@@ -498,7 +498,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_MaxCreationDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregationMinAvailableParticlesOffset = new(0xDA4320E0327D71FD);
+    internal static readonly LazySchema _AggregationMinAvailableParticlesOffset = new(0xDA4320E0327D71FD);
 
     public ref int AggregationMinAvailableParticles
     {
@@ -507,7 +507,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_AggregationMinAvailableParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _AggregateRadiusOffset = new(0xDA4320E0352430AC);
+    internal static readonly LazySchema _AggregateRadiusOffset = new(0xDA4320E0352430AC);
 
     public ref float AggregateRadius
     {
@@ -516,7 +516,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<float>(_AggregateRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldBatchOffset = new(0xDA4320E0D8D847F6);
+    internal static readonly LazySchema _ShouldBatchOffset = new(0xDA4320E0D8D847F6);
 
     public ref bool ShouldBatch
     {
@@ -525,7 +525,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ShouldBatchOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldHitboxesFallbackToRenderBoundsOffset = new(0xDA4320E08B4E62F2);
+    internal static readonly LazySchema _ShouldHitboxesFallbackToRenderBoundsOffset = new(0xDA4320E08B4E62F2);
 
     public ref bool ShouldHitboxesFallbackToRenderBounds
     {
@@ -534,7 +534,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ShouldHitboxesFallbackToRenderBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldHitboxesFallbackToSnapshotOffset = new(0xDA4320E02D6E6B93);
+    internal static readonly LazySchema _ShouldHitboxesFallbackToSnapshotOffset = new(0xDA4320E02D6E6B93);
 
     public ref bool ShouldHitboxesFallbackToSnapshot
     {
@@ -543,7 +543,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ShouldHitboxesFallbackToSnapshotOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldHitboxesFallbackToCollisionHullsOffset = new(0xDA4320E05E66E94F);
+    internal static readonly LazySchema _ShouldHitboxesFallbackToCollisionHullsOffset = new(0xDA4320E05E66E94F);
 
     public ref bool ShouldHitboxesFallbackToCollisionHulls
     {
@@ -552,7 +552,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ShouldHitboxesFallbackToCollisionHullsOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewModelEffectOffset = new(0xDA4320E06B068FD0);
+    internal static readonly LazySchema _ViewModelEffectOffset = new(0xDA4320E06B068FD0);
 
     public ref InheritableBoolType_t ViewModelEffect
     {
@@ -561,7 +561,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<InheritableBoolType_t>(_ViewModelEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _ScreenSpaceEffectOffset = new(0xDA4320E0175D9268);
+    internal static readonly LazySchema _ScreenSpaceEffectOffset = new(0xDA4320E0175D9268);
 
     public ref bool ScreenSpaceEffect
     {
@@ -570,7 +570,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ScreenSpaceEffectOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetLayerIDOffset = new(0xDA4320E0FD7195C9);
+    internal static readonly LazySchema _TargetLayerIDOffset = new(0xDA4320E0FD7195C9);
 
     public string TargetLayerID
     {
@@ -583,7 +583,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             Schema.SetString(_Handle, _TargetLayerIDOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SkipRenderControlPointOffset = new(0xDA4320E091966FFF);
+    internal static readonly LazySchema _SkipRenderControlPointOffset = new(0xDA4320E091966FFF);
 
     public ref int SkipRenderControlPoint
     {
@@ -592,7 +592,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_SkipRenderControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowRenderControlPointOffset = new(0xDA4320E03455C797);
+    internal static readonly LazySchema _AllowRenderControlPointOffset = new(0xDA4320E03455C797);
 
     public ref int AllowRenderControlPoint
     {
@@ -601,7 +601,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<int>(_AllowRenderControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ShouldSortOffset = new(0xDA4320E0DCA74CFA);
+    internal static readonly LazySchema _ShouldSortOffset = new(0xDA4320E0DCA74CFA);
 
     public ref bool ShouldSort
     {
@@ -610,7 +610,7 @@ internal partial class CParticleSystemDefinitionImpl : IParticleSystemDefinition
             return ref _Handle.AsRef<bool>(_ShouldSortOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointConfigurationsOffset = new(0xDA4320E09B7B10E3);
+    internal static readonly LazySchema _ControlPointConfigurationsOffset = new(0xDA4320E09B7B10E3);
 
     public ref CUtlVector<ParticleControlPointConfiguration_t> ControlPointConfigurations
     {

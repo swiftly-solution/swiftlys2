@@ -17,7 +17,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
 {
     public CDirectionalBlendInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DampedValueOffset = new(0x5968C1DE0EAD75CB);
+    internal static readonly LazySchema _DampedValueOffset = new(0x5968C1DE0EAD75CB);
 
     public ref float DampedValue
     {
@@ -26,7 +26,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return ref _Handle.AsRef<float>(_DampedValueOffset.Value);
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x5968C1DE0C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x5968C1DE0C77829F);
 
     public ref float Cycle
     {
@@ -35,7 +35,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return ref _Handle.AsRef<float>(_CycleOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevCycleOffset = new(0x5968C1DEAA0F5CF4);
+    internal static readonly LazySchema _PrevCycleOffset = new(0x5968C1DEAA0F5CF4);
 
     public ref float PrevCycle
     {
@@ -44,7 +44,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return ref _Handle.AsRef<float>(_PrevCycleOffset.Value);
         }
     }
-    private static readonly LazySchema _PlaybackRateOffset = new(0x5968C1DEC396F9D8);
+    internal static readonly LazySchema _PlaybackRateOffset = new(0x5968C1DEC396F9D8);
     private SchemaUntypedField? _PlaybackRateInstance;
 
     public SchemaUntypedField PlaybackRate
@@ -56,7 +56,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return instance;
         }
     }
-    private static readonly LazySchema _CycleZeroTimeOffset = new(0x5968C1DE40321698);
+    internal static readonly LazySchema _CycleZeroTimeOffset = new(0x5968C1DE40321698);
     private SchemaUntypedField? _CycleZeroTimeInstance;
 
     public SchemaUntypedField CycleZeroTime
@@ -68,7 +68,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCycleValueOffset = new(0x5968C1DE9897AC3F);
+    internal static readonly LazySchema _ResetCycleValueOffset = new(0x5968C1DE9897AC3F);
     private SchemaUntypedField? _ResetCycleValueInstance;
 
     public SchemaUntypedField ResetCycleValue
@@ -80,7 +80,7 @@ internal partial class CDirectionalBlendInstanceDataImpl : SchemaClass, CDirecti
             return instance;
         }
     }
-    private static readonly LazySchema _ResetCountOffset = new(0x5968C1DE89B18BCF);
+    internal static readonly LazySchema _ResetCountOffset = new(0x5968C1DE89B18BCF);
     private SchemaUntypedField? _ResetCountInstance;
 
     public SchemaUntypedField ResetCount

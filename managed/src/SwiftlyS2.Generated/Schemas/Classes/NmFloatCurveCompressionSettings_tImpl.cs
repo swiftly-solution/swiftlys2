@@ -17,7 +17,7 @@ internal partial class NmFloatCurveCompressionSettings_tImpl : SchemaClass, NmFl
 {
     public NmFloatCurveCompressionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RangeOffset = new(0x5BD5686F3D639CF2);
+    internal static readonly LazySchema _RangeOffset = new(0x5BD5686F3D639CF2);
     private NmCompressionSettings_t__QuantizationRange_tImpl? _RangeInstance;
 
     public NmCompressionSettings_t__QuantizationRange_t Range
@@ -29,7 +29,7 @@ internal partial class NmFloatCurveCompressionSettings_tImpl : SchemaClass, NmFl
             return instance;
         }
     }
-    private static readonly LazySchema _IsStaticOffset = new(0x5BD5686F57ECC7EB);
+    internal static readonly LazySchema _IsStaticOffset = new(0x5BD5686F57ECC7EB);
 
     public ref bool IsStatic
     {

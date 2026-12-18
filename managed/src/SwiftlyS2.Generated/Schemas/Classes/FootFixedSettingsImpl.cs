@@ -17,7 +17,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
 {
     public FootFixedSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TraceSettingsOffset = new(0x3401F9D0115F2D3B);
+    internal static readonly LazySchema _TraceSettingsOffset = new(0x3401F9D0115F2D3B);
     private TraceSettings_tImpl? _TraceSettingsInstance;
 
     public TraceSettings_t TraceSettings
@@ -29,7 +29,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return instance;
         }
     }
-    private static readonly LazySchema _FootBaseBindPosePositionMSOffset = new(0x3401F9D0C391A025);
+    internal static readonly LazySchema _FootBaseBindPosePositionMSOffset = new(0x3401F9D0C391A025);
 
     public ref Vector FootBaseBindPosePositionMS
     {
@@ -38,7 +38,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<Vector>(_FootBaseBindPosePositionMSOffset.Value);
         }
     }
-    private static readonly LazySchema _FootBaseLengthOffset = new(0x3401F9D08593ED7E);
+    internal static readonly LazySchema _FootBaseLengthOffset = new(0x3401F9D08593ED7E);
 
     public ref float FootBaseLength
     {
@@ -47,7 +47,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<float>(_FootBaseLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationLeftOffset = new(0x3401F9D0FA1CDF44);
+    internal static readonly LazySchema _MaxRotationLeftOffset = new(0x3401F9D0FA1CDF44);
 
     public ref float MaxRotationLeft
     {
@@ -56,7 +56,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<float>(_MaxRotationLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRotationRightOffset = new(0x3401F9D08C95FA31);
+    internal static readonly LazySchema _MaxRotationRightOffset = new(0x3401F9D08C95FA31);
 
     public ref float MaxRotationRight
     {
@@ -65,7 +65,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<float>(_MaxRotationRightOffset.Value);
         }
     }
-    private static readonly LazySchema _FootstepLandedTagIndexOffset = new(0x3401F9D04954321B);
+    internal static readonly LazySchema _FootstepLandedTagIndexOffset = new(0x3401F9D04954321B);
 
     public ref int FootstepLandedTagIndex
     {
@@ -74,7 +74,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<int>(_FootstepLandedTagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableTracingOffset = new(0x3401F9D03C16FC54);
+    internal static readonly LazySchema _EnableTracingOffset = new(0x3401F9D03C16FC54);
 
     public ref bool EnableTracing
     {
@@ -83,7 +83,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<bool>(_EnableTracingOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceAngleBlendOffset = new(0x3401F9D0029B769E);
+    internal static readonly LazySchema _TraceAngleBlendOffset = new(0x3401F9D0029B769E);
 
     public ref float TraceAngleBlend
     {
@@ -92,7 +92,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<float>(_TraceAngleBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableTagIndexOffset = new(0x3401F9D0C56AE9EB);
+    internal static readonly LazySchema _DisableTagIndexOffset = new(0x3401F9D0C56AE9EB);
 
     public ref int DisableTagIndex
     {
@@ -101,7 +101,7 @@ internal partial class FootFixedSettingsImpl : SchemaClass, FootFixedSettings
             return ref _Handle.AsRef<int>(_DisableTagIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FootIndexOffset = new(0x3401F9D067D56BAB);
+    internal static readonly LazySchema _FootIndexOffset = new(0x3401F9D067D56BAB);
 
     public ref int FootIndex
     {

@@ -17,7 +17,7 @@ internal partial class CnmGraphDocSpeedScaleNodeImpl : CNmGraphDocFlowNodeImpl, 
 {
     public CnmGraphDocSpeedScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MultiplierOffset = new(0x2B9B7912A8E53394);
+    internal static readonly LazySchema _MultiplierOffset = new(0x2B9B7912A8E53394);
 
     public ref float Multiplier
     {

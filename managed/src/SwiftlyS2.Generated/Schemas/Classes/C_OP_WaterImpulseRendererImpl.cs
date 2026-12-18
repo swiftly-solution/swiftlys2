@@ -17,7 +17,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
 {
     public C_OP_WaterImpulseRendererImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PosOffset = new(0x7CC87C0C3B18EB69);
+    internal static readonly LazySchema _PosOffset = new(0x7CC87C0C3B18EB69);
     private CPerParticleVecInputImpl? _PosInstance;
 
     public CPerParticleVecInput Pos
@@ -29,7 +29,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x7CC87C0C5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x7CC87C0C5ACFC08D);
     private CPerParticleFloatInputImpl? _RadiusInstance;
 
     public CPerParticleFloatInput Radius
@@ -41,7 +41,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x7CC87C0CED0A1D8B);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x7CC87C0CED0A1D8B);
     private CPerParticleFloatInputImpl? _MagnitudeInstance;
 
     public CPerParticleFloatInput Magnitude
@@ -53,7 +53,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _ShapeOffset = new(0x7CC87C0C5DCE07D8);
+    internal static readonly LazySchema _ShapeOffset = new(0x7CC87C0C5DCE07D8);
     private CPerParticleFloatInputImpl? _ShapeInstance;
 
     public CPerParticleFloatInput Shape
@@ -65,7 +65,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _WindSpeedOffset = new(0x7CC87C0CADDA5C24);
+    internal static readonly LazySchema _WindSpeedOffset = new(0x7CC87C0CADDA5C24);
     private CPerParticleFloatInputImpl? _WindSpeedInstance;
 
     public CPerParticleFloatInput WindSpeed
@@ -77,7 +77,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _WobbleOffset = new(0x7CC87C0CF8575B0A);
+    internal static readonly LazySchema _WobbleOffset = new(0x7CC87C0CF8575B0A);
     private CPerParticleFloatInputImpl? _WobbleInstance;
 
     public CPerParticleFloatInput Wobble
@@ -89,7 +89,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return instance;
         }
     }
-    private static readonly LazySchema _IsRadialWindOffset = new(0x7CC87C0C64147034);
+    internal static readonly LazySchema _IsRadialWindOffset = new(0x7CC87C0C64147034);
 
     public ref bool IsRadialWind
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_WaterImpulseRendererImpl : CParticleFunctionRenderer
             return ref _Handle.AsRef<bool>(_IsRadialWindOffset.Value);
         }
     }
-    private static readonly LazySchema _EventTypeOffset = new(0x7CC87C0CE1F9AA93);
+    internal static readonly LazySchema _EventTypeOffset = new(0x7CC87C0CE1F9AA93);
 
     public ref EventTypeSelection_t EventType
     {

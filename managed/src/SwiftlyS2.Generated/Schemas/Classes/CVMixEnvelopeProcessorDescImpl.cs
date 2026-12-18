@@ -17,7 +17,7 @@ internal partial class CVMixEnvelopeProcessorDescImpl : CVMixBaseProcessorDescIm
 {
     public CVMixEnvelopeProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x10287F727917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x10287F727917BC0);
     private VMixEnvelopeDesc_tImpl? _DescInstance;
 
     public VMixEnvelopeDesc_t Desc
@@ -29,7 +29,7 @@ internal partial class CVMixEnvelopeProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _OutParamLevelOffset = new(0x10287F74EE63A32);
+    internal static readonly LazySchema _OutParamLevelOffset = new(0x10287F74EE63A32);
     private CVMixParameterFloatImpl? _OutParamLevelInstance;
 
     public CVMixParameterFloat OutParamLevel
@@ -41,7 +41,7 @@ internal partial class CVMixEnvelopeProcessorDescImpl : CVMixBaseProcessorDescIm
             return instance;
         }
     }
-    private static readonly LazySchema _OutParamdBLevelOffset = new(0x10287F7B5E8DB6C);
+    internal static readonly LazySchema _OutParamdBLevelOffset = new(0x10287F7B5E8DB6C);
     private CVMixParameterFloatImpl? _OutParamdBLevelInstance;
 
     public CVMixParameterFloat OutParamdBLevel

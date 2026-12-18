@@ -17,7 +17,7 @@ internal partial class SequenceWeightedList_tImpl : SchemaClass, SequenceWeighte
 {
     public SequenceWeightedList_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceOffset = new(0x9BB15AFE3775D33C);
+    internal static readonly LazySchema _SequenceOffset = new(0x9BB15AFE3775D33C);
 
     public ref int Sequence
     {
@@ -26,7 +26,7 @@ internal partial class SequenceWeightedList_tImpl : SchemaClass, SequenceWeighte
             return ref _Handle.AsRef<int>(_SequenceOffset.Value);
         }
     }
-    private static readonly LazySchema _RelativeWeightOffset = new(0x9BB15AFE1BC599BB);
+    internal static readonly LazySchema _RelativeWeightOffset = new(0x9BB15AFE1BC599BB);
 
     public ref float RelativeWeight
     {

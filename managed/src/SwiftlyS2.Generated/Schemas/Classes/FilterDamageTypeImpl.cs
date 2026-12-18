@@ -17,7 +17,7 @@ internal partial class FilterDamageTypeImpl : CBaseFilterImpl, FilterDamageType
 {
     public FilterDamageTypeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DamageTypeOffset = new(0xEBD649E6AF4EB7BD);
+    internal static readonly LazySchema _DamageTypeOffset = new(0xEBD649E6AF4EB7BD);
 
     public ref int DamageType
     {

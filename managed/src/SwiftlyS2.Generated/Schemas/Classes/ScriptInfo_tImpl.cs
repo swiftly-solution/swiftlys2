@@ -17,7 +17,7 @@ internal partial class ScriptInfo_tImpl : SchemaClass, ScriptInfo_t
 {
     public ScriptInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CodeOffset = new(0xDB402399B70C9D94);
+    internal static readonly LazySchema _CodeOffset = new(0xDB402399B70C9D94);
 
     public string Code
     {
@@ -30,7 +30,7 @@ internal partial class ScriptInfo_tImpl : SchemaClass, ScriptInfo_t
             Schema.SetCUtlString(_Handle, _CodeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamsModifiedOffset = new(0xDB402399E9EAFC30);
+    internal static readonly LazySchema _ParamsModifiedOffset = new(0xDB402399E9EAFC30);
 
     public ref CUtlVector<CAnimParamHandle> ParamsModified
     {
@@ -39,7 +39,7 @@ internal partial class ScriptInfo_tImpl : SchemaClass, ScriptInfo_t
             return ref _Handle.AsRef<CUtlVector<CAnimParamHandle>>(_ParamsModifiedOffset.Value);
         }
     }
-    private static readonly LazySchema _ProxyReadParamsOffset = new(0xDB40239944FCCB9D);
+    internal static readonly LazySchema _ProxyReadParamsOffset = new(0xDB40239944FCCB9D);
 
     public ref CUtlVector<int> ProxyReadParams
     {
@@ -48,7 +48,7 @@ internal partial class ScriptInfo_tImpl : SchemaClass, ScriptInfo_t
             return ref _Handle.AsRef<CUtlVector<int>>(_ProxyReadParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProxyWriteParamsOffset = new(0xDB4023993EAFD134);
+    internal static readonly LazySchema _ProxyWriteParamsOffset = new(0xDB4023993EAFD134);
 
     public ref CUtlVector<int> ProxyWriteParams
     {
@@ -57,7 +57,7 @@ internal partial class ScriptInfo_tImpl : SchemaClass, ScriptInfo_t
             return ref _Handle.AsRef<CUtlVector<int>>(_ProxyWriteParamsOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptTypeOffset = new(0xDB40239949576EFB);
+    internal static readonly LazySchema _ScriptTypeOffset = new(0xDB40239949576EFB);
 
     public ref AnimScriptType ScriptType
     {

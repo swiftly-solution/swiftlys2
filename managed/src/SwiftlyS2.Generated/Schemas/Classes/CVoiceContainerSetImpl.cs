@@ -17,7 +17,7 @@ internal partial class CVoiceContainerSetImpl : CVoiceContainerBaseImpl, CVoiceC
 {
     public CVoiceContainerSetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundsToPlayOffset = new(0xA07D279DCB5F70E);
+    internal static readonly LazySchema _SoundsToPlayOffset = new(0xA07D279DCB5F70E);
 
     public ref CUtlVector<CVoiceContainerSetElement> SoundsToPlay
     {

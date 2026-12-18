@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
 {
     public C_OP_SetControlPointsToParticleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x119EA308E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x119EA308E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstControlPointOffset = new(0x119EA30872117650);
+    internal static readonly LazySchema _FirstControlPointOffset = new(0x119EA30872117650);
 
     public ref int FirstControlPoint
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_FirstControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _NumControlPointsOffset = new(0x119EA308551EBC4F);
+    internal static readonly LazySchema _NumControlPointsOffset = new(0x119EA308551EBC4F);
 
     public ref int NumControlPoints
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_NumControlPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _FirstSourcePointOffset = new(0x119EA3089D7DC18E);
+    internal static readonly LazySchema _FirstSourcePointOffset = new(0x119EA3089D7DC18E);
 
     public ref int FirstSourcePoint
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<int>(_FirstSourcePointOffset.Value);
         }
     }
-    private static readonly LazySchema _ReverseOffset = new(0x119EA308EA4E22E5);
+    internal static readonly LazySchema _ReverseOffset = new(0x119EA308EA4E22E5);
 
     public ref bool Reverse
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<bool>(_ReverseOffset.Value);
         }
     }
-    private static readonly LazySchema _SetOrientationOffset = new(0x119EA308E1390E37);
+    internal static readonly LazySchema _SetOrientationOffset = new(0x119EA308E1390E37);
 
     public ref bool SetOrientation
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<bool>(_SetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientationModeOffset = new(0x119EA308272947BA);
+    internal static readonly LazySchema _OrientationModeOffset = new(0x119EA308272947BA);
 
     public ref ParticleOrientationSetMode_t OrientationMode
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_SetControlPointsToParticleImpl : CParticleFunctionOp
             return ref _Handle.AsRef<ParticleOrientationSetMode_t>(_OrientationModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SetParentOffset = new(0x119EA3082D8246B7);
+    internal static readonly LazySchema _SetParentOffset = new(0x119EA3082D8246B7);
 
     public ref ParticleParentSetMode_t SetParent
     {

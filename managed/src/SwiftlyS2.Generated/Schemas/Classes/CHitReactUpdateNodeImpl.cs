@@ -17,7 +17,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
 {
     public CHitReactUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OpFixedSettingsOffset = new(0x64E4D4A7E533AB09);
+    internal static readonly LazySchema _OpFixedSettingsOffset = new(0x64E4D4A7E533AB09);
     private HitReactFixedSettings_tImpl? _OpFixedSettingsInstance;
 
     public HitReactFixedSettings_t OpFixedSettings
@@ -29,7 +29,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _TriggerParamOffset = new(0x64E4D4A7AA3B4860);
+    internal static readonly LazySchema _TriggerParamOffset = new(0x64E4D4A7AA3B4860);
     private CAnimParamHandleImpl? _TriggerParamInstance;
 
     public CAnimParamHandle TriggerParam
@@ -41,7 +41,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _HitBoneParamOffset = new(0x64E4D4A70CD5764D);
+    internal static readonly LazySchema _HitBoneParamOffset = new(0x64E4D4A70CD5764D);
     private CAnimParamHandleImpl? _HitBoneParamInstance;
 
     public CAnimParamHandle HitBoneParam
@@ -53,7 +53,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _HitOffsetParamOffset = new(0x64E4D4A7F1CA4A4A);
+    internal static readonly LazySchema _HitOffsetParamOffset = new(0x64E4D4A7F1CA4A4A);
     private CAnimParamHandleImpl? _HitOffsetParamInstance;
 
     public CAnimParamHandle HitOffsetParam
@@ -65,7 +65,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _HitDirectionParamOffset = new(0x64E4D4A76F980EDC);
+    internal static readonly LazySchema _HitDirectionParamOffset = new(0x64E4D4A76F980EDC);
     private CAnimParamHandleImpl? _HitDirectionParamInstance;
 
     public CAnimParamHandle HitDirectionParam
@@ -77,7 +77,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _HitStrengthParamOffset = new(0x64E4D4A7BD447408);
+    internal static readonly LazySchema _HitStrengthParamOffset = new(0x64E4D4A7BD447408);
     private CAnimParamHandleImpl? _HitStrengthParamInstance;
 
     public CAnimParamHandle HitStrengthParam
@@ -89,7 +89,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return instance;
         }
     }
-    private static readonly LazySchema _MinDelayBetweenHitsOffset = new(0x64E4D4A762EED38E);
+    internal static readonly LazySchema _MinDelayBetweenHitsOffset = new(0x64E4D4A762EED38E);
 
     public ref float MinDelayBetweenHits
     {
@@ -98,7 +98,7 @@ internal partial class CHitReactUpdateNodeImpl : CUnaryUpdateNodeImpl, CHitReact
             return ref _Handle.AsRef<float>(_MinDelayBetweenHitsOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChildOffset = new(0x64E4D4A765CC88B6);
+    internal static readonly LazySchema _ResetChildOffset = new(0x64E4D4A765CC88B6);
 
     public ref bool ResetChild
     {

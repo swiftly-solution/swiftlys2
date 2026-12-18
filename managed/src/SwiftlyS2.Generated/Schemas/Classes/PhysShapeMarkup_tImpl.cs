@@ -17,7 +17,7 @@ internal partial class PhysShapeMarkup_tImpl : SchemaClass, PhysShapeMarkup_t
 {
     public PhysShapeMarkup_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BodyInAggregateOffset = new(0x87CE340954AFE651);
+    internal static readonly LazySchema _BodyInAggregateOffset = new(0x87CE340954AFE651);
 
     public ref int BodyInAggregate
     {
@@ -26,7 +26,7 @@ internal partial class PhysShapeMarkup_tImpl : SchemaClass, PhysShapeMarkup_t
             return ref _Handle.AsRef<int>(_BodyInAggregateOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeInBodyOffset = new(0x87CE3409C45F6FDD);
+    internal static readonly LazySchema _ShapeInBodyOffset = new(0x87CE3409C45F6FDD);
 
     public ref int ShapeInBody
     {
@@ -35,7 +35,7 @@ internal partial class PhysShapeMarkup_tImpl : SchemaClass, PhysShapeMarkup_t
             return ref _Handle.AsRef<int>(_ShapeInBodyOffset.Value);
         }
     }
-    private static readonly LazySchema _HitGroupOffset = new(0x87CE3409A13CBDEA);
+    internal static readonly LazySchema _HitGroupOffset = new(0x87CE3409A13CBDEA);
 
     public ref CGlobalSymbol HitGroup
     {

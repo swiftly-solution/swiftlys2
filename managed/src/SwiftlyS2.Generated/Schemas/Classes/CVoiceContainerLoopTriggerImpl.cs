@@ -17,7 +17,7 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
 {
     public CVoiceContainerLoopTriggerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RetriggerTimeMinOffset = new(0x1A1BEAFE6138381);
+    internal static readonly LazySchema _RetriggerTimeMinOffset = new(0x1A1BEAFE6138381);
 
     public ref float RetriggerTimeMin
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
             return ref _Handle.AsRef<float>(_RetriggerTimeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RetriggerTimeMaxOffset = new(0x1A1BEAFD828882F);
+    internal static readonly LazySchema _RetriggerTimeMaxOffset = new(0x1A1BEAFD828882F);
 
     public ref float RetriggerTimeMax
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
             return ref _Handle.AsRef<float>(_RetriggerTimeMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeTimeOffset = new(0x1A1BEAF00BEDB08);
+    internal static readonly LazySchema _FadeTimeOffset = new(0x1A1BEAF00BEDB08);
 
     public ref float FadeTime
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
             return ref _Handle.AsRef<float>(_FadeTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CrossFadeOffset = new(0x1A1BEAF64BEC665);
+    internal static readonly LazySchema _CrossFadeOffset = new(0x1A1BEAF64BEC665);
 
     public ref bool CrossFade
     {
@@ -53,7 +53,7 @@ internal partial class CVoiceContainerLoopTriggerImpl : CVoiceContainerBaseImpl,
             return ref _Handle.AsRef<bool>(_CrossFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOffset = new(0x1A1BEAF4E1C4FB4);
+    internal static readonly LazySchema _SoundOffset = new(0x1A1BEAF4E1C4FB4);
     private CSoundContainerReferenceImpl? _SoundInstance;
 
     public CSoundContainerReference Sound

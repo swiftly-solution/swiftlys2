@@ -17,7 +17,7 @@ internal partial class NmSyncTrackTime_tImpl : SchemaClass, NmSyncTrackTime_t
 {
     public NmSyncTrackTime_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EventIdxOffset = new(0x12BF3F3C2A6FC8DA);
+    internal static readonly LazySchema _EventIdxOffset = new(0x12BF3F3C2A6FC8DA);
 
     public ref int EventIdx
     {
@@ -26,7 +26,7 @@ internal partial class NmSyncTrackTime_tImpl : SchemaClass, NmSyncTrackTime_t
             return ref _Handle.AsRef<int>(_EventIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _PercentageThroughOffset = new(0x12BF3F3C77B731AA);
+    internal static readonly LazySchema _PercentageThroughOffset = new(0x12BF3F3C77B731AA);
     private NmPercent_tImpl? _PercentageThroughInstance;
 
     public NmPercent_t PercentageThrough

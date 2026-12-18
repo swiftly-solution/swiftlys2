@@ -17,7 +17,7 @@ internal partial class CDampedValueComponentUpdaterImpl : CAnimComponentUpdaterI
 {
     public CDampedValueComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ItemsOffset = new(0x9FFDDC9E7A87EDAF);
+    internal static readonly LazySchema _ItemsOffset = new(0x9FFDDC9E7A87EDAF);
 
     public ref CUtlVector<CDampedValueUpdateItem> Items
     {

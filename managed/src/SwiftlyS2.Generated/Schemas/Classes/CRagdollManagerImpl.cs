@@ -17,7 +17,7 @@ internal partial class CRagdollManagerImpl : CBaseEntityImpl, CRagdollManager
 {
     public CRagdollManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentMaxRagdollCountOffset = new(0x3C67654C8544F4A7);
+    internal static readonly LazySchema _CurrentMaxRagdollCountOffset = new(0x3C67654C8544F4A7);
 
     public ref byte CurrentMaxRagdollCount
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollManagerImpl : CBaseEntityImpl, CRagdollManager
             return ref _Handle.AsRef<byte>(_CurrentMaxRagdollCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRagdollCountOffset = new(0x3C67654CC3A8C254);
+    internal static readonly LazySchema _MaxRagdollCountOffset = new(0x3C67654CC3A8C254);
 
     public ref int MaxRagdollCount
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollManagerImpl : CBaseEntityImpl, CRagdollManager
             return ref _Handle.AsRef<int>(_MaxRagdollCountOffset.Value);
         }
     }
-    private static readonly LazySchema _SaveImportantOffset = new(0x3C67654CB7710746);
+    internal static readonly LazySchema _SaveImportantOffset = new(0x3C67654CB7710746);
 
     public ref bool SaveImportant
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollManagerImpl : CBaseEntityImpl, CRagdollManager
             return ref _Handle.AsRef<bool>(_SaveImportantOffset.Value);
         }
     }
-    private static readonly LazySchema _CanTakeDamageOffset = new(0x3C67654C64446233);
+    internal static readonly LazySchema _CanTakeDamageOffset = new(0x3C67654C64446233);
 
     public ref bool CanTakeDamage
     {

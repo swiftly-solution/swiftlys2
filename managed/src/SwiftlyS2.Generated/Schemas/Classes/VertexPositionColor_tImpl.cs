@@ -17,7 +17,7 @@ internal partial class VertexPositionColor_tImpl : SchemaClass, VertexPositionCo
 {
     public VertexPositionColor_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x9E531188BD6A6C9E);
+    internal static readonly LazySchema _PositionOffset = new(0x9E531188BD6A6C9E);
 
     public ref Vector Position
     {

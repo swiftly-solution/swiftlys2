@@ -17,7 +17,7 @@ internal partial class CNavHullPresetVDataImpl : SchemaClass, CNavHullPresetVDat
 {
     public CNavHullPresetVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NavHullsOffset = new(0x9963D667366CCF96);
+    internal static readonly LazySchema _NavHullsOffset = new(0x9963D667366CCF96);
 
     public ref CUtlVector<CUtlString> NavHulls
     {

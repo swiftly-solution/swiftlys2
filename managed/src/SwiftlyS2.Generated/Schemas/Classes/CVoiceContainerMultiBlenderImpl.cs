@@ -17,7 +17,7 @@ internal partial class CVoiceContainerMultiBlenderImpl : CVoiceContainerBaseImpl
 {
     public CVoiceContainerMultiBlenderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SoundsToPlayOffset = new(0x98BE4B54DCB5F70E);
+    internal static readonly LazySchema _SoundsToPlayOffset = new(0x98BE4B54DCB5F70E);
     private CSoundContainerReferenceArrayImpl? _SoundsToPlayInstance;
 
     public CSoundContainerReferenceArray SoundsToPlay
@@ -29,7 +29,7 @@ internal partial class CVoiceContainerMultiBlenderImpl : CVoiceContainerBaseImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BlendFactorOffset = new(0x98BE4B54FF4DA451);
+    internal static readonly LazySchema _BlendFactorOffset = new(0x98BE4B54FF4DA451);
 
     public ref float BlendFactor
     {
@@ -38,7 +38,7 @@ internal partial class CVoiceContainerMultiBlenderImpl : CVoiceContainerBaseImpl
             return ref _Handle.AsRef<float>(_BlendFactorOffset.Value);
         }
     }
-    private static readonly LazySchema _CrossoverOffset = new(0x98BE4B54F50498C7);
+    internal static readonly LazySchema _CrossoverOffset = new(0x98BE4B54F50498C7);
 
     public ref float Crossover
     {

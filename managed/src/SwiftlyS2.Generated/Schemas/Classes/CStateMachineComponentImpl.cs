@@ -17,7 +17,7 @@ internal partial class CStateMachineComponentImpl : CAnimGraphDoc_ComponentImpl,
 {
     public CStateMachineComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x2302755363D22D49);
+    internal static readonly LazySchema _NameOffset = new(0x2302755363D22D49);
 
     public string Name
     {

@@ -17,7 +17,7 @@ internal partial class SndBeatEventKeyedSndEvts_tImpl : SndBeatEventKeys_tImpl, 
 {
     public SndBeatEventKeyedSndEvts_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrSoundEventNameOffset = new(0x84509DB42522677E);
+    internal static readonly LazySchema _StrSoundEventNameOffset = new(0x84509DB42522677E);
 
     public string StrSoundEventName
     {

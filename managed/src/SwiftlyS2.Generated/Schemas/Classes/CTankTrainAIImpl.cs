@@ -17,7 +17,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
 {
     public CTankTrainAIImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TrainOffset = new(0x25820826D58EE22F);
+    internal static readonly LazySchema _TrainOffset = new(0x25820826D58EE22F);
 
     public ref CHandle<CFuncTrackTrain> Train
     {
@@ -26,7 +26,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             return ref _Handle.AsRef<CHandle<CFuncTrackTrain>>(_TrainOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetEntityOffset = new(0x2582082625D042A9);
+    internal static readonly LazySchema _TargetEntityOffset = new(0x2582082625D042A9);
 
     public ref CHandle<CBaseEntity> TargetEntity
     {
@@ -35,7 +35,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_TargetEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundPlayingOffset = new(0x2582082658CF60D2);
+    internal static readonly LazySchema _SoundPlayingOffset = new(0x2582082658CF60D2);
 
     public ref int SoundPlaying
     {
@@ -44,7 +44,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             return ref _Handle.AsRef<int>(_SoundPlayingOffset.Value);
         }
     }
-    private static readonly LazySchema _StartSoundNameOffset = new(0x258208263F1AB605);
+    internal static readonly LazySchema _StartSoundNameOffset = new(0x258208263F1AB605);
 
     public string StartSoundName
     {
@@ -57,7 +57,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             Schema.SetString(_Handle, _StartSoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EngineSoundNameOffset = new(0x2582082627E36CD1);
+    internal static readonly LazySchema _EngineSoundNameOffset = new(0x2582082627E36CD1);
 
     public string EngineSoundName
     {
@@ -70,7 +70,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             Schema.SetString(_Handle, _EngineSoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MovementSoundNameOffset = new(0x25820826F2195774);
+    internal static readonly LazySchema _MovementSoundNameOffset = new(0x25820826F2195774);
 
     public string MovementSoundName
     {
@@ -83,7 +83,7 @@ internal partial class CTankTrainAIImpl : CPointEntityImpl, CTankTrainAI
             Schema.SetString(_Handle, _MovementSoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetEntityNameOffset = new(0x25820826F88EC878);
+    internal static readonly LazySchema _TargetEntityNameOffset = new(0x25820826F88EC878);
 
     public string TargetEntityName
     {

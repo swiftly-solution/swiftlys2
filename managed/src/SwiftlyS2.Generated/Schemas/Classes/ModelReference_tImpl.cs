@@ -17,7 +17,7 @@ internal partial class ModelReference_tImpl : SchemaClass, ModelReference_t
 {
     public ModelReference_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelOffset = new(0x72F202EC1CD79E7A);
+    internal static readonly LazySchema _ModelOffset = new(0x72F202EC1CD79E7A);
 
     public ref CStrongHandle<InfoForResourceTypeCModel> Model
     {
@@ -26,7 +26,7 @@ internal partial class ModelReference_tImpl : SchemaClass, ModelReference_t
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCModel>>(_ModelOffset.Value);
         }
     }
-    private static readonly LazySchema _RelativeProbabilityOfSpawnOffset = new(0x72F202ECDBFCAD1E);
+    internal static readonly LazySchema _RelativeProbabilityOfSpawnOffset = new(0x72F202ECDBFCAD1E);
 
     public ref float RelativeProbabilityOfSpawn
     {

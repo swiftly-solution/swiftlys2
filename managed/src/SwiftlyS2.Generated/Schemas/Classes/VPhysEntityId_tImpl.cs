@@ -17,7 +17,7 @@ internal partial class VPhysEntityId_tImpl : SchemaClass, VPhysEntityId_t
 {
     public VPhysEntityId_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x490269B0B5069B60);
+    internal static readonly LazySchema _IdOffset = new(0x490269B0B5069B60);
 
     public ref uint Id
     {

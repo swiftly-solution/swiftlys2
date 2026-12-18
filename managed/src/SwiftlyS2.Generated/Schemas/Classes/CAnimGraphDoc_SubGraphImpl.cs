@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
 {
     public CAnimGraphDoc_SubGraphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeManagerOffset = new(0x7438E68CADC397E4);
+    internal static readonly LazySchema _NodeManagerOffset = new(0x7438E68CADC397E4);
     private CAnimGraphDoc_NodeManagerImpl? _NodeManagerInstance;
 
     public CAnimGraphDoc_NodeManager NodeManager
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
             return instance;
         }
     }
-    private static readonly LazySchema _ComponentManagerOffset = new(0x7438E68C31BD899F);
+    internal static readonly LazySchema _ComponentManagerOffset = new(0x7438E68C31BD899F);
     private CAnimGraphDoc_ComponentManagerImpl? _ComponentManagerInstance;
 
     public CAnimGraphDoc_ComponentManager ComponentManager
@@ -41,7 +41,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
             return instance;
         }
     }
-    private static readonly LazySchema _LocalParametersOffset = new(0x7438E68CE46095CC);
+    internal static readonly LazySchema _LocalParametersOffset = new(0x7438E68CE46095CC);
 
     public ref CUtlVector<SchemaUntypedField> LocalParameters
     {
@@ -50,7 +50,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_LocalParametersOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalTagsOffset = new(0x7438E68CEB72C051);
+    internal static readonly LazySchema _LocalTagsOffset = new(0x7438E68CEB72C051);
 
     public ref CUtlVector<SchemaUntypedField> LocalTags
     {
@@ -59,7 +59,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_LocalTagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferencedParamGroupsOffset = new(0x7438E68CACF8F7C3);
+    internal static readonly LazySchema _ReferencedParamGroupsOffset = new(0x7438E68CACF8F7C3);
 
     public ref CUtlVector<CUtlString> ReferencedParamGroups
     {
@@ -68,7 +68,7 @@ internal partial class CAnimGraphDoc_SubGraphImpl : SchemaClass, CAnimGraphDoc_S
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_ReferencedParamGroupsOffset.Value);
         }
     }
-    private static readonly LazySchema _ReferencedTagGroupsOffset = new(0x7438E68C1B810DF2);
+    internal static readonly LazySchema _ReferencedTagGroupsOffset = new(0x7438E68C1B810DF2);
 
     public ref CUtlVector<CUtlString> ReferencedTagGroups
     {

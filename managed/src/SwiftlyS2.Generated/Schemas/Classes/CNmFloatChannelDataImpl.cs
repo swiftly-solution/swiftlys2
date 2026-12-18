@@ -17,7 +17,7 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
 {
     public CNmFloatChannelDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SkeletonOffset = new(0x15A8736EE77F030E);
+    internal static readonly LazySchema _SkeletonOffset = new(0x15A8736EE77F030E);
 
     public ref CStrongHandle<InfoForResourceTypeCNmSkeleton> Skeleton
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCNmSkeleton>>(_SkeletonOffset.Value);
         }
     }
-    private static readonly LazySchema _SetIDOffset = new(0x15A8736EA6BAFC6E);
+    internal static readonly LazySchema _SetIDOffset = new(0x15A8736EA6BAFC6E);
 
     public ref CGlobalSymbol SetID
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
             return ref _Handle.AsRef<CGlobalSymbol>(_SetIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelSettingsOffset = new(0x15A8736EC7F9ACA9);
+    internal static readonly LazySchema _ChannelSettingsOffset = new(0x15A8736EC7F9ACA9);
 
     public ref CUtlVector<CNmFloatChannelData__ChannelSettings_t> ChannelSettings
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
             return ref _Handle.AsRef<CUtlVector<CNmFloatChannelData__ChannelSettings_t>>(_ChannelSettingsOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedDataOffset = new(0x15A8736ED28B783C);
+    internal static readonly LazySchema _CompressedDataOffset = new(0x15A8736ED28B783C);
 
     public ref CUtlVector<ushort> CompressedData
     {
@@ -53,7 +53,7 @@ internal partial class CNmFloatChannelDataImpl : SchemaClass, CNmFloatChannelDat
             return ref _Handle.AsRef<CUtlVector<ushort>>(_CompressedDataOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedOffsetsOffset = new(0x15A8736EAB9F5B74);
+    internal static readonly LazySchema _CompressedOffsetsOffset = new(0x15A8736EAB9F5B74);
 
     public ref CUtlVector<uint> CompressedOffsets
     {

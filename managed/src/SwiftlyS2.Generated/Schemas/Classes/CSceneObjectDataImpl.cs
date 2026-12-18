@@ -17,7 +17,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
 {
     public CSceneObjectDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinBoundsOffset = new(0x628AC6A9114799FE);
+    internal static readonly LazySchema _MinBoundsOffset = new(0x628AC6A9114799FE);
 
     public ref Vector MinBounds
     {
@@ -26,7 +26,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<Vector>(_MinBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxBoundsOffset = new(0x628AC6A9C0B4CE60);
+    internal static readonly LazySchema _MaxBoundsOffset = new(0x628AC6A9C0B4CE60);
 
     public ref Vector MaxBounds
     {
@@ -35,7 +35,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<Vector>(_MaxBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawCallsOffset = new(0x628AC6A9CA953770);
+    internal static readonly LazySchema _DrawCallsOffset = new(0x628AC6A9CA953770);
 
     public ref CUtlLeanVector<CMaterialDrawDescriptor, int> DrawCalls
     {
@@ -44,7 +44,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<CUtlLeanVector<CMaterialDrawDescriptor, int>>(_DrawCallsOffset.Value);
         }
     }
-    private static readonly LazySchema _DrawBoundsOffset = new(0x628AC6A96CBBD6CE);
+    internal static readonly LazySchema _DrawBoundsOffset = new(0x628AC6A96CBBD6CE);
 
     public ref CUtlLeanVector<AABB_t, int> DrawBounds
     {
@@ -53,7 +53,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<CUtlLeanVector<AABB_t, int>>(_DrawBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshletsOffset = new(0x628AC6A928865C36);
+    internal static readonly LazySchema _MeshletsOffset = new(0x628AC6A928865C36);
 
     public ref CUtlLeanVector<CMeshletDescriptor, int> Meshlets
     {
@@ -62,7 +62,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<CUtlLeanVector<CMeshletDescriptor, int>>(_MeshletsOffset.Value);
         }
     }
-    private static readonly LazySchema _RtProxyDrawCallsOffset = new(0x628AC6A9A12A5FC8);
+    internal static readonly LazySchema _RtProxyDrawCallsOffset = new(0x628AC6A9A12A5FC8);
 
     public ref CUtlLeanVector<CSceneObjectData__RTProxyDrawDescriptor_t, int> RtProxyDrawCalls
     {
@@ -71,7 +71,7 @@ internal partial class CSceneObjectDataImpl : SchemaClass, CSceneObjectData
             return ref _Handle.AsRef<CUtlLeanVector<CSceneObjectData__RTProxyDrawDescriptor_t, int>>(_RtProxyDrawCallsOffset.Value);
         }
     }
-    private static readonly LazySchema _TintColorOffset = new(0x628AC6A950AFF21F);
+    internal static readonly LazySchema _TintColorOffset = new(0x628AC6A950AFF21F);
 
     public ref Vector4D TintColor
     {

@@ -17,7 +17,7 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
 {
     public FeModelSelfCollisionLayer_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x49A18705CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0x49A18705CAE8A266);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _NodesOffset = new(0x49A18705EBA045DA);
+    internal static readonly LazySchema _NodesOffset = new(0x49A18705EBA045DA);
 
     public ref CUtlVector<ushort> Nodes
     {
@@ -39,7 +39,7 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
             return ref _Handle.AsRef<CUtlVector<ushort>>(_NodesOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentReactionOffset = new(0x49A187054431941C);
+    internal static readonly LazySchema _ParentReactionOffset = new(0x49A187054431941C);
 
     public ref float ParentReaction
     {
@@ -48,7 +48,7 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
             return ref _Handle.AsRef<float>(_ParentReactionOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x49A18705CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x49A18705CE6E9C28);
 
     public ref uint Flags
     {
@@ -57,14 +57,14 @@ internal partial class FeModelSelfCollisionLayer_tImpl : SchemaClass, FeModelSel
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _EndIdxOffset = new(0x49A18705A8AEBFA9);
+    internal static readonly LazySchema _EndIdxOffset = new(0x49A18705A8AEBFA9);
     private SchemaFixedArray<uint>? _EndIdxInstance;
 
     public ISchemaFixedArray<uint> EndIdx
     {
         get
         {
-            var instance = _EndIdxInstance ??= new SchemaFixedArray<uint>(0, 0x49A18705A8AEBFA9, 4, 4, 4);
+            var instance = _EndIdxInstance ??= new SchemaFixedArray<uint>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _EndIdxOffset.Value);
             return instance;
         }

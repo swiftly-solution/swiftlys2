@@ -17,7 +17,7 @@ internal partial class CNmTwoBoneIKTaskImpl : CNmPoseTaskImpl, CNmTwoBoneIKTask
 {
     public CNmTwoBoneIKTaskImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectorBoneIdxOffset = new(0xE29DE6F8A9C233BE);
+    internal static readonly LazySchema _EffectorBoneIdxOffset = new(0xE29DE6F8A9C233BE);
 
     public ref int EffectorBoneIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmTwoBoneIKTaskImpl : CNmPoseTaskImpl, CNmTwoBoneIKTask
             return ref _Handle.AsRef<int>(_EffectorBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectorTargetBoneIdxOffset = new(0xE29DE6F83A19E0D9);
+    internal static readonly LazySchema _EffectorTargetBoneIdxOffset = new(0xE29DE6F83A19E0D9);
 
     public ref int EffectorTargetBoneIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmTwoBoneIKTaskImpl : CNmPoseTaskImpl, CNmTwoBoneIKTask
             return ref _Handle.AsRef<int>(_EffectorTargetBoneIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetTransformOffset = new(0xE29DE6F8B1497974);
+    internal static readonly LazySchema _TargetTransformOffset = new(0xE29DE6F8B1497974);
 
     public ref CTransform TargetTransform
     {

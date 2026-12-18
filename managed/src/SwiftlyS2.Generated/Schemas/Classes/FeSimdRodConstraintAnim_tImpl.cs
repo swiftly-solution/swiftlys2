@@ -17,7 +17,7 @@ internal partial class FeSimdRodConstraintAnim_tImpl : SchemaClass, FeSimdRodCon
 {
     public FeSimdRodConstraintAnim_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x22AFF313CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x22AFF313CD6694B9);
     private SchemaUntypedField? _NodeInstance;
 
     public SchemaUntypedField Node
@@ -29,7 +29,7 @@ internal partial class FeSimdRodConstraintAnim_tImpl : SchemaClass, FeSimdRodCon
             return instance;
         }
     }
-    private static readonly LazySchema _F4Weight0Offset = new(0x22AFF3131FFC3579);
+    internal static readonly LazySchema _F4Weight0Offset = new(0x22AFF3131FFC3579);
 
     public ref fltx4 F4Weight0
     {
@@ -38,7 +38,7 @@ internal partial class FeSimdRodConstraintAnim_tImpl : SchemaClass, FeSimdRodCon
             return ref _Handle.AsRef<fltx4>(_F4Weight0Offset.Value);
         }
     }
-    private static readonly LazySchema _F4RelaxationFactorOffset = new(0x22AFF313DF311F87);
+    internal static readonly LazySchema _F4RelaxationFactorOffset = new(0x22AFF313DF311F87);
 
     public ref fltx4 F4RelaxationFactor
     {

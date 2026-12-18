@@ -17,7 +17,7 @@ internal partial class CStopAtGoalUpdateNodeImpl : CUnaryUpdateNodeImpl, CStopAt
 {
     public CStopAtGoalUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OuterRadiusOffset = new(0x4889F8297B66A818);
+    internal static readonly LazySchema _OuterRadiusOffset = new(0x4889F8297B66A818);
 
     public ref float OuterRadius
     {
@@ -26,7 +26,7 @@ internal partial class CStopAtGoalUpdateNodeImpl : CUnaryUpdateNodeImpl, CStopAt
             return ref _Handle.AsRef<float>(_OuterRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _InnerRadiusOffset = new(0x4889F82932121407);
+    internal static readonly LazySchema _InnerRadiusOffset = new(0x4889F82932121407);
 
     public ref float InnerRadius
     {
@@ -35,7 +35,7 @@ internal partial class CStopAtGoalUpdateNodeImpl : CUnaryUpdateNodeImpl, CStopAt
             return ref _Handle.AsRef<float>(_InnerRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxScaleOffset = new(0x4889F829FF4EC8E7);
+    internal static readonly LazySchema _MaxScaleOffset = new(0x4889F829FF4EC8E7);
 
     public ref float MaxScale
     {
@@ -44,7 +44,7 @@ internal partial class CStopAtGoalUpdateNodeImpl : CUnaryUpdateNodeImpl, CStopAt
             return ref _Handle.AsRef<float>(_MaxScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _MinScaleOffset = new(0x4889F829D125D67D);
+    internal static readonly LazySchema _MinScaleOffset = new(0x4889F829D125D67D);
 
     public ref float MinScale
     {
@@ -53,7 +53,7 @@ internal partial class CStopAtGoalUpdateNodeImpl : CUnaryUpdateNodeImpl, CStopAt
             return ref _Handle.AsRef<float>(_MinScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x4889F82915440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x4889F82915440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

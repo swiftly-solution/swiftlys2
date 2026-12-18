@@ -17,7 +17,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
 {
     public AnimationSnapshotBase_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RealTimeOffset = new(0x608F9331168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x608F9331168EC02);
 
     public ref float RealTime
     {
@@ -26,7 +26,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<float>(_RealTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RootToWorldOffset = new(0x608F9331F80AFC0);
+    internal static readonly LazySchema _RootToWorldOffset = new(0x608F9331F80AFC0);
 
     public ref matrix3x4_t RootToWorld
     {
@@ -35,7 +35,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<matrix3x4_t>(_RootToWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _BonesInWorldSpaceOffset = new(0x608F933BDD22AA1);
+    internal static readonly LazySchema _BonesInWorldSpaceOffset = new(0x608F933BDD22AA1);
 
     public ref bool BonesInWorldSpace
     {
@@ -44,7 +44,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<bool>(_BonesInWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneSetupMaskOffset = new(0x608F9334B3C48C8);
+    internal static readonly LazySchema _BoneSetupMaskOffset = new(0x608F9334B3C48C8);
 
     public ref CUtlVector<uint> BoneSetupMask
     {
@@ -53,7 +53,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<CUtlVector<uint>>(_BoneSetupMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneTransformsOffset = new(0x608F933ED000DE6);
+    internal static readonly LazySchema _BoneTransformsOffset = new(0x608F933ED000DE6);
 
     public ref CUtlVector<matrix3x4_t> BoneTransforms
     {
@@ -62,7 +62,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<CUtlVector<matrix3x4_t>>(_BoneTransformsOffset.Value);
         }
     }
-    private static readonly LazySchema _FlexControllersOffset = new(0x608F9337742939B);
+    internal static readonly LazySchema _FlexControllersOffset = new(0x608F9337742939B);
 
     public ref CUtlVector<float> FlexControllers
     {
@@ -71,7 +71,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<CUtlVector<float>>(_FlexControllersOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapshotTypeOffset = new(0x608F933533E5725);
+    internal static readonly LazySchema _SnapshotTypeOffset = new(0x608F933533E5725);
 
     public ref AnimationSnapshotType_t SnapshotType
     {
@@ -80,7 +80,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<AnimationSnapshotType_t>(_SnapshotTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _HasDecodeDumpOffset = new(0x608F933BECD8B97);
+    internal static readonly LazySchema _HasDecodeDumpOffset = new(0x608F933BECD8B97);
 
     public ref bool HasDecodeDump
     {
@@ -89,7 +89,7 @@ internal partial class AnimationSnapshotBase_tImpl : SchemaClass, AnimationSnaps
             return ref _Handle.AsRef<bool>(_HasDecodeDumpOffset.Value);
         }
     }
-    private static readonly LazySchema _DecodeDumpOffset = new(0x608F9332577A819);
+    internal static readonly LazySchema _DecodeDumpOffset = new(0x608F9332577A819);
     private AnimationDecodeDebugDumpElement_tImpl? _DecodeDumpInstance;
 
     public AnimationDecodeDebugDumpElement_t DecodeDump

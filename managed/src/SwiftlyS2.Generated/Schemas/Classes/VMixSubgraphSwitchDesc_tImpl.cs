@@ -17,7 +17,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
 {
     public VMixSubgraphSwitchDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x9671DF894D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x9671DF894D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0x9671DF894DF4F5CF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x9671DF894DF4F5CF);
 
     public string EffectName
     {
@@ -43,7 +43,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
             Schema.SetCUtlString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SubgraphsOffset = new(0x9671DF89ECCF80EC);
+    internal static readonly LazySchema _SubgraphsOffset = new(0x9671DF89ECCF80EC);
 
     public ref CUtlVector<CUtlString> Subgraphs
     {
@@ -52,7 +52,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SubgraphsOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationModeOffset = new(0x9671DF890C06348A);
+    internal static readonly LazySchema _InterpolationModeOffset = new(0x9671DF890C06348A);
 
     public ref VMixSubgraphSwitchInterpolationType_t InterpolationMode
     {
@@ -61,7 +61,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
             return ref _Handle.AsRef<VMixSubgraphSwitchInterpolationType_t>(_InterpolationModeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnlyTailsOnFadeOutOffset = new(0x9671DF89B74519D7);
+    internal static readonly LazySchema _OnlyTailsOnFadeOutOffset = new(0x9671DF89B74519D7);
 
     public ref bool OnlyTailsOnFadeOut
     {
@@ -70,7 +70,7 @@ internal partial class VMixSubgraphSwitchDesc_tImpl : SchemaClass, VMixSubgraphS
             return ref _Handle.AsRef<bool>(_OnlyTailsOnFadeOutOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationTimeOffset = new(0x9671DF896D3B0FB6);
+    internal static readonly LazySchema _InterpolationTimeOffset = new(0x9671DF896D3B0FB6);
 
     public ref float InterpolationTime
     {

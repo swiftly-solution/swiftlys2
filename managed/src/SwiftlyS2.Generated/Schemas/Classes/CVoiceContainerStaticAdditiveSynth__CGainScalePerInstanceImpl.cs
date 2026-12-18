@@ -17,7 +17,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance
 {
     public CVoiceContainerStaticAdditiveSynth__CGainScalePerInstanceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinVolumeOffset = new(0x9089F81B2CA4E2A3);
+    internal static readonly LazySchema _MinVolumeOffset = new(0x9089F81B2CA4E2A3);
 
     public ref float MinVolume
     {
@@ -26,7 +26,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance
             return ref _Handle.AsRef<float>(_MinVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _InstancesAtMinVolumeOffset = new(0x9089F81BBA3DF3B8);
+    internal static readonly LazySchema _InstancesAtMinVolumeOffset = new(0x9089F81BBA3DF3B8);
 
     public ref int InstancesAtMinVolume
     {
@@ -35,7 +35,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance
             return ref _Handle.AsRef<int>(_InstancesAtMinVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxVolumeOffset = new(0x9089F81B25691B11);
+    internal static readonly LazySchema _MaxVolumeOffset = new(0x9089F81B25691B11);
 
     public ref float MaxVolume
     {
@@ -44,7 +44,7 @@ internal partial class CVoiceContainerStaticAdditiveSynth__CGainScalePerInstance
             return ref _Handle.AsRef<float>(_MaxVolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _InstancesAtMaxVolumeOffset = new(0x9089F81B18EB3E46);
+    internal static readonly LazySchema _InstancesAtMaxVolumeOffset = new(0x9089F81B18EB3E46);
 
     public ref int InstancesAtMaxVolume
     {

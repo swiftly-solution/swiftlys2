@@ -17,7 +17,7 @@ internal partial class PulseSelectorOutflowList_tImpl : SchemaClass, PulseSelect
 {
     public PulseSelectorOutflowList_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutflowsOffset = new(0x2A880DD28F0AFDF8);
+    internal static readonly LazySchema _OutflowsOffset = new(0x2A880DD28F0AFDF8);
 
     public ref CUtlVector<OutflowWithRequirements_t> Outflows
     {

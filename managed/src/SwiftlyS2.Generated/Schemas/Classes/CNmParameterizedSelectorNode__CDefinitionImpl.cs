@@ -17,7 +17,7 @@ internal partial class CNmParameterizedSelectorNode__CDefinitionImpl : CNmPoseNo
 {
     public CNmParameterizedSelectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionNodeIndicesOffset = new(0xE1B260B3DA97B15D);
+    internal static readonly LazySchema _OptionNodeIndicesOffset = new(0xE1B260B3DA97B15D);
     private SchemaUntypedField? _OptionNodeIndicesInstance;
 
     public SchemaUntypedField OptionNodeIndices
@@ -29,7 +29,7 @@ internal partial class CNmParameterizedSelectorNode__CDefinitionImpl : CNmPoseNo
             return instance;
         }
     }
-    private static readonly LazySchema _OptionWeightsOffset = new(0xE1B260B331D94DB5);
+    internal static readonly LazySchema _OptionWeightsOffset = new(0xE1B260B331D94DB5);
     private SchemaUntypedField? _OptionWeightsInstance;
 
     public SchemaUntypedField OptionWeights
@@ -41,7 +41,7 @@ internal partial class CNmParameterizedSelectorNode__CDefinitionImpl : CNmPoseNo
             return instance;
         }
     }
-    private static readonly LazySchema _ParameterNodeIdxOffset = new(0xE1B260B366C6F2AB);
+    internal static readonly LazySchema _ParameterNodeIdxOffset = new(0xE1B260B366C6F2AB);
 
     public ref short ParameterNodeIdx
     {
@@ -50,7 +50,7 @@ internal partial class CNmParameterizedSelectorNode__CDefinitionImpl : CNmPoseNo
             return ref _Handle.AsRef<short>(_ParameterNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xE1B260B3507C679C);
+    internal static readonly LazySchema _IgnoreInvalidOptionsOffset = new(0xE1B260B3507C679C);
 
     public ref bool IgnoreInvalidOptions
     {
@@ -59,7 +59,7 @@ internal partial class CNmParameterizedSelectorNode__CDefinitionImpl : CNmPoseNo
             return ref _Handle.AsRef<bool>(_IgnoreInvalidOptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _HasWeightsSetOffset = new(0xE1B260B3EA6127CC);
+    internal static readonly LazySchema _HasWeightsSetOffset = new(0xE1B260B3EA6127CC);
 
     public ref bool HasWeightsSet
     {

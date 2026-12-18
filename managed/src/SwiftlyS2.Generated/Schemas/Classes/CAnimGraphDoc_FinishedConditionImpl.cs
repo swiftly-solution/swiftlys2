@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FinishedConditionImpl : CAnimGraphDoc_Condi
 {
     public CAnimGraphDoc_FinishedConditionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionOffset = new(0x6627D63985C51534);
+    internal static readonly LazySchema _OptionOffset = new(0x6627D63985C51534);
 
     public ref FinishedConditionOption Option
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_FinishedConditionImpl : CAnimGraphDoc_Condi
             return ref _Handle.AsRef<FinishedConditionOption>(_OptionOffset.Value);
         }
     }
-    private static readonly LazySchema _IsFinishedOffset = new(0x6627D639F0384393);
+    internal static readonly LazySchema _IsFinishedOffset = new(0x6627D639F0384393);
 
     public ref bool IsFinished
     {

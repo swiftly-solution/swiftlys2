@@ -17,7 +17,7 @@ internal partial class EventAppShutdown_tImpl : SchemaClass, EventAppShutdown_t
 {
     public EventAppShutdown_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Dummy0Offset = new(0x815B1527A26B2B9D);
+    internal static readonly LazySchema _Dummy0Offset = new(0x815B1527A26B2B9D);
 
     public ref int Dummy0
     {

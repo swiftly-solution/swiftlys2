@@ -17,7 +17,7 @@ internal partial class C_OP_RemapGravityToVectorImpl : CParticleFunctionOperator
 {
     public C_OP_RemapGravityToVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Input1Offset = new(0x3777A3A2E17F27DA);
+    internal static readonly LazySchema _Input1Offset = new(0x3777A3A2E17F27DA);
     private CPerParticleVecInputImpl? _Input1Instance;
 
     public CPerParticleVecInput Input1
@@ -29,7 +29,7 @@ internal partial class C_OP_RemapGravityToVectorImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x3777A3A2324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x3777A3A2324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField
@@ -41,7 +41,7 @@ internal partial class C_OP_RemapGravityToVectorImpl : CParticleFunctionOperator
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x3777A3A2FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x3777A3A2FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -50,7 +50,7 @@ internal partial class C_OP_RemapGravityToVectorImpl : CParticleFunctionOperator
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizedOutputOffset = new(0x3777A3A20AA98C55);
+    internal static readonly LazySchema _NormalizedOutputOffset = new(0x3777A3A20AA98C55);
 
     public ref bool NormalizedOutput
     {

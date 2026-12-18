@@ -17,7 +17,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
 {
     public CSeqSeqDescFlagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopingOffset = new(0xAEF7A80B25449B0D);
+    internal static readonly LazySchema _LoopingOffset = new(0xAEF7A80B25449B0D);
 
     public ref bool Looping
     {
@@ -26,7 +26,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_LoopingOffset.Value);
         }
     }
-    private static readonly LazySchema _SnapOffset = new(0xAEF7A80B817324FD);
+    internal static readonly LazySchema _SnapOffset = new(0xAEF7A80B817324FD);
 
     public ref bool Snap
     {
@@ -35,7 +35,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_SnapOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoplayOffset = new(0xAEF7A80BB136D8A8);
+    internal static readonly LazySchema _AutoplayOffset = new(0xAEF7A80BB136D8A8);
 
     public ref bool Autoplay
     {
@@ -44,7 +44,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_AutoplayOffset.Value);
         }
     }
-    private static readonly LazySchema _PostOffset = new(0xAEF7A80B5698A5A7);
+    internal static readonly LazySchema _PostOffset = new(0xAEF7A80B5698A5A7);
 
     public ref bool Post
     {
@@ -53,7 +53,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_PostOffset.Value);
         }
     }
-    private static readonly LazySchema _HiddenOffset = new(0xAEF7A80B57D2DC99);
+    internal static readonly LazySchema _HiddenOffset = new(0xAEF7A80B57D2DC99);
 
     public ref bool Hidden
     {
@@ -62,7 +62,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_HiddenOffset.Value);
         }
     }
-    private static readonly LazySchema _MultiOffset = new(0xAEF7A80B04A7F792);
+    internal static readonly LazySchema _MultiOffset = new(0xAEF7A80B04A7F792);
 
     public ref bool Multi
     {
@@ -71,7 +71,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_MultiOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyDeltaOffset = new(0xAEF7A80BADC37FD8);
+    internal static readonly LazySchema _LegacyDeltaOffset = new(0xAEF7A80BADC37FD8);
 
     public ref bool LegacyDelta
     {
@@ -80,7 +80,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_LegacyDeltaOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyWorldspaceOffset = new(0xAEF7A80BE598BF5C);
+    internal static readonly LazySchema _LegacyWorldspaceOffset = new(0xAEF7A80BE598BF5C);
 
     public ref bool LegacyWorldspace
     {
@@ -89,7 +89,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_LegacyWorldspaceOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyCycleposeOffset = new(0xAEF7A80B792D85FD);
+    internal static readonly LazySchema _LegacyCycleposeOffset = new(0xAEF7A80B792D85FD);
 
     public ref bool LegacyCyclepose
     {
@@ -98,7 +98,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_LegacyCycleposeOffset.Value);
         }
     }
-    private static readonly LazySchema _LegacyRealtimeOffset = new(0xAEF7A80B8D773F07);
+    internal static readonly LazySchema _LegacyRealtimeOffset = new(0xAEF7A80B8D773F07);
 
     public ref bool LegacyRealtime
     {
@@ -107,7 +107,7 @@ internal partial class CSeqSeqDescFlagImpl : SchemaClass, CSeqSeqDescFlag
             return ref _Handle.AsRef<bool>(_LegacyRealtimeOffset.Value);
         }
     }
-    private static readonly LazySchema _ModelDocOffset = new(0xAEF7A80B815FEAE4);
+    internal static readonly LazySchema _ModelDocOffset = new(0xAEF7A80B815FEAE4);
 
     public ref bool ModelDoc
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_ColorAdjustHSLImpl : CParticleFunctionOperatorImpl, 
 {
     public C_OP_ColorAdjustHSLImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _HueAdjustOffset = new(0x34348E726B20DB80);
+    internal static readonly LazySchema _HueAdjustOffset = new(0x34348E726B20DB80);
     private CPerParticleFloatInputImpl? _HueAdjustInstance;
 
     public CPerParticleFloatInput HueAdjust
@@ -29,7 +29,7 @@ internal partial class C_OP_ColorAdjustHSLImpl : CParticleFunctionOperatorImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _SaturationAdjustOffset = new(0x34348E72D0C582F4);
+    internal static readonly LazySchema _SaturationAdjustOffset = new(0x34348E72D0C582F4);
     private CPerParticleFloatInputImpl? _SaturationAdjustInstance;
 
     public CPerParticleFloatInput SaturationAdjust
@@ -41,7 +41,7 @@ internal partial class C_OP_ColorAdjustHSLImpl : CParticleFunctionOperatorImpl, 
             return instance;
         }
     }
-    private static readonly LazySchema _LightnessAdjustOffset = new(0x34348E72DC0100D5);
+    internal static readonly LazySchema _LightnessAdjustOffset = new(0x34348E72DC0100D5);
     private CPerParticleFloatInputImpl? _LightnessAdjustInstance;
 
     public CPerParticleFloatInput LightnessAdjust

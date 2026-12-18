@@ -17,7 +17,7 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
 {
     public CVMixSubmixImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x219038064D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x219038064D8F5786);
 
     public string Name
     {
@@ -30,19 +30,19 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SendNamesOffset = new(0x2190380688C8C8ED);
+    internal static readonly LazySchema _SendNamesOffset = new(0x2190380688C8C8ED);
     private SchemaUtlStringFixedArray? _SendNamesInstance;
 
     public ISchemaUtlStringFixedArray SendNames
     {
         get
         {
-            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 0x2190380688C8C8ED, 4, 8, 8);
+            var instance = _SendNamesInstance ??= new SchemaUtlStringFixedArray(0, 4, 8, 8);
             instance.DangerousSetHandle(_Handle + _SendNamesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _SoloNameHashOffset = new(0x21903806C160A089);
+    internal static readonly LazySchema _SoloNameHashOffset = new(0x21903806C160A089);
 
     public ref uint SoloNameHash
     {
@@ -51,7 +51,7 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
             return ref _Handle.AsRef<uint>(_SoloNameHashOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelsOffset = new(0x219038065A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x219038065A815AD1);
 
     public ref int Channels
     {
@@ -60,7 +60,7 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _SendOperatorOffset = new(0x21903806D94DFB03);
+    internal static readonly LazySchema _SendOperatorOffset = new(0x21903806D94DFB03);
 
     public ref VMixSendOperator_t SendOperator
     {
@@ -69,7 +69,7 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
             return ref _Handle.AsRef<VMixSendOperator_t>(_SendOperatorOffset.Value);
         }
     }
-    private static readonly LazySchema _MixDownRuleOffset = new(0x2190380684D7067B);
+    internal static readonly LazySchema _MixDownRuleOffset = new(0x2190380684D7067B);
 
     public ref VMixMixDownRule_t MixDownRule
     {
@@ -78,7 +78,7 @@ internal partial class CVMixSubmixImpl : SchemaClass, CVMixSubmix
             return ref _Handle.AsRef<VMixMixDownRule_t>(_MixDownRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _UpMixRuleOffset = new(0x219038069572461C);
+    internal static readonly LazySchema _UpMixRuleOffset = new(0x219038069572461C);
 
     public ref VMixUpMixRule_t UpMixRule
     {

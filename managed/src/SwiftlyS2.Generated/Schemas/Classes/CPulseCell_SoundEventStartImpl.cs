@@ -17,7 +17,7 @@ internal partial class CPulseCell_SoundEventStartImpl : CPulseCell_BaseFlowImpl,
 {
     public CPulseCell_SoundEventStartImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TypeOffset = new(0x9CC546478ED6D5CD);
+    internal static readonly LazySchema _TypeOffset = new(0x9CC546478ED6D5CD);
 
     public ref SoundEventStartType_t Type
     {

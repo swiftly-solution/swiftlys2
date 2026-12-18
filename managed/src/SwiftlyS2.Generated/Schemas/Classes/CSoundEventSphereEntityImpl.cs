@@ -17,7 +17,7 @@ internal partial class CSoundEventSphereEntityImpl : CSoundEventEntityImpl, CSou
 {
     public CSoundEventSphereEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusOffset = new(0x12CB958D5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x12CB958D5ACFC08D);
 
     public ref float Radius
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
 {
     public C_INIT_RemapParticleCountToScalarImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0xC0411DA9E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0xC0411DA9E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0xC0411DA985E92181);
+    internal static readonly LazySchema _InputMinOffset = new(0xC0411DA985E92181);
 
     public ref int InputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0xC0411DA977FE262F);
+    internal static readonly LazySchema _InputMaxOffset = new(0xC0411DA977FE262F);
 
     public ref int InputMax
     {
@@ -47,7 +47,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointOffset = new(0xC0411DA9B0577A70);
+    internal static readonly LazySchema _ScaleControlPointOffset = new(0xC0411DA9B0577A70);
 
     public ref int ScaleControlPoint
     {
@@ -56,7 +56,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_ScaleControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleControlPointFieldOffset = new(0xC0411DA9360C613C);
+    internal static readonly LazySchema _ScaleControlPointFieldOffset = new(0xC0411DA9360C613C);
 
     public ref int ScaleControlPointField
     {
@@ -65,7 +65,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<int>(_ScaleControlPointFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinOffset = new(0xC0411DA95F8D7716);
+    internal static readonly LazySchema _OutputMinOffset = new(0xC0411DA95F8D7716);
 
     public ref float OutputMin
     {
@@ -74,7 +74,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_OutputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxOffset = new(0xC0411DA951A0E8C4);
+    internal static readonly LazySchema _OutputMaxOffset = new(0xC0411DA951A0E8C4);
 
     public ref float OutputMax
     {
@@ -83,7 +83,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<float>(_OutputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0xC0411DA9FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0xC0411DA9FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -92,7 +92,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0xC0411DA93FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0xC0411DA93FA53B84);
 
     public ref bool ActiveRange
     {
@@ -101,7 +101,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _InvertOffset = new(0xC0411DA9959F6101);
+    internal static readonly LazySchema _InvertOffset = new(0xC0411DA9959F6101);
 
     public ref bool Invert
     {
@@ -110,7 +110,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_InvertOffset.Value);
         }
     }
-    private static readonly LazySchema _WrapOffset = new(0xC0411DA94C8CA005);
+    internal static readonly LazySchema _WrapOffset = new(0xC0411DA94C8CA005);
 
     public ref bool Wrap
     {
@@ -119,7 +119,7 @@ internal partial class C_INIT_RemapParticleCountToScalarImpl : CParticleFunction
             return ref _Handle.AsRef<bool>(_WrapOffset.Value);
         }
     }
-    private static readonly LazySchema _RemapBiasOffset = new(0xC0411DA9490D7325);
+    internal static readonly LazySchema _RemapBiasOffset = new(0xC0411DA9490D7325);
 
     public ref float RemapBias
     {

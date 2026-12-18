@@ -17,7 +17,7 @@ internal partial class CnmGraphDocDurationScaleNodeImpl : CNmGraphDocFlowNodeImp
 {
     public CnmGraphDocDurationScaleNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DesiredDurationOffset = new(0xEF4BEB3D6EBF883F);
+    internal static readonly LazySchema _DesiredDurationOffset = new(0xEF4BEB3D6EBF883F);
 
     public ref float DesiredDuration
     {

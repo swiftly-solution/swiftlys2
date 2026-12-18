@@ -17,7 +17,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
 {
     public C_PathParticleRopeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartActiveOffset = new(0xA27E5B6E953CBC21);
+    internal static readonly LazySchema _StartActiveOffset = new(0xA27E5B6E953CBC21);
 
     public ref bool StartActive
     {
@@ -26,7 +26,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<bool>(_StartActiveOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxSimulationTimeOffset = new(0xA27E5B6E80F036E5);
+    internal static readonly LazySchema _MaxSimulationTimeOffset = new(0xA27E5B6E80F036E5);
 
     public ref float MaxSimulationTime
     {
@@ -35,7 +35,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<float>(_MaxSimulationTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectNameOffset = new(0xA27E5B6E82D2BFC7);
+    internal static readonly LazySchema _EffectNameOffset = new(0xA27E5B6E82D2BFC7);
 
     public string EffectName
     {
@@ -48,7 +48,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             Schema.SetString(_Handle, _EffectNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PathNodes_NameOffset = new(0xA27E5B6EFFAFA92F);
+    internal static readonly LazySchema _PathNodes_NameOffset = new(0xA27E5B6EFFAFA92F);
 
     public ref CUtlVector<SchemaUntypedField> PathNodes_Name
     {
@@ -57,7 +57,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_PathNodes_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSpacingOffset = new(0xA27E5B6E66CCF542);
+    internal static readonly LazySchema _ParticleSpacingOffset = new(0xA27E5B6E66CCF542);
 
     public ref float ParticleSpacing
     {
@@ -66,7 +66,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<float>(_ParticleSpacingOffset.Value);
         }
     }
-    private static readonly LazySchema _SlackOffset = new(0xA27E5B6E183285C9);
+    internal static readonly LazySchema _SlackOffset = new(0xA27E5B6E183285C9);
 
     public ref float Slack
     {
@@ -75,7 +75,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<float>(_SlackOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0xA27E5B6E5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0xA27E5B6E5ACFC08D);
 
     public ref float Radius
     {
@@ -84,7 +84,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorTintOffset = new(0xA27E5B6ED55CDDFD);
+    internal static readonly LazySchema _ColorTintOffset = new(0xA27E5B6ED55CDDFD);
 
     public ref Color ColorTint
     {
@@ -93,7 +93,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<Color>(_ColorTintOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectStateOffset = new(0xA27E5B6E4188A2AD);
+    internal static readonly LazySchema _EffectStateOffset = new(0xA27E5B6E4188A2AD);
 
     public ref int EffectState
     {
@@ -102,7 +102,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<int>(_EffectStateOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectIndexOffset = new(0xA27E5B6E3C93DC73);
+    internal static readonly LazySchema _EffectIndexOffset = new(0xA27E5B6E3C93DC73);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> EffectIndex
     {
@@ -111,7 +111,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_EffectIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PathNodes_PositionOffset = new(0xA27E5B6EC84253C7);
+    internal static readonly LazySchema _PathNodes_PositionOffset = new(0xA27E5B6EC84253C7);
     private SchemaUntypedField? _PathNodes_PositionInstance;
 
     public SchemaUntypedField PathNodes_Position
@@ -123,7 +123,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PathNodes_TangentInOffset = new(0xA27E5B6E4CEA7F8E);
+    internal static readonly LazySchema _PathNodes_TangentInOffset = new(0xA27E5B6E4CEA7F8E);
     private SchemaUntypedField? _PathNodes_TangentInInstance;
 
     public SchemaUntypedField PathNodes_TangentIn
@@ -135,7 +135,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PathNodes_TangentOutOffset = new(0xA27E5B6E218FA6AF);
+    internal static readonly LazySchema _PathNodes_TangentOutOffset = new(0xA27E5B6E218FA6AF);
     private SchemaUntypedField? _PathNodes_TangentOutInstance;
 
     public SchemaUntypedField PathNodes_TangentOut
@@ -147,7 +147,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PathNodes_ColorOffset = new(0xA27E5B6E6DB8C1DB);
+    internal static readonly LazySchema _PathNodes_ColorOffset = new(0xA27E5B6E6DB8C1DB);
     private SchemaUntypedField? _PathNodes_ColorInstance;
 
     public SchemaUntypedField PathNodes_Color
@@ -159,7 +159,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PathNodes_PinEnabledOffset = new(0xA27E5B6E830E8AD8);
+    internal static readonly LazySchema _PathNodes_PinEnabledOffset = new(0xA27E5B6E830E8AD8);
     private SchemaUntypedField? _PathNodes_PinEnabledInstance;
 
     public SchemaUntypedField PathNodes_PinEnabled
@@ -171,7 +171,7 @@ internal partial class C_PathParticleRopeImpl : C_BaseEntityImpl, C_PathParticle
             return instance;
         }
     }
-    private static readonly LazySchema _PathNodes_RadiusScaleOffset = new(0xA27E5B6E593CB340);
+    internal static readonly LazySchema _PathNodes_RadiusScaleOffset = new(0xA27E5B6E593CB340);
     private SchemaUntypedField? _PathNodes_RadiusScaleInstance;
 
     public SchemaUntypedField PathNodes_RadiusScale

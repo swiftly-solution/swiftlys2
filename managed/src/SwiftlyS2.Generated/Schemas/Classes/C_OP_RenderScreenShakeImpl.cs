@@ -17,7 +17,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
 {
     public C_OP_RenderScreenShakeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationScaleOffset = new(0x37508849776D4203);
+    internal static readonly LazySchema _DurationScaleOffset = new(0x37508849776D4203);
 
     public ref float DurationScale
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<float>(_DurationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0x37508849A7A20159);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0x37508849A7A20159);
 
     public ref float RadiusScale
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<float>(_RadiusScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FrequencyScaleOffset = new(0x375088494B5C34F7);
+    internal static readonly LazySchema _FrequencyScaleOffset = new(0x375088494B5C34F7);
 
     public ref float FrequencyScale
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<float>(_FrequencyScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AmplitudeScaleOffset = new(0x37508849BF90DF5A);
+    internal static readonly LazySchema _AmplitudeScaleOffset = new(0x37508849BF90DF5A);
 
     public ref float AmplitudeScale
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<float>(_AmplitudeScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusFieldOffset = new(0x375088494B15FC11);
+    internal static readonly LazySchema _RadiusFieldOffset = new(0x375088494B15FC11);
     private ParticleAttributeIndex_tImpl? _RadiusFieldInstance;
 
     public ParticleAttributeIndex_t RadiusField
@@ -65,7 +65,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _DurationFieldOffset = new(0x37508849B21EDAAB);
+    internal static readonly LazySchema _DurationFieldOffset = new(0x37508849B21EDAAB);
     private ParticleAttributeIndex_tImpl? _DurationFieldInstance;
 
     public ParticleAttributeIndex_t DurationField
@@ -77,7 +77,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _FrequencyFieldOffset = new(0x37508849DDA055AF);
+    internal static readonly LazySchema _FrequencyFieldOffset = new(0x37508849DDA055AF);
     private ParticleAttributeIndex_tImpl? _FrequencyFieldInstance;
 
     public ParticleAttributeIndex_t FrequencyField
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _AmplitudeFieldOffset = new(0x37508849F8F54FD2);
+    internal static readonly LazySchema _AmplitudeFieldOffset = new(0x37508849F8F54FD2);
     private ParticleAttributeIndex_tImpl? _AmplitudeFieldInstance;
 
     public ParticleAttributeIndex_t AmplitudeField
@@ -101,7 +101,7 @@ internal partial class C_OP_RenderScreenShakeImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _FilterCPOffset = new(0x375088499304E130);
+    internal static readonly LazySchema _FilterCPOffset = new(0x375088499304E130);
 
     public ref int FilterCP
     {

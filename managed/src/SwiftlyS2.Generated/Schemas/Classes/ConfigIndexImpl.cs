@@ -17,7 +17,7 @@ internal partial class ConfigIndexImpl : SchemaClass, ConfigIndex
 {
     public ConfigIndexImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupOffset = new(0x193FE40D0CD16308);
+    internal static readonly LazySchema _GroupOffset = new(0x193FE40D0CD16308);
 
     public ref ushort Group
     {
@@ -26,7 +26,7 @@ internal partial class ConfigIndexImpl : SchemaClass, ConfigIndex
             return ref _Handle.AsRef<ushort>(_GroupOffset.Value);
         }
     }
-    private static readonly LazySchema _ConfigOffset = new(0x193FE40D8BD1DF73);
+    internal static readonly LazySchema _ConfigOffset = new(0x193FE40D8BD1DF73);
 
     public ref ushort Config
     {

@@ -17,7 +17,7 @@ internal partial class CVMixAudioMeterImpl : SchemaClass, CVMixAudioMeter
 {
     public CVMixAudioMeterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xE65785754D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xE65785754D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CVMixAudioMeterImpl : SchemaClass, CVMixAudioMeter
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DisplayNameOffset = new(0xE65785752C04AE36);
+    internal static readonly LazySchema _DisplayNameOffset = new(0xE65785752C04AE36);
 
     public string DisplayName
     {
@@ -43,7 +43,7 @@ internal partial class CVMixAudioMeterImpl : SchemaClass, CVMixAudioMeter
             Schema.SetCUtlString(_Handle, _DisplayNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebugIdOffset = new(0xE65785750D1706B1);
+    internal static readonly LazySchema _DebugIdOffset = new(0xE65785750D1706B1);
 
     public ref uint DebugId
     {

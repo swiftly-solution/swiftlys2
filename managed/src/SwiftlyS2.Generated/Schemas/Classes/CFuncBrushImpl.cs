@@ -17,7 +17,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
 {
     public CFuncBrushImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SolidityOffset = new(0x26435484B869EE4D);
+    internal static readonly LazySchema _SolidityOffset = new(0x26435484B869EE4D);
 
     public ref BrushSolidities_e Solidity
     {
@@ -26,7 +26,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
             return ref _Handle.AsRef<BrushSolidities_e>(_SolidityOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x2643548451B3CEAC);
+    internal static readonly LazySchema _DisabledOffset = new(0x2643548451B3CEAC);
 
     public ref int Disabled
     {
@@ -35,7 +35,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
             return ref _Handle.AsRef<int>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SolidBspOffset = new(0x26435484A50CEC89);
+    internal static readonly LazySchema _SolidBspOffset = new(0x26435484A50CEC89);
 
     public ref bool SolidBsp
     {
@@ -44,7 +44,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
             return ref _Handle.AsRef<bool>(_SolidBspOffset.Value);
         }
     }
-    private static readonly LazySchema _ExcludedClassOffset = new(0x2643548495B3D111);
+    internal static readonly LazySchema _ExcludedClassOffset = new(0x2643548495B3D111);
 
     public string ExcludedClass
     {
@@ -57,7 +57,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
             Schema.SetString(_Handle, _ExcludedClassOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InvertExclusionOffset = new(0x264354845DE14F07);
+    internal static readonly LazySchema _InvertExclusionOffset = new(0x264354845DE14F07);
 
     public ref bool InvertExclusion
     {
@@ -66,7 +66,7 @@ internal partial class CFuncBrushImpl : CBaseModelEntityImpl, CFuncBrush
             return ref _Handle.AsRef<bool>(_InvertExclusionOffset.Value);
         }
     }
-    private static readonly LazySchema _ScriptedMovementOffset = new(0x26435484C2863DD2);
+    internal static readonly LazySchema _ScriptedMovementOffset = new(0x26435484C2863DD2);
 
     public ref bool ScriptedMovement
     {

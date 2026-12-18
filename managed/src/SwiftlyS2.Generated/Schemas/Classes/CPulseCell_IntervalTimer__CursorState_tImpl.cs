@@ -17,7 +17,7 @@ internal partial class CPulseCell_IntervalTimer__CursorState_tImpl : SchemaClass
 {
     public CPulseCell_IntervalTimer__CursorState_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StartTimeOffset = new(0x63BF122697B5FA8E);
+    internal static readonly LazySchema _StartTimeOffset = new(0x63BF122697B5FA8E);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -29,7 +29,7 @@ internal partial class CPulseCell_IntervalTimer__CursorState_tImpl : SchemaClass
             return instance;
         }
     }
-    private static readonly LazySchema _EndTimeOffset = new(0x63BF12267AA8F56B);
+    internal static readonly LazySchema _EndTimeOffset = new(0x63BF12267AA8F56B);
     private GameTime_tImpl? _EndTimeInstance;
 
     public GameTime_t EndTime
@@ -41,7 +41,7 @@ internal partial class CPulseCell_IntervalTimer__CursorState_tImpl : SchemaClass
             return instance;
         }
     }
-    private static readonly LazySchema _WaitIntervalOffset = new(0x63BF122677B6B563);
+    internal static readonly LazySchema _WaitIntervalOffset = new(0x63BF122677B6B563);
 
     public ref float WaitInterval
     {
@@ -50,7 +50,7 @@ internal partial class CPulseCell_IntervalTimer__CursorState_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_WaitIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _WaitIntervalHighOffset = new(0x63BF12267540534F);
+    internal static readonly LazySchema _WaitIntervalHighOffset = new(0x63BF12267540534F);
 
     public ref float WaitIntervalHigh
     {
@@ -59,7 +59,7 @@ internal partial class CPulseCell_IntervalTimer__CursorState_tImpl : SchemaClass
             return ref _Handle.AsRef<float>(_WaitIntervalHighOffset.Value);
         }
     }
-    private static readonly LazySchema _CompleteOnNextWakeOffset = new(0x63BF122684615952);
+    internal static readonly LazySchema _CompleteOnNextWakeOffset = new(0x63BF122684615952);
 
     public ref bool CompleteOnNextWake
     {

@@ -17,7 +17,7 @@ internal partial class C_TonemapController2Impl : C_BaseEntityImpl, C_TonemapCon
 {
     public C_TonemapController2Impl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AutoExposureMinOffset = new(0x34BC2CA77D8FC60B);
+    internal static readonly LazySchema _AutoExposureMinOffset = new(0x34BC2CA77D8FC60B);
 
     public ref float AutoExposureMin
     {
@@ -26,7 +26,7 @@ internal partial class C_TonemapController2Impl : C_BaseEntityImpl, C_TonemapCon
             return ref _Handle.AsRef<float>(_AutoExposureMinOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoExposureMaxOffset = new(0x34BC2CA7937C60F5);
+    internal static readonly LazySchema _AutoExposureMaxOffset = new(0x34BC2CA7937C60F5);
 
     public ref float AutoExposureMax
     {
@@ -35,7 +35,7 @@ internal partial class C_TonemapController2Impl : C_BaseEntityImpl, C_TonemapCon
             return ref _Handle.AsRef<float>(_AutoExposureMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureAdaptationSpeedUpOffset = new(0x34BC2CA7D587708B);
+    internal static readonly LazySchema _ExposureAdaptationSpeedUpOffset = new(0x34BC2CA7D587708B);
 
     public ref float ExposureAdaptationSpeedUp
     {
@@ -44,7 +44,7 @@ internal partial class C_TonemapController2Impl : C_BaseEntityImpl, C_TonemapCon
             return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedUpOffset.Value);
         }
     }
-    private static readonly LazySchema _ExposureAdaptationSpeedDownOffset = new(0x34BC2CA732DAF29E);
+    internal static readonly LazySchema _ExposureAdaptationSpeedDownOffset = new(0x34BC2CA732DAF29E);
 
     public ref float ExposureAdaptationSpeedDown
     {
@@ -53,7 +53,7 @@ internal partial class C_TonemapController2Impl : C_BaseEntityImpl, C_TonemapCon
             return ref _Handle.AsRef<float>(_ExposureAdaptationSpeedDownOffset.Value);
         }
     }
-    private static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0x34BC2CA79C2546CB);
+    internal static readonly LazySchema _TonemapEVSmoothingRangeOffset = new(0x34BC2CA79C2546CB);
 
     public ref float TonemapEVSmoothingRange
     {

@@ -17,7 +17,7 @@ internal partial class FeNodeWindBase_tImpl : SchemaClass, FeNodeWindBase_t
 {
     public FeNodeWindBase_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeX0Offset = new(0x3892EC5081C7FEB9);
+    internal static readonly LazySchema _NodeX0Offset = new(0x3892EC5081C7FEB9);
 
     public ref ushort NodeX0
     {
@@ -26,7 +26,7 @@ internal partial class FeNodeWindBase_tImpl : SchemaClass, FeNodeWindBase_t
             return ref _Handle.AsRef<ushort>(_NodeX0Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeX1Offset = new(0x3892EC5080C7FD26);
+    internal static readonly LazySchema _NodeX1Offset = new(0x3892EC5080C7FD26);
 
     public ref ushort NodeX1
     {
@@ -35,7 +35,7 @@ internal partial class FeNodeWindBase_tImpl : SchemaClass, FeNodeWindBase_t
             return ref _Handle.AsRef<ushort>(_NodeX1Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeY0Offset = new(0x3892EC507BC5B6B0);
+    internal static readonly LazySchema _NodeY0Offset = new(0x3892EC507BC5B6B0);
 
     public ref ushort NodeY0
     {
@@ -44,7 +44,7 @@ internal partial class FeNodeWindBase_tImpl : SchemaClass, FeNodeWindBase_t
             return ref _Handle.AsRef<ushort>(_NodeY0Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeY1Offset = new(0x3892EC507CC5B843);
+    internal static readonly LazySchema _NodeY1Offset = new(0x3892EC507CC5B843);
 
     public ref ushort NodeY1
     {

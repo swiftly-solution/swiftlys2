@@ -17,7 +17,7 @@ internal partial class CPulse_InvokeBindingImpl : SchemaClass, CPulse_InvokeBind
 {
     public CPulse_InvokeBindingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RegisterMapOffset = new(0x3632DF0D7BD4CE96);
+    internal static readonly LazySchema _RegisterMapOffset = new(0x3632DF0D7BD4CE96);
     private PulseRegisterMap_tImpl? _RegisterMapInstance;
 
     public PulseRegisterMap_t RegisterMap
@@ -29,7 +29,7 @@ internal partial class CPulse_InvokeBindingImpl : SchemaClass, CPulse_InvokeBind
             return instance;
         }
     }
-    private static readonly LazySchema _FuncNameOffset = new(0x3632DF0D1B5BC2A4);
+    internal static readonly LazySchema _FuncNameOffset = new(0x3632DF0D1B5BC2A4);
     private SchemaUntypedField? _FuncNameInstance;
 
     public SchemaUntypedField FuncName
@@ -41,7 +41,7 @@ internal partial class CPulse_InvokeBindingImpl : SchemaClass, CPulse_InvokeBind
             return instance;
         }
     }
-    private static readonly LazySchema _CellIndexOffset = new(0x3632DF0DACE41A7F);
+    internal static readonly LazySchema _CellIndexOffset = new(0x3632DF0DACE41A7F);
     private PulseRuntimeCellIndex_tImpl? _CellIndexInstance;
 
     public PulseRuntimeCellIndex_t CellIndex
@@ -53,7 +53,7 @@ internal partial class CPulse_InvokeBindingImpl : SchemaClass, CPulse_InvokeBind
             return instance;
         }
     }
-    private static readonly LazySchema _SrcChunkOffset = new(0x3632DF0D313F814A);
+    internal static readonly LazySchema _SrcChunkOffset = new(0x3632DF0D313F814A);
     private PulseRuntimeChunkIndex_tImpl? _SrcChunkInstance;
 
     public PulseRuntimeChunkIndex_t SrcChunk
@@ -65,7 +65,7 @@ internal partial class CPulse_InvokeBindingImpl : SchemaClass, CPulse_InvokeBind
             return instance;
         }
     }
-    private static readonly LazySchema _SrcInstructionOffset = new(0x3632DF0D99E09AE7);
+    internal static readonly LazySchema _SrcInstructionOffset = new(0x3632DF0D99E09AE7);
 
     public ref int SrcInstruction
     {

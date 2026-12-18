@@ -17,7 +17,7 @@ internal partial class ModelAnimGraph2Ref_tImpl : SchemaClass, ModelAnimGraph2Re
 {
     public ModelAnimGraph2Ref_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdentifierOffset = new(0xB068395EF7D0521);
+    internal static readonly LazySchema _IdentifierOffset = new(0xB068395EF7D0521);
 
     public string Identifier
     {
@@ -30,7 +30,7 @@ internal partial class ModelAnimGraph2Ref_tImpl : SchemaClass, ModelAnimGraph2Re
             Schema.SetCUtlString(_Handle, _IdentifierOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GraphOffset = new(0xB068395AA5BE1A5);
+    internal static readonly LazySchema _GraphOffset = new(0xB068395AA5BE1A5);
 
     public ref CStrongHandle<InfoForResourceTypeCNmGraphDefinition> Graph
     {

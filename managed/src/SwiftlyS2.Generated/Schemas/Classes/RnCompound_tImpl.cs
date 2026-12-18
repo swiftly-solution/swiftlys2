@@ -17,7 +17,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
 {
     public RnCompound_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TreeOffset = new(0xAFF8C613AB3A1955);
+    internal static readonly LazySchema _TreeOffset = new(0xAFF8C613AB3A1955);
     private RnCompoundTree_tImpl? _TreeInstance;
 
     public RnCompoundTree_t Tree
@@ -29,7 +29,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return instance;
         }
     }
-    private static readonly LazySchema _HullBaseIndexOffset = new(0xAFF8C61328B4E0FD);
+    internal static readonly LazySchema _HullBaseIndexOffset = new(0xAFF8C61328B4E0FD);
 
     public ref int HullBaseIndex
     {
@@ -38,7 +38,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<int>(_HullBaseIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshBaseIndexOffset = new(0xAFF8C61364293A13);
+    internal static readonly LazySchema _MeshBaseIndexOffset = new(0xAFF8C61364293A13);
 
     public ref int MeshBaseIndex
     {
@@ -47,7 +47,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<int>(_MeshBaseIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ShapeCountOffset = new(0xAFF8C6136BF2B149);
+    internal static readonly LazySchema _ShapeCountOffset = new(0xAFF8C6136BF2B149);
 
     public ref int ShapeCount
     {
@@ -56,7 +56,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<int>(_ShapeCountOffset.Value);
         }
     }
-    private static readonly LazySchema _MeshesOffset = new(0xAFF8C613D394E2B8);
+    internal static readonly LazySchema _MeshesOffset = new(0xAFF8C613D394E2B8);
     private SchemaUntypedField? _MeshesInstance;
 
     public SchemaUntypedField Meshes
@@ -68,7 +68,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return instance;
         }
     }
-    private static readonly LazySchema _HullsOffset = new(0xAFF8C6138C3BD39F);
+    internal static readonly LazySchema _HullsOffset = new(0xAFF8C6138C3BD39F);
 
     public ref CUtlLeanVector<RnHull_t, int> Hulls
     {
@@ -77,7 +77,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<CUtlLeanVector<RnHull_t, int>>(_HullsOffset.Value);
         }
     }
-    private static readonly LazySchema _CapsulesOffset = new(0xAFF8C613FC27BB2D);
+    internal static readonly LazySchema _CapsulesOffset = new(0xAFF8C613FC27BB2D);
 
     public ref CUtlLeanVector<RnCapsule_t, int> Capsules
     {
@@ -86,7 +86,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<CUtlLeanVector<RnCapsule_t, int>>(_CapsulesOffset.Value);
         }
     }
-    private static readonly LazySchema _SpheresOffset = new(0xAFF8C613E56F78F1);
+    internal static readonly LazySchema _SpheresOffset = new(0xAFF8C613E56F78F1);
 
     public ref CUtlLeanVector<RnSphere_t, int> Spheres
     {
@@ -95,7 +95,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<CUtlLeanVector<RnSphere_t, int>>(_SpheresOffset.Value);
         }
     }
-    private static readonly LazySchema _CompoundMaterialIndicesOffset = new(0xAFF8C61356D76BA2);
+    internal static readonly LazySchema _CompoundMaterialIndicesOffset = new(0xAFF8C61356D76BA2);
 
     public ref CUtlLeanVector<byte, int> CompoundMaterialIndices
     {
@@ -104,7 +104,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<CUtlLeanVector<byte, int>>(_CompoundMaterialIndicesOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsOffset = new(0xAFF8C613ABF76288);
+    internal static readonly LazySchema _BoundsOffset = new(0xAFF8C613ABF76288);
     private AABB_tImpl? _BoundsInstance;
 
     public AABB_t Bounds
@@ -116,7 +116,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return instance;
         }
     }
-    private static readonly LazySchema _OrthographicAreasOffset = new(0xAFF8C613B74855D3);
+    internal static readonly LazySchema _OrthographicAreasOffset = new(0xAFF8C613B74855D3);
 
     public ref Vector OrthographicAreas
     {
@@ -125,7 +125,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<Vector>(_OrthographicAreasOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfaceAreaOffset = new(0xAFF8C613E4AE7C2F);
+    internal static readonly LazySchema _SurfaceAreaOffset = new(0xAFF8C613E4AE7C2F);
 
     public ref float SurfaceArea
     {
@@ -134,7 +134,7 @@ internal partial class RnCompound_tImpl : SchemaClass, RnCompound_t
             return ref _Handle.AsRef<float>(_SurfaceAreaOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0xAFF8C6137647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0xAFF8C6137647E0C9);
 
     public ref float Volume
     {

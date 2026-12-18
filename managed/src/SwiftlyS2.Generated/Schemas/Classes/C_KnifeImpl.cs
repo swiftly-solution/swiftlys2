@@ -17,7 +17,7 @@ internal partial class C_KnifeImpl : C_CSWeaponBaseImpl, C_Knife
 {
     public C_KnifeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FirstAttackOffset = new(0x8E7614441D83D9);
+    internal static readonly LazySchema _FirstAttackOffset = new(0x8E7614441D83D9);
 
     public ref bool FirstAttack
     {

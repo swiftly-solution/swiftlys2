@@ -17,7 +17,7 @@ internal partial class CParticleFunctionInitializerImpl : CParticleFunctionImpl,
 {
     public CParticleFunctionInitializerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AssociatedEmitterIndexOffset = new(0xA224E6D8D47B3DA5);
+    internal static readonly LazySchema _AssociatedEmitterIndexOffset = new(0xA224E6D8D47B3DA5);
 
     public ref int AssociatedEmitterIndex
     {

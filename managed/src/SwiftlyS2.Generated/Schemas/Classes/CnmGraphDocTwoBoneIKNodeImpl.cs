@@ -17,7 +17,7 @@ internal partial class CnmGraphDocTwoBoneIKNodeImpl : CNmGraphDocVariationDataNo
 {
     public CnmGraphDocTwoBoneIKNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xAA1C391B5F56E0C5);
+    internal static readonly LazySchema _IsTargetInWorldSpaceOffset = new(0xAA1C391B5F56E0C5);
 
     public ref bool IsTargetInWorldSpace
     {
@@ -26,7 +26,7 @@ internal partial class CnmGraphDocTwoBoneIKNodeImpl : CNmGraphDocVariationDataNo
             return ref _Handle.AsRef<bool>(_IsTargetInWorldSpaceOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0xAA1C391B8D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0xAA1C391B8D5006AB);
 
     public ref NmIKBlendMode_t BlendMode
     {
@@ -35,7 +35,7 @@ internal partial class CnmGraphDocTwoBoneIKNodeImpl : CNmGraphDocVariationDataNo
             return ref _Handle.AsRef<NmIKBlendMode_t>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _ChainRotationWeightOffset = new(0xAA1C391B2BCFB44A);
+    internal static readonly LazySchema _ChainRotationWeightOffset = new(0xAA1C391B2BCFB44A);
 
     public ref float ChainRotationWeight
     {

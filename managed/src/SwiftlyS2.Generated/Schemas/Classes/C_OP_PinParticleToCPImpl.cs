@@ -17,7 +17,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
 {
     public C_OP_PinParticleToCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xE4FC73983F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xE4FC73983F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xE4FC7398BD25CC2A);
+    internal static readonly LazySchema _OffsetOffset = new(0xE4FC7398BD25CC2A);
     private CParticleCollectionVecInputImpl? _OffsetInstance;
 
     public CParticleCollectionVecInput Offset
@@ -38,7 +38,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetLocalOffset = new(0xE4FC7398F07D31C1);
+    internal static readonly LazySchema _OffsetLocalOffset = new(0xE4FC7398F07D31C1);
 
     public ref bool OffsetLocal
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<bool>(_OffsetLocalOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleSelectionOffset = new(0xE4FC7398A2307EA7);
+    internal static readonly LazySchema _ParticleSelectionOffset = new(0xE4FC7398A2307EA7);
 
     public ref ParticleSelection_t ParticleSelection
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<ParticleSelection_t>(_ParticleSelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleNumberOffset = new(0xE4FC739812F26402);
+    internal static readonly LazySchema _ParticleNumberOffset = new(0xE4FC739812F26402);
     private CParticleCollectionFloatInputImpl? _ParticleNumberInstance;
 
     public CParticleCollectionFloatInput ParticleNumber
@@ -68,7 +68,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _PinBreakTypeOffset = new(0xE4FC73981D66F607);
+    internal static readonly LazySchema _PinBreakTypeOffset = new(0xE4FC73981D66F607);
 
     public ref ParticlePinDistance_t PinBreakType
     {
@@ -77,7 +77,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<ParticlePinDistance_t>(_PinBreakTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakDistanceOffset = new(0xE4FC7398AD760DA9);
+    internal static readonly LazySchema _BreakDistanceOffset = new(0xE4FC7398AD760DA9);
     private CParticleCollectionFloatInputImpl? _BreakDistanceInstance;
 
     public CParticleCollectionFloatInput BreakDistance
@@ -89,7 +89,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _BreakSpeedOffset = new(0xE4FC739817DB9AD5);
+    internal static readonly LazySchema _BreakSpeedOffset = new(0xE4FC739817DB9AD5);
     private CParticleCollectionFloatInputImpl? _BreakSpeedInstance;
 
     public CParticleCollectionFloatInput BreakSpeed
@@ -101,7 +101,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _AgeOffset = new(0xE4FC73984F7B4AF6);
+    internal static readonly LazySchema _AgeOffset = new(0xE4FC73984F7B4AF6);
     private CParticleCollectionFloatInputImpl? _AgeInstance;
 
     public CParticleCollectionFloatInput Age
@@ -113,7 +113,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _BreakControlPointNumberOffset = new(0xE4FC739817C1EFA0);
+    internal static readonly LazySchema _BreakControlPointNumberOffset = new(0xE4FC739817C1EFA0);
 
     public ref int BreakControlPointNumber
     {
@@ -122,7 +122,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_BreakControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _BreakControlPointNumber2Offset = new(0xE4FC7398F84C22D6);
+    internal static readonly LazySchema _BreakControlPointNumber2Offset = new(0xE4FC7398F84C22D6);
 
     public ref int BreakControlPointNumber2
     {
@@ -131,7 +131,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return ref _Handle.AsRef<int>(_BreakControlPointNumber2Offset.Value);
         }
     }
-    private static readonly LazySchema _BreakValueOffset = new(0xE4FC7398D120F44B);
+    internal static readonly LazySchema _BreakValueOffset = new(0xE4FC7398D120F44B);
     private CParticleCollectionFloatInputImpl? _BreakValueInstance;
 
     public CParticleCollectionFloatInput BreakValue
@@ -143,7 +143,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0xE4FC7398CF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0xE4FC7398CF55B987);
     private CPerParticleFloatInputImpl? _InterpolationInstance;
 
     public CPerParticleFloatInput Interpolation
@@ -155,7 +155,7 @@ internal partial class C_OP_PinParticleToCPImpl : CParticleFunctionOperatorImpl,
             return instance;
         }
     }
-    private static readonly LazySchema _RetainInitialVelocityOffset = new(0xE4FC73981B3893D3);
+    internal static readonly LazySchema _RetainInitialVelocityOffset = new(0xE4FC73981B3893D3);
 
     public ref bool RetainInitialVelocity
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocBoneMaskNode__CDataImpl : CNmGraphDocVariation
 {
     public CNmGraphDocBoneMaskNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OverrideMaskIDOffset = new(0xC59F38A476E16D74);
+    internal static readonly LazySchema _OverrideMaskIDOffset = new(0xC59F38A476E16D74);
 
     public ref CGlobalSymbol OverrideMaskID
     {

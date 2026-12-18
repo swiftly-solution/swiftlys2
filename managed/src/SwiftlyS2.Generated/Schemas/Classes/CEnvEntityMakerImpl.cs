@@ -17,7 +17,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
 {
     public CEnvEntityMakerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityMinsOffset = new(0x5EC16696C39F1E27);
+    internal static readonly LazySchema _EntityMinsOffset = new(0x5EC16696C39F1E27);
 
     public ref Vector EntityMins
     {
@@ -26,7 +26,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<Vector>(_EntityMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _EntityMaxsOffset = new(0x5EC166965CBE958D);
+    internal static readonly LazySchema _EntityMaxsOffset = new(0x5EC166965CBE958D);
 
     public ref Vector EntityMaxs
     {
@@ -35,7 +35,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<Vector>(_EntityMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentInstanceOffset = new(0x5EC166969C4BA153);
+    internal static readonly LazySchema _CurrentInstanceOffset = new(0x5EC166969C4BA153);
 
     public ref CHandle<CBaseEntity> CurrentInstance
     {
@@ -44,7 +44,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentInstanceOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentBlockerOffset = new(0x5EC1669684284A72);
+    internal static readonly LazySchema _CurrentBlockerOffset = new(0x5EC1669684284A72);
 
     public ref CHandle<CBaseEntity> CurrentBlocker
     {
@@ -53,7 +53,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CurrentBlockerOffset.Value);
         }
     }
-    private static readonly LazySchema _BlockerOriginOffset = new(0x5EC16696987D753F);
+    internal static readonly LazySchema _BlockerOriginOffset = new(0x5EC16696987D753F);
 
     public ref Vector BlockerOrigin
     {
@@ -62,7 +62,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<Vector>(_BlockerOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _PostSpawnDirectionOffset = new(0x5EC16696226D1B99);
+    internal static readonly LazySchema _PostSpawnDirectionOffset = new(0x5EC16696226D1B99);
 
     public ref QAngle PostSpawnDirection
     {
@@ -71,7 +71,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<QAngle>(_PostSpawnDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _PostSpawnDirectionVarianceOffset = new(0x5EC166965FA89D66);
+    internal static readonly LazySchema _PostSpawnDirectionVarianceOffset = new(0x5EC166965FA89D66);
 
     public ref float PostSpawnDirectionVariance
     {
@@ -80,7 +80,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<float>(_PostSpawnDirectionVarianceOffset.Value);
         }
     }
-    private static readonly LazySchema _PostSpawnSpeedOffset = new(0x5EC16696C4D43237);
+    internal static readonly LazySchema _PostSpawnSpeedOffset = new(0x5EC16696C4D43237);
 
     public ref float PostSpawnSpeed
     {
@@ -89,7 +89,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<float>(_PostSpawnSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _PostSpawnUseAnglesOffset = new(0x5EC1669689448F21);
+    internal static readonly LazySchema _PostSpawnUseAnglesOffset = new(0x5EC1669689448F21);
 
     public ref bool PostSpawnUseAngles
     {
@@ -98,7 +98,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<bool>(_PostSpawnUseAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _TemplateOffset = new(0x5EC16696F24EC223);
+    internal static readonly LazySchema _TemplateOffset = new(0x5EC16696F24EC223);
 
     public string Template
     {
@@ -111,7 +111,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             Schema.SetString(_Handle, _TemplateOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputOnSpawnedOffset = new(0x5EC1669629B86CFF);
+    internal static readonly LazySchema _OutputOnSpawnedOffset = new(0x5EC1669629B86CFF);
 
     public ref CEntityIOOutput OutputOnSpawned
     {
@@ -120,7 +120,7 @@ internal partial class CEnvEntityMakerImpl : CPointEntityImpl, CEnvEntityMaker
             return ref _Handle.AsRef<CEntityIOOutput>(_OutputOnSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputOnFailedSpawnOffset = new(0x5EC16696EBDC0A35);
+    internal static readonly LazySchema _OutputOnFailedSpawnOffset = new(0x5EC16696EBDC0A35);
 
     public ref CEntityIOOutput OutputOnFailedSpawn
     {

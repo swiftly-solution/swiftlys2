@@ -17,7 +17,7 @@ internal partial class AnimNodeOutputIDImpl : SchemaClass, AnimNodeOutputID
 {
     public AnimNodeOutputIDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IdOffset = new(0x3873FD84B4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x3873FD84B4B6E980);
 
     public ref uint Id
     {

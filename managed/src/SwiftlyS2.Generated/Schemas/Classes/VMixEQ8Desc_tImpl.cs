@@ -17,14 +17,14 @@ internal partial class VMixEQ8Desc_tImpl : SchemaClass, VMixEQ8Desc_t
 {
     public VMixEQ8Desc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StagesOffset = new(0xBF8A6F07B955349A);
+    internal static readonly LazySchema _StagesOffset = new(0xBF8A6F07B955349A);
     private SchemaClassFixedArray<VMixEQFilterDesc_t>? _StagesInstance;
 
     public ISchemaClassFixedArray<VMixEQFilterDesc_t> Stages
     {
         get
         {
-            var instance = _StagesInstance ??= new SchemaClassFixedArray<VMixEQFilterDesc_t>(0, 0xBF8A6F07B955349A, 8, 20, 4);
+            var instance = _StagesInstance ??= new SchemaClassFixedArray<VMixEQFilterDesc_t>(0, 8, 20, 4);
             instance.DangerousSetHandle(_Handle + _StagesOffset.Value);
             return instance;
         }

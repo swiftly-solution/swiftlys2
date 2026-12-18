@@ -17,7 +17,7 @@ internal partial class CPhysicsBodyGameMarkupImpl : SchemaClass, CPhysicsBodyGam
 {
     public CPhysicsBodyGameMarkupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetBodyOffset = new(0xA5257571F2C6B554);
+    internal static readonly LazySchema _TargetBodyOffset = new(0xA5257571F2C6B554);
 
     public string TargetBody
     {
@@ -30,7 +30,7 @@ internal partial class CPhysicsBodyGameMarkupImpl : SchemaClass, CPhysicsBodyGam
             Schema.SetCUtlString(_Handle, _TargetBodyOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagOffset = new(0xA5257571218D8313);
+    internal static readonly LazySchema _TagOffset = new(0xA5257571218D8313);
 
     public ref CGlobalSymbol Tag
     {

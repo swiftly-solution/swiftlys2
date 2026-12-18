@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ConflictManagerImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ConflictManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConflictsOffset = new(0xE8DA1997CBA22314);
+    internal static readonly LazySchema _ConflictsOffset = new(0xE8DA1997CBA22314);
 
     public ref CUtlVector<SchemaUntypedField> Conflicts
     {

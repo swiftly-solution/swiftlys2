@@ -17,7 +17,7 @@ internal partial class CSoundContainerReferenceImpl : SchemaClass, CSoundContain
 {
     public CSoundContainerReferenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NamespaceOffset = new(0x4663CCA16245CFC0);
+    internal static readonly LazySchema _NamespaceOffset = new(0x4663CCA16245CFC0);
 
     public string Namespace
     {
@@ -30,7 +30,7 @@ internal partial class CSoundContainerReferenceImpl : SchemaClass, CSoundContain
             Schema.SetCUtlString(_Handle, _NamespaceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UseReferenceOffset = new(0x4663CCA145BCD5C9);
+    internal static readonly LazySchema _UseReferenceOffset = new(0x4663CCA145BCD5C9);
 
     public ref bool UseReference
     {
@@ -39,7 +39,7 @@ internal partial class CSoundContainerReferenceImpl : SchemaClass, CSoundContain
             return ref _Handle.AsRef<bool>(_UseReferenceOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundOffset = new(0x4663CCA14E1C4FB4);
+    internal static readonly LazySchema _SoundOffset = new(0x4663CCA14E1C4FB4);
 
     public ref CStrongHandle<InfoForResourceTypeCVoiceContainerBase> Sound
     {
@@ -48,7 +48,7 @@ internal partial class CSoundContainerReferenceImpl : SchemaClass, CSoundContain
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>(_SoundOffset.Value);
         }
     }
-    private static readonly LazySchema _Sound1Offset = new(0x4663CCA13D8D58B6);
+    internal static readonly LazySchema _Sound1Offset = new(0x4663CCA13D8D58B6);
     private CVoiceContainerBaseImpl? _Sound1Instance;
 
     public CVoiceContainerBase? Sound1

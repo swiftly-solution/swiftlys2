@@ -17,7 +17,7 @@ internal partial class CParticleFunctionRendererImpl : CParticleFunctionImpl, CP
 {
     public CParticleFunctionRendererImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VisibilityInputsOffset = new(0xAE332DA3CF8264F8);
+    internal static readonly LazySchema _VisibilityInputsOffset = new(0xAE332DA3CF8264F8);
     private CParticleVisibilityInputsImpl? _VisibilityInputsInstance;
 
     public CParticleVisibilityInputs VisibilityInputs
@@ -29,7 +29,7 @@ internal partial class CParticleFunctionRendererImpl : CParticleFunctionImpl, CP
             return instance;
         }
     }
-    private static readonly LazySchema _CannotBeRefractedOffset = new(0xAE332DA3CC78C4FB);
+    internal static readonly LazySchema _CannotBeRefractedOffset = new(0xAE332DA3CC78C4FB);
 
     public ref bool CannotBeRefracted
     {

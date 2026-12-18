@@ -17,7 +17,7 @@ internal partial class CBoneConstraintDotToMorphImpl : CBoneConstraintBaseImpl, 
 {
     public CBoneConstraintDotToMorphImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BoneNameOffset = new(0x75939F077559AC1F);
+    internal static readonly LazySchema _BoneNameOffset = new(0x75939F077559AC1F);
 
     public string BoneName
     {
@@ -30,7 +30,7 @@ internal partial class CBoneConstraintDotToMorphImpl : CBoneConstraintBaseImpl, 
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TargetBoneNameOffset = new(0x75939F07CBA1BE4A);
+    internal static readonly LazySchema _TargetBoneNameOffset = new(0x75939F07CBA1BE4A);
 
     public string TargetBoneName
     {
@@ -43,7 +43,7 @@ internal partial class CBoneConstraintDotToMorphImpl : CBoneConstraintBaseImpl, 
             Schema.SetCUtlString(_Handle, _TargetBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MorphChannelNameOffset = new(0x75939F0777272AE4);
+    internal static readonly LazySchema _MorphChannelNameOffset = new(0x75939F0777272AE4);
 
     public string MorphChannelName
     {
@@ -56,14 +56,14 @@ internal partial class CBoneConstraintDotToMorphImpl : CBoneConstraintBaseImpl, 
             Schema.SetCUtlString(_Handle, _MorphChannelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _RemapOffset = new(0x75939F07BE3DB1A0);
+    internal static readonly LazySchema _RemapOffset = new(0x75939F07BE3DB1A0);
     private SchemaFixedArray<float>? _RemapInstance;
 
     public ISchemaFixedArray<float> Remap
     {
         get
         {
-            var instance = _RemapInstance ??= new SchemaFixedArray<float>(0, 0x75939F07BE3DB1A0, 4, 4, 4);
+            var instance = _RemapInstance ??= new SchemaFixedArray<float>(0, 4, 4, 4);
             instance.DangerousSetHandle(_Handle + _RemapOffset.Value);
             return instance;
         }

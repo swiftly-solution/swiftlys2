@@ -17,7 +17,7 @@ internal partial class inv_image_light_fill_tImpl : SchemaClass, inv_image_light
 {
     public inv_image_light_fill_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0xA218116C3D7E6258);
+    internal static readonly LazySchema _ColorOffset = new(0xA218116C3D7E6258);
 
     public ref Vector Color
     {
@@ -26,7 +26,7 @@ internal partial class inv_image_light_fill_tImpl : SchemaClass, inv_image_light
             return ref _Handle.AsRef<Vector>(_ColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleOffset = new(0xA218116CAD544418);
+    internal static readonly LazySchema _AngleOffset = new(0xA218116CAD544418);
 
     public ref QAngle Angle
     {
@@ -35,7 +35,7 @@ internal partial class inv_image_light_fill_tImpl : SchemaClass, inv_image_light
             return ref _Handle.AsRef<QAngle>(_AngleOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessOffset = new(0xA218116C34D0622A);
+    internal static readonly LazySchema _BrightnessOffset = new(0xA218116C34D0622A);
 
     public ref float Brightness
     {

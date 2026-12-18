@@ -17,7 +17,7 @@ internal partial class CPulseCell_Outflow_PlayVCDImpl : CPulseCell_Outflow_PlayV
 {
     public CPulseCell_Outflow_PlayVCDImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChoreoSceneOffset = new(0xB095B414AFC19AC7);
+    internal static readonly LazySchema _ChoreoSceneOffset = new(0xB095B414AFC19AC7);
 
     public ref CStrongHandle<InfoForResourceTypeCChoreoSceneResource> ChoreoScene
     {
@@ -26,7 +26,7 @@ internal partial class CPulseCell_Outflow_PlayVCDImpl : CPulseCell_Outflow_PlayV
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCChoreoSceneResource>>(_ChoreoSceneOffset.Value);
         }
     }
-    private static readonly LazySchema _OnPausedOffset = new(0xB095B41491D78012);
+    internal static readonly LazySchema _OnPausedOffset = new(0xB095B41491D78012);
     private CPulse_OutflowConnectionImpl? _OnPausedInstance;
 
     public CPulse_OutflowConnection OnPaused
@@ -38,7 +38,7 @@ internal partial class CPulseCell_Outflow_PlayVCDImpl : CPulseCell_Outflow_PlayV
             return instance;
         }
     }
-    private static readonly LazySchema _OnResumedOffset = new(0xB095B414CCA87325);
+    internal static readonly LazySchema _OnResumedOffset = new(0xB095B414CCA87325);
     private CPulse_OutflowConnectionImpl? _OnResumedInstance;
 
     public CPulse_OutflowConnection OnResumed
@@ -50,7 +50,7 @@ internal partial class CPulseCell_Outflow_PlayVCDImpl : CPulseCell_Outflow_PlayV
             return instance;
         }
     }
-    private static readonly LazySchema _OutRequirementsOffset = new(0xB095B4146F0FE0CB);
+    internal static readonly LazySchema _OutRequirementsOffset = new(0xB095B4146F0FE0CB);
 
     public ref CUtlVector<CPulseCell_Outflow_PlayVCD__VCDRequirementInfo_t> OutRequirements
     {

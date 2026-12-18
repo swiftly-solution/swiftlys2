@@ -17,7 +17,7 @@ internal partial class C_EconWearableImpl : C_EconEntityImpl, C_EconWearable
 {
     public C_EconWearableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceSkinOffset = new(0xB4499C85E5817B39);
+    internal static readonly LazySchema _ForceSkinOffset = new(0xB4499C85E5817B39);
 
     public ref int ForceSkin
     {
@@ -26,7 +26,7 @@ internal partial class C_EconWearableImpl : C_EconEntityImpl, C_EconWearable
             return ref _Handle.AsRef<int>(_ForceSkinOffset.Value);
         }
     }
-    private static readonly LazySchema _AlwaysAllowOffset = new(0xB4499C85AD06B805);
+    internal static readonly LazySchema _AlwaysAllowOffset = new(0xB4499C85AD06B805);
 
     public ref bool AlwaysAllow
     {

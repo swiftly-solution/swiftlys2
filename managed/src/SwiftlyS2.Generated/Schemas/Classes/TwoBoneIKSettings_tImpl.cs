@@ -17,7 +17,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
 {
     public TwoBoneIKSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndEffectorTypeOffset = new(0xBE091551687CB4CE);
+    internal static readonly LazySchema _EndEffectorTypeOffset = new(0xBE091551687CB4CE);
 
     public ref IkEndEffectorType EndEffectorType
     {
@@ -26,7 +26,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<IkEndEffectorType>(_EndEffectorTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorAttachmentOffset = new(0xBE0915516872873B);
+    internal static readonly LazySchema _EndEffectorAttachmentOffset = new(0xBE0915516872873B);
     private CAnimAttachmentImpl? _EndEffectorAttachmentInstance;
 
     public CAnimAttachment EndEffectorAttachment
@@ -38,7 +38,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return instance;
         }
     }
-    private static readonly LazySchema _TargetTypeOffset = new(0xBE09155113C167A0);
+    internal static readonly LazySchema _TargetTypeOffset = new(0xBE09155113C167A0);
 
     public ref IkTargetType TargetType
     {
@@ -47,7 +47,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<IkTargetType>(_TargetTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetAttachmentOffset = new(0xBE091551C90DDA55);
+    internal static readonly LazySchema _TargetAttachmentOffset = new(0xBE091551C90DDA55);
     private CAnimAttachmentImpl? _TargetAttachmentInstance;
 
     public CAnimAttachment TargetAttachment
@@ -59,7 +59,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return instance;
         }
     }
-    private static readonly LazySchema _TargetBoneIndexOffset = new(0xBE091551D1D2A3DA);
+    internal static readonly LazySchema _TargetBoneIndexOffset = new(0xBE091551D1D2A3DA);
 
     public ref int TargetBoneIndex
     {
@@ -68,7 +68,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<int>(_TargetBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionParamOffset = new(0xBE091551FF710245);
+    internal static readonly LazySchema _PositionParamOffset = new(0xBE091551FF710245);
     private CAnimParamHandleImpl? _PositionParamInstance;
 
     public CAnimParamHandle PositionParam
@@ -80,7 +80,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return instance;
         }
     }
-    private static readonly LazySchema _RotationParamOffset = new(0xBE09155193200F16);
+    internal static readonly LazySchema _RotationParamOffset = new(0xBE09155193200F16);
     private CAnimParamHandleImpl? _RotationParamInstance;
 
     public CAnimParamHandle RotationParam
@@ -92,7 +92,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return instance;
         }
     }
-    private static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0xBE09155158B8E174);
+    internal static readonly LazySchema _AlwaysUseFallbackHingeOffset = new(0xBE09155158B8E174);
 
     public ref bool AlwaysUseFallbackHinge
     {
@@ -101,7 +101,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<bool>(_AlwaysUseFallbackHingeOffset.Value);
         }
     }
-    private static readonly LazySchema _LsFallbackHingeAxisOffset = new(0xBE0915517DF22B04);
+    internal static readonly LazySchema _LsFallbackHingeAxisOffset = new(0xBE0915517DF22B04);
 
     public ref Vector LsFallbackHingeAxis
     {
@@ -110,7 +110,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<Vector>(_LsFallbackHingeAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _FixedBoneIndexOffset = new(0xBE091551D1DD1DC5);
+    internal static readonly LazySchema _FixedBoneIndexOffset = new(0xBE091551D1DD1DC5);
 
     public ref int FixedBoneIndex
     {
@@ -119,7 +119,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<int>(_FixedBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MiddleBoneIndexOffset = new(0xBE091551489C3976);
+    internal static readonly LazySchema _MiddleBoneIndexOffset = new(0xBE091551489C3976);
 
     public ref int MiddleBoneIndex
     {
@@ -128,7 +128,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<int>(_MiddleBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _EndBoneIndexOffset = new(0xBE09155146E23D1C);
+    internal static readonly LazySchema _EndBoneIndexOffset = new(0xBE09155146E23D1C);
 
     public ref int EndBoneIndex
     {
@@ -137,7 +137,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<int>(_EndBoneIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _MatchTargetOrientationOffset = new(0xBE09155142E0C3DB);
+    internal static readonly LazySchema _MatchTargetOrientationOffset = new(0xBE09155142E0C3DB);
 
     public ref bool MatchTargetOrientation
     {
@@ -146,7 +146,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<bool>(_MatchTargetOrientationOffset.Value);
         }
     }
-    private static readonly LazySchema _ConstrainTwistOffset = new(0xBE091551DB3DB7ED);
+    internal static readonly LazySchema _ConstrainTwistOffset = new(0xBE091551DB3DB7ED);
 
     public ref bool ConstrainTwist
     {
@@ -155,7 +155,7 @@ internal partial class TwoBoneIKSettings_tImpl : SchemaClass, TwoBoneIKSettings_
             return ref _Handle.AsRef<bool>(_ConstrainTwistOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTwistOffset = new(0xBE091551A898EE6E);
+    internal static readonly LazySchema _MaxTwistOffset = new(0xBE091551A898EE6E);
 
     public ref float MaxTwist
     {

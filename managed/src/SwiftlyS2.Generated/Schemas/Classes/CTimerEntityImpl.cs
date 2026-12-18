@@ -17,7 +17,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
 {
     public CTimerEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnTimerOffset = new(0xE96486ECF7551DA1);
+    internal static readonly LazySchema _OnTimerOffset = new(0xE96486ECF7551DA1);
 
     public ref CEntityIOOutput OnTimer
     {
@@ -26,7 +26,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTimerOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTimerHighOffset = new(0xE96486ECEAFE5EC1);
+    internal static readonly LazySchema _OnTimerHighOffset = new(0xE96486ECEAFE5EC1);
 
     public ref CEntityIOOutput OnTimerHigh
     {
@@ -35,7 +35,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTimerHighOffset.Value);
         }
     }
-    private static readonly LazySchema _OnTimerLowOffset = new(0xE96486EC60BA6A4D);
+    internal static readonly LazySchema _OnTimerLowOffset = new(0xE96486EC60BA6A4D);
 
     public ref CEntityIOOutput OnTimerLow
     {
@@ -44,7 +44,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<CEntityIOOutput>(_OnTimerLowOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0xE96486EC51B3CEAC);
+    internal static readonly LazySchema _DisabledOffset = new(0xE96486EC51B3CEAC);
 
     public ref int Disabled
     {
@@ -53,7 +53,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<int>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialDelayOffset = new(0xE96486ECE025AE70);
+    internal static readonly LazySchema _InitialDelayOffset = new(0xE96486ECE025AE70);
 
     public ref float InitialDelay
     {
@@ -62,7 +62,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<float>(_InitialDelayOffset.Value);
         }
     }
-    private static readonly LazySchema _RefireTimeOffset = new(0xE96486ECEABAD29B);
+    internal static readonly LazySchema _RefireTimeOffset = new(0xE96486ECEABAD29B);
 
     public ref float RefireTime
     {
@@ -71,7 +71,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<float>(_RefireTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _UpDownStateOffset = new(0xE96486EC42D72911);
+    internal static readonly LazySchema _UpDownStateOffset = new(0xE96486EC42D72911);
 
     public ref bool UpDownState
     {
@@ -80,7 +80,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<bool>(_UpDownStateOffset.Value);
         }
     }
-    private static readonly LazySchema _UseRandomTimeOffset = new(0xE96486ECEBBE5799);
+    internal static readonly LazySchema _UseRandomTimeOffset = new(0xE96486ECEBBE5799);
 
     public ref int UseRandomTime
     {
@@ -89,7 +89,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<int>(_UseRandomTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PauseAfterFiringOffset = new(0xE96486EC767C1C9E);
+    internal static readonly LazySchema _PauseAfterFiringOffset = new(0xE96486EC767C1C9E);
 
     public ref bool PauseAfterFiring
     {
@@ -98,7 +98,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<bool>(_PauseAfterFiringOffset.Value);
         }
     }
-    private static readonly LazySchema _LowerRandomBoundOffset = new(0xE96486EC88350771);
+    internal static readonly LazySchema _LowerRandomBoundOffset = new(0xE96486EC88350771);
 
     public ref float LowerRandomBound
     {
@@ -107,7 +107,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<float>(_LowerRandomBoundOffset.Value);
         }
     }
-    private static readonly LazySchema _UpperRandomBoundOffset = new(0xE96486ECB238933E);
+    internal static readonly LazySchema _UpperRandomBoundOffset = new(0xE96486ECB238933E);
 
     public ref float UpperRandomBound
     {
@@ -116,7 +116,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<float>(_UpperRandomBoundOffset.Value);
         }
     }
-    private static readonly LazySchema _RemainingTimeOffset = new(0xE96486EC88B29520);
+    internal static readonly LazySchema _RemainingTimeOffset = new(0xE96486EC88B29520);
 
     public ref float RemainingTime
     {
@@ -125,7 +125,7 @@ internal partial class CTimerEntityImpl : CLogicalEntityImpl, CTimerEntity
             return ref _Handle.AsRef<float>(_RemainingTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _PausedOffset = new(0xE96486EC6E4C592B);
+    internal static readonly LazySchema _PausedOffset = new(0xE96486EC6E4C592B);
 
     public ref bool Paused
     {

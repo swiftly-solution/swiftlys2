@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
 {
     public CAnimGraphDoc_SequenceNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TagSpansOffset = new(0x3AA3D983A56106AC);
+    internal static readonly LazySchema _TagSpansOffset = new(0x3AA3D983A56106AC);
 
     public ref CUtlVector<SchemaUntypedField> TagSpans
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_TagSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamSpansOffset = new(0x3AA3D983DAC91553);
+    internal static readonly LazySchema _ParamSpansOffset = new(0x3AA3D983DAC91553);
 
     public ref CUtlVector<SchemaUntypedField> ParamSpans
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_ParamSpansOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceNameOffset = new(0x3AA3D9832B4A24CB);
+    internal static readonly LazySchema _SequenceNameOffset = new(0x3AA3D9832B4A24CB);
 
     public string SequenceName
     {
@@ -48,7 +48,7 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PlaybackSpeedOffset = new(0x3AA3D9831AFA7387);
+    internal static readonly LazySchema _PlaybackSpeedOffset = new(0x3AA3D9831AFA7387);
 
     public ref float PlaybackSpeed
     {
@@ -57,7 +57,7 @@ internal partial class CAnimGraphDoc_SequenceNodeImpl : CAnimGraphDoc_NodeImpl, 
             return ref _Handle.AsRef<float>(_PlaybackSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopOffset = new(0x3AA3D983C668A4CB);
+    internal static readonly LazySchema _LoopOffset = new(0x3AA3D983C668A4CB);
 
     public ref bool Loop
     {

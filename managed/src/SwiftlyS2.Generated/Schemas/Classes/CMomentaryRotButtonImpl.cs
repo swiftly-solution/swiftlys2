@@ -17,7 +17,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
 {
     public CMomentaryRotButtonImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x85A553CDFC27FA8A);
+    internal static readonly LazySchema _PositionOffset = new(0x85A553CDFC27FA8A);
     private SchemaUntypedField? _PositionInstance;
 
     public SchemaUntypedField Position
@@ -29,7 +29,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return instance;
         }
     }
-    private static readonly LazySchema _OnUnpressedOffset = new(0x85A553CD446980EB);
+    internal static readonly LazySchema _OnUnpressedOffset = new(0x85A553CD446980EB);
 
     public ref CEntityIOOutput OnUnpressed
     {
@@ -38,7 +38,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<CEntityIOOutput>(_OnUnpressedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyOpenOffset = new(0x85A553CD21733AE4);
+    internal static readonly LazySchema _OnFullyOpenOffset = new(0x85A553CD21733AE4);
 
     public ref CEntityIOOutput OnFullyOpen
     {
@@ -47,7 +47,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyOpenOffset.Value);
         }
     }
-    private static readonly LazySchema _OnFullyClosedOffset = new(0x85A553CD75470294);
+    internal static readonly LazySchema _OnFullyClosedOffset = new(0x85A553CD75470294);
 
     public ref CEntityIOOutput OnFullyClosed
     {
@@ -56,7 +56,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<CEntityIOOutput>(_OnFullyClosedOffset.Value);
         }
     }
-    private static readonly LazySchema _OnReachedPositionOffset = new(0x85A553CDC5B3EAA5);
+    internal static readonly LazySchema _OnReachedPositionOffset = new(0x85A553CDC5B3EAA5);
 
     public ref CEntityIOOutput OnReachedPosition
     {
@@ -65,7 +65,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<CEntityIOOutput>(_OnReachedPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _LastUsedOffset = new(0x85A553CD3297229C);
+    internal static readonly LazySchema _LastUsedOffset = new(0x85A553CD3297229C);
 
     public ref int LastUsed
     {
@@ -74,7 +74,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<int>(_LastUsedOffset.Value);
         }
     }
-    private static readonly LazySchema _StartOffset = new(0x85A553CDA539BEFF);
+    internal static readonly LazySchema _StartOffset = new(0x85A553CDA539BEFF);
 
     public ref QAngle Start
     {
@@ -83,7 +83,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<QAngle>(_StartOffset.Value);
         }
     }
-    private static readonly LazySchema _EndOffset = new(0x85A553CD5B29CFCA);
+    internal static readonly LazySchema _EndOffset = new(0x85A553CD5B29CFCA);
 
     public ref QAngle End
     {
@@ -92,7 +92,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<QAngle>(_EndOffset.Value);
         }
     }
-    private static readonly LazySchema _IdealYawOffset = new(0x85A553CD48C477F5);
+    internal static readonly LazySchema _IdealYawOffset = new(0x85A553CD48C477F5);
 
     public ref float IdealYaw
     {
@@ -101,7 +101,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<float>(_IdealYawOffset.Value);
         }
     }
-    private static readonly LazySchema _NoiseOffset = new(0x85A553CD1F22B8CC);
+    internal static readonly LazySchema _NoiseOffset = new(0x85A553CD1F22B8CC);
 
     public string Noise
     {
@@ -114,7 +114,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             Schema.SetString(_Handle, _NoiseOffset.Value, value);
         }
     }
-    private static readonly LazySchema _UpdateTargetOffset = new(0x85A553CDBE14BF5D);
+    internal static readonly LazySchema _UpdateTargetOffset = new(0x85A553CDBE14BF5D);
 
     public ref bool UpdateTarget
     {
@@ -123,7 +123,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<bool>(_UpdateTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOffset = new(0x85A553CDEF16898A);
+    internal static readonly LazySchema _DirectionOffset = new(0x85A553CDEF16898A);
 
     public ref int Direction
     {
@@ -132,7 +132,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<int>(_DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ReturnSpeedOffset = new(0x85A553CDDFA1CF5A);
+    internal static readonly LazySchema _ReturnSpeedOffset = new(0x85A553CDDFA1CF5A);
 
     public ref float ReturnSpeed
     {
@@ -141,7 +141,7 @@ internal partial class CMomentaryRotButtonImpl : CRotButtonImpl, CMomentaryRotBu
             return ref _Handle.AsRef<float>(_ReturnSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _StartPositionOffset = new(0x85A553CDE34367EA);
+    internal static readonly LazySchema _StartPositionOffset = new(0x85A553CDE34367EA);
 
     public ref float StartPosition
     {

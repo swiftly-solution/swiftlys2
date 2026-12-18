@@ -17,7 +17,7 @@ internal partial class CFlexDescImpl : SchemaClass, CFlexDesc
 {
     public CFlexDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FacsOffset = new(0xF8B9C4900514A8FF);
+    internal static readonly LazySchema _FacsOffset = new(0xF8B9C4900514A8FF);
 
     public string Facs
     {

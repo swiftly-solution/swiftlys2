@@ -17,7 +17,7 @@ internal partial class CLODComponentImpl : CAnimGraphDoc_ComponentImpl, CLODComp
 {
     public CLODComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ServerLODOffset = new(0xEC615EAC244E2C75);
+    internal static readonly LazySchema _ServerLODOffset = new(0xEC615EAC244E2C75);
 
     public ref int ServerLOD
     {

@@ -17,7 +17,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
 {
     public C_IronSightControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IronSightAvailableOffset = new(0x46AC8CFA31BCE9D3);
+    internal static readonly LazySchema _IronSightAvailableOffset = new(0x46AC8CFA31BCE9D3);
 
     public ref bool IronSightAvailable
     {
@@ -26,7 +26,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<bool>(_IronSightAvailableOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmountOffset = new(0x46AC8CFAD64422F6);
+    internal static readonly LazySchema _IronSightAmountOffset = new(0x46AC8CFAD64422F6);
 
     public ref float IronSightAmount
     {
@@ -35,7 +35,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmountOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmountGainedOffset = new(0x46AC8CFA6631E9A0);
+    internal static readonly LazySchema _IronSightAmountGainedOffset = new(0x46AC8CFA6631E9A0);
 
     public ref float IronSightAmountGained
     {
@@ -44,7 +44,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmountGainedOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmountBiasedOffset = new(0x46AC8CFA526716FA);
+    internal static readonly LazySchema _IronSightAmountBiasedOffset = new(0x46AC8CFA526716FA);
 
     public ref float IronSightAmountBiased
     {
@@ -53,7 +53,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmountBiasedOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmount_InterpolatedOffset = new(0x46AC8CFAFA9E78FE);
+    internal static readonly LazySchema _IronSightAmount_InterpolatedOffset = new(0x46AC8CFAFA9E78FE);
 
     public ref float IronSightAmount_Interpolated
     {
@@ -62,7 +62,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmount_InterpolatedOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmountGained_InterpolatedOffset = new(0x46AC8CFA05DA2EC4);
+    internal static readonly LazySchema _IronSightAmountGained_InterpolatedOffset = new(0x46AC8CFA05DA2EC4);
 
     public ref float IronSightAmountGained_Interpolated
     {
@@ -71,7 +71,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmountGained_InterpolatedOffset.Value);
         }
     }
-    private static readonly LazySchema _IronSightAmountBiased_InterpolatedOffset = new(0x46AC8CFA94418BA2);
+    internal static readonly LazySchema _IronSightAmountBiased_InterpolatedOffset = new(0x46AC8CFA94418BA2);
 
     public ref float IronSightAmountBiased_Interpolated
     {
@@ -80,7 +80,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_IronSightAmountBiased_InterpolatedOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationLastUpdatedOffset = new(0x46AC8CFA0CD9DB66);
+    internal static readonly LazySchema _InterpolationLastUpdatedOffset = new(0x46AC8CFA0CD9DB66);
 
     public ref float InterpolationLastUpdated
     {
@@ -89,19 +89,19 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_InterpolationLastUpdatedOffset.Value);
         }
     }
-    private static readonly LazySchema _DeltaAverageOffset = new(0x46AC8CFA27E04F4E);
+    internal static readonly LazySchema _DeltaAverageOffset = new(0x46AC8CFA27E04F4E);
     private SchemaFixedArray<QAngle>? _DeltaAverageInstance;
 
     public ISchemaFixedArray<QAngle> DeltaAverage
     {
         get
         {
-            var instance = _DeltaAverageInstance ??= new SchemaFixedArray<QAngle>(0, 0x46AC8CFA27E04F4E, 8, 12, 4);
+            var instance = _DeltaAverageInstance ??= new SchemaFixedArray<QAngle>(0, 8, 12, 4);
             instance.DangerousSetHandle(_Handle + _DeltaAverageOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ViewLastOffset = new(0x46AC8CFA2E2E8B9A);
+    internal static readonly LazySchema _ViewLastOffset = new(0x46AC8CFA2E2E8B9A);
 
     public ref QAngle ViewLast
     {
@@ -110,7 +110,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<QAngle>(_ViewLastOffset.Value);
         }
     }
-    private static readonly LazySchema _DotCoordsOffset = new(0x46AC8CFAB46CCC96);
+    internal static readonly LazySchema _DotCoordsOffset = new(0x46AC8CFAB46CCC96);
 
     public ref Vector2D DotCoords
     {
@@ -119,7 +119,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<Vector2D>(_DotCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _FiringInaccuracyExtraWidthMultiplierOffset = new(0x46AC8CFA1B25F163);
+    internal static readonly LazySchema _FiringInaccuracyExtraWidthMultiplierOffset = new(0x46AC8CFA1B25F163);
 
     public ref float FiringInaccuracyExtraWidthMultiplier
     {
@@ -128,7 +128,7 @@ internal partial class C_IronSightControllerImpl : SchemaClass, C_IronSightContr
             return ref _Handle.AsRef<float>(_FiringInaccuracyExtraWidthMultiplierOffset.Value);
         }
     }
-    private static readonly LazySchema _SpeedRatioOffset = new(0x46AC8CFA94AC6979);
+    internal static readonly LazySchema _SpeedRatioOffset = new(0x46AC8CFA94AC6979);
 
     public ref float SpeedRatio
     {

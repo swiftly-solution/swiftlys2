@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
 {
     public CAnimGraphDoc_MoverNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xB1C247BF1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xB1C247BF1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _ApplyMovementOffset = new(0xB1C247BF40CF2252);
+    internal static readonly LazySchema _ApplyMovementOffset = new(0xB1C247BF40CF2252);
 
     public ref bool ApplyMovement
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_ApplyMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveVectorParamNameOffset = new(0xB1C247BF51B678D3);
+    internal static readonly LazySchema _MoveVectorParamNameOffset = new(0xB1C247BF51B678D3);
 
     public string MoveVectorParamName
     {
@@ -51,7 +51,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             Schema.SetCUtlString(_Handle, _MoveVectorParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoveVectorParamOffset = new(0xB1C247BF6FEE2670);
+    internal static readonly LazySchema _MoveVectorParamOffset = new(0xB1C247BF6FEE2670);
     private AnimParamIDImpl? _MoveVectorParamInstance;
 
     public AnimParamID MoveVectorParam
@@ -63,7 +63,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _OrientMovementOffset = new(0xB1C247BFE957E789);
+    internal static readonly LazySchema _OrientMovementOffset = new(0xB1C247BFE957E789);
 
     public ref bool OrientMovement
     {
@@ -72,7 +72,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_OrientMovementOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveHeadingParamNameOffset = new(0xB1C247BF25E71A00);
+    internal static readonly LazySchema _MoveHeadingParamNameOffset = new(0xB1C247BF25E71A00);
 
     public string MoveHeadingParamName
     {
@@ -85,7 +85,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             Schema.SetCUtlString(_Handle, _MoveHeadingParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MoveHeadingParamOffset = new(0xB1C247BF1A9824BB);
+    internal static readonly LazySchema _MoveHeadingParamOffset = new(0xB1C247BF1A9824BB);
     private AnimParamIDImpl? _MoveHeadingParamInstance;
 
     public AnimParamID MoveHeadingParam
@@ -97,7 +97,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _AdditiveOffset = new(0xB1C247BF0FA86105);
+    internal static readonly LazySchema _AdditiveOffset = new(0xB1C247BF0FA86105);
 
     public ref bool Additive
     {
@@ -106,7 +106,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_AdditiveOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceOffset = new(0xB1C247BFBB363416);
+    internal static readonly LazySchema _TurnToFaceOffset = new(0xB1C247BFBB363416);
 
     public ref bool TurnToFace
     {
@@ -115,7 +115,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_TurnToFaceOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingTargetOffset = new(0xB1C247BFED73C452);
+    internal static readonly LazySchema _FacingTargetOffset = new(0xB1C247BFED73C452);
 
     public ref AnimValueSource FacingTarget
     {
@@ -124,7 +124,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<AnimValueSource>(_FacingTargetOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamNameOffset = new(0xB1C247BFE87A9639);
+    internal static readonly LazySchema _ParamNameOffset = new(0xB1C247BFE87A9639);
 
     public string ParamName
     {
@@ -137,7 +137,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             Schema.SetCUtlString(_Handle, _ParamNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ParamOffset = new(0xB1C247BFBCD4D752);
+    internal static readonly LazySchema _ParamOffset = new(0xB1C247BFBCD4D752);
     private AnimParamIDImpl? _ParamInstance;
 
     public AnimParamID Param
@@ -149,7 +149,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return instance;
         }
     }
-    private static readonly LazySchema _LimitOnlyOffset = new(0xB1C247BFD127934E);
+    internal static readonly LazySchema _LimitOnlyOffset = new(0xB1C247BFD127934E);
 
     public ref bool LimitOnly
     {
@@ -158,7 +158,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<bool>(_LimitOnlyOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceOffsetOffset = new(0xB1C247BF359F1A87);
+    internal static readonly LazySchema _TurnToFaceOffsetOffset = new(0xB1C247BF359F1A87);
 
     public ref float TurnToFaceOffset
     {
@@ -167,7 +167,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<float>(_TurnToFaceOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TurnToFaceLimitOffset = new(0xB1C247BF2A27B7DF);
+    internal static readonly LazySchema _TurnToFaceLimitOffset = new(0xB1C247BF2A27B7DF);
 
     public ref float TurnToFaceLimit
     {
@@ -176,7 +176,7 @@ internal partial class CAnimGraphDoc_MoverNodeImpl : CAnimGraphDoc_NodeImpl, CAn
             return ref _Handle.AsRef<float>(_TurnToFaceLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xB1C247BF15440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xB1C247BF15440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping

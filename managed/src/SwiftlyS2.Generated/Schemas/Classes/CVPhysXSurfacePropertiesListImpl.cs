@@ -17,7 +17,7 @@ internal partial class CVPhysXSurfacePropertiesListImpl : SchemaClass, CVPhysXSu
 {
     public CVPhysXSurfacePropertiesListImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SurfacePropertiesListOffset = new(0x46700CAAC149A2D);
+    internal static readonly LazySchema _SurfacePropertiesListOffset = new(0x46700CAAC149A2D);
 
     public ref CUtlVector<PointerTo<CPhysSurfaceProperties>> SurfacePropertiesList
     {

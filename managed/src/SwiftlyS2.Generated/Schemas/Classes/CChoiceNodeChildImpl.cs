@@ -17,7 +17,7 @@ internal partial class CChoiceNodeChildImpl : SchemaClass, CChoiceNodeChild
 {
     public CChoiceNodeChildImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0xFE9D7DB91F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0xFE9D7DB91F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CChoiceNodeChildImpl : SchemaClass, CChoiceNodeChild
             return instance;
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xFE9D7DB94D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xFE9D7DB94D8F5786);
 
     public string Name
     {
@@ -42,7 +42,7 @@ internal partial class CChoiceNodeChildImpl : SchemaClass, CChoiceNodeChild
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WeightOffset = new(0xFE9D7DB907D0CD59);
+    internal static readonly LazySchema _WeightOffset = new(0xFE9D7DB907D0CD59);
 
     public ref float Weight
     {
@@ -51,7 +51,7 @@ internal partial class CChoiceNodeChildImpl : SchemaClass, CChoiceNodeChild
             return ref _Handle.AsRef<float>(_WeightOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0xFE9D7DB973D026B1);
+    internal static readonly LazySchema _BlendTimeOffset = new(0xFE9D7DB973D026B1);
 
     public ref float BlendTime
     {

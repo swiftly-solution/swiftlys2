@@ -17,7 +17,7 @@ internal partial class C_OP_VelocityDecayImpl : CParticleFunctionOperatorImpl, C
 {
     public C_OP_VelocityDecayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinVelocityOffset = new(0xF59EE920AE8F0ADE);
+    internal static readonly LazySchema _MinVelocityOffset = new(0xF59EE920AE8F0ADE);
 
     public ref float MinVelocity
     {

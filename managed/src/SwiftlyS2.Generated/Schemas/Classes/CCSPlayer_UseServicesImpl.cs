@@ -17,7 +17,7 @@ internal partial class CCSPlayer_UseServicesImpl : CPlayer_UseServicesImpl, CCSP
 {
     public CCSPlayer_UseServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastKnownUseEntityOffset = new(0xE5F718912806F946);
+    internal static readonly LazySchema _LastKnownUseEntityOffset = new(0xE5F718912806F946);
 
     public ref CHandle<CBaseEntity> LastKnownUseEntity
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayer_UseServicesImpl : CPlayer_UseServicesImpl, CCSP
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_LastKnownUseEntityOffset.Value);
         }
     }
-    private static readonly LazySchema _LastUseTimeStampOffset = new(0xE5F7189104BF376E);
+    internal static readonly LazySchema _LastUseTimeStampOffset = new(0xE5F7189104BF376E);
     private GameTime_tImpl? _LastUseTimeStampInstance;
 
     public GameTime_t LastUseTimeStamp
@@ -38,7 +38,7 @@ internal partial class CCSPlayer_UseServicesImpl : CPlayer_UseServicesImpl, CCSP
             return instance;
         }
     }
-    private static readonly LazySchema _TimeLastUsedWindowOffset = new(0xE5F7189165762AEB);
+    internal static readonly LazySchema _TimeLastUsedWindowOffset = new(0xE5F7189165762AEB);
     private GameTime_tImpl? _TimeLastUsedWindowInstance;
 
     public GameTime_t TimeLastUsedWindow

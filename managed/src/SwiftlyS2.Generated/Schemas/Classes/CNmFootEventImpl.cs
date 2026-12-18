@@ -17,7 +17,7 @@ internal partial class CNmFootEventImpl : CNmEventImpl, CNmFootEvent
 {
     public CNmFootEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PhaseOffset = new(0x1F9E5CE14846D318);
+    internal static readonly LazySchema _PhaseOffset = new(0x1F9E5CE14846D318);
 
     public ref NmFootPhase_t Phase
     {

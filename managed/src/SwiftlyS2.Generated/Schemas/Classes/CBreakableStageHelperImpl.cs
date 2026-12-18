@@ -17,7 +17,7 @@ internal partial class CBreakableStageHelperImpl : SchemaClass, CBreakableStageH
 {
     public CBreakableStageHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CurrentStageOffset = new(0xF3B3D901E6644458);
+    internal static readonly LazySchema _CurrentStageOffset = new(0xF3B3D901E6644458);
 
     public ref int CurrentStage
     {
@@ -26,7 +26,7 @@ internal partial class CBreakableStageHelperImpl : SchemaClass, CBreakableStageH
             return ref _Handle.AsRef<int>(_CurrentStageOffset.Value);
         }
     }
-    private static readonly LazySchema _StageCountOffset = new(0xF3B3D901117B2130);
+    internal static readonly LazySchema _StageCountOffset = new(0xF3B3D901117B2130);
 
     public ref int StageCount
     {

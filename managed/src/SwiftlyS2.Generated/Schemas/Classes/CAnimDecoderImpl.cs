@@ -17,7 +17,7 @@ internal partial class CAnimDecoderImpl : SchemaClass, CAnimDecoder
 {
     public CAnimDecoderImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xA6D7DF2D6750BACB);
+    internal static readonly LazySchema _NameOffset = new(0xA6D7DF2D6750BACB);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDecoderImpl : SchemaClass, CAnimDecoder
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _VersionOffset = new(0xA6D7DF2DB0AB8B1B);
+    internal static readonly LazySchema _VersionOffset = new(0xA6D7DF2DB0AB8B1B);
 
     public ref int Version
     {
@@ -35,7 +35,7 @@ internal partial class CAnimDecoderImpl : SchemaClass, CAnimDecoder
             return ref _Handle.AsRef<int>(_VersionOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0xA6D7DF2D18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0xA6D7DF2D18853D59);
 
     public ref int Type
     {

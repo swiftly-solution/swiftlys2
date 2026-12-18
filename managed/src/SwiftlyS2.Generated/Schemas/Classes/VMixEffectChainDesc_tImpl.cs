@@ -17,7 +17,7 @@ internal partial class VMixEffectChainDesc_tImpl : SchemaClass, VMixEffectChainD
 {
     public VMixEffectChainDesc_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EffectNameOffset = new(0x993FEE34DF4F5CF);
+    internal static readonly LazySchema _EffectNameOffset = new(0x993FEE34DF4F5CF);
 
     public string EffectName
     {

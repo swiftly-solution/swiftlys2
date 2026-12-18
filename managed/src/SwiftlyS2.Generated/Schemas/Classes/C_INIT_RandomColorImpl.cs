@@ -17,7 +17,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
 {
     public C_INIT_RandomColorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorMinOffset = new(0x90523A48552A5834);
+    internal static readonly LazySchema _ColorMinOffset = new(0x90523A48552A5834);
 
     public ref Color ColorMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<Color>(_ColorMinOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorMaxOffset = new(0x90523A48433DC396);
+    internal static readonly LazySchema _ColorMaxOffset = new(0x90523A48433DC396);
 
     public ref Color ColorMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<Color>(_ColorMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TintMinOffset = new(0x90523A4850B36A60);
+    internal static readonly LazySchema _TintMinOffset = new(0x90523A4850B36A60);
 
     public ref Color TintMin
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<Color>(_TintMinOffset.Value);
         }
     }
-    private static readonly LazySchema _TintMaxOffset = new(0x90523A4866A0054A);
+    internal static readonly LazySchema _TintMaxOffset = new(0x90523A4866A0054A);
 
     public ref Color TintMax
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<Color>(_TintMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TintPercOffset = new(0x90523A48E32BE3C6);
+    internal static readonly LazySchema _TintPercOffset = new(0x90523A48E32BE3C6);
 
     public ref float TintPerc
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<float>(_TintPercOffset.Value);
         }
     }
-    private static readonly LazySchema _UpdateThresholdOffset = new(0x90523A48A2303609);
+    internal static readonly LazySchema _UpdateThresholdOffset = new(0x90523A48A2303609);
 
     public ref float UpdateThreshold
     {
@@ -71,7 +71,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<float>(_UpdateThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _TintCPOffset = new(0x90523A4854940ABB);
+    internal static readonly LazySchema _TintCPOffset = new(0x90523A4854940ABB);
 
     public ref int TintCP
     {
@@ -80,7 +80,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<int>(_TintCPOffset.Value);
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x90523A48E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x90523A48E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -92,7 +92,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TintBlendModeOffset = new(0x90523A48B80E5314);
+    internal static readonly LazySchema _TintBlendModeOffset = new(0x90523A48B80E5314);
 
     public ref ParticleColorBlendMode_t TintBlendMode
     {
@@ -101,7 +101,7 @@ internal partial class C_INIT_RandomColorImpl : CParticleFunctionInitializerImpl
             return ref _Handle.AsRef<ParticleColorBlendMode_t>(_TintBlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _LightAmplificationOffset = new(0x90523A48C8D7C0AD);
+    internal static readonly LazySchema _LightAmplificationOffset = new(0x90523A48C8D7C0AD);
 
     public ref float LightAmplification
     {

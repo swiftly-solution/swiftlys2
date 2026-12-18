@@ -17,7 +17,7 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
 {
     public CPhysicsPropRespawnableImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OriginalSpawnOriginOffset = new(0x6C5980BAB6F410AF);
+    internal static readonly LazySchema _OriginalSpawnOriginOffset = new(0x6C5980BAB6F410AF);
 
     public ref Vector OriginalSpawnOrigin
     {
@@ -26,7 +26,7 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
             return ref _Handle.AsRef<Vector>(_OriginalSpawnOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x6C5980BAF7A16BD1);
+    internal static readonly LazySchema _OriginalSpawnAnglesOffset = new(0x6C5980BAF7A16BD1);
 
     public ref QAngle OriginalSpawnAngles
     {
@@ -35,7 +35,7 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
             return ref _Handle.AsRef<QAngle>(_OriginalSpawnAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalMinsOffset = new(0x6C5980BAFBA3B1D3);
+    internal static readonly LazySchema _OriginalMinsOffset = new(0x6C5980BAFBA3B1D3);
 
     public ref Vector OriginalMins
     {
@@ -44,7 +44,7 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
             return ref _Handle.AsRef<Vector>(_OriginalMinsOffset.Value);
         }
     }
-    private static readonly LazySchema _OriginalMaxsOffset = new(0x6C5980BAA4FDD991);
+    internal static readonly LazySchema _OriginalMaxsOffset = new(0x6C5980BAA4FDD991);
 
     public ref Vector OriginalMaxs
     {
@@ -53,7 +53,7 @@ internal partial class CPhysicsPropRespawnableImpl : CPhysicsPropImpl, CPhysicsP
             return ref _Handle.AsRef<Vector>(_OriginalMaxsOffset.Value);
         }
     }
-    private static readonly LazySchema _RespawnDurationOffset = new(0x6C5980BA476C78ED);
+    internal static readonly LazySchema _RespawnDurationOffset = new(0x6C5980BA476C78ED);
 
     public ref float RespawnDuration
     {

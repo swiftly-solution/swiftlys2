@@ -17,7 +17,7 @@ internal partial class CFootStepTriggerUpdateNodeImpl : CUnaryUpdateNodeImpl, CF
 {
     public CFootStepTriggerUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TriggersOffset = new(0x799A3B55684C6AF0);
+    internal static readonly LazySchema _TriggersOffset = new(0x799A3B55684C6AF0);
 
     public ref CUtlVector<FootStepTrigger> Triggers
     {
@@ -26,7 +26,7 @@ internal partial class CFootStepTriggerUpdateNodeImpl : CUnaryUpdateNodeImpl, CF
             return ref _Handle.AsRef<CUtlVector<FootStepTrigger>>(_TriggersOffset.Value);
         }
     }
-    private static readonly LazySchema _ToleranceOffset = new(0x799A3B558C29728E);
+    internal static readonly LazySchema _ToleranceOffset = new(0x799A3B558C29728E);
 
     public ref float Tolerance
     {

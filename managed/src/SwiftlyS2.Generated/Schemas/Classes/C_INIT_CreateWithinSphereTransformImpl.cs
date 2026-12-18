@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
 {
     public C_INIT_CreateWithinSphereTransformImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RadiusMinOffset = new(0x97F9AC345AD00941);
+    internal static readonly LazySchema _RadiusMinOffset = new(0x97F9AC345AD00941);
     private CPerParticleFloatInputImpl? _RadiusMinInstance;
 
     public CPerParticleFloatInput RadiusMin
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusMaxOffset = new(0x97F9AC344CE37AEF);
+    internal static readonly LazySchema _RadiusMaxOffset = new(0x97F9AC344CE37AEF);
     private CPerParticleFloatInputImpl? _RadiusMaxInstance;
 
     public CPerParticleFloatInput RadiusMax
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _DistanceBiasOffset = new(0x97F9AC34A7A33E17);
+    internal static readonly LazySchema _DistanceBiasOffset = new(0x97F9AC34A7A33E17);
     private CPerParticleVecInputImpl? _DistanceBiasInstance;
 
     public CPerParticleVecInput DistanceBias
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _DistanceBiasAbsOffset = new(0x97F9AC34FCBB3E09);
+    internal static readonly LazySchema _DistanceBiasAbsOffset = new(0x97F9AC34FCBB3E09);
 
     public ref Vector DistanceBiasAbs
     {
@@ -62,7 +62,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return ref _Handle.AsRef<Vector>(_DistanceBiasAbsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x97F9AC34B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x97F9AC34B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -74,7 +74,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMinOffset = new(0x97F9AC34B989E1F8);
+    internal static readonly LazySchema _SpeedMinOffset = new(0x97F9AC34B989E1F8);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
@@ -86,7 +86,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMaxOffset = new(0x97F9AC34CF9D8C52);
+    internal static readonly LazySchema _SpeedMaxOffset = new(0x97F9AC34CF9D8C52);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
@@ -98,7 +98,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedRandExpOffset = new(0x97F9AC343303A1AA);
+    internal static readonly LazySchema _SpeedRandExpOffset = new(0x97F9AC343303A1AA);
 
     public ref float SpeedRandExp
     {
@@ -107,7 +107,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return ref _Handle.AsRef<float>(_SpeedRandExpOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0x97F9AC3430E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x97F9AC3430E716DE);
 
     public ref bool LocalCoords
     {
@@ -116,7 +116,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordinateSystemSpeedMinOffset = new(0x97F9AC34A4A0F1AE);
+    internal static readonly LazySchema _LocalCoordinateSystemSpeedMinOffset = new(0x97F9AC34A4A0F1AE);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMinInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMin
@@ -128,7 +128,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _LocalCoordinateSystemSpeedMaxOffset = new(0x97F9AC34968D53EC);
+    internal static readonly LazySchema _LocalCoordinateSystemSpeedMaxOffset = new(0x97F9AC34968D53EC);
     private CPerParticleVecInputImpl? _LocalCoordinateSystemSpeedMaxInstance;
 
     public CPerParticleVecInput LocalCoordinateSystemSpeedMax
@@ -140,7 +140,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _FieldOutputOffset = new(0x97F9AC34E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x97F9AC34E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -152,7 +152,7 @@ internal partial class C_INIT_CreateWithinSphereTransformImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _FieldVelocityOffset = new(0x97F9AC34852EBFAC);
+    internal static readonly LazySchema _FieldVelocityOffset = new(0x97F9AC34852EBFAC);
     private ParticleAttributeIndex_tImpl? _FieldVelocityInstance;
 
     public ParticleAttributeIndex_t FieldVelocity

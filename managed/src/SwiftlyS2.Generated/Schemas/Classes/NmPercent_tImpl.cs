@@ -17,7 +17,7 @@ internal partial class NmPercent_tImpl : SchemaClass, NmPercent_t
 {
     public NmPercent_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xF12966B68DFCB984);
+    internal static readonly LazySchema _ValueOffset = new(0xF12966B68DFCB984);
 
     public ref float Value
     {

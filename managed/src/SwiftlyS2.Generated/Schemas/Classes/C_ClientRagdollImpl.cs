@@ -17,7 +17,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
 {
     public C_ClientRagdollImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeOutOffset = new(0x5DD183D384392CA5);
+    internal static readonly LazySchema _FadeOutOffset = new(0x5DD183D384392CA5);
 
     public ref bool FadeOut
     {
@@ -26,7 +26,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<bool>(_FadeOutOffset.Value);
         }
     }
-    private static readonly LazySchema _ImportantOffset = new(0x5DD183D31D12F605);
+    internal static readonly LazySchema _ImportantOffset = new(0x5DD183D31D12F605);
 
     public ref bool Important
     {
@@ -35,7 +35,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<bool>(_ImportantOffset.Value);
         }
     }
-    private static readonly LazySchema _EffectTimeOffset = new(0x5DD183D3C4A6D0EB);
+    internal static readonly LazySchema _EffectTimeOffset = new(0x5DD183D3C4A6D0EB);
     private GameTime_tImpl? _EffectTimeInstance;
 
     public GameTime_t EffectTime
@@ -47,7 +47,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return instance;
         }
     }
-    private static readonly LazySchema _GibDespawnTimeOffset = new(0x5DD183D3C5E3FD68);
+    internal static readonly LazySchema _GibDespawnTimeOffset = new(0x5DD183D3C5E3FD68);
     private GameTime_tImpl? _GibDespawnTimeInstance;
 
     public GameTime_t GibDespawnTime
@@ -59,7 +59,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return instance;
         }
     }
-    private static readonly LazySchema _CurrentFrictionOffset = new(0x5DD183D3B0BDB767);
+    internal static readonly LazySchema _CurrentFrictionOffset = new(0x5DD183D3B0BDB767);
 
     public ref int CurrentFriction
     {
@@ -68,7 +68,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<int>(_CurrentFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _MinFrictionOffset = new(0x5DD183D3F5CE358A);
+    internal static readonly LazySchema _MinFrictionOffset = new(0x5DD183D3F5CE358A);
 
     public ref int MinFriction
     {
@@ -77,7 +77,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<int>(_MinFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxFrictionOffset = new(0x5DD183D3E65F0BF0);
+    internal static readonly LazySchema _MaxFrictionOffset = new(0x5DD183D3E65F0BF0);
 
     public ref int MaxFriction
     {
@@ -86,7 +86,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<int>(_MaxFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _FrictionAnimStateOffset = new(0x5DD183D37188C9A0);
+    internal static readonly LazySchema _FrictionAnimStateOffset = new(0x5DD183D37188C9A0);
 
     public ref int FrictionAnimState
     {
@@ -95,7 +95,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<int>(_FrictionAnimStateOffset.Value);
         }
     }
-    private static readonly LazySchema _ReleaseRagdollOffset = new(0x5DD183D367AFABB1);
+    internal static readonly LazySchema _ReleaseRagdollOffset = new(0x5DD183D367AFABB1);
 
     public ref bool ReleaseRagdoll
     {
@@ -104,7 +104,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<bool>(_ReleaseRagdollOffset.Value);
         }
     }
-    private static readonly LazySchema _EyeAttachmentOffset = new(0x5DD183D3CDE31574);
+    internal static readonly LazySchema _EyeAttachmentOffset = new(0x5DD183D3CDE31574);
     private AttachmentHandle_tImpl? _EyeAttachmentInstance;
 
     public AttachmentHandle_t EyeAttachment
@@ -116,7 +116,7 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return instance;
         }
     }
-    private static readonly LazySchema _FadingOutOffset = new(0x5DD183D32002BDB8);
+    internal static readonly LazySchema _FadingOutOffset = new(0x5DD183D32002BDB8);
 
     public ref bool FadingOut
     {
@@ -125,38 +125,38 @@ internal partial class C_ClientRagdollImpl : CBaseAnimGraphImpl, C_ClientRagdoll
             return ref _Handle.AsRef<bool>(_FadingOutOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleEndOffset = new(0x5DD183D3544BE79C);
+    internal static readonly LazySchema _ScaleEndOffset = new(0x5DD183D3544BE79C);
     private SchemaFixedArray<float>? _ScaleEndInstance;
 
     public ISchemaFixedArray<float> ScaleEnd
     {
         get
         {
-            var instance = _ScaleEndInstance ??= new SchemaFixedArray<float>(0, 0x5DD183D3544BE79C, 10, 4, 4);
+            var instance = _ScaleEndInstance ??= new SchemaFixedArray<float>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _ScaleEndOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleTimeStartOffset = new(0x5DD183D303EA4A2E);
+    internal static readonly LazySchema _ScaleTimeStartOffset = new(0x5DD183D303EA4A2E);
     private SchemaClassFixedArray<GameTime_t>? _ScaleTimeStartInstance;
 
     public ISchemaClassFixedArray<GameTime_t> ScaleTimeStart
     {
         get
         {
-            var instance = _ScaleTimeStartInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0x5DD183D303EA4A2E, 10, 4, 4);
+            var instance = _ScaleTimeStartInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _ScaleTimeStartOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleTimeEndOffset = new(0x5DD183D3E1CF0D3B);
+    internal static readonly LazySchema _ScaleTimeEndOffset = new(0x5DD183D3E1CF0D3B);
     private SchemaClassFixedArray<GameTime_t>? _ScaleTimeEndInstance;
 
     public ISchemaClassFixedArray<GameTime_t> ScaleTimeEnd
     {
         get
         {
-            var instance = _ScaleTimeEndInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 0x5DD183D3E1CF0D3B, 10, 4, 4);
+            var instance = _ScaleTimeEndInstance ??= new SchemaClassFixedArray<GameTime_t>(0, 10, 4, 4);
             instance.DangerousSetHandle(_Handle + _ScaleTimeEndOffset.Value);
             return instance;
         }

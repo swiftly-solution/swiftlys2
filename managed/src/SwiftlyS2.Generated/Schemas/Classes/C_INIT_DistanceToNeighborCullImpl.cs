@@ -17,7 +17,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
 {
     public C_INIT_DistanceToNeighborCullImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0x9ADFD8BA00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x9ADFD8BA00DC4A68);
     private CPerParticleFloatInputImpl? _DistanceInstance;
 
     public CPerParticleFloatInput Distance
@@ -29,7 +29,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _IncludeRadiiOffset = new(0x9ADFD8BAC86BFED0);
+    internal static readonly LazySchema _IncludeRadiiOffset = new(0x9ADFD8BAC86BFED0);
 
     public ref bool IncludeRadii
     {
@@ -38,7 +38,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return ref _Handle.AsRef<bool>(_IncludeRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _LifespanOverlapOffset = new(0x9ADFD8BAB495428C);
+    internal static readonly LazySchema _LifespanOverlapOffset = new(0x9ADFD8BAB495428C);
     private CPerParticleFloatInputImpl? _LifespanOverlapInstance;
 
     public CPerParticleFloatInput LifespanOverlap
@@ -50,7 +50,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _FieldModifyOffset = new(0x9ADFD8BA7EAE1A51);
+    internal static readonly LazySchema _FieldModifyOffset = new(0x9ADFD8BA7EAE1A51);
     private ParticleAttributeIndex_tImpl? _FieldModifyInstance;
 
     public ParticleAttributeIndex_t FieldModify
@@ -62,7 +62,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _ModifyOffset = new(0x9ADFD8BA5C62D8D5);
+    internal static readonly LazySchema _ModifyOffset = new(0x9ADFD8BA5C62D8D5);
     private CPerParticleFloatInputImpl? _ModifyInstance;
 
     public CPerParticleFloatInput Modify
@@ -74,7 +74,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return instance;
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x9ADFD8BAFB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x9ADFD8BAFB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -83,7 +83,7 @@ internal partial class C_INIT_DistanceToNeighborCullImpl : CParticleFunctionInit
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _UseNeighborOffset = new(0x9ADFD8BAFBEB6DCE);
+    internal static readonly LazySchema _UseNeighborOffset = new(0x9ADFD8BAFBEB6DCE);
 
     public ref bool UseNeighbor
     {

@@ -17,7 +17,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
 {
     public CNmGraphDocTargetWarpNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TargetUpdateRuleOffset = new(0x9F54D6063E2C706F);
+    internal static readonly LazySchema _TargetUpdateRuleOffset = new(0x9F54D6063E2C706F);
 
     public ref CNmTargetWarpNode__TargetUpdateRule_t TargetUpdateRule
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<CNmTargetWarpNode__TargetUpdateRule_t>(_TargetUpdateRuleOffset.Value);
         }
     }
-    private static readonly LazySchema _AllowTargetUpdateOffset = new(0x9F54D6068A9C0712);
+    internal static readonly LazySchema _AllowTargetUpdateOffset = new(0x9F54D6068A9C0712);
 
     public ref bool AllowTargetUpdate
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<bool>(_AllowTargetUpdateOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignWithTargetAtLastWarpEventOffset = new(0x9F54D6066D2BBBD0);
+    internal static readonly LazySchema _AlignWithTargetAtLastWarpEventOffset = new(0x9F54D6066D2BBBD0);
 
     public ref bool AlignWithTargetAtLastWarpEvent
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<bool>(_AlignWithTargetAtLastWarpEventOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingModeOffset = new(0x9F54D606DDB31BE3);
+    internal static readonly LazySchema _SamplingModeOffset = new(0x9F54D606DDB31BE3);
 
     public ref CNmRootMotionData__SamplingMode_t SamplingMode
     {
@@ -53,7 +53,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<CNmRootMotionData__SamplingMode_t>(_SamplingModeOffset.Value);
         }
     }
-    private static readonly LazySchema _SamplingPositionErrorThresholdOffset = new(0x9F54D6069B4C2A98);
+    internal static readonly LazySchema _SamplingPositionErrorThresholdOffset = new(0x9F54D6069B4C2A98);
 
     public ref float SamplingPositionErrorThreshold
     {
@@ -62,7 +62,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<float>(_SamplingPositionErrorThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxTangentLengthOffset = new(0x9F54D60646EAA410);
+    internal static readonly LazySchema _MaxTangentLengthOffset = new(0x9F54D60646EAA410);
 
     public ref float MaxTangentLength
     {
@@ -71,7 +71,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<float>(_MaxTangentLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _LerpFallbackDistanceThresholdOffset = new(0x9F54D606BBC41F32);
+    internal static readonly LazySchema _LerpFallbackDistanceThresholdOffset = new(0x9F54D606BBC41F32);
 
     public ref float LerpFallbackDistanceThreshold
     {
@@ -80,7 +80,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<float>(_LerpFallbackDistanceThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpdateDistanceThresholdDegreesOffset = new(0x9F54D60691F16158);
+    internal static readonly LazySchema _TargetUpdateDistanceThresholdDegreesOffset = new(0x9F54D60691F16158);
 
     public ref float TargetUpdateDistanceThresholdDegrees
     {
@@ -89,7 +89,7 @@ internal partial class CNmGraphDocTargetWarpNodeImpl : CNmGraphDocVariationDataN
             return ref _Handle.AsRef<float>(_TargetUpdateDistanceThresholdDegreesOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetUpdateAngleThresholdDegreesOffset = new(0x9F54D6066D1A0A7E);
+    internal static readonly LazySchema _TargetUpdateAngleThresholdDegreesOffset = new(0x9F54D6066D1A0A7E);
 
     public ref float TargetUpdateAngleThresholdDegrees
     {

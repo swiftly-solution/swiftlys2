@@ -17,7 +17,7 @@ internal partial class C_INIT_RemapQAnglesToRotationImpl : CParticleFunctionInit
 {
     public C_INIT_RemapQAnglesToRotationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xD24C8C15B3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xD24C8C15B3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput

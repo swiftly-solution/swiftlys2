@@ -17,7 +17,7 @@ internal partial class CBotImpl : SchemaClass, CBot
 {
     public CBotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ControllerOffset = new(0x804AC5DB8F2DD553);
+    internal static readonly LazySchema _ControllerOffset = new(0x804AC5DB8F2DD553);
     private CCSPlayerControllerImpl? _ControllerInstance;
 
     public CCSPlayerController? Controller
@@ -31,7 +31,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return instance;
         }
     }
-    private static readonly LazySchema _PlayerOffset = new(0x804AC5DB2EC01D0E);
+    internal static readonly LazySchema _PlayerOffset = new(0x804AC5DB2EC01D0E);
     private CCSPlayerPawnImpl? _PlayerInstance;
 
     public CCSPlayerPawn? Player
@@ -45,7 +45,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return instance;
         }
     }
-    private static readonly LazySchema _HasSpawnedOffset = new(0x804AC5DBC2790687);
+    internal static readonly LazySchema _HasSpawnedOffset = new(0x804AC5DBC2790687);
 
     public ref bool HasSpawned
     {
@@ -54,7 +54,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<bool>(_HasSpawnedOffset.Value);
         }
     }
-    private static readonly LazySchema _IdOffset = new(0x804AC5DBB4B6E980);
+    internal static readonly LazySchema _IdOffset = new(0x804AC5DBB4B6E980);
 
     public ref uint Id
     {
@@ -63,7 +63,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<uint>(_IdOffset.Value);
         }
     }
-    private static readonly LazySchema _IsRunningOffset = new(0x804AC5DBE59BA57C);
+    internal static readonly LazySchema _IsRunningOffset = new(0x804AC5DBE59BA57C);
 
     public ref bool IsRunning
     {
@@ -72,7 +72,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<bool>(_IsRunningOffset.Value);
         }
     }
-    private static readonly LazySchema _IsCrouchingOffset = new(0x804AC5DB7C7E997D);
+    internal static readonly LazySchema _IsCrouchingOffset = new(0x804AC5DB7C7E997D);
 
     public ref bool IsCrouching
     {
@@ -81,7 +81,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<bool>(_IsCrouchingOffset.Value);
         }
     }
-    private static readonly LazySchema _ForwardSpeedOffset = new(0x804AC5DBD8FEDBBD);
+    internal static readonly LazySchema _ForwardSpeedOffset = new(0x804AC5DBD8FEDBBD);
 
     public ref float ForwardSpeed
     {
@@ -90,7 +90,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<float>(_ForwardSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _LeftSpeedOffset = new(0x804AC5DBA7C6445B);
+    internal static readonly LazySchema _LeftSpeedOffset = new(0x804AC5DBA7C6445B);
 
     public ref float LeftSpeed
     {
@@ -99,7 +99,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<float>(_LeftSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _VerticalSpeedOffset = new(0x804AC5DB379CEA66);
+    internal static readonly LazySchema _VerticalSpeedOffset = new(0x804AC5DB379CEA66);
 
     public ref float VerticalSpeed
     {
@@ -108,7 +108,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<float>(_VerticalSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ButtonFlagsOffset = new(0x804AC5DB82784FE8);
+    internal static readonly LazySchema _ButtonFlagsOffset = new(0x804AC5DB82784FE8);
 
     public ref ulong ButtonFlags
     {
@@ -117,7 +117,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<ulong>(_ButtonFlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpTimestampOffset = new(0x804AC5DBA7C5ED0B);
+    internal static readonly LazySchema _JumpTimestampOffset = new(0x804AC5DBA7C5ED0B);
 
     public ref float JumpTimestamp
     {
@@ -126,7 +126,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<float>(_JumpTimestampOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewForwardOffset = new(0x804AC5DBA852BF65);
+    internal static readonly LazySchema _ViewForwardOffset = new(0x804AC5DBA852BF65);
 
     public ref Vector ViewForward
     {
@@ -135,7 +135,7 @@ internal partial class CBotImpl : SchemaClass, CBot
             return ref _Handle.AsRef<Vector>(_ViewForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _PostureStackIndexOffset = new(0x804AC5DBCB65E443);
+    internal static readonly LazySchema _PostureStackIndexOffset = new(0x804AC5DBCB65E443);
 
     public ref int PostureStackIndex
     {

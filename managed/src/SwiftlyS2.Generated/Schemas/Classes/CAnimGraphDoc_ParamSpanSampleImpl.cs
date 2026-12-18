@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ParamSpanSampleImpl : SchemaClass, CAnimGra
 {
     public CAnimGraphDoc_ParamSpanSampleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xEBDC9F2D6B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xEBDC9F2D6B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_ParamSpanSampleImpl : SchemaClass, CAnimGra
             return instance;
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0xEBDC9F2D0C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0xEBDC9F2D0C77829F);
 
     public ref float Cycle
     {

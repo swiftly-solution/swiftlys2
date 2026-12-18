@@ -17,7 +17,7 @@ internal partial class CNmIDEventPercentageThroughNode__CDefinitionImpl : CNmBoo
 {
     public CNmIDEventPercentageThroughNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SourceStateNodeIdxOffset = new(0x3912E5963F0228C);
+    internal static readonly LazySchema _SourceStateNodeIdxOffset = new(0x3912E5963F0228C);
 
     public ref short SourceStateNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDEventPercentageThroughNode__CDefinitionImpl : CNmBoo
             return ref _Handle.AsRef<short>(_SourceStateNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _EventConditionRulesOffset = new(0x3912E59A904315F);
+    internal static readonly LazySchema _EventConditionRulesOffset = new(0x3912E59A904315F);
     private CNmBitFlagsImpl? _EventConditionRulesInstance;
 
     public CNmBitFlags EventConditionRules
@@ -38,7 +38,7 @@ internal partial class CNmIDEventPercentageThroughNode__CDefinitionImpl : CNmBoo
             return instance;
         }
     }
-    private static readonly LazySchema _EventIDOffset = new(0x3912E599D798A72);
+    internal static readonly LazySchema _EventIDOffset = new(0x3912E599D798A72);
 
     public ref CGlobalSymbol EventID
     {

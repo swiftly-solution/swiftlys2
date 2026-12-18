@@ -17,7 +17,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
 {
     public CNmSoundEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RelevanceOffset = new(0xDC15E5261E3F4008);
+    internal static readonly LazySchema _RelevanceOffset = new(0xDC15E5261E3F4008);
 
     public ref CNmEventRelevance_t Relevance
     {
@@ -26,7 +26,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             return ref _Handle.AsRef<CNmEventRelevance_t>(_RelevanceOffset.Value);
         }
     }
-    private static readonly LazySchema _NameOffset = new(0xDC15E5264D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xDC15E5264D8F5786);
 
     public string Name
     {
@@ -39,7 +39,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xDC15E5264B57E0AA);
+    internal static readonly LazySchema _PositionOffset = new(0xDC15E5264B57E0AA);
 
     public ref CNmSoundEvent__Position_t Position
     {
@@ -48,7 +48,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             return ref _Handle.AsRef<CNmSoundEvent__Position_t>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _AttachmentNameOffset = new(0xDC15E526295DA9CB);
+    internal static readonly LazySchema _AttachmentNameOffset = new(0xDC15E526295DA9CB);
 
     public string AttachmentName
     {
@@ -61,7 +61,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             Schema.SetCUtlString(_Handle, _AttachmentNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TagsOffset = new(0xDC15E526B46C8540);
+    internal static readonly LazySchema _TagsOffset = new(0xDC15E526B46C8540);
 
     public string Tags
     {
@@ -74,7 +74,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             Schema.SetCUtlString(_Handle, _TagsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ContinuePlayingSoundAtDurationEndOffset = new(0xDC15E5262CB53E61);
+    internal static readonly LazySchema _ContinuePlayingSoundAtDurationEndOffset = new(0xDC15E5262CB53E61);
 
     public ref bool ContinuePlayingSoundAtDurationEnd
     {
@@ -83,7 +83,7 @@ internal partial class CNmSoundEventImpl : CNmEventImpl, CNmSoundEvent
             return ref _Handle.AsRef<bool>(_ContinuePlayingSoundAtDurationEndOffset.Value);
         }
     }
-    private static readonly LazySchema _DurationInterruptionThresholdOffset = new(0xDC15E5269F1AA35B);
+    internal static readonly LazySchema _DurationInterruptionThresholdOffset = new(0xDC15E5269F1AA35B);
 
     public ref float DurationInterruptionThreshold
     {

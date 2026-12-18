@@ -17,7 +17,7 @@ internal partial class CStateMachineInstanceDataImpl : SchemaClass, CStateMachin
 {
     public CStateMachineInstanceDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TimeInStateOffset = new(0x45CA3157346E9ED2);
+    internal static readonly LazySchema _TimeInStateOffset = new(0x45CA3157346E9ED2);
 
     public ref float TimeInState
     {
@@ -26,7 +26,7 @@ internal partial class CStateMachineInstanceDataImpl : SchemaClass, CStateMachin
             return ref _Handle.AsRef<float>(_TimeInStateOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentTransitionIndexOffset = new(0x45CA315703E0E5EF);
+    internal static readonly LazySchema _CurrentTransitionIndexOffset = new(0x45CA315703E0E5EF);
     private SchemaUntypedField? _CurrentTransitionIndexInstance;
 
     public SchemaUntypedField CurrentTransitionIndex
@@ -38,7 +38,7 @@ internal partial class CStateMachineInstanceDataImpl : SchemaClass, CStateMachin
             return instance;
         }
     }
-    private static readonly LazySchema _PrevStateIndexOffset = new(0x45CA31575F8B244B);
+    internal static readonly LazySchema _PrevStateIndexOffset = new(0x45CA31575F8B244B);
 
     public ref int PrevStateIndex
     {
@@ -47,7 +47,7 @@ internal partial class CStateMachineInstanceDataImpl : SchemaClass, CStateMachin
             return ref _Handle.AsRef<int>(_PrevStateIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ScheduledTransitionIndexOffset = new(0x45CA3157C538D601);
+    internal static readonly LazySchema _ScheduledTransitionIndexOffset = new(0x45CA3157C538D601);
 
     public ref int ScheduledTransitionIndex
     {

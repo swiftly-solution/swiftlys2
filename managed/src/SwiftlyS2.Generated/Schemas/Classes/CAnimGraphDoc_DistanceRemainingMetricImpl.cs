@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
 {
     public CAnimGraphDoc_DistanceRemainingMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxDistanceOffset = new(0xA29B22398893360);
+    internal static readonly LazySchema _MaxDistanceOffset = new(0xA29B22398893360);
 
     public ref float MaxDistance
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<float>(_MaxDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterFixedMinDistanceOffset = new(0xA29B2235AD937B2);
+    internal static readonly LazySchema _FilterFixedMinDistanceOffset = new(0xA29B2235AD937B2);
 
     public ref bool FilterFixedMinDistance
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<bool>(_FilterFixedMinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinDistanceOffset = new(0xA29B22392BCAD06);
+    internal static readonly LazySchema _MinDistanceOffset = new(0xA29B22392BCAD06);
 
     public ref float MinDistance
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<float>(_MinDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterGoalDistanceOffset = new(0xA29B223A9641DB3);
+    internal static readonly LazySchema _FilterGoalDistanceOffset = new(0xA29B223A9641DB3);
 
     public ref bool FilterGoalDistance
     {
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<bool>(_FilterGoalDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StartGoalFilterDistanceOffset = new(0xA29B223531B6E2B);
+    internal static readonly LazySchema _StartGoalFilterDistanceOffset = new(0xA29B223531B6E2B);
 
     public ref float StartGoalFilterDistance
     {
@@ -62,7 +62,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<float>(_StartGoalFilterDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FilterGoalOvershootOffset = new(0xA29B2239A875DD1);
+    internal static readonly LazySchema _FilterGoalOvershootOffset = new(0xA29B2239A875DD1);
 
     public ref bool FilterGoalOvershoot
     {
@@ -71,7 +71,7 @@ internal partial class CAnimGraphDoc_DistanceRemainingMetricImpl : CAnimGraphDoc
             return ref _Handle.AsRef<bool>(_FilterGoalOvershootOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxGoalOvershootScaleOffset = new(0xA29B223D2E0A335);
+    internal static readonly LazySchema _MaxGoalOvershootScaleOffset = new(0xA29B223D2E0A335);
 
     public ref float MaxGoalOvershootScale
     {

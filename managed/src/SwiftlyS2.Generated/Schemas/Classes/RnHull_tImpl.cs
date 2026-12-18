@@ -17,7 +17,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
 {
     public RnHull_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CentroidOffset = new(0x856EB4A1107DFFF1);
+    internal static readonly LazySchema _CentroidOffset = new(0x856EB4A1107DFFF1);
 
     public ref Vector Centroid
     {
@@ -26,7 +26,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<Vector>(_CentroidOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAngularRadiusOffset = new(0x856EB4A1EF22DA79);
+    internal static readonly LazySchema _MaxAngularRadiusOffset = new(0x856EB4A1EF22DA79);
 
     public ref float MaxAngularRadius
     {
@@ -35,7 +35,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<float>(_MaxAngularRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _MinCentroidRadiusOffset = new(0x856EB4A1B0249D2F);
+    internal static readonly LazySchema _MinCentroidRadiusOffset = new(0x856EB4A1B0249D2F);
 
     public ref float MinCentroidRadius
     {
@@ -44,7 +44,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<float>(_MinCentroidRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _BoundsOffset = new(0x856EB4A1ABF76288);
+    internal static readonly LazySchema _BoundsOffset = new(0x856EB4A1ABF76288);
     private AABB_tImpl? _BoundsInstance;
 
     public AABB_t Bounds
@@ -56,7 +56,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return instance;
         }
     }
-    private static readonly LazySchema _OrthographicAreasOffset = new(0x856EB4A1B74855D3);
+    internal static readonly LazySchema _OrthographicAreasOffset = new(0x856EB4A1B74855D3);
 
     public ref Vector OrthographicAreas
     {
@@ -65,7 +65,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<Vector>(_OrthographicAreasOffset.Value);
         }
     }
-    private static readonly LazySchema _MassPropertiesOffset = new(0x856EB4A1492CEDF8);
+    internal static readonly LazySchema _MassPropertiesOffset = new(0x856EB4A1492CEDF8);
 
     public ref matrix3x4_t MassProperties
     {
@@ -74,7 +74,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<matrix3x4_t>(_MassPropertiesOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0x856EB4A17647E0C9);
+    internal static readonly LazySchema _VolumeOffset = new(0x856EB4A17647E0C9);
 
     public ref float Volume
     {
@@ -83,7 +83,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _SurfaceAreaOffset = new(0x856EB4A1E4AE7C2F);
+    internal static readonly LazySchema _SurfaceAreaOffset = new(0x856EB4A1E4AE7C2F);
 
     public ref float SurfaceArea
     {
@@ -92,7 +92,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<float>(_SurfaceAreaOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexPositionsOffset = new(0x856EB4A1E553E225);
+    internal static readonly LazySchema _VertexPositionsOffset = new(0x856EB4A1E553E225);
 
     public ref CUtlVector<Vector> VertexPositions
     {
@@ -101,7 +101,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<CUtlVector<Vector>>(_VertexPositionsOffset.Value);
         }
     }
-    private static readonly LazySchema _FacePlanesOffset = new(0x856EB4A1FE0AFD57);
+    internal static readonly LazySchema _FacePlanesOffset = new(0x856EB4A1FE0AFD57);
 
     public ref CUtlVector<RnPlane_t> FacePlanes
     {
@@ -110,7 +110,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<CUtlVector<RnPlane_t>>(_FacePlanesOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x856EB4A1CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x856EB4A1CE6E9C28);
 
     public ref uint Flags
     {
@@ -119,7 +119,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _RegionSVMOffset = new(0x856EB4A18AD82DC9);
+    internal static readonly LazySchema _RegionSVMOffset = new(0x856EB4A18AD82DC9);
     private CRegionSVMImpl? _RegionSVMInstance;
 
     public CRegionSVM? RegionSVM
@@ -133,7 +133,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return instance;
         }
     }
-    private static readonly LazySchema _VerticesOffset = new(0x856EB4A1E4F9760E);
+    internal static readonly LazySchema _VerticesOffset = new(0x856EB4A1E4F9760E);
 
     public ref CUtlVector<RnVertex_t> Vertices
     {
@@ -142,7 +142,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<CUtlVector<RnVertex_t>>(_VerticesOffset.Value);
         }
     }
-    private static readonly LazySchema _EdgesOffset = new(0x856EB4A1CFE839DD);
+    internal static readonly LazySchema _EdgesOffset = new(0x856EB4A1CFE839DD);
 
     public ref CUtlVector<RnHalfEdge_t> Edges
     {
@@ -151,7 +151,7 @@ internal partial class RnHull_tImpl : SchemaClass, RnHull_t
             return ref _Handle.AsRef<CUtlVector<RnHalfEdge_t>>(_EdgesOffset.Value);
         }
     }
-    private static readonly LazySchema _FacesOffset = new(0x856EB4A1B57F1DFD);
+    internal static readonly LazySchema _FacesOffset = new(0x856EB4A1B57F1DFD);
 
     public ref CUtlVector<RnFace_t> Faces
     {

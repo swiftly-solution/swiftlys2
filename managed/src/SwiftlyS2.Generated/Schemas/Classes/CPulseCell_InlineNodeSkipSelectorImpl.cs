@@ -17,7 +17,7 @@ internal partial class CPulseCell_InlineNodeSkipSelectorImpl : CPulseCell_BaseFl
 {
     public CPulseCell_InlineNodeSkipSelectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlowNodeIDOffset = new(0x43AF14578ED47FBC);
+    internal static readonly LazySchema _FlowNodeIDOffset = new(0x43AF14578ED47FBC);
     private PulseDocNodeID_tImpl? _FlowNodeIDInstance;
 
     public PulseDocNodeID_t FlowNodeID
@@ -29,7 +29,7 @@ internal partial class CPulseCell_InlineNodeSkipSelectorImpl : CPulseCell_BaseFl
             return instance;
         }
     }
-    private static readonly LazySchema _AndOffset = new(0x43AF14573A289986);
+    internal static readonly LazySchema _AndOffset = new(0x43AF14573A289986);
 
     public ref bool And
     {
@@ -38,7 +38,7 @@ internal partial class CPulseCell_InlineNodeSkipSelectorImpl : CPulseCell_BaseFl
             return ref _Handle.AsRef<bool>(_AndOffset.Value);
         }
     }
-    private static readonly LazySchema _PassOutflowOffset = new(0x43AF145724AA6434);
+    internal static readonly LazySchema _PassOutflowOffset = new(0x43AF145724AA6434);
     private PulseSelectorOutflowList_tImpl? _PassOutflowInstance;
 
     public PulseSelectorOutflowList_t PassOutflow
@@ -50,7 +50,7 @@ internal partial class CPulseCell_InlineNodeSkipSelectorImpl : CPulseCell_BaseFl
             return instance;
         }
     }
-    private static readonly LazySchema _FailOutflowOffset = new(0x43AF1457AC90C0E3);
+    internal static readonly LazySchema _FailOutflowOffset = new(0x43AF1457AC90C0E3);
     private CPulse_OutflowConnectionImpl? _FailOutflowInstance;
 
     public CPulse_OutflowConnection FailOutflow

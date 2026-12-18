@@ -17,19 +17,19 @@ internal partial class FeTri_tImpl : SchemaClass, FeTri_t
 {
     public FeTri_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NodeOffset = new(0x75C07D86CD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x75C07D86CD6694B9);
     private SchemaFixedArray<ushort>? _NodeInstance;
 
     public ISchemaFixedArray<ushort> Node
     {
         get
         {
-            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 0x75C07D86CD6694B9, 3, 2, 2);
+            var instance = _NodeInstance ??= new SchemaFixedArray<ushort>(0, 3, 2, 2);
             instance.DangerousSetHandle(_Handle + _NodeOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _W1Offset = new(0x75C07D8610473805);
+    internal static readonly LazySchema _W1Offset = new(0x75C07D8610473805);
 
     public ref float W1
     {
@@ -38,7 +38,7 @@ internal partial class FeTri_tImpl : SchemaClass, FeTri_t
             return ref _Handle.AsRef<float>(_W1Offset.Value);
         }
     }
-    private static readonly LazySchema _W2Offset = new(0x75C07D860D47334C);
+    internal static readonly LazySchema _W2Offset = new(0x75C07D860D47334C);
 
     public ref float W2
     {
@@ -47,7 +47,7 @@ internal partial class FeTri_tImpl : SchemaClass, FeTri_t
             return ref _Handle.AsRef<float>(_W2Offset.Value);
         }
     }
-    private static readonly LazySchema _V1xOffset = new(0x75C07D8680EC4B30);
+    internal static readonly LazySchema _V1xOffset = new(0x75C07D8680EC4B30);
 
     public ref float V1x
     {
@@ -56,7 +56,7 @@ internal partial class FeTri_tImpl : SchemaClass, FeTri_t
             return ref _Handle.AsRef<float>(_V1xOffset.Value);
         }
     }
-    private static readonly LazySchema _V2Offset = new(0x75C07D86974A4B21);
+    internal static readonly LazySchema _V2Offset = new(0x75C07D86974A4B21);
 
     public ref Vector2D V2
     {

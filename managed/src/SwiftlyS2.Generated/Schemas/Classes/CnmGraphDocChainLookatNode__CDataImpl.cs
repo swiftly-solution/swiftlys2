@@ -17,7 +17,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
 {
     public CnmGraphDocChainLookatNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EndEffectorBoneNameOffset = new(0xE2360255EB49B31B);
+    internal static readonly LazySchema _EndEffectorBoneNameOffset = new(0xE2360255EB49B31B);
 
     public string EndEffectorBoneName
     {
@@ -30,7 +30,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
             Schema.SetCUtlString(_Handle, _EndEffectorBoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _EndEffectorForwardAxisOffset = new(0xE2360255FB45FDBE);
+    internal static readonly LazySchema _EndEffectorForwardAxisOffset = new(0xE2360255FB45FDBE);
 
     public ref Vector EndEffectorForwardAxis
     {
@@ -39,7 +39,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
             return ref _Handle.AsRef<Vector>(_EndEffectorForwardAxisOffset.Value);
         }
     }
-    private static readonly LazySchema _EndEffectorOffsetOffset = new(0xE23602559CBCDDD9);
+    internal static readonly LazySchema _EndEffectorOffsetOffset = new(0xE23602559CBCDDD9);
 
     public ref Vector EndEffectorOffset
     {
@@ -48,7 +48,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
             return ref _Handle.AsRef<Vector>(_EndEffectorOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _ChainLengthOffset = new(0xE2360255ACB94336);
+    internal static readonly LazySchema _ChainLengthOffset = new(0xE2360255ACB94336);
 
     public ref byte ChainLength
     {
@@ -57,7 +57,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
             return ref _Handle.AsRef<byte>(_ChainLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xE23602556D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xE23602556D3A08FC);
 
     public ref float BlendTimeSeconds
     {
@@ -66,7 +66,7 @@ internal partial class CnmGraphDocChainLookatNode__CDataImpl : CNmGraphDocVariat
             return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _ChainWeightsOffset = new(0xE236025561882157);
+    internal static readonly LazySchema _ChainWeightsOffset = new(0xE236025561882157);
 
     public ref CUtlVector<float> ChainWeights
     {

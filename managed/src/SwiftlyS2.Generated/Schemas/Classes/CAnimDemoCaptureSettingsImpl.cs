@@ -17,7 +17,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
 {
     public CAnimDemoCaptureSettingsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ErrorRangeSplineRotationOffset = new(0xD4FC71974DBFEF49);
+    internal static readonly LazySchema _ErrorRangeSplineRotationOffset = new(0xD4FC71974DBFEF49);
 
     public ref Vector2D ErrorRangeSplineRotation
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorRangeSplineTranslationOffset = new(0xD4FC71972D53C5DE);
+    internal static readonly LazySchema _ErrorRangeSplineTranslationOffset = new(0xD4FC71972D53C5DE);
 
     public ref Vector2D ErrorRangeSplineTranslation
     {
@@ -35,7 +35,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorRangeSplineScaleOffset = new(0xD4FC7197E6E421C7);
+    internal static readonly LazySchema _ErrorRangeSplineScaleOffset = new(0xD4FC7197E6E421C7);
 
     public ref Vector2D ErrorRangeSplineScale
     {
@@ -44,7 +44,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeSplineScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IkRotation_MaxSplineErrorOffset = new(0xD4FC71971DA8FCB5);
+    internal static readonly LazySchema _IkRotation_MaxSplineErrorOffset = new(0xD4FC71971DA8FCB5);
 
     public ref float IkRotation_MaxSplineError
     {
@@ -53,7 +53,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<float>(_IkRotation_MaxSplineErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _IkTranslation_MaxSplineErrorOffset = new(0xD4FC719732DF1990);
+    internal static readonly LazySchema _IkTranslation_MaxSplineErrorOffset = new(0xD4FC719732DF1990);
 
     public ref float IkTranslation_MaxSplineError
     {
@@ -62,7 +62,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<float>(_IkTranslation_MaxSplineErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorRangeQuantizationRotationOffset = new(0xD4FC7197D6AADA59);
+    internal static readonly LazySchema _ErrorRangeQuantizationRotationOffset = new(0xD4FC7197D6AADA59);
 
     public ref Vector2D ErrorRangeQuantizationRotation
     {
@@ -71,7 +71,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationRotationOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorRangeQuantizationTranslationOffset = new(0xD4FC71975BCCF6AE);
+    internal static readonly LazySchema _ErrorRangeQuantizationTranslationOffset = new(0xD4FC71975BCCF6AE);
 
     public ref Vector2D ErrorRangeQuantizationTranslation
     {
@@ -80,7 +80,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationTranslationOffset.Value);
         }
     }
-    private static readonly LazySchema _ErrorRangeQuantizationScaleOffset = new(0xD4FC7197E7487A37);
+    internal static readonly LazySchema _ErrorRangeQuantizationScaleOffset = new(0xD4FC7197E7487A37);
 
     public ref Vector2D ErrorRangeQuantizationScale
     {
@@ -89,7 +89,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<Vector2D>(_ErrorRangeQuantizationScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IkRotation_MaxQuantizationErrorOffset = new(0xD4FC71973F1ED56D);
+    internal static readonly LazySchema _IkRotation_MaxQuantizationErrorOffset = new(0xD4FC71973F1ED56D);
 
     public ref float IkRotation_MaxQuantizationError
     {
@@ -98,7 +98,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<float>(_IkRotation_MaxQuantizationErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _IkTranslation_MaxQuantizationErrorOffset = new(0xD4FC7197BF5570E8);
+    internal static readonly LazySchema _IkTranslation_MaxQuantizationErrorOffset = new(0xD4FC7197BF5570E8);
 
     public ref float IkTranslation_MaxQuantizationError
     {
@@ -107,7 +107,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<float>(_IkTranslation_MaxQuantizationErrorOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseSequenceOffset = new(0xD4FC719704AABA45);
+    internal static readonly LazySchema _BaseSequenceOffset = new(0xD4FC719704AABA45);
 
     public string BaseSequence
     {
@@ -120,7 +120,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             Schema.SetCUtlString(_Handle, _BaseSequenceOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BaseSequenceFrameOffset = new(0xD4FC71972BAAA932);
+    internal static readonly LazySchema _BaseSequenceFrameOffset = new(0xD4FC71972BAAA932);
 
     public ref int BaseSequenceFrame
     {
@@ -129,7 +129,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<int>(_BaseSequenceFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneSelectionModeOffset = new(0xD4FC71971C4BEF04);
+    internal static readonly LazySchema _BoneSelectionModeOffset = new(0xD4FC71971C4BEF04);
 
     public ref EDemoBoneSelectionMode BoneSelectionMode
     {
@@ -138,7 +138,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<EDemoBoneSelectionMode>(_BoneSelectionModeOffset.Value);
         }
     }
-    private static readonly LazySchema _BonesOffset = new(0xD4FC71970FDA60D4);
+    internal static readonly LazySchema _BonesOffset = new(0xD4FC71970FDA60D4);
 
     public ref CUtlVector<BoneDemoCaptureSettings_t> Bones
     {
@@ -147,7 +147,7 @@ internal partial class CAnimDemoCaptureSettingsImpl : SchemaClass, CAnimDemoCapt
             return ref _Handle.AsRef<CUtlVector<BoneDemoCaptureSettings_t>>(_BonesOffset.Value);
         }
     }
-    private static readonly LazySchema _IkChainsOffset = new(0xD4FC7197A467D4E7);
+    internal static readonly LazySchema _IkChainsOffset = new(0xD4FC7197A467D4E7);
 
     public ref CUtlVector<IKDemoCaptureSettings_t> IkChains
     {

@@ -17,7 +17,7 @@ internal partial class CLocalContrastLayerImpl : CColorCorrectionLayerImpl, CLoc
 {
     public CLocalContrastLayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamsOffset = new(0x4AB63BD8640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0x4AB63BD8640EA8F3);
     private PostProcessingLocalContrastParameters_tImpl? _ParamsInstance;
 
     public PostProcessingLocalContrastParameters_t Params

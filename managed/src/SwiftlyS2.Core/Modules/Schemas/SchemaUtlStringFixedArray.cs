@@ -2,7 +2,7 @@ using SwiftlyS2.Shared.Schemas;
 
 namespace SwiftlyS2.Core.Schemas;
 
-internal class SchemaUtlStringFixedArray( nint handle, ulong hash, int elementCount, int elementSize, int elementAlignment ) : SchemaFixedArray<nint>(handle, hash, elementCount, elementSize, elementAlignment), ISchemaUtlStringFixedArray
+internal class SchemaUtlStringFixedArray( nint handle, int elementCount, int elementSize, int elementAlignment ) : SchemaFixedArray<nint>(handle, elementCount, elementSize, elementAlignment), ISchemaUtlStringFixedArray
 {
     public new string this[int index] {
         get {

@@ -17,7 +17,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
 {
     public CSequenceGroupDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF2F9B8263D22D49);
+    internal static readonly LazySchema _NameOffset = new(0xF2F9B8263D22D49);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xF2F9B82CE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xF2F9B82CE6E9C28);
 
     public ref uint Flags
     {
@@ -35,7 +35,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSequenceNameArrayOffset = new(0xF2F9B820E9F09FF);
+    internal static readonly LazySchema _LocalSequenceNameArrayOffset = new(0xF2F9B820E9F09FF);
 
     public ref CUtlVector<CBufferString> LocalSequenceNameArray
     {
@@ -44,7 +44,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalSequenceNameArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalS1SeqDescArrayOffset = new(0xF2F9B828BEF5ECB);
+    internal static readonly LazySchema _LocalS1SeqDescArrayOffset = new(0xF2F9B828BEF5ECB);
 
     public ref CUtlVector<CSeqS1SeqDesc> LocalS1SeqDescArray
     {
@@ -53,7 +53,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalS1SeqDescArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalMultiSeqDescArrayOffset = new(0xF2F9B82DC0E5EC6);
+    internal static readonly LazySchema _LocalMultiSeqDescArrayOffset = new(0xF2F9B82DC0E5EC6);
 
     public ref CUtlVector<CSeqS1SeqDesc> LocalMultiSeqDescArray
     {
@@ -62,7 +62,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqS1SeqDesc>>(_LocalMultiSeqDescArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalSynthAnimDescArrayOffset = new(0xF2F9B82BD6C1F83);
+    internal static readonly LazySchema _LocalSynthAnimDescArrayOffset = new(0xF2F9B82BD6C1F83);
 
     public ref CUtlVector<CSeqSynthAnimDesc> LocalSynthAnimDescArray
     {
@@ -71,7 +71,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqSynthAnimDesc>>(_LocalSynthAnimDescArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCmdSeqDescArrayOffset = new(0xF2F9B822371FDAB);
+    internal static readonly LazySchema _LocalCmdSeqDescArrayOffset = new(0xF2F9B822371FDAB);
 
     public ref CUtlVector<CSeqCmdSeqDesc> LocalCmdSeqDescArray
     {
@@ -80,7 +80,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqCmdSeqDesc>>(_LocalCmdSeqDescArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBoneMaskArrayOffset = new(0xF2F9B82C880268F);
+    internal static readonly LazySchema _LocalBoneMaskArrayOffset = new(0xF2F9B82C880268F);
 
     public ref CUtlVector<CSeqBoneMaskList> LocalBoneMaskArray
     {
@@ -89,7 +89,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqBoneMaskList>>(_LocalBoneMaskArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalScaleSetArrayOffset = new(0xF2F9B8241FDCDAB);
+    internal static readonly LazySchema _LocalScaleSetArrayOffset = new(0xF2F9B8241FDCDAB);
 
     public ref CUtlVector<CSeqScaleSet> LocalScaleSetArray
     {
@@ -98,7 +98,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqScaleSet>>(_LocalScaleSetArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalBoneNameArrayOffset = new(0xF2F9B82B86CAC56);
+    internal static readonly LazySchema _LocalBoneNameArrayOffset = new(0xF2F9B82B86CAC56);
 
     public ref CUtlVector<CBufferString> LocalBoneNameArray
     {
@@ -107,7 +107,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CBufferString>>(_LocalBoneNameArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalNodeNameOffset = new(0xF2F9B82EDCB530F);
+    internal static readonly LazySchema _LocalNodeNameOffset = new(0xF2F9B82EDCB530F);
 
     public ref CBufferString LocalNodeName
     {
@@ -116,7 +116,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CBufferString>(_LocalNodeNameOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalPoseParamArrayOffset = new(0xF2F9B82FF654A73);
+    internal static readonly LazySchema _LocalPoseParamArrayOffset = new(0xF2F9B82FF654A73);
 
     public ref CUtlVector<CSeqPoseParamDesc> LocalPoseParamArray
     {
@@ -125,7 +125,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return ref _Handle.AsRef<CUtlVector<CSeqPoseParamDesc>>(_LocalPoseParamArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _KeyValuesOffset = new(0xF2F9B8221578BC2);
+    internal static readonly LazySchema _KeyValuesOffset = new(0xF2F9B8221578BC2);
     private SchemaUntypedField? _KeyValuesInstance;
 
     public SchemaUntypedField KeyValues
@@ -137,7 +137,7 @@ internal partial class CSequenceGroupDataImpl : SchemaClass, CSequenceGroupData
             return instance;
         }
     }
-    private static readonly LazySchema _LocalIKAutoplayLockArrayOffset = new(0xF2F9B82AD4D3FFB);
+    internal static readonly LazySchema _LocalIKAutoplayLockArrayOffset = new(0xF2F9B82AD4D3FFB);
 
     public ref CUtlVector<CSeqIKLock> LocalIKAutoplayLockArray
     {

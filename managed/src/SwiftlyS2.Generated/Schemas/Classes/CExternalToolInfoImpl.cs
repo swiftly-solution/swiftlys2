@@ -17,7 +17,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
 {
     public CExternalToolInfoImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExecutableOffset = new(0xBDCFBFEFA4BC4A8D);
+    internal static readonly LazySchema _ExecutableOffset = new(0xBDCFBFEFA4BC4A8D);
 
     public string Executable
     {
@@ -30,7 +30,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             Schema.SetCUtlString(_Handle, _ExecutableOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ArgsOffset = new(0xBDCFBFEFDAB98BBC);
+    internal static readonly LazySchema _ArgsOffset = new(0xBDCFBFEFDAB98BBC);
 
     public string Args
     {
@@ -43,7 +43,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             Schema.SetCUtlString(_Handle, _ArgsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _ArgsWithLineColumnOffset = new(0xBDCFBFEF369526BC);
+    internal static readonly LazySchema _ArgsWithLineColumnOffset = new(0xBDCFBFEF369526BC);
 
     public string ArgsWithLineColumn
     {
@@ -56,7 +56,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             Schema.SetCUtlString(_Handle, _ArgsWithLineColumnOffset.Value, value);
         }
     }
-    private static readonly LazySchema _WorkingDirOffset = new(0xBDCFBFEF716F9D3F);
+    internal static readonly LazySchema _WorkingDirOffset = new(0xBDCFBFEF716F9D3F);
 
     public string WorkingDir
     {
@@ -69,7 +69,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             Schema.SetCUtlString(_Handle, _WorkingDirOffset.Value, value);
         }
     }
-    private static readonly LazySchema _MatchSystemExecutableOffset = new(0xBDCFBFEFC73EA4D7);
+    internal static readonly LazySchema _MatchSystemExecutableOffset = new(0xBDCFBFEFC73EA4D7);
 
     public string MatchSystemExecutable
     {
@@ -82,7 +82,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             Schema.SetCUtlString(_Handle, _MatchSystemExecutableOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SupportedExtsOffset = new(0xBDCFBFEF87126589);
+    internal static readonly LazySchema _SupportedExtsOffset = new(0xBDCFBFEF87126589);
 
     public ref CUtlVector<CUtlString> SupportedExts
     {
@@ -91,7 +91,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_SupportedExtsOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityExtsOffset = new(0xBDCFBFEFB3FFA269);
+    internal static readonly LazySchema _PriorityExtsOffset = new(0xBDCFBFEFB3FFA269);
 
     public ref CUtlVector<CUtlString> PriorityExts
     {
@@ -100,7 +100,7 @@ internal partial class CExternalToolInfoImpl : CBaseToolInfoImpl, CExternalToolI
             return ref _Handle.AsRef<CUtlVector<CUtlString>>(_PriorityExtsOffset.Value);
         }
     }
-    private static readonly LazySchema _DebugCommandlineOffset = new(0xBDCFBFEF21AE642B);
+    internal static readonly LazySchema _DebugCommandlineOffset = new(0xBDCFBFEF21AE642B);
 
     public ref bool DebugCommandline
     {

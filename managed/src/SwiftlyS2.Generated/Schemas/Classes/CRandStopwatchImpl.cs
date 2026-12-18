@@ -17,7 +17,7 @@ internal partial class CRandStopwatchImpl : CStopwatchBaseImpl, CRandStopwatch
 {
     public CRandStopwatchImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinIntervalOffset = new(0x538C26044BB35EE4);
+    internal static readonly LazySchema _MinIntervalOffset = new(0x538C26044BB35EE4);
 
     public ref float MinInterval
     {
@@ -26,7 +26,7 @@ internal partial class CRandStopwatchImpl : CStopwatchBaseImpl, CRandStopwatch
             return ref _Handle.AsRef<float>(_MinIntervalOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxIntervalOffset = new(0x538C2604400B2156);
+    internal static readonly LazySchema _MaxIntervalOffset = new(0x538C2604400B2156);
 
     public ref float MaxInterval
     {

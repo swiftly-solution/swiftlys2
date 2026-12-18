@@ -17,7 +17,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
 {
     public CFeJiggleBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0xC064D4BDCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0xC064D4BDCE6E9C28);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _LengthOffset = new(0xC064D4BDFF9776DF);
+    internal static readonly LazySchema _LengthOffset = new(0xC064D4BDFF9776DF);
 
     public ref float Length
     {
@@ -35,7 +35,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_LengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TipMassOffset = new(0xC064D4BDEB1310B8);
+    internal static readonly LazySchema _TipMassOffset = new(0xC064D4BDEB1310B8);
 
     public ref float TipMass
     {
@@ -44,7 +44,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_TipMassOffset.Value);
         }
     }
-    private static readonly LazySchema _YawStiffnessOffset = new(0xC064D4BDDBF83D43);
+    internal static readonly LazySchema _YawStiffnessOffset = new(0xC064D4BDDBF83D43);
 
     public ref float YawStiffness
     {
@@ -53,7 +53,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_YawStiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _YawDampingOffset = new(0xC064D4BD2F1091CC);
+    internal static readonly LazySchema _YawDampingOffset = new(0xC064D4BD2F1091CC);
 
     public ref float YawDamping
     {
@@ -62,7 +62,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_YawDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchStiffnessOffset = new(0xC064D4BD3553FEE0);
+    internal static readonly LazySchema _PitchStiffnessOffset = new(0xC064D4BD3553FEE0);
 
     public ref float PitchStiffness
     {
@@ -71,7 +71,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_PitchStiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchDampingOffset = new(0xC064D4BDDE2FCEFF);
+    internal static readonly LazySchema _PitchDampingOffset = new(0xC064D4BDDE2FCEFF);
 
     public ref float PitchDamping
     {
@@ -80,7 +80,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_PitchDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AlongStiffnessOffset = new(0xC064D4BD677C6B51);
+    internal static readonly LazySchema _AlongStiffnessOffset = new(0xC064D4BD677C6B51);
 
     public ref float AlongStiffness
     {
@@ -89,7 +89,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_AlongStiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _AlongDampingOffset = new(0xC064D4BDE7D22252);
+    internal static readonly LazySchema _AlongDampingOffset = new(0xC064D4BDE7D22252);
 
     public ref float AlongDamping
     {
@@ -98,7 +98,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_AlongDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _AngleLimitOffset = new(0xC064D4BD2A410905);
+    internal static readonly LazySchema _AngleLimitOffset = new(0xC064D4BD2A410905);
 
     public ref float AngleLimit
     {
@@ -107,7 +107,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_AngleLimitOffset.Value);
         }
     }
-    private static readonly LazySchema _MinYawOffset = new(0xC064D4BD4496E01C);
+    internal static readonly LazySchema _MinYawOffset = new(0xC064D4BD4496E01C);
 
     public ref float MinYaw
     {
@@ -116,7 +116,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_MinYawOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxYawOffset = new(0xC064D4BD19C4AE42);
+    internal static readonly LazySchema _MaxYawOffset = new(0xC064D4BD19C4AE42);
 
     public ref float MaxYaw
     {
@@ -125,7 +125,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_MaxYawOffset.Value);
         }
     }
-    private static readonly LazySchema _YawFrictionOffset = new(0xC064D4BD07FAF648);
+    internal static readonly LazySchema _YawFrictionOffset = new(0xC064D4BD07FAF648);
 
     public ref float YawFriction
     {
@@ -134,7 +134,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_YawFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _YawBounceOffset = new(0xC064D4BD156E2E2A);
+    internal static readonly LazySchema _YawBounceOffset = new(0xC064D4BD156E2E2A);
 
     public ref float YawBounce
     {
@@ -143,7 +143,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_YawBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _MinPitchOffset = new(0xC064D4BDE0093115);
+    internal static readonly LazySchema _MinPitchOffset = new(0xC064D4BDE0093115);
 
     public ref float MinPitch
     {
@@ -152,7 +152,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_MinPitchOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxPitchOffset = new(0xC064D4BD1F14D2C3);
+    internal static readonly LazySchema _MaxPitchOffset = new(0xC064D4BD1F14D2C3);
 
     public ref float MaxPitch
     {
@@ -161,7 +161,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_MaxPitchOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchFrictionOffset = new(0xC064D4BDB31D7A5D);
+    internal static readonly LazySchema _PitchFrictionOffset = new(0xC064D4BDB31D7A5D);
 
     public ref float PitchFriction
     {
@@ -170,7 +170,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_PitchFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _PitchBounceOffset = new(0xC064D4BDAC140AE3);
+    internal static readonly LazySchema _PitchBounceOffset = new(0xC064D4BDAC140AE3);
 
     public ref float PitchBounce
     {
@@ -179,7 +179,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_PitchBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMassOffset = new(0xC064D4BDC56419D2);
+    internal static readonly LazySchema _BaseMassOffset = new(0xC064D4BDC56419D2);
 
     public ref float BaseMass
     {
@@ -188,7 +188,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMassOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseStiffnessOffset = new(0xC064D4BD32834B1B);
+    internal static readonly LazySchema _BaseStiffnessOffset = new(0xC064D4BD32834B1B);
 
     public ref float BaseStiffness
     {
@@ -197,7 +197,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseStiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseDampingOffset = new(0xC064D4BDB3E982B4);
+    internal static readonly LazySchema _BaseDampingOffset = new(0xC064D4BDB3E982B4);
 
     public ref float BaseDamping
     {
@@ -206,7 +206,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseDampingOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMinLeftOffset = new(0xC064D4BD796C25E3);
+    internal static readonly LazySchema _BaseMinLeftOffset = new(0xC064D4BD796C25E3);
 
     public ref float BaseMinLeft
     {
@@ -215,7 +215,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMinLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMaxLeftOffset = new(0xC064D4BDB9338D95);
+    internal static readonly LazySchema _BaseMaxLeftOffset = new(0xC064D4BDB9338D95);
 
     public ref float BaseMaxLeft
     {
@@ -224,7 +224,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMaxLeftOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseLeftFrictionOffset = new(0xC064D4BD591435B1);
+    internal static readonly LazySchema _BaseLeftFrictionOffset = new(0xC064D4BD591435B1);
 
     public ref float BaseLeftFriction
     {
@@ -233,7 +233,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseLeftFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMinUpOffset = new(0xC064D4BD993DE07B);
+    internal static readonly LazySchema _BaseMinUpOffset = new(0xC064D4BD993DE07B);
 
     public ref float BaseMinUp
     {
@@ -242,7 +242,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMinUpOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMaxUpOffset = new(0xC064D4BD81FA3CF9);
+    internal static readonly LazySchema _BaseMaxUpOffset = new(0xC064D4BD81FA3CF9);
 
     public ref float BaseMaxUp
     {
@@ -251,7 +251,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMaxUpOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseUpFrictionOffset = new(0xC064D4BD657E3D81);
+    internal static readonly LazySchema _BaseUpFrictionOffset = new(0xC064D4BD657E3D81);
 
     public ref float BaseUpFriction
     {
@@ -260,7 +260,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseUpFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMinForwardOffset = new(0xC064D4BDF05F062B);
+    internal static readonly LazySchema _BaseMinForwardOffset = new(0xC064D4BDF05F062B);
 
     public ref float BaseMinForward
     {
@@ -269,7 +269,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMinForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseMaxForwardOffset = new(0xC064D4BDB071FCD9);
+    internal static readonly LazySchema _BaseMaxForwardOffset = new(0xC064D4BDB071FCD9);
 
     public ref float BaseMaxForward
     {
@@ -278,7 +278,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseMaxForwardOffset.Value);
         }
     }
-    private static readonly LazySchema _BaseForwardFrictionOffset = new(0xC064D4BD1DC9EF21);
+    internal static readonly LazySchema _BaseForwardFrictionOffset = new(0xC064D4BD1DC9EF21);
 
     public ref float BaseForwardFriction
     {
@@ -287,7 +287,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_BaseForwardFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _Radius0Offset = new(0xC064D4BDB20C6987);
+    internal static readonly LazySchema _Radius0Offset = new(0xC064D4BDB20C6987);
 
     public ref float Radius0
     {
@@ -296,7 +296,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_Radius0Offset.Value);
         }
     }
-    private static readonly LazySchema _Radius1Offset = new(0xC064D4BDB10C67F4);
+    internal static readonly LazySchema _Radius1Offset = new(0xC064D4BDB10C67F4);
 
     public ref float Radius1
     {
@@ -305,7 +305,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<float>(_Radius1Offset.Value);
         }
     }
-    private static readonly LazySchema _Point0Offset = new(0xC064D4BDF88AE06F);
+    internal static readonly LazySchema _Point0Offset = new(0xC064D4BDF88AE06F);
 
     public ref Vector Point0
     {
@@ -314,7 +314,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<Vector>(_Point0Offset.Value);
         }
     }
-    private static readonly LazySchema _Point1Offset = new(0xC064D4BDF78ADEDC);
+    internal static readonly LazySchema _Point1Offset = new(0xC064D4BDF78ADEDC);
 
     public ref Vector Point1
     {
@@ -323,7 +323,7 @@ internal partial class CFeJiggleBoneImpl : SchemaClass, CFeJiggleBone
             return ref _Handle.AsRef<Vector>(_Point1Offset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0xC064D4BD0CCF1BEF);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0xC064D4BD0CCF1BEF);
 
     public ref ushort CollisionMask
     {

@@ -17,7 +17,7 @@ internal partial class CNmVectorNegateNode__CDefinitionImpl : CNmVectorValueNode
 {
     public CNmVectorNegateNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueNodeIdxOffset = new(0xAC99508E95E89F27);
+    internal static readonly LazySchema _InputValueNodeIdxOffset = new(0xAC99508E95E89F27);
 
     public ref short InputValueNodeIdx
     {

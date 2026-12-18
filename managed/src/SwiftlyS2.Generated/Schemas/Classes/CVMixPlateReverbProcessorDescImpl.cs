@@ -17,7 +17,7 @@ internal partial class CVMixPlateReverbProcessorDescImpl : CVMixBaseProcessorDes
 {
     public CVMixPlateReverbProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xF6AFE63B27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xF6AFE63B27917BC0);
     private VMixPlateverbDesc_tImpl? _DescInstance;
 
     public VMixPlateverbDesc_t Desc

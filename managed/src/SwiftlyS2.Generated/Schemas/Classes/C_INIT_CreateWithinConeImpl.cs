@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
 {
     public C_INIT_CreateWithinConeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0xBC5ECF1AB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0xBC5ECF1AB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _InnerAngleOffset = new(0xBC5ECF1A142C32F4);
+    internal static readonly LazySchema _InnerAngleOffset = new(0xBC5ECF1A142C32F4);
     private CPerParticleFloatInputImpl? _InnerAngleInstance;
 
     public CPerParticleFloatInput InnerAngle
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _OuterAngleOffset = new(0xBC5ECF1AECB8B519);
+    internal static readonly LazySchema _OuterAngleOffset = new(0xBC5ECF1AECB8B519);
     private CPerParticleFloatInputImpl? _OuterAngleInstance;
 
     public CPerParticleFloatInput OuterAngle
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedOffset = new(0xBC5ECF1AC631B7EA);
+    internal static readonly LazySchema _SpeedOffset = new(0xBC5ECF1AC631B7EA);
     private CPerParticleFloatInputImpl? _SpeedInstance;
 
     public CPerParticleFloatInput Speed
@@ -65,7 +65,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _OffsetOffset = new(0xBC5ECF1A7F14BA34);
+    internal static readonly LazySchema _OffsetOffset = new(0xBC5ECF1A7F14BA34);
     private CPerParticleFloatInputImpl? _OffsetInstance;
 
     public CPerParticleFloatInput Offset
@@ -77,7 +77,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return instance;
         }
     }
-    private static readonly LazySchema _CollapseOffsetOffset = new(0xBC5ECF1A96392A89);
+    internal static readonly LazySchema _CollapseOffsetOffset = new(0xBC5ECF1A96392A89);
 
     public ref bool CollapseOffset
     {
@@ -86,7 +86,7 @@ internal partial class C_INIT_CreateWithinConeImpl : CParticleFunctionInitialize
             return ref _Handle.AsRef<bool>(_CollapseOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _RandomnessParametersOffset = new(0xBC5ECF1A7EDF50AD);
+    internal static readonly LazySchema _RandomnessParametersOffset = new(0xBC5ECF1A7EDF50AD);
     private CRandomNumberGeneratorParametersImpl? _RandomnessParametersInstance;
 
     public CRandomNumberGeneratorParameters RandomnessParameters

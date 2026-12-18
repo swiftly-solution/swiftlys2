@@ -17,7 +17,7 @@ internal partial class CMovementStatsPropertyImpl : SchemaClass, CMovementStatsP
 {
     public CMovementStatsPropertyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseCounterOffset = new(0xDE38DFFB6294198C);
+    internal static readonly LazySchema _UseCounterOffset = new(0xDE38DFFB6294198C);
 
     public ref int UseCounter
     {
@@ -26,7 +26,7 @@ internal partial class CMovementStatsPropertyImpl : SchemaClass, CMovementStatsP
             return ref _Handle.AsRef<int>(_UseCounterOffset.Value);
         }
     }
-    private static readonly LazySchema _EmaMovementDirectionOffset = new(0xDE38DFFB3878FC8C);
+    internal static readonly LazySchema _EmaMovementDirectionOffset = new(0xDE38DFFB3878FC8C);
     private CVectorExponentialMovingAverageImpl? _EmaMovementDirectionInstance;
 
     public CVectorExponentialMovingAverage EmaMovementDirection

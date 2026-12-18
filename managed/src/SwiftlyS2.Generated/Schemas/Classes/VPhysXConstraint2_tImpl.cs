@@ -17,7 +17,7 @@ internal partial class VPhysXConstraint2_tImpl : SchemaClass, VPhysXConstraint2_
 {
     public VPhysXConstraint2_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FlagsOffset = new(0x6FB758FDCE6E9C28);
+    internal static readonly LazySchema _FlagsOffset = new(0x6FB758FDCE6E9C28);
 
     public ref uint Flags
     {
@@ -26,7 +26,7 @@ internal partial class VPhysXConstraint2_tImpl : SchemaClass, VPhysXConstraint2_
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0x6FB758FD0AABB9D1);
+    internal static readonly LazySchema _ParentOffset = new(0x6FB758FD0AABB9D1);
 
     public ref ushort Parent
     {
@@ -35,7 +35,7 @@ internal partial class VPhysXConstraint2_tImpl : SchemaClass, VPhysXConstraint2_
             return ref _Handle.AsRef<ushort>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _ChildOffset = new(0x6FB758FDFE653481);
+    internal static readonly LazySchema _ChildOffset = new(0x6FB758FDFE653481);
 
     public ref ushort Child
     {
@@ -44,7 +44,7 @@ internal partial class VPhysXConstraint2_tImpl : SchemaClass, VPhysXConstraint2_
             return ref _Handle.AsRef<ushort>(_ChildOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamsOffset = new(0x6FB758FD640EA8F3);
+    internal static readonly LazySchema _ParamsOffset = new(0x6FB758FD640EA8F3);
     private VPhysXConstraintParams_tImpl? _ParamsInstance;
 
     public VPhysXConstraintParams_t Params

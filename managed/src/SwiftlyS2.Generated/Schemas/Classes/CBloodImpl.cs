@@ -17,7 +17,7 @@ internal partial class CBloodImpl : CPointEntityImpl, CBlood
 {
     public CBloodImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SprayAnglesOffset = new(0x68CF460A2BDF444E);
+    internal static readonly LazySchema _SprayAnglesOffset = new(0x68CF460A2BDF444E);
 
     public ref QAngle SprayAngles
     {
@@ -26,7 +26,7 @@ internal partial class CBloodImpl : CPointEntityImpl, CBlood
             return ref _Handle.AsRef<QAngle>(_SprayAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _SprayDirOffset = new(0x68CF460A0A8A2531);
+    internal static readonly LazySchema _SprayDirOffset = new(0x68CF460A0A8A2531);
 
     public ref Vector SprayDir
     {
@@ -35,7 +35,7 @@ internal partial class CBloodImpl : CPointEntityImpl, CBlood
             return ref _Handle.AsRef<Vector>(_SprayDirOffset.Value);
         }
     }
-    private static readonly LazySchema _AmountOffset = new(0x68CF460A187D1B1B);
+    internal static readonly LazySchema _AmountOffset = new(0x68CF460A187D1B1B);
 
     public ref float Amount
     {
@@ -44,7 +44,7 @@ internal partial class CBloodImpl : CPointEntityImpl, CBlood
             return ref _Handle.AsRef<float>(_AmountOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorOffset = new(0x68CF460AD7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x68CF460AD7D017D8);
 
     public ref BloodType Color
     {

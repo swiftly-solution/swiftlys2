@@ -17,7 +17,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
 {
     public CPhysSlideConstraintImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AxisEndOffset = new(0xA91FF5D04F9CAA89);
+    internal static readonly LazySchema _AxisEndOffset = new(0xA91FF5D04F9CAA89);
 
     public ref Vector AxisEnd
     {
@@ -26,7 +26,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<Vector>(_AxisEndOffset.Value);
         }
     }
-    private static readonly LazySchema _SlideFrictionOffset = new(0xA91FF5D0A21A9E94);
+    internal static readonly LazySchema _SlideFrictionOffset = new(0xA91FF5D0A21A9E94);
 
     public ref float SlideFriction
     {
@@ -35,7 +35,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<float>(_SlideFrictionOffset.Value);
         }
     }
-    private static readonly LazySchema _SystemLoadScaleOffset = new(0xA91FF5D09C24DB62);
+    internal static readonly LazySchema _SystemLoadScaleOffset = new(0xA91FF5D09C24DB62);
 
     public ref float SystemLoadScale
     {
@@ -44,7 +44,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<float>(_SystemLoadScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _InitialOffsetOffset = new(0xA91FF5D0A52C9850);
+    internal static readonly LazySchema _InitialOffsetOffset = new(0xA91FF5D0A52C9850);
 
     public ref float InitialOffset
     {
@@ -53,7 +53,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<float>(_InitialOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableLinearConstraintOffset = new(0xA91FF5D068F4518C);
+    internal static readonly LazySchema _EnableLinearConstraintOffset = new(0xA91FF5D068F4518C);
 
     public ref bool EnableLinearConstraint
     {
@@ -62,7 +62,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<bool>(_EnableLinearConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableAngularConstraintOffset = new(0xA91FF5D0F98A5C8B);
+    internal static readonly LazySchema _EnableAngularConstraintOffset = new(0xA91FF5D0F98A5C8B);
 
     public ref bool EnableAngularConstraint
     {
@@ -71,7 +71,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<bool>(_EnableAngularConstraintOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorFrequencyOffset = new(0xA91FF5D056F7120A);
+    internal static readonly LazySchema _MotorFrequencyOffset = new(0xA91FF5D056F7120A);
 
     public ref float MotorFrequency
     {
@@ -80,7 +80,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<float>(_MotorFrequencyOffset.Value);
         }
     }
-    private static readonly LazySchema _MotorDampingRatioOffset = new(0xA91FF5D0D8669699);
+    internal static readonly LazySchema _MotorDampingRatioOffset = new(0xA91FF5D0D8669699);
 
     public ref float MotorDampingRatio
     {
@@ -89,7 +89,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<float>(_MotorDampingRatioOffset.Value);
         }
     }
-    private static readonly LazySchema _UseEntityPivotOffset = new(0xA91FF5D0240C4065);
+    internal static readonly LazySchema _UseEntityPivotOffset = new(0xA91FF5D0240C4065);
 
     public ref bool UseEntityPivot
     {
@@ -98,7 +98,7 @@ internal partial class CPhysSlideConstraintImpl : CPhysConstraintImpl, CPhysSlid
             return ref _Handle.AsRef<bool>(_UseEntityPivotOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundInfoOffset = new(0xA91FF5D085F704E8);
+    internal static readonly LazySchema _SoundInfoOffset = new(0xA91FF5D085F704E8);
     private ConstraintSoundInfoImpl? _SoundInfoInstance;
 
     public ConstraintSoundInfo SoundInfo

@@ -17,7 +17,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
 {
     public CSteamAudioCompressedReverbImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChannelsOffset = new(0x24585BA15A815AD1);
+    internal static readonly LazySchema _ChannelsOffset = new(0x24585BA15A815AD1);
 
     public ref int Channels
     {
@@ -26,7 +26,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<int>(_ChannelsOffset.Value);
         }
     }
-    private static readonly LazySchema _BandsOffset = new(0x24585BA104C6EFF3);
+    internal static readonly LazySchema _BandsOffset = new(0x24585BA104C6EFF3);
 
     public ref int Bands
     {
@@ -35,7 +35,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<int>(_BandsOffset.Value);
         }
     }
-    private static readonly LazySchema _BinsOffset = new(0x24585BA1F736569B);
+    internal static readonly LazySchema _BinsOffset = new(0x24585BA1F736569B);
 
     public ref int Bins
     {
@@ -44,7 +44,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<int>(_BinsOffset.Value);
         }
     }
-    private static readonly LazySchema _ProbesOffset = new(0x24585BA165F7EBE2);
+    internal static readonly LazySchema _ProbesOffset = new(0x24585BA165F7EBE2);
 
     public ref int Probes
     {
@@ -53,7 +53,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<int>(_ProbesOffset.Value);
         }
     }
-    private static readonly LazySchema _NumSingularValuesOffset = new(0x24585BA1ED86817C);
+    internal static readonly LazySchema _NumSingularValuesOffset = new(0x24585BA1ED86817C);
 
     public ref CUtlVector<int> NumSingularValues
     {
@@ -62,7 +62,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<CUtlVector<int>>(_NumSingularValuesOffset.Value);
         }
     }
-    private static readonly LazySchema _DictionaryOffset = new(0x24585BA1B44CDC95);
+    internal static readonly LazySchema _DictionaryOffset = new(0x24585BA1B44CDC95);
 
     public ref CUtlVector<float> Dictionary
     {
@@ -71,7 +71,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<CUtlVector<float>>(_DictionaryOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedDataOffset = new(0x24585BA163D78AFC);
+    internal static readonly LazySchema _CompressedDataOffset = new(0x24585BA163D78AFC);
 
     public ref CUtlVector<float> CompressedData
     {
@@ -80,7 +80,7 @@ internal partial class CSteamAudioCompressedReverbImpl : SchemaClass, CSteamAudi
             return ref _Handle.AsRef<CUtlVector<float>>(_CompressedDataOffset.Value);
         }
     }
-    private static readonly LazySchema _CompressedData1Offset = new(0x24585BA170F8437A);
+    internal static readonly LazySchema _CompressedData1Offset = new(0x24585BA170F8437A);
     private SchemaUntypedField? _CompressedData1Instance;
 
     public SchemaUntypedField CompressedData1

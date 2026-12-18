@@ -17,19 +17,19 @@ internal partial class RnSoftbodyCapsule_tImpl : SchemaClass, RnSoftbodyCapsule_
 {
     public RnSoftbodyCapsule_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterOffset = new(0x896978BC82A5908);
+    internal static readonly LazySchema _CenterOffset = new(0x896978BC82A5908);
     private SchemaFixedArray<Vector>? _CenterInstance;
 
     public ISchemaFixedArray<Vector> Center
     {
         get
         {
-            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 0x896978BC82A5908, 2, 12, 4);
+            var instance = _CenterInstance ??= new SchemaFixedArray<Vector>(0, 2, 12, 4);
             instance.DangerousSetHandle(_Handle + _CenterOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x896978B5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x896978B5ACFC08D);
 
     public ref float Radius
     {
@@ -38,14 +38,14 @@ internal partial class RnSoftbodyCapsule_tImpl : SchemaClass, RnSoftbodyCapsule_
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ParticleOffset = new(0x896978B863A8E83);
+    internal static readonly LazySchema _ParticleOffset = new(0x896978B863A8E83);
     private SchemaFixedArray<ushort>? _ParticleInstance;
 
     public ISchemaFixedArray<ushort> Particle
     {
         get
         {
-            var instance = _ParticleInstance ??= new SchemaFixedArray<ushort>(0, 0x896978B863A8E83, 2, 2, 2);
+            var instance = _ParticleInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _ParticleOffset.Value);
             return instance;
         }

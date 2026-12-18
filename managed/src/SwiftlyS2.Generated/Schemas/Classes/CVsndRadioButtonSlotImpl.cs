@@ -17,7 +17,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
 {
     public CVsndRadioButtonSlotImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnableVsndOffset = new(0xB3DE3CEEE95E449B);
+    internal static readonly LazySchema _EnableVsndOffset = new(0xB3DE3CEEE95E449B);
 
     public ref bool EnableVsnd
     {
@@ -26,7 +26,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<bool>(_EnableVsndOffset.Value);
         }
     }
-    private static readonly LazySchema _VsndOffset = new(0xB3DE3CEE865F386C);
+    internal static readonly LazySchema _VsndOffset = new(0xB3DE3CEE865F386C);
     private CSoundContainerReferenceImpl? _VsndInstance;
 
     public CSoundContainerReference Vsnd
@@ -38,7 +38,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return instance;
         }
     }
-    private static readonly LazySchema _EnableEndcapOffset = new(0xB3DE3CEE7399D6F1);
+    internal static readonly LazySchema _EnableEndcapOffset = new(0xB3DE3CEE7399D6F1);
 
     public ref bool EnableEndcap
     {
@@ -47,7 +47,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<bool>(_EnableEndcapOffset.Value);
         }
     }
-    private static readonly LazySchema _EndcapVsndOffset = new(0xB3DE3CEEAD14708F);
+    internal static readonly LazySchema _EndcapVsndOffset = new(0xB3DE3CEEAD14708F);
     private CSoundContainerReferenceImpl? _EndcapVsndInstance;
 
     public CSoundContainerReference EndcapVsnd
@@ -59,7 +59,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return instance;
         }
     }
-    private static readonly LazySchema _EnableLoopcapOffset = new(0xB3DE3CEEE522C044);
+    internal static readonly LazySchema _EnableLoopcapOffset = new(0xB3DE3CEEE522C044);
 
     public ref bool EnableLoopcap
     {
@@ -68,7 +68,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<bool>(_EnableLoopcapOffset.Value);
         }
     }
-    private static readonly LazySchema _LoopcapVsndOffset = new(0xB3DE3CEE99377240);
+    internal static readonly LazySchema _LoopcapVsndOffset = new(0xB3DE3CEE99377240);
     private CSoundContainerReferenceImpl? _LoopcapVsndInstance;
 
     public CSoundContainerReference LoopcapVsnd
@@ -80,7 +80,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return instance;
         }
     }
-    private static readonly LazySchema _GroupOffset = new(0xB3DE3CEE9FC645AC);
+    internal static readonly LazySchema _GroupOffset = new(0xB3DE3CEE9FC645AC);
 
     public ref int Group
     {
@@ -89,7 +89,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<int>(_GroupOffset.Value);
         }
     }
-    private static readonly LazySchema _VolumeOffset = new(0xB3DE3CEEE3962F2F);
+    internal static readonly LazySchema _VolumeOffset = new(0xB3DE3CEEE3962F2F);
 
     public ref float Volume
     {
@@ -98,7 +98,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<float>(_VolumeOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutOffset = new(0xB3DE3CEE68E7FFE5);
+    internal static readonly LazySchema _FadeOutOffset = new(0xB3DE3CEE68E7FFE5);
 
     public ref float FadeOut
     {
@@ -107,7 +107,7 @@ internal partial class CVsndRadioButtonSlotImpl : SchemaClass, CVsndRadioButtonS
             return ref _Handle.AsRef<float>(_FadeOutOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0xB3DE3CEE90FD5BB2);
+    internal static readonly LazySchema _ModeOffset = new(0xB3DE3CEE90FD5BB2);
 
     public ref EVsndPlaybackMode Mode
     {

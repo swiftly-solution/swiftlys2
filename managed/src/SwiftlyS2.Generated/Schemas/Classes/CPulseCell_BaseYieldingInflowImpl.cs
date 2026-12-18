@@ -17,7 +17,7 @@ internal partial class CPulseCell_BaseYieldingInflowImpl : CPulseCell_BaseFlowIm
 {
     public CPulseCell_BaseYieldingInflowImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BaseFlow_OnAfterCancelOffset = new(0x9A860DAD56A57A30);
+    internal static readonly LazySchema _BaseFlow_OnAfterCancelOffset = new(0x9A860DAD56A57A30);
     private CPulse_ResumePointImpl? _BaseFlow_OnAfterCancelInstance;
 
     public CPulse_ResumePoint BaseFlow_OnAfterCancel
@@ -29,7 +29,7 @@ internal partial class CPulseCell_BaseYieldingInflowImpl : CPulseCell_BaseFlowIm
             return instance;
         }
     }
-    private static readonly LazySchema _BaseFlow_WhileActiveOffset = new(0x9A860DAD51C198E0);
+    internal static readonly LazySchema _BaseFlow_WhileActiveOffset = new(0x9A860DAD51C198E0);
     private CPulse_ResumePointImpl? _BaseFlow_WhileActiveInstance;
 
     public CPulse_ResumePoint BaseFlow_WhileActive

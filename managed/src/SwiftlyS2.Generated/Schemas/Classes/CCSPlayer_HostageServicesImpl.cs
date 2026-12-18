@@ -17,7 +17,7 @@ internal partial class CCSPlayer_HostageServicesImpl : CPlayerPawnComponentImpl,
 {
     public CCSPlayer_HostageServicesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CarriedHostageOffset = new(0x1742920F695FDF3C);
+    internal static readonly LazySchema _CarriedHostageOffset = new(0x1742920F695FDF3C);
 
     public ref CHandle<CBaseEntity> CarriedHostage
     {
@@ -26,7 +26,7 @@ internal partial class CCSPlayer_HostageServicesImpl : CPlayerPawnComponentImpl,
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_CarriedHostageOffset.Value);
         }
     }
-    private static readonly LazySchema _CarriedHostagePropOffset = new(0x1742920F7270EB65);
+    internal static readonly LazySchema _CarriedHostagePropOffset = new(0x1742920F7270EB65);
 
     public ref CHandle<CBaseEntity> CarriedHostageProp
     {

@@ -17,7 +17,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
 {
     public ParticleNode_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntityOffset = new(0xBECF421C6EBADCB0);
+    internal static readonly LazySchema _EntityOffset = new(0xBECF421C6EBADCB0);
 
     public ref CHandle<C_BaseEntity> Entity
     {
@@ -26,7 +26,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EntityOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexOffset = new(0xBECF421C8F270140);
+    internal static readonly LazySchema _IndexOffset = new(0xBECF421C8F270140);
     private ParticleIndex_tImpl? _IndexInstance;
 
     public ParticleIndex_t Index
@@ -38,7 +38,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return instance;
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0xBECF421C67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0xBECF421C67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -50,7 +50,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return instance;
         }
     }
-    private static readonly LazySchema _GrowthDurationOffset = new(0xBECF421CF0D91F70);
+    internal static readonly LazySchema _GrowthDurationOffset = new(0xBECF421CF0D91F70);
 
     public ref float GrowthDuration
     {
@@ -59,7 +59,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return ref _Handle.AsRef<float>(_GrowthDurationOffset.Value);
         }
     }
-    private static readonly LazySchema _GrowthOriginOffset = new(0xBECF421C4A651090);
+    internal static readonly LazySchema _GrowthOriginOffset = new(0xBECF421C4A651090);
 
     public ref Vector GrowthOrigin
     {
@@ -68,7 +68,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return ref _Handle.AsRef<Vector>(_GrowthOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _EndcapTimeOffset = new(0xBECF421CCF1342BD);
+    internal static readonly LazySchema _EndcapTimeOffset = new(0xBECF421CCF1342BD);
 
     public ref float EndcapTime
     {
@@ -77,7 +77,7 @@ internal partial class ParticleNode_tImpl : SchemaClass, ParticleNode_t
             return ref _Handle.AsRef<float>(_EndcapTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _MarkedForDeleteOffset = new(0xBECF421C6C9EC48F);
+    internal static readonly LazySchema _MarkedForDeleteOffset = new(0xBECF421C6C9EC48F);
 
     public ref bool MarkedForDelete
     {

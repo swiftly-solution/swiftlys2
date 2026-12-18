@@ -17,7 +17,7 @@ internal partial class CPulseCell_Step_TestDomainEntFireImpl : CPulseCell_BaseFl
 {
     public CPulseCell_Step_TestDomainEntFireImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputOffset = new(0x22A0E258942A24FB);
+    internal static readonly LazySchema _InputOffset = new(0x22A0E258942A24FB);
 
     public string Input
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
 {
     public C_OP_SetControlPointToPlayerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CP1Offset = new(0xD877DC8ED4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0xD877DC8ED4B1E579);
 
     public ref int CP1
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _CP1PosOffset = new(0xD877DC8E408288D9);
+    internal static readonly LazySchema _CP1PosOffset = new(0xD877DC8E408288D9);
 
     public ref Vector CP1Pos
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<Vector>(_CP1PosOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientToEyesOffset = new(0xD877DC8E3270E4F3);
+    internal static readonly LazySchema _OrientToEyesOffset = new(0xD877DC8E3270E4F3);
 
     public ref bool OrientToEyes
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<bool>(_OrientToEyesOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0xD877DC8EBC4CDBD6);
+    internal static readonly LazySchema _PositionOffset = new(0xD877DC8EBC4CDBD6);
 
     public ref ParticleEntityPos_t Position
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<ParticleEntityPos_t>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusCPOffset = new(0xD877DC8E675C27FC);
+    internal static readonly LazySchema _RadiusCPOffset = new(0xD877DC8E675C27FC);
 
     public ref int RadiusCP
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SetControlPointToPlayerImpl : CParticleFunctionPreEm
             return ref _Handle.AsRef<int>(_RadiusCPOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusCPFieldOffset = new(0xD877DC8E6DD6B5A0);
+    internal static readonly LazySchema _RadiusCPFieldOffset = new(0xD877DC8E6DD6B5A0);
 
     public ref int RadiusCPField
     {

@@ -17,7 +17,7 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
 {
     public CFootstepLandedAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootstepTypeOffset = new(0xD5058C6793F974DB);
+    internal static readonly LazySchema _FootstepTypeOffset = new(0xD5058C6793F974DB);
 
     public ref FootstepLandedFootSoundType_t FootstepType
     {
@@ -26,7 +26,7 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
             return ref _Handle.AsRef<FootstepLandedFootSoundType_t>(_FootstepTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideSoundNameOffset = new(0xD5058C67FEE552B7);
+    internal static readonly LazySchema _OverrideSoundNameOffset = new(0xD5058C67FEE552B7);
 
     public string OverrideSoundName
     {
@@ -39,7 +39,7 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
             Schema.SetCUtlString(_Handle, _OverrideSoundNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _DebugAnimSourceStringOffset = new(0xD5058C676912A1B9);
+    internal static readonly LazySchema _DebugAnimSourceStringOffset = new(0xD5058C676912A1B9);
 
     public string DebugAnimSourceString
     {
@@ -52,7 +52,7 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
             Schema.SetCUtlString(_Handle, _DebugAnimSourceStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _BoneNameOffset = new(0xD5058C6707D0902C);
+    internal static readonly LazySchema _BoneNameOffset = new(0xD5058C6707D0902C);
 
     public string BoneName
     {
@@ -65,7 +65,7 @@ internal partial class CFootstepLandedAnimTagImpl : CAnimTagBaseImpl, CFootstepL
             Schema.SetCUtlString(_Handle, _BoneNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _FootstepJumpPhaseOffset = new(0xD5058C67F3E99D9A);
+    internal static readonly LazySchema _FootstepJumpPhaseOffset = new(0xD5058C67F3E99D9A);
 
     public ref FootstepJumpPhase_t FootstepJumpPhase
     {

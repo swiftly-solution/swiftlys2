@@ -17,7 +17,7 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
 {
     public CEnvSparkImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DelayOffset = new(0x3BACCABA7D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x3BACCABA7D68FD6E);
 
     public ref float Delay
     {
@@ -26,7 +26,7 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x3BACCABA0C71BDF1);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x3BACCABA0C71BDF1);
 
     public ref int Magnitude
     {
@@ -35,7 +35,7 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
             return ref _Handle.AsRef<int>(_MagnitudeOffset.Value);
         }
     }
-    private static readonly LazySchema _TrailLengthOffset = new(0x3BACCABA65AAB1A7);
+    internal static readonly LazySchema _TrailLengthOffset = new(0x3BACCABA65AAB1A7);
 
     public ref int TrailLength
     {
@@ -44,7 +44,7 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
             return ref _Handle.AsRef<int>(_TrailLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _TypeOffset = new(0x3BACCABA18853D59);
+    internal static readonly LazySchema _TypeOffset = new(0x3BACCABA18853D59);
 
     public ref int Type
     {
@@ -53,7 +53,7 @@ internal partial class CEnvSparkImpl : CPointEntityImpl, CEnvSpark
             return ref _Handle.AsRef<int>(_TypeOffset.Value);
         }
     }
-    private static readonly LazySchema _OnSparkOffset = new(0x3BACCABA67E1EE5D);
+    internal static readonly LazySchema _OnSparkOffset = new(0x3BACCABA67E1EE5D);
 
     public ref CEntityIOOutput OnSpark
     {

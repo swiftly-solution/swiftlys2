@@ -17,7 +17,7 @@ internal partial class GameTick_tImpl : SchemaClass, GameTick_t
 {
     public GameTick_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x89A0CF8DDCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0x89A0CF8DDCB0894A);
 
     public ref int Value
     {

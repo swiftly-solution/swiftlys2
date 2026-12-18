@@ -17,7 +17,7 @@ internal partial class CFilterModelImpl : CBaseFilterImpl, CFilterModel
 {
     public CFilterModelImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FilterModelOffset = new(0x59DA03B921E36753);
+    internal static readonly LazySchema _FilterModelOffset = new(0x59DA03B921E36753);
 
     public string FilterModel
     {

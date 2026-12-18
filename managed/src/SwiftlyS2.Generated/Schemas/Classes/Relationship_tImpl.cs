@@ -17,7 +17,7 @@ internal partial class Relationship_tImpl : SchemaClass, Relationship_t
 {
     public Relationship_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DispositionOffset = new(0xD0FE62280D365234);
+    internal static readonly LazySchema _DispositionOffset = new(0xD0FE62280D365234);
 
     public ref Disposition_t Disposition
     {
@@ -26,7 +26,7 @@ internal partial class Relationship_tImpl : SchemaClass, Relationship_t
             return ref _Handle.AsRef<Disposition_t>(_DispositionOffset.Value);
         }
     }
-    private static readonly LazySchema _PriorityOffset = new(0xD0FE622894E4E309);
+    internal static readonly LazySchema _PriorityOffset = new(0xD0FE622894E4E309);
 
     public ref int Priority
     {

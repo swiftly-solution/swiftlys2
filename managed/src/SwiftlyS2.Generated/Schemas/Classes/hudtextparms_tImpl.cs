@@ -17,7 +17,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
 {
     public hudtextparms_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Color1Offset = new(0x827B8DBF36F4EB4B);
+    internal static readonly LazySchema _Color1Offset = new(0x827B8DBF36F4EB4B);
 
     public ref Color Color1
     {
@@ -26,7 +26,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
             return ref _Handle.AsRef<Color>(_Color1Offset.Value);
         }
     }
-    private static readonly LazySchema _Color2Offset = new(0x827B8DBF37F4ECDE);
+    internal static readonly LazySchema _Color2Offset = new(0x827B8DBF37F4ECDE);
 
     public ref Color Color2
     {
@@ -35,7 +35,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
             return ref _Handle.AsRef<Color>(_Color2Offset.Value);
         }
     }
-    private static readonly LazySchema _EffectOffset = new(0x827B8DBF6E6E8D54);
+    internal static readonly LazySchema _EffectOffset = new(0x827B8DBF6E6E8D54);
 
     public ref byte Effect
     {
@@ -44,7 +44,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
             return ref _Handle.AsRef<byte>(_EffectOffset.Value);
         }
     }
-    private static readonly LazySchema _ChannelOffset = new(0x827B8DBF21C252A4);
+    internal static readonly LazySchema _ChannelOffset = new(0x827B8DBF21C252A4);
 
     public ref byte Channel
     {
@@ -53,7 +53,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
             return ref _Handle.AsRef<byte>(_ChannelOffset.Value);
         }
     }
-    private static readonly LazySchema _XOffset = new(0x827B8DBFFD0C5087);
+    internal static readonly LazySchema _XOffset = new(0x827B8DBFFD0C5087);
 
     public ref float X
     {
@@ -62,7 +62,7 @@ internal partial class hudtextparms_tImpl : SchemaClass, hudtextparms_t
             return ref _Handle.AsRef<float>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0x827B8DBFFC0C4EF4);
+    internal static readonly LazySchema _YOffset = new(0x827B8DBFFC0C4EF4);
 
     public ref float Y
     {

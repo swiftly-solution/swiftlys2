@@ -17,7 +17,7 @@ internal partial class ParticleChildrenInfo_tImpl : SchemaClass, ParticleChildre
 {
     public ParticleChildrenInfo_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildRefOffset = new(0x1EF548F3D87838A);
+    internal static readonly LazySchema _ChildRefOffset = new(0x1EF548F3D87838A);
 
     public ref CStrongHandle<InfoForResourceTypeIParticleSystemDefinition> ChildRef
     {
@@ -26,7 +26,7 @@ internal partial class ParticleChildrenInfo_tImpl : SchemaClass, ParticleChildre
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIParticleSystemDefinition>>(_ChildRefOffset.Value);
         }
     }
-    private static readonly LazySchema _DelayOffset = new(0x1EF548F7D68FD6E);
+    internal static readonly LazySchema _DelayOffset = new(0x1EF548F7D68FD6E);
 
     public ref float Delay
     {
@@ -35,7 +35,7 @@ internal partial class ParticleChildrenInfo_tImpl : SchemaClass, ParticleChildre
             return ref _Handle.AsRef<float>(_DelayOffset.Value);
         }
     }
-    private static readonly LazySchema _EndCapOffset = new(0x1EF548FC47CB04A);
+    internal static readonly LazySchema _EndCapOffset = new(0x1EF548FC47CB04A);
 
     public ref bool EndCap
     {
@@ -44,7 +44,7 @@ internal partial class ParticleChildrenInfo_tImpl : SchemaClass, ParticleChildre
             return ref _Handle.AsRef<bool>(_EndCapOffset.Value);
         }
     }
-    private static readonly LazySchema _DisableChildOffset = new(0x1EF548F81AECD9B);
+    internal static readonly LazySchema _DisableChildOffset = new(0x1EF548F81AECD9B);
 
     public ref bool DisableChild
     {
@@ -53,7 +53,7 @@ internal partial class ParticleChildrenInfo_tImpl : SchemaClass, ParticleChildre
             return ref _Handle.AsRef<bool>(_DisableChildOffset.Value);
         }
     }
-    private static readonly LazySchema _DetailLevelOffset = new(0x1EF548F11D9E786);
+    internal static readonly LazySchema _DetailLevelOffset = new(0x1EF548F11D9E786);
 
     public ref ParticleDetailLevel_t DetailLevel
     {

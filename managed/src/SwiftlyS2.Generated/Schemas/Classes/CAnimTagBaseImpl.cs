@@ -17,7 +17,7 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
 {
     public CAnimTagBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8F7709C44D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x8F7709C44D8F5786);
 
     public ref CGlobalSymbol Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
             return ref _Handle.AsRef<CGlobalSymbol>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _CommentOffset = new(0x8F7709C488A0B4DF);
+    internal static readonly LazySchema _CommentOffset = new(0x8F7709C488A0B4DF);
 
     public string Comment
     {
@@ -39,7 +39,7 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
             Schema.SetCUtlString(_Handle, _CommentOffset.Value, value);
         }
     }
-    private static readonly LazySchema _GroupOffset = new(0x8F7709C49FC645AC);
+    internal static readonly LazySchema _GroupOffset = new(0x8F7709C49FC645AC);
 
     public ref CGlobalSymbol Group
     {
@@ -48,7 +48,7 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
             return ref _Handle.AsRef<CGlobalSymbol>(_GroupOffset.Value);
         }
     }
-    private static readonly LazySchema _TagIDOffset = new(0x8F7709C41F65DDFE);
+    internal static readonly LazySchema _TagIDOffset = new(0x8F7709C41F65DDFE);
     private AnimTagIDImpl? _TagIDInstance;
 
     public AnimTagID TagID
@@ -60,7 +60,7 @@ internal partial class CAnimTagBaseImpl : SchemaClass, CAnimTagBase
             return instance;
         }
     }
-    private static readonly LazySchema _IsReferencedOffset = new(0x8F7709C4CEABFB2A);
+    internal static readonly LazySchema _IsReferencedOffset = new(0x8F7709C4CEABFB2A);
 
     public ref bool IsReferenced
     {

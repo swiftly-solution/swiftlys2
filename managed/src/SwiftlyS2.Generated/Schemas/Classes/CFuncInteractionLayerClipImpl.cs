@@ -17,7 +17,7 @@ internal partial class CFuncInteractionLayerClipImpl : CBaseModelEntityImpl, CFu
 {
     public CFuncInteractionLayerClipImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x5A9288DF3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x5A9288DF3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CFuncInteractionLayerClipImpl : CBaseModelEntityImpl, CFu
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _InteractsAsOffset = new(0x5A9288DF488FC5DC);
+    internal static readonly LazySchema _InteractsAsOffset = new(0x5A9288DF488FC5DC);
 
     public string InteractsAs
     {
@@ -39,7 +39,7 @@ internal partial class CFuncInteractionLayerClipImpl : CBaseModelEntityImpl, CFu
             Schema.SetString(_Handle, _InteractsAsOffset.Value, value);
         }
     }
-    private static readonly LazySchema _InteractsWithOffset = new(0x5A9288DF84AB4214);
+    internal static readonly LazySchema _InteractsWithOffset = new(0x5A9288DF84AB4214);
 
     public string InteractsWith
     {

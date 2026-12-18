@@ -17,7 +17,7 @@ internal partial class MaterialVariable_tImpl : SchemaClass, MaterialVariable_t
 {
     public MaterialVariable_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrVariableOffset = new(0xCACB71DBA52C3390);
+    internal static readonly LazySchema _StrVariableOffset = new(0xCACB71DBA52C3390);
 
     public string StrVariable
     {
@@ -30,7 +30,7 @@ internal partial class MaterialVariable_tImpl : SchemaClass, MaterialVariable_t
             Schema.SetCUtlString(_Handle, _StrVariableOffset.Value, value);
         }
     }
-    private static readonly LazySchema _VariableFieldOffset = new(0xCACB71DBF868E9B3);
+    internal static readonly LazySchema _VariableFieldOffset = new(0xCACB71DBF868E9B3);
     private ParticleAttributeIndex_tImpl? _VariableFieldInstance;
 
     public ParticleAttributeIndex_t VariableField
@@ -42,7 +42,7 @@ internal partial class MaterialVariable_tImpl : SchemaClass, MaterialVariable_t
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0xCACB71DBB731A42F);
+    internal static readonly LazySchema _ScaleOffset = new(0xCACB71DBB731A42F);
 
     public ref float Scale
     {

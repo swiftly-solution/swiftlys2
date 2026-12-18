@@ -17,7 +17,7 @@ internal partial class SkeletonBoneBounds_tImpl : SchemaClass, SkeletonBoneBound
 {
     public SkeletonBoneBounds_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CenterOffset = new(0xFF0CF520FA3A6E4);
+    internal static readonly LazySchema _CenterOffset = new(0xFF0CF520FA3A6E4);
 
     public ref Vector Center
     {
@@ -26,7 +26,7 @@ internal partial class SkeletonBoneBounds_tImpl : SchemaClass, SkeletonBoneBound
             return ref _Handle.AsRef<Vector>(_CenterOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0xFF0CF52DABBAEBC);
+    internal static readonly LazySchema _SizeOffset = new(0xFF0CF52DABBAEBC);
 
     public ref Vector Size
     {

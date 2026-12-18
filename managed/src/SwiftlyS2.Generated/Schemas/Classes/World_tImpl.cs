@@ -17,7 +17,7 @@ internal partial class World_tImpl : SchemaClass, World_t
 {
     public World_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BuilderParamsOffset = new(0x4CBF8350CE4EEF26);
+    internal static readonly LazySchema _BuilderParamsOffset = new(0x4CBF8350CE4EEF26);
     private WorldBuilderParams_tImpl? _BuilderParamsInstance;
 
     public WorldBuilderParams_t BuilderParams
@@ -29,7 +29,7 @@ internal partial class World_tImpl : SchemaClass, World_t
             return instance;
         }
     }
-    private static readonly LazySchema _WorldNodesOffset = new(0x4CBF835064F33530);
+    internal static readonly LazySchema _WorldNodesOffset = new(0x4CBF835064F33530);
 
     public ref CUtlVector<NodeData_t> WorldNodes
     {
@@ -38,7 +38,7 @@ internal partial class World_tImpl : SchemaClass, World_t
             return ref _Handle.AsRef<CUtlVector<NodeData_t>>(_WorldNodesOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldLightingInfoOffset = new(0x4CBF83508B843A17);
+    internal static readonly LazySchema _WorldLightingInfoOffset = new(0x4CBF83508B843A17);
     private BakedLightingInfo_tImpl? _WorldLightingInfoInstance;
 
     public BakedLightingInfo_t WorldLightingInfo
@@ -50,7 +50,7 @@ internal partial class World_tImpl : SchemaClass, World_t
             return instance;
         }
     }
-    private static readonly LazySchema _EntityLumpsOffset = new(0x4CBF8350E4A85021);
+    internal static readonly LazySchema _EntityLumpsOffset = new(0x4CBF8350E4A85021);
 
     public ref CUtlVector<CStrongHandle<InfoForResourceTypeCEntityLump>> EntityLumps
     {

@@ -17,7 +17,7 @@ internal partial class CEnvBeverageImpl : CBaseEntityImpl, CEnvBeverage
 {
     public CEnvBeverageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CanInDispenserOffset = new(0x205E38FCDFB6F3B5);
+    internal static readonly LazySchema _CanInDispenserOffset = new(0x205E38FCDFB6F3B5);
 
     public ref bool CanInDispenser
     {
@@ -26,7 +26,7 @@ internal partial class CEnvBeverageImpl : CBaseEntityImpl, CEnvBeverage
             return ref _Handle.AsRef<bool>(_CanInDispenserOffset.Value);
         }
     }
-    private static readonly LazySchema _BeverageTypeOffset = new(0x205E38FC694E74C8);
+    internal static readonly LazySchema _BeverageTypeOffset = new(0x205E38FC694E74C8);
 
     public ref int BeverageType
     {

@@ -17,7 +17,7 @@ internal partial class CTriggerSaveImpl : CBaseTriggerImpl, CTriggerSave
 {
     public CTriggerSaveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ForceNewLevelUnitOffset = new(0xFA0C03F1473BFDE);
+    internal static readonly LazySchema _ForceNewLevelUnitOffset = new(0xFA0C03F1473BFDE);
 
     public ref bool ForceNewLevelUnit
     {
@@ -26,7 +26,7 @@ internal partial class CTriggerSaveImpl : CBaseTriggerImpl, CTriggerSave
             return ref _Handle.AsRef<bool>(_ForceNewLevelUnitOffset.Value);
         }
     }
-    private static readonly LazySchema _DangerousTimerOffset = new(0xFA0C03F5CF80EC4);
+    internal static readonly LazySchema _DangerousTimerOffset = new(0xFA0C03F5CF80EC4);
 
     public ref float DangerousTimer
     {
@@ -35,7 +35,7 @@ internal partial class CTriggerSaveImpl : CBaseTriggerImpl, CTriggerSave
             return ref _Handle.AsRef<float>(_DangerousTimerOffset.Value);
         }
     }
-    private static readonly LazySchema _MinHitPointsOffset = new(0xFA0C03F2C7E0C57);
+    internal static readonly LazySchema _MinHitPointsOffset = new(0xFA0C03F2C7E0C57);
 
     public ref int MinHitPoints
     {
@@ -44,7 +44,7 @@ internal partial class CTriggerSaveImpl : CBaseTriggerImpl, CTriggerSave
             return ref _Handle.AsRef<int>(_MinHitPointsOffset.Value);
         }
     }
-    private static readonly LazySchema _RetriggerDelayOffset = new(0xFA0C03F32E33F01);
+    internal static readonly LazySchema _RetriggerDelayOffset = new(0xFA0C03F32E33F01);
 
     public ref float RetriggerDelay
     {

@@ -17,7 +17,7 @@ internal partial class CMixAutoFilterImpl : CMixPropertyBaseImpl, CMixAutoFilter
 {
     public CMixAutoFilterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0x3F7FC21527917BC0);
+    internal static readonly LazySchema _DescOffset = new(0x3F7FC21527917BC0);
     private VMixAutoFilterDesc_tImpl? _DescInstance;
 
     public VMixAutoFilterDesc_t Desc

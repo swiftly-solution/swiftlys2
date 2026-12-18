@@ -17,7 +17,7 @@ internal partial class ParamSpanSample_tImpl : SchemaClass, ParamSpanSample_t
 {
     public ParamSpanSample_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0x37E203136B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0x37E203136B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value
@@ -29,7 +29,7 @@ internal partial class ParamSpanSample_tImpl : SchemaClass, ParamSpanSample_t
             return instance;
         }
     }
-    private static readonly LazySchema _CycleOffset = new(0x37E203130C77829F);
+    internal static readonly LazySchema _CycleOffset = new(0x37E203130C77829F);
 
     public ref float Cycle
     {

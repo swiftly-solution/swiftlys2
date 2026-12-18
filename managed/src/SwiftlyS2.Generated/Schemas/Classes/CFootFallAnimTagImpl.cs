@@ -17,7 +17,7 @@ internal partial class CFootFallAnimTagImpl : CAnimTagBaseImpl, CFootFallAnimTag
 {
     public CFootFallAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootOffset = new(0xC142B61EEB2B8B39);
+    internal static readonly LazySchema _FootOffset = new(0xC142B61EEB2B8B39);
 
     public ref FootFallTagFoot_t Foot
     {

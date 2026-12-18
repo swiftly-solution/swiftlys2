@@ -17,7 +17,7 @@ internal partial class EventClientPollInput_tImpl : SchemaClass, EventClientPoll
 {
     public EventClientPollInput_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LoopStateOffset = new(0x1E8649A0F928A2EC);
+    internal static readonly LazySchema _LoopStateOffset = new(0x1E8649A0F928A2EC);
     private EngineLoopState_tImpl? _LoopStateInstance;
 
     public EngineLoopState_t LoopState
@@ -29,7 +29,7 @@ internal partial class EventClientPollInput_tImpl : SchemaClass, EventClientPoll
             return instance;
         }
     }
-    private static readonly LazySchema _RealTimeOffset = new(0x1E8649A01168EC02);
+    internal static readonly LazySchema _RealTimeOffset = new(0x1E8649A01168EC02);
 
     public ref float RealTime
     {

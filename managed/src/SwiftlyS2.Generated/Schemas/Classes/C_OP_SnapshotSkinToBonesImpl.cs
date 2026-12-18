@@ -17,7 +17,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
 {
     public C_OP_SnapshotSkinToBonesImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformNormalsOffset = new(0xCA48FCF83C6BFD75);
+    internal static readonly LazySchema _TransformNormalsOffset = new(0xCA48FCF83C6BFD75);
 
     public ref bool TransformNormals
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_TransformNormalsOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformRadiiOffset = new(0xCA48FCF88183F664);
+    internal static readonly LazySchema _TransformRadiiOffset = new(0xCA48FCF88183F664);
 
     public ref bool TransformRadii
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<bool>(_TransformRadiiOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0xCA48FCF83F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0xCA48FCF83F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeTimeFadeStartOffset = new(0xCA48FCF895A2845A);
+    internal static readonly LazySchema _LifeTimeFadeStartOffset = new(0xCA48FCF895A2845A);
 
     public ref float LifeTimeFadeStart
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_LifeTimeFadeStartOffset.Value);
         }
     }
-    private static readonly LazySchema _LifeTimeFadeEndOffset = new(0xCA48FCF8222841EF);
+    internal static readonly LazySchema _LifeTimeFadeEndOffset = new(0xCA48FCF8222841EF);
 
     public ref float LifeTimeFadeEnd
     {
@@ -62,7 +62,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_LifeTimeFadeEndOffset.Value);
         }
     }
-    private static readonly LazySchema _JumpThresholdOffset = new(0xCA48FCF8B6BB1AD6);
+    internal static readonly LazySchema _JumpThresholdOffset = new(0xCA48FCF8B6BB1AD6);
 
     public ref float JumpThreshold
     {
@@ -71,7 +71,7 @@ internal partial class C_OP_SnapshotSkinToBonesImpl : CParticleFunctionOperatorI
             return ref _Handle.AsRef<float>(_JumpThresholdOffset.Value);
         }
     }
-    private static readonly LazySchema _PrevPosScaleOffset = new(0xCA48FCF846CED122);
+    internal static readonly LazySchema _PrevPosScaleOffset = new(0xCA48FCF846CED122);
 
     public ref float PrevPosScale
     {

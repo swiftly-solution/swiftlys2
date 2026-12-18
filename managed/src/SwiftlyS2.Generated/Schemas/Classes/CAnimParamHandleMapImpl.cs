@@ -17,7 +17,7 @@ internal partial class CAnimParamHandleMapImpl : SchemaClass, CAnimParamHandleMa
 {
     public CAnimParamHandleMapImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ListOffset = new(0x82522A78CAD81C21);
+    internal static readonly LazySchema _ListOffset = new(0x82522A78CAD81C21);
     private SchemaUntypedField? _ListInstance;
 
     public SchemaUntypedField List

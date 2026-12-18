@@ -17,7 +17,7 @@ internal partial class C_OP_DecayImpl : CParticleFunctionOperatorImpl, C_OP_Deca
 {
     public C_OP_DecayImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _RopeDecayOffset = new(0x9342606D2A5D2225);
+    internal static readonly LazySchema _RopeDecayOffset = new(0x9342606D2A5D2225);
 
     public ref bool RopeDecay
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_DecayImpl : CParticleFunctionOperatorImpl, C_OP_Deca
             return ref _Handle.AsRef<bool>(_RopeDecayOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcePreserveParticleOrderOffset = new(0x9342606DFEB98B86);
+    internal static readonly LazySchema _ForcePreserveParticleOrderOffset = new(0x9342606DFEB98B86);
 
     public ref bool ForcePreserveParticleOrder
     {

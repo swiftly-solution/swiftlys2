@@ -17,7 +17,7 @@ internal partial class CMixControlStackInputImpl : CMixPropertyBaseImpl, CMixCon
 {
     public CMixControlStackInputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultValueOffset = new(0x67D13D89700AB429);
+    internal static readonly LazySchema _DefaultValueOffset = new(0x67D13D89700AB429);
 
     public ref float DefaultValue
     {
@@ -26,7 +26,7 @@ internal partial class CMixControlStackInputImpl : CMixPropertyBaseImpl, CMixCon
             return ref _Handle.AsRef<float>(_DefaultValueOffset.Value);
         }
     }
-    private static readonly LazySchema _MinRangeOffset = new(0x67D13D897B259A36);
+    internal static readonly LazySchema _MinRangeOffset = new(0x67D13D897B259A36);
 
     public ref float MinRange
     {
@@ -35,7 +35,7 @@ internal partial class CMixControlStackInputImpl : CMixPropertyBaseImpl, CMixCon
             return ref _Handle.AsRef<float>(_MinRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxRangeOffset = new(0x67D13D89D163BBBC);
+    internal static readonly LazySchema _MaxRangeOffset = new(0x67D13D89D163BBBC);
 
     public ref float MaxRange
     {

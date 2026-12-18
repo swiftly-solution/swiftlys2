@@ -17,7 +17,7 @@ internal partial class CNmIDSwitchNode__CDefinitionImpl : CNmIDValueNode__CDefin
 {
     public CNmIDSwitchNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SwitchValueNodeIdxOffset = new(0x24752DA7FBD7561);
+    internal static readonly LazySchema _SwitchValueNodeIdxOffset = new(0x24752DA7FBD7561);
 
     public ref short SwitchValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmIDSwitchNode__CDefinitionImpl : CNmIDValueNode__CDefin
             return ref _Handle.AsRef<short>(_SwitchValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueNodeIdxOffset = new(0x24752DAFDE74365);
+    internal static readonly LazySchema _TrueValueNodeIdxOffset = new(0x24752DAFDE74365);
 
     public ref short TrueValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmIDSwitchNode__CDefinitionImpl : CNmIDValueNode__CDefin
             return ref _Handle.AsRef<short>(_TrueValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FalseValueNodeIdxOffset = new(0x24752DA8DBA2C78);
+    internal static readonly LazySchema _FalseValueNodeIdxOffset = new(0x24752DA8DBA2C78);
 
     public ref short FalseValueNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmIDSwitchNode__CDefinitionImpl : CNmIDValueNode__CDefin
             return ref _Handle.AsRef<short>(_FalseValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FalseValueOffset = new(0x24752DAD3506AE9);
+    internal static readonly LazySchema _FalseValueOffset = new(0x24752DAD3506AE9);
 
     public ref CGlobalSymbol FalseValue
     {
@@ -53,7 +53,7 @@ internal partial class CNmIDSwitchNode__CDefinitionImpl : CNmIDValueNode__CDefin
             return ref _Handle.AsRef<CGlobalSymbol>(_FalseValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueOffset = new(0x24752DAF134112A);
+    internal static readonly LazySchema _TrueValueOffset = new(0x24752DAF134112A);
 
     public ref CGlobalSymbol TrueValue
     {

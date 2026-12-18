@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_SetBodygroupImpl : CModelConfigElemen
 {
     public CModelConfigElement_SetBodygroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GroupNameOffset = new(0x390A561FE0A55E67);
+    internal static readonly LazySchema _GroupNameOffset = new(0x390A561FE0A55E67);
 
     public ref CGlobalSymbol GroupName
     {
@@ -26,7 +26,7 @@ internal partial class CModelConfigElement_SetBodygroupImpl : CModelConfigElemen
             return ref _Handle.AsRef<CGlobalSymbol>(_GroupNameOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceOffset = new(0x390A561F7CC11192);
+    internal static readonly LazySchema _ChoiceOffset = new(0x390A561F7CC11192);
 
     public ref int Choice
     {

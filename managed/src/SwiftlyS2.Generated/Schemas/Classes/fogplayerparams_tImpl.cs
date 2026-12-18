@@ -17,7 +17,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
 {
     public fogplayerparams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CtrlOffset = new(0x1BA99C4F34496C96);
+    internal static readonly LazySchema _CtrlOffset = new(0x1BA99C4F34496C96);
 
     public ref CHandle<CFogController> Ctrl
     {
@@ -26,7 +26,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<CHandle<CFogController>>(_CtrlOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionTimeOffset = new(0x1BA99C4F8D4BFC39);
+    internal static readonly LazySchema _TransitionTimeOffset = new(0x1BA99C4F8D4BFC39);
 
     public ref float TransitionTime
     {
@@ -35,7 +35,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_TransitionTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _OldColorOffset = new(0x1BA99C4F1F716E59);
+    internal static readonly LazySchema _OldColorOffset = new(0x1BA99C4F1F716E59);
 
     public ref Color OldColor
     {
@@ -44,7 +44,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<Color>(_OldColorOffset.Value);
         }
     }
-    private static readonly LazySchema _OldStartOffset = new(0x1BA99C4F0740B77C);
+    internal static readonly LazySchema _OldStartOffset = new(0x1BA99C4F0740B77C);
 
     public ref float OldStart
     {
@@ -53,7 +53,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_OldStartOffset.Value);
         }
     }
-    private static readonly LazySchema _OldEndOffset = new(0x1BA99C4FEE04BB65);
+    internal static readonly LazySchema _OldEndOffset = new(0x1BA99C4FEE04BB65);
 
     public ref float OldEnd
     {
@@ -62,7 +62,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_OldEndOffset.Value);
         }
     }
-    private static readonly LazySchema _OldMaxDensityOffset = new(0x1BA99C4FA685F86A);
+    internal static readonly LazySchema _OldMaxDensityOffset = new(0x1BA99C4FA685F86A);
 
     public ref float OldMaxDensity
     {
@@ -71,7 +71,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_OldMaxDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _OldHDRColorScaleOffset = new(0x1BA99C4F8E3D5ED1);
+    internal static readonly LazySchema _OldHDRColorScaleOffset = new(0x1BA99C4F8E3D5ED1);
 
     public ref float OldHDRColorScale
     {
@@ -80,7 +80,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_OldHDRColorScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _OldFarZOffset = new(0x1BA99C4FB28AACA1);
+    internal static readonly LazySchema _OldFarZOffset = new(0x1BA99C4FB28AACA1);
 
     public ref float OldFarZ
     {
@@ -89,7 +89,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_OldFarZOffset.Value);
         }
     }
-    private static readonly LazySchema _NewColorOffset = new(0x1BA99C4F855F3ED4);
+    internal static readonly LazySchema _NewColorOffset = new(0x1BA99C4F855F3ED4);
 
     public ref Color NewColor
     {
@@ -98,7 +98,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<Color>(_NewColorOffset.Value);
         }
     }
-    private static readonly LazySchema _NewStartOffset = new(0x1BA99C4FFC7C3DE5);
+    internal static readonly LazySchema _NewStartOffset = new(0x1BA99C4FFC7C3DE5);
 
     public ref float NewStart
     {
@@ -107,7 +107,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_NewStartOffset.Value);
         }
     }
-    private static readonly LazySchema _NewEndOffset = new(0x1BA99C4F25D277DC);
+    internal static readonly LazySchema _NewEndOffset = new(0x1BA99C4F25D277DC);
 
     public ref float NewEnd
     {
@@ -116,7 +116,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_NewEndOffset.Value);
         }
     }
-    private static readonly LazySchema _NewMaxDensityOffset = new(0x1BA99C4F0EE45F19);
+    internal static readonly LazySchema _NewMaxDensityOffset = new(0x1BA99C4F0EE45F19);
 
     public ref float NewMaxDensity
     {
@@ -125,7 +125,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_NewMaxDensityOffset.Value);
         }
     }
-    private static readonly LazySchema _NewHDRColorScaleOffset = new(0x1BA99C4F70AAB448);
+    internal static readonly LazySchema _NewHDRColorScaleOffset = new(0x1BA99C4F70AAB448);
 
     public ref float NewHDRColorScale
     {
@@ -134,7 +134,7 @@ internal partial class fogplayerparams_tImpl : SchemaClass, fogplayerparams_t
             return ref _Handle.AsRef<float>(_NewHDRColorScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _NewFarZOffset = new(0x1BA99C4FDDA6CA3A);
+    internal static readonly LazySchema _NewFarZOffset = new(0x1BA99C4FDDA6CA3A);
 
     public ref float NewFarZ
     {

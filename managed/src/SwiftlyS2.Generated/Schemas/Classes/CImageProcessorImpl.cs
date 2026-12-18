@@ -17,7 +17,7 @@ internal partial class CImageProcessorImpl : SchemaClass, CImageProcessor
 {
     public CImageProcessorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AlgorithmOffset = new(0xE8F19659265CAE8A);
+    internal static readonly LazySchema _AlgorithmOffset = new(0xE8F19659265CAE8A);
 
     public string Algorithm
     {
@@ -30,7 +30,7 @@ internal partial class CImageProcessorImpl : SchemaClass, CImageProcessor
             Schema.SetCUtlString(_Handle, _AlgorithmOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StringArgOffset = new(0xE8F19659FCB5D804);
+    internal static readonly LazySchema _StringArgOffset = new(0xE8F19659FCB5D804);
 
     public string StringArg
     {
@@ -43,7 +43,7 @@ internal partial class CImageProcessorImpl : SchemaClass, CImageProcessor
             Schema.SetCUtlString(_Handle, _StringArgOffset.Value, value);
         }
     }
-    private static readonly LazySchema _Float4ArgOffset = new(0xE8F19659A8CDE8CD);
+    internal static readonly LazySchema _Float4ArgOffset = new(0xE8F19659A8CDE8CD);
 
     public ref Vector4D Float4Arg
     {

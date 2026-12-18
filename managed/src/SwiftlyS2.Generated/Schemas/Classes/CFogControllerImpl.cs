@@ -17,7 +17,7 @@ internal partial class CFogControllerImpl : CBaseEntityImpl, CFogController
 {
     public CFogControllerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FogOffset = new(0x719804B29014635F);
+    internal static readonly LazySchema _FogOffset = new(0x719804B29014635F);
     private fogparams_tImpl? _FogInstance;
 
     public fogparams_t Fog
@@ -29,7 +29,7 @@ internal partial class CFogControllerImpl : CBaseEntityImpl, CFogController
             return instance;
         }
     }
-    private static readonly LazySchema _UseAnglesOffset = new(0x719804B2434C3DB4);
+    internal static readonly LazySchema _UseAnglesOffset = new(0x719804B2434C3DB4);
 
     public ref bool UseAngles
     {
@@ -38,7 +38,7 @@ internal partial class CFogControllerImpl : CBaseEntityImpl, CFogController
             return ref _Handle.AsRef<bool>(_UseAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _ChangedVariablesOffset = new(0x719804B2BC173F39);
+    internal static readonly LazySchema _ChangedVariablesOffset = new(0x719804B2BC173F39);
 
     public ref int ChangedVariables
     {

@@ -17,7 +17,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
 {
     public C_OP_SetRandomControlPointPositionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseWorldLocationOffset = new(0x4E797BEAF371AED7);
+    internal static readonly LazySchema _UseWorldLocationOffset = new(0x4E797BEAF371AED7);
 
     public ref bool UseWorldLocation
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_UseWorldLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _OrientOffset = new(0x4E797BEA7CD61854);
+    internal static readonly LazySchema _OrientOffset = new(0x4E797BEA7CD61854);
 
     public ref bool Orient
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<bool>(_OrientOffset.Value);
         }
     }
-    private static readonly LazySchema _CP1Offset = new(0x4E797BEAD4B1E579);
+    internal static readonly LazySchema _CP1Offset = new(0x4E797BEAD4B1E579);
 
     public ref int CP1
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_CP1Offset.Value);
         }
     }
-    private static readonly LazySchema _HeadLocationOffset = new(0x4E797BEAA8ECDA78);
+    internal static readonly LazySchema _HeadLocationOffset = new(0x4E797BEAA8ECDA78);
 
     public ref int HeadLocation
     {
@@ -53,7 +53,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<int>(_HeadLocationOffset.Value);
         }
     }
-    private static readonly LazySchema _ReRandomRateOffset = new(0x4E797BEA98F44A13);
+    internal static readonly LazySchema _ReRandomRateOffset = new(0x4E797BEA98F44A13);
     private CParticleCollectionFloatInputImpl? _ReRandomRateInstance;
 
     public CParticleCollectionFloatInput ReRandomRate
@@ -65,7 +65,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return instance;
         }
     }
-    private static readonly LazySchema _CPMinPosOffset = new(0x4E797BEA4E9C9B68);
+    internal static readonly LazySchema _CPMinPosOffset = new(0x4E797BEA4E9C9B68);
 
     public ref Vector CPMinPos
     {
@@ -74,7 +74,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<Vector>(_CPMinPosOffset.Value);
         }
     }
-    private static readonly LazySchema _CPMaxPosOffset = new(0x4E797BEA4FFBFD72);
+    internal static readonly LazySchema _CPMaxPosOffset = new(0x4E797BEA4FFBFD72);
 
     public ref Vector CPMaxPos
     {
@@ -83,7 +83,7 @@ internal partial class C_OP_SetRandomControlPointPositionImpl : CParticleFunctio
             return ref _Handle.AsRef<Vector>(_CPMaxPosOffset.Value);
         }
     }
-    private static readonly LazySchema _InterpolationOffset = new(0x4E797BEACF55B987);
+    internal static readonly LazySchema _InterpolationOffset = new(0x4E797BEACF55B987);
     private CParticleCollectionFloatInputImpl? _InterpolationInstance;
 
     public CParticleCollectionFloatInput Interpolation

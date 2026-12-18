@@ -17,7 +17,7 @@ internal partial class C_CSGameRulesProxyImpl : C_GameRulesProxyImpl, C_CSGameRu
 {
     public C_CSGameRulesProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GameRulesOffset = new(0x75BF5742925C1F40);
+    internal static readonly LazySchema _GameRulesOffset = new(0x75BF5742925C1F40);
     private C_CSGameRulesImpl? _GameRulesInstance;
 
     public C_CSGameRules? GameRules

@@ -17,7 +17,7 @@ internal partial class CSteamAudioAmbisonicsFieldImpl : SchemaClass, CSteamAudio
 {
     public CSteamAudioAmbisonicsFieldImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOffset = new(0x920A99EAA09F287);
+    internal static readonly LazySchema _FieldOffset = new(0x920A99EAA09F287);
 
     public ref CUtlVector<float> Field
     {

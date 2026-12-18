@@ -17,7 +17,7 @@ internal partial class CNmVectorCreateNode__CDefinitionImpl : CNmVectorValueNode
 {
     public CNmVectorCreateNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputVectorValueNodeIdxOffset = new(0xA7AE86C01EF0C864);
+    internal static readonly LazySchema _InputVectorValueNodeIdxOffset = new(0xA7AE86C01EF0C864);
 
     public ref short InputVectorValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmVectorCreateNode__CDefinitionImpl : CNmVectorValueNode
             return ref _Handle.AsRef<short>(_InputVectorValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueXNodeIdxOffset = new(0xA7AE86C0F25367BB);
+    internal static readonly LazySchema _InputValueXNodeIdxOffset = new(0xA7AE86C0F25367BB);
 
     public ref short InputValueXNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmVectorCreateNode__CDefinitionImpl : CNmVectorValueNode
             return ref _Handle.AsRef<short>(_InputValueXNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueYNodeIdxOffset = new(0xA7AE86C0D056A5E2);
+    internal static readonly LazySchema _InputValueYNodeIdxOffset = new(0xA7AE86C0D056A5E2);
 
     public ref short InputValueYNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmVectorCreateNode__CDefinitionImpl : CNmVectorValueNode
             return ref _Handle.AsRef<short>(_InputValueYNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _InputValueZNodeIdxOffset = new(0xA7AE86C05ED1BD45);
+    internal static readonly LazySchema _InputValueZNodeIdxOffset = new(0xA7AE86C05ED1BD45);
 
     public ref short InputValueZNodeIdx
     {

@@ -17,7 +17,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
 {
     public CSlopeComponentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TraceDistanceOffset = new(0x20E587E0B2F3B0F7);
+    internal static readonly LazySchema _TraceDistanceOffset = new(0x20E587E0B2F3B0F7);
 
     public ref float TraceDistance
     {
@@ -26,7 +26,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return ref _Handle.AsRef<float>(_TraceDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _SlopeAngleIDOffset = new(0x20E587E0890611A6);
+    internal static readonly LazySchema _SlopeAngleIDOffset = new(0x20E587E0890611A6);
     private AnimParamIDImpl? _SlopeAngleIDInstance;
 
     public AnimParamID SlopeAngleID
@@ -38,7 +38,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeHeadingIDOffset = new(0x20E587E096AD25BB);
+    internal static readonly LazySchema _SlopeHeadingIDOffset = new(0x20E587E096AD25BB);
     private AnimParamIDImpl? _SlopeHeadingIDInstance;
 
     public AnimParamID SlopeHeadingID
@@ -50,7 +50,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeAngleSideIDOffset = new(0x20E587E0DB71918D);
+    internal static readonly LazySchema _SlopeAngleSideIDOffset = new(0x20E587E0DB71918D);
     private AnimParamIDImpl? _SlopeAngleSideIDInstance;
 
     public AnimParamID SlopeAngleSideID
@@ -62,7 +62,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeAngleFrontIDOffset = new(0x20E587E095255D07);
+    internal static readonly LazySchema _SlopeAngleFrontIDOffset = new(0x20E587E095255D07);
     private AnimParamIDImpl? _SlopeAngleFrontIDInstance;
 
     public AnimParamID SlopeAngleFrontID
@@ -74,7 +74,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeNormalIDOffset = new(0x20E587E0FC301F06);
+    internal static readonly LazySchema _SlopeNormalIDOffset = new(0x20E587E0FC301F06);
     private AnimParamIDImpl? _SlopeNormalIDInstance;
 
     public AnimParamID SlopeNormalID
@@ -86,7 +86,7 @@ internal partial class CSlopeComponentImpl : CAnimGraphDoc_ComponentImpl, CSlope
             return instance;
         }
     }
-    private static readonly LazySchema _SlopeNormal_WorldSpaceIDOffset = new(0x20E587E01C320CB3);
+    internal static readonly LazySchema _SlopeNormal_WorldSpaceIDOffset = new(0x20E587E01C320CB3);
     private AnimParamIDImpl? _SlopeNormal_WorldSpaceIDInstance;
 
     public AnimParamID SlopeNormal_WorldSpaceID

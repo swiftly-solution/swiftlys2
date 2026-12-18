@@ -17,7 +17,7 @@ internal partial class CNmGraphDocReferencedGraphNode__CDataImpl : CNmGraphDocVa
 {
     public CNmGraphDocReferencedGraphNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VariationOffset = new(0x5BE87FC7ECE4085E);
+    internal static readonly LazySchema _VariationOffset = new(0x5BE87FC7ECE4085E);
 
     public string Variation
     {

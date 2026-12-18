@@ -17,7 +17,7 @@ internal partial class C_SoundEventPathCornerEntityImpl : C_SoundEventMultiPoint
 {
     public C_SoundEventPathCornerEntityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CornerPairsNetworkedOffset = new(0xB00D08974C7A9B2C);
+    internal static readonly LazySchema _CornerPairsNetworkedOffset = new(0xB00D08974C7A9B2C);
     private SchemaUntypedField? _CornerPairsNetworkedInstance;
 
     public SchemaUntypedField CornerPairsNetworked

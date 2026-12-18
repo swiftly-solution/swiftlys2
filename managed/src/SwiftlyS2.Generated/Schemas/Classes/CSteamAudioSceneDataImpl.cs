@@ -17,7 +17,7 @@ internal partial class CSteamAudioSceneDataImpl : SchemaClass, CSteamAudioSceneD
 {
     public CSteamAudioSceneDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SceneOffset = new(0xC15D1E54DE1CF16D);
+    internal static readonly LazySchema _SceneOffset = new(0xC15D1E54DE1CF16D);
     private SchemaUntypedField? _SceneInstance;
 
     public SchemaUntypedField Scene
@@ -29,7 +29,7 @@ internal partial class CSteamAudioSceneDataImpl : SchemaClass, CSteamAudioSceneD
             return instance;
         }
     }
-    private static readonly LazySchema _StaticMeshOffset = new(0xC15D1E54CF2DDB5C);
+    internal static readonly LazySchema _StaticMeshOffset = new(0xC15D1E54CF2DDB5C);
     private SchemaUntypedField? _StaticMeshInstance;
 
     public SchemaUntypedField StaticMesh

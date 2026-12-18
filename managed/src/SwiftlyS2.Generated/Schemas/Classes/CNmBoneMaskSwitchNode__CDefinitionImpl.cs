@@ -17,7 +17,7 @@ internal partial class CNmBoneMaskSwitchNode__CDefinitionImpl : CNmBoneMaskValue
 {
     public CNmBoneMaskSwitchNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SwitchValueNodeIdxOffset = new(0xD21604677FBD7561);
+    internal static readonly LazySchema _SwitchValueNodeIdxOffset = new(0xD21604677FBD7561);
 
     public ref short SwitchValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmBoneMaskSwitchNode__CDefinitionImpl : CNmBoneMaskValue
             return ref _Handle.AsRef<short>(_SwitchValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueNodeIdxOffset = new(0xD2160467FDE74365);
+    internal static readonly LazySchema _TrueValueNodeIdxOffset = new(0xD2160467FDE74365);
 
     public ref short TrueValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmBoneMaskSwitchNode__CDefinitionImpl : CNmBoneMaskValue
             return ref _Handle.AsRef<short>(_TrueValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FalseValueNodeIdxOffset = new(0xD21604678DBA2C78);
+    internal static readonly LazySchema _FalseValueNodeIdxOffset = new(0xD21604678DBA2C78);
 
     public ref short FalseValueNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmBoneMaskSwitchNode__CDefinitionImpl : CNmBoneMaskValue
             return ref _Handle.AsRef<short>(_FalseValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0xD21604676D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0xD21604676D3A08FC);
 
     public ref float BlendTimeSeconds
     {
@@ -53,7 +53,7 @@ internal partial class CNmBoneMaskSwitchNode__CDefinitionImpl : CNmBoneMaskValue
             return ref _Handle.AsRef<float>(_BlendTimeSecondsOffset.Value);
         }
     }
-    private static readonly LazySchema _SwitchDynamicallyOffset = new(0xD216046746047CB8);
+    internal static readonly LazySchema _SwitchDynamicallyOffset = new(0xD216046746047CB8);
 
     public ref bool SwitchDynamically
     {

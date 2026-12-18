@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
 {
     public CAnimGraphDoc_OrientationWarpNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputConnectionOffset = new(0x3334A6EE1F7849CB);
+    internal static readonly LazySchema _InputConnectionOffset = new(0x3334A6EE1F7849CB);
     private CAnimGraphDoc_NodeConnectionImpl? _InputConnectionInstance;
 
     public CAnimGraphDoc_NodeConnection InputConnection
@@ -29,7 +29,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x3334A6EE1050A633);
+    internal static readonly LazySchema _ModeOffset = new(0x3334A6EE1050A633);
 
     public ref OrientationWarpMode_t Mode
     {
@@ -38,7 +38,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<OrientationWarpMode_t>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetParamIDOffset = new(0x3334A6EEEB28315C);
+    internal static readonly LazySchema _TargetParamIDOffset = new(0x3334A6EEEB28315C);
     private AnimParamIDImpl? _TargetParamIDInstance;
 
     public AnimParamID TargetParamID
@@ -50,7 +50,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _TargetPositionParamIDOffset = new(0x3334A6EE94334525);
+    internal static readonly LazySchema _TargetPositionParamIDOffset = new(0x3334A6EE94334525);
     private AnimParamIDImpl? _TargetPositionParamIDInstance;
 
     public AnimParamID TargetPositionParamID
@@ -62,7 +62,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _FallbackTargetPositionParamIDOffset = new(0x3334A6EEADE8584B);
+    internal static readonly LazySchema _FallbackTargetPositionParamIDOffset = new(0x3334A6EEADE8584B);
     private AnimParamIDImpl? _FallbackTargetPositionParamIDInstance;
 
     public AnimParamID FallbackTargetPositionParamID
@@ -74,7 +74,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOffsetModeOffset = new(0x3334A6EE487B121D);
+    internal static readonly LazySchema _TargetOffsetModeOffset = new(0x3334A6EE487B121D);
 
     public ref OrientationWarpTargetOffsetMode_t TargetOffsetMode
     {
@@ -83,7 +83,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<OrientationWarpTargetOffsetMode_t>(_TargetOffsetModeOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffsetOffset = new(0x3334A6EE54596915);
+    internal static readonly LazySchema _TargetOffsetOffset = new(0x3334A6EE54596915);
 
     public ref float TargetOffset
     {
@@ -92,7 +92,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<float>(_TargetOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetOffsetParamIDOffset = new(0x3334A6EE773A4A85);
+    internal static readonly LazySchema _TargetOffsetParamIDOffset = new(0x3334A6EE773A4A85);
     private AnimParamIDImpl? _TargetOffsetParamIDInstance;
 
     public AnimParamID TargetOffsetParamID
@@ -104,7 +104,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _MaxRootMotionScaleOffset = new(0x3334A6EE42F361DD);
+    internal static readonly LazySchema _MaxRootMotionScaleOffset = new(0x3334A6EE42F361DD);
 
     public ref float MaxRootMotionScale
     {
@@ -113,7 +113,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<float>(_MaxRootMotionScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMotionSourceOffset = new(0x3334A6EE98FEE9D7);
+    internal static readonly LazySchema _RootMotionSourceOffset = new(0x3334A6EE98FEE9D7);
 
     public ref OrientationWarpRootMotionSource_t RootMotionSource
     {
@@ -122,7 +122,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<OrientationWarpRootMotionSource_t>(_RootMotionSourceOffset.Value);
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0x3334A6EE15440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0x3334A6EE15440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -134,7 +134,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return instance;
         }
     }
-    private static readonly LazySchema _EnablePreferredRotationDirectionOffset = new(0x3334A6EEAA7BFB6E);
+    internal static readonly LazySchema _EnablePreferredRotationDirectionOffset = new(0x3334A6EEAA7BFB6E);
 
     public ref bool EnablePreferredRotationDirection
     {
@@ -143,7 +143,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<bool>(_EnablePreferredRotationDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _PreferredRotationDirectionOffset = new(0x3334A6EE3BBCBFE8);
+    internal static readonly LazySchema _PreferredRotationDirectionOffset = new(0x3334A6EE3BBCBFE8);
 
     public ref AnimValueSource PreferredRotationDirection
     {
@@ -152,7 +152,7 @@ internal partial class CAnimGraphDoc_OrientationWarpNodeImpl : CAnimGraphDoc_Nod
             return ref _Handle.AsRef<AnimValueSource>(_PreferredRotationDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _PreferredRotationThresholdOffset = new(0x3334A6EE97A825DD);
+    internal static readonly LazySchema _PreferredRotationThresholdOffset = new(0x3334A6EE97A825DD);
 
     public ref float PreferredRotationThreshold
     {

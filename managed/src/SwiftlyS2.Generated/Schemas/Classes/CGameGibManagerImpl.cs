@@ -17,7 +17,7 @@ internal partial class CGameGibManagerImpl : CBaseEntityImpl, CGameGibManager
 {
     public CGameGibManagerImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AllowNewGibsOffset = new(0x1068CB09FD80F507);
+    internal static readonly LazySchema _AllowNewGibsOffset = new(0x1068CB09FD80F507);
 
     public ref bool AllowNewGibs
     {
@@ -26,7 +26,7 @@ internal partial class CGameGibManagerImpl : CBaseEntityImpl, CGameGibManager
             return ref _Handle.AsRef<bool>(_AllowNewGibsOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentMaxPiecesOffset = new(0x1068CB0999B0D602);
+    internal static readonly LazySchema _CurrentMaxPiecesOffset = new(0x1068CB0999B0D602);
 
     public ref int CurrentMaxPieces
     {
@@ -35,7 +35,7 @@ internal partial class CGameGibManagerImpl : CBaseEntityImpl, CGameGibManager
             return ref _Handle.AsRef<int>(_CurrentMaxPiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxPiecesOffset = new(0x1068CB092DDFB63D);
+    internal static readonly LazySchema _MaxPiecesOffset = new(0x1068CB092DDFB63D);
 
     public ref int MaxPieces
     {
@@ -44,7 +44,7 @@ internal partial class CGameGibManagerImpl : CBaseEntityImpl, CGameGibManager
             return ref _Handle.AsRef<int>(_MaxPiecesOffset.Value);
         }
     }
-    private static readonly LazySchema _LastFrameOffset = new(0x1068CB09F0B58C21);
+    internal static readonly LazySchema _LastFrameOffset = new(0x1068CB09F0B58C21);
 
     public ref int LastFrame
     {

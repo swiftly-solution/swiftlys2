@@ -17,7 +17,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
 {
     public FeBoxRigid_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TmFrame2Offset = new(0x63C7789F568CD94B);
+    internal static readonly LazySchema _TmFrame2Offset = new(0x63C7789F568CD94B);
 
     public ref CTransform TmFrame2
     {
@@ -26,7 +26,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
             return ref _Handle.AsRef<CTransform>(_TmFrame2Offset.Value);
         }
     }
-    private static readonly LazySchema _NodeOffset = new(0x63C7789FCD6694B9);
+    internal static readonly LazySchema _NodeOffset = new(0x63C7789FCD6694B9);
 
     public ref ushort Node
     {
@@ -35,7 +35,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
             return ref _Handle.AsRef<ushort>(_NodeOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionMaskOffset = new(0x63C7789F0ED3454F);
+    internal static readonly LazySchema _CollisionMaskOffset = new(0x63C7789F0ED3454F);
 
     public ref ushort CollisionMask
     {
@@ -44,7 +44,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
             return ref _Handle.AsRef<ushort>(_CollisionMaskOffset.Value);
         }
     }
-    private static readonly LazySchema _SizeOffset = new(0x63C7789FCB89C418);
+    internal static readonly LazySchema _SizeOffset = new(0x63C7789FCB89C418);
 
     public ref Vector Size
     {
@@ -53,7 +53,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
             return ref _Handle.AsRef<Vector>(_SizeOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexMapIndexOffset = new(0x63C7789F7B332E39);
+    internal static readonly LazySchema _VertexMapIndexOffset = new(0x63C7789F7B332E39);
 
     public ref ushort VertexMapIndex
     {
@@ -62,7 +62,7 @@ internal partial class FeBoxRigid_tImpl : SchemaClass, FeBoxRigid_t
             return ref _Handle.AsRef<ushort>(_VertexMapIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x63C7789FB8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x63C7789FB8D52E48);
 
     public ref ushort Flags
     {

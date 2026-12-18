@@ -17,7 +17,7 @@ internal partial class CPulseCell_ApplyAnimGraphParamImpl : CPulseCell_BaseYield
 {
     public CPulseCell_ApplyAnimGraphParamImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xA96AE9286B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xA96AE9286B99AEEA);
     private SchemaUntypedField? _ValueInstance;
 
     public SchemaUntypedField Value

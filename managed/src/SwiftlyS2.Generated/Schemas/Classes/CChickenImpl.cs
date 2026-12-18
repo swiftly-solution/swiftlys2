@@ -17,7 +17,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
 {
     public CChickenImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttributeManagerOffset = new(0x66D7920D537B0586);
+    internal static readonly LazySchema _AttributeManagerOffset = new(0x66D7920D537B0586);
     private CAttributeContainerImpl? _AttributeManagerInstance;
 
     public CAttributeContainer AttributeManager
@@ -29,7 +29,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _UpdateTimerOffset = new(0x66D7920DE92599E5);
+    internal static readonly LazySchema _UpdateTimerOffset = new(0x66D7920DE92599E5);
     private CountdownTimerImpl? _UpdateTimerInstance;
 
     public CountdownTimer UpdateTimer
@@ -41,7 +41,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _StuckAnchorOffset = new(0x66D7920D7FBA1852);
+    internal static readonly LazySchema _StuckAnchorOffset = new(0x66D7920D7FBA1852);
 
     public ref Vector StuckAnchor
     {
@@ -50,7 +50,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<Vector>(_StuckAnchorOffset.Value);
         }
     }
-    private static readonly LazySchema _CollisionStuckTimerOffset = new(0x66D7920DDA840C2A);
+    internal static readonly LazySchema _CollisionStuckTimerOffset = new(0x66D7920DDA840C2A);
     private CountdownTimerImpl? _CollisionStuckTimerInstance;
 
     public CountdownTimer CollisionStuckTimer
@@ -62,7 +62,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _IsOnGroundOffset = new(0x66D7920D66E85E9B);
+    internal static readonly LazySchema _IsOnGroundOffset = new(0x66D7920D66E85E9B);
 
     public ref bool IsOnGround
     {
@@ -71,7 +71,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<bool>(_IsOnGroundOffset.Value);
         }
     }
-    private static readonly LazySchema _FallVelocityOffset = new(0x66D7920DE845FA27);
+    internal static readonly LazySchema _FallVelocityOffset = new(0x66D7920DE845FA27);
 
     public ref Vector FallVelocity
     {
@@ -80,7 +80,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<Vector>(_FallVelocityOffset.Value);
         }
     }
-    private static readonly LazySchema _DesiredActivityOffset = new(0x66D7920D0BDF74DC);
+    internal static readonly LazySchema _DesiredActivityOffset = new(0x66D7920D0BDF74DC);
 
     public ref EChickenActivity DesiredActivity
     {
@@ -89,7 +89,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<EChickenActivity>(_DesiredActivityOffset.Value);
         }
     }
-    private static readonly LazySchema _CurrentActivityOffset = new(0x66D7920DBF339767);
+    internal static readonly LazySchema _CurrentActivityOffset = new(0x66D7920DBF339767);
 
     public ref EChickenActivity CurrentActivity
     {
@@ -98,7 +98,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<EChickenActivity>(_CurrentActivityOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityTimerOffset = new(0x66D7920D80BFBDAD);
+    internal static readonly LazySchema _ActivityTimerOffset = new(0x66D7920D80BFBDAD);
     private CountdownTimerImpl? _ActivityTimerInstance;
 
     public CountdownTimer ActivityTimer
@@ -110,7 +110,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _TurnRateOffset = new(0x66D7920D76FF88A8);
+    internal static readonly LazySchema _TurnRateOffset = new(0x66D7920D76FF88A8);
 
     public ref float TurnRate
     {
@@ -119,7 +119,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<float>(_TurnRateOffset.Value);
         }
     }
-    private static readonly LazySchema _FleeFromOffset = new(0x66D7920D24941539);
+    internal static readonly LazySchema _FleeFromOffset = new(0x66D7920D24941539);
 
     public ref CHandle<CBaseEntity> FleeFrom
     {
@@ -128,7 +128,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<CHandle<CBaseEntity>>(_FleeFromOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveRateThrottleTimerOffset = new(0x66D7920D7F3A963B);
+    internal static readonly LazySchema _MoveRateThrottleTimerOffset = new(0x66D7920D7F3A963B);
     private CountdownTimerImpl? _MoveRateThrottleTimerInstance;
 
     public CountdownTimer MoveRateThrottleTimer
@@ -140,7 +140,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _StartleTimerOffset = new(0x66D7920D5F30C195);
+    internal static readonly LazySchema _StartleTimerOffset = new(0x66D7920D5F30C195);
     private CountdownTimerImpl? _StartleTimerInstance;
 
     public CountdownTimer StartleTimer
@@ -152,7 +152,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _VocalizeTimerOffset = new(0x66D7920D8A04CBE9);
+    internal static readonly LazySchema _VocalizeTimerOffset = new(0x66D7920D8A04CBE9);
     private CountdownTimerImpl? _VocalizeTimerInstance;
 
     public CountdownTimer VocalizeTimer
@@ -164,7 +164,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _LeaderOffset = new(0x66D7920D658B4E84);
+    internal static readonly LazySchema _LeaderOffset = new(0x66D7920D658B4E84);
 
     public ref CHandle<CCSPlayerPawn> Leader
     {
@@ -173,7 +173,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<CHandle<CCSPlayerPawn>>(_LeaderOffset.Value);
         }
     }
-    private static readonly LazySchema _OwnerOffset = new(0x66D7920D357473F4);
+    internal static readonly LazySchema _OwnerOffset = new(0x66D7920D357473F4);
 
     public ref CHandle<CCSPlayerController> Owner
     {
@@ -182,7 +182,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<CHandle<CCSPlayerController>>(_OwnerOffset.Value);
         }
     }
-    private static readonly LazySchema _ReuseTimerOffset = new(0x66D7920D6D7BFBA8);
+    internal static readonly LazySchema _ReuseTimerOffset = new(0x66D7920D6D7BFBA8);
     private CountdownTimerImpl? _ReuseTimerInstance;
 
     public CountdownTimer ReuseTimer
@@ -194,7 +194,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _JumpTimerOffset = new(0x66D7920D6CBF3C9A);
+    internal static readonly LazySchema _JumpTimerOffset = new(0x66D7920D6CBF3C9A);
     private CountdownTimerImpl? _JumpTimerInstance;
 
     public CountdownTimer JumpTimer
@@ -206,7 +206,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _LastJumpTimeOffset = new(0x66D7920DAB061352);
+    internal static readonly LazySchema _LastJumpTimeOffset = new(0x66D7920DAB061352);
 
     public ref float LastJumpTime
     {
@@ -215,7 +215,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<float>(_LastJumpTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RepathTimerOffset = new(0x66D7920D4AEA977C);
+    internal static readonly LazySchema _RepathTimerOffset = new(0x66D7920D4AEA977C);
     private CountdownTimerImpl? _RepathTimerInstance;
 
     public CountdownTimer RepathTimer
@@ -227,7 +227,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _PathGoalOffset = new(0x66D7920DEF360269);
+    internal static readonly LazySchema _PathGoalOffset = new(0x66D7920DEF360269);
 
     public ref Vector PathGoal
     {
@@ -236,7 +236,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return ref _Handle.AsRef<Vector>(_PathGoalOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveFollowStartTimeOffset = new(0x66D7920D204FDDA9);
+    internal static readonly LazySchema _ActiveFollowStartTimeOffset = new(0x66D7920D204FDDA9);
     private GameTime_tImpl? _ActiveFollowStartTimeInstance;
 
     public GameTime_t ActiveFollowStartTime
@@ -248,7 +248,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _FollowMinuteTimerOffset = new(0x66D7920DCDBFCCA9);
+    internal static readonly LazySchema _FollowMinuteTimerOffset = new(0x66D7920DCDBFCCA9);
     private CountdownTimerImpl? _FollowMinuteTimerInstance;
 
     public CountdownTimer FollowMinuteTimer
@@ -260,7 +260,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _BlockDirectionTimerOffset = new(0x66D7920D579BB6BC);
+    internal static readonly LazySchema _BlockDirectionTimerOffset = new(0x66D7920D579BB6BC);
     private CountdownTimerImpl? _BlockDirectionTimerInstance;
 
     public CountdownTimer BlockDirectionTimer
@@ -272,7 +272,7 @@ internal partial class CChickenImpl : CDynamicPropImpl, CChicken
             return instance;
         }
     }
-    private static readonly LazySchema _SpawnDyingParticlesOffset = new(0x66D7920DFDEDB160);
+    internal static readonly LazySchema _SpawnDyingParticlesOffset = new(0x66D7920DFDEDB160);
 
     public ref bool SpawnDyingParticles
     {

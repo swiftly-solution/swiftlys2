@@ -17,7 +17,7 @@ internal partial class TexturesOptionsEditableData_tImpl : SchemaClass, Textures
 {
     public TexturesOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DefaultMaterialNameOffset = new(0x2F343A4A268F7B28);
+    internal static readonly LazySchema _DefaultMaterialNameOffset = new(0x2F343A4A268F7B28);
 
     public string DefaultMaterialName
     {

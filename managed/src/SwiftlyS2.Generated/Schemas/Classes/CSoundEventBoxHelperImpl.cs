@@ -17,7 +17,7 @@ internal partial class CSoundEventBoxHelperImpl : CBaseEntityImpl, CSoundEventBo
 {
     public CSoundEventBoxHelperImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MinsOffset = new(0xB41137EC421BB730);
+    internal static readonly LazySchema _MinsOffset = new(0xB41137EC421BB730);
 
     public ref Vector Mins
     {
@@ -26,7 +26,7 @@ internal partial class CSoundEventBoxHelperImpl : CBaseEntityImpl, CSoundEventBo
             return ref _Handle.AsRef<Vector>(_MinsOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxsOffset = new(0xB41137ECC0C1CE6A);
+    internal static readonly LazySchema _MaxsOffset = new(0xB41137ECC0C1CE6A);
 
     public ref Vector Maxs
     {

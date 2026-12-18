@@ -17,7 +17,7 @@ internal partial class CPulseCell_Step_PublicOutputImpl : CPulseCell_BaseFlowImp
 {
     public CPulseCell_Step_PublicOutputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OutputIndexOffset = new(0x40053C931E4D5BA0);
+    internal static readonly LazySchema _OutputIndexOffset = new(0x40053C931E4D5BA0);
     private PulseRuntimeOutputIndex_tImpl? _OutputIndexInstance;
 
     public PulseRuntimeOutputIndex_t OutputIndex

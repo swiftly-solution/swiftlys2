@@ -17,7 +17,7 @@ internal partial class C_OP_RepeatedTriggerChildGroupImpl : CParticleFunctionPre
 {
     public C_OP_RepeatedTriggerChildGroupImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildGroupIDOffset = new(0x3D9A0D4E3F3C965);
+    internal static readonly LazySchema _ChildGroupIDOffset = new(0x3D9A0D4E3F3C965);
 
     public ref int ChildGroupID
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RepeatedTriggerChildGroupImpl : CParticleFunctionPre
             return ref _Handle.AsRef<int>(_ChildGroupIDOffset.Value);
         }
     }
-    private static readonly LazySchema _ClusterRefireTimeOffset = new(0x3D9A0D47E6BEEAB);
+    internal static readonly LazySchema _ClusterRefireTimeOffset = new(0x3D9A0D47E6BEEAB);
     private CParticleCollectionFloatInputImpl? _ClusterRefireTimeInstance;
 
     public CParticleCollectionFloatInput ClusterRefireTime
@@ -38,7 +38,7 @@ internal partial class C_OP_RepeatedTriggerChildGroupImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _ClusterSizeOffset = new(0x3D9A0D4A7549FF6);
+    internal static readonly LazySchema _ClusterSizeOffset = new(0x3D9A0D4A7549FF6);
     private CParticleCollectionFloatInputImpl? _ClusterSizeInstance;
 
     public CParticleCollectionFloatInput ClusterSize
@@ -50,7 +50,7 @@ internal partial class C_OP_RepeatedTriggerChildGroupImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _ClusterCooldownOffset = new(0x3D9A0D4753687EA);
+    internal static readonly LazySchema _ClusterCooldownOffset = new(0x3D9A0D4753687EA);
     private CParticleCollectionFloatInputImpl? _ClusterCooldownInstance;
 
     public CParticleCollectionFloatInput ClusterCooldown
@@ -62,7 +62,7 @@ internal partial class C_OP_RepeatedTriggerChildGroupImpl : CParticleFunctionPre
             return instance;
         }
     }
-    private static readonly LazySchema _LimitChildCountOffset = new(0x3D9A0D4EA978249);
+    internal static readonly LazySchema _LimitChildCountOffset = new(0x3D9A0D4EA978249);
 
     public ref bool LimitChildCount
     {

@@ -17,7 +17,7 @@ internal partial class CClothSettingsAnimTagImpl : CAnimTagBaseImpl, CClothSetti
 {
     public CClothSettingsAnimTagImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StiffnessOffset = new(0xF6B586864344C684);
+    internal static readonly LazySchema _StiffnessOffset = new(0xF6B586864344C684);
 
     public ref float Stiffness
     {
@@ -26,7 +26,7 @@ internal partial class CClothSettingsAnimTagImpl : CAnimTagBaseImpl, CClothSetti
             return ref _Handle.AsRef<float>(_StiffnessOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseInOffset = new(0xF6B586864514C026);
+    internal static readonly LazySchema _EaseInOffset = new(0xF6B586864514C026);
 
     public ref float EaseIn
     {
@@ -35,7 +35,7 @@ internal partial class CClothSettingsAnimTagImpl : CAnimTagBaseImpl, CClothSetti
             return ref _Handle.AsRef<float>(_EaseInOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseOutOffset = new(0xF6B5868646B49C07);
+    internal static readonly LazySchema _EaseOutOffset = new(0xF6B5868646B49C07);
 
     public ref float EaseOut
     {
@@ -44,7 +44,7 @@ internal partial class CClothSettingsAnimTagImpl : CAnimTagBaseImpl, CClothSetti
             return ref _Handle.AsRef<float>(_EaseOutOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexSetOffset = new(0xF6B586863EE1A571);
+    internal static readonly LazySchema _VertexSetOffset = new(0xF6B586863EE1A571);
 
     public string VertexSet
     {

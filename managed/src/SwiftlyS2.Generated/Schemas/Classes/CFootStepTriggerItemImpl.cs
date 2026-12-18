@@ -17,7 +17,7 @@ internal partial class CFootStepTriggerItemImpl : SchemaClass, CFootStepTriggerI
 {
     public CFootStepTriggerItemImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FootNameOffset = new(0x5BF35623228316B2);
+    internal static readonly LazySchema _FootNameOffset = new(0x5BF35623228316B2);
 
     public string FootName
     {
@@ -30,7 +30,7 @@ internal partial class CFootStepTriggerItemImpl : SchemaClass, CFootStepTriggerI
             Schema.SetCUtlString(_Handle, _FootNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _TriggerPhaseOffset = new(0x5BF35623486B84EE);
+    internal static readonly LazySchema _TriggerPhaseOffset = new(0x5BF35623486B84EE);
 
     public ref StepPhase TriggerPhase
     {
@@ -39,7 +39,7 @@ internal partial class CFootStepTriggerItemImpl : SchemaClass, CFootStepTriggerI
             return ref _Handle.AsRef<StepPhase>(_TriggerPhaseOffset.Value);
         }
     }
-    private static readonly LazySchema _TagNamesOffset = new(0x5BF35623414AE531);
+    internal static readonly LazySchema _TagNamesOffset = new(0x5BF35623414AE531);
 
     public ref CUtlVector<CGlobalSymbol> TagNames
     {
@@ -48,7 +48,7 @@ internal partial class CFootStepTriggerItemImpl : SchemaClass, CFootStepTriggerI
             return ref _Handle.AsRef<CUtlVector<CGlobalSymbol>>(_TagNamesOffset.Value);
         }
     }
-    private static readonly LazySchema _TagIDsOffset = new(0x5BF35623FA5BC4F7);
+    internal static readonly LazySchema _TagIDsOffset = new(0x5BF35623FA5BC4F7);
 
     public ref CUtlVector<AnimTagID> TagIDs
     {

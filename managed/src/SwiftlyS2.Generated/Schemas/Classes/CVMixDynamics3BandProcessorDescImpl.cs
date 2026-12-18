@@ -17,7 +17,7 @@ internal partial class CVMixDynamics3BandProcessorDescImpl : CVMixBaseProcessorD
 {
     public CVMixDynamics3BandProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xA8D5869B27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xA8D5869B27917BC0);
     private VMixDynamics3BandDesc_tImpl? _DescInstance;
 
     public VMixDynamics3BandDesc_t Desc

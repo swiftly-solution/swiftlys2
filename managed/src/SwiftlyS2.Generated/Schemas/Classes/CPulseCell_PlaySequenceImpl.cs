@@ -17,7 +17,7 @@ internal partial class CPulseCell_PlaySequenceImpl : CPulseCell_BaseYieldingInfl
 {
     public CPulseCell_PlaySequenceImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SequenceNameOffset = new(0xE313765BA270F66B);
+    internal static readonly LazySchema _SequenceNameOffset = new(0xE313765BA270F66B);
 
     public string SequenceName
     {
@@ -30,7 +30,7 @@ internal partial class CPulseCell_PlaySequenceImpl : CPulseCell_BaseYieldingInfl
             Schema.SetCUtlString(_Handle, _SequenceNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PulseAnimEventsOffset = new(0xE313765B10F0A082);
+    internal static readonly LazySchema _PulseAnimEventsOffset = new(0xE313765B10F0A082);
     private PulseNodeDynamicOutflows_tImpl? _PulseAnimEventsInstance;
 
     public PulseNodeDynamicOutflows_t PulseAnimEvents
@@ -42,7 +42,7 @@ internal partial class CPulseCell_PlaySequenceImpl : CPulseCell_BaseYieldingInfl
             return instance;
         }
     }
-    private static readonly LazySchema _OnFinishedOffset = new(0xE313765B8D903E5E);
+    internal static readonly LazySchema _OnFinishedOffset = new(0xE313765B8D903E5E);
     private CPulse_ResumePointImpl? _OnFinishedInstance;
 
     public CPulse_ResumePoint OnFinished

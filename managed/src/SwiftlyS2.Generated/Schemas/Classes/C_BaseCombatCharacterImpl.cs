@@ -17,7 +17,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
 {
     public C_BaseCombatCharacterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MyWearablesOffset = new(0x7B5B6EB1000B8B43);
+    internal static readonly LazySchema _MyWearablesOffset = new(0x7B5B6EB1000B8B43);
     private SchemaUntypedField? _MyWearablesInstance;
 
     public SchemaUntypedField MyWearables
@@ -29,7 +29,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
             return instance;
         }
     }
-    private static readonly LazySchema _LeftFootAttachmentOffset = new(0x7B5B6EB1C0C9DAE1);
+    internal static readonly LazySchema _LeftFootAttachmentOffset = new(0x7B5B6EB1C0C9DAE1);
     private AttachmentHandle_tImpl? _LeftFootAttachmentInstance;
 
     public AttachmentHandle_t LeftFootAttachment
@@ -41,7 +41,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
             return instance;
         }
     }
-    private static readonly LazySchema _RightFootAttachmentOffset = new(0x7B5B6EB1F201153C);
+    internal static readonly LazySchema _RightFootAttachmentOffset = new(0x7B5B6EB1F201153C);
     private AttachmentHandle_tImpl? _RightFootAttachmentInstance;
 
     public AttachmentHandle_t RightFootAttachment
@@ -53,7 +53,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
             return instance;
         }
     }
-    private static readonly LazySchema _WaterWakeModeOffset = new(0x7B5B6EB10C4B93EF);
+    internal static readonly LazySchema _WaterWakeModeOffset = new(0x7B5B6EB10C4B93EF);
 
     public ref C_BaseCombatCharacter__WaterWakeMode_t WaterWakeMode
     {
@@ -62,7 +62,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
             return ref _Handle.AsRef<C_BaseCombatCharacter__WaterWakeMode_t>(_WaterWakeModeOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterWorldZOffset = new(0x7B5B6EB106F46C58);
+    internal static readonly LazySchema _WaterWorldZOffset = new(0x7B5B6EB106F46C58);
 
     public ref float WaterWorldZ
     {
@@ -71,7 +71,7 @@ internal partial class C_BaseCombatCharacterImpl : CBaseAnimGraphImpl, C_BaseCom
             return ref _Handle.AsRef<float>(_WaterWorldZOffset.Value);
         }
     }
-    private static readonly LazySchema _WaterNextTraceTimeOffset = new(0x7B5B6EB1FFE53AB1);
+    internal static readonly LazySchema _WaterNextTraceTimeOffset = new(0x7B5B6EB1FFE53AB1);
 
     public ref float WaterNextTraceTime
     {

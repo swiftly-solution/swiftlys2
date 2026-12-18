@@ -17,7 +17,7 @@ internal partial class C_OP_StopAfterCPDurationImpl : CParticleFunctionPreEmissi
 {
     public C_OP_StopAfterCPDurationImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DurationOffset = new(0xFC2AFAC6BC5E3BAB);
+    internal static readonly LazySchema _DurationOffset = new(0xFC2AFAC6BC5E3BAB);
     private CParticleCollectionFloatInputImpl? _DurationInstance;
 
     public CParticleCollectionFloatInput Duration
@@ -29,7 +29,7 @@ internal partial class C_OP_StopAfterCPDurationImpl : CParticleFunctionPreEmissi
             return instance;
         }
     }
-    private static readonly LazySchema _DestroyImmediatelyOffset = new(0xFC2AFAC675F43101);
+    internal static readonly LazySchema _DestroyImmediatelyOffset = new(0xFC2AFAC675F43101);
 
     public ref bool DestroyImmediately
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_StopAfterCPDurationImpl : CParticleFunctionPreEmissi
             return ref _Handle.AsRef<bool>(_DestroyImmediatelyOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayEndCapOffset = new(0xFC2AFAC6A7AB4A38);
+    internal static readonly LazySchema _PlayEndCapOffset = new(0xFC2AFAC6A7AB4A38);
 
     public ref bool PlayEndCap
     {

@@ -17,7 +17,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
 {
     public CGlowPropertyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _GlowColorOffset = new(0x3ABE6F3E15CEA997);
+    internal static readonly LazySchema _GlowColorOffset = new(0x3ABE6F3E15CEA997);
 
     public ref Vector GlowColor
     {
@@ -26,7 +26,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<Vector>(_GlowColorOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowTypeOffset = new(0x3ABE6F3E0600E8DD);
+    internal static readonly LazySchema _GlowTypeOffset = new(0x3ABE6F3E0600E8DD);
 
     public ref int GlowType
     {
@@ -35,7 +35,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<int>(_GlowTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowTeamOffset = new(0x3ABE6F3E34FAFCDC);
+    internal static readonly LazySchema _GlowTeamOffset = new(0x3ABE6F3E34FAFCDC);
 
     public ref int GlowTeam
     {
@@ -44,7 +44,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<int>(_GlowTeamOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeOffset = new(0x3ABE6F3ED03F97ED);
+    internal static readonly LazySchema _GlowRangeOffset = new(0x3ABE6F3ED03F97ED);
 
     public ref int GlowRange
     {
@@ -53,7 +53,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<int>(_GlowRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowRangeMinOffset = new(0x3ABE6F3EA28EDB1F);
+    internal static readonly LazySchema _GlowRangeMinOffset = new(0x3ABE6F3EA28EDB1F);
 
     public ref int GlowRangeMin
     {
@@ -62,7 +62,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<int>(_GlowRangeMinOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowColorOverrideOffset = new(0x3ABE6F3E50C6E26B);
+    internal static readonly LazySchema _GlowColorOverrideOffset = new(0x3ABE6F3E50C6E26B);
 
     public ref Color GlowColorOverride
     {
@@ -71,7 +71,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<Color>(_GlowColorOverrideOffset.Value);
         }
     }
-    private static readonly LazySchema _FlashingOffset = new(0x3ABE6F3EB646AC57);
+    internal static readonly LazySchema _FlashingOffset = new(0x3ABE6F3EB646AC57);
 
     public ref bool Flashing
     {
@@ -80,7 +80,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<bool>(_FlashingOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowTimeOffset = new(0x3ABE6F3E11622DBB);
+    internal static readonly LazySchema _GlowTimeOffset = new(0x3ABE6F3E11622DBB);
 
     public ref float GlowTime
     {
@@ -89,7 +89,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<float>(_GlowTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowStartTimeOffset = new(0x3ABE6F3E411532C3);
+    internal static readonly LazySchema _GlowStartTimeOffset = new(0x3ABE6F3E411532C3);
 
     public ref float GlowStartTime
     {
@@ -98,7 +98,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<float>(_GlowStartTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _EligibleForScreenHighlightOffset = new(0x3ABE6F3E23B89FB9);
+    internal static readonly LazySchema _EligibleForScreenHighlightOffset = new(0x3ABE6F3E23B89FB9);
 
     public ref bool EligibleForScreenHighlight
     {
@@ -107,7 +107,7 @@ internal partial class CGlowPropertyImpl : SchemaClass, CGlowProperty
             return ref _Handle.AsRef<bool>(_EligibleForScreenHighlightOffset.Value);
         }
     }
-    private static readonly LazySchema _GlowingOffset = new(0x3ABE6F3E3DEA07DC);
+    internal static readonly LazySchema _GlowingOffset = new(0x3ABE6F3E3DEA07DC);
 
     public ref bool Glowing
     {

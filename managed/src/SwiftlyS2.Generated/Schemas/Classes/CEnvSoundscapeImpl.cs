@@ -17,7 +17,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
 {
     public CEnvSoundscapeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OnPlayOffset = new(0x4C8F896A5C0BA6F2);
+    internal static readonly LazySchema _OnPlayOffset = new(0x4C8F896A5C0BA6F2);
 
     public ref CEntityIOOutput OnPlay
     {
@@ -26,7 +26,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<CEntityIOOutput>(_OnPlayOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x4C8F896A5ACFC08D);
+    internal static readonly LazySchema _RadiusOffset = new(0x4C8F896A5ACFC08D);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundEventNameOffset = new(0x4C8F896AABB0F687);
+    internal static readonly LazySchema _SoundEventNameOffset = new(0x4C8F896AABB0F687);
 
     public ref CGameSoundEventName SoundEventName
     {
@@ -44,7 +44,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<CGameSoundEventName>(_SoundEventNameOffset.Value);
         }
     }
-    private static readonly LazySchema _OverrideWithEventOffset = new(0x4C8F896A3DF1E5DB);
+    internal static readonly LazySchema _OverrideWithEventOffset = new(0x4C8F896A3DF1E5DB);
 
     public ref bool OverrideWithEvent
     {
@@ -53,7 +53,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<bool>(_OverrideWithEventOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundscapeIndexOffset = new(0x4C8F896A08B091CE);
+    internal static readonly LazySchema _SoundscapeIndexOffset = new(0x4C8F896A08B091CE);
 
     public ref int SoundscapeIndex
     {
@@ -62,7 +62,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<int>(_SoundscapeIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundscapeEntityListIdOffset = new(0x4C8F896A4F4663F0);
+    internal static readonly LazySchema _SoundscapeEntityListIdOffset = new(0x4C8F896A4F4663F0);
 
     public ref int SoundscapeEntityListId
     {
@@ -71,19 +71,19 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<int>(_SoundscapeEntityListIdOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionNamesOffset = new(0x4C8F896A53DB5F86);
+    internal static readonly LazySchema _PositionNamesOffset = new(0x4C8F896A53DB5F86);
     private SchemaStringFixedArray? _PositionNamesInstance;
 
     public ISchemaStringFixedArray PositionNames
     {
         get
         {
-            var instance = _PositionNamesInstance ??= new SchemaStringFixedArray(0, 0x4C8F896A53DB5F86, 8, 8, 8);
+            var instance = _PositionNamesInstance ??= new SchemaStringFixedArray(0, 8, 8, 8);
             instance.DangerousSetHandle(_Handle + _PositionNamesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _ProxySoundscapeOffset = new(0x4C8F896ABC23786E);
+    internal static readonly LazySchema _ProxySoundscapeOffset = new(0x4C8F896ABC23786E);
 
     public ref CHandle<CEnvSoundscape> ProxySoundscape
     {
@@ -92,7 +92,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<CHandle<CEnvSoundscape>>(_ProxySoundscapeOffset.Value);
         }
     }
-    private static readonly LazySchema _DisabledOffset = new(0x4C8F896A3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x4C8F896A3A7C5965);
 
     public ref bool Disabled
     {
@@ -101,7 +101,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _SoundscapeNameOffset = new(0x4C8F896ABBF7AD61);
+    internal static readonly LazySchema _SoundscapeNameOffset = new(0x4C8F896ABBF7AD61);
 
     public string SoundscapeName
     {
@@ -114,7 +114,7 @@ internal partial class CEnvSoundscapeImpl : CBaseEntityImpl, CEnvSoundscape
             Schema.SetString(_Handle, _SoundscapeNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SoundEventHashOffset = new(0x4C8F896AC126D1EC);
+    internal static readonly LazySchema _SoundEventHashOffset = new(0x4C8F896AC126D1EC);
 
     public ref uint SoundEventHash
     {

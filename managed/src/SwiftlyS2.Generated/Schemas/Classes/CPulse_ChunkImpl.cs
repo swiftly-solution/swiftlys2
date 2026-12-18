@@ -17,7 +17,7 @@ internal partial class CPulse_ChunkImpl : SchemaClass, CPulse_Chunk
 {
     public CPulse_ChunkImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InstructionsOffset = new(0x816932094D358BC4);
+    internal static readonly LazySchema _InstructionsOffset = new(0x816932094D358BC4);
 
     public ref CUtlLeanVector<PGDInstruction_t, int> Instructions
     {
@@ -26,7 +26,7 @@ internal partial class CPulse_ChunkImpl : SchemaClass, CPulse_Chunk
             return ref _Handle.AsRef<CUtlLeanVector<PGDInstruction_t, int>>(_InstructionsOffset.Value);
         }
     }
-    private static readonly LazySchema _RegistersOffset = new(0x81693209BB828A49);
+    internal static readonly LazySchema _RegistersOffset = new(0x81693209BB828A49);
 
     public ref CUtlLeanVector<CPulse_RegisterInfo, int> Registers
     {
@@ -35,7 +35,7 @@ internal partial class CPulse_ChunkImpl : SchemaClass, CPulse_Chunk
             return ref _Handle.AsRef<CUtlLeanVector<CPulse_RegisterInfo, int>>(_RegistersOffset.Value);
         }
     }
-    private static readonly LazySchema _InstructionDebugInfosOffset = new(0x816932095788D5D7);
+    internal static readonly LazySchema _InstructionDebugInfosOffset = new(0x816932095788D5D7);
 
     public ref CUtlLeanVector<CPulse_InstructionDebug, int> InstructionDebugInfos
     {
@@ -44,7 +44,7 @@ internal partial class CPulse_ChunkImpl : SchemaClass, CPulse_Chunk
             return ref _Handle.AsRef<CUtlLeanVector<CPulse_InstructionDebug, int>>(_InstructionDebugInfosOffset.Value);
         }
     }
-    private static readonly LazySchema _TempVarBankOffset = new(0x81693209344EDC2E);
+    internal static readonly LazySchema _TempVarBankOffset = new(0x81693209344EDC2E);
     private PulseRuntimeTempVarBankIndex_tImpl? _TempVarBankInstance;
 
     public PulseRuntimeTempVarBankIndex_t TempVarBank

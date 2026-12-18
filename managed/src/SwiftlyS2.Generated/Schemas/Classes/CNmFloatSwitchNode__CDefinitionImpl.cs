@@ -17,7 +17,7 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
 {
     public CNmFloatSwitchNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SwitchValueNodeIdxOffset = new(0x6D97CCCD7FBD7561);
+    internal static readonly LazySchema _SwitchValueNodeIdxOffset = new(0x6D97CCCD7FBD7561);
 
     public ref short SwitchValueNodeIdx
     {
@@ -26,7 +26,7 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
             return ref _Handle.AsRef<short>(_SwitchValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueNodeIdxOffset = new(0x6D97CCCDFDE74365);
+    internal static readonly LazySchema _TrueValueNodeIdxOffset = new(0x6D97CCCDFDE74365);
 
     public ref short TrueValueNodeIdx
     {
@@ -35,7 +35,7 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
             return ref _Handle.AsRef<short>(_TrueValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FalseValueNodeIdxOffset = new(0x6D97CCCD8DBA2C78);
+    internal static readonly LazySchema _FalseValueNodeIdxOffset = new(0x6D97CCCD8DBA2C78);
 
     public ref short FalseValueNodeIdx
     {
@@ -44,7 +44,7 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
             return ref _Handle.AsRef<short>(_FalseValueNodeIdxOffset.Value);
         }
     }
-    private static readonly LazySchema _FalseValueOffset = new(0x6D97CCCD5C87DE2F);
+    internal static readonly LazySchema _FalseValueOffset = new(0x6D97CCCD5C87DE2F);
 
     public ref float FalseValue
     {
@@ -53,7 +53,7 @@ internal partial class CNmFloatSwitchNode__CDefinitionImpl : CNmFloatValueNode__
             return ref _Handle.AsRef<float>(_FalseValueOffset.Value);
         }
     }
-    private static readonly LazySchema _TrueValueOffset = new(0x6D97CCCD28CBA8A0);
+    internal static readonly LazySchema _TrueValueOffset = new(0x6D97CCCD28CBA8A0);
 
     public ref float TrueValue
     {

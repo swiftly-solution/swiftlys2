@@ -17,7 +17,7 @@ internal partial class CompositeMaterialMatchFilter_tImpl : SchemaClass, Composi
 {
     public CompositeMaterialMatchFilter_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _CompositeMaterialMatchFilterTypeOffset = new(0xD0E160C3AED812E4);
+    internal static readonly LazySchema _CompositeMaterialMatchFilterTypeOffset = new(0xD0E160C3AED812E4);
 
     public ref CompositeMaterialMatchFilterType_t CompositeMaterialMatchFilterType
     {
@@ -26,7 +26,7 @@ internal partial class CompositeMaterialMatchFilter_tImpl : SchemaClass, Composi
             return ref _Handle.AsRef<CompositeMaterialMatchFilterType_t>(_CompositeMaterialMatchFilterTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrMatchFilterOffset = new(0xD0E160C32AFA3143);
+    internal static readonly LazySchema _StrMatchFilterOffset = new(0xD0E160C32AFA3143);
 
     public string StrMatchFilter
     {
@@ -39,7 +39,7 @@ internal partial class CompositeMaterialMatchFilter_tImpl : SchemaClass, Composi
             Schema.SetCUtlString(_Handle, _StrMatchFilterOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StrMatchValueOffset = new(0xD0E160C3BA26CB3E);
+    internal static readonly LazySchema _StrMatchValueOffset = new(0xD0E160C3BA26CB3E);
 
     public string StrMatchValue
     {
@@ -52,7 +52,7 @@ internal partial class CompositeMaterialMatchFilter_tImpl : SchemaClass, Composi
             Schema.SetCUtlString(_Handle, _StrMatchValueOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PassWhenTrueOffset = new(0xD0E160C35B723AC8);
+    internal static readonly LazySchema _PassWhenTrueOffset = new(0xD0E160C35B723AC8);
 
     public ref bool PassWhenTrue
     {

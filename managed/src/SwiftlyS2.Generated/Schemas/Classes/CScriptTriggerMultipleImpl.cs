@@ -17,7 +17,7 @@ internal partial class CScriptTriggerMultipleImpl : CTriggerMultipleImpl, CScrip
 {
     public CScriptTriggerMultipleImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExtentOffset = new(0xE1F82C9B7AB1ED15);
+    internal static readonly LazySchema _ExtentOffset = new(0xE1F82C9B7AB1ED15);
 
     public ref Vector Extent
     {

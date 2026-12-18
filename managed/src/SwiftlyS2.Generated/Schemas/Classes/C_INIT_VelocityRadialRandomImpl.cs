@@ -17,7 +17,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
 {
     public C_INIT_VelocityRadialRandomImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PerParticleCenterOffset = new(0x61A3C8D50314399B);
+    internal static readonly LazySchema _PerParticleCenterOffset = new(0x61A3C8D50314399B);
 
     public ref bool PerParticleCenter
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<bool>(_PerParticleCenterOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x61A3C8D53F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x61A3C8D53F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _PositionOffset = new(0x61A3C8D5E092EE6A);
+    internal static readonly LazySchema _PositionOffset = new(0x61A3C8D5E092EE6A);
     private CPerParticleVecInputImpl? _PositionInstance;
 
     public CPerParticleVecInput Position
@@ -47,7 +47,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _FwdOffset = new(0x61A3C8D5974CB62A);
+    internal static readonly LazySchema _FwdOffset = new(0x61A3C8D5974CB62A);
     private CPerParticleVecInputImpl? _FwdInstance;
 
     public CPerParticleVecInput Fwd
@@ -59,7 +59,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMinOffset = new(0x61A3C8D5B989E1F8);
+    internal static readonly LazySchema _SpeedMinOffset = new(0x61A3C8D5B989E1F8);
     private CPerParticleFloatInputImpl? _SpeedMinInstance;
 
     public CPerParticleFloatInput SpeedMin
@@ -71,7 +71,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _SpeedMaxOffset = new(0x61A3C8D5CF9D8C52);
+    internal static readonly LazySchema _SpeedMaxOffset = new(0x61A3C8D5CF9D8C52);
     private CPerParticleFloatInputImpl? _SpeedMaxInstance;
 
     public CPerParticleFloatInput SpeedMax
@@ -83,7 +83,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return instance;
         }
     }
-    private static readonly LazySchema _LocalCoordinateSystemSpeedScaleOffset = new(0x61A3C8D5CEF062F0);
+    internal static readonly LazySchema _LocalCoordinateSystemSpeedScaleOffset = new(0x61A3C8D5CEF062F0);
 
     public ref Vector LocalCoordinateSystemSpeedScale
     {
@@ -92,7 +92,7 @@ internal partial class C_INIT_VelocityRadialRandomImpl : CParticleFunctionInitia
             return ref _Handle.AsRef<Vector>(_LocalCoordinateSystemSpeedScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreDeltaOffset = new(0x61A3C8D5A944B263);
+    internal static readonly LazySchema _IgnoreDeltaOffset = new(0x61A3C8D5A944B263);
 
     public ref bool IgnoreDelta
     {

@@ -17,7 +17,7 @@ internal partial class CInfoVisibilityBoxImpl : CBaseEntityImpl, CInfoVisibility
 {
     public CInfoVisibilityBoxImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModeOffset = new(0xD226824F137F1E0E);
+    internal static readonly LazySchema _ModeOffset = new(0xD226824F137F1E0E);
 
     public ref int Mode
     {
@@ -26,7 +26,7 @@ internal partial class CInfoVisibilityBoxImpl : CBaseEntityImpl, CInfoVisibility
             return ref _Handle.AsRef<int>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _BoxSizeOffset = new(0xD226824FE553E487);
+    internal static readonly LazySchema _BoxSizeOffset = new(0xD226824FE553E487);
 
     public ref Vector BoxSize
     {
@@ -35,7 +35,7 @@ internal partial class CInfoVisibilityBoxImpl : CBaseEntityImpl, CInfoVisibility
             return ref _Handle.AsRef<Vector>(_BoxSizeOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xD226824F6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xD226824F6154EB7E);
 
     public ref bool Enabled
     {

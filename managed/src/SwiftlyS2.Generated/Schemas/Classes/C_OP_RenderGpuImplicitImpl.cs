@@ -17,7 +17,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
 {
     public C_OP_RenderGpuImplicitImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UsePerParticleRadiusOffset = new(0xF780A8E2CB5B403);
+    internal static readonly LazySchema _UsePerParticleRadiusOffset = new(0xF780A8E2CB5B403);
 
     public ref bool UsePerParticleRadius
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<bool>(_UsePerParticleRadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _VertexCountKbOffset = new(0xF780A8E6064907B);
+    internal static readonly LazySchema _VertexCountKbOffset = new(0xF780A8E6064907B);
 
     public ref uint VertexCountKb
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<uint>(_VertexCountKbOffset.Value);
         }
     }
-    private static readonly LazySchema _IndexCountKbOffset = new(0xF780A8E6CDECFF7);
+    internal static readonly LazySchema _IndexCountKbOffset = new(0xF780A8E6CDECFF7);
 
     public ref uint IndexCountKb
     {
@@ -44,7 +44,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<uint>(_IndexCountKbOffset.Value);
         }
     }
-    private static readonly LazySchema _GridSizeOffset = new(0xF780A8E456E2F5C);
+    internal static readonly LazySchema _GridSizeOffset = new(0xF780A8E456E2F5C);
     private CParticleCollectionRendererFloatInputImpl? _GridSizeInstance;
 
     public CParticleCollectionRendererFloatInput GridSize
@@ -56,7 +56,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _RadiusScaleOffset = new(0xF780A8E15F78967);
+    internal static readonly LazySchema _RadiusScaleOffset = new(0xF780A8E15F78967);
     private CParticleCollectionRendererFloatInputImpl? _RadiusScaleInstance;
 
     public CParticleCollectionRendererFloatInput RadiusScale
@@ -68,7 +68,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _IsosurfaceThresholdOffset = new(0xF780A8E32E25824);
+    internal static readonly LazySchema _IsosurfaceThresholdOffset = new(0xF780A8E32E25824);
     private CParticleCollectionRendererFloatInputImpl? _IsosurfaceThresholdInstance;
 
     public CParticleCollectionRendererFloatInput IsosurfaceThreshold
@@ -80,7 +80,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return instance;
         }
     }
-    private static readonly LazySchema _ScaleCPOffset = new(0xF780A8EDE3CC5E6);
+    internal static readonly LazySchema _ScaleCPOffset = new(0xF780A8EDE3CC5E6);
 
     public ref int ScaleCP
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_RenderGpuImplicitImpl : CParticleFunctionRendererImp
             return ref _Handle.AsRef<int>(_ScaleCPOffset.Value);
         }
     }
-    private static readonly LazySchema _MaterialOffset = new(0xF780A8E888CE42E);
+    internal static readonly LazySchema _MaterialOffset = new(0xF780A8E888CE42E);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> Material
     {

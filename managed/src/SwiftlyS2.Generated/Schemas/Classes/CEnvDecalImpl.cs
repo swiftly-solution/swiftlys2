@@ -17,7 +17,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
 {
     public CEnvDecalImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DecalMaterialOffset = new(0xF52AFA9ED892BA39);
+    internal static readonly LazySchema _DecalMaterialOffset = new(0xF52AFA9ED892BA39);
 
     public ref CStrongHandle<InfoForResourceTypeIMaterial2> DecalMaterial
     {
@@ -26,7 +26,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeIMaterial2>>(_DecalMaterialOffset.Value);
         }
     }
-    private static readonly LazySchema _WidthOffset = new(0xF52AFA9EB91935E1);
+    internal static readonly LazySchema _WidthOffset = new(0xF52AFA9EB91935E1);
 
     public ref float Width
     {
@@ -35,7 +35,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<float>(_WidthOffset.Value);
         }
     }
-    private static readonly LazySchema _HeightOffset = new(0xF52AFA9EEADD7FB0);
+    internal static readonly LazySchema _HeightOffset = new(0xF52AFA9EEADD7FB0);
 
     public ref float Height
     {
@@ -44,7 +44,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<float>(_HeightOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthOffset = new(0xF52AFA9ED3AD54E8);
+    internal static readonly LazySchema _DepthOffset = new(0xF52AFA9ED3AD54E8);
 
     public ref float Depth
     {
@@ -53,7 +53,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<float>(_DepthOffset.Value);
         }
     }
-    private static readonly LazySchema _RenderOrderOffset = new(0xF52AFA9E554E763B);
+    internal static readonly LazySchema _RenderOrderOffset = new(0xF52AFA9E554E763B);
 
     public ref uint RenderOrder
     {
@@ -62,7 +62,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<uint>(_RenderOrderOffset.Value);
         }
     }
-    private static readonly LazySchema _ProjectOnWorldOffset = new(0xF52AFA9E213B0285);
+    internal static readonly LazySchema _ProjectOnWorldOffset = new(0xF52AFA9E213B0285);
 
     public ref bool ProjectOnWorld
     {
@@ -71,7 +71,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<bool>(_ProjectOnWorldOffset.Value);
         }
     }
-    private static readonly LazySchema _ProjectOnCharactersOffset = new(0xF52AFA9EE0371FB7);
+    internal static readonly LazySchema _ProjectOnCharactersOffset = new(0xF52AFA9EE0371FB7);
 
     public ref bool ProjectOnCharacters
     {
@@ -80,7 +80,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<bool>(_ProjectOnCharactersOffset.Value);
         }
     }
-    private static readonly LazySchema _ProjectOnWaterOffset = new(0xF52AFA9ED4AF2E96);
+    internal static readonly LazySchema _ProjectOnWaterOffset = new(0xF52AFA9ED4AF2E96);
 
     public ref bool ProjectOnWater
     {
@@ -89,7 +89,7 @@ internal partial class CEnvDecalImpl : CBaseModelEntityImpl, CEnvDecal
             return ref _Handle.AsRef<bool>(_ProjectOnWaterOffset.Value);
         }
     }
-    private static readonly LazySchema _DepthSortBiasOffset = new(0xF52AFA9ED8EE79D9);
+    internal static readonly LazySchema _DepthSortBiasOffset = new(0xF52AFA9ED8EE79D9);
 
     public ref float DepthSortBias
     {

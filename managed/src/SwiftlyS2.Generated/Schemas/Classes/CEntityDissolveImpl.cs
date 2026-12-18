@@ -17,7 +17,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
 {
     public CEntityDissolveImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FadeInStartOffset = new(0x443F205EF5AD2D6A);
+    internal static readonly LazySchema _FadeInStartOffset = new(0x443F205EF5AD2D6A);
 
     public ref float FadeInStart
     {
@@ -26,7 +26,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeInStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeInLengthOffset = new(0x443F205E74538EE6);
+    internal static readonly LazySchema _FadeInLengthOffset = new(0x443F205E74538EE6);
 
     public ref float FadeInLength
     {
@@ -35,7 +35,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeInLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutModelStartOffset = new(0x443F205E9C8AC6F4);
+    internal static readonly LazySchema _FadeOutModelStartOffset = new(0x443F205E9C8AC6F4);
 
     public ref float FadeOutModelStart
     {
@@ -44,7 +44,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeOutModelStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutModelLengthOffset = new(0x443F205E6FC0EC34);
+    internal static readonly LazySchema _FadeOutModelLengthOffset = new(0x443F205E6FC0EC34);
 
     public ref float FadeOutModelLength
     {
@@ -53,7 +53,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeOutModelLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutStartOffset = new(0x443F205E3F5B2209);
+    internal static readonly LazySchema _FadeOutStartOffset = new(0x443F205E3F5B2209);
 
     public ref float FadeOutStart
     {
@@ -62,7 +62,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeOutStartOffset.Value);
         }
     }
-    private static readonly LazySchema _FadeOutLengthOffset = new(0x443F205E9D0749A3);
+    internal static readonly LazySchema _FadeOutLengthOffset = new(0x443F205E9D0749A3);
 
     public ref float FadeOutLength
     {
@@ -71,7 +71,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<float>(_FadeOutLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _StartTimeOffset = new(0x443F205E67FE9DC4);
+    internal static readonly LazySchema _StartTimeOffset = new(0x443F205E67FE9DC4);
     private GameTime_tImpl? _StartTimeInstance;
 
     public GameTime_t StartTime
@@ -83,7 +83,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return instance;
         }
     }
-    private static readonly LazySchema _DissolveTypeOffset = new(0x443F205E79AB525E);
+    internal static readonly LazySchema _DissolveTypeOffset = new(0x443F205E79AB525E);
 
     public ref EntityDissolveType_t DissolveType
     {
@@ -92,7 +92,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<EntityDissolveType_t>(_DissolveTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _DissolverOriginOffset = new(0x443F205E34A16EE6);
+    internal static readonly LazySchema _DissolverOriginOffset = new(0x443F205E34A16EE6);
 
     public ref Vector DissolverOrigin
     {
@@ -101,7 +101,7 @@ internal partial class CEntityDissolveImpl : CBaseModelEntityImpl, CEntityDissol
             return ref _Handle.AsRef<Vector>(_DissolverOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _MagnitudeOffset = new(0x443F205E0C71BDF1);
+    internal static readonly LazySchema _MagnitudeOffset = new(0x443F205E0C71BDF1);
 
     public ref uint Magnitude
     {

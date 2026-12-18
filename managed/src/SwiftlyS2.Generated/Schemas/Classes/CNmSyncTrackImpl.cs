@@ -17,7 +17,7 @@ internal partial class CNmSyncTrackImpl : SchemaClass, CNmSyncTrack
 {
     public CNmSyncTrackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SyncEventsOffset = new(0x29C7FA0336BAB4FF);
+    internal static readonly LazySchema _SyncEventsOffset = new(0x29C7FA0336BAB4FF);
     private SchemaUntypedField? _SyncEventsInstance;
 
     public SchemaUntypedField SyncEvents
@@ -29,7 +29,7 @@ internal partial class CNmSyncTrackImpl : SchemaClass, CNmSyncTrack
             return instance;
         }
     }
-    private static readonly LazySchema _StartEventOffsetOffset = new(0x29C7FA03DDBC640E);
+    internal static readonly LazySchema _StartEventOffsetOffset = new(0x29C7FA03DDBC640E);
 
     public ref int StartEventOffset
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_VelocityFromCPImpl : CParticleFunctionInitializerI
 {
     public C_INIT_VelocityFromCPImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _VelocityInputOffset = new(0x1788D69A30C18956);
+    internal static readonly LazySchema _VelocityInputOffset = new(0x1788D69A30C18956);
     private CParticleCollectionVecInputImpl? _VelocityInputInstance;
 
     public CParticleCollectionVecInput VelocityInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_VelocityFromCPImpl : CParticleFunctionInitializerI
             return instance;
         }
     }
-    private static readonly LazySchema _TransformInputOffset = new(0x1788D69A3A9ED669);
+    internal static readonly LazySchema _TransformInputOffset = new(0x1788D69A3A9ED669);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -41,7 +41,7 @@ internal partial class C_INIT_VelocityFromCPImpl : CParticleFunctionInitializerI
             return instance;
         }
     }
-    private static readonly LazySchema _VelocityScaleOffset = new(0x1788D69AE161DDAA);
+    internal static readonly LazySchema _VelocityScaleOffset = new(0x1788D69AE161DDAA);
 
     public ref float VelocityScale
     {
@@ -50,7 +50,7 @@ internal partial class C_INIT_VelocityFromCPImpl : CParticleFunctionInitializerI
             return ref _Handle.AsRef<float>(_VelocityScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _DirectionOnlyOffset = new(0x1788D69A7F403B2C);
+    internal static readonly LazySchema _DirectionOnlyOffset = new(0x1788D69A7F403B2C);
 
     public ref bool DirectionOnly
     {

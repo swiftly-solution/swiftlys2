@@ -17,7 +17,7 @@ internal partial class FuncRotatorRotationSummary_tImpl : SchemaClass, FuncRotat
 {
     public FuncRotatorRotationSummary_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TickOffset = new(0x226C9EC9E0BD7428);
+    internal static readonly LazySchema _TickOffset = new(0x226C9EC9E0BD7428);
     private GameTick_tImpl? _TickInstance;
 
     public GameTick_t Tick
@@ -29,7 +29,7 @@ internal partial class FuncRotatorRotationSummary_tImpl : SchemaClass, FuncRotat
             return instance;
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x226C9EC9B8D52E48);
+    internal static readonly LazySchema _FlagsOffset = new(0x226C9EC9B8D52E48);
 
     public ref FuncRotatorRotationSummaryFlags_t Flags
     {

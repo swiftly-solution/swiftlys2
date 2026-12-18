@@ -17,7 +17,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
 {
     public ColorOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UseCustomOffset = new(0xFCEB3C85E981BE2F);
+    internal static readonly LazySchema _UseCustomOffset = new(0xFCEB3C85E981BE2F);
 
     public ref bool UseCustom
     {
@@ -26,7 +26,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<bool>(_UseCustomOffset.Value);
         }
     }
-    private static readonly LazySchema _WhiteOnBlackOffset = new(0xFCEB3C8573559566);
+    internal static readonly LazySchema _WhiteOnBlackOffset = new(0xFCEB3C8573559566);
 
     public ref bool WhiteOnBlack
     {
@@ -35,7 +35,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<bool>(_WhiteOnBlackOffset.Value);
         }
     }
-    private static readonly LazySchema _GridOffset = new(0xFCEB3C85D7AA25D8);
+    internal static readonly LazySchema _GridOffset = new(0xFCEB3C85D7AA25D8);
 
     public ref Color Grid
     {
@@ -44,7 +44,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_GridOffset.Value);
         }
     }
-    private static readonly LazySchema _GridFractionalOffset = new(0xFCEB3C850AE3FDAF);
+    internal static readonly LazySchema _GridFractionalOffset = new(0xFCEB3C850AE3FDAF);
 
     public ref Color GridFractional
     {
@@ -53,7 +53,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_GridFractionalOffset.Value);
         }
     }
-    private static readonly LazySchema _Grid10Offset = new(0xFCEB3C859CACE221);
+    internal static readonly LazySchema _Grid10Offset = new(0xFCEB3C859CACE221);
 
     public ref Color Grid10
     {
@@ -62,7 +62,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_Grid10Offset.Value);
         }
     }
-    private static readonly LazySchema _Grid1024Offset = new(0xFCEB3C8530CBB4E7);
+    internal static readonly LazySchema _Grid1024Offset = new(0xFCEB3C8530CBB4E7);
 
     public ref Color Grid1024
     {
@@ -71,7 +71,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_Grid1024Offset.Value);
         }
     }
-    private static readonly LazySchema _BrushOffset = new(0xFCEB3C8509F8FD98);
+    internal static readonly LazySchema _BrushOffset = new(0xFCEB3C8509F8FD98);
 
     public ref Color Brush
     {
@@ -80,7 +80,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_BrushOffset.Value);
         }
     }
-    private static readonly LazySchema _SelectionOffset = new(0xFCEB3C857C985D56);
+    internal static readonly LazySchema _SelectionOffset = new(0xFCEB3C857C985D56);
 
     public ref Color Selection
     {
@@ -89,7 +89,7 @@ internal partial class ColorOptionsEditableData_tImpl : SchemaClass, ColorOption
             return ref _Handle.AsRef<Color>(_SelectionOffset.Value);
         }
     }
-    private static readonly LazySchema _ToolSelectionOffset = new(0xFCEB3C85654B1054);
+    internal static readonly LazySchema _ToolSelectionOffset = new(0xFCEB3C85654B1054);
 
     public ref Color ToolSelection
     {

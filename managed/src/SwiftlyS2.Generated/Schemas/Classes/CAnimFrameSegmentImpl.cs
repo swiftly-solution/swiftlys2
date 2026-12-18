@@ -17,7 +17,7 @@ internal partial class CAnimFrameSegmentImpl : SchemaClass, CAnimFrameSegment
 {
     public CAnimFrameSegmentImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _UniqueFrameIndexOffset = new(0x1D6E27D17D02E339);
+    internal static readonly LazySchema _UniqueFrameIndexOffset = new(0x1D6E27D17D02E339);
 
     public ref int UniqueFrameIndex
     {
@@ -26,7 +26,7 @@ internal partial class CAnimFrameSegmentImpl : SchemaClass, CAnimFrameSegment
             return ref _Handle.AsRef<int>(_UniqueFrameIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalElementMasksOffset = new(0x1D6E27D16981357D);
+    internal static readonly LazySchema _LocalElementMasksOffset = new(0x1D6E27D16981357D);
 
     public ref uint LocalElementMasks
     {
@@ -35,7 +35,7 @@ internal partial class CAnimFrameSegmentImpl : SchemaClass, CAnimFrameSegment
             return ref _Handle.AsRef<uint>(_LocalElementMasksOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalChannelOffset = new(0x1D6E27D10BCF9E77);
+    internal static readonly LazySchema _LocalChannelOffset = new(0x1D6E27D10BCF9E77);
 
     public ref int LocalChannel
     {
@@ -44,7 +44,7 @@ internal partial class CAnimFrameSegmentImpl : SchemaClass, CAnimFrameSegment
             return ref _Handle.AsRef<int>(_LocalChannelOffset.Value);
         }
     }
-    private static readonly LazySchema _ContainerOffset = new(0x1D6E27D13F54D498);
+    internal static readonly LazySchema _ContainerOffset = new(0x1D6E27D13F54D498);
 
     public ref CUtlBinaryBlock Container
     {

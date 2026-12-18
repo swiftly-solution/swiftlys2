@@ -17,7 +17,7 @@ internal partial class CNmGraphDocLayerBaseNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocLayerBaseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _IsSynchronizedOffset = new(0x6E59A387C87AF9AB);
+    internal static readonly LazySchema _IsSynchronizedOffset = new(0x6E59A387C87AF9AB);
 
     public ref bool IsSynchronized
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocLayerBaseNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<bool>(_IsSynchronizedOffset.Value);
         }
     }
-    private static readonly LazySchema _IgnoreEventsOffset = new(0x6E59A3877DACCDE6);
+    internal static readonly LazySchema _IgnoreEventsOffset = new(0x6E59A3877DACCDE6);
 
     public ref bool IgnoreEvents
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocLayerBaseNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<bool>(_IgnoreEventsOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0x6E59A3878D5006AB);
+    internal static readonly LazySchema _BlendModeOffset = new(0x6E59A3878D5006AB);
 
     public ref NmPoseBlendMode_t BlendMode
     {

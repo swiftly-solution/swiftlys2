@@ -17,7 +17,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
 {
     public CVMixSteamAudioDirectProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParamPositionXOffset = new(0xE0EE6B7A52A55B0F);
+    internal static readonly LazySchema _ParamPositionXOffset = new(0xE0EE6B7A52A55B0F);
     private CVMixParameterFloatImpl? _ParamPositionXInstance;
 
     public CVMixParameterFloat ParamPositionX
@@ -29,7 +29,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamPositionYOffset = new(0xE0EE6B7A51A5597C);
+    internal static readonly LazySchema _ParamPositionYOffset = new(0xE0EE6B7A51A5597C);
     private CVMixParameterFloatImpl? _ParamPositionYInstance;
 
     public CVMixParameterFloat ParamPositionY
@@ -41,7 +41,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamPositionZOffset = new(0xE0EE6B7A54A55E35);
+    internal static readonly LazySchema _ParamPositionZOffset = new(0xE0EE6B7A54A55E35);
     private CVMixParameterFloatImpl? _ParamPositionZInstance;
 
     public CVMixParameterFloat ParamPositionZ
@@ -53,7 +53,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamRightXOffset = new(0xE0EE6B7A08E4E3D8);
+    internal static readonly LazySchema _ParamRightXOffset = new(0xE0EE6B7A08E4E3D8);
     private CVMixParameterFloatImpl? _ParamRightXInstance;
 
     public CVMixParameterFloat ParamRightX
@@ -65,7 +65,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamRightYOffset = new(0xE0EE6B7A09E4E56B);
+    internal static readonly LazySchema _ParamRightYOffset = new(0xE0EE6B7A09E4E56B);
     private CVMixParameterFloatImpl? _ParamRightYInstance;
 
     public CVMixParameterFloat ParamRightY
@@ -77,7 +77,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamRightZOffset = new(0xE0EE6B7A0AE4E6FE);
+    internal static readonly LazySchema _ParamRightZOffset = new(0xE0EE6B7A0AE4E6FE);
     private CVMixParameterFloatImpl? _ParamRightZInstance;
 
     public CVMixParameterFloat ParamRightZ
@@ -89,7 +89,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamUpXOffset = new(0xE0EE6B7AF014E355);
+    internal static readonly LazySchema _ParamUpXOffset = new(0xE0EE6B7AF014E355);
     private CVMixParameterFloatImpl? _ParamUpXInstance;
 
     public CVMixParameterFloat ParamUpX
@@ -101,7 +101,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamUpYOffset = new(0xE0EE6B7AEF14E1C2);
+    internal static readonly LazySchema _ParamUpYOffset = new(0xE0EE6B7AEF14E1C2);
     private CVMixParameterFloatImpl? _ParamUpYInstance;
 
     public CVMixParameterFloat ParamUpY
@@ -113,7 +113,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamUpZOffset = new(0xE0EE6B7AEE14E02F);
+    internal static readonly LazySchema _ParamUpZOffset = new(0xE0EE6B7AEE14E02F);
     private CVMixParameterFloatImpl? _ParamUpZInstance;
 
     public CVMixParameterFloat ParamUpZ
@@ -125,7 +125,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamAheadXOffset = new(0xE0EE6B7A84069ECD);
+    internal static readonly LazySchema _ParamAheadXOffset = new(0xE0EE6B7A84069ECD);
     private CVMixParameterFloatImpl? _ParamAheadXInstance;
 
     public CVMixParameterFloat ParamAheadX
@@ -137,7 +137,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamAheadYOffset = new(0xE0EE6B7A83069D3A);
+    internal static readonly LazySchema _ParamAheadYOffset = new(0xE0EE6B7A83069D3A);
     private CVMixParameterFloatImpl? _ParamAheadYInstance;
 
     public CVMixParameterFloat ParamAheadY
@@ -149,7 +149,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamAheadZOffset = new(0xE0EE6B7A82069BA7);
+    internal static readonly LazySchema _ParamAheadZOffset = new(0xE0EE6B7A82069BA7);
     private CVMixParameterFloatImpl? _ParamAheadZInstance;
 
     public CVMixParameterFloat ParamAheadZ
@@ -161,7 +161,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamApplyDistanceAttenuationOffset = new(0xE0EE6B7A568FEAAB);
+    internal static readonly LazySchema _ParamApplyDistanceAttenuationOffset = new(0xE0EE6B7A568FEAAB);
     private CVMixParameterFloatImpl? _ParamApplyDistanceAttenuationInstance;
 
     public CVMixParameterFloat ParamApplyDistanceAttenuation
@@ -173,7 +173,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamApplyAirAbsorptionOffset = new(0xE0EE6B7A39FC0AD7);
+    internal static readonly LazySchema _ParamApplyAirAbsorptionOffset = new(0xE0EE6B7A39FC0AD7);
     private CVMixParameterFloatImpl? _ParamApplyAirAbsorptionInstance;
 
     public CVMixParameterFloat ParamApplyAirAbsorption
@@ -185,7 +185,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamApplyDirectivityOffset = new(0xE0EE6B7A990B8D0C);
+    internal static readonly LazySchema _ParamApplyDirectivityOffset = new(0xE0EE6B7A990B8D0C);
     private CVMixParameterFloatImpl? _ParamApplyDirectivityInstance;
 
     public CVMixParameterFloat ParamApplyDirectivity
@@ -197,7 +197,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamApplyOcclusionOffset = new(0xE0EE6B7A6316A97F);
+    internal static readonly LazySchema _ParamApplyOcclusionOffset = new(0xE0EE6B7A6316A97F);
     private CVMixParameterFloatImpl? _ParamApplyOcclusionInstance;
 
     public CVMixParameterFloat ParamApplyOcclusion
@@ -209,7 +209,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamApplyTransmissionOffset = new(0xE0EE6B7AF1577D82);
+    internal static readonly LazySchema _ParamApplyTransmissionOffset = new(0xE0EE6B7AF1577D82);
     private CVMixParameterFloatImpl? _ParamApplyTransmissionInstance;
 
     public CVMixParameterFloat ParamApplyTransmission
@@ -221,7 +221,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDipoleWeightOffset = new(0xE0EE6B7A2B0BF293);
+    internal static readonly LazySchema _ParamDipoleWeightOffset = new(0xE0EE6B7A2B0BF293);
     private CVMixParameterFloatImpl? _ParamDipoleWeightInstance;
 
     public CVMixParameterFloat ParamDipoleWeight
@@ -233,7 +233,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamDipolePowerOffset = new(0xE0EE6B7AA2995A28);
+    internal static readonly LazySchema _ParamDipolePowerOffset = new(0xE0EE6B7AA2995A28);
     private CVMixParameterFloatImpl? _ParamDipolePowerInstance;
 
     public CVMixParameterFloat ParamDipolePower
@@ -245,7 +245,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamOcclusionOffset = new(0xE0EE6B7A5E942757);
+    internal static readonly LazySchema _ParamOcclusionOffset = new(0xE0EE6B7A5E942757);
     private CVMixParameterFloatImpl? _ParamOcclusionInstance;
 
     public CVMixParameterFloat ParamOcclusion
@@ -257,7 +257,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTransmissionLowOffset = new(0xE0EE6B7ACEE4E2C0);
+    internal static readonly LazySchema _ParamTransmissionLowOffset = new(0xE0EE6B7ACEE4E2C0);
     private CVMixParameterFloatImpl? _ParamTransmissionLowInstance;
 
     public CVMixParameterFloat ParamTransmissionLow
@@ -269,7 +269,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTransmissionMidOffset = new(0xE0EE6B7A48C16590);
+    internal static readonly LazySchema _ParamTransmissionMidOffset = new(0xE0EE6B7A48C16590);
     private CVMixParameterFloatImpl? _ParamTransmissionMidInstance;
 
     public CVMixParameterFloat ParamTransmissionMid
@@ -281,7 +281,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTransmissionHighOffset = new(0xE0EE6B7A8A56AB22);
+    internal static readonly LazySchema _ParamTransmissionHighOffset = new(0xE0EE6B7A8A56AB22);
     private CVMixParameterFloatImpl? _ParamTransmissionHighInstance;
 
     public CVMixParameterFloat ParamTransmissionHigh
@@ -293,7 +293,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamBandOffset = new(0xE0EE6B7A16939509);
+    internal static readonly LazySchema _ParamBandOffset = new(0xE0EE6B7A16939509);
     private CVMixParameterFloatImpl? _ParamBandInstance;
 
     public CVMixParameterFloat ParamBand
@@ -305,7 +305,7 @@ internal partial class CVMixSteamAudioDirectProcessorDescImpl : CVMixBaseProcess
             return instance;
         }
     }
-    private static readonly LazySchema _ParamTransmissionOffset = new(0xE0EE6B7A57AE45DA);
+    internal static readonly LazySchema _ParamTransmissionOffset = new(0xE0EE6B7A57AE45DA);
     private CVMixDataOffsetImpl? _ParamTransmissionInstance;
 
     public CVMixDataOffset ParamTransmission

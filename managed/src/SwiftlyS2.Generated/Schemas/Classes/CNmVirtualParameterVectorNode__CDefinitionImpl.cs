@@ -17,7 +17,7 @@ internal partial class CNmVirtualParameterVectorNode__CDefinitionImpl : CNmVecto
 {
     public CNmVirtualParameterVectorNode__CDefinitionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildNodeIdxOffset = new(0xDD34E2D25C29A73C);
+    internal static readonly LazySchema _ChildNodeIdxOffset = new(0xDD34E2D25C29A73C);
 
     public ref short ChildNodeIdx
     {

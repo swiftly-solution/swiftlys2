@@ -17,7 +17,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
 {
     public C_OP_ClientPhysicsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StrPhysicsTypeOffset = new(0xD58F5C47820348D9);
+    internal static readonly LazySchema _StrPhysicsTypeOffset = new(0xD58F5C47820348D9);
 
     public string StrPhysicsType
     {
@@ -30,7 +30,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             Schema.SetCUtlString(_Handle, _StrPhysicsTypeOffset.Value, value);
         }
     }
-    private static readonly LazySchema _StartAsleepOffset = new(0xD58F5C4789BA22DD);
+    internal static readonly LazySchema _StartAsleepOffset = new(0xD58F5C4789BA22DD);
 
     public ref bool StartAsleep
     {
@@ -39,7 +39,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<bool>(_StartAsleepOffset.Value);
         }
     }
-    private static readonly LazySchema _PlayerWakeRadiusOffset = new(0xD58F5C47E624F15C);
+    internal static readonly LazySchema _PlayerWakeRadiusOffset = new(0xD58F5C47E624F15C);
     private CParticleCollectionFloatInputImpl? _PlayerWakeRadiusInstance;
 
     public CParticleCollectionFloatInput PlayerWakeRadius
@@ -51,7 +51,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _VehicleWakeRadiusOffset = new(0xD58F5C4733A7C27B);
+    internal static readonly LazySchema _VehicleWakeRadiusOffset = new(0xD58F5C4733A7C27B);
     private CParticleCollectionFloatInputImpl? _VehicleWakeRadiusInstance;
 
     public CParticleCollectionFloatInput VehicleWakeRadius
@@ -63,7 +63,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _UseHighQualitySimulationOffset = new(0xD58F5C47B0E917EA);
+    internal static readonly LazySchema _UseHighQualitySimulationOffset = new(0xD58F5C47B0E917EA);
 
     public ref bool UseHighQualitySimulation
     {
@@ -72,7 +72,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<bool>(_UseHighQualitySimulationOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxParticleCountOffset = new(0xD58F5C47FD3F82B6);
+    internal static readonly LazySchema _MaxParticleCountOffset = new(0xD58F5C47FD3F82B6);
 
     public ref int MaxParticleCount
     {
@@ -81,7 +81,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<int>(_MaxParticleCountOffset.Value);
         }
     }
-    private static readonly LazySchema _RespectExclusionVolumesOffset = new(0xD58F5C47BF981E2A);
+    internal static readonly LazySchema _RespectExclusionVolumesOffset = new(0xD58F5C47BF981E2A);
 
     public ref bool RespectExclusionVolumes
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<bool>(_RespectExclusionVolumesOffset.Value);
         }
     }
-    private static readonly LazySchema _KillParticlesOffset = new(0xD58F5C47D2FD5948);
+    internal static readonly LazySchema _KillParticlesOffset = new(0xD58F5C47D2FD5948);
 
     public ref bool KillParticles
     {
@@ -99,7 +99,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<bool>(_KillParticlesOffset.Value);
         }
     }
-    private static readonly LazySchema _DeleteSimOffset = new(0xD58F5C478F438761);
+    internal static readonly LazySchema _DeleteSimOffset = new(0xD58F5C478F438761);
 
     public ref bool DeleteSim
     {
@@ -108,7 +108,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<bool>(_DeleteSimOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointOffset = new(0xD58F5C470D0DDF8C);
+    internal static readonly LazySchema _ControlPointOffset = new(0xD58F5C470D0DDF8C);
 
     public ref int ControlPoint
     {
@@ -117,7 +117,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<int>(_ControlPointOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcedSimIdOffset = new(0xD58F5C47998B388E);
+    internal static readonly LazySchema _ForcedSimIdOffset = new(0xD58F5C47998B388E);
 
     public ref int ForcedSimId
     {
@@ -126,7 +126,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<int>(_ForcedSimIdOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorBlendTypeOffset = new(0xD58F5C47DBC6EFCF);
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0xD58F5C47DBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
@@ -135,7 +135,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _ForcedStatusEffectsOffset = new(0xD58F5C4712A659B8);
+    internal static readonly LazySchema _ForcedStatusEffectsOffset = new(0xD58F5C4712A659B8);
 
     public ref ParticleAttrBoxFlags_t ForcedStatusEffects
     {
@@ -144,7 +144,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return ref _Handle.AsRef<ParticleAttrBoxFlags_t>(_ForcedStatusEffectsOffset.Value);
         }
     }
-    private static readonly LazySchema _NoCollisionAttributeOffset = new(0xD58F5C47EB328EB2);
+    internal static readonly LazySchema _NoCollisionAttributeOffset = new(0xD58F5C47EB328EB2);
     private ParticleAttributeIndex_tImpl? _NoCollisionAttributeInstance;
 
     public ParticleAttributeIndex_t NoCollisionAttribute
@@ -156,7 +156,7 @@ internal partial class C_OP_ClientPhysicsImpl : CParticleFunctionRendererImpl, C
             return instance;
         }
     }
-    private static readonly LazySchema _ZeroGravityAttributeOffset = new(0xD58F5C478415ACED);
+    internal static readonly LazySchema _ZeroGravityAttributeOffset = new(0xD58F5C478415ACED);
     private ParticleAttributeIndex_tImpl? _ZeroGravityAttributeInstance;
 
     public ParticleAttributeIndex_t ZeroGravityAttribute

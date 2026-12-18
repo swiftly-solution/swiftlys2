@@ -17,7 +17,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
 {
     public CCSPlayerModernJumpImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LastActualJumpPressTickOffset = new(0x8CD8CF82BF93929F);
+    internal static readonly LazySchema _LastActualJumpPressTickOffset = new(0x8CD8CF82BF93929F);
     private GameTick_tImpl? _LastActualJumpPressTickInstance;
 
     public GameTick_t LastActualJumpPressTick
@@ -29,7 +29,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return instance;
         }
     }
-    private static readonly LazySchema _LastActualJumpPressFracOffset = new(0x8CD8CF82EFA846D4);
+    internal static readonly LazySchema _LastActualJumpPressFracOffset = new(0x8CD8CF82EFA846D4);
 
     public ref float LastActualJumpPressFrac
     {
@@ -38,7 +38,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return ref _Handle.AsRef<float>(_LastActualJumpPressFracOffset.Value);
         }
     }
-    private static readonly LazySchema _LastUsableJumpPressTickOffset = new(0x8CD8CF8276B8735D);
+    internal static readonly LazySchema _LastUsableJumpPressTickOffset = new(0x8CD8CF8276B8735D);
     private GameTick_tImpl? _LastUsableJumpPressTickInstance;
 
     public GameTick_t LastUsableJumpPressTick
@@ -50,7 +50,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return instance;
         }
     }
-    private static readonly LazySchema _LastUsableJumpPressFracOffset = new(0x8CD8CF8285D28572);
+    internal static readonly LazySchema _LastUsableJumpPressFracOffset = new(0x8CD8CF8285D28572);
 
     public ref float LastUsableJumpPressFrac
     {
@@ -59,7 +59,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return ref _Handle.AsRef<float>(_LastUsableJumpPressFracOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLandedTickOffset = new(0x8CD8CF82680C80AC);
+    internal static readonly LazySchema _LastLandedTickOffset = new(0x8CD8CF82680C80AC);
     private GameTick_tImpl? _LastLandedTickInstance;
 
     public GameTick_t LastLandedTick
@@ -71,7 +71,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return instance;
         }
     }
-    private static readonly LazySchema _LastLandedFracOffset = new(0x8CD8CF8276080263);
+    internal static readonly LazySchema _LastLandedFracOffset = new(0x8CD8CF8276080263);
 
     public ref float LastLandedFrac
     {
@@ -80,7 +80,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return ref _Handle.AsRef<float>(_LastLandedFracOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLandedVelocityXOffset = new(0x8CD8CF82B72D3B94);
+    internal static readonly LazySchema _LastLandedVelocityXOffset = new(0x8CD8CF82B72D3B94);
 
     public ref float LastLandedVelocityX
     {
@@ -89,7 +89,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return ref _Handle.AsRef<float>(_LastLandedVelocityXOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLandedVelocityYOffset = new(0x8CD8CF82B82D3D27);
+    internal static readonly LazySchema _LastLandedVelocityYOffset = new(0x8CD8CF82B82D3D27);
 
     public ref float LastLandedVelocityY
     {
@@ -98,7 +98,7 @@ internal partial class CCSPlayerModernJumpImpl : SchemaClass, CCSPlayerModernJum
             return ref _Handle.AsRef<float>(_LastLandedVelocityYOffset.Value);
         }
     }
-    private static readonly LazySchema _LastLandedVelocityZOffset = new(0x8CD8CF82B92D3EBA);
+    internal static readonly LazySchema _LastLandedVelocityZOffset = new(0x8CD8CF82B92D3EBA);
 
     public ref float LastLandedVelocityZ
     {

@@ -17,7 +17,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
 {
     public CAnimDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xF48A66664D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0xF48A66664D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0xF48A6666DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0xF48A6666DC74A14C);
     private CAnimDesc_FlagImpl? _FlagsInstance;
 
     public CAnimDesc_Flag Flags
@@ -38,7 +38,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return instance;
         }
     }
-    private static readonly LazySchema _FpsOffset = new(0xF48A6666BDD34AA8);
+    internal static readonly LazySchema _FpsOffset = new(0xF48A6666BDD34AA8);
 
     public ref float Fps
     {
@@ -47,7 +47,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<float>(_FpsOffset.Value);
         }
     }
-    private static readonly LazySchema _DataOffset = new(0xF48A66661621C725);
+    internal static readonly LazySchema _DataOffset = new(0xF48A66661621C725);
     private CAnimEncodedFramesImpl? _DataInstance;
 
     public CAnimEncodedFrames Data
@@ -59,7 +59,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return instance;
         }
     }
-    private static readonly LazySchema _MovementArrayOffset = new(0xF48A6666A7A8E615);
+    internal static readonly LazySchema _MovementArrayOffset = new(0xF48A6666A7A8E615);
 
     public ref CUtlVector<CAnimMovement> MovementArray
     {
@@ -68,7 +68,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<CAnimMovement>>(_MovementArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _XInitialOffsetOffset = new(0xF48A6666BAB8D6AA);
+    internal static readonly LazySchema _XInitialOffsetOffset = new(0xF48A6666BAB8D6AA);
 
     public ref CTransform XInitialOffset
     {
@@ -77,7 +77,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CTransform>(_XInitialOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _EventArrayOffset = new(0xF48A6666B9FB599C);
+    internal static readonly LazySchema _EventArrayOffset = new(0xF48A6666B9FB599C);
 
     public ref CUtlVector<CAnimEventDefinition> EventArray
     {
@@ -86,7 +86,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<CAnimEventDefinition>>(_EventArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ActivityArrayOffset = new(0xF48A666638F0ACE1);
+    internal static readonly LazySchema _ActivityArrayOffset = new(0xF48A666638F0ACE1);
 
     public ref CUtlVector<CAnimActivity> ActivityArray
     {
@@ -95,7 +95,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<CAnimActivity>>(_ActivityArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _HierarchyArrayOffset = new(0xF48A6666A806B925);
+    internal static readonly LazySchema _HierarchyArrayOffset = new(0xF48A6666A806B925);
 
     public ref CUtlVector<CAnimLocalHierarchy> HierarchyArray
     {
@@ -104,7 +104,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<CAnimLocalHierarchy>>(_HierarchyArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _FramestalltimeOffset = new(0xF48A666641995711);
+    internal static readonly LazySchema _FramestalltimeOffset = new(0xF48A666641995711);
 
     public ref float Framestalltime
     {
@@ -113,7 +113,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<float>(_FramestalltimeOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMinOffset = new(0xF48A66666EC1D517);
+    internal static readonly LazySchema _RootMinOffset = new(0xF48A66666EC1D517);
 
     public ref Vector RootMin
     {
@@ -122,7 +122,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<Vector>(_RootMinOffset.Value);
         }
     }
-    private static readonly LazySchema _RootMaxOffset = new(0xF48A66667CD572D9);
+    internal static readonly LazySchema _RootMaxOffset = new(0xF48A66667CD572D9);
 
     public ref Vector RootMax
     {
@@ -131,7 +131,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<Vector>(_RootMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneWorldMinOffset = new(0xF48A66663E4E9D3F);
+    internal static readonly LazySchema _BoneWorldMinOffset = new(0xF48A66663E4E9D3F);
 
     public ref CUtlVector<Vector> BoneWorldMin
     {
@@ -140,7 +140,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMinOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneWorldMaxOffset = new(0xF48A66664C3B2B91);
+    internal static readonly LazySchema _BoneWorldMaxOffset = new(0xF48A66664C3B2B91);
 
     public ref CUtlVector<Vector> BoneWorldMax
     {
@@ -149,7 +149,7 @@ internal partial class CAnimDescImpl : SchemaClass, CAnimDesc
             return ref _Handle.AsRef<CUtlVector<Vector>>(_BoneWorldMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceParamsOffset = new(0xF48A666645F20F3E);
+    internal static readonly LazySchema _SequenceParamsOffset = new(0xF48A666645F20F3E);
     private CAnimSequenceParamsImpl? _SequenceParamsInstance;
 
     public CAnimSequenceParams SequenceParams

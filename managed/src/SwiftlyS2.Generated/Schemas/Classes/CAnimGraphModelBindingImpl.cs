@@ -17,7 +17,7 @@ internal partial class CAnimGraphModelBindingImpl : SchemaClass, CAnimGraphModel
 {
     public CAnimGraphModelBindingImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ModelNameOffset = new(0xC0F296335D35B6E1);
+    internal static readonly LazySchema _ModelNameOffset = new(0xC0F296335D35B6E1);
 
     public string ModelName
     {
@@ -30,7 +30,7 @@ internal partial class CAnimGraphModelBindingImpl : SchemaClass, CAnimGraphModel
             Schema.SetCUtlString(_Handle, _ModelNameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _SharedDataOffset = new(0xC0F29633D0085FE6);
+    internal static readonly LazySchema _SharedDataOffset = new(0xC0F29633D0085FE6);
     private SchemaUntypedField? _SharedDataInstance;
 
     public SchemaUntypedField SharedData

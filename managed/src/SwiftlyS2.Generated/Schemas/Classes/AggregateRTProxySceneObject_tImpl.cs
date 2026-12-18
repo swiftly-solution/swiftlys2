@@ -17,7 +17,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
 {
     public AggregateRTProxySceneObject_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LayerOffset = new(0x5CA2907A477C7B2A);
+    internal static readonly LazySchema _LayerOffset = new(0x5CA2907A477C7B2A);
 
     public ref short Layer
     {
@@ -26,7 +26,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<short>(_LayerOffset.Value);
         }
     }
-    private static readonly LazySchema _BLASesOffset = new(0x5CA2907A3159901F);
+    internal static readonly LazySchema _BLASesOffset = new(0x5CA2907A3159901F);
 
     public ref CUtlVector<RTProxyBLAS_t> BLASes
     {
@@ -35,7 +35,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<CUtlVector<RTProxyBLAS_t>>(_BLASesOffset.Value);
         }
     }
-    private static readonly LazySchema _InstancesOffset = new(0x5CA2907A93608AB3);
+    internal static readonly LazySchema _InstancesOffset = new(0x5CA2907A93608AB3);
 
     public ref CUtlVector<RTProxyInstanceInfo_t> Instances
     {
@@ -44,7 +44,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<CUtlVector<RTProxyInstanceInfo_t>>(_InstancesOffset.Value);
         }
     }
-    private static readonly LazySchema _VBDataOffset = new(0x5CA2907AFA477801);
+    internal static readonly LazySchema _VBDataOffset = new(0x5CA2907AFA477801);
 
     public ref CUtlBinaryBlock VBData
     {
@@ -53,7 +53,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<CUtlBinaryBlock>(_VBDataOffset.Value);
         }
     }
-    private static readonly LazySchema _IBDataOffset = new(0x5CA2907A8ECD9102);
+    internal static readonly LazySchema _IBDataOffset = new(0x5CA2907A8ECD9102);
 
     public ref CUtlBinaryBlock IBData
     {
@@ -62,7 +62,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<CUtlBinaryBlock>(_IBDataOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceAlbedoDataOffset = new(0x5CA2907AEDCBD633);
+    internal static readonly LazySchema _InstanceAlbedoDataOffset = new(0x5CA2907AEDCBD633);
 
     public ref CUtlBinaryBlock InstanceAlbedoData
     {
@@ -71,7 +71,7 @@ internal partial class AggregateRTProxySceneObject_tImpl : SchemaClass, Aggregat
             return ref _Handle.AsRef<CUtlBinaryBlock>(_InstanceAlbedoDataOffset.Value);
         }
     }
-    private static readonly LazySchema _InstanceEmissiveDataOffset = new(0x5CA2907AEF293B85);
+    internal static readonly LazySchema _InstanceEmissiveDataOffset = new(0x5CA2907AEF293B85);
 
     public ref CUtlBinaryBlock InstanceEmissiveData
     {

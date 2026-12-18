@@ -17,7 +17,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
 {
     public C_OP_RenderOmni2LightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LightTypeOffset = new(0xDE9AF4EE18C7B4A3);
+    internal static readonly LazySchema _LightTypeOffset = new(0xDE9AF4EE18C7B4A3);
 
     public ref ParticleOmni2LightTypeChoiceList_t LightType
     {
@@ -26,7 +26,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<ParticleOmni2LightTypeChoiceList_t>(_LightTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxAllowedOffset = new(0xDE9AF4EE36B011D3);
+    internal static readonly LazySchema _MaxAllowedOffset = new(0xDE9AF4EE36B011D3);
 
     public ref ushort MaxAllowed
     {
@@ -35,7 +35,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<ushort>(_MaxAllowedOffset.Value);
         }
     }
-    private static readonly LazySchema _ColorBlendOffset = new(0xDE9AF4EE740E9A5F);
+    internal static readonly LazySchema _ColorBlendOffset = new(0xDE9AF4EE740E9A5F);
     private CParticleCollectionVecInputImpl? _ColorBlendInstance;
 
     public CParticleCollectionVecInput ColorBlend
@@ -47,7 +47,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _ColorBlendTypeOffset = new(0xDE9AF4EEDBC6EFCF);
+    internal static readonly LazySchema _ColorBlendTypeOffset = new(0xDE9AF4EEDBC6EFCF);
 
     public ref ParticleColorBlendType_t ColorBlendType
     {
@@ -56,7 +56,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<ParticleColorBlendType_t>(_ColorBlendTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _StrLightStyleOffset = new(0xDE9AF4EE79803489);
+    internal static readonly LazySchema _StrLightStyleOffset = new(0xDE9AF4EE79803489);
 
     public string StrLightStyle
     {
@@ -69,7 +69,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             Schema.SetCUtlString(_Handle, _StrLightStyleOffset.Value, value);
         }
     }
-    private static readonly LazySchema _LightStyleTimeOffset = new(0xDE9AF4EE260C525B);
+    internal static readonly LazySchema _LightStyleTimeOffset = new(0xDE9AF4EE260C525B);
     private CPerParticleFloatInputImpl? _LightStyleTimeInstance;
 
     public CPerParticleFloatInput LightStyleTime
@@ -81,7 +81,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BrightnessUnitOffset = new(0xDE9AF4EE2A6E4030);
+    internal static readonly LazySchema _BrightnessUnitOffset = new(0xDE9AF4EE2A6E4030);
 
     public ref ParticleLightUnitChoiceList_t BrightnessUnit
     {
@@ -90,7 +90,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<ParticleLightUnitChoiceList_t>(_BrightnessUnitOffset.Value);
         }
     }
-    private static readonly LazySchema _BrightnessLumensOffset = new(0xDE9AF4EEC542F6EA);
+    internal static readonly LazySchema _BrightnessLumensOffset = new(0xDE9AF4EEC542F6EA);
     private CPerParticleFloatInputImpl? _BrightnessLumensInstance;
 
     public CPerParticleFloatInput BrightnessLumens
@@ -102,7 +102,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BrightnessCandelasOffset = new(0xDE9AF4EEE3A4688B);
+    internal static readonly LazySchema _BrightnessCandelasOffset = new(0xDE9AF4EEE3A4688B);
     private CPerParticleFloatInputImpl? _BrightnessCandelasInstance;
 
     public CPerParticleFloatInput BrightnessCandelas
@@ -114,7 +114,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _CastShadowsOffset = new(0xDE9AF4EE36113167);
+    internal static readonly LazySchema _CastShadowsOffset = new(0xDE9AF4EE36113167);
 
     public ref bool CastShadows
     {
@@ -123,7 +123,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<bool>(_CastShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _DynamicBounceOffset = new(0xDE9AF4EE46B4298E);
+    internal static readonly LazySchema _DynamicBounceOffset = new(0xDE9AF4EE46B4298E);
 
     public ref bool DynamicBounce
     {
@@ -132,7 +132,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<bool>(_DynamicBounceOffset.Value);
         }
     }
-    private static readonly LazySchema _BounceScaleOffset = new(0xDE9AF4EE918AF747);
+    internal static readonly LazySchema _BounceScaleOffset = new(0xDE9AF4EE918AF747);
     private CParticleCollectionFloatInputImpl? _BounceScaleInstance;
 
     public CParticleCollectionFloatInput BounceScale
@@ -144,7 +144,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _FogOffset = new(0xDE9AF4EECA77E01F);
+    internal static readonly LazySchema _FogOffset = new(0xDE9AF4EECA77E01F);
 
     public ref bool Fog
     {
@@ -153,7 +153,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<bool>(_FogOffset.Value);
         }
     }
-    private static readonly LazySchema _FogScaleOffset = new(0xDE9AF4EECF999E05);
+    internal static readonly LazySchema _FogScaleOffset = new(0xDE9AF4EECF999E05);
     private CPerParticleFloatInputImpl? _FogScaleInstance;
 
     public CPerParticleFloatInput FogScale
@@ -165,7 +165,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _LuminaireRadiusOffset = new(0xDE9AF4EECB5A5B89);
+    internal static readonly LazySchema _LuminaireRadiusOffset = new(0xDE9AF4EECB5A5B89);
     private CPerParticleFloatInputImpl? _LuminaireRadiusInstance;
 
     public CPerParticleFloatInput LuminaireRadius
@@ -177,7 +177,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _OrientationTypeOffset = new(0xDE9AF4EE931FA045);
+    internal static readonly LazySchema _OrientationTypeOffset = new(0xDE9AF4EE931FA045);
 
     public ref ParticleOmni2LighOrientationChoiceList_t OrientationType
     {
@@ -186,7 +186,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<ParticleOmni2LighOrientationChoiceList_t>(_OrientationTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalOffset = new(0xDE9AF4EEAFB36E96);
+    internal static readonly LazySchema _NormalOffset = new(0xDE9AF4EEAFB36E96);
     private CPerParticleVecInputImpl? _NormalInstance;
 
     public CPerParticleVecInput Normal
@@ -198,7 +198,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _TargetOffset = new(0xDE9AF4EEC61225FC);
+    internal static readonly LazySchema _TargetOffset = new(0xDE9AF4EEC61225FC);
     private CPerParticleVecInputImpl? _TargetInstance;
 
     public CPerParticleVecInput Target
@@ -210,7 +210,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _FOVAngleOffset = new(0xDE9AF4EE2CE98375);
+    internal static readonly LazySchema _FOVAngleOffset = new(0xDE9AF4EE2CE98375);
     private CPerParticleFloatInputImpl? _FOVAngleInstance;
 
     public CPerParticleFloatInput FOVAngle
@@ -222,7 +222,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BarnShapeOffset = new(0xDE9AF4EE772F56D7);
+    internal static readonly LazySchema _BarnShapeOffset = new(0xDE9AF4EE772F56D7);
     private CPerParticleFloatInputImpl? _BarnShapeInstance;
 
     public CPerParticleFloatInput BarnShape
@@ -234,7 +234,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BarnNearSizeXOffset = new(0xDE9AF4EE66B42BEF);
+    internal static readonly LazySchema _BarnNearSizeXOffset = new(0xDE9AF4EE66B42BEF);
     private CPerParticleFloatInputImpl? _BarnNearSizeXInstance;
 
     public CPerParticleFloatInput BarnNearSizeX
@@ -246,7 +246,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BarnNearSizeYOffset = new(0xDE9AF4EE65B42A5C);
+    internal static readonly LazySchema _BarnNearSizeYOffset = new(0xDE9AF4EE65B42A5C);
     private CPerParticleFloatInputImpl? _BarnNearSizeYInstance;
 
     public CPerParticleFloatInput BarnNearSizeY
@@ -258,7 +258,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BarnSoftXOffset = new(0xDE9AF4EEB96F4292);
+    internal static readonly LazySchema _BarnSoftXOffset = new(0xDE9AF4EEB96F4292);
     private CPerParticleFloatInputImpl? _BarnSoftXInstance;
 
     public CPerParticleFloatInput BarnSoftX
@@ -270,7 +270,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _BarnSoftYOffset = new(0xDE9AF4EEBA6F4425);
+    internal static readonly LazySchema _BarnSoftYOffset = new(0xDE9AF4EEBA6F4425);
     private CPerParticleFloatInputImpl? _BarnSoftYInstance;
 
     public CPerParticleFloatInput BarnSoftY
@@ -282,7 +282,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _SkirtOffset = new(0xDE9AF4EEEAFB6D2A);
+    internal static readonly LazySchema _SkirtOffset = new(0xDE9AF4EEEAFB6D2A);
     private CPerParticleFloatInputImpl? _SkirtInstance;
 
     public CPerParticleFloatInput Skirt
@@ -294,7 +294,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _RangeOffset = new(0xDE9AF4EE3FC92844);
+    internal static readonly LazySchema _RangeOffset = new(0xDE9AF4EE3FC92844);
     private CPerParticleFloatInputImpl? _RangeInstance;
 
     public CPerParticleFloatInput Range
@@ -306,7 +306,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _InnerConeAngleOffset = new(0xDE9AF4EE16875B1D);
+    internal static readonly LazySchema _InnerConeAngleOffset = new(0xDE9AF4EE16875B1D);
     private CPerParticleFloatInputImpl? _InnerConeAngleInstance;
 
     public CPerParticleFloatInput InnerConeAngle
@@ -318,7 +318,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _OuterConeAngleOffset = new(0xDE9AF4EE90EF9464);
+    internal static readonly LazySchema _OuterConeAngleOffset = new(0xDE9AF4EE90EF9464);
     private CPerParticleFloatInputImpl? _OuterConeAngleInstance;
 
     public CPerParticleFloatInput OuterConeAngle
@@ -330,7 +330,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return instance;
         }
     }
-    private static readonly LazySchema _LightCookieOffset = new(0xDE9AF4EE0609D103);
+    internal static readonly LazySchema _LightCookieOffset = new(0xDE9AF4EE0609D103);
 
     public ref CStrongHandle<InfoForResourceTypeCTextureBase> LightCookie
     {
@@ -339,7 +339,7 @@ internal partial class C_OP_RenderOmni2LightImpl : CParticleFunctionRendererImpl
             return ref _Handle.AsRef<CStrongHandle<InfoForResourceTypeCTextureBase>>(_LightCookieOffset.Value);
         }
     }
-    private static readonly LazySchema _SphericalCookieOffset = new(0xDE9AF4EE6C822B6E);
+    internal static readonly LazySchema _SphericalCookieOffset = new(0xDE9AF4EE6C822B6E);
 
     public ref bool SphericalCookie
     {

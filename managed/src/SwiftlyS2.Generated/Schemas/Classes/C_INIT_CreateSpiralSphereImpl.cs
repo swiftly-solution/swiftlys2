@@ -17,7 +17,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
 {
     public C_INIT_CreateSpiralSphereImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TransformInputOffset = new(0x97C2018AB3FDC289);
+    internal static readonly LazySchema _TransformInputOffset = new(0x97C2018AB3FDC289);
     private CParticleTransformInputImpl? _TransformInputInstance;
 
     public CParticleTransformInput TransformInput
@@ -29,7 +29,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _DensityOffset = new(0x97C2018AA7E7CAA1);
+    internal static readonly LazySchema _DensityOffset = new(0x97C2018AA7E7CAA1);
     private CPerParticleFloatInputImpl? _DensityInstance;
 
     public CPerParticleFloatInput Density
@@ -41,7 +41,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _InitialRadiusOffset = new(0x97C2018A8B8AAB8B);
+    internal static readonly LazySchema _InitialRadiusOffset = new(0x97C2018A8B8AAB8B);
     private CPerParticleFloatInputImpl? _InitialRadiusInstance;
 
     public CPerParticleFloatInput InitialRadius
@@ -53,7 +53,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _InitialSpeedMinOffset = new(0x97C2018AE36FD694);
+    internal static readonly LazySchema _InitialSpeedMinOffset = new(0x97C2018AE36FD694);
     private CPerParticleFloatInputImpl? _InitialSpeedMinInstance;
 
     public CPerParticleFloatInput InitialSpeedMin
@@ -65,7 +65,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _InitialSpeedMaxOffset = new(0x97C2018AD184D4F6);
+    internal static readonly LazySchema _InitialSpeedMaxOffset = new(0x97C2018AD184D4F6);
     private CPerParticleFloatInputImpl? _InitialSpeedMaxInstance;
 
     public CPerParticleFloatInput InitialSpeedMax
@@ -77,7 +77,7 @@ internal partial class C_INIT_CreateSpiralSphereImpl : CParticleFunctionInitiali
             return instance;
         }
     }
-    private static readonly LazySchema _UseParticleCountOffset = new(0x97C2018AD4DA0515);
+    internal static readonly LazySchema _UseParticleCountOffset = new(0x97C2018AD4DA0515);
 
     public ref bool UseParticleCount
     {

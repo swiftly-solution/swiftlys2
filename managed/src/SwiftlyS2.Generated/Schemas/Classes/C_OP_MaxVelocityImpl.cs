@@ -17,7 +17,7 @@ internal partial class C_OP_MaxVelocityImpl : CParticleFunctionOperatorImpl, C_O
 {
     public C_OP_MaxVelocityImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxVelocityOffset = new(0xE7D67D7E281BD640);
+    internal static readonly LazySchema _MaxVelocityOffset = new(0xE7D67D7E281BD640);
     private CPerParticleFloatInputImpl? _MaxVelocityInstance;
 
     public CPerParticleFloatInput MaxVelocity
@@ -29,7 +29,7 @@ internal partial class C_OP_MaxVelocityImpl : CParticleFunctionOperatorImpl, C_O
             return instance;
         }
     }
-    private static readonly LazySchema _MinVelocityOffset = new(0xE7D67D7EAE8F0ADE);
+    internal static readonly LazySchema _MinVelocityOffset = new(0xE7D67D7EAE8F0ADE);
     private CPerParticleFloatInputImpl? _MinVelocityInstance;
 
     public CPerParticleFloatInput MinVelocity

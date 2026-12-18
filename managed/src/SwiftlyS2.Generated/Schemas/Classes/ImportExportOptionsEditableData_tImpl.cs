@@ -17,7 +17,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
 {
     public ImportExportOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ExportPropsOffset = new(0xAF39C5039EE3AEB7);
+    internal static readonly LazySchema _ExportPropsOffset = new(0xAF39C5039EE3AEB7);
 
     public ref bool ExportProps
     {
@@ -26,7 +26,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<bool>(_ExportPropsOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportHiddenOffset = new(0xAF39C503216EC573);
+    internal static readonly LazySchema _ExportHiddenOffset = new(0xAF39C503216EC573);
 
     public ref bool ExportHidden
     {
@@ -35,7 +35,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<bool>(_ExportHiddenOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportBonesOffset = new(0xAF39C5034AA831B6);
+    internal static readonly LazySchema _ExportBonesOffset = new(0xAF39C5034AA831B6);
 
     public ref bool ExportBones
     {
@@ -44,7 +44,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<bool>(_ExportBonesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportSkinningOffset = new(0xAF39C50344525E04);
+    internal static readonly LazySchema _ExportSkinningOffset = new(0xAF39C50344525E04);
 
     public ref bool ExportSkinning
     {
@@ -53,7 +53,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<bool>(_ExportSkinningOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportFbxEmbedTexturesOffset = new(0xAF39C503B57F044E);
+    internal static readonly LazySchema _ExportFbxEmbedTexturesOffset = new(0xAF39C503B57F044E);
 
     public ref bool ExportFbxEmbedTextures
     {
@@ -62,7 +62,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<bool>(_ExportFbxEmbedTexturesOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportFbxUnitOffset = new(0xAF39C5031E002FFB);
+    internal static readonly LazySchema _ExportFbxUnitOffset = new(0xAF39C5031E002FFB);
 
     public ref ImportExportOptionsEditableData_t__ExportFbxUnit_t ExportFbxUnit
     {
@@ -71,7 +71,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportFbxUnit_t>(_ExportFbxUnitOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportDefaultFormatOffset = new(0xAF39C503141E75F3);
+    internal static readonly LazySchema _ExportDefaultFormatOffset = new(0xAF39C503141E75F3);
 
     public ref ImportExportOptionsEditableData_t__ExportDefaultFormat_t ExportDefaultFormat
     {
@@ -80,7 +80,7 @@ internal partial class ImportExportOptionsEditableData_tImpl : SchemaClass, Impo
             return ref _Handle.AsRef<ImportExportOptionsEditableData_t__ExportDefaultFormat_t>(_ExportDefaultFormatOffset.Value);
         }
     }
-    private static readonly LazySchema _ExportEncodingOffset = new(0xAF39C5039DB400F6);
+    internal static readonly LazySchema _ExportEncodingOffset = new(0xAF39C5039DB400F6);
 
     public ref ImportExportOptionsEditableData_t__ExportEncoding_t ExportEncoding
     {

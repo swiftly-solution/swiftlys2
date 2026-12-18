@@ -17,7 +17,7 @@ internal partial class PrecipitationFilter_tImpl : SchemaClass, PrecipitationFil
 {
     public PrecipitationFilter_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MaxRadiusOffset = new(0x3570A38989E61C15);
+    internal static readonly LazySchema _MaxRadiusOffset = new(0x3570A38989E61C15);
 
     public ref float MaxRadius
     {

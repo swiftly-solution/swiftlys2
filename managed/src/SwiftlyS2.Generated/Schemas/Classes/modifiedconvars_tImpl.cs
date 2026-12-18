@@ -17,7 +17,7 @@ internal partial class modifiedconvars_tImpl : SchemaClass, modifiedconvars_t
 {
     public modifiedconvars_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ConvarOffset = new(0x4A915ED3401607E3);
+    internal static readonly LazySchema _ConvarOffset = new(0x4A915ED3401607E3);
 
     public string Convar
     {
@@ -30,7 +30,7 @@ internal partial class modifiedconvars_tImpl : SchemaClass, modifiedconvars_t
             Schema.SetFixedString(_Handle, _ConvarOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _CurrentValueOffset = new(0x4A915ED378B8D6C8);
+    internal static readonly LazySchema _CurrentValueOffset = new(0x4A915ED378B8D6C8);
 
     public string CurrentValue
     {
@@ -43,7 +43,7 @@ internal partial class modifiedconvars_tImpl : SchemaClass, modifiedconvars_t
             Schema.SetFixedString(_Handle, _CurrentValueOffset.Value, value, 128);
         }
     }
-    private static readonly LazySchema _OrgValueOffset = new(0x4A915ED38A403EC1);
+    internal static readonly LazySchema _OrgValueOffset = new(0x4A915ED38A403EC1);
 
     public string OrgValue
     {

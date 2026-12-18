@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_FutureVelocityMetricImpl : CAnimGraphDoc_Mo
 {
     public CAnimGraphDoc_FutureVelocityMetricImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0x25BB60CA00DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x25BB60CA00DC4A68);
 
     public ref float Distance
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_FutureVelocityMetricImpl : CAnimGraphDoc_Mo
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _StoppingDistanceOffset = new(0x25BB60CA24979434);
+    internal static readonly LazySchema _StoppingDistanceOffset = new(0x25BB60CA24979434);
 
     public ref float StoppingDistance
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_FutureVelocityMetricImpl : CAnimGraphDoc_Mo
             return ref _Handle.AsRef<float>(_StoppingDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ModeOffset = new(0x25BB60CA1050A633);
+    internal static readonly LazySchema _ModeOffset = new(0x25BB60CA1050A633);
 
     public ref VelocityMetricMode Mode
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_FutureVelocityMetricImpl : CAnimGraphDoc_Mo
             return ref _Handle.AsRef<VelocityMetricMode>(_ModeOffset.Value);
         }
     }
-    private static readonly LazySchema _AutoTargetSpeedOffset = new(0x25BB60CA38949092);
+    internal static readonly LazySchema _AutoTargetSpeedOffset = new(0x25BB60CA38949092);
 
     public ref bool AutoTargetSpeed
     {
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_FutureVelocityMetricImpl : CAnimGraphDoc_Mo
             return ref _Handle.AsRef<bool>(_AutoTargetSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ManualTargetSpeedOffset = new(0x25BB60CA4A00037F);
+    internal static readonly LazySchema _ManualTargetSpeedOffset = new(0x25BB60CA4A00037F);
 
     public ref float ManualTargetSpeed
     {

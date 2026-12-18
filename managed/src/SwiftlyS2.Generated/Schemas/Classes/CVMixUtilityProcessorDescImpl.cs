@@ -17,7 +17,7 @@ internal partial class CVMixUtilityProcessorDescImpl : CVMixBaseProcessorDescImp
 {
     public CVMixUtilityProcessorDescImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DescOffset = new(0xB72CAC7B27917BC0);
+    internal static readonly LazySchema _DescOffset = new(0xB72CAC7B27917BC0);
     private VMixUtilityDesc_tImpl? _DescInstance;
 
     public VMixUtilityDesc_t Desc

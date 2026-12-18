@@ -17,7 +17,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
 {
     public AimMatrixOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _AttachmentOffset = new(0xE059B1E02C5CA308);
+    internal static readonly LazySchema _AttachmentOffset = new(0xE059B1E02C5CA308);
     private CAnimAttachmentImpl? _AttachmentInstance;
 
     public CAnimAttachment Attachment
@@ -29,7 +29,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return instance;
         }
     }
-    private static readonly LazySchema _DampingOffset = new(0xE059B1E015440FB5);
+    internal static readonly LazySchema _DampingOffset = new(0xE059B1E015440FB5);
     private CAnimInputDampingImpl? _DampingInstance;
 
     public CAnimInputDamping Damping
@@ -41,19 +41,19 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return instance;
         }
     }
-    private static readonly LazySchema _PoseCacheHandlesOffset = new(0xE059B1E0E7BA8E61);
+    internal static readonly LazySchema _PoseCacheHandlesOffset = new(0xE059B1E0E7BA8E61);
     private SchemaClassFixedArray<CPoseHandle>? _PoseCacheHandlesInstance;
 
     public ISchemaClassFixedArray<CPoseHandle> PoseCacheHandles
     {
         get
         {
-            var instance = _PoseCacheHandlesInstance ??= new SchemaClassFixedArray<CPoseHandle>(0, 0xE059B1E0E7BA8E61, 10, 4, 2);
+            var instance = _PoseCacheHandlesInstance ??= new SchemaClassFixedArray<CPoseHandle>(0, 10, 4, 2);
             instance.DangerousSetHandle(_Handle + _PoseCacheHandlesOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _BlendModeOffset = new(0xE059B1E0DBED6224);
+    internal static readonly LazySchema _BlendModeOffset = new(0xE059B1E0DBED6224);
 
     public ref AimMatrixBlendMode BlendMode
     {
@@ -62,7 +62,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<AimMatrixBlendMode>(_BlendModeOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxYawAngleOffset = new(0xE059B1E049BAD4B1);
+    internal static readonly LazySchema _MaxYawAngleOffset = new(0xE059B1E049BAD4B1);
 
     public ref float MaxYawAngle
     {
@@ -71,7 +71,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<float>(_MaxYawAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxPitchAngleOffset = new(0xE059B1E0AE96A782);
+    internal static readonly LazySchema _MaxPitchAngleOffset = new(0xE059B1E0AE96A782);
 
     public ref float MaxPitchAngle
     {
@@ -80,7 +80,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<float>(_MaxPitchAngleOffset.Value);
         }
     }
-    private static readonly LazySchema _SequenceMaxFrameOffset = new(0xE059B1E05FD0AE0B);
+    internal static readonly LazySchema _SequenceMaxFrameOffset = new(0xE059B1E05FD0AE0B);
 
     public ref int SequenceMaxFrame
     {
@@ -89,7 +89,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<int>(_SequenceMaxFrameOffset.Value);
         }
     }
-    private static readonly LazySchema _BoneMaskIndexOffset = new(0xE059B1E04871547D);
+    internal static readonly LazySchema _BoneMaskIndexOffset = new(0xE059B1E04871547D);
 
     public ref int BoneMaskIndex
     {
@@ -98,7 +98,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<int>(_BoneMaskIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _TargetIsPositionOffset = new(0xE059B1E014C34163);
+    internal static readonly LazySchema _TargetIsPositionOffset = new(0xE059B1E014C34163);
 
     public ref bool TargetIsPosition
     {
@@ -107,7 +107,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<bool>(_TargetIsPositionOffset.Value);
         }
     }
-    private static readonly LazySchema _UseBiasAndClampOffset = new(0xE059B1E0F71F7341);
+    internal static readonly LazySchema _UseBiasAndClampOffset = new(0xE059B1E0F71F7341);
 
     public ref bool UseBiasAndClamp
     {
@@ -116,7 +116,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<bool>(_UseBiasAndClampOffset.Value);
         }
     }
-    private static readonly LazySchema _BiasAndClampYawOffsetOffset = new(0xE059B1E07D3789F6);
+    internal static readonly LazySchema _BiasAndClampYawOffsetOffset = new(0xE059B1E07D3789F6);
 
     public ref float BiasAndClampYawOffset
     {
@@ -125,7 +125,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<float>(_BiasAndClampYawOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BiasAndClampPitchOffsetOffset = new(0xE059B1E08421472F);
+    internal static readonly LazySchema _BiasAndClampPitchOffsetOffset = new(0xE059B1E08421472F);
 
     public ref float BiasAndClampPitchOffset
     {
@@ -134,7 +134,7 @@ internal partial class AimMatrixOpFixedSettings_tImpl : SchemaClass, AimMatrixOp
             return ref _Handle.AsRef<float>(_BiasAndClampPitchOffsetOffset.Value);
         }
     }
-    private static readonly LazySchema _BiasAndClampBlendCurveOffset = new(0xE059B1E0D81016FE);
+    internal static readonly LazySchema _BiasAndClampBlendCurveOffset = new(0xE059B1E0D81016FE);
     private CBlendCurveImpl? _BiasAndClampBlendCurveInstance;
 
     public CBlendCurve BiasAndClampBlendCurve

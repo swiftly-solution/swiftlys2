@@ -17,7 +17,7 @@ internal partial class SteamAudioCustomDataOcclusionSettings_tImpl : SchemaClass
 {
     public SteamAudioCustomDataOcclusionSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnablePathingOffset = new(0xE59CA82B50A2B85B);
+    internal static readonly LazySchema _EnablePathingOffset = new(0xE59CA82B50A2B85B);
 
     public ref bool EnablePathing
     {
@@ -26,7 +26,7 @@ internal partial class SteamAudioCustomDataOcclusionSettings_tImpl : SchemaClass
             return ref _Handle.AsRef<bool>(_EnablePathingOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableReflectionsOffset = new(0xE59CA82B017A026C);
+    internal static readonly LazySchema _EnableReflectionsOffset = new(0xE59CA82B017A026C);
 
     public ref bool EnableReflections
     {
@@ -35,7 +35,7 @@ internal partial class SteamAudioCustomDataOcclusionSettings_tImpl : SchemaClass
             return ref _Handle.AsRef<bool>(_EnableReflectionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ReflectionRaysOffset = new(0xE59CA82B7F30AD8D);
+    internal static readonly LazySchema _ReflectionRaysOffset = new(0xE59CA82B7F30AD8D);
 
     public ref int ReflectionRays
     {
@@ -44,7 +44,7 @@ internal partial class SteamAudioCustomDataOcclusionSettings_tImpl : SchemaClass
             return ref _Handle.AsRef<int>(_ReflectionRaysOffset.Value);
         }
     }
-    private static readonly LazySchema _ReflectionBouncesOffset = new(0xE59CA82BC9012049);
+    internal static readonly LazySchema _ReflectionBouncesOffset = new(0xE59CA82BC9012049);
 
     public ref int ReflectionBounces
     {

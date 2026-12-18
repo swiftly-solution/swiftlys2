@@ -17,7 +17,7 @@ internal partial class CFuncNavObstructionImpl : CBaseModelEntityImpl, CFuncNavO
 {
     public CFuncNavObstructionImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0xCF9A1E413A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0xCF9A1E413A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CFuncNavObstructionImpl : CBaseModelEntityImpl, CFuncNavO
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _UseAsyncObstacleUpdateOffset = new(0xCF9A1E41094FA698);
+    internal static readonly LazySchema _UseAsyncObstacleUpdateOffset = new(0xCF9A1E41094FA698);
 
     public ref bool UseAsyncObstacleUpdate
     {

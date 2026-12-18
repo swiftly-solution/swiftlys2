@@ -17,7 +17,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
 {
     public CVtexImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputTextureArrayOffset = new(0x680C96BDD7C534AB);
+    internal static readonly LazySchema _InputTextureArrayOffset = new(0x680C96BDD7C534AB);
 
     public ref CUtlVector<CInputTexture> InputTextureArray
     {
@@ -26,7 +26,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<CUtlVector<CInputTexture>>(_InputTextureArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputTypeStringOffset = new(0x680C96BD2F9844ED);
+    internal static readonly LazySchema _OutputTypeStringOffset = new(0x680C96BD2F9844ED);
 
     public string OutputTypeString
     {
@@ -39,7 +39,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             Schema.SetCUtlString(_Handle, _OutputTypeStringOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputFormatOffset = new(0x680C96BDEDC865F7);
+    internal static readonly LazySchema _OutputFormatOffset = new(0x680C96BDEDC865F7);
 
     public string OutputFormat
     {
@@ -52,7 +52,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             Schema.SetCUtlString(_Handle, _OutputFormatOffset.Value, value);
         }
     }
-    private static readonly LazySchema _OutputClearColorOffset = new(0x680C96BD93A1865C);
+    internal static readonly LazySchema _OutputClearColorOffset = new(0x680C96BD93A1865C);
 
     public ref Vector4D OutputClearColor
     {
@@ -61,7 +61,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<Vector4D>(_OutputClearColorOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMinDimensionOffset = new(0x680C96BD682E9C08);
+    internal static readonly LazySchema _OutputMinDimensionOffset = new(0x680C96BD682E9C08);
 
     public ref int OutputMinDimension
     {
@@ -70,7 +70,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<int>(_OutputMinDimensionOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputMaxDimensionOffset = new(0x680C96BD80FDB256);
+    internal static readonly LazySchema _OutputMaxDimensionOffset = new(0x680C96BD80FDB256);
 
     public ref int OutputMaxDimension
     {
@@ -79,7 +79,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<int>(_OutputMaxDimensionOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputDimensionReduceOffset = new(0x680C96BD582AEFB2);
+    internal static readonly LazySchema _OutputDimensionReduceOffset = new(0x680C96BD582AEFB2);
 
     public ref int OutputDimensionReduce
     {
@@ -88,7 +88,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<int>(_OutputDimensionReduceOffset.Value);
         }
     }
-    private static readonly LazySchema _TextureOutputChannelArrayOffset = new(0x680C96BD1B5A08CD);
+    internal static readonly LazySchema _TextureOutputChannelArrayOffset = new(0x680C96BD1B5A08CD);
 
     public ref CUtlVector<CTextureOutputChannel> TextureOutputChannelArray
     {
@@ -97,7 +97,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<CUtlVector<CTextureOutputChannel>>(_TextureOutputChannelArrayOffset.Value);
         }
     }
-    private static readonly LazySchema _ClampOffset = new(0x680C96BDDB62BDE8);
+    internal static readonly LazySchema _ClampOffset = new(0x680C96BDDB62BDE8);
 
     public ref Vector Clamp
     {
@@ -106,7 +106,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<Vector>(_ClampOffset.Value);
         }
     }
-    private static readonly LazySchema _NoLodOffset = new(0x680C96BD0EFDC729);
+    internal static readonly LazySchema _NoLodOffset = new(0x680C96BD0EFDC729);
 
     public ref bool NoLod
     {
@@ -115,7 +115,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<bool>(_NoLodOffset.Value);
         }
     }
-    private static readonly LazySchema _HiddenAssetFlagOffset = new(0x680C96BDF2EF2D39);
+    internal static readonly LazySchema _HiddenAssetFlagOffset = new(0x680C96BDF2EF2D39);
 
     public ref bool HiddenAssetFlag
     {
@@ -124,7 +124,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<bool>(_HiddenAssetFlagOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeRangeOffset = new(0x680C96BDC6D44251);
+    internal static readonly LazySchema _NormalizeRangeOffset = new(0x680C96BDC6D44251);
 
     public ref bool NormalizeRange
     {
@@ -133,7 +133,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<bool>(_NormalizeRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _VirtualTextureOffset = new(0x680C96BD3A63B157);
+    internal static readonly LazySchema _VirtualTextureOffset = new(0x680C96BD3A63B157);
 
     public ref bool VirtualTexture
     {
@@ -142,7 +142,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<bool>(_VirtualTextureOffset.Value);
         }
     }
-    private static readonly LazySchema _DisplayRectWidthOffset = new(0x680C96BD9FCA954D);
+    internal static readonly LazySchema _DisplayRectWidthOffset = new(0x680C96BD9FCA954D);
 
     public ref int DisplayRectWidth
     {
@@ -151,7 +151,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<int>(_DisplayRectWidthOffset.Value);
         }
     }
-    private static readonly LazySchema _DisplayRectHeightOffset = new(0x680C96BD6CAA9724);
+    internal static readonly LazySchema _DisplayRectHeightOffset = new(0x680C96BD6CAA9724);
 
     public ref int DisplayRectHeight
     {
@@ -160,7 +160,7 @@ internal partial class CVtexImpl : SchemaClass, CVtex
             return ref _Handle.AsRef<int>(_DisplayRectHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _MotionVectorsMaxDistanceInPixelsOffset = new(0x680C96BDA5EF3C54);
+    internal static readonly LazySchema _MotionVectorsMaxDistanceInPixelsOffset = new(0x680C96BDA5EF3C54);
 
     public ref int MotionVectorsMaxDistanceInPixels
     {

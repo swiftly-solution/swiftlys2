@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_PathMotorBaseImpl : CAnimGraphDoc_MotorImpl
 {
     public CAnimGraphDoc_PathMotorBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _LockToPathOffset = new(0x2B17CF31F2F0960);
+    internal static readonly LazySchema _LockToPathOffset = new(0x2B17CF31F2F0960);
 
     public ref bool LockToPath
     {

@@ -17,7 +17,7 @@ internal partial class CEnvSoundscapeProxyImpl : CEnvSoundscapeImpl, CEnvSoundsc
 {
     public CEnvSoundscapeProxyImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MainSoundscapeNameOffset = new(0x58127BA672404420);
+    internal static readonly LazySchema _MainSoundscapeNameOffset = new(0x58127BA672404420);
 
     public string MainSoundscapeName
     {

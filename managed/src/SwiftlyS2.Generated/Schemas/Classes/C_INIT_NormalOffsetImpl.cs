@@ -17,7 +17,7 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
 {
     public C_INIT_NormalOffsetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OffsetMinOffset = new(0x79E80AD67E1ECBDE);
+    internal static readonly LazySchema _OffsetMinOffset = new(0x79E80AD67E1ECBDE);
 
     public ref Vector OffsetMin
     {
@@ -26,7 +26,7 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Vector>(_OffsetMinOffset.Value);
         }
     }
-    private static readonly LazySchema _OffsetMaxOffset = new(0x79E80AD69009CD7C);
+    internal static readonly LazySchema _OffsetMaxOffset = new(0x79E80AD69009CD7C);
 
     public ref Vector OffsetMax
     {
@@ -35,7 +35,7 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<Vector>(_OffsetMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _ControlPointNumberOffset = new(0x79E80AD63F31A6BD);
+    internal static readonly LazySchema _ControlPointNumberOffset = new(0x79E80AD63F31A6BD);
 
     public ref int ControlPointNumber
     {
@@ -44,7 +44,7 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<int>(_ControlPointNumberOffset.Value);
         }
     }
-    private static readonly LazySchema _LocalCoordsOffset = new(0x79E80AD630E716DE);
+    internal static readonly LazySchema _LocalCoordsOffset = new(0x79E80AD630E716DE);
 
     public ref bool LocalCoords
     {
@@ -53,7 +53,7 @@ internal partial class C_INIT_NormalOffsetImpl : CParticleFunctionInitializerImp
             return ref _Handle.AsRef<bool>(_LocalCoordsOffset.Value);
         }
     }
-    private static readonly LazySchema _NormalizeOffset = new(0x79E80AD648BC424C);
+    internal static readonly LazySchema _NormalizeOffset = new(0x79E80AD648BC424C);
 
     public ref bool Normalize
     {

@@ -17,7 +17,7 @@ internal partial class C_INIT_QuantizeFloatImpl : CParticleFunctionInitializerIm
 {
     public C_INIT_QuantizeFloatImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x1A8E56B534445438);
+    internal static readonly LazySchema _InputValueOffset = new(0x1A8E56B534445438);
     private CPerParticleFloatInputImpl? _InputValueInstance;
 
     public CPerParticleFloatInput InputValue
@@ -29,7 +29,7 @@ internal partial class C_INIT_QuantizeFloatImpl : CParticleFunctionInitializerIm
             return instance;
         }
     }
-    private static readonly LazySchema _OutputFieldOffset = new(0x1A8E56B5324F6F74);
+    internal static readonly LazySchema _OutputFieldOffset = new(0x1A8E56B5324F6F74);
     private ParticleAttributeIndex_tImpl? _OutputFieldInstance;
 
     public ParticleAttributeIndex_t OutputField

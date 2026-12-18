@@ -17,19 +17,19 @@ internal partial class RnSoftbodySpring_tImpl : SchemaClass, RnSoftbodySpring_t
 {
     public RnSoftbodySpring_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ParticleOffset = new(0xAB4E9C9B863A8E83);
+    internal static readonly LazySchema _ParticleOffset = new(0xAB4E9C9B863A8E83);
     private SchemaFixedArray<ushort>? _ParticleInstance;
 
     public ISchemaFixedArray<ushort> Particle
     {
         get
         {
-            var instance = _ParticleInstance ??= new SchemaFixedArray<ushort>(0, 0xAB4E9C9B863A8E83, 2, 2, 2);
+            var instance = _ParticleInstance ??= new SchemaFixedArray<ushort>(0, 2, 2, 2);
             instance.DangerousSetHandle(_Handle + _ParticleOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _LengthOffset = new(0xAB4E9C9BFF9776DF);
+    internal static readonly LazySchema _LengthOffset = new(0xAB4E9C9BFF9776DF);
 
     public ref float Length
     {

@@ -17,7 +17,7 @@ internal partial class CRagdollMagnetImpl : CPointEntityImpl, CRagdollMagnet
 {
     public CRagdollMagnetImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DisabledOffset = new(0x7C6BA43F3A7C5965);
+    internal static readonly LazySchema _DisabledOffset = new(0x7C6BA43F3A7C5965);
 
     public ref bool Disabled
     {
@@ -26,7 +26,7 @@ internal partial class CRagdollMagnetImpl : CPointEntityImpl, CRagdollMagnet
             return ref _Handle.AsRef<bool>(_DisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _RadiusOffset = new(0x7C6BA43FA921CA53);
+    internal static readonly LazySchema _RadiusOffset = new(0x7C6BA43FA921CA53);
 
     public ref float Radius
     {
@@ -35,7 +35,7 @@ internal partial class CRagdollMagnetImpl : CPointEntityImpl, CRagdollMagnet
             return ref _Handle.AsRef<float>(_RadiusOffset.Value);
         }
     }
-    private static readonly LazySchema _ForceOffset = new(0x7C6BA43FB9B6AFA4);
+    internal static readonly LazySchema _ForceOffset = new(0x7C6BA43FB9B6AFA4);
 
     public ref float Force
     {
@@ -44,7 +44,7 @@ internal partial class CRagdollMagnetImpl : CPointEntityImpl, CRagdollMagnet
             return ref _Handle.AsRef<float>(_ForceOffset.Value);
         }
     }
-    private static readonly LazySchema _AxisOffset = new(0x7C6BA43F2B06DE94);
+    internal static readonly LazySchema _AxisOffset = new(0x7C6BA43F2B06DE94);
 
     public ref Vector Axis
     {

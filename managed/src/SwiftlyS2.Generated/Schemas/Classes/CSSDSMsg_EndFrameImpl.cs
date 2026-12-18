@@ -17,7 +17,7 @@ internal partial class CSSDSMsg_EndFrameImpl : SchemaClass, CSSDSMsg_EndFrame
 {
     public CSSDSMsg_EndFrameImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ViewsOffset = new(0x6F265E19E9FEAC51);
+    internal static readonly LazySchema _ViewsOffset = new(0x6F265E19E9FEAC51);
 
     public ref CUtlVector<CSSDSEndFrameViewInfo> Views
     {

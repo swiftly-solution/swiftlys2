@@ -17,7 +17,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
 {
     public DynamicMeshDeformParams_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TensionCompressScaleOffset = new(0xBC2B1F5B5DC0072F);
+    internal static readonly LazySchema _TensionCompressScaleOffset = new(0xBC2B1F5B5DC0072F);
 
     public ref float TensionCompressScale
     {
@@ -26,7 +26,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
             return ref _Handle.AsRef<float>(_TensionCompressScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _TensionStretchScaleOffset = new(0xBC2B1F5B0EC210AA);
+    internal static readonly LazySchema _TensionStretchScaleOffset = new(0xBC2B1F5B0EC210AA);
 
     public ref float TensionStretchScale
     {
@@ -35,7 +35,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
             return ref _Handle.AsRef<float>(_TensionStretchScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _RecomputeSmoothNormalsAfterAnimationOffset = new(0xBC2B1F5BAAFD0999);
+    internal static readonly LazySchema _RecomputeSmoothNormalsAfterAnimationOffset = new(0xBC2B1F5BAAFD0999);
 
     public ref bool RecomputeSmoothNormalsAfterAnimation
     {
@@ -44,7 +44,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
             return ref _Handle.AsRef<bool>(_RecomputeSmoothNormalsAfterAnimationOffset.Value);
         }
     }
-    private static readonly LazySchema _ComputeDynamicMeshTensionAfterAnimationOffset = new(0xBC2B1F5BDC02C4E8);
+    internal static readonly LazySchema _ComputeDynamicMeshTensionAfterAnimationOffset = new(0xBC2B1F5BDC02C4E8);
 
     public ref bool ComputeDynamicMeshTensionAfterAnimation
     {
@@ -53,7 +53,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
             return ref _Handle.AsRef<bool>(_ComputeDynamicMeshTensionAfterAnimationOffset.Value);
         }
     }
-    private static readonly LazySchema _SmoothNormalsAcrossUvSeamsOffset = new(0xBC2B1F5B6719D8D2);
+    internal static readonly LazySchema _SmoothNormalsAcrossUvSeamsOffset = new(0xBC2B1F5B6719D8D2);
 
     public ref bool SmoothNormalsAcrossUvSeams
     {
@@ -62,7 +62,7 @@ internal partial class DynamicMeshDeformParams_tImpl : SchemaClass, DynamicMeshD
             return ref _Handle.AsRef<bool>(_SmoothNormalsAcrossUvSeamsOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableEyeBulgeDeformationOffset = new(0xBC2B1F5B9F75C2EC);
+    internal static readonly LazySchema _EnableEyeBulgeDeformationOffset = new(0xBC2B1F5B9F75C2EC);
 
     public ref bool EnableEyeBulgeDeformation
     {

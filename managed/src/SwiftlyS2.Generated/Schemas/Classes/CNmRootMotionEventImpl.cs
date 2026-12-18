@@ -17,7 +17,7 @@ internal partial class CNmRootMotionEventImpl : CNmEventImpl, CNmRootMotionEvent
 {
     public CNmRootMotionEventImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _BlendTimeSecondsOffset = new(0x8BA908676D3A08FC);
+    internal static readonly LazySchema _BlendTimeSecondsOffset = new(0x8BA908676D3A08FC);
 
     public ref float BlendTimeSeconds
     {

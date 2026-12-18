@@ -17,7 +17,7 @@ internal partial class PulseRuntimeChunkIndex_tImpl : SchemaClass, PulseRuntimeC
 {
     public PulseRuntimeChunkIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xBC20E682DCB0894A);
+    internal static readonly LazySchema _ValueOffset = new(0xBC20E682DCB0894A);
 
     public ref int Value
     {

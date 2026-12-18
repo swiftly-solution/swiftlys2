@@ -17,7 +17,7 @@ internal partial class CModelConfigElement_SetRenderColorImpl : CModelConfigElem
 {
     public CModelConfigElement_SetRenderColorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ColorOffset = new(0x4B560F27D7D017D8);
+    internal static readonly LazySchema _ColorOffset = new(0x4B560F27D7D017D8);
 
     public ref Color Color
     {

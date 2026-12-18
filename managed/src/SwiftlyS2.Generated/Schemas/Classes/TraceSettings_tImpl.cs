@@ -17,7 +17,7 @@ internal partial class TraceSettings_tImpl : SchemaClass, TraceSettings_t
 {
     public TraceSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TraceHeightOffset = new(0x6983A048EFB858CF);
+    internal static readonly LazySchema _TraceHeightOffset = new(0x6983A048EFB858CF);
 
     public ref float TraceHeight
     {
@@ -26,7 +26,7 @@ internal partial class TraceSettings_tImpl : SchemaClass, TraceSettings_t
             return ref _Handle.AsRef<float>(_TraceHeightOffset.Value);
         }
     }
-    private static readonly LazySchema _TraceRadiusOffset = new(0x6983A0489A33E452);
+    internal static readonly LazySchema _TraceRadiusOffset = new(0x6983A0489A33E452);
 
     public ref float TraceRadius
     {

@@ -17,7 +17,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
 {
     public CMovementComponentUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _MotorsOffset = new(0xCAAB73FD817BF33);
+    internal static readonly LazySchema _MotorsOffset = new(0xCAAB73FD817BF33);
 
     public ref CUtlVector<SchemaUntypedField> Motors
     {
@@ -26,7 +26,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<CUtlVector<SchemaUntypedField>>(_MotorsOffset.Value);
         }
     }
-    private static readonly LazySchema _FacingDampingOffset = new(0xCAAB73F9A430F4B);
+    internal static readonly LazySchema _FacingDampingOffset = new(0xCAAB73F9A430F4B);
     private CAnimInputDampingImpl? _FacingDampingInstance;
 
     public CAnimInputDamping FacingDamping
@@ -38,7 +38,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return instance;
         }
     }
-    private static readonly LazySchema _DefaultMotorIndexOffset = new(0xCAAB73F5A788411);
+    internal static readonly LazySchema _DefaultMotorIndexOffset = new(0xCAAB73F5A788411);
 
     public ref int DefaultMotorIndex
     {
@@ -47,7 +47,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<int>(_DefaultMotorIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DefaultRunSpeedOffset = new(0xCAAB73F47B9DED8);
+    internal static readonly LazySchema _DefaultRunSpeedOffset = new(0xCAAB73F47B9DED8);
 
     public ref float DefaultRunSpeed
     {
@@ -56,7 +56,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<float>(_DefaultRunSpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _MoveVarsDisabledOffset = new(0xCAAB73FB55A4C6A);
+    internal static readonly LazySchema _MoveVarsDisabledOffset = new(0xCAAB73FB55A4C6A);
 
     public ref bool MoveVarsDisabled
     {
@@ -65,7 +65,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<bool>(_MoveVarsDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkPathOffset = new(0xCAAB73F86C36FF6);
+    internal static readonly LazySchema _NetworkPathOffset = new(0xCAAB73F86C36FF6);
 
     public ref bool NetworkPath
     {
@@ -74,7 +74,7 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<bool>(_NetworkPathOffset.Value);
         }
     }
-    private static readonly LazySchema _NetworkFacingOffset = new(0xCAAB73FE3436E8F);
+    internal static readonly LazySchema _NetworkFacingOffset = new(0xCAAB73FE3436E8F);
 
     public ref bool NetworkFacing
     {
@@ -83,14 +83,14 @@ internal partial class CMovementComponentUpdaterImpl : CAnimComponentUpdaterImpl
             return ref _Handle.AsRef<bool>(_NetworkFacingOffset.Value);
         }
     }
-    private static readonly LazySchema _ParamHandlesOffset = new(0xCAAB73FF6A771ED);
+    internal static readonly LazySchema _ParamHandlesOffset = new(0xCAAB73FF6A771ED);
     private SchemaClassFixedArray<CAnimParamHandle>? _ParamHandlesInstance;
 
     public ISchemaClassFixedArray<CAnimParamHandle> ParamHandles
     {
         get
         {
-            var instance = _ParamHandlesInstance ??= new SchemaClassFixedArray<CAnimParamHandle>(0, 0xCAAB73FF6A771ED, 34, 2, 1);
+            var instance = _ParamHandlesInstance ??= new SchemaClassFixedArray<CAnimParamHandle>(0, 34, 2, 1);
             instance.DangerousSetHandle(_Handle + _ParamHandlesOffset.Value);
             return instance;
         }

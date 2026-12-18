@@ -17,7 +17,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
 {
     public CAnimGraphDoc_ChoiceNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChildrenOffset = new(0xC9A59E617415FA72);
+    internal static readonly LazySchema _ChildrenOffset = new(0xC9A59E617415FA72);
 
     public ref CUtlVector<CChoiceNodeChild> Children
     {
@@ -26,7 +26,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<CUtlVector<CChoiceNodeChild>>(_ChildrenOffset.Value);
         }
     }
-    private static readonly LazySchema _SeedOffset = new(0xC9A59E610E20ED4C);
+    internal static readonly LazySchema _SeedOffset = new(0xC9A59E610E20ED4C);
 
     public ref int Seed
     {
@@ -35,7 +35,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<int>(_SeedOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceMethodOffset = new(0xC9A59E614E106F5B);
+    internal static readonly LazySchema _ChoiceMethodOffset = new(0xC9A59E614E106F5B);
 
     public ref ChoiceMethod ChoiceMethod
     {
@@ -44,7 +44,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<ChoiceMethod>(_ChoiceMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ChoiceChangeMethodOffset = new(0xC9A59E61265F1E7F);
+    internal static readonly LazySchema _ChoiceChangeMethodOffset = new(0xC9A59E61265F1E7F);
 
     public ref ChoiceChangeMethod ChoiceChangeMethod
     {
@@ -53,7 +53,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<ChoiceChangeMethod>(_ChoiceChangeMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendMethodOffset = new(0xC9A59E61FF929529);
+    internal static readonly LazySchema _BlendMethodOffset = new(0xC9A59E61FF929529);
 
     public ref ChoiceBlendMethod BlendMethod
     {
@@ -62,7 +62,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<ChoiceBlendMethod>(_BlendMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _BlendTimeOffset = new(0xC9A59E6173D026B1);
+    internal static readonly LazySchema _BlendTimeOffset = new(0xC9A59E6173D026B1);
 
     public ref float BlendTime
     {
@@ -71,7 +71,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<float>(_BlendTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _CrossFadeOffset = new(0xC9A59E6164BEC665);
+    internal static readonly LazySchema _CrossFadeOffset = new(0xC9A59E6164BEC665);
 
     public ref bool CrossFade
     {
@@ -80,7 +80,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_CrossFadeOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChosenOffset = new(0xC9A59E612FFC43FA);
+    internal static readonly LazySchema _ResetChosenOffset = new(0xC9A59E612FFC43FA);
 
     public ref bool ResetChosen
     {
@@ -89,7 +89,7 @@ internal partial class CAnimGraphDoc_ChoiceNodeImpl : CAnimGraphDoc_NodeImpl, CA
             return ref _Handle.AsRef<bool>(_ResetChosenOffset.Value);
         }
     }
-    private static readonly LazySchema _DontResetSameSelectionOffset = new(0xC9A59E61B9EC0773);
+    internal static readonly LazySchema _DontResetSameSelectionOffset = new(0xC9A59E61B9EC0773);
 
     public ref bool DontResetSameSelection
     {

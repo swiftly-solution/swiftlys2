@@ -17,7 +17,7 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
 {
     public CSndBeatTrackImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x3ADADD704D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x3ADADD704D8F5786);
 
     public string Name
     {
@@ -30,7 +30,7 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
             Schema.SetCUtlString(_Handle, _NameOffset.Value, value);
         }
     }
-    private static readonly LazySchema _PlaybackTypeOffset = new(0x3ADADD702FA779E4);
+    internal static readonly LazySchema _PlaybackTypeOffset = new(0x3ADADD702FA779E4);
 
     public ref SndBeatTrackPlaybackType_t PlaybackType
     {
@@ -39,7 +39,7 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
             return ref _Handle.AsRef<SndBeatTrackPlaybackType_t>(_PlaybackTypeOffset.Value);
         }
     }
-    private static readonly LazySchema _TransposeOffset = new(0x3ADADD7041B577D4);
+    internal static readonly LazySchema _TransposeOffset = new(0x3ADADD7041B577D4);
 
     public ref int Transpose
     {
@@ -48,7 +48,7 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
             return ref _Handle.AsRef<int>(_TransposeOffset.Value);
         }
     }
-    private static readonly LazySchema _SyncToVoiceOffset = new(0x3ADADD70E5542463);
+    internal static readonly LazySchema _SyncToVoiceOffset = new(0x3ADADD70E5542463);
 
     public ref bool SyncToVoice
     {
@@ -57,7 +57,7 @@ internal partial class CSndBeatTrackImpl : SchemaClass, CSndBeatTrack
             return ref _Handle.AsRef<bool>(_SyncToVoiceOffset.Value);
         }
     }
-    private static readonly LazySchema _BPMOffset = new(0x3ADADD70E4D810F8);
+    internal static readonly LazySchema _BPMOffset = new(0x3ADADD70E4D810F8);
 
     public ref float BPM
     {

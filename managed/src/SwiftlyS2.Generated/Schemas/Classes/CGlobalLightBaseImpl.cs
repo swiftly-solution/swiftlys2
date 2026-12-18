@@ -17,7 +17,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
 {
     public CGlobalLightBaseImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _SpotLightOffset = new(0xAB1F4BDA5F267C27);
+    internal static readonly LazySchema _SpotLightOffset = new(0xAB1F4BDA5F267C27);
 
     public ref bool SpotLight
     {
@@ -26,7 +26,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_SpotLightOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotLightOriginOffset = new(0xAB1F4BDA9C240059);
+    internal static readonly LazySchema _SpotLightOriginOffset = new(0xAB1F4BDA9C240059);
 
     public ref Vector SpotLightOrigin
     {
@@ -35,7 +35,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_SpotLightOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _SpotLightAnglesOffset = new(0xAB1F4BDA3DD90AE7);
+    internal static readonly LazySchema _SpotLightAnglesOffset = new(0xAB1F4BDA3DD90AE7);
 
     public ref QAngle SpotLightAngles
     {
@@ -44,7 +44,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<QAngle>(_SpotLightAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShadowDirectionOffset = new(0xAB1F4BDA8EA783D6);
+    internal static readonly LazySchema _ShadowDirectionOffset = new(0xAB1F4BDA8EA783D6);
 
     public ref Vector ShadowDirection
     {
@@ -53,7 +53,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_ShadowDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbientDirectionOffset = new(0xAB1F4BDA7EDD2404);
+    internal static readonly LazySchema _AmbientDirectionOffset = new(0xAB1F4BDA7EDD2404);
 
     public ref Vector AmbientDirection
     {
@@ -62,7 +62,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_AmbientDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularDirectionOffset = new(0xAB1F4BDA8F3CA321);
+    internal static readonly LazySchema _SpecularDirectionOffset = new(0xAB1F4BDA8F3CA321);
 
     public ref Vector SpecularDirection
     {
@@ -71,7 +71,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_SpecularDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _InspectorSpecularDirectionOffset = new(0xAB1F4BDAD08D2E74);
+    internal static readonly LazySchema _InspectorSpecularDirectionOffset = new(0xAB1F4BDAD08D2E74);
 
     public ref Vector InspectorSpecularDirection
     {
@@ -80,7 +80,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_InspectorSpecularDirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularPowerOffset = new(0xAB1F4BDACE9F1627);
+    internal static readonly LazySchema _SpecularPowerOffset = new(0xAB1F4BDACE9F1627);
 
     public ref float SpecularPower
     {
@@ -89,7 +89,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_SpecularPowerOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularIndependenceOffset = new(0xAB1F4BDA1452B844);
+    internal static readonly LazySchema _SpecularIndependenceOffset = new(0xAB1F4BDA1452B844);
 
     public ref float SpecularIndependence
     {
@@ -98,7 +98,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_SpecularIndependenceOffset.Value);
         }
     }
-    private static readonly LazySchema _SpecularColorOffset = new(0xAB1F4BDAD611B5D7);
+    internal static readonly LazySchema _SpecularColorOffset = new(0xAB1F4BDAD611B5D7);
 
     public ref Color SpecularColor
     {
@@ -107,7 +107,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Color>(_SpecularColorOffset.Value);
         }
     }
-    private static readonly LazySchema _StartDisabledOffset = new(0xAB1F4BDA61ED0C4F);
+    internal static readonly LazySchema _StartDisabledOffset = new(0xAB1F4BDA61ED0C4F);
 
     public ref bool StartDisabled
     {
@@ -116,7 +116,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_StartDisabledOffset.Value);
         }
     }
-    private static readonly LazySchema _EnabledOffset = new(0xAB1F4BDA6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0xAB1F4BDA6154EB7E);
 
     public ref bool Enabled
     {
@@ -125,7 +125,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _LightColorOffset = new(0xAB1F4BDA8411EB1E);
+    internal static readonly LazySchema _LightColorOffset = new(0xAB1F4BDA8411EB1E);
 
     public ref Color LightColor
     {
@@ -134,7 +134,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Color>(_LightColorOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbientColor1Offset = new(0xAB1F4BDA97880181);
+    internal static readonly LazySchema _AmbientColor1Offset = new(0xAB1F4BDA97880181);
 
     public ref Color AmbientColor1
     {
@@ -143,7 +143,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Color>(_AmbientColor1Offset.Value);
         }
     }
-    private static readonly LazySchema _AmbientColor2Offset = new(0xAB1F4BDA9487FCC8);
+    internal static readonly LazySchema _AmbientColor2Offset = new(0xAB1F4BDA9487FCC8);
 
     public ref Color AmbientColor2
     {
@@ -152,7 +152,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Color>(_AmbientColor2Offset.Value);
         }
     }
-    private static readonly LazySchema _AmbientColor3Offset = new(0xAB1F4BDA9587FE5B);
+    internal static readonly LazySchema _AmbientColor3Offset = new(0xAB1F4BDA9587FE5B);
 
     public ref Color AmbientColor3
     {
@@ -161,7 +161,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Color>(_AmbientColor3Offset.Value);
         }
     }
-    private static readonly LazySchema _SunDistanceOffset = new(0xAB1F4BDADC3DA880);
+    internal static readonly LazySchema _SunDistanceOffset = new(0xAB1F4BDADC3DA880);
 
     public ref float SunDistance
     {
@@ -170,7 +170,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_SunDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _FOVOffset = new(0xAB1F4BDA4B90D74E);
+    internal static readonly LazySchema _FOVOffset = new(0xAB1F4BDA4B90D74E);
 
     public ref float FOV
     {
@@ -179,7 +179,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_FOVOffset.Value);
         }
     }
-    private static readonly LazySchema _NearZOffset = new(0xAB1F4BDACB91ABB1);
+    internal static readonly LazySchema _NearZOffset = new(0xAB1F4BDACB91ABB1);
 
     public ref float NearZ
     {
@@ -188,7 +188,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_NearZOffset.Value);
         }
     }
-    private static readonly LazySchema _FarZOffset = new(0xAB1F4BDA38F5E41A);
+    internal static readonly LazySchema _FarZOffset = new(0xAB1F4BDA38F5E41A);
 
     public ref float FarZ
     {
@@ -197,7 +197,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_FarZOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableShadowsOffset = new(0xAB1F4BDA533A45E7);
+    internal static readonly LazySchema _EnableShadowsOffset = new(0xAB1F4BDA533A45E7);
 
     public ref bool EnableShadows
     {
@@ -206,7 +206,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_EnableShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _OldEnableShadowsOffset = new(0xAB1F4BDA8494BBE6);
+    internal static readonly LazySchema _OldEnableShadowsOffset = new(0xAB1F4BDA8494BBE6);
 
     public ref bool OldEnableShadows
     {
@@ -215,7 +215,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_OldEnableShadowsOffset.Value);
         }
     }
-    private static readonly LazySchema _BackgroundClearNotRequiredOffset = new(0xAB1F4BDAB3C0A762);
+    internal static readonly LazySchema _BackgroundClearNotRequiredOffset = new(0xAB1F4BDAB3C0A762);
 
     public ref bool BackgroundClearNotRequired
     {
@@ -224,7 +224,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_BackgroundClearNotRequiredOffset.Value);
         }
     }
-    private static readonly LazySchema _CloudScaleOffset = new(0xAB1F4BDA6D8CC9C6);
+    internal static readonly LazySchema _CloudScaleOffset = new(0xAB1F4BDA6D8CC9C6);
 
     public ref float CloudScale
     {
@@ -233,7 +233,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_CloudScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _Cloud1SpeedOffset = new(0xAB1F4BDAB51337D2);
+    internal static readonly LazySchema _Cloud1SpeedOffset = new(0xAB1F4BDAB51337D2);
 
     public ref float Cloud1Speed
     {
@@ -242,7 +242,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_Cloud1SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _Cloud1DirectionOffset = new(0xAB1F4BDA784E5690);
+    internal static readonly LazySchema _Cloud1DirectionOffset = new(0xAB1F4BDA784E5690);
 
     public ref float Cloud1Direction
     {
@@ -251,7 +251,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_Cloud1DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _Cloud2SpeedOffset = new(0xAB1F4BDA13DD5A9D);
+    internal static readonly LazySchema _Cloud2SpeedOffset = new(0xAB1F4BDA13DD5A9D);
 
     public ref float Cloud2Speed
     {
@@ -260,7 +260,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_Cloud2SpeedOffset.Value);
         }
     }
-    private static readonly LazySchema _Cloud2DirectionOffset = new(0xAB1F4BDAF030DAFF);
+    internal static readonly LazySchema _Cloud2DirectionOffset = new(0xAB1F4BDAF030DAFF);
 
     public ref float Cloud2Direction
     {
@@ -269,7 +269,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_Cloud2DirectionOffset.Value);
         }
     }
-    private static readonly LazySchema _AmbientScale1Offset = new(0xAB1F4BDAAF345BC4);
+    internal static readonly LazySchema _AmbientScale1Offset = new(0xAB1F4BDAAF345BC4);
 
     public ref float AmbientScale1
     {
@@ -278,7 +278,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_AmbientScale1Offset.Value);
         }
     }
-    private static readonly LazySchema _AmbientScale2Offset = new(0xAB1F4BDAB234607D);
+    internal static readonly LazySchema _AmbientScale2Offset = new(0xAB1F4BDAB234607D);
 
     public ref float AmbientScale2
     {
@@ -287,7 +287,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_AmbientScale2Offset.Value);
         }
     }
-    private static readonly LazySchema _GroundScaleOffset = new(0xAB1F4BDA42263BA2);
+    internal static readonly LazySchema _GroundScaleOffset = new(0xAB1F4BDA42263BA2);
 
     public ref float GroundScale
     {
@@ -296,7 +296,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_GroundScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _LightScaleOffset = new(0xAB1F4BDAE5A1295D);
+    internal static readonly LazySchema _LightScaleOffset = new(0xAB1F4BDAE5A1295D);
 
     public ref float LightScale
     {
@@ -305,7 +305,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_LightScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _FoWDarknessOffset = new(0xAB1F4BDA60EC1FEE);
+    internal static readonly LazySchema _FoWDarknessOffset = new(0xAB1F4BDA60EC1FEE);
 
     public ref float FoWDarkness
     {
@@ -314,7 +314,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_FoWDarknessOffset.Value);
         }
     }
-    private static readonly LazySchema _EnableSeparateSkyboxFogOffset = new(0xAB1F4BDAD5C47863);
+    internal static readonly LazySchema _EnableSeparateSkyboxFogOffset = new(0xAB1F4BDAD5C47863);
 
     public ref bool EnableSeparateSkyboxFog
     {
@@ -323,7 +323,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<bool>(_EnableSeparateSkyboxFogOffset.Value);
         }
     }
-    private static readonly LazySchema _FowColorOffset = new(0xAB1F4BDAF555DD32);
+    internal static readonly LazySchema _FowColorOffset = new(0xAB1F4BDAF555DD32);
 
     public ref Vector FowColor
     {
@@ -332,7 +332,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_FowColorOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewOriginOffset = new(0xAB1F4BDAD9A3B8FA);
+    internal static readonly LazySchema _ViewOriginOffset = new(0xAB1F4BDAD9A3B8FA);
 
     public ref Vector ViewOrigin
     {
@@ -341,7 +341,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector>(_ViewOriginOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewAnglesOffset = new(0xAB1F4BDA433D4578);
+    internal static readonly LazySchema _ViewAnglesOffset = new(0xAB1F4BDA433D4578);
 
     public ref QAngle ViewAngles
     {
@@ -350,7 +350,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<QAngle>(_ViewAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _ViewFoVOffset = new(0xAB1F4BDA017C20F5);
+    internal static readonly LazySchema _ViewFoVOffset = new(0xAB1F4BDA017C20F5);
 
     public ref float ViewFoV
     {
@@ -359,19 +359,19 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<float>(_ViewFoVOffset.Value);
         }
     }
-    private static readonly LazySchema _WorldPointsOffset = new(0xAB1F4BDA938E7CF8);
+    internal static readonly LazySchema _WorldPointsOffset = new(0xAB1F4BDA938E7CF8);
     private SchemaFixedArray<Vector>? _WorldPointsInstance;
 
     public ISchemaFixedArray<Vector> WorldPoints
     {
         get
         {
-            var instance = _WorldPointsInstance ??= new SchemaFixedArray<Vector>(0, 0xAB1F4BDA938E7CF8, 8, 12, 4);
+            var instance = _WorldPointsInstance ??= new SchemaFixedArray<Vector>(0, 8, 12, 4);
             instance.DangerousSetHandle(_Handle + _WorldPointsOffset.Value);
             return instance;
         }
     }
-    private static readonly LazySchema _FogOffsetLayer0Offset = new(0xAB1F4BDAF10D329F);
+    internal static readonly LazySchema _FogOffsetLayer0Offset = new(0xAB1F4BDAF10D329F);
 
     public ref Vector2D FogOffsetLayer0
     {
@@ -380,7 +380,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector2D>(_FogOffsetLayer0Offset.Value);
         }
     }
-    private static readonly LazySchema _FogOffsetLayer1Offset = new(0xAB1F4BDAF00D310C);
+    internal static readonly LazySchema _FogOffsetLayer1Offset = new(0xAB1F4BDAF00D310C);
 
     public ref Vector2D FogOffsetLayer1
     {
@@ -389,7 +389,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<Vector2D>(_FogOffsetLayer1Offset.Value);
         }
     }
-    private static readonly LazySchema _EnvWindOffset = new(0xAB1F4BDA8DAE8F88);
+    internal static readonly LazySchema _EnvWindOffset = new(0xAB1F4BDA8DAE8F88);
 
     public ref CHandle<C_BaseEntity> EnvWind
     {
@@ -398,7 +398,7 @@ internal partial class CGlobalLightBaseImpl : SchemaClass, CGlobalLightBase
             return ref _Handle.AsRef<CHandle<C_BaseEntity>>(_EnvWindOffset.Value);
         }
     }
-    private static readonly LazySchema _EnvSkyOffset = new(0xAB1F4BDAFE269F3B);
+    internal static readonly LazySchema _EnvSkyOffset = new(0xAB1F4BDAFE269F3B);
 
     public ref CHandle<C_BaseEntity> EnvSky
     {

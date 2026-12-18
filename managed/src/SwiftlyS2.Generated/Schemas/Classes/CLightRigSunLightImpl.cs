@@ -17,7 +17,7 @@ internal partial class CLightRigSunLightImpl : CLightRigLightImpl, CLightRigSunL
 {
     public CLightRigSunLightImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ShadowCascadeDistance0Offset = new(0xBC604FDA9431AE78);
+    internal static readonly LazySchema _ShadowCascadeDistance0Offset = new(0xBC604FDA9431AE78);
 
     public ref float ShadowCascadeDistance0
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigSunLightImpl : CLightRigLightImpl, CLightRigSunL
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance0Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance1Offset = new(0xBC604FDA9531B00B);
+    internal static readonly LazySchema _ShadowCascadeDistance1Offset = new(0xBC604FDA9531B00B);
 
     public ref float ShadowCascadeDistance1
     {
@@ -35,7 +35,7 @@ internal partial class CLightRigSunLightImpl : CLightRigLightImpl, CLightRigSunL
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance1Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance2Offset = new(0xBC604FDA9631B19E);
+    internal static readonly LazySchema _ShadowCascadeDistance2Offset = new(0xBC604FDA9631B19E);
 
     public ref float ShadowCascadeDistance2
     {
@@ -44,7 +44,7 @@ internal partial class CLightRigSunLightImpl : CLightRigLightImpl, CLightRigSunL
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance2Offset.Value);
         }
     }
-    private static readonly LazySchema _ShadowCascadeDistance3Offset = new(0xBC604FDA9731B331);
+    internal static readonly LazySchema _ShadowCascadeDistance3Offset = new(0xBC604FDA9731B331);
 
     public ref float ShadowCascadeDistance3
     {
@@ -53,7 +53,7 @@ internal partial class CLightRigSunLightImpl : CLightRigLightImpl, CLightRigSunL
             return ref _Handle.AsRef<float>(_ShadowCascadeDistance3Offset.Value);
         }
     }
-    private static readonly LazySchema _CastShadowsOffset = new(0xBC604FDA36113167);
+    internal static readonly LazySchema _CastShadowsOffset = new(0xBC604FDA36113167);
 
     public ref bool CastShadows
     {

@@ -17,7 +17,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
 {
     public ToolsOptionsEditableData_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _TranslateToolAlignToSurfaceOffset = new(0x128DCC39FA3B35EC);
+    internal static readonly LazySchema _TranslateToolAlignToSurfaceOffset = new(0x128DCC39FA3B35EC);
 
     public ref bool TranslateToolAlignToSurface
     {
@@ -26,7 +26,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_TranslateToolAlignToSurfaceOffset.Value);
         }
     }
-    private static readonly LazySchema _RotateToolUseRelativeModeOffset = new(0x128DCC39B02B8638);
+    internal static readonly LazySchema _RotateToolUseRelativeModeOffset = new(0x128DCC39B02B8638);
 
     public ref bool RotateToolUseRelativeMode
     {
@@ -35,7 +35,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_RotateToolUseRelativeModeOffset.Value);
         }
     }
-    private static readonly LazySchema _PivotToolSnapToBBoxOffset = new(0x128DCC39175762F3);
+    internal static readonly LazySchema _PivotToolSnapToBBoxOffset = new(0x128DCC39175762F3);
 
     public ref bool PivotToolSnapToBBox
     {
@@ -44,7 +44,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_PivotToolSnapToBBoxOffset.Value);
         }
     }
-    private static readonly LazySchema _EdgeSelectionPreviewEdgeLengthOffset = new(0x128DCC39576F3407);
+    internal static readonly LazySchema _EdgeSelectionPreviewEdgeLengthOffset = new(0x128DCC39576F3407);
 
     public ref bool EdgeSelectionPreviewEdgeLength
     {
@@ -53,7 +53,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_EdgeSelectionPreviewEdgeLengthOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowSelectionBoundsOffset = new(0x128DCC394A561823);
+    internal static readonly LazySchema _ShowSelectionBoundsOffset = new(0x128DCC394A561823);
 
     public ref bool ShowSelectionBounds
     {
@@ -62,7 +62,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_ShowSelectionBoundsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowSelectionDimensionsOffset = new(0x128DCC393B0E052B);
+    internal static readonly LazySchema _ShowSelectionDimensionsOffset = new(0x128DCC393B0E052B);
 
     public ref bool ShowSelectionDimensions
     {
@@ -71,7 +71,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_ShowSelectionDimensionsOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowSelectedEdgeAnglesOffset = new(0x128DCC3973158B2C);
+    internal static readonly LazySchema _ShowSelectedEdgeAnglesOffset = new(0x128DCC3973158B2C);
 
     public ref bool ShowSelectedEdgeAngles
     {
@@ -80,7 +80,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_ShowSelectedEdgeAnglesOffset.Value);
         }
     }
-    private static readonly LazySchema _ShowTranslationDistanceOffset = new(0x128DCC39DBFBD380);
+    internal static readonly LazySchema _ShowTranslationDistanceOffset = new(0x128DCC39DBFBD380);
 
     public ref bool ShowTranslationDistance
     {
@@ -89,7 +89,7 @@ internal partial class ToolsOptionsEditableData_tImpl : SchemaClass, ToolsOption
             return ref _Handle.AsRef<bool>(_ShowTranslationDistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _ConvertMeshHardEdgesFromUVBoundariesOffset = new(0x128DCC39E35CACC3);
+    internal static readonly LazySchema _ConvertMeshHardEdgesFromUVBoundariesOffset = new(0x128DCC39E35CACC3);
 
     public ref bool ConvertMeshHardEdgesFromUVBoundaries
     {

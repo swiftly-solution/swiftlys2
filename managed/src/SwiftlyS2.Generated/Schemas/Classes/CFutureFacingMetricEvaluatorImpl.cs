@@ -17,7 +17,7 @@ internal partial class CFutureFacingMetricEvaluatorImpl : CMotionMetricEvaluator
 {
     public CFutureFacingMetricEvaluatorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DistanceOffset = new(0x6A3CD0D400DC4A68);
+    internal static readonly LazySchema _DistanceOffset = new(0x6A3CD0D400DC4A68);
 
     public ref float Distance
     {
@@ -26,7 +26,7 @@ internal partial class CFutureFacingMetricEvaluatorImpl : CMotionMetricEvaluator
             return ref _Handle.AsRef<float>(_DistanceOffset.Value);
         }
     }
-    private static readonly LazySchema _TimeOffset = new(0x6A3CD0D4C957229E);
+    internal static readonly LazySchema _TimeOffset = new(0x6A3CD0D4C957229E);
 
     public ref float Time
     {

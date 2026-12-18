@@ -17,7 +17,7 @@ internal partial class CNmGraphDocParameterizedClipSelectorNode__CDataImpl : CNm
 {
     public CNmGraphDocParameterizedClipSelectorNode__CDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionWeightsOffset = new(0xEAE658CA31D94DB5);
+    internal static readonly LazySchema _OptionWeightsOffset = new(0xEAE658CA31D94DB5);
 
     public ref CUtlVector<byte> OptionWeights
     {

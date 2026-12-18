@@ -17,7 +17,7 @@ internal partial class CSkillDamageImpl : SchemaClass, CSkillDamage
 {
     public CSkillDamageImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _DamageOffset = new(0x6A323D82DC60E53E);
+    internal static readonly LazySchema _DamageOffset = new(0x6A323D82DC60E53E);
     private CSkillFloatImpl? _DamageInstance;
 
     public CSkillFloat Damage
@@ -29,7 +29,7 @@ internal partial class CSkillDamageImpl : SchemaClass, CSkillDamage
             return instance;
         }
     }
-    private static readonly LazySchema _NPCDamageScalarVsNPCOffset = new(0x6A323D82FD135437);
+    internal static readonly LazySchema _NPCDamageScalarVsNPCOffset = new(0x6A323D82FD135437);
 
     public ref float NPCDamageScalarVsNPC
     {
@@ -38,7 +38,7 @@ internal partial class CSkillDamageImpl : SchemaClass, CSkillDamage
             return ref _Handle.AsRef<float>(_NPCDamageScalarVsNPCOffset.Value);
         }
     }
-    private static readonly LazySchema _PhysicsForceDamageOffset = new(0x6A323D8219E7630E);
+    internal static readonly LazySchema _PhysicsForceDamageOffset = new(0x6A323D8219E7630E);
 
     public ref float PhysicsForceDamage
     {

@@ -17,7 +17,7 @@ internal partial class AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl : Schema
 {
     public AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _PositionOffset = new(0x891DD4E6934F4E0A);
+    internal static readonly LazySchema _PositionOffset = new(0x891DD4E6934F4E0A);
 
     public ref Vector Position
     {
@@ -26,7 +26,7 @@ internal partial class AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl : Schema
             return ref _Handle.AsRef<Vector>(_PositionOffset.Value);
         }
     }
-    private static readonly LazySchema _Nav_typeOffset = new(0x891DD4E6DE1A548F);
+    internal static readonly LazySchema _Nav_typeOffset = new(0x891DD4E6DE1A548F);
 
     public ref uint Nav_type
     {
@@ -35,7 +35,7 @@ internal partial class AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl : Schema
             return ref _Handle.AsRef<uint>(_Nav_typeOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x891DD4E69C677A2C);
+    internal static readonly LazySchema _FlagsOffset = new(0x891DD4E69C677A2C);
 
     public ref uint Flags
     {
@@ -44,7 +44,7 @@ internal partial class AI_Navigator_DebugSnapshotData_t__Waypoint_tImpl : Schema
             return ref _Handle.AsRef<uint>(_FlagsOffset.Value);
         }
     }
-    private static readonly LazySchema _Is_pathcornerOffset = new(0x891DD4E661B3A520);
+    internal static readonly LazySchema _Is_pathcornerOffset = new(0x891DD4E661B3A520);
 
     public ref bool Is_pathcorner
     {

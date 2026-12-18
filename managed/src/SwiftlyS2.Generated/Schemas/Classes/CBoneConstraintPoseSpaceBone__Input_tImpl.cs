@@ -17,7 +17,7 @@ internal partial class CBoneConstraintPoseSpaceBone__Input_tImpl : SchemaClass, 
 {
     public CBoneConstraintPoseSpaceBone__Input_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _InputValueOffset = new(0x4F2ED4014039DA98);
+    internal static readonly LazySchema _InputValueOffset = new(0x4F2ED4014039DA98);
 
     public ref Vector InputValue
     {
@@ -26,7 +26,7 @@ internal partial class CBoneConstraintPoseSpaceBone__Input_tImpl : SchemaClass, 
             return ref _Handle.AsRef<Vector>(_InputValueOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputTransformListOffset = new(0x4F2ED401DAEA7058);
+    internal static readonly LazySchema _OutputTransformListOffset = new(0x4F2ED401DAEA7058);
 
     public ref CUtlVector<CTransform> OutputTransformList
     {

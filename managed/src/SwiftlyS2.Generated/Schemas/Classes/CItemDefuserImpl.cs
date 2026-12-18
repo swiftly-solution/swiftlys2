@@ -17,7 +17,7 @@ internal partial class CItemDefuserImpl : CItemImpl, CItemDefuser
 {
     public CItemDefuserImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EntitySpottedStateOffset = new(0xC9362933032B547C);
+    internal static readonly LazySchema _EntitySpottedStateOffset = new(0xC9362933032B547C);
     private EntitySpottedState_tImpl? _EntitySpottedStateInstance;
 
     public EntitySpottedState_t EntitySpottedState
@@ -29,7 +29,7 @@ internal partial class CItemDefuserImpl : CItemImpl, CItemDefuser
             return instance;
         }
     }
-    private static readonly LazySchema _SpotRulesOffset = new(0xC9362933776CCE44);
+    internal static readonly LazySchema _SpotRulesOffset = new(0xC9362933776CCE44);
 
     public ref int SpotRules
     {

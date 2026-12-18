@@ -17,7 +17,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
 {
     public AimCameraOpFixedSettings_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ChainIndexOffset = new(0xA3971F52A34589B6);
+    internal static readonly LazySchema _ChainIndexOffset = new(0xA3971F52A34589B6);
 
     public ref int ChainIndex
     {
@@ -26,7 +26,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_ChainIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _CameraJointIndexOffset = new(0xA3971F52346981DA);
+    internal static readonly LazySchema _CameraJointIndexOffset = new(0xA3971F52346981DA);
 
     public ref int CameraJointIndex
     {
@@ -35,7 +35,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_CameraJointIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PelvisJointIndexOffset = new(0xA3971F52800F5FB4);
+    internal static readonly LazySchema _PelvisJointIndexOffset = new(0xA3971F52800F5FB4);
 
     public ref int PelvisJointIndex
     {
@@ -44,7 +44,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_PelvisJointIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ClavicleLeftJointIndexOffset = new(0xA3971F5207F7ABDB);
+    internal static readonly LazySchema _ClavicleLeftJointIndexOffset = new(0xA3971F5207F7ABDB);
 
     public ref int ClavicleLeftJointIndex
     {
@@ -53,7 +53,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_ClavicleLeftJointIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _ClavicleRightJointIndexOffset = new(0xA3971F522F2C40A4);
+    internal static readonly LazySchema _ClavicleRightJointIndexOffset = new(0xA3971F522F2C40A4);
 
     public ref int ClavicleRightJointIndex
     {
@@ -62,7 +62,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_ClavicleRightJointIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _DepenetrationJointIndexOffset = new(0xA3971F526307286F);
+    internal static readonly LazySchema _DepenetrationJointIndexOffset = new(0xA3971F526307286F);
 
     public ref int DepenetrationJointIndex
     {
@@ -71,7 +71,7 @@ internal partial class AimCameraOpFixedSettings_tImpl : SchemaClass, AimCameraOp
             return ref _Handle.AsRef<int>(_DepenetrationJointIndexOffset.Value);
         }
     }
-    private static readonly LazySchema _PropJointsOffset = new(0xA3971F5224880565);
+    internal static readonly LazySchema _PropJointsOffset = new(0xA3971F5224880565);
 
     public ref CUtlVector<int> PropJoints
     {

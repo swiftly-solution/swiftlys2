@@ -17,7 +17,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
 {
     public C_OP_PercentageBetweenTransformLerpCPsImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _FieldOutputOffset = new(0x96404634E5729606);
+    internal static readonly LazySchema _FieldOutputOffset = new(0x96404634E5729606);
     private ParticleAttributeIndex_tImpl? _FieldOutputInstance;
 
     public ParticleAttributeIndex_t FieldOutput
@@ -29,7 +29,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _InputMinOffset = new(0x96404634E88A0D0F);
+    internal static readonly LazySchema _InputMinOffset = new(0x96404634E88A0D0F);
 
     public ref float InputMin
     {
@@ -38,7 +38,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<float>(_InputMinOffset.Value);
         }
     }
-    private static readonly LazySchema _InputMaxOffset = new(0x96404634D6766901);
+    internal static readonly LazySchema _InputMaxOffset = new(0x96404634D6766901);
 
     public ref float InputMax
     {
@@ -47,7 +47,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<float>(_InputMaxOffset.Value);
         }
     }
-    private static readonly LazySchema _TransformStartOffset = new(0x96404634D94FA7F9);
+    internal static readonly LazySchema _TransformStartOffset = new(0x96404634D94FA7F9);
     private CParticleTransformInputImpl? _TransformStartInstance;
 
     public CParticleTransformInput TransformStart
@@ -59,7 +59,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _TransformEndOffset = new(0x964046340C3277C8);
+    internal static readonly LazySchema _TransformEndOffset = new(0x964046340C3277C8);
     private CParticleTransformInputImpl? _TransformEndInstance;
 
     public CParticleTransformInput TransformEnd
@@ -71,7 +71,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return instance;
         }
     }
-    private static readonly LazySchema _OutputStartCPOffset = new(0x96404634E2225D8F);
+    internal static readonly LazySchema _OutputStartCPOffset = new(0x96404634E2225D8F);
 
     public ref int OutputStartCP
     {
@@ -80,7 +80,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<int>(_OutputStartCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputStartFieldOffset = new(0x96404634BEFE1578);
+    internal static readonly LazySchema _OutputStartFieldOffset = new(0x96404634BEFE1578);
 
     public ref int OutputStartField
     {
@@ -89,7 +89,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<int>(_OutputStartFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputEndCPOffset = new(0x96404634A30AF91E);
+    internal static readonly LazySchema _OutputEndCPOffset = new(0x96404634A30AF91E);
 
     public ref int OutputEndCP
     {
@@ -98,7 +98,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<int>(_OutputEndCPOffset.Value);
         }
     }
-    private static readonly LazySchema _OutputEndFieldOffset = new(0x964046344B3EC3AF);
+    internal static readonly LazySchema _OutputEndFieldOffset = new(0x964046344B3EC3AF);
 
     public ref int OutputEndField
     {
@@ -107,7 +107,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<int>(_OutputEndFieldOffset.Value);
         }
     }
-    private static readonly LazySchema _SetMethodOffset = new(0x96404634FB53C31E);
+    internal static readonly LazySchema _SetMethodOffset = new(0x96404634FB53C31E);
 
     public ref ParticleSetMethod_t SetMethod
     {
@@ -116,7 +116,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<ParticleSetMethod_t>(_SetMethodOffset.Value);
         }
     }
-    private static readonly LazySchema _ActiveRangeOffset = new(0x964046343FA53B84);
+    internal static readonly LazySchema _ActiveRangeOffset = new(0x964046343FA53B84);
 
     public ref bool ActiveRange
     {
@@ -125,7 +125,7 @@ internal partial class C_OP_PercentageBetweenTransformLerpCPsImpl : CParticleFun
             return ref _Handle.AsRef<bool>(_ActiveRangeOffset.Value);
         }
     }
-    private static readonly LazySchema _RadialCheckOffset = new(0x96404634496187DE);
+    internal static readonly LazySchema _RadialCheckOffset = new(0x96404634496187DE);
 
     public ref bool RadialCheck
     {

@@ -17,7 +17,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
 {
     public CAnimBoneImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x891F6AB94D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x891F6AB94D8F5786);
 
     public ref CBufferString Name
     {
@@ -26,7 +26,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<CBufferString>(_NameOffset.Value);
         }
     }
-    private static readonly LazySchema _ParentOffset = new(0x891F6AB92FF7A69D);
+    internal static readonly LazySchema _ParentOffset = new(0x891F6AB92FF7A69D);
 
     public ref int Parent
     {
@@ -35,7 +35,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<int>(_ParentOffset.Value);
         }
     }
-    private static readonly LazySchema _PosOffset = new(0x891F6AB944CEBEA9);
+    internal static readonly LazySchema _PosOffset = new(0x891F6AB944CEBEA9);
 
     public ref Vector Pos
     {
@@ -44,7 +44,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<Vector>(_PosOffset.Value);
         }
     }
-    private static readonly LazySchema _QuatOffset = new(0x891F6AB9157658BE);
+    internal static readonly LazySchema _QuatOffset = new(0x891F6AB9157658BE);
 
     public ref QuaternionStorage Quat
     {
@@ -53,7 +53,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<QuaternionStorage>(_QuatOffset.Value);
         }
     }
-    private static readonly LazySchema _ScaleOffset = new(0x891F6AB9C2A44391);
+    internal static readonly LazySchema _ScaleOffset = new(0x891F6AB9C2A44391);
 
     public ref float Scale
     {
@@ -62,7 +62,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<float>(_ScaleOffset.Value);
         }
     }
-    private static readonly LazySchema _AlignmentOffset = new(0x891F6AB9CA0E45D1);
+    internal static readonly LazySchema _AlignmentOffset = new(0x891F6AB9CA0E45D1);
 
     public ref QuaternionStorage Alignment
     {
@@ -71,7 +71,7 @@ internal partial class CAnimBoneImpl : SchemaClass, CAnimBone
             return ref _Handle.AsRef<QuaternionStorage>(_AlignmentOffset.Value);
         }
     }
-    private static readonly LazySchema _FlagsOffset = new(0x891F6AB9DC74A14C);
+    internal static readonly LazySchema _FlagsOffset = new(0x891F6AB9DC74A14C);
 
     public ref int Flags
     {

@@ -17,7 +17,7 @@ internal partial class CVMixAdditionalOutputImpl : SchemaClass, CVMixAdditionalO
 {
     public CVMixAdditionalOutputImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0x8B652BFA4D8F5786);
+    internal static readonly LazySchema _NameOffset = new(0x8B652BFA4D8F5786);
 
     public string Name
     {

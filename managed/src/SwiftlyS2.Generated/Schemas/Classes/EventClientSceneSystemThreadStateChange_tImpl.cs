@@ -17,7 +17,7 @@ internal partial class EventClientSceneSystemThreadStateChange_tImpl : SchemaCla
 {
     public EventClientSceneSystemThreadStateChange_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ThreadsActiveOffset = new(0x28053E1174AC2EF0);
+    internal static readonly LazySchema _ThreadsActiveOffset = new(0x28053E1174AC2EF0);
 
     public ref bool ThreadsActive
     {

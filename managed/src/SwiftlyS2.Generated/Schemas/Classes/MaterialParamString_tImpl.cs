@@ -17,7 +17,7 @@ internal partial class MaterialParamString_tImpl : MaterialParam_tImpl, Material
 {
     public MaterialParamString_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _ValueOffset = new(0xDB5EB0676B99AEEA);
+    internal static readonly LazySchema _ValueOffset = new(0xDB5EB0676B99AEEA);
 
     public string Value
     {

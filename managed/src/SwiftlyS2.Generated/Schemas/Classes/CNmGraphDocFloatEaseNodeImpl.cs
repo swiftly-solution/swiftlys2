@@ -17,7 +17,7 @@ internal partial class CNmGraphDocFloatEaseNodeImpl : CNmGraphDocFlowNodeImpl, C
 {
     public CNmGraphDocFloatEaseNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EasingOffset = new(0x7788E6311B219C8);
+    internal static readonly LazySchema _EasingOffset = new(0x7788E6311B219C8);
 
     public ref NmEasingOperation_t Easing
     {
@@ -26,7 +26,7 @@ internal partial class CNmGraphDocFloatEaseNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<NmEasingOperation_t>(_EasingOffset.Value);
         }
     }
-    private static readonly LazySchema _EaseTimeOffset = new(0x7788E63D0A54FCC);
+    internal static readonly LazySchema _EaseTimeOffset = new(0x7788E63D0A54FCC);
 
     public ref float EaseTime
     {
@@ -35,7 +35,7 @@ internal partial class CNmGraphDocFloatEaseNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<float>(_EaseTimeOffset.Value);
         }
     }
-    private static readonly LazySchema _UseStartValueOffset = new(0x7788E6306DE6089);
+    internal static readonly LazySchema _UseStartValueOffset = new(0x7788E6306DE6089);
 
     public ref bool UseStartValue
     {
@@ -44,7 +44,7 @@ internal partial class CNmGraphDocFloatEaseNodeImpl : CNmGraphDocFlowNodeImpl, C
             return ref _Handle.AsRef<bool>(_UseStartValueOffset.Value);
         }
     }
-    private static readonly LazySchema _StartValueOffset = new(0x7788E6351C82C2A);
+    internal static readonly LazySchema _StartValueOffset = new(0x7788E6351C82C2A);
 
     public ref float StartValue
     {

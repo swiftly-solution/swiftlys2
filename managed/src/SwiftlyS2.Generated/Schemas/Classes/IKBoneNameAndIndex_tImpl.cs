@@ -17,7 +17,7 @@ internal partial class IKBoneNameAndIndex_tImpl : SchemaClass, IKBoneNameAndInde
 {
     public IKBoneNameAndIndex_tImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _NameOffset = new(0xEDEB678CAE8A266);
+    internal static readonly LazySchema _NameOffset = new(0xEDEB678CAE8A266);
 
     public string Name
     {

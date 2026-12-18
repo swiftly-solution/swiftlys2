@@ -17,7 +17,7 @@ internal partial class CAnimStateMachineUpdaterImpl : SchemaClass, CAnimStateMac
 {
     public CAnimStateMachineUpdaterImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _StatesOffset = new(0xD25DFB766F284CFF);
+    internal static readonly LazySchema _StatesOffset = new(0xD25DFB766F284CFF);
 
     public ref CUtlVector<CStateUpdateData> States
     {
@@ -26,7 +26,7 @@ internal partial class CAnimStateMachineUpdaterImpl : SchemaClass, CAnimStateMac
             return ref _Handle.AsRef<CUtlVector<CStateUpdateData>>(_StatesOffset.Value);
         }
     }
-    private static readonly LazySchema _TransitionsOffset = new(0xD25DFB76AD108163);
+    internal static readonly LazySchema _TransitionsOffset = new(0xD25DFB76AD108163);
 
     public ref CUtlVector<CTransitionUpdateData> Transitions
     {
@@ -35,7 +35,7 @@ internal partial class CAnimStateMachineUpdaterImpl : SchemaClass, CAnimStateMac
             return ref _Handle.AsRef<CUtlVector<CTransitionUpdateData>>(_TransitionsOffset.Value);
         }
     }
-    private static readonly LazySchema _StartStateIndexOffset = new(0xD25DFB762881C68C);
+    internal static readonly LazySchema _StartStateIndexOffset = new(0xD25DFB762881C68C);
 
     public ref int StartStateIndex
     {

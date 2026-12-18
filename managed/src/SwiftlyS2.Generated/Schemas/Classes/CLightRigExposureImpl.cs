@@ -17,7 +17,7 @@ internal partial class CLightRigExposureImpl : SchemaClass, CLightRigExposure
 {
     public CLightRigExposureImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _EnabledOffset = new(0x29AB049D6154EB7E);
+    internal static readonly LazySchema _EnabledOffset = new(0x29AB049D6154EB7E);
 
     public ref bool Enabled
     {
@@ -26,7 +26,7 @@ internal partial class CLightRigExposureImpl : SchemaClass, CLightRigExposure
             return ref _Handle.AsRef<bool>(_EnabledOffset.Value);
         }
     }
-    private static readonly LazySchema _MinEVOffset = new(0x29AB049D0CE6B436);
+    internal static readonly LazySchema _MinEVOffset = new(0x29AB049D0CE6B436);
 
     public ref float MinEV
     {
@@ -35,7 +35,7 @@ internal partial class CLightRigExposureImpl : SchemaClass, CLightRigExposure
             return ref _Handle.AsRef<float>(_MinEVOffset.Value);
         }
     }
-    private static readonly LazySchema _MaxEVOffset = new(0x29AB049DB351E690);
+    internal static readonly LazySchema _MaxEVOffset = new(0x29AB049DB351E690);
 
     public ref float MaxEV
     {

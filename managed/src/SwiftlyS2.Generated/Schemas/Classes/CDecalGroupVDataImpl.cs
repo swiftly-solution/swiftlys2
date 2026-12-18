@@ -17,7 +17,7 @@ internal partial class CDecalGroupVDataImpl : SchemaClass, CDecalGroupVData
 {
     public CDecalGroupVDataImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _OptionsOffset = new(0x56FC0D98C5C14E85);
+    internal static readonly LazySchema _OptionsOffset = new(0x56FC0D98C5C14E85);
 
     public ref CUtlVector<DecalGroupOption_t> Options
     {
@@ -26,7 +26,7 @@ internal partial class CDecalGroupVDataImpl : SchemaClass, CDecalGroupVData
             return ref _Handle.AsRef<CUtlVector<DecalGroupOption_t>>(_OptionsOffset.Value);
         }
     }
-    private static readonly LazySchema _TotalProbabilityOffset = new(0x56FC0D98154D3742);
+    internal static readonly LazySchema _TotalProbabilityOffset = new(0x56FC0D98154D3742);
 
     public ref float TotalProbability
     {

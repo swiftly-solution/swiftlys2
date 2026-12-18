@@ -17,7 +17,7 @@ internal partial class CNetworkOriginQuantizedVectorImpl : SchemaClass, CNetwork
 {
     public CNetworkOriginQuantizedVectorImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _XOffset = new(0xB34626888FEB7867);
+    internal static readonly LazySchema _XOffset = new(0xB34626888FEB7867);
 
     public ref CNetworkedQuantizedFloat X
     {
@@ -26,7 +26,7 @@ internal partial class CNetworkOriginQuantizedVectorImpl : SchemaClass, CNetwork
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_XOffset.Value);
         }
     }
-    private static readonly LazySchema _YOffset = new(0xB34626888EEB76D4);
+    internal static readonly LazySchema _YOffset = new(0xB34626888EEB76D4);
 
     public ref CNetworkedQuantizedFloat Y
     {
@@ -35,7 +35,7 @@ internal partial class CNetworkOriginQuantizedVectorImpl : SchemaClass, CNetwork
             return ref _Handle.AsRef<CNetworkedQuantizedFloat>(_YOffset.Value);
         }
     }
-    private static readonly LazySchema _ZOffset = new(0xB346268891EB7B8D);
+    internal static readonly LazySchema _ZOffset = new(0xB346268891EB7B8D);
 
     public ref CNetworkedQuantizedFloat Z
     {

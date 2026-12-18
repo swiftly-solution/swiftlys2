@@ -17,7 +17,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
 {
     public CBinaryUpdateNodeImpl(nint handle) : base(handle) { }
 
-    private static readonly LazySchema _Child1Offset = new(0xA1CFA91E9E0C6B0A);
+    internal static readonly LazySchema _Child1Offset = new(0xA1CFA91E9E0C6B0A);
     private CAnimUpdateNodeRefImpl? _Child1Instance;
 
     public CAnimUpdateNodeRef Child1
@@ -29,7 +29,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
             return instance;
         }
     }
-    private static readonly LazySchema _Child2Offset = new(0xA1CFA91E9D0C6977);
+    internal static readonly LazySchema _Child2Offset = new(0xA1CFA91E9D0C6977);
     private CAnimUpdateNodeRefImpl? _Child2Instance;
 
     public CAnimUpdateNodeRef Child2
@@ -41,7 +41,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
             return instance;
         }
     }
-    private static readonly LazySchema _TimingBehaviorOffset = new(0xA1CFA91EF9A9BA01);
+    internal static readonly LazySchema _TimingBehaviorOffset = new(0xA1CFA91EF9A9BA01);
 
     public ref BinaryNodeTiming TimingBehavior
     {
@@ -50,7 +50,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
             return ref _Handle.AsRef<BinaryNodeTiming>(_TimingBehaviorOffset.Value);
         }
     }
-    private static readonly LazySchema _TimingBlendOffset = new(0xA1CFA91E884E1874);
+    internal static readonly LazySchema _TimingBlendOffset = new(0xA1CFA91E884E1874);
 
     public ref float TimingBlend
     {
@@ -59,7 +59,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
             return ref _Handle.AsRef<float>(_TimingBlendOffset.Value);
         }
     }
-    private static readonly LazySchema _ResetChild1Offset = new(0xA1CFA91EC7FAEC85);
+    internal static readonly LazySchema _ResetChild1Offset = new(0xA1CFA91EC7FAEC85);
 
     public ref bool ResetChild1
     {
@@ -68,7 +68,7 @@ internal partial class CBinaryUpdateNodeImpl : CAnimUpdateNodeBaseImpl, CBinaryU
             return ref _Handle.AsRef<bool>(_ResetChild1Offset.Value);
         }
     }
-    private static readonly LazySchema _ResetChild2Offset = new(0xA1CFA91EC4FAE7CC);
+    internal static readonly LazySchema _ResetChild2Offset = new(0xA1CFA91EC4FAE7CC);
 
     public ref bool ResetChild2
     {
