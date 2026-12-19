@@ -159,7 +159,7 @@ internal class ConVarService : IConVarService
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void ScheduleReplicate( string name, string value, ulong playerMask )
     {
-        _ = SchedulerManager.QueueOrNow(() => NativeConvars.ReplicateConvar(name, value, playerMask));
+        _ = SchedulerManager.QueueOrNow((name, value, playerMask), static s => NativeConvars.ReplicateConvar(s.name, s.value, s.playerMask));
     }
 
     public void ReplicateToClient( int clientId, string name, string value )
@@ -209,7 +209,7 @@ internal class ConVarService : IConVarService
 
         if (shouldQuery)
         {
-            _ = SchedulerManager.QueueOrNow(() => NativeConvars.QueryClientConvar(clientId, name));
+            _ = SchedulerManager.QueueOrNow((clientId, name), static s => NativeConvars.QueryClientConvar(s.clientId, s.name));
         }
     }
 

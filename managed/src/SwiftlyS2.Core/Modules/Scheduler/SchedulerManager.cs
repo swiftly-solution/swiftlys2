@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using Spectre.Console;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared.Scheduler;
@@ -415,6 +416,23 @@ internal static class SchedulerManager
         return tcs.Task;
     }
 
+    public static Task QueueOrNow<TState>( TState state, Action<TState> action, bool onWorldUpdate = false )
+    {
+        if (NativeBinding.IsMainThread)
+        {
+            action(state);
+            return Task.CompletedTask;
+        }
+
+        return QueueOrNowOffThread(state, action, onWorldUpdate);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static Task QueueOrNowOffThread<TState>( TState state, Action<TState> action, bool onWorldUpdate )
+    {
+        return onWorldUpdate ? NextWorldUpdateAsync(() => action(state)) : NextTickAsync(() => action(state));
+    }
+
     public static Task QueueOrNow( Action action, bool onWorldUpdate = false )
     {
         if (NativeBinding.IsMainThread)
@@ -424,6 +442,22 @@ internal static class SchedulerManager
         }
 
         return onWorldUpdate ? NextWorldUpdateAsync(action) : NextTickAsync(action);
+    }
+
+    public static Task<TResult> QueueOrNow<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate = false )
+    {
+        if (NativeBinding.IsMainThread)
+        {
+            return Task.FromResult(task(state));
+        }
+
+        return QueueOrNowOffThread(state, task, onWorldUpdate);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static Task<TResult> QueueOrNowOffThread<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate )
+    {
+        return onWorldUpdate ? NextWorldUpdateAsync(() => task(state)) : NextTickAsync(() => task(state));
     }
 
     public static Task<T> QueueOrNow<T>( Func<T> task, bool onWorldUpdate = false )

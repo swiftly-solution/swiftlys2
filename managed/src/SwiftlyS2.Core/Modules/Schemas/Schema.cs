@@ -112,7 +112,7 @@ internal static class Schema
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void ScheduleUpdate( nint handle, ulong hash )
     {
-        _ = SchedulerManager.QueueOrNow(() => NativeSchema.SetStateChanged(handle, hash), true);
+        _ = SchedulerManager.QueueOrNow((handle, hash), static s => NativeSchema.SetStateChanged(s.handle, s.hash), true);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

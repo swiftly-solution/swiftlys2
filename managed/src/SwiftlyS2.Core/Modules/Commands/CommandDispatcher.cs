@@ -8,9 +8,7 @@ namespace SwiftlyS2.Core.Commands;
 internal static unsafe class CommandDispatcher
 {
     private static readonly ConcurrentDictionary<string, List<CommandCallback>> commands = new();
-
     private static readonly Dictionary<string, ulong> nativeCommandIds = [];
-
     private static readonly ConcurrentDictionary<string, (string Alias, string CommandKey, bool RegisterRaw)> aliasToCommand = new();
 
     private static ClientCommandListenerCallback[] clientCommandListeners = [];
@@ -31,15 +29,17 @@ internal static unsafe class CommandDispatcher
                     clientCommandListeners = [.. clientCommandListeners, listener];
                     if (clientCommandListeners.Length == 1)
                     {
-                        NativeCommands.SetClientCommandHandler((nint)(delegate* unmanaged<int, nint, int>)&EventPublisher.OnClientCommandDispatch);
+                        NativeCommands.SetClientCommandHandler((nint)(delegate* unmanaged< int, nint, int >)&EventPublisher.OnClientCommandDispatch);
                     }
                     break;
                 case ClientChatListenerCallback listener:
                     clientChatListeners = [.. clientChatListeners, listener];
                     if (clientChatListeners.Length == 1)
                     {
-                        NativeCommands.SetClientChatHandler((nint)(delegate* unmanaged<int, nint, byte, int>)&EventPublisher.OnClientChatDispatch);
+                        NativeCommands.SetClientChatHandler((nint)(delegate* unmanaged< int, nint, byte, int >)&EventPublisher.OnClientChatDispatch);
                     }
+                    break;
+                default:
                     break;
             }
         }
@@ -135,6 +135,10 @@ internal static unsafe class CommandDispatcher
                     return (int)HookResult.Handled;
                 case HookResult.CancelOriginal:
                     cancelOriginal = true;
+                    break;
+                case HookResult.Continue:
+                    break;
+                default:
                     break;
             }
         }

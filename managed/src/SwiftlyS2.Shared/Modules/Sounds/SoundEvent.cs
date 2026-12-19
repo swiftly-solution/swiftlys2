@@ -246,7 +246,7 @@ public class SoundEvent : IDisposable
 
     public Task<uint> EmitAsync()
     {
-        return SchedulerManager.QueueOrNow(Emit);
+        return SchedulerManager.QueueOrNow(this, static s => s.Emit());
     }
 
     public void Dispose()

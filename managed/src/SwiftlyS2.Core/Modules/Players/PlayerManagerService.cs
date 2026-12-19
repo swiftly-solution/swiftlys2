@@ -180,7 +180,7 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public Task SendMessageAsync( MessageType kind, string message )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, message));
+        return SchedulerManager.QueueOrNow((self: this, kind, message), static s => s.self.SendMessage(s.kind, s.message));
     }
 
     public void ShouldBlockTransmitEntity( int entityid, bool shouldBlockTransmit )
@@ -333,7 +333,7 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public Task SendMessageAsync( MessageType kind, string message, int htmlDuration = 5000 )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, message, htmlDuration));
+        return SchedulerManager.QueueOrNow((self: this, kind, message, htmlDuration), static s => s.self.SendMessage(s.kind, s.message, s.htmlDuration));
     }
 
     public void SendNotify( string message )
@@ -430,12 +430,12 @@ internal class PlayerManagerService : IPlayerManagerService
 
     public Task SendMessageAsync( MessageType kind, Func<IPlayer, ILocalizer, string> messageCallback )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, messageCallback));
+        return SchedulerManager.QueueOrNow((self: this, kind, messageCallback), static s => s.self.SendMessage(s.kind, s.messageCallback));
     }
 
     public Task SendMessageAsync( MessageType kind, Func<IPlayer, ILocalizer, string> messageCallback, int htmlDuration = 5000 )
     {
-        return SchedulerManager.QueueOrNow(() => SendMessage(kind, messageCallback, htmlDuration));
+        return SchedulerManager.QueueOrNow((self: this, kind, messageCallback, htmlDuration), static s => s.self.SendMessage(s.kind, s.messageCallback, s.htmlDuration));
     }
 
     public IPlayer? GetPlayerFromSteamId( ulong steamId, bool allowUnauthorized = true )

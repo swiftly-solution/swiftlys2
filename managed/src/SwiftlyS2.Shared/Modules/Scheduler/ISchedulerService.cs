@@ -121,6 +121,29 @@ public interface ISchedulerService
   public Task<T> QueueOrNow<T>( Func<T> task, bool onWorldUpdate = false );
 
   /// <summary>
+  /// Executes the task immediately if called from the main thread, otherwise queues it for the next tick (or next world update).
+  /// Pass the state instead of capturing it: with a <c>static</c> lambda, no closure is allocated per call.
+  /// </summary>
+  /// <typeparam name="TState">The state type.</typeparam>
+  /// <param name="state">The state passed to the task.</param>
+  /// <param name="task">The task to execute with the state.</param>
+  /// <param name="onWorldUpdate">When queued, run on the next world update instead of the next tick.</param>
+  /// <returns>A task that is already completed when ran immediately, otherwise completes after the queued execution.</returns>
+  public Task QueueOrNow<TState>( TState state, Action<TState> task, bool onWorldUpdate = false );
+
+  /// <summary>
+  /// Executes the task immediately if called from the main thread, otherwise queues it for the next tick (or next world update).
+  /// Pass the state instead of capturing it: with a <c>static</c> lambda, no closure is allocated per call.
+  /// </summary>
+  /// <typeparam name="TState">The state type.</typeparam>
+  /// <typeparam name="TResult">The result type.</typeparam>
+  /// <param name="state">The state passed to the task.</param>
+  /// <param name="task">The task to execute with the state.</param>
+  /// <param name="onWorldUpdate">When queued, run on the next world update instead of the next tick.</param>
+  /// <returns>A task holding the result, already completed when ran immediately.</returns>
+  public Task<TResult> QueueOrNow<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate = false );
+
+  /// <summary>
   /// Never use this! you should never calls async callback in QueueOrNow,
   /// because async callback have chance to run in async context, which breaks the the synchronization safety this function gives.
   /// </summary>

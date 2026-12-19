@@ -91,7 +91,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
 
     public Task TakeDamageAsync( CTakeDamageInfo dmgInfo )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(dmgInfo));
+        return SchedulerManager.QueueOrNow((self: this, dmgInfo), static s => s.self.TakeDamage(s.dmgInfo));
     }
 
     public void TakeDamage( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
@@ -106,7 +106,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
 
     public Task TakeDamageAsync( float damage, DamageTypes_t damageType, CBaseEntity? inflictor = null, CBaseEntity? attacker = null, CBaseEntity? ability = null )
     {
-        return SchedulerManager.QueueOrNow(() => TakeDamage(damage, damageType, inflictor, attacker, ability));
+        return SchedulerManager.QueueOrNow((self: this, damage, damageType, inflictor, attacker, ability), static s => s.self.TakeDamage(s.damage, s.damageType, s.inflictor, s.attacker, s.ability));
     }
 
     public void CollisionRulesChanged()

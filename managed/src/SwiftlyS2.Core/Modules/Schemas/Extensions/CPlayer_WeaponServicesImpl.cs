@@ -197,82 +197,82 @@ internal partial class CPlayer_WeaponServicesImpl
 
     public Task DropWeaponAsync( CBasePlayerWeapon weapon )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeapon(weapon));
+        return SchedulerManager.QueueOrNow((self: this, weapon), static s => s.self.DropWeapon(s.weapon));
     }
 
     public Task DropWeaponAsync( CBasePlayerWeapon weapon, Vector momentum )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeapon(weapon, momentum));
+        return SchedulerManager.QueueOrNow((self: this, weapon, momentum), static s => s.self.DropWeapon(s.weapon, s.momentum));
     }
 
     public Task RemoveWeaponAsync( CBasePlayerWeapon weapon )
     {
-        return SchedulerManager.QueueOrNow(() => RemoveWeapon(weapon));
+        return SchedulerManager.QueueOrNow((self: this, weapon), static s => s.self.RemoveWeapon(s.weapon));
     }
 
     public Task SelectWeaponAsync( CBasePlayerWeapon weapon )
     {
-        return SchedulerManager.QueueOrNow(() => SelectWeapon(weapon));
+        return SchedulerManager.QueueOrNow((self: this, weapon), static s => s.self.SelectWeapon(s.weapon));
     }
 
     public Task DropWeaponBySlotAsync( gear_slot_t slot )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponBySlot(slot));
+        return SchedulerManager.QueueOrNow((self: this, slot), static s => s.self.DropWeaponBySlot(s.slot));
     }
 
     public Task DropWeaponBySlotAsync( gear_slot_t slot, Vector momentum )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponBySlot(slot, momentum));
+        return SchedulerManager.QueueOrNow((self: this, slot, momentum), static s => s.self.DropWeaponBySlot(s.slot, s.momentum));
     }
 
     public Task RemoveWeaponBySlotAsync( gear_slot_t slot )
     {
-        return SchedulerManager.QueueOrNow(() => RemoveWeaponBySlot(slot));
+        return SchedulerManager.QueueOrNow((self: this, slot), static s => s.self.RemoveWeaponBySlot(s.slot));
     }
 
     public Task SelectWeaponBySlotAsync( gear_slot_t slot )
     {
-        return SchedulerManager.QueueOrNow(() => SelectWeaponBySlot(slot));
+        return SchedulerManager.QueueOrNow((self: this, slot), static s => s.self.SelectWeaponBySlot(s.slot));
     }
 
     public Task DropWeaponByDesignerNameAsync( string designerName )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponByDesignerName(designerName));
+        return SchedulerManager.QueueOrNow((self: this, designerName), static s => s.self.DropWeaponByDesignerName(s.designerName));
     }
 
     public Task DropWeaponByDesignerNameAsync( string designerName, Vector momentum )
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponByDesignerName(designerName, momentum));
+        return SchedulerManager.QueueOrNow((self: this, designerName, momentum), static s => s.self.DropWeaponByDesignerName(s.designerName, s.momentum));
     }
 
     public Task RemoveWeaponByDesignerNameAsync( string designerName )
     {
-        return SchedulerManager.QueueOrNow(() => RemoveWeaponByDesignerName(designerName));
+        return SchedulerManager.QueueOrNow((self: this, designerName), static s => s.self.RemoveWeaponByDesignerName(s.designerName));
     }
 
     public Task SelectWeaponByDesignerNameAsync( string designerName )
     {
-        return SchedulerManager.QueueOrNow(() => SelectWeaponByDesignerName(designerName));
+        return SchedulerManager.QueueOrNow((self: this, designerName), static s => s.self.SelectWeaponByDesignerName(s.designerName));
     }
 
     public Task DropWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(DropWeaponByClass<T>);
+        return SchedulerManager.QueueOrNow(this, static s => s.DropWeaponByClass<T>());
     }
 
     public Task DropWeaponByClassAsync<T>( Vector momentum ) where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(() => DropWeaponByClass<T>(momentum));
+        return SchedulerManager.QueueOrNow((self: this, momentum), static s => s.self.DropWeaponByClass<T>(s.momentum));
     }
 
     public Task RemoveWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(RemoveWeaponByClass<T>);
+        return SchedulerManager.QueueOrNow(this, static s => s.RemoveWeaponByClass<T>());
     }
 
     public Task SelectWeaponByClassAsync<T>() where T : class, ISchemaClass<T>
     {
-        return SchedulerManager.QueueOrNow(SelectWeaponByClass<T>);
+        return SchedulerManager.QueueOrNow(this, static s => s.SelectWeaponByClass<T>());
     }
 
     public IEnumerable<CBasePlayerWeapon> MyValidWeapons => MyWeapons.ToList()

@@ -21,6 +21,6 @@ internal partial class CSmokeGrenadeProjectileImpl : CSmokeGrenadeProjectile
     public static Task<CSmokeGrenadeProjectile> EmitGrenadeAsync( Vector pos, QAngle angle, Vector velocity, Team team,
         CBasePlayerPawn? owner )
     {
-        return SchedulerManager.QueueOrNow(() => EmitGrenade(pos, angle, velocity, team, owner));
+        return SchedulerManager.QueueOrNow((pos, angle, velocity, team, owner), static s => EmitGrenade(s.pos, s.angle, s.velocity, s.team, s.owner));
     }
 }

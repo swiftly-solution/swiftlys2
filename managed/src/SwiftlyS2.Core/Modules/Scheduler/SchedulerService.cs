@@ -94,6 +94,16 @@ internal class SchedulerService : ISchedulerService, IDisposable
         return SchedulerManager.QueueOrNow(task, onWorldUpdate);
     }
 
+    public Task QueueOrNow<TState>( TState state, Action<TState> task, bool onWorldUpdate = false )
+    {
+        return SchedulerManager.QueueOrNow(state, task, onWorldUpdate);
+    }
+
+    public Task<TResult> QueueOrNow<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate = false )
+    {
+        return SchedulerManager.QueueOrNow(state, task, onWorldUpdate);
+    }
+
     public Task QueueOrNow( Func<Task?> task, bool onWorldUpdate = false ) => throw new InvalidOperationException(
         "QueueOrNow does not support async callbacks.");
 

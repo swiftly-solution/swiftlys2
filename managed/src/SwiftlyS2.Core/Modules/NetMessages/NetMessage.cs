@@ -67,7 +67,7 @@ internal class NetMessage<T> : TypedProtobuf<T>, INativeHandle, IDisposable
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void ScheduleSend()
     {
-        _ = SchedulerManager.QueueOrNow(Send);
+        _ = SchedulerManager.QueueOrNow(this, static s => s.Send());
     }
 
     public void SendToAllPlayers()

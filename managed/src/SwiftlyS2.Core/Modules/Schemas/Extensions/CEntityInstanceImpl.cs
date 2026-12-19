@@ -149,7 +149,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task AcceptInputAsync<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, int outputID = 0 )
     {
-        return SchedulerManager.QueueOrNow(() => AcceptInput(input, value, activator, caller, outputID));
+        return SchedulerManager.QueueOrNow((self: this, input, value, activator, caller, outputID), static s => s.self.AcceptInput(s.input, s.value, s.activator, s.caller, s.outputID));
     }
 
     public unsafe void AddEntityIOEvent<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, float delay = 0f )
@@ -164,7 +164,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task AddEntityIOEventAsync<T>( string input, T? value, CEntityInstance? activator = null, CEntityInstance? caller = null, float delay = 0f )
     {
-        return SchedulerManager.QueueOrNow(() => AddEntityIOEvent(input, value, activator, caller, delay));
+        return SchedulerManager.QueueOrNow((self: this, input, value, activator, caller, delay), static s => s.self.AddEntityIOEvent(s.input, s.value, s.activator, s.caller, s.delay));
     }
 
     public void SetTransmitState( bool transmitting, int playerId )
@@ -210,7 +210,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task DispatchSpawnAsync( CEntityKeyValues? entityKV = null )
     {
-        return SchedulerManager.QueueOrNow(() => DispatchSpawn(entityKV));
+        return SchedulerManager.QueueOrNow((self: this, entityKV), static s => s.self.DispatchSpawn(s.entityKV));
     }
 
     public void Despawn()
@@ -221,7 +221,7 @@ internal partial class CEntityInstanceImpl : CEntityInstance, IEquatable<CEntity
 
     public Task DespawnAsync()
     {
-        return SchedulerManager.QueueOrNow(Despawn);
+        return SchedulerManager.QueueOrNow(this, static s => s.Despawn());
     }
 
     public bool Equals( CEntityInstance? other )
