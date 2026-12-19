@@ -1,8 +1,6 @@
 namespace SwiftlyS2.Shared.Natives;
 
-using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
-using SwiftlyS2.Shared.Natives;
 
 public abstract class AllocableNativeHandle : SafeHandleZeroOrMinusOneIsInvalid, INativeHandle
 {

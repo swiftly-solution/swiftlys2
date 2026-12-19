@@ -49,7 +49,7 @@ internal class DependencyResolver
         foreach (var pluginDir in pluginDirs)
         {
             var dirName = Path.GetFileName(pluginDir);
-            if (dirName.StartsWith("[") && dirName.EndsWith("]")) PopulateAssemblies(pluginDir, ref exportAssemblies);
+            if (dirName.StartsWith('[') && dirName.EndsWith(']')) PopulateAssemblies(pluginDir, ref exportAssemblies);
             else ReadDependencies(pluginDir, ref exportAssemblies);
         }
     }
@@ -182,4 +182,3 @@ internal class DependencyResolver
         return string.Join(Environment.NewLine, lines);
     }
 }
-

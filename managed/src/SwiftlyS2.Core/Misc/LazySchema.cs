@@ -3,12 +3,11 @@ using SwiftlyS2.Core.Schemas;
 
 namespace SwiftlyS2.Core.Misc;
 
-internal sealed class LazySchema(ulong hash)
+internal sealed class LazySchema( ulong hash )
 {
     private nint _offset = -1;
 
-    public nint Value
-    {
+    public nint Value {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => _offset != -1 ? _offset : Init();
     }

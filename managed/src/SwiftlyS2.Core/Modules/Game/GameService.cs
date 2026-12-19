@@ -12,7 +12,6 @@ namespace SwiftlyS2.Core.Services;
 internal class GameService : IGameService
 {
     private readonly IEntitySystemService entitySystemService;
-    // m_bMapHasBombZone (hash: 0x6295CF65D3F4FD4D) + 0x02
     private static readonly Lazy<nint> MatchStructOffsetLazy = new(() => CCSGameRulesImpl._MapHasBombZoneOffset.Value + 0x02, LazyThreadSafetyMode.None);
     private static nint MatchStructOffset => MatchStructOffsetLazy.Value;
 
