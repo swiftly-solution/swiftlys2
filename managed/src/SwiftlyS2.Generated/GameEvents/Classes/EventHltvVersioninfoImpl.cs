@@ -18,5 +18,5 @@ internal class EventHltvVersioninfoImpl : GameEvent<EventHltvVersioninfo>, Event
     }
 
     public int Version
-    { get => Accessor.GetInt32("version"); set => Accessor.SetInt32("version", value); }
+    { get => Accessor.GetInt32(0xCA0850D5u /* version */); set => Accessor.SetInt32(0xCA0850D5u /* version */, value); }
 }

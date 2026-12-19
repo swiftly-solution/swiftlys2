@@ -18,17 +18,17 @@ internal class EventPlayerRadioImpl : GameEvent<EventPlayerRadio>, EventPlayerRa
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Slot
-    { get => (short)Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
+    { get => (short)Accessor.GetInt32(0x80BA03D5u /* slot */); set => Accessor.SetInt32(0x80BA03D5u /* slot */, value); }
 }

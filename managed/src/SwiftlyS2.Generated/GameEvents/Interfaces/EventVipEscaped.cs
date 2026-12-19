@@ -33,7 +33,7 @@ public interface EventVipEscaped : IGameEvent<EventVipEscaped>
 
     // player who was the VIP
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who was the VIP

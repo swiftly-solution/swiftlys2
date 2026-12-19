@@ -19,17 +19,17 @@ internal class EventPlayerGivenC4Impl : GameEvent<EventPlayerGivenC4>, EventPlay
 
     // user ID who received the c4
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // user ID who received the c4
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // user ID who received the c4
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // user ID who received the c4
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 }

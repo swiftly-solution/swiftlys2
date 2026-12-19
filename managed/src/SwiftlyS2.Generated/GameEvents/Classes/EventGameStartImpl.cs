@@ -20,17 +20,17 @@ internal class EventGameStartImpl : GameEvent<EventGameStart>, EventGameStart
 
     // max round
     public int RoundsLimit
-    { get => Accessor.GetInt32("roundslimit"); set => Accessor.SetInt32("roundslimit", value); }
+    { get => Accessor.GetInt32(0x24C9D3CEu /* roundslimit */); set => Accessor.SetInt32(0x24C9D3CEu /* roundslimit */, value); }
 
     // time limit
     public int TimeLimit
-    { get => Accessor.GetInt32("timelimit"); set => Accessor.SetInt32("timelimit", value); }
+    { get => Accessor.GetInt32(0x75DB3EB2u /* timelimit */); set => Accessor.SetInt32(0x75DB3EB2u /* timelimit */, value); }
 
     // frag limit
     public int FragLimit
-    { get => Accessor.GetInt32("fraglimit"); set => Accessor.SetInt32("fraglimit", value); }
+    { get => Accessor.GetInt32(0x8F50D957u /* fraglimit */); set => Accessor.SetInt32(0x8F50D957u /* fraglimit */, value); }
 
     // round objective
     public string Objective
-    { get => Accessor.GetString("objective"); set => Accessor.SetString("objective", value); }
+    { get => Accessor.GetString(0xE9CB6A0Bu /* objective */); set => Accessor.SetString(0xE9CB6A0Bu /* objective */, value); }
 }

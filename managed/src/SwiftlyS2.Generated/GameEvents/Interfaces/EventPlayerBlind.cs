@@ -30,7 +30,7 @@ public interface EventPlayerBlind : IGameEvent<EventPlayerBlind>
     CCSPlayerPawn UserIdPawn { get; }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// <br/>
@@ -54,7 +54,7 @@ public interface EventPlayerBlind : IGameEvent<EventPlayerBlind>
 
     // user ID who threw the flash
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     /// <summary>
     /// user ID who threw the flash

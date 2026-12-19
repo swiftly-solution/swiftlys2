@@ -18,11 +18,11 @@ internal class EventSfuieventImpl : GameEvent<EventSfuievent>, EventSfuievent
     }
 
     public string Action
-    { get => Accessor.GetString("action"); set => Accessor.SetString("action", value); }
+    { get => Accessor.GetString(0xEFF72ECBu /* action */); set => Accessor.SetString(0xEFF72ECBu /* action */, value); }
 
     public string Data
-    { get => Accessor.GetString("data"); set => Accessor.SetString("data", value); }
+    { get => Accessor.GetString(0x2778AA8Eu /* data */); set => Accessor.SetString(0x2778AA8Eu /* data */, value); }
 
     public byte Slot
-    { get => (byte)Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
+    { get => (byte)Accessor.GetInt32(0x80BA03D5u /* slot */); set => Accessor.SetInt32(0x80BA03D5u /* slot */, value); }
 }

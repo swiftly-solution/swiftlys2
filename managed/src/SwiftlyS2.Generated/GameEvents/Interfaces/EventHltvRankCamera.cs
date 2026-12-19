@@ -48,7 +48,7 @@ public interface EventHltvRankCamera : IGameEvent<EventHltvRankCamera>
 
     // best/closest target entity
     public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
 
     /// <summary>
     /// best/closest target entity

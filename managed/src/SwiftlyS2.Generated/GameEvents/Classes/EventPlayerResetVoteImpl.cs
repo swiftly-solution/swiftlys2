@@ -18,17 +18,17 @@ internal class EventPlayerResetVoteImpl : GameEvent<EventPlayerResetVote>, Event
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public bool Vote
-    { get => Accessor.GetBool("vote"); set => Accessor.SetBool("vote", value); }
+    { get => Accessor.GetBool(0xBD7221A9u /* vote */); set => Accessor.SetBool(0xBD7221A9u /* vote */, value); }
 }

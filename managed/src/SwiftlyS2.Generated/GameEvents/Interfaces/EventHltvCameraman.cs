@@ -34,7 +34,7 @@ public interface EventHltvCameraman : IGameEvent<EventHltvCameraman>
 
     // camera man entity index
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// camera man entity index

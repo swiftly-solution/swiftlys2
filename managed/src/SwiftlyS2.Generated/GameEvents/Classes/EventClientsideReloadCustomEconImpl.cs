@@ -18,5 +18,5 @@ internal class EventClientsideReloadCustomEconImpl : GameEvent<EventClientsideRe
     }
 
     public string SteamID
-    { get => Accessor.GetString("steamid"); set => Accessor.SetString("steamid", value); }
+    { get => Accessor.GetString(0x763F9E0Cu /* steamid */); set => Accessor.SetString(0x763F9E0Cu /* steamid */, value); }
 }

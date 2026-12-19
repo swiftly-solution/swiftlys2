@@ -18,14 +18,14 @@ internal class EventInfernoExtinguishImpl : GameEvent<EventInfernoExtinguish>, E
     }
 
     public short EntityID
-    { get => (short)Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => (short)Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 
     public float X
-    { get => Accessor.GetFloat("x"); set => Accessor.SetFloat("x", value); }
+    { get => Accessor.GetFloat(0xF38610FFu /* x */); set => Accessor.SetFloat(0xF38610FFu /* x */, value); }
 
     public float Y
-    { get => Accessor.GetFloat("y"); set => Accessor.SetFloat("y", value); }
+    { get => Accessor.GetFloat(0x3225AF29u /* y */); set => Accessor.SetFloat(0x3225AF29u /* y */, value); }
 
     public float Z
-    { get => Accessor.GetFloat("z"); set => Accessor.SetFloat("z", value); }
+    { get => Accessor.GetFloat(0x2BF4F9C5u /* z */); set => Accessor.SetFloat(0x2BF4F9C5u /* z */, value); }
 }

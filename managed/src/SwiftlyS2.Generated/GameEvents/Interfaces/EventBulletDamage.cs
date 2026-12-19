@@ -33,7 +33,7 @@ public interface EventBulletDamage : IGameEvent<EventBulletDamage>
 
     // player index who was hurt
     public IPlayer? VictimPlayer
-    { get => Accessor.GetPlayer("victim"); }
+    { get => Accessor.GetPlayer(0xBA2C3FFFu /* victim */); }
 
     /// <summary>
     /// player index who was hurt
@@ -58,7 +58,7 @@ public interface EventBulletDamage : IGameEvent<EventBulletDamage>
 
     // player index who attacked
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     /// <summary>
     /// player index who attacked

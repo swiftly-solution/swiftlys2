@@ -20,9 +20,9 @@ internal class EventTeamInfoImpl : GameEvent<EventTeamInfo>, EventTeamInfo
 
     // unique team id
     public byte TeamID
-    { get => (byte)Accessor.GetInt32("teamid"); set => Accessor.SetInt32("teamid", value); }
+    { get => (byte)Accessor.GetInt32(0xACFE9A6Au /* teamid */); set => Accessor.SetInt32(0xACFE9A6Au /* teamid */, value); }
 
     // team name eg "Team Blue"
     public string Teamname
-    { get => Accessor.GetString("teamname"); set => Accessor.SetString("teamname", value); }
+    { get => Accessor.GetString(0x9DEDE05Au /* teamname */); set => Accessor.SetString(0x9DEDE05Au /* teamname */, value); }
 }

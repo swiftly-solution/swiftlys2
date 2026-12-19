@@ -33,7 +33,7 @@ public interface EventAchievementEarned : IGameEvent<EventAchievementEarned>
 
     // entindex of the player
     public IPlayer? PlayerPlayer
-    { get => Accessor.GetPlayer("player"); }
+    { get => Accessor.GetPlayer(0x8521B8B9u /* player */); }
 
     /// <summary>
     /// entindex of the player

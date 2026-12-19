@@ -73,7 +73,7 @@ public interface EventHltvFixed : IGameEvent<EventHltvFixed>
 
     // follow this player
     public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
 
     /// <summary>
     /// follow this player

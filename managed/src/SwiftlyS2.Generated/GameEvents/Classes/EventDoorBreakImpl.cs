@@ -18,8 +18,8 @@ internal class EventDoorBreakImpl : GameEvent<EventDoorBreak>, EventDoorBreak
     }
 
     public int EntIndex
-    { get => Accessor.GetInt32("entindex"); set => Accessor.SetInt32("entindex", value); }
+    { get => Accessor.GetInt32(0xCDAC7FC9u /* entindex */); set => Accessor.SetInt32(0xCDAC7FC9u /* entindex */, value); }
 
     public int DMgState
-    { get => Accessor.GetInt32("dmgstate"); set => Accessor.SetInt32("dmgstate", value); }
+    { get => Accessor.GetInt32(0x3DA3F19Du /* dmgstate */); set => Accessor.SetInt32(0x3DA3F19Du /* dmgstate */, value); }
 }

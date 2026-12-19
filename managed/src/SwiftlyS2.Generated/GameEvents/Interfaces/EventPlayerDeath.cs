@@ -34,7 +34,7 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
 
     // user ID who died
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// user ID who died
@@ -59,7 +59,7 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
 
     // user ID who killed
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     /// <summary>
     /// user ID who killed
@@ -84,7 +84,7 @@ public interface EventPlayerDeath : IGameEvent<EventPlayerDeath>
 
     // player who assisted in the kill
     public IPlayer? AssisterPlayer
-    { get => Accessor.GetPlayer("assister"); }
+    { get => Accessor.GetPlayer(0xF5677D92u /* assister */); }
 
     /// <summary>
     /// player who assisted in the kill

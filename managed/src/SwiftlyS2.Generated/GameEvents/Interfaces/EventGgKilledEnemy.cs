@@ -33,7 +33,7 @@ public interface EventGgKilledEnemy : IGameEvent<EventGgKilledEnemy>
 
     // user ID who died
     public IPlayer? VictimIDPlayer
-    { get => Accessor.GetPlayer("victimid"); }
+    { get => Accessor.GetPlayer(0xAA653914u /* victimid */); }
 
     /// <summary>
     /// user ID who died
@@ -58,7 +58,7 @@ public interface EventGgKilledEnemy : IGameEvent<EventGgKilledEnemy>
 
     // user ID who killed
     public IPlayer? AttackerIDPlayer
-    { get => Accessor.GetPlayer("attackerid"); }
+    { get => Accessor.GetPlayer(0x10AD3F7Fu /* attackerid */); }
 
     /// <summary>
     /// user ID who killed

@@ -33,7 +33,7 @@ public interface EventBombBeginplant : IGameEvent<EventBombBeginplant>
 
     // player who is planting the bomb
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who is planting the bomb

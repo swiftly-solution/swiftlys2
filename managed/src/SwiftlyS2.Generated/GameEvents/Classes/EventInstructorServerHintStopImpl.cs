@@ -20,9 +20,9 @@ internal class EventInstructorServerHintStopImpl : GameEvent<EventInstructorServ
 
     // The hint to stop. Will stop ALL hints with this name
     public string HintName
-    { get => Accessor.GetString("hint_name"); set => Accessor.SetString("hint_name", value); }
+    { get => Accessor.GetString(0x6B890399u /* hint_name */); set => Accessor.SetString(0x6B890399u /* hint_name */, value); }
 
     // entity id of the env_instructor_hint that fired the event
     public int HintEntindex
-    { get => Accessor.GetInt32("hint_entindex"); set => Accessor.SetInt32("hint_entindex", value); }
+    { get => Accessor.GetInt32(0xF3DA5083u /* hint_entindex */); set => Accessor.SetInt32(0xF3DA5083u /* hint_entindex */, value); }
 }

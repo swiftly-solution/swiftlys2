@@ -33,7 +33,7 @@ public interface EventVipKilled : IGameEvent<EventVipKilled>
 
     // player who was the VIP
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who was the VIP
@@ -58,7 +58,7 @@ public interface EventVipKilled : IGameEvent<EventVipKilled>
 
     // user ID who killed the VIP
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     /// <summary>
     /// user ID who killed the VIP

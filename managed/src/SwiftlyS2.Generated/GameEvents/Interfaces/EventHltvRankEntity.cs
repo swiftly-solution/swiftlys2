@@ -34,7 +34,7 @@ public interface EventHltvRankEntity : IGameEvent<EventHltvRankEntity>
 
     // player slot
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player slot
@@ -66,7 +66,7 @@ public interface EventHltvRankEntity : IGameEvent<EventHltvRankEntity>
 
     // best/closest target entity
     public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer("target"); }
+    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
 
     /// <summary>
     /// best/closest target entity

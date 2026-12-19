@@ -18,23 +18,23 @@ internal class EventItemPurchaseImpl : GameEvent<EventItemPurchase>, EventItemPu
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Team
-    { get => (short)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (short)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 
     public short LoadOut
-    { get => (short)Accessor.GetInt32("loadout"); set => Accessor.SetInt32("loadout", value); }
+    { get => (short)Accessor.GetInt32(0x569932ECu /* loadout */); set => Accessor.SetInt32(0x569932ECu /* loadout */, value); }
 
     public string Weapon
-    { get => Accessor.GetString("weapon"); set => Accessor.SetString("weapon", value); }
+    { get => Accessor.GetString(0xEBDE2B13u /* weapon */); set => Accessor.SetString(0xEBDE2B13u /* weapon */, value); }
 }

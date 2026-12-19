@@ -33,7 +33,7 @@ public interface EventPlayerHurt : IGameEvent<EventPlayerHurt>
 
     // player who was hurt
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who was hurt
@@ -58,7 +58,7 @@ public interface EventPlayerHurt : IGameEvent<EventPlayerHurt>
 
     // player who attacked
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     /// <summary>
     /// player who attacked

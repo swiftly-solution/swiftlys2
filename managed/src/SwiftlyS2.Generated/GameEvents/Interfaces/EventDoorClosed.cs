@@ -33,7 +33,7 @@ public interface EventDoorClosed : IGameEvent<EventDoorClosed>
 
     // Who closed the door
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// Who closed the door

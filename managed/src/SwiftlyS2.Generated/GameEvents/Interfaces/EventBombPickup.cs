@@ -33,7 +33,7 @@ public interface EventBombPickup : IGameEvent<EventBombPickup>
 
     // player pawn who picked up the bomb
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player pawn who picked up the bomb

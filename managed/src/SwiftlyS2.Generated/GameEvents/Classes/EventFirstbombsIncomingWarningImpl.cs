@@ -18,5 +18,5 @@ internal class EventFirstbombsIncomingWarningImpl : GameEvent<EventFirstbombsInc
     }
 
     public bool Global
-    { get => Accessor.GetBool("global"); set => Accessor.SetBool("global", value); }
+    { get => Accessor.GetBool(0x2FE0F092u /* global */); set => Accessor.SetBool(0x2FE0F092u /* global */, value); }
 }

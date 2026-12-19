@@ -18,8 +18,8 @@ internal class EventNavBlockedImpl : GameEvent<EventNavBlocked>, EventNavBlocked
     }
 
     public int Area
-    { get => Accessor.GetInt32("area"); set => Accessor.SetInt32("area", value); }
+    { get => Accessor.GetInt32(0x6C1DFF0Eu /* area */); set => Accessor.SetInt32(0x6C1DFF0Eu /* area */, value); }
 
     public bool Blocked
-    { get => Accessor.GetBool("blocked"); set => Accessor.SetBool("blocked", value); }
+    { get => Accessor.GetBool(0x41CA7251u /* blocked */); set => Accessor.SetBool(0x41CA7251u /* blocked */, value); }
 }

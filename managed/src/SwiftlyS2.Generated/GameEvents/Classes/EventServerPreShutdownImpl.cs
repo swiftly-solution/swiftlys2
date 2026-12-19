@@ -20,5 +20,5 @@ internal class EventServerPreShutdownImpl : GameEvent<EventServerPreShutdown>, E
 
     // reason why server is about to be shut down
     public string Reason
-    { get => Accessor.GetString("reason"); set => Accessor.SetString("reason", value); }
+    { get => Accessor.GetString(0x41FE9153u /* reason */); set => Accessor.SetString(0x41FE9153u /* reason */, value); }
 }

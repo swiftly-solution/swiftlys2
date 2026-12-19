@@ -33,7 +33,7 @@ public interface EventWeaponhudSelection : IGameEvent<EventWeaponhudSelection>
 
     // Player who this event applies to
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// Player who this event applies to

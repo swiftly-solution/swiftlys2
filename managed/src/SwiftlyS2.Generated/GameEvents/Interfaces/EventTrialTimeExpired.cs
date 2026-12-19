@@ -33,7 +33,7 @@ public interface EventTrialTimeExpired : IGameEvent<EventTrialTimeExpired>
 
     // player whose time has expired
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player whose time has expired

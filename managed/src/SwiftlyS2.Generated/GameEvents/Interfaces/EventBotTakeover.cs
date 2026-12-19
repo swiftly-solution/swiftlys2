@@ -30,7 +30,7 @@ public interface EventBotTakeover : IGameEvent<EventBotTakeover>
     CCSPlayerPawn UserIdPawn { get; }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// <br/>
@@ -51,7 +51,7 @@ public interface EventBotTakeover : IGameEvent<EventBotTakeover>
     CCSPlayerPawn BotIDPawn { get; }
 
     public IPlayer? BotIDPlayer
-    { get => Accessor.GetPlayer("botid"); }
+    { get => Accessor.GetPlayer(0x404E08ABu /* botid */); }
 
     /// <summary>
     /// <br/>

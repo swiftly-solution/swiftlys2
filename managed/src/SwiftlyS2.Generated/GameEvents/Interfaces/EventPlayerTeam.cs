@@ -33,7 +33,7 @@ public interface EventPlayerTeam : IGameEvent<EventPlayerTeam>
 
     // player
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player

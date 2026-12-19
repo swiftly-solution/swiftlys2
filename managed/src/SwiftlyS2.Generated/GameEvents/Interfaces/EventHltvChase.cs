@@ -34,7 +34,7 @@ public interface EventHltvChase : IGameEvent<EventHltvChase>
 
     // primary traget index
     public IPlayer? Target1Player
-    { get => Accessor.GetPlayer("target1"); }
+    { get => Accessor.GetPlayer(0x67A3701Cu /* target1 */); }
 
     /// <summary>
     /// primary traget index
@@ -59,7 +59,7 @@ public interface EventHltvChase : IGameEvent<EventHltvChase>
 
     // secondary traget index or 0
     public IPlayer? Target2Player
-    { get => Accessor.GetPlayer("target2"); }
+    { get => Accessor.GetPlayer(0x2D63F274u /* target2 */); }
 
     /// <summary>
     /// secondary traget index or 0

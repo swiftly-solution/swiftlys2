@@ -19,19 +19,19 @@ internal class EventSwitchTeamImpl : GameEvent<EventSwitchTeam>, EventSwitchTeam
 
     // number of active players on both T and CT
     public short NumPlayers
-    { get => (short)Accessor.GetInt32("numPlayers"); set => Accessor.SetInt32("numPlayers", value); }
+    { get => (short)Accessor.GetInt32(0x17169222u /* numPlayers */); set => Accessor.SetInt32(0x17169222u /* numPlayers */, value); }
 
     // number of spectators
     public short NumSpectators
-    { get => (short)Accessor.GetInt32("numSpectators"); set => Accessor.SetInt32("numSpectators", value); }
+    { get => (short)Accessor.GetInt32(0xFA1AFB03u /* numSpectators */); set => Accessor.SetInt32(0xFA1AFB03u /* numSpectators */, value); }
 
     // average rank of human players
     public short AvgRank
-    { get => (short)Accessor.GetInt32("avg_rank"); set => Accessor.SetInt32("avg_rank", value); }
+    { get => (short)Accessor.GetInt32(0xED079652u /* avg_rank */); set => Accessor.SetInt32(0xED079652u /* avg_rank */, value); }
 
     public short NumTSlotsFree
-    { get => (short)Accessor.GetInt32("numTSlotsFree"); set => Accessor.SetInt32("numTSlotsFree", value); }
+    { get => (short)Accessor.GetInt32(0xA336266Cu /* numTSlotsFree */); set => Accessor.SetInt32(0xA336266Cu /* numTSlotsFree */, value); }
 
     public short NumCTSlotsFree
-    { get => (short)Accessor.GetInt32("numCTSlotsFree"); set => Accessor.SetInt32("numCTSlotsFree", value); }
+    { get => (short)Accessor.GetInt32(0xA0E5F9CBu /* numCTSlotsFree */); set => Accessor.SetInt32(0xA0E5F9CBu /* numCTSlotsFree */, value); }
 }

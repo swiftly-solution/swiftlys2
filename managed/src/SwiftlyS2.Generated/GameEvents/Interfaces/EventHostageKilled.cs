@@ -33,7 +33,7 @@ public interface EventHostageKilled : IGameEvent<EventHostageKilled>
 
     // player who killed the hostage
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who killed the hostage

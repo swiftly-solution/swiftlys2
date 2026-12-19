@@ -19,9 +19,9 @@ internal class EventUgcFileDownloadStartImpl : GameEvent<EventUgcFileDownloadSta
 
     // id of this specific content (may be image or map)
     public ulong HContent
-    { get => Accessor.GetUInt64("hcontent"); set => Accessor.SetUInt64("hcontent", value); }
+    { get => Accessor.GetUInt64(0x70917229u /* hcontent */); set => Accessor.SetUInt64(0x70917229u /* hcontent */, value); }
 
     // id of the associated content package
     public ulong PublishedFileId
-    { get => Accessor.GetUInt64("published_file_id"); set => Accessor.SetUInt64("published_file_id", value); }
+    { get => Accessor.GetUInt64(0x990FC898u /* published_file_id */); set => Accessor.SetUInt64(0x990FC898u /* published_file_id */, value); }
 }

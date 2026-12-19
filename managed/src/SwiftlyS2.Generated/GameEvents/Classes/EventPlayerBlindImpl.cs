@@ -18,37 +18,37 @@ internal class EventPlayerBlindImpl : GameEvent<EventPlayerBlind>, EventPlayerBl
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // user ID who threw the flash
     public CCSPlayerController AttackerController
-    { get => Accessor.GetPlayerController("attacker"); }
+    { get => Accessor.GetPlayerController(0xC819DD8Au /* attacker */); }
 
     // user ID who threw the flash
     public CCSPlayerPawn AttackerPawn
-    { get => Accessor.GetPlayerPawn("attacker"); }
+    { get => Accessor.GetPlayerPawn(0xC819DD8Au /* attacker */); }
 
     // user ID who threw the flash
     public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer("attacker"); }
+    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
 
     // user ID who threw the flash
     public int Attacker
-    { get => Accessor.GetInt32("attacker"); set => Accessor.SetInt32("attacker", value); }
+    { get => Accessor.GetInt32(0xC819DD8Au /* attacker */); set => Accessor.SetInt32(0xC819DD8Au /* attacker */, value); }
 
     // the flashbang going off
     public short EntityID
-    { get => (short)Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => (short)Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 
     public float BlindDuration
-    { get => Accessor.GetFloat("blind_duration"); set => Accessor.SetFloat("blind_duration", value); }
+    { get => Accessor.GetFloat(0x9B33C788u /* blind_duration */); set => Accessor.SetFloat(0x9B33C788u /* blind_duration */, value); }
 }

@@ -20,9 +20,9 @@ internal class EventTeamScoreImpl : GameEvent<EventTeamScore>, EventTeamScore
 
     // team id
     public byte TeamID
-    { get => (byte)Accessor.GetInt32("teamid"); set => Accessor.SetInt32("teamid", value); }
+    { get => (byte)Accessor.GetInt32(0xACFE9A6Au /* teamid */); set => Accessor.SetInt32(0xACFE9A6Au /* teamid */, value); }
 
     // total team score
     public short Score
-    { get => (short)Accessor.GetInt32("score"); set => Accessor.SetInt32("score", value); }
+    { get => (short)Accessor.GetInt32(0xB3A63036u /* score */); set => Accessor.SetInt32(0xB3A63036u /* score */, value); }
 }

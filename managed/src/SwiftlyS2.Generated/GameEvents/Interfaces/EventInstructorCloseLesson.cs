@@ -33,7 +33,7 @@ public interface EventInstructorCloseLesson : IGameEvent<EventInstructorCloseLes
 
     // The player who this lesson is intended for
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// The player who this lesson is intended for

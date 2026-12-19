@@ -33,7 +33,7 @@ public interface EventEntityVisible : IGameEvent<EventEntityVisible>
 
     // The player who sees the entity
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// The player who sees the entity

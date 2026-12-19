@@ -33,7 +33,7 @@ public interface EventBombDefused : IGameEvent<EventBombDefused>
 
     // player who defused the bomb
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// player who defused the bomb

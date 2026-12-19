@@ -19,5 +19,5 @@ internal class EventDefuserDroppedImpl : GameEvent<EventDefuserDropped>, EventDe
 
     // defuser's entity ID
     public int EntityID
-    { get => Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 }

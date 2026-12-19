@@ -25,8 +25,8 @@
 #include <vector>
 
 #include <core/interfaces/interfaces.h>
-#include <shared/profiler.h>
 #include <public/networksystem/networkvar.h>
+#include <shared/profiler.h>
 
 #include <public/entity2/entityclass.h>
 
@@ -40,7 +40,8 @@ void CSDKSchema::InsertField(uint64_t uHash, const SchemaField& field)
 
 void CSDKSchema::InsertVtableOffset(void* pVtable, int32_t offset)
 {
-    if (!pVtable) return;
+    if (!pVtable)
+        return;
     m_vtableOffsets.try_emplace(pVtable, offset);
 }
 
@@ -69,7 +70,7 @@ void CSDKSchema::Load()
     m_vtableOffsets.clear();
     m_networkVarCount = 0;
 
-    std::vector<ISchemaSystemTypeScope*> scopes{ g_pGameSchemaSystem->GlobalTypeScope() };
+    std::vector<ISchemaSystemTypeScope*> scopes{g_pGameSchemaSystem->GlobalTypeScope()};
     for (int i = 0; i < g_pGameSchemaSystem->m_TypeScopes.GetNumStrings(); i++)
         scopes.push_back(g_pGameSchemaSystem->m_TypeScopes[i]);
 
@@ -108,39 +109,48 @@ void CSDKSchema::SetStateChanged(void* pEntity, uint64_t uHash)
 {
     PROFILE_FUNCTION();
 
-    if (pEntity == nullptr) return;
-
     const SchemaField* fieldPtr = FindFieldPtr(uHash);
-    if (!fieldPtr) return;
+    if (!fieldPtr)
+        return;
 
-    const SchemaField& field = *fieldPtr;
+    SetStateChanged(pEntity, fieldPtr->m_uOffset, fieldPtr->m_nChainerOffset, fieldPtr->m_nStateChangedOffset, fieldPtr->m_bHasVtable, fieldPtr->m_bIsStruct);
+}
 
-    if (field.m_nStateChangedOffset != -1) {
-        // This slot belongs to the embedded field's vtable. Its thunk adds the
-        // field offset when forwarding the notification to its enclosing object.
-        auto networkVar = reinterpret_cast<NetworkVar*>(reinterpret_cast<uintptr_t>(pEntity) + field.m_uOffset);
-        networkVar->StateChanged(field.m_nStateChangedOffset, NetworkStateChangedData(uint32_t(0)));
+void CSDKSchema::SetStateChanged(void* pEntity, uint32_t offset, int32_t chainerOffset, int stateChangedOffset, bool hasVTable, bool isStruct)
+{
+    PROFILE_FUNCTION();
+    if (pEntity == nullptr)
+        return;
+
+    if (stateChangedOffset != -1)
+    {
+        auto networkVar = reinterpret_cast<NetworkVar*>(reinterpret_cast<uintptr_t>(pEntity) + offset);
+        networkVar->StateChanged(stateChangedOffset, NetworkStateChangedData(uint32_t(0)));
         return;
     }
 
-    if (field.m_bHasVtable) {
-        // A nested schema handle can itself point at a NetworkVar subclass,
-        // e.g. fogparams_t inside CFogController. Use its actual runtime vtable.
+    if (hasVTable)
+    {
         const int32_t stateChanged = FindStateChangedIndex(*reinterpret_cast<void**>(pEntity));
-        if (stateChanged != -1) {
-            reinterpret_cast<NetworkVar*>(pEntity)->StateChanged(stateChanged, NetworkStateChangedData(field.m_uOffset));
+        if (stateChanged != -1)
+        {
+            reinterpret_cast<NetworkVar*>(pEntity)->StateChanged(stateChanged, NetworkStateChangedData(offset));
             return;
         }
     }
 
-    if (field.m_nChainerOffset != -1) {
-        auto pChainer = reinterpret_cast<CNetworkVarChainer*>(reinterpret_cast<uintptr_t>(pEntity) + field.m_nChainerOffset);
-        if(pChainer == nullptr) return;
-        
-        NetworkStateChangedData data(field.m_uOffset, -1, pChainer->m_PathIndex);
+    if (chainerOffset != -1)
+    {
+        auto pChainer = reinterpret_cast<CNetworkVarChainer*>(reinterpret_cast<uintptr_t>(pEntity) + chainerOffset);
+        if (pChainer == nullptr)
+            return;
+
+        NetworkStateChangedData data(offset, -1, pChainer->m_PathIndex);
         pChainer->NetworkStateChanged(data);
-    } else if (!field.m_bIsStruct) {
-        reinterpret_cast<CEntityInstance*>(pEntity)->NetworkStateChanged(NetworkStateChangedData(field.m_uOffset));
+    }
+    else if (!isStruct)
+    {
+        reinterpret_cast<CEntityInstance*>(pEntity)->NetworkStateChanged(NetworkStateChangedData(offset));
     }
 }
 
@@ -164,13 +174,16 @@ void* CSDKSchema::GetDatamapFunction(const char* className, const char* function
     PROFILE_FUNCTION();
 
     auto entitySystem = g_EntSystem.GetEntitySystem();
-    if (entitySystem == nullptr) return nullptr;
+    if (entitySystem == nullptr)
+        return nullptr;
 
     auto entityClassIndex = entitySystem->m_entClassesByCPPClassname.Find(className);
-    if (!entitySystem->m_entClassesByCPPClassname.IsValidIndex(entityClassIndex)) return nullptr;
+    if (!entitySystem->m_entClassesByCPPClassname.IsValidIndex(entityClassIndex))
+        return nullptr;
 
     auto entityClass = entitySystem->m_entClassesByCPPClassname[entityClassIndex];
-    if (entityClass == nullptr || entityClass->m_NameToThinkFunc == nullptr) return nullptr;
+    if (entityClass == nullptr || entityClass->m_NameToThinkFunc == nullptr)
+        return nullptr;
 
     auto func = entityClass->m_NameToThinkFunc(functionName);
     void* address = nullptr;

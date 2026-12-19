@@ -19,5 +19,5 @@ internal class EventPhysgunPickupImpl : GameEvent<EventPhysgunPickup>, EventPhys
 
     // entity picked up
     public nint Target
-    { get => Accessor.GetPtr("target"); set => Accessor.SetPtr("target", value); }
+    { get => Accessor.GetPtr(0x6096A62Fu /* target */); set => Accessor.SetPtr(0x6096A62Fu /* target */, value); }
 }

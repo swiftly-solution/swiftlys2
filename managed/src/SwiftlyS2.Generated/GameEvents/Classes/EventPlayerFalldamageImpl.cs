@@ -18,17 +18,17 @@ internal class EventPlayerFalldamageImpl : GameEvent<EventPlayerFalldamage>, Eve
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public float Damage
-    { get => Accessor.GetFloat("damage"); set => Accessor.SetFloat("damage", value); }
+    { get => Accessor.GetFloat(0x8C929C1Bu /* damage */); set => Accessor.SetFloat(0x8C929C1Bu /* damage */, value); }
 }

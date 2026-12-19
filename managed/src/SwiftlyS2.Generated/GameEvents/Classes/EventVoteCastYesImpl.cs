@@ -18,9 +18,9 @@ internal class EventVoteCastYesImpl : GameEvent<EventVoteCastYes>, EventVoteCast
     }
 
     public byte Team
-    { get => (byte)Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => (byte)Accessor.GetInt32(0xCEF285B0u /* team */); set => Accessor.SetInt32(0xCEF285B0u /* team */, value); }
 
     // entity id of the voter
     public int EntityID
-    { get => Accessor.GetInt32("entityid"); set => Accessor.SetInt32("entityid", value); }
+    { get => Accessor.GetInt32(0x8C431576u /* entityid */); set => Accessor.SetInt32(0x8C431576u /* entityid */, value); }
 }

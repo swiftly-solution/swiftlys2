@@ -19,8 +19,8 @@
 #ifndef src_sdk_schema_h
 #define src_sdk_schema_h
 
-#include <shared/hash.h>
 #include <memory/virtual/call.h>
+#include <shared/hash.h>
 
 #include <public/entity2/datamap.h>
 #include <public/entity2/entityinstance.h>
@@ -50,6 +50,7 @@ class CSDKSchema
 {
 public:
     void SetStateChanged(void* pEntity, uint64_t uHash);
+    void SetStateChanged(void* pEntity, uint32_t offset, int32_t chainerOffset, int stateChangedOffset, bool hasVTable, bool isStruct);
 
     int32_t GetOffset(const char* sClassName, const char* sMemberName);
     int32_t GetOffset(uint64_t uHash);
@@ -72,9 +73,11 @@ private:
     size_t m_networkVarCount = 0;
 };
 
-class NetworkVar {
+class NetworkVar
+{
 public:
-    void StateChanged(uint64_t index, const NetworkStateChangedData& data) {
+    void StateChanged(uint64_t index, const NetworkStateChangedData& data)
+    {
         CALL_VIRTUAL(void, static_cast<int>(index), this, &data);
     }
 };

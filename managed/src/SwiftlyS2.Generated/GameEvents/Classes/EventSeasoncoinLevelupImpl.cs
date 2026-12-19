@@ -18,20 +18,20 @@ internal class EventSeasoncoinLevelupImpl : GameEvent<EventSeasoncoinLevelup>, E
     }
 
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     public short Category
-    { get => (short)Accessor.GetInt32("category"); set => Accessor.SetInt32("category", value); }
+    { get => (short)Accessor.GetInt32(0xA3D9D06Au /* category */); set => Accessor.SetInt32(0xA3D9D06Au /* category */, value); }
 
     public short Rank
-    { get => (short)Accessor.GetInt32("rank"); set => Accessor.SetInt32("rank", value); }
+    { get => (short)Accessor.GetInt32(0x67ECC54Cu /* rank */); set => Accessor.SetInt32(0x67ECC54Cu /* rank */, value); }
 }

@@ -34,7 +34,7 @@ public interface EventPlayerConnectFull : IGameEvent<EventPlayerConnectFull>
 
     // user ID on server (unique on server)
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// user ID on server (unique on server)

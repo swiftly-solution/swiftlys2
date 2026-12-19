@@ -19,21 +19,21 @@ internal class EventInstructorCloseLessonImpl : GameEvent<EventInstructorCloseLe
 
     // The player who this lesson is intended for
     public CCSPlayerController UserIdController
-    { get => Accessor.GetPlayerController("userid"); }
+    { get => Accessor.GetPlayerController(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public CCSPlayerPawn UserIdPawn
-    { get => Accessor.GetPlayerPawn("userid"); }
+    { get => Accessor.GetPlayerPawn(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     // The player who this lesson is intended for
     public int UserId
-    { get => Accessor.GetInt32("userid"); set => Accessor.SetInt32("userid", value); }
+    { get => Accessor.GetInt32(0x3E7B804Bu /* userid */); set => Accessor.SetInt32(0x3E7B804Bu /* userid */, value); }
 
     // Name of the lesson to start.  Must match instructor_lesson.txt
     public string HintName
-    { get => Accessor.GetString("hint_name"); set => Accessor.SetString("hint_name", value); }
+    { get => Accessor.GetString(0x6B890399u /* hint_name */); set => Accessor.SetString(0x6B890399u /* hint_name */, value); }
 }

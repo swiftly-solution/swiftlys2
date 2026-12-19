@@ -30,7 +30,7 @@ public interface EventPlayerAvengedTeammate : IGameEvent<EventPlayerAvengedTeamm
     CCSPlayerPawn AvengerIdPawn { get; }
 
     public IPlayer? AvengerIdPlayer
-    { get => Accessor.GetPlayer("avenger_id"); }
+    { get => Accessor.GetPlayer(0x65B321F1u /* avenger_id */); }
 
     /// <summary>
     /// <br/>
@@ -51,7 +51,7 @@ public interface EventPlayerAvengedTeammate : IGameEvent<EventPlayerAvengedTeamm
     CCSPlayerPawn AvengedPlayerIdPawn { get; }
 
     public IPlayer? AvengedPlayerIdPlayer
-    { get => Accessor.GetPlayer("avenged_player_id"); }
+    { get => Accessor.GetPlayer(0xD95CFA15u /* avenged_player_id */); }
 
     /// <summary>
     /// <br/>

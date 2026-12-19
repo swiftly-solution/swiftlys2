@@ -34,7 +34,7 @@ public interface EventInstructorServerHintCreate : IGameEvent<EventInstructorSer
 
     // user ID of the player that triggered the hint
     public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer("userid"); }
+    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
 
     /// <summary>
     /// user ID of the player that triggered the hint
@@ -87,7 +87,7 @@ public interface EventInstructorServerHintCreate : IGameEvent<EventInstructorSer
 
     // playerslot of the activator
     public IPlayer? HintActivatorUseridPlayer
-    { get => Accessor.GetPlayer("hint_activator_userid"); }
+    { get => Accessor.GetPlayer(0xAC88F882u /* hint_activator_userid */); }
 
     /// <summary>
     /// playerslot of the activator
