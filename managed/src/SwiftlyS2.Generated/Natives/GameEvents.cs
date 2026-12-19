@@ -153,10 +153,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEvent(nint _event, bool dontBroadcast)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEvent(_event, dontBroadcast ? (byte)1 : (byte)0);
     }
 
@@ -164,10 +161,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEventToClient(nint _event, int playerid)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEventToClient(_event, playerid);
     }
 
@@ -175,10 +169,7 @@ internal static class NativeGameEvents
 
     public unsafe static void FireEventToClients(nint _event, ulong playerMask)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _FireEventToClients(_event, playerMask);
     }
 

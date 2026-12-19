@@ -255,10 +255,7 @@ internal static class NativeNetMessages
     /// </summary>
     public unsafe static void SendMessageToPlayers(nint netmsg, int msgid, ulong playermask)
     {
-        if (!NativeBinding.IsMainThread)
-        {
-            throw new InvalidOperationException("This method can only be called from the main thread.");
-        }
+        NativeBinding.ThrowIfNonMainThread();
         _SendMessageToPlayers(netmsg, msgid, playermask);
     }
 
