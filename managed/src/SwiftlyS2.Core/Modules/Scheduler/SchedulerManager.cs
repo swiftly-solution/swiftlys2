@@ -1,17 +1,16 @@
 using System.Collections.Concurrent;
-using System.Runtime.CompilerServices;
 using Spectre.Console;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared.Scheduler;
 
 namespace SwiftlyS2.Core.Scheduler;
 
-internal class Timer
+internal readonly struct Timer
 {
-    public TimerContext Context { get; set; } = new();
-    public required Func<TimerContext, TimerStep> Task { get; set; }
-    public required CancellationTokenSource CancellationTokenSource { get; set; }
-    public CancellationToken OwnerToken { get; set; }
+    public TimerContext Context { get; init; }
+    public required Func<TimerContext, TimerStep> Task { get; init; }
+    public required CancellationTokenSource CancellationTokenSource { get; init; }
+    public CancellationToken OwnerToken { get; init; }
 }
 
 internal static class SchedulerManager
@@ -22,8 +21,8 @@ internal static class SchedulerManager
     private static volatile bool _hasTickScheduleWork;
     private static volatile bool _hasWorldUpdateWork;
 
-    private static readonly ConcurrentQueue<Action> _asyncOnTickTaskQueue = [];
-    private static readonly ConcurrentQueue<Action> _asyncOnWorldUpdateTaskQueue = [];
+    private static readonly ConcurrentQueue<IAsyncWork> _asyncOnTickTaskQueue = [];
+    private static readonly ConcurrentQueue<IAsyncWork> _asyncOnWorldUpdateTaskQueue = [];
 
     // Min-heap keyed by DueTick
     private static readonly PriorityQueue<Timer, long> _timerQueue = new();
@@ -61,7 +60,7 @@ internal static class SchedulerManager
             batchCount--;
             try
             {
-                task();
+                task.Run();
             }
             catch (Exception ex)
             {
@@ -125,7 +124,7 @@ internal static class SchedulerManager
             batchCount--;
             try
             {
-                task();
+                task.Run();
             }
             catch (Exception ex)
             {
@@ -284,15 +283,15 @@ internal static class SchedulerManager
 
     public static CancellationTokenSource AddTimer( Func<TimerContext, TimerStep> task, CancellationToken ownerToken )
     {
-
         var cancellationTokenSource = new CancellationTokenSource();
 
-        var _ = NextTickAsync(() =>
+        PostNextTick((task, cancellationTokenSource, ownerToken), static s =>
         {
             var timer = new Timer {
-                Task = task,
-                CancellationTokenSource = cancellationTokenSource,
-                OwnerToken = ownerToken,
+                Context = new TimerContext(),
+                Task = s.task,
+                CancellationTokenSource = s.cancellationTokenSource,
+                OwnerToken = s.ownerToken,
             };
             ExecuteTimer(timer);
         });
@@ -300,121 +299,92 @@ internal static class SchedulerManager
         return cancellationTokenSource;
     }
 
-    public static Task NextTickAsync()
+    private interface IAsyncWork
     {
-        var tcs = new TaskCompletionSource<bool>();
+        public void Run();
+    }
 
-        _asyncOnTickTaskQueue.Enqueue(() =>
+    private sealed class AsyncWork<TState>( TState state, Action<TState> action ) : TaskCompletionSource, IAsyncWork
+    {
+        public void Run()
         {
             try
             {
-                tcs.SetResult(true);
+                action(state);
             }
             catch (Exception ex)
             {
-                tcs.SetException(ex);
+                SetException(ex);
+                return;
             }
-        });
 
-        return tcs.Task;
+            SetResult();
+        }
     }
 
-    public static Task NextWorldUpdateAsync()
+    private sealed class AsyncWork<TState, TResult>( TState state, Func<TState, TResult> func ) : TaskCompletionSource<TResult>, IAsyncWork
     {
-        var tcs = new TaskCompletionSource<bool>();
-
-        _asyncOnWorldUpdateTaskQueue.Enqueue(() =>
+        public void Run()
         {
+            TResult result;
             try
             {
-                tcs.SetResult(true);
+                result = func(state);
             }
             catch (Exception ex)
             {
-                tcs.SetException(ex);
+                SetException(ex);
+                return;
             }
-        });
 
-        return tcs.Task;
+            SetResult(result);
+        }
     }
 
-    public static Task<T> NextTickAsync<T>( Func<T> task )
+    private sealed class PostedWork<TState>( TState state, Action<TState> action ) : IAsyncWork
     {
-        var tcs = new TaskCompletionSource<T>();
-
-        _asyncOnTickTaskQueue.Enqueue(() =>
-        {
-            try
-            {
-                tcs.SetResult(task());
-            }
-            catch (Exception ex)
-            {
-                tcs.SetException(ex);
-            }
-        });
-
-        return tcs.Task;
+        public void Run() => action(state);
     }
 
-    public static Task<T> NextWorldUpdateAsync<T>( Func<T> task )
+    private static void PostNextTick<TState>( TState state, Action<TState> action )
     {
-        var tcs = new TaskCompletionSource<T>();
-
-        _asyncOnWorldUpdateTaskQueue.Enqueue(() =>
-        {
-            try
-            {
-                tcs.SetResult(task());
-            }
-            catch (Exception ex)
-            {
-                tcs.SetException(ex);
-            }
-        });
-
-        return tcs.Task;
+        _asyncOnTickTaskQueue.Enqueue(new PostedWork<TState>(state, action));
     }
 
-    public static Task NextTickAsync( Action action )
+    public static Task NextTickAsync<TState>( TState state, Action<TState> action )
     {
-        var tcs = new TaskCompletionSource<bool>();
-
-        _asyncOnTickTaskQueue.Enqueue(() =>
-        {
-            try
-            {
-                action();
-                tcs.SetResult(true);
-            }
-            catch (Exception ex)
-            {
-                tcs.SetException(ex);
-            }
-        });
-
-        return tcs.Task;
+        var work = new AsyncWork<TState>(state, action);
+        _asyncOnTickTaskQueue.Enqueue(work);
+        return work.Task;
     }
 
-    public static Task NextWorldUpdateAsync( Action action )
+    public static Task NextWorldUpdateAsync<TState>( TState state, Action<TState> action )
     {
-        var tcs = new TaskCompletionSource<bool>();
-
-        _asyncOnWorldUpdateTaskQueue.Enqueue(() =>
-        {
-            try
-            {
-                action();
-                tcs.SetResult(true);
-            }
-            catch (Exception ex)
-            {
-                tcs.SetException(ex);
-            }
-        });
-
-        return tcs.Task;
+        var work = new AsyncWork<TState>(state, action);
+        _asyncOnWorldUpdateTaskQueue.Enqueue(work);
+        return work.Task;
     }
+
+    public static Task<TResult> NextTickAsync<TState, TResult>( TState state, Func<TState, TResult> task )
+    {
+        var work = new AsyncWork<TState, TResult>(state, task);
+        _asyncOnTickTaskQueue.Enqueue(work);
+        return work.Task;
+    }
+
+    public static Task<TResult> NextWorldUpdateAsync<TState, TResult>( TState state, Func<TState, TResult> task )
+    {
+        var work = new AsyncWork<TState, TResult>(state, task);
+        _asyncOnWorldUpdateTaskQueue.Enqueue(work);
+        return work.Task;
+    }
+
+    public static Task NextTickAsync() => NextTickAsync(0, static _ => { });
+    public static Task NextWorldUpdateAsync() => NextWorldUpdateAsync(0, static _ => { });
+    public static Task NextTickAsync( Action action ) => NextTickAsync(action, static a => a());
+    public static Task NextWorldUpdateAsync( Action action ) => NextWorldUpdateAsync(action, static a => a());
+    public static Task<T> NextTickAsync<T>( Func<T> task ) => NextTickAsync(task, static f => f());
+    public static Task<T> NextWorldUpdateAsync<T>( Func<T> task ) => NextWorldUpdateAsync(task, static f => f());
 
     public static Task QueueOrNow<TState>( TState state, Action<TState> action, bool onWorldUpdate = false )
     {
@@ -424,13 +394,7 @@ internal static class SchedulerManager
             return Task.CompletedTask;
         }
 
-        return QueueOrNowOffThread(state, action, onWorldUpdate);
-    }
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static Task QueueOrNowOffThread<TState>( TState state, Action<TState> action, bool onWorldUpdate )
-    {
-        return onWorldUpdate ? NextWorldUpdateAsync(() => action(state)) : NextTickAsync(() => action(state));
+        return onWorldUpdate ? NextWorldUpdateAsync(state, action) : NextTickAsync(state, action);
     }
 
     public static Task QueueOrNow( Action action, bool onWorldUpdate = false )
@@ -451,13 +415,7 @@ internal static class SchedulerManager
             return Task.FromResult(task(state));
         }
 
-        return QueueOrNowOffThread(state, task, onWorldUpdate);
-    }
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static Task<TResult> QueueOrNowOffThread<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate )
-    {
-        return onWorldUpdate ? NextWorldUpdateAsync(() => task(state)) : NextTickAsync(() => task(state));
+        return onWorldUpdate ? NextWorldUpdateAsync(state, task) : NextTickAsync(state, task);
     }
 
     public static Task<T> QueueOrNow<T>( Func<T> task, bool onWorldUpdate = false )

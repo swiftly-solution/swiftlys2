@@ -57,6 +57,16 @@ internal class SchedulerService : ISchedulerService, IDisposable
         return SchedulerManager.NextTickAsync(task);
     }
 
+    public Task NextTickAsync<TState>( TState state, Action<TState> task )
+    {
+        return SchedulerManager.NextTickAsync(state, task);
+    }
+
+    public Task<TResult> NextTickAsync<TState, TResult>( TState state, Func<TState, TResult> task )
+    {
+        return SchedulerManager.NextTickAsync(state, task);
+    }
+
     public void NextWorldUpdate( Action task )
     {
         SchedulerManager.NextWorldUpdate(task, _lifecycleCts.Token);
@@ -82,6 +92,16 @@ internal class SchedulerService : ISchedulerService, IDisposable
     public Task<T> NextWorldUpdateAsync<T>( Func<T> task )
     {
         return SchedulerManager.NextWorldUpdateAsync(task);
+    }
+
+    public Task NextWorldUpdateAsync<TState>( TState state, Action<TState> task )
+    {
+        return SchedulerManager.NextWorldUpdateAsync(state, task);
+    }
+
+    public Task<TResult> NextWorldUpdateAsync<TState, TResult>( TState state, Func<TState, TResult> task )
+    {
+        return SchedulerManager.NextWorldUpdateAsync(state, task);
     }
 
     public Task QueueOrNow( Action task, bool onWorldUpdate = false )

@@ -270,9 +270,9 @@ internal class Player : IPlayer, IDisposable
 
     public Task KickAsync( string reason, ENetworkDisconnectionReason gameReason )
     {
-        return SchedulerManager.NextTickAsync(() =>
+        return SchedulerManager.NextTickAsync((self: this, reason, gameReason), static s =>
         {
-            NativePlayer.Kick(Slot, reason, (int)gameReason);
+            NativePlayer.Kick(s.self.Slot, s.reason, (int)s.gameReason);
         });
     }
 

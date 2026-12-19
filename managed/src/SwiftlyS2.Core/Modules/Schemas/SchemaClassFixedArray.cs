@@ -18,5 +18,11 @@ internal class SchemaClassFixedArray<T> : SchemaField, ISchemaClassFixedArray<T>
         ElementSize = elementSize;
     }
 
-    public T this[int index] => T.From(_Handle + index * ElementSize);
+    public T this[int index] {
+        get {
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, ElementCount);
+            return T.From(_Handle + (index * ElementSize));
+        }
+    }
 }
