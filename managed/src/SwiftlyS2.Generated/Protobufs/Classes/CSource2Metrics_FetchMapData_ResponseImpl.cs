@@ -13,5 +13,5 @@ internal class CSource2Metrics_FetchMapData_ResponseImpl : TypedProtobuf<CSource
     }
 
     public IProtobufRepeatedFieldSubMessageType<CSource2Metrics_FetchMapData_Response_MapData> Results
-    { get => new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_FetchMapData_Response_MapData>(Accessor, "results"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_FetchMapData_Response_MapData>(Accessor, 1 /* results */); }
+}

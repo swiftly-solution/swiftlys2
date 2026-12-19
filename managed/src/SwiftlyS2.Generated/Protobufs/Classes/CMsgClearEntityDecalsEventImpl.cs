@@ -13,5 +13,5 @@ internal class CMsgClearEntityDecalsEventImpl : NetMessage<CMsgClearEntityDecals
     }
 
     public uint Flagstoclear
-    { get => Accessor.GetUInt32("flagstoclear"); set => Accessor.SetUInt32("flagstoclear", value); }
-}
+    { get => Accessor.GetUInt32(1 /* flagstoclear */); set => Accessor.SetUInt32(1 /* flagstoclear */, value); }
+}

@@ -13,9 +13,9 @@ internal class CSOEconItemAttributeImpl : TypedProtobuf<CSOEconItemAttribute>, C
     }
 
     public uint DefIndex
-    { get => Accessor.GetUInt32("def_index"); set => Accessor.SetUInt32("def_index", value); }
+    { get => Accessor.GetUInt32(1 /* def_index */); set => Accessor.SetUInt32(1 /* def_index */, value); }
     public uint Value
-    { get => Accessor.GetUInt32("value"); set => Accessor.SetUInt32("value", value); }
+    { get => Accessor.GetUInt32(2 /* value */); set => Accessor.SetUInt32(2 /* value */, value); }
     public byte[] ValueBytes
-    { get => Accessor.GetBytes("value_bytes"); set => Accessor.SetBytes("value_bytes", value); }
-}
+    { get => Accessor.GetBytes(3 /* value_bytes */); set => Accessor.SetBytes(3 /* value_bytes */, value); }
+}

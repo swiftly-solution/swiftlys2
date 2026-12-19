@@ -12,4 +12,4 @@ internal class CMsgSDONoMemcachedImpl : TypedProtobuf<CMsgSDONoMemcached>, CMsgS
     {
     }
 
-}
+}

@@ -13,5 +13,5 @@ internal class CCommunity_TerminateGamePersonalDataEntries_ResponseImpl : TypedP
     }
 
     public uint Gceresult
-    { get => Accessor.GetUInt32("gceresult"); set => Accessor.SetUInt32("gceresult", value); }
-}
+    { get => Accessor.GetUInt32(1 /* gceresult */); set => Accessor.SetUInt32(1 /* gceresult */, value); }
+}

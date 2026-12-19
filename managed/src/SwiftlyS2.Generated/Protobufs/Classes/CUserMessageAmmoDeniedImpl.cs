@@ -13,5 +13,5 @@ internal class CUserMessageAmmoDeniedImpl : NetMessage<CUserMessageAmmoDenied>, 
     }
 
     public uint AmmoId
-    { get => Accessor.GetUInt32("ammo_id"); set => Accessor.SetUInt32("ammo_id", value); }
-}
+    { get => Accessor.GetUInt32(1 /* ammo_id */); set => Accessor.SetUInt32(1 /* ammo_id */, value); }
+}

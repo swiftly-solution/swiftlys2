@@ -13,7 +13,7 @@ internal class ScoreLeaderboardData_AccountEntriesImpl : TypedProtobuf<ScoreLead
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public IProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry> Entries
-    { get => new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, "entries"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<ScoreLeaderboardData_Entry>(Accessor, 2 /* entries */); }
+}

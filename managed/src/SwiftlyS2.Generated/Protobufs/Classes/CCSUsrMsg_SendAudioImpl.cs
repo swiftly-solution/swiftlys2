@@ -13,5 +13,5 @@ internal class CCSUsrMsg_SendAudioImpl : NetMessage<CCSUsrMsg_SendAudio>, CCSUsr
     }
 
     public string RadioSound
-    { get => Accessor.GetString("radio_sound"); set => Accessor.SetString("radio_sound", value); }
-}
+    { get => Accessor.GetString(1 /* radio_sound */); set => Accessor.SetString(1 /* radio_sound */, value); }
+}

@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_Client2GCStreamUnlockImpl : TypedProtobuf<CMsg
     }
 
     public ulong Ticket
-    { get => Accessor.GetUInt64("ticket"); set => Accessor.SetUInt64("ticket", value); }
+    { get => Accessor.GetUInt64(1 /* ticket */); set => Accessor.SetUInt64(1 /* ticket */, value); }
     public int Os
-    { get => Accessor.GetInt32("os"); set => Accessor.SetInt32("os", value); }
-}
+    { get => Accessor.GetInt32(2 /* os */); set => Accessor.SetInt32(2 /* os */, value); }
+}

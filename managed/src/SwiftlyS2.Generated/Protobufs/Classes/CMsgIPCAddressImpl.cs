@@ -13,7 +13,7 @@ internal class CMsgIPCAddressImpl : TypedProtobuf<CMsgIPCAddress>, CMsgIPCAddres
     }
 
     public ulong ComputerGuid
-    { get => Accessor.GetUInt64("computer_guid"); set => Accessor.SetUInt64("computer_guid", value); }
+    { get => Accessor.GetUInt64(1 /* computer_guid */); set => Accessor.SetUInt64(1 /* computer_guid */, value); }
     public uint ProcessId
-    { get => Accessor.GetUInt32("process_id"); set => Accessor.SetUInt32("process_id", value); }
-}
+    { get => Accessor.GetUInt32(2 /* process_id */); set => Accessor.SetUInt32(2 /* process_id */, value); }
+}

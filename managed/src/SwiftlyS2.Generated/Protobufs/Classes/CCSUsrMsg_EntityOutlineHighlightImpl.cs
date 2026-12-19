@@ -13,7 +13,7 @@ internal class CCSUsrMsg_EntityOutlineHighlightImpl : NetMessage<CCSUsrMsg_Entit
     }
 
     public int Entidx
-    { get => Accessor.GetInt32("entidx"); set => Accessor.SetInt32("entidx", value); }
+    { get => Accessor.GetInt32(1 /* entidx */); set => Accessor.SetInt32(1 /* entidx */, value); }
     public bool Removehighlight
-    { get => Accessor.GetBool("removehighlight"); set => Accessor.SetBool("removehighlight", value); }
-}
+    { get => Accessor.GetBool(2 /* removehighlight */); set => Accessor.SetBool(2 /* removehighlight */, value); }
+}

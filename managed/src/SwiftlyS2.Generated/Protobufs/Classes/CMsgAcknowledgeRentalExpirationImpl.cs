@@ -13,5 +13,5 @@ internal class CMsgAcknowledgeRentalExpirationImpl : TypedProtobuf<CMsgAcknowled
     }
 
     public ulong CrateItemId
-    { get => Accessor.GetUInt64("crate_item_id"); set => Accessor.SetUInt64("crate_item_id", value); }
-}
+    { get => Accessor.GetUInt64(1 /* crate_item_id */); set => Accessor.SetUInt64(1 /* crate_item_id */, value); }
+}

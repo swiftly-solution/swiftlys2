@@ -13,9 +13,9 @@ internal class CSource2Metrics_FetchMapData_Response_MapDataImpl : TypedProtobuf
     }
 
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(1 /* name */); set => Accessor.SetString(1 /* name */, value); }
     public string Type
-    { get => Accessor.GetString("type"); set => Accessor.SetString("type", value); }
+    { get => Accessor.GetString(2 /* type */); set => Accessor.SetString(2 /* type */, value); }
     public string Data
-    { get => Accessor.GetString("data"); set => Accessor.SetString("data", value); }
-}
+    { get => Accessor.GetString(3 /* data */); set => Accessor.SetString(3 /* data */, value); }
+}

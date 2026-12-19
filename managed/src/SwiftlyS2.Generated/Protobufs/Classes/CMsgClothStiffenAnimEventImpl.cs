@@ -13,15 +13,15 @@ internal class CMsgClothStiffenAnimEventImpl : NetMessage<CMsgClothStiffenAnimEv
     }
 
     public int SourceEntityIndex
-    { get => Accessor.GetInt32("source_entity_index"); set => Accessor.SetInt32("source_entity_index", value); }
+    { get => Accessor.GetInt32(1 /* source_entity_index */); set => Accessor.SetInt32(1 /* source_entity_index */, value); }
     public int VertexSetHash
-    { get => Accessor.GetInt32("vertex_set_hash"); set => Accessor.SetInt32("vertex_set_hash", value); }
+    { get => Accessor.GetInt32(2 /* vertex_set_hash */); set => Accessor.SetInt32(2 /* vertex_set_hash */, value); }
     public float Intensity
-    { get => Accessor.GetFloat("intensity"); set => Accessor.SetFloat("intensity", value); }
+    { get => Accessor.GetFloat(3 /* intensity */); set => Accessor.SetFloat(3 /* intensity */, value); }
     public float Length
-    { get => Accessor.GetFloat("length"); set => Accessor.SetFloat("length", value); }
+    { get => Accessor.GetFloat(4 /* length */); set => Accessor.SetFloat(4 /* length */, value); }
     public float SpeedIn
-    { get => Accessor.GetFloat("speed_in"); set => Accessor.SetFloat("speed_in", value); }
+    { get => Accessor.GetFloat(5 /* speed_in */); set => Accessor.SetFloat(5 /* speed_in */, value); }
     public float SpeedOut
-    { get => Accessor.GetFloat("speed_out"); set => Accessor.SetFloat("speed_out", value); }
-}
+    { get => Accessor.GetFloat(6 /* speed_out */); set => Accessor.SetFloat(6 /* speed_out */, value); }
+}

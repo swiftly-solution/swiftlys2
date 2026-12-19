@@ -13,53 +13,53 @@ internal class CEconItemPreviewDataBlockImpl : TypedProtobuf<CEconItemPreviewDat
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public ulong Itemid
-    { get => Accessor.GetUInt64("itemid"); set => Accessor.SetUInt64("itemid", value); }
+    { get => Accessor.GetUInt64(2 /* itemid */); set => Accessor.SetUInt64(2 /* itemid */, value); }
     public uint Defindex
-    { get => Accessor.GetUInt32("defindex"); set => Accessor.SetUInt32("defindex", value); }
+    { get => Accessor.GetUInt32(3 /* defindex */); set => Accessor.SetUInt32(3 /* defindex */, value); }
     public uint Paintindex
-    { get => Accessor.GetUInt32("paintindex"); set => Accessor.SetUInt32("paintindex", value); }
+    { get => Accessor.GetUInt32(4 /* paintindex */); set => Accessor.SetUInt32(4 /* paintindex */, value); }
     public uint Rarity
-    { get => Accessor.GetUInt32("rarity"); set => Accessor.SetUInt32("rarity", value); }
+    { get => Accessor.GetUInt32(5 /* rarity */); set => Accessor.SetUInt32(5 /* rarity */, value); }
     public uint Quality
-    { get => Accessor.GetUInt32("quality"); set => Accessor.SetUInt32("quality", value); }
+    { get => Accessor.GetUInt32(6 /* quality */); set => Accessor.SetUInt32(6 /* quality */, value); }
     public uint Paintwear
-    { get => Accessor.GetUInt32("paintwear"); set => Accessor.SetUInt32("paintwear", value); }
+    { get => Accessor.GetUInt32(7 /* paintwear */); set => Accessor.SetUInt32(7 /* paintwear */, value); }
     public uint Paintseed
-    { get => Accessor.GetUInt32("paintseed"); set => Accessor.SetUInt32("paintseed", value); }
+    { get => Accessor.GetUInt32(8 /* paintseed */); set => Accessor.SetUInt32(8 /* paintseed */, value); }
     public uint Killeaterscoretype
-    { get => Accessor.GetUInt32("killeaterscoretype"); set => Accessor.SetUInt32("killeaterscoretype", value); }
+    { get => Accessor.GetUInt32(9 /* killeaterscoretype */); set => Accessor.SetUInt32(9 /* killeaterscoretype */, value); }
     public uint Killeatervalue
-    { get => Accessor.GetUInt32("killeatervalue"); set => Accessor.SetUInt32("killeatervalue", value); }
+    { get => Accessor.GetUInt32(10 /* killeatervalue */); set => Accessor.SetUInt32(10 /* killeatervalue */, value); }
     public IProtobufRepeatedFieldValueType<string> Customnames
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "customnames"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 11 /* customnames */); }
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Stickers
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, "stickers"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 12 /* stickers */); }
     public uint Inventory
-    { get => Accessor.GetUInt32("inventory"); set => Accessor.SetUInt32("inventory", value); }
+    { get => Accessor.GetUInt32(13 /* inventory */); set => Accessor.SetUInt32(13 /* inventory */, value); }
     public uint Origin
-    { get => Accessor.GetUInt32("origin"); set => Accessor.SetUInt32("origin", value); }
+    { get => Accessor.GetUInt32(14 /* origin */); set => Accessor.SetUInt32(14 /* origin */, value); }
     public uint Questid
-    { get => Accessor.GetUInt32("questid"); set => Accessor.SetUInt32("questid", value); }
+    { get => Accessor.GetUInt32(15 /* questid */); set => Accessor.SetUInt32(15 /* questid */, value); }
     public uint Dropreason
-    { get => Accessor.GetUInt32("dropreason"); set => Accessor.SetUInt32("dropreason", value); }
+    { get => Accessor.GetUInt32(16 /* dropreason */); set => Accessor.SetUInt32(16 /* dropreason */, value); }
     public uint Musicindex
-    { get => Accessor.GetUInt32("musicindex"); set => Accessor.SetUInt32("musicindex", value); }
+    { get => Accessor.GetUInt32(17 /* musicindex */); set => Accessor.SetUInt32(17 /* musicindex */, value); }
     public int Entindex
-    { get => Accessor.GetInt32("entindex"); set => Accessor.SetInt32("entindex", value); }
+    { get => Accessor.GetInt32(18 /* entindex */); set => Accessor.SetInt32(18 /* entindex */, value); }
     public uint Petindex
-    { get => Accessor.GetUInt32("petindex"); set => Accessor.SetUInt32("petindex", value); }
+    { get => Accessor.GetUInt32(19 /* petindex */); set => Accessor.SetUInt32(19 /* petindex */, value); }
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Keychains
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, "keychains"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 20 /* keychains */); }
     public uint Style
-    { get => Accessor.GetUInt32("style"); set => Accessor.SetUInt32("style", value); }
+    { get => Accessor.GetUInt32(21 /* style */); set => Accessor.SetUInt32(21 /* style */, value); }
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker> Variations
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, "variations"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock_Sticker>(Accessor, 22 /* variations */); }
     public uint UpgradeLevel
-    { get => Accessor.GetUInt32("upgrade_level"); set => Accessor.SetUInt32("upgrade_level", value); }
+    { get => Accessor.GetUInt32(23 /* upgrade_level */); set => Accessor.SetUInt32(23 /* upgrade_level */, value); }
     public uint PetFoodExpirationDate
-    { get => Accessor.GetUInt32("pet_food_expiration_date"); set => Accessor.SetUInt32("pet_food_expiration_date", value); }
+    { get => Accessor.GetUInt32(24 /* pet_food_expiration_date */); set => Accessor.SetUInt32(24 /* pet_food_expiration_date */, value); }
     public byte[] Blobdata
-    { get => Accessor.GetBytes("blobdata"); set => Accessor.SetBytes("blobdata", value); }
-}
+    { get => Accessor.GetBytes(25 /* blobdata */); set => Accessor.SetBytes(25 /* blobdata */, value); }
+}

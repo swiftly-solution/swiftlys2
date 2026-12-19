@@ -13,7 +13,7 @@ internal class CUserMessageRequestDllStatusImpl : NetMessage<CUserMessageRequest
     }
 
     public string DllAction
-    { get => Accessor.GetString("dll_action"); set => Accessor.SetString("dll_action", value); }
+    { get => Accessor.GetString(1 /* dll_action */); set => Accessor.SetString(1 /* dll_action */, value); }
     public bool FullReport
-    { get => Accessor.GetBool("full_report"); set => Accessor.SetBool("full_report", value); }
-}
+    { get => Accessor.GetBool(2 /* full_report */); set => Accessor.SetBool(2 /* full_report */, value); }
+}

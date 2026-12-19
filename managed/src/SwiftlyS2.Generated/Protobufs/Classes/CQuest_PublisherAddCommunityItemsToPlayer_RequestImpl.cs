@@ -13,17 +13,17 @@ internal class CQuest_PublisherAddCommunityItemsToPlayer_RequestImpl : TypedProt
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
     public uint MatchItemType
-    { get => Accessor.GetUInt32("match_item_type"); set => Accessor.SetUInt32("match_item_type", value); }
+    { get => Accessor.GetUInt32(3 /* match_item_type */); set => Accessor.SetUInt32(3 /* match_item_type */, value); }
     public uint MatchItemClass
-    { get => Accessor.GetUInt32("match_item_class"); set => Accessor.SetUInt32("match_item_class", value); }
+    { get => Accessor.GetUInt32(4 /* match_item_class */); set => Accessor.SetUInt32(4 /* match_item_class */, value); }
     public string PrefixItemName
-    { get => Accessor.GetString("prefix_item_name"); set => Accessor.SetString("prefix_item_name", value); }
+    { get => Accessor.GetString(5 /* prefix_item_name */); set => Accessor.SetString(5 /* prefix_item_name */, value); }
     public IProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute> Attributes
-    { get => new ProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute>(Accessor, "attributes"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CQuest_PublisherAddCommunityItemsToPlayer_Request_Attribute>(Accessor, 6 /* attributes */); }
     public string Note
-    { get => Accessor.GetString("note"); set => Accessor.SetString("note", value); }
-}
+    { get => Accessor.GetString(7 /* note */); set => Accessor.SetString(7 /* note */, value); }
+}

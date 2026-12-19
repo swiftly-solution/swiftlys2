@@ -13,9 +13,9 @@ internal class CMsgGC_GlobalGame_PlayImpl : TypedProtobuf<CMsgGC_GlobalGame_Play
     }
 
     public ulong Ticket
-    { get => Accessor.GetUInt64("ticket"); set => Accessor.SetUInt64("ticket", value); }
+    { get => Accessor.GetUInt64(1 /* ticket */); set => Accessor.SetUInt64(1 /* ticket */, value); }
     public uint Gametimems
-    { get => Accessor.GetUInt32("gametimems"); set => Accessor.SetUInt32("gametimems", value); }
+    { get => Accessor.GetUInt32(2 /* gametimems */); set => Accessor.SetUInt32(2 /* gametimems */, value); }
     public uint Msperpoint
-    { get => Accessor.GetUInt32("msperpoint"); set => Accessor.SetUInt32("msperpoint", value); }
-}
+    { get => Accessor.GetUInt32(3 /* msperpoint */); set => Accessor.SetUInt32(3 /* msperpoint */, value); }
+}

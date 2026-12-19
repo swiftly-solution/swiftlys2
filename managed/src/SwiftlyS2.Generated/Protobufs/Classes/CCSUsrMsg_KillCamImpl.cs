@@ -13,9 +13,9 @@ internal class CCSUsrMsg_KillCamImpl : NetMessage<CCSUsrMsg_KillCam>, CCSUsrMsg_
     }
 
     public int ObsMode
-    { get => Accessor.GetInt32("obs_mode"); set => Accessor.SetInt32("obs_mode", value); }
+    { get => Accessor.GetInt32(1 /* obs_mode */); set => Accessor.SetInt32(1 /* obs_mode */, value); }
     public int FirstTarget
-    { get => Accessor.GetInt32("first_target"); set => Accessor.SetInt32("first_target", value); }
+    { get => Accessor.GetInt32(2 /* first_target */); set => Accessor.SetInt32(2 /* first_target */, value); }
     public int SecondTarget
-    { get => Accessor.GetInt32("second_target"); set => Accessor.SetInt32("second_target", value); }
-}
+    { get => Accessor.GetInt32(3 /* second_target */); set => Accessor.SetInt32(3 /* second_target */, value); }
+}

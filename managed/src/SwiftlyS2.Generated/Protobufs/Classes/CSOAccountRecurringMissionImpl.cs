@@ -13,11 +13,11 @@ internal class CSOAccountRecurringMissionImpl : TypedProtobuf<CSOAccountRecurrin
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint MissionId
-    { get => Accessor.GetUInt32("mission_id"); set => Accessor.SetUInt32("mission_id", value); }
+    { get => Accessor.GetUInt32(2 /* mission_id */); set => Accessor.SetUInt32(2 /* mission_id */, value); }
     public uint Period
-    { get => Accessor.GetUInt32("period"); set => Accessor.SetUInt32("period", value); }
+    { get => Accessor.GetUInt32(3 /* period */); set => Accessor.SetUInt32(3 /* period */, value); }
     public uint Progress
-    { get => Accessor.GetUInt32("progress"); set => Accessor.SetUInt32("progress", value); }
-}
+    { get => Accessor.GetUInt32(4 /* progress */); set => Accessor.SetUInt32(4 /* progress */, value); }
+}

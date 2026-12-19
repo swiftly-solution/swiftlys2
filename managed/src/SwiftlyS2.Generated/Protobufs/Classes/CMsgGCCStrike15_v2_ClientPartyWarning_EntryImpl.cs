@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientPartyWarning_EntryImpl : TypedProtobuf<C
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public uint Warntype
-    { get => Accessor.GetUInt32("warntype"); set => Accessor.SetUInt32("warntype", value); }
-}
+    { get => Accessor.GetUInt32(2 /* warntype */); set => Accessor.SetUInt32(2 /* warntype */, value); }
+}

@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_SetPlayerLeaderboardSafeNameImpl : TypedProtob
     }
 
     public string LeaderboardSafeName
-    { get => Accessor.GetString("leaderboard_safe_name"); set => Accessor.SetString("leaderboard_safe_name", value); }
-}
+    { get => Accessor.GetString(1 /* leaderboard_safe_name */); set => Accessor.SetString(1 /* leaderboard_safe_name */, value); }
+}

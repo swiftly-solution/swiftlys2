@@ -13,9 +13,9 @@ internal class CUserMessageUpdateCssClassesImpl : NetMessage<CUserMessageUpdateC
     }
 
     public int TargetWorldPanel
-    { get => Accessor.GetInt32("target_world_panel"); set => Accessor.SetInt32("target_world_panel", value); }
+    { get => Accessor.GetInt32(1 /* target_world_panel */); set => Accessor.SetInt32(1 /* target_world_panel */, value); }
     public string CssClasses
-    { get => Accessor.GetString("css_classes"); set => Accessor.SetString("css_classes", value); }
+    { get => Accessor.GetString(2 /* css_classes */); set => Accessor.SetString(2 /* css_classes */, value); }
     public bool IsAdd
-    { get => Accessor.GetBool("is_add"); set => Accessor.SetBool("is_add", value); }
-}
+    { get => Accessor.GetBool(3 /* is_add */); set => Accessor.SetBool(3 /* is_add */, value); }
+}

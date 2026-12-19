@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_AccountPrivacySettingsImpl : TypedProtobuf<CMs
     }
 
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting> Settings
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting>(Accessor, "settings"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_AccountPrivacySettings_Setting>(Accessor, 1 /* settings */); }
+}

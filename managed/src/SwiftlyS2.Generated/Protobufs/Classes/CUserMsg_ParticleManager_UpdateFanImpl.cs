@@ -13,17 +13,17 @@ internal class CUserMsg_ParticleManager_UpdateFanImpl : TypedProtobuf<CUserMsg_P
     }
 
     public bool Active
-    { get => Accessor.GetBool("active"); set => Accessor.SetBool("active", value); }
+    { get => Accessor.GetBool(1 /* active */); set => Accessor.SetBool(1 /* active */, value); }
     public Vector FanOrigin
-    { get => Accessor.GetVector("fan_origin"); set => Accessor.SetVector("fan_origin", value); }
+    { get => Accessor.GetVector(2 /* fan_origin */); set => Accessor.SetVector(2 /* fan_origin */, value); }
     public Vector FanOriginOffset
-    { get => Accessor.GetVector("fan_origin_offset"); set => Accessor.SetVector("fan_origin_offset", value); }
+    { get => Accessor.GetVector(3 /* fan_origin_offset */); set => Accessor.SetVector(3 /* fan_origin_offset */, value); }
     public Vector FanDirection
-    { get => Accessor.GetVector("fan_direction"); set => Accessor.SetVector("fan_direction", value); }
+    { get => Accessor.GetVector(4 /* fan_direction */); set => Accessor.SetVector(4 /* fan_direction */, value); }
     public float FanRampRatio
-    { get => Accessor.GetFloat("fan_ramp_ratio"); set => Accessor.SetFloat("fan_ramp_ratio", value); }
+    { get => Accessor.GetFloat(7 /* fan_ramp_ratio */); set => Accessor.SetFloat(7 /* fan_ramp_ratio */, value); }
     public Vector BoundsMins
-    { get => Accessor.GetVector("bounds_mins"); set => Accessor.SetVector("bounds_mins", value); }
+    { get => Accessor.GetVector(5 /* bounds_mins */); set => Accessor.SetVector(5 /* bounds_mins */, value); }
     public Vector BoundsMaxs
-    { get => Accessor.GetVector("bounds_maxs"); set => Accessor.SetVector("bounds_maxs", value); }
-}
+    { get => Accessor.GetVector(6 /* bounds_maxs */); set => Accessor.SetVector(6 /* bounds_maxs */, value); }
+}

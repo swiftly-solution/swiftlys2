@@ -13,9 +13,9 @@ internal class CMsgSerializedSOCacheImpl : TypedProtobuf<CMsgSerializedSOCache>,
     }
 
     public uint FileVersion
-    { get => Accessor.GetUInt32("file_version"); set => Accessor.SetUInt32("file_version", value); }
+    { get => Accessor.GetUInt32(1 /* file_version */); set => Accessor.SetUInt32(1 /* file_version */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgSerializedSOCache_Cache> Caches
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSerializedSOCache_Cache>(Accessor, "caches"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgSerializedSOCache_Cache>(Accessor, 2 /* caches */); }
     public uint GcSocacheFileVersion
-    { get => Accessor.GetUInt32("gc_socache_file_version"); set => Accessor.SetUInt32("gc_socache_file_version", value); }
-}
+    { get => Accessor.GetUInt32(3 /* gc_socache_file_version */); set => Accessor.SetUInt32(3 /* gc_socache_file_version */, value); }
+}

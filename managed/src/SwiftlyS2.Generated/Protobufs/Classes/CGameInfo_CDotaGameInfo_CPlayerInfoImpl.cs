@@ -13,13 +13,13 @@ internal class CGameInfo_CDotaGameInfo_CPlayerInfoImpl : TypedProtobuf<CGameInfo
     }
 
     public string HeroName
-    { get => Accessor.GetString("hero_name"); set => Accessor.SetString("hero_name", value); }
+    { get => Accessor.GetString(1 /* hero_name */); set => Accessor.SetString(1 /* hero_name */, value); }
     public string PlayerName
-    { get => Accessor.GetString("player_name"); set => Accessor.SetString("player_name", value); }
+    { get => Accessor.GetString(2 /* player_name */); set => Accessor.SetString(2 /* player_name */, value); }
     public bool IsFakeClient
-    { get => Accessor.GetBool("is_fake_client"); set => Accessor.SetBool("is_fake_client", value); }
+    { get => Accessor.GetBool(3 /* is_fake_client */); set => Accessor.SetBool(3 /* is_fake_client */, value); }
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(4 /* steamid */); set => Accessor.SetUInt64(4 /* steamid */, value); }
     public int GameTeam
-    { get => Accessor.GetInt32("game_team"); set => Accessor.SetInt32("game_team", value); }
-}
+    { get => Accessor.GetInt32(5 /* game_team */); set => Accessor.SetInt32(5 /* game_team */, value); }
+}

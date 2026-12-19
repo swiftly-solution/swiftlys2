@@ -13,7 +13,7 @@ internal class CCSUsrMsg_CounterStrafeImpl : NetMessage<CCSUsrMsg_CounterStrafe>
     }
 
     public int PressToReleaseNs
-    { get => Accessor.GetInt32("press_to_release_ns"); set => Accessor.SetInt32("press_to_release_ns", value); }
+    { get => Accessor.GetInt32(1 /* press_to_release_ns */); set => Accessor.SetInt32(1 /* press_to_release_ns */, value); }
     public int TotalKeysDown
-    { get => Accessor.GetInt32("total_keys_down"); set => Accessor.SetInt32("total_keys_down", value); }
-}
+    { get => Accessor.GetInt32(2 /* total_keys_down */); set => Accessor.SetInt32(2 /* total_keys_down */, value); }
+}

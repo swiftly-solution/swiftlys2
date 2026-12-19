@@ -13,11 +13,11 @@ internal class CP2P_VRAvatarPositionImpl : TypedProtobuf<CP2P_VRAvatarPosition>,
     }
 
     public IProtobufRepeatedFieldSubMessageType<CP2P_VRAvatarPosition_COrientation> BodyParts
-    { get => new ProtobufRepeatedFieldSubMessageType<CP2P_VRAvatarPosition_COrientation>(Accessor, "body_parts"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CP2P_VRAvatarPosition_COrientation>(Accessor, 1 /* body_parts */); }
     public int HatId
-    { get => Accessor.GetInt32("hat_id"); set => Accessor.SetInt32("hat_id", value); }
+    { get => Accessor.GetInt32(2 /* hat_id */); set => Accessor.SetInt32(2 /* hat_id */, value); }
     public int SceneId
-    { get => Accessor.GetInt32("scene_id"); set => Accessor.SetInt32("scene_id", value); }
+    { get => Accessor.GetInt32(3 /* scene_id */); set => Accessor.SetInt32(3 /* scene_id */, value); }
     public int WorldScale
-    { get => Accessor.GetInt32("world_scale"); set => Accessor.SetInt32("world_scale", value); }
-}
+    { get => Accessor.GetInt32(4 /* world_scale */); set => Accessor.SetInt32(4 /* world_scale */, value); }
+}

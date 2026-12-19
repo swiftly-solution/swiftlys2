@@ -13,5 +13,5 @@ internal class CDemoSpawnGroupsHLTVBroadcastImpl : TypedProtobuf<CDemoSpawnGroup
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(1 /* data */); set => Accessor.SetBytes(1 /* data */, value); }
+}

@@ -13,5 +13,5 @@ internal class CMsgSosStopSoundEventImpl : NetMessage<CMsgSosStopSoundEvent>, CM
     }
 
     public int SoundeventGuid
-    { get => Accessor.GetInt32("soundevent_guid"); set => Accessor.SetInt32("soundevent_guid", value); }
-}
+    { get => Accessor.GetInt32(1 /* soundevent_guid */); set => Accessor.SetInt32(1 /* soundevent_guid */, value); }
+}

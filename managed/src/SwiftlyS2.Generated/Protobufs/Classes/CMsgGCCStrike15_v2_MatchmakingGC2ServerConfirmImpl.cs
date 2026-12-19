@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_MatchmakingGC2ServerConfirmImpl : TypedProtobu
     }
 
     public uint Token
-    { get => Accessor.GetUInt32("token"); set => Accessor.SetUInt32("token", value); }
+    { get => Accessor.GetUInt32(1 /* token */); set => Accessor.SetUInt32(1 /* token */, value); }
     public uint Stamp
-    { get => Accessor.GetUInt32("stamp"); set => Accessor.SetUInt32("stamp", value); }
+    { get => Accessor.GetUInt32(2 /* stamp */); set => Accessor.SetUInt32(2 /* stamp */, value); }
     public ulong Exchange
-    { get => Accessor.GetUInt64("exchange"); set => Accessor.SetUInt64("exchange", value); }
+    { get => Accessor.GetUInt64(3 /* exchange */); set => Accessor.SetUInt64(3 /* exchange */, value); }
     public uint Retry
-    { get => Accessor.GetUInt32("retry"); set => Accessor.SetUInt32("retry", value); }
-}
+    { get => Accessor.GetUInt32(4 /* retry */); set => Accessor.SetUInt32(4 /* retry */, value); }
+}

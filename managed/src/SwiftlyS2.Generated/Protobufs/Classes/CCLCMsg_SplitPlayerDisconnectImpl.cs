@@ -13,5 +13,5 @@ internal class CCLCMsg_SplitPlayerDisconnectImpl : NetMessage<CCLCMsg_SplitPlaye
     }
 
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
-}
+    { get => Accessor.GetInt32(1 /* slot */); set => Accessor.SetInt32(1 /* slot */, value); }
+}

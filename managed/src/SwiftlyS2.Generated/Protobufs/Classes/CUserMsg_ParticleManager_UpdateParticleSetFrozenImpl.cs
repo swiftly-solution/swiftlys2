@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_UpdateParticleSetFrozenImpl : TypedProto
     }
 
     public bool SetFrozen
-    { get => Accessor.GetBool("set_frozen"); set => Accessor.SetBool("set_frozen", value); }
+    { get => Accessor.GetBool(1 /* set_frozen */); set => Accessor.SetBool(1 /* set_frozen */, value); }
     public float TransitionDuration
-    { get => Accessor.GetFloat("transition_duration"); set => Accessor.SetFloat("transition_duration", value); }
-}
+    { get => Accessor.GetFloat(2 /* transition_duration */); set => Accessor.SetFloat(2 /* transition_duration */, value); }
+}

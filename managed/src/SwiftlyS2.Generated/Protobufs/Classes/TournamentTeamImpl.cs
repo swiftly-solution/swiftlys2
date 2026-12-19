@@ -13,13 +13,13 @@ internal class TournamentTeamImpl : TypedProtobuf<TournamentTeam>, TournamentTea
     }
 
     public int TeamId
-    { get => Accessor.GetInt32("team_id"); set => Accessor.SetInt32("team_id", value); }
+    { get => Accessor.GetInt32(1 /* team_id */); set => Accessor.SetInt32(1 /* team_id */, value); }
     public string TeamTag
-    { get => Accessor.GetString("team_tag"); set => Accessor.SetString("team_tag", value); }
+    { get => Accessor.GetString(2 /* team_tag */); set => Accessor.SetString(2 /* team_tag */, value); }
     public string TeamFlag
-    { get => Accessor.GetString("team_flag"); set => Accessor.SetString("team_flag", value); }
+    { get => Accessor.GetString(3 /* team_flag */); set => Accessor.SetString(3 /* team_flag */, value); }
     public string TeamName
-    { get => Accessor.GetString("team_name"); set => Accessor.SetString("team_name", value); }
+    { get => Accessor.GetString(4 /* team_name */); set => Accessor.SetString(4 /* team_name */, value); }
     public IProtobufRepeatedFieldSubMessageType<TournamentPlayer> Players
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentPlayer>(Accessor, "players"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<TournamentPlayer>(Accessor, 5 /* players */); }
+}

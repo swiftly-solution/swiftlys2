@@ -13,9 +13,9 @@ internal class CDemoAnimationHeaderImpl : TypedProtobuf<CDemoAnimationHeader>, C
     }
 
     public int EntityId
-    { get => Accessor.GetInt32("entity_id"); set => Accessor.SetInt32("entity_id", value); }
+    { get => Accessor.GetInt32(1 /* entity_id */); set => Accessor.SetInt32(1 /* entity_id */, value); }
     public int Tick
-    { get => Accessor.GetInt32("tick"); set => Accessor.SetInt32("tick", value); }
+    { get => Accessor.GetInt32(2 /* tick */); set => Accessor.SetInt32(2 /* tick */, value); }
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(3 /* data */); set => Accessor.SetBytes(3 /* data */, value); }
+}

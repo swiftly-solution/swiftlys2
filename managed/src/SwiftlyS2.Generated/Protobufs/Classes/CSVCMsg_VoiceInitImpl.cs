@@ -13,9 +13,9 @@ internal class CSVCMsg_VoiceInitImpl : NetMessage<CSVCMsg_VoiceInit>, CSVCMsg_Vo
     }
 
     public int Quality
-    { get => Accessor.GetInt32("quality"); set => Accessor.SetInt32("quality", value); }
+    { get => Accessor.GetInt32(1 /* quality */); set => Accessor.SetInt32(1 /* quality */, value); }
     public string Codec
-    { get => Accessor.GetString("codec"); set => Accessor.SetString("codec", value); }
+    { get => Accessor.GetString(2 /* codec */); set => Accessor.SetString(2 /* codec */, value); }
     public int Version
-    { get => Accessor.GetInt32("version"); set => Accessor.SetInt32("version", value); }
-}
+    { get => Accessor.GetInt32(3 /* version */); set => Accessor.SetInt32(3 /* version */, value); }
+}

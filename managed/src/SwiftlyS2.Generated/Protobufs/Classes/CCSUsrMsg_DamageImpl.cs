@@ -13,9 +13,9 @@ internal class CCSUsrMsg_DamageImpl : NetMessage<CCSUsrMsg_Damage>, CCSUsrMsg_Da
     }
 
     public int Amount
-    { get => Accessor.GetInt32("amount"); set => Accessor.SetInt32("amount", value); }
+    { get => Accessor.GetInt32(1 /* amount */); set => Accessor.SetInt32(1 /* amount */, value); }
     public Vector InflictorWorldPos
-    { get => Accessor.GetVector("inflictor_world_pos"); set => Accessor.SetVector("inflictor_world_pos", value); }
+    { get => Accessor.GetVector(2 /* inflictor_world_pos */); set => Accessor.SetVector(2 /* inflictor_world_pos */, value); }
     public int VictimEntindex
-    { get => Accessor.GetInt32("victim_entindex"); set => Accessor.SetInt32("victim_entindex", value); }
-}
+    { get => Accessor.GetInt32(3 /* victim_entindex */); set => Accessor.SetInt32(3 /* victim_entindex */, value); }
+}

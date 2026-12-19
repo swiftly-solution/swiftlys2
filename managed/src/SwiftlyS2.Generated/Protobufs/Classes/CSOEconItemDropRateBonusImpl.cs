@@ -13,15 +13,15 @@ internal class CSOEconItemDropRateBonusImpl : TypedProtobuf<CSOEconItemDropRateB
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint ExpirationDate
-    { get => Accessor.GetUInt32("expiration_date"); set => Accessor.SetUInt32("expiration_date", value); }
+    { get => Accessor.GetUInt32(2 /* expiration_date */); set => Accessor.SetUInt32(2 /* expiration_date */, value); }
     public float Bonus
-    { get => Accessor.GetFloat("bonus"); set => Accessor.SetFloat("bonus", value); }
+    { get => Accessor.GetFloat(3 /* bonus */); set => Accessor.SetFloat(3 /* bonus */, value); }
     public uint BonusCount
-    { get => Accessor.GetUInt32("bonus_count"); set => Accessor.SetUInt32("bonus_count", value); }
+    { get => Accessor.GetUInt32(4 /* bonus_count */); set => Accessor.SetUInt32(4 /* bonus_count */, value); }
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
+    { get => Accessor.GetUInt64(5 /* item_id */); set => Accessor.SetUInt64(5 /* item_id */, value); }
     public uint DefIndex
-    { get => Accessor.GetUInt32("def_index"); set => Accessor.SetUInt32("def_index", value); }
-}
+    { get => Accessor.GetUInt32(6 /* def_index */); set => Accessor.SetUInt32(6 /* def_index */, value); }
+}

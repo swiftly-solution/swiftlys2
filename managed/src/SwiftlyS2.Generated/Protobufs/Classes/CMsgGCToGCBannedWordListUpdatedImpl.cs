@@ -13,5 +13,5 @@ internal class CMsgGCToGCBannedWordListUpdatedImpl : TypedProtobuf<CMsgGCToGCBan
     }
 
     public uint GroupId
-    { get => Accessor.GetUInt32("group_id"); set => Accessor.SetUInt32("group_id", value); }
-}
+    { get => Accessor.GetUInt32(1 /* group_id */); set => Accessor.SetUInt32(1 /* group_id */, value); }
+}

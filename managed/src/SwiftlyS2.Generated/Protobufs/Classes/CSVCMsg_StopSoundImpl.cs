@@ -13,5 +13,5 @@ internal class CSVCMsg_StopSoundImpl : NetMessage<CSVCMsg_StopSound>, CSVCMsg_St
     }
 
     public uint Guid
-    { get => Accessor.GetUInt32("guid"); set => Accessor.SetUInt32("guid", value); }
-}
+    { get => Accessor.GetUInt32(1 /* guid */); set => Accessor.SetUInt32(1 /* guid */, value); }
+}

@@ -13,11 +13,11 @@ internal class CUserMessageSayTextImpl : NetMessage<CUserMessageSayText>, CUserM
     }
 
     public int Playerindex
-    { get => Accessor.GetInt32("playerindex"); set => Accessor.SetInt32("playerindex", value); }
+    { get => Accessor.GetInt32(1 /* playerindex */); set => Accessor.SetInt32(1 /* playerindex */, value); }
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(2 /* text */); set => Accessor.SetString(2 /* text */, value); }
     public bool Chat
-    { get => Accessor.GetBool("chat"); set => Accessor.SetBool("chat", value); }
+    { get => Accessor.GetBool(3 /* chat */); set => Accessor.SetBool(3 /* chat */, value); }
     public bool Textallchat
-    { get => Accessor.GetBool("textallchat"); set => Accessor.SetBool("textallchat", value); }
-}
+    { get => Accessor.GetBool(4 /* textallchat */); set => Accessor.SetBool(4 /* textallchat */, value); }
+}

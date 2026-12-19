@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_UpdateParticleFallbackImpl : TypedProtob
     }
 
     public int ControlPoint
-    { get => Accessor.GetInt32("control_point"); set => Accessor.SetInt32("control_point", value); }
+    { get => Accessor.GetInt32(1 /* control_point */); set => Accessor.SetInt32(1 /* control_point */, value); }
     public Vector Position
-    { get => Accessor.GetVector("position"); set => Accessor.SetVector("position", value); }
-}
+    { get => Accessor.GetVector(2 /* position */); set => Accessor.SetVector(2 /* position */, value); }
+}

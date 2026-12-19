@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_SetParticleFoWPropertiesImpl : TypedProt
     }
 
     public int FowControlPoint
-    { get => Accessor.GetInt32("fow_control_point"); set => Accessor.SetInt32("fow_control_point", value); }
+    { get => Accessor.GetInt32(1 /* fow_control_point */); set => Accessor.SetInt32(1 /* fow_control_point */, value); }
     public int FowControlPoint2
-    { get => Accessor.GetInt32("fow_control_point2"); set => Accessor.SetInt32("fow_control_point2", value); }
+    { get => Accessor.GetInt32(2 /* fow_control_point2 */); set => Accessor.SetInt32(2 /* fow_control_point2 */, value); }
     public float FowRadius
-    { get => Accessor.GetFloat("fow_radius"); set => Accessor.SetFloat("fow_radius", value); }
-}
+    { get => Accessor.GetFloat(3 /* fow_radius */); set => Accessor.SetFloat(3 /* fow_radius */, value); }
+}

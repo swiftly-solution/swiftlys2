@@ -13,19 +13,19 @@ internal class CP2P_WatchSynchronizationImpl : TypedProtobuf<CP2P_WatchSynchroni
     }
 
     public int DemoTick
-    { get => Accessor.GetInt32("demo_tick"); set => Accessor.SetInt32("demo_tick", value); }
+    { get => Accessor.GetInt32(1 /* demo_tick */); set => Accessor.SetInt32(1 /* demo_tick */, value); }
     public bool Paused
-    { get => Accessor.GetBool("paused"); set => Accessor.SetBool("paused", value); }
+    { get => Accessor.GetBool(2 /* paused */); set => Accessor.SetBool(2 /* paused */, value); }
     public ulong TvListenVoiceIndices
-    { get => Accessor.GetUInt64("tv_listen_voice_indices"); set => Accessor.SetUInt64("tv_listen_voice_indices", value); }
+    { get => Accessor.GetUInt64(3 /* tv_listen_voice_indices */); set => Accessor.SetUInt64(3 /* tv_listen_voice_indices */, value); }
     public int DotaSpectatorMode
-    { get => Accessor.GetInt32("dota_spectator_mode"); set => Accessor.SetInt32("dota_spectator_mode", value); }
+    { get => Accessor.GetInt32(4 /* dota_spectator_mode */); set => Accessor.SetInt32(4 /* dota_spectator_mode */, value); }
     public bool DotaSpectatorWatchingBroadcaster
-    { get => Accessor.GetBool("dota_spectator_watching_broadcaster"); set => Accessor.SetBool("dota_spectator_watching_broadcaster", value); }
+    { get => Accessor.GetBool(5 /* dota_spectator_watching_broadcaster */); set => Accessor.SetBool(5 /* dota_spectator_watching_broadcaster */, value); }
     public int DotaSpectatorHeroIndex
-    { get => Accessor.GetInt32("dota_spectator_hero_index"); set => Accessor.SetInt32("dota_spectator_hero_index", value); }
+    { get => Accessor.GetInt32(6 /* dota_spectator_hero_index */); set => Accessor.SetInt32(6 /* dota_spectator_hero_index */, value); }
     public int DotaSpectatorAutospeed
-    { get => Accessor.GetInt32("dota_spectator_autospeed"); set => Accessor.SetInt32("dota_spectator_autospeed", value); }
+    { get => Accessor.GetInt32(7 /* dota_spectator_autospeed */); set => Accessor.SetInt32(7 /* dota_spectator_autospeed */, value); }
     public int DotaReplaySpeed
-    { get => Accessor.GetInt32("dota_replay_speed"); set => Accessor.SetInt32("dota_replay_speed", value); }
-}
+    { get => Accessor.GetInt32(8 /* dota_replay_speed */); set => Accessor.SetInt32(8 /* dota_replay_speed */, value); }
+}

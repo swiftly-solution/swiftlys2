@@ -13,5 +13,5 @@ internal class CDemoStringTablesImpl : TypedProtobuf<CDemoStringTables>, CDemoSt
     }
 
     public IProtobufRepeatedFieldSubMessageType<CDemoStringTables_table_t> Tables
-    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_table_t>(Accessor, "tables"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CDemoStringTables_table_t>(Accessor, 1 /* tables */); }
+}

@@ -13,7 +13,7 @@ internal class CCSUsrMsg_VGUIMenu_KeysImpl : TypedProtobuf<CCSUsrMsg_VGUIMenu_Ke
     }
 
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(1 /* name */); set => Accessor.SetString(1 /* name */, value); }
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(2 /* value */); set => Accessor.SetString(2 /* value */, value); }
+}

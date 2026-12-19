@@ -13,7 +13,7 @@ internal class CWorkshop_PopulateItemDescriptions_RequestImpl : TypedProtobuf<CW
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock> Languages
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock>(Accessor, "languages"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_PopulateItemDescriptions_Request_ItemDescriptionsLanguageBlock>(Accessor, 2 /* languages */); }
+}

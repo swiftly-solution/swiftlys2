@@ -13,7 +13,7 @@ internal class CMsgGCBannedWordListResponseImpl : TypedProtobuf<CMsgGCBannedWord
     }
 
     public uint BanListGroupId
-    { get => Accessor.GetUInt32("ban_list_group_id"); set => Accessor.SetUInt32("ban_list_group_id", value); }
+    { get => Accessor.GetUInt32(1 /* ban_list_group_id */); set => Accessor.SetUInt32(1 /* ban_list_group_id */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCBannedWord> WordList
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCBannedWord>(Accessor, "word_list"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCBannedWord>(Accessor, 2 /* word_list */); }
+}

@@ -13,5 +13,5 @@ internal class CMsgSource2PlayStatsPackedRecordList_SteamIDListImpl : TypedProto
     }
 
     public IProtobufRepeatedFieldValueType<ulong> Steamid
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "steamid"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 1 /* steamid */); }
+}

@@ -13,7 +13,7 @@ internal class CMsgGCCStrike15_v2_ClientAuthKeyCodeImpl : TypedProtobuf<CMsgGCCS
     }
 
     public uint Eventid
-    { get => Accessor.GetUInt32("eventid"); set => Accessor.SetUInt32("eventid", value); }
+    { get => Accessor.GetUInt32(1 /* eventid */); set => Accessor.SetUInt32(1 /* eventid */, value); }
     public string Code
-    { get => Accessor.GetString("code"); set => Accessor.SetString("code", value); }
-}
+    { get => Accessor.GetString(2 /* code */); set => Accessor.SetString(2 /* code */, value); }
+}

@@ -13,11 +13,11 @@ internal class CCSUsrMsg_MatchEndConditionsImpl : NetMessage<CCSUsrMsg_MatchEndC
     }
 
     public int Fraglimit
-    { get => Accessor.GetInt32("fraglimit"); set => Accessor.SetInt32("fraglimit", value); }
+    { get => Accessor.GetInt32(1 /* fraglimit */); set => Accessor.SetInt32(1 /* fraglimit */, value); }
     public int MpMaxrounds
-    { get => Accessor.GetInt32("mp_maxrounds"); set => Accessor.SetInt32("mp_maxrounds", value); }
+    { get => Accessor.GetInt32(2 /* mp_maxrounds */); set => Accessor.SetInt32(2 /* mp_maxrounds */, value); }
     public int MpWinlimit
-    { get => Accessor.GetInt32("mp_winlimit"); set => Accessor.SetInt32("mp_winlimit", value); }
+    { get => Accessor.GetInt32(3 /* mp_winlimit */); set => Accessor.SetInt32(3 /* mp_winlimit */, value); }
     public float MpTimelimit
-    { get => Accessor.GetFloat("mp_timelimit"); set => Accessor.SetFloat("mp_timelimit", value); }
-}
+    { get => Accessor.GetFloat(4 /* mp_timelimit */); set => Accessor.SetFloat(4 /* mp_timelimit */, value); }
+}

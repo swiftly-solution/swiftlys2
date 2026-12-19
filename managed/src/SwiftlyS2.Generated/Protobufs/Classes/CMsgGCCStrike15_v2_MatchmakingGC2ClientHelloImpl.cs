@@ -13,43 +13,43 @@ internal class CMsgGCCStrike15_v2_MatchmakingGC2ClientHelloImpl : TypedProtobuf<
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public CMsgGCCStrike15_v2_MatchmakingGC2ClientReserve Ongoingmatch
-    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, "ongoingmatch"), false); }
+    { get => new CMsgGCCStrike15_v2_MatchmakingGC2ClientReserveImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* ongoingmatch */), false); }
     public GlobalStatistics GlobalStats
-    { get => new GlobalStatisticsImpl(NativeNetMessages.GetNestedMessage(Address, "global_stats"), false); }
+    { get => new GlobalStatisticsImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* global_stats */), false); }
     public uint PenaltySeconds
-    { get => Accessor.GetUInt32("penalty_seconds"); set => Accessor.SetUInt32("penalty_seconds", value); }
+    { get => Accessor.GetUInt32(4 /* penalty_seconds */); set => Accessor.SetUInt32(4 /* penalty_seconds */, value); }
     public uint PenaltyReason
-    { get => Accessor.GetUInt32("penalty_reason"); set => Accessor.SetUInt32("penalty_reason", value); }
+    { get => Accessor.GetUInt32(5 /* penalty_reason */); set => Accessor.SetUInt32(5 /* penalty_reason */, value); }
     public int VacBanned
-    { get => Accessor.GetInt32("vac_banned"); set => Accessor.SetInt32("vac_banned", value); }
+    { get => Accessor.GetInt32(6 /* vac_banned */); set => Accessor.SetInt32(6 /* vac_banned */, value); }
     public PlayerRankingInfo Ranking
-    { get => new PlayerRankingInfoImpl(NativeNetMessages.GetNestedMessage(Address, "ranking"), false); }
+    { get => new PlayerRankingInfoImpl(NativeNetMessages.GetNestedMessage(Address, 7 /* ranking */), false); }
     public PlayerCommendationInfo Commendation
-    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, "commendation"), false); }
+    { get => new PlayerCommendationInfoImpl(NativeNetMessages.GetNestedMessage(Address, 8 /* commendation */), false); }
     public PlayerMedalsInfo Medals
-    { get => new PlayerMedalsInfoImpl(NativeNetMessages.GetNestedMessage(Address, "medals"), false); }
+    { get => new PlayerMedalsInfoImpl(NativeNetMessages.GetNestedMessage(Address, 9 /* medals */), false); }
     public TournamentEvent MyCurrentEvent
-    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, "my_current_event"), false); }
+    { get => new TournamentEventImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* my_current_event */), false); }
     public IProtobufRepeatedFieldSubMessageType<TournamentTeam> MyCurrentEventTeams
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, "my_current_event_teams"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<TournamentTeam>(Accessor, 11 /* my_current_event_teams */); }
     public TournamentTeam MyCurrentTeam
-    { get => new TournamentTeamImpl(NativeNetMessages.GetNestedMessage(Address, "my_current_team"), false); }
+    { get => new TournamentTeamImpl(NativeNetMessages.GetNestedMessage(Address, 12 /* my_current_team */), false); }
     public IProtobufRepeatedFieldSubMessageType<TournamentEvent> MyCurrentEventStages
-    { get => new ProtobufRepeatedFieldSubMessageType<TournamentEvent>(Accessor, "my_current_event_stages"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<TournamentEvent>(Accessor, 13 /* my_current_event_stages */); }
     public uint SurveyVote
-    { get => Accessor.GetUInt32("survey_vote"); set => Accessor.SetUInt32("survey_vote", value); }
+    { get => Accessor.GetUInt32(14 /* survey_vote */); set => Accessor.SetUInt32(14 /* survey_vote */, value); }
     public AccountActivity Activity
-    { get => new AccountActivityImpl(NativeNetMessages.GetNestedMessage(Address, "activity"), false); }
+    { get => new AccountActivityImpl(NativeNetMessages.GetNestedMessage(Address, 15 /* activity */), false); }
     public int PlayerLevel
-    { get => Accessor.GetInt32("player_level"); set => Accessor.SetInt32("player_level", value); }
+    { get => Accessor.GetInt32(17 /* player_level */); set => Accessor.SetInt32(17 /* player_level */, value); }
     public int PlayerCurXp
-    { get => Accessor.GetInt32("player_cur_xp"); set => Accessor.SetInt32("player_cur_xp", value); }
+    { get => Accessor.GetInt32(18 /* player_cur_xp */); set => Accessor.SetInt32(18 /* player_cur_xp */, value); }
     public int PlayerXpBonusFlags
-    { get => Accessor.GetInt32("player_xp_bonus_flags"); set => Accessor.SetInt32("player_xp_bonus_flags", value); }
+    { get => Accessor.GetInt32(19 /* player_xp_bonus_flags */); set => Accessor.SetInt32(19 /* player_xp_bonus_flags */, value); }
     public IProtobufRepeatedFieldSubMessageType<PlayerRankingInfo> Rankings
-    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, "rankings"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<PlayerRankingInfo>(Accessor, 20 /* rankings */); }
     public ulong Owcaseid
-    { get => Accessor.GetUInt64("owcaseid"); set => Accessor.SetUInt64("owcaseid", value); }
-}
+    { get => Accessor.GetUInt64(21 /* owcaseid */); set => Accessor.SetUInt64(21 /* owcaseid */, value); }
+}

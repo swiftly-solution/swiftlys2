@@ -13,7 +13,7 @@ internal class CProductInfo_SetRichPresenceLocalization_Request_TokenImpl : Type
     }
 
     public string Token
-    { get => Accessor.GetString("token"); set => Accessor.SetString("token", value); }
+    { get => Accessor.GetString(1 /* token */); set => Accessor.SetString(1 /* token */, value); }
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(2 /* value */); set => Accessor.SetString(2 /* value */, value); }
+}

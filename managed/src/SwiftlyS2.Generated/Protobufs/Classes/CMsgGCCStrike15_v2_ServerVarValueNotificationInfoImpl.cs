@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_ServerVarValueNotificationInfoImpl : TypedProt
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public IProtobufRepeatedFieldValueType<uint> Viewangles
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "viewangles"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* viewangles */); }
     public uint Type
-    { get => Accessor.GetUInt32("type"); set => Accessor.SetUInt32("type", value); }
+    { get => Accessor.GetUInt32(3 /* type */); set => Accessor.SetUInt32(3 /* type */, value); }
     public IProtobufRepeatedFieldValueType<uint> Userdata
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "userdata"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 4 /* userdata */); }
+}

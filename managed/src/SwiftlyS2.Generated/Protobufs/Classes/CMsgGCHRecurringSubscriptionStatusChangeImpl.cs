@@ -13,11 +13,11 @@ internal class CMsgGCHRecurringSubscriptionStatusChangeImpl : TypedProtobuf<CMsg
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(2 /* appid */); set => Accessor.SetUInt32(2 /* appid */, value); }
     public ulong Agreementid
-    { get => Accessor.GetUInt64("agreementid"); set => Accessor.SetUInt64("agreementid", value); }
+    { get => Accessor.GetUInt64(3 /* agreementid */); set => Accessor.SetUInt64(3 /* agreementid */, value); }
     public bool Active
-    { get => Accessor.GetBool("active"); set => Accessor.SetBool("active", value); }
-}
+    { get => Accessor.GetBool(4 /* active */); set => Accessor.SetBool(4 /* active */, value); }
+}

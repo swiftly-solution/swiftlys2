@@ -13,11 +13,11 @@ internal class CCSUsrMsg_ShootInfoImpl : NetMessage<CCSUsrMsg_ShootInfo>, CCSUsr
     }
 
     public int FrameNumber
-    { get => Accessor.GetInt32("frame_number"); set => Accessor.SetInt32("frame_number", value); }
+    { get => Accessor.GetInt32(1 /* frame_number */); set => Accessor.SetInt32(1 /* frame_number */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgTransform> HitboxTransforms
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgTransform>(Accessor, "hitbox_transforms"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgTransform>(Accessor, 2 /* hitbox_transforms */); }
     public Vector ShootPos
-    { get => Accessor.GetVector("shoot_pos"); set => Accessor.SetVector("shoot_pos", value); }
+    { get => Accessor.GetVector(3 /* shoot_pos */); set => Accessor.SetVector(3 /* shoot_pos */, value); }
     public QAngle ShootDir
-    { get => Accessor.GetQAngle("shoot_dir"); set => Accessor.SetQAngle("shoot_dir", value); }
-}
+    { get => Accessor.GetQAngle(4 /* shoot_dir */); set => Accessor.SetQAngle(4 /* shoot_dir */, value); }
+}

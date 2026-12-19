@@ -13,7 +13,7 @@ internal class XpProgressDataImpl : TypedProtobuf<XpProgressData>, XpProgressDat
     }
 
     public uint XpPoints
-    { get => Accessor.GetUInt32("xp_points"); set => Accessor.SetUInt32("xp_points", value); }
+    { get => Accessor.GetUInt32(1 /* xp_points */); set => Accessor.SetUInt32(1 /* xp_points */, value); }
     public int XpCategory
-    { get => Accessor.GetInt32("xp_category"); set => Accessor.SetInt32("xp_category", value); }
-}
+    { get => Accessor.GetInt32(2 /* xp_category */); set => Accessor.SetInt32(2 /* xp_category */, value); }
+}

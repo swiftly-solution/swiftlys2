@@ -13,33 +13,33 @@ internal class CDemoFileHeaderImpl : TypedProtobuf<CDemoFileHeader>, CDemoFileHe
     }
 
     public string DemoFileStamp
-    { get => Accessor.GetString("demo_file_stamp"); set => Accessor.SetString("demo_file_stamp", value); }
+    { get => Accessor.GetString(1 /* demo_file_stamp */); set => Accessor.SetString(1 /* demo_file_stamp */, value); }
     public int PatchVersion
-    { get => Accessor.GetInt32("patch_version"); set => Accessor.SetInt32("patch_version", value); }
+    { get => Accessor.GetInt32(2 /* patch_version */); set => Accessor.SetInt32(2 /* patch_version */, value); }
     public string ServerName
-    { get => Accessor.GetString("server_name"); set => Accessor.SetString("server_name", value); }
+    { get => Accessor.GetString(3 /* server_name */); set => Accessor.SetString(3 /* server_name */, value); }
     public string ClientName
-    { get => Accessor.GetString("client_name"); set => Accessor.SetString("client_name", value); }
+    { get => Accessor.GetString(4 /* client_name */); set => Accessor.SetString(4 /* client_name */, value); }
     public string MapName
-    { get => Accessor.GetString("map_name"); set => Accessor.SetString("map_name", value); }
+    { get => Accessor.GetString(5 /* map_name */); set => Accessor.SetString(5 /* map_name */, value); }
     public string GameDirectory
-    { get => Accessor.GetString("game_directory"); set => Accessor.SetString("game_directory", value); }
+    { get => Accessor.GetString(6 /* game_directory */); set => Accessor.SetString(6 /* game_directory */, value); }
     public int FullpacketsVersion
-    { get => Accessor.GetInt32("fullpackets_version"); set => Accessor.SetInt32("fullpackets_version", value); }
+    { get => Accessor.GetInt32(7 /* fullpackets_version */); set => Accessor.SetInt32(7 /* fullpackets_version */, value); }
     public bool AllowClientsideEntities
-    { get => Accessor.GetBool("allow_clientside_entities"); set => Accessor.SetBool("allow_clientside_entities", value); }
+    { get => Accessor.GetBool(8 /* allow_clientside_entities */); set => Accessor.SetBool(8 /* allow_clientside_entities */, value); }
     public bool AllowClientsideParticles
-    { get => Accessor.GetBool("allow_clientside_particles"); set => Accessor.SetBool("allow_clientside_particles", value); }
+    { get => Accessor.GetBool(9 /* allow_clientside_particles */); set => Accessor.SetBool(9 /* allow_clientside_particles */, value); }
     public string Addons
-    { get => Accessor.GetString("addons"); set => Accessor.SetString("addons", value); }
+    { get => Accessor.GetString(10 /* addons */); set => Accessor.SetString(10 /* addons */, value); }
     public string DemoVersionName
-    { get => Accessor.GetString("demo_version_name"); set => Accessor.SetString("demo_version_name", value); }
+    { get => Accessor.GetString(11 /* demo_version_name */); set => Accessor.SetString(11 /* demo_version_name */, value); }
     public string DemoVersionGuid
-    { get => Accessor.GetString("demo_version_guid"); set => Accessor.SetString("demo_version_guid", value); }
+    { get => Accessor.GetString(12 /* demo_version_guid */); set => Accessor.SetString(12 /* demo_version_guid */, value); }
     public int BuildNum
-    { get => Accessor.GetInt32("build_num"); set => Accessor.SetInt32("build_num", value); }
+    { get => Accessor.GetInt32(13 /* build_num */); set => Accessor.SetInt32(13 /* build_num */, value); }
     public string Game
-    { get => Accessor.GetString("game"); set => Accessor.SetString("game", value); }
+    { get => Accessor.GetString(14 /* game */); set => Accessor.SetString(14 /* game */, value); }
     public int ServerStartTick
-    { get => Accessor.GetInt32("server_start_tick"); set => Accessor.SetInt32("server_start_tick", value); }
-}
+    { get => Accessor.GetInt32(15 /* server_start_tick */); set => Accessor.SetInt32(15 /* server_start_tick */, value); }
+}

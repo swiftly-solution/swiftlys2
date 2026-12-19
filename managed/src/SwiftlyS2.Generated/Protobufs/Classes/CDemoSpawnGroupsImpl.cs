@@ -13,5 +13,5 @@ internal class CDemoSpawnGroupsImpl : TypedProtobuf<CDemoSpawnGroups>, CDemoSpaw
     }
 
     public IProtobufRepeatedFieldValueType<byte[]> Msgs
-    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, "msgs"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<byte[]>(Accessor, 3 /* msgs */); }
+}

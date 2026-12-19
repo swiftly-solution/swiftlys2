@@ -13,11 +13,11 @@ internal class CMsgPartyInviteResponseImpl : TypedProtobuf<CMsgPartyInviteRespon
     }
 
     public ulong PartyId
-    { get => Accessor.GetUInt64("party_id"); set => Accessor.SetUInt64("party_id", value); }
+    { get => Accessor.GetUInt64(1 /* party_id */); set => Accessor.SetUInt64(1 /* party_id */, value); }
     public bool Accept
-    { get => Accessor.GetBool("accept"); set => Accessor.SetBool("accept", value); }
+    { get => Accessor.GetBool(2 /* accept */); set => Accessor.SetBool(2 /* accept */, value); }
     public uint ClientVersion
-    { get => Accessor.GetUInt32("client_version"); set => Accessor.SetUInt32("client_version", value); }
+    { get => Accessor.GetUInt32(3 /* client_version */); set => Accessor.SetUInt32(3 /* client_version */, value); }
     public uint TeamInvite
-    { get => Accessor.GetUInt32("team_invite"); set => Accessor.SetUInt32("team_invite", value); }
-}
+    { get => Accessor.GetUInt32(4 /* team_invite */); set => Accessor.SetUInt32(4 /* team_invite */, value); }
+}

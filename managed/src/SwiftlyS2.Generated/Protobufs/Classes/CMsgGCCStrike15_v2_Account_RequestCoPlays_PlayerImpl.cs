@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_Account_RequestCoPlays_PlayerImpl : TypedProto
     }
 
     public uint Accountid
-    { get => Accessor.GetUInt32("accountid"); set => Accessor.SetUInt32("accountid", value); }
+    { get => Accessor.GetUInt32(1 /* accountid */); set => Accessor.SetUInt32(1 /* accountid */, value); }
     public uint Rtcoplay
-    { get => Accessor.GetUInt32("rtcoplay"); set => Accessor.SetUInt32("rtcoplay", value); }
+    { get => Accessor.GetUInt32(2 /* rtcoplay */); set => Accessor.SetUInt32(2 /* rtcoplay */, value); }
     public bool Online
-    { get => Accessor.GetBool("online"); set => Accessor.SetBool("online", value); }
-}
+    { get => Accessor.GetBool(3 /* online */); set => Accessor.SetBool(3 /* online */, value); }
+}

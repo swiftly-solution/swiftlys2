@@ -13,9 +13,9 @@ internal class CSOGameAccountSteamChinaImpl : TypedProtobuf<CSOGameAccountSteamC
     }
 
     public uint TimeLastUpdate
-    { get => Accessor.GetUInt32("time_last_update"); set => Accessor.SetUInt32("time_last_update", value); }
+    { get => Accessor.GetUInt32(1 /* time_last_update */); set => Accessor.SetUInt32(1 /* time_last_update */, value); }
     public uint TimeCommsBan
-    { get => Accessor.GetUInt32("time_comms_ban"); set => Accessor.SetUInt32("time_comms_ban", value); }
+    { get => Accessor.GetUInt32(2 /* time_comms_ban */); set => Accessor.SetUInt32(2 /* time_comms_ban */, value); }
     public uint TimePlayBan
-    { get => Accessor.GetUInt32("time_play_ban"); set => Accessor.SetUInt32("time_play_ban", value); }
-}
+    { get => Accessor.GetUInt32(3 /* time_play_ban */); set => Accessor.SetUInt32(3 /* time_play_ban */, value); }
+}

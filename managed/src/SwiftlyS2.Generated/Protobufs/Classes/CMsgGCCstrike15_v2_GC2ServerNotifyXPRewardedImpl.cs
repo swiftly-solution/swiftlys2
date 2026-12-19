@@ -13,23 +13,23 @@ internal class CMsgGCCstrike15_v2_GC2ServerNotifyXPRewardedImpl : TypedProtobuf<
     }
 
     public IProtobufRepeatedFieldSubMessageType<XpProgressData> XpProgressData
-    { get => new ProtobufRepeatedFieldSubMessageType<XpProgressData>(Accessor, "xp_progress_data"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<XpProgressData>(Accessor, 1 /* xp_progress_data */); }
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(2 /* account_id */); set => Accessor.SetUInt32(2 /* account_id */, value); }
     public uint CurrentXp
-    { get => Accessor.GetUInt32("current_xp"); set => Accessor.SetUInt32("current_xp", value); }
+    { get => Accessor.GetUInt32(3 /* current_xp */); set => Accessor.SetUInt32(3 /* current_xp */, value); }
     public uint CurrentLevel
-    { get => Accessor.GetUInt32("current_level"); set => Accessor.SetUInt32("current_level", value); }
+    { get => Accessor.GetUInt32(4 /* current_level */); set => Accessor.SetUInt32(4 /* current_level */, value); }
     public uint UpgradedDefidx
-    { get => Accessor.GetUInt32("upgraded_defidx"); set => Accessor.SetUInt32("upgraded_defidx", value); }
+    { get => Accessor.GetUInt32(5 /* upgraded_defidx */); set => Accessor.SetUInt32(5 /* upgraded_defidx */, value); }
     public uint OperationPointsAwarded
-    { get => Accessor.GetUInt32("operation_points_awarded"); set => Accessor.SetUInt32("operation_points_awarded", value); }
+    { get => Accessor.GetUInt32(6 /* operation_points_awarded */); set => Accessor.SetUInt32(6 /* operation_points_awarded */, value); }
     public uint FreeRewards
-    { get => Accessor.GetUInt32("free_rewards"); set => Accessor.SetUInt32("free_rewards", value); }
+    { get => Accessor.GetUInt32(7 /* free_rewards */); set => Accessor.SetUInt32(7 /* free_rewards */, value); }
     public uint XpTrailRemaining
-    { get => Accessor.GetUInt32("xp_trail_remaining"); set => Accessor.SetUInt32("xp_trail_remaining", value); }
+    { get => Accessor.GetUInt32(8 /* xp_trail_remaining */); set => Accessor.SetUInt32(8 /* xp_trail_remaining */, value); }
     public int XpTrailXpNeeded
-    { get => Accessor.GetInt32("xp_trail_xp_needed"); set => Accessor.SetInt32("xp_trail_xp_needed", value); }
+    { get => Accessor.GetInt32(9 /* xp_trail_xp_needed */); set => Accessor.SetInt32(9 /* xp_trail_xp_needed */, value); }
     public uint XpTrailLevel
-    { get => Accessor.GetUInt32("xp_trail_level"); set => Accessor.SetUInt32("xp_trail_level", value); }
-}
+    { get => Accessor.GetUInt32(10 /* xp_trail_level */); set => Accessor.SetUInt32(10 /* xp_trail_level */, value); }
+}

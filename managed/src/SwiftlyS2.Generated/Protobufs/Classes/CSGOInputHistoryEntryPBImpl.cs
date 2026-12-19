@@ -13,33 +13,33 @@ internal class CSGOInputHistoryEntryPBImpl : TypedProtobuf<CSGOInputHistoryEntry
     }
 
     public QAngle ViewAngles
-    { get => Accessor.GetQAngle("view_angles"); set => Accessor.SetQAngle("view_angles", value); }
+    { get => Accessor.GetQAngle(2 /* view_angles */); set => Accessor.SetQAngle(2 /* view_angles */, value); }
     public int RenderTickCount
-    { get => Accessor.GetInt32("render_tick_count"); set => Accessor.SetInt32("render_tick_count", value); }
+    { get => Accessor.GetInt32(4 /* render_tick_count */); set => Accessor.SetInt32(4 /* render_tick_count */, value); }
     public float RenderTickFraction
-    { get => Accessor.GetFloat("render_tick_fraction"); set => Accessor.SetFloat("render_tick_fraction", value); }
+    { get => Accessor.GetFloat(5 /* render_tick_fraction */); set => Accessor.SetFloat(5 /* render_tick_fraction */, value); }
     public int PlayerTickCount
-    { get => Accessor.GetInt32("player_tick_count"); set => Accessor.SetInt32("player_tick_count", value); }
+    { get => Accessor.GetInt32(6 /* player_tick_count */); set => Accessor.SetInt32(6 /* player_tick_count */, value); }
     public float PlayerTickFraction
-    { get => Accessor.GetFloat("player_tick_fraction"); set => Accessor.SetFloat("player_tick_fraction", value); }
+    { get => Accessor.GetFloat(7 /* player_tick_fraction */); set => Accessor.SetFloat(7 /* player_tick_fraction */, value); }
     public CSGOInterpolationInfoPB_CL ClInterp
-    { get => new CSGOInterpolationInfoPB_CLImpl(NativeNetMessages.GetNestedMessage(Address, "cl_interp"), false); }
+    { get => new CSGOInterpolationInfoPB_CLImpl(NativeNetMessages.GetNestedMessage(Address, 12 /* cl_interp */), false); }
     public CSGOInterpolationInfoPB SvInterp0
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, "sv_interp0"), false); }
+    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 13 /* sv_interp0 */), false); }
     public CSGOInterpolationInfoPB SvInterp1
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, "sv_interp1"), false); }
+    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 14 /* sv_interp1 */), false); }
     public CSGOInterpolationInfoPB PlayerInterp
-    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, "player_interp"), false); }
+    { get => new CSGOInterpolationInfoPBImpl(NativeNetMessages.GetNestedMessage(Address, 15 /* player_interp */), false); }
     public int FrameNumber
-    { get => Accessor.GetInt32("frame_number"); set => Accessor.SetInt32("frame_number", value); }
+    { get => Accessor.GetInt32(64 /* frame_number */); set => Accessor.SetInt32(64 /* frame_number */, value); }
     public int TargetEntIndex
-    { get => Accessor.GetInt32("target_ent_index"); set => Accessor.SetInt32("target_ent_index", value); }
+    { get => Accessor.GetInt32(65 /* target_ent_index */); set => Accessor.SetInt32(65 /* target_ent_index */, value); }
     public Vector ShootPosition
-    { get => Accessor.GetVector("shoot_position"); set => Accessor.SetVector("shoot_position", value); }
+    { get => Accessor.GetVector(66 /* shoot_position */); set => Accessor.SetVector(66 /* shoot_position */, value); }
     public Vector TargetHeadPosCheck
-    { get => Accessor.GetVector("target_head_pos_check"); set => Accessor.SetVector("target_head_pos_check", value); }
+    { get => Accessor.GetVector(67 /* target_head_pos_check */); set => Accessor.SetVector(67 /* target_head_pos_check */, value); }
     public Vector TargetAbsPosCheck
-    { get => Accessor.GetVector("target_abs_pos_check"); set => Accessor.SetVector("target_abs_pos_check", value); }
+    { get => Accessor.GetVector(68 /* target_abs_pos_check */); set => Accessor.SetVector(68 /* target_abs_pos_check */, value); }
     public QAngle TargetAbsAngCheck
-    { get => Accessor.GetQAngle("target_abs_ang_check"); set => Accessor.SetQAngle("target_abs_ang_check", value); }
-}
+    { get => Accessor.GetQAngle(69 /* target_abs_ang_check */); set => Accessor.SetQAngle(69 /* target_abs_ang_check */, value); }
+}

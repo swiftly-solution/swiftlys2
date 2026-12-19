@@ -13,7 +13,7 @@ internal class ScoreLeaderboardData_EntryImpl : TypedProtobuf<ScoreLeaderboardDa
     }
 
     public uint Tag
-    { get => Accessor.GetUInt32("tag"); set => Accessor.SetUInt32("tag", value); }
+    { get => Accessor.GetUInt32(1 /* tag */); set => Accessor.SetUInt32(1 /* tag */, value); }
     public uint Val
-    { get => Accessor.GetUInt32("val"); set => Accessor.SetUInt32("val", value); }
-}
+    { get => Accessor.GetUInt32(2 /* val */); set => Accessor.SetUInt32(2 /* val */, value); }
+}

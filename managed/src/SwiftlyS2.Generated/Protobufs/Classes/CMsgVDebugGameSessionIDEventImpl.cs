@@ -13,7 +13,7 @@ internal class CMsgVDebugGameSessionIDEventImpl : NetMessage<CMsgVDebugGameSessi
     }
 
     public int Clientid
-    { get => Accessor.GetInt32("clientid"); set => Accessor.SetInt32("clientid", value); }
+    { get => Accessor.GetInt32(1 /* clientid */); set => Accessor.SetInt32(1 /* clientid */, value); }
     public string Gamesessionid
-    { get => Accessor.GetString("gamesessionid"); set => Accessor.SetString("gamesessionid", value); }
-}
+    { get => Accessor.GetString(2 /* gamesessionid */); set => Accessor.SetString(2 /* gamesessionid */, value); }
+}

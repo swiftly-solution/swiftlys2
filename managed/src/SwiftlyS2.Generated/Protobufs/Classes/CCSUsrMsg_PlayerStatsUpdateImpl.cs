@@ -13,11 +13,11 @@ internal class CCSUsrMsg_PlayerStatsUpdateImpl : NetMessage<CCSUsrMsg_PlayerStat
     }
 
     public int Version
-    { get => Accessor.GetInt32("version"); set => Accessor.SetInt32("version", value); }
+    { get => Accessor.GetInt32(1 /* version */); set => Accessor.SetInt32(1 /* version */, value); }
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_PlayerStatsUpdate_Stat> Stats
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_PlayerStatsUpdate_Stat>(Accessor, "stats"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_PlayerStatsUpdate_Stat>(Accessor, 4 /* stats */); }
     public uint Ehandle
-    { get => Accessor.GetUInt32("ehandle"); set => Accessor.SetUInt32("ehandle", value); }
+    { get => Accessor.GetUInt32(5 /* ehandle */); set => Accessor.SetUInt32(5 /* ehandle */, value); }
     public int Crc
-    { get => Accessor.GetInt32("crc"); set => Accessor.SetInt32("crc", value); }
-}
+    { get => Accessor.GetInt32(6 /* crc */); set => Accessor.SetInt32(6 /* crc */, value); }
+}

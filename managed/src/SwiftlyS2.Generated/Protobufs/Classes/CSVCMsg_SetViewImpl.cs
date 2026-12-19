@@ -13,7 +13,7 @@ internal class CSVCMsg_SetViewImpl : NetMessage<CSVCMsg_SetView>, CSVCMsg_SetVie
     }
 
     public int EntityIndex
-    { get => Accessor.GetInt32("entity_index"); set => Accessor.SetInt32("entity_index", value); }
+    { get => Accessor.GetInt32(1 /* entity_index */); set => Accessor.SetInt32(1 /* entity_index */, value); }
     public int Slot
-    { get => Accessor.GetInt32("slot"); set => Accessor.SetInt32("slot", value); }
-}
+    { get => Accessor.GetInt32(2 /* slot */); set => Accessor.SetInt32(2 /* slot */, value); }
+}

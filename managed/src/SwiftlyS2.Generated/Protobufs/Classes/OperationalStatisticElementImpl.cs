@@ -13,7 +13,7 @@ internal class OperationalStatisticElementImpl : TypedProtobuf<OperationalStatis
     }
 
     public uint Idkey
-    { get => Accessor.GetUInt32("idkey"); set => Accessor.SetUInt32("idkey", value); }
+    { get => Accessor.GetUInt32(1 /* idkey */); set => Accessor.SetUInt32(1 /* idkey */, value); }
     public IProtobufRepeatedFieldValueType<int> Values
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "values"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* values */); }
+}

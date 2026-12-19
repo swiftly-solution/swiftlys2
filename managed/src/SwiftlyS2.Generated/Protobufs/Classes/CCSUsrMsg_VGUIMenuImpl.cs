@@ -13,9 +13,9 @@ internal class CCSUsrMsg_VGUIMenuImpl : NetMessage<CCSUsrMsg_VGUIMenu>, CCSUsrMs
     }
 
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(1 /* name */); set => Accessor.SetString(1 /* name */, value); }
     public bool Show
-    { get => Accessor.GetBool("show"); set => Accessor.SetBool("show", value); }
+    { get => Accessor.GetBool(2 /* show */); set => Accessor.SetBool(2 /* show */, value); }
     public IProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VGUIMenu_Keys> Keys
-    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VGUIMenu_Keys>(Accessor, "keys"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CCSUsrMsg_VGUIMenu_Keys>(Accessor, 3 /* keys */); }
+}

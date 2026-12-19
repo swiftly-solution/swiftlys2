@@ -13,5 +13,5 @@ internal class ProtoFlattenedSerializerField_t_proto_enum_info_tImpl : TypedProt
     }
 
     public bool IsSignedEnum
-    { get => Accessor.GetBool("is_signed_enum"); set => Accessor.SetBool("is_signed_enum", value); }
-}
+    { get => Accessor.GetBool(1 /* is_signed_enum */); set => Accessor.SetBool(1 /* is_signed_enum */, value); }
+}

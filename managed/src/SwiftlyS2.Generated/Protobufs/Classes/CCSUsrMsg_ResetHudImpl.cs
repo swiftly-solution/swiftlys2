@@ -13,5 +13,5 @@ internal class CCSUsrMsg_ResetHudImpl : NetMessage<CCSUsrMsg_ResetHud>, CCSUsrMs
     }
 
     public bool Reset
-    { get => Accessor.GetBool("reset"); set => Accessor.SetBool("reset", value); }
-}
+    { get => Accessor.GetBool(1 /* reset */); set => Accessor.SetBool(1 /* reset */, value); }
+}

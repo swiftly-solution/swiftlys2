@@ -13,9 +13,9 @@ internal class MLRoundStateImpl : TypedProtobuf<MLRoundState>, MLRoundState
     }
 
     public string Phase
-    { get => Accessor.GetString("phase"); set => Accessor.SetString("phase", value); }
+    { get => Accessor.GetString(1 /* phase */); set => Accessor.SetString(1 /* phase */, value); }
     public ETeam WinTeam
-    { get => (ETeam)Accessor.GetInt32("win_team"); set => Accessor.SetInt32("win_team", (int)value); }
+    { get => (ETeam)Accessor.GetInt32(2 /* win_team */); set => Accessor.SetInt32(2 /* win_team */, (int)value); }
     public string BombState
-    { get => Accessor.GetString("bomb_state"); set => Accessor.SetString("bomb_state", value); }
-}
+    { get => Accessor.GetString(3 /* bomb_state */); set => Accessor.SetString(3 /* bomb_state */, value); }
+}

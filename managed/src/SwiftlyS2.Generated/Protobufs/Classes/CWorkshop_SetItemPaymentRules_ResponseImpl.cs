@@ -12,4 +12,4 @@ internal class CWorkshop_SetItemPaymentRules_ResponseImpl : TypedProtobuf<CWorks
     {
     }
 
-}
+}

@@ -13,7 +13,7 @@ internal class CWorkshop_GetContributors_RequestImpl : TypedProtobuf<CWorkshop_G
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public uint Gameitemid
-    { get => Accessor.GetUInt32("gameitemid"); set => Accessor.SetUInt32("gameitemid", value); }
-}
+    { get => Accessor.GetUInt32(2 /* gameitemid */); set => Accessor.SetUInt32(2 /* gameitemid */, value); }
+}

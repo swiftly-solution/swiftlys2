@@ -13,9 +13,9 @@ internal class CMsgTEWorldDecalImpl : NetMessage<CMsgTEWorldDecal>, CMsgTEWorldD
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public Vector Normal
-    { get => Accessor.GetVector("normal"); set => Accessor.SetVector("normal", value); }
+    { get => Accessor.GetVector(2 /* normal */); set => Accessor.SetVector(2 /* normal */, value); }
     public uint Index
-    { get => Accessor.GetUInt32("index"); set => Accessor.SetUInt32("index", value); }
-}
+    { get => Accessor.GetUInt32(3 /* index */); set => Accessor.SetUInt32(3 /* index */, value); }
+}

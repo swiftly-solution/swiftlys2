@@ -13,9 +13,9 @@ internal class CUserMessageRequestInventoryImpl : NetMessage<CUserMessageRequest
     }
 
     public int Inventory
-    { get => Accessor.GetInt32("inventory"); set => Accessor.SetInt32("inventory", value); }
+    { get => Accessor.GetInt32(1 /* inventory */); set => Accessor.SetInt32(1 /* inventory */, value); }
     public int Offset
-    { get => Accessor.GetInt32("offset"); set => Accessor.SetInt32("offset", value); }
+    { get => Accessor.GetInt32(2 /* offset */); set => Accessor.SetInt32(2 /* offset */, value); }
     public int Options
-    { get => Accessor.GetInt32("options"); set => Accessor.SetInt32("options", value); }
-}
+    { get => Accessor.GetInt32(3 /* options */); set => Accessor.SetInt32(3 /* options */, value); }
+}

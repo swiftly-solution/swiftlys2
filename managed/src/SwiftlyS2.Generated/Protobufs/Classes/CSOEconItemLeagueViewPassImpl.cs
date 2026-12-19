@@ -13,11 +13,11 @@ internal class CSOEconItemLeagueViewPassImpl : TypedProtobuf<CSOEconItemLeagueVi
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint LeagueId
-    { get => Accessor.GetUInt32("league_id"); set => Accessor.SetUInt32("league_id", value); }
+    { get => Accessor.GetUInt32(2 /* league_id */); set => Accessor.SetUInt32(2 /* league_id */, value); }
     public uint Admin
-    { get => Accessor.GetUInt32("admin"); set => Accessor.SetUInt32("admin", value); }
+    { get => Accessor.GetUInt32(3 /* admin */); set => Accessor.SetUInt32(3 /* admin */, value); }
     public uint Itemindex
-    { get => Accessor.GetUInt32("itemindex"); set => Accessor.SetUInt32("itemindex", value); }
-}
+    { get => Accessor.GetUInt32(4 /* itemindex */); set => Accessor.SetUInt32(4 /* itemindex */, value); }
+}

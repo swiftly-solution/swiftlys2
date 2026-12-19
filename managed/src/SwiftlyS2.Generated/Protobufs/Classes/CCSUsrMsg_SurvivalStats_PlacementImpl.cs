@@ -13,9 +13,9 @@ internal class CCSUsrMsg_SurvivalStats_PlacementImpl : TypedProtobuf<CCSUsrMsg_S
     }
 
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(1 /* xuid */); set => Accessor.SetUInt64(1 /* xuid */, value); }
     public int Teamnumber
-    { get => Accessor.GetInt32("teamnumber"); set => Accessor.SetInt32("teamnumber", value); }
+    { get => Accessor.GetInt32(2 /* teamnumber */); set => Accessor.SetInt32(2 /* teamnumber */, value); }
     public int Placement
-    { get => Accessor.GetInt32("placement"); set => Accessor.SetInt32("placement", value); }
-}
+    { get => Accessor.GetInt32(3 /* placement */); set => Accessor.SetInt32(3 /* placement */, value); }
+}

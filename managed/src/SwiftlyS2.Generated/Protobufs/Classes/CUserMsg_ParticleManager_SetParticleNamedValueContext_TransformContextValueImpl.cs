@@ -13,9 +13,9 @@ internal class CUserMsg_ParticleManager_SetParticleNamedValueContext_TransformCo
     }
 
     public uint ValueNameHash
-    { get => Accessor.GetUInt32("value_name_hash"); set => Accessor.SetUInt32("value_name_hash", value); }
+    { get => Accessor.GetUInt32(1 /* value_name_hash */); set => Accessor.SetUInt32(1 /* value_name_hash */, value); }
     public QAngle Angles
-    { get => Accessor.GetQAngle("angles"); set => Accessor.SetQAngle("angles", value); }
+    { get => Accessor.GetQAngle(2 /* angles */); set => Accessor.SetQAngle(2 /* angles */, value); }
     public Vector Translation
-    { get => Accessor.GetVector("translation"); set => Accessor.SetVector("translation", value); }
-}
+    { get => Accessor.GetVector(3 /* translation */); set => Accessor.SetVector(3 /* translation */, value); }
+}

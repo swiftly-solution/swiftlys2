@@ -13,7 +13,7 @@ internal class CCSUsrMsg_SendPlayerItemFoundImpl : NetMessage<CCSUsrMsg_SendPlay
     }
 
     public CEconItemPreviewDataBlock Iteminfo
-    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, "iteminfo"), false); }
+    { get => new CEconItemPreviewDataBlockImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* iteminfo */), false); }
     public int Playerslot
-    { get => Accessor.GetInt32("playerslot"); set => Accessor.SetInt32("playerslot", value); }
-}
+    { get => Accessor.GetInt32(2 /* playerslot */); set => Accessor.SetInt32(2 /* playerslot */, value); }
+}

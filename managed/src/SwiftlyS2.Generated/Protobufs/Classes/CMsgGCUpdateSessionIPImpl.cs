@@ -13,7 +13,7 @@ internal class CMsgGCUpdateSessionIPImpl : TypedProtobuf<CMsgGCUpdateSessionIP>,
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
     public uint Ip
-    { get => Accessor.GetUInt32("ip"); set => Accessor.SetUInt32("ip", value); }
-}
+    { get => Accessor.GetUInt32(2 /* ip */); set => Accessor.SetUInt32(2 /* ip */, value); }
+}

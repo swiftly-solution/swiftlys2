@@ -13,11 +13,11 @@ internal class CCommunity_GetGamePersonalDataEntries_ResponseImpl : TypedProtobu
     }
 
     public uint Gceresult
-    { get => Accessor.GetUInt32("gceresult"); set => Accessor.SetUInt32("gceresult", value); }
+    { get => Accessor.GetUInt32(1 /* gceresult */); set => Accessor.SetUInt32(1 /* gceresult */, value); }
     public IProtobufRepeatedFieldValueType<string> Entries
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "entries"); }
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 2 /* entries */); }
     public string ContinueToken
-    { get => Accessor.GetString("continue_token"); set => Accessor.SetString("continue_token", value); }
+    { get => Accessor.GetString(3 /* continue_token */); set => Accessor.SetString(3 /* continue_token */, value); }
     public string ContinueText
-    { get => Accessor.GetString("continue_text"); set => Accessor.SetString("continue_text", value); }
-}
+    { get => Accessor.GetString(4 /* continue_text */); set => Accessor.SetString(4 /* continue_text */, value); }
+}

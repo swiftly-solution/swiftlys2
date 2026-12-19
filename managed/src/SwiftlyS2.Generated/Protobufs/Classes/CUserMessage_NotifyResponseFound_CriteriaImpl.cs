@@ -13,7 +13,7 @@ internal class CUserMessage_NotifyResponseFound_CriteriaImpl : TypedProtobuf<CUs
     }
 
     public uint NameSymbol
-    { get => Accessor.GetUInt32("name_symbol"); set => Accessor.SetUInt32("name_symbol", value); }
+    { get => Accessor.GetUInt32(1 /* name_symbol */); set => Accessor.SetUInt32(1 /* name_symbol */, value); }
     public string Value
-    { get => Accessor.GetString("value"); set => Accessor.SetString("value", value); }
-}
+    { get => Accessor.GetString(2 /* value */); set => Accessor.SetString(2 /* value */, value); }
+}

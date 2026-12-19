@@ -13,9 +13,9 @@ internal class CMsgGCCStrike15_v2_GC2ClientTextMsgImpl : TypedProtobuf<CMsgGCCSt
     }
 
     public uint Id
-    { get => Accessor.GetUInt32("id"); set => Accessor.SetUInt32("id", value); }
+    { get => Accessor.GetUInt32(1 /* id */); set => Accessor.SetUInt32(1 /* id */, value); }
     public uint Type
-    { get => Accessor.GetUInt32("type"); set => Accessor.SetUInt32("type", value); }
+    { get => Accessor.GetUInt32(2 /* type */); set => Accessor.SetUInt32(2 /* type */, value); }
     public byte[] Payload
-    { get => Accessor.GetBytes("payload"); set => Accessor.SetBytes("payload", value); }
-}
+    { get => Accessor.GetBytes(3 /* payload */); set => Accessor.SetBytes(3 /* payload */, value); }
+}

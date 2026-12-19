@@ -13,13 +13,13 @@ internal class CCSUsrMsg_SurvivalStats_DamageImpl : TypedProtobuf<CCSUsrMsg_Surv
     }
 
     public ulong Xuid
-    { get => Accessor.GetUInt64("xuid"); set => Accessor.SetUInt64("xuid", value); }
+    { get => Accessor.GetUInt64(1 /* xuid */); set => Accessor.SetUInt64(1 /* xuid */, value); }
     public int To
-    { get => Accessor.GetInt32("to"); set => Accessor.SetInt32("to", value); }
+    { get => Accessor.GetInt32(2 /* to */); set => Accessor.SetInt32(2 /* to */, value); }
     public int ToHits
-    { get => Accessor.GetInt32("to_hits"); set => Accessor.SetInt32("to_hits", value); }
+    { get => Accessor.GetInt32(3 /* to_hits */); set => Accessor.SetInt32(3 /* to_hits */, value); }
     public int From
-    { get => Accessor.GetInt32("from"); set => Accessor.SetInt32("from", value); }
+    { get => Accessor.GetInt32(4 /* from */); set => Accessor.SetInt32(4 /* from */, value); }
     public int FromHits
-    { get => Accessor.GetInt32("from_hits"); set => Accessor.SetInt32("from_hits", value); }
-}
+    { get => Accessor.GetInt32(5 /* from_hits */); set => Accessor.SetInt32(5 /* from_hits */, value); }
+}

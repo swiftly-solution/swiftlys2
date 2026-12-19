@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetParticleClusterGrowthImpl : TypedProt
     }
 
     public float Duration
-    { get => Accessor.GetFloat("duration"); set => Accessor.SetFloat("duration", value); }
+    { get => Accessor.GetFloat(1 /* duration */); set => Accessor.SetFloat(1 /* duration */, value); }
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
-}
+    { get => Accessor.GetVector(2 /* origin */); set => Accessor.SetVector(2 /* origin */, value); }
+}

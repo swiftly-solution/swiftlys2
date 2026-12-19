@@ -13,5 +13,5 @@ internal class CCSUsrMsg_CurrentRoundOddsImpl : NetMessage<CCSUsrMsg_CurrentRoun
     }
 
     public int Odds
-    { get => Accessor.GetInt32("odds"); set => Accessor.SetInt32("odds", value); }
-}
+    { get => Accessor.GetInt32(1 /* odds */); set => Accessor.SetInt32(1 /* odds */, value); }
+}

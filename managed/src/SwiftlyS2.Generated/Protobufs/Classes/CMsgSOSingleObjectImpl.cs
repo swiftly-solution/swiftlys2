@@ -13,11 +13,11 @@ internal class CMsgSOSingleObjectImpl : TypedProtobuf<CMsgSOSingleObject>, CMsgS
     }
 
     public int TypeId
-    { get => Accessor.GetInt32("type_id"); set => Accessor.SetInt32("type_id", value); }
+    { get => Accessor.GetInt32(2 /* type_id */); set => Accessor.SetInt32(2 /* type_id */, value); }
     public byte[] ObjectData
-    { get => Accessor.GetBytes("object_data"); set => Accessor.SetBytes("object_data", value); }
+    { get => Accessor.GetBytes(3 /* object_data */); set => Accessor.SetBytes(3 /* object_data */, value); }
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
+    { get => Accessor.GetUInt64(4 /* version */); set => Accessor.SetUInt64(4 /* version */, value); }
     public CMsgSOIDOwner OwnerSoid
-    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, "owner_soid"), false); }
-}
+    { get => new CMsgSOIDOwnerImpl(NativeNetMessages.GetNestedMessage(Address, 5 /* owner_soid */), false); }
+}

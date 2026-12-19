@@ -13,13 +13,13 @@ internal class CMsgTEBeamEntPointImpl : NetMessage<CMsgTEBeamEntPoint>, CMsgTEBe
     }
 
     public CMsgTEBaseBeam Base
-    { get => new CMsgTEBaseBeamImpl(NativeNetMessages.GetNestedMessage(Address, "base"), false); }
+    { get => new CMsgTEBaseBeamImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* base */), false); }
     public uint Startentity
-    { get => Accessor.GetUInt32("startentity"); set => Accessor.SetUInt32("startentity", value); }
+    { get => Accessor.GetUInt32(2 /* startentity */); set => Accessor.SetUInt32(2 /* startentity */, value); }
     public uint Endentity
-    { get => Accessor.GetUInt32("endentity"); set => Accessor.SetUInt32("endentity", value); }
+    { get => Accessor.GetUInt32(3 /* endentity */); set => Accessor.SetUInt32(3 /* endentity */, value); }
     public Vector Start
-    { get => Accessor.GetVector("start"); set => Accessor.SetVector("start", value); }
+    { get => Accessor.GetVector(4 /* start */); set => Accessor.SetVector(4 /* start */, value); }
     public Vector End
-    { get => Accessor.GetVector("end"); set => Accessor.SetVector("end", value); }
-}
+    { get => Accessor.GetVector(5 /* end */); set => Accessor.SetVector(5 /* end */, value); }
+}

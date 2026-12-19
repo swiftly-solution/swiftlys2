@@ -13,5 +13,5 @@ internal class NetMessageSplitscreenUserChangedImpl : TypedProtobuf<NetMessageSp
     }
 
     public uint Slot
-    { get => Accessor.GetUInt32("slot"); set => Accessor.SetUInt32("slot", value); }
-}
+    { get => Accessor.GetUInt32(1 /* slot */); set => Accessor.SetUInt32(1 /* slot */, value); }
+}

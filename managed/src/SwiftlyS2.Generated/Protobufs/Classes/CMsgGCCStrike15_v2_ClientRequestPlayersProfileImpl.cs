@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_ClientRequestPlayersProfileImpl : TypedProtobu
     }
 
     public uint RequestIdDeprecated
-    { get => Accessor.GetUInt32("request_id__deprecated"); set => Accessor.SetUInt32("request_id__deprecated", value); }
+    { get => Accessor.GetUInt32(1 /* request_id__deprecated */); set => Accessor.SetUInt32(1 /* request_id__deprecated */, value); }
     public IProtobufRepeatedFieldValueType<uint> AccountIdsDeprecated
-    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, "account_ids__deprecated"); }
+    { get => new ProtobufRepeatedFieldValueType<uint>(Accessor, 2 /* account_ids__deprecated */); }
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(3 /* account_id */); set => Accessor.SetUInt32(3 /* account_id */, value); }
     public uint RequestLevel
-    { get => Accessor.GetUInt32("request_level"); set => Accessor.SetUInt32("request_level", value); }
-}
+    { get => Accessor.GetUInt32(4 /* request_level */); set => Accessor.SetUInt32(4 /* request_level */, value); }
+}

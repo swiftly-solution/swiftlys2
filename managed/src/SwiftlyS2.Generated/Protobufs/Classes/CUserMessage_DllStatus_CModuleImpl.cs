@@ -13,11 +13,11 @@ internal class CUserMessage_DllStatus_CModuleImpl : TypedProtobuf<CUserMessage_D
     }
 
     public ulong BaseAddr
-    { get => Accessor.GetUInt64("base_addr"); set => Accessor.SetUInt64("base_addr", value); }
+    { get => Accessor.GetUInt64(1 /* base_addr */); set => Accessor.SetUInt64(1 /* base_addr */, value); }
     public string Name
-    { get => Accessor.GetString("name"); set => Accessor.SetString("name", value); }
+    { get => Accessor.GetString(2 /* name */); set => Accessor.SetString(2 /* name */, value); }
     public uint Size
-    { get => Accessor.GetUInt32("size"); set => Accessor.SetUInt32("size", value); }
+    { get => Accessor.GetUInt32(3 /* size */); set => Accessor.SetUInt32(3 /* size */, value); }
     public uint Timestamp
-    { get => Accessor.GetUInt32("timestamp"); set => Accessor.SetUInt32("timestamp", value); }
-}
+    { get => Accessor.GetUInt32(4 /* timestamp */); set => Accessor.SetUInt32(4 /* timestamp */, value); }
+}

@@ -13,5 +13,5 @@ internal class CMsgGCErrorImpl : TypedProtobuf<CMsgGCError>, CMsgGCError
     }
 
     public string ErrorText
-    { get => Accessor.GetString("error_text"); set => Accessor.SetString("error_text", value); }
-}
+    { get => Accessor.GetString(1 /* error_text */); set => Accessor.SetString(1 /* error_text */, value); }
+}

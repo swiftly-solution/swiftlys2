@@ -13,7 +13,7 @@ internal class CCSUsrMsg_VoteFailedImpl : NetMessage<CCSUsrMsg_VoteFailed>, CCSU
     }
 
     public int Team
-    { get => Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => Accessor.GetInt32(1 /* team */); set => Accessor.SetInt32(1 /* team */, value); }
     public int Reason
-    { get => Accessor.GetInt32("reason"); set => Accessor.SetInt32("reason", value); }
-}
+    { get => Accessor.GetInt32(2 /* reason */); set => Accessor.SetInt32(2 /* reason */, value); }
+}

@@ -13,17 +13,17 @@ internal class CWorkshop_SetItemPaymentRules_RequestImpl : TypedProtobuf<CWorksh
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public uint Gameitemid
-    { get => Accessor.GetUInt32("gameitemid"); set => Accessor.SetUInt32("gameitemid", value); }
+    { get => Accessor.GetUInt32(2 /* gameitemid */); set => Accessor.SetUInt32(2 /* gameitemid */, value); }
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_WorkshopItemPaymentRule> AssociatedWorkshopFiles
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_WorkshopItemPaymentRule>(Accessor, "associated_workshop_files"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_WorkshopItemPaymentRule>(Accessor, 3 /* associated_workshop_files */); }
     public IProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_PartnerItemPaymentRule> PartnerAccounts
-    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_PartnerItemPaymentRule>(Accessor, "partner_accounts"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CWorkshop_SetItemPaymentRules_Request_PartnerItemPaymentRule>(Accessor, 4 /* partner_accounts */); }
     public bool ValidateOnly
-    { get => Accessor.GetBool("validate_only"); set => Accessor.SetBool("validate_only", value); }
+    { get => Accessor.GetBool(5 /* validate_only */); set => Accessor.SetBool(5 /* validate_only */, value); }
     public bool MakeWorkshopFilesSubscribable
-    { get => Accessor.GetBool("make_workshop_files_subscribable"); set => Accessor.SetBool("make_workshop_files_subscribable", value); }
+    { get => Accessor.GetBool(6 /* make_workshop_files_subscribable */); set => Accessor.SetBool(6 /* make_workshop_files_subscribable */, value); }
     public CWorkshop_SetItemPaymentRules_Request_WorkshopDirectPaymentRule AssociatedWorkshopFileForDirectPayments
-    { get => new CWorkshop_SetItemPaymentRules_Request_WorkshopDirectPaymentRuleImpl(NativeNetMessages.GetNestedMessage(Address, "associated_workshop_file_for_direct_payments"), false); }
-}
+    { get => new CWorkshop_SetItemPaymentRules_Request_WorkshopDirectPaymentRuleImpl(NativeNetMessages.GetNestedMessage(Address, 7 /* associated_workshop_file_for_direct_payments */), false); }
+}

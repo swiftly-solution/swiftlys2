@@ -13,7 +13,7 @@ internal class CUserMsg_ParticleManager_SetParticleTextImpl : TypedProtobuf<CUse
     }
 
     public string Text
-    { get => Accessor.GetString("text"); set => Accessor.SetString("text", value); }
+    { get => Accessor.GetString(1 /* text */); set => Accessor.SetString(1 /* text */, value); }
     public bool Localize
-    { get => Accessor.GetBool("localize"); set => Accessor.SetBool("localize", value); }
-}
+    { get => Accessor.GetBool(2 /* localize */); set => Accessor.SetBool(2 /* localize */, value); }
+}

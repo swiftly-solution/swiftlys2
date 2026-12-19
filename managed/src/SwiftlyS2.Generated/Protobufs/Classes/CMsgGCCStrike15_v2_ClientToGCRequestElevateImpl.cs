@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_ClientToGCRequestElevateImpl : TypedProtobuf<C
     }
 
     public uint Stage
-    { get => Accessor.GetUInt32("stage"); set => Accessor.SetUInt32("stage", value); }
-}
+    { get => Accessor.GetUInt32(1 /* stage */); set => Accessor.SetUInt32(1 /* stage */, value); }
+}

@@ -85,7 +85,7 @@ static const google::protobuf::FieldDescriptor* FindFieldDescriptorCached(const 
 #define GETCHECK_FIELD(return_value)                                                                                                                                                                                                                           \
     if (!msg)                                                                                                                                                                                                                                                  \
         return return_value;                                                                                                                                                                                                                                   \
-    const google::protobuf::FieldDescriptor* field = FindFieldDescriptorCached(msg->GetDescriptor(), fieldName);                                                                                                                                               \
+    const google::protobuf::FieldDescriptor* field = msg->GetDescriptor()->FindFieldByNumber(fieldNumber);                                                                                                                                               \
     if (!field)                                                                                                                                                                                                                                                \
     {                                                                                                                                                                                                                                                          \
         return return_value;                                                                                                                                                                                                                                   \
@@ -94,7 +94,7 @@ static const google::protobuf::FieldDescriptor* FindFieldDescriptorCached(const 
 #define GETCHECK_FIELD_VOID()                                                                                                                                                                                                                                  \
     if (!msg)                                                                                                                                                                                                                                                  \
         return;                                                                                                                                                                                                                                                \
-    const google::protobuf::FieldDescriptor* field = FindFieldDescriptorCached(msg->GetDescriptor(), fieldName);                                                                                                                                               \
+    const google::protobuf::FieldDescriptor* field = msg->GetDescriptor()->FindFieldByNumber(fieldNumber);                                                                                                                                               \
     if (!field)                                                                                                                                                                                                                                                \
     {                                                                                                                                                                                                                                                          \
         return;                                                                                                                                                                                                                                                \
@@ -178,14 +178,14 @@ enum ProtobufValueKind
 
 using google::protobuf::FieldDescriptor;
 
-static const FieldDescriptor* FindField(google::protobuf::Message* msg, const char* fieldName, int index, bool adding = false)
+static const FieldDescriptor* FindField(google::protobuf::Message* msg, int fieldNumber, int index, bool adding = false)
 {
     PROFILE_FUNCTION();
 
     if (!msg)
         return nullptr;
 
-    const FieldDescriptor* field = FindFieldDescriptorCached(msg->GetDescriptor(), fieldName);
+    const FieldDescriptor* field = msg->GetDescriptor()->FindFieldByNumber(fieldNumber);
     if (!field)
         return nullptr;
 
@@ -318,7 +318,19 @@ static void WriteMessageValue(int kind, google::protobuf::Message* message, cons
     }
 }
 
-bool Bridge_NetMessages_HasField(void* pmsg, const char* fieldName)
+int Bridge_NetMessages_FindFieldIndexByName(void* pmsg, const char* fieldName)
+{
+    PROFILE_FUNCTION();
+
+    google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
+    if (!msg)
+        return -1;
+
+    const FieldDescriptor* field = FindFieldDescriptorCached(msg->GetDescriptor(), fieldName);
+    return field ? field->number() : -1;
+}
+
+bool Bridge_NetMessages_HasField(void* pmsg, int fieldNumber)
 {
     PROFILE_FUNCTION();
 
@@ -329,13 +341,13 @@ bool Bridge_NetMessages_HasField(void* pmsg, const char* fieldName)
     return msg->GetReflection()->HasField(*msg, field);
 }
 
-bool Bridge_NetMessages_GetValue(void* pmsg, const char* fieldName, int index, int kind, void* out)
+bool Bridge_NetMessages_GetValue(void* pmsg, int fieldNumber, int index, int kind, void* out)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || !KindMatchesField(kind, field))
     {
         WriteDefaultValue(kind, out);
@@ -371,13 +383,13 @@ bool Bridge_NetMessages_GetValue(void* pmsg, const char* fieldName, int index, i
     return true;
 }
 
-bool Bridge_NetMessages_SetValue(void* pmsg, const char* fieldName, int index, int kind, const void* value)
+bool Bridge_NetMessages_SetValue(void* pmsg, int fieldNumber, int index, int kind, const void* value)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || !KindMatchesField(kind, field))
         return false;
 
@@ -421,13 +433,13 @@ bool Bridge_NetMessages_SetValue(void* pmsg, const char* fieldName, int index, i
     return true;
 }
 
-bool Bridge_NetMessages_AddValue(void* pmsg, const char* fieldName, int kind, const void* value)
+bool Bridge_NetMessages_AddValue(void* pmsg, int fieldNumber, int kind, const void* value)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, -1, true);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, -1, true);
     if (!field || !KindMatchesField(kind, field))
         return false;
 
@@ -467,13 +479,13 @@ bool Bridge_NetMessages_AddValue(void* pmsg, const char* fieldName, int kind, co
     return true;
 }
 
-char* Bridge_NetMessages_GetString(int* size, void* pmsg, const char* fieldName, int index)
+char* Bridge_NetMessages_GetString(int* size, void* pmsg, int fieldNumber, int index)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return Bridge_CopyString("", 0, size);
 
@@ -485,13 +497,13 @@ char* Bridge_NetMessages_GetString(int* size, void* pmsg, const char* fieldName,
     return Bridge_CopyString(ref.data(), ref.size(), size);
 }
 
-void Bridge_NetMessages_SetString(void* pmsg, const char* fieldName, int index, const char* value)
+void Bridge_NetMessages_SetString(void* pmsg, int fieldNumber, int index, const char* value)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return;
 
@@ -501,26 +513,26 @@ void Bridge_NetMessages_SetString(void* pmsg, const char* fieldName, int index, 
         msg->GetReflection()->SetString(msg, field, value);
 }
 
-void Bridge_NetMessages_AddString(void* pmsg, const char* fieldName, const char* value)
+void Bridge_NetMessages_AddString(void* pmsg, int fieldNumber, const char* value)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, -1, true);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, -1, true);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return;
 
     msg->GetReflection()->AddString(msg, field, value);
 }
 
-int Bridge_NetMessages_GetBytesFast(uint8_t* out, int capacity, void* pmsg, const char* fieldName, int index)
+int Bridge_NetMessages_GetBytesFast(uint8_t* out, int capacity, void* pmsg, int fieldNumber, int index)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return 0;
 
@@ -537,18 +549,18 @@ int Bridge_NetMessages_GetBytesFast(uint8_t* out, int capacity, void* pmsg, cons
     return len;
 }
 
-int Bridge_NetMessages_GetBytes(uint8_t* out, void* pmsg, const char* fieldName, int index)
+int Bridge_NetMessages_GetBytes(uint8_t* out, void* pmsg, int fieldNumber, int index)
 {
-    return Bridge_NetMessages_GetBytesFast(out, INT_MAX, pmsg, fieldName, index);
+    return Bridge_NetMessages_GetBytesFast(out, INT_MAX, pmsg, fieldNumber, index);
 }
 
-void Bridge_NetMessages_SetBytes(void* pmsg, const char* fieldName, int index, char* value, int valueLength)
+void Bridge_NetMessages_SetBytes(void* pmsg, int fieldNumber, int index, char* value, int valueLength)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, index);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, index);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return;
 
@@ -559,13 +571,13 @@ void Bridge_NetMessages_SetBytes(void* pmsg, const char* fieldName, int index, c
         msg->GetReflection()->SetString(msg, field, std::move(s));
 }
 
-void Bridge_NetMessages_AddBytes(void* pmsg, const char* fieldName, char* value, int valueLength)
+void Bridge_NetMessages_AddBytes(void* pmsg, int fieldNumber, char* value, int valueLength)
 {
     PROFILE_FUNCTION();
 
     google::protobuf::Message* msg = (google::protobuf::Message*)pmsg;
 
-    const FieldDescriptor* field = FindField(msg, fieldName, -1, true);
+    const FieldDescriptor* field = FindField(msg, fieldNumber, -1, true);
     if (!field || field->cpp_type() != FieldDescriptor::CPPTYPE_STRING)
         return;
 
@@ -573,7 +585,7 @@ void Bridge_NetMessages_AddBytes(void* pmsg, const char* fieldName, char* value,
     msg->GetReflection()->AddString(msg, field, std::move(s));
 }
 
-void* Bridge_NetMessages_GetNestedMessage(void* pmsg, const char* fieldName)
+void* Bridge_NetMessages_GetNestedMessage(void* pmsg, int fieldNumber)
 {
     PROFILE_FUNCTION();
 
@@ -583,7 +595,7 @@ void* Bridge_NetMessages_GetNestedMessage(void* pmsg, const char* fieldName)
     return (void*)msg->GetReflection()->MutableMessage(msg, field);
 }
 
-void* Bridge_NetMessages_GetRepeatedNestedMessage(void* pmsg, const char* fieldName, int index)
+void* Bridge_NetMessages_GetRepeatedNestedMessage(void* pmsg, int fieldNumber, int index)
 {
     PROFILE_FUNCTION();
 
@@ -596,7 +608,7 @@ void* Bridge_NetMessages_GetRepeatedNestedMessage(void* pmsg, const char* fieldN
     return (void*)msg->GetReflection()->MutableRepeatedMessage(msg, field, index);
 }
 
-void* Bridge_NetMessages_AddNestedMessage(void* pmsg, const char* fieldName)
+void* Bridge_NetMessages_AddNestedMessage(void* pmsg, int fieldNumber)
 {
     PROFILE_FUNCTION();
 
@@ -607,7 +619,7 @@ void* Bridge_NetMessages_AddNestedMessage(void* pmsg, const char* fieldName)
     return (void*)msg->GetReflection()->AddMessage(msg, field);
 }
 
-int Bridge_NetMessages_GetRepeatedFieldSize(void* pmsg, const char* fieldName)
+int Bridge_NetMessages_GetRepeatedFieldSize(void* pmsg, int fieldNumber)
 {
     PROFILE_FUNCTION();
 
@@ -617,7 +629,7 @@ int Bridge_NetMessages_GetRepeatedFieldSize(void* pmsg, const char* fieldName)
     return msg->GetReflection()->FieldSize(*msg, field);
 }
 
-void Bridge_NetMessages_ClearRepeatedField(void* pmsg, const char* fieldName)
+void Bridge_NetMessages_ClearRepeatedField(void* pmsg, int fieldNumber)
 {
     PROFILE_FUNCTION();
 
@@ -702,6 +714,7 @@ void Bridge_NetMessages_SetNetMessageServerHookInternal(NetMessageCallback callb
 
 DEFINE_NATIVE("NetMessages.AllocateNetMessageByID", Bridge_NetMessages_AllocateNetMessageByID);
 DEFINE_NATIVE("NetMessages.DeallocateNetMessage", Bridge_NetMessages_DeallocateNetMessage);
+DEFINE_NATIVE("NetMessages.FindFieldIndexByName", Bridge_NetMessages_FindFieldIndexByName);
 DEFINE_NATIVE("NetMessages.HasField", Bridge_NetMessages_HasField);
 DEFINE_NATIVE("NetMessages.GetValue", Bridge_NetMessages_GetValue);
 DEFINE_NATIVE("NetMessages.SetValue", Bridge_NetMessages_SetValue);

@@ -13,9 +13,9 @@ internal class CMsgGCCstrike15_v2_ClientRedeemFreeRewardImpl : TypedProtobuf<CMs
     }
 
     public uint GenerationTime
-    { get => Accessor.GetUInt32("generation_time"); set => Accessor.SetUInt32("generation_time", value); }
+    { get => Accessor.GetUInt32(1 /* generation_time */); set => Accessor.SetUInt32(1 /* generation_time */, value); }
     public uint RedeemableBalance
-    { get => Accessor.GetUInt32("redeemable_balance"); set => Accessor.SetUInt32("redeemable_balance", value); }
+    { get => Accessor.GetUInt32(2 /* redeemable_balance */); set => Accessor.SetUInt32(2 /* redeemable_balance */, value); }
     public IProtobufRepeatedFieldValueType<ulong> Items
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "items"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 3 /* items */); }
+}

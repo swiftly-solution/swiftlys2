@@ -13,11 +13,11 @@ internal class CCSUsrMsg_VotePassImpl : NetMessage<CCSUsrMsg_VotePass>, CCSUsrMs
     }
 
     public int Team
-    { get => Accessor.GetInt32("team"); set => Accessor.SetInt32("team", value); }
+    { get => Accessor.GetInt32(1 /* team */); set => Accessor.SetInt32(1 /* team */, value); }
     public int VoteType
-    { get => Accessor.GetInt32("vote_type"); set => Accessor.SetInt32("vote_type", value); }
+    { get => Accessor.GetInt32(2 /* vote_type */); set => Accessor.SetInt32(2 /* vote_type */, value); }
     public string DispStr
-    { get => Accessor.GetString("disp_str"); set => Accessor.SetString("disp_str", value); }
+    { get => Accessor.GetString(3 /* disp_str */); set => Accessor.SetString(3 /* disp_str */, value); }
     public string DetailsStr
-    { get => Accessor.GetString("details_str"); set => Accessor.SetString("details_str", value); }
-}
+    { get => Accessor.GetString(4 /* details_str */); set => Accessor.SetString(4 /* details_str */, value); }
+}

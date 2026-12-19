@@ -13,5 +13,5 @@ internal class CUserMsg_HudErrorImpl : NetMessage<CUserMsg_HudError>, CUserMsg_H
     }
 
     public int OrderId
-    { get => Accessor.GetInt32("order_id"); set => Accessor.SetInt32("order_id", value); }
-}
+    { get => Accessor.GetInt32(1 /* order_id */); set => Accessor.SetInt32(1 /* order_id */, value); }
+}

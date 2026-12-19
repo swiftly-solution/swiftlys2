@@ -13,17 +13,17 @@ internal class CMsgGCCstrike15_v2_ClientRedeemMissionRewardImpl : TypedProtobuf<
     }
 
     public uint CampaignId
-    { get => Accessor.GetUInt32("campaign_id"); set => Accessor.SetUInt32("campaign_id", value); }
+    { get => Accessor.GetUInt32(1 /* campaign_id */); set => Accessor.SetUInt32(1 /* campaign_id */, value); }
     public uint RedeemId
-    { get => Accessor.GetUInt32("redeem_id"); set => Accessor.SetUInt32("redeem_id", value); }
+    { get => Accessor.GetUInt32(2 /* redeem_id */); set => Accessor.SetUInt32(2 /* redeem_id */, value); }
     public uint RedeemableBalance
-    { get => Accessor.GetUInt32("redeemable_balance"); set => Accessor.SetUInt32("redeemable_balance", value); }
+    { get => Accessor.GetUInt32(3 /* redeemable_balance */); set => Accessor.SetUInt32(3 /* redeemable_balance */, value); }
     public uint ExpectedCost
-    { get => Accessor.GetUInt32("expected_cost"); set => Accessor.SetUInt32("expected_cost", value); }
+    { get => Accessor.GetUInt32(4 /* expected_cost */); set => Accessor.SetUInt32(4 /* expected_cost */, value); }
     public int BidControl
-    { get => Accessor.GetInt32("bid_control"); set => Accessor.SetInt32("bid_control", value); }
+    { get => Accessor.GetInt32(5 /* bid_control */); set => Accessor.SetInt32(5 /* bid_control */, value); }
     public IProtobufRepeatedFieldValueType<ulong> VolatileShop
-    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, "volatile_shop"); }
+    { get => new ProtobufRepeatedFieldValueType<ulong>(Accessor, 6 /* volatile_shop */); }
     public ulong SouvenirMatchid
-    { get => Accessor.GetUInt64("souvenir_matchid"); set => Accessor.SetUInt64("souvenir_matchid", value); }
-}
+    { get => Accessor.GetUInt64(7 /* souvenir_matchid */); set => Accessor.SetUInt64(7 /* souvenir_matchid */, value); }
+}

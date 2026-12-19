@@ -13,5 +13,5 @@ internal class CCSUsrMsg_SendPlayerItemDropsImpl : NetMessage<CCSUsrMsg_SendPlay
     }
 
     public IProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock> EntityUpdates
-    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, "entity_updates"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CEconItemPreviewDataBlock>(Accessor, 1 /* entity_updates */); }
+}

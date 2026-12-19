@@ -13,7 +13,7 @@ internal class CSVCMsg_ClearAllStringTablesImpl : NetMessage<CSVCMsg_ClearAllStr
     }
 
     public string Mapname
-    { get => Accessor.GetString("mapname"); set => Accessor.SetString("mapname", value); }
+    { get => Accessor.GetString(1 /* mapname */); set => Accessor.SetString(1 /* mapname */, value); }
     public bool CreateTablesSkipped
-    { get => Accessor.GetBool("create_tables_skipped"); set => Accessor.SetBool("create_tables_skipped", value); }
-}
+    { get => Accessor.GetBool(3 /* create_tables_skipped */); set => Accessor.SetBool(3 /* create_tables_skipped */, value); }
+}

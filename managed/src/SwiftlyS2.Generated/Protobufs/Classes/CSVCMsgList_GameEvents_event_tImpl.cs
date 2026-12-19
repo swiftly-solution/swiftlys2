@@ -13,7 +13,7 @@ internal class CSVCMsgList_GameEvents_event_tImpl : TypedProtobuf<CSVCMsgList_Ga
     }
 
     public int Tick
-    { get => Accessor.GetInt32("tick"); set => Accessor.SetInt32("tick", value); }
+    { get => Accessor.GetInt32(1 /* tick */); set => Accessor.SetInt32(1 /* tick */, value); }
     public CSVCMsg_GameEvent Event
-    { get => new CSVCMsg_GameEventImpl(NativeNetMessages.GetNestedMessage(Address, "event"), false); }
-}
+    { get => new CSVCMsg_GameEventImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* event */), false); }
+}

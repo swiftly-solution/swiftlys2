@@ -13,5 +13,5 @@ internal class CMsgGCRequestSessionIPImpl : TypedProtobuf<CMsgGCRequestSessionIP
     }
 
     public ulong Steamid
-    { get => Accessor.GetUInt64("steamid"); set => Accessor.SetUInt64("steamid", value); }
-}
+    { get => Accessor.GetUInt64(1 /* steamid */); set => Accessor.SetUInt64(1 /* steamid */, value); }
+}

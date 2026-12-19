@@ -13,5 +13,5 @@ internal class CUserMsg_ParticleManager_DestroyParticleImpl : TypedProtobuf<CUse
     }
 
     public bool DestroyImmediately
-    { get => Accessor.GetBool("destroy_immediately"); set => Accessor.SetBool("destroy_immediately", value); }
-}
+    { get => Accessor.GetBool(1 /* destroy_immediately */); set => Accessor.SetBool(1 /* destroy_immediately */, value); }
+}

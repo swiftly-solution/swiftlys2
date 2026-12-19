@@ -12,4 +12,4 @@ internal class CWorkshop_AddSpecialPayment_ResponseImpl : TypedProtobuf<CWorksho
     {
     }
 
-}
+}

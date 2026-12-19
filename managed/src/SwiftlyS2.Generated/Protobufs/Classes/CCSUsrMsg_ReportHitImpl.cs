@@ -13,11 +13,11 @@ internal class CCSUsrMsg_ReportHitImpl : NetMessage<CCSUsrMsg_ReportHit>, CCSUsr
     }
 
     public float PosX
-    { get => Accessor.GetFloat("pos_x"); set => Accessor.SetFloat("pos_x", value); }
+    { get => Accessor.GetFloat(1 /* pos_x */); set => Accessor.SetFloat(1 /* pos_x */, value); }
     public float PosY
-    { get => Accessor.GetFloat("pos_y"); set => Accessor.SetFloat("pos_y", value); }
+    { get => Accessor.GetFloat(2 /* pos_y */); set => Accessor.SetFloat(2 /* pos_y */, value); }
     public float Timestamp
-    { get => Accessor.GetFloat("timestamp"); set => Accessor.SetFloat("timestamp", value); }
+    { get => Accessor.GetFloat(4 /* timestamp */); set => Accessor.SetFloat(4 /* timestamp */, value); }
     public float PosZ
-    { get => Accessor.GetFloat("pos_z"); set => Accessor.SetFloat("pos_z", value); }
-}
+    { get => Accessor.GetFloat(3 /* pos_z */); set => Accessor.SetFloat(3 /* pos_z */, value); }
+}

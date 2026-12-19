@@ -13,15 +13,15 @@ internal class CMsgSosStartSoundEventImpl : NetMessage<CMsgSosStartSoundEvent>, 
     }
 
     public int SoundeventGuid
-    { get => Accessor.GetInt32("soundevent_guid"); set => Accessor.SetInt32("soundevent_guid", value); }
+    { get => Accessor.GetInt32(1 /* soundevent_guid */); set => Accessor.SetInt32(1 /* soundevent_guid */, value); }
     public uint SoundeventHash
-    { get => Accessor.GetUInt32("soundevent_hash"); set => Accessor.SetUInt32("soundevent_hash", value); }
+    { get => Accessor.GetUInt32(2 /* soundevent_hash */); set => Accessor.SetUInt32(2 /* soundevent_hash */, value); }
     public int SourceEntityIndex
-    { get => Accessor.GetInt32("source_entity_index"); set => Accessor.SetInt32("source_entity_index", value); }
+    { get => Accessor.GetInt32(3 /* source_entity_index */); set => Accessor.SetInt32(3 /* source_entity_index */, value); }
     public int Seed
-    { get => Accessor.GetInt32("seed"); set => Accessor.SetInt32("seed", value); }
+    { get => Accessor.GetInt32(4 /* seed */); set => Accessor.SetInt32(4 /* seed */, value); }
     public byte[] PackedParams
-    { get => Accessor.GetBytes("packed_params"); set => Accessor.SetBytes("packed_params", value); }
+    { get => Accessor.GetBytes(5 /* packed_params */); set => Accessor.SetBytes(5 /* packed_params */, value); }
     public float StartTime
-    { get => Accessor.GetFloat("start_time"); set => Accessor.SetFloat("start_time", value); }
-}
+    { get => Accessor.GetFloat(6 /* start_time */); set => Accessor.SetFloat(6 /* start_time */, value); }
+}

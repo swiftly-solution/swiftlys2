@@ -13,9 +13,9 @@ internal class CCSUsrMsg_RoundEndReportData_InitialConditionsImpl : TypedProtobu
     }
 
     public int CtEquipValue
-    { get => Accessor.GetInt32("ct_equip_value"); set => Accessor.SetInt32("ct_equip_value", value); }
+    { get => Accessor.GetInt32(1 /* ct_equip_value */); set => Accessor.SetInt32(1 /* ct_equip_value */, value); }
     public int TEquipValue
-    { get => Accessor.GetInt32("t_equip_value"); set => Accessor.SetInt32("t_equip_value", value); }
+    { get => Accessor.GetInt32(2 /* t_equip_value */); set => Accessor.SetInt32(2 /* t_equip_value */, value); }
     public int TerroristOdds
-    { get => Accessor.GetInt32("terrorist_odds"); set => Accessor.SetInt32("terrorist_odds", value); }
-}
+    { get => Accessor.GetInt32(3 /* terrorist_odds */); set => Accessor.SetInt32(3 /* terrorist_odds */, value); }
+}

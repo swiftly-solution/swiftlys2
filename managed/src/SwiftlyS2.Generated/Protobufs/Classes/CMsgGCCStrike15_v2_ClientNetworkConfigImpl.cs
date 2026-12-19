@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_ClientNetworkConfigImpl : TypedProtobuf<CMsgGC
     }
 
     public byte[] Data
-    { get => Accessor.GetBytes("data"); set => Accessor.SetBytes("data", value); }
-}
+    { get => Accessor.GetBytes(1 /* data */); set => Accessor.SetBytes(1 /* data */, value); }
+}

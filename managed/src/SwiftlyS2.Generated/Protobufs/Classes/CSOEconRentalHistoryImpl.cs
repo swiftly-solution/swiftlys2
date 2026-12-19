@@ -13,13 +13,13 @@ internal class CSOEconRentalHistoryImpl : TypedProtobuf<CSOEconRentalHistory>, C
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public ulong CrateItemId
-    { get => Accessor.GetUInt64("crate_item_id"); set => Accessor.SetUInt64("crate_item_id", value); }
+    { get => Accessor.GetUInt64(2 /* crate_item_id */); set => Accessor.SetUInt64(2 /* crate_item_id */, value); }
     public uint CrateDefIndex
-    { get => Accessor.GetUInt32("crate_def_index"); set => Accessor.SetUInt32("crate_def_index", value); }
+    { get => Accessor.GetUInt32(3 /* crate_def_index */); set => Accessor.SetUInt32(3 /* crate_def_index */, value); }
     public uint IssueDate
-    { get => Accessor.GetUInt32("issue_date"); set => Accessor.SetUInt32("issue_date", value); }
+    { get => Accessor.GetUInt32(4 /* issue_date */); set => Accessor.SetUInt32(4 /* issue_date */, value); }
     public uint ExpirationDate
-    { get => Accessor.GetUInt32("expiration_date"); set => Accessor.SetUInt32("expiration_date", value); }
-}
+    { get => Accessor.GetUInt32(5 /* expiration_date */); set => Accessor.SetUInt32(5 /* expiration_date */, value); }
+}

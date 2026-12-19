@@ -13,5 +13,5 @@ internal class CMsgDeleteItemImpl : TypedProtobuf<CMsgDeleteItem>, CMsgDeleteIte
     }
 
     public ulong ItemId
-    { get => Accessor.GetUInt64("item_id"); set => Accessor.SetUInt64("item_id", value); }
-}
+    { get => Accessor.GetUInt64(1 /* item_id */); set => Accessor.SetUInt64(1 /* item_id */, value); }
+}

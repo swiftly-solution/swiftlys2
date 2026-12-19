@@ -13,25 +13,25 @@ internal class CMsgGCCStrike15_v2_PlayerOverwatchCaseAssignmentImpl : TypedProto
     }
 
     public ulong Caseid
-    { get => Accessor.GetUInt64("caseid"); set => Accessor.SetUInt64("caseid", value); }
+    { get => Accessor.GetUInt64(1 /* caseid */); set => Accessor.SetUInt64(1 /* caseid */, value); }
     public string Caseurl
-    { get => Accessor.GetString("caseurl"); set => Accessor.SetString("caseurl", value); }
+    { get => Accessor.GetString(2 /* caseurl */); set => Accessor.SetString(2 /* caseurl */, value); }
     public uint Verdict
-    { get => Accessor.GetUInt32("verdict"); set => Accessor.SetUInt32("verdict", value); }
+    { get => Accessor.GetUInt32(3 /* verdict */); set => Accessor.SetUInt32(3 /* verdict */, value); }
     public uint Timestamp
-    { get => Accessor.GetUInt32("timestamp"); set => Accessor.SetUInt32("timestamp", value); }
+    { get => Accessor.GetUInt32(4 /* timestamp */); set => Accessor.SetUInt32(4 /* timestamp */, value); }
     public uint Throttleseconds
-    { get => Accessor.GetUInt32("throttleseconds"); set => Accessor.SetUInt32("throttleseconds", value); }
+    { get => Accessor.GetUInt32(5 /* throttleseconds */); set => Accessor.SetUInt32(5 /* throttleseconds */, value); }
     public uint Suspectid
-    { get => Accessor.GetUInt32("suspectid"); set => Accessor.SetUInt32("suspectid", value); }
+    { get => Accessor.GetUInt32(6 /* suspectid */); set => Accessor.SetUInt32(6 /* suspectid */, value); }
     public uint Fractionid
-    { get => Accessor.GetUInt32("fractionid"); set => Accessor.SetUInt32("fractionid", value); }
+    { get => Accessor.GetUInt32(7 /* fractionid */); set => Accessor.SetUInt32(7 /* fractionid */, value); }
     public uint Numrounds
-    { get => Accessor.GetUInt32("numrounds"); set => Accessor.SetUInt32("numrounds", value); }
+    { get => Accessor.GetUInt32(8 /* numrounds */); set => Accessor.SetUInt32(8 /* numrounds */, value); }
     public uint Fractionrounds
-    { get => Accessor.GetUInt32("fractionrounds"); set => Accessor.SetUInt32("fractionrounds", value); }
+    { get => Accessor.GetUInt32(9 /* fractionrounds */); set => Accessor.SetUInt32(9 /* fractionrounds */, value); }
     public int Streakconvictions
-    { get => Accessor.GetInt32("streakconvictions"); set => Accessor.SetInt32("streakconvictions", value); }
+    { get => Accessor.GetInt32(10 /* streakconvictions */); set => Accessor.SetInt32(10 /* streakconvictions */, value); }
     public uint Reason
-    { get => Accessor.GetUInt32("reason"); set => Accessor.SetUInt32("reason", value); }
-}
+    { get => Accessor.GetUInt32(11 /* reason */); set => Accessor.SetUInt32(11 /* reason */, value); }
+}

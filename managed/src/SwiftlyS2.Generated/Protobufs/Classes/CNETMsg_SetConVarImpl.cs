@@ -13,5 +13,5 @@ internal class CNETMsg_SetConVarImpl : NetMessage<CNETMsg_SetConVar>, CNETMsg_Se
     }
 
     public CMsg_CVars Convars
-    { get => new CMsg_CVarsImpl(NativeNetMessages.GetNestedMessage(Address, "convars"), false); }
-}
+    { get => new CMsg_CVarsImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* convars */), false); }
+}

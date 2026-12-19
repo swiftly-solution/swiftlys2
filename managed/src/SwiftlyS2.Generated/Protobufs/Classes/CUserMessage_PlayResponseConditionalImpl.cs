@@ -13,15 +13,15 @@ internal class CUserMessage_PlayResponseConditionalImpl : NetMessage<CUserMessag
     }
 
     public int EntIndex
-    { get => Accessor.GetInt32("ent_index"); set => Accessor.SetInt32("ent_index", value); }
+    { get => Accessor.GetInt32(1 /* ent_index */); set => Accessor.SetInt32(1 /* ent_index */, value); }
     public IProtobufRepeatedFieldValueType<int> PlayerSlots
-    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, "player_slots"); }
+    { get => new ProtobufRepeatedFieldValueType<int>(Accessor, 2 /* player_slots */); }
     public string Response
-    { get => Accessor.GetString("response"); set => Accessor.SetString("response", value); }
+    { get => Accessor.GetString(3 /* response */); set => Accessor.SetString(3 /* response */, value); }
     public Vector EntOrigin
-    { get => Accessor.GetVector("ent_origin"); set => Accessor.SetVector("ent_origin", value); }
+    { get => Accessor.GetVector(4 /* ent_origin */); set => Accessor.SetVector(4 /* ent_origin */, value); }
     public float PreDelay
-    { get => Accessor.GetFloat("pre_delay"); set => Accessor.SetFloat("pre_delay", value); }
+    { get => Accessor.GetFloat(5 /* pre_delay */); set => Accessor.SetFloat(5 /* pre_delay */, value); }
     public int MixPriority
-    { get => Accessor.GetInt32("mix_priority"); set => Accessor.SetInt32("mix_priority", value); }
-}
+    { get => Accessor.GetInt32(6 /* mix_priority */); set => Accessor.SetInt32(6 /* mix_priority */, value); }
+}

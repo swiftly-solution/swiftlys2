@@ -13,13 +13,13 @@ internal class CMsgGCCStrike15_v2_Predictions_GroupMatchTeamPickImpl : TypedProt
     }
 
     public int Sectionid
-    { get => Accessor.GetInt32("sectionid"); set => Accessor.SetInt32("sectionid", value); }
+    { get => Accessor.GetInt32(1 /* sectionid */); set => Accessor.SetInt32(1 /* sectionid */, value); }
     public int Groupid
-    { get => Accessor.GetInt32("groupid"); set => Accessor.SetInt32("groupid", value); }
+    { get => Accessor.GetInt32(2 /* groupid */); set => Accessor.SetInt32(2 /* groupid */, value); }
     public int Index
-    { get => Accessor.GetInt32("index"); set => Accessor.SetInt32("index", value); }
+    { get => Accessor.GetInt32(3 /* index */); set => Accessor.SetInt32(3 /* index */, value); }
     public int Teamid
-    { get => Accessor.GetInt32("teamid"); set => Accessor.SetInt32("teamid", value); }
+    { get => Accessor.GetInt32(4 /* teamid */); set => Accessor.SetInt32(4 /* teamid */, value); }
     public ulong Itemid
-    { get => Accessor.GetUInt64("itemid"); set => Accessor.SetUInt64("itemid", value); }
-}
+    { get => Accessor.GetUInt64(5 /* itemid */); set => Accessor.SetUInt64(5 /* itemid */, value); }
+}

@@ -13,9 +13,9 @@ internal class PlayerCommendationInfoImpl : TypedProtobuf<PlayerCommendationInfo
     }
 
     public uint CmdFriendly
-    { get => Accessor.GetUInt32("cmd_friendly"); set => Accessor.SetUInt32("cmd_friendly", value); }
+    { get => Accessor.GetUInt32(1 /* cmd_friendly */); set => Accessor.SetUInt32(1 /* cmd_friendly */, value); }
     public uint CmdTeaching
-    { get => Accessor.GetUInt32("cmd_teaching"); set => Accessor.SetUInt32("cmd_teaching", value); }
+    { get => Accessor.GetUInt32(2 /* cmd_teaching */); set => Accessor.SetUInt32(2 /* cmd_teaching */, value); }
     public uint CmdLeader
-    { get => Accessor.GetUInt32("cmd_leader"); set => Accessor.SetUInt32("cmd_leader", value); }
-}
+    { get => Accessor.GetUInt32(4 /* cmd_leader */); set => Accessor.SetUInt32(4 /* cmd_leader */, value); }
+}

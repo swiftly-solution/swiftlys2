@@ -12,4 +12,4 @@ internal class CGCToGCMsgMasterStartupCompleteImpl : TypedProtobuf<CGCToGCMsgMas
     {
     }
 
-}
+}

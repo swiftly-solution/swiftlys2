@@ -13,19 +13,19 @@ internal class CMsgSource1LegacyGameEvent_key_tImpl : TypedProtobuf<CMsgSource1L
     }
 
     public int Type
-    { get => Accessor.GetInt32("type"); set => Accessor.SetInt32("type", value); }
+    { get => Accessor.GetInt32(1 /* type */); set => Accessor.SetInt32(1 /* type */, value); }
     public string ValString
-    { get => Accessor.GetString("val_string"); set => Accessor.SetString("val_string", value); }
+    { get => Accessor.GetString(2 /* val_string */); set => Accessor.SetString(2 /* val_string */, value); }
     public float ValFloat
-    { get => Accessor.GetFloat("val_float"); set => Accessor.SetFloat("val_float", value); }
+    { get => Accessor.GetFloat(3 /* val_float */); set => Accessor.SetFloat(3 /* val_float */, value); }
     public int ValLong
-    { get => Accessor.GetInt32("val_long"); set => Accessor.SetInt32("val_long", value); }
+    { get => Accessor.GetInt32(4 /* val_long */); set => Accessor.SetInt32(4 /* val_long */, value); }
     public int ValShort
-    { get => Accessor.GetInt32("val_short"); set => Accessor.SetInt32("val_short", value); }
+    { get => Accessor.GetInt32(5 /* val_short */); set => Accessor.SetInt32(5 /* val_short */, value); }
     public int ValByte
-    { get => Accessor.GetInt32("val_byte"); set => Accessor.SetInt32("val_byte", value); }
+    { get => Accessor.GetInt32(6 /* val_byte */); set => Accessor.SetInt32(6 /* val_byte */, value); }
     public bool ValBool
-    { get => Accessor.GetBool("val_bool"); set => Accessor.SetBool("val_bool", value); }
+    { get => Accessor.GetBool(7 /* val_bool */); set => Accessor.SetBool(7 /* val_bool */, value); }
     public ulong ValUint64
-    { get => Accessor.GetUInt64("val_uint64"); set => Accessor.SetUInt64("val_uint64", value); }
-}
+    { get => Accessor.GetUInt64(8 /* val_uint64 */); set => Accessor.SetUInt64(8 /* val_uint64 */, value); }
+}

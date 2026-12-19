@@ -13,9 +13,9 @@ internal class CDemoClassInfo_class_tImpl : TypedProtobuf<CDemoClassInfo_class_t
     }
 
     public int ClassId
-    { get => Accessor.GetInt32("class_id"); set => Accessor.SetInt32("class_id", value); }
+    { get => Accessor.GetInt32(1 /* class_id */); set => Accessor.SetInt32(1 /* class_id */, value); }
     public string NetworkName
-    { get => Accessor.GetString("network_name"); set => Accessor.SetString("network_name", value); }
+    { get => Accessor.GetString(2 /* network_name */); set => Accessor.SetString(2 /* network_name */, value); }
     public string TableName
-    { get => Accessor.GetString("table_name"); set => Accessor.SetString("table_name", value); }
-}
+    { get => Accessor.GetString(3 /* table_name */); set => Accessor.SetString(3 /* table_name */, value); }
+}

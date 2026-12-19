@@ -13,17 +13,17 @@ internal class CSource2Metrics_MatchPerfSummary_NotificationImpl : TypedProtobuf
     }
 
     public uint Appid
-    { get => Accessor.GetUInt32("appid"); set => Accessor.SetUInt32("appid", value); }
+    { get => Accessor.GetUInt32(1 /* appid */); set => Accessor.SetUInt32(1 /* appid */, value); }
     public string GameMode
-    { get => Accessor.GetString("game_mode"); set => Accessor.SetString("game_mode", value); }
+    { get => Accessor.GetString(2 /* game_mode */); set => Accessor.SetString(2 /* game_mode */, value); }
     public uint ServerBuildId
-    { get => Accessor.GetUInt32("server_build_id"); set => Accessor.SetUInt32("server_build_id", value); }
+    { get => Accessor.GetUInt32(3 /* server_build_id */); set => Accessor.SetUInt32(3 /* server_build_id */, value); }
     public uint ServerPopid
-    { get => Accessor.GetUInt32("server_popid"); set => Accessor.SetUInt32("server_popid", value); }
+    { get => Accessor.GetUInt32(4 /* server_popid */); set => Accessor.SetUInt32(4 /* server_popid */, value); }
     public CMsgSource2VProfLiteReport ServerProfile
-    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, "server_profile"), false); }
+    { get => new CMsgSource2VProfLiteReportImpl(NativeNetMessages.GetNestedMessage(Address, 10 /* server_profile */), false); }
     public IProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client> Clients
-    { get => new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client>(Accessor, "clients"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CSource2Metrics_MatchPerfSummary_Notification_Client>(Accessor, 11 /* clients */); }
     public string Map
-    { get => Accessor.GetString("map"); set => Accessor.SetString("map", value); }
-}
+    { get => Accessor.GetString(20 /* map */); set => Accessor.SetString(20 /* map */, value); }
+}

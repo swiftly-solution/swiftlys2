@@ -13,5 +13,5 @@ internal class CCSUsrMsg_ScoreLeaderboardDataImpl : NetMessage<CCSUsrMsg_ScoreLe
     }
 
     public ScoreLeaderboardData Data
-    { get => new ScoreLeaderboardDataImpl(NativeNetMessages.GetNestedMessage(Address, "data"), false); }
-}
+    { get => new ScoreLeaderboardDataImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* data */), false); }
+}

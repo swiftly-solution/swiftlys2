@@ -13,13 +13,13 @@ internal class CSVCMsg_BSPDecalImpl : NetMessage<CSVCMsg_BSPDecal>, CSVCMsg_BSPD
     }
 
     public Vector Pos
-    { get => Accessor.GetVector("pos"); set => Accessor.SetVector("pos", value); }
+    { get => Accessor.GetVector(1 /* pos */); set => Accessor.SetVector(1 /* pos */, value); }
     public int DecalTextureIndex
-    { get => Accessor.GetInt32("decal_texture_index"); set => Accessor.SetInt32("decal_texture_index", value); }
+    { get => Accessor.GetInt32(2 /* decal_texture_index */); set => Accessor.SetInt32(2 /* decal_texture_index */, value); }
     public int EntityIndex
-    { get => Accessor.GetInt32("entity_index"); set => Accessor.SetInt32("entity_index", value); }
+    { get => Accessor.GetInt32(3 /* entity_index */); set => Accessor.SetInt32(3 /* entity_index */, value); }
     public int ModelIndex
-    { get => Accessor.GetInt32("model_index"); set => Accessor.SetInt32("model_index", value); }
+    { get => Accessor.GetInt32(4 /* model_index */); set => Accessor.SetInt32(4 /* model_index */, value); }
     public bool LowPriority
-    { get => Accessor.GetBool("low_priority"); set => Accessor.SetBool("low_priority", value); }
-}
+    { get => Accessor.GetBool(5 /* low_priority */); set => Accessor.SetBool(5 /* low_priority */, value); }
+}

@@ -13,5 +13,5 @@ internal class CMsgGCCStrike15_v2_AcknowledgePenaltyImpl : TypedProtobuf<CMsgGCC
     }
 
     public int Acknowledged
-    { get => Accessor.GetInt32("acknowledged"); set => Accessor.SetInt32("acknowledged", value); }
-}
+    { get => Accessor.GetInt32(1 /* acknowledged */); set => Accessor.SetInt32(1 /* acknowledged */, value); }
+}

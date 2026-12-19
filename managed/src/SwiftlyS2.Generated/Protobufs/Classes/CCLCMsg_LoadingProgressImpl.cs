@@ -13,5 +13,5 @@ internal class CCLCMsg_LoadingProgressImpl : NetMessage<CCLCMsg_LoadingProgress>
     }
 
     public int Progress
-    { get => Accessor.GetInt32("progress"); set => Accessor.SetInt32("progress", value); }
-}
+    { get => Accessor.GetInt32(1 /* progress */); set => Accessor.SetInt32(1 /* progress */, value); }
+}

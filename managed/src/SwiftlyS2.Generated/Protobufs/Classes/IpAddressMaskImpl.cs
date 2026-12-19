@@ -13,15 +13,15 @@ internal class IpAddressMaskImpl : TypedProtobuf<IpAddressMask>, IpAddressMask
     }
 
     public uint A
-    { get => Accessor.GetUInt32("a"); set => Accessor.SetUInt32("a", value); }
+    { get => Accessor.GetUInt32(1 /* a */); set => Accessor.SetUInt32(1 /* a */, value); }
     public uint B
-    { get => Accessor.GetUInt32("b"); set => Accessor.SetUInt32("b", value); }
+    { get => Accessor.GetUInt32(2 /* b */); set => Accessor.SetUInt32(2 /* b */, value); }
     public uint C
-    { get => Accessor.GetUInt32("c"); set => Accessor.SetUInt32("c", value); }
+    { get => Accessor.GetUInt32(3 /* c */); set => Accessor.SetUInt32(3 /* c */, value); }
     public uint D
-    { get => Accessor.GetUInt32("d"); set => Accessor.SetUInt32("d", value); }
+    { get => Accessor.GetUInt32(4 /* d */); set => Accessor.SetUInt32(4 /* d */, value); }
     public uint Bits
-    { get => Accessor.GetUInt32("bits"); set => Accessor.SetUInt32("bits", value); }
+    { get => Accessor.GetUInt32(5 /* bits */); set => Accessor.SetUInt32(5 /* bits */, value); }
     public uint Token
-    { get => Accessor.GetUInt32("token"); set => Accessor.SetUInt32("token", value); }
-}
+    { get => Accessor.GetUInt32(6 /* token */); set => Accessor.SetUInt32(6 /* token */, value); }
+}

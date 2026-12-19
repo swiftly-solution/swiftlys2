@@ -13,7 +13,7 @@ internal class CSVCMsg_ClassInfoImpl : NetMessage<CSVCMsg_ClassInfo>, CSVCMsg_Cl
     }
 
     public bool CreateOnClient
-    { get => Accessor.GetBool("create_on_client"); set => Accessor.SetBool("create_on_client", value); }
+    { get => Accessor.GetBool(1 /* create_on_client */); set => Accessor.SetBool(1 /* create_on_client */, value); }
     public IProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t> Classes
-    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t>(Accessor, "classes"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CSVCMsg_ClassInfo_class_t>(Accessor, 2 /* classes */); }
+}

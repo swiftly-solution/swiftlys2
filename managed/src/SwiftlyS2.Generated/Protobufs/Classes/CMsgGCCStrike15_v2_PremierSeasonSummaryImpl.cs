@@ -13,11 +13,11 @@ internal class CMsgGCCStrike15_v2_PremierSeasonSummaryImpl : TypedProtobuf<CMsgG
     }
 
     public uint AccountId
-    { get => Accessor.GetUInt32("account_id"); set => Accessor.SetUInt32("account_id", value); }
+    { get => Accessor.GetUInt32(1 /* account_id */); set => Accessor.SetUInt32(1 /* account_id */, value); }
     public uint SeasonId
-    { get => Accessor.GetUInt32("season_id"); set => Accessor.SetUInt32("season_id", value); }
+    { get => Accessor.GetUInt32(2 /* season_id */); set => Accessor.SetUInt32(2 /* season_id */, value); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerWeek> DataPerWeek
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerWeek>(Accessor, "data_per_week"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerWeek>(Accessor, 3 /* data_per_week */); }
     public IProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerMap> DataPerMap
-    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerMap>(Accessor, "data_per_map"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<CMsgGCCStrike15_v2_PremierSeasonSummary_DataPerMap>(Accessor, 4 /* data_per_map */); }
+}

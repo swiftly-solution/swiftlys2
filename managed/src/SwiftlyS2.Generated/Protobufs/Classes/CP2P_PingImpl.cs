@@ -13,7 +13,7 @@ internal class CP2P_PingImpl : TypedProtobuf<CP2P_Ping>, CP2P_Ping
     }
 
     public ulong SendTime
-    { get => Accessor.GetUInt64("send_time"); set => Accessor.SetUInt64("send_time", value); }
+    { get => Accessor.GetUInt64(1 /* send_time */); set => Accessor.SetUInt64(1 /* send_time */, value); }
     public bool IsReply
-    { get => Accessor.GetBool("is_reply"); set => Accessor.SetBool("is_reply", value); }
-}
+    { get => Accessor.GetBool(2 /* is_reply */); set => Accessor.SetBool(2 /* is_reply */, value); }
+}

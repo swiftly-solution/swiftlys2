@@ -13,5 +13,5 @@ internal class CMsgSOCacheVersionImpl : TypedProtobuf<CMsgSOCacheVersion>, CMsgS
     }
 
     public ulong Version
-    { get => Accessor.GetUInt64("version"); set => Accessor.SetUInt64("version", value); }
-}
+    { get => Accessor.GetUInt64(1 /* version */); set => Accessor.SetUInt64(1 /* version */, value); }
+}

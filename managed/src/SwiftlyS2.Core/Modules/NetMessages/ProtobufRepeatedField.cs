@@ -3,25 +3,25 @@ using SwiftlyS2.Shared.NetMessages;
 
 namespace SwiftlyS2.Core.NetMessages;
 
-internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, string fieldName ) : IProtobufRepeatedFieldValueType<T>
+internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, int fieldNumber ) : IProtobufRepeatedFieldValueType<T>
 {
-    public int Count => protobuf.GetRepeatedFieldSize(fieldName);
+    public int Count => protobuf.GetRepeatedFieldSize(fieldNumber);
 
     public bool IsReadOnly => false;
 
     public T this[int index] {
-        get => protobuf.GetRepeated<T>(fieldName, index);
-        set => protobuf.SetRepeated(fieldName, index, value);
+        get => protobuf.GetRepeated<T>(fieldNumber, index);
+        set => protobuf.SetRepeated(fieldNumber, index, value);
     }
 
     public void Add( T item )
     {
-        protobuf.Add(fieldName, item);
+        protobuf.Add(fieldNumber, item);
     }
 
     public void Clear()
     {
-        protobuf.ClearRepeatedField(fieldName);
+        protobuf.ClearRepeatedField(fieldNumber);
     }
 
     public bool Contains( T item )
@@ -66,7 +66,7 @@ internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, st
 
     public void Insert( int index, T item )
     {
-        protobuf.Add(fieldName, item);
+        protobuf.Add(fieldNumber, item);
     }
 
     public bool Remove( T item )
@@ -86,23 +86,23 @@ internal class ProtobufRepeatedFieldValueType<T>( IProtobufAccessor protobuf, st
 }
 
 
-internal class ProtobufRepeatedFieldSubMessageType<T>( IProtobufAccessor protobuf, string fieldName ) : IProtobufRepeatedFieldSubMessageType<T> where T : ITypedProtobuf<T>
+internal class ProtobufRepeatedFieldSubMessageType<T>( IProtobufAccessor protobuf, int fieldNumber ) : IProtobufRepeatedFieldSubMessageType<T> where T : ITypedProtobuf<T>
 {
-    public int Count => protobuf.GetRepeatedFieldSize(fieldName);
+    public int Count => protobuf.GetRepeatedFieldSize(fieldNumber);
 
     public T Get( int index )
     {
-        return T.Wrap(protobuf.GetRepeatedNestedMessage(fieldName, index), false);
+        return T.Wrap(protobuf.GetRepeatedNestedMessage(fieldNumber, index), false);
     }
 
     public T Add()
     {
-        return T.Wrap(protobuf.AddNestedMessage(fieldName), false);
+        return T.Wrap(protobuf.AddNestedMessage(fieldNumber), false);
     }
 
     public void Clear()
     {
-        protobuf.ClearRepeatedField(fieldName);
+        protobuf.ClearRepeatedField(fieldNumber);
     }
 
     public IEnumerator<T> GetEnumerator()

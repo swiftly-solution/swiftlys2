@@ -13,41 +13,41 @@ internal class CBaseUserCmdPBImpl : TypedProtobuf<CBaseUserCmdPB>, CBaseUserCmdP
     }
 
     public int LegacyCommandNumber
-    { get => Accessor.GetInt32("legacy_command_number"); set => Accessor.SetInt32("legacy_command_number", value); }
+    { get => Accessor.GetInt32(1 /* legacy_command_number */); set => Accessor.SetInt32(1 /* legacy_command_number */, value); }
     public int ClientTick
-    { get => Accessor.GetInt32("client_tick"); set => Accessor.SetInt32("client_tick", value); }
+    { get => Accessor.GetInt32(2 /* client_tick */); set => Accessor.SetInt32(2 /* client_tick */, value); }
     public uint PredictionOffsetTicksX256
-    { get => Accessor.GetUInt32("prediction_offset_ticks_x256"); set => Accessor.SetUInt32("prediction_offset_ticks_x256", value); }
+    { get => Accessor.GetUInt32(17 /* prediction_offset_ticks_x256 */); set => Accessor.SetUInt32(17 /* prediction_offset_ticks_x256 */, value); }
     public CInButtonStatePB ButtonsPb
-    { get => new CInButtonStatePBImpl(NativeNetMessages.GetNestedMessage(Address, "buttons_pb"), false); }
+    { get => new CInButtonStatePBImpl(NativeNetMessages.GetNestedMessage(Address, 3 /* buttons_pb */), false); }
     public QAngle Viewangles
-    { get => Accessor.GetQAngle("viewangles"); set => Accessor.SetQAngle("viewangles", value); }
+    { get => Accessor.GetQAngle(4 /* viewangles */); set => Accessor.SetQAngle(4 /* viewangles */, value); }
     public float Forwardmove
-    { get => Accessor.GetFloat("forwardmove"); set => Accessor.SetFloat("forwardmove", value); }
+    { get => Accessor.GetFloat(5 /* forwardmove */); set => Accessor.SetFloat(5 /* forwardmove */, value); }
     public float Leftmove
-    { get => Accessor.GetFloat("leftmove"); set => Accessor.SetFloat("leftmove", value); }
+    { get => Accessor.GetFloat(6 /* leftmove */); set => Accessor.SetFloat(6 /* leftmove */, value); }
     public float Upmove
-    { get => Accessor.GetFloat("upmove"); set => Accessor.SetFloat("upmove", value); }
+    { get => Accessor.GetFloat(7 /* upmove */); set => Accessor.SetFloat(7 /* upmove */, value); }
     public int Impulse
-    { get => Accessor.GetInt32("impulse"); set => Accessor.SetInt32("impulse", value); }
+    { get => Accessor.GetInt32(8 /* impulse */); set => Accessor.SetInt32(8 /* impulse */, value); }
     public int Weaponselect
-    { get => Accessor.GetInt32("weaponselect"); set => Accessor.SetInt32("weaponselect", value); }
+    { get => Accessor.GetInt32(9 /* weaponselect */); set => Accessor.SetInt32(9 /* weaponselect */, value); }
     public int RandomSeed
-    { get => Accessor.GetInt32("random_seed"); set => Accessor.SetInt32("random_seed", value); }
+    { get => Accessor.GetInt32(10 /* random_seed */); set => Accessor.SetInt32(10 /* random_seed */, value); }
     public int Mousedx
-    { get => Accessor.GetInt32("mousedx"); set => Accessor.SetInt32("mousedx", value); }
+    { get => Accessor.GetInt32(11 /* mousedx */); set => Accessor.SetInt32(11 /* mousedx */, value); }
     public int Mousedy
-    { get => Accessor.GetInt32("mousedy"); set => Accessor.SetInt32("mousedy", value); }
+    { get => Accessor.GetInt32(12 /* mousedy */); set => Accessor.SetInt32(12 /* mousedy */, value); }
     public uint PawnEntityHandle
-    { get => Accessor.GetUInt32("pawn_entity_handle"); set => Accessor.SetUInt32("pawn_entity_handle", value); }
+    { get => Accessor.GetUInt32(14 /* pawn_entity_handle */); set => Accessor.SetUInt32(14 /* pawn_entity_handle */, value); }
     public IProtobufRepeatedFieldSubMessageType<CSubtickMoveStep> SubtickMoves
-    { get => new ProtobufRepeatedFieldSubMessageType<CSubtickMoveStep>(Accessor, "subtick_moves"); }
+    { get => new ProtobufRepeatedFieldSubMessageType<CSubtickMoveStep>(Accessor, 18 /* subtick_moves */); }
     public byte[] MoveCrc
-    { get => Accessor.GetBytes("move_crc"); set => Accessor.SetBytes("move_crc", value); }
+    { get => Accessor.GetBytes(19 /* move_crc */); set => Accessor.SetBytes(19 /* move_crc */, value); }
     public uint ConsumedServerAngleChanges
-    { get => Accessor.GetUInt32("consumed_server_angle_changes"); set => Accessor.SetUInt32("consumed_server_angle_changes", value); }
+    { get => Accessor.GetUInt32(20 /* consumed_server_angle_changes */); set => Accessor.SetUInt32(20 /* consumed_server_angle_changes */, value); }
     public int CmdFlags
-    { get => Accessor.GetInt32("cmd_flags"); set => Accessor.SetInt32("cmd_flags", value); }
+    { get => Accessor.GetInt32(21 /* cmd_flags */); set => Accessor.SetInt32(21 /* cmd_flags */, value); }
     public CBaseUserCmdExecutionNotes ExecutionNotes
-    { get => new CBaseUserCmdExecutionNotesImpl(NativeNetMessages.GetNestedMessage(Address, "execution_notes"), false); }
-}
+    { get => new CBaseUserCmdExecutionNotesImpl(NativeNetMessages.GetNestedMessage(Address, 22 /* execution_notes */), false); }
+}

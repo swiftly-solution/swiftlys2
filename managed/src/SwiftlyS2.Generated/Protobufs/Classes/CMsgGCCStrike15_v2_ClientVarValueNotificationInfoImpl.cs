@@ -13,13 +13,13 @@ internal class CMsgGCCStrike15_v2_ClientVarValueNotificationInfoImpl : TypedProt
     }
 
     public string ValueName
-    { get => Accessor.GetString("value_name"); set => Accessor.SetString("value_name", value); }
+    { get => Accessor.GetString(1 /* value_name */); set => Accessor.SetString(1 /* value_name */, value); }
     public int ValueInt
-    { get => Accessor.GetInt32("value_int"); set => Accessor.SetInt32("value_int", value); }
+    { get => Accessor.GetInt32(2 /* value_int */); set => Accessor.SetInt32(2 /* value_int */, value); }
     public uint ServerAddr
-    { get => Accessor.GetUInt32("server_addr"); set => Accessor.SetUInt32("server_addr", value); }
+    { get => Accessor.GetUInt32(3 /* server_addr */); set => Accessor.SetUInt32(3 /* server_addr */, value); }
     public uint ServerPort
-    { get => Accessor.GetUInt32("server_port"); set => Accessor.SetUInt32("server_port", value); }
+    { get => Accessor.GetUInt32(4 /* server_port */); set => Accessor.SetUInt32(4 /* server_port */, value); }
     public IProtobufRepeatedFieldValueType<string> ChokedBlocks
-    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, "choked_blocks"); }
-}
+    { get => new ProtobufRepeatedFieldValueType<string>(Accessor, 5 /* choked_blocks */); }
+}

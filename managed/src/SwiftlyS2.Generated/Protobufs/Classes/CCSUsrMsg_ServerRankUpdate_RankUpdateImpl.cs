@@ -13,15 +13,15 @@ internal class CCSUsrMsg_ServerRankUpdate_RankUpdateImpl : TypedProtobuf<CCSUsrM
     }
 
     public int AccountId
-    { get => Accessor.GetInt32("account_id"); set => Accessor.SetInt32("account_id", value); }
+    { get => Accessor.GetInt32(1 /* account_id */); set => Accessor.SetInt32(1 /* account_id */, value); }
     public int RankOld
-    { get => Accessor.GetInt32("rank_old"); set => Accessor.SetInt32("rank_old", value); }
+    { get => Accessor.GetInt32(2 /* rank_old */); set => Accessor.SetInt32(2 /* rank_old */, value); }
     public int RankNew
-    { get => Accessor.GetInt32("rank_new"); set => Accessor.SetInt32("rank_new", value); }
+    { get => Accessor.GetInt32(3 /* rank_new */); set => Accessor.SetInt32(3 /* rank_new */, value); }
     public int NumWins
-    { get => Accessor.GetInt32("num_wins"); set => Accessor.SetInt32("num_wins", value); }
+    { get => Accessor.GetInt32(4 /* num_wins */); set => Accessor.SetInt32(4 /* num_wins */, value); }
     public float RankChange
-    { get => Accessor.GetFloat("rank_change"); set => Accessor.SetFloat("rank_change", value); }
+    { get => Accessor.GetFloat(5 /* rank_change */); set => Accessor.SetFloat(5 /* rank_change */, value); }
     public int RankTypeId
-    { get => Accessor.GetInt32("rank_type_id"); set => Accessor.SetInt32("rank_type_id", value); }
-}
+    { get => Accessor.GetInt32(6 /* rank_type_id */); set => Accessor.SetInt32(6 /* rank_type_id */, value); }
+}

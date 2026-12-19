@@ -13,11 +13,11 @@ internal class CMsgGCIncrementKillCountResponseImpl : TypedProtobuf<CMsgGCIncrem
     }
 
     public uint KillerAccountId
-    { get => Accessor.GetUInt32("killer_account_id"); set => Accessor.SetUInt32("killer_account_id", value); }
+    { get => Accessor.GetUInt32(1 /* killer_account_id */); set => Accessor.SetUInt32(1 /* killer_account_id */, value); }
     public uint NumKills
-    { get => Accessor.GetUInt32("num_kills"); set => Accessor.SetUInt32("num_kills", value); }
+    { get => Accessor.GetUInt32(2 /* num_kills */); set => Accessor.SetUInt32(2 /* num_kills */, value); }
     public uint ItemDef
-    { get => Accessor.GetUInt32("item_def"); set => Accessor.SetUInt32("item_def", value); }
+    { get => Accessor.GetUInt32(3 /* item_def */); set => Accessor.SetUInt32(3 /* item_def */, value); }
     public uint LevelType
-    { get => Accessor.GetUInt32("level_type"); set => Accessor.SetUInt32("level_type", value); }
-}
+    { get => Accessor.GetUInt32(4 /* level_type */); set => Accessor.SetUInt32(4 /* level_type */, value); }
+}

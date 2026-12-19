@@ -13,9 +13,9 @@ internal class MLGameStateImpl : TypedProtobuf<MLGameState>, MLGameState
     }
 
     public MLMatchState Match
-    { get => new MLMatchStateImpl(NativeNetMessages.GetNestedMessage(Address, "match"), false); }
+    { get => new MLMatchStateImpl(NativeNetMessages.GetNestedMessage(Address, 1 /* match */), false); }
     public MLRoundState Round
-    { get => new MLRoundStateImpl(NativeNetMessages.GetNestedMessage(Address, "round"), false); }
+    { get => new MLRoundStateImpl(NativeNetMessages.GetNestedMessage(Address, 2 /* round */), false); }
     public IProtobufRepeatedFieldSubMessageType<MLPlayerState> Players
-    { get => new ProtobufRepeatedFieldSubMessageType<MLPlayerState>(Accessor, "players"); }
-}
+    { get => new ProtobufRepeatedFieldSubMessageType<MLPlayerState>(Accessor, 3 /* players */); }
+}

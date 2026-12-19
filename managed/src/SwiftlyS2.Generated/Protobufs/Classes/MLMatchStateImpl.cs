@@ -13,13 +13,13 @@ internal class MLMatchStateImpl : TypedProtobuf<MLMatchState>, MLMatchState
     }
 
     public string GameMode
-    { get => Accessor.GetString("game_mode"); set => Accessor.SetString("game_mode", value); }
+    { get => Accessor.GetString(1 /* game_mode */); set => Accessor.SetString(1 /* game_mode */, value); }
     public string Phase
-    { get => Accessor.GetString("phase"); set => Accessor.SetString("phase", value); }
+    { get => Accessor.GetString(2 /* phase */); set => Accessor.SetString(2 /* phase */, value); }
     public int Round
-    { get => Accessor.GetInt32("round"); set => Accessor.SetInt32("round", value); }
+    { get => Accessor.GetInt32(3 /* round */); set => Accessor.SetInt32(3 /* round */, value); }
     public int ScoreCt
-    { get => Accessor.GetInt32("score_ct"); set => Accessor.SetInt32("score_ct", value); }
+    { get => Accessor.GetInt32(4 /* score_ct */); set => Accessor.SetInt32(4 /* score_ct */, value); }
     public int ScoreT
-    { get => Accessor.GetInt32("score_t"); set => Accessor.SetInt32("score_t", value); }
-}
+    { get => Accessor.GetInt32(5 /* score_t */); set => Accessor.SetInt32(5 /* score_t */, value); }
+}

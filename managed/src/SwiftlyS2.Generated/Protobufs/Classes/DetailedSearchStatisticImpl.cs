@@ -13,9 +13,9 @@ internal class DetailedSearchStatisticImpl : TypedProtobuf<DetailedSearchStatist
     }
 
     public uint GameType
-    { get => Accessor.GetUInt32("game_type"); set => Accessor.SetUInt32("game_type", value); }
+    { get => Accessor.GetUInt32(1 /* game_type */); set => Accessor.SetUInt32(1 /* game_type */, value); }
     public uint SearchTimeAvg
-    { get => Accessor.GetUInt32("search_time_avg"); set => Accessor.SetUInt32("search_time_avg", value); }
+    { get => Accessor.GetUInt32(2 /* search_time_avg */); set => Accessor.SetUInt32(2 /* search_time_avg */, value); }
     public uint PlayersSearching
-    { get => Accessor.GetUInt32("players_searching"); set => Accessor.SetUInt32("players_searching", value); }
-}
+    { get => Accessor.GetUInt32(4 /* players_searching */); set => Accessor.SetUInt32(4 /* players_searching */, value); }
+}

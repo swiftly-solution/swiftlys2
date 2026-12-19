@@ -13,11 +13,11 @@ internal class CMsgTEBloodStreamImpl : NetMessage<CMsgTEBloodStream>, CMsgTEBloo
     }
 
     public Vector Origin
-    { get => Accessor.GetVector("origin"); set => Accessor.SetVector("origin", value); }
+    { get => Accessor.GetVector(1 /* origin */); set => Accessor.SetVector(1 /* origin */, value); }
     public Vector Direction
-    { get => Accessor.GetVector("direction"); set => Accessor.SetVector("direction", value); }
+    { get => Accessor.GetVector(2 /* direction */); set => Accessor.SetVector(2 /* direction */, value); }
     public uint Color
-    { get => Accessor.GetUInt32("color"); set => Accessor.SetUInt32("color", value); }
+    { get => Accessor.GetUInt32(3 /* color */); set => Accessor.SetUInt32(3 /* color */, value); }
     public uint Amount
-    { get => Accessor.GetUInt32("amount"); set => Accessor.SetUInt32("amount", value); }
-}
+    { get => Accessor.GetUInt32(4 /* amount */); set => Accessor.SetUInt32(4 /* amount */, value); }
+}
