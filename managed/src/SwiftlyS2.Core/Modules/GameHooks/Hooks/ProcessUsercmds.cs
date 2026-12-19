@@ -11,6 +11,7 @@ internal static partial class GameHooksPublisher
 {
     private delegate nint CCSPlayerControllerProcessUsercmds( nint controller, nint userCmds, int numCmds, byte paused, float margin );
     private static readonly int CUserCmdPlatformPadding = RuntimeInfo.IsWindows ? 0x8 : 0x0;
+    private static readonly DummyPool<List<CSGOUserCmdPB>> _csgoUserCmdPBListPool = new(WarmPoolSize, static () => new(32));
 
     internal static Guid HookProcessUsercmds()
     {
@@ -49,7 +50,7 @@ internal static partial class GameHooksPublisher
 
                 if (EventPublisher.ListensToProcessUsercmds)
                 {
-                    var usercmdsPBList = new List<CSGOUserCmdPB>(cmdsList.Count);
+                    var usercmdsPBList = _csgoUserCmdPBListPool.Rent();
                     for (var i = 0; i < cmdsList.Count; i++)
                         usercmdsPBList.Add(cmdsList[i].CSGOUserCmd);
 
@@ -60,6 +61,9 @@ internal static partial class GameHooksPublisher
                         Usercmds = usercmdsPBList
                     };
                     EventPublisher.OnClientProcessUsercmds(ref ev);
+
+                    usercmdsPBList.Clear();
+                    _csgoUserCmdPBListPool.Return(usercmdsPBList);
                 }
 
                 InvokeProcessUsercmdsPre(ref preCtx);

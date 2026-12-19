@@ -4,6 +4,7 @@ using SwiftlyS2.Core.Schemas;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Core.Misc;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -24,10 +25,7 @@ internal static partial class GameHooksPublisher
         {
             return ( pItemServices, pEconItemView, acquireMethod, unk1 ) =>
             {
-                var dummy = _pawnComponentPool.Rent();
-                dummy.DangerousSetHandle(pItemServices);
-                var player = dummy.ToPlayer();
-                _pawnComponentPool.Return(dummy);
+                var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(pItemServices);
                 if (player == null) return next()(pItemServices, pEconItemView, acquireMethod, unk1);
 
                 Schema.isFollowingServerGuidelines = false;

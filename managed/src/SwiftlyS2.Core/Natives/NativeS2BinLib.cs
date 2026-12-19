@@ -25,7 +25,7 @@ internal static class NativeS2BinLib
     }
 
     [UnmanagedCallersOnly]
-    private static byte OnPatternMatch(nuint index, nint address, nint userData)
+    private static byte OnPatternMatch( nuint index, nint address, nint userData )
     {
         var state = (ScanState)GCHandle.FromIntPtr(userData).Target!;
         try
@@ -39,7 +39,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int Initialize(string gamePath, string gameType)
+    public unsafe static int Initialize( string gamePath, string gameType )
     {
         using var gamePathStr = new ScopedCString(gamePath);
         using var gameTypeStr = new ScopedCString(gameType);
@@ -53,7 +53,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int InitializeWithOs(string gamePath, string gameType, string os)
+    public unsafe static int InitializeWithOs( string gamePath, string gameType, string os )
     {
         using var gamePathStr = new ScopedCString(gamePath);
         using var gameTypeStr = new ScopedCString(gameType);
@@ -71,7 +71,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int PatternScan(string binary, string pattern, out nint address)
+    public unsafe static int PatternScan( string binary, string pattern, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var patternStr = new ScopedCString(pattern);
@@ -87,7 +87,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtable(string binary, string vtableName, out nint address)
+    public unsafe static int FindVtable( string binary, string vtableName, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -103,7 +103,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindSymbol(string binary, string symbolName, out nint address)
+    public unsafe static int FindSymbol( string binary, string symbolName, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var symbolNameStr = new ScopedCString(symbolName);
@@ -119,7 +119,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int SetModuleBaseFromPointer(string binary, nint pointer)
+    public unsafe static int SetModuleBaseFromPointer( string binary, nint pointer )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -129,7 +129,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int ClearModuleBaseAddress(string binary)
+    public unsafe static int ClearModuleBaseAddress( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -139,7 +139,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int SetCustomBinaryPath(string binary, string path, string os)
+    public unsafe static int SetCustomBinaryPath( string binary, string path, string os )
     {
         using var binaryStr = new ScopedCString(binary);
         using var pathStr = new ScopedCString(path);
@@ -157,7 +157,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int GetModuleBaseAddress(string binary, out nint baseAddress)
+    public unsafe static int GetModuleBaseAddress( string binary, out nint baseAddress )
     {
         using var binaryStr = new ScopedCString(binary);
         nint baseAddressValue = 0;
@@ -172,7 +172,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Returns 1 if loaded, 0 if not, negative on error.
     /// </summary>
-    public unsafe static int IsBinaryLoaded(string binary)
+    public unsafe static int IsBinaryLoaded( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -182,7 +182,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int LoadBinary(string binary)
+    public unsafe static int LoadBinary( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -192,7 +192,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int GetBinaryPath(string binary, out string path)
+    public unsafe static int GetBinaryPath( string binary, out string path )
     {
         using var binaryStr = new ScopedCString(binary);
         var pathBuffer = stackalloc byte[4096];
@@ -205,7 +205,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtableRva(string binary, string vtableName, out nint rva)
+    public unsafe static int FindVtableRva( string binary, string vtableName, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -221,7 +221,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtableMangledRva(string binary, string vtableName, out nint rva)
+    public unsafe static int FindVtableMangledRva( string binary, string vtableName, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -237,7 +237,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtableMangled(string binary, string vtableName, out nint address)
+    public unsafe static int FindVtableMangled( string binary, string vtableName, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -253,7 +253,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtableNested2Rva(string binary, string class1, string class2, out nint rva)
+    public unsafe static int FindVtableNested2Rva( string binary, string class1, string class2, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var class1Str = new ScopedCString(class1);
@@ -273,7 +273,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVtableNested2(string binary, string class1, string class2, out nint address)
+    public unsafe static int FindVtableNested2( string binary, string class1, string class2, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var class1Str = new ScopedCString(class1);
@@ -293,7 +293,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int GetVtableVfuncCount(string binary, string vtableName, out int count)
+    public unsafe static int GetVtableVfuncCount( string binary, string vtableName, out int count )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -309,7 +309,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int GetVtableVfuncCountByRva(string binary, ulong vtableRva, out int count)
+    public unsafe static int GetVtableVfuncCountByRva( string binary, ulong vtableRva, out int count )
     {
         using var binaryStr = new ScopedCString(binary);
         nuint countValue = 0;
@@ -321,7 +321,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int PatternScanRva(string binary, string pattern, out nint rva)
+    public unsafe static int PatternScanRva( string binary, string pattern, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var patternStr = new ScopedCString(pattern);
@@ -340,7 +340,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Callback is (matchIndex, rva); return true to stop scanning.
     /// </summary>
-    public unsafe static int PatternScanAllRva(string binary, string pattern, Func<int, nint, bool> callback)
+    public unsafe static int PatternScanAllRva( string binary, string pattern, Func<int, nint, bool> callback )
     {
         using var binaryStr = new ScopedCString(binary);
         using var patternStr = new ScopedCString(pattern);
@@ -352,12 +352,11 @@ internal static class NativeS2BinLib
             {
                 fixed (byte* patternBufferPtr = patternStr)
                 {
-                    var ret = _vtable->PatternScanAllRva(_self, binaryBufferPtr, patternBufferPtr, (nint)(delegate* unmanaged<nuint, nint, nint, byte>)&OnPatternMatch, GCHandle.ToIntPtr(handle));
-                    if (state.Error is { } error)
-                    {
-                        throw new InvalidOperationException("Pattern scan callback threw.", error);
-                    }
-                    return ret;
+                    var ret = _vtable->PatternScanAllRva(_self, binaryBufferPtr, patternBufferPtr, (nint)(delegate* unmanaged< nuint, nint, nint, byte >)&OnPatternMatch, GCHandle.ToIntPtr(handle));
+                    return state.Error switch {
+                        { } error => throw new InvalidOperationException("Pattern scan callback threw.", error),
+                        _ => ret
+                    };
                 }
             }
         }
@@ -370,7 +369,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Callback is (matchIndex, address); return true to stop scanning.
     /// </summary>
-    public unsafe static int PatternScanAll(string binary, string pattern, Func<int, nint, bool> callback)
+    public unsafe static int PatternScanAll( string binary, string pattern, Func<int, nint, bool> callback )
     {
         using var binaryStr = new ScopedCString(binary);
         using var patternStr = new ScopedCString(pattern);
@@ -382,12 +381,11 @@ internal static class NativeS2BinLib
             {
                 fixed (byte* patternBufferPtr = patternStr)
                 {
-                    var ret = _vtable->PatternScanAll(_self, binaryBufferPtr, patternBufferPtr, (nint)(delegate* unmanaged<nuint, nint, nint, byte>)&OnPatternMatch, GCHandle.ToIntPtr(handle));
-                    if (state.Error is { } error)
-                    {
-                        throw new InvalidOperationException("Pattern scan callback threw.", error);
-                    }
-                    return ret;
+                    var ret = _vtable->PatternScanAll(_self, binaryBufferPtr, patternBufferPtr, (nint)(delegate* unmanaged< nuint, nint, nint, byte >)&OnPatternMatch, GCHandle.ToIntPtr(handle));
+                    return state.Error switch {
+                        { } error => throw new InvalidOperationException("Pattern scan callback threw.", error),
+                        _ => ret,
+                    };
                 }
             }
         }
@@ -397,7 +395,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindExportRva(string binary, string exportName, out nint rva)
+    public unsafe static int FindExportRva( string binary, string exportName, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var exportNameStr = new ScopedCString(exportName);
@@ -413,7 +411,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindExport(string binary, string exportName, out nint address)
+    public unsafe static int FindExport( string binary, string exportName, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var exportNameStr = new ScopedCString(exportName);
@@ -429,7 +427,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindSymbolRva(string binary, string symbolName, out nint rva)
+    public unsafe static int FindSymbolRva( string binary, string symbolName, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var symbolNameStr = new ScopedCString(symbolName);
@@ -445,7 +443,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int ReadByFileOffset(string binary, ulong fileOffset, Span<byte> buffer)
+    public unsafe static int ReadByFileOffset( string binary, ulong fileOffset, Span<byte> buffer )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -458,7 +456,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int ReadByRva(string binary, ulong rva, Span<byte> buffer)
+    public unsafe static int ReadByRva( string binary, ulong rva, Span<byte> buffer )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -471,7 +469,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int ReadByMemAddress(string binary, ulong memAddress, Span<byte> buffer)
+    public unsafe static int ReadByMemAddress( string binary, ulong memAddress, Span<byte> buffer )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -484,7 +482,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncByVtbnameRva(string binary, string vtableName, int vfuncIndex, out nint rva)
+    public unsafe static int FindVfuncByVtbnameRva( string binary, string vtableName, int vfuncIndex, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -500,7 +498,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncByVtbname(string binary, string vtableName, int vfuncIndex, out nint address)
+    public unsafe static int FindVfuncByVtbname( string binary, string vtableName, int vfuncIndex, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var vtableNameStr = new ScopedCString(vtableName);
@@ -516,7 +514,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncByVtbptrRva(nint vtablePtr, int vfuncIndex, out nint rva)
+    public unsafe static int FindVfuncByVtbptrRva( nint vtablePtr, int vfuncIndex, out nint rva )
     {
         nint rvaValue = 0;
         var ret = _vtable->FindVfuncByVtbptrRva(_self, vtablePtr, (nuint)vfuncIndex, &rvaValue);
@@ -524,7 +522,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int FindVfuncByVtbptr(nint vtablePtr, int vfuncIndex, out nint address)
+    public unsafe static int FindVfuncByVtbptr( nint vtablePtr, int vfuncIndex, out nint address )
     {
         nint addressValue = 0;
         var ret = _vtable->FindVfuncByVtbptr(_self, vtablePtr, (nuint)vfuncIndex, &addressValue);
@@ -532,7 +530,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int GetObjectPtrVtableName(nint objectPtr, out string vtableName)
+    public unsafe static int GetObjectPtrVtableName( nint objectPtr, out string vtableName )
     {
         var vtableNameBuffer = stackalloc byte[1024];
         vtableNameBuffer[0] = 0;
@@ -544,7 +542,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Returns 1 if the object has a vtable, 0 if not, negative on error.
     /// </summary>
-    public unsafe static int ObjectPtrHasVtable(nint objectPtr)
+    public unsafe static int ObjectPtrHasVtable( nint objectPtr )
     {
         var ret = _vtable->ObjectPtrHasVtable(_self, objectPtr);
         return ret;
@@ -553,7 +551,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Returns 1 if the object derives from the class, 0 if not, negative on error.
     /// </summary>
-    public unsafe static int ObjectPtrHasBaseClass(nint objectPtr, string baseClassName)
+    public unsafe static int ObjectPtrHasBaseClass( nint objectPtr, string baseClassName )
     {
         using var baseClassNameStr = new ScopedCString(baseClassName);
         fixed (byte* baseClassNameBufferPtr = baseClassNameStr)
@@ -563,7 +561,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindStringRva(string binary, string value, out nint rva)
+    public unsafe static int FindStringRva( string binary, string value, out nint rva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -579,7 +577,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindString(string binary, string value, out nint address)
+    public unsafe static int FindString( string binary, string value, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -595,7 +593,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int DumpXrefs(string binary)
+    public unsafe static int DumpXrefs( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -608,7 +606,7 @@ internal static class NativeS2BinLib
     /// <summary>
     /// Returns the number of cached xrefs to targetRva, negative on error.
     /// </summary>
-    public unsafe static int GetXrefsCount(string binary, nint targetRva)
+    public unsafe static int GetXrefsCount( string binary, nint targetRva )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -618,7 +616,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int GetXrefsCached(string binary, nint targetRva, Span<nint> buffer)
+    public unsafe static int GetXrefsCached( string binary, nint targetRva, Span<nint> buffer )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -631,7 +629,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int UnloadBinary(string binary)
+    public unsafe static int UnloadBinary( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -647,7 +645,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int InstallTrampoline(nint memAddress, out nint trampolineAddress)
+    public unsafe static int InstallTrampoline( nint memAddress, out nint trampolineAddress )
     {
         nint trampolineAddressValue = 0;
         var ret = _vtable->InstallTrampoline(_self, memAddress, &trampolineAddressValue);
@@ -655,7 +653,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int FollowXrefMemToMem(nint memAddress, out nint targetAddress)
+    public unsafe static int FollowXrefMemToMem( nint memAddress, out nint targetAddress )
     {
         nint targetAddressValue = 0;
         var ret = _vtable->FollowXrefMemToMem(_self, memAddress, &targetAddressValue);
@@ -663,7 +661,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int FollowXrefRvaToMem(string binary, ulong rva, out nint targetAddress)
+    public unsafe static int FollowXrefRvaToMem( string binary, ulong rva, out nint targetAddress )
     {
         using var binaryStr = new ScopedCString(binary);
         nint targetAddressValue = 0;
@@ -675,7 +673,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FollowXrefRvaToRva(string binary, ulong rva, out ulong targetRva)
+    public unsafe static int FollowXrefRvaToRva( string binary, ulong rva, out ulong targetRva )
     {
         using var binaryStr = new ScopedCString(binary);
         ulong targetRvaValue = 0;
@@ -687,7 +685,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int DumpVtables(string binary)
+    public unsafe static int DumpVtables( string binary )
     {
         using var binaryStr = new ScopedCString(binary);
         fixed (byte* binaryBufferPtr = binaryStr)
@@ -697,7 +695,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncStartRva(string binary, ulong includeRva, out string vtableName, out int vfuncIndex, out ulong vfuncRva)
+    public unsafe static int FindVfuncStartRva( string binary, ulong includeRva, out string vtableName, out int vfuncIndex, out ulong vfuncRva )
     {
         using var binaryStr = new ScopedCString(binary);
         var vtableNameBuffer = stackalloc byte[1024];
@@ -714,7 +712,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncStart(string binary, ulong includeRva, out string vtableName, out int vfuncIndex, out nint address)
+    public unsafe static int FindVfuncStart( string binary, ulong includeRva, out string vtableName, out int vfuncIndex, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         var vtableNameBuffer = stackalloc byte[1024];
@@ -731,7 +729,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindXrefFuncStartRva(string binary, ulong includeRva, out ulong funcRva)
+    public unsafe static int FindXrefFuncStartRva( string binary, ulong includeRva, out ulong funcRva )
     {
         using var binaryStr = new ScopedCString(binary);
         ulong funcRvaValue = 0;
@@ -743,7 +741,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindXrefFuncStart(string binary, ulong includeRva, out nint address)
+    public unsafe static int FindXrefFuncStart( string binary, ulong includeRva, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         nint addressValue = 0;
@@ -755,7 +753,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindXrefFuncWithString(string binary, string value, out nint address)
+    public unsafe static int FindXrefFuncWithString( string binary, string value, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -771,7 +769,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindFuncStartRva(string binary, ulong includeRva, out ulong funcRva)
+    public unsafe static int FindFuncStartRva( string binary, ulong includeRva, out ulong funcRva )
     {
         using var binaryStr = new ScopedCString(binary);
         ulong funcRvaValue = 0;
@@ -783,7 +781,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindFuncStart(string binary, ulong includeRva, out nint address)
+    public unsafe static int FindFuncStart( string binary, ulong includeRva, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         nint addressValue = 0;
@@ -795,7 +793,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindXrefFuncWithStringRva(string binary, string value, out ulong funcRva)
+    public unsafe static int FindXrefFuncWithStringRva( string binary, string value, out ulong funcRva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -811,7 +809,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncWithStringRva(string binary, string value, out string vtableName, out int vfuncIndex, out ulong vfuncRva)
+    public unsafe static int FindVfuncWithStringRva( string binary, string value, out string vtableName, out int vfuncIndex, out ulong vfuncRva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -832,7 +830,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindVfuncWithString(string binary, string value, out string vtableName, out int vfuncIndex, out nint address)
+    public unsafe static int FindVfuncWithString( string binary, string value, out string vtableName, out int vfuncIndex, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -853,7 +851,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindFuncWithStringRva(string binary, string value, out ulong funcRva)
+    public unsafe static int FindFuncWithStringRva( string binary, string value, out ulong funcRva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -869,7 +867,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindFuncWithString(string binary, string value, out nint address)
+    public unsafe static int FindFuncWithString( string binary, string value, out nint address )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -885,7 +883,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindNetworkvarVtableStatechangedRva(ulong vtableRva, out ulong index)
+    public unsafe static int FindNetworkvarVtableStatechangedRva( ulong vtableRva, out ulong index )
     {
         ulong indexValue = 0;
         var ret = _vtable->FindNetworkvarVtableStatechangedRva(_self, vtableRva, &indexValue);
@@ -893,7 +891,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int FindNetworkvarVtableStatechanged(ulong vtableMemAddress, out ulong index)
+    public unsafe static int FindNetworkvarVtableStatechanged( ulong vtableMemAddress, out ulong index )
     {
         ulong indexValue = 0;
         var ret = _vtable->FindNetworkvarVtableStatechanged(_self, vtableMemAddress, &indexValue);
@@ -901,7 +899,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int MakeSigRva(string binary, ulong funcRva, out string signature)
+    public unsafe static int MakeSigRva( string binary, ulong funcRva, out string signature )
     {
         using var binaryStr = new ScopedCString(binary);
         var signatureBuffer = stackalloc byte[1024];
@@ -923,7 +921,7 @@ internal static class NativeS2BinLib
         return ret;
     }
 
-    public unsafe static int FindCallWithXrefArgRva(string binary, ulong funcStartRva, ulong targetRva, out ulong calleeRva)
+    public unsafe static int FindCallWithXrefArgRva( string binary, ulong funcStartRva, ulong targetRva, out ulong calleeRva )
     {
         using var binaryStr = new ScopedCString(binary);
         ulong calleeRvaValue = 0;
@@ -935,7 +933,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindCallWithXrefArg(string binary, nint funcStart, nint target, out nint calleeAddress)
+    public unsafe static int FindCallWithXrefArg( string binary, nint funcStart, nint target, out nint calleeAddress )
     {
         using var binaryStr = new ScopedCString(binary);
         nint calleeAddressValue = 0;
@@ -947,7 +945,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindCallWithStringArgRva(string binary, ulong funcStartRva, string value, out ulong calleeRva)
+    public unsafe static int FindCallWithStringArgRva( string binary, ulong funcStartRva, string value, out ulong calleeRva )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);
@@ -963,7 +961,7 @@ internal static class NativeS2BinLib
         }
     }
 
-    public unsafe static int FindCallWithStringArg(string binary, nint funcStart, string value, out nint calleeAddress)
+    public unsafe static int FindCallWithStringArg( string binary, nint funcStart, string value, out nint calleeAddress )
     {
         using var binaryStr = new ScopedCString(binary);
         using var valueStr = new ScopedCString(value);

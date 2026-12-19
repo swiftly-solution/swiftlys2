@@ -1,6 +1,5 @@
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Core.SchemaDefinitions;
-using SwiftlyS2.Core.Schemas;
 using SwiftlyS2.Shared.Players;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.Services;

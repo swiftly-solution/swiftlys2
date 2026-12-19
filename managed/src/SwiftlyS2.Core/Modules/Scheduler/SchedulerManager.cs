@@ -410,12 +410,9 @@ internal static class SchedulerManager
 
     public static Task<TResult> QueueOrNow<TState, TResult>( TState state, Func<TState, TResult> task, bool onWorldUpdate = false )
     {
-        if (NativeBinding.IsMainThread)
-        {
-            return Task.FromResult(task(state));
-        }
-
-        return onWorldUpdate ? NextWorldUpdateAsync(state, task) : NextTickAsync(state, task);
+        return NativeBinding.IsMainThread
+            ? Task.FromResult(task(state))
+            : onWorldUpdate ? NextWorldUpdateAsync(state, task) : NextTickAsync(state, task);
     }
 
     public static Task<T> QueueOrNow<T>( Func<T> task, bool onWorldUpdate = false )

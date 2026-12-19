@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Core.Natives;
-using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Convars;
 using SwiftlyS2.Shared.Natives;
 

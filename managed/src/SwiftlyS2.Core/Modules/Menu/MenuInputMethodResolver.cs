@@ -43,8 +43,7 @@ internal sealed class MenuInputMethodResolver
 
         lock (sourceLock)
         {
-            combined = new(sources.Count + menuSources.Count);
-            combined.AddRange(sources);
+            combined = [with(sources.Count + menuSources.Count), .. sources];
         }
 
         combined.AddRange(menuSources);

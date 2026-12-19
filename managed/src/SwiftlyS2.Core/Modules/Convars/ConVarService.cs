@@ -4,7 +4,6 @@ using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Convars;
 using SwiftlyS2.Shared.Natives;
 using SwiftlyS2.Shared.NetMessages;
-using SwiftlyS2.Shared.ProtobufDefinitions;
 
 namespace SwiftlyS2.Core.Convars;
 
@@ -213,7 +212,7 @@ internal class ConVarService : IConVarService
         }
     }
 
-    public static void ProcessConVarQueryCallback(int playerid, string convarName, string convarValue)
+    public static void ProcessConVarQueryCallback( int playerid, string convarName, string convarValue )
     {
         var key = (playerid, convarName);
         Queue<Action<string>>? queue;

@@ -241,7 +241,7 @@ internal class ProtobufAccessor : NativeHandle, IProtobufAccessor
     private unsafe byte[] ReadBytes( int fieldNumber, int index )
     {
         const int StackCapacity = 256;
-        byte* stackBuf = stackalloc byte[StackCapacity];
+        var stackBuf = stackalloc byte[StackCapacity];
         var len = NativeNetMessages.GetBytesFast((nint)stackBuf, StackCapacity, Address, fieldNumber, index);
         if (len <= 0)
         {

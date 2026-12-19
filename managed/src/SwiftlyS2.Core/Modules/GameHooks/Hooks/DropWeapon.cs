@@ -4,6 +4,7 @@ using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
 using SwiftlyS2.Shared.SchemaDefinitions;
+using SwiftlyS2.Core.Players;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -27,10 +28,7 @@ internal static partial class GameHooksPublisher
             {
                 return ( weaponServices, playerWeapon, swapping ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(weaponServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(weaponServices);
                     if (player == null) return next()(weaponServices, playerWeapon, swapping);
 
                     var basePlayerWeapon = playerWeapon != nint.Zero ? EntityManager.GetEntityByAddress(playerWeapon) as CBasePlayerWeapon ?? _core.Memory.ToSchemaClass<CBasePlayerWeapon>(playerWeapon) : null;
@@ -75,10 +73,7 @@ internal static partial class GameHooksPublisher
             {
                 return ( weaponServices, playerWeapon, swapping ) =>
                 {
-                    var dummy = _pawnComponentPool.Rent();
-                    dummy.DangerousSetHandle(weaponServices);
-                    var player = dummy.ToPlayer();
-                    _pawnComponentPool.Return(dummy);
+                    var player = PlayerManagerService.ResolvePlayerFromPawnComponentPtr(weaponServices);
                     if (player == null) return next()(weaponServices, playerWeapon, swapping);
 
                     var basePlayerWeapon = playerWeapon != nint.Zero ? EntityManager.GetEntityByAddress(playerWeapon) as CBasePlayerWeapon ?? _core.Memory.ToSchemaClass<CBasePlayerWeapon>(playerWeapon) : null;

@@ -1,5 +1,4 @@
 using SwiftlyS2.Core.SchemaDefinitions;
-using SwiftlyS2.Core.Schemas;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Memory;
 using SwiftlyS2.Shared.Misc;
@@ -21,10 +20,9 @@ internal static partial class GameHooksPublisher
             throw new InvalidOperationException("Failed to find offset for CCSPlayerInventory::GetItemInLoadout.");
 
         var pVTable = _core.Memory.GetVTableAddress(Library.Server, "CCSPlayerInventory");
-        if (pVTable == null)
-            throw new InvalidOperationException("Failed to find the CCSPlayerInventory vtable.");
-
-        return _core.Memory.GetUnmanagedFunctionByVTable<CCSPlayerInventoryGetItemInLoadout>(pVTable.Value, offset);
+        return pVTable == null
+            ? throw new InvalidOperationException("Failed to find the CCSPlayerInventory vtable.")
+            : _core.Memory.GetUnmanagedFunctionByVTable<CCSPlayerInventoryGetItemInLoadout>(pVTable.Value, offset);
     }
 
     // The CCSPlayerInventory is embedded in CCSPlayerController_InventoryServices (not a pointer), right after

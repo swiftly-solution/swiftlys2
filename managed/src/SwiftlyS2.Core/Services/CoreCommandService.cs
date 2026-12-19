@@ -20,15 +20,13 @@ internal class CoreCommandService
     private readonly ILogger<CoreCommandService> logger;
     private readonly ISwiftlyCore core;
     private readonly PluginManager pluginManager;
-    private readonly RootDirService rootDirService;
     private bool profiling;
 
-    public CoreCommandService( ILogger<CoreCommandService> logger, ISwiftlyCore core, PluginManager pluginManager, RootDirService rootDirService )
+    public CoreCommandService( ILogger<CoreCommandService> logger, ISwiftlyCore core, PluginManager pluginManager )
     {
         this.logger = logger;
         this.core = core;
         this.pluginManager = pluginManager;
-        this.rootDirService = rootDirService;
         if (GlobalState.ProfilerLevel > 0)
         {
             NativeTracer.StartProfiling();

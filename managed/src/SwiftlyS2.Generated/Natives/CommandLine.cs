@@ -84,12 +84,4 @@ internal static class NativeCommandLine
         NativeAllocator.Free((nint)returnedPtr);
         return outString;
     }
-
-    private unsafe static delegate* unmanaged<byte> _HasParameters;
-
-    public unsafe static bool HasParameters()
-    {
-        var ret = _HasParameters();
-        return ret == 1;
-    }
 }

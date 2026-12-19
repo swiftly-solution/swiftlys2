@@ -26,10 +26,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
             if (!bodyComponent.IsValid) return null;
 
             var sceneNode = bodyComponent.SceneNode;
-            if (sceneNode == null) return null;
-            if (!sceneNode.IsValid) return null;
-
-            return sceneNode.AbsOrigin;
+            return sceneNode == null || !sceneNode.IsValid ? null : sceneNode.AbsOrigin;
         }
     }
 
@@ -40,10 +37,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
             if (!bodyComponent.IsValid) return null;
 
             var sceneNode = bodyComponent.SceneNode;
-            if (sceneNode == null) return null;
-            if (!sceneNode.IsValid) return null;
-
-            return sceneNode.AbsRotation;
+            return sceneNode == null || !sceneNode.IsValid ? null : sceneNode.AbsRotation;
         }
     }
 

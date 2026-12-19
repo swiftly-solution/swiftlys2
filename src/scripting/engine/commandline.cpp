@@ -98,20 +98,9 @@ char* Scripting_CommandLine_GetCommandLine(int* size)
     return Bridge_CopyString(s, size);
 }
 
-bool Scripting_CommandLine_HasParameters()
-{
-    PROFILE_FUNCTION();
-
-    ICommandLine* cmdLine = CommandLine();
-    if (!cmdLine) return false;
-
-    return cmdLine->IsWellInitialized();
-}
-
 DEFINE_NATIVE("CommandLine.HasParameter", Scripting_CommandLine_HasParameter);
 DEFINE_NATIVE("CommandLine.GetParameterCount", Scripting_CommandLine_GetParameterCount);
 DEFINE_NATIVE("CommandLine.GetParameterValueString", Scripting_CommandLine_GetParameterValueString);
 DEFINE_NATIVE("CommandLine.GetParameterValueInt", Scripting_CommandLine_GetParameterValueInt);
 DEFINE_NATIVE("CommandLine.GetParameterValueFloat", Scripting_CommandLine_GetParameterValueFloat);
 DEFINE_NATIVE("CommandLine.GetCommandLine", Scripting_CommandLine_GetCommandLine);
-DEFINE_NATIVE("CommandLine.HasParameters", Scripting_CommandLine_HasParameters);

@@ -497,8 +497,12 @@ internal class Player : IPlayer, IDisposable
 
     public void ThrowIfDisposed()
     {
-        ObjectDisposedException.ThrowIf(_disposed, $"Player object (slot={Slot},sessionId={SessionId}) has been disposed.");
+        if (_disposed) ThrowDisposed();
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void ThrowDisposed() =>
+        throw new ObjectDisposedException(null, $"Player object (slot={Slot},sessionId={SessionId}) has been disposed.");
 
     public static bool operator ==( Player? left, Player? right )
     {

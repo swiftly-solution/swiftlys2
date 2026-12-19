@@ -5,7 +5,10 @@ namespace SwiftlyS2.Core.Scheduler;
 
 internal class SchedulerService : ISchedulerService, IDisposable
 {
+    private const int MinCleanThreshold = 32;
+
     private readonly List<CancellationTokenSource> _timers = [];
+    private int _cleanThreshold = MinCleanThreshold;
     private readonly Lock _lock = new();
     private readonly CancellationTokenSource _lifecycleCts = new();
     private CancellationTokenSource _mapChangeCts = new();
@@ -26,7 +29,7 @@ internal class SchedulerService : ISchedulerService, IDisposable
                 _mapChangeCts = new CancellationTokenSource();
             }
 
-            CleanFinishedTimers();
+            CleanFinishedTimers(force: true);
         };
     }
 
@@ -152,10 +155,11 @@ internal class SchedulerService : ISchedulerService, IDisposable
 
     public CancellationTokenSource Repeat( int periodTick, Action task )
     {
+        TimerStep? period = null;
         var cts = SchedulerManager.AddTimer(( ctx ) =>
         {
             task();
-            return TimerStep.WaitForTicks(periodTick);
+            return period ??= TimerStep.WaitForTicks(periodTick);
         }, _lifecycleCts.Token);
         lock (_lock)
         {
@@ -167,6 +171,7 @@ internal class SchedulerService : ISchedulerService, IDisposable
 
     public CancellationTokenSource DelayAndRepeat( int delayTick, int periodTick, Action task )
     {
+        TimerStep? period = null;
         var cts = SchedulerManager.AddTimer(( ctx ) =>
         {
             if (ctx.ExecutionCount == 0)
@@ -174,7 +179,7 @@ internal class SchedulerService : ISchedulerService, IDisposable
                 return TimerStep.WaitForTicks(delayTick);
             }
             task();
-            return TimerStep.WaitForTicks(periodTick);
+            return period ??= TimerStep.WaitForTicks(periodTick);
         }, _lifecycleCts.Token);
         lock (_lock)
         {
@@ -199,15 +204,17 @@ internal class SchedulerService : ISchedulerService, IDisposable
 
     public CancellationTokenSource RepeatBySeconds( float periodSeconds, Action task )
     {
+        TimerStep? period = null;
         return SchedulerManager.AddTimer(( ctx ) =>
         {
             task();
-            return TimerStep.WaitForSeconds(periodSeconds);
+            return period ??= TimerStep.WaitForSeconds(periodSeconds);
         }, _lifecycleCts.Token);
     }
 
     public CancellationTokenSource DelayAndRepeatBySeconds( float delaySeconds, float periodSeconds, Action task )
     {
+        TimerStep? period = null;
         return SchedulerManager.AddTimer(( ctx ) =>
         {
             if (ctx.ExecutionCount == 0)
@@ -215,7 +222,7 @@ internal class SchedulerService : ISchedulerService, IDisposable
                 return TimerStep.WaitForSeconds(delaySeconds);
             }
             task();
-            return TimerStep.WaitForSeconds(periodSeconds);
+            return period ??= TimerStep.WaitForSeconds(periodSeconds);
         }, _lifecycleCts.Token);
     }
 
@@ -229,11 +236,14 @@ internal class SchedulerService : ISchedulerService, IDisposable
         _ = _mapChangeCts.Token.Register(cts.Cancel);
     }
 
-    private void CleanFinishedTimers()
+    private void CleanFinishedTimers( bool force = false )
     {
         lock (_lock)
         {
-            _ = _timers.RemoveAll(timer => timer.IsCancellationRequested);
+            if (!force && _timers.Count < _cleanThreshold) return;
+
+            _ = _timers.RemoveAll(static timer => timer.IsCancellationRequested);
+            _cleanThreshold = Math.Max(MinCleanThreshold, _timers.Count * 2);
         }
     }
 

@@ -66,15 +66,6 @@ internal static partial class GameHooksPublisher
     private const int WarmPoolSize = 8;
     private const int WarmUserCmdPoolSize = 64;
 
-    private static readonly DummyPool<CPlayerPawnComponentImpl> _pawnComponentPool =
-        new(WarmPoolSize, static () => new CPlayerPawnComponentImpl(0));
-
-    private static readonly DummyPool<CCSPlayerControllerImpl> _controllerPool =
-        new(WarmPoolSize, static () => new CCSPlayerControllerImpl(0));
-
-    private static readonly DummyPool<CCSPlayerPawnImpl> _pawnPool =
-        new(WarmPoolSize, static () => new CCSPlayerPawnImpl(0));
-
     private static readonly DummyPool<CEntityIdentityImpl> _entityIdentityPool =
         new(WarmPoolSize, static () => new CEntityIdentityImpl(0));
 

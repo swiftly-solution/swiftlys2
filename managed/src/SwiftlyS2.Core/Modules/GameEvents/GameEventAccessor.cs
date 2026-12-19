@@ -224,7 +224,7 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
     public float GetFloat( string key ) => GetFloat(IGameEventAccessor.CreateKey(key));
     public void SetString( string key, string value ) => SetString(IGameEventAccessor.CreateKey(key), value);
     public string GetString( string key ) => GetString(IGameEventAccessor.CreateKey(key));
-    public void SetEntity<K>( string key, K value ) where K : CEntityInstance => SetEntity<K>(IGameEventAccessor.CreateKey(key), value);
+    public void SetEntity<K>( string key, K value ) where K : CEntityInstance => SetEntity(IGameEventAccessor.CreateKey(key), value);
     public K GetEntity<K>( string key ) where K : CEntityInstance => GetEntity<K>(IGameEventAccessor.CreateKey(key));
     public void SetEntityIndex( string key, int value ) => SetEntityIndex(IGameEventAccessor.CreateKey(key), value);
     public int GetEntityIndex( string key ) => GetEntityIndex(IGameEventAccessor.CreateKey(key));
@@ -248,6 +248,4 @@ internal class GameEventAccessor : NativeHandle, IGameEventAccessor, IDisposable
         CheckIsValid();
         return NativeGameEvents.IsLocal(Address);
     }
-
-
 }
