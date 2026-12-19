@@ -1,4 +1,5 @@
 using Spectre.Console;
+using SwiftlyS2.Core.EntitySystem;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameHooks;
@@ -49,7 +50,7 @@ internal static partial class DatamapHooksPublisher
     {
         try
         {
-            var schemaObject = Helper.AsSchema<CVoteController>(a1);
+            var schemaObject = EntityManager.GetEntityByAddress(a1) as CVoteController ?? Helper.AsSchema<CVoteController>(a1);
 
             var preCtx = new CVoteControllerVoteControllerThinkPreContext { SchemaObject = schemaObject };
             InvokeCVoteControllerVoteControllerThinkPre(ref preCtx);
