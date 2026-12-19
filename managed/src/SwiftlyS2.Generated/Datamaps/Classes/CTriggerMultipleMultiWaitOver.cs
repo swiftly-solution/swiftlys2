@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerMultipleMultiWaitOver()
     {
-        CTriggerMultipleMultiWaitOverHookGuid = CTriggerMultipleMultiWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiWaitOverPipeline(a1, () => next()(a1)));
+        CTriggerMultipleMultiWaitOverHookGuid = CTriggerMultipleMultiWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerMultipleMultiWaitOverPipeline(a1, next));
         return CTriggerMultipleMultiWaitOverHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerMultipleMultiWaitOverPipeline(nint a1, Action callOriginal)
+    private static void CTriggerMultipleMultiWaitOverPipeline(nint a1, Func<CTriggerMultipleMultiWaitOverDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerMultipleMultiWaitOverPostContext { SchemaObject = schemaObject };
             InvokeCTriggerMultipleMultiWaitOverPost(ref postCtx);

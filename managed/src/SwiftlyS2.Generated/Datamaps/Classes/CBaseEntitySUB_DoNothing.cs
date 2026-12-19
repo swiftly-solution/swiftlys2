@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntitySUB_DoNothing()
     {
-        CBaseEntitySUB_DoNothingHookGuid = CBaseEntitySUB_DoNothingGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_DoNothingPipeline(a1, () => next()(a1)));
+        CBaseEntitySUB_DoNothingHookGuid = CBaseEntitySUB_DoNothingGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_DoNothingPipeline(a1, next));
         return CBaseEntitySUB_DoNothingHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntitySUB_DoNothingPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntitySUB_DoNothingPipeline(nint a1, Func<CBaseEntitySUB_DoNothingDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntitySUB_DoNothingPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_DoNothingPost(ref postCtx);

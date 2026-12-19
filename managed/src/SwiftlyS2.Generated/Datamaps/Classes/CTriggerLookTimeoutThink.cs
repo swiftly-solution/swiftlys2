@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerLookTimeoutThink()
     {
-        CTriggerLookTimeoutThinkHookGuid = CTriggerLookTimeoutThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLookTimeoutThinkPipeline(a1, () => next()(a1)));
+        CTriggerLookTimeoutThinkHookGuid = CTriggerLookTimeoutThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLookTimeoutThinkPipeline(a1, next));
         return CTriggerLookTimeoutThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerLookTimeoutThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerLookTimeoutThinkPipeline(nint a1, Func<CTriggerLookTimeoutThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerLookTimeoutThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerLookTimeoutThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBarnLightThink_SetNextQueuedLightStyle()
     {
-        CBarnLightThink_SetNextQueuedLightStyleHookGuid = CBarnLightThink_SetNextQueuedLightStyleGetUnmanagedFunction().AddHook(next => (a1) => CBarnLightThink_SetNextQueuedLightStylePipeline(a1, () => next()(a1)));
+        CBarnLightThink_SetNextQueuedLightStyleHookGuid = CBarnLightThink_SetNextQueuedLightStyleGetUnmanagedFunction().AddHook(next => (a1) => CBarnLightThink_SetNextQueuedLightStylePipeline(a1, next));
         return CBarnLightThink_SetNextQueuedLightStyleHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBarnLightThink_SetNextQueuedLightStylePipeline(nint a1, Action callOriginal)
+    private static void CBarnLightThink_SetNextQueuedLightStylePipeline(nint a1, Func<CBarnLightThink_SetNextQueuedLightStyleDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBarnLightThink_SetNextQueuedLightStylePostContext { SchemaObject = schemaObject };
             InvokeCBarnLightThink_SetNextQueuedLightStylePost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerLerpObjectLerpThink()
     {
-        CTriggerLerpObjectLerpThinkHookGuid = CTriggerLerpObjectLerpThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectLerpThinkPipeline(a1, () => next()(a1)));
+        CTriggerLerpObjectLerpThinkHookGuid = CTriggerLerpObjectLerpThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectLerpThinkPipeline(a1, next));
         return CTriggerLerpObjectLerpThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerLerpObjectLerpThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerLerpObjectLerpThinkPipeline(nint a1, Func<CTriggerLerpObjectLerpThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerLerpObjectLerpThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerLerpObjectLerpThinkPost(ref postCtx);

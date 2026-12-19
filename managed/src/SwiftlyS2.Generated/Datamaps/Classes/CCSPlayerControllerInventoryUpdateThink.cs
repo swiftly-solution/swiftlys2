@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerControllerInventoryUpdateThink()
     {
-        CCSPlayerControllerInventoryUpdateThinkHookGuid = CCSPlayerControllerInventoryUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerInventoryUpdateThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerControllerInventoryUpdateThinkHookGuid = CCSPlayerControllerInventoryUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerInventoryUpdateThinkPipeline(a1, next));
         return CCSPlayerControllerInventoryUpdateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerControllerInventoryUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerControllerInventoryUpdateThinkPipeline(nint a1, Func<CCSPlayerControllerInventoryUpdateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerControllerInventoryUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerInventoryUpdateThinkPost(ref postCtx);

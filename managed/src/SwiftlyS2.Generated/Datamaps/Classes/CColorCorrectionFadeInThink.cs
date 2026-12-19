@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCColorCorrectionFadeInThink()
     {
-        CColorCorrectionFadeInThinkHookGuid = CColorCorrectionFadeInThinkGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionFadeInThinkPipeline(a1, () => next()(a1)));
+        CColorCorrectionFadeInThinkHookGuid = CColorCorrectionFadeInThinkGetUnmanagedFunction().AddHook(next => (a1) => CColorCorrectionFadeInThinkPipeline(a1, next));
         return CColorCorrectionFadeInThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CColorCorrectionFadeInThinkPipeline(nint a1, Action callOriginal)
+    private static void CColorCorrectionFadeInThinkPipeline(nint a1, Func<CColorCorrectionFadeInThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CColorCorrectionFadeInThinkPostContext { SchemaObject = schemaObject };
             InvokeCColorCorrectionFadeInThinkPost(ref postCtx);

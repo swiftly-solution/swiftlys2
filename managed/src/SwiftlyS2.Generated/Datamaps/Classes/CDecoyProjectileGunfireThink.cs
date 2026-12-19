@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCDecoyProjectileGunfireThink()
     {
-        CDecoyProjectileGunfireThinkHookGuid = CDecoyProjectileGunfireThinkGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileGunfireThinkPipeline(a1, () => next()(a1)));
+        CDecoyProjectileGunfireThinkHookGuid = CDecoyProjectileGunfireThinkGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileGunfireThinkPipeline(a1, next));
         return CDecoyProjectileGunfireThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CDecoyProjectileGunfireThinkPipeline(nint a1, Action callOriginal)
+    private static void CDecoyProjectileGunfireThinkPipeline(nint a1, Func<CDecoyProjectileGunfireThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CDecoyProjectileGunfireThinkPostContext { SchemaObject = schemaObject };
             InvokeCDecoyProjectileGunfireThinkPost(ref postCtx);

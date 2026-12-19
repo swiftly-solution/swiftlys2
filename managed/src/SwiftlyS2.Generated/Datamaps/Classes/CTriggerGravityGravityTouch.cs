@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerGravityGravityTouch()
     {
-        CTriggerGravityGravityTouchHookGuid = CTriggerGravityGravityTouchGetUnmanagedFunction().AddHook(next => (a1) => CTriggerGravityGravityTouchPipeline(a1, () => next()(a1)));
+        CTriggerGravityGravityTouchHookGuid = CTriggerGravityGravityTouchGetUnmanagedFunction().AddHook(next => (a1) => CTriggerGravityGravityTouchPipeline(a1, next));
         return CTriggerGravityGravityTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerGravityGravityTouchPipeline(nint a1, Action callOriginal)
+    private static void CTriggerGravityGravityTouchPipeline(nint a1, Func<CTriggerGravityGravityTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerGravityGravityTouchPostContext { SchemaObject = schemaObject };
             InvokeCTriggerGravityGravityTouchPost(ref postCtx);

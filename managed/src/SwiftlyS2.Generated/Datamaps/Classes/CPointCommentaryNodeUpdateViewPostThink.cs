@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointCommentaryNodeUpdateViewPostThink()
     {
-        CPointCommentaryNodeUpdateViewPostThinkHookGuid = CPointCommentaryNodeUpdateViewPostThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeUpdateViewPostThinkPipeline(a1, () => next()(a1)));
+        CPointCommentaryNodeUpdateViewPostThinkHookGuid = CPointCommentaryNodeUpdateViewPostThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeUpdateViewPostThinkPipeline(a1, next));
         return CPointCommentaryNodeUpdateViewPostThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointCommentaryNodeUpdateViewPostThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointCommentaryNodeUpdateViewPostThinkPipeline(nint a1, Func<CPointCommentaryNodeUpdateViewPostThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointCommentaryNodeUpdateViewPostThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointCommentaryNodeUpdateViewPostThinkPost(ref postCtx);

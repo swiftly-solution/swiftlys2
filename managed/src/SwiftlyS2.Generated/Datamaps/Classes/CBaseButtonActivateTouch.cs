@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseButtonActivateTouch()
     {
-        CBaseButtonActivateTouchHookGuid = CBaseButtonActivateTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonActivateTouchPipeline(a1, () => next()(a1)));
+        CBaseButtonActivateTouchHookGuid = CBaseButtonActivateTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonActivateTouchPipeline(a1, next));
         return CBaseButtonActivateTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseButtonActivateTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseButtonActivateTouchPipeline(nint a1, Func<CBaseButtonActivateTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseButtonActivateTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseButtonActivateTouchPost(ref postCtx);

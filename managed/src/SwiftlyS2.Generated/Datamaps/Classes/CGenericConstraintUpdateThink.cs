@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCGenericConstraintUpdateThink()
     {
-        CGenericConstraintUpdateThinkHookGuid = CGenericConstraintUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CGenericConstraintUpdateThinkPipeline(a1, () => next()(a1)));
+        CGenericConstraintUpdateThinkHookGuid = CGenericConstraintUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CGenericConstraintUpdateThinkPipeline(a1, next));
         return CGenericConstraintUpdateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CGenericConstraintUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CGenericConstraintUpdateThinkPipeline(nint a1, Func<CGenericConstraintUpdateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CGenericConstraintUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCGenericConstraintUpdateThinkPost(ref postCtx);

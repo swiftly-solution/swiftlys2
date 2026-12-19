@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointPushPushThink()
     {
-        CPointPushPushThinkHookGuid = CPointPushPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointPushPushThinkPipeline(a1, () => next()(a1)));
+        CPointPushPushThinkHookGuid = CPointPushPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointPushPushThinkPipeline(a1, next));
         return CPointPushPushThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointPushPushThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointPushPushThinkPipeline(nint a1, Func<CPointPushPushThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointPushPushThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointPushPushThinkPost(ref postCtx);

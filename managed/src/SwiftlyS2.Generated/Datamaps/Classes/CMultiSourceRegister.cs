@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMultiSourceRegister()
     {
-        CMultiSourceRegisterHookGuid = CMultiSourceRegisterGetUnmanagedFunction().AddHook(next => (a1) => CMultiSourceRegisterPipeline(a1, () => next()(a1)));
+        CMultiSourceRegisterHookGuid = CMultiSourceRegisterGetUnmanagedFunction().AddHook(next => (a1) => CMultiSourceRegisterPipeline(a1, next));
         return CMultiSourceRegisterHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMultiSourceRegisterPipeline(nint a1, Action callOriginal)
+    private static void CMultiSourceRegisterPipeline(nint a1, Func<CMultiSourceRegisterDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMultiSourceRegisterPostContext { SchemaObject = schemaObject };
             InvokeCMultiSourceRegisterPost(ref postCtx);

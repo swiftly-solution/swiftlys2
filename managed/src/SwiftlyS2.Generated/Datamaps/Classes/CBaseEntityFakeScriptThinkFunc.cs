@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntityFakeScriptThinkFunc()
     {
-        CBaseEntityFakeScriptThinkFuncHookGuid = CBaseEntityFakeScriptThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityFakeScriptThinkFuncPipeline(a1, () => next()(a1)));
+        CBaseEntityFakeScriptThinkFuncHookGuid = CBaseEntityFakeScriptThinkFuncGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityFakeScriptThinkFuncPipeline(a1, next));
         return CBaseEntityFakeScriptThinkFuncHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntityFakeScriptThinkFuncPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntityFakeScriptThinkFuncPipeline(nint a1, Func<CBaseEntityFakeScriptThinkFuncDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntityFakeScriptThinkFuncPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntityFakeScriptThinkFuncPost(ref postCtx);

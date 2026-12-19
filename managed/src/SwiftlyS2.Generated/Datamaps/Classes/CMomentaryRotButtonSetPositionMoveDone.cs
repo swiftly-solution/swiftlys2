@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMomentaryRotButtonSetPositionMoveDone()
     {
-        CMomentaryRotButtonSetPositionMoveDoneHookGuid = CMomentaryRotButtonSetPositionMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonSetPositionMoveDonePipeline(a1, () => next()(a1)));
+        CMomentaryRotButtonSetPositionMoveDoneHookGuid = CMomentaryRotButtonSetPositionMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CMomentaryRotButtonSetPositionMoveDonePipeline(a1, next));
         return CMomentaryRotButtonSetPositionMoveDoneHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMomentaryRotButtonSetPositionMoveDonePipeline(nint a1, Action callOriginal)
+    private static void CMomentaryRotButtonSetPositionMoveDonePipeline(nint a1, Func<CMomentaryRotButtonSetPositionMoveDoneDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMomentaryRotButtonSetPositionMoveDonePostContext { SchemaObject = schemaObject };
             InvokeCMomentaryRotButtonSetPositionMoveDonePost(ref postCtx);

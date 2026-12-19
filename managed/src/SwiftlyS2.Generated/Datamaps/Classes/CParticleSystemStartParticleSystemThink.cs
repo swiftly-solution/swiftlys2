@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCParticleSystemStartParticleSystemThink()
     {
-        CParticleSystemStartParticleSystemThinkHookGuid = CParticleSystemStartParticleSystemThinkGetUnmanagedFunction().AddHook(next => (a1) => CParticleSystemStartParticleSystemThinkPipeline(a1, () => next()(a1)));
+        CParticleSystemStartParticleSystemThinkHookGuid = CParticleSystemStartParticleSystemThinkGetUnmanagedFunction().AddHook(next => (a1) => CParticleSystemStartParticleSystemThinkPipeline(a1, next));
         return CParticleSystemStartParticleSystemThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CParticleSystemStartParticleSystemThinkPipeline(nint a1, Action callOriginal)
+    private static void CParticleSystemStartParticleSystemThinkPipeline(nint a1, Func<CParticleSystemStartParticleSystemThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CParticleSystemStartParticleSystemThinkPostContext { SchemaObject = schemaObject };
             InvokeCParticleSystemStartParticleSystemThinkPost(ref postCtx);

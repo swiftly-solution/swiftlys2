@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncMoveLinearNavMovableThink()
     {
-        CFuncMoveLinearNavMovableThinkHookGuid = CFuncMoveLinearNavMovableThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavMovableThinkPipeline(a1, () => next()(a1)));
+        CFuncMoveLinearNavMovableThinkHookGuid = CFuncMoveLinearNavMovableThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavMovableThinkPipeline(a1, next));
         return CFuncMoveLinearNavMovableThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncMoveLinearNavMovableThinkPipeline(nint a1, Action callOriginal)
+    private static void CFuncMoveLinearNavMovableThinkPipeline(nint a1, Func<CFuncMoveLinearNavMovableThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncMoveLinearNavMovableThinkPostContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearNavMovableThinkPost(ref postCtx);

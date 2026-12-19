@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncPlatCallGoDown()
     {
-        CFuncPlatCallGoDownHookGuid = CFuncPlatCallGoDownGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatCallGoDownPipeline(a1, () => next()(a1)));
+        CFuncPlatCallGoDownHookGuid = CFuncPlatCallGoDownGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatCallGoDownPipeline(a1, next));
         return CFuncPlatCallGoDownHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncPlatCallGoDownPipeline(nint a1, Action callOriginal)
+    private static void CFuncPlatCallGoDownPipeline(nint a1, Func<CFuncPlatCallGoDownDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncPlatCallGoDownPostContext { SchemaObject = schemaObject };
             InvokeCFuncPlatCallGoDownPost(ref postCtx);

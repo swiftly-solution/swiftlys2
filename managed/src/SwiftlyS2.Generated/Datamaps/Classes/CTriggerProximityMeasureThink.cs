@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerProximityMeasureThink()
     {
-        CTriggerProximityMeasureThinkHookGuid = CTriggerProximityMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerProximityMeasureThinkPipeline(a1, () => next()(a1)));
+        CTriggerProximityMeasureThinkHookGuid = CTriggerProximityMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerProximityMeasureThinkPipeline(a1, next));
         return CTriggerProximityMeasureThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerProximityMeasureThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerProximityMeasureThinkPipeline(nint a1, Func<CTriggerProximityMeasureThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerProximityMeasureThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerProximityMeasureThinkPost(ref postCtx);

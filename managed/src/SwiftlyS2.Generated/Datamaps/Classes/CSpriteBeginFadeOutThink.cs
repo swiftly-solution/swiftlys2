@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSpriteBeginFadeOutThink()
     {
-        CSpriteBeginFadeOutThinkHookGuid = CSpriteBeginFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteBeginFadeOutThinkPipeline(a1, () => next()(a1)));
+        CSpriteBeginFadeOutThinkHookGuid = CSpriteBeginFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteBeginFadeOutThinkPipeline(a1, next));
         return CSpriteBeginFadeOutThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSpriteBeginFadeOutThinkPipeline(nint a1, Action callOriginal)
+    private static void CSpriteBeginFadeOutThinkPipeline(nint a1, Func<CSpriteBeginFadeOutThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSpriteBeginFadeOutThinkPostContext { SchemaObject = schemaObject };
             InvokeCSpriteBeginFadeOutThinkPost(ref postCtx);

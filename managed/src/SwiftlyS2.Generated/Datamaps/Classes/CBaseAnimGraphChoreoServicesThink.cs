@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseAnimGraphChoreoServicesThink()
     {
-        CBaseAnimGraphChoreoServicesThinkHookGuid = CBaseAnimGraphChoreoServicesThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseAnimGraphChoreoServicesThinkPipeline(a1, () => next()(a1)));
+        CBaseAnimGraphChoreoServicesThinkHookGuid = CBaseAnimGraphChoreoServicesThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseAnimGraphChoreoServicesThinkPipeline(a1, next));
         return CBaseAnimGraphChoreoServicesThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseAnimGraphChoreoServicesThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseAnimGraphChoreoServicesThinkPipeline(nint a1, Func<CBaseAnimGraphChoreoServicesThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseAnimGraphChoreoServicesThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseAnimGraphChoreoServicesThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBasePropDoorDoorCloseMoveDone()
     {
-        CBasePropDoorDoorCloseMoveDoneHookGuid = CBasePropDoorDoorCloseMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorCloseMoveDonePipeline(a1, () => next()(a1)));
+        CBasePropDoorDoorCloseMoveDoneHookGuid = CBasePropDoorDoorCloseMoveDoneGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorCloseMoveDonePipeline(a1, next));
         return CBasePropDoorDoorCloseMoveDoneHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBasePropDoorDoorCloseMoveDonePipeline(nint a1, Action callOriginal)
+    private static void CBasePropDoorDoorCloseMoveDonePipeline(nint a1, Func<CBasePropDoorDoorCloseMoveDoneDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBasePropDoorDoorCloseMoveDonePostContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorCloseMoveDonePost(ref postCtx);

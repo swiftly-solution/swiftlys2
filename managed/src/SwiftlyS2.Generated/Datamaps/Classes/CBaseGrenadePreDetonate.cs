@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadePreDetonate()
     {
-        CBaseGrenadePreDetonateHookGuid = CBaseGrenadePreDetonateGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadePreDetonatePipeline(a1, () => next()(a1)));
+        CBaseGrenadePreDetonateHookGuid = CBaseGrenadePreDetonateGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadePreDetonatePipeline(a1, next));
         return CBaseGrenadePreDetonateHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadePreDetonatePipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadePreDetonatePipeline(nint a1, Func<CBaseGrenadePreDetonateDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadePreDetonatePostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadePreDetonatePost(ref postCtx);

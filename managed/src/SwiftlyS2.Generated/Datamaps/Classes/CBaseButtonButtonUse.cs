@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseButtonButtonUse()
     {
-        CBaseButtonButtonUseHookGuid = CBaseButtonButtonUseGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonButtonUsePipeline(a1, () => next()(a1)));
+        CBaseButtonButtonUseHookGuid = CBaseButtonButtonUseGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonButtonUsePipeline(a1, next));
         return CBaseButtonButtonUseHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseButtonButtonUsePipeline(nint a1, Action callOriginal)
+    private static void CBaseButtonButtonUsePipeline(nint a1, Func<CBaseButtonButtonUseDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseButtonButtonUsePostContext { SchemaObject = schemaObject };
             InvokeCBaseButtonButtonUsePost(ref postCtx);

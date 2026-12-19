@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncRotatingHurtTouch()
     {
-        CFuncRotatingHurtTouchHookGuid = CFuncRotatingHurtTouchGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingHurtTouchPipeline(a1, () => next()(a1)));
+        CFuncRotatingHurtTouchHookGuid = CFuncRotatingHurtTouchGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingHurtTouchPipeline(a1, next));
         return CFuncRotatingHurtTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncRotatingHurtTouchPipeline(nint a1, Action callOriginal)
+    private static void CFuncRotatingHurtTouchPipeline(nint a1, Func<CFuncRotatingHurtTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncRotatingHurtTouchPostContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingHurtTouchPost(ref postCtx);

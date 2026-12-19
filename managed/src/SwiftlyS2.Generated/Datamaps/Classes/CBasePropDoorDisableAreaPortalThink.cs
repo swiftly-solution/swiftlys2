@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBasePropDoorDisableAreaPortalThink()
     {
-        CBasePropDoorDisableAreaPortalThinkHookGuid = CBasePropDoorDisableAreaPortalThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDisableAreaPortalThinkPipeline(a1, () => next()(a1)));
+        CBasePropDoorDisableAreaPortalThinkHookGuid = CBasePropDoorDisableAreaPortalThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDisableAreaPortalThinkPipeline(a1, next));
         return CBasePropDoorDisableAreaPortalThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBasePropDoorDisableAreaPortalThinkPipeline(nint a1, Action callOriginal)
+    private static void CBasePropDoorDisableAreaPortalThinkPipeline(nint a1, Func<CBasePropDoorDisableAreaPortalThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBasePropDoorDisableAreaPortalThinkPostContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDisableAreaPortalThinkPost(ref postCtx);

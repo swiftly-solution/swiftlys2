@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerSoundscapePlayerUpdateThink()
     {
-        CTriggerSoundscapePlayerUpdateThinkHookGuid = CTriggerSoundscapePlayerUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSoundscapePlayerUpdateThinkPipeline(a1, () => next()(a1)));
+        CTriggerSoundscapePlayerUpdateThinkHookGuid = CTriggerSoundscapePlayerUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSoundscapePlayerUpdateThinkPipeline(a1, next));
         return CTriggerSoundscapePlayerUpdateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerSoundscapePlayerUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerSoundscapePlayerUpdateThinkPipeline(nint a1, Func<CTriggerSoundscapePlayerUpdateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerSoundscapePlayerUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerSoundscapePlayerUpdateThinkPost(ref postCtx);

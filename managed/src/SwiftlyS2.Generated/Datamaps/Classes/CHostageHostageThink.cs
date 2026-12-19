@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCHostageHostageThink()
     {
-        CHostageHostageThinkHookGuid = CHostageHostageThinkGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageThinkPipeline(a1, () => next()(a1)));
+        CHostageHostageThinkHookGuid = CHostageHostageThinkGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageThinkPipeline(a1, next));
         return CHostageHostageThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CHostageHostageThinkPipeline(nint a1, Action callOriginal)
+    private static void CHostageHostageThinkPipeline(nint a1, Func<CHostageHostageThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CHostageHostageThinkPostContext { SchemaObject = schemaObject };
             InvokeCHostageHostageThinkPost(ref postCtx);

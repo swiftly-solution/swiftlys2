@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemDefuserDefuserTouch()
     {
-        CItemDefuserDefuserTouchHookGuid = CItemDefuserDefuserTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserDefuserTouchPipeline(a1, () => next()(a1)));
+        CItemDefuserDefuserTouchHookGuid = CItemDefuserDefuserTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserDefuserTouchPipeline(a1, next));
         return CItemDefuserDefuserTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemDefuserDefuserTouchPipeline(nint a1, Action callOriginal)
+    private static void CItemDefuserDefuserTouchPipeline(nint a1, Func<CItemDefuserDefuserTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemDefuserDefuserTouchPostContext { SchemaObject = schemaObject };
             InvokeCItemDefuserDefuserTouchPost(ref postCtx);

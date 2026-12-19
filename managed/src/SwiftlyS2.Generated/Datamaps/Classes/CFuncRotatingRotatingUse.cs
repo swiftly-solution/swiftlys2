@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncRotatingRotatingUse()
     {
-        CFuncRotatingRotatingUseHookGuid = CFuncRotatingRotatingUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingRotatingUsePipeline(a1, () => next()(a1)));
+        CFuncRotatingRotatingUseHookGuid = CFuncRotatingRotatingUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncRotatingRotatingUsePipeline(a1, next));
         return CFuncRotatingRotatingUseHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncRotatingRotatingUsePipeline(nint a1, Action callOriginal)
+    private static void CFuncRotatingRotatingUsePipeline(nint a1, Func<CFuncRotatingRotatingUseDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncRotatingRotatingUsePostContext { SchemaObject = schemaObject };
             InvokeCFuncRotatingRotatingUsePost(ref postCtx);

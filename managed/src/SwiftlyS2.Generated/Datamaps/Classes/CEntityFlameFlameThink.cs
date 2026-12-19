@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEntityFlameFlameThink()
     {
-        CEntityFlameFlameThinkHookGuid = CEntityFlameFlameThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityFlameFlameThinkPipeline(a1, () => next()(a1)));
+        CEntityFlameFlameThinkHookGuid = CEntityFlameFlameThinkGetUnmanagedFunction().AddHook(next => (a1) => CEntityFlameFlameThinkPipeline(a1, next));
         return CEntityFlameFlameThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEntityFlameFlameThinkPipeline(nint a1, Action callOriginal)
+    private static void CEntityFlameFlameThinkPipeline(nint a1, Func<CEntityFlameFlameThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEntityFlameFlameThinkPostContext { SchemaObject = schemaObject };
             InvokeCEntityFlameFlameThinkPost(ref postCtx);

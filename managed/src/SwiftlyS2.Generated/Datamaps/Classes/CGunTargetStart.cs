@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCGunTargetStart()
     {
-        CGunTargetStartHookGuid = CGunTargetStartGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetStartPipeline(a1, () => next()(a1)));
+        CGunTargetStartHookGuid = CGunTargetStartGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetStartPipeline(a1, next));
         return CGunTargetStartHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CGunTargetStartPipeline(nint a1, Action callOriginal)
+    private static void CGunTargetStartPipeline(nint a1, Func<CGunTargetStartDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CGunTargetStartPostContext { SchemaObject = schemaObject };
             InvokeCGunTargetStartPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerHurtRadiationThink()
     {
-        CTriggerHurtRadiationThinkHookGuid = CTriggerHurtRadiationThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtRadiationThinkPipeline(a1, () => next()(a1)));
+        CTriggerHurtRadiationThinkHookGuid = CTriggerHurtRadiationThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerHurtRadiationThinkPipeline(a1, next));
         return CTriggerHurtRadiationThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerHurtRadiationThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerHurtRadiationThinkPipeline(nint a1, Func<CTriggerHurtRadiationThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerHurtRadiationThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerHurtRadiationThinkPost(ref postCtx);

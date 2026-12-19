@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemGenericTriggerHelperItemGenericTriggerHelperTouch()
     {
-        CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid = CItemGenericTriggerHelperItemGenericTriggerHelperTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(a1, () => next()(a1)));
+        CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid = CItemGenericTriggerHelperItemGenericTriggerHelperTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(a1, next));
         return CItemGenericTriggerHelperItemGenericTriggerHelperTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(nint a1, Action callOriginal)
+    private static void CItemGenericTriggerHelperItemGenericTriggerHelperTouchPipeline(nint a1, Func<CItemGenericTriggerHelperItemGenericTriggerHelperTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemGenericTriggerHelperItemGenericTriggerHelperTouchPostContext { SchemaObject = schemaObject };
             InvokeCItemGenericTriggerHelperItemGenericTriggerHelperTouchPost(ref postCtx);

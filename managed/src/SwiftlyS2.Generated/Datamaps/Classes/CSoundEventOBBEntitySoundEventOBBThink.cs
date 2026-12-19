@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSoundEventOBBEntitySoundEventOBBThink()
     {
-        CSoundEventOBBEntitySoundEventOBBThinkHookGuid = CSoundEventOBBEntitySoundEventOBBThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventOBBEntitySoundEventOBBThinkPipeline(a1, () => next()(a1)));
+        CSoundEventOBBEntitySoundEventOBBThinkHookGuid = CSoundEventOBBEntitySoundEventOBBThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundEventOBBEntitySoundEventOBBThinkPipeline(a1, next));
         return CSoundEventOBBEntitySoundEventOBBThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSoundEventOBBEntitySoundEventOBBThinkPipeline(nint a1, Action callOriginal)
+    private static void CSoundEventOBBEntitySoundEventOBBThinkPipeline(nint a1, Func<CSoundEventOBBEntitySoundEventOBBThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSoundEventOBBEntitySoundEventOBBThinkPostContext { SchemaObject = schemaObject };
             InvokeCSoundEventOBBEntitySoundEventOBBThinkPost(ref postCtx);

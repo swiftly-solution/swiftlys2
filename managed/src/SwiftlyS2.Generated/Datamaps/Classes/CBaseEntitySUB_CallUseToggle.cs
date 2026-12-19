@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntitySUB_CallUseToggle()
     {
-        CBaseEntitySUB_CallUseToggleHookGuid = CBaseEntitySUB_CallUseToggleGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_CallUseTogglePipeline(a1, () => next()(a1)));
+        CBaseEntitySUB_CallUseToggleHookGuid = CBaseEntitySUB_CallUseToggleGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_CallUseTogglePipeline(a1, next));
         return CBaseEntitySUB_CallUseToggleHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntitySUB_CallUseTogglePipeline(nint a1, Action callOriginal)
+    private static void CBaseEntitySUB_CallUseTogglePipeline(nint a1, Func<CBaseEntitySUB_CallUseToggleDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntitySUB_CallUseTogglePostContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_CallUseTogglePost(ref postCtx);

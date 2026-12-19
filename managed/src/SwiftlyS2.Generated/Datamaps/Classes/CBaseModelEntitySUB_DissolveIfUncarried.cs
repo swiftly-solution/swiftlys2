@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseModelEntitySUB_DissolveIfUncarried()
     {
-        CBaseModelEntitySUB_DissolveIfUncarriedHookGuid = CBaseModelEntitySUB_DissolveIfUncarriedGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_DissolveIfUncarriedPipeline(a1, () => next()(a1)));
+        CBaseModelEntitySUB_DissolveIfUncarriedHookGuid = CBaseModelEntitySUB_DissolveIfUncarriedGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_DissolveIfUncarriedPipeline(a1, next));
         return CBaseModelEntitySUB_DissolveIfUncarriedHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseModelEntitySUB_DissolveIfUncarriedPipeline(nint a1, Action callOriginal)
+    private static void CBaseModelEntitySUB_DissolveIfUncarriedPipeline(nint a1, Func<CBaseModelEntitySUB_DissolveIfUncarriedDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseModelEntitySUB_DissolveIfUncarriedPostContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntitySUB_DissolveIfUncarriedPost(ref postCtx);

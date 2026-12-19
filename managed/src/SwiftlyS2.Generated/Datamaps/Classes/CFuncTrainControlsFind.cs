@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncTrainControlsFind()
     {
-        CFuncTrainControlsFindHookGuid = CFuncTrainControlsFindGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrainControlsFindPipeline(a1, () => next()(a1)));
+        CFuncTrainControlsFindHookGuid = CFuncTrainControlsFindGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrainControlsFindPipeline(a1, next));
         return CFuncTrainControlsFindHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncTrainControlsFindPipeline(nint a1, Action callOriginal)
+    private static void CFuncTrainControlsFindPipeline(nint a1, Func<CFuncTrainControlsFindDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncTrainControlsFindPostContext { SchemaObject = schemaObject };
             InvokeCFuncTrainControlsFindPost(ref postCtx);

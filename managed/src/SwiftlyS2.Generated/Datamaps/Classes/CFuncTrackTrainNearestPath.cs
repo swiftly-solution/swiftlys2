@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncTrackTrainNearestPath()
     {
-        CFuncTrackTrainNearestPathHookGuid = CFuncTrackTrainNearestPathGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNearestPathPipeline(a1, () => next()(a1)));
+        CFuncTrackTrainNearestPathHookGuid = CFuncTrackTrainNearestPathGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNearestPathPipeline(a1, next));
         return CFuncTrackTrainNearestPathHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncTrackTrainNearestPathPipeline(nint a1, Action callOriginal)
+    private static void CFuncTrackTrainNearestPathPipeline(nint a1, Func<CFuncTrackTrainNearestPathDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncTrackTrainNearestPathPostContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainNearestPathPost(ref postCtx);

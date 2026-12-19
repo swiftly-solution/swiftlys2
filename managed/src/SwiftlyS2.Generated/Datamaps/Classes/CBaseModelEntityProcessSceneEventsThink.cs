@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseModelEntityProcessSceneEventsThink()
     {
-        CBaseModelEntityProcessSceneEventsThinkHookGuid = CBaseModelEntityProcessSceneEventsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntityProcessSceneEventsThinkPipeline(a1, () => next()(a1)));
+        CBaseModelEntityProcessSceneEventsThinkHookGuid = CBaseModelEntityProcessSceneEventsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntityProcessSceneEventsThinkPipeline(a1, next));
         return CBaseModelEntityProcessSceneEventsThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseModelEntityProcessSceneEventsThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseModelEntityProcessSceneEventsThinkPipeline(nint a1, Func<CBaseModelEntityProcessSceneEventsThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseModelEntityProcessSceneEventsThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntityProcessSceneEventsThinkPost(ref postCtx);

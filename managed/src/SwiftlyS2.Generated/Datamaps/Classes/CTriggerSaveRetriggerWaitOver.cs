@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerSaveRetriggerWaitOver()
     {
-        CTriggerSaveRetriggerWaitOverHookGuid = CTriggerSaveRetriggerWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSaveRetriggerWaitOverPipeline(a1, () => next()(a1)));
+        CTriggerSaveRetriggerWaitOverHookGuid = CTriggerSaveRetriggerWaitOverGetUnmanagedFunction().AddHook(next => (a1) => CTriggerSaveRetriggerWaitOverPipeline(a1, next));
         return CTriggerSaveRetriggerWaitOverHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerSaveRetriggerWaitOverPipeline(nint a1, Action callOriginal)
+    private static void CTriggerSaveRetriggerWaitOverPipeline(nint a1, Func<CTriggerSaveRetriggerWaitOverDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerSaveRetriggerWaitOverPostContext { SchemaObject = schemaObject };
             InvokeCTriggerSaveRetriggerWaitOverPost(ref postCtx);

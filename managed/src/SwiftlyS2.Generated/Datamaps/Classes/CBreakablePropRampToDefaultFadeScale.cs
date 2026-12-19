@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBreakablePropRampToDefaultFadeScale()
     {
-        CBreakablePropRampToDefaultFadeScaleHookGuid = CBreakablePropRampToDefaultFadeScaleGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropRampToDefaultFadeScalePipeline(a1, () => next()(a1)));
+        CBreakablePropRampToDefaultFadeScaleHookGuid = CBreakablePropRampToDefaultFadeScaleGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropRampToDefaultFadeScalePipeline(a1, next));
         return CBreakablePropRampToDefaultFadeScaleHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBreakablePropRampToDefaultFadeScalePipeline(nint a1, Action callOriginal)
+    private static void CBreakablePropRampToDefaultFadeScalePipeline(nint a1, Func<CBreakablePropRampToDefaultFadeScaleDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBreakablePropRampToDefaultFadeScalePostContext { SchemaObject = schemaObject };
             InvokeCBreakablePropRampToDefaultFadeScalePost(ref postCtx);

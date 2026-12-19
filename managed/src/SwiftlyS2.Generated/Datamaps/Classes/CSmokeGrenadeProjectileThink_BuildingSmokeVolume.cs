@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSmokeGrenadeProjectileThink_BuildingSmokeVolume()
     {
-        CSmokeGrenadeProjectileThink_BuildingSmokeVolumeHookGuid = CSmokeGrenadeProjectileThink_BuildingSmokeVolumeGetUnmanagedFunction().AddHook(next => (a1) => CSmokeGrenadeProjectileThink_BuildingSmokeVolumePipeline(a1, () => next()(a1)));
+        CSmokeGrenadeProjectileThink_BuildingSmokeVolumeHookGuid = CSmokeGrenadeProjectileThink_BuildingSmokeVolumeGetUnmanagedFunction().AddHook(next => (a1) => CSmokeGrenadeProjectileThink_BuildingSmokeVolumePipeline(a1, next));
         return CSmokeGrenadeProjectileThink_BuildingSmokeVolumeHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSmokeGrenadeProjectileThink_BuildingSmokeVolumePipeline(nint a1, Action callOriginal)
+    private static void CSmokeGrenadeProjectileThink_BuildingSmokeVolumePipeline(nint a1, Func<CSmokeGrenadeProjectileThink_BuildingSmokeVolumeDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSmokeGrenadeProjectileThink_BuildingSmokeVolumePostContext { SchemaObject = schemaObject };
             InvokeCSmokeGrenadeProjectileThink_BuildingSmokeVolumePost(ref postCtx);

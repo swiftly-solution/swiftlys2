@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysImpactPointAtEntity()
     {
-        CPhysImpactPointAtEntityHookGuid = CPhysImpactPointAtEntityGetUnmanagedFunction().AddHook(next => (a1) => CPhysImpactPointAtEntityPipeline(a1, () => next()(a1)));
+        CPhysImpactPointAtEntityHookGuid = CPhysImpactPointAtEntityGetUnmanagedFunction().AddHook(next => (a1) => CPhysImpactPointAtEntityPipeline(a1, next));
         return CPhysImpactPointAtEntityHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysImpactPointAtEntityPipeline(nint a1, Action callOriginal)
+    private static void CPhysImpactPointAtEntityPipeline(nint a1, Func<CPhysImpactPointAtEntityDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysImpactPointAtEntityPostContext { SchemaObject = schemaObject };
             InvokeCPhysImpactPointAtEntityPost(ref postCtx);

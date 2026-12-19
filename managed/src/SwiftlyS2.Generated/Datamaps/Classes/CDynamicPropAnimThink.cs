@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCDynamicPropAnimThink()
     {
-        CDynamicPropAnimThinkHookGuid = CDynamicPropAnimThinkGetUnmanagedFunction().AddHook(next => (a1) => CDynamicPropAnimThinkPipeline(a1, () => next()(a1)));
+        CDynamicPropAnimThinkHookGuid = CDynamicPropAnimThinkGetUnmanagedFunction().AddHook(next => (a1) => CDynamicPropAnimThinkPipeline(a1, next));
         return CDynamicPropAnimThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CDynamicPropAnimThinkPipeline(nint a1, Action callOriginal)
+    private static void CDynamicPropAnimThinkPipeline(nint a1, Func<CDynamicPropAnimThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CDynamicPropAnimThinkPostContext { SchemaObject = schemaObject };
             InvokeCDynamicPropAnimThinkPost(ref postCtx);

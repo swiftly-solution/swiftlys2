@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntitySUB_Remove()
     {
-        CBaseEntitySUB_RemoveHookGuid = CBaseEntitySUB_RemoveGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_RemovePipeline(a1, () => next()(a1)));
+        CBaseEntitySUB_RemoveHookGuid = CBaseEntitySUB_RemoveGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_RemovePipeline(a1, next));
         return CBaseEntitySUB_RemoveHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntitySUB_RemovePipeline(nint a1, Action callOriginal)
+    private static void CBaseEntitySUB_RemovePipeline(nint a1, Func<CBaseEntitySUB_RemoveDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntitySUB_RemovePostContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_RemovePost(ref postCtx);

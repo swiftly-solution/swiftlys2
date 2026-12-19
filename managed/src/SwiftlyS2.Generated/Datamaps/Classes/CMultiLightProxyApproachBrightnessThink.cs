@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCMultiLightProxyApproachBrightnessThink()
     {
-        CMultiLightProxyApproachBrightnessThinkHookGuid = CMultiLightProxyApproachBrightnessThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyApproachBrightnessThinkPipeline(a1, () => next()(a1)));
+        CMultiLightProxyApproachBrightnessThinkHookGuid = CMultiLightProxyApproachBrightnessThinkGetUnmanagedFunction().AddHook(next => (a1) => CMultiLightProxyApproachBrightnessThinkPipeline(a1, next));
         return CMultiLightProxyApproachBrightnessThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CMultiLightProxyApproachBrightnessThinkPipeline(nint a1, Action callOriginal)
+    private static void CMultiLightProxyApproachBrightnessThinkPipeline(nint a1, Func<CMultiLightProxyApproachBrightnessThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CMultiLightProxyApproachBrightnessThinkPostContext { SchemaObject = schemaObject };
             InvokeCMultiLightProxyApproachBrightnessThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemItemTouch()
     {
-        CItemItemTouchHookGuid = CItemItemTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemItemTouchPipeline(a1, () => next()(a1)));
+        CItemItemTouchHookGuid = CItemItemTouchGetUnmanagedFunction().AddHook(next => (a1) => CItemItemTouchPipeline(a1, next));
         return CItemItemTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemItemTouchPipeline(nint a1, Action callOriginal)
+    private static void CItemItemTouchPipeline(nint a1, Func<CItemItemTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemItemTouchPostContext { SchemaObject = schemaObject };
             InvokeCItemItemTouchPost(ref postCtx);

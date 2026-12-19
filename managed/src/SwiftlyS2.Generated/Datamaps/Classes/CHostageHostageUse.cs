@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCHostageHostageUse()
     {
-        CHostageHostageUseHookGuid = CHostageHostageUseGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageUsePipeline(a1, () => next()(a1)));
+        CHostageHostageUseHookGuid = CHostageHostageUseGetUnmanagedFunction().AddHook(next => (a1) => CHostageHostageUsePipeline(a1, next));
         return CHostageHostageUseHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CHostageHostageUsePipeline(nint a1, Action callOriginal)
+    private static void CHostageHostageUsePipeline(nint a1, Func<CHostageHostageUseDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CHostageHostageUsePostContext { SchemaObject = schemaObject };
             InvokeCHostageHostageUsePost(ref postCtx);

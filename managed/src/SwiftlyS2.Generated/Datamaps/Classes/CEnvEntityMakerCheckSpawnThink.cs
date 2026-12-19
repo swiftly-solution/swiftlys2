@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvEntityMakerCheckSpawnThink()
     {
-        CEnvEntityMakerCheckSpawnThinkHookGuid = CEnvEntityMakerCheckSpawnThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvEntityMakerCheckSpawnThinkPipeline(a1, () => next()(a1)));
+        CEnvEntityMakerCheckSpawnThinkHookGuid = CEnvEntityMakerCheckSpawnThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvEntityMakerCheckSpawnThinkPipeline(a1, next));
         return CEnvEntityMakerCheckSpawnThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvEntityMakerCheckSpawnThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvEntityMakerCheckSpawnThinkPipeline(nint a1, Func<CEnvEntityMakerCheckSpawnThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvEntityMakerCheckSpawnThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvEntityMakerCheckSpawnThinkPost(ref postCtx);

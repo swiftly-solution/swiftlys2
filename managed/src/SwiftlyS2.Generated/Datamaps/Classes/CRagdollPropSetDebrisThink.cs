@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCRagdollPropSetDebrisThink()
     {
-        CRagdollPropSetDebrisThinkHookGuid = CRagdollPropSetDebrisThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropSetDebrisThinkPipeline(a1, () => next()(a1)));
+        CRagdollPropSetDebrisThinkHookGuid = CRagdollPropSetDebrisThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropSetDebrisThinkPipeline(a1, next));
         return CRagdollPropSetDebrisThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CRagdollPropSetDebrisThinkPipeline(nint a1, Action callOriginal)
+    private static void CRagdollPropSetDebrisThinkPipeline(nint a1, Func<CRagdollPropSetDebrisThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CRagdollPropSetDebrisThinkPostContext { SchemaObject = schemaObject };
             InvokeCRagdollPropSetDebrisThinkPost(ref postCtx);

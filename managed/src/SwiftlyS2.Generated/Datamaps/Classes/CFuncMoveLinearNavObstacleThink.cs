@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncMoveLinearNavObstacleThink()
     {
-        CFuncMoveLinearNavObstacleThinkHookGuid = CFuncMoveLinearNavObstacleThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavObstacleThinkPipeline(a1, () => next()(a1)));
+        CFuncMoveLinearNavObstacleThinkHookGuid = CFuncMoveLinearNavObstacleThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncMoveLinearNavObstacleThinkPipeline(a1, next));
         return CFuncMoveLinearNavObstacleThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncMoveLinearNavObstacleThinkPipeline(nint a1, Action callOriginal)
+    private static void CFuncMoveLinearNavObstacleThinkPipeline(nint a1, Func<CFuncMoveLinearNavObstacleThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncMoveLinearNavObstacleThinkPostContext { SchemaObject = schemaObject };
             InvokeCFuncMoveLinearNavObstacleThinkPost(ref postCtx);

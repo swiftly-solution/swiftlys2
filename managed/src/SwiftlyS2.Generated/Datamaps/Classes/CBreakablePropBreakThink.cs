@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBreakablePropBreakThink()
     {
-        CBreakablePropBreakThinkHookGuid = CBreakablePropBreakThinkGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropBreakThinkPipeline(a1, () => next()(a1)));
+        CBreakablePropBreakThinkHookGuid = CBreakablePropBreakThinkGetUnmanagedFunction().AddHook(next => (a1) => CBreakablePropBreakThinkPipeline(a1, next));
         return CBreakablePropBreakThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBreakablePropBreakThinkPipeline(nint a1, Action callOriginal)
+    private static void CBreakablePropBreakThinkPipeline(nint a1, Func<CBreakablePropBreakThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBreakablePropBreakThinkPostContext { SchemaObject = schemaObject };
             InvokeCBreakablePropBreakThinkPost(ref postCtx);

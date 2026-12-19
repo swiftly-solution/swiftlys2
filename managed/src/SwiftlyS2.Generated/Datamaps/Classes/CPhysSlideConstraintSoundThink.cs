@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysSlideConstraintSoundThink()
     {
-        CPhysSlideConstraintSoundThinkHookGuid = CPhysSlideConstraintSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysSlideConstraintSoundThinkPipeline(a1, () => next()(a1)));
+        CPhysSlideConstraintSoundThinkHookGuid = CPhysSlideConstraintSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysSlideConstraintSoundThinkPipeline(a1, next));
         return CPhysSlideConstraintSoundThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysSlideConstraintSoundThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysSlideConstraintSoundThinkPipeline(nint a1, Func<CPhysSlideConstraintSoundThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysSlideConstraintSoundThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysSlideConstraintSoundThinkPost(ref postCtx);

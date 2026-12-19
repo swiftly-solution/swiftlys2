@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysHingeSoundThink()
     {
-        CPhysHingeSoundThinkHookGuid = CPhysHingeSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeSoundThinkPipeline(a1, () => next()(a1)));
+        CPhysHingeSoundThinkHookGuid = CPhysHingeSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeSoundThinkPipeline(a1, next));
         return CPhysHingeSoundThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysHingeSoundThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysHingeSoundThinkPipeline(nint a1, Func<CPhysHingeSoundThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysHingeSoundThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysHingeSoundThinkPost(ref postCtx);

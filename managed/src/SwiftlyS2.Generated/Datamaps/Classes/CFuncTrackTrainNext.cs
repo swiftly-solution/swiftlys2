@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncTrackTrainNext()
     {
-        CFuncTrackTrainNextHookGuid = CFuncTrackTrainNextGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNextPipeline(a1, () => next()(a1)));
+        CFuncTrackTrainNextHookGuid = CFuncTrackTrainNextGetUnmanagedFunction().AddHook(next => (a1) => CFuncTrackTrainNextPipeline(a1, next));
         return CFuncTrackTrainNextHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncTrackTrainNextPipeline(nint a1, Action callOriginal)
+    private static void CFuncTrackTrainNextPipeline(nint a1, Func<CFuncTrackTrainNextDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncTrackTrainNextPostContext { SchemaObject = schemaObject };
             InvokeCFuncTrackTrainNextPost(ref postCtx);

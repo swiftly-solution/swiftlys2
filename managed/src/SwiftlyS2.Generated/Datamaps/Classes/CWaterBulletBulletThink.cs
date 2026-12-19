@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCWaterBulletBulletThink()
     {
-        CWaterBulletBulletThinkHookGuid = CWaterBulletBulletThinkGetUnmanagedFunction().AddHook(next => (a1) => CWaterBulletBulletThinkPipeline(a1, () => next()(a1)));
+        CWaterBulletBulletThinkHookGuid = CWaterBulletBulletThinkGetUnmanagedFunction().AddHook(next => (a1) => CWaterBulletBulletThinkPipeline(a1, next));
         return CWaterBulletBulletThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CWaterBulletBulletThinkPipeline(nint a1, Action callOriginal)
+    private static void CWaterBulletBulletThinkPipeline(nint a1, Func<CWaterBulletBulletThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CWaterBulletBulletThinkPostContext { SchemaObject = schemaObject };
             InvokeCWaterBulletBulletThinkPost(ref postCtx);

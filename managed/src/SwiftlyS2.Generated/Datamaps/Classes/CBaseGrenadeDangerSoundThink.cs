@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadeDangerSoundThink()
     {
-        CBaseGrenadeDangerSoundThinkHookGuid = CBaseGrenadeDangerSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeDangerSoundThinkPipeline(a1, () => next()(a1)));
+        CBaseGrenadeDangerSoundThinkHookGuid = CBaseGrenadeDangerSoundThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeDangerSoundThinkPipeline(a1, next));
         return CBaseGrenadeDangerSoundThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadeDangerSoundThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadeDangerSoundThinkPipeline(nint a1, Func<CBaseGrenadeDangerSoundThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadeDangerSoundThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeDangerSoundThinkPost(ref postCtx);

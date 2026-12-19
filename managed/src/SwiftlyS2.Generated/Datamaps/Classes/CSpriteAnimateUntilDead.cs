@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSpriteAnimateUntilDead()
     {
-        CSpriteAnimateUntilDeadHookGuid = CSpriteAnimateUntilDeadGetUnmanagedFunction().AddHook(next => (a1) => CSpriteAnimateUntilDeadPipeline(a1, () => next()(a1)));
+        CSpriteAnimateUntilDeadHookGuid = CSpriteAnimateUntilDeadGetUnmanagedFunction().AddHook(next => (a1) => CSpriteAnimateUntilDeadPipeline(a1, next));
         return CSpriteAnimateUntilDeadHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSpriteAnimateUntilDeadPipeline(nint a1, Action callOriginal)
+    private static void CSpriteAnimateUntilDeadPipeline(nint a1, Func<CSpriteAnimateUntilDeadDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSpriteAnimateUntilDeadPostContext { SchemaObject = schemaObject };
             InvokeCSpriteAnimateUntilDeadPost(ref postCtx);

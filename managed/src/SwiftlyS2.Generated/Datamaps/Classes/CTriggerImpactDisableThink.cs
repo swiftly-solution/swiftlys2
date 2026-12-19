@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerImpactDisableThink()
     {
-        CTriggerImpactDisableThinkHookGuid = CTriggerImpactDisableThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerImpactDisableThinkPipeline(a1, () => next()(a1)));
+        CTriggerImpactDisableThinkHookGuid = CTriggerImpactDisableThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerImpactDisableThinkPipeline(a1, next));
         return CTriggerImpactDisableThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerImpactDisableThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerImpactDisableThinkPipeline(nint a1, Func<CTriggerImpactDisableThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerImpactDisableThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerImpactDisableThinkPost(ref postCtx);

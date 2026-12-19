@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerPawnPushawayThink()
     {
-        CCSPlayerPawnPushawayThinkHookGuid = CCSPlayerPawnPushawayThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerPawnPushawayThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerPawnPushawayThinkHookGuid = CCSPlayerPawnPushawayThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerPawnPushawayThinkPipeline(a1, next));
         return CCSPlayerPawnPushawayThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerPawnPushawayThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerPawnPushawayThinkPipeline(nint a1, Func<CCSPlayerPawnPushawayThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerPawnPushawayThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerPawnPushawayThinkPost(ref postCtx);

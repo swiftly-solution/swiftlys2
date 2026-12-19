@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysHingeMoveThink()
     {
-        CPhysHingeMoveThinkHookGuid = CPhysHingeMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeMoveThinkPipeline(a1, () => next()(a1)));
+        CPhysHingeMoveThinkHookGuid = CPhysHingeMoveThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeMoveThinkPipeline(a1, next));
         return CPhysHingeMoveThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysHingeMoveThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysHingeMoveThinkPipeline(nint a1, Func<CPhysHingeMoveThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysHingeMoveThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysHingeMoveThinkPost(ref postCtx);

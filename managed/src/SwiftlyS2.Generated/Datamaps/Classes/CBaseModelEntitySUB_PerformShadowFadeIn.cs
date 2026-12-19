@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseModelEntitySUB_PerformShadowFadeIn()
     {
-        CBaseModelEntitySUB_PerformShadowFadeInHookGuid = CBaseModelEntitySUB_PerformShadowFadeInGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_PerformShadowFadeInPipeline(a1, () => next()(a1)));
+        CBaseModelEntitySUB_PerformShadowFadeInHookGuid = CBaseModelEntitySUB_PerformShadowFadeInGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_PerformShadowFadeInPipeline(a1, next));
         return CBaseModelEntitySUB_PerformShadowFadeInHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseModelEntitySUB_PerformShadowFadeInPipeline(nint a1, Action callOriginal)
+    private static void CBaseModelEntitySUB_PerformShadowFadeInPipeline(nint a1, Func<CBaseModelEntitySUB_PerformShadowFadeInDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseModelEntitySUB_PerformShadowFadeInPostContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntitySUB_PerformShadowFadeInPost(ref postCtx);

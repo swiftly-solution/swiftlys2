@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysForceForceOff()
     {
-        CPhysForceForceOffHookGuid = CPhysForceForceOffGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceForceOffPipeline(a1, () => next()(a1)));
+        CPhysForceForceOffHookGuid = CPhysForceForceOffGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceForceOffPipeline(a1, next));
         return CPhysForceForceOffHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysForceForceOffPipeline(nint a1, Action callOriginal)
+    private static void CPhysForceForceOffPipeline(nint a1, Func<CPhysForceForceOffDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysForceForceOffPostContext { SchemaObject = schemaObject };
             InvokeCPhysForceForceOffPost(ref postCtx);

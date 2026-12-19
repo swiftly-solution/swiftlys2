@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSWeaponBaseDefaultTouch()
     {
-        CCSWeaponBaseDefaultTouchHookGuid = CCSWeaponBaseDefaultTouchGetUnmanagedFunction().AddHook(next => (a1) => CCSWeaponBaseDefaultTouchPipeline(a1, () => next()(a1)));
+        CCSWeaponBaseDefaultTouchHookGuid = CCSWeaponBaseDefaultTouchGetUnmanagedFunction().AddHook(next => (a1) => CCSWeaponBaseDefaultTouchPipeline(a1, next));
         return CCSWeaponBaseDefaultTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSWeaponBaseDefaultTouchPipeline(nint a1, Action callOriginal)
+    private static void CCSWeaponBaseDefaultTouchPipeline(nint a1, Func<CCSWeaponBaseDefaultTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSWeaponBaseDefaultTouchPostContext { SchemaObject = schemaObject };
             InvokeCCSWeaponBaseDefaultTouchPost(ref postCtx);

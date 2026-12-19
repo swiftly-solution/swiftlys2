@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysHingeLimitThink()
     {
-        CPhysHingeLimitThinkHookGuid = CPhysHingeLimitThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeLimitThinkPipeline(a1, () => next()(a1)));
+        CPhysHingeLimitThinkHookGuid = CPhysHingeLimitThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysHingeLimitThinkPipeline(a1, next));
         return CPhysHingeLimitThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysHingeLimitThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysHingeLimitThinkPipeline(nint a1, Func<CPhysHingeLimitThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysHingeLimitThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysHingeLimitThinkPost(ref postCtx);

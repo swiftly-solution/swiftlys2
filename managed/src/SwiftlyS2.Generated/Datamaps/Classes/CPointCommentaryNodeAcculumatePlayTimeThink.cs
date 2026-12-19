@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointCommentaryNodeAcculumatePlayTimeThink()
     {
-        CPointCommentaryNodeAcculumatePlayTimeThinkHookGuid = CPointCommentaryNodeAcculumatePlayTimeThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeAcculumatePlayTimeThinkPipeline(a1, () => next()(a1)));
+        CPointCommentaryNodeAcculumatePlayTimeThinkHookGuid = CPointCommentaryNodeAcculumatePlayTimeThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointCommentaryNodeAcculumatePlayTimeThinkPipeline(a1, next));
         return CPointCommentaryNodeAcculumatePlayTimeThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointCommentaryNodeAcculumatePlayTimeThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointCommentaryNodeAcculumatePlayTimeThinkPipeline(nint a1, Func<CPointCommentaryNodeAcculumatePlayTimeThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointCommentaryNodeAcculumatePlayTimeThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointCommentaryNodeAcculumatePlayTimeThinkPost(ref postCtx);

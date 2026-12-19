@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerControllerPlayerForceTeamThink()
     {
-        CCSPlayerControllerPlayerForceTeamThinkHookGuid = CCSPlayerControllerPlayerForceTeamThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerPlayerForceTeamThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerControllerPlayerForceTeamThinkHookGuid = CCSPlayerControllerPlayerForceTeamThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerControllerPlayerForceTeamThinkPipeline(a1, next));
         return CCSPlayerControllerPlayerForceTeamThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerControllerPlayerForceTeamThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerControllerPlayerForceTeamThinkPipeline(nint a1, Func<CCSPlayerControllerPlayerForceTeamThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerControllerPlayerForceTeamThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerControllerPlayerForceTeamThinkPost(ref postCtx);

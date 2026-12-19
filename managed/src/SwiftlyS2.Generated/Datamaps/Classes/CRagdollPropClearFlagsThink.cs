@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCRagdollPropClearFlagsThink()
     {
-        CRagdollPropClearFlagsThinkHookGuid = CRagdollPropClearFlagsThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropClearFlagsThinkPipeline(a1, () => next()(a1)));
+        CRagdollPropClearFlagsThinkHookGuid = CRagdollPropClearFlagsThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropClearFlagsThinkPipeline(a1, next));
         return CRagdollPropClearFlagsThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CRagdollPropClearFlagsThinkPipeline(nint a1, Action callOriginal)
+    private static void CRagdollPropClearFlagsThinkPipeline(nint a1, Func<CRagdollPropClearFlagsThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CRagdollPropClearFlagsThinkPostContext { SchemaObject = schemaObject };
             InvokeCRagdollPropClearFlagsThinkPost(ref postCtx);

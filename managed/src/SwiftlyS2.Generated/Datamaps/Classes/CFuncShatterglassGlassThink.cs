@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncShatterglassGlassThink()
     {
-        CFuncShatterglassGlassThinkHookGuid = CFuncShatterglassGlassThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncShatterglassGlassThinkPipeline(a1, () => next()(a1)));
+        CFuncShatterglassGlassThinkHookGuid = CFuncShatterglassGlassThinkGetUnmanagedFunction().AddHook(next => (a1) => CFuncShatterglassGlassThinkPipeline(a1, next));
         return CFuncShatterglassGlassThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncShatterglassGlassThinkPipeline(nint a1, Action callOriginal)
+    private static void CFuncShatterglassGlassThinkPipeline(nint a1, Func<CFuncShatterglassGlassThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncShatterglassGlassThinkPostContext { SchemaObject = schemaObject };
             InvokeCFuncShatterglassGlassThinkPost(ref postCtx);

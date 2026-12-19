@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemComeToRest()
     {
-        CItemComeToRestHookGuid = CItemComeToRestGetUnmanagedFunction().AddHook(next => (a1) => CItemComeToRestPipeline(a1, () => next()(a1)));
+        CItemComeToRestHookGuid = CItemComeToRestGetUnmanagedFunction().AddHook(next => (a1) => CItemComeToRestPipeline(a1, next));
         return CItemComeToRestHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemComeToRestPipeline(nint a1, Action callOriginal)
+    private static void CItemComeToRestPipeline(nint a1, Func<CItemComeToRestDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemComeToRestPostContext { SchemaObject = schemaObject };
             InvokeCItemComeToRestPost(ref postCtx);

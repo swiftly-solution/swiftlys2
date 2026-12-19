@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSpriteAnimateThink()
     {
-        CSpriteAnimateThinkHookGuid = CSpriteAnimateThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteAnimateThinkPipeline(a1, () => next()(a1)));
+        CSpriteAnimateThinkHookGuid = CSpriteAnimateThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteAnimateThinkPipeline(a1, next));
         return CSpriteAnimateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSpriteAnimateThinkPipeline(nint a1, Action callOriginal)
+    private static void CSpriteAnimateThinkPipeline(nint a1, Func<CSpriteAnimateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSpriteAnimateThinkPostContext { SchemaObject = schemaObject };
             InvokeCSpriteAnimateThinkPost(ref postCtx);

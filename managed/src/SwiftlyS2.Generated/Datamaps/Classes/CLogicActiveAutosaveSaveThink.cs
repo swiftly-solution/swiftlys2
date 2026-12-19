@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicActiveAutosaveSaveThink()
     {
-        CLogicActiveAutosaveSaveThinkHookGuid = CLogicActiveAutosaveSaveThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicActiveAutosaveSaveThinkPipeline(a1, () => next()(a1)));
+        CLogicActiveAutosaveSaveThinkHookGuid = CLogicActiveAutosaveSaveThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicActiveAutosaveSaveThinkPipeline(a1, next));
         return CLogicActiveAutosaveSaveThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicActiveAutosaveSaveThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicActiveAutosaveSaveThinkPipeline(nint a1, Func<CLogicActiveAutosaveSaveThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicActiveAutosaveSaveThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicActiveAutosaveSaveThinkPost(ref postCtx);

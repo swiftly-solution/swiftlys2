@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCDecoyProjectileThink_Detonate()
     {
-        CDecoyProjectileThink_DetonateHookGuid = CDecoyProjectileThink_DetonateGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileThink_DetonatePipeline(a1, () => next()(a1)));
+        CDecoyProjectileThink_DetonateHookGuid = CDecoyProjectileThink_DetonateGetUnmanagedFunction().AddHook(next => (a1) => CDecoyProjectileThink_DetonatePipeline(a1, next));
         return CDecoyProjectileThink_DetonateHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CDecoyProjectileThink_DetonatePipeline(nint a1, Action callOriginal)
+    private static void CDecoyProjectileThink_DetonatePipeline(nint a1, Func<CDecoyProjectileThink_DetonateDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CDecoyProjectileThink_DetonatePostContext { SchemaObject = schemaObject };
             InvokeCDecoyProjectileThink_DetonatePost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCHostageRescueZoneHostageRescueTouch()
     {
-        CHostageRescueZoneHostageRescueTouchHookGuid = CHostageRescueZoneHostageRescueTouchGetUnmanagedFunction().AddHook(next => (a1) => CHostageRescueZoneHostageRescueTouchPipeline(a1, () => next()(a1)));
+        CHostageRescueZoneHostageRescueTouchHookGuid = CHostageRescueZoneHostageRescueTouchGetUnmanagedFunction().AddHook(next => (a1) => CHostageRescueZoneHostageRescueTouchPipeline(a1, next));
         return CHostageRescueZoneHostageRescueTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CHostageRescueZoneHostageRescueTouchPipeline(nint a1, Action callOriginal)
+    private static void CHostageRescueZoneHostageRescueTouchPipeline(nint a1, Func<CHostageRescueZoneHostageRescueTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CHostageRescueZoneHostageRescueTouchPostContext { SchemaObject = schemaObject };
             InvokeCHostageRescueZoneHostageRescueTouchPost(ref postCtx);

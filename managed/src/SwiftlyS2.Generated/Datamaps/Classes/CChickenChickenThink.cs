@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCChickenChickenThink()
     {
-        CChickenChickenThinkHookGuid = CChickenChickenThinkGetUnmanagedFunction().AddHook(next => (a1) => CChickenChickenThinkPipeline(a1, () => next()(a1)));
+        CChickenChickenThinkHookGuid = CChickenChickenThinkGetUnmanagedFunction().AddHook(next => (a1) => CChickenChickenThinkPipeline(a1, next));
         return CChickenChickenThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CChickenChickenThinkPipeline(nint a1, Action callOriginal)
+    private static void CChickenChickenThinkPipeline(nint a1, Func<CChickenChickenThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CChickenChickenThinkPostContext { SchemaObject = schemaObject };
             InvokeCChickenChickenThinkPost(ref postCtx);

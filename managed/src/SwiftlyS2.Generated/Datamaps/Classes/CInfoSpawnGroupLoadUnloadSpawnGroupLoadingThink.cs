@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCInfoSpawnGroupLoadUnloadSpawnGroupLoadingThink()
     {
-        CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid = CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkGetUnmanagedFunction().AddHook(next => (a1) => CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(a1, () => next()(a1)));
+        CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid = CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkGetUnmanagedFunction().AddHook(next => (a1) => CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(a1, next));
         return CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(nint a1, Action callOriginal)
+    private static void CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPipeline(nint a1, Func<CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPostContext { SchemaObject = schemaObject };
             InvokeCInfoSpawnGroupLoadUnloadSpawnGroupLoadingThinkPost(ref postCtx);

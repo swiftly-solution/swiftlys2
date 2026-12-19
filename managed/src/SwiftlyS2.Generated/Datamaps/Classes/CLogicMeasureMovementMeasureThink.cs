@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicMeasureMovementMeasureThink()
     {
-        CLogicMeasureMovementMeasureThinkHookGuid = CLogicMeasureMovementMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicMeasureMovementMeasureThinkPipeline(a1, () => next()(a1)));
+        CLogicMeasureMovementMeasureThinkHookGuid = CLogicMeasureMovementMeasureThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicMeasureMovementMeasureThinkPipeline(a1, next));
         return CLogicMeasureMovementMeasureThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicMeasureMovementMeasureThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicMeasureMovementMeasureThinkPipeline(nint a1, Func<CLogicMeasureMovementMeasureThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicMeasureMovementMeasureThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicMeasureMovementMeasureThinkPost(ref postCtx);

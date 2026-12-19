@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemMaterialize()
     {
-        CItemMaterializeHookGuid = CItemMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CItemMaterializePipeline(a1, () => next()(a1)));
+        CItemMaterializeHookGuid = CItemMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CItemMaterializePipeline(a1, next));
         return CItemMaterializeHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemMaterializePipeline(nint a1, Action callOriginal)
+    private static void CItemMaterializePipeline(nint a1, Func<CItemMaterializeDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemMaterializePostContext { SchemaObject = schemaObject };
             InvokeCItemMaterializePost(ref postCtx);

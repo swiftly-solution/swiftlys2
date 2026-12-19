@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemSodaCanThink()
     {
-        CItemSodaCanThinkHookGuid = CItemSodaCanThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemSodaCanThinkPipeline(a1, () => next()(a1)));
+        CItemSodaCanThinkHookGuid = CItemSodaCanThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemSodaCanThinkPipeline(a1, next));
         return CItemSodaCanThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemSodaCanThinkPipeline(nint a1, Action callOriginal)
+    private static void CItemSodaCanThinkPipeline(nint a1, Func<CItemSodaCanThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemSodaCanThinkPostContext { SchemaObject = schemaObject };
             InvokeCItemSodaCanThinkPost(ref postCtx);

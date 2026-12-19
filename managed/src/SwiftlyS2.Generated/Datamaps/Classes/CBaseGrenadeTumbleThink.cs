@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadeTumbleThink()
     {
-        CBaseGrenadeTumbleThinkHookGuid = CBaseGrenadeTumbleThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeTumbleThinkPipeline(a1, () => next()(a1)));
+        CBaseGrenadeTumbleThinkHookGuid = CBaseGrenadeTumbleThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeTumbleThinkPipeline(a1, next));
         return CBaseGrenadeTumbleThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadeTumbleThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadeTumbleThinkPipeline(nint a1, Func<CBaseGrenadeTumbleThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadeTumbleThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeTumbleThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntitySUB_KillSelf()
     {
-        CBaseEntitySUB_KillSelfHookGuid = CBaseEntitySUB_KillSelfGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_KillSelfPipeline(a1, () => next()(a1)));
+        CBaseEntitySUB_KillSelfHookGuid = CBaseEntitySUB_KillSelfGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntitySUB_KillSelfPipeline(a1, next));
         return CBaseEntitySUB_KillSelfHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntitySUB_KillSelfPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntitySUB_KillSelfPipeline(nint a1, Func<CBaseEntitySUB_KillSelfDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntitySUB_KillSelfPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntitySUB_KillSelfPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSoundOpvarSetDomeEntitySetOpvarThink()
     {
-        CSoundOpvarSetDomeEntitySetOpvarThinkHookGuid = CSoundOpvarSetDomeEntitySetOpvarThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundOpvarSetDomeEntitySetOpvarThinkPipeline(a1, () => next()(a1)));
+        CSoundOpvarSetDomeEntitySetOpvarThinkHookGuid = CSoundOpvarSetDomeEntitySetOpvarThinkGetUnmanagedFunction().AddHook(next => (a1) => CSoundOpvarSetDomeEntitySetOpvarThinkPipeline(a1, next));
         return CSoundOpvarSetDomeEntitySetOpvarThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSoundOpvarSetDomeEntitySetOpvarThinkPipeline(nint a1, Action callOriginal)
+    private static void CSoundOpvarSetDomeEntitySetOpvarThinkPipeline(nint a1, Func<CSoundOpvarSetDomeEntitySetOpvarThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSoundOpvarSetDomeEntitySetOpvarThinkPostContext { SchemaObject = schemaObject };
             InvokeCSoundOpvarSetDomeEntitySetOpvarThinkPost(ref postCtx);

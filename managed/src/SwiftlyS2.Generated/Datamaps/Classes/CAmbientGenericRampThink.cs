@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCAmbientGenericRampThink()
     {
-        CAmbientGenericRampThinkHookGuid = CAmbientGenericRampThinkGetUnmanagedFunction().AddHook(next => (a1) => CAmbientGenericRampThinkPipeline(a1, () => next()(a1)));
+        CAmbientGenericRampThinkHookGuid = CAmbientGenericRampThinkGetUnmanagedFunction().AddHook(next => (a1) => CAmbientGenericRampThinkPipeline(a1, next));
         return CAmbientGenericRampThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CAmbientGenericRampThinkPipeline(nint a1, Action callOriginal)
+    private static void CAmbientGenericRampThinkPipeline(nint a1, Func<CAmbientGenericRampThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CAmbientGenericRampThinkPostContext { SchemaObject = schemaObject };
             InvokeCAmbientGenericRampThinkPost(ref postCtx);

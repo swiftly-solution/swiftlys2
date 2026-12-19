@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSPlayerResourceResourceThink()
     {
-        CCSPlayerResourceResourceThinkHookGuid = CCSPlayerResourceResourceThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerResourceResourceThinkPipeline(a1, () => next()(a1)));
+        CCSPlayerResourceResourceThinkHookGuid = CCSPlayerResourceResourceThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSPlayerResourceResourceThinkPipeline(a1, next));
         return CCSPlayerResourceResourceThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSPlayerResourceResourceThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSPlayerResourceResourceThinkPipeline(nint a1, Func<CCSPlayerResourceResourceThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSPlayerResourceResourceThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSPlayerResourceResourceThinkPost(ref postCtx);

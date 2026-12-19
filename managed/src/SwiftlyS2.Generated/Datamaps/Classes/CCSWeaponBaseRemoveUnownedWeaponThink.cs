@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCCSWeaponBaseRemoveUnownedWeaponThink()
     {
-        CCSWeaponBaseRemoveUnownedWeaponThinkHookGuid = CCSWeaponBaseRemoveUnownedWeaponThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSWeaponBaseRemoveUnownedWeaponThinkPipeline(a1, () => next()(a1)));
+        CCSWeaponBaseRemoveUnownedWeaponThinkHookGuid = CCSWeaponBaseRemoveUnownedWeaponThinkGetUnmanagedFunction().AddHook(next => (a1) => CCSWeaponBaseRemoveUnownedWeaponThinkPipeline(a1, next));
         return CCSWeaponBaseRemoveUnownedWeaponThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CCSWeaponBaseRemoveUnownedWeaponThinkPipeline(nint a1, Action callOriginal)
+    private static void CCSWeaponBaseRemoveUnownedWeaponThinkPipeline(nint a1, Func<CCSWeaponBaseRemoveUnownedWeaponThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CCSWeaponBaseRemoveUnownedWeaponThinkPostContext { SchemaObject = schemaObject };
             InvokeCCSWeaponBaseRemoveUnownedWeaponThinkPost(ref postCtx);

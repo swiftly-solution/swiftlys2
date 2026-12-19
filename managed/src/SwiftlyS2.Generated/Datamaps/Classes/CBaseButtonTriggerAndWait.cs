@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseButtonTriggerAndWait()
     {
-        CBaseButtonTriggerAndWaitHookGuid = CBaseButtonTriggerAndWaitGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonTriggerAndWaitPipeline(a1, () => next()(a1)));
+        CBaseButtonTriggerAndWaitHookGuid = CBaseButtonTriggerAndWaitGetUnmanagedFunction().AddHook(next => (a1) => CBaseButtonTriggerAndWaitPipeline(a1, next));
         return CBaseButtonTriggerAndWaitHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseButtonTriggerAndWaitPipeline(nint a1, Action callOriginal)
+    private static void CBaseButtonTriggerAndWaitPipeline(nint a1, Func<CBaseButtonTriggerAndWaitDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseButtonTriggerAndWaitPostContext { SchemaObject = schemaObject };
             InvokeCBaseButtonTriggerAndWaitPost(ref postCtx);

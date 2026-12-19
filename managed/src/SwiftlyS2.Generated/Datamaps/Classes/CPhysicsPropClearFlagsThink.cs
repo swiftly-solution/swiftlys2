@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicsPropClearFlagsThink()
     {
-        CPhysicsPropClearFlagsThinkHookGuid = CPhysicsPropClearFlagsThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropClearFlagsThinkPipeline(a1, () => next()(a1)));
+        CPhysicsPropClearFlagsThinkHookGuid = CPhysicsPropClearFlagsThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropClearFlagsThinkPipeline(a1, next));
         return CPhysicsPropClearFlagsThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicsPropClearFlagsThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysicsPropClearFlagsThinkPipeline(nint a1, Func<CPhysicsPropClearFlagsThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicsPropClearFlagsThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysicsPropClearFlagsThinkPost(ref postCtx);

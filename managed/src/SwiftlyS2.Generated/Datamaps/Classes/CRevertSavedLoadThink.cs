@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCRevertSavedLoadThink()
     {
-        CRevertSavedLoadThinkHookGuid = CRevertSavedLoadThinkGetUnmanagedFunction().AddHook(next => (a1) => CRevertSavedLoadThinkPipeline(a1, () => next()(a1)));
+        CRevertSavedLoadThinkHookGuid = CRevertSavedLoadThinkGetUnmanagedFunction().AddHook(next => (a1) => CRevertSavedLoadThinkPipeline(a1, next));
         return CRevertSavedLoadThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CRevertSavedLoadThinkPipeline(nint a1, Action callOriginal)
+    private static void CRevertSavedLoadThinkPipeline(nint a1, Func<CRevertSavedLoadThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CRevertSavedLoadThinkPostContext { SchemaObject = schemaObject };
             InvokeCRevertSavedLoadThinkPost(ref postCtx);

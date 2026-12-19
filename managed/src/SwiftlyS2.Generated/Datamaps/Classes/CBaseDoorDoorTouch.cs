@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseDoorDoorTouch()
     {
-        CBaseDoorDoorTouchHookGuid = CBaseDoorDoorTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorDoorTouchPipeline(a1, () => next()(a1)));
+        CBaseDoorDoorTouchHookGuid = CBaseDoorDoorTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseDoorDoorTouchPipeline(a1, next));
         return CBaseDoorDoorTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseDoorDoorTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseDoorDoorTouchPipeline(nint a1, Func<CBaseDoorDoorTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseDoorDoorTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseDoorDoorTouchPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBombTargetBombTargetUse()
     {
-        CBombTargetBombTargetUseHookGuid = CBombTargetBombTargetUseGetUnmanagedFunction().AddHook(next => (a1) => CBombTargetBombTargetUsePipeline(a1, () => next()(a1)));
+        CBombTargetBombTargetUseHookGuid = CBombTargetBombTargetUseGetUnmanagedFunction().AddHook(next => (a1) => CBombTargetBombTargetUsePipeline(a1, next));
         return CBombTargetBombTargetUseHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBombTargetBombTargetUsePipeline(nint a1, Action callOriginal)
+    private static void CBombTargetBombTargetUsePipeline(nint a1, Func<CBombTargetBombTargetUseDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBombTargetBombTargetUsePostContext { SchemaObject = schemaObject };
             InvokeCBombTargetBombTargetUsePost(ref postCtx);

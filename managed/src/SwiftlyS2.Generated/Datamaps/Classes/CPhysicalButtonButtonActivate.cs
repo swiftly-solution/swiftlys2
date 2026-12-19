@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicalButtonButtonActivate()
     {
-        CPhysicalButtonButtonActivateHookGuid = CPhysicalButtonButtonActivateGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonActivatePipeline(a1, () => next()(a1)));
+        CPhysicalButtonButtonActivateHookGuid = CPhysicalButtonButtonActivateGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonActivatePipeline(a1, next));
         return CPhysicalButtonButtonActivateHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicalButtonButtonActivatePipeline(nint a1, Action callOriginal)
+    private static void CPhysicalButtonButtonActivatePipeline(nint a1, Func<CPhysicalButtonButtonActivateDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicalButtonButtonActivatePostContext { SchemaObject = schemaObject };
             InvokeCPhysicalButtonButtonActivatePost(ref postCtx);

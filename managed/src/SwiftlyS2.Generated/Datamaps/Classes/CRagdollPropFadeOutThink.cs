@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCRagdollPropFadeOutThink()
     {
-        CRagdollPropFadeOutThinkHookGuid = CRagdollPropFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropFadeOutThinkPipeline(a1, () => next()(a1)));
+        CRagdollPropFadeOutThinkHookGuid = CRagdollPropFadeOutThinkGetUnmanagedFunction().AddHook(next => (a1) => CRagdollPropFadeOutThinkPipeline(a1, next));
         return CRagdollPropFadeOutThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CRagdollPropFadeOutThinkPipeline(nint a1, Action callOriginal)
+    private static void CRagdollPropFadeOutThinkPipeline(nint a1, Func<CRagdollPropFadeOutThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CRagdollPropFadeOutThinkPostContext { SchemaObject = schemaObject };
             InvokeCRagdollPropFadeOutThinkPost(ref postCtx);

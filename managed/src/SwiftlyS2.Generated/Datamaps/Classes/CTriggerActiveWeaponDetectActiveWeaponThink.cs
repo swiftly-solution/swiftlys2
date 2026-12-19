@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerActiveWeaponDetectActiveWeaponThink()
     {
-        CTriggerActiveWeaponDetectActiveWeaponThinkHookGuid = CTriggerActiveWeaponDetectActiveWeaponThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerActiveWeaponDetectActiveWeaponThinkPipeline(a1, () => next()(a1)));
+        CTriggerActiveWeaponDetectActiveWeaponThinkHookGuid = CTriggerActiveWeaponDetectActiveWeaponThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerActiveWeaponDetectActiveWeaponThinkPipeline(a1, next));
         return CTriggerActiveWeaponDetectActiveWeaponThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerActiveWeaponDetectActiveWeaponThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerActiveWeaponDetectActiveWeaponThinkPipeline(nint a1, Func<CTriggerActiveWeaponDetectActiveWeaponThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerActiveWeaponDetectActiveWeaponThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerActiveWeaponDetectActiveWeaponThinkPost(ref postCtx);

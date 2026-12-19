@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncPlatPlatUse()
     {
-        CFuncPlatPlatUseHookGuid = CFuncPlatPlatUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatPlatUsePipeline(a1, () => next()(a1)));
+        CFuncPlatPlatUseHookGuid = CFuncPlatPlatUseGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatPlatUsePipeline(a1, next));
         return CFuncPlatPlatUseHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncPlatPlatUsePipeline(nint a1, Action callOriginal)
+    private static void CFuncPlatPlatUsePipeline(nint a1, Func<CFuncPlatPlatUseDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncPlatPlatUsePostContext { SchemaObject = schemaObject };
             InvokeCFuncPlatPlatUsePost(ref postCtx);

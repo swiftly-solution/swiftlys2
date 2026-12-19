@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerLerpObjectUnsetWaitForEntity()
     {
-        CTriggerLerpObjectUnsetWaitForEntityHookGuid = CTriggerLerpObjectUnsetWaitForEntityGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectUnsetWaitForEntityPipeline(a1, () => next()(a1)));
+        CTriggerLerpObjectUnsetWaitForEntityHookGuid = CTriggerLerpObjectUnsetWaitForEntityGetUnmanagedFunction().AddHook(next => (a1) => CTriggerLerpObjectUnsetWaitForEntityPipeline(a1, next));
         return CTriggerLerpObjectUnsetWaitForEntityHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerLerpObjectUnsetWaitForEntityPipeline(nint a1, Action callOriginal)
+    private static void CTriggerLerpObjectUnsetWaitForEntityPipeline(nint a1, Func<CTriggerLerpObjectUnsetWaitForEntityDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerLerpObjectUnsetWaitForEntityPostContext { SchemaObject = schemaObject };
             InvokeCTriggerLerpObjectUnsetWaitForEntityPost(ref postCtx);

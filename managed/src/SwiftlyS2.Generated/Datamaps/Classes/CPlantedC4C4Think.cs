@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPlantedC4C4Think()
     {
-        CPlantedC4C4ThinkHookGuid = CPlantedC4C4ThinkGetUnmanagedFunction().AddHook(next => (a1) => CPlantedC4C4ThinkPipeline(a1, () => next()(a1)));
+        CPlantedC4C4ThinkHookGuid = CPlantedC4C4ThinkGetUnmanagedFunction().AddHook(next => (a1) => CPlantedC4C4ThinkPipeline(a1, next));
         return CPlantedC4C4ThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPlantedC4C4ThinkPipeline(nint a1, Action callOriginal)
+    private static void CPlantedC4C4ThinkPipeline(nint a1, Func<CPlantedC4C4ThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPlantedC4C4ThinkPostContext { SchemaObject = schemaObject };
             InvokeCPlantedC4C4ThinkPost(ref postCtx);

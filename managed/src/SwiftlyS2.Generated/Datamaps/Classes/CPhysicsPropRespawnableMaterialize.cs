@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicsPropRespawnableMaterialize()
     {
-        CPhysicsPropRespawnableMaterializeHookGuid = CPhysicsPropRespawnableMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropRespawnableMaterializePipeline(a1, () => next()(a1)));
+        CPhysicsPropRespawnableMaterializeHookGuid = CPhysicsPropRespawnableMaterializeGetUnmanagedFunction().AddHook(next => (a1) => CPhysicsPropRespawnableMaterializePipeline(a1, next));
         return CPhysicsPropRespawnableMaterializeHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicsPropRespawnableMaterializePipeline(nint a1, Action callOriginal)
+    private static void CPhysicsPropRespawnableMaterializePipeline(nint a1, Func<CPhysicsPropRespawnableMaterializeDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicsPropRespawnableMaterializePostContext { SchemaObject = schemaObject };
             InvokeCPhysicsPropRespawnableMaterializePost(ref postCtx);

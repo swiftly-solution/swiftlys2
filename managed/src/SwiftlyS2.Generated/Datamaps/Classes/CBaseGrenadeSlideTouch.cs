@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseGrenadeSlideTouch()
     {
-        CBaseGrenadeSlideTouchHookGuid = CBaseGrenadeSlideTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeSlideTouchPipeline(a1, () => next()(a1)));
+        CBaseGrenadeSlideTouchHookGuid = CBaseGrenadeSlideTouchGetUnmanagedFunction().AddHook(next => (a1) => CBaseGrenadeSlideTouchPipeline(a1, next));
         return CBaseGrenadeSlideTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseGrenadeSlideTouchPipeline(nint a1, Action callOriginal)
+    private static void CBaseGrenadeSlideTouchPipeline(nint a1, Func<CBaseGrenadeSlideTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseGrenadeSlideTouchPostContext { SchemaObject = schemaObject };
             InvokeCBaseGrenadeSlideTouchPost(ref postCtx);

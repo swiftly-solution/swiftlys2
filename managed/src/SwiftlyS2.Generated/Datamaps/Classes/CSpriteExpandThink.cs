@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSpriteExpandThink()
     {
-        CSpriteExpandThinkHookGuid = CSpriteExpandThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteExpandThinkPipeline(a1, () => next()(a1)));
+        CSpriteExpandThinkHookGuid = CSpriteExpandThinkGetUnmanagedFunction().AddHook(next => (a1) => CSpriteExpandThinkPipeline(a1, next));
         return CSpriteExpandThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSpriteExpandThinkPipeline(nint a1, Action callOriginal)
+    private static void CSpriteExpandThinkPipeline(nint a1, Func<CSpriteExpandThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSpriteExpandThinkPostContext { SchemaObject = schemaObject };
             InvokeCSpriteExpandThinkPost(ref postCtx);

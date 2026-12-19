@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysForceInitialThink()
     {
-        CPhysForceInitialThinkHookGuid = CPhysForceInitialThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceInitialThinkPipeline(a1, () => next()(a1)));
+        CPhysForceInitialThinkHookGuid = CPhysForceInitialThinkGetUnmanagedFunction().AddHook(next => (a1) => CPhysForceInitialThinkPipeline(a1, next));
         return CPhysForceInitialThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysForceInitialThinkPipeline(nint a1, Action callOriginal)
+    private static void CPhysForceInitialThinkPipeline(nint a1, Func<CPhysForceInitialThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysForceInitialThinkPostContext { SchemaObject = schemaObject };
             InvokeCPhysForceInitialThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFishPoolUpdate()
     {
-        CFishPoolUpdateHookGuid = CFishPoolUpdateGetUnmanagedFunction().AddHook(next => (a1) => CFishPoolUpdatePipeline(a1, () => next()(a1)));
+        CFishPoolUpdateHookGuid = CFishPoolUpdateGetUnmanagedFunction().AddHook(next => (a1) => CFishPoolUpdatePipeline(a1, next));
         return CFishPoolUpdateHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFishPoolUpdatePipeline(nint a1, Action callOriginal)
+    private static void CFishPoolUpdatePipeline(nint a1, Func<CFishPoolUpdateDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFishPoolUpdatePostContext { SchemaObject = schemaObject };
             InvokeCFishPoolUpdatePost(ref postCtx);

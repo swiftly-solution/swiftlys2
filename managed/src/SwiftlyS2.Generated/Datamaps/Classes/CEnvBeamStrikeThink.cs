@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvBeamStrikeThink()
     {
-        CEnvBeamStrikeThinkHookGuid = CEnvBeamStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvBeamStrikeThinkPipeline(a1, () => next()(a1)));
+        CEnvBeamStrikeThinkHookGuid = CEnvBeamStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvBeamStrikeThinkPipeline(a1, next));
         return CEnvBeamStrikeThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvBeamStrikeThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvBeamStrikeThinkPipeline(nint a1, Func<CEnvBeamStrikeThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvBeamStrikeThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvBeamStrikeThinkPost(ref postCtx);

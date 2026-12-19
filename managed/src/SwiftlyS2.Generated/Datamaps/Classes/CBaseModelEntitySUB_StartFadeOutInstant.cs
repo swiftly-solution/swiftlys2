@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseModelEntitySUB_StartFadeOutInstant()
     {
-        CBaseModelEntitySUB_StartFadeOutInstantHookGuid = CBaseModelEntitySUB_StartFadeOutInstantGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_StartFadeOutInstantPipeline(a1, () => next()(a1)));
+        CBaseModelEntitySUB_StartFadeOutInstantHookGuid = CBaseModelEntitySUB_StartFadeOutInstantGetUnmanagedFunction().AddHook(next => (a1) => CBaseModelEntitySUB_StartFadeOutInstantPipeline(a1, next));
         return CBaseModelEntitySUB_StartFadeOutInstantHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseModelEntitySUB_StartFadeOutInstantPipeline(nint a1, Action callOriginal)
+    private static void CBaseModelEntitySUB_StartFadeOutInstantPipeline(nint a1, Func<CBaseModelEntitySUB_StartFadeOutInstantDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseModelEntitySUB_StartFadeOutInstantPostContext { SchemaObject = schemaObject };
             InvokeCBaseModelEntitySUB_StartFadeOutInstantPost(ref postCtx);

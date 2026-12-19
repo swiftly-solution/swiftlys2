@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBombTargetBombTargetTouch()
     {
-        CBombTargetBombTargetTouchHookGuid = CBombTargetBombTargetTouchGetUnmanagedFunction().AddHook(next => (a1) => CBombTargetBombTargetTouchPipeline(a1, () => next()(a1)));
+        CBombTargetBombTargetTouchHookGuid = CBombTargetBombTargetTouchGetUnmanagedFunction().AddHook(next => (a1) => CBombTargetBombTargetTouchPipeline(a1, next));
         return CBombTargetBombTargetTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBombTargetBombTargetTouchPipeline(nint a1, Action callOriginal)
+    private static void CBombTargetBombTargetTouchPipeline(nint a1, Func<CBombTargetBombTargetTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBombTargetBombTargetTouchPostContext { SchemaObject = schemaObject };
             InvokeCBombTargetBombTargetTouchPost(ref postCtx);

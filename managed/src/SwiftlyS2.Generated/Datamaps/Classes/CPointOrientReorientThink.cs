@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointOrientReorientThink()
     {
-        CPointOrientReorientThinkHookGuid = CPointOrientReorientThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointOrientReorientThinkPipeline(a1, () => next()(a1)));
+        CPointOrientReorientThinkHookGuid = CPointOrientReorientThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointOrientReorientThinkPipeline(a1, next));
         return CPointOrientReorientThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointOrientReorientThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointOrientReorientThinkPipeline(nint a1, Func<CPointOrientReorientThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointOrientReorientThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointOrientReorientThinkPost(ref postCtx);

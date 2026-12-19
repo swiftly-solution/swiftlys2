@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPathMoverEntitySpawnerDebugThink()
     {
-        CPathMoverEntitySpawnerDebugThinkHookGuid = CPathMoverEntitySpawnerDebugThinkGetUnmanagedFunction().AddHook(next => (a1) => CPathMoverEntitySpawnerDebugThinkPipeline(a1, () => next()(a1)));
+        CPathMoverEntitySpawnerDebugThinkHookGuid = CPathMoverEntitySpawnerDebugThinkGetUnmanagedFunction().AddHook(next => (a1) => CPathMoverEntitySpawnerDebugThinkPipeline(a1, next));
         return CPathMoverEntitySpawnerDebugThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPathMoverEntitySpawnerDebugThinkPipeline(nint a1, Action callOriginal)
+    private static void CPathMoverEntitySpawnerDebugThinkPipeline(nint a1, Func<CPathMoverEntitySpawnerDebugThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPathMoverEntitySpawnerDebugThinkPostContext { SchemaObject = schemaObject };
             InvokeCPathMoverEntitySpawnerDebugThinkPost(ref postCtx);

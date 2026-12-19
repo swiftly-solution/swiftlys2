@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCFuncPlatCallHitTop()
     {
-        CFuncPlatCallHitTopHookGuid = CFuncPlatCallHitTopGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatCallHitTopPipeline(a1, () => next()(a1)));
+        CFuncPlatCallHitTopHookGuid = CFuncPlatCallHitTopGetUnmanagedFunction().AddHook(next => (a1) => CFuncPlatCallHitTopPipeline(a1, next));
         return CFuncPlatCallHitTopHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CFuncPlatCallHitTopPipeline(nint a1, Action callOriginal)
+    private static void CFuncPlatCallHitTopPipeline(nint a1, Func<CFuncPlatCallHitTopDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CFuncPlatCallHitTopPostContext { SchemaObject = schemaObject };
             InvokeCFuncPlatCallHitTopPost(ref postCtx);

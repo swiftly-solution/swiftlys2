@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCSplineConstraintTransitionThink()
     {
-        CSplineConstraintTransitionThinkHookGuid = CSplineConstraintTransitionThinkGetUnmanagedFunction().AddHook(next => (a1) => CSplineConstraintTransitionThinkPipeline(a1, () => next()(a1)));
+        CSplineConstraintTransitionThinkHookGuid = CSplineConstraintTransitionThinkGetUnmanagedFunction().AddHook(next => (a1) => CSplineConstraintTransitionThinkPipeline(a1, next));
         return CSplineConstraintTransitionThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CSplineConstraintTransitionThinkPipeline(nint a1, Action callOriginal)
+    private static void CSplineConstraintTransitionThinkPipeline(nint a1, Func<CSplineConstraintTransitionThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CSplineConstraintTransitionThinkPostContext { SchemaObject = schemaObject };
             InvokeCSplineConstraintTransitionThinkPost(ref postCtx);

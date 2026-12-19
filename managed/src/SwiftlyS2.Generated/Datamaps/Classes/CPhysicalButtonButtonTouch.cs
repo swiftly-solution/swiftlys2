@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPhysicalButtonButtonTouch()
     {
-        CPhysicalButtonButtonTouchHookGuid = CPhysicalButtonButtonTouchGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonTouchPipeline(a1, () => next()(a1)));
+        CPhysicalButtonButtonTouchHookGuid = CPhysicalButtonButtonTouchGetUnmanagedFunction().AddHook(next => (a1) => CPhysicalButtonButtonTouchPipeline(a1, next));
         return CPhysicalButtonButtonTouchHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPhysicalButtonButtonTouchPipeline(nint a1, Action callOriginal)
+    private static void CPhysicalButtonButtonTouchPipeline(nint a1, Func<CPhysicalButtonButtonTouchDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPhysicalButtonButtonTouchPostContext { SchemaObject = schemaObject };
             InvokeCPhysicalButtonButtonTouchPost(ref postCtx);

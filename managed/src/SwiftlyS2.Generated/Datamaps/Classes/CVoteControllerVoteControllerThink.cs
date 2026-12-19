@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCVoteControllerVoteControllerThink()
     {
-        CVoteControllerVoteControllerThinkHookGuid = CVoteControllerVoteControllerThinkGetUnmanagedFunction().AddHook(next => (a1) => CVoteControllerVoteControllerThinkPipeline(a1, () => next()(a1)));
+        CVoteControllerVoteControllerThinkHookGuid = CVoteControllerVoteControllerThinkGetUnmanagedFunction().AddHook(next => (a1) => CVoteControllerVoteControllerThinkPipeline(a1, next));
         return CVoteControllerVoteControllerThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CVoteControllerVoteControllerThinkPipeline(nint a1, Action callOriginal)
+    private static void CVoteControllerVoteControllerThinkPipeline(nint a1, Func<CVoteControllerVoteControllerThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CVoteControllerVoteControllerThinkPostContext { SchemaObject = schemaObject };
             InvokeCVoteControllerVoteControllerThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCGunTargetWait()
     {
-        CGunTargetWaitHookGuid = CGunTargetWaitGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetWaitPipeline(a1, () => next()(a1)));
+        CGunTargetWaitHookGuid = CGunTargetWaitGetUnmanagedFunction().AddHook(next => (a1) => CGunTargetWaitPipeline(a1, next));
         return CGunTargetWaitHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CGunTargetWaitPipeline(nint a1, Action callOriginal)
+    private static void CGunTargetWaitPipeline(nint a1, Func<CGunTargetWaitDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CGunTargetWaitPostContext { SchemaObject = schemaObject };
             InvokeCGunTargetWaitPost(ref postCtx);

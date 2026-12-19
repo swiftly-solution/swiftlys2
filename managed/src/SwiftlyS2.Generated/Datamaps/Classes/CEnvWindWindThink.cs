@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvWindWindThink()
     {
-        CEnvWindWindThinkHookGuid = CEnvWindWindThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvWindWindThinkPipeline(a1, () => next()(a1)));
+        CEnvWindWindThinkHookGuid = CEnvWindWindThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvWindWindThinkPipeline(a1, next));
         return CEnvWindWindThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvWindWindThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvWindWindThinkPipeline(nint a1, Func<CEnvWindWindThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvWindWindThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvWindWindThinkPost(ref postCtx);

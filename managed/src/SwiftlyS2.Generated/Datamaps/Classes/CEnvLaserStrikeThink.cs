@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCEnvLaserStrikeThink()
     {
-        CEnvLaserStrikeThinkHookGuid = CEnvLaserStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvLaserStrikeThinkPipeline(a1, () => next()(a1)));
+        CEnvLaserStrikeThinkHookGuid = CEnvLaserStrikeThinkGetUnmanagedFunction().AddHook(next => (a1) => CEnvLaserStrikeThinkPipeline(a1, next));
         return CEnvLaserStrikeThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CEnvLaserStrikeThinkPipeline(nint a1, Action callOriginal)
+    private static void CEnvLaserStrikeThinkPipeline(nint a1, Func<CEnvLaserStrikeThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CEnvLaserStrikeThinkPostContext { SchemaObject = schemaObject };
             InvokeCEnvLaserStrikeThinkPost(ref postCtx);

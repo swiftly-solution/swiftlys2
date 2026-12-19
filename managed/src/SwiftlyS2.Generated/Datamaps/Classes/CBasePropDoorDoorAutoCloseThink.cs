@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBasePropDoorDoorAutoCloseThink()
     {
-        CBasePropDoorDoorAutoCloseThinkHookGuid = CBasePropDoorDoorAutoCloseThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorAutoCloseThinkPipeline(a1, () => next()(a1)));
+        CBasePropDoorDoorAutoCloseThinkHookGuid = CBasePropDoorDoorAutoCloseThinkGetUnmanagedFunction().AddHook(next => (a1) => CBasePropDoorDoorAutoCloseThinkPipeline(a1, next));
         return CBasePropDoorDoorAutoCloseThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBasePropDoorDoorAutoCloseThinkPipeline(nint a1, Action callOriginal)
+    private static void CBasePropDoorDoorAutoCloseThinkPipeline(nint a1, Func<CBasePropDoorDoorAutoCloseThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBasePropDoorDoorAutoCloseThinkPostContext { SchemaObject = schemaObject };
             InvokeCBasePropDoorDoorAutoCloseThinkPost(ref postCtx);

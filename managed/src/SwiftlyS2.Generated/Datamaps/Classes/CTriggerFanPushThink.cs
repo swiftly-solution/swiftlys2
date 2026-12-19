@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCTriggerFanPushThink()
     {
-        CTriggerFanPushThinkHookGuid = CTriggerFanPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerFanPushThinkPipeline(a1, () => next()(a1)));
+        CTriggerFanPushThinkHookGuid = CTriggerFanPushThinkGetUnmanagedFunction().AddHook(next => (a1) => CTriggerFanPushThinkPipeline(a1, next));
         return CTriggerFanPushThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CTriggerFanPushThinkPipeline(nint a1, Action callOriginal)
+    private static void CTriggerFanPushThinkPipeline(nint a1, Func<CTriggerFanPushThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CTriggerFanPushThinkPostContext { SchemaObject = schemaObject };
             InvokeCTriggerFanPushThinkPost(ref postCtx);

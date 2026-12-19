@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCItemDefuserActivateThink()
     {
-        CItemDefuserActivateThinkHookGuid = CItemDefuserActivateThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserActivateThinkPipeline(a1, () => next()(a1)));
+        CItemDefuserActivateThinkHookGuid = CItemDefuserActivateThinkGetUnmanagedFunction().AddHook(next => (a1) => CItemDefuserActivateThinkPipeline(a1, next));
         return CItemDefuserActivateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CItemDefuserActivateThinkPipeline(nint a1, Action callOriginal)
+    private static void CItemDefuserActivateThinkPipeline(nint a1, Func<CItemDefuserActivateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CItemDefuserActivateThinkPostContext { SchemaObject = schemaObject };
             InvokeCItemDefuserActivateThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCBaseEntityClearNavIgnoreContentsThink()
     {
-        CBaseEntityClearNavIgnoreContentsThinkHookGuid = CBaseEntityClearNavIgnoreContentsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityClearNavIgnoreContentsThinkPipeline(a1, () => next()(a1)));
+        CBaseEntityClearNavIgnoreContentsThinkHookGuid = CBaseEntityClearNavIgnoreContentsThinkGetUnmanagedFunction().AddHook(next => (a1) => CBaseEntityClearNavIgnoreContentsThinkPipeline(a1, next));
         return CBaseEntityClearNavIgnoreContentsThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CBaseEntityClearNavIgnoreContentsThinkPipeline(nint a1, Action callOriginal)
+    private static void CBaseEntityClearNavIgnoreContentsThinkPipeline(nint a1, Func<CBaseEntityClearNavIgnoreContentsThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CBaseEntityClearNavIgnoreContentsThinkPostContext { SchemaObject = schemaObject };
             InvokeCBaseEntityClearNavIgnoreContentsThinkPost(ref postCtx);

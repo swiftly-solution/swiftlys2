@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCLogicNPCCounterSetNPCCounterThink()
     {
-        CLogicNPCCounterSetNPCCounterThinkHookGuid = CLogicNPCCounterSetNPCCounterThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicNPCCounterSetNPCCounterThinkPipeline(a1, () => next()(a1)));
+        CLogicNPCCounterSetNPCCounterThinkHookGuid = CLogicNPCCounterSetNPCCounterThinkGetUnmanagedFunction().AddHook(next => (a1) => CLogicNPCCounterSetNPCCounterThinkPipeline(a1, next));
         return CLogicNPCCounterSetNPCCounterThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CLogicNPCCounterSetNPCCounterThinkPipeline(nint a1, Action callOriginal)
+    private static void CLogicNPCCounterSetNPCCounterThinkPipeline(nint a1, Func<CLogicNPCCounterSetNPCCounterThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CLogicNPCCounterSetNPCCounterThinkPostContext { SchemaObject = schemaObject };
             InvokeCLogicNPCCounterSetNPCCounterThinkPost(ref postCtx);

@@ -36,7 +36,7 @@ internal static partial class DatamapHooksPublisher
 
     internal static Guid HookCPointValueRemapperUpdateThink()
     {
-        CPointValueRemapperUpdateThinkHookGuid = CPointValueRemapperUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointValueRemapperUpdateThinkPipeline(a1, () => next()(a1)));
+        CPointValueRemapperUpdateThinkHookGuid = CPointValueRemapperUpdateThinkGetUnmanagedFunction().AddHook(next => (a1) => CPointValueRemapperUpdateThinkPipeline(a1, next));
         return CPointValueRemapperUpdateThinkHookGuid;
     }
 
@@ -46,7 +46,7 @@ internal static partial class DatamapHooksPublisher
         return Guid.Empty;
     }
 
-    private static void CPointValueRemapperUpdateThinkPipeline(nint a1, Action callOriginal)
+    private static void CPointValueRemapperUpdateThinkPipeline(nint a1, Func<CPointValueRemapperUpdateThinkDelegate> next)
     {
         try
         {
@@ -59,7 +59,7 @@ internal static partial class DatamapHooksPublisher
                 return;
             }
 
-            callOriginal();
+            next()(a1);
 
             var postCtx = new CPointValueRemapperUpdateThinkPostContext { SchemaObject = schemaObject };
             InvokeCPointValueRemapperUpdateThinkPost(ref postCtx);
