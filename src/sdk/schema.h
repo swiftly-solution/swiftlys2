@@ -54,11 +54,6 @@ public:
     int32_t GetOffset(const char* sClassName, const char* sMemberName);
     int32_t GetOffset(uint64_t uHash);
 
-    void* GetPropPtr(void* pEntity, const char* sClassName, const char* sMemberName);
-    void* GetPropPtr(void* pEntity, uint64_t uHash);
-
-    void* GetVData(void* pEntity);
-
     void* GetDatamapFunction(const char* className, const char* functionName);
 
     void Load();

@@ -29,7 +29,7 @@ internal class GameDataService : IGameDataService
     private ConcurrentDictionary<string, int> _Offsets = [];
     private ConcurrentDictionary<string, Patch> _Patches = [];
     private static readonly ConcurrentDictionary<string, AppliedPatch> _AppliedPatches = [];
-    private static readonly object _AppliedPatchesLock = new();
+    private static readonly Lock _AppliedPatchesLock = new();
 
     public GameDataService( CoreContext context, MemoryService memoryService, ILogger<GameDataService> logger )
     {

@@ -1,3 +1,4 @@
+using SwiftlyS2.Core.Extensions;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Scheduler;
 using SwiftlyS2.Shared.Natives;
@@ -13,8 +14,7 @@ internal partial class CBaseEntityImpl : CBaseEntity
     public CEntitySubclassVDataBase VData {
         get {
             if (!IsValidEntity) throw new InvalidOperationException("Entity is invalid.");
-            var vDataPtr = NativeSchema.GetVData(_Handle);
-            _vData.DangerousSetHandle(vDataPtr);
+            _vData.DangerousSetHandle(_Handle.Read<nint>(_SubclassIDOffset.Value + 4));
             return _vData;
         }
     }

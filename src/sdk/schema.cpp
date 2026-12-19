@@ -30,8 +30,6 @@
 
 #include <public/entity2/entityclass.h>
 
-static constexpr uint64_t CBaseEntity_m_nSubclassID = SchemaFieldHash("CBaseEntity", "m_nSubclassID");
-
 void CSDKSchema::InsertField(uint64_t uHash, const SchemaField& field)
 {
     if (m_fields.try_emplace(uHash, field).second && field.m_nStateChangedOffset != -1)
@@ -159,33 +157,6 @@ int32_t CSDKSchema::GetOffset(uint64_t uHash)
 
     const SchemaField* field = FindFieldPtr(uHash);
     return field ? static_cast<int32_t>(field->m_uOffset) : -1;
-}
-
-void* CSDKSchema::GetPropPtr(void* pEntity, const char* sClassName, const char* sMemberName)
-{
-    PROFILE_FUNCTION();
-
-    return GetPropPtr(pEntity, SchemaFieldHash(sClassName, sMemberName));
-}
-
-void* CSDKSchema::GetPropPtr(void* pEntity, uint64_t uHash)
-{
-    PROFILE_FUNCTION();
-
-    if (pEntity == nullptr) return nullptr;
-
-    const SchemaField* field = FindFieldPtr(uHash);
-    if (!field) return nullptr;
-
-    return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pEntity) + field->m_uOffset);
-}
-
-void* CSDKSchema::GetVData(void* pEntity)
-{
-    PROFILE_FUNCTION();
-
-    void* subclassPtr = GetPropPtr(pEntity, CBaseEntity_m_nSubclassID);
-    return *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(subclassPtr) + 4);
 }
 
 void* CSDKSchema::GetDatamapFunction(const char* className, const char* functionName)
