@@ -1,6 +1,7 @@
 using System.Runtime;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Loader;
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Core.Commands;
@@ -21,6 +22,8 @@ internal class CoreCommandService
     private readonly ISwiftlyCore core;
     private readonly PluginManager pluginManager;
     private bool profiling;
+    private readonly PluginAllocationMonitor allocations = new();
+    private int heapSnapshotRunning;
 
     public CoreCommandService( ILogger<CoreCommandService> logger, ISwiftlyCore core, PluginManager pluginManager )
     {
@@ -32,8 +35,62 @@ internal class CoreCommandService
             NativeTracer.StartProfiling();
             profiling = true;
         }
+        allocations.Start();
+        SyncAllocations(null);
+        pluginManager.PluginLoaded += _ => SyncAllocations(null);
+        pluginManager.PluginUnloading += unloading => SyncAllocations(unloading);
         _ = core.Command.RegisterCommand("sw", OnCommand, true, helpText: "SwiftlyS2 Core Command");
         _ = core.Command.RegisterCommand("buildinfo", ( ctx ) => ctx.Reply($"SwiftlyS2 v{NativeEngineHelpers.GetNativeVersion()}"), true, helpText: "SwiftlyS2 Build Information");
+    }
+
+    private void SyncAllocations( PluginContext? excluding ) => _ = allocations.Sync(GetPluginContexts(excluding));
+
+    private List<(string Id, AssemblyLoadContext Context)> GetPluginContexts( PluginContext? excluding ) =>
+        [.. pluginManager.GetPlugins()
+            .Where(p => p != excluding && p.Status == PluginStatus.Loaded && p.Metadata != null && p.Plugin != null)
+            .Select(p => (p.Metadata!.Id, Context: AssemblyLoadContext.GetLoadContext(p.Plugin!.GetType().Assembly)))
+            .Where(p => p.Context != null)
+            .Select(p => (p.Id, p.Context!))];
+
+    private void ShowHeapSnapshot()
+    {
+        if (Interlocked.Exchange(ref heapSnapshotRunning, 1) == 1)
+        {
+            logger.LogWarning("A heap snapshot is already running.");
+            return;
+        }
+
+        var plugins = GetPluginContexts(null);
+        logger.LogWarning("Taking a heap snapshot. The server will pause while the heap is walked.");
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var result = PluginMemoryProfiler.Measure(plugins, TimeSpan.FromSeconds(30));
+                static string Size( long bytes ) => bytes >= 1024 * 1024 ? $"{bytes / 1024.0f / 1024.0f:0.00} MB" : $"{bytes / 1024.0f:0.0} KB";
+                var lines = new List<string> { $"Live Heap (snapshot took {result.Duration.TotalMilliseconds:0} ms):" };
+                foreach (var row in result.Rows)
+                {
+                    lines.Add($"  {row.Owner} - {Size(row.Bytes)} ({row.Objects} objects)");
+                    if (row.TopTypes.Count > 0)
+                    {
+                        lines.Add("       Top types:");
+                        lines.AddRange(row.TopTypes.Select(t => $"         - {t.Type} ({Size(t.Bytes)}, {t.Objects} objects)"));
+                    }
+                }
+                lines.Add($"  Total - {Size(result.TotalBytes)} ({result.TotalObjects} objects)");
+                lines.Add("  Live objects by defining assembly. Framework types such as string, byte[] and List<T> count as shared, even when a plugin holds them.");
+                logger.LogInformation("{Output}", string.Join("\n", lines));
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "Failed to take the heap snapshot");
+            }
+            finally
+            {
+                Volatile.Write(ref heapSnapshotRunning, 0);
+            }
+        });
     }
 
     private void OnCommand( ICommandContext context )
@@ -81,7 +138,7 @@ internal class CoreCommandService
             logger.LogInformation("{Output}", output);
         }
 
-        void ShowMemoryInfo()
+        void ShowMemoryInfo( bool detailed )
         {
             var output = string.Join("\n", [
                 $"Garbage Collection Information:",
@@ -92,8 +149,47 @@ internal class CoreCommandService
                 $"  - Latency Mode: {GCSettings.LatencyMode}"
             ]);
             logger.LogInformation("{Output}", output);
+            ShowAllocationInfo();
+            if (detailed) ShowHeapSnapshot();
         }
 
+        void ShowAllocationInfo()
+        {
+            var snapshot = allocations.GetSnapshot();
+            if (!snapshot.Running)
+            {
+                logger.LogWarning("Allocation tracking is not running{Reason}.", snapshot.Error is { } e ? $": {e}" : string.Empty);
+                return;
+            }
+
+            static string Size( double bytes ) => bytes >= 1024 * 1024 ? $"{bytes / 1024 / 1024:0.00} MB" : $"{bytes / 1024:0.0} KB";
+            var loaded = pluginManager.GetPlugins().Where(p => p.Metadata != null).ToDictionary(p => p.Metadata!.Id, StringComparer.OrdinalIgnoreCase);
+            var lines = new List<string> {
+                $"Allocations (last {snapshot.Window.TotalSeconds:0} s, process total {Size(snapshot.ProcessBytesPerSecond)}/s):"
+            };
+            var number = 0;
+            foreach (var owner in snapshot.Owners.OrderByDescending(o => o.IsPlugin).ThenByDescending(o => o.BytesPerSecond))
+            {
+                var rate = $"{Size(owner.BytesPerSecond)}/s, {Size(owner.TotalBytes)} since start ({owner.Samples} samples)";
+                if (owner.IsPlugin && loaded.TryGetValue(owner.Id, out var plugin))
+                {
+                    var metadata = plugin.Metadata!;
+                    lines.Add($"  {++number:D2} [{plugin.Status}] \"{metadata.Id}\" ({metadata.Version}) by {metadata.Author ?? "Anonymous"}: {rate}");
+                    lines.Add($"       Load time: {plugin.LoadTime.TotalMilliseconds:F1} ms, Assemblies: {owner.Assemblies.Count} ({string.Join(", ", owner.Assemblies)}), Types: {owner.LoadedTypes}");
+                }
+                else
+                {
+                    lines.Add($"  -- {owner.Id}: {rate}");
+                }
+                if (owner.TopTypes.Count > 0)
+                {
+                    lines.Add("       Top types:");
+                    lines.AddRange(owner.TopTypes.Select(t => $"         - {t.Type} ({Size(t.Bytes)})"));
+                }
+            }
+            lines.Add("  Allocation rate by defining assembly, sampled once per ~100 KB. It is not retained memory: framework types such as string, byte[] and List<T> count as shared.");
+            logger.LogInformation("{Output}", string.Join("\n", lines));
+        }
         void ShowCredits()
         {
             var output = string.Join("\n", [
@@ -147,7 +243,7 @@ internal class CoreCommandService
                     ShowVersionInfo();
                     break;
                 case "memory" when RequireConsoleAccess():
-                    ShowMemoryInfo();
+                    ShowMemoryInfo(args.Skip(1).Contains("--detailed", StringComparer.OrdinalIgnoreCase));
                     break;
                 case "plugins" when RequireConsoleAccess():
                     PluginCommand(context);
@@ -193,7 +289,7 @@ internal class CoreCommandService
                 ("confilter", "Console Filter Menu"),
                 ("plugins", "Plugin Management Menu"),
                 ("ext", "Extension Management Menu"),
-                ("memory", "Show managed memory usage overview and a per-plugin heap breakdown"),
+                ("memory [--detailed]", "Show GC info and per-plugin allocation rates. --detailed adds a live heap breakdown (pauses the server)"),
                 ("profiler", "Profiler Menu"),
                 ("translations", "Translations Menu")
             ]);
