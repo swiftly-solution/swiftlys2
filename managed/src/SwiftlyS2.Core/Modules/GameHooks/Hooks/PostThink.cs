@@ -1,4 +1,3 @@
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Players;
 using SwiftlyS2.Core.SchemaDefinitions;
 using SwiftlyS2.Shared.GameHooks;
@@ -27,14 +26,6 @@ internal static partial class GameHooksPublisher
                 if (player == null) return next()(pawn);
 
                 var preCtx = new PostThinkPawnPreContext { Params = new PostThinkPawnParams { Player = player } };
-
-                if (EventPublisher.ListensToPostThink)
-                {
-                    using var ev = new OnPlayerPawnPostThinkHookEvent {
-                        PlayerPawn = preCtx.Params.Player.PlayerPawn!
-                    };
-                    EventPublisher.InvokeOnPlayerPawnPostThinkHook(ev);
-                }
 
                 InvokePostThinkPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal) return 0;

@@ -1,4 +1,3 @@
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Schemas;
 using SwiftlyS2.Shared.GameHooks;
@@ -54,19 +53,6 @@ internal static partial class GameHooksPublisher
                 var result = next()(pItemServices, pEconItemView, acquireMethod, unk1);
 
                 var postCtx = new CanAcquireItemPostContext { Params = preCtx.Params, Return = (AcquireResult)result };
-
-                if (EventPublisher.ListensToCanAcquire)
-                {
-                    var ev = new OnItemServicesCanAcquireHookEvent {
-                        ItemServices = postCtx.Params.Player.PlayerPawn!.ItemServices!,
-                        EconItemView = postCtx.Params.EconItemView,
-                        WeaponVData = postCtx.Params.WeaponVData,
-                        AcquireMethod = postCtx.Params.AcquireMethod,
-                        OriginalResult = postCtx.Return
-                    };
-                    EventPublisher.InvokeOnCanAcquireHook(ev);
-                    postCtx.Return = ev.OriginalResult;
-                }
 
                 InvokeCanAcquirePost(ref postCtx);
 

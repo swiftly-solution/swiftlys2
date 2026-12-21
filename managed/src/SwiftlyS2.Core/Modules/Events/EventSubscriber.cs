@@ -149,13 +149,6 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
         remove => Remove(CoreEvent.MapUnload, ref _OnMapUnload, value);
     }
 
-    private EventDelegates.OnClientProcessUsercmds? _OnClientProcessUsercmds;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Controller.ProcessUsercmds instead.")]
-    public event EventDelegates.OnClientProcessUsercmds? OnClientProcessUsercmds {
-        add => Add(CoreEvent.ClientProcessUsercmds, ref _OnClientProcessUsercmds, value);
-        remove => Remove(CoreEvent.ClientProcessUsercmds, ref _OnClientProcessUsercmds, value);
-    }
-
     private EventDelegates.OnConVarValueChanged? _OnConVarValueChanged;
     public event EventDelegates.OnConVarValueChanged? OnConVarValueChanged {
         add => Add(CoreEvent.ConVarValueChanged, ref _OnConVarValueChanged, value);
@@ -174,59 +167,10 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
         remove => Remove(CoreEvent.ConVarCreated, ref _OnConVarCreated, value);
     }
 
-    private EventDelegates.OnEntityTakeDamage? _OnEntityTakeDamage;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.TakeDamage instead.")]
-    public event EventDelegates.OnEntityTakeDamage? OnEntityTakeDamage {
-        add => Add(CoreEvent.EntityTakeDamage, ref _OnEntityTakeDamage, value);
-        remove => Remove(CoreEvent.EntityTakeDamage, ref _OnEntityTakeDamage, value);
-    }
-
     private EventDelegates.OnPrecacheResource? _OnPrecacheResource;
     public event EventDelegates.OnPrecacheResource? OnPrecacheResource {
         add => Add(CoreEvent.PrecacheResource, ref _OnPrecacheResource, value);
         remove => Remove(CoreEvent.PrecacheResource, ref _OnPrecacheResource, value);
-    }
-
-    private EventDelegates.OnEntityStartTouch? _OnEntityStartTouch;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.StartTouch instead.")]
-    public event EventDelegates.OnEntityStartTouch? OnEntityStartTouch {
-        add => Add(CoreEvent.EntityStartTouch, ref _OnEntityStartTouch, value);
-        remove => Remove(CoreEvent.EntityStartTouch, ref _OnEntityStartTouch, value);
-    }
-
-    private EventDelegates.OnEntityTouch? _OnEntityTouch;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.Touch instead.")]
-    public event EventDelegates.OnEntityTouch? OnEntityTouch {
-        add => Add(CoreEvent.EntityTouch, ref _OnEntityTouch, value);
-        remove => Remove(CoreEvent.EntityTouch, ref _OnEntityTouch, value);
-    }
-
-    private EventDelegates.OnEntityEndTouch? _OnEntityEndTouch;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.EndTouch instead.")]
-    public event EventDelegates.OnEntityEndTouch? OnEntityEndTouch {
-        add => Add(CoreEvent.EntityEndTouch, ref _OnEntityEndTouch, value);
-        remove => Remove(CoreEvent.EntityEndTouch, ref _OnEntityEndTouch, value);
-    }
-
-    private EventDelegates.OnItemServicesCanAcquireHook? _OnItemServicesCanAcquireHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Items.CanAcquire instead.")]
-    public event EventDelegates.OnItemServicesCanAcquireHook? OnItemServicesCanAcquireHook {
-        add => Add(CoreEvent.CanAcquire, ref _OnItemServicesCanAcquireHook, value);
-        remove => Remove(CoreEvent.CanAcquire, ref _OnItemServicesCanAcquireHook, value);
-    }
-
-    private EventDelegates.OnWeaponServicesCanUseHook? _OnWeaponServicesCanUseHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Weapons.CanUse instead.")]
-    public event EventDelegates.OnWeaponServicesCanUseHook? OnWeaponServicesCanUseHook {
-        add => Add(CoreEvent.CanUseWeapon, ref _OnWeaponServicesCanUseHook, value);
-        remove => Remove(CoreEvent.CanUseWeapon, ref _OnWeaponServicesCanUseHook, value);
-    }
-
-    private EventDelegates.OnWeaponServicesDropWeaponHook? _OnWeaponServicesDropWeaponHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Weapons.Drop instead.")]
-    public event EventDelegates.OnWeaponServicesDropWeaponHook? OnWeaponServicesDropWeaponHook {
-        add => Add(CoreEvent.WeaponDrop, ref _OnWeaponServicesDropWeaponHook, value);
-        remove => Remove(CoreEvent.WeaponDrop, ref _OnWeaponServicesDropWeaponHook, value);
     }
 
     private EventDelegates.OnConsoleOutput? _OnConsoleOutput;
@@ -245,34 +189,6 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
     public event EventDelegates.OnSteamAPIActivated? OnSteamAPIActivated {
         add => Add(CoreEvent.SteamAPIActivated, ref _OnSteamAPIActivated, value);
         remove => Remove(CoreEvent.SteamAPIActivated, ref _OnSteamAPIActivated, value);
-    }
-
-    private EventDelegates.OnMovementServicesRunCommandHook? _OnMovementServicesRunCommandHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Movement.RunCommand instead.")]
-    public event EventDelegates.OnMovementServicesRunCommandHook? OnMovementServicesRunCommandHook {
-        add => Add(CoreEvent.RunCommand, ref _OnMovementServicesRunCommandHook, value);
-        remove => Remove(CoreEvent.RunCommand, ref _OnMovementServicesRunCommandHook, value);
-    }
-
-    private EventDelegates.OnPlayerPawnPostThink? _OnPlayerPawnPostThink;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Pawn.PostThink instead.")]
-    public event EventDelegates.OnPlayerPawnPostThink? OnPlayerPawnPostThink {
-        add => Add(CoreEvent.PostThink, ref _OnPlayerPawnPostThink, value);
-        remove => Remove(CoreEvent.PostThink, ref _OnPlayerPawnPostThink, value);
-    }
-
-    private EventDelegates.OnEntityIdentityAcceptInputHook? _OnEntityIdentityAcceptInputHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.AcceptInput instead.")]
-    public event EventDelegates.OnEntityIdentityAcceptInputHook? OnEntityIdentityAcceptInputHook {
-        add => Add(CoreEvent.AcceptInput, ref _OnEntityIdentityAcceptInputHook, value);
-        remove => Remove(CoreEvent.AcceptInput, ref _OnEntityIdentityAcceptInputHook, value);
-    }
-
-    private EventDelegates.OnEntityFireOutputHookEvent? _OnEntityFireOutputHook;
-    [Obsolete("This event is deprecated and will be removed in future versions. Use GameHooks.Entities.FireOutput instead.")]
-    public event EventDelegates.OnEntityFireOutputHookEvent? OnEntityFireOutputHook {
-        add => Add(CoreEvent.FireOutput, ref _OnEntityFireOutputHook, value);
-        remove => Remove(CoreEvent.FireOutput, ref _OnEntityFireOutputHook, value);
     }
 
     private EventDelegates.OnStartupServer? _OnStartupServer;
@@ -327,25 +243,13 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
             _OnEntitySpawned = null;
             _OnMapLoad = null;
             _OnMapUnload = null;
-            _OnClientProcessUsercmds = null;
             _OnConVarValueChanged = null;
             _OnConCommandCreated = null;
             _OnConVarCreated = null;
-            _OnEntityTakeDamage = null;
             _OnPrecacheResource = null;
-            _OnEntityStartTouch = null;
-            _OnEntityTouch = null;
-            _OnEntityEndTouch = null;
-            _OnItemServicesCanAcquireHook = null;
-            _OnWeaponServicesCanUseHook = null;
-            _OnWeaponServicesDropWeaponHook = null;
             _OnConsoleOutput = null;
             _OnCommandExecuteHook = null;
             _OnSteamAPIActivated = null;
-            _OnMovementServicesRunCommandHook = null;
-            _OnPlayerPawnPostThink = null;
-            _OnEntityIdentityAcceptInputHook = null;
-            _OnEntityFireOutputHook = null;
             _OnStartupServer = null;
             _OnClientVoice = null;
             _OnClientSettingsChanged = null;
@@ -494,22 +398,6 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
         catch (Exception e) { LogError(e, nameof(OnMapUnload)); }
     }
 
-    public void InvokeOnClientProcessUsercmds( ref OnClientProcessUsercmdsEvent @event )
-    {
-        var handler = _OnClientProcessUsercmds;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnClientProcessUsercmds)); }
-    }
-
-    public void InvokeOnEntityTakeDamage( ref OnEntityTakeDamageEvent @event )
-    {
-        var handler = _OnEntityTakeDamage;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityTakeDamage)); }
-    }
-
     public void InvokeOnPrecacheResource( ref OnPrecacheResourceEvent @event )
     {
         var handler = _OnPrecacheResource;
@@ -518,52 +406,12 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
         catch (Exception e) { LogError(e, nameof(OnPrecacheResource)); }
     }
 
-    public void InvokeOnEntityStartTouch( ref OnEntityStartTouchEvent @event )
-    {
-        var handler = _OnEntityStartTouch;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityStartTouch)); }
-    }
-
-    public void InvokeOnEntityTouch( ref OnEntityTouchEvent @event )
-    {
-        var handler = _OnEntityTouch;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityTouch)); }
-    }
-
-    public void InvokeOnEntityEndTouch( ref OnEntityEndTouchEvent @event )
-    {
-        var handler = _OnEntityEndTouch;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityEndTouch)); }
-    }
-
     public void InvokeOnSteamAPIActivatedHook()
     {
         var handler = _OnSteamAPIActivated;
         if (handler == null) return;
         try { handler.Invoke(); }
         catch (Exception e) { LogError(e, nameof(OnSteamAPIActivated)); }
-    }
-
-    public void InvokeOnItemServicesCanAcquireHook( ref OnItemServicesCanAcquireHookEvent @event )
-    {
-        var handler = _OnItemServicesCanAcquireHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnItemServicesCanAcquireHook)); }
-    }
-
-    public void InvokeOnWeaponServicesCanUseHook( ref OnWeaponServicesCanUseHookEvent @event )
-    {
-        var handler = _OnWeaponServicesCanUseHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnWeaponServicesCanUseHook)); }
     }
 
     public void InvokeOnConsoleOutput( ref OnConsoleOutputEvent @event )
@@ -604,46 +452,6 @@ internal class EventSubscriber : IEventSubscriber, IDisposable
         if (handler == null) return;
         try { handler.Invoke(@event); }
         catch (Exception e) { LogError(e, nameof(OnCommandExecuteHook)); }
-    }
-
-    public void InvokeOnMovementServicesRunCommandHook( ref OnMovementServicesRunCommandHookEvent @event )
-    {
-        var handler = _OnMovementServicesRunCommandHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnMovementServicesRunCommandHook)); }
-    }
-
-    public void InvokeOnPlayerPawnPostThinkHook( ref OnPlayerPawnPostThinkHookEvent @event )
-    {
-        var handler = _OnPlayerPawnPostThink;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnPlayerPawnPostThink)); }
-    }
-
-    public void InvokeOnEntityIdentityAcceptInputHook( ref OnEntityIdentityAcceptInputHookEvent @event )
-    {
-        var handler = _OnEntityIdentityAcceptInputHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityIdentityAcceptInputHook)); }
-    }
-
-    public void InvokeOnWeaponServicesDropWeaponHook( ref OnWeaponServicesDropWeaponHook @event )
-    {
-        var handler = _OnWeaponServicesDropWeaponHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnWeaponServicesDropWeaponHook)); }
-    }
-
-    public void InvokeOnEntityFireOutputHook( ref OnEntityFireOutputHookEvent @event )
-    {
-        var handler = _OnEntityFireOutputHook;
-        if (handler == null) return;
-        try { handler.Invoke(@event); }
-        catch (Exception e) { LogError(e, nameof(OnEntityFireOutputHook)); }
     }
 
     public void InvokeOnStartupServer()

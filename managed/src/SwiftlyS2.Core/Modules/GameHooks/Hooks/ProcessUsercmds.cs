@@ -1,9 +1,7 @@
-using SwiftlyS2.Core.Events;
 using SwiftlyS2.Core.Misc;
 using SwiftlyS2.Core.Players;
 using SwiftlyS2.Shared.GameHooks;
 using SwiftlyS2.Shared.Misc;
-using SwiftlyS2.Shared.ProtobufDefinitions;
 
 namespace SwiftlyS2.Core.GameHooks;
 
@@ -11,7 +9,6 @@ internal static partial class GameHooksPublisher
 {
     private delegate nint CCSPlayerControllerProcessUsercmds( nint controller, nint userCmds, int numCmds, byte paused, float margin );
     private static readonly int CUserCmdPlatformPadding = RuntimeInfo.IsWindows ? 0x8 : 0x0;
-    private static readonly DummyPool<List<CSGOUserCmdPB>> _csgoUserCmdPBListPool = new(WarmPoolSize, static () => new(32));
 
     internal static Guid HookProcessUsercmds()
     {
@@ -47,24 +44,6 @@ internal static partial class GameHooksPublisher
                         Margin = margin
                     }
                 };
-
-                if (EventPublisher.ListensToProcessUsercmds)
-                {
-                    var usercmdsPBList = _csgoUserCmdPBListPool.Rent();
-                    for (var i = 0; i < cmdsList.Count; i++)
-                        usercmdsPBList.Add(cmdsList[i].CSGOUserCmd);
-
-                    var ev = new OnClientProcessUsercmdsEvent {
-                        PlayerId = preCtx.Params.Player.PlayerID,
-                        Paused = preCtx.Params.Paused,
-                        Margin = preCtx.Params.Margin,
-                        Usercmds = usercmdsPBList
-                    };
-                    EventPublisher.OnClientProcessUsercmds(ref ev);
-
-                    usercmdsPBList.Clear();
-                    _csgoUserCmdPBListPool.Return(usercmdsPBList);
-                }
 
                 InvokeProcessUsercmdsPre(ref preCtx);
                 if (preCtx.HookResult == HookResult.Stop || preCtx.HookResult == HookResult.CancelOriginal)

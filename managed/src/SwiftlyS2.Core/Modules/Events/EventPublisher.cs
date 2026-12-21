@@ -7,7 +7,6 @@ using SwiftlyS2.Shared.SteamAPI;
 using SwiftlyS2.Core.Natives;
 using SwiftlyS2.Core.Commands;
 using SwiftlyS2.Core.GameEvents;
-using SwiftlyS2.Core.GameHooks;
 using SwiftlyS2.Core.NetMessages;
 using SwiftlyS2.Shared.Events;
 using SwiftlyS2.Core.Scheduler;
@@ -39,25 +38,13 @@ internal enum CoreEvent
     EntitySpawned,
     MapLoad,
     MapUnload,
-    ClientProcessUsercmds,
     ConVarValueChanged,
     ConCommandCreated,
     ConVarCreated,
-    EntityTakeDamage,
     PrecacheResource,
-    EntityStartTouch,
-    EntityTouch,
-    EntityEndTouch,
-    CanAcquire,
-    CanUseWeapon,
-    WeaponDrop,
     ConsoleOutput,
     CommandExecuteHook,
     SteamAPIActivated,
-    RunCommand,
-    PostThink,
-    AcceptInput,
-    FireOutput,
     StartupServer,
     ClientVoice,
     ClientSettingsChanged,
@@ -71,34 +58,12 @@ internal static class EventPublisher
 
     /// <summary>
     /// Per-event subscriber lists. EventSubscriber adds itself on its first handler for an event and removes itself on its last.
-    /// The first / last subscriber of an event installs / removes the native listener or game hook that feeds it.
+    /// The first / last subscriber of an event installs / removes the native listener that feeds it.
     /// </summary>
     internal static readonly SubscriberRouter<CoreEvent, EventSubscriber> Router = new(OnFirst, OnLast);
 
-    private static HookListener? HookFor( CoreEvent kind ) => kind switch {
-        CoreEvent.ClientProcessUsercmds => HookListener.ProcessUsercmds,
-        CoreEvent.EntityTakeDamage => HookListener.TakeDamage,
-        CoreEvent.EntityStartTouch => HookListener.StartTouch,
-        CoreEvent.EntityTouch => HookListener.Touch,
-        CoreEvent.EntityEndTouch => HookListener.EndTouch,
-        CoreEvent.CanAcquire => HookListener.CanAcquire,
-        CoreEvent.CanUseWeapon => HookListener.CanUse,
-        CoreEvent.WeaponDrop => HookListener.WeaponDrop,
-        CoreEvent.RunCommand => HookListener.RunCommand,
-        CoreEvent.PostThink => HookListener.PostThink,
-        CoreEvent.AcceptInput => HookListener.AcceptInput,
-        CoreEvent.FireOutput => HookListener.FireOutput,
-        _ => null,
-    };
-
     private static unsafe void OnFirst( CoreEvent kind )
     {
-        if (HookFor(kind) is { } hook)
-        {
-            GameHooksPublisher.AddHookListener(hook);
-            return;
-        }
-
         switch (kind)
         {
             case CoreEvent.ConsoleOutput:
@@ -151,12 +116,6 @@ internal static class EventPublisher
 
     private static void OnLast( CoreEvent kind )
     {
-        if (HookFor(kind) is { } hook)
-        {
-            GameHooksPublisher.RemoveHookListener(hook);
-            return;
-        }
-
         var id = nativeListenerIds[(int)kind];
         switch (kind)
         {
@@ -177,8 +136,6 @@ internal static class EventPublisher
             case CoreEvent.CustomHudClicked: NetMessageDispatcher.RemoveCustomHudClickedListener(); break;
         }
     }
-
-    private static bool Listens( CoreEvent kind ) => Router.Get(kind).Length != 0;
 
     private static void Report( Exception e )
     {
@@ -810,42 +767,6 @@ internal static class EventPublisher
         }
     }
 
-    public static bool ListensToProcessUsercmds => Listens(CoreEvent.ClientProcessUsercmds);
-
-    public static void OnClientProcessUsercmds( ref OnClientProcessUsercmdsEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.ClientProcessUsercmds)) sub.InvokeOnClientProcessUsercmds(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToTakeDamage => Listens(CoreEvent.EntityTakeDamage);
-
-    public static void InvokeOnEntityTakeDamage( ref OnEntityTakeDamageEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.EntityTakeDamage))
-            {
-                sub.InvokeOnEntityTakeDamage(ref @event);
-
-                if (@event.Result == HookResult.Handled || @event.Result == HookResult.Stop)
-                {
-                    return;
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
     [UnmanagedCallersOnly]
     public static void OnPrecacheResource( nint pResourceManifest )
     {
@@ -869,48 +790,6 @@ internal static class EventPublisher
         try
         {
             foreach (var sub in Router.Get(CoreEvent.StartupServer)) sub.InvokeOnStartupServer();
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToEntityStartTouch => Listens(CoreEvent.EntityStartTouch);
-
-    public static void InvokeOnEntityStartTouch( OnEntityStartTouchEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.EntityStartTouch)) sub.InvokeOnEntityStartTouch(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToEntityTouch => Listens(CoreEvent.EntityTouch);
-
-    public static void InvokeOnEntityTouch( OnEntityTouchEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.EntityTouch)) sub.InvokeOnEntityTouch(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToEntityEndTouch => Listens(CoreEvent.EntityEndTouch);
-
-    public static void InvokeOnEntityEndTouch( OnEntityEndTouchEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.EntityEndTouch)) sub.InvokeOnEntityEndTouch(ref @event);
         }
         catch (Exception e)
         {
@@ -942,38 +821,6 @@ internal static class EventPublisher
         try
         {
             foreach (var sub in Router.Get(CoreEvent.SteamAPIActivated)) sub.InvokeOnSteamAPIActivatedHook();
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToCanAcquire => Listens(CoreEvent.CanAcquire);
-
-    public static void InvokeOnCanAcquireHook( OnItemServicesCanAcquireHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.CanAcquire))
-            {
-                sub.InvokeOnItemServicesCanAcquireHook(ref @event);
-                if (@event.Intercepted) break;
-            }
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToCanUseWeapon => Listens(CoreEvent.CanUseWeapon);
-
-    public static void InvokeOnWeaponServicesCanUseHook( OnWeaponServicesCanUseHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.CanUseWeapon)) sub.InvokeOnWeaponServicesCanUseHook(ref @event);
         }
         catch (Exception e)
         {
@@ -1030,76 +877,6 @@ internal static class EventPublisher
         try
         {
             foreach (var sub in Router.Get(CoreEvent.CommandExecuteHook)) sub.InvokeOnCommandExecuteHook(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToRunCommand => Listens(CoreEvent.RunCommand);
-
-    public static void InvokeOnMovementServicesRunCommandHook( OnMovementServicesRunCommandHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.RunCommand)) sub.InvokeOnMovementServicesRunCommandHook(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToPostThink => Listens(CoreEvent.PostThink);
-
-    public static void InvokeOnPlayerPawnPostThinkHook( OnPlayerPawnPostThinkHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.PostThink)) sub.InvokeOnPlayerPawnPostThinkHook(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToAcceptInput => Listens(CoreEvent.AcceptInput);
-
-    public static void InvokeOnEntityIdentityAcceptInputHook( OnEntityIdentityAcceptInputHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.AcceptInput)) sub.InvokeOnEntityIdentityAcceptInputHook(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToWeaponDrop => Listens(CoreEvent.WeaponDrop);
-
-    public static void InvokeOnWeaponServicesDropWeaponHook( OnWeaponServicesDropWeaponHook @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.WeaponDrop)) sub.InvokeOnWeaponServicesDropWeaponHook(ref @event);
-        }
-        catch (Exception e)
-        {
-            Report(e);
-        }
-    }
-
-    public static bool ListensToFireOutput => Listens(CoreEvent.FireOutput);
-
-    public static void InvokeEntityFireOutputHook( OnEntityFireOutputHookEvent @event )
-    {
-        try
-        {
-            foreach (var sub in Router.Get(CoreEvent.FireOutput)) sub.InvokeOnEntityFireOutputHook(ref @event);
         }
         catch (Exception e)
         {

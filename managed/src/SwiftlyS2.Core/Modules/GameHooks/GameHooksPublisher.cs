@@ -70,10 +70,6 @@ internal static partial class GameHooksPublisher
 
     internal static void RemoveHookListener( HookListener hookName, GameHooksService owner ) => router.Remove(hookName, owner);
 
-    internal static void AddHookListener( HookListener hookName ) => router.AddExternal(hookName);
-
-    internal static void RemoveHookListener( HookListener hookName ) => router.RemoveExternal(hookName);
-
     internal static Guid HookFunction( HookListener hookName )
     {
         return hookName switch {
