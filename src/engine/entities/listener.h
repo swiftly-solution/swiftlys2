@@ -19,7 +19,11 @@
 #ifndef src_engine_entities_listener_h
 #define src_engine_entities_listener_h
 
+#include <public/const.h>
 #include <public/game/gameentitysystem.h>
+#include <utils/bitvec.h>
+
+extern CBitVector<MAX_EDICTS> g_PlayerPawnAndWeaponEntities;
 
 class CEntityListener : public IEntityListener
 {

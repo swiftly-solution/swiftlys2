@@ -98,6 +98,11 @@ public:
         m_uData[qword] = 0ULL;
     }
 
+    void OrQWordUnchecked(int qword, uint64_t mask) noexcept
+    {
+        m_uData[qword] |= mask;
+    }
+
     void MaskOutQWordUnchecked(int qword, uint64_t mask) noexcept
     {
         m_uData[qword] &= ~mask;
