@@ -103,6 +103,11 @@ public:
         m_uData[qword] &= ~mask;
     }
 
+    void MergeQWordUnchecked(int qword, uint64_t mask) noexcept
+    {
+        m_uData[qword] |= mask;
+    }
+
     template<typename Fn>
     void ForEachSetBit(Fn&& fn) const noexcept
     {

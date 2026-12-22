@@ -104,10 +104,16 @@ struct BlockedTransmitInfo
         }
     }
 
-    void Filter(CBitVector<MAX_EDICTS>& target) const noexcept
+    // Moves the blocked entities from the transmit set to the non-transmit set. The game has already filled the
+    // non-transmit set by now, and the client deletes an entity that is in neither. If it is unblocked before the client
+    // acknowledges that snapshot, the server still sends a delta for it and the client aborts with
+    // "CopyExistingEntity: missing client entity".
+    void Filter(CBitVector<MAX_EDICTS>& transmit, CBitVector<MAX_EDICTS>& nonTransmit) const noexcept
     {
         activeQWords.ForEachSetBit([&](int qword) {
-            target.MaskOutQWordUnchecked(qword, blockedTransmitBits.GetQWordUnchecked(qword));
+            const uint64_t withheld = transmit.GetQWordUnchecked(qword) & blockedTransmitBits.GetQWordUnchecked(qword);
+            transmit.MaskOutQWordUnchecked(qword, withheld);
+            nonTransmit.MergeQWordUnchecked(qword, withheld);
         });
     }
 };
