@@ -60,9 +60,10 @@ internal sealed class PluginAllocationMonitor( TimeSpan? sampleInterval = null )
 
     private EventPipeSession? session;
     private CancellationTokenSource? sampler;
+    private Thread? reader;
     private bool wanted;
 
-    public bool Running => running;
+    public bool Enabled => Volatile.Read(ref wanted);
 
     public void Start()
     {
@@ -75,8 +76,15 @@ internal sealed class PluginAllocationMonitor( TimeSpan? sampleInterval = null )
             samples = [];
             startSample = TakeSample();
             sampler = new CancellationTokenSource();
-            new Thread(Read) { IsBackground = true, Name = "SwiftlyS2 allocation monitor" }.Start();
-            _ = Task.Run(() => SampleLoop(sampler.Token));
+            var token = sampler.Token;
+            var previous = reader;
+            reader = new Thread(() =>
+            {
+                previous?.Join();
+                if (!token.IsCancellationRequested) Read(token);
+            }) { IsBackground = true, Name = "SwiftlyS2 allocation monitor" };
+            reader.Start();
+            _ = Task.Run(() => SampleLoop(token));
         }
     }
 
@@ -86,6 +94,7 @@ internal sealed class PluginAllocationMonitor( TimeSpan? sampleInterval = null )
         {
             if (!wanted) return;
             wanted = false;
+            running = false;
             sampler?.Cancel();
             try { session?.Stop(); }
             catch (Exception) { }
@@ -178,7 +187,7 @@ internal sealed class PluginAllocationMonitor( TimeSpan? sampleInterval = null )
         catch (OperationCanceledException) { }
     }
 
-    private void Read()
+    private void Read( CancellationToken token )
     {
         EventPipeSession? newSession = null;
         try
@@ -187,26 +196,38 @@ internal sealed class PluginAllocationMonitor( TimeSpan? sampleInterval = null )
                 new EventPipeProvider("Microsoft-Windows-DotNETRuntime", EventLevel.Verbose, (long)ClrTraceEventParser.Keywords.GC),
                 requestRundown: false,
                 circularBufferMB: 8);
+            bool cancelled;
             lock (gate)
             {
-                if (!wanted) { newSession.Stop(); return; }
-                session = newSession;
+                cancelled = token.IsCancellationRequested;
+                if (!cancelled)
+                {
+                    session = newSession;
+                    running = true;
+                }
+            }
+
+            if (cancelled)
+            {
+                var stopping = newSession.StopAsync(CancellationToken.None);
+                newSession.EventStream.CopyTo(Stream.Null);
+                stopping.Wait();
+                return;
             }
 
             using var source = new EventPipeEventSource(newSession.EventStream);
             source.Clr.GCAllocationTick += OnAllocationTick;
-            running = true;
             _ = source.Process();
         }
         catch (Exception e)
         {
-            error = e.Message;
+            if (!token.IsCancellationRequested) error = e.Message;
         }
         finally
         {
-            running = false;
             lock (gate)
             {
+                if (!token.IsCancellationRequested) running = false;
                 if (ReferenceEquals(session, newSession)) session = null;
             }
             newSession?.Dispose();

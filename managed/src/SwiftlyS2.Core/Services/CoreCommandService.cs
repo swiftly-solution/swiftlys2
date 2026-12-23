@@ -35,15 +35,16 @@ internal class CoreCommandService
             NativeTracer.StartProfiling();
             profiling = true;
         }
-        allocations.Start();
-        SyncAllocations(null);
         pluginManager.PluginLoaded += _ => SyncAllocations(null);
         pluginManager.PluginUnloading += unloading => SyncAllocations(unloading);
         _ = core.Command.RegisterCommand("sw", OnCommand, true, helpText: "SwiftlyS2 Core Command");
         _ = core.Command.RegisterCommand("buildinfo", ( ctx ) => ctx.Reply($"SwiftlyS2 v{NativeEngineHelpers.GetNativeVersion()}"), true, helpText: "SwiftlyS2 Build Information");
     }
 
-    private void SyncAllocations( PluginContext? excluding ) => _ = allocations.Sync(GetPluginContexts(excluding));
+    private void SyncAllocations( PluginContext? excluding )
+    {
+        if (allocations.Enabled) _ = allocations.Sync(GetPluginContexts(excluding));
+    }
 
     private List<(string Id, AssemblyLoadContext Context)> GetPluginContexts( PluginContext? excluding ) =>
         [.. pluginManager.GetPlugins()
@@ -151,14 +152,37 @@ internal class CoreCommandService
             logger.LogInformation("{Output}", output);
             ShowAllocationInfo();
             if (detailed) ShowHeapSnapshot();
+            else logger.LogInformation("Use 'sw memory --detailed' to get a live heap breakdown (pauses the server).");
+        }
+
+        void SetAllocationTracking( bool enabled )
+        {
+            if (enabled)
+            {
+                allocations.Start();
+                SyncAllocations(null);
+                logger.LogInformation("Allocation tracking has been enabled. Run 'sw memory' after a few seconds to see the rates.");
+            }
+            else
+            {
+                allocations.Stop();
+                logger.LogInformation("Allocation tracking has been disabled.");
+            }
         }
 
         void ShowAllocationInfo()
         {
+            if (!allocations.Enabled)
+            {
+                logger.LogInformation("Allocation tracking is disabled. Use 'sw memory enable' to see per-plugin allocation rates.");
+                return;
+            }
+
+            logger.LogInformation("Allocation tracking is enabled. Use 'sw memory disable' to turn it off.");
             var snapshot = allocations.GetSnapshot();
             if (!snapshot.Running)
             {
-                logger.LogWarning("Allocation tracking is not running{Reason}.", snapshot.Error is { } e ? $": {e}" : string.Empty);
+                logger.LogWarning("Allocation tracking is not running{Reason}.", snapshot.Error is { } e ? $": {e}" : " yet");
                 return;
             }
 
@@ -243,7 +267,18 @@ internal class CoreCommandService
                     ShowVersionInfo();
                     break;
                 case "memory" when RequireConsoleAccess():
-                    ShowMemoryInfo(args.Skip(1).Contains("--detailed", StringComparer.OrdinalIgnoreCase));
+                    switch (args.Length > 1 ? args[1].Trim().ToLower() : string.Empty)
+                    {
+                        case "enable":
+                            SetAllocationTracking(true);
+                            break;
+                        case "disable":
+                            SetAllocationTracking(false);
+                            break;
+                        default:
+                            ShowMemoryInfo(args.Skip(1).Contains("--detailed", StringComparer.OrdinalIgnoreCase));
+                            break;
+                    }
                     break;
                 case "plugins" when RequireConsoleAccess():
                     PluginCommand(context);
@@ -289,7 +324,7 @@ internal class CoreCommandService
                 ("confilter", "Console Filter Menu"),
                 ("plugins", "Plugin Management Menu"),
                 ("ext", "Extension Management Menu"),
-                ("memory [--detailed]", "Show GC info and per-plugin allocation rates. --detailed adds a live heap breakdown (pauses the server)"),
+                ("memory [enable|disable|--detailed]", "Show GC info. enable/disable toggles per-plugin allocation tracking (off by default). --detailed adds a live heap breakdown (pauses the server)"),
                 ("profiler", "Profiler Menu"),
                 ("translations", "Translations Menu")
             ]);
