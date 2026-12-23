@@ -31,9 +31,12 @@ public interface EventBombDropped : IGameEvent<EventBombDropped>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who dropped the bomb
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player who dropped the bomb
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who dropped the bomb

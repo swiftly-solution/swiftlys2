@@ -29,8 +29,11 @@ public interface EventBotTakeover : IGameEvent<EventBotTakeover>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// <br/>
@@ -50,8 +53,11 @@ public interface EventBotTakeover : IGameEvent<EventBotTakeover>
     /// </summary>
     CCSPlayerPawn BotIDPawn { get; }
 
-    public IPlayer? BotIDPlayer
-    { get => Accessor.GetPlayer(0x404E08ABu /* botid */); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? BotIDPlayer { get; }
 
     /// <summary>
     /// <br/>

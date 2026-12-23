@@ -31,9 +31,12 @@ public interface EventPlayerGivenC4 : IGameEvent<EventPlayerGivenC4>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID who received the c4
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// user ID who received the c4
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID who received the c4

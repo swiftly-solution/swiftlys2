@@ -31,9 +31,12 @@ public interface EventVipKilled : IGameEvent<EventVipKilled>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who was the VIP
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player who was the VIP
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who was the VIP
@@ -56,9 +59,12 @@ public interface EventVipKilled : IGameEvent<EventVipKilled>
     /// </summary>
     CCSPlayerPawn AttackerPawn { get; }
 
-    // user ID who killed the VIP
-    public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
+    /// <summary>
+    /// user ID who killed the VIP
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? AttackerPlayer { get; }
 
     /// <summary>
     /// user ID who killed the VIP

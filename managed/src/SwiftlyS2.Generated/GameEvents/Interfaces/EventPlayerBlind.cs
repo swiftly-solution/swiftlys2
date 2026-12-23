@@ -29,8 +29,11 @@ public interface EventPlayerBlind : IGameEvent<EventPlayerBlind>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// <br/>
@@ -52,9 +55,12 @@ public interface EventPlayerBlind : IGameEvent<EventPlayerBlind>
     /// </summary>
     CCSPlayerPawn AttackerPawn { get; }
 
-    // user ID who threw the flash
-    public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
+    /// <summary>
+    /// user ID who threw the flash
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? AttackerPlayer { get; }
 
     /// <summary>
     /// user ID who threw the flash

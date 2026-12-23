@@ -31,9 +31,12 @@ public interface EventWeaponhudSelection : IGameEvent<EventWeaponhudSelection>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // Player who this event applies to
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// Player who this event applies to
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// Player who this event applies to

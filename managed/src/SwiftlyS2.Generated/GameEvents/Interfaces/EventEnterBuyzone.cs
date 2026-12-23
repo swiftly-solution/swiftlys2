@@ -29,8 +29,11 @@ public interface EventEnterBuyzone : IGameEvent<EventEnterBuyzone>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// <br/>

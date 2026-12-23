@@ -39,9 +39,12 @@ public interface EventPlayerChat : IGameEvent<EventPlayerChat>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // chatting player
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// chatting player
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// chatting player

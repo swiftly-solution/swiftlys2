@@ -31,9 +31,12 @@ public interface EventOpenCrateInstr : IGameEvent<EventOpenCrateInstr>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player entindex
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player entindex
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player entindex

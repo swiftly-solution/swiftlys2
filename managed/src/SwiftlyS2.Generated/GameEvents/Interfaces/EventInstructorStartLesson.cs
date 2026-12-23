@@ -31,9 +31,12 @@ public interface EventInstructorStartLesson : IGameEvent<EventInstructorStartLes
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // The player who this lesson is intended for
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// The player who this lesson is intended for
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// The player who this lesson is intended for

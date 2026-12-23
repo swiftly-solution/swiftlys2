@@ -31,9 +31,12 @@ public interface EventBulletDamage : IGameEvent<EventBulletDamage>
     /// </summary>
     CCSPlayerPawn VictimPawn { get; }
 
-    // player index who was hurt
-    public IPlayer? VictimPlayer
-    { get => Accessor.GetPlayer(0xBA2C3FFFu /* victim */); }
+    /// <summary>
+    /// player index who was hurt
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? VictimPlayer { get; }
 
     /// <summary>
     /// player index who was hurt
@@ -56,9 +59,12 @@ public interface EventBulletDamage : IGameEvent<EventBulletDamage>
     /// </summary>
     CCSPlayerPawn AttackerPawn { get; }
 
-    // player index who attacked
-    public IPlayer? AttackerPlayer
-    { get => Accessor.GetPlayer(0xC819DD8Au /* attacker */); }
+    /// <summary>
+    /// player index who attacked
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? AttackerPlayer { get; }
 
     /// <summary>
     /// player index who attacked

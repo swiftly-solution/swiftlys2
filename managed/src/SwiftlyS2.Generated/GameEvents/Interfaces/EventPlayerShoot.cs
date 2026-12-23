@@ -32,9 +32,12 @@ public interface EventPlayerShoot : IGameEvent<EventPlayerShoot>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // user ID on server
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// user ID on server
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// user ID on server

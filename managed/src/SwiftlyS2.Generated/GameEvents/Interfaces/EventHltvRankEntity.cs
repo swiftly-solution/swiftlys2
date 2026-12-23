@@ -32,9 +32,12 @@ public interface EventHltvRankEntity : IGameEvent<EventHltvRankEntity>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player slot
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player slot
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player slot
@@ -64,9 +67,12 @@ public interface EventHltvRankEntity : IGameEvent<EventHltvRankEntity>
     /// </summary>
     CCSPlayerPawn TargetPawn { get; }
 
-    // best/closest target entity
-    public IPlayer? TargetPlayer
-    { get => Accessor.GetPlayer(0x6096A62Fu /* target */); }
+    /// <summary>
+    /// best/closest target entity
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? TargetPlayer { get; }
 
     /// <summary>
     /// best/closest target entity

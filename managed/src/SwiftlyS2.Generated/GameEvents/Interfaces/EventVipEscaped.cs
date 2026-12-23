@@ -31,9 +31,12 @@ public interface EventVipEscaped : IGameEvent<EventVipEscaped>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who was the VIP
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player who was the VIP
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who was the VIP

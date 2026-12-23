@@ -31,9 +31,12 @@ public interface EventHostageFollows : IGameEvent<EventHostageFollows>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who touched the hostage
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player who touched the hostage
+    /// <br/>
+    /// type: player_controller_and_pawn
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who touched the hostage

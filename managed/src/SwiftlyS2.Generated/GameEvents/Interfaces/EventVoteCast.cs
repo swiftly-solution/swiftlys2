@@ -43,9 +43,12 @@ public interface EventVoteCast : IGameEvent<EventVoteCast>
     /// </summary>
     CCSPlayerPawn UserIdPawn { get; }
 
-    // player who voted
-    public IPlayer? UserIdPlayer
-    { get => Accessor.GetPlayer(0x3E7B804Bu /* userid */); }
+    /// <summary>
+    /// player who voted
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? UserIdPlayer { get; }
 
     /// <summary>
     /// player who voted

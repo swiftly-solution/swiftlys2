@@ -56,8 +56,11 @@ public interface EventCsWinPanelRound : IGameEvent<EventCsWinPanelRound>
     /// </summary>
     CCSPlayerPawn FunfactPlayerPawn { get; }
 
-    public IPlayer? FunfactPlayerPlayer
-    { get => Accessor.GetPlayer(0x68CB6A24u /* funfact_player */); }
+    /// <summary>
+    /// <br/>
+    /// type: player_controller
+    /// </summary>
+    IPlayer? FunfactPlayerPlayer { get; }
 
     /// <summary>
     /// <br/>

@@ -26,8 +26,6 @@
 
 #include <scripting/scripting.h>
 
-#include <bit>
-
 enum GameEventValueKind
 {
     GameEventValueKind_Bool,
@@ -91,6 +89,7 @@ bool Bridge_GameEvents_GetValue(void* pevent, uint32_t key, int kind, void* out)
     }
 
     auto* event = static_cast<IGameEvent*>(pevent);
+    CPlayer* player = nullptr;
     switch (kind)
     {
     case GameEventValueKind_Bool:
@@ -121,10 +120,24 @@ bool Bridge_GameEvents_GetValue(void* pevent, uint32_t key, int kind, void* out)
         *static_cast<void**>(out) = event->GetPlayerController(Sym(key));
         break;
     case GameEventValueKind_PlayerPawn:
-        *static_cast<void**>(out) = event->GetPlayerPawn(Sym(key));
+        player = g_PlayerManager.GetPlayer(event->GetPlayerController(Sym(key))->GetEntityIndex().Get() - 1);
+        if (!player)
+        {
+            WriteDefaultValue(kind, out);
+            break;
+        }
+
+        *static_cast<void**>(out) = player->GetPlayerPawn();
         break;
     case GameEventValueKind_PawnEntityIndex:
-        *static_cast<int32_t*>(out) = event->GetPawnEntityIndex(Sym(key)).Get();
+        player = g_PlayerManager.GetPlayer(event->GetPlayerController(Sym(key))->GetEntityIndex().Get() - 1);
+        if (!player)
+        {
+            WriteDefaultValue(kind, out);
+            break;
+        }
+
+        *static_cast<int32_t*>(out) = reinterpret_cast<CEntityInstance*>(player->GetPlayerPawn())->GetEntityIndex().Get();
         break;
     default:
         WriteDefaultValue(kind, out);
