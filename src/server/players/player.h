@@ -106,13 +106,13 @@ struct BlockedTransmitInfo
         }
     }
 
-    void Filter(CBitVector<MAX_EDICTS>& transmit, CBitVector<MAX_EDICTS>& nonTransmit, const CBitVector<MAX_EDICTS>& moveMask) const noexcept
+    void Filter(CBitVector<MAX_EDICTS>& transmit, CBitVector<MAX_EDICTS>& nonTransmit) const noexcept
     {
         activeQWords.ForEachSetBit(
             [&](int qword)
             {
                 const uint64_t blocked = blockedTransmitBits.GetQWordUnchecked(qword);
-                nonTransmit.OrQWordUnchecked(qword, transmit.GetQWordUnchecked(qword) & blocked & moveMask.GetQWordUnchecked(qword));
+                nonTransmit.OrQWordUnchecked(qword, transmit.GetQWordUnchecked(qword) & blocked);
                 transmit.MaskOutQWordUnchecked(qword, blocked);
             });
     }

@@ -23,8 +23,6 @@
 #include <public/game/gameentitysystem.h>
 #include <utils/bitvec.h>
 
-extern CBitVector<MAX_EDICTS> g_PlayerPawnAndWeaponEntities;
-
 class CEntityListener : public IEntityListener
 {
     void OnEntityCreated(CEntityInstance* pEntity) override;

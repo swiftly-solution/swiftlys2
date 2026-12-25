@@ -209,7 +209,7 @@ void CheckTransmitHook(void* _this, CCheckTransmitInfo** ppInfoList, int infoCou
 
         auto* transmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pTransmitEntity);
         auto* nonTransmitEntity = reinterpret_cast<CBitVector<MAX_EDICTS>*>(pInfo->m_pNonTransmitEntity);
-        blockedBits.Filter(*transmitEntity, *nonTransmitEntity, g_PlayerPawnAndWeaponEntities);
+        blockedBits.Filter(*transmitEntity, *nonTransmitEntity);
     }
 }
 

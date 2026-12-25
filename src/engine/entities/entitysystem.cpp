@@ -71,7 +71,6 @@ static void StartupServerHook(void* _this, const GameSessionConfiguration_t& con
     if (currentEntitySystem && currentEntitySystem != g_pGameEntitySystem)
     {
         g_pGameEntitySystem = currentEntitySystem;
-        g_PlayerPawnAndWeaponEntities.ClearAll();
         g_pGameEntitySystem->AddListenerEntity(&g_entityListener);
     }
 

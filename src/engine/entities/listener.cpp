@@ -28,10 +28,8 @@
 
 #include <bit>
 #include <mutex>
-#include <string_view>
 
 CEntityListener g_entityListener;
-CBitVector<MAX_EDICTS> g_PlayerPawnAndWeaponEntities;
 
 void CEntityListener::OnEntitySpawned(CEntityInstance* pEntity)
 {
@@ -71,10 +69,6 @@ void CEntityListener::OnEntityCreated(CEntityInstance* pEntity)
 {
     PROFILE_FUNCTION();
 
-    const std::string_view classname = pEntity->GetClassname();
-    if (classname == "player" || classname.starts_with("weapon_"))
-        g_PlayerPawnAndWeaponEntities.Set(pEntity->m_pEntity->m_EHandle.GetEntryIndex());
-
     g_ExtensionEntity.OnEntityCreated(pEntity);
 
     g_ExtensionEvent.DispatchGameVoid(ExtensionEventKind::EntityCreated,
@@ -95,7 +89,6 @@ void CEntityListener::OnEntityDeleted(CEntityInstance* pEntity)
     PROFILE_FUNCTION();
 
     auto entindex = pEntity->m_pEntity->m_EHandle.GetEntryIndex();
-    g_PlayerPawnAndWeaponEntities.Clear(entindex);
 
     if (entindex >= 0 && entindex < MAX_EDICTS)
     {
