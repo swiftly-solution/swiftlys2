@@ -221,6 +221,15 @@ internal sealed class S2BinLibService : IS2BinLib
 
     public ulong? FindCallWithStringArgRva( string binary, ulong funcStartRva, string value ) => Locked(() => Ok(Native.FindCallWithStringArgRva(binary, funcStartRva, value, out var r), r));
 
+    /// <returns>0 on success, -5 when the searches match several functions, another negative value on failure.</returns>
+    internal static unsafe int FindFuncBySearch( string binary, S2FuncSearch* searches, nuint count, out nint address )
+    {
+        lock (Gate)
+        {
+            return Native.FindFuncBySearch(binary, searches, count, out address);
+        }
+    }
+
     public string? MakeSignature( string binary, ulong funcRva ) => Locked(() => Native.MakeSigRva(binary, funcRva, out var signature) == 0 ? signature : null);
 
     public nint? InstallTrampoline( nint address ) => Locked(() => Addr(Native.InstallTrampoline(address, out var r), r));

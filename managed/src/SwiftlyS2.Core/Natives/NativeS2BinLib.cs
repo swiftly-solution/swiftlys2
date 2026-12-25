@@ -11,6 +11,31 @@ using System.Threading;
 
 namespace S2BinLib;
 
+/// <summary>Matches S2FuncRef in s2binlib004.h.</summary>
+[StructLayout(LayoutKind.Sequential)]
+internal unsafe struct S2FuncRef
+{
+    /// <summary>0 = string, 1 = convar, 2 = concommand, 3 = vtable, 4 = vfunc</summary>
+    public int Kind;
+    public byte* Value;
+}
+
+/// <summary>Matches S2FuncSearch in s2binlib004.h.</summary>
+[StructLayout(LayoutKind.Sequential)]
+internal unsafe struct S2FuncSearch
+{
+    public S2FuncRef* Refs;
+    public nuint RefCount;
+    public S2FuncRef* Arguments;
+    public nuint ArgumentCount;
+    public S2FuncSearch* Callers;
+    public nuint CallerCount;
+    public S2FuncSearch* CallBases;
+    public nuint CallBaseCount;
+    public S2FuncRef* After;
+    public nuint AfterCount;
+}
+
 /// <summary>Non-owning S2BINLIB004 wrapper. Keep the native instance and module alive during use.</summary>
 internal sealed unsafe class NativeS2BinLib
 {
@@ -166,6 +191,7 @@ internal sealed unsafe class NativeS2BinLib
         public delegate* unmanaged[Cdecl]< nint, byte*, nint, nint, nint*, int > FindCallWithXrefArg; // 64
         public delegate* unmanaged[Cdecl]< nint, byte*, ulong, byte*, ulong*, int > FindCallWithStringArgRva; // 65
         public delegate* unmanaged[Cdecl]< nint, byte*, nint, byte*, nint*, int > FindCallWithStringArg; // 66
+        public delegate* unmanaged[Cdecl]< nint, byte*, S2FuncSearch*, nuint, nint*, int > FindFuncBySearch; // 67
     }
 
     public int Initialize( string gamePath, string gameType )
@@ -947,6 +973,18 @@ internal sealed unsafe class NativeS2BinLib
         {
             int status = _vtable->FindCallWithStringArg(_self, binaryPtr, funcStart, valuePtr, &calleeAddressValue);
             calleeAddress = calleeAddressValue;
+            return status;
+        }
+    }
+
+    public int FindFuncBySearch( string binary, S2FuncSearch* searches, nuint searchCount, out nint address )
+    {
+        using var scope = new CallScope(this);
+        nint addressValue = 0;
+        fixed (byte* binaryPtr = Utf8(binary))
+        {
+            int status = _vtable->FindFuncBySearch(_self, binaryPtr, searches, searchCount, &addressValue);
+            address = addressValue;
             return status;
         }
     }

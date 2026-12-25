@@ -12,7 +12,7 @@ using SwiftlyS2.Shared.Services;
 namespace SwiftlyS2.Core.Services;
 
 internal record Offset( int windows, int linux );
-internal record Signature( string lib, string windows, string linux );
+internal record Signature( string lib, string? windows, string? linux, JsonElement search );
 internal record Patch( string signature, string windows, string linux );
 internal sealed class AppliedPatch
 {
@@ -52,9 +52,21 @@ internal class GameDataService : IGameDataService
                 foreach (var signature in signatures)
                 {
                     var sig = RuntimeInfo.IsWindows ? signature.Value.windows : signature.Value.linux;
-                    if (sig.Trim() == "") continue;
+                    var search = signature.Value.search;
+                    var hasSearch = search.ValueKind != JsonValueKind.Undefined;
+                    if (sig?.Trim() == "" && !hasSearch) continue;
 
-                    var value = memoryService.GetAddressBySignature(signature.Value.lib, sig);
+                    var hasPattern = !string.IsNullOrWhiteSpace(sig);
+                    var value = hasPattern ? memoryService.GetAddressBySignature(signature.Value.lib, sig!) : null;
+                    if (value == null && hasSearch)
+                    {
+                        value = SearchFunction(signature.Key, signature.Value.lib, search, logger);
+                        if (value != null && hasPattern)
+                        {
+                            logger.LogWarning("The pattern of signature {Signature} is outdated, it was found by its search.", signature.Key);
+                        }
+                    }
+
                     if (value == null)
                     {
                         logger.LogError("Failed to load signature {Signature}!", signature.Key);
@@ -86,6 +98,25 @@ internal class GameDataService : IGameDataService
         catch (Exception e)
         {
             logger.LogError(e, "Failed to load game data.");
+        }
+    }
+
+    private static nint? SearchFunction( string name, string library, JsonElement search, ILogger logger )
+    {
+        try
+        {
+            using var reader = new FuncSearchReader();
+            var status = reader.Find(library, search, out var address);
+            if (status == -5)
+            {
+                logger.LogError("The search of signature {Signature} matches several functions.", name);
+            }
+            return status == 0 ? address : null;
+        }
+        catch (Exception e) when (e is FormatException or InvalidOperationException)
+        {
+            logger.LogError("Failed to parse the search of signature {Signature}: {Error}", name, e.Message);
+            return null;
         }
     }
 
