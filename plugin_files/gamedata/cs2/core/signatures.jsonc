@@ -56,6 +56,14 @@
             }
         }
     },
+    // Virtual function of CCSPlayerController which logs "ChangeTeam() CTMDBG"
+    "CCSPlayerController::ChangeTeam": {
+        "lib": "server",
+        "search": {
+            "string": ["\"%s<%i><%s><%s>\" ChangeTeam() CTMDBG , team %d, req team %d willSwitch %d, %.2f \n"],
+            "vfunc": "CCSPlayerController"
+        }
+    },
     // search for "CCSPlayerPawnBase::SwitchTeam" (not sure why it has this) or "CCSPlayerController::SwitchTeam"
     "CCSPlayerController::SwitchTeam": {
         "lib": "server",
